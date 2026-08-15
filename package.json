@@ -53,6 +53,11 @@
     "@biomejs/biome": "2.5.5",
     "@devjskit/biome-config": "^0.2.2",
     "@devjskit/rimraf": "^1.0.0",
+    "@iconify-json/carbon": "catalog:",
+    "@iconify-json/cryptocurrency-color": "catalog:",
+    "@iconify-json/flagpack": "catalog:",
+    "@iconify-json/lucide": "catalog:",
+    "@iconify/types": "catalog:",
     "@nx/js": "^23.1.0",
     "@rsbuild/core": "^2.1.8",
     "@rsbuild/plugin-react": "^2.1.0",
@@ -113,7 +118,9 @@
     "postcss": "^8.5.22",
     "prettier": "^3.9.6",
     "tinyglobby": "^0.2.17",
-    "unplugin-utils": "^0.3.2"
+    "unplugin-utils": "^0.3.2",
+    "@iconify-json/cryptocurrency-color": "^1.2.4",
+    "@iconify-json/carbon": "^1.2.25"
   },
   "patchedDependencies": {
     "storybook@10.5.4": "patches/storybook@10.5.4.patch"

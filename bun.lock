@@ -8,6 +8,11 @@
         "@biomejs/biome": "2.5.5",
         "@devjskit/biome-config": "^0.2.2",
         "@devjskit/rimraf": "^1.0.0",
+        "@iconify-json/carbon": "catalog:",
+        "@iconify-json/cryptocurrency-color": "catalog:",
+        "@iconify-json/flagpack": "catalog:",
+        "@iconify-json/lucide": "catalog:",
+        "@iconify/types": "catalog:",
         "@nx/js": "^23.1.0",
         "@rsbuild/core": "^2.1.8",
         "@rsbuild/plugin-react": "^2.1.0",
@@ -403,6 +408,8 @@
       "name": "@teacss/preset-icons",
       "version": "0.3.8",
       "dependencies": {
+        "@iconify-json/carbon": "catalog:",
+        "@iconify-json/cryptocurrency-color": "catalog:",
         "@iconify-json/flagpack": "catalog:",
         "@iconify-json/lucide": "catalog:",
         "@iconify/types": "catalog:",
@@ -435,6 +442,8 @@
   },
   "catalog": {
     "@colordx/core": "^5.5.0",
+    "@iconify-json/carbon": "^1.2.25",
+    "@iconify-json/cryptocurrency-color": "^1.2.4",
     "@iconify-json/flagpack": "^1.2.8",
     "@iconify-json/lucide": "^1.2.123",
     "@iconify/types": "^2.0.0",
@@ -845,6 +854,10 @@
     "@example/react-tailwind": ["@example/react-tailwind@workspace:examples/react-tailwind"],
 
     "@example/react-vite": ["@example/react-vite@workspace:examples/react-vite"],
+
+    "@iconify-json/carbon": ["@iconify-json/carbon@1.2.25", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-7GLgXnmi47Skh8DcPPiP8U3vgm3rOVziEe+flCdG/kwiVaeb649U3Eqt/ej4f3NvlZK8BrOxpR3xQlWFLZYblQ=="],
+
+    "@iconify-json/cryptocurrency-color": ["@iconify-json/cryptocurrency-color@1.2.4", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-8vjIfTAAMg0zo3/CdVWV7YjViY1L/q4TFfjROmqRPCRPhM6iVecW4TzMFS8hxm48S2Ge69SNM1yC8FmHT+jfHw=="],
 
     "@iconify-json/flagpack": ["@iconify-json/flagpack@1.2.8", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-fWiMOWi6pHf757xK4OfHrqOfUpnJ4oTwu4rlzt4twJyNO9V34ui0cMj7qrCP/yI0mS/k1zZ3In/lOZWyjgfMjw=="],
 

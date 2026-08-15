@@ -13,13 +13,17 @@ Add the icon preset and install each Iconify JSON collection used:
 @teacss;
 ```
 
-The preset bundles the Lucide (UI icons) and Flagpack (country flags) sets, so
-there is nothing to install and generation never reaches the network:
+The preset bundles the Lucide (UI icons), Carbon (IBM's design-system icons),
+Flagpack (country flags), and Cryptocurrency Color (coins and tokens, written
+`crypto`) sets, so there is nothing to install and
+generation never reaches the network:
 
 ```html
 <span class="icon:lucide-sun"></span>
 <span class="icon:lucide-moon@dark"></span>
 <span class="icon:flagpack-nl"></span>
+<span class="icon:crypto-btc"></span>
+<span class="icon:carbon-sun"></span>
 ```
 
 The only icon class grammar is:
@@ -29,15 +33,16 @@ icon:<collection>-<icon-name>
 ```
 
 The value always includes the collection, so bundled icons are written
-`icon:lucide-*` or `icon:flagpack-*` (flag ids are lowercase ISO country
-codes, such as `icon:flagpack-jp`). Optional `?mask`, `?bg`, or `?auto`
-suffixes override icon mode; Lucide icons default to a mask and take the
-surrounding text color, while multicolor Flagpack flags default to a
-background image.  Do not generate `i-lucide-sun`, `i-lucide:sun`,
+`icon:lucide-*`, `icon:carbon-*`, `icon:flagpack-*`, or `icon:crypto-*` (flag ids are lowercase
+ISO country codes such as `icon:flagpack-jp`; coin ids are tickers, some
+starting with a digit, such as `icon:crypto-0xbtc`). Optional `?mask`, `?bg`, or
+`?auto` suffixes override icon mode; Lucide and Carbon icons default to a mask
+and take the surrounding text color, while Flagpack flags and `crypto` coins keep their own
+colors and default to a background image.  Do not generate `i-lucide-sun`, `i-lucide:sun`,
 `icon:lucide:sun`, or custom prefixes.
 
-`lucide` and `flagpack` are the only collections with bundled data. Another
-collection resolves only from data passed to `presetIcons({ collections })`; a
+`lucide`, `carbon`, `flagpack`, and `crypto` are the only collections with
+bundled data. Another collection resolves only from data passed to `presetIcons({ collections })`; a
 collection with neither emits nothing.
 
 The CSS helper receives the raw qualified value:

@@ -6,13 +6,14 @@
 
 `@teacss/preset-icons` is the official opt-in icon preset for application
 authors who want icons compiled from `icon:<collection>-<icon-name>` classes.
-It bundles the Lucide (UI icons) and Flagpack (country flags) datasets, emits
-icons as CSS masks or backgrounds, and exposes icon-specific merge metadata for
-custom runtime mergers. The generated icons require no client-side runtime
+It bundles the Lucide (UI icons), Carbon (IBM's design-system icons), Flagpack
+(country flags), and Cryptocurrency Color (coins and tokens, as `crypto`)
+datasets, emits icons as CSS masks or backgrounds, and exposes
+icon-specific merge metadata for custom runtime mergers. The generated icons require no client-side runtime
 script.
 
-Icon data comes from the `@iconify-json/lucide` and `@iconify-json/flagpack`
-packages this preset depends on, so it installs with the preset and resolves as
+Icon data comes from the `@iconify-json/lucide`, `@iconify-json/flagpack`, and
+`@iconify-json/cryptocurrency-color`, and `@iconify-json/carbon` packages this preset depends on, so it installs with the preset and resolves as
 an ordinary module import. Each dataset is imported only when one of its icons
 is used, so a build that never writes `icon:flagpack-*` does not load the flag
 data.
@@ -42,19 +43,25 @@ install or configure — the bundled data resolves immediately.
 <span class="icon:lucide-sun"></span>
 <span class="icon:lucide-moon@dark"></span>
 <span class="icon:flagpack-nl"></span>
+<span class="icon:crypto-btc"></span>
+<span class="icon:carbon-sun"></span>
 ```
 
 The only utility grammar is `icon:<collection>-<icon-name>`. The value must
-include its collection, so bundled icons are written `icon:lucide-*` or
-`icon:flagpack-*`. Flagpack ids are lowercase ISO country codes
-(`icon:flagpack-jp`). When collection names overlap, the longest known
+include its collection, so bundled icons are written `icon:lucide-*`,
+`icon:carbon-*`, `icon:flagpack-*`, or `icon:crypto-*`. Flagpack ids are lowercase ISO country
+codes (`icon:flagpack-jp`); coin ids are tickers, some of which start with a
+digit (`icon:crypto-0xbtc`). `crypto` is this preset's name for Iconify's
+Cryptocurrency Color set — Iconify's own `cryptocurrency` is the monochrome
+variant, which is not bundled. When collection names overlap, the longest known
 collection prefix determines the split and TeaCSS loads that collection only;
 missing icons do not fall back to a shorter collection name.
 
 `mode: "auto"` chooses a mask for `currentColor` icons and a background image
-for multicolor icons. Lucide strokes with `currentColor`, so its icons resolve
-to masks and take their color from the surrounding text; Flagpack flags are
-multicolor, so they resolve to background images and ignore text color.
+for multicolor icons. Lucide and Carbon use `currentColor`, so their icons
+resolve to masks and take their color from the surrounding text; Flagpack flags and `crypto`
+coins carry their own colors, so they resolve to
+background images and ignore text color.
 Override one icon with `?mask`, `?bg`, or `?auto`, for example
 `icon:lucide-sun?bg`.
 
@@ -68,15 +75,16 @@ CSS integrations also resolve the raw qualified name through `icon(...)`:
 
 ### Other collections
 
-`lucide` and `flagpack` are the collections with bundled data. Add another one
+`lucide`, `carbon`, `flagpack`, and `crypto` are the collections with bundled
+data. Add another one
 by handing the preset data it can read locally through `collections` — an
 inline map, a loader function, or a helper such as `FileSystemIconLoader` from
 `@iconify/utils/lib/loader/fs`:
 
 ```ts
-import { icons as carbon } from "@iconify-json/carbon";
+import { icons as tabler } from "@iconify-json/tabler";
 
-presetIcons({ collections: { carbon: () => carbon } });
+presetIcons({ collections: { tabler: () => tabler } });
 ```
 
 A collection with neither bundled data nor a `collections` entry emits
@@ -116,5 +124,6 @@ is opaque as well.
 
 ## Status
 
-Pre-1.0. Icon output follows the bundled `@iconify-json/lucide` and
-`@iconify-json/flagpack` data.
+Pre-1.0. Icon output follows the bundled `@iconify-json/lucide`,
+`@iconify-json/flagpack`, `@iconify-json/cryptocurrency-color`, and
+`@iconify-json/carbon` data.

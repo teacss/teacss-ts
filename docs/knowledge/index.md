@@ -15,7 +15,8 @@
   four composite families now drop an ordinary whole-surface token an important
   component has already overridden, as `scrollbar-color` always did.
 - [Preset Icons Bundled Collections Migration](preset-icons-bundled-collections-migration.md):
-  the icons preset bundles `lucide` and `flagpack` and resolves them offline;
+  the icons preset bundles `lucide`, `carbon`, `flagpack`, and `crypto` and
+  resolves them offline;
   move other collections, `cdn`, and `autoInstall` setups onto the
   `collections` option.
 - [Build Integration Import Migration](build-integration-import-migration.md):

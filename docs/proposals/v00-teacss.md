@@ -370,8 +370,8 @@ tighter) plus the width-ordered intent keywords
 
 `@teacss/preset-icons` loads qualified icon resources and generates pure-CSS
 mask or background utilities with no runtime script. Select it with
-`@preset "icons"`. It bundles two collections, `lucide` and `flagpack`, whose
-data comes from the matching `@iconify-json/*` dependencies and resolves as a
+`@preset "icons"`. It bundles four collections — `lucide`, `carbon`, `flagpack`, and `crypto`
+(Iconify's Cryptocurrency Color) — whose data comes from the matching `@iconify-json/*` dependencies and resolves as a
 module import, so generation never reaches the network, a registry, or the
 filesystem. Each dataset is imported only when one of its icons is used. Any
 other collection resolves only from data the caller supplies through

@@ -15,7 +15,39 @@ function deferred<T>() {
 }
 
 it("recognizes exactly the collections with bundled data", () => {
-  expect(icons).toEqual(["flagpack", "lucide"]);
+  expect(icons).toEqual(["carbon", "crypto", "flagpack", "lucide"]);
+});
+
+it("generates a bundled crypto icon in background mode", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { css, matched } = await generator.generate("icon:crypto-btc", { preflights: false });
+
+  expect([...matched]).toEqual(["icon:crypto-btc"]);
+  // Coins carry their brand colors, so auto mode resolves to a background image.
+  expect(css).toContain("background:url(");
+  expect(css).toContain("mask:none");
+});
+
+// The bundled key is `crypto` while the dataset's own prefix is
+// `cryptocurrency-color`: the collection name authors write is what resolves.
+it("resolves crypto ids, including ones that start with a digit", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { matched } = await generator.generate("icon:crypto-0xbtc icon:crypto-1inch", { preflights: false });
+
+  expect([...matched].sort()).toEqual(["icon:crypto-0xbtc", "icon:crypto-1inch"]);
+});
+
+it("generates a bundled carbon icon in mask mode", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { css, matched } = await generator.generate("icon:carbon-sun", { preflights: false });
+
+  expect([...matched]).toEqual(["icon:carbon-sun"]);
+  // The set draws in currentColor, so auto mode resolves to a mask.
+  expect(css.toLowerCase()).toContain("-webkit-mask");
+  expect(css).toContain("currentColor");
 });
 
 it("generates a bundled flagpack icon in background mode", async () => {
@@ -30,12 +62,12 @@ it("generates a bundled flagpack icon in background mode", async () => {
   expect(css).toContain("mask:none");
 });
 
-it("resolves both bundled collections in one generation", async () => {
+it("resolves every bundled collection in one generation", async () => {
   const generator = await createGenerator({ presets: [presetIcons()] });
 
-  const { matched } = await generator.generate("icon:lucide-house icon:flagpack-jp", { preflights: false });
+  const { matched } = await generator.generate("icon:lucide-house icon:flagpack-jp icon:crypto-eth icon:carbon-sun", { preflights: false });
 
-  expect([...matched].sort()).toEqual(["icon:flagpack-jp", "icon:lucide-house"]);
+  expect([...matched].sort()).toEqual(["icon:carbon-sun", "icon:crypto-eth", "icon:flagpack-jp", "icon:lucide-house"]);
 });
 
 it("generates a bundled lucide icon without any loader configuration", async () => {
@@ -66,7 +98,7 @@ it("resolves a bundled lucide alias to its parent icon", async () => {
 it("emits nothing for a collection without bundled data or a collections entry", async () => {
   const generator = await createGenerator({ presets: [presetIcons()] });
 
-  const { css, matched } = await generator.generate(["icon:carbon-sun", "icon:mdi-alarm"], { preflights: false, minify: true });
+  const { css, matched } = await generator.generate(["icon:tabler-sun", "icon:mdi-alarm"], { preflights: false, minify: true });
 
   expect([...matched]).toEqual([]);
   expect(String(css ?? "")).toEqual("");

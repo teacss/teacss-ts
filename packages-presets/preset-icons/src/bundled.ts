@@ -12,6 +12,11 @@ import { searchForIcon } from "@iconify/utils/lib/loader/modern";
  * configuration, and inherited `Object.prototype` keys must not resolve.
  */
 const BUNDLED_DATASETS = new Map<string, () => Promise<IconifyJSON>>([
+  // `crypto` rather than the dataset's own `cryptocurrency-color` prefix: the
+  // key is the collection name authors write, and the shorter one keeps
+  // `icon:crypto-btc` readable.
+  ["carbon", () => import("@iconify-json/carbon").then((module) => module.icons)],
+  ["crypto", () => import("@iconify-json/cryptocurrency-color").then((module) => module.icons)],
   ["flagpack", () => import("@iconify-json/flagpack").then((module) => module.icons)],
   ["lucide", () => import("@iconify-json/lucide").then((module) => module.icons)],
 ]);

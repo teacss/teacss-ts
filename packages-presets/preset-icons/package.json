@@ -28,6 +28,8 @@
     "dev": "tsdown --config-loader unrun --watch"
   },
   "dependencies": {
+    "@iconify-json/carbon": "catalog:",
+    "@iconify-json/cryptocurrency-color": "catalog:",
     "@iconify-json/flagpack": "catalog:",
     "@iconify-json/lucide": "catalog:",
     "@iconify/types": "catalog:",

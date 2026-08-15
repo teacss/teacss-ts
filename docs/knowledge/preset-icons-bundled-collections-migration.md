@@ -1,7 +1,8 @@
 # Preset Icons: Bundled Collections Migration
 
-`@teacss/preset-icons` now bundles two collections — `lucide` (UI icons) and
-`flagpack` (country flags) — and resolves them from the matching
+`@teacss/preset-icons` now bundles four collections — `lucide` (UI icons),
+`carbon` (IBM's design-system icons), `flagpack` (country flags), and `crypto`
+(coins and tokens) — and resolves them from the matching
 `@iconify-json/*` packages it depends on. Generation reads that data as an
 ordinary module import, so it never reaches the network, a package registry, or
 the filesystem. Each dataset is imported on demand, so a build only pays for the
@@ -22,8 +23,11 @@ removing the outward paths means no configuration can reintroduce them.
 
 ## What changed
 
-- `icon:lucide-*` and `icon:flagpack-*` resolve out of the box. `icons` now
-  exports `["flagpack", "lucide"]`.
+- `icon:lucide-*`, `icon:carbon-*`, `icon:flagpack-*`, and `icon:crypto-*`
+  resolve out of the box. `icons` now exports
+  `["carbon", "crypto", "flagpack", "lucide"]`. `crypto` carries
+  Iconify's Cryptocurrency Color data; its monochrome `cryptocurrency` sibling
+  is not bundled.
 - Any other collection resolves only from data passed to `collections`.
   A collection with neither bundled data nor a `collections` entry emits
   nothing; set `warn: true` to report those tokens.
@@ -39,8 +43,9 @@ removing the outward paths means no configuration can reintroduce them.
 - A `collections` loader that rejects no longer propagates out of generation:
   `@iconify/utils` reports custom-collection failures and resolves undefined,
   so the token degrades to an unresolved icon. Set `warn: true` to see it.
-- Removed dependency: `ofetch`. Added dependencies: `@iconify-json/lucide` and
-  `@iconify-json/flagpack`.
+- Removed dependency: `ofetch`. Added dependencies: `@iconify-json/lucide`,
+  `@iconify-json/flagpack`, `@iconify-json/cryptocurrency-color`, and
+  `@iconify-json/carbon`.
 - The Node and browser entries now resolve identically, since no filesystem
   or CDN step remains to differ on. `@teacss/preset-icons/browser` still
   exists and re-exports the root entry.
