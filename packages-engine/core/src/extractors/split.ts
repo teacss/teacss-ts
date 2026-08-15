@@ -1,4 +1,4 @@
-import { expandGroupsWithJsxPolicy, MAX_GROUP_NESTING, type SourceJsxPolicy } from "../group";
+import { expandGroupsReportingNesting, MAX_GROUP_NESTING, type SourceJsxPolicy } from "../group";
 import { appendOwnArrayValue, balancedLiteralEnd, isHostArrayStart, isHostStringArrayStart } from "../literal-internal";
 import type { Extractor } from "../types";
 import { hash } from "../utils/source";
@@ -666,22 +666,21 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
 
   // Expand `{decl;decl}@cond` grouping before splitting; the default split
   // eats `{};` and would otherwise shred the group + detach its trailing @cond.
-  const expandedOnce = expandGroupsWithJsxPolicy(code, jsxPolicy);
+  let expansion = expandGroupsReportingNesting(code, jsxPolicy);
+  code = expansion.code;
   // A group body may hold another group: that pass expanded the inner one and
-  // left the outer brace, so keep going until the text settles. Only a pass
-  // that expanded something can leave an outer group behind, so ordinary
-  // source — every file with a `{` in it — pays nothing for this. Each round
-  // re-masks first: an expansion can expose an attached literal the round
-  // before had no reason to protect, and expanding it would shred it.
-  const expandedGroup = expandedOnce !== code;
-  code = expandedOnce;
-  for (let round = 1; expandedGroup && round < MAX_GROUP_NESTING && code.includes("{"); round++) {
+  // left the outer brace, so repeat. A pass reports when it actually stopped on
+  // a nested opening, so ordinary source pays for no extra round — repeating
+  // over a whole file on the chance one is there costs more than the feature.
+  // Each round re-masks first: an expansion can expose an attached literal the
+  // round before had no reason to protect, and expanding it would shred it.
+  for (let round = 1; round < MAX_GROUP_NESTING && expansion.nestedOpening; round++) {
     let masked = code;
     if (masked.includes("[")) masked = maskBracketRegions(masked, skipMap);
     if (masked.includes("(")) masked = maskAttachedParentheses(masked, skipMap);
-    const expanded = expandGroupsWithJsxPolicy(masked, jsxPolicy);
-    if (expanded === masked) break;
-    code = expanded;
+    expansion = expandGroupsReportingNesting(masked, jsxPolicy);
+    if (expansion.code === masked) break;
+    code = expansion.code;
   }
   // Group expansion can expose bracket literals that previously looked like a
   // host object value (`{content:[…];…}`). Mask those on the expanded text too.

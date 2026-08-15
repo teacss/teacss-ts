@@ -1763,7 +1763,7 @@ function hostLiteralGroupLimit(code: string, from: number, quote: HostQuote | un
  * Expand every `{…}@cond` group in `code` into space-separated atomic tokens.
  * Non-group text is preserved. Unbalanced `{` (no matching `}`) is left as-is.
  */
-function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy): string {
+function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: NestedGroupSignal): string {
   if (!code.includes("{")) return code;
 
   const jsxTypeArgumentEnds = new Map<number, number>();
@@ -2145,6 +2145,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy): string {
       continue;
     }
     if (boundary.kind !== "close") {
+      if (boundary.kind === "open" && nesting) nesting.seen = true;
       out += code.slice(i, boundary.index);
       i = boundary.index;
       if (inTemplateText) template.cssBoundary = boundary.index;
@@ -2181,11 +2182,23 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy): string {
  * — that guard is what keeps host object literals out. Repeating settles the
  * outer group too; without it the leftover braces reach the whitespace split,
  * which eats them and detaches the outer `@cond`.
- *
- * Each pass is a verbatim copy apart from the groups it expands, so an
- * unchanged pass means nothing is left to expand and the loop stops.
  */
 export const MAX_GROUP_NESTING = 5;
+
+/**
+ * Raised when a `{` inside a group candidate ended that candidate's scan, which
+ * is the only way a pass can leave an outer group behind. Repeating a pass over
+ * a whole source file is far too expensive to do on the chance one is there —
+ * this says when there is.
+ */
+export interface NestedGroupSignal {
+  seen: boolean;
+}
+
+export interface GroupExpansion {
+  code: string;
+  nestedOpening: boolean;
+}
 
 /** Expand groups in host source, including groups nested in strings/arrays. */
 export function expandGroups(code: string): string {
@@ -2199,6 +2212,13 @@ export function expandGroups(code: string): string {
  */
 export function expandGroupsWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string {
   return expandHostGroups(code, jsxPolicy);
+}
+
+/** The same single pass, reporting whether repeating it could settle anything. */
+export function expandGroupsReportingNesting(code: string, jsxPolicy: SourceJsxPolicy): GroupExpansion {
+  const nesting: NestedGroupSignal = { seen: false };
+  const expanded = expandHostGroups(code, jsxPolicy, nesting);
+  return { code: expanded, nestedOpening: nesting.seen };
 }
 
 const attachedClassPropertyRE = /^(?:--?[\w-]+|[A-Z_$][\w$-]*|@teacss-skip-bracket-[\da-z]{6})$/i;
@@ -2272,19 +2292,20 @@ function attachedClassFunctionRanges(code: string): readonly BracketRange[] {
 
 /** Expand groups in a class list while preserving braces inside attached literals. */
 export function expandClassGroups(code: string): string {
-  let expanded = expandClassGroupPass(code);
-  if (expanded === code) return expanded;
+  const nesting: NestedGroupSignal = { seen: false };
+  let expanded = expandClassGroupPass(code, nesting);
 
   // Each pass re-reads the attached literals, so a nested group settles here.
-  for (let depth = 1; depth < MAX_GROUP_NESTING && expanded.includes("{"); depth++) {
-    const next = expandClassGroupPass(expanded);
+  for (let depth = 1; depth < MAX_GROUP_NESTING && nesting.seen; depth++) {
+    nesting.seen = false;
+    const next = expandClassGroupPass(expanded, nesting);
     if (next === expanded) break;
     expanded = next;
   }
   return expanded;
 }
 
-function expandClassGroupPass(code: string): string {
+function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string {
   if (!code.includes("{")) return code;
 
   let out = "";
@@ -2326,6 +2347,7 @@ function expandClassGroupPass(code: string): string {
 
     const boundary = findClassGroupBoundary(code, index);
     if (boundary.kind !== "close") {
+      if (boundary.kind === "open" && nesting) nesting.seen = true;
       out += code.slice(index, boundary.index);
       index = boundary.index;
       continue;
