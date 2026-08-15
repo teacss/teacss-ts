@@ -1,4 +1,4 @@
-import { consumeCssEscape, consumeCssIdentifier, consumeCssName, decodeCssIdentifier, isCssWhitespace } from "@teacss/rule-helpers";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssWhitespace } from "@teacss/rule-helpers";
 import { findClosingParenthesis, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
 
 interface CompoundResult {
@@ -507,7 +507,6 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
   let cursor = start;
   let hasSimple = false;
   let typeAllowed = true;
-  let subjectAdjacent = false;
   let pseudoElement = false;
   let pseudoElementSource: string | undefined;
 
@@ -518,7 +517,6 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
       const end = consumeComment(value, cursor);
       if (end == null) return;
       cursor = end;
-      subjectAdjacent = false;
       continue;
     }
     if (character === "." || character === "#") {
@@ -528,7 +526,6 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
       cursor = end;
       hasSimple = true;
       typeAllowed = false;
-      subjectAdjacent = false;
       continue;
     }
     if (character === "[") {
@@ -538,7 +535,6 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
       cursor = end;
       hasSimple = true;
       typeAllowed = false;
-      subjectAdjacent = false;
       continue;
     }
     if (character === ":") {
@@ -554,22 +550,18 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
       pseudoElement ||= pseudo.pseudoElement;
       hasSimple = true;
       typeAllowed = false;
-      subjectAdjacent = false;
       continue;
     }
     if (character === "&") {
       if (pseudoElement) return;
       cursor++;
       hasSimple = true;
+      // `&` is one simple selector, so a bare name cannot follow it — `&div` is
+      // not a compound any more than `.a div` written without the space is. It
+      // used to be consumed here, and since `&` is substituted textually with
+      // the escaped class, the name merged into the class identifier: the rule
+      // named a class no element carries. `@[div&]` is the form that works.
       typeAllowed = false;
-      subjectAdjacent = true;
-      continue;
-    }
-    if (subjectAdjacent) {
-      const end = consumeCssName(value, cursor);
-      if (end === cursor) return;
-      cursor = end;
-      subjectAdjacent = false;
       continue;
     }
     if (!typeAllowed || character === "(" || character === ")" || character === "]") return;
@@ -579,7 +571,6 @@ function consumeCompound(value: string, start: number, depth: number): CompoundR
     cursor = end;
     hasSimple = true;
     typeAllowed = false;
-    subjectAdjacent = false;
   }
 
   return hasSimple ? { end: cursor, pseudoElement } : undefined;
