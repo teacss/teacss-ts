@@ -22,17 +22,33 @@ function isNameCharacter(character: string | undefined): boolean {
   return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || (code >= 48 && code <= 57) || character === "-" || character === "_" || code >= 0x80;
 }
 
-function isIdentifierStart(character: string | undefined): boolean {
+function isIdentifierStartCharacter(character: string | undefined): boolean {
   if (character === undefined) return false;
   const code = character.charCodeAt(0);
-  return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || character === "-" || character === "_" || code >= 0x80;
+  return (code >= 97 && code <= 122) || (code >= 65 && code <= 90) || character === "_" || code >= 0x80;
+}
+
+/**
+ * CSS Syntax §4.3.9 "would start an identifier". A leading `-` only does so
+ * before another `-`, an identifier-start character, or an escape: on its own it
+ * is a delim, and `-5` tokenizes as a number. Accepting those emitted targets
+ * such as `> -` and `-5`, which is the same dead-rule failure this module exists
+ * to stop — `@_5` was already rejected while `@_-5` was not.
+ */
+function startsIdentifier(value: string, index: number): boolean {
+  const character = value[index];
+  if (character === "-") {
+    const next = value[index + 1];
+    return next === "-" || next === "\\" || isIdentifierStartCharacter(next);
+  }
+  return isIdentifierStartCharacter(character);
 }
 
 /** Consume a possibly escaped identifier, returning the index after it. */
 function consumeIdentifier(value: string, start: number): number | undefined {
   let index = start;
   if (value[index] === "\\") index += 2;
-  else if (isIdentifierStart(value[index])) index++;
+  else if (startsIdentifier(value, index)) index++;
   else return;
 
   while (index < value.length) {
