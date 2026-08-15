@@ -140,6 +140,26 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[2fr_minmax(1_rem,_2rem)]")).toEqual("2fr minmax(1 rem, 2rem)");
   });
 
+  it("protects an identifier whose function name follows a separating underscore", () => {
+    // The separator is a space, so the name is `var(`, not `_var(`.
+    expect(decodeArbitraryValue("[var(--a_x)_var(--b_y)]")).toEqual("var(--a_x) var(--b_y)");
+    expect(decodeArbitraryValue("[min(var(--a_x),_var(--b_y))]")).toEqual("min(var(--a_x), var(--b_y))");
+    expect(decodeArbitraryValue("[max(var(--a_x),_var(--b_y),_var(--c_z))]")).toEqual("max(var(--a_x), var(--b_y), var(--c_z))");
+    expect(decodeArbitraryValue("[attr(data_label)_attr(data_note)]")).toEqual("attr(data_label) attr(data_note)");
+    expect(decodeArbitraryValue("[env(safe_area_inset_top)_env(safe_area_inset_bottom)]")).toEqual("env(safe_area_inset_top) env(safe_area_inset_bottom)");
+  });
+
+  it("protects an identifier whose function name follows an operator and a separator", () => {
+    // `-` can open a CSS identifier, so `-_var(` would otherwise read as one name.
+    expect(decodeArbitraryValue("[calc(100%_-_var(--my_var))]")).toEqual("calc(100% - var(--my_var))");
+    expect(decodeArbitraryValue("[calc(1px_+_var(--a_x))]")).toEqual("calc(1px + var(--a_x))");
+    expect(decodeArbitraryValue("[calc(var(--a_x)_*_var(--b_y))]")).toEqual("calc(var(--a_x) * var(--b_y))");
+  });
+
+  it("keeps an escaped underscore part of the function name it precedes", () => {
+    expect(decodeArbitraryValue("[1px_\\_var(--a_b)]")).toEqual("1px _var(--a b)");
+  });
+
   it("decodes long attr identifiers without quadratic rescanning", () => {
     const attribute = `data${"_x".repeat(19_999)}`;
 

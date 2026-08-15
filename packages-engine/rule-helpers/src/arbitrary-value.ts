@@ -306,14 +306,23 @@ function collectProtectedUnderscores(value: string): { indexes: ReadonlySet<numb
       continue;
     }
 
-    const identifier = decodeCssIdentifier(value.slice(index, identifierEnd));
-
     if (value[identifierEnd] !== "(") {
       index = identifierEnd;
       continue;
     }
 
-    const name = identifier.toLowerCase();
+    // A separating `_` is a space, so the name this `(` belongs to starts after
+    // the last one in the run: `1px_var(` and `-_var(` are both `var(`. The
+    // mid-name branch above already recovers this way, but a run that begins at
+    // a real boundary — after `)`, `%`, or the start — never reaches it, and
+    // reading the name as `_var` skips the protection below entirely.
+    const separator = lastUnescapedUnderscore(value, index, identifierEnd);
+    if (separator >= index) {
+      index = separator + 1;
+      continue;
+    }
+
+    const name = decodeCssIdentifier(value.slice(index, identifierEnd)).toLowerCase();
     if (name === "url") {
       const end = findFunctionEnd(value, identifierEnd + 1);
       if (end == null) break;
