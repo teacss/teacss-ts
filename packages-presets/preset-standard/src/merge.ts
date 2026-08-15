@@ -937,92 +937,105 @@ function isSequenceFinalizerCandidate(token: MergerTokenView): boolean {
   return !token.keyword || ownedFilterSurface(token) != null;
 }
 
+/**
+ * A family whose components each write one native property, so a whole-surface
+ * token and its components compete for the same declaration.
+ *
+ * `owns` claims a token for exactly one family — the scan stops at the first
+ * claim, so a token never contributes to two families. `wholeSurface` and
+ * `component` classify what a claimed token is; a claimed token may be neither
+ * (a keyword spelling of the surface), in which case it only stops the scan.
+ * `member` is the sweep predicate: everything the cutoff removes.
+ */
+interface CompositeFamily {
+  component: (token: MergerTokenView) => boolean;
+  member: (token: MergerTokenView) => boolean;
+  owns: (token: MergerTokenView) => boolean;
+  wholeSurface: (token: MergerTokenView) => boolean;
+}
+
+const compositeFamilies: readonly CompositeFamily[] = [
+  {
+    owns: (token) => ownedFilterSurface(token) === "filter",
+    wholeSurface: (token) => !token.keyword && token.prefix === "filter",
+    component: (token) => token.prefix !== "filter",
+    member: (token) => ownedFilterSurface(token) === "filter",
+  },
+  {
+    owns: (token) => ownedFilterSurface(token) === "backdrop-filter",
+    wholeSurface: (token) => !token.keyword && token.prefix === "backdrop-filter",
+    component: (token) => token.prefix !== "backdrop-filter",
+    member: (token) => ownedFilterSurface(token) === "backdrop-filter",
+  },
+  {
+    owns: (token) => (!token.keyword && token.prefix === "scrollbar-color") || isScrollbarColorHalf(token),
+    wholeSurface: (token) => !token.keyword && token.prefix === "scrollbar-color",
+    component: isScrollbarColorHalf,
+    member: (token) => !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token)),
+  },
+  {
+    owns: (token) => isShadowBarrier(token) || isShadowComposer(token),
+    wholeSurface: isShadowBarrier,
+    component: isShadowComposer,
+    member: (token) => !token.keyword && shadowFamilyPrefixes.has(token.prefix),
+  },
+];
+
 function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], rejectConditions: boolean, dropped?: number[]): number[] | null | undefined {
-  let seenFilterComponent = false;
-  let seenBackdropFilterComponent = false;
-  let seenImportantScrollbarHalf = false;
-  let seenImportantShadowComposer = false;
-  // Whole-surface tokens written without `!` in this group. An important
-  // component writes the same native property with `!important`, so once one
-  // exists these can never apply and are dropped whatever their order.
-  let ordinaryScrollbarColor = false;
-  let ordinaryFilter = false;
-  let ordinaryBackdropFilter = false;
-  let ordinaryShadowBarrier = false;
-  let filterCutoff = -1;
-  let backdropFilterCutoff = -1;
-  let scrollbarCutoff = -1;
-  let shadowCutoff = -1;
+  // Per family, in `compositeFamilies` order: an important component was seen,
+  // an ordinary whole-surface token was seen, and the index of the latest
+  // important whole-surface token that a component already superseded.
+  const seenComponent = [false, false, false, false];
+  const seenOrdinarySurface = [false, false, false, false];
+  const cutoff = [-1, -1, -1, -1];
 
   for (let index = tokens.length - 1; index >= 0; index--) {
     const token = tokens[index].view;
     if (rejectConditions && token.conditions.length !== 0 && isSequenceFinalizerCandidate(token)) return;
     if (!token.important) {
-      if (!token.keyword) {
-        const ordinarySurface = ownedFilterSurface(token);
-        if (token.prefix === "scrollbar-color") ordinaryScrollbarColor = true;
-        else if (ordinarySurface === "filter" && token.prefix === ordinarySurface) ordinaryFilter = true;
-        else if (ordinarySurface === "backdrop-filter" && token.prefix === ordinarySurface) ordinaryBackdropFilter = true;
-        else if (isShadowBarrier(token)) ordinaryShadowBarrier = true;
+      for (let family = 0; family < compositeFamilies.length; family++) {
+        const candidate = compositeFamilies[family];
+        if (!candidate.owns(token) || !candidate.wholeSurface(token)) continue;
+        seenOrdinarySurface[family] = true;
+        break;
       }
       continue;
     }
     if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
 
-    const surface = ownedFilterSurface(token);
-    if (surface === "filter") {
-      if (!token.keyword && token.prefix === surface) {
-        if (seenFilterComponent && filterCutoff < 0) filterCutoff = index;
-      } else if (token.prefix !== surface) {
-        seenFilterComponent = true;
+    for (let family = 0; family < compositeFamilies.length; family++) {
+      const candidate = compositeFamilies[family];
+      if (!candidate.owns(token)) continue;
+      if (candidate.wholeSurface(token)) {
+        if (seenComponent[family] && cutoff[family] < 0) cutoff[family] = index;
+      } else if (candidate.component(token)) {
+        seenComponent[family] = true;
       }
-      continue;
-    }
-    if (surface === "backdrop-filter") {
-      if (!token.keyword && token.prefix === surface) {
-        if (seenBackdropFilterComponent && backdropFilterCutoff < 0) backdropFilterCutoff = index;
-      } else if (token.prefix !== surface) {
-        seenBackdropFilterComponent = true;
-      }
-      continue;
-    }
-
-    if (!token.keyword && token.prefix === "scrollbar-color") {
-      if (seenImportantScrollbarHalf && scrollbarCutoff < 0) scrollbarCutoff = index;
-      continue;
-    }
-    if (isScrollbarColorHalf(token)) {
-      seenImportantScrollbarHalf = true;
-      continue;
-    }
-
-    if (isShadowBarrier(token)) {
-      if (seenImportantShadowComposer && shadowCutoff < 0) shadowCutoff = index;
-    } else if (isShadowComposer(token)) {
-      seenImportantShadowComposer = true;
+      break;
     }
   }
 
-  const dropOrdinaryScrollbarColor = seenImportantScrollbarHalf && ordinaryScrollbarColor;
-  const dropOrdinaryFilter = seenFilterComponent && ordinaryFilter;
-  const dropOrdinaryBackdropFilter = seenBackdropFilterComponent && ordinaryBackdropFilter;
-  const dropOrdinaryShadowBarrier = seenImportantShadowComposer && ordinaryShadowBarrier;
-  if (!dropOrdinaryScrollbarColor && !dropOrdinaryFilter && !dropOrdinaryBackdropFilter && !dropOrdinaryShadowBarrier && filterCutoff < 0 && backdropFilterCutoff < 0 && scrollbarCutoff < 0 && shadowCutoff < 0) return null;
+  // An ordinary whole-surface token is dropped only where a component of the
+  // same family claimed the property with `!important`.
+  const dropOrdinarySurface = seenOrdinarySurface;
+  let dropsOrdinary = false;
+  for (let family = 0; family < compositeFamilies.length; family++) {
+    dropOrdinarySurface[family] &&= seenComponent[family];
+    dropsOrdinary ||= dropOrdinarySurface[family];
+  }
+  if (!dropsOrdinary && cutoff.every((value) => value < 0)) return null;
 
   for (let index = 0; index < tokens.length; index++) {
     const occurrence = tokens[index];
     const token = occurrence.view;
     if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
-    const surface = ownedFilterSurface(token);
-    const shouldDrop =
-      (dropOrdinaryScrollbarColor && !token.keyword && !token.important && token.prefix === "scrollbar-color") ||
-      (dropOrdinaryFilter && !token.keyword && !token.important && surface === "filter" && token.prefix === surface) ||
-      (dropOrdinaryBackdropFilter && !token.keyword && !token.important && surface === "backdrop-filter" && token.prefix === surface) ||
-      (dropOrdinaryShadowBarrier && !token.keyword && !token.important && isShadowBarrier(token)) ||
-      (surface === "filter" && index <= filterCutoff) ||
-      (surface === "backdrop-filter" && index <= backdropFilterCutoff) ||
-      (index <= scrollbarCutoff && !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token))) ||
-      (index <= shadowCutoff && !token.keyword && shadowFamilyPrefixes.has(token.prefix));
+    let shouldDrop = false;
+    for (let family = 0; family < compositeFamilies.length && !shouldDrop; family++) {
+      const candidate = compositeFamilies[family];
+      shouldDrop =
+        (dropOrdinarySurface[family] && !token.important && candidate.owns(token) && candidate.wholeSurface(token)) || //
+        (index <= cutoff[family] && candidate.member(token));
+    }
     if (shouldDrop) {
       dropped ??= [];
       appendOwnArrayValue(dropped, occurrence.id);
