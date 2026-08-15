@@ -203,7 +203,13 @@ function hasNumericOperandBefore(value: string): boolean {
   const match = /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?(?:%|[a-z]+)?$/i.exec(trimmed);
   if (match == null) return false;
   const start = match.index;
-  return start === 0 || /[\s,(+\-*/]/.test(trimmed[start - 1]);
+  if (start === 0) return true;
+  // `--2xl` opens a custom-property name, not a signed number: the optional sign
+  // matched the second dash of the `--` prefix, and the first dash then read as
+  // an operand boundary. A letter-leading name never reached here because no
+  // number matched at all, which is why only digit-leading ones broke.
+  if (match[0].startsWith("-") && trimmed[start - 1] === "-") return false;
+  return /[\s,(+\-*/]/.test(trimmed[start - 1]);
 }
 
 function isExponentSign(value: string, index: number, output: string): boolean {

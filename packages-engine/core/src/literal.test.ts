@@ -110,6 +110,20 @@ describe("spaceCalcOperators", () => {
     expect(spaceCalcOperators("calc(var(--gap-x)-1px)")).toBe("calc(var(--gap-x) - 1px)");
   });
 
+  test("a digit-leading custom-property name is not split into a subtraction", () => {
+    // `--2xl` is a valid name; the optional sign used to match the second dash
+    // of the `--` prefix, turning the next dash into an operator.
+    expect(spaceCalcOperators("calc(var(--2xl-gap))")).toBe("calc(var(--2xl-gap))");
+    expect(spaceCalcOperators("calc(var(--3d-depth)+1px)")).toBe("calc(var(--3d-depth) + 1px)");
+    expect(spaceCalcOperators("min(var(--16-9),1px)")).toBe("min(var(--16-9),1px)");
+    expect(spaceCalcOperators("clamp(var(--1st-col),1px,2px)")).toBe("clamp(var(--1st-col),1px,2px)");
+  });
+
+  test("a genuine leading sign is still an operand", () => {
+    expect(spaceCalcOperators("calc(-2px+3px)")).toBe("calc(-2px + 3px)");
+    expect(spaceCalcOperators("calc(2px*-3)")).toBe("calc(2px * -3)");
+  });
+
   test("non-calc values are untouched", () => {
     expect(spaceCalcOperators("16px/1.5")).toBe("16px/1.5");
   });
