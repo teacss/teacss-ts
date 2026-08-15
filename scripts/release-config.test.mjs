@@ -81,6 +81,17 @@ describe("release configuration", () => {
     expect([...new Set(versions)]).toEqual(["0.4.0"]);
   });
 
+  it("keeps the partial-release runbook pinned to the release version", () => {
+    const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+    const runbook = readFileSync(join("docs", "guides", "npm-release-recovery.md"), "utf8");
+    const versions = [...new Set(runbook.match(/\d+\.\d+\.\d+/g) ?? [])];
+
+    // The runbook is run verbatim during a failed publish, so a stale version is
+    // worse than no runbook: its registry inventory reports the previous release
+    // as complete, and its final step tags that version.
+    expect(versions).toEqual([version]);
+  });
+
   it("publishes every public workspace package through Nx", () => {
     const versioned = readVersionedManifests();
     const rootName = versioned.find(({ path }) => path === "package.json")?.manifest.name;
