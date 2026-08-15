@@ -409,6 +409,13 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
       const suggested = await settleBeforeRequestChange(
         Promise.all(
           matchedResult.value.map(async ([, processed]) => {
+            // A variant that consumed the whole token leaves no utility body to
+            // complete. Conditions and importance come *after* the utility, so
+            // the consumed text is not a prefix of any suggestion — pasting it
+            // in front turned `@hover` into `@hoveraccent-color:auto`, a full
+            // thousand of which match no rule. An empty input is the separate,
+            // legitimate case where every utility is a candidate.
+            if (!processed && _input) return [];
             let idx = processed ? input.indexOf(processed) : input.length;
             // This input contains variants that modifies the processed part,
             // autocomplete will need to reverse it which is not possible

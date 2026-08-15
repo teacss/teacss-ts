@@ -22,6 +22,22 @@ test("preserves a trailing variant while completing the declaration", async () =
   expect(await autocomplete.suggest("p:@hover")).toEqual(["p:4@hover", "p:8@hover"]);
 });
 
+test("offers nothing when a variant consumed the whole token", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["p:4", { padding: "1rem" }],
+      ["p:8", { padding: "2rem" }],
+    ],
+    variants: [(matcher) => (matcher.endsWith("@hover") ? { matcher: matcher.slice(0, -"@hover".length) } : undefined)],
+  });
+  const autocomplete = createAutocomplete(generator);
+
+  // Conditions come after the utility, so `@hover` is no token's prefix. It used
+  // to be pasted in front of every utility instead: `@hoverp:4`.
+  expect(await autocomplete.suggest("@hover")).toEqual([]);
+  expect(await autocomplete.suggest("p:")).toEqual(["p:4", "p:8"]);
+});
+
 test("locates processed utilities with regular-expression metacharacters literally", async () => {
   const autocomplete = createAutocomplete(
     await createGenerator({
