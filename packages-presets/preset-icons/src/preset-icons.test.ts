@@ -388,3 +388,35 @@ it("resolves concurrent icon rules from the one bundled dataset", async () => {
 
   expect([...matched].sort()).toEqual(["icon:lucide-house", "icon:lucide-moon", "icon:lucide-sun"]);
 });
+
+it("prints nothing when a collection loader throws and warn is off", async () => {
+  // @iconify/utils warns with a raw stack on both throw paths and consults
+  // neither its own `warn` option nor this preset's, so `warn: false` used to
+  // print anyway. Asserting silence keeps this test quiet by construction.
+  const seen: unknown[][] = [];
+  const restore = console.warn;
+  console.warn = (...args: unknown[]) => void seen.push(args);
+
+  try {
+    const generator = await createGenerator({
+      presets: [
+        presetIcons({
+          collections: {
+            test: async () => {
+              throw new Error("unreadable collection data");
+            },
+          },
+        }),
+      ],
+    });
+
+    // Silence must not come from generation dying: the bundled icon still resolves.
+    const { matched } = await generator.generate(["icon:test-missing", "icon:lucide-house"], { preflights: false, minify: true });
+
+    expect([...matched]).toEqual(["icon:lucide-house"]);
+  } finally {
+    console.warn = restore;
+  }
+
+  expect(seen).toEqual([]);
+});

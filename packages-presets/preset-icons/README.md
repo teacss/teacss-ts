@@ -97,6 +97,11 @@ presetIcons({ collections: { tabler: () => tabler } });
 A collection with neither bundled data nor a `collections` entry emits
 nothing. Set `warn: true` to report those tokens during generation.
 
+A `collections` loader that throws is treated the same way: that one token emits
+nothing, every other icon still generates, and the build does not abort. `warn`
+is the only thing that decides whether it is reported, and the reported line
+carries the thrown message.
+
 Programmatic integrations should use the preset's `api.resolveIcon(name)`, which
 resolves a qualified name against the bundled data and the configured
 `collections`.
