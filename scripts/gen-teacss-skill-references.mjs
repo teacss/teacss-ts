@@ -12,11 +12,15 @@ function propertyReference(path) {
     throw new Error(`Missing property heading in ${relative(process.cwd(), path)}`);
   }
 
-  const forms = source
-    .split("\n")
-    .filter((line) => line.startsWith("| ") && !line.startsWith("| ---"))
+  // A page may carry more than one table, so skip every header row — the line a
+  // `| --- |` separator follows — rather than the single literal `Form`. That
+  // let `transition.md`'s second table publish its `Shortcut` header as if it
+  // were a TeaCSS form, in an index that calls itself authoritative for names.
+  const lines = source.split("\n");
+  const forms = lines
+    .filter((line, index) => line.startsWith("| ") && !line.startsWith("| ---") && !(lines[index + 1] ?? "").startsWith("| ---"))
     .map((line) => line.match(/^\| (.*?) \|/)?.[1] ?? "")
-    .filter((cell) => cell && cell !== "Form");
+    .filter(Boolean);
 
   if (!forms.length) {
     throw new Error(`Missing accepted forms in ${relative(process.cwd(), path)}`);

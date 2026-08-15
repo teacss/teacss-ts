@@ -411,7 +411,7 @@ A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: 
 | [`transform-box`](transform-box.md) | `transform-box:` |
 | [`transform-origin`](transform-origin.md) | `transform-origin:` |
 | [`transform-style`](transform-style.md) | `transform-style:` |
-| [`transition`](transition.md) | `transition:`, Shortcut, `transition-none`, `transition-all`, `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform` |
+| [`transition`](transition.md) | `transition:`, `transition-none`, `transition-all`, `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform` |
 | [`transition-behavior`](transition-behavior.md) | `transition-behavior:` |
 | [`transition-delay`](transition-delay.md) | `transition-delay:` |
 | [`transition-duration`](transition-duration.md) | `transition-duration:` |
