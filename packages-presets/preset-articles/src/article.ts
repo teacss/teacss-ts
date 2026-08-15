@@ -172,6 +172,114 @@ const articleStyles: readonly ArticleStyle[] = [
   { order: 53, target: "th", declarations: { "font-weight": "700" } },
 ];
 
+/**
+ * Typography every Chinese variant wants, whichever direction it runs.
+ *
+ * The `:where(…)` scope carries no specificity, so an ordinary utility on the
+ * same element still wins; these only move the baseline. Orders sit above the
+ * shared table so a variant's declaration lands after the block it refines.
+ */
+const chineseStyles: readonly ArticleStyle[] = [
+  {
+    order: 60,
+    target: ":is(p, li, dd, dt, blockquote, figcaption, caption, th, td)",
+    declarations: {
+      // CSS Text 4. `text-autospace` inserts the quarter-em gap between Han and
+      // Latin or digits that Chinese typesetting expects, and
+      // `text-spacing-trim` squeezes the fullwidth padding out of adjacent
+      // punctuation (标点挤压). Both degrade to today's spacing where unsupported.
+      "text-autospace": "normal",
+      "text-spacing-trim": "space-first",
+      // Han lines carry more ink per line, so they need more leading than Latin.
+      "line-height": "1.8",
+      // Forbid a line starting with closing punctuation or ending with an
+      // opening one (避头尾).
+      "line-break": "strict",
+      // Han text has no spaces to break at, so leave Latin words whole and let
+      // the CJK breaker do the work.
+      "word-break": "normal",
+      "overflow-wrap": "break-word",
+    },
+  },
+  {
+    order: 61,
+    target: "p",
+    // Chinese prose indents the first line rather than spacing paragraphs apart.
+    declarations: { "text-indent": "2em" },
+  },
+  {
+    order: 62,
+    target: ":is(h1, h2, h3, h4, h5, h6)",
+    declarations: {
+      "text-autospace": "normal",
+      "text-spacing-trim": "space-first",
+      "line-break": "strict",
+      // Han headings are dense; 1.25 crowds them.
+      "line-height": "1.4",
+      // A heading is never indented, even where the paragraph rule would.
+      "text-indent": "0",
+    },
+  },
+  {
+    order: 63,
+    target: "a",
+    // An underline at the Latin baseline cuts through Han glyphs.
+    declarations: { "text-underline-offset": "0.15em" },
+  },
+  {
+    order: 64,
+    target: "ruby",
+    // Pinyin and bopomofo annotations sit over the base text.
+    declarations: { "ruby-position": "over" },
+  },
+];
+
+const horizontalChineseStyles: readonly ArticleStyle[] = [
+  ...chineseStyles,
+  {
+    order: 70,
+    target: ":is(p, li, dd, blockquote)",
+    declarations: {
+      // Han glyphs are uniform width, so justification lands evenly without the
+      // rivers it opens in Latin text.
+      "text-align": "justify",
+      "text-justify": "inter-character",
+    },
+  },
+];
+
+const verticalChineseStyles: readonly ArticleStyle[] = [
+  ...chineseStyles,
+  {
+    order: 70,
+    target: ":is(p, li, dd, dt, blockquote, h1, h2, h3, h4, h5, h6)",
+    declarations: {
+      // Runs of two digits sit upright inside the vertical line (縦中横)
+      // instead of rotating with the surrounding Latin.
+      "text-combine-upright": "digits 2",
+    },
+  },
+  {
+    order: 71,
+    target: ":is(img, video)",
+    // The shared table caps the inline size, which is the *height* once the
+    // flow turns; cap the block size too so a wide figure cannot overrun the
+    // column.
+    declarations: { "max-block-size": "100%" },
+  },
+  {
+    order: 72,
+    target: "pre",
+    // Code stays horizontal: rotating it would break every alignment it has.
+    declarations: {
+      "writing-mode": "horizontal-tb",
+      "text-combine-upright": "none",
+      "text-autospace": "no-autospace",
+      "text-indent": "0",
+    },
+  },
+];
+
 const exclusionGuard = ":not(:where([data-teacss-article-exclude],[data-teacss-article-exclude] *))";
 
 function isAsciiHexDigit(character: string | undefined): boolean {
@@ -286,4 +394,44 @@ function articleStyleBlock(style: ArticleStyle): CSSValueInput {
   return block;
 }
 
-export const articleRule: Rule<object> = [/^article:base$/, () => articleStyles.map(articleStyleBlock), { autocomplete: "article:base", noMerge: true }];
+interface ArticleVariant {
+  /** Descendant styles, in emission order. */
+  readonly styles: readonly ArticleStyle[];
+  /**
+   * Declarations for the article scope itself. Only a variant that changes an
+   * inherited property needs these — `writing-mode` cannot be set per
+   * descendant, since every descendant has to inherit one flow direction.
+   */
+  readonly scope?: CSSObject;
+}
+
+const articleVariants: Readonly<Record<string, ArticleVariant>> = {
+  base: { styles: articleStyles },
+  // Named for the direction, not the script: `writing-mode` starts horizontal,
+  // so only the variant that departs from it carries a suffix. Simplified and
+  // traditional glyph selection is orthogonal to direction and stays
+  // composable through `lang` and the standard preset's
+  // `font-variant-east-asian:` utility.
+  zh: { styles: [...articleStyles, ...horizontalChineseStyles] },
+  "zh-vertical": {
+    styles: [...articleStyles, ...verticalChineseStyles],
+    // Classical Chinese runs in columns, right to left. The shared table is
+    // written in logical properties throughout, so its block and inline axes
+    // turn with the flow rather than needing a second table.
+    scope: { "writing-mode": "vertical-rl" },
+  },
+};
+
+const articleVariantNames = Object.keys(articleVariants);
+
+export const articleRule: Rule<object> = [
+  new RegExp(`^article:(${articleVariantNames.join("|")})$`),
+  ([, name]) => {
+    const variant = articleVariants[name];
+    if (!variant) return;
+    const blocks: CSSValueInput[] = variant.styles.map(articleStyleBlock);
+    if (variant.scope) blocks.unshift({ ...variant.scope, [symbols.sort]: Number.NEGATIVE_INFINITY } as CSSObject & Partial<ControlSymbolsValue>);
+    return blocks;
+  },
+  { autocomplete: `article:(${articleVariantNames.join("|")})`, noMerge: true },
+];

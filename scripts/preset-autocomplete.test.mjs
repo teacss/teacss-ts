@@ -15,12 +15,12 @@ const standardReference = readFileSync(new URL("../skills/teacss/references/stan
 const propertyIndex = readFileSync(new URL("../skills/teacss/references/properties/index.md", import.meta.url), "utf8");
 
 describe("preset-articles autocomplete", () => {
-  it("suggests the fixed semantic-descendant utility", async () => {
+  it("suggests every fixed semantic-descendant utility", async () => {
     const generator = await createGenerator({ presets: [presetArticles()] });
     const autocomplete = createAutocomplete(generator);
 
-    expect(await autocomplete.suggest("article:")).toEqual(["article:base"]);
-    expect([...(await autocomplete.enumerate())]).toEqual(["article:base"]);
+    expect(await autocomplete.suggest("article:")).toEqual(["article:base", "article:zh", "article:zh-vertical"]);
+    expect([...(await autocomplete.enumerate())]).toEqual(["article:base", "article:zh", "article:zh-vertical"]);
   });
 });
 
