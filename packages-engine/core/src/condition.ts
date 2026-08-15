@@ -19,7 +19,7 @@
  * presets own the vocabulary.
  */
 
-import { countTopLevelPseudoElements, findTopLevelPseudoElement, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
+import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { toArray } from "./utils/basic";
 import { isValidTargetSelector } from "./utils/selector-target";
 
@@ -182,7 +182,10 @@ function isSingleStructuralSelector(value: string): boolean {
 function isInvalidStructuralCondition(cond: ParsedCondition): boolean {
   if (cond.kind !== "self" && cond.kind !== "pseudo-element" && cond.kind !== "target") return false;
   const value = cond.kind === "target" ? cond.value.slice(1) : cond.value;
-  if (!value || (cond.kind === "self" && value.length === 1) || (cond.kind === "pseudo-element" && value.length === 2)) return true;
+  if (!value || (cond.kind === "self" && value.length === 1)) return true;
+  // A pseudo-element with no name emits a selector the browser drops whole, on
+  // any of the three structural paths — `@::`, `@>li::`, `@.cls::` alike.
+  if (!hasNamedTopLevelPseudoElements(value)) return true;
   if (!isSingleStructuralSelector(value)) return true;
   return cond.kind === "self" && cond.negate && findTopLevelPseudoElement(value) !== -1;
 }

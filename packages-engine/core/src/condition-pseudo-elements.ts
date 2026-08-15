@@ -59,6 +59,22 @@ export function findTopLevelPseudoElement(value: string): number {
   return found;
 }
 
+/**
+ * Whether every top-level pseudo-element in `value` names something. A bare
+ * `::`, or one followed only by a comment, would emit a selector the browser
+ * drops whole. An unrecognized name still counts as named — vendor-prefixed
+ * pseudo-elements such as `::-webkit-scrollbar` are legitimate.
+ */
+export function hasNamedTopLevelPseudoElements(value: string): boolean {
+  let named = true;
+  scanTopLevelPseudoElements(value, (index) => {
+    if (pseudoElementName(value, index)) return false;
+    named = false;
+    return true;
+  });
+  return named;
+}
+
 export function countTopLevelPseudoElements(value: string): number {
   let count = 0;
   scanTopLevelPseudoElements(value, () => {

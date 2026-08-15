@@ -69,6 +69,22 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("d:block@[::view-transition-group(1bad)]", "");
   assertRule("d:block@[::view-transition-group(card)]", ".d\\:block\\@\\[\\:\\:view-transition-group\\(card\\)\\]::view-transition-group(card){display:block;}");
   assertRule("d:block@[::view-transition-image-pair(card)]", ".d\\:block\\@\\[\\:\\:view-transition-image-pair\\(card\\)\\]::view-transition-image-pair(card){display:block;}");
+
+  // A pseudo-element with no name emits a selector browsers drop whole, so the
+  // token stays unmatched instead — on every structural path, not just `@::`.
+  assertRule("d:block@::", "");
+  assertRule("d:block@::/*c*/", "");
+  assertRule("d:block@>li::", "");
+  assertRule("d:block@_p::", "");
+  assertRule("d:block@+span::", "");
+  assertRule("d:block@~span::", "");
+  assertRule("d:block@.cls::", "");
+  assertRule("d:block@#id::", "");
+  // A name the engine does not recognize still passes through: vendor-prefixed
+  // pseudo-elements are legitimate and unknowable up front.
+  assertRule("d:block@::-webkit-scrollbar", ".d\\:block\\@\\:\\:-webkit-scrollbar::-webkit-scrollbar{display:block;}");
+  assertRule("d:block@>li::before", ".d\\:block\\@\\>li\\:\\:before > li::before{display:block;}");
+  assertRule("d:block@.cls::before", ".d\\:block\\@\\.cls\\:\\:before.cls::before{display:block;}");
   assertRule("d:block@nth-[foo]", "");
   assertRule("d:block@nth-[2n++1]", "");
   assertRule("d:block@data-[x.y=z]", "");
