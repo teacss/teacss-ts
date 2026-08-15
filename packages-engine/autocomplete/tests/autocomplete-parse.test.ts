@@ -9,6 +9,36 @@ describe("autocomplete-parse", () => {
     expect(parsed.errors.map((error) => error.message)).toEqual(["Unknown template shorthand: <missing-value>"]);
   });
 
+  it("expands a group nested inside an alternation", () => {
+    // Nesting is not authored: shorthands are substituted first, so
+    // `(<num>|auto)` becomes `((0|1|…|36)|auto)` before groups are scanned.
+    const shorthand = parseAutocomplete("mm:(<num>|auto)");
+    expect(shorthand.errors).toEqual([]);
+    expect(shorthand.suggest("mm:")).toEqual(["mm:0", "mm:1", "mm:2", "mm:3", "mm:4", "mm:5", "mm:6", "mm:8", "mm:10", "mm:12", "mm:24", "mm:36", "mm:auto"]);
+    expect(shorthand.suggest("mm:a")).toEqual(["mm:auto"]);
+
+    const nested = parseAutocomplete("((x|y)|z)");
+    expect(nested.parts).toEqual([{ type: "group", values: ["x", "y", "z"] }]);
+
+    const wrapped = parseAutocomplete("((a|b))");
+    expect(wrapped.parts).toEqual([{ type: "group", values: ["a", "b"] }]);
+
+    const inner = parseAutocomplete("outer(inner(a|b))");
+    expect(inner.suggest("outer")).toEqual(["outerinnera", "outerinnerb"]);
+  });
+
+  it("keeps parentheses without an alternation literal", () => {
+    const parsed = parseAutocomplete("w:calc(1px)");
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.suggest("w:")).toEqual(["w:calc(1px)"]);
+  });
+
+  it("leaves an unbalanced group as static text", () => {
+    const parsed = parseAutocomplete("mm:(a|b");
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.suggest("mm:")).toEqual(["mm:(a|b"]);
+  });
+
   it("rejects a theme path whose final segment is not a keyed object", () => {
     const theme = { colors: { white: "#fff", red: { 100: "a" } }, fonts: { sans: ["Inter", "ui-sans"] } };
 

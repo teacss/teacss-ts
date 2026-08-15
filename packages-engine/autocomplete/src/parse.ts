@@ -118,6 +118,88 @@ function handleRegexMatch(str: string, regex: RegExp, onMatched: (match: RegExpM
   if (lastIndex !== str.length) onNotMatched(str.slice(lastIndex), lastIndex, str.length);
 }
 
+// Only nesting multiplies, and a product past the candidate ceiling cannot reach
+// a suggestion list anyway. A flat alternation stays unbounded, as it always was.
+const maxGroupExpansion = maxFuzzyCandidates;
+
+/** Index of the `)` closing the `(` at `open`, or undefined when unbalanced. */
+function matchingParenthesis(input: string, open: number): number | undefined {
+  let depth = 0;
+  for (let index = open; index < input.length; index++) {
+    if (input[index] === "(") depth++;
+    else if (input[index] === ")" && --depth === 0) return index;
+  }
+  return;
+}
+
+/** Split on the `|` that sit outside any nested group. */
+function splitTopLevelAlternatives(body: string): string[] {
+  const alternatives: string[] = [];
+  let depth = 0;
+  let start = 0;
+
+  for (let index = 0; index < body.length; index++) {
+    const character = body[index];
+    if (character === "(") depth++;
+    else if (character === ")") depth--;
+    else if (character === "|" && depth === 0) {
+      alternatives.push(body.slice(start, index));
+      start = index + 1;
+    }
+  }
+  alternatives.push(body.slice(start));
+  return alternatives;
+}
+
+/**
+ * Expand one alternative to concrete strings, resolving groups nested inside it.
+ *
+ * Nesting is not something a template author writes — shorthands are substituted
+ * first, so `(<num>|auto)` *becomes* `((0|1|…|36)|auto)` before this runs. A flat
+ * scan read that as the group `(0|1|…|36` and left `|auto)` as trailing text, so
+ * every suggestion was garbage and nothing reported it.
+ *
+ * Returns undefined once the product passes `maxGroupExpansion`, which the caller
+ * turns into a parse error rather than an unbounded suggestion list.
+ */
+function expandAlternative(text: string, budget: { remaining: number }): string[] | undefined {
+  const open = text.indexOf("(");
+  const close = open === -1 ? undefined : matchingParenthesis(text, open);
+  // An alternative with no group inside it costs nothing: it is one value, and a
+  // flat alternation is just many of these.
+  if (open === -1 || close == null) return [text];
+
+  const before = text.slice(0, open);
+  const tails = expandAlternative(text.slice(close + 1), budget);
+  if (tails === undefined) return;
+
+  const expanded: string[] = [];
+  for (const alternative of splitTopLevelAlternatives(text.slice(open + 1, close))) {
+    const heads = expandAlternative(alternative, budget);
+    if (heads === undefined) return;
+    for (const head of heads) {
+      for (const tail of tails) {
+        if (--budget.remaining < 0) return;
+        expanded.push(`${before}${head}${tail}`);
+      }
+    }
+  }
+  return expanded;
+}
+
+/** Expand a group body to its concrete values, or undefined when nesting runs away. */
+function expandAlternatives(body: string): string[] | undefined {
+  const budget = { remaining: maxGroupExpansion };
+  const values: string[] = [];
+
+  for (const alternative of splitTopLevelAlternatives(body)) {
+    const expanded = expandAlternative(alternative, budget);
+    if (expanded === undefined) return;
+    values.push(...expanded);
+  }
+  return values;
+}
+
 export function parseAutocomplete(template: string, theme: any = {}, extraShorthands: Record<string, string> = {}): ParsedAutocompleteTemplate {
   const parts: AutocompleteTemplatePart[] = [];
   const errors: AutocompleteParseError[] = [];
@@ -186,23 +268,36 @@ export function parseAutocomplete(template: string, theme: any = {}, extraShorth
   }
 
   function handleGroups(input: string) {
-    handleRegexMatch(
-      input,
-      /\((.*?)\)/g,
-      (m) => {
-        if (!m[1].includes("|")) {
-          parts.push({ type: "static", value: m[0] });
-          return;
-        }
-        parts.push({
-          type: "group",
-          values: m[1].split("|"),
-        });
-      },
-      (str) => {
-        handleNonGroup(str);
-      },
-    );
+    let lastIndex = 0;
+
+    for (let index = 0; index < input.length; index++) {
+      if (input[index] !== "(") continue;
+      const close = matchingParenthesis(input, index);
+      if (close == null) break;
+
+      const body = input.slice(index + 1, close);
+      if (lastIndex !== index) handleNonGroup(input.slice(lastIndex, index));
+      lastIndex = close + 1;
+
+      // Parentheses without a `|` anywhere inside are literal text — `calc(1px)`
+      // is a value, not an alternation.
+      if (!body.includes("|")) {
+        parts.push({ type: "static", value: input.slice(index, close + 1) });
+        index = close;
+        continue;
+      }
+
+      const expanded = expandAlternatives(body);
+      if (expanded === undefined) {
+        errors.push(new AutocompleteParseError(`Template group expands past ${maxGroupExpansion} values: (${body})`, template));
+        parts.push({ type: "static", value: input.slice(index, close + 1) });
+      } else {
+        parts.push({ type: "group", values: expanded });
+      }
+      index = close;
+    }
+
+    if (lastIndex !== input.length) handleNonGroup(input.slice(lastIndex));
   }
 
   function suggest(input: string, matchType: AutoCompleteMatchType = "prefix"): string[] {
