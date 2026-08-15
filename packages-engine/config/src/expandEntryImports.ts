@@ -43,9 +43,19 @@ function toPosix(path: string): string {
   return path.split("\\").join("/");
 }
 
-/** Rewrite a `./`-style relative reference declared in `childDir` so it resolves identically from `parentDir`. */
-function rebaseRelative(reference: string, childDir: string, parentDir: string): string {
-  if (isAbsolute(reference) || (!reference.startsWith("./") && !reference.startsWith("../"))) return reference;
+/**
+ * Rewrite a relative reference declared in `childDir` so it resolves identically
+ * from `parentDir`.
+ *
+ * `@preset` names a package or a built-in unless it is spelled as a path, so
+ * only an explicit `./` or `../` rebases there. A `@source` value is always a
+ * path, so a bare `content/**` rebases too: it addresses the same directory as
+ * `./content/**` in every glob engine, and leaving it alone silently scanned the
+ * entry's directory instead of the importing file's.
+ */
+function rebaseRelative(reference: string, childDir: string, parentDir: string, bareIsRelative: boolean): string {
+  if (!isFollowablePath(reference) || isAbsolute(reference)) return reference;
+  if (!bareIsRelative && !reference.startsWith("./") && !reference.startsWith("../")) return reference;
   const rebased = toPosix(relative(parentDir, resolve(childDir, reference)));
   return rebased.startsWith(".") ? rebased : `./${rebased}`;
 }
@@ -81,10 +91,12 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
     if (rule.terminator !== ";" || (rule.name !== "preset" && rule.name !== "source")) continue;
     const quote = rule.prelude[0];
     if ((quote !== '"' && quote !== "'") || rule.prelude[rule.prelude.length - 1] !== quote) continue;
-    const value = rule.prelude.slice(1, -1);
+    // `parseEntry` trims the quoted value, so rebasing has to read the same
+    // string it will: ` ./content/**` is that directive's path, spaces and all.
+    const value = rule.prelude.slice(1, -1).trim();
     const exclude = rule.name === "source" && value.startsWith("!");
     const reference = exclude ? value.slice(1) : value;
-    const rebased = rebaseRelative(reference, childDir, parentDir);
+    const rebased = rebaseRelative(reference, childDir, parentDir, rule.name === "source");
     if (rebased === reference) continue;
     const statement = css.slice(rule.start, rule.end);
     const replacement = statement.replace(rule.prelude, `${quote}${exclude ? "!" : ""}${rebased}${quote}`);

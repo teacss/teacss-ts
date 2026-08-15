@@ -95,6 +95,26 @@ describe("resolveEntryConfig — @import following", () => {
     expect(config.content?.filesystem).toEqual(["./styles/content/**/*.html", "!./styles/content/**/*.draft.html"]);
   });
 
+  test("rebases a bare relative @source glob declared in an imported subdirectory file", async () => {
+    const dir = fixtureDir("teacss-import-rebase-bare-");
+    mkdirSync(join(dir, "styles"));
+    // `content/**` addresses the same directory as `./content/**`; leaving it
+    // alone resolved it against the entry instead of the importing file.
+    writeFileSync(join(dir, "styles", "sources.css"), '@source "content/**/*.html";\n@source "!content/**/*.draft.html";\n@source " ./spaced/**/*.html";\n');
+    const { config } = await resolveEntryConfig(`@import "./styles/sources.css";\n@teacss;`, dir);
+
+    expect(config.content?.filesystem).toEqual(["./styles/content/**/*.html", "./styles/spaced/**/*.html", "!./styles/content/**/*.draft.html"]);
+  });
+
+  test("keeps a bare @preset specifier a package name", async () => {
+    const dir = fixtureDir("teacss-import-preset-bare-");
+    mkdirSync(join(dir, "styles"));
+    writeFileSync(join(dir, "styles", "presets.css"), '@preset "@teacss/preset-standard";\n');
+    const { config } = await resolveEntryConfig(`@import "./styles/presets.css";\n@teacss;`, dir);
+
+    expect(config.presets?.length).toBe(1);
+  });
+
   test("rebases a relative @preset specifier declared in an imported subdirectory file", async () => {
     const dir = fixtureDir("teacss-import-preset-");
     mkdirSync(join(dir, "styles"));
