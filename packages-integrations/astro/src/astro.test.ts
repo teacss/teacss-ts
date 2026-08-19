@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { normalizePath } from "vite";
-import { pluginTeacss } from "./index";
+import { teacss } from "./index";
 
 const root = join(import.meta.dir, ".tmp", "empty-root");
 const dirs: string[] = [];
@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 it("returns an Astro integration that registers the Vite plugin", () => {
-  const integration = pluginTeacss({ presets: [presetStandard()] });
+  const integration = teacss({ presets: [presetStandard()] });
 
   expect(integration.name).toBe("@teacss/astro");
   const setup = integration.hooks["astro:config:setup"];
@@ -45,7 +45,7 @@ it("returns an Astro integration that registers the Vite plugin", () => {
 });
 
 it("serves the injected entry via the teacss:astro plugin", async () => {
-  const integration = pluginTeacss({ presets: [presetStandard()] });
+  const integration = teacss({ presets: [presetStandard()] });
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -59,7 +59,7 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
 });
 
 it("aligns a custom generated stylesheet id through Vite resolution", async () => {
-  const integration = pluginTeacss({ presets: [presetStandard()], virtualModulePrefix: "tea+dev" });
+  const integration = teacss({ presets: [presetStandard()], virtualModulePrefix: "tea+dev" });
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -87,7 +87,7 @@ it("aligns a custom generated stylesheet id through Vite resolution", async () =
 });
 
 it("reports a missing TeaCSS Vite API during configuration", () => {
-  const integration = pluginTeacss();
+  const integration = teacss();
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -97,7 +97,7 @@ it("reports a missing TeaCSS Vite API during configuration", () => {
 });
 
 it("uses string injection options as complete module statements", () => {
-  const integration = pluginTeacss({ injectEntry: 'import "virtual:teacss.css";\nimport "./styles.css";', injectExtra: ['import "./fonts.css";'] });
+  const integration = teacss({ injectEntry: 'import "virtual:teacss.css";\nimport "./styles.css";', injectExtra: ['import "./fonts.css";'] });
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -110,7 +110,7 @@ it("loads the CSS entry by default when no inline TeaCSS config is passed", asyn
   const dir = tempRoot();
   writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
 
-  const integration = pluginTeacss();
+  const integration = teacss();
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -128,7 +128,7 @@ it("loads the CSS entry when only Vite options are passed", async () => {
   const dir = tempRoot();
   writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
 
-  const integration = pluginTeacss({ lightningcss: false, mode: "global" });
+  const integration = teacss({ lightningcss: false, mode: "global" });
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -142,7 +142,7 @@ it("loads the CSS entry when only Vite options are passed", async () => {
 });
 
 it("injects nothing when injectEntry is false", () => {
-  const integration = pluginTeacss({ injectEntry: false, presets: [presetStandard()] } as any);
+  const integration = teacss({ injectEntry: false, presets: [presetStandard()] } as any);
   let viteConfig: any;
   const injected: Array<[string, string]> = [];
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: (s: string, c: string) => injected.push([s, c]) } as any);

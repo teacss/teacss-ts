@@ -139,7 +139,7 @@ describe("TeaCSS skill", () => {
     expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("bun add -d @teacss/vite vite")).toEqual(true);
     expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
-    expect(integrations.includes('pluginTeacss } from "@teacss/astro"')).toEqual(true);
+    expect(integrations.includes('teacss } from "@teacss/astro"')).toEqual(true);
     expect(integrations.includes('pluginTeacss } from "@teacss/rsbuild"')).toEqual(true);
     expect(integrations.includes('pluginTeacss } from "@teacss/bun"')).toEqual(true);
     expect(integrations.includes('watchTeacssBuild } from "@teacss/bun"')).toEqual(true);

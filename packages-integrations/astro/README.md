@@ -16,10 +16,10 @@ integration directly.
 
 ```ts
 import { defineConfig } from "astro/config";
-import { pluginTeacss } from "@teacss/astro";
+import { teacss } from "@teacss/astro";
 
 export default defineConfig({
-  integrations: [pluginTeacss()],
+  integrations: [teacss()],
 });
 ```
 
@@ -29,7 +29,7 @@ A string value fully replaces that default import, so it must import
 Use `injectExtra` to keep the default and add other module statements:
 
 ```ts
-pluginTeacss({
+teacss({
   injectExtra: ['import "./src/styles.css";', 'import "./src/fonts.css";'],
 });
 ```

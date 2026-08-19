@@ -18,10 +18,10 @@ alone does not install the adapter or its host.
 
 ```ts
 import { defineConfig } from "astro/config";
-import { pluginTeacss } from "@teacss/astro";
+import { teacss } from "@teacss/astro";
 
 export default defineConfig({
-  integrations: [pluginTeacss()],
+  integrations: [teacss()],
 });
 ```
 
