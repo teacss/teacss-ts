@@ -22,6 +22,9 @@
 - [Build Integration Import Migration](build-integration-import-migration.md):
   move applications from retired `teacss/*` adapter facades to the owning
   `@teacss/*` packages.
+- [Astro Integration Export Rename](astro-integration-export-rename.md):
+  `@teacss/astro` renames its integration factory from `pluginTeacss` to
+  `teacss`; the other adapters keep their plugin names.
 - [TeaCSS 0.4.0 Release Notes and Migration](v04-release-and-migration.md):
   the three narrow condition and `@apply` breaking changes, the bundled-icon and
   directional-mark additions, and a search-and-fix checklist for updating from

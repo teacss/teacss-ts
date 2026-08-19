@@ -71,6 +71,14 @@ migrations:
   four composite families drop a whole-surface token an important component has
   already overridden.
 
+### Later in this line
+
+One breaking change landed after this release and has its own migration:
+
+- [Astro Integration Export Rename](astro-integration-export-rename.md) — 0.4.1
+  renames the `@teacss/astro` integration factory from `pluginTeacss` to
+  `teacss`.
+
 ## Migration checklist
 
 1. Update every `teacss` and `@teacss/*` dependency to `0.4.0` together; the
