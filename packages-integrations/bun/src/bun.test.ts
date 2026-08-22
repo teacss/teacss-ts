@@ -28,13 +28,14 @@ function requireBuildResult(session: Awaited<ReturnType<typeof watchTeacssBuild>
 
 // How long to wait for a filesystem watch event, not an assertion about speed:
 // native recursive watchers delay (and sometimes drop) notifications when the
-// suite runs 12-way parallel, so this only bounds a hang. Each wait arms this
-// budget afresh, so the per-test timeout has to clear a chain of them for a
-// stuck watcher to report the condition that never held rather than an opaque
-// kill; two chained waits fit, and the tests that chain three still name their
-// first two.
-const WATCH_BUDGET = 15_000;
-setDefaultTimeout(35_000);
+// suite runs 12-way parallel, so this only bounds a hang. It is not below the
+// 20s per-test timeout that used to cap every wait here, or a wait that runs
+// long under load would start failing where it used to pass. Each wait arms the
+// budget afresh, so the timeout clears the longest chain in the file — three —
+// and a stuck watcher names the condition that never held instead of dying to
+// an opaque kill.
+const WATCH_BUDGET = 20_000;
+setDefaultTimeout(65_000);
 
 async function waitUntil(predicate: () => boolean, message: string) {
   const deadline = Bun.nanoseconds() + WATCH_BUDGET * 1e6;
@@ -503,8 +504,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
 
       writeFileSync(failedInput, "export const attempted = true;\n");
       await waitFor(() => errors.length >= 2, "the failed-attempt input rebuild");
-      writeFileSync(oldInput, "export const recovered = true;\n");
-      await waitForBuildVersion(session, 2);
+      await rewriteUntilObserved(oldInput, "export const recovered = true;\n", () => session != null && session.version >= 2, "the rebuild that recovers from a failed attempt");
 
       expect(initialResult).toEqual(successful);
       expect(failedVersion).toEqual(1);
@@ -512,7 +512,11 @@ describe("@teacss/bun watchTeacssBuild", () => {
       expect(failedError).toEqual(failed);
       expect(session.result).toEqual(successful);
       expect(session.error).toEqual(undefined);
-      expect(builds).toEqual([successful, successful]);
+      // Rewriting until the event lands can have two writes observed, so the
+      // contract is that every build after the failures succeeded, not that
+      // exactly two arrived.
+      expect(builds.length).toBeGreaterThanOrEqual(2);
+      expect(builds.filter((build) => build !== successful)).toEqual([]);
       expect(errors).toEqual([failed, failed]);
     } finally {
       await session?.dispose();
