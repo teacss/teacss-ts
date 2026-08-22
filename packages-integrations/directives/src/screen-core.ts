@@ -1,57 +1,14 @@
-import { calcMaxWidthBySize, numberWithUnitRE } from "@teacss/rule-helpers";
+import { type ComparableWidth, comparableWidth } from "@teacss/core";
+import { calcMaxWidthBySize } from "@teacss/rule-helpers";
 
 interface ScreenTheme {
   breakpoint?: Record<string, string>;
   breakpoints?: Record<string, string>;
 }
 
-interface BreakpointWidth {
-  unit: string;
-  value: number;
-}
-
-/**
- * Units that convert to a pixel count no viewport can change, so widths written
- * in any of them compare against each other. The absolute ratios are the ones
- * CSS Values 4 fixes; `rem` and `em` join them because Media Queries 4 resolves
- * a relative unit against the *initial* `font-size` — never a declaration on
- * the page — which makes them one unit here and 16 the only ratio available.
- */
-const PX_PER_UNIT: Record<string, number> = {
-  px: 1,
-  rem: 16,
-  em: 16,
-  in: 96,
-  pt: 96 / 72,
-  pc: 16,
-  cm: 96 / 2.54,
-  mm: 96 / 25.4,
-  q: 96 / 101.6,
-};
-
-/**
- * Comparable width for a breakpoint value, or `undefined` when the value is not
- * a CSS length at all — `calc()`, `var()`, and anything malformed.
- *
- * A width carries the unit it compares in: everything with a fixed pixel ratio
- * normalizes to `px`, and every other unit — `vw`, `ch`, `%`, container units —
- * compares only against its own kind, because nothing here knows the viewport
- * or the font those resolve against.
- */
-function breakpointWidth(size: unknown): BreakpointWidth | undefined {
-  if (typeof size !== "string") return undefined;
-  const length = numberWithUnitRE.exec(size.trim());
-  if (!length) return undefined;
-  const value = Number.parseFloat(length[1]);
-  if (!Number.isFinite(value)) return undefined;
-  const unit = (length[2] ?? "px").toLowerCase();
-  const ratio = PX_PER_UNIT[unit];
-  if (ratio === undefined) return { unit, value };
-  // Round the converted width before anyone compares it. The metric ratios do
-  // not divide evenly in binary, so `1cm` and `10mm` — one width written two
-  // ways — land a single ULP apart, and an unrounded comparison reads the
-  // second as wider than the first and bounds a range below where it starts.
-  return { unit: "px", value: Math.round(value * ratio * 1e6) / 1e6 };
+/** A theme value reduced to the scale it compares on, via the generator's own rules. */
+function breakpointWidth(size: unknown): ComparableWidth | undefined {
+  return typeof size === "string" ? (comparableWidth(size) ?? undefined) : undefined;
 }
 
 /** Resolve an `@screen` value to the media-query condition shared by CSS adapters. */
@@ -89,7 +46,7 @@ export function resolveScreenQuery(rawBreakpoint: string, theme: object): string
   const size = selected[1];
   const width = breakpointWidth(size);
   let bound: string | undefined;
-  let boundWidth: BreakpointWidth | undefined;
+  let boundWidth: ComparableWidth | undefined;
 
   if (width !== undefined) {
     for (const [name, candidate] of entries) {

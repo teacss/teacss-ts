@@ -76,41 +76,109 @@ export interface PreparedGeneratorConfig<Theme extends object = object> {
   readonly version: number;
 }
 
+/** A width reduced to the scale it can be compared on. @see {@link comparableWidth} */
+export interface ComparableWidth {
+  /** `"px"` for every unit with a fixed pixel ratio, else the unit as authored. */
+  unit: string;
+  /** The width on that scale. Negative reverses the direction within it. */
+  value: number;
+}
+
 /**
- * Numeric sort key for a width media query, so at-rule blocks cascade mobile-first
- * regardless of unit/digit count: `min-width` ascending (larger overrides), `max-width`
- * descending (smaller, more specific, last). `rem`/`em` normalized to px-equivalent.
- * Returns `null` for anything that isn't a width media query, so non-media parents
- * keep their existing (lexicographic) ordering.
+ * Units that convert to a pixel count nothing at render time can change, so widths
+ * written in any of them compare against each other. The absolute ratios are the ones
+ * CSS Values 4 fixes; `rem` and `em` join them because a media query resolves a
+ * relative unit against the *initial* `font-size` — never a declaration on the page —
+ * which makes them one unit here and 16 the only ratio available.
  */
-function mediaWidthSortKey(parent: string): number | null {
-  // Only a plain `@media` width query earns a key, as the comment above says.
-  // `@container (min-width: …)` is not a media query, and `@media not (…)`
-  // matches the complement of its width, so ordering either one by that number
-  // places it wrong — and mixing them into the numeric group is what let the
-  // comparison cycle.
-  if (!/^@media\b/i.test(parent) || /\bnot\b/i.test(parent)) return null;
-  const min = parent.match(/\(\s*min-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
-  if (min) return mediaLengthToPx(min[1], min[2]);
-  const max = parent.match(/\(\s*max-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
-  if (max) {
-    const px = mediaLengthToPx(max[1], max[2]);
-    return px == null ? null : -px;
+const PX_PER_UNIT: Record<string, number> = {
+  px: 1,
+  rem: 16,
+  em: 16,
+  in: 96,
+  pt: 96 / 72,
+  pc: 16,
+  cm: 96 / 2.54,
+  mm: 96 / 25.4,
+  q: 96 / 101.6,
+};
+
+/**
+ * Units whose pixel value depends on the viewport, the font, or a query container.
+ * Each orders against its own kind and against nothing else.
+ */
+const RELATIVE_UNITS = ["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "svmin", "svmax", "lvw", "lvh", "lvmin", "lvmax", "dvw", "dvh", "dvmin", "dvmax", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax", "ch", "ex", "cap", "ic", "lh", "rlh", "%"];
+
+/**
+ * The unit set is closed on purpose. An open one reads any trailing letters as a unit,
+ * which turns a typo into a width query, lets a prototype key such as `constructor`
+ * answer the ratio lookup with a function, and stops the media-query scan below from
+ * walking past a bound it cannot read to one it can.
+ */
+const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${[...Object.keys(PX_PER_UNIT), ...RELATIVE_UNITS].sort((a, b) => b.length - a.length).join("|")})?$`, "i");
+
+/** A width reduced to the scale it can be compared on. @see {@link comparableWidth} */
+export interface ComparableWidth {
+  /** `"px"` for every unit with a fixed pixel ratio, else the unit as authored. */
+  unit: string;
+  /** The width on that scale. Negative reverses the direction within it. */
+  value: number;
+}
+
+/**
+ * A CSS width reduced to a comparable scale, or `null` when the text is not a length —
+ * `calc()`, `var()`, an unknown unit, and malformed values such as `..` among them. A
+ * non-length must never yield a number: `NaN` compares equal to everything, which marks
+ * two unequal parents equal and skips the tiebreak {@link compareParentAtRules} relies
+ * on.
+ *
+ * Widths only compare within one scale. Everything with a fixed pixel ratio shares the
+ * `px` scale; a viewport- or font-relative unit gets its own, because nothing here
+ * knows the viewport or the font it would resolve against. Exported so a consumer that
+ * has to order the same widths — the `@screen` range resolver reads them straight from
+ * `theme.breakpoint` — asks generation rather than keeping a copy that drifts.
+ */
+export function comparableWidth(size: string): ComparableWidth | null {
+  const length = WIDTH_RE.exec(size.trim());
+  if (!length) return null;
+  const value = Number.parseFloat(length[1]);
+  if (!Number.isFinite(value)) return null;
+  const unit = (length[2] ?? "px").toLowerCase();
+  if (!Object.hasOwn(PX_PER_UNIT, unit)) return { unit, value };
+  // Round before anyone compares. The metric ratios do not divide evenly in binary,
+  // so `1cm` and `10mm` — one width written two ways — otherwise land a single ULP
+  // apart and order as though one were wider than the other.
+  const px = Math.round(value * PX_PER_UNIT[unit] * 1e6) / 1e6;
+  return { unit: "px", value: Number.isFinite(px) ? px : value * PX_PER_UNIT[unit] };
+}
+
+/**
+ * Sort key for a width media query, so at-rule blocks cascade mobile-first regardless
+ * of unit or digit count: `min-width` ascending (larger overrides), `max-width`
+ * descending (smaller, more specific, last). Returns `null` for anything that is not a
+ * width media query, so those parents keep their existing (lexicographic) ordering.
+ */
+function mediaWidthSortKey(parent: string): ComparableWidth | null {
+  // Only the block's own prelude decides where it sits. A chain carries its
+  // descendants' at-rules too, and a nested `@container (min-width: …)` must not
+  // place the `@media` wrapping it — the container's width is not the viewport's.
+  const chain = parent.indexOf(" $$ ");
+  const head = chain < 0 ? parent : parent.slice(0, chain);
+  // `@container (min-width: …)` is not a media query, and `@media not (…)` matches
+  // the complement of its width, so ordering either one by that number places it
+  // wrong — and mixing them into the numeric group is what let the comparison cycle.
+  if (!/^@media\b/i.test(head) || /\bnot\b/i.test(head)) return null;
+  // A prelude can carry several bounds, only some of them readable. Take the first
+  // width that resolves rather than letting an unreadable one hide the rest.
+  for (const match of head.matchAll(/\(\s*min-width\s*:\s*([^)]*?)\s*\)/gi)) {
+    const width = comparableWidth(match[1]);
+    if (width) return width;
+  }
+  for (const match of head.matchAll(/\(\s*max-width\s*:\s*([^)]*?)\s*\)/gi)) {
+    const width = comparableWidth(match[1]);
+    if (width) return { unit: width.unit, value: -width.value };
   }
   return null;
-}
-/**
- * `null` when the authored length is not a finite pixel count. `([\d.]+)` also matches
- * a malformed width such as `..`, and a `NaN` key makes `ka - kb` evaluate to `NaN`,
- * which SortCompare coerces to `+0` — marking two unequal parents equal and skipping
- * the code-unit tiebreak, the same intransitivity {@link compareParentAtRules} exists
- * to avoid.
- */
-function mediaLengthToPx(value: string, unit?: string): number | null {
-  const n = Number.parseFloat(value);
-  const normalizedUnit = unit?.toLowerCase();
-  const px = normalizedUnit === "rem" || normalizedUnit === "em" ? n * 16 : n;
-  return Number.isFinite(px) ? px : null;
 }
 
 function compareCodeUnits(left: string, right: string): number {
@@ -424,7 +492,8 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
  * Order two parent (at-rule) selectors for the emitted sheet: an explicit
  * `parentOrders` delta wins; otherwise width media queries cascade numerically
  * (`min-width` ascending, `max-width` descending, via {@link mediaWidthSortKey}),
- * and everything else falls back to lexicographic order.
+ * each against the widths sharing its scale, and everything else falls back to
+ * lexicographic order.
  *
  * Exported so tooling that re-serializes parsed utilities outside `generate()` —
  * the language service derives completion colors that way — orders parent blocks
@@ -444,7 +513,14 @@ export function compareParentAtRules(parentOrders: ReadonlyMap<string, number>, 
   // ordering — and width queries come last, so the mobile-first cascade they
   // exist to express has the final word.
   if ((ka == null) !== (kb == null)) return ka == null ? -1 : 1;
-  if (ka != null && kb != null && ka !== kb) return ka - kb;
+  if (ka != null && kb != null) {
+    // Two widths compare only on a shared scale. Ordering the scales by name
+    // rather than interleaving them keeps this a strict weak ordering: `50vw`
+    // and `640px` have no static answer, so any relation that claimed one
+    // would be the same intransitivity described above, wearing a unit.
+    if (ka.unit !== kb.unit) return compareCodeUnits(ka.unit, kb.unit);
+    if (ka.value !== kb.value) return ka.value - kb.value;
+  }
   return compareCodeUnits(a, b);
 }
 

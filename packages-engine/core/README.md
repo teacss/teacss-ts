@@ -131,11 +131,21 @@ const ordered = [...blocks.keys()].sort((a, b) => compareParentAtRules(generator
 ```
 
 An explicit `parentOrders` entry wins. Otherwise plain `@media` width queries
-cascade mobile-first — `min-width` ascending, `max-width` descending, `rem`/`em`
-normalized to px-equivalent, all case-insensitive — and every other parent keeps
-lexicographic order ahead of them. `@container (min-width: ...)`,
-`@media not (min-width: ...)`, and a width that is not a finite length are not
-width queries, so none of them is placed by that number.
+cascade mobile-first — `min-width` ascending, `max-width` descending, all
+case-insensitive — and every other parent keeps lexicographic order ahead of
+them. `@container (min-width: ...)`, `@media not (min-width: ...)`, and a width
+that is not a length at all — `calc()`, `var()`, a malformed value — are not
+width queries, so none of them is placed by a width.
+
+Two widths compare only on a shared scale. Every unit with a fixed pixel ratio
+shares one — `px`, `rem`, `em` (both against the initial font size, so 16px),
+and the absolute `in` / `pt` / `pc` / `cm` / `mm` / `q` — so `48rem` and `768px`
+are one width and `96pt` cascades ahead of `640px`. A unit whose pixel value
+depends on the viewport or the font, such as `vw` or `ch`, gets its own scale:
+`9vw` orders ahead of `10vw`, but nothing here can say where either sits
+relative to `640px`, so the scales are kept apart rather than interleaved on a
+guess. `comparableWidth` is exported for a consumer that has to reduce the same
+widths itself.
 
 ## Status
 

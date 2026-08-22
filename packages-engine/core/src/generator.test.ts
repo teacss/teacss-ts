@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
+import { comparableWidth, compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
 import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, StringifiedUtil, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
 
@@ -2711,6 +2711,95 @@ test("compareParentAtRules exposes the generated parent order to tooling", () =>
   expect(compareParentAtRules(none, "@media not (min-width: 1024px)", narrow) < 0).toEqual(true);
   expect(compareParentAtRules(none, "@media (min-width: ..)", narrow) < 0).toEqual(true);
   expect(compareParentAtRules(new Map([[wide, -1]]), wide, container) < 0).toEqual(true);
+});
+
+test("compareParentAtRules cascades every unit with a fixed pixel ratio against pixels", () => {
+  const none = new Map<string, number>();
+
+  // 96pt is 128px and 480pt is 640px; 50em is 800px and 10in is 960px. Reading
+  // only px/rem/em left these unkeyed, and an unkeyed parent sorts ahead of
+  // every width — so the wider query won at every viewport where both matched.
+  expect(compareParentAtRules(none, "@media (min-width: 96pt)", "@media (min-width: 480pt)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 50em)", "@media (min-width: 10in)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 640px)", "@media (min-width: 10in)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 500px)", "@media (min-width: 1e3px)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: +500px)", "@media (min-width: 900px)") < 0).toEqual(true);
+});
+
+test("compareParentAtRules orders a unit with no pixel equivalent within its own scale", () => {
+  const none = new Map<string, number>();
+
+  // Nothing here knows the viewport, so `9vw` and `640px` have no static answer
+  // — but `9vw` and `10vw` do, and they used to sort by the parent's text.
+  expect(compareParentAtRules(none, "@media (min-width: 9vw)", "@media (min-width: 10vw)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 30ch)", "@media (min-width: 60ch)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 640px)", "@media (min-width: 9vw)") < 0).toEqual(true);
+});
+
+test("comparableWidth reads two spellings of one width as one width", () => {
+  // The metric ratios do not divide evenly in binary, so an unrounded key put
+  // `10mm` a single ULP above `1cm` and ordered them as different widths.
+  expect(comparableWidth("1cm")).toEqual(comparableWidth("10mm"));
+  expect(comparableWidth("1cm")).toEqual(comparableWidth("40q"));
+  expect(comparableWidth("2.5cm")).toEqual(comparableWidth("25mm"));
+  expect(comparableWidth("48rem")).toEqual(comparableWidth("768px"));
+  expect(comparableWidth("1in")).toEqual(comparableWidth("96px"));
+
+  // Rounding must not merge widths that genuinely differ.
+  expect(comparableWidth("1cm")).toEqual({ unit: "px", value: 37.795276 });
+  expect(comparableWidth("1in")).toEqual({ unit: "px", value: 96 });
+});
+
+test("comparableWidth reads no width from a unit CSS does not define", () => {
+  // The unit set is closed. An open one read any trailing letters as a unit, so
+  // a typo became a width — and `constructor`, the one lowercase key
+  // `Object.prototype` answers, returned a function whose product is the `NaN`
+  // this key exists to keep out of the sort.
+  expect(comparableWidth("5constructor")).toEqual(null);
+  expect(comparableWidth("5tostring")).toEqual(null);
+  expect(comparableWidth("50foo")).toEqual(null);
+  expect(comparableWidth("1.")).toEqual(null);
+
+  const none = new Map<string, number>();
+  expect(Number.isNaN(compareParentAtRules(none, "@media (min-width: 5constructor)", "@media (min-width: 640px)"))).toEqual(false);
+  expect(compareParentAtRules(none, "@media (min-width: 5constructor)", "@media (min-width: 640px)") < 0).toEqual(true);
+});
+
+test("compareParentAtRules keys a multi-bound prelude by the first bound it can read", () => {
+  const none = new Map<string, number>();
+  const capped = "@media (min-width: calc(40rem + 2px)) and (max-width: 400px)";
+  const floored = "@media (min-width: calc(40rem + 2px)) and (min-width: 640px)";
+
+  // The minimum is not a width, but the maximum is: max-width descends, so the
+  // 900px cap emits before the 400px one rather than the query going unordered.
+  expect(compareParentAtRules(none, "@media (max-width: 900px)", capped) < 0).toEqual(true);
+  expect(compareParentAtRules(none, capped, "@media (min-width: 100px)") < 0).toEqual(true);
+
+  // An unreadable bound must not hide a readable one that follows it.
+  expect(compareParentAtRules(none, "@media (min-width: 320px)", floored) < 0).toEqual(true);
+  expect(compareParentAtRules(none, floored, "@media (min-width: 900px)") < 0).toEqual(true);
+});
+
+test("compareParentAtRules places a chain by its own prelude, not a nested at-rule", () => {
+  const none = new Map<string, number>();
+  // A chain carries the descendants' at-rules too. The container's width is not
+  // the viewport's, so it must not decide where the `@media` wrapping it sits.
+  const chain = "@media (max-width: 500px) $$ @container (min-width: 96pt)";
+
+  expect(compareParentAtRules(none, chain, "@media (max-width: 400px)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (max-width: 900px)", chain) < 0).toEqual(true);
+});
+
+test("comparableWidth refuses a value that is not a length", () => {
+  expect(comparableWidth("calc(40rem + 2px)")).toEqual(null);
+  expect(comparableWidth("var(--bp)")).toEqual(null);
+  expect(comparableWidth("..")).toEqual(null);
+  expect(comparableWidth("1.2.3px")).toEqual(null);
+  expect(comparableWidth("")).toEqual(null);
+
+  // A unit with no static pixel equivalent keeps its own scale.
+  expect(comparableWidth("9vw")).toEqual({ unit: "vw", value: 9 });
+  expect(comparableWidth("30ch")).toEqual({ unit: "ch", value: 30 });
 });
 
 test("media parent ordering is ASCII case-insensitive", async () => {
