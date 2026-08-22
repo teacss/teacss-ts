@@ -26,15 +26,15 @@ function requireBuildResult(session: Awaited<ReturnType<typeof watchTeacssBuild>
   return session.result;
 }
 
-// Filesystem-event latency is the variable here: a correct rebuild can take
-// seconds while the suite runs 12-way parallel. The wait budget stays under the
-// per-test timeout so a slow rebuild reports which condition never held instead
-// of an opaque timeout.
 // How long to wait for a filesystem watch event, not an assertion about speed:
 // native recursive watchers delay (and sometimes drop) notifications when the
-// suite runs 12-way parallel, so this only bounds a hang.
-const WATCH_BUDGET = 30_000;
-setDefaultTimeout(20_000);
+// suite runs 12-way parallel, so this only bounds a hang. Each wait arms this
+// budget afresh, so the per-test timeout has to clear a chain of them for a
+// stuck watcher to report the condition that never held rather than an opaque
+// kill; two chained waits fit, and the tests that chain three still name their
+// first two.
+const WATCH_BUDGET = 15_000;
+setDefaultTimeout(35_000);
 
 async function waitUntil(predicate: () => boolean, message: string) {
   const deadline = Bun.nanoseconds() + WATCH_BUDGET * 1e6;
@@ -560,11 +560,14 @@ describe("@teacss/bun watchTeacssBuild", () => {
       expect(builds).toEqual([]);
       expect(errors).toEqual([failed]);
 
-      writeFileSync(source, '<div class="m:2"></div>\n');
-      await waitForBuildVersion(session, 1);
+      await rewriteUntilObserved(source, '<div class="m:2"></div>\n', () => session != null && session.version >= 1, "the rebuild after a failed initial build");
       expect(session.result).toEqual(successful);
       expect(session.error).toEqual(undefined);
-      expect(builds).toEqual([successful]);
+      // Rewriting until the event lands can have two writes observed, so the
+      // contract is that every reported build is the successful one, not that
+      // exactly one arrives.
+      expect(builds.length).toBeGreaterThanOrEqual(1);
+      expect(builds.filter((build) => build !== successful)).toEqual([]);
     } finally {
       await session?.dispose();
       restoreBuild();
