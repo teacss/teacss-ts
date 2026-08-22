@@ -46,7 +46,12 @@ function breakpointWidth(size: unknown): BreakpointWidth | undefined {
   if (!Number.isFinite(value)) return undefined;
   const unit = (length[2] ?? "px").toLowerCase();
   const ratio = PX_PER_UNIT[unit];
-  return ratio === undefined ? { unit, value } : { unit: "px", value: value * ratio };
+  if (ratio === undefined) return { unit, value };
+  // Round the converted width before anyone compares it. The metric ratios do
+  // not divide evenly in binary, so `1cm` and `10mm` — one width written two
+  // ways — land a single ULP apart, and an unrounded comparison reads the
+  // second as wider than the first and bounds a range below where it starts.
+  return { unit: "px", value: Math.round(value * ratio * 1e6) / 1e6 };
 }
 
 /** Resolve an `@screen` value to the media-query condition shared by CSS adapters. */

@@ -99,6 +99,19 @@ test("resolveScreenQuery compares an absolute unit against pixels by its fixed r
   expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "640px", md: "576pt", lg: "1280px" } })).toEqual("(min-width: 640px) and (max-width: calc(576pt - 0.1px))");
 });
 
+test("resolveScreenQuery treats metric spellings of one width as the same width", () => {
+  // The metric ratios do not divide evenly in binary, so converting 1cm and
+  // 10mm lands them a ULP apart. Read as different widths they bound each
+  // other, and the band's maximum falls below its own minimum.
+  expect(resolveScreenQuery("at-a", { breakpoint: { a: "1cm", b: "10mm" } })).toEqual("(min-width: 1cm)");
+  expect(resolveScreenQuery("at-b", { breakpoint: { a: "1cm", b: "10mm" } })).toEqual("(min-width: 10mm)");
+  expect(resolveScreenQuery("at-a", { breakpoint: { a: "1cm", b: "40q" } })).toEqual("(min-width: 1cm)");
+  expect(resolveScreenQuery("at-a", { breakpoint: { a: "2.5cm", b: "25mm" } })).toEqual("(min-width: 2.5cm)");
+
+  // Rounding must not merge widths that genuinely differ: 1cm is not 1in.
+  expect(resolveScreenQuery("at-a", { breakpoint: { a: "1cm", b: "1in" } })).toEqual("(min-width: 1cm) and (max-width: calc(1in - 0.1px))");
+});
+
 test("resolveScreenQuery reads the signed and exponent forms CSS accepts", () => {
   // Skipping these did not just drop a bound — the range swallowed the
   // breakpoint above it and emitted a band covering two tiers.
