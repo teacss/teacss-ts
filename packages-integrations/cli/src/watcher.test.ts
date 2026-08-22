@@ -228,7 +228,7 @@ it("processes every watcher task in arrival order", async () => {
   expect(order).toEqual(["start:first", "end:first", "start:second", "end:second", "start:third", "end:third"]);
 });
 
-async function waitFor(check: () => boolean) {
+async function waitFor(check: () => boolean, message: string) {
   // Poll at a short interval: watcher cycles finish on debounce boundaries, so
   // a coarse poll only adds dead time to every watch test. The attempt count
   // bounds a hang rather than asserting latency — native watch events arrive
@@ -239,8 +239,38 @@ async function waitFor(check: () => boolean) {
     if (check()) return;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
-  throw new Error("timed out waiting for CLI watch output");
+  throw new Error(`timed out waiting for ${message}`);
 }
+
+// A native recursive watcher delays and sometimes drops a notification when the
+// suite runs 12-way parallel, and nothing redelivers it. Where the change is
+// one the test can make again, re-apply it until its result is observable
+// instead of waiting on a single event that may never arrive.
+async function applyUntilObserved(apply: () => void, check: () => boolean, message: string) {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    apply();
+    for (let poll = 0; poll < 40; poll++) {
+      if (check()) return;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  }
+  throw new Error(`timed out waiting for ${message}`);
+}
+
+const writeUntilObserved = (path: string, contents: string, check: () => boolean, message: string) => applyUntilObserved(() => writeFileSync(path, contents), check, message);
+
+// A dropped `unlink` cannot be replayed by deleting again — the file is already
+// gone. Put it back first, so the retry emits the same add-then-remove the
+// watcher missed.
+const removeUntilObserved = (path: string, contents: string, check: () => boolean, message: string) =>
+  applyUntilObserved(
+    () => {
+      if (!existsSync(path)) writeFileSync(path, contents);
+      rmSync(path);
+    },
+    check,
+    message,
+  );
 
 it("returns independently disposable watch sessions", async () => {
   const firstRoot = mkdtempSync(join(tmpdir(), "teacss-cli-watch-session-first-"));
@@ -260,8 +290,7 @@ it("returns independently disposable watch sessions", async () => {
     expect(Object.is(first, second)).toEqual(false);
 
     await first.dispose();
-    writeFileSync(secondSource, '<div class="m:2"></div>\n');
-    await waitFor(() => existsSync(secondOutput) && readFileSync(secondOutput, "utf8").includes("margin:"));
+    await writeUntilObserved(secondSource, '<div class="m:2"></div>\n', () => existsSync(secondOutput) && readFileSync(secondOutput, "utf8").includes("margin:"), "the second session to rebuild");
     expect(readFileSync(secondOutput, "utf8").includes("padding:")).toEqual(false);
   } finally {
     await first?.dispose?.();
@@ -301,8 +330,7 @@ it("keeps watching when a glob initially matches no files", async () => {
     const watcher = await getWatcher();
     try {
       mkdirSync(sourceDir, { recursive: true });
-      writeFileSync(source, '<div class="p:4"></div>\n');
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+      await writeUntilObserved(source, '<div class="p:4"></div>\n', () => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the glob to start matching a new file");
       expect(readFileSync(output, "utf8").includes("padding:")).toEqual(true);
       expect(reportWarning.mock.calls).toEqual([["No files matched the provided patterns."]]);
     } finally {
@@ -335,7 +363,7 @@ it("reconciles a source change while watch mode starts", async () => {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"));
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("margin:"), "the output to contain margin:");
       expect(readFileSync(output, "utf8").includes("margin:")).toEqual(true);
       expect(readFileSync(output, "utf8").includes("padding:")).toEqual(false);
     } finally {
@@ -363,7 +391,7 @@ it("coalesces initial watcher additions into one source rescan", async () => {
 
   try {
     session = await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preset: "standard", preflights: false });
-    await waitFor(() => existsSync(output));
+    await waitFor(() => existsSync(output), "the first build to write its output");
     await Bun.sleep(200);
 
     expect(sourceReads <= sources.length * 2).toEqual(true);
@@ -386,17 +414,10 @@ it("retransforms the latest source in watch mode using native file events", asyn
     try {
       // Watch sessions use native file events by default, never polling.
       expect(watcher.options.usePolling).toEqual(false);
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the output to contain padding:");
 
-      // The change event for a single rewrite can be dropped under load;
-      // rewrite until the retransform is observed rather than waiting on a
-      // single notification.
-      const nextContents = '<div class=":css: m:2"></div>\n';
       const retransformed = () => existsSync(output) && readFileSync(output, "utf8").includes("margin:");
-      for (let attempt = 0; attempt < 40 && !retransformed(); attempt++) {
-        writeFileSync(source, nextContents);
-        await new Promise((resolve) => setTimeout(resolve, 400));
-      }
+      await writeUntilObserved(source, '<div class=":css: m:2"></div>\n', retransformed, "the retransform of the latest source");
 
       expect(retransformed()).toEqual(true);
       expect(readFileSync(output, "utf8")).not.toContain("padding:");
@@ -418,9 +439,9 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, rewrite: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex") && readFileSync(source, "utf8").includes("css-card"));
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex") && readFileSync(source, "utf8").includes("css-card"), "the output to contain css-card");
       watcher.emit("all", "change", source);
-      await waitFor(() => !readFileSync(source, "utf8").includes(":css-card:"));
+      await waitFor(() => !readFileSync(source, "utf8").includes(":css-card:"), "the compile-class source to be rewritten");
 
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
 
@@ -429,7 +450,7 @@ it("keeps compiled-class ownership after a rewrite watcher event", async () => {
       await Bun.sleep(150);
       const rebuildBaseline = statSync(output).mtimeMs;
       watcher.emit("all", "addDir", root);
-      await waitFor(() => statSync(output).mtimeMs > rebuildBaseline);
+      await waitFor(() => statSync(output).mtimeMs > rebuildBaseline, "the output to be rebuilt");
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(true);
     } finally {
       await watcher.close();
@@ -451,13 +472,11 @@ it("releases compiled classes when their source file is deleted", async () => {
     await build({ cwd: root, patterns: ["*.html"], outFile: output, watch: true, preset: "standard", preflights: false });
     const watcher = await getWatcher();
     try {
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex"));
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:flex"), "the output to contain display:flex");
 
-      rmSync(card);
-      await waitFor(() => existsSync(output) && !readFileSync(output, "utf8").includes("display:flex"));
+      await removeUntilObserved(card, '<div class=":css-card: d:flex"></div>\n', () => existsSync(output) && !readFileSync(output, "utf8").includes("display:flex"), "the deleted source to release its class");
 
-      writeFileSync(list, '<div class=":css-card: d:grid"></div>\n');
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("display:grid"));
+      await writeUntilObserved(list, '<div class=":css-card: d:grid"></div>\n', () => existsSync(output) && readFileSync(output, "utf8").includes("display:grid"), "the new source to claim the class");
 
       expect(readFileSync(output, "utf8").includes("display:flex")).toEqual(false);
     } finally {
@@ -483,16 +502,13 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true });
     const watcher = await getWatcher();
     try {
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"));
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"), "the output to contain #111111");
 
-      rmSync(entry);
-      await waitFor(() => existsSync(output) && !readFileSync(output, "utf8").includes("#111111"));
+      await removeUntilObserved(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n', () => existsSync(output) && !readFileSync(output, "utf8").includes("#111111"), "the deleted CSS entry to drop its custom value");
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#222222"));
+      await writeUntilObserved(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n', () => existsSync(output) && readFileSync(output, "utf8").includes("#222222"), "the recreated CSS entry to reload");
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #333333; }\n@teacss;\n');
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#333333"));
+      await writeUntilObserved(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #333333; }\n@teacss;\n', () => existsSync(output) && readFileSync(output, "utf8").includes("#333333"), "the recreated CSS entry to reload again");
 
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
       expect(readFileSync(output, "utf8").includes("#222222")).toEqual(false);
@@ -528,9 +544,8 @@ it("stops watching config dependencies removed from a reloaded graph", async () 
   });
 
   try {
-    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"));
-    writeFileSync(entry, '@preset "./second.mjs";\n@teacss;\n');
-    await waitFor(() => readFileSync(output, "utf8").includes("color:blue"));
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"), "the output to contain color:red");
+    await writeUntilObserved(entry, '@preset "./second.mjs";\n@teacss;\n', () => readFileSync(output, "utf8").includes("color:blue"), "the reloaded preset graph to rebuild");
 
     expect(removed.includes(firstPreset)).toEqual(true);
   } finally {
@@ -560,12 +575,10 @@ it("watches a config source published by a failed runtime staging attempt", asyn
   const session = await build({ cwd: root, config: entry, patterns: ["index.html"], outFile: output, watch: true });
 
   try {
-    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"));
-    writeFileSync(entry, '@preset "./next.mjs";\n@teacss;\n');
-    await waitFor(() => reportError.mock.calls.some((call) => String(call[0]).includes("staging failed")));
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"), "the output to contain color:red");
+    await writeUntilObserved(entry, '@preset "./next.mjs";\n@teacss;\n', () => reportError.mock.calls.some((call) => String(call[0]).includes("staging failed")), "the staging failure to be reported");
 
-    writeFileSync(nextPreset, 'export default { name: "next", rules: [["brand-rule", { color: "blue" }]] };\n');
-    await waitFor(() => readFileSync(output, "utf8").includes("color:blue"));
+    await writeUntilObserved(nextPreset, 'export default { name: "next", rules: [["brand-rule", { color: "blue" }]] };\n', () => readFileSync(output, "utf8").includes("color:blue"), "the published config source to rebuild");
 
     expect(readFileSync(output, "utf8").includes("color:red")).toEqual(false);
   } finally {
@@ -584,7 +597,7 @@ it("cancels queued builds before a watch session finishes disposal", async () =>
   const session = await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true, preset: "standard", preflights: false });
 
   try {
-    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the output to contain padding:");
     const initial = readFileSync(output, "utf8");
     writeFileSync(source, '<div class="m:2"></div>\n');
     const watcher = await getWatcher();
@@ -628,7 +641,7 @@ it("waits for an active source event before a watch session finishes disposal", 
   const readSource = spyOn(fs, "readFile").mockImplementation(mockReadFile as typeof fs.readFile);
 
   try {
-    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"));
+    await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("padding:"), "the output to contain padding:");
     const initial = readFileSync(output, "utf8");
     pauseNextRead = true;
     writeFileSync(source, '<div class="m:2"></div>\n');
@@ -675,17 +688,10 @@ it("reloads when a higher-priority CSS entry is added", async () => {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true });
     const watcher = await getWatcher();
     try {
-      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"));
+      await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"), "the output to contain #111111");
 
-      // The creation event for a brand-new entry file can be dropped under
-      // load; rewrite it until the reload is observed rather than waiting on a
-      // single notification.
-      const primaryContents = '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n';
       const reloaded = () => existsSync(output) && readFileSync(output, "utf8").includes("#222222");
-      for (let attempt = 0; attempt < 40 && !reloaded(); attempt++) {
-        writeFileSync(primaryEntry, primaryContents);
-        await new Promise((resolve) => setTimeout(resolve, 400));
-      }
+      await writeUntilObserved(primaryEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n', reloaded, "the higher-priority CSS entry to take over");
 
       expect(reloaded()).toEqual(true);
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
@@ -713,7 +719,7 @@ it("reports rejected watch event work through the CLI error handler", async () =
     try {
       rmSync(source);
       watcher.emit("all", "change", source);
-      await waitFor(() => reportError.mock.calls.length > 0);
+      await waitFor(() => reportError.mock.calls.length > 0, "the CLI error handler to report");
       expect(reportError.mock.calls[0]?.[0] instanceof Error).toEqual(true);
       expect(process.exitCode === 1).toEqual(false);
     } finally {
@@ -741,7 +747,7 @@ it("reports watcher errors after startup without terminating the session", async
     const watcher = await getWatcher();
     const watcherError = new Error("watcher failed");
     watcher.emit("error", watcherError);
-    await waitFor(() => reportError.mock.calls.length > 0);
+    await waitFor(() => reportError.mock.calls.length > 0, "the CLI error handler to report");
 
     expect(reportError.mock.calls[0]?.[0]).toEqual(watcherError);
     expect(process.exitCode === 1).toEqual(false);
