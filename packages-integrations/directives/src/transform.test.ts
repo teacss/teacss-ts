@@ -420,7 +420,7 @@ it("rewrites @screen at-<largest> with only a min-width (no next breakpoint)", a
   await transformDirectives(code, generator, {}, "test.css");
   const out = code.toString();
 
-  expect(out).toContain("@media (min-width: 1640px)");
+  expect(out).toContain("@media (min-width: 1440px)");
   expect(out).not.toContain("max-width");
 });
 

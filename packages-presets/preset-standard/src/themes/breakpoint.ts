@@ -5,5 +5,5 @@ export const breakpoint = {
   sm: "768px",
   md: "1024px",
   lg: "1280px",
-  xl: "1640px",
+  xl: "1440px",
 } satisfies Theme["breakpoint"];

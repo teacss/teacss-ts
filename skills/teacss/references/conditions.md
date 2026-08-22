@@ -171,7 +171,7 @@ Named viewport widths:
 | `@sm` | `@max-sm` | `768px` |
 | `@md` | `@max-md` | `1024px` |
 | `@lg` | `@max-lg` | `1280px` |
-| `@xl` | `@max-xl` | `1640px` |
+| `@xl` | `@max-xl` | `1440px` |
 
 Minimum names mean that width and wider; `@sm` does not mean small screens.
 Maximum queries are inclusive. Stack them for a closed range:

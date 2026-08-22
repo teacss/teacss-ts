@@ -14,7 +14,7 @@ const STORY_BREAKPOINTS = {
   sm: "768px",
   md: "1024px",
   lg: "1280px",
-  xl: "1640px",
+  xl: "1440px",
 } as const;
 
 const chipClassName = "font-family:mono font-size:[12px] text-color:teal-700 bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] p-y:[2px] p-x:[7px] white-space:nowrap";

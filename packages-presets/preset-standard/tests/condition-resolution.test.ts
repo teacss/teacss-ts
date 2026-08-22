@@ -9,7 +9,7 @@ function build(token: string, subject: string, theme?: object, options?: Conditi
   return { ...built, unresolved };
 }
 
-describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1640px · xs 520px)", () => {
+describe("viewport breakpoint conditions (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1440px · xs 520px)", () => {
   test("d:flex@md -> @media (min-width: 1024px)", () => {
     expect(build("d:flex@md", ".d\\:flex").parents).toEqual(["@media (min-width: 1024px)"]);
   });
