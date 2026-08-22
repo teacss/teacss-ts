@@ -424,7 +424,7 @@ it("rewrites @screen at-<largest> with only a min-width (no next breakpoint)", a
   expect(out).not.toContain("max-width");
 });
 
-it("supports hyphenated @screen names and sorts decimal breakpoint sizes", async () => {
+it("supports hyphenated @screen names and bounds a decimal-rem range by the next width", async () => {
   const generator = await createGenerator<object>({ theme: { breakpoint: { "tablet-wide": "64.5rem", "tablet-narrow": "64.25rem" } } });
   const code = new MagicString(".a{ @screen at-tablet-narrow { color: red; } }");
 

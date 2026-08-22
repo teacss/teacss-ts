@@ -1237,7 +1237,18 @@ describe("@screen conformance: @teacss/directives vs @teacss/postcss", () => {
     expect(postcssResult).toEqual(directives);
   });
 
-  it("agrees on hyphenated names sorted by decimal breakpoint size", async () => {
+  it("agrees on a bounded range whose neighbour is spelled in another unit", async () => {
+    // 48rem is 768px, between sm and lg. Ranked by its bare number it landed
+    // below sm, and both adapters emitted a maximum under their own minimum.
+    const mixed = { theme: { breakpoint: { sm: "640px", md: "48rem", lg: "1280px" } }, content: { filesystem: [] } } satisfies GeneratorConfig;
+    const input = ".a{@screen at-sm{color:red}}";
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, mixed), viaPostcss(input, mixed)]);
+
+    expect(directives).toEqual(".a{@media (min-width: 640px) and (max-width: calc(48rem - 0.1px)){color:red}}");
+    expect(postcssResult).toEqual(directives);
+  });
+
+  it("agrees on a hyphenated name bounded by the next decimal-rem width", async () => {
     const decimalConfig = {
       theme: { breakpoint: { "tablet-wide": "64.5rem", "tablet-narrow": "64.25rem" } },
       content: { filesystem: [] },
