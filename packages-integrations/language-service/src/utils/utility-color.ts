@@ -1,4 +1,4 @@
-import { LAYER_UTILITIES, type StringifiedUtil, type TeacssGenerator } from "@teacss/core";
+import { compareParentAtRules, LAYER_UTILITIES, type StringifiedUtil, type TeacssGenerator } from "@teacss/core";
 import type { Color } from "vscode-languageserver-types";
 import { getOrCreateBoundedPromise, setBoundedMapValue } from "./bounded-map";
 import { getColorString, mayAffectColorString, parseColorToRGBA } from "./color";
@@ -22,37 +22,17 @@ interface UtilityColorCache {
 const utilityColorCaches = new WeakMap<TeacssGenerator, UtilityColorCache>();
 
 // Keep these relative-order rules aligned with Core's
-// generator.ts:createGenerateResult()/compareParents()/mergeIdenticalRuleBodies().
+// generator.ts:createGenerateResult()/mergeIdenticalRuleBodies(). Parent ordering
+// is imported rather than restated: a hand-kept copy of it drifted from Core once
+// already, and its strict-weak-ordering rules are too subtle to re-derive here.
 // Color extraction skips only serialized fragments that cannot affect
 // getColorString(), after all ordering, merging, and deduplication is complete.
-function mediaLengthToPx(value: string, unit?: string): number {
-  const length = Number.parseFloat(value);
-  return unit === "rem" || unit === "em" ? length * 16 : length;
-}
-
-function mediaWidthSortKey(parent: string): number | undefined {
-  const min = parent.match(/\(min-width:\s*([\d.]+)(px|rem|em)?\s*\)/);
-  if (min) return mediaLengthToPx(min[1], min[2]);
-  const max = parent.match(/\(max-width:\s*([\d.]+)(px|rem|em)?\s*\)/);
-  if (max) return -mediaLengthToPx(max[1], max[2]);
-  return undefined;
-}
-
 function compareCodeUnits(left: string, right: string): number {
   return left < right ? -1 : left > right ? 1 : 0;
 }
 
 function comparePresentCodeUnits(left: string | undefined, right: string | undefined): number {
   return compareCodeUnits(left ?? "", right ?? "");
-}
-
-function compareParents(parentOrders: ReadonlyMap<string, number>, first: string, second: string): number {
-  const explicit = (parentOrders.get(first) ?? 0) - (parentOrders.get(second) ?? 0);
-  if (explicit) return explicit;
-  const firstWidth = mediaWidthSortKey(first);
-  const secondWidth = mediaWidthSortKey(second);
-  if (firstWidth !== undefined && secondWidth !== undefined && firstWidth !== secondWidth) return firstWidth - secondWidth;
-  return compareCodeUnits(first, second);
 }
 
 function compareParsedUtilities(first: StringifiedUtil, second: StringifiedUtil): number {
@@ -227,7 +207,7 @@ function getOrderedParsedCSS(config: TeacssGenerator["config"], parentOrders: Re
   for (const layer of sortedLayers) {
     const parents = byLayer.get(layer);
     if (!parents) continue;
-    for (const parent of [...parents.keys()].sort((first, second) => compareParents(parentOrders, first, second))) {
+    for (const parent of [...parents.keys()].sort((first, second) => compareParentAtRules(parentOrders, first, second))) {
       const rules = serializeRules(parents.get(parent)!, config.mergeSelectors, isColorRelevantFragment(parent));
       if (!rules) continue;
       if (!parent) output.push(rules);

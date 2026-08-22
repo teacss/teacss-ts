@@ -126,6 +126,11 @@ async function resolveFunction(
 - `resolveScreenQuery(name, theme)` returns the media condition for `md`,
   `lt-md`, or `at-md`-style breakpoint names.
 
+An adapter that emits its own sheet from parsed utilities should order parent
+blocks with `compareParentAtRules(generator.parentOrders, a, b)` from
+`@teacss/core` rather than restating the rule, so its cascade matches
+`generate()` exactly.
+
 Node-based adapters can reuse source aggregation:
 
 ```ts

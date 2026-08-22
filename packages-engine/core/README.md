@@ -119,6 +119,24 @@ current `generate()` call after postprocessing, including cache hits and excludi
 preflights. Demand-driven preflights can inspect this read-only list without
 sharing mutable state across generation calls.
 
+## Parent at-rule ordering
+
+Tooling that re-serializes parsed utilities outside `generate()` can order
+parent blocks exactly as generation does:
+
+```ts
+import { compareParentAtRules } from "@teacss/core";
+
+const ordered = [...blocks.keys()].sort((a, b) => compareParentAtRules(generator.parentOrders, a, b));
+```
+
+An explicit `parentOrders` entry wins. Otherwise plain `@media` width queries
+cascade mobile-first — `min-width` ascending, `max-width` descending, `rem`/`em`
+normalized to px-equivalent, all case-insensitive — and every other parent keeps
+lexicographic order ahead of them. `@container (min-width: ...)`,
+`@media not (min-width: ...)`, and a width that is not a finite length are not
+width queries, so none of them is placed by that number.
+
 ## Status
 
 Pre-1.0. Public engine APIs may change before the stable release.

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
+import { compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
 import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, StringifiedUtil, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
 
@@ -2660,6 +2660,57 @@ test("parent block order does not depend on the order tokens arrive in", async (
   expect(reference.indexOf("@media (min-width: 520px)") < reference.indexOf("@media (min-width: 1640px)")).toEqual(true);
   expect(reference.indexOf("@supports (display: grid)") < reference.indexOf("@media (min-width: 520px)")).toEqual(true);
   expect(reference.indexOf("@media not (min-width: 1024px)") < reference.indexOf("@media (min-width: 520px)")).toEqual(true);
+});
+
+test("a malformed media width keeps parent order independent of token order", async () => {
+  const parents: Record<string, string> = {
+    "broken-max": "@media (max-width: ..)",
+    "broken-min": "@media (min-width: ..)",
+    small: "@media (min-width: 100px)",
+    large: "@media (min-width: 900px)",
+  };
+  const build = async () =>
+    createGenerator({
+      rules: [["stable", { color: "red" }]],
+      variants: [
+        (matcher) => {
+          const separator = matcher.indexOf(":");
+          const parent = parents[matcher.slice(0, separator)];
+          return parent ? { matcher: matcher.slice(separator + 1), parent } : undefined;
+        },
+      ],
+    });
+
+  const tokens = Object.keys(parents).map((name) => `${name}:stable`);
+  const emit = async (list: string[]) => (await (await build()).generate(new Set(list), { preflights: false, minify: true })).css;
+
+  // `([\d.]+)` also matches `..`, so the key used to come back `NaN`. `ka - kb` is
+  // then `NaN`, which SortCompare coerces to `+0`: two unequal parents compared
+  // equal, the code-unit tiebreak skipped, and the cascade left depending on
+  // insertion order again.
+  const reference = await emit(tokens);
+  expect(await emit([...tokens].reverse())).toEqual(reference);
+  expect(await emit([tokens[2], tokens[0], tokens[3], tokens[1]])).toEqual(reference);
+  expect(await emit([tokens[1], tokens[3], tokens[0], tokens[2]])).toEqual(reference);
+
+  // A width that is not a finite length is not a width query, so both malformed
+  // parents join the lexicographic group that precedes the real width queries.
+  expect(reference.indexOf("@media (max-width: ..)") < reference.indexOf("@media (min-width: ..)")).toEqual(true);
+  expect(reference.indexOf("@media (min-width: ..)") < reference.indexOf("@media (min-width: 100px)")).toEqual(true);
+  expect(reference.indexOf("@media (min-width: 100px)") < reference.indexOf("@media (min-width: 900px)")).toEqual(true);
+});
+
+test("compareParentAtRules exposes the generated parent order to tooling", () => {
+  const none = new Map<string, number>();
+  const narrow = "@media (min-width: 100px)";
+  const wide = "@media (min-width: 900px)";
+  const container = "@container (min-width: 36rem)";
+
+  expect(compareParentAtRules(none, narrow, wide) < 0).toEqual(true);
+  expect(compareParentAtRules(none, container, wide) < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media not (min-width: 1024px)", narrow) < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: ..)", narrow) < 0).toEqual(true);
+  expect(compareParentAtRules(new Map([[wide, -1]]), wide, container) < 0).toEqual(true);
 });
 
 test("media parent ordering is ASCII case-insensitive", async () => {

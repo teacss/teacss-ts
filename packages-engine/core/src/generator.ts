@@ -93,13 +93,24 @@ function mediaWidthSortKey(parent: string): number | null {
   const min = parent.match(/\(\s*min-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
   if (min) return mediaLengthToPx(min[1], min[2]);
   const max = parent.match(/\(\s*max-width\s*:\s*([\d.]+)(px|rem|em)?\s*\)/i);
-  if (max) return -mediaLengthToPx(max[1], max[2]);
+  if (max) {
+    const px = mediaLengthToPx(max[1], max[2]);
+    return px == null ? null : -px;
+  }
   return null;
 }
-function mediaLengthToPx(value: string, unit?: string): number {
+/**
+ * `null` when the authored length is not a finite pixel count. `([\d.]+)` also matches
+ * a malformed width such as `..`, and a `NaN` key makes `ka - kb` evaluate to `NaN`,
+ * which SortCompare coerces to `+0` — marking two unequal parents equal and skipping
+ * the code-unit tiebreak, the same intransitivity {@link compareParentAtRules} exists
+ * to avoid.
+ */
+function mediaLengthToPx(value: string, unit?: string): number | null {
   const n = Number.parseFloat(value);
   const normalizedUnit = unit?.toLowerCase();
-  return normalizedUnit === "rem" || normalizedUnit === "em" ? n * 16 : n;
+  const px = normalizedUnit === "rem" || normalizedUnit === "em" ? n * 16 : n;
+  return Number.isFinite(px) ? px : null;
 }
 
 function compareCodeUnits(left: string, right: string): number {
@@ -414,8 +425,12 @@ function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
  * `parentOrders` delta wins; otherwise width media queries cascade numerically
  * (`min-width` ascending, `max-width` descending, via {@link mediaWidthSortKey}),
  * and everything else falls back to lexicographic order.
+ *
+ * Exported so tooling that re-serializes parsed utilities outside `generate()` —
+ * the language service derives completion colors that way — orders parent blocks
+ * exactly as generation does, instead of keeping a copy that drifts.
  */
-function compareParents(parentOrders: Map<string, number>, a: string, b: string): number {
+export function compareParentAtRules(parentOrders: ReadonlyMap<string, number>, a: string, b: string): number {
   const explicit = (parentOrders.get(a) ?? 0) - (parentOrders.get(b) ?? 0);
   if (explicit) return explicit;
   const ka = mediaWidthSortKey(a);
@@ -1188,7 +1203,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     if (sheetByLayer) return sheetByLayer;
 
     const indexed = new Map<string, [string, StringifiedUtil<Theme>[]][]>();
-    const sortedSheet = Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
+    const sortedSheet = Array.from(sheet).sort((a, b) => compareParentAtRules(parentOrders, a[0] || "", b[0] || ""));
     for (const [parent, items] of sortedSheet) {
       for (const item of items) {
         const layer = ruleMetaValue(item[4], "layer") || LAYER_UTILITIES;
@@ -1209,7 +1224,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     if (layer !== singleSheetLayer) return [];
     if (singleLayerSheet) return singleLayerSheet;
 
-    const sorted = Array.from(sheet).sort((a, b) => compareParents(parentOrders, a[0] || "", b[0] || ""));
+    const sorted = Array.from(sheet).sort((a, b) => compareParentAtRules(parentOrders, a[0] || "", b[0] || ""));
     sheet.clear();
     singleLayerSheet = sorted;
     return sorted;

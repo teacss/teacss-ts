@@ -137,6 +137,78 @@ it("preserves generated media-parent ordering", async () => {
   expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
 });
 
+it("orders a @container parent the way Core does, not as a width query", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "ordered",
+        [
+          { color: "red", [symbols.parent]: "@media (min-width: 100px)" },
+          { color: "blue", [symbols.parent]: "@container (min-width: 36rem)" },
+        ],
+      ],
+    ],
+  });
+
+  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  expect(getColorString(generated)).toEqual("blue");
+  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
+});
+
+it("orders a negated media parent the way Core does, not by the width it excludes", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "ordered",
+        [
+          { color: "red", [symbols.parent]: "@media (min-width: 100px)" },
+          { color: "blue", [symbols.parent]: "@media not (min-width: 1024px)" },
+        ],
+      ],
+    ],
+  });
+
+  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  expect(getColorString(generated)).toEqual("blue");
+  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
+});
+
+it("reads a media width case-insensitively the way Core does", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "ordered",
+        [
+          { color: "blue", [symbols.parent]: "@MEDIA (MIN-WIDTH: 100REM)" },
+          { color: "red", [symbols.parent]: "@media (min-width: 900px)" },
+        ],
+      ],
+    ],
+  });
+
+  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  expect(getColorString(generated)).toEqual("red");
+  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("red");
+});
+
+it("tolerates whitespace inside a media width the way Core does", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "ordered",
+        [
+          { color: "blue", [symbols.parent]: "@media ( min-width : 1000px )" },
+          { color: "red", [symbols.parent]: "@media (min-width: 900px)" },
+        ],
+      ],
+    ],
+  });
+
+  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  expect(getColorString(generated)).toEqual("red");
+  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("red");
+});
+
 it("preserves selector merging before extracting selector colors", async () => {
   const fixedSelector = (selector: string) => ({ [symbols.selector]: () => selector, padding: "1px" });
   const generator = await createGenerator({
