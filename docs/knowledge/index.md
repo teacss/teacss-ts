@@ -25,6 +25,9 @@
 - [Astro Integration Export Rename](astro-integration-export-rename.md):
   `@teacss/astro` renames its integration factory from `pluginTeacss` to
   `teacss`; the other adapters keep their plugin names.
+- [XL Breakpoint Width Migration](xl-breakpoint-width-migration.md): the
+  Standard preset narrows `theme.breakpoint.xl` from `1640px` to `1440px`;
+  the four other named widths are unchanged.
 - [TeaCSS 0.4.0 Release Notes and Migration](v04-release-and-migration.md):
   the three narrow condition and `@apply` breaking changes, the bundled-icon and
   directional-mark additions, and a search-and-fix checklist for updating from

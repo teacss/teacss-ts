@@ -73,11 +73,13 @@ migrations:
 
 ### Later in this line
 
-One breaking change landed after this release and has its own migration:
+Two breaking changes landed after this release and have their own migrations:
 
 - [Astro Integration Export Rename](astro-integration-export-rename.md) — 0.4.1
   renames the `@teacss/astro` integration factory from `pluginTeacss` to
   `teacss`.
+- [XL Breakpoint Width Migration](xl-breakpoint-width-migration.md) — 0.4.2
+  narrows `theme.breakpoint.xl` from `1640px` to `1440px`.
 
 ## Migration checklist
 
