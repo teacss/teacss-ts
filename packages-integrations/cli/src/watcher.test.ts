@@ -9,8 +9,11 @@ import { createBuildScheduler, createSerialTaskScheduler, getWatcher, isOutputFi
 
 // Bounds a hang, not a latency target: these tests wait on native filesystem
 // watch events, which the 12-way parallel suite delays well past the ~6s this
-// file takes on its own.
-setDefaultTimeout(30_000);
+// file takes on its own. It also has to exceed the budget `waitFor` gives a
+// single wait, or Bun kills the test first and a stuck watcher reports nothing
+// about which condition never held. Two chained waits fit; the few tests that
+// chain three or four still name their first two.
+setDefaultTimeout(65_000);
 
 function options(entries: ResolvedCliOptions["entries"]): Pick<ResolvedCliOptions, "cwd" | "entries"> {
   return {
@@ -229,8 +232,10 @@ async function waitFor(check: () => boolean) {
   // Poll at a short interval: watcher cycles finish on debounce boundaries, so
   // a coarse poll only adds dead time to every watch test. The attempt count
   // bounds a hang rather than asserting latency — native watch events arrive
-  // late under the 12-way parallel suite, so it is generous on purpose.
-  for (let attempt = 0; attempt < 4_500; attempt++) {
+  // late under the 12-way parallel suite, so it is generous on purpose. It is
+  // not lower than the per-test timeout used to be: that timeout already capped
+  // every wait here, so nothing that passes today loses tolerance.
+  for (let attempt = 0; attempt < 3_000; attempt++) {
     if (check()) return;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
