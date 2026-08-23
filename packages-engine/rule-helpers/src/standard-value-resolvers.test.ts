@@ -37,6 +37,15 @@ describe("value handlers (individual)", () => {
     expect(v.fraction("1e2/4e1")).toEqual("250%");
   });
 
+  it("rejects exponent values that overflow finite numeric normalization", () => {
+    expect(v.numberWithUnit("1e999px")).toEqual(undefined);
+    expect(v.rem("1e999")).toEqual(undefined);
+    expect(v.px("1e999")).toEqual(undefined);
+    expect(v.number("1e999")).toEqual(undefined);
+    expect(v.percent("1e999")).toEqual(undefined);
+    expect(v.spacing("1e999")).toEqual(undefined);
+  });
+
   it("spacing: multiplies --spacing by a number and leaves fractions to the percentage resolver", () => {
     expect(v.spacing("4")).toEqual("calc(var(--spacing) * 4)");
     expect(v.spacing("0.5")).toEqual("calc(var(--spacing) * 0.5)");

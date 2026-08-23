@@ -86,7 +86,7 @@ export function numberWithUnit(str: string) {
   if (!match) return;
   const [, n, unit] = match;
   const num = Number.parseFloat(n);
-  if (unit && !Number.isNaN(num)) return `${round(num)}${unit}`;
+  if (unit && Number.isFinite(num)) return `${round(num)}${unit}`;
 }
 
 export function auto(str: string) {
@@ -112,7 +112,7 @@ export function rem(str: string) {
   if (!match) return;
   const [, n, unit] = match;
   const num = Number.parseFloat(n);
-  if (!Number.isNaN(num)) {
+  if (Number.isFinite(num)) {
     if (num === 0) return "0";
     return unit ? `${round(num)}${unit}` : `${round(num / 4)}rem`;
   }
@@ -124,13 +124,13 @@ export function px(str: string) {
   if (!match) return;
   const [, n, unit] = match;
   const num = Number.parseFloat(n);
-  if (!Number.isNaN(num)) return unit ? `${round(num)}${unit}` : `${round(num)}px`;
+  if (Number.isFinite(num)) return unit ? `${round(num)}${unit}` : `${round(num)}px`;
 }
 
 export function number(str: string) {
   if (!numberRE.test(str)) return;
   const num = Number.parseFloat(str);
-  if (!Number.isNaN(num)) return round(num);
+  if (Number.isFinite(num)) return round(num);
 }
 
 export function integer(str: string) {
@@ -156,7 +156,7 @@ export function percent(str: string) {
   if (cssPercentageRE.test(str)) return str;
   if (numberRE.test(str)) {
     const num = Number.parseFloat(str);
-    if (!Number.isNaN(num)) return `${round(num)}%`;
+    if (Number.isFinite(num)) return `${round(num)}%`;
   }
 }
 
