@@ -253,13 +253,4 @@ Every interactive element defines rest, `@hover`, `@active`,
 | Entrance animation replayed on hover | Instant feedback, or a transition under `150` |
 | A repeated utility fragment copied per element | `@shortcut` it, or use a `recipe` |
 
-## Reviewing
-
-Stay read-only, cite `path/to/file:line`, and give one row per root cause with
-**Severity**, **Location**, **Before**, **After**, and **Why**. `HIGH` blocks
-or misleads — unreachable control, invisible focus, unreadable contrast, a
-systemic repeat; `MEDIUM` harms comprehension or consistency; `LOW` is
-isolated polish. List what you verified, then end with `Block`,
-`Needs changes`, or `Approve`.
-
 Component blueprints: [patterns](patterns.md).

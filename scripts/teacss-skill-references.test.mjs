@@ -84,11 +84,10 @@ describe("TeaCSS skill", () => {
     expect(/^description: "[^"]+"$/.test(frontmatter[1] ?? "")).toEqual(true);
     expect(shortDescription.length >= 25 && shortDescription.length <= 64).toEqual(true);
     expect(openai.includes("$teacss")).toEqual(true);
-    expect(skill.includes("## Write utilities")).toEqual(true);
-    expect(skill.includes("## Configure an application")).toEqual(true);
-    expect(skill.includes("## Compose component classes")).toEqual(true);
+    expect(skill.includes("(property:value | keyword)[!](@condition)*")).toEqual(true);
     expect(skill.includes("separately install the scoped `@teacss/*` adapter")).toEqual(true);
     expect(compactSkill.includes("Installing `teacss` alone does not install either build dependency")).toEqual(true);
+    expect(/`cn` merges .* conflicts but does not validate values/.test(compactSkill)).toEqual(true);
     expect(skill.includes("Build adapters are optional")).toEqual(false);
   });
 
@@ -106,6 +105,32 @@ describe("TeaCSS skill", () => {
     expect(skill.includes("| Palette, contrast, color semantics | `better-colors` |")).toEqual(true);
     expect(skill.includes("| Visual polish, component feel, motion | `better-ui` |")).toEqual(true);
     expect(compactSkill.includes("If an owning skill is unavailable, say that its domain was not reviewed")).toEqual(true);
+  });
+
+  it("loads only the references needed for the current development task", () => {
+    const skill = read(join(skillDir, "SKILL.md"));
+    const openai = read(join(skillDir, "agents/openai.yaml"));
+    const referenceTargets = [...skill.matchAll(/\]\((references\/[^)#]+)(?:#[^)]+)?\)/g)].map((match) => match[1]);
+    const expectedTargets = [
+      "references/classes.md",
+      "references/composition.md",
+      "references/conditions.md",
+      "references/design.md",
+      "references/integration-authors.md",
+      "references/integrations.md",
+      "references/patterns.md",
+      "references/presets.md",
+      "references/properties/index.md",
+      "references/setup.md",
+      "references/standard.md",
+      "references/syntax.md",
+      "references/tooling.md",
+    ];
+    const defaultPrompt = openai.match(/default_prompt: "([^"]+)"/)?.[1] ?? "";
+
+    expect(referenceTargets.toSorted()).toEqual(expectedTargets.toSorted());
+    expect(new Set(referenceTargets).size).toEqual(referenceTargets.length);
+    expect(defaultPrompt.includes("only the references needed")).toEqual(true);
   });
 
   it("contains user development guidance rather than repository process", () => {
@@ -133,6 +158,8 @@ describe("TeaCSS skill", () => {
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
     expect(entries.includes("defineRecipe")).toEqual(false);
     expect(contract.includes("## Bundled Reference Map")).toEqual(true);
+    expect(index.includes("Design decisions:")).toEqual(false);
+    expect(contract.includes("Make design decisions")).toEqual(false);
   });
 
   it("documents complete setup wiring and source-relative entry paths", () => {
@@ -363,6 +390,7 @@ describe("TeaCSS skill", () => {
 
     expect(design.includes("[skill routing](../SKILL.md#route-interface-decisions)")).toEqual(true);
     expect(patterns.includes("TeaCSS implementation blueprints")).toEqual(true);
+    expect(design.includes("## Reviewing")).toEqual(false);
     expect(design.includes("](patterns.md)")).toEqual(true);
     expect(required.filter((phrase) => !`${design}\n${patterns}`.includes(phrase))).toEqual([]);
     expect(forbidden.filter((pattern) => pattern.test(`${design}\n${patterns}`))).toEqual([]);
@@ -431,7 +459,7 @@ describe("TeaCSS skill", () => {
     expect(Math.max(...primarySizes) < 18_000).toEqual(true);
     expect(propertyBytes < 350_000).toEqual(true);
     expect(Math.max(...propertySizes) < 45_000).toEqual(true);
-    expect(statSync(join(skillDir, "SKILL.md")).size < 6_000).toEqual(true);
+    expect(statSync(join(skillDir, "SKILL.md")).size < 5_000).toEqual(true);
   });
 
   it("keeps the Skill generator and contract tests independent from stories", () => {

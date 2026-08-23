@@ -1,6 +1,6 @@
 interface:
   display_name: "TeaCSS"
   short_description: "Write and configure predictable TeaCSS utilities"
-  default_prompt: "Use $teacss to configure TeaCSS and write valid utilities for this project."
+  default_prompt: "Use $teacss to inspect this project's TeaCSS setup, load only the references needed, and implement valid utilities."
 policy:
   allow_implicit_invocation: true

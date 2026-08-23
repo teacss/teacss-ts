@@ -210,7 +210,7 @@ Use only documentation distributed with this Skill:
   [build integrations](teacss/references/integrations.md).
 - Diagnose editor or generation behavior with
   [tooling](teacss/references/tooling.md).
-- Make design decisions — palette roles, type scales, elevation, layout
-  rhythm, motion, and accessible interaction — with
+- Translate approved interface decisions into TeaCSS — palette roles, type
+  scales, elevation, layout rhythm, motion, and accessible interaction — with
   [design](teacss/references/design.md) and its
   [component blueprints](teacss/references/patterns.md).
