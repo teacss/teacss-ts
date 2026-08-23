@@ -1513,8 +1513,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (cacheReset) this.clearRuntimeCaches(invalidateInFlight);
   }
 
-  private collectParentOrders(payload: readonly StringifiedUtil<Theme>[], target: Map<string, number>) {
-    for (const item of toArray(payload as StringifiedUtil<Theme>[]).filter(isStringifiedUtilTuple)) {
+  private collectValidatedParentOrders(payload: readonly StringifiedUtil<Theme>[], target: Map<string, number>) {
+    for (const item of payload) {
       const parent = item[3];
       const order = this._stringifiedParentOrders.get(item);
       if (parent != null && order != null) {
@@ -1537,27 +1537,24 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const sourceMeta = item[4];
     let meta: RuleMeta | undefined;
     if (sourceMeta) {
-      const descriptors = Object.getOwnPropertyDescriptors(sourceMeta);
-      if (materializeMeta) {
-        for (const key of Reflect.ownKeys(descriptors)) {
-          const descriptor = Object.getOwnPropertyDescriptor(sourceMeta, key);
-          if (!descriptor) {
-            delete descriptors[key as keyof typeof descriptors];
-            continue;
-          }
-          const value = "value" in descriptor ? descriptor.value : Reflect.get(sourceMeta, key);
-          descriptors[key as keyof typeof descriptors] = {
+      const descriptors = Object.create(null) as Record<PropertyKey, PropertyDescriptor>;
+      for (const key of Reflect.ownKeys(sourceMeta)) {
+        const sourceDescriptor = Object.getOwnPropertyDescriptor(sourceMeta, key);
+        if (!sourceDescriptor) continue;
+        let descriptor = sourceDescriptor;
+        if (materializeMeta) {
+          descriptor = {
             configurable: !!descriptor.configurable,
             enumerable: !!descriptor.enumerable,
-            value,
+            value: "value" in descriptor ? descriptor.value : Reflect.get(sourceMeta, key),
             writable: true,
           };
         }
+        if ((key === "prefix" || key === "autocomplete") && "value" in descriptor && Array.isArray(descriptor.value)) {
+          descriptor = { ...descriptor, value: [...toArray(descriptor.value)] };
+        }
+        descriptors[key] = descriptor;
       }
-      const prefix = descriptors.prefix;
-      if (prefix && "value" in prefix && Array.isArray(prefix.value)) prefix.value = [...toArray(prefix.value)];
-      const autocomplete = descriptors.autocomplete;
-      if (autocomplete && "value" in autocomplete && Array.isArray(autocomplete.value)) autocomplete.value = [...toArray(autocomplete.value)];
       meta = Object.defineProperties(Object.create(null), descriptors);
     }
 
@@ -1592,8 +1589,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return copied;
   }
 
-  private copyStringifiedUtils(items: readonly StringifiedUtil<Theme>[], transferMetadata: boolean, materializeMeta = false): StringifiedUtil<Theme>[] {
-    const sources = toArray(items as StringifiedUtil<Theme>[]).filter(isStringifiedUtilTuple);
+  private copyValidatedStringifiedUtils(items: readonly StringifiedUtil<Theme>[], transferMetadata: boolean, materializeMeta = false): StringifiedUtil<Theme>[] {
+    const sources = items;
     const copies = sources.map((item) => this.copyStringifiedUtil(item, transferMetadata, materializeMeta));
     if (transferMetadata) {
       const copiedBySource = new Map<StringifiedUtil<Theme>, StringifiedUtil<Theme>>();
@@ -1799,7 +1796,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     const generationCall = this._startingGenerationParse > 0;
     const result = await this.parseTokenInternal(raw, alias, generationCall, false);
-    return result && !generationCall ? this.copyStringifiedUtils(result, true) : result;
+    return result && !generationCall ? this.copyValidatedStringifiedUtils(result, true) : result;
   }
 
   private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, _retrying: boolean): Promise<StringifiedUtil<Theme>[] | undefined | null> {
@@ -1831,7 +1828,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (!compactItems || compactItems.length === 0) return compactItems;
       const cachedItems = compactItems.filter(isStringifiedUtilTuple);
       if (cachedItems.length > 0) {
-        if (!generationCall) this.collectParentOrders(cachedItems, this.parentOrders);
+        if (!generationCall) this.collectValidatedParentOrders(cachedItems, this.parentOrders);
         return cachedItems;
       }
       this.cache.delete(cacheKey);
@@ -1933,7 +1930,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
     }
     if (result?.length) {
-      if (!generationCall) this.collectParentOrders(result, this.parentOrders);
+      if (!generationCall) this.collectValidatedParentOrders(result, this.parentOrders);
       if (sharedCache) setBoundedMapValue(this.cache, cacheKey, result);
       return result;
     }
@@ -2083,20 +2080,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw) && !Object.hasOwn(config.rulesStaticMap, tokenConditionBase(raw))) appendOwn(unmatchedTokens, raw);
           continue;
         }
-        const generationPayload = this.copyStringifiedUtils(payload, true, true);
+        const generationPayload = this.copyValidatedStringifiedUtils(payload, true, true);
         positivePayloadCount++;
         if (retainedKeysUnchanged && !generationCache!.isRetained(raw)) retainedKeysUnchanged = false;
 
         if (matched instanceof Map) {
           matched.set(raw, {
-            data: this.copyStringifiedUtils(generationPayload, false),
+            data: this.copyValidatedStringifiedUtils(generationPayload, false),
             count: isCountableSet(tokens) ? tokens.getCount(raw) : -1,
           });
         } else {
           matched.add(raw);
         }
 
-        this.collectParentOrders(generationPayload, parentOrderUpdates);
+        this.collectValidatedParentOrders(generationPayload, parentOrderUpdates);
         for (const item of generationPayload) {
           appendOwn(generated, item);
           const parent = item[3] || "";
@@ -2126,7 +2123,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
         const preflightContext: PreflightContext<Theme> = {
           generator: this,
-          generated: this.copyStringifiedUtils(generated, false),
+          generated: this.copyValidatedStringifiedUtils(generated, false),
           theme: config.theme,
         };
 

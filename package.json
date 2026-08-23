@@ -17,6 +17,7 @@
     "audit:dependencies": "bun run scripts/audit-dependencies.mjs",
     "audit:learning": "bun run scripts/audit-story-learning.mjs",
     "audit:stories": "bun run scripts/audit-standard-stories.mjs",
+    "bench:generator": "bun packages-engine/core/bench/generate.bench.ts",
     "bench:merger": "bun packages-engine/classes/bench/merge.bench.ts",
     "bench:recipes": "bun packages-engine/classes/bench/recipe.bench.ts",
     "build": "node scripts/build.mjs",

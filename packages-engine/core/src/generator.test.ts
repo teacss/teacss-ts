@@ -682,6 +682,30 @@ test("public sparse cache payloads ignore inherited entries", async () => {
   expect((await generator.generate(["sparse"], { minify: true, preflights: false })).css).toEqual("");
 });
 
+test("generation validates each public cache tuple once before materialization", async () => {
+  const descriptorReads = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+  const cached: StringifiedUtil = [0, ".probe", "color:red;", undefined, undefined, undefined, undefined];
+  const observed = new Proxy(cached, {
+    getOwnPropertyDescriptor(target, property) {
+      if (property === "0") descriptorReads[0]++;
+      if (property === "1") descriptorReads[1]++;
+      if (property === "2") descriptorReads[2]++;
+      if (property === "3") descriptorReads[3]++;
+      if (property === "4") descriptorReads[4]++;
+      if (property === "5") descriptorReads[5]++;
+      if (property === "6") descriptorReads[6]++;
+      return Reflect.getOwnPropertyDescriptor(target, property);
+    },
+  });
+  const generator = await createGenerator();
+  generator.cache.set("probe", [observed]);
+
+  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".probe{color:red;}");
+  expect(descriptorReads).toEqual({ 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 });
+});
+
 test("public cache tuples cannot inherit their required output slots", async () => {
   const generator = await createGenerator({ rules: [["probe", { color: "safe" }]] });
   const tuple = new Array(7) as unknown as StringifiedUtil;
@@ -2560,6 +2584,26 @@ test("CSS materialization snapshots layer metadata before partitioning", async (
 
   expect(result.css).toEqual(".unstable{color:red;}");
   expect(layerReads).toEqual(1);
+});
+
+test("CSS materialization snapshots each metadata descriptor once", async () => {
+  let descriptorReads = 0;
+  const metadata = new Proxy(
+    { layer: "utilities" },
+    {
+      getOwnPropertyDescriptor(target, property) {
+        descriptorReads++;
+        return Reflect.getOwnPropertyDescriptor(target, property);
+      },
+    },
+  );
+  const generator = await createGenerator();
+  generator.cache.set("probe", [[0, ".probe", "color:red;", undefined, metadata, undefined, undefined]]);
+
+  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".probe{color:red;}");
+  expect(descriptorReads).toEqual(1);
 });
 
 test("generated results retain their resolved parent ordering", async () => {
