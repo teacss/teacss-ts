@@ -159,6 +159,15 @@ describe("animation-name", () => {
   });
 });
 
+it("suggests named and arbitrary animation-name forms", async () => {
+  const autocomplete = createAutocomplete((await testerPromise).generator);
+  const suggestions = await autocomplete.suggest("animation-name:");
+
+  expect(suggestions.includes("animation-name:none")).toEqual(true);
+  expect(suggestions.includes("animation-name:spin")).toEqual(true);
+  expect(suggestions.includes("animation-name:[]")).toEqual(true);
+});
+
 describe("animation-duration", () => {
   assertRule("animation-duration:1s", ".animation-duration\\:1s{animation-duration:1s;}");
   assertRule("animation-duration:150", ".animation-duration\\:150{animation-duration:150ms;}");

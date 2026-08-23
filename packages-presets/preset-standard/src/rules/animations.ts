@@ -185,7 +185,7 @@ export const animations: Rule<Theme>[] = [
   [/^animation-play:(.+)$/, ([, v]) => ({ "animation-play-state": resolveKeywordList(v, animationPlayValues) })],
   // animation-name:<value> — references one or more already-defined @keyframes names.
   // Resource generation belongs only to named `animation:<name>` theme utilities.
-  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": resolveAnimationName(v) })],
+  [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": resolveAnimationName(v) }), { autocomplete: ["animation-name:none", "animation-name:$animation.keyframes", "animation-name:[]"] }],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": resolveNonnegativeTime(d, ["auto"]) }), { autocomplete: "animation-duration:<time>" }],
   [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": resolveTime(d) }), { autocomplete: "animation-delay:<time>" }],

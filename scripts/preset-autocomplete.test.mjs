@@ -4,6 +4,7 @@ import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
 import { presetArticles } from "@teacss/preset-articles";
 import { presetStandard } from "@teacss/preset-standard";
+import { categories } from "../stories/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
 // Shared across the enumerate-based tests: building the full suggestion index is
@@ -155,6 +156,15 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 
     expect([...missingPrefixes].sort()).toEqual([]);
   });
+
+  it("keeps every published value prefix discoverable through autocomplete", async () => {
+    const autocomplete = await autocompletePromise;
+    const prefixes = [...new Set(Object.values(categories).flatMap((groups) => groups.flatMap((group) => (group.bare ? [] : group.prefixes))))].sort();
+    const suggestions = await Promise.all(prefixes.map((prefix) => autocomplete.suggest(`${prefix}:`)));
+    const missingPrefixes = prefixes.filter((_, index) => suggestions[index].length === 0);
+
+    expect(missingPrefixes).toEqual([]);
+  }, 15_000);
 
   it("keeps complete suggestions aligned with tokens that emit CSS", async () => {
     const generator = await generatorPromise;
