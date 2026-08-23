@@ -111,7 +111,7 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
 
   let resolvedEntry: Awaited<ReturnType<typeof resolveEntryConfig>>;
   try {
-    resolvedEntry = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
+    resolvedEntry = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry), entry);
   } catch (error) {
     addPresetSourcesToError(error, [entry]);
     throw error;

@@ -171,6 +171,8 @@ function sameSpecifiers(left: readonly string[], right: readonly string[]): bool
 export interface GenerateEntryCssOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
   base: string;
+  /** Entry filename, when known, so local `@import` cycles include the root identity. */
+  entryFile?: string;
   /** Read scanned content for include/exclude globs. Omit when `contents` is given. */
   readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
   /** Inline content (tests / programmatic use) — skips `readSources`. */
@@ -184,7 +186,7 @@ export interface GenerateEntryCssOptions {
  * utility count. Optimization (lightningcss) is the caller's step.
  */
 export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; hasPreset: boolean }> {
-  return generateEntryCssWithState(entryCss, options, await resolveEntryGenerator(entryCss, options.base));
+  return generateEntryCssWithState(entryCss, options, await resolveEntryGenerator(entryCss, options.base, options.entryFile));
 }
 
 interface GeneratorSnapshot {
@@ -272,9 +274,9 @@ async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadC
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
-async function resolveEntryGenerator(entryCss: string, base: string): Promise<EntryGeneratorSnapshot> {
+async function resolveEntryGenerator(entryCss: string, base: string, entryFile?: string): Promise<EntryGeneratorSnapshot> {
   const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
-  const { config, sources, unknown } = await resolveEntryConfig(entryCss, base);
+  const { config, sources, unknown } = await resolveEntryConfig(entryCss, base, entryFile);
   return { generator: await createGenerator(config), sources, unknown, hasPreset: Boolean(config.presets?.length) };
 }
 
@@ -372,7 +374,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // non-entry files resolve against the fresh config in watch/dev.
         if (isEntry) {
           if (hasEntryConfig) {
-            entryGenerator = resolveEntryGenerator(code, entryBase)
+            entryGenerator = resolveEntryGenerator(code, entryBase, entryId)
               .then((state) => {
                 resolvedEntryGenerator = {
                   ...state,
@@ -449,7 +451,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // Entry-owned preset/source/custom/shortcut directives use the inline
         // path; a safelist-only entry augments the programmatic/discovered config.
         if (hasEntryConfig) {
-          const state = entryGenerator ? await entryGenerator : await resolveEntryGenerator(working, entryBase);
+          const state = entryGenerator ? await entryGenerator : await resolveEntryGenerator(working, entryBase, entryId);
           ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }, state));
           try {
             resolvedPackagePresetDependencies = packagePresetDependencies(currentPackagePresetSpecifiers, entryBase);

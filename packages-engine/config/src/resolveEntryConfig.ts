@@ -76,10 +76,11 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
  * entry and its `@import`s win shortcut name conflicts while safelist
  * tokens accumulate, and the matched files join `sources`.
  * `base` is the entry file's directory (for `@preset` relative specifiers and
- * `@import` resolution).
+ * `@import` resolution). Pass `entryFile` when the CSS has a filesystem identity
+ * so an imported file that points back to the root entry closes the cycle.
  */
-export async function resolveEntryConfig(entryCss: string, base: string): Promise<ResolveEntryResult> {
-  const imports = expandEntryImports(entryCss, base);
+export async function resolveEntryConfig(entryCss: string, base: string, entryFile?: string): Promise<ResolveEntryResult> {
+  const imports = expandEntryImports(entryCss, base, entryFile);
   const entry = parseEntry(imports.css);
 
   const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files)]);

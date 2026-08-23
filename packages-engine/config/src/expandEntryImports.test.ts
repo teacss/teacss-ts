@@ -60,6 +60,20 @@ describe("resolveEntryConfig — @import following", () => {
     expect(sources).toEqual([join(dir, "a.css"), join(dir, "b.css")]);
   });
 
+  test("does not parse the root entry again when an imported file points back to it", async () => {
+    const dir = fixtureDir("teacss-import-root-cycle-");
+    const entry = join(dir, "index.css");
+    const entryCss = '@import "./child.css";\n@preset "./preset.mjs";\n@teacss;';
+    writeFileSync(entry, entryCss);
+    writeFileSync(join(dir, "child.css"), '@import "./index.css";\n');
+    writeFileSync(join(dir, "preset.mjs"), 'export default { name: "root-cycle" };\n');
+
+    const { config, sources } = await resolveEntryConfig(entryCss, dir, entry);
+
+    expect(config.presets?.length).toEqual(1);
+    expect(sources.includes(entry)).toEqual(false);
+  });
+
   test("expands a duplicate import once", async () => {
     const dir = fixtureDir("teacss-import-dupe-");
     writeFileSync(join(dir, "a.css"), '@shortcut once "p:1";\n');

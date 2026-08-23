@@ -5,6 +5,8 @@ import { generateSources } from "@teacss/runtime/source-generation";
 export interface GenerateEntryOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
   base: string;
+  /** Entry filename, when known, so local `@import` cycles include the root identity. */
+  entryFile?: string;
   /** Read scanned content for the given include/exclude globs. Omit when `contents` is given. */
   readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
   /** Inline content to extract utilities from — skips `readSources` (tests / programmatic use). */
@@ -38,8 +40,8 @@ export interface GenerateEntryResult {
  * is integration-layer orchestration.
  */
 export async function generateEntry(entryCss: string, options: GenerateEntryOptions): Promise<GenerateEntryResult> {
-  const { base, readSources, contents } = options;
-  const resolved = await resolveEntryConfig(entryCss, base);
+  const { base, entryFile, readSources, contents } = options;
+  const resolved = await resolveEntryConfig(entryCss, base, entryFile);
   const generator = await createGenerator(resolved.config);
 
   const includes: string[] = [];

@@ -144,8 +144,9 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
  * file relative to the importing file. Everything else (URLs, protocol paths,
  * conditional imports, missing files) stays a native `@import`.
  */
-export function expandEntryImports(css: string, base: string): ExpandedEntryImports {
+export function expandEntryImports(css: string, base: string, entryFile?: string): ExpandedEntryImports {
   if (!css.includes("@import")) return { css, files: [] };
   const files: string[] = [];
-  return { css: expand(css, base, new Set(), files, 0), files };
+  const visited = new Set(entryFile ? [resolve(base, entryFile)] : []);
+  return { css: expand(css, base, visited, files, 0), files };
 }

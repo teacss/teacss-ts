@@ -84,7 +84,10 @@ specifier, the supported exact, extension, and directory-index candidates are
 retained, so creating a file such as `missing.ts` also triggers recovery.
 Consumers that resolve current in-memory CSS through `resolveEntryConfig` can
 use `getConfigSourcesFromError(error)` to retain the same bounded missing-file
-candidates while keeping their own last-valid config snapshot.
+candidates while keeping their own last-valid config snapshot. When that CSS
+has a filesystem identity, pass its filename as the third argument so an
+imported file that points back to the root entry is deduplicated as part of the
+same cycle.
 
 `parseEntry`, `scanTopLevelAtRules`, `scanCustomBlocks`, and `diagnoseCustom`
 expose the same structural CSS-entry parsing used by build and editor
