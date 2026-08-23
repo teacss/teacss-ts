@@ -54,7 +54,10 @@ Studio Code color picker.
 ### References and diagnostics
 
 Use **Find All References** to locate equivalent uses of a TeaCSS utility in
-the current document. In CSS documents, the extension reports focused
+every file covered by the active entry's `@source` graph. Use **TeaCSS:
+Normalize Classes** to order confirmed TeaCSS utilities by the generator's
+actual CSS order while leaving unrelated framework or application classes in
+place. In CSS documents, the extension reports focused
 diagnostics for `@custom` variables that cannot be registered, such as an
 unknown theme namespace or an invalid color step.
 
@@ -159,6 +162,8 @@ decorator and the TeaCSS color preview setting:
 | --- | --- |
 | `TeaCSS: Reload` | Reload the active TeaCSS configuration without restarting the language server. |
 | `TeaCSS: Restart Language Server` | Stop and restart the language server, including when automatic project discovery is not applicable. |
+| `TeaCSS: Show Project Status` | Show the resolved entry, presets, source coverage, vocabulary counts, and setup issues. |
+| `TeaCSS: Normalize Classes` | Canonically order confirmed utilities in `class` and `className` values without moving unknown classes. |
 
 Run commands from the **Command Palette**. The TeaCSS status bar item indicates
 whether the language server is waiting, starting, running, or has failed to

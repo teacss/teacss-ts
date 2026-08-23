@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { cartesian, searchAttrKey, searchUsageBoundary } from "@teacss/autocomplete";
+import { cartesian, searchAttrContext, searchAttrKey, searchUsageBoundary } from "@teacss/autocomplete";
 
 describe("searchUsageBoundary", () => {
   it("works", () => {
@@ -147,6 +147,11 @@ describe("searchAttrKey", () => {
 
     expect(searchAttrKey(content, content.length)).toEqual(undefined);
   }, 1_000);
+});
+
+it("returns the active attribute value start for editor transformations", () => {
+  const content = '<div class="p:4 d:flex';
+  expect(searchAttrContext(content, content.length)).toEqual({ key: "class", valueStart: 12 });
 });
 
 it("cartesian", () => {

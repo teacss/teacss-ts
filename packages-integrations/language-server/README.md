@@ -21,8 +21,10 @@ host.
 teacss-language-server --stdio
 ```
 
-It provides completion, hover previews, color support, references, diagnostics,
-Quick Fixes, and token-level semantic highlighting.
+It provides completion, hover previews, color support, workspace-wide
+references, diagnostics, Quick Fixes, canonical class-value edits, and
+token-level semantic highlighting. Editor adapters can request class edits
+through `teacss/normalizeClasses`; the resolved edits preserve unknown classes.
 
 Settings live under the `teacss` namespace, including `teacss.syntaxHighlight`,
 `teacss.colorPreview`, and `teacss.autocomplete.maxItems`.

@@ -164,4 +164,6 @@ The CLI does not select Standard implicitly. When running without a CSS entry,
 pass `--preset standard` explicitly. Use `--check` to print the resolved entry,
 presets, source globs, rule count, and shortcut count without generating CSS.
 
-Class sorting is an editor feature, not a CLI command.
+Class sorting is an editor feature, not a CLI command. In VS Code, run
+**TeaCSS: Normalize Classes**; it orders confirmed utilities by generated CSS
+order without moving unrelated classes.

@@ -364,11 +364,19 @@ async function handleProjectStatus(params: { uri?: string }) {
   return service.getProjectStatus(doc);
 }
 
+async function handleNormalizeClasses(params: { uri: string }) {
+  await waitForInitialSetup();
+  if (!service) return [];
+  const doc = documents.get(params.uri);
+  return doc ? service.getClassNameEdits(doc) : [];
+}
+
 // Custom requests under the `teacss/*` namespace.
 connection.onRequest("teacss/reloadConfig", handleReloadConfig);
 connection.onRequest("teacss/getMatchedCount", handleGetMatchedCount);
 connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
 connection.onRequest("teacss/projectStatus", handleProjectStatus);
+connection.onRequest("teacss/normalizeClasses", handleNormalizeClasses);
 
 /** Compute + push entry and confirmed-token diagnostics for a document. */
 async function publishDiagnostics(doc: TextDocument) {

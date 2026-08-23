@@ -1,10 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { dirname } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
-import { createAutocomplete, searchAttrKey } from "@teacss/autocomplete";
+import { createAutocomplete, searchAttrContext, searchAttrKey } from "@teacss/autocomplete";
 import { diagnoseCustom, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { diagnoseUnmatchedToken, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, tokenConditionBase } from "@teacss/core";
+import { defaultFilesystemGlobs } from "@teacss/runtime";
+import { DEFAULT_SOURCE_IGNORE } from "@teacss/runtime/source-generation";
+import { glob } from "tinyglobby";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import type { CodeAction, Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
+import type { CodeAction, Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend, TextEdit } from "vscode-languageserver-types";
 import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
@@ -66,6 +72,21 @@ function syntaxRepairCandidates(token: string) {
   }
 
   return candidates;
+}
+
+function attributeValueEnd(code: string, valueStart: number) {
+  const quote = code[valueStart - 1];
+  if (quote === '"' || quote === "'") {
+    for (let index = valueStart; index < code.length; index++) {
+      if (code[index] === "\\") index++;
+      else if (code[index] === quote) return index;
+    }
+    return code.length;
+  }
+
+  let end = valueStart;
+  while (end < code.length && !/[\s>]/.test(code[end])) end++;
+  return end;
 }
 
 async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
@@ -481,6 +502,49 @@ export class TeacssLanguageService {
     };
   }
 
+  /** Canonical class-value edits ordered by the generator's actual CSS output. */
+  async getClassNameEdits(doc: TextDocument): Promise<TextEdit[]> {
+    const target = await this.resolveTargetContext(doc);
+    if (!target) return [];
+
+    const { ctx, id, code, doc: snapshot } = target;
+    const extracted = (await extractorSplit.extract?.({ code, id, generator: ctx.generator } as never)) ?? [];
+    const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);
+    const positions = getMatchedPositions(code, candidates, [], { excludeRanges: getIdeCommentRanges(code, id) });
+    const values = new Map<number, number>();
+
+    for (const [start, end] of positions) {
+      const attribute = searchAttrContext(code, Math.max(start + 1, end - 1));
+      const key = attribute?.key.toLowerCase();
+      if (!attribute || !(key?.endsWith("class") || key?.endsWith("classname"))) continue;
+      values.set(attribute.valueStart, attributeValueEnd(code, attribute.valueStart));
+    }
+
+    const ranges = Array.from(values, ([start, end]) => ({ end, start, tokens: code.slice(start, end).match(/\S+/g) ?? [] })).filter((value) => value.tokens.length > 1);
+    const allTokens = Array.from(new Set(ranges.flatMap((value) => value.tokens)));
+    if (!allTokens.length) return [];
+
+    const generated = await ctx.generator.generate(new Set(allTokens), { extendedInfo: true, preflights: false, safelist: false });
+    const css = generated.css;
+    const order = new Map<string, number>();
+    for (const [token, info] of generated.matched) {
+      const cssPositions = info.data.map((item) => (item[1] ? css.indexOf(item[1]) : -1)).filter((index) => index >= 0);
+      order.set(token, cssPositions.length ? Math.min(...cssPositions) : (info.data[0]?.[0] ?? Number.MAX_SAFE_INTEGER));
+    }
+
+    const edits: TextEdit[] = [];
+    for (const value of ranges) {
+      const recognized = value.tokens.filter((token) => generated.matched.has(token));
+      if (recognized.length < 2) continue;
+      recognized.sort((left, right) => (order.get(left) ?? Number.MAX_SAFE_INTEGER) - (order.get(right) ?? Number.MAX_SAFE_INTEGER) || (left < right ? -1 : left > right ? 1 : 0));
+      let next = 0;
+      const normalized = value.tokens.map((token) => (generated.matched.has(token) ? recognized[next++] : token)).join(" ");
+      if (normalized === code.slice(value.start, value.end)) continue;
+      edits.push({ range: { start: snapshot.positionAt(value.start), end: snapshot.positionAt(value.end) }, newText: normalized });
+    }
+    return edits;
+  }
+
   /** Hover documentation (rendered CSS) for the token under `position`. */
   async getHover(doc: TextDocument, position: Position): Promise<Hover | null> {
     const feature = "hover";
@@ -628,8 +692,35 @@ export class TeacssLanguageService {
     const name = matched[2];
 
     const names = new Set(ctx.generator.getCachedEquivalentTokens(name));
+    const entry = ctx.getConfigFileList().find((source) => isCssId(source));
+    const configuredPatterns = ctx.generator.config.content?.filesystem;
+    const patterns = configuredPatterns ?? defaultFilesystemGlobs;
+    const includes = patterns.filter((pattern) => !pattern.startsWith("!"));
+    const excludes = patterns.filter((pattern) => pattern.startsWith("!")).map((pattern) => pattern.slice(1));
+    const files = includes.length
+      ? await glob(includes, {
+          cwd: entry ? dirname(entry) : ctx.root,
+          absolute: true,
+          expandDirectories: false,
+          ignore: configuredPatterns === undefined ? [...DEFAULT_SOURCE_IGNORE, ...excludes] : excludes,
+        })
+      : [];
+    if (!files.includes(id)) files.unshift(id);
 
-    return positions.filter((i) => names.has(i[2])).map((i) => ({ uri: doc.uri, range: { start: snapshot.positionAt(i[0]), end: snapshot.positionAt(i[1]) } }));
+    const locations = await mapLimit(Array.from(new Set(files)), 16, async (file) => {
+      let fileCode: string;
+      try {
+        fileCode = file === id ? code : await readFile(file, "utf8");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+        throw error;
+      }
+      const fileDoc = file === id ? snapshot : TextDocument.create(pathToFileURL(file).href, "", 0, fileCode);
+      const filePositions = await getMatchedPositionsFromDoc(ctx.generator, fileCode, file, settings.strictAnnotationMatch);
+      return filePositions.filter((item) => names.has(item[2])).map((item) => ({ uri: fileDoc.uri, range: { start: fileDoc.positionAt(item[0]), end: fileDoc.positionAt(item[1]) } }));
+    });
+
+    return locations.flat();
   }
 
   /** Completion list for the cursor `position`. */

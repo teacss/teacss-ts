@@ -366,7 +366,7 @@ export async function build(_options: CliOptions): Promise<void[] | CliWatchSess
       let operationError: unknown;
       try {
         await ctx.reloadConfig();
-        await applyFallbackPreset(ctx, _options.preset ?? "standard");
+        if (_options.preset) await applyStandalonePreset(ctx, _options.preset);
         const newOptions = await resolveOptions(_options, ctx.generator.config, ctx);
         Object.assign(options, newOptions);
         await parseEntries(options, fileCache);

@@ -1,6 +1,7 @@
 import { afterAll, afterEach, beforeEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { type ContextLogger, defaultSettings, type ServerSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
@@ -413,6 +414,38 @@ it("does not treat conditioned tokens as equivalent references", async () => {
   const references = await service.getReferences(doc, doc.positionAt(first + 1));
 
   expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([first, last]);
+});
+
+it("finds equivalent references across files in the active @source graph", async () => {
+  const { root, service } = await createWorkspace();
+  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@teacss;\n');
+  await service.contextManager.reload();
+  const first = path.join(root, "src", "First.tsx");
+  const second = path.join(root, "src", "Second.tsx");
+  await mkdir(path.dirname(first), { recursive: true });
+  await writeFile(first, '<div className="p:4" />\n');
+  await writeFile(second, '<span className="p:4" />\n');
+  const doc = TextDocument.create(pathToFileURL(first).href, "typescriptreact", 1, '<div className="p:4" />\n');
+
+  const references = await service.getReferences(doc, doc.positionAt(doc.getText().indexOf("p:4") + 1));
+  expect(references?.map((reference) => reference.uri).sort()).toEqual([pathToFileURL(first).href, pathToFileURL(second).href].sort());
+});
+
+it("normalizes confirmed TeaCSS tokens without moving unrelated classes", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = 'const example = \'class="text-color:red-500 p:4 d:flex"\';\n<div class="text-color:red-500 p:4 external d:flex" />\n';
+  const doc = makeDoc(root, code);
+
+  const edits = await service.getClassNameEdits(doc);
+  expect(edits).toEqual([
+    {
+      range: {
+        start: doc.positionAt(code.lastIndexOf('"text-color:red-500') + 1),
+        end: doc.positionAt(code.lastIndexOf('" />')),
+      },
+      newText: "p:4 d:flex external text-color:red-500",
+    },
+  ]);
 });
 
 it("refreshes autocomplete when the live match type changes", async () => {

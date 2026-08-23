@@ -35,6 +35,11 @@
         "command": "teacss.showProjectStatus",
         "title": "Show Project Status",
         "category": "TeaCSS"
+      },
+      {
+        "command": "teacss.normalizeClasses",
+        "title": "Normalize Classes",
+        "category": "TeaCSS"
       }
     ],
     "configuration": {

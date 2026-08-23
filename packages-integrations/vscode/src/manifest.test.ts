@@ -16,7 +16,7 @@ test("activates only for supported documents", () => {
 });
 
 test("contributes the project-status command used by the status bar", () => {
-  expect(manifest.contributes.commands.map((command: { command: string }) => command.command)).toEqual(["teacss.reload", "teacss.restart", "teacss.showProjectStatus"]);
+  expect(manifest.contributes.commands.map((command: { command: string }) => command.command)).toEqual(["teacss.reload", "teacss.restart", "teacss.showProjectStatus", "teacss.normalizeClasses"]);
 });
 
 test("participates in fixed workspace versioning without becoming an npm package", () => {

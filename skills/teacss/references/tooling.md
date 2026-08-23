@@ -56,6 +56,12 @@ Click the TeaCSS status-bar item or run **TeaCSS: Show Project Status** to
 inspect the resolved entry, presets, source globs, active-file coverage,
 matched and unmatched counts, rules, shortcuts, and setup issues.
 
+Use **Find All References** on a matched utility to search equivalent tokens
+through every file in the active entry's `@source` graph. Use **TeaCSS:
+Normalize Classes** to order confirmed TeaCSS utilities by generated CSS order.
+The normalizer only edits recognized `class` and `className` values and leaves
+unrelated classes in their original slots.
+
 If completion is empty, confirm:
 
 1. The CSS entry is discoverable and contains `@teacss;`.

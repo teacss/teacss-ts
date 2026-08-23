@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { commands, type Disposable, type ExtensionContext, type LogOutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
+import { commands, type Disposable, type ExtensionContext, type LogOutputChannel, Position, Range, StatusBarAlignment, type StatusBarItem, WorkspaceEdit, window, workspace } from "vscode";
 import type { LanguageClient } from "vscode-languageclient/node";
 import { createProjectGate, type ProjectGate } from "./project-gate";
 
@@ -117,6 +117,29 @@ export async function activate(context: ExtensionContext): Promise<void> {
         }
         const summary = project.issues.length ? `TeaCSS: ${project.issues.length} project issue${project.issues.length === 1 ? "" : "s"}` : `TeaCSS: project ready · ${project.matchedCount} matched · ${project.unmatchedCount} unmatched`;
         window.showInformationMessage(summary);
+      });
+    }),
+    commands.registerCommand("teacss.normalizeClasses", async () => {
+      await enqueueClientLifecycle(async () => {
+        if (!client && projectGate?.probe()) await startClient();
+        const document = window.activeTextEditor?.document;
+        if (!client || !document) {
+          window.showInformationMessage("TeaCSS: no active project document");
+          return;
+        }
+
+        const edits = await client.sendRequest<Array<{ range: { start: Position; end: Position }; newText: string }>>("teacss/normalizeClasses", { uri: document.uri.toString() });
+        if (!edits.length) {
+          window.showInformationMessage("TeaCSS: classes already normalized");
+          return;
+        }
+
+        const workspaceEdit = new WorkspaceEdit();
+        for (const edit of edits) {
+          workspaceEdit.replace(document.uri, new Range(new Position(edit.range.start.line, edit.range.start.character), new Position(edit.range.end.line, edit.range.end.character)), edit.newText);
+        }
+        await workspace.applyEdit(workspaceEdit);
+        window.showInformationMessage(`TeaCSS: normalized ${edits.length} class value${edits.length === 1 ? "" : "s"}`);
       });
     }),
   );
