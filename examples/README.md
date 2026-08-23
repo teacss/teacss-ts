@@ -11,6 +11,8 @@ nearby for side-by-side integration comparison.
 - `react-rsbuild`: React + Rsbuild using `@teacss/rsbuild`.
 - `react-next`: React + Next.js using `@teacss/postcss` in string form.
 - `astro-basic`: Astro using `@teacss/astro`.
+- `bun-build`: Bun's programmatic bundler using `@teacss/bun`.
+- `cli-standalone`: Plain HTML with a standalone stylesheet from `@teacss/cli`.
 - `react-tailwind`: React + Tailwind comparison fixture.
 - `astro-tailwind`: Astro + Tailwind comparison fixture.
 

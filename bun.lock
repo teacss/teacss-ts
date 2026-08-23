@@ -64,6 +64,24 @@
         "typescript": "^7.0.2",
       },
     },
+    "examples/bun-build": {
+      "name": "@example/bun-build",
+      "dependencies": {
+        "teacss": "workspace:*",
+      },
+      "devDependencies": {
+        "@teacss/bun": "workspace:*",
+      },
+    },
+    "examples/cli-standalone": {
+      "name": "@example/cli-standalone",
+      "dependencies": {
+        "teacss": "workspace:*",
+      },
+      "devDependencies": {
+        "@teacss/cli": "workspace:*",
+      },
+    },
     "examples/react-next": {
       "name": "@example/react-next",
       "dependencies": {
@@ -300,6 +318,7 @@
         "@teacss/runtime": "workspace:*",
         "magic-string": "catalog:",
         "prettier": "catalog:",
+        "unplugin-utils": "catalog:",
         "vscode-languageserver-textdocument": "catalog:",
         "vscode-languageserver-types": "catalog:",
       },
@@ -846,6 +865,10 @@
     "@example/astro-basic": ["@example/astro-basic@workspace:examples/astro-basic"],
 
     "@example/astro-tailwind": ["@example/astro-tailwind@workspace:examples/astro-tailwind"],
+
+    "@example/bun-build": ["@example/bun-build@workspace:examples/bun-build"],
+
+    "@example/cli-standalone": ["@example/cli-standalone@workspace:examples/cli-standalone"],
 
     "@example/react-next": ["@example/react-next@workspace:examples/react-next"],
 

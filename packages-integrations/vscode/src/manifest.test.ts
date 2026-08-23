@@ -15,6 +15,10 @@ test("activates only for supported documents", () => {
   expect(manifest.activationEvents).toEqual(DOCUMENT_LANGUAGES.map((language) => `onLanguage:${language}`));
 });
 
+test("contributes the project-status command used by the status bar", () => {
+  expect(manifest.contributes.commands.map((command: { command: string }) => command.command)).toEqual(["teacss.reload", "teacss.restart", "teacss.showProjectStatus", "teacss.normalizeClasses"]);
+});
+
 test("participates in fixed workspace versioning without becoming an npm package", () => {
   expect(nxConfig.release.projects.includes("@teacss/vscode")).toEqual(true);
   expect(manifest.version).toEqual(workspaceManifest.version);
@@ -39,7 +43,7 @@ test("semantic token colors are scoped to TeaCSS tokens", () => {
 });
 
 test("configuration only exposes settings consumed by the extension or server", () => {
-  expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight"]);
+  expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight", "teacss.unmatchedDiagnostics"]);
 });
 
 test("color preview controls document and completion swatches", () => {

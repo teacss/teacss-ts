@@ -1,0 +1,15 @@
+{
+  "name": "@example/bun-build",
+  "private": true,
+  "homepage": "https://css.teasim.com",
+  "type": "module",
+  "scripts": {
+    "build": "bun run build.ts"
+  },
+  "dependencies": {
+    "teacss": "workspace:*"
+  },
+  "devDependencies": {
+    "@teacss/bun": "workspace:*"
+  }
+}

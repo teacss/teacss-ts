@@ -30,6 +30,7 @@ const MIN_SHARED_AFFIX = 4;
  */
 const MIN_SINGLE_SEGMENT_AFFIX = 6;
 const UNKNOWN_PREFIX_GATE: NearMissGate = { minAffix: MIN_SHARED_AFFIX, maxDistance: 1, minDistanceLength: 6, segmentAffix: true };
+const CONFIRMED_UNKNOWN_PREFIX_GATE: NearMissGate = { minAffix: 3, maxDistance: 1, minDistanceLength: 0, segmentAffix: false };
 const KNOWN_PREFIX_VALUE_GATE: NearMissGate = { minAffix: 3, maxDistance: MAX_EDIT_DISTANCE, minDistanceLength: 0, segmentAffix: false };
 /** Unknown prefixes shorter than this never enter the near-miss scan: object
  * literals (`a:1`) and single-letter noise would otherwise match everything. */
@@ -200,7 +201,7 @@ function nearMissScore(written: string, candidate: string, gate: NearMissGate): 
  * full of `word:word` shapes, and silence beats noise when no known or
  * near-known prefix is involved.
  */
-export function diagnoseUnmatchedToken(token: string, config: SuggestionSource): string[] | undefined {
+export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, options: { confirmedIntent?: boolean } = {}): string[] | undefined {
   const base = tokenConditionBase(token);
   const separator = base.indexOf(":");
   if (separator <= 0) return undefined;
@@ -219,12 +220,12 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource):
       if (score !== undefined) ranked.push({ suggestion: `${prefix}:${known}`, score });
     }
   } else {
-    if (prefix.length < MIN_UNKNOWN_PREFIX_LENGTH) return undefined;
+    if (!options.confirmedIntent && prefix.length < MIN_UNKNOWN_PREFIX_LENGTH) return undefined;
     // Unknown prefix: suggest near-miss prefixes, preferring ones that carry
     // the written value.
     const candidates = new Set([...prefixValues.keys(), ...dynamicPrefixes]);
     for (const candidate of candidates) {
-      const score = nearMissScore(prefix, candidate, UNKNOWN_PREFIX_GATE);
+      const score = nearMissScore(prefix, candidate, options.confirmedIntent ? CONFIRMED_UNKNOWN_PREFIX_GATE : UNKNOWN_PREFIX_GATE);
       if (score === undefined) continue;
       const carriesValue = prefixValues.get(candidate)?.has(value) || dynamicPrefixes.has(candidate);
       ranked.push({ suggestion: `${candidate}:${value}`, score: carriesValue ? score : score + 10 });

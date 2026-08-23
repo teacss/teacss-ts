@@ -26,6 +26,7 @@ Useful settings:
 {
   "teacss.syntaxHighlight": true,
   "teacss.strictAnnotationMatch": false,
+  "teacss.unmatchedDiagnostics": true,
   "teacss.colorPreview": false,
   "teacss.remToPxPreview": true,
   "teacss.remToPxRatio": 16,
@@ -40,9 +41,26 @@ Useful settings:
 monorepos where automatic project discovery is ambiguous. Prefix completion is
 the predictable default; fuzzy matching is optional.
 
+Unmatched-token editor diagnostics are enabled by default only inside
+recognized `class` and `className` attributes. They underline tokens that emit
+no CSS and offer valid near-miss replacements as Quick Fixes, including common
+syntax migrations such as `p-4` → `p:4` and `hover:p:4` → `p:4@hover`. Set
+`teacss.unmatchedDiagnostics` to `false` to disable them. Build diagnostics
+remain separately controlled by the `unmatched` config or CLI option below.
+
 Use **TeaCSS: Reload** after changing or moving the CSS entry. Use
 **TeaCSS: Restart Language Server** when the server process failed to start or
 retained stale state.
+
+Click the TeaCSS status-bar item or run **TeaCSS: Show Project Status** to
+inspect the resolved entry, presets, source globs, active-file coverage,
+matched and unmatched counts, rules, shortcuts, and setup issues.
+
+Use **Find All References** on a matched utility to search equivalent tokens
+through every file in the active entry's `@source` graph. Use **TeaCSS:
+Normalize Classes** to order confirmed TeaCSS utilities by generated CSS order.
+The normalizer only edits recognized `class` and `className` values and leaves
+unrelated classes in their original slots.
 
 If completion is empty, confirm:
 
@@ -96,11 +114,8 @@ suggestions compute lazily on first read.
 
 ## Vite inspector
 
-Install the development-only inspector:
-
-```sh
-bun add -d @teacss/inspector
-```
+Install `@teacss/inspector` as a development dependency with the project's
+package manager.
 
 ```ts
 import { pluginInspector } from "@teacss/inspector";

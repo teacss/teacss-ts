@@ -1,0 +1,3 @@
+@preset "standard";
+@source "./src/**/*.ts";
+@teacss;

@@ -19,7 +19,7 @@ export function searchUsageBoundary(line: string, index: number, attributify = t
   if (/(?:^|[\s;{])@apply$/.test(codeBeforeToken)) return { content: line.slice(start, end), start, end };
 }
 
-interface AttrAssignment {
+export interface AttrAssignment {
   key: string;
   valueStart: number;
 }
@@ -190,6 +190,11 @@ function searchAttrAssignment(content: string, cursor: number): AttrAssignment |
 
 export function searchAttrKey(content: string, cursor: number) {
   return searchAttrAssignment(content, cursor)?.key;
+}
+
+/** Attribute key and value start at an active editor position. */
+export function searchAttrContext(content: string, cursor: number) {
+  return searchAttrAssignment(content, cursor);
 }
 
 export function cartesian<T>(arr: T[][]): T[][] {

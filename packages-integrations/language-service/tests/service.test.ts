@@ -1,8 +1,9 @@
 import { afterAll, afterEach, beforeEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
+import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { type ContextLogger, defaultSettings, type ServerSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
 
 function noop() {}
@@ -415,6 +416,40 @@ it("does not treat conditioned tokens as equivalent references", async () => {
   expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([first, last]);
 });
 
+it("finds equivalent references across files in the active @source graph", async () => {
+  const { root, service } = await createWorkspace();
+  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@source "!./src/**/*.test.tsx";\n@teacss;\n');
+  await service.contextManager.reload();
+  const first = path.join(root, "src", "First.tsx");
+  const second = path.join(root, "src", "Second.tsx");
+  const excluded = path.join(root, "src", "Excluded.test.tsx");
+  await mkdir(path.dirname(first), { recursive: true });
+  await writeFile(first, '<div className="p:4" />\n');
+  await writeFile(second, '<span className="p:4" />\n');
+  await writeFile(excluded, '<aside className="p:4" />\n');
+  const doc = TextDocument.create(pathToFileURL(first).href, "typescriptreact", 1, '<div className="p:4" />\n');
+
+  const references = await service.getReferences(doc, doc.positionAt(doc.getText().indexOf("p:4") + 1));
+  expect(references?.map((reference) => reference.uri).sort()).toEqual([pathToFileURL(first).href, pathToFileURL(second).href].sort());
+});
+
+it("normalizes confirmed TeaCSS tokens without moving unrelated classes", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = 'const example = \'class="text-color:red-500 p:4 d:flex"\';\n<div class="text-color:red-500 p:4 external d:flex" />\n';
+  const doc = makeDoc(root, code);
+
+  const edits = await service.getClassNameEdits(doc);
+  expect(edits).toEqual([
+    {
+      range: {
+        start: doc.positionAt(code.lastIndexOf('"text-color:red-500') + 1),
+        end: doc.positionAt(code.lastIndexOf('" />')),
+      },
+      newText: "p:4 d:flex external text-color:red-500",
+    },
+  ]);
+});
+
 it("refreshes autocomplete when the live match type changes", async () => {
   const { root, service } = await sharedWorkspace();
   sharedSettings.autocompleteMatchType = "prefix";
@@ -656,25 +691,69 @@ it("flags an unregistered @custom var in a CSS entry", async () => {
   expect(doc.getText().slice(doc.offsetAt(start), doc.offsetAt(end))).toBe("--totally-random");
 });
 
-it("no diagnostics for valid @custom, or for a non-CSS document", async () => {
+it("reports unmatched tokens only inside confirmed class attributes", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = '<div class="p-4 flexx:1 hover:p:4 p:4"></div>\nconst url = "https://example.com";\n';
+  const doc = makeDoc(root, code);
+
+  const diagnostics = await service.getDiagnostics(doc);
+  expect(diagnostics.map((diagnostic) => code.slice(doc.offsetAt(diagnostic.range.start), doc.offsetAt(diagnostic.range.end)))).toEqual(["p-4", "flexx:1", "hover:p:4"]);
+  expect(diagnostics.map((diagnostic) => ({ firstSuggestion: (diagnostic.data as { suggestions: string[] }).suggestions[0], token: (diagnostic.data as { token: string }).token }))).toEqual([
+    { firstSuggestion: "p:4", token: "p-4" },
+    { firstSuggestion: "flex:1", token: "flexx:1" },
+    { firstSuggestion: "p:4@hover", token: "hover:p:4" },
+  ]);
+});
+
+it("returns quick fixes for unmatched-token suggestions", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="flexx:1" />\n');
+  const diagnostics = await service.getDiagnostics(doc);
+
+  const actions = await service.getCodeActions(doc, diagnostics);
+  expect(actions.map((action) => ({ title: action.title, kind: action.kind, isPreferred: action.isPreferred }))).toEqual([
+    { title: "Replace with flex:1", kind: CodeActionKind.QuickFix, isPreferred: true },
+    { title: "Replace with flex-grow:1", kind: CodeActionKind.QuickFix, isPreferred: false },
+    { title: "Replace with flex-basis:1", kind: CodeActionKind.QuickFix, isPreferred: false },
+  ]);
+  expect(actions[0].edit).toEqual({ changes: { [doc.uri]: [{ range: diagnostics[0].range, newText: "flex:1" }] } });
+});
+
+it("allows unmatched-token editor diagnostics to be disabled", async () => {
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.unmatchedDiagnostics = false;
+
+  expect(await service.getDiagnostics(makeDoc(root, '<div class="flexx:1" />\n'))).toEqual([]);
+});
+
+it("explains the active TeaCSS project and document coverage", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="p:4 flexx:1" />\n');
+
+  const status = await service.getProjectStatus(doc);
+  expect({
+    root: status?.root,
+    entry: status?.entry,
+    presets: status?.presets,
+    sources: status?.sources,
+    activeFileCovered: status?.activeFileCovered,
+    matchedCount: status?.matchedCount,
+    unmatchedCount: status?.unmatchedCount,
+  }).toEqual({
+    root,
+    entry: path.join(root, "index.css"),
+    presets: ["@teacss/preset-standard"],
+    sources: [],
+    activeFileCovered: true,
+    matchedCount: 1,
+    unmatchedCount: 1,
+  });
+});
+
+it("returns no diagnostics for valid @custom or valid source utilities", async () => {
   const { root, service } = await sharedWorkspace();
   expect(await service.getDiagnostics(makeCssDoc(root, "@custom { --color-brand-500: #fff; }\n"))).toEqual([]);
   expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
-});
-
-it("skips context resolution for diagnostics outside CSS-family documents", async () => {
-  const { root, service } = await sharedWorkspace();
-  const originalResolve = service.contextManager.resolveClosestContext;
-  service.contextManager.resolveClosestContext = async () => {
-    throw new Error("context resolution should not run");
-  };
-
-  try {
-    expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
-    expect(sharedWarnings).toEqual([]);
-  } finally {
-    service.contextManager.resolveClosestContext = originalResolve;
-  }
 });
 
 it("warns once on repeated diagnostic failures and reports them again after recovery", async () => {

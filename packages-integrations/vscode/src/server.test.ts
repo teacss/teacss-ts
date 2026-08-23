@@ -58,7 +58,7 @@ it("keeps the production bundles lean without dropping the side-effect server en
   expect(languageServerManifest.sideEffects).toEqual(["./dist/server.js"]);
   expect(extensionBytes < 15_000).toEqual(true);
   expect(clientBytes < 500_000).toEqual(true);
-  expect(serverBytes < 1_100_000).toEqual(true);
+  expect(serverBytes < 1_110_000).toEqual(true);
 });
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */
@@ -114,7 +114,7 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
 }
 
 it("the bundled server speaks LSP: capabilities + semantic tokens", async () => {
-  // Inside the repo tree so the entry's implicit default preset-standard resolves
+  // Inside the repo tree so the entry's explicit preset-standard module resolves
   // from the hoisted node_modules (the bundled server no longer ships it).
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });

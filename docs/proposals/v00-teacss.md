@@ -799,7 +799,16 @@ dependencies removed by a successful reload.
 Recoverable CLI watch errors do not change an embedding process's exit code.
 The inspector exposes live Vite data only when both the request `Host` and the
 actual socket peer are loopback. Editor features flow from autocomplete through
-the language service and stdio server to VS Code.
+the language service and stdio server to VS Code. Recognized class attributes
+receive unmatched-token warnings by default, with generator-validated near-miss
+Quick Fixes; URLs and ordinary strings remain outside that diagnostic surface.
+The status-bar project view and CLI `--check` expose the resolved entry,
+presets, source coverage, and vocabulary counts without generating CSS. The
+CLI requires `--preset standard` explicitly when no CSS entry supplies a
+vocabulary; it has no integration-specific preset fallback.
+Find References searches equivalent tokens throughout the active entry's
+`@source` graph. The editor class normalizer orders confirmed utilities by the
+generator's actual CSS output while preserving unknown classes in place.
 
 The `teacss.colorPreview` setting controls both source-document and initial
 completion color swatches. When enabled, the language service derives

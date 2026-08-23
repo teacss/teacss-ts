@@ -8,5 +8,6 @@ export * from "./map";
 export * from "./object";
 export * from "./selector-target";
 export * from "./source";
+export { diagnoseUnmatchedToken, isTokenShaped, tokenConditionBase } from "./unmatched-diagnostics";
 export * from "./variant-group";
 export * from "./warn";

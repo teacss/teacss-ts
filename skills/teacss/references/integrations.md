@@ -5,14 +5,17 @@ separate dependencies. Then create the [CSS entry](setup.md#css-entry) and
 import the adapter directly from its scoped package. Installing `teacss`
 alone does not install the adapter or its host.
 
-| Build system | Additional installation | Adapter import |
+Install the package names below as development dependencies with npm, pnpm,
+Yarn, or Bun. Bun Build itself requires the Bun runtime.
+
+| Build system | Development packages | Adapter import |
 | --- | --- | --- |
-| Vite | `bun add -d @teacss/vite vite` | `@teacss/vite` |
-| Astro | `bun add -d @teacss/astro astro vite` | `@teacss/astro` |
-| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
-| Bun Build | `bun add -d @teacss/bun` (Bun is the host) | `@teacss/bun` |
-| PostCSS | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` |
-| Next.js | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` (string form) |
+| Vite | `@teacss/vite vite` | `@teacss/vite` |
+| Astro | `@teacss/astro astro vite` | `@teacss/astro` |
+| Rsbuild | `@teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
+| Bun Build | `@teacss/bun` | `@teacss/bun` |
+| PostCSS | `@teacss/postcss postcss` | `@teacss/postcss` |
+| Next.js | `@teacss/postcss postcss` | `@teacss/postcss` (string form) |
 
 ## Astro
 
@@ -146,12 +149,20 @@ both the default and the named `pluginTeacss` are the same plugin.
 
 ## CLI
 
-```sh
-bun add -d @teacss/cli
-bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css
-bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
-bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --rewrite
-```
+Install `@teacss/cli` as a development dependency, then use the matching local
+binary runner:
+
+| Package manager | Run command prefix |
+| --- | --- |
+| npm | `npx teacss` |
+| pnpm | `pnpm exec teacss` |
+| Yarn | `yarn teacss` |
+| Bun | `bun run teacss` |
+
+Append a source glob and flags, for example
+`npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`. Use `--rewrite`
+only when source transformers should update files, and use `--check` to inspect
+the resolved project without generating CSS.
 
 The CLI resolves the same CSS entry as the build integrations. Import, link,
 or otherwise include the generated `tea.css` in the application; writing the
@@ -159,4 +170,10 @@ file does not load it automatically. `--rewrite` updates source files after
 source transformers such as `:css:` run; use it intentionally because it
 modifies those files.
 
-Class sorting is an editor feature, not a CLI command.
+The CLI does not select Standard implicitly. When running without a CSS entry,
+pass `--preset standard` explicitly. Use `--check` to print the resolved entry,
+presets, source globs, rule count, and shortcut count without generating CSS.
+
+Class sorting is an editor feature, not a CLI command. In VS Code, run
+**TeaCSS: Normalize Classes**; it orders confirmed utilities by generated CSS
+order without moving unrelated classes.

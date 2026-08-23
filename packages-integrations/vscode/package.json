@@ -30,6 +30,16 @@
         "command": "teacss.restart",
         "title": "Restart Language Server",
         "category": "TeaCSS"
+      },
+      {
+        "command": "teacss.showProjectStatus",
+        "title": "Show Project Status",
+        "category": "TeaCSS"
+      },
+      {
+        "command": "teacss.normalizeClasses",
+        "title": "Normalize Classes",
+        "category": "TeaCSS"
       }
     ],
     "configuration": {
@@ -61,6 +71,11 @@
           "type": "boolean",
           "default": false,
           "description": "Only annotate utilities inside recognized class attributes."
+        },
+        "teacss.unmatchedDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn about unmatched TeaCSS tokens inside recognized class attributes and offer quick fixes."
         },
         "teacss.root": {
           "type": [

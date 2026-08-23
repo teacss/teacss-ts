@@ -1,10 +1,10 @@
 import process from "node:process";
-import { isCssId } from "@teacss/core";
 import type { ServerSettings } from "@teacss/language-service";
 import { clearAllCache, clearDocumentCache, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import type { Diagnostic } from "vscode-languageserver-types";
+import { registerCodeActions } from "./capabilities/codeActions";
 import { registerColorProvider } from "./capabilities/colorProvider";
 import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
@@ -207,6 +207,7 @@ connection.onInitialize((params) => {
   else if (configuredRoot) createService(configuredRoot);
 
   // Register all LSP capabilities (thin adapters over the language service).
+  registerCodeActions(connection, documents, getService, waitForInitialSetup);
   registerCompletion(connection, documents, getService, waitForInitialSetup);
   registerHover(connection, documents, getService, waitForInitialSetup);
   registerColorProvider(connection, documents, getService, waitForInitialSetup);
@@ -221,6 +222,7 @@ connection.onInitialize((params) => {
         triggerCharacters: ["-", ":", " ", '"', "'"],
       },
       hoverProvider: true,
+      codeActionProvider: true,
       referencesProvider: true,
       colorProvider: true,
       ...(usesSemanticTokenOverlay ? {} : { semanticTokensProvider: { legend: semanticTokensLegend, full: true } }),
@@ -300,6 +302,7 @@ connection.onDidChangeConfiguration(async (change) => {
       await updateConfigWatchers().catch((error) => reportServerError("Failed to update config watchers", error));
       await refreshOpenDiagnostics();
     }
+    if (!rootsChanged && previousSettings.unmatchedDiagnostics !== settings.unmatchedDiagnostics) await refreshOpenDiagnostics();
     if (rootsChanged || semanticTokenSettingsChanged(previousSettings, settings)) {
       await refreshSemanticTokens();
     }
@@ -353,14 +356,31 @@ async function handleGetMatchedPositions(params: { uri: string }) {
   };
 }
 
+async function handleProjectStatus(params: { uri?: string }) {
+  await waitForInitialSetup();
+  if (!service) return null;
+  const doc = params.uri ? documents.get(params.uri) : documents.all()[0];
+  if (!doc) return null;
+  return service.getProjectStatus(doc);
+}
+
+async function handleNormalizeClasses(params: { uri: string }) {
+  await waitForInitialSetup();
+  if (!service) return [];
+  const doc = documents.get(params.uri);
+  return doc ? service.getClassNameEdits(doc) : [];
+}
+
 // Custom requests under the `teacss/*` namespace.
 connection.onRequest("teacss/reloadConfig", handleReloadConfig);
 connection.onRequest("teacss/getMatchedCount", handleGetMatchedCount);
 connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
+connection.onRequest("teacss/projectStatus", handleProjectStatus);
+connection.onRequest("teacss/normalizeClasses", handleNormalizeClasses);
 
-/** Compute + push diagnostics (e.g. unregistered `@custom` vars) for a document. */
+/** Compute + push entry and confirmed-token diagnostics for a document. */
 async function publishDiagnostics(doc: TextDocument) {
-  if (!service || !isCssId(uriToFsPath(doc.uri))) return;
+  if (!service) return;
   await diagnosticPublisher.publish(doc);
 }
 

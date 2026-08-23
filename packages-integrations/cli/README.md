@@ -14,13 +14,21 @@ lifecycle and invalidation.
 
 ## Usage
 
-```sh
-bun add -d @teacss/cli
-```
+Install `@teacss/cli` as a development dependency:
+
+| Package manager | Install | Run the local binary |
+| --- | --- | --- |
+| npm | `npm install --save-dev @teacss/cli` | `npx teacss` |
+| pnpm | `pnpm add --save-dev @teacss/cli` | `pnpm exec teacss` |
+| Yarn | `yarn add --dev @teacss/cli` | `yarn teacss` |
+| Bun | `bun add --dev @teacss/cli` | `bun run teacss` |
+
+Append the source glob and flags to that runner, for example:
 
 ```sh
-bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css
-bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+npx teacss "src/**/*.{ts,tsx,html}" -o tea.css
+npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+npx teacss --check
 ```
 
 Programmatic watch calls return an independently owned session:
@@ -53,7 +61,12 @@ Configuration is resolved from `index.css` or `src/index.css`:
 @teacss;
 ```
 
+The CLI never selects a preset implicitly. A standalone command with no CSS
+entry must pass `--preset standard`; otherwise it exits with a setup error.
+`--check` resolves and prints the project root, entry, presets, source globs,
+rule count, and shortcut count without requiring scan patterns or writing CSS.
+
 ## Status
 
-Pre-1.0. Run `bun run teacss --help` for the full option list. Class sorting is
-intentionally editor-owned, not a CLI command.
+Pre-1.0. Run the local `teacss --help` binary for the full option list. Class
+sorting is intentionally editor-owned, not a CLI command.

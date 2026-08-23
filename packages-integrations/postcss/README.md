@@ -16,10 +16,12 @@ TeaCSS generation do not need to add this plugin as a second pipeline.
 PostCSS is a host peer rather than a bundled runtime. Install one compatible
 PostCSS 8 copy in the application:
 
-```sh
-bun add teacss
-bun add -d @teacss/postcss postcss
-```
+| Package manager | Install command |
+| --- | --- |
+| npm | `npm install teacss && npm install --save-dev @teacss/postcss postcss` |
+| pnpm | `pnpm add teacss && pnpm add --save-dev @teacss/postcss postcss` |
+| Yarn | `yarn add teacss && yarn add --dev @teacss/postcss postcss` |
+| Bun | `bun add teacss && bun add --dev @teacss/postcss postcss` |
 
 ## Usage
 

@@ -6,10 +6,12 @@ active build system. Install the adapter and its host tool separately from
 
 ## Vite
 
-```sh
-bun add teacss
-bun add -d @teacss/vite vite
-```
+| Package manager | Install command |
+| --- | --- |
+| npm | `npm install teacss && npm install --save-dev @teacss/vite vite` |
+| pnpm | `pnpm add teacss && pnpm add --save-dev @teacss/vite vite` |
+| Yarn | `yarn add teacss && yarn add --dev @teacss/vite vite` |
+| Bun | `bun add teacss && bun add --dev @teacss/vite vite` |
 
 ```ts
 // vite.config.ts

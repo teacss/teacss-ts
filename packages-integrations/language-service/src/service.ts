@@ -1,14 +1,22 @@
+import { glob, readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
-import { createAutocomplete } from "@teacss/autocomplete";
+import { createAutocomplete, searchAttrContext, searchAttrKey } from "@teacss/autocomplete";
 import { diagnoseCustom, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
-import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
+import { diagnoseUnmatchedToken, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, tokenConditionBase } from "@teacss/core";
+import { defaultFilesystemGlobs } from "@teacss/runtime";
+import { DEFAULT_SOURCE_IGNORE } from "@teacss/runtime/source-generation";
+import { createFilter } from "unplugin-utils";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import type { Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
-import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
+import type { CodeAction, Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend, TextEdit } from "vscode-languageserver-types";
+import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
+import { getIdeCommentRanges } from "./defaults-ide";
+import { getMatchedPositions } from "./match-positions";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
 import { setBoundedMapValue } from "./utils/bounded-map";
 import { createSegmentClassifier } from "./utils/classifier";
@@ -43,6 +51,43 @@ const classifierCache = new WeakMap<TeacssGenerator, { config: TeacssGenerator["
 const noopLogger: ContextLogger = { log() {}, warn() {} };
 const DOCUMENT_CACHE_LIMIT = 100;
 const FEATURE_FAILURE_CACHE_LIMIT = 100;
+
+function isClassAttributeAt(code: string, offset: number) {
+  const key = searchAttrKey(code, offset)?.toLowerCase();
+  return key?.endsWith("class") || key?.endsWith("classname");
+}
+
+function syntaxRepairCandidates(token: string) {
+  const candidates: string[] = [];
+
+  if (!token.includes(":")) {
+    for (let index = token.indexOf("-"); index > 0; index = token.indexOf("-", index + 1)) {
+      candidates.push(`${token.slice(0, index)}:${token.slice(index + 1)}`);
+    }
+  }
+
+  const firstColon = token.indexOf(":");
+  if (firstColon > 0 && token.indexOf(":", firstColon + 1) > firstColon) {
+    candidates.push(`${token.slice(firstColon + 1)}@${token.slice(0, firstColon)}`);
+  }
+
+  return candidates;
+}
+
+function attributeValueEnd(code: string, valueStart: number) {
+  const quote = code[valueStart - 1];
+  if (quote === '"' || quote === "'") {
+    for (let index = valueStart; index < code.length; index++) {
+      if (code[index] === "\\") index++;
+      else if (code[index] === quote) return index;
+    }
+    return code.length;
+  }
+
+  let end = valueStart;
+  while (end < code.length && !/[\s>]/.test(code[end])) end++;
+  return end;
+}
 
 async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const result = new Array<R>(items.length);
@@ -162,6 +207,21 @@ export interface TeacssLanguageServiceOptions {
   logger?: ContextLogger;
   /** Live settings accessor (defaults to the shipped defaults). */
   getSettings?: () => ServerSettings;
+}
+
+export interface TeacssProjectStatus {
+  root: string;
+  entry: string | null;
+  configSources: string[];
+  presets: string[];
+  sources: string[];
+  rules: number;
+  shortcuts: number;
+  activeFile: string;
+  activeFileCovered: boolean;
+  matchedCount: number;
+  unmatchedCount: number;
+  issues: string[];
 }
 
 /**
@@ -326,37 +386,57 @@ export class TeacssLanguageService {
     }
   }
 
-  /**
-   * Diagnostics for a CSS entry: flag `@custom` vars that won't register —
-   * unknown namespace prefix or an illegal color step (v00.40 decision 11). The
-   * registry comes from the resolved preset theme, so the editor agrees with the
-   * build. Non-CSS documents yield nothing.
-   */
+  /** Diagnostics for invalid entry directives and unmatched confirmed class tokens. */
   async getDiagnostics(doc: TextDocument): Promise<Diagnostic[]> {
     try {
-      if (!isCssId(uriToFsPath(doc.uri))) {
-        this.clearFeatureFailure("diagnostics", doc.uri);
-        return [];
-      }
-
       const target = await this.resolveTargetContext(doc);
       if (!target) {
         this.clearFeatureFailure("diagnostics", doc.uri);
         return [];
       }
 
-      const { ctx, code, doc: snapshot } = target;
+      const { ctx, id, code, doc: snapshot } = target;
+      let diagnostics: Diagnostic[];
 
-      const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
-      const themeKeys = scaleThemeKeys(theme);
+      if (isCssId(id)) {
+        const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
+        const themeKeys = scaleThemeKeys(theme);
+        diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
+          range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
+          message: d.message,
+          severity: DiagnosticSeverity.Warning,
+          source: "teacss",
+          code: d.reason,
+        }));
+      } else if (this.getSettings().unmatchedDiagnostics) {
+        const extracted = (await extractorSplit.extract?.({ code, id, generator: ctx.generator } as never)) ?? [];
+        const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);
+        const positions = getMatchedPositions(code, candidates, [], { excludeRanges: getIdeCommentRanges(code, id) }).filter(([start, end]) => isClassAttributeAt(code, Math.max(start + 1, end - 1)));
+        const generated = await ctx.generator.generate(new Set(positions.map((position) => position[2])), { preflights: false, safelist: false });
+        const unmatched = positions.filter((position) => !generated.matched.has(position[2]));
+        const proposed = new Map<string, string[]>();
 
-      const diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
-        range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
-        message: d.message,
-        severity: DiagnosticSeverity.Warning,
-        source: "teacss",
-        code: d.reason,
-      }));
+        for (const [, , token] of unmatched) {
+          const base = tokenConditionBase(token);
+          const suffix = token.slice(base.length);
+          const nearMisses = diagnoseUnmatchedToken(token, ctx.generator.config, { confirmedIntent: true })?.map((suggestion) => `${suggestion}${suffix}`) ?? [];
+          proposed.set(token, Array.from(new Set([...syntaxRepairCandidates(token), ...nearMisses])));
+        }
+
+        const possibleRepairs = Array.from(new Set(Array.from(proposed.values()).flat()));
+        const validRepairs = possibleRepairs.length ? (await ctx.generator.generate(new Set(possibleRepairs), { preflights: false, safelist: false })).matched : new Set<string>();
+        diagnostics = unmatched.map(([start, end, token]) => {
+          const suggestions = (proposed.get(token) ?? []).filter((suggestion) => validRepairs.has(suggestion)).slice(0, 3);
+          return {
+            range: { start: snapshot.positionAt(start), end: snapshot.positionAt(end) },
+            message: suggestions.length ? `Unmatched TeaCSS token \`${token}\`. Did you mean ${suggestions.map((suggestion) => `\`${suggestion}\``).join(", ")}?` : `Unmatched TeaCSS token \`${token}\` generates no CSS.`,
+            severity: DiagnosticSeverity.Warning,
+            source: "teacss",
+            code: "unmatched-token",
+            data: { token, suggestions },
+          };
+        });
+      } else diagnostics = [];
 
       this.clearFeatureFailure("diagnostics", doc.uri);
       return diagnostics;
@@ -364,6 +444,105 @@ export class TeacssLanguageService {
       this.reportFeatureFailure("diagnostics", doc.uri, error);
       return [];
     }
+  }
+
+  /** Quick fixes for suggestions carried by TeaCSS unmatched-token diagnostics. */
+  async getCodeActions(doc: TextDocument, diagnostics: Diagnostic[]): Promise<CodeAction[]> {
+    const actions: CodeAction[] = [];
+    for (const diagnostic of diagnostics) {
+      if (diagnostic.source !== "teacss" || diagnostic.code !== "unmatched-token") continue;
+      const data = diagnostic.data as { suggestions?: unknown } | undefined;
+      if (!Array.isArray(data?.suggestions)) continue;
+      const suggestions = data.suggestions.filter((suggestion): suggestion is string => typeof suggestion === "string");
+      for (let index = 0; index < suggestions.length; index++) {
+        const suggestion = suggestions[index];
+        actions.push({
+          title: `Replace with ${suggestion}`,
+          kind: CodeActionKind.QuickFix,
+          diagnostics: [diagnostic],
+          isPreferred: index === 0,
+          edit: { changes: { [doc.uri]: [{ range: diagnostic.range, newText: suggestion }] } },
+        });
+      }
+    }
+    return actions;
+  }
+
+  /** Resolved project facts used by editor status and troubleshooting views. */
+  async getProjectStatus(doc: TextDocument): Promise<TeacssProjectStatus | null> {
+    const target = await this.resolveTargetContext(doc);
+    if (!target) return null;
+
+    const { ctx, id, code } = target;
+    const configSources = ctx.getConfigFileList();
+    const entry = configSources.find((source) => isCssId(source)) ?? null;
+    const presets = ctx.generator.config.presets.map((preset) => preset.name || "(anonymous)");
+    const sources = [...(ctx.generator.config.content?.filesystem ?? [])];
+    const activeFileCovered = ctx.filter(code, id) || code.includes(INCLUDE_COMMENT_IDE) || isCssId(id);
+    const matchedCount = (await getMatchedPositionsFromDoc(ctx.generator, code, id, this.getSettings().strictAnnotationMatch)).length;
+    const unmatchedCount = (await this.getDiagnostics(doc)).filter((diagnostic) => diagnostic.code === "unmatched-token").length;
+    const issues: string[] = [];
+    if (!entry) issues.push("No TeaCSS CSS entry was resolved.");
+    if (!presets.length) issues.push("The active entry selects no preset.");
+    if (!activeFileCovered) issues.push("The active file is outside the entry's @source coverage.");
+
+    return {
+      root: ctx.root,
+      entry,
+      configSources,
+      presets,
+      sources,
+      rules: ctx.generator.config.rulesSize,
+      shortcuts: ctx.generator.config.shortcuts.length,
+      activeFile: id,
+      activeFileCovered,
+      matchedCount,
+      unmatchedCount,
+      issues,
+    };
+  }
+
+  /** Canonical class-value edits ordered by the generator's actual CSS output. */
+  async getClassNameEdits(doc: TextDocument): Promise<TextEdit[]> {
+    const target = await this.resolveTargetContext(doc);
+    if (!target) return [];
+
+    const { ctx, id, code, doc: snapshot } = target;
+    const extracted = (await extractorSplit.extract?.({ code, id, generator: ctx.generator } as never)) ?? [];
+    const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);
+    const positions = getMatchedPositions(code, candidates, [], { excludeRanges: getIdeCommentRanges(code, id) });
+    const values = new Map<number, number>();
+
+    for (const [start, end] of positions) {
+      const attribute = searchAttrContext(code, Math.max(start + 1, end - 1));
+      const key = attribute?.key.toLowerCase();
+      if (!attribute || !(key?.endsWith("class") || key?.endsWith("classname"))) continue;
+      values.set(attribute.valueStart, attributeValueEnd(code, attribute.valueStart));
+    }
+
+    const ranges = Array.from(values, ([start, end]) => ({ end, start, tokens: code.slice(start, end).match(/\S+/g) ?? [] })).filter((value) => value.tokens.length > 1);
+    const allTokens = Array.from(new Set(ranges.flatMap((value) => value.tokens)));
+    if (!allTokens.length) return [];
+
+    const generated = await ctx.generator.generate(new Set(allTokens), { extendedInfo: true, preflights: false, safelist: false });
+    const css = generated.css;
+    const order = new Map<string, number>();
+    for (const [token, info] of generated.matched) {
+      const cssPositions = info.data.map((item) => (item[1] ? css.indexOf(item[1]) : -1)).filter((index) => index >= 0);
+      order.set(token, cssPositions.length ? Math.min(...cssPositions) : (info.data[0]?.[0] ?? Number.MAX_SAFE_INTEGER));
+    }
+
+    const edits: TextEdit[] = [];
+    for (const value of ranges) {
+      const recognized = value.tokens.filter((token) => generated.matched.has(token));
+      if (recognized.length < 2) continue;
+      recognized.sort((left, right) => (order.get(left) ?? Number.MAX_SAFE_INTEGER) - (order.get(right) ?? Number.MAX_SAFE_INTEGER) || (left < right ? -1 : left > right ? 1 : 0));
+      let next = 0;
+      const normalized = value.tokens.map((token) => (generated.matched.has(token) ? recognized[next++] : token)).join(" ");
+      if (normalized === code.slice(value.start, value.end)) continue;
+      edits.push({ range: { start: snapshot.positionAt(value.start), end: snapshot.positionAt(value.end) }, newText: normalized });
+    }
+    return edits;
   }
 
   /** Hover documentation (rendered CSS) for the token under `position`. */
@@ -513,8 +692,38 @@ export class TeacssLanguageService {
     const name = matched[2];
 
     const names = new Set(ctx.generator.getCachedEquivalentTokens(name));
+    const entry = ctx.getConfigFileList().find((source) => isCssId(source));
+    const configuredPatterns = ctx.generator.config.content?.filesystem;
+    const patterns = configuredPatterns ?? defaultFilesystemGlobs;
+    const includes = patterns.filter((pattern) => !pattern.startsWith("!"));
+    const excludes = patterns.filter((pattern) => pattern.startsWith("!")).map((pattern) => pattern.slice(1));
+    const sourceRoot = entry ? dirname(entry) : ctx.root;
+    const excluded = configuredPatterns === undefined ? [...DEFAULT_SOURCE_IGNORE, ...excludes] : excludes;
+    const sourceFilter = createFilter(undefined, excluded, { resolve: sourceRoot });
+    const defaultIgnoredDirectories = configuredPatterns === undefined ? new Set(["node_modules", "dist", "build", "storybook-static"]) : undefined;
+    const files: string[] = [];
+    if (includes.length) {
+      for await (const file of glob(includes, { cwd: sourceRoot, exclude: (file) => defaultIgnoredDirectories?.has(file) ?? false })) {
+        const absolute = resolve(sourceRoot, file);
+        if (sourceFilter(absolute)) files.push(absolute);
+      }
+    }
+    if (!files.includes(id)) files.unshift(id);
 
-    return positions.filter((i) => names.has(i[2])).map((i) => ({ uri: doc.uri, range: { start: snapshot.positionAt(i[0]), end: snapshot.positionAt(i[1]) } }));
+    const locations = await mapLimit(Array.from(new Set(files)), 16, async (file) => {
+      let fileCode: string;
+      try {
+        fileCode = file === id ? code : await readFile(file, "utf8");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+        throw error;
+      }
+      const fileDoc = file === id ? snapshot : TextDocument.create(pathToFileURL(file).href, "", 0, fileCode);
+      const filePositions = await getMatchedPositionsFromDoc(ctx.generator, fileCode, file, settings.strictAnnotationMatch);
+      return filePositions.filter((item) => names.has(item[2])).map((item) => ({ uri: fileDoc.uri, range: { start: fileDoc.positionAt(item[0]), end: fileDoc.positionAt(item[1]) } }));
+    });
+
+    return locations.flat();
   }
 
   /** Completion list for the cursor `position`. */

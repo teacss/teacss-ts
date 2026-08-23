@@ -54,15 +54,27 @@ Studio Code color picker.
 ### References and diagnostics
 
 Use **Find All References** to locate equivalent uses of a TeaCSS utility in
-the current document. In CSS documents, the extension reports focused
+every file covered by the active entry's `@source` graph. Use **TeaCSS:
+Normalize Classes** to order confirmed TeaCSS utilities by the generator's
+actual CSS order while leaving unrelated framework or application classes in
+place. In CSS documents, the extension reports focused
 diagnostics for `@custom` variables that cannot be registered, such as an
 unknown theme namespace or an invalid color step.
+
+Inside recognized `class` and `className` attributes, unmatched TeaCSS tokens
+are underlined and generator-validated replacements are available as Quick
+Fixes. This catches migrations such as `p-4` → `p:4` and `hover:p:4` →
+`p:4@hover` without treating URLs or ordinary strings as utilities.
 
 ### Project-aware configuration
 
 The language server follows the nearest TeaCSS entry, reloads when active
 configuration sources change, and updates when workspace folders are added or
 removed.
+
+Click the TeaCSS status-bar item or run **TeaCSS: Show Project Status** to see
+the resolved entry, presets, source globs, active-file coverage, matched and
+unmatched counts, rules, shortcuts, and actionable project issues.
 
 ## Project Discovery
 
@@ -138,6 +150,7 @@ decorator and the TeaCSS color preview setting:
 | `teacss.remToPxRatio` | `number` | `16` | Set the positive root font size used for `rem` to `px` conversion. |
 | `teacss.syntaxHighlight` | `boolean` | `true` | Highlight the structural parts of matched TeaCSS tokens. |
 | `teacss.strictAnnotationMatch` | `boolean` | `false` | Limit highlighting, hover, colors, and references to recognized class attributes. |
+| `teacss.unmatchedDiagnostics` | `boolean` | `true` | Warn about unmatched tokens in recognized class attributes and offer Quick Fixes. |
 | `teacss.root` | `string`, `string[]`, or `null` | `null` | Set one or more directories from which TeaCSS configuration is resolved. |
 | `teacss.autocomplete.matchType` | `"prefix"` or `"fuzzy"` | `"prefix"` | Choose how typed text is matched against completion candidates. |
 | `teacss.autocomplete.strict` | `boolean` | `false` | Offer completion only inside recognized class attributes. |
@@ -149,6 +162,8 @@ decorator and the TeaCSS color preview setting:
 | --- | --- |
 | `TeaCSS: Reload` | Reload the active TeaCSS configuration without restarting the language server. |
 | `TeaCSS: Restart Language Server` | Stop and restart the language server, including when automatic project discovery is not applicable. |
+| `TeaCSS: Show Project Status` | Show the resolved entry, presets, source coverage, vocabulary counts, and setup issues. |
+| `TeaCSS: Normalize Classes` | Canonically order confirmed utilities in `class` and `className` values without moving unknown classes. |
 
 Run commands from the **Command Palette**. The TeaCSS status bar item indicates
 whether the language server is waiting, starting, running, or has failed to
