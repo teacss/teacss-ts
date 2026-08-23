@@ -345,6 +345,7 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("stroke-miterlimit:1", ".stroke-miterlimit\\:1{stroke-miterlimit:1;}");
   assertRule("stroke-miterlimit:+2", ".stroke-miterlimit\\:\\+2{stroke-miterlimit:+2;}");
   assertRule("stroke-miterlimit:1e2", ".stroke-miterlimit\\:1e2{stroke-miterlimit:1e2;}");
+  assertRule("stroke-miterlimit:2.5", ".stroke-miterlimit\\:2\\.5{stroke-miterlimit:2.5;}");
   assertRule("stroke-miterlimit:0.5", "");
   assertRule("stroke-miterlimit:-1", "");
   assertRule("stroke-miterlimit:[2.5]", ".stroke-miterlimit\\:\\[2\\.5\\]{stroke-miterlimit:2.5;}");
@@ -353,6 +354,15 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("stroke-miterlimit:[1%]", "");
   assertRule("stroke-miterlimit:[foo]", "");
   assertRule("stroke-miterlimit:inherit", ".stroke-miterlimit\\:inherit{stroke-miterlimit:inherit;}");
+});
+
+it("suggests numeric stroke miter limits", async () => {
+  const autocomplete = createAutocomplete((await testerPromise).generator);
+  const suggestions = await autocomplete.suggest("stroke-miterlimit:2");
+
+  expect(suggestions.includes("stroke-miterlimit:2")).toEqual(true);
+  expect(suggestions.includes("stroke-miterlimit:2.5")).toEqual(true);
+  expect(suggestions.includes("stroke-miterlimit:0")).toEqual(false);
 });
 
 describe("SVG marker presentation attributes", () => {

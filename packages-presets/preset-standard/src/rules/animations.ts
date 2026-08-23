@@ -45,6 +45,8 @@ function keyframesRule(name: string, body: string, symbols: RuleContext<Theme>["
 }
 
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
+const animationTimelineAxes = new Set(["block", "inline", "x", "y"]);
+const animationTimelineScrollers = new Set(["root", "nearest", "self"]);
 const animationDirectionValues = new Set(["normal", "reverse", "alternate", "alternate-reverse"]);
 const animationFillValues = new Set(["none", "forwards", "backwards", "both"]);
 const animationPlayValues = new Set(["paused", "running"]);
@@ -66,12 +68,43 @@ function resolveAnimationIteration(value: string): string | undefined {
   return valid ? candidate : undefined;
 }
 
+function animationTimelineFunctionArguments(value: string, name: "scroll" | "view"): string[] | undefined {
+  const prefix = `${name}(`;
+  if (!value.startsWith(prefix) || !value.endsWith(")")) return undefined;
+  return splitTopLevelWhitespace(value.slice(prefix.length, -1));
+}
+
+function isScrollTimelineFunction(value: string): boolean {
+  const components = animationTimelineFunctionArguments(value, "scroll");
+  if (components == null || components.length > 2) return false;
+  let axisSeen = false;
+  let scrollerSeen = false;
+  for (const component of components) {
+    if (animationTimelineAxes.has(component) && !axisSeen) axisSeen = true;
+    else if (animationTimelineScrollers.has(component) && !scrollerSeen) scrollerSeen = true;
+    else return false;
+  }
+  return true;
+}
+
+function isViewTimelineInset(components: string[]): boolean {
+  return components.length <= 2 && components.every((component) => component === "auto" || isCssLengthPercentageValue(component));
+}
+
+function isViewTimelineFunction(value: string): boolean {
+  const components = animationTimelineFunctionArguments(value, "view");
+  if (components == null || components.length > 3) return false;
+  if (isViewTimelineInset(components)) return true;
+  if (animationTimelineAxes.has(components[0])) return isViewTimelineInset(components.slice(1));
+  return animationTimelineAxes.has(components.at(-1) ?? "") && isViewTimelineInset(components.slice(0, -1));
+}
+
 function resolveAnimationTimeline(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const candidate = h.bracket(value) ?? value;
   const items = splitTopLevelCommas(candidate);
-  const valid = items.length > 0 && items.every((item) => item === "auto" || item === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(item) || /^(?:scroll|view)\(.*\)$/.test(item));
+  const valid = items.length > 0 && items.every((item) => item === "auto" || item === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(item) || isScrollTimelineFunction(item) || isViewTimelineFunction(item));
   return valid ? candidate : undefined;
 }
 
@@ -175,8 +208,12 @@ export const animations: Rule<Theme>[] = [
   ],
   [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": resolveKeywordList(s, animationCompositionValues) }), { autocomplete: "animation-composition:[]" }],
   // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`).
-  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": resolveAnimationTimeline(s) }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
+  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": resolveAnimationTimeline(s) }), { autocomplete: ["animation-timeline:(auto|none)", "animation-timeline:--timeline", "animation-timeline:[scroll()]", "animation-timeline:[view()]", "animation-timeline:[]"] }],
   // animation-range endpoints: `normal | <length-percentage> | <range-name> <length-percentage>?` (lists via `[…]`).
-  [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": resolveAnimationRangeEndpoint(s) }), { autocomplete: "animation-range-start:[]" }],
-  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": resolveAnimationRangeEndpoint(s) }), { autocomplete: "animation-range-end:[]" }],
+  [
+    /^animation-range-start:(.+)$/,
+    ([, s]) => ({ "animation-range-start": resolveAnimationRangeEndpoint(s) }),
+    { autocomplete: ["animation-range-start:(normal|cover|contain|entry|exit|entry-crossing|exit-crossing|scroll)", "animation-range-start:<length>", "animation-range-start:<percentage>", "animation-range-start:[]"] },
+  ],
+  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": resolveAnimationRangeEndpoint(s) }), { autocomplete: ["animation-range-end:(normal|cover|contain|entry|exit|entry-crossing|exit-crossing|scroll)", "animation-range-end:<length>", "animation-range-end:<percentage>", "animation-range-end:[]"] }],
 ];

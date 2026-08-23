@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator, type DynamicMatcher, type RuleContext, symbols } from "@teacss/core";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertMerge, assertRule, testerPromise } from "../../tests/testers";
 import { presetStandard } from "../index";
 import type { Theme } from "../types";
 import { animations } from "./animations";
@@ -285,6 +286,14 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-timeline:--t", ".animation-timeline\\:--t{animation-timeline:--t;}");
   assertRule("animation-timeline:foo", "");
   assertRule("animation-timeline:[scroll()]", ".animation-timeline\\:\\[scroll\\(\\)\\]{animation-timeline:scroll();}");
+  assertRule("animation-timeline:[scroll(root_x)]", ".animation-timeline\\:\\[scroll\\(root_x\\)\\]{animation-timeline:scroll(root x);}");
+  assertRule("animation-timeline:[scroll(x_nearest)]", ".animation-timeline\\:\\[scroll\\(x_nearest\\)\\]{animation-timeline:scroll(x nearest);}");
+  assertRule("animation-timeline:[scroll(foo)]", "");
+  assertRule("animation-timeline:[scroll(root_nearest)]", "");
+  assertRule("animation-timeline:[view(block_auto_10%)]", ".animation-timeline\\:\\[view\\(block_auto_10\\%\\)\\]{animation-timeline:view(block auto 10%);}");
+  assertRule("animation-timeline:[view(nope)]", "");
+  assertRule("animation-timeline:[view(block_inline)]", "");
+  assertRule("animation-timeline:[view(auto_10%_20%)]", "");
   assertRule("animation-timeline:[auto,_--t,_scroll()]", ".animation-timeline\\:\\[auto\\,_--t\\,_scroll\\(\\)\\]{animation-timeline:auto, --t, scroll();}");
   assertRule("animation-timeline:[foo]", "");
   assertRule("animation-range:normal", "");
@@ -310,4 +319,21 @@ describe("scroll-driven animation props", () => {
   assertMerge(["animation-range-start:[entry_10%]", "animation-range-end:[exit_90%]"], "animation-range-start:[entry_10%] animation-range-end:[exit_90%]");
   assertMerge(["animation-range-start:[cover]", "animation-range-start:[entry_10%]"], "animation-range-start:[entry_10%]");
   assertMerge(["animation-range-end:[100%]", "animation-range-end:[exit_90%]"], "animation-range-end:[exit_90%]");
+});
+
+it("suggests accepted animation timeline and range forms", async () => {
+  const autocomplete = createAutocomplete((await testerPromise).generator);
+  const timelineSuggestions = await autocomplete.suggest("animation-timeline:");
+  const rangeStartSuggestions = await autocomplete.suggest("animation-range-start:");
+  const rangeEndSuggestions = await autocomplete.suggest("animation-range-end:");
+
+  expect(timelineSuggestions.includes("animation-timeline:none")).toEqual(true);
+  expect(timelineSuggestions.includes("animation-timeline:--timeline")).toEqual(true);
+  expect(timelineSuggestions.includes("animation-timeline:[scroll()]")).toEqual(true);
+  expect(timelineSuggestions.includes("animation-timeline:[view()]")).toEqual(true);
+  expect(rangeStartSuggestions.includes("animation-range-start:entry")).toEqual(true);
+  expect(rangeStartSuggestions.includes("animation-range-start:10%")).toEqual(true);
+  expect(rangeStartSuggestions.includes("animation-range-start:1rem")).toEqual(true);
+  expect(rangeEndSuggestions.includes("animation-range-end:exit-crossing")).toEqual(true);
+  expect(rangeEndSuggestions.includes("animation-range-end:90%")).toEqual(true);
 });
