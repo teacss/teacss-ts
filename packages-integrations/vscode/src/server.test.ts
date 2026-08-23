@@ -114,7 +114,7 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
 }
 
 it("the bundled server speaks LSP: capabilities + semantic tokens", async () => {
-  // Inside the repo tree so the entry's implicit default preset-standard resolves
+  // Inside the repo tree so the entry's explicit preset-standard module resolves
   // from the hoisted node_modules (the bundled server no longer ships it).
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });

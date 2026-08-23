@@ -20,20 +20,22 @@ The base installation contains the runtime class helpers, engine core, and
 official presets. Build integrations are separate packages, so install and
 import the one owned by the selected build boundary directly:
 
-| Build boundary | Additional installation | Import |
+Install the package names below as development dependencies with npm, pnpm,
+Yarn, or Bun. Bun Build itself requires the Bun runtime.
+
+| Build boundary | Development packages | Import |
 | --- | --- | --- |
-| Vite | `bun add -d @teacss/vite vite` | `@teacss/vite` |
-| Astro | `bun add -d @teacss/astro astro vite` | `@teacss/astro` |
-| Rsbuild | `bun add -d @teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
-| PostCSS | `bun add -d @teacss/postcss postcss` | `@teacss/postcss` |
-| Bun Build | `bun add -d @teacss/bun` | `@teacss/bun` |
+| Vite | `@teacss/vite vite` | `@teacss/vite` |
+| Astro | `@teacss/astro astro vite` | `@teacss/astro` |
+| Rsbuild | `@teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
+| PostCSS | `@teacss/postcss postcss` | `@teacss/postcss` |
+| Bun Build | `@teacss/bun` | `@teacss/bun` |
 
 The standalone CLI is intentionally separate because `teacss` has no CLI
 subpath or executable:
 
-```sh
-bun add -d @teacss/cli
-```
+Install `@teacss/cli` as a development dependency with the project's package
+manager.
 
 TeaCSS is an atomic CSS toolkit designed around a simple idea: utility classes should read like CSS declarations. Its primary audience is large language models, so every language and design tradeoff is judged first by whether a model can reliably predict the output. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that remains easy for developers to read and easy for AI agents to generate, validate, and reason about. Predictability takes precedence over brevity.
 
@@ -57,12 +59,8 @@ skills update teacss
 Restart Codex after installing the skill.
 
 Install the application package and the integration used by the project. For
-Vite:
-
-```sh
-bun add teacss
-bun add -d @teacss/vite vite
-```
+Vite, install `teacss` as an application dependency and `@teacss/vite` plus
+`vite` as development dependencies with npm, pnpm, Yarn, or Bun.
 
 Use the Vite integration:
 
@@ -349,9 +347,7 @@ defaults come from the standard preset's automatic preflight.
 
 Generic class merging is a separate package for custom conflict metadata:
 
-```sh
-bun add @teacss/classes
-```
+Install `@teacss/classes` with the project's package manager.
 
 ```ts
 import { createMerger } from "@teacss/classes";

@@ -114,11 +114,8 @@ suggestions compute lazily on first read.
 
 ## Vite inspector
 
-Install the development-only inspector:
-
-```sh
-bun add -d @teacss/inspector
-```
+Install `@teacss/inspector` as a development dependency with the project's
+package manager.
 
 ```ts
 import { pluginInspector } from "@teacss/inspector";
