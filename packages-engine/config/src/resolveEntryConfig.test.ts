@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolveEntryConfig } from "./resolveEntryConfig";
@@ -172,6 +172,20 @@ describe("resolveEntryConfig", () => {
       // Matched files resolve before the entry's own tokens; duplicates collapse.
       expect(config.safelist).toEqual(["bg-color:red-500", "p:4@hover", "m:2@hover", "m:9"]);
     } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("reports unreadable @source CSS instead of returning incomplete directives", async () => {
+    const directory = mkdtempSync(join(tmpdir(), "teacss-source-unreadable-"));
+    const source = join(directory, "blocked.css");
+    writeFileSync(source, `@safelist "p:4";\n`);
+    chmodSync(source, 0);
+
+    try {
+      await expect(resolveEntryConfig(`@source "./blocked.css";\n@teacss;`, directory)).rejects.toThrow();
+    } finally {
+      chmodSync(source, 0o600);
       rmSync(directory, { recursive: true, force: true });
     }
   });

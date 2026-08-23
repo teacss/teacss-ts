@@ -49,8 +49,9 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
     let css: string;
     try {
       css = readFileSync(file, "utf8");
-    } catch {
-      continue; // raced deletion — the next resolve settles it
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") continue; // raced deletion — the next resolve settles it
+      throw error;
     }
     if (!css.includes("@shortcut") && !css.includes("@safelist")) continue;
     const parsed = parseEntry(css);
