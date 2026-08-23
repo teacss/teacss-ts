@@ -77,6 +77,7 @@ describe("TeaCSS skill", () => {
     const openai = read(join(skillDir, "agents/openai.yaml"));
     const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/)?.[1].split("\n") ?? [];
     const shortDescription = openai.match(/short_description: "([^"]+)"/)?.[1] ?? "";
+    const compactSkill = skill.replace(/\s+/g, " ");
 
     expect(frontmatter.length).toEqual(2);
     expect(frontmatter[0]).toEqual("name: teacss");
@@ -87,8 +88,24 @@ describe("TeaCSS skill", () => {
     expect(skill.includes("## Configure an application")).toEqual(true);
     expect(skill.includes("## Compose component classes")).toEqual(true);
     expect(skill.includes("separately install the scoped `@teacss/*` adapter")).toEqual(true);
-    expect(skill.includes("Installing `teacss` alone does not install either build dependency")).toEqual(true);
+    expect(compactSkill.includes("Installing `teacss` alone does not install either build dependency")).toEqual(true);
     expect(skill.includes("Build adapters are optional")).toEqual(false);
+  });
+
+  it("routes interface judgment to the skill that owns each decision", () => {
+    const skill = read(join(skillDir, "SKILL.md"));
+    const description = skill.match(/^description: "([^"]+)"$/m)?.[1] ?? "";
+    const compactSkill = skill.replace(/\s+/g, " ");
+
+    expect(description.includes("interface design decisions")).toEqual(true);
+    expect(skill.includes("| Whole screen, flow, or cross-domain review | `better-interface` |")).toEqual(true);
+    expect(skill.includes("| Semantics, keyboard, focus, ARIA, reduced motion | `better-accessibility` |")).toEqual(true);
+    expect(skill.includes("| Grouping, hierarchy, responsive layout, disclosure | `better-layout` |")).toEqual(true);
+    expect(skill.includes("| Labels, instructions, errors, empty states | `better-writing` |")).toEqual(true);
+    expect(skill.includes("| Typefaces, measure, wrapping, typographic rhythm | `better-typography` |")).toEqual(true);
+    expect(skill.includes("| Palette, contrast, color semantics | `better-colors` |")).toEqual(true);
+    expect(skill.includes("| Visual polish, component feel, motion | `better-ui` |")).toEqual(true);
+    expect(compactSkill.includes("If an owning skill is unavailable, say that its domain was not reviewed")).toEqual(true);
   });
 
   it("contains user development guidance rather than repository process", () => {
@@ -344,6 +361,8 @@ describe("TeaCSS skill", () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
     const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
 
+    expect(design.includes("[skill routing](../SKILL.md#route-interface-decisions)")).toEqual(true);
+    expect(patterns.includes("TeaCSS implementation blueprints")).toEqual(true);
     expect(design.includes("](patterns.md)")).toEqual(true);
     expect(required.filter((phrase) => !`${design}\n${patterns}`.includes(phrase))).toEqual([]);
     expect(forbidden.filter((pattern) => pattern.test(`${design}\n${patterns}`))).toEqual([]);

@@ -1,11 +1,14 @@
-# Design Decisions
+# Implement Design Decisions
+
+Use the [skill routing](../SKILL.md#route-interface-decisions) to select the
+owner for interface judgment. This reference translates an approved direction
+into valid Standard tokens; it does not replace project conventions or the
+owning design skill.
 
 Standard encodes the ladders — role-based color steps, index-aligned type
 scales, a pixel radius scale, six elevation levels, named easings. Choose a
 position on a ladder instead of inventing a value, and match the project's
 existing family, rhythm, and radius first.
-
-Decide in this order: layout, type, color, surface, motion, accessibility.
 
 ## Color
 

@@ -1,7 +1,9 @@
 # Component Patterns
 
-Blueprints applying [the design rules](design.md): role-based color,
-concentric radius, five interaction states, named transitions, visible focus.
+TeaCSS implementation blueprints applying [the design translation](design.md):
+role-based color, concentric radius, five interaction states, named transitions,
+visible focus.
+Use them after the owning skill or project conventions choose the direction.
 Adapt family, radius, and rhythm to the project; keep the structure.
 
 ## Button
