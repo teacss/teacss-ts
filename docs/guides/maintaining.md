@@ -26,6 +26,25 @@ Run the narrowest useful set:
   `bun run gen:skill` refreshes only their flat prefix index, and
   `bun run check:generated` rejects a stale index.
 
+### Standard developer-experience contracts
+
+Standard vocabulary, autocomplete, and the published property reference share
+one executable contract. Keep all four directions green when changing a rule:
+
+- `bun run gen:vocab --check` expands the authored groups in
+  `stories/_vocab/categories.ts` and rejects every representative token that
+  emits no CSS.
+- `scripts/preset-autocomplete.test.mjs` requires every published value prefix
+  to return at least one autocomplete result.
+- The same autocomplete test rejects every complete suggestion that emits no
+  CSS.
+- `scripts/teacss-skill-references.test.mjs` extracts every property-reference
+  example and requires the Standard generator to match it.
+
+Add a representative value to the authored vocabulary when a new accepted form
+needs publication. Add or update rule autocomplete metadata in the same change;
+do not maintain a separate allowlist for the contract test.
+
 The dependency audit does not use advisory-wide `--ignore` flags. Its local
 policy in `scripts/audit-dependencies.mjs` permits only the reviewed
 `brace-expansion` versions and exact dependency paths for
