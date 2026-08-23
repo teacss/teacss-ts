@@ -60,6 +60,14 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     expect(out).toContain("padding"); // generated utility spliced in
   });
 
+  it("honors a safelist-only entry with an inline programmatic preset", async () => {
+    const run = harness(pluginTeacss({ ...CONFIG, contents: [] }));
+    const out = text(await run('@safelist "p:4";\n@teacss;', "/proj/index.css"));
+
+    expect(out.includes(".p\\:4")).toEqual(true);
+    expect(out.includes("@safelist")).toEqual(false);
+  });
+
   it("keeps a custom non-CSS entry test reachable when @apply is enabled", async () => {
     const run = harness(pluginTeacss({ ...CONFIG, contents: ['<div class="p:4" />'], test: /main\.pcss$/ }));
     const out = text(await run("@teacss;", "/proj/main.pcss"));

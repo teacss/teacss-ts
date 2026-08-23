@@ -262,12 +262,13 @@ async function resolveGenerator(options: TeacssGenerateOptions): Promise<TeacssG
 
 type ConfigLoader = (cwd?: string, configOrPath?: string | UserConfig) => Promise<{ config: UserConfig; sources: string[] }>;
 
-async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadConfig?: ConfigLoader): Promise<GeneratorSnapshot> {
+async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadConfig?: ConfigLoader, additionalSafelist: string[] = []): Promise<GeneratorSnapshot> {
   const { cwd = process.cwd(), configPath, config } = options;
   const { createGenerator } = await import("@teacss/core");
   const loader = loadConfig ?? (await import("@teacss/config")).createRecoveryConfigLoader<UserConfig>();
   const resolved = config ? { config, sources: [] } : await loader(cwd, configPath);
-  return { generator: await createGenerator(resolved.config), sources: resolved.sources };
+  const mergedConfig = additionalSafelist.length ? { ...resolved.config, safelist: [...(resolved.config.safelist ?? []), ...additionalSafelist] } : resolved.config;
+  return { generator: await createGenerator(mergedConfig), sources: resolved.sources };
 }
 
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
@@ -392,6 +393,13 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
             entryAttempts.set(environment.name, entryGenerator);
             if (applyEnabled) applyGenerators.set(environment.name, entryGenerator);
             else applyGenerators.delete(environment.name);
+          } else if (entry.safelist.length > 0) {
+            const { expandClassGroups, splitClassTokens } = await import("@teacss/core");
+            const safelist = entry.safelist.flatMap((tokens) => splitClassTokens(expandClassGroups(tokens)));
+            const generator = getConfigLoader().then((loadConfig) => resolveGeneratorWithSources(generateOptions, loadConfig, safelist));
+            applyGenerators.set(environment.name, generator);
+            entryAttempts.delete(environment.name);
+            lastEntryGenerators.delete(environment.name);
           } else {
             applyGenerators.delete(environment.name);
             entryAttempts.delete(environment.name);
@@ -438,8 +446,8 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let hasPreset = true;
         let presetDependencies: string[] = [];
 
-        // Inline path when the entry carries config directives (@preset/@source/
-        // @custom); otherwise resolve config via @teacss/config entry discovery.
+        // Entry-owned preset/source/custom/shortcut directives use the inline
+        // path; a safelist-only entry augments the programmatic/discovered config.
         if (hasEntryConfig) {
           const state = entryGenerator ? await entryGenerator : await resolveEntryGenerator(working, entryBase);
           ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }, state));
