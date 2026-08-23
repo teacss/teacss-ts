@@ -418,13 +418,15 @@ it("does not treat conditioned tokens as equivalent references", async () => {
 
 it("finds equivalent references across files in the active @source graph", async () => {
   const { root, service } = await createWorkspace();
-  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@teacss;\n');
+  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@source "!./src/**/*.test.tsx";\n@teacss;\n');
   await service.contextManager.reload();
   const first = path.join(root, "src", "First.tsx");
   const second = path.join(root, "src", "Second.tsx");
+  const excluded = path.join(root, "src", "Excluded.test.tsx");
   await mkdir(path.dirname(first), { recursive: true });
   await writeFile(first, '<div className="p:4" />\n');
   await writeFile(second, '<span className="p:4" />\n');
+  await writeFile(excluded, '<aside className="p:4" />\n');
   const doc = TextDocument.create(pathToFileURL(first).href, "typescriptreact", 1, '<div className="p:4" />\n');
 
   const references = await service.getReferences(doc, doc.positionAt(doc.getText().indexOf("p:4") + 1));

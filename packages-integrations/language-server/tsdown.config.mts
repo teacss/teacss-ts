@@ -10,7 +10,7 @@ export default defineConfig({
   // declaration reference external for the public library entry.
   deps: {
     alwaysBundle: ["@teacss/language-service"],
-    onlyBundle: ["fdir", "fzf", "lru-cache", "picomatch", "tinyglobby"],
+    onlyBundle: ["fzf", "lru-cache", "pathe", "picomatch", "unplugin-utils"],
     dts: { neverBundle: ["@teacss/language-service"] },
   },
   sourcemap: false,

@@ -181,7 +181,8 @@ describe("TeaCSS skill", () => {
     expect(conditions.includes("Standard defaults them to `.dark`")).toEqual(true);
     expect(conditions.includes("and `.light`; only programmatic")).toEqual(true);
     expect(integrations.includes('import "./index.css";')).toEqual(true);
-    expect(integrations.includes("bun add -d @teacss/vite vite")).toEqual(true);
+    expect(integrations.includes("npm, pnpm,\nYarn, or Bun")).toEqual(true);
+    expect(integrations.includes("| Vite | `@teacss/vite vite`")).toEqual(true);
     expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
     expect(integrations.includes('teacss } from "@teacss/astro"')).toEqual(true);
     expect(integrations.includes('pluginTeacss } from "@teacss/rsbuild"')).toEqual(true);
@@ -190,7 +191,7 @@ describe("TeaCSS skill", () => {
     expect(integrations.includes('pluginTeacss } from "@teacss/postcss"')).toEqual(true);
     expect(tooling.includes('pluginTeacss } from "@teacss/vite"')).toEqual(true);
     expect(integrations.includes("await session.dispose()")).toEqual(true);
-    expect(tooling.includes("bun add -d @teacss/inspector")).toEqual(true);
+    expect(tooling.includes("Install `@teacss/inspector` as a development dependency")).toEqual(true);
     expect(adapterGuidance.includes('from "teacss/vite"')).toEqual(false);
     expect(adapterGuidance.includes('from "teacss/astro"')).toEqual(false);
     expect(adapterGuidance.includes('from "teacss/rsbuild"')).toEqual(false);

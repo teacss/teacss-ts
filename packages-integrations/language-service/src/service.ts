@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { glob, readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete, searchAttrContext, searchAttrKey } from "@teacss/autocomplete";
@@ -8,7 +8,7 @@ import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } 
 import { diagnoseUnmatchedToken, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, tokenConditionBase } from "@teacss/core";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import { DEFAULT_SOURCE_IGNORE } from "@teacss/runtime/source-generation";
-import { glob } from "tinyglobby";
+import { createFilter } from "unplugin-utils";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import type { CodeAction, Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend, TextEdit } from "vscode-languageserver-types";
 import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
@@ -697,14 +697,17 @@ export class TeacssLanguageService {
     const patterns = configuredPatterns ?? defaultFilesystemGlobs;
     const includes = patterns.filter((pattern) => !pattern.startsWith("!"));
     const excludes = patterns.filter((pattern) => pattern.startsWith("!")).map((pattern) => pattern.slice(1));
-    const files = includes.length
-      ? await glob(includes, {
-          cwd: entry ? dirname(entry) : ctx.root,
-          absolute: true,
-          expandDirectories: false,
-          ignore: configuredPatterns === undefined ? [...DEFAULT_SOURCE_IGNORE, ...excludes] : excludes,
-        })
-      : [];
+    const sourceRoot = entry ? dirname(entry) : ctx.root;
+    const excluded = configuredPatterns === undefined ? [...DEFAULT_SOURCE_IGNORE, ...excludes] : excludes;
+    const sourceFilter = createFilter(undefined, excluded, { resolve: sourceRoot });
+    const defaultIgnoredDirectories = configuredPatterns === undefined ? new Set(["node_modules", "dist", "build", "storybook-static"]) : undefined;
+    const files: string[] = [];
+    if (includes.length) {
+      for await (const file of glob(includes, { cwd: sourceRoot, exclude: (file) => defaultIgnoredDirectories?.has(file) ?? false })) {
+        const absolute = resolve(sourceRoot, file);
+        if (sourceFilter(absolute)) files.push(absolute);
+      }
+    }
     if (!files.includes(id)) files.unshift(id);
 
     const locations = await mapLimit(Array.from(new Set(files)), 16, async (file) => {

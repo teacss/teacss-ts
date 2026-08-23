@@ -72,7 +72,7 @@ describe("integration build configuration", () => {
 
   it("allows only the language-server dependencies intentionally included in its application bundle", () => {
     expect(languageServerConfig.deps?.alwaysBundle).toEqual(["@teacss/language-service"]);
-    expect(languageServerConfig.deps?.onlyBundle).toEqual(["fzf", "lru-cache"]);
+    expect(languageServerConfig.deps?.onlyBundle).toEqual(["fzf", "lru-cache", "pathe", "picomatch", "unplugin-utils"]);
     expect(languageServerConfig.deps?.dts?.neverBundle).toEqual(["@teacss/language-service"]);
     expect(languageServerManifest.dependencies["@teacss/config"]).toEqual("workspace:*");
     expect(languageServerManifest.dependencies["@teacss/language-service"]).toEqual("workspace:*");

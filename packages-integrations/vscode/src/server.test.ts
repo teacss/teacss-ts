@@ -58,7 +58,7 @@ it("keeps the production bundles lean without dropping the side-effect server en
   expect(languageServerManifest.sideEffects).toEqual(["./dist/server.js"]);
   expect(extensionBytes < 15_000).toEqual(true);
   expect(clientBytes < 500_000).toEqual(true);
-  expect(serverBytes < 1_100_000).toEqual(true);
+  expect(serverBytes < 1_110_000).toEqual(true);
 });
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */
