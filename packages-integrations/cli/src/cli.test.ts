@@ -42,6 +42,8 @@ it("`teacss --help` prints usage and exits 0", () => {
   expect(res.status).toBe(0);
   expect(res.stdout).toContain("Usage:");
   expect(res.stdout).toContain("CSS entry file or project root");
+  expect(res.stdout).toContain("disable with --no-preflights");
+  expect(res.stdout).toContain("CSS source output mode");
   expect(res.stdout).not.toContain("sort [...patterns]");
   expect(res.stdout).not.toContain("Sort TeaCSS class names");
 });

@@ -17,12 +17,14 @@ TeaCSS keeps three principles in view:
 ## Quick Start
 
 Install the application package plus the adapter and host tool used by the
-project. For Vite:
+project. For Vite, use the commands for your package manager:
 
-```sh
-bun add teacss
-bun add -d @teacss/vite vite
-```
+| Package manager | Install command |
+| --- | --- |
+| npm | `npm install teacss && npm install --save-dev @teacss/vite vite` |
+| pnpm | `pnpm add teacss && pnpm add --save-dev @teacss/vite vite` |
+| Yarn | `yarn add teacss && yarn add --dev @teacss/vite vite` |
+| Bun | `bun add teacss && bun add --dev @teacss/vite vite` |
 
 Create a CSS entry:
 
@@ -121,6 +123,8 @@ complete workflow and other supported build systems.
 ├── examples/
 │   ├── astro-basic/
 │   ├── astro-tailwind/
+│   ├── bun-build/
+│   ├── cli-standalone/
 │   ├── react-rsbuild/
 │   ├── react-tailwind/
 │   └── react-vite/

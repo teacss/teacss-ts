@@ -25,10 +25,10 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
     .option("-w, --watch", "Watch for file changes")
     .option("--rewrite", "Update source files with transformed utilities", { default: false })
     .option("--write-transformed", "Update source files with transformed utilities (deprecated, use --rewrite)", { default: false })
-    .option("--preflights", "Enable preflights", { default: true })
+    .option("--preflights", "Include preflight CSS (disable with --no-preflights)", { default: true })
     .option("-m, --minify", "Minify generated CSS", { default: false })
     .option("--debug", "Enable debug mode", { default: false })
-    .option("--split-css [mode]", `Whether to output CSS files scanned from patterns to outFile. Options: ${green("true")}, ${green("false")}, ${green("multi")}, ${green("single")}`, { default: true })
+    .option("--split-css [mode]", `CSS source output mode: ${green("true")}, ${green("false")}, ${green("multi")}, or ${green("single")}`, { default: true })
     .option("--preset <preset>", `Use an explicit standalone preset when no CSS entry exists. Available: ${green("standard")}.`)
     .option("--unmatched [mode]", `Opt-in unmatched-token reporting: ${green("warn")}, ${green("error")} (fail the build), or ${green("off")} (default).`, { default: "off" })
     .action(async (patterns: Array<string>, flags) => {

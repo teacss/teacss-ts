@@ -1,0 +1,15 @@
+{
+  "name": "@example/cli-standalone",
+  "private": true,
+  "homepage": "https://css.teasim.com",
+  "type": "module",
+  "scripts": {
+    "build": "teacss \"src/**/*.html\" --out-file dist/tea.css --no-preflights"
+  },
+  "dependencies": {
+    "teacss": "workspace:*"
+  },
+  "devDependencies": {
+    "@teacss/cli": "workspace:*"
+  }
+}
