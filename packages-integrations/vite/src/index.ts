@@ -394,6 +394,15 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
           return;
         }
         if (entryClientReady) {
+          // Invalidate through the mixed graph first, then push HMR. Vite's
+          // `reloadModule` updates one environment — `_clientModule ?? _ssrModule`
+          // — so on its own it refreshes the client and leaves the SSR
+          // environment holding its cached transform of the virtual entry
+          // forever. A dev server that inlines the SSR copy into every render
+          // then serves a stylesheet missing every token discovered after the
+          // first client connected, and a client-router swap writes that stale
+          // copy back over the live one. The mixed graph reaches both nodes.
+          activeServer.moduleGraph.invalidateModule(mod);
           await activeServer.reloadModule(mod);
           reloadedEntryInvalidationVersion = version;
           processedEntryInvalidationVersion = version;
