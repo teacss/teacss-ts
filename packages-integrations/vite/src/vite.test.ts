@@ -55,7 +55,7 @@ it("keeps one invalidation binding per active server and releases it when the pl
     return {
       hot: new EventEmitter(),
       httpServer: new EventEmitter(),
-      moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }) },
+      moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }), invalidateModule: () => {} },
       reloadModule: () => updates++,
       updates: () => updates,
       waitForRequestsIdle: async () => {},
@@ -154,6 +154,34 @@ it("coalesces concurrent dev extractions before reloading the virtual stylesheet
   await waitForEntryInvalidation();
 
   expect(reloads).toEqual(1);
+  httpServer.emit("close");
+});
+
+it("refreshes every environment's copy of the virtual stylesheet when a client is connected", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const hot = new EventEmitter();
+  const httpServer = new EventEmitter();
+  const order: string[] = [];
+
+  await main.configResolved({ command: "serve", root });
+  main.configureServer({
+    hot,
+    httpServer,
+    moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }), invalidateModule: () => order.push("invalidate") },
+    reloadModule: async () => order.push("reload"),
+    waitForRequestsIdle: async () => {},
+  });
+
+  hot.emit("teacss:css-ready");
+  await main.transform('<div class="p:[13.375px]"></div>', join(root, "connected.tsx"));
+  await waitForEntryInvalidation();
+
+  // `reloadModule` updates one environment, so the client alone would refresh
+  // and an SSR render would keep inlining the stylesheet it cached before this
+  // token existed. The mixed graph reaches both nodes, and it has to run first
+  // — after the HMR push the client would already hold the stale transform.
+  expect(order).toEqual(["invalidate", "reload"]);
   httpServer.emit("close");
 });
 
