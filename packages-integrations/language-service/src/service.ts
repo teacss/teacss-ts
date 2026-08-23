@@ -188,6 +188,21 @@ export interface TeacssLanguageServiceOptions {
   getSettings?: () => ServerSettings;
 }
 
+export interface TeacssProjectStatus {
+  root: string;
+  entry: string | null;
+  configSources: string[];
+  presets: string[];
+  sources: string[];
+  rules: number;
+  shortcuts: number;
+  activeFile: string;
+  activeFileCovered: boolean;
+  matchedCount: number;
+  unmatchedCount: number;
+  issues: string[];
+}
+
 /**
  * Transport-agnostic editor intelligence for TeaCSS.
  *
@@ -430,6 +445,40 @@ export class TeacssLanguageService {
       }
     }
     return actions;
+  }
+
+  /** Resolved project facts used by editor status and troubleshooting views. */
+  async getProjectStatus(doc: TextDocument): Promise<TeacssProjectStatus | null> {
+    const target = await this.resolveTargetContext(doc);
+    if (!target) return null;
+
+    const { ctx, id, code } = target;
+    const configSources = ctx.getConfigFileList();
+    const entry = configSources.find((source) => isCssId(source)) ?? null;
+    const presets = ctx.generator.config.presets.map((preset) => preset.name || "(anonymous)");
+    const sources = [...(ctx.generator.config.content?.filesystem ?? [])];
+    const activeFileCovered = ctx.filter(code, id) || code.includes(INCLUDE_COMMENT_IDE) || isCssId(id);
+    const matchedCount = (await getMatchedPositionsFromDoc(ctx.generator, code, id, this.getSettings().strictAnnotationMatch)).length;
+    const unmatchedCount = (await this.getDiagnostics(doc)).filter((diagnostic) => diagnostic.code === "unmatched-token").length;
+    const issues: string[] = [];
+    if (!entry) issues.push("No TeaCSS CSS entry was resolved.");
+    if (!presets.length) issues.push("The active entry selects no preset.");
+    if (!activeFileCovered) issues.push("The active file is outside the entry's @source coverage.");
+
+    return {
+      root: ctx.root,
+      entry,
+      configSources,
+      presets,
+      sources,
+      rules: ctx.generator.config.rulesSize,
+      shortcuts: ctx.generator.config.shortcuts.length,
+      activeFile: id,
+      activeFileCovered,
+      matchedCount,
+      unmatchedCount,
+      issues,
+    };
   }
 
   /** Hover documentation (rendered CSS) for the token under `position`. */

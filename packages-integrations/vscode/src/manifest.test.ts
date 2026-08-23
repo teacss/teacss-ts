@@ -15,6 +15,10 @@ test("activates only for supported documents", () => {
   expect(manifest.activationEvents).toEqual(DOCUMENT_LANGUAGES.map((language) => `onLanguage:${language}`));
 });
 
+test("contributes the project-status command used by the status bar", () => {
+  expect(manifest.contributes.commands.map((command: { command: string }) => command.command)).toEqual(["teacss.reload", "teacss.restart", "teacss.showProjectStatus"]);
+});
+
 test("participates in fixed workspace versioning without becoming an npm package", () => {
   expect(nxConfig.release.projects.includes("@teacss/vscode")).toEqual(true);
   expect(manifest.version).toEqual(workspaceManifest.version);

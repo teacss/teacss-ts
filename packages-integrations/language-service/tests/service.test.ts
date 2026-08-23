@@ -691,6 +691,30 @@ it("allows unmatched-token editor diagnostics to be disabled", async () => {
   expect(await service.getDiagnostics(makeDoc(root, '<div class="flexx:1" />\n'))).toEqual([]);
 });
 
+it("explains the active TeaCSS project and document coverage", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="p:4 flexx:1" />\n');
+
+  const status = await service.getProjectStatus(doc);
+  expect({
+    root: status?.root,
+    entry: status?.entry,
+    presets: status?.presets,
+    sources: status?.sources,
+    activeFileCovered: status?.activeFileCovered,
+    matchedCount: status?.matchedCount,
+    unmatchedCount: status?.unmatchedCount,
+  }).toEqual({
+    root,
+    entry: path.join(root, "index.css"),
+    presets: ["@teacss/preset-standard"],
+    sources: [],
+    activeFileCovered: true,
+    matchedCount: 1,
+    unmatchedCount: 1,
+  });
+});
+
 it("returns no diagnostics for valid @custom or valid source utilities", async () => {
   const { root, service } = await sharedWorkspace();
   expect(await service.getDiagnostics(makeCssDoc(root, "@custom { --color-brand-500: #fff; }\n"))).toEqual([]);

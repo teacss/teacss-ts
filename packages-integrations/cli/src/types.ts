@@ -15,6 +15,8 @@ interface CliGenericOptions {
 }
 
 export interface CliOptions extends CliGenericOptions {
+  /** Inspect the resolved TeaCSS project without generating CSS. */
+  check?: boolean;
   /**
    * Current working directory
    *
@@ -73,7 +75,7 @@ export interface CliOptions extends CliGenericOptions {
   /**
    * Built-in preset to use as a fallback when the resolved config supplies none.
    */
-  preset?: "standard";
+  preset?: "standard" | false;
   /** Opt-in unmatched-token reporting: warn, error (fail the build), or off (default). */
   unmatched?: "warn" | "error" | "off";
 }

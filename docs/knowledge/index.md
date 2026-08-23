@@ -4,6 +4,9 @@
 
 ## Index
 
+- [CLI Explicit Preset Migration](cli-explicit-preset-migration.md): remove the
+  CLI-only implicit Standard fallback and use `--preset standard` explicitly
+  for standalone commands without a CSS entry.
 - [Recipe Class-Field Migration](recipe-class-fields-migration.md): update
   top-level recipe bases from `styles` to `className`, update multi-element
   compound broadcasts from `parts` to `classKeys`, and align the reserved

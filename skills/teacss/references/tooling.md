@@ -52,6 +52,10 @@ Use **TeaCSS: Reload** after changing or moving the CSS entry. Use
 **TeaCSS: Restart Language Server** when the server process failed to start or
 retained stale state.
 
+Click the TeaCSS status-bar item or run **TeaCSS: Show Project Status** to
+inspect the resolved entry, presets, source globs, active-file coverage,
+matched and unmatched counts, rules, shortcuts, and setup issues.
+
 If completion is empty, confirm:
 
 1. The CSS entry is discoverable and contains `@teacss;`.

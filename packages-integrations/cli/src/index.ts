@@ -36,8 +36,9 @@ async function readFilesInOrder(files: readonly string[], consume: (file: string
   }
 }
 
-async function applyFallbackPreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
-  if (ctx.getConfigFileList().length || !preset) return;
+async function applyStandalonePreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
+  if (ctx.getConfigFileList().length) return;
+  if (!preset) throw new PrettyError(`No TeaCSS CSS entry was found. Create an entry with an explicit @preset, or pass ${cyan("--preset standard")} for a standalone CLI build.`);
 
   const defaultPresets = {
     standard: async () => (await import("@teacss/preset-standard")).presetStandard(),
@@ -90,19 +91,34 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
 }
 
 export async function initializeConfig(options: CliOptions) {
-  // The CLI parses with `ignoreOptionDefaultValue`, so the documented
-  // `--preset` default never reaches `options` — restore it here like the
-  // other option fallbacks (`--no-preset` still disables it with `false`).
-  const { cwd = process.cwd(), config: configPath, preset = "standard" } = options;
+  const { cwd = process.cwd(), config: configPath, preset } = options;
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.
   // Diagnostics are opt-in: `--unmatched warn|error` flows into the context
   // defaults (an explicit config-file `unmatched` still wins).
   const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()], ...(options.unmatched !== undefined ? { unmatched: options.unmatched } : {}) });
   await ctx.updateRoot(cwd);
-  await applyFallbackPreset(ctx, preset);
+  await applyStandalonePreset(ctx, preset);
 
   return { ctx, config: ctx.generator.config };
+}
+
+/** Explain the resolved project without scanning sources or writing CSS. */
+export async function checkProject(options: CliOptions) {
+  const { cwd = process.cwd(), config: configPath, preset } = options;
+  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()] });
+  await ctx.updateRoot(cwd);
+  if (!ctx.getConfigFileList().length && preset) await applyStandalonePreset(ctx, preset);
+
+  const config = ctx.generator.config;
+  const configFiles = ctx.getConfigFileList();
+  const presets = config.presets.map((item) => item.name || "(anonymous)");
+  const sources = config.content?.filesystem ?? [];
+  const lines = ["TeaCSS project check", `Root: ${cwd}`, `Entry: ${configFiles[0] ?? "not found"}`, `Presets: ${presets.length ? presets.join(", ") : "none"}`, `Sources: ${sources.length ? sources.join(", ") : "implicit build-tool discovery"}`, `Rules: ${config.rulesSize}`, `Shortcuts: ${config.shortcuts.length}`];
+
+  process.stdout.write(`${lines.join("\n")}\n`);
+  if (!configFiles.length && !preset) throw new PrettyError(`No TeaCSS CSS entry was found. Create an entry with an explicit @preset, or pass ${cyan("--preset standard")} to inspect standalone CLI configuration.`);
+  return { configFiles, presets, root: cwd, rules: config.rulesSize, shortcuts: config.shortcuts.length, sources };
 }
 
 const multiOutputRE = /^(.*)-([\da-z]{6})\.css$/;

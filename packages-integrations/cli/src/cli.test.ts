@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,14 +46,28 @@ it("`teacss --help` prints usage and exits 0", () => {
   expect(res.stdout).not.toContain("Sort TeaCSS class names");
 });
 
-it("applies the documented standard preset fallback when --preset is omitted and keeps --stdout pure", () => {
-  // No teacss.config — the standard preset fallback applies presetStandard
-  // (and the directives transformer, whose @iconify/utils data must resolve).
+it("requires an explicit preset when no CSS entry exists", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
 
   const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights"], {
+    cwd: dir,
+    encoding: "utf8",
+    env: { ...process.env, CI: "", NODE_ENV: "production" },
+  });
+
+  expect(res.status).toEqual(1);
+  expect(res.stderr).toContain("No TeaCSS CSS entry was found");
+  expect(res.stderr).toContain("--preset standard");
+});
+
+it("uses an explicitly selected standard preset and keeps --stdout pure", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--preset", "standard"], {
     cwd: dir,
     encoding: "utf8",
     env: { ...process.env, CI: "", NODE_ENV: "production" },
@@ -65,12 +79,29 @@ it("applies the documented standard preset fallback when --preset is omitted and
   expect(res.stdout).not.toContain("TeaCSS for production");
 });
 
+it("checks a project without requiring scan patterns or writing CSS", () => {
+  const base = join(here, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, "teacss-cli-"));
+  dirs.push(dir);
+  writeFileSync(join(dir, "index.css"), '@preset "standard";\n@source "./src/**/*.html";\n@teacss;\n');
+
+  const res = spawnSync("node", [bin, "--check"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toEqual(0);
+  expect(res.stdout).toContain("TeaCSS project check");
+  expect(res.stdout).toContain(join(dir, "index.css"));
+  expect(res.stdout).toContain("@teacss/preset-standard");
+  expect(res.stdout).toContain("./src/**/*.html");
+  expect(existsSync(join(dir, "tea.css"))).toEqual(false);
+});
+
 it("rejects --stdout together with --out-file", () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4"></div>\n');
 
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--out-file", "tea.css"], { cwd: dir, encoding: "utf8" });
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--out-file", "tea.css", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
 
   expect(res.status).toEqual(1);
   expect(res.stderr).toContain("Cannot use --stdout and --out-file at the same time");
@@ -82,7 +113,7 @@ it("fails the build under --unmatched error with suggestions and without rewriti
   const source = '<div class=":css: p:4"></div><span class="text-decoration-line:underline"></span>\n';
   writeFileSync(join(dir, "index.html"), source);
 
-  const res = spawnSync("node", [bin, "index.html", "--out-file", "tea.css", "--no-preflights", "--rewrite", "--unmatched", "error"], {
+  const res = spawnSync("node", [bin, "index.html", "--out-file", "tea.css", "--no-preflights", "--rewrite", "--unmatched", "error", "--preset", "standard"], {
     cwd: dir,
     encoding: "utf8",
     env: { ...process.env, CI: "", NODE_ENV: "production" },
@@ -101,7 +132,7 @@ it("stays silent about unmatched tokens under --unmatched off", () => {
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
 
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "off"], {
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "off", "--preset", "standard"], {
     cwd: dir,
     encoding: "utf8",
     env: { ...process.env, CI: "", NODE_ENV: "production" },
@@ -116,7 +147,7 @@ it("stays silent about unmatched tokens by default (diagnostics are opt-in)", ()
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
 
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights"], {
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--preset", "standard"], {
     cwd: dir,
     encoding: "utf8",
     env: { ...process.env, CI: "", NODE_ENV: "production" },
@@ -131,7 +162,7 @@ it("warns with suggestions under --unmatched warn", () => {
   dirs.push(dir);
   writeFileSync(join(dir, "index.html"), '<div class="p:4 text-decoration-line:underline"></div>\n');
 
-  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "warn"], {
+  const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "--unmatched", "warn", "--preset", "standard"], {
     cwd: dir,
     encoding: "utf8",
     env: { ...process.env, CI: "", NODE_ENV: "production" },

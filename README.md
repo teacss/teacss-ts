@@ -53,6 +53,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
+- [CLI explicit preset migration](docs/knowledge/cli-explicit-preset-migration.md)
+  removes the CLI-only Standard fallback and documents `--preset standard` for
+  standalone commands without a CSS entry.
 - [Recipe class-field migration](docs/knowledge/recipe-class-fields-migration.md)
   moves top-level recipe bases from `styles` to `className`, moves compound
   broadcast selectors from `parts` to `classKeys`, and updates the reserved

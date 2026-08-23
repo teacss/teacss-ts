@@ -21,6 +21,7 @@ bun add -d @teacss/cli
 ```sh
 bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css
 bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+bun run teacss --check
 ```
 
 Programmatic watch calls return an independently owned session:
@@ -52,6 +53,11 @@ Configuration is resolved from `index.css` or `src/index.css`:
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
+
+The CLI never selects a preset implicitly. A standalone command with no CSS
+entry must pass `--preset standard`; otherwise it exits with a setup error.
+`--check` resolves and prints the project root, entry, presets, source globs,
+rule count, and shortcut count without requiring scan patterns or writing CSS.
 
 ## Status
 

@@ -1,7 +1,7 @@
 export { clearAllCache, clearDocumentCache, getMatchedPositionsFromDoc } from "./core/cache";
 export type { ContextLogger } from "./core/context";
 export { ContextManager } from "./core/context";
-export type { TeacssLanguageServiceOptions } from "./service";
+export type { TeacssLanguageServiceOptions, TeacssProjectStatus } from "./service";
 export { semanticTokensLegend, TEACSS_MODIFIER, TeacssLanguageService } from "./service";
 export type { MatchedPosition, ServerSettings, UnoContext } from "./settings";
 export { defaultSettings } from "./settings";

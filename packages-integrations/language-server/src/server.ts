@@ -356,10 +356,19 @@ async function handleGetMatchedPositions(params: { uri: string }) {
   };
 }
 
+async function handleProjectStatus(params: { uri?: string }) {
+  await waitForInitialSetup();
+  if (!service) return null;
+  const doc = params.uri ? documents.get(params.uri) : documents.all()[0];
+  if (!doc) return null;
+  return service.getProjectStatus(doc);
+}
+
 // Custom requests under the `teacss/*` namespace.
 connection.onRequest("teacss/reloadConfig", handleReloadConfig);
 connection.onRequest("teacss/getMatchedCount", handleGetMatchedCount);
 connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
+connection.onRequest("teacss/projectStatus", handleProjectStatus);
 
 /** Compute + push entry and confirmed-token diagnostics for a document. */
 async function publishDiagnostics(doc: TextDocument) {

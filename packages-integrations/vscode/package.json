@@ -30,6 +30,11 @@
         "command": "teacss.restart",
         "title": "Restart Language Server",
         "category": "TeaCSS"
+      },
+      {
+        "command": "teacss.showProjectStatus",
+        "title": "Show Project Status",
+        "category": "TeaCSS"
       }
     ],
     "configuration": {

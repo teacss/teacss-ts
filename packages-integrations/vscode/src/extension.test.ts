@@ -10,6 +10,8 @@ const demoRoot = path.resolve(import.meta.dir, "../demo");
 const registered: string[] = [];
 const commandHandlers = new Map<string, () => void | Promise<void>>();
 const requests: string[] = [];
+const outputLines: string[] = [];
+const informationMessages: string[] = [];
 const visibleTextEditors: any[] = [];
 const openDocuments: any[] = [];
 const fileWatcherCreateHandlers = new Set<(uri: any) => void>();
@@ -35,6 +37,8 @@ let semanticResponses: { data: number[] }[] = [];
 let configuredRoot: string | string[] | null = null;
 let syntaxHighlightEnabled = true;
 let decorationFailures = 0;
+let projectStatusResponse: any;
+let statusBar: any;
 
 class Position {
   constructor(
@@ -117,9 +121,17 @@ mock.module("vscode", () => ({
     },
   },
   window: {
+    get activeTextEditor() {
+      return visibleTextEditors[0];
+    },
     activeColorTheme: { kind: 2 },
-    createOutputChannel: () => ({ appendLine() {}, dispose() {} }),
-    createStatusBarItem: () => ({ show() {}, dispose() {}, text: "", tooltip: "" }),
+    createOutputChannel: () => ({
+      appendLine(line: string) {
+        outputLines.push(line);
+      },
+      dispose() {},
+    }),
+    createStatusBarItem: () => (statusBar = { show() {}, dispose() {}, text: "", tooltip: "", command: undefined }),
     createTextEditorDecorationType: (options: { color: string }) => {
       if (decorationFailures) {
         decorationFailures--;
@@ -136,7 +148,7 @@ mock.module("vscode", () => ({
         },
       };
     },
-    showInformationMessage: () => {},
+    showInformationMessage: (message: string) => informationMessages.push(message),
     visibleTextEditors,
   },
   workspace: {
@@ -221,6 +233,7 @@ mock.module("vscode-languageclient/node", () => ({
     async sendRequest(method: string) {
       requests.push(method);
       if (method === "textDocument/semanticTokens/full") return semanticResponses.shift() ?? { data: [] };
+      if (method === "teacss/projectStatus") return projectStatusResponse;
     }
     onNotification(method: string, handler: () => void) {
       notificationHandlers.set(method, handler);
@@ -237,6 +250,8 @@ function resetState() {
   registered.length = 0;
   commandHandlers.clear();
   requests.length = 0;
+  outputLines.length = 0;
+  informationMessages.length = 0;
   clientOptions = undefined;
   serverModule = "";
   starts = 0;
@@ -257,6 +272,8 @@ function resetState() {
   configuredRoot = null;
   syntaxHighlightEnabled = true;
   decorationFailures = 0;
+  projectStatusResponse = undefined;
+  statusBar = undefined;
   workspaceFolder.uri.fsPath = demoRoot;
   startFailures = [];
   startDelays = [];
@@ -275,7 +292,7 @@ it("keeps the language client idle when the workspace has no TeaCSS entry", asyn
   try {
     await activate({ subscriptions } as any);
 
-    expect(registered).toEqual(["teacss.reload", "teacss.restart"]);
+    expect(registered).toEqual(["teacss.reload", "teacss.restart", "teacss.showProjectStatus"]);
     expect(starts).toEqual(0);
   } finally {
     await deactivate();
@@ -441,13 +458,47 @@ it("starts one language client with overlay semantic tokens for supported docume
   try {
     await activate({ subscriptions } as any);
 
-    expect(registered).toEqual(["teacss.reload", "teacss.restart"]);
+    expect(registered).toEqual(["teacss.reload", "teacss.restart", "teacss.showProjectStatus"]);
     expect(starts).toEqual(1);
     expect(serverModule.endsWith("server.mjs")).toEqual(true);
     expect(clientOptions.documentSelector).toEqual(DOCUMENT_LANGUAGES.map((language) => ({ scheme: "file", language })));
     expect(clientOptions.initializationOptions).toEqual({ semanticTokens: "overlay", workspaceFolderPaths: [demoRoot], root: null });
     expect([...notificationHandlers.keys()]).toEqual(["teacss/semanticTokens/refresh"]);
     expect(requests).toEqual([]);
+  } finally {
+    await deactivate();
+    for (const subscription of subscriptions) subscription.dispose();
+  }
+});
+
+it("shows resolved project facts from the clickable status bar command", async () => {
+  const { activate, deactivate } = await import("./extension");
+  const subscriptions: Array<{ dispose(): void }> = [];
+  await deactivate();
+  resetState();
+  visibleTextEditors.push({ document: { uri: { toString: () => "file:///demo/App.tsx" } }, setDecorations() {} });
+  projectStatusResponse = {
+    root: "/demo",
+    entry: "/demo/index.css",
+    presets: ["@teacss/preset-standard"],
+    sources: ["./src/**/*.tsx"],
+    activeFileCovered: true,
+    matchedCount: 2,
+    unmatchedCount: 1,
+    rules: 800,
+    shortcuts: 10,
+    issues: [],
+  };
+
+  try {
+    await activate({ subscriptions } as any);
+    expect(statusBar.command).toEqual("teacss.showProjectStatus");
+    await commandHandlers.get("teacss.showProjectStatus")?.();
+
+    expect(requests.includes("teacss/projectStatus")).toEqual(true);
+    expect(informationMessages.at(-1)).toEqual("TeaCSS: project ready · 2 matched · 1 unmatched");
+    expect(outputLines.some((line) => line.includes("Entry: /demo/index.css"))).toEqual(true);
+    expect(statusBar.tooltip).toContain("/demo/index.css");
   } finally {
     await deactivate();
     for (const subscription of subscriptions) subscription.dispose();

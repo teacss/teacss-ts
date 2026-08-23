@@ -151,6 +151,7 @@ bun add -d @teacss/cli
 bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css
 bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 bun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --rewrite
+bun run teacss --check
 ```
 
 The CLI resolves the same CSS entry as the build integrations. Import, link,
@@ -158,5 +159,9 @@ or otherwise include the generated `tea.css` in the application; writing the
 file does not load it automatically. `--rewrite` updates source files after
 source transformers such as `:css:` run; use it intentionally because it
 modifies those files.
+
+The CLI does not select Standard implicitly. When running without a CSS entry,
+pass `--preset standard` explicitly. Use `--check` to print the resolved entry,
+presets, source globs, rule count, and shortcut count without generating CSS.
 
 Class sorting is an editor feature, not a CLI command.

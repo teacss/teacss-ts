@@ -69,6 +69,10 @@ The language server follows the nearest TeaCSS entry, reloads when active
 configuration sources change, and updates when workspace folders are added or
 removed.
 
+Click the TeaCSS status-bar item or run **TeaCSS: Show Project Status** to see
+the resolved entry, presets, source globs, active-file coverage, matched and
+unmatched counts, rules, shortcuts, and actionable project issues.
+
 ## Project Discovery
 
 The language server starts automatically after the extension discovers a

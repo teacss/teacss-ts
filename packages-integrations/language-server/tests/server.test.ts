@@ -151,7 +151,7 @@ it("resolves config from the index.css entry, emits semantic tokens, and refresh
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
       },
-      [1, 2, 3],
+      [1, 2, 3, 4],
       {
         onServerRequest(message, api) {
           if (message.method !== "workspace/semanticTokens/refresh") return;
@@ -162,6 +162,7 @@ it("resolves config from the index.css entry, emits semantic tokens, and refresh
           // Reuse the warm session to confirm a manual reload succeeds and
           // triggers a second client-side semantic-token refresh.
           if (message.id === 2) api.request(3, "teacss/reloadConfig", {});
+          if (message.id === 3) api.request(4, "teacss/projectStatus", { uri });
         },
         ready: () => refreshRequests === 2,
       },
@@ -172,6 +173,11 @@ it("resolves config from the index.css entry, emits semantic tokens, and refresh
     const data: number[] = responses.get(2).result?.data ?? [];
     expect(data.length).toBeGreaterThan(0);
     expect(responses.get(3).result).toEqual({ success: true });
+    expect({ entry: responses.get(4).result.entry, matchedCount: responses.get(4).result.matchedCount, activeFileCovered: responses.get(4).result.activeFileCovered }).toEqual({
+      entry: join(dir, "index.css"),
+      matchedCount: 2,
+      activeFileCovered: true,
+    });
     expect(refreshRequests).toEqual(2);
   } finally {
     child.kill();
