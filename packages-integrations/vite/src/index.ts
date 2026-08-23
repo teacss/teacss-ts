@@ -394,16 +394,23 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
           return;
         }
         if (entryClientReady) {
-          // Invalidate through the mixed graph first, then push HMR. Vite's
-          // `reloadModule` updates one environment — `_clientModule ?? _ssrModule`
-          // — so on its own it refreshes the client and leaves the SSR
-          // environment holding its cached transform of the virtual entry
-          // forever. A dev server that inlines the SSR copy into every render
-          // then serves a stylesheet missing every token discovered after the
-          // first client connected, and a client-router swap writes that stale
-          // copy back over the live one. The mixed graph reaches both nodes.
+          // Refresh through Vite's own file-change pipeline, as if the virtual
+          // entry were a stylesheet on disk that just changed. That is the one
+          // path every environment's plugins observe: `reloadModule` updates a
+          // single environment — `_clientModule ?? _ssrModule` — and neither it
+          // nor a graph invalidation runs a `hotUpdate` hook, so a framework
+          // that caches rendered CSS outside the module graph never hears
+          // about the change. Astro 7 bakes each page's stylesheet text into a
+          // virtual module it only invalidates from `hotUpdate`; with a direct
+          // reload its SSR renders kept inlining every token discovered before
+          // the first client connected, and a client-router swap wrote that
+          // stale copy back over the live one.
+          //
+          // The pipeline invalidates the entry in every environment before the
+          // hooks run; the explicit invalidation keeps the graph fresh where a
+          // watcher has no listener, such as a test double.
           activeServer.moduleGraph.invalidateModule(mod);
-          await activeServer.reloadModule(mod);
+          activeServer.watcher.emit("change", mod.file ?? resolvedEntry);
           reloadedEntryInvalidationVersion = version;
           processedEntryInvalidationVersion = version;
         } else {

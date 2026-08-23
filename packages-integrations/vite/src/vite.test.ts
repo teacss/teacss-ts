@@ -52,13 +52,15 @@ it("keeps one invalidation binding per active server and releases it when the pl
 
   const createServer = () => {
     let updates = 0;
+    const watcher = new EventEmitter();
+    watcher.on("change", () => updates++);
     return {
       hot: new EventEmitter(),
       httpServer: new EventEmitter(),
-      moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }), invalidateModule: () => {} },
-      reloadModule: () => updates++,
+      moduleGraph: { getModuleById: () => ({ id: "/__tea.css", file: "/__tea.css", transformResult: {} }), invalidateModule: () => {} },
       updates: () => updates,
       waitForRequestsIdle: async () => {},
+      watcher,
     };
   };
   const first = createServer();
@@ -116,8 +118,8 @@ it("stops retrying when the ready virtual stylesheet is absent from the module g
         return undefined;
       },
     },
-    reloadModule: async () => {},
     waitForRequestsIdle: async () => {},
+    watcher: new EventEmitter(),
   });
   hot.emit("teacss:css-ready");
   invalidationListeners[0]();
@@ -135,14 +137,16 @@ it("coalesces concurrent dev extractions before reloading the virtual stylesheet
   const httpServer = new EventEmitter();
   let invalidations = 0;
   let reloads = 0;
+  const watcher = new EventEmitter();
+  watcher.on("change", () => reloads++);
 
   await main.configResolved({ command: "serve", root });
   main.configureServer({
     hot,
     httpServer,
-    moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }), invalidateModule: () => invalidations++ },
-    reloadModule: async () => reloads++,
+    moduleGraph: { getModuleById: () => ({ id: "/__tea.css", file: "/__tea.css", transformResult: {} }), invalidateModule: () => invalidations++ },
     waitForRequestsIdle: async () => {},
+    watcher,
   });
 
   await Promise.all([main.transform('<div class="p:[11.125px]"></div>', join(root, "first.tsx")), main.transform('<div class="p:[12.25px]"></div>', join(root, "second.tsx"))]);
@@ -163,25 +167,29 @@ it("refreshes every environment's copy of the virtual stylesheet when a client i
   const hot = new EventEmitter();
   const httpServer = new EventEmitter();
   const order: string[] = [];
+  const watcher = new EventEmitter();
+  watcher.on("change", (file: string) => order.push(`change:${file}`));
 
   await main.configResolved({ command: "serve", root });
   main.configureServer({
     hot,
     httpServer,
-    moduleGraph: { getModuleById: () => ({ id: "/__tea.css", transformResult: {} }), invalidateModule: () => order.push("invalidate") },
+    moduleGraph: { getModuleById: () => ({ id: "/__tea.css", file: "/__tea.css", transformResult: {} }), invalidateModule: () => order.push("invalidate") },
     reloadModule: async () => order.push("reload"),
     waitForRequestsIdle: async () => {},
+    watcher,
   });
 
   hot.emit("teacss:css-ready");
   await main.transform('<div class="p:[13.375px]"></div>', join(root, "connected.tsx"));
   await waitForEntryInvalidation();
 
-  // `reloadModule` updates one environment, so the client alone would refresh
-  // and an SSR render would keep inlining the stylesheet it cached before this
-  // token existed. The mixed graph reaches both nodes, and it has to run first
-  // — after the HMR push the client would already hold the stale transform.
-  expect(order).toEqual(["invalidate", "reload"]);
+  // The refresh goes through the watcher, so every environment's plugins see a
+  // stylesheet change the way they would for a file on disk — `reloadModule`
+  // updates one environment and runs no hook, which left a framework's own
+  // rendered-CSS cache stale. The graph invalidation comes first so the next
+  // transform in any environment is fresh even where no watcher listens.
+  expect(order).toEqual(["invalidate", "change:/__tea.css"]);
   httpServer.emit("close");
 });
 
