@@ -28,6 +28,7 @@ it("initializes a settings payload onto the language-service defaults", () => {
     remToPxRatio: 18,
     syntaxHighlight: false,
     strictAnnotationMatch: true,
+    unmatchedDiagnostics: false,
     autocomplete: {
       matchType: "fuzzy",
       strict: true,
@@ -42,6 +43,7 @@ it("initializes a settings payload onto the language-service defaults", () => {
     remToPxRatio: 18,
     syntaxHighlight: false,
     strictAnnotationMatch: true,
+    unmatchedDiagnostics: false,
     autocompleteMatchType: "fuzzy",
     autocompleteStrict: true,
     autocompleteMaxItems: 250,
@@ -81,6 +83,7 @@ it("falls back safely for invalid booleans, enums, roots, and rem ratios", () =>
     remToPxRatio: Number.POSITIVE_INFINITY,
     syntaxHighlight: null,
     strictAnnotationMatch: "false",
+    unmatchedDiagnostics: "false",
     autocomplete: {
       matchType: "contains",
       strict: "yes",

@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
+import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { type ContextLogger, defaultSettings, type ServerSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
 
 function noop() {}
@@ -656,25 +656,45 @@ it("flags an unregistered @custom var in a CSS entry", async () => {
   expect(doc.getText().slice(doc.offsetAt(start), doc.offsetAt(end))).toBe("--totally-random");
 });
 
-it("no diagnostics for valid @custom, or for a non-CSS document", async () => {
+it("reports unmatched tokens only inside confirmed class attributes", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = '<div class="p-4 flexx:1 hover:p:4 p:4"></div>\nconst url = "https://example.com";\n';
+  const doc = makeDoc(root, code);
+
+  const diagnostics = await service.getDiagnostics(doc);
+  expect(diagnostics.map((diagnostic) => code.slice(doc.offsetAt(diagnostic.range.start), doc.offsetAt(diagnostic.range.end)))).toEqual(["p-4", "flexx:1", "hover:p:4"]);
+  expect(diagnostics.map((diagnostic) => ({ firstSuggestion: (diagnostic.data as { suggestions: string[] }).suggestions[0], token: (diagnostic.data as { token: string }).token }))).toEqual([
+    { firstSuggestion: "p:4", token: "p-4" },
+    { firstSuggestion: "flex:1", token: "flexx:1" },
+    { firstSuggestion: "p:4@hover", token: "hover:p:4" },
+  ]);
+});
+
+it("returns quick fixes for unmatched-token suggestions", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="flexx:1" />\n');
+  const diagnostics = await service.getDiagnostics(doc);
+
+  const actions = await service.getCodeActions(doc, diagnostics);
+  expect(actions.map((action) => ({ title: action.title, kind: action.kind, isPreferred: action.isPreferred }))).toEqual([
+    { title: "Replace with flex:1", kind: CodeActionKind.QuickFix, isPreferred: true },
+    { title: "Replace with flex-grow:1", kind: CodeActionKind.QuickFix, isPreferred: false },
+    { title: "Replace with flex-basis:1", kind: CodeActionKind.QuickFix, isPreferred: false },
+  ]);
+  expect(actions[0].edit).toEqual({ changes: { [doc.uri]: [{ range: diagnostics[0].range, newText: "flex:1" }] } });
+});
+
+it("allows unmatched-token editor diagnostics to be disabled", async () => {
+  const { root, service } = await sharedWorkspace();
+  sharedSettings.unmatchedDiagnostics = false;
+
+  expect(await service.getDiagnostics(makeDoc(root, '<div class="flexx:1" />\n'))).toEqual([]);
+});
+
+it("returns no diagnostics for valid @custom or valid source utilities", async () => {
   const { root, service } = await sharedWorkspace();
   expect(await service.getDiagnostics(makeCssDoc(root, "@custom { --color-brand-500: #fff; }\n"))).toEqual([]);
   expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
-});
-
-it("skips context resolution for diagnostics outside CSS-family documents", async () => {
-  const { root, service } = await sharedWorkspace();
-  const originalResolve = service.contextManager.resolveClosestContext;
-  service.contextManager.resolveClosestContext = async () => {
-    throw new Error("context resolution should not run");
-  };
-
-  try {
-    expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
-    expect(sharedWarnings).toEqual([]);
-  } finally {
-    service.contextManager.resolveClosestContext = originalResolve;
-  }
 });
 
 it("warns once on repeated diagnostic failures and reports them again after recovery", async () => {

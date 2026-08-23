@@ -168,6 +168,7 @@ it("resolves config from the index.css entry, emits semantic tokens, and refresh
     );
 
     expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
+    expect(responses.get(1).result.capabilities.codeActionProvider).toEqual(true);
     const data: number[] = responses.get(2).result?.data ?? [];
     expect(data.length).toBeGreaterThan(0);
     expect(responses.get(3).result).toEqual({ success: true });

@@ -26,6 +26,7 @@ Useful settings:
 {
   "teacss.syntaxHighlight": true,
   "teacss.strictAnnotationMatch": false,
+  "teacss.unmatchedDiagnostics": true,
   "teacss.colorPreview": false,
   "teacss.remToPxPreview": true,
   "teacss.remToPxRatio": 16,
@@ -39,6 +40,13 @@ Useful settings:
 `teacss.root` accepts `null`, one directory, or an array of directories for
 monorepos where automatic project discovery is ambiguous. Prefix completion is
 the predictable default; fuzzy matching is optional.
+
+Unmatched-token editor diagnostics are enabled by default only inside
+recognized `class` and `className` attributes. They underline tokens that emit
+no CSS and offer valid near-miss replacements as Quick Fixes, including common
+syntax migrations such as `p-4` → `p:4` and `hover:p:4` → `p:4@hover`. Set
+`teacss.unmatchedDiagnostics` to `false` to disable them. Build diagnostics
+remain separately controlled by the `unmatched` config or CLI option below.
 
 Use **TeaCSS: Reload** after changing or moving the CSS entry. Use
 **TeaCSS: Restart Language Server** when the server process failed to start or

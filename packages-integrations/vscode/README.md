@@ -58,6 +58,11 @@ the current document. In CSS documents, the extension reports focused
 diagnostics for `@custom` variables that cannot be registered, such as an
 unknown theme namespace or an invalid color step.
 
+Inside recognized `class` and `className` attributes, unmatched TeaCSS tokens
+are underlined and generator-validated replacements are available as Quick
+Fixes. This catches migrations such as `p-4` → `p:4` and `hover:p:4` →
+`p:4@hover` without treating URLs or ordinary strings as utilities.
+
 ### Project-aware configuration
 
 The language server follows the nearest TeaCSS entry, reloads when active
@@ -138,6 +143,7 @@ decorator and the TeaCSS color preview setting:
 | `teacss.remToPxRatio` | `number` | `16` | Set the positive root font size used for `rem` to `px` conversion. |
 | `teacss.syntaxHighlight` | `boolean` | `true` | Highlight the structural parts of matched TeaCSS tokens. |
 | `teacss.strictAnnotationMatch` | `boolean` | `false` | Limit highlighting, hover, colors, and references to recognized class attributes. |
+| `teacss.unmatchedDiagnostics` | `boolean` | `true` | Warn about unmatched tokens in recognized class attributes and offer Quick Fixes. |
 | `teacss.root` | `string`, `string[]`, or `null` | `null` | Set one or more directories from which TeaCSS configuration is resolved. |
 | `teacss.autocomplete.matchType` | `"prefix"` or `"fuzzy"` | `"prefix"` | Choose how typed text is matched against completion candidates. |
 | `teacss.autocomplete.strict` | `boolean` | `false` | Offer completion only inside recognized class attributes. |

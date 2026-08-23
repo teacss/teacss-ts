@@ -22,7 +22,7 @@ teacss-language-server --stdio
 ```
 
 It provides completion, hover previews, color support, references, diagnostics,
-and token-level semantic highlighting.
+Quick Fixes, and token-level semantic highlighting.
 
 Settings live under the `teacss` namespace, including `teacss.syntaxHighlight`,
 `teacss.colorPreview`, and `teacss.autocomplete.maxItems`.
@@ -41,7 +41,7 @@ resolution live without retaining the broad CSS subscription. Nested-manifest
 scans and entry-topology reload filtering skip `node_modules`, `dist`, `.temp`,
 `.cache`, and `.git`; active config sources remain watched even there.
 Workspace-folder additions and removals update active roots without restarting
-the server. Config reloads and root changes republish diagnostics for open CSS
+the server. Config reloads and root changes republish diagnostics for open
 documents. Unrelated settings do not refresh semantic tokens.
 
 ## Status

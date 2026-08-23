@@ -39,7 +39,7 @@ test("semantic token colors are scoped to TeaCSS tokens", () => {
 });
 
 test("configuration only exposes settings consumed by the extension or server", () => {
-  expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight"]);
+  expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight", "teacss.unmatchedDiagnostics"]);
 });
 
 test("color preview controls document and completion swatches", () => {

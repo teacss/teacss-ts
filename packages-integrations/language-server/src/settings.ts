@@ -57,6 +57,7 @@ export function normalizeSettings(previous: ServerSettings, input: unknown): Ser
     remToPxRatio: remRatioSetting(settings.remToPxRatio, previous.remToPxRatio),
     syntaxHighlight: booleanSetting(settings.syntaxHighlight, previous.syntaxHighlight),
     strictAnnotationMatch: booleanSetting(settings.strictAnnotationMatch, previous.strictAnnotationMatch),
+    unmatchedDiagnostics: booleanSetting(settings.unmatchedDiagnostics, previous.unmatchedDiagnostics),
     autocompleteMatchType: matchType === "prefix" || matchType === "fuzzy" ? matchType : previous.autocompleteMatchType,
     autocompleteStrict: booleanSetting(autocomplete.strict, previous.autocompleteStrict),
     autocompleteMaxItems: maxItemsSetting(autocomplete.maxItems, previous.autocompleteMaxItems),

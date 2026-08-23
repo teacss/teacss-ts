@@ -1,14 +1,16 @@
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
-import { createAutocomplete } from "@teacss/autocomplete";
+import { createAutocomplete, searchAttrKey } from "@teacss/autocomplete";
 import { diagnoseCustom, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
-import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
+import { diagnoseUnmatchedToken, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, tokenConditionBase } from "@teacss/core";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import type { Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
-import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
+import type { CodeAction, Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
+import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
+import { getIdeCommentRanges } from "./defaults-ide";
+import { getMatchedPositions } from "./match-positions";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
 import { setBoundedMapValue } from "./utils/bounded-map";
 import { createSegmentClassifier } from "./utils/classifier";
@@ -43,6 +45,28 @@ const classifierCache = new WeakMap<TeacssGenerator, { config: TeacssGenerator["
 const noopLogger: ContextLogger = { log() {}, warn() {} };
 const DOCUMENT_CACHE_LIMIT = 100;
 const FEATURE_FAILURE_CACHE_LIMIT = 100;
+
+function isClassAttributeAt(code: string, offset: number) {
+  const key = searchAttrKey(code, offset)?.toLowerCase();
+  return key?.endsWith("class") || key?.endsWith("classname");
+}
+
+function syntaxRepairCandidates(token: string) {
+  const candidates: string[] = [];
+
+  if (!token.includes(":")) {
+    for (let index = token.indexOf("-"); index > 0; index = token.indexOf("-", index + 1)) {
+      candidates.push(`${token.slice(0, index)}:${token.slice(index + 1)}`);
+    }
+  }
+
+  const firstColon = token.indexOf(":");
+  if (firstColon > 0 && token.indexOf(":", firstColon + 1) > firstColon) {
+    candidates.push(`${token.slice(firstColon + 1)}@${token.slice(0, firstColon)}`);
+  }
+
+  return candidates;
+}
 
 async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const result = new Array<R>(items.length);
@@ -326,37 +350,57 @@ export class TeacssLanguageService {
     }
   }
 
-  /**
-   * Diagnostics for a CSS entry: flag `@custom` vars that won't register —
-   * unknown namespace prefix or an illegal color step (v00.40 decision 11). The
-   * registry comes from the resolved preset theme, so the editor agrees with the
-   * build. Non-CSS documents yield nothing.
-   */
+  /** Diagnostics for invalid entry directives and unmatched confirmed class tokens. */
   async getDiagnostics(doc: TextDocument): Promise<Diagnostic[]> {
     try {
-      if (!isCssId(uriToFsPath(doc.uri))) {
-        this.clearFeatureFailure("diagnostics", doc.uri);
-        return [];
-      }
-
       const target = await this.resolveTargetContext(doc);
       if (!target) {
         this.clearFeatureFailure("diagnostics", doc.uri);
         return [];
       }
 
-      const { ctx, code, doc: snapshot } = target;
+      const { ctx, id, code, doc: snapshot } = target;
+      let diagnostics: Diagnostic[];
 
-      const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
-      const themeKeys = scaleThemeKeys(theme);
+      if (isCssId(id)) {
+        const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
+        const themeKeys = scaleThemeKeys(theme);
+        diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
+          range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
+          message: d.message,
+          severity: DiagnosticSeverity.Warning,
+          source: "teacss",
+          code: d.reason,
+        }));
+      } else if (this.getSettings().unmatchedDiagnostics) {
+        const extracted = (await extractorSplit.extract?.({ code, id, generator: ctx.generator } as never)) ?? [];
+        const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);
+        const positions = getMatchedPositions(code, candidates, [], { excludeRanges: getIdeCommentRanges(code, id) }).filter(([start, end]) => isClassAttributeAt(code, Math.max(start + 1, end - 1)));
+        const generated = await ctx.generator.generate(new Set(positions.map((position) => position[2])), { preflights: false, safelist: false });
+        const unmatched = positions.filter((position) => !generated.matched.has(position[2]));
+        const proposed = new Map<string, string[]>();
 
-      const diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
-        range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
-        message: d.message,
-        severity: DiagnosticSeverity.Warning,
-        source: "teacss",
-        code: d.reason,
-      }));
+        for (const [, , token] of unmatched) {
+          const base = tokenConditionBase(token);
+          const suffix = token.slice(base.length);
+          const nearMisses = diagnoseUnmatchedToken(token, ctx.generator.config, { confirmedIntent: true })?.map((suggestion) => `${suggestion}${suffix}`) ?? [];
+          proposed.set(token, Array.from(new Set([...syntaxRepairCandidates(token), ...nearMisses])));
+        }
+
+        const possibleRepairs = Array.from(new Set(Array.from(proposed.values()).flat()));
+        const validRepairs = possibleRepairs.length ? (await ctx.generator.generate(new Set(possibleRepairs), { preflights: false, safelist: false })).matched : new Set<string>();
+        diagnostics = unmatched.map(([start, end, token]) => {
+          const suggestions = (proposed.get(token) ?? []).filter((suggestion) => validRepairs.has(suggestion)).slice(0, 3);
+          return {
+            range: { start: snapshot.positionAt(start), end: snapshot.positionAt(end) },
+            message: suggestions.length ? `Unmatched TeaCSS token \`${token}\`. Did you mean ${suggestions.map((suggestion) => `\`${suggestion}\``).join(", ")}?` : `Unmatched TeaCSS token \`${token}\` generates no CSS.`,
+            severity: DiagnosticSeverity.Warning,
+            source: "teacss",
+            code: "unmatched-token",
+            data: { token, suggestions },
+          };
+        });
+      } else diagnostics = [];
 
       this.clearFeatureFailure("diagnostics", doc.uri);
       return diagnostics;
@@ -364,6 +408,28 @@ export class TeacssLanguageService {
       this.reportFeatureFailure("diagnostics", doc.uri, error);
       return [];
     }
+  }
+
+  /** Quick fixes for suggestions carried by TeaCSS unmatched-token diagnostics. */
+  async getCodeActions(doc: TextDocument, diagnostics: Diagnostic[]): Promise<CodeAction[]> {
+    const actions: CodeAction[] = [];
+    for (const diagnostic of diagnostics) {
+      if (diagnostic.source !== "teacss" || diagnostic.code !== "unmatched-token") continue;
+      const data = diagnostic.data as { suggestions?: unknown } | undefined;
+      if (!Array.isArray(data?.suggestions)) continue;
+      const suggestions = data.suggestions.filter((suggestion): suggestion is string => typeof suggestion === "string");
+      for (let index = 0; index < suggestions.length; index++) {
+        const suggestion = suggestions[index];
+        actions.push({
+          title: `Replace with ${suggestion}`,
+          kind: CodeActionKind.QuickFix,
+          diagnostics: [diagnostic],
+          isPreferred: index === 0,
+          edit: { changes: { [doc.uri]: [{ range: diagnostic.range, newText: suggestion }] } },
+        });
+      }
+    }
+    return actions;
   }
 
   /** Hover documentation (rendered CSS) for the token under `position`. */
