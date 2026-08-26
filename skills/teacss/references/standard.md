@@ -232,7 +232,9 @@ divide-x divide-y
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-Do not infer another bare token from a CSS keyword.
+Do not infer another bare token from a CSS keyword. One dynamic family
+exists: `theme-<name>` matches only variants declared via `@custom theme`
+([setup](setup.md)); undeclared names emit nothing.
 
 | Token | Behavior |
 | --- | --- |

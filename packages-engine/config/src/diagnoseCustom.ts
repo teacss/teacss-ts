@@ -50,7 +50,15 @@ export function diagnoseCustom(css: string, themeKeys: string[], baseTheme?: Rec
 
   // The base-block patch from this same css: its declarations count as
   // declared for the variant contract, saved or not.
-  const baseSources = baseTheme ? [baseTheme, customToTheme(blocks.filter((block) => parseCustomPrelude(block.mode).kind === "base").map((block) => ({ declarations: block.declarations })), themeKeys).theme] : undefined;
+  const baseSources = baseTheme
+    ? [
+        baseTheme,
+        customToTheme(
+          blocks.filter((block) => parseCustomPrelude(block.mode).kind === "base").map((block) => ({ declarations: block.declarations })),
+          themeKeys,
+        ).theme,
+      ]
+    : undefined;
 
   for (const block of blocks) {
     const prelude = parseCustomPrelude(block.mode);

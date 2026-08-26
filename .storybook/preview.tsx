@@ -40,6 +40,7 @@ const preview: Preview = {
           "standard",
           [
             "bases",
+            "themes",
             "spacing",
             "sizing",
             "layouts",

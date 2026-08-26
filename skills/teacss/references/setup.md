@@ -73,9 +73,8 @@ The entry is the TeaCSS configuration source:
   classes composed at runtime that never appear literally in scanned source.
   The quoted list is whitespace-separated, accepts group syntax, and multiple
   directives accumulate.
-- `@custom` registers theme variables. In Standard, the base block defines the
-  default light values and `@custom dark` overrides color values under a
-  `.dark` ancestor.
+- `@custom` registers theme variables, mode overrides, and theme variants
+  (details below).
 - `@teacss;` is the generated-CSS insertion point; it must live in the entry
   file itself.
 - An unconditional local `@import "./file.css";` is followed during config
@@ -117,12 +116,26 @@ namespaces — Standard's `animation` keyframes, durations, and timing functions
 among them — so `--animation-*` names report as unknown and register nothing.
 Declare keyframes as ordinary CSS.
 
-Mode blocks are color-only: use `@custom dark` for palette or semantic color
-overrides. A non-color declaration inside a mode block is not reported as
-unknown and never reaches the output, so author mode overrides for spacing,
-radius, and the other scales as ordinary CSS. The ancestor `.dark` activates both those variables and `@dark`
+Mode blocks are color-only. A non-color declaration in a mode block is not
+reported and never reaches the output, so author non-color mode overrides as
+ordinary CSS. The ancestor `.dark` activates both those variables and `@dark`
 utilities. `@os-dark` follows the operating-system preference and does not
 activate the dark theme variables by itself.
+
+`@custom theme <name> {}` declares a named theme variant;
+`@custom theme <name> dark {}` adds its color-only dark overrides:
+
+```css
+@custom theme ocean { --color-brand-500: #0e7490; }
+@custom theme ocean dark { --color-brand-500: #22d3ee; }
+```
+
+The bare `theme-ocean` class re-skins its subtree; dark composes wherever the
+`.dark` scope sits. Base blocks take every scalar namespace, names are
+kebab-case (`dark`/`light` reserved), and a variant may only override a value
+the preset theme or a base `@custom` block declares — anything else registers
+nothing and is reported. Declared names autocomplete; in `cn` a later theme
+class replaces an earlier one.
 
 Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
 `./src/index.css`. A conventional entry is discovered only when it contains a

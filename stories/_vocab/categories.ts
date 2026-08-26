@@ -125,6 +125,11 @@ const gradientStopAngleValues = ["0%", "10%", "50%", "100%", "0deg", "180deg", "
 export const categories: Record<string, VocabGroup[]> = {
   bases: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
 
+  // `theme-<name>` activators have no fixed vocabulary to enumerate: the
+  // names are application-declared (`@custom theme <name>`), so the category
+  // exists only to stay aligned with the standard rule groups.
+  themes: [],
+
   spacing: [
     { property: "padding", prefixes: ["p"], values: paddingReferenceValues, globals: true },
     { property: "padding", prefixes: paddingPrefixes.slice(1), values: directionalPaddingValues, globals: true },

@@ -106,7 +106,8 @@ served markup styles nothing. `cn` and recipes expand at runtime,
 - `@safelist` declares tokens to always generate. The quoted list is
   whitespace-separated, accepts group syntax, and multiple directives
   accumulate; declared tokens must still match the active vocabulary.
-- `@custom` registers theme variables and mode overrides.
+- `@custom` registers theme variables, mode overrides, and `theme <name>`
+  variants ([setup](setup.md)).
 - `@teacss` is the generated-CSS insertion point.
 - TeaCSS has no `@theme` directive.
 

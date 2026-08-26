@@ -59,7 +59,9 @@ Normalize Classes** to order confirmed TeaCSS utilities by the generator's
 actual CSS order while leaving unrelated framework or application classes in
 place. In CSS documents, the extension reports focused
 diagnostics for `@custom` variables that cannot be registered, such as an
-unknown theme namespace or an invalid color step.
+unknown theme namespace, an invalid color step, a `@custom theme` variant
+overriding a variable the base theme never declares, or an invalid
+`@custom theme` prelude.
 
 Inside recognized `class` and `className` attributes, unmatched TeaCSS tokens
 are underlined and generator-validated replacements are available as Quick

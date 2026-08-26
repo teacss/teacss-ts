@@ -227,6 +227,34 @@ Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/classes` when only low-level class factories or
 custom plugin metadata are needed.
 
+## Named Theme Variants
+
+Declare alternate skins in the CSS entry and toggle one class to re-skin a
+subtree — no regeneration, zero JavaScript:
+
+```css
+@custom { --color-brand-500: #0f766e; }
+@custom dark { --color-brand-500: #2dd4bf; }
+@custom theme ocean { --color-brand-500: #0e7490; }
+@custom theme ocean dark { --color-brand-500: #22d3ee; }
+```
+
+```html
+<section class="theme-ocean">
+  <button class="bg-color:brand-500">Ocean brand</button>
+</section>
+```
+
+A variant emits a zero-specificity `:where(.theme-<name>)` variable-override
+block after the base and dark-mode variables, so nesting and same-element
+combinations resolve predictably. The contract is enforced: a variant may only
+override values the base theme declares — an undeclared override registers
+nothing and is reported in the build and the editor. Declared names
+autocomplete, and in `cn` the `theme-*` classes form one opaque merge family
+like the reset profiles. See the
+[`@teacss/preset-standard` README](packages-presets/preset-standard/README.md#theme-variants)
+for the emission contract.
+
 ## Standard Shortcuts
 
 The standard preset includes a finite set of bare Shortcuts. Layout shortcuts

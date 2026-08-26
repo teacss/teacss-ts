@@ -190,24 +190,16 @@ describe("preflightTheme — theme variants", () => {
         },
       },
     );
-    expect(css).toBe(
-      ":where(:root){--color-brand-500:#0f766e;}:where(.dark){--color-brand-500:#2dd4bf;}:where(.theme-ocean){--radius-md:0.75rem;--color-brand-500:#0e7490;}:where(.dark .theme-ocean,.theme-ocean:is(.dark),.theme-ocean .dark){--color-brand-500:#22d3ee;}",
-    );
+    expect(css).toBe(":where(:root){--color-brand-500:#0f766e;}:where(.dark){--color-brand-500:#2dd4bf;}:where(.theme-ocean){--radius-md:0.75rem;--color-brand-500:#0e7490;}:where(.dark .theme-ocean,.theme-ocean:is(.dark),.theme-ocean .dark){--color-brand-500:#22d3ee;}");
   });
 
   it("honors the configured dark selector in variant mode scopes", async () => {
-    const css = await getPreflightCSS(
-      { preflight: true, modeSelectors: { dark: "[data-theme=dark]" } },
-      { themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } },
-    );
+    const css = await getPreflightCSS({ preflight: true, modeSelectors: { dark: "[data-theme=dark]" } }, { themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } });
     expect(css).toBe(":where([data-theme=dark] .theme-ocean,.theme-ocean:is([data-theme=dark]),.theme-ocean [data-theme=dark]){--color-background:#020617;}");
   });
 
   it("skips the default mode inside a variant like the top-level modes", async () => {
-    const css = await getPreflightCSS(
-      { preflight: true },
-      { defaultMode: "dark", themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } },
-    );
+    const css = await getPreflightCSS({ preflight: true }, { defaultMode: "dark", themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } });
     expect(css).toBe("");
   });
 

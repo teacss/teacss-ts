@@ -16,11 +16,11 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [v00.69 Named Theme Contracts](v00.69-theme-contracts.md) (accepted, P1):
-  `@custom theme <name>` subtree theme variants emitting a scoped
-  `theme-<name>` class, validated against the active theme. The companion
-  typed-token layer from the evaluated draft was declined and remains in Git
-  history.
+There are no active specs. The v00.69 theme-contracts spec (`@custom theme`
+named variants with the base-value contract, the scoped `theme-<name>`
+emission, the activator rule, and the `theme-*` merge family) was
+implemented, folded into v00, and removed; it and the declined typed-token
+companion design remain available through Git history.
 
 The v00.68 uniform-acceptance-contracts spec
 (raw escape hatch with structural + native-arity validation only, slot

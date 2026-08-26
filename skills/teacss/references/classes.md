@@ -69,11 +69,11 @@ cn("p:2", "p-x:4!");
 ```
 
 The important inline-axis override cannot erase the surviving block-axis
-padding. Official icon tokens merge as one icon family, while the bare-name
-reset profiles and the eight bare-name directional marks (`chevron-*`,
-`triangle-*`) each form one opaque family, independent from ordinary utilities
-and from each other — a later member replaces an earlier one under the same
-condition sequence.
+padding. Official icon tokens merge as one icon family; the bare-name reset
+profiles, the directional marks (`chevron-*`, `triangle-*`), and bare
+`theme-*` classes each form one opaque family, independent from ordinary
+utilities and each other — a later member replaces an earlier one under the
+same condition sequence.
 
 `cn` merges syntax; it does not generate CSS or validate values:
 

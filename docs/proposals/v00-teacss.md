@@ -58,7 +58,10 @@ Current language rules:
   `backdrop-sepia` defaults are gone in favor of `backdrop-*:100`.
   `mask-g-*`, `divide-*`, and `space-*-reverse` stay generator rules rather
   than shortcuts because they register `@property` values and emit
-  child-scoped selectors, and have no token to expand to.
+  child-scoped selectors, and have no token to expand to. `theme-<name>` is
+  the one dynamic bare family beside the closed list: a generator rule matches
+  it only for variants the application declares with `@custom theme <name>`,
+  and no `property:value` token expresses activating a variable scope.
 - `$name` references a CSS variable, `$name|fallback` adds a fallback, and a
   fallback that is itself `$name` resolves recursively, so `$a|$b|2px` emits
   `var(--a, var(--b, 2px))`;
@@ -166,6 +169,7 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 @source "./src/**/*.{ts,tsx}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom { --color-brand-500: #0f766e; }
+@custom theme ocean { --color-brand-500: #0e7490; }
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 @teacss;
 ```
@@ -179,7 +183,18 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
   `@preset "icons"` selects the official icon vocabulary. Each short name
   resolves from either `teacss` or its scoped preset package. Explicit package
   and local-file specifiers remain supported. `@source` declares include or
-  exclude source globs; `@custom` defines theme variables and mode overrides;
+  exclude source globs; `@custom` defines theme variables and mode overrides,
+  and `@custom theme <name> {}` / `@custom theme <name> dark {}` declare a
+  named theme variant — a subtree-scoped override set activated by the bare
+  `theme-<name>` class. Variant names are kebab-case with `dark`/`light`
+  reserved; an invalid `theme …` prelude registers nothing and reports an
+  `invalid-theme-prelude` diagnostic. A variant declaration must override a
+  value the resolved base theme or a base `@custom` block already declares
+  (entry order does not matter); a violation registers nothing and lands on
+  the `undeclared` diagnostics channel beside `unknown`, in the build and the
+  language service from one shared classify path. Declared variant names also
+  assemble the concrete `theme-(<names>)` autocomplete template in the
+  resolved config;
   `@shortcut <name> "<expansion>"` declares an application shortcut (later
   declarations of a name win) — the scoped-fragment mechanism: a
   `fragment@condition` token composes the fragment's inner conditions under
@@ -357,6 +372,24 @@ Element deltas that are plain token combinations carry no profile: links use
 reset. Resets emit into the `resets`
 layer, ordered before `shortcuts`, so any shortcut or utility that sets the
 same property wins the cascade.
+
+Named theme variants land in `theme.themes` (the Standard default is an empty
+record) and emit with the theme preflight: after the base `:root` and mode
+blocks, each variant emits `:where(.theme-<name>){…}` with its variables
+(every scalar scale plus colors), and each of its non-default modes — entry
+variants carry only the color-only `dark` — emits last as
+`:where(<mode> .theme-<name>,.theme-<name>:is(<mode>),.theme-<name> <mode>){…}`
+with the configured mode selector, covering mode-above, same-element, and
+mode-below arrangements. Everything stays zero-specificity: source order
+resolves same-element collisions and custom-property inheritance resolves
+nested scopes, so a subtree re-skins by toggling one class with no
+regeneration. On-demand preflight filters variant entries through the same
+referenced-variable closure as mode entries. The `theme-<name>` activator is
+a Standard dynamic rule that matches declared variants only and emits the
+single internal `--T-theme: <name>` indicator — the token stays matched (no
+unmatched noise, inspector-visible, devtools show the active variant) while
+the variant CSS itself comes from the preflight. An undeclared `theme-*`
+name matches nothing.
 
 Standard keyword vocabularies keep the escape hatch open: every direct
 `prefix → property` rule accepts `[…]` and `$var` forms, and a `[…]` value
@@ -765,6 +798,10 @@ cn("d:block", "reset-list"); // "d:block reset-list"
   checks their conflict atoms.
 - `reset:*` forms one isolated conflict family: profiles replace one another
   without conflicting with ordinary property utilities.
+- Bare kebab `theme-*` names form one isolated conflict family the same way:
+  a later theme variant class replaces an earlier one and never conflicts
+  with ordinary property utilities. Like all merging this is shape-driven —
+  `cn` does not check the declared theme list.
 - Canonical `icon:*` tokens share the icon footprint. Non-canonical forms are
   opaque, so different raw strings survive and exact duplicates keep only their
   last occurrence.

@@ -238,6 +238,30 @@ specialized controls such as file, range, and color inputs have no profile:
 their native rendering is not a shared shape, so compose the declarations the
 design actually needs.
 
+## Theme Variants
+
+Named theme variants live in `theme.themes` (applications declare them with
+`@custom theme <name> {}` / `@custom theme <name> dark {}` in the CSS entry;
+the preset default is an empty record). The theme preflight emits each variant
+after the base `:root` and mode blocks as a zero-specificity
+`:where(.theme-<name>){…}` variable-override block, and each of its
+non-default modes last as
+`:where(<mode> .theme-<name>,.theme-<name>:is(<mode>),.theme-<name> <mode>){…}`
+with the configured mode selector — mode-above, same-element, and mode-below
+arrangements all covered. Toggling the single `theme-<name>` class re-skins a
+subtree with no regeneration; custom-property inheritance resolves nested
+scopes, and `preflight: "on-demand"` filters variant entries like mode
+entries.
+
+The bare `theme-<name>` class is a dynamic rule that matches declared variants
+only and emits one internal indicator declaration, `--T-theme: <name>`, so
+the token stays matched and devtools show the active variant; the override CSS
+itself comes from the preflight. In the preset-aware merger, bare kebab
+`theme-*` classes form one opaque merge family like the reset profiles: a
+later theme class replaces an earlier one and never conflicts with ordinary
+property utilities. `@teacss/config` enforces the variant contract — a
+variant may only override values the base theme declares.
+
 This is a TeaCSS-specific subset inspired by the
 [Radix Themes 3.3.0 Reset](https://github.com/radix-ui/themes/blob/3.3.0/packages/radix-ui-themes/src/components/reset.css),
 adapted to named atomic profiles and TeaCSS merge semantics rather than copied

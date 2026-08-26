@@ -168,6 +168,15 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
   },
   {
+    storyPath: "stories/themes/themes.stories.tsx",
+    exportName: "ThemeVariants",
+    displayName: "theme variants",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["Declare variants in the CSS entry", "Activate with one class", "Emitted shape", "@custom theme ocean", "theme-ocean"],
+  },
+  {
     storyPath: "stories/gradients/gradients.stories.tsx",
     exportName: "CommonGradient",
     displayName: "common-gradient",

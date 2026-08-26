@@ -3,6 +3,7 @@ import type { VocabTable } from "./types";
 
 const tableLoaders = {
   "bases": () => import("./tables.generated/bases.json").then((module) => module.default as unknown as VocabTable),
+  "themes": () => import("./tables.generated/themes.json").then((module) => module.default as unknown as VocabTable),
   "spacing": () => import("./tables.generated/spacing.json").then((module) => module.default as unknown as VocabTable),
   "sizing": () => import("./tables.generated/sizing.json").then((module) => module.default as unknown as VocabTable),
   "layouts": () => import("./tables.generated/layouts.json").then((module) => module.default as unknown as VocabTable),
