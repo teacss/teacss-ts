@@ -95,6 +95,24 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
   return source[end] === ":" && end > 1 ? source.slice(1, end) : undefined;
 }
 
+/**
+ * Whether any dynamic rule's matcher accepts the token base. The prefix index
+ * above only reads literal `^prefix:` matchers, so a prefix spelled as an
+ * alternation — `^(?:w|min-w|max-w):` — is invisible to it, and whether a bad
+ * value got reported depended on how its rule happened to spell the matcher. A
+ * base a matcher accepts whose handler then produced nothing is a known prefix
+ * with a rejected value, however the matcher spells the prefix.
+ */
+function matchesAnyDynamicRule(base: string, rules: SuggestionSource["rulesDynamic"]): boolean {
+  for (const rule of rules) {
+    const matcher = rule[0];
+    // Stateful flags would carry `lastIndex` between probes.
+    if (matcher.global || matcher.sticky) matcher.lastIndex = 0;
+    if (matcher.test(base)) return true;
+  }
+  return false;
+}
+
 const suggestionIndexes = new WeakMap<object, SuggestionIndex>();
 
 export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
@@ -210,7 +228,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
   const { prefixValues, dynamicPrefixes } = suggestionIndexFor(config);
 
   const ranked: { suggestion: string; score: number }[] = [];
-  const knownPrefix = prefixValues.has(prefix) || dynamicPrefixes.has(prefix);
+  const knownPrefix = prefixValues.has(prefix) || dynamicPrefixes.has(prefix) || matchesAnyDynamicRule(base, config.rulesDynamic);
 
   if (knownPrefix) {
     // Known prefix, unmatched value: suggest the nearest known values.

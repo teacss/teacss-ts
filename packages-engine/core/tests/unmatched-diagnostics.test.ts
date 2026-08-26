@@ -59,6 +59,27 @@ describe("generate() diagnostics", () => {
     expect(byToken.get("overscroll:contain")).toContain("overscroll-behavior-inline:contain");
   });
 
+  it("reports a rejected value however the rule spells its prefix", async () => {
+    // The prefix index reads only literal `^prefix:` matchers, so a prefix
+    // written as an alternation was "unknown" to the diagnostic and its bad
+    // values passed silently — whether a typo got reported depended on how the
+    // rule happened to spell its matcher.
+    const generator = await createGenerator({
+      rules: [
+        [/^(?:w|min-w|max-w):(.+)$/, ([, value]) => (value === "0" ? { width: value } : undefined)],
+        [/^rd:(.+)$/, ([, value]) => (value === "0" ? { "border-radius": value } : undefined)],
+      ],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["w:min-content", "min-w:huge", "rd:full", "top:0"], { preflights: false });
+
+    const tokens = result.diagnostics.unmatched.map((entry) => entry.token).sort();
+    // `top:0` matches no rule pattern at all, so it stays under the
+    // unknown-prefix near-miss policy rather than being reported outright.
+    expect(tokens).toEqual(["min-w:huge", "rd:full", "w:min-content"]);
+  });
+
   it("keeps diagnostics off the warning path by default and excludes blocklisted tokens", async () => {
     const generator = await createGenerator({ rules: RULES, blocklist: ["align-items:blocked"], unmatched: "warn", warn: false });
     const result = await generator.generate(["align-items:blocked", "align-items:startt"], { preflights: false });
