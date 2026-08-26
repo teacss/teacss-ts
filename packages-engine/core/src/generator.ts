@@ -1613,7 +1613,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (plain) {
         const copy = Object.create(null) as Record<PropertyKey, unknown>;
         for (const key of keys) {
-          const value: unknown = (sourceDescriptors[key]).value;
+          const value: unknown = sourceDescriptors[key].value;
           copy[key] = (key === "prefix" || key === "autocomplete") && Array.isArray(value) ? [...toArray(value)] : value;
         }
         meta = copy as RuleMeta;
