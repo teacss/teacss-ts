@@ -16,7 +16,12 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-There are no active specs. The v00.68 uniform-acceptance-contracts spec
+- [v00.69 Typed Tokens and Theme Contracts](v00.69-typed-tokens-and-theme-contracts.md)
+  (draft, P1): a generated `.d.ts` plus an opt-in `tc()` helper for
+  compile-time token validation, and `@custom theme <name>` subtree theme
+  variants validated against the active theme.
+
+The v00.68 uniform-acceptance-contracts spec
 (raw escape hatch with structural + native-arity validation only, slot
 CSS-wide rejection, full CSS number grammar, and the audited alignment
 repairs) was implemented, folded into v00, and removed; it remains
