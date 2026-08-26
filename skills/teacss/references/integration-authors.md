@@ -150,6 +150,5 @@ disappeared during a watch cycle as empty and rethrows other read errors.
 extractors per indexed file, unions the tokens, then generates once. For indexed
 inputs, keep `files[index]` aligned with `sources[index]`.
 
-These APIs are for adapter authors. Application code should separately install
-the matching scoped `@teacss/*` adapter and its host, then import the adapter
-directly.
+These APIs are for adapter authors; applications install and import the
+published adapter instead.

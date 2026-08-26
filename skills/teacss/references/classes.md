@@ -169,9 +169,8 @@ const notice = recipe({
 
 `root` is not required or special, and an object with one key is still
 multi-element mode. Named class keys cannot be empty or whitespace-only, `class`,
-`className`, `then`, `toJSON`, `toString`, or `valueOf`. Avoid `__proto__` in
-ordinary object literals because JavaScript does not create it as a normal own
-data key; low-level null-prototype objects are an advanced escape hatch.
+`className`, `then`, `toJSON`, `toString`, or `valueOf`. Avoid `__proto__`:
+an object literal does not create it as an own key.
 
 Multi-element choices are class-target maps. Calling the recipe captures shared
 selections and returns one resolver per effective named class:
@@ -202,8 +201,7 @@ A multi-element compound uses exactly one output form:
 - one string `className` plus a non-empty `classKeys` array that broadcasts it.
 
 `classKeys` may contain declared or inherited class names and must be dense,
-unique, and valid. It is reserved as a variant name, while `parts`, `styles`,
-and `styleKeys` are available as ordinary variant names. Only nested
+unique, and valid. It is reserved as a variant name. Only nested
 `compoundVariants[].classKeys` is a broadcast selector; retired top-level
 `styles` and former nested `parts` are not aliases.
 

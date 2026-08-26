@@ -32,14 +32,13 @@ The only icon class grammar is:
 icon:<collection>-<icon-name>
 ```
 
-The value always includes the collection, so bundled icons are written
-`icon:lucide-*`, `icon:carbon-*`, `icon:flagpack-*`, or `icon:crypto-*` (flag ids are lowercase
-ISO country codes such as `icon:flagpack-jp`; coin ids are tickers, some
-starting with a digit, such as `icon:crypto-0xbtc`). Optional `?mask`, `?bg`, or
-`?auto` suffixes override icon mode; Lucide and Carbon icons default to a mask
-and take the surrounding text color, while Flagpack flags and `crypto` coins keep their own
-colors and default to a background image.  Do not generate `i-lucide-sun`, `i-lucide:sun`,
-`icon:lucide:sun`, or custom prefixes.
+The value always includes the collection. Flag ids are lowercase ISO country
+codes such as `icon:flagpack-jp`; coin ids are tickers, some starting with a
+digit, such as `icon:crypto-0xbtc`. Optional `?mask`, `?bg`, or `?auto`
+suffixes override icon mode: Lucide and Carbon icons default to a mask and take
+the surrounding text color, while Flagpack flags and `crypto` coins keep their
+own colors and default to a background image. Do not generate `i-lucide-sun`,
+`i-lucide:sun`, `icon:lucide:sun`, or custom prefixes.
 
 `<icon-name>` is the collection's own kebab-case id. Its camelCase spelling
 resolves to the same icon, including where digits absorb the separator, so

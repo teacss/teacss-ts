@@ -47,10 +47,10 @@ States move along a band, never across one:
 - Categorical data separates by hue (`iris-800`, `jade-800`, `amber-800`,
   `crimson-800`), not by lightness.
 
-Dark mode needs no class changes: the variables flip. Never write a step swap
-such as `bg-color:gray-100 bg-color:gray-900@dark`. Black shadows vanish on
-dark surfaces — add a border or raise the surface step. Register a brand family
-with `@custom` and `@custom dark` first, including every step used.
+Dark mode needs no class changes: the variables flip — never swap steps by
+hand. Black shadows vanish on dark surfaces; add a border or raise the surface
+step. Register a brand family with `@custom` and `@custom dark` first,
+including every step used.
 
 ## Typography
 

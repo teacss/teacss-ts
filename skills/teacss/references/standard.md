@@ -373,10 +373,8 @@ produced them:
   widths differ from Tailwind's throughout.
 - Color steps are the closed set `100 150 200 300 400 500 600 700 800 850
   900 950`; `gray-50`, `red-250`, and other Tailwind steps do not match.
-- An unregistered palette family (`bg-color:brand-500` with no `@custom`
-  registration) and a bare semantic role name (`bg-color:background`) are not
-  colors, so they emit nothing. See
-  [Semantic roles and custom palettes](#semantic-roles-and-custom-palettes).
+- An unregistered palette family and a bare semantic role name emit nothing
+  ([semantic roles and custom palettes](#semantic-roles-and-custom-palettes)).
 - The opacity suffix takes a plain percentage number: `red-500/50` works,
   `red-500/[0.35]` does not match.
 - `full` is not a TeaCSS value; `w:full`, `rd:full`, and `transition:full`

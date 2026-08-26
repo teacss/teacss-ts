@@ -129,8 +129,7 @@ Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
 top-level empty `@teacss;`. An explicit `package.json#teacss.entry` must point
 to an existing file.
 
-Use `bg-color:brand-500` after registering the matching color variable. Value
-support remains prefix-specific; the
+Value support remains prefix-specific; the
 [property reference](properties/index.md) lists the accepted forms.
 
 For another build system, continue with
