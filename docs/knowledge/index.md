@@ -31,6 +31,9 @@
 - [XL Breakpoint Width Migration](xl-breakpoint-width-migration.md): the
   Standard preset narrows `theme.breakpoint.xl` from `1640px` to `1440px`;
   the four other named widths are unchanged.
+- [Conditioned Space and Divide Selector Migration](conditioned-space-divide-selector-migration.md):
+  a subject condition on `space-*`/`divide-*` now attaches to the subject
+  instead of the child; unconditioned forms are unchanged.
 - [TeaCSS 0.4.0 Release Notes and Migration](v04-release-and-migration.md):
   the three narrow condition and `@apply` breaking changes, the bundled-icon and
   directional-mark additions, and a search-and-fix checklist for updating from
