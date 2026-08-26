@@ -16,10 +16,11 @@ The implemented v0 state lives in [`docs/proposals/v00-teacss.md`](../proposals/
 
 ## Active specs
 
-- [v00.69 Typed Tokens and Theme Contracts](v00.69-typed-tokens-and-theme-contracts.md)
-  (draft, P1): a generated `.d.ts` plus an opt-in `tc()` helper for
-  compile-time token validation, and `@custom theme <name>` subtree theme
-  variants validated against the active theme.
+- [v00.69 Named Theme Contracts](v00.69-theme-contracts.md) (accepted, P1):
+  `@custom theme <name>` subtree theme variants emitting a scoped
+  `theme-<name>` class, validated against the active theme. The companion
+  typed-token layer from the evaluated draft was declined and remains in Git
+  history.
 
 The v00.68 uniform-acceptance-contracts spec
 (raw escape hatch with structural + native-arity validation only, slot
