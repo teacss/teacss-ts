@@ -183,119 +183,16 @@ badge({
 }); // string
 
 type BadgeProps = VariantProps<typeof badge> & ClassProp;
-
-function badgeClassName({ className, ...variants }: BadgeProps) {
-  return badge({ ...variants, className });
-}
 ```
 
-A primitive-string top-level `className` value defines a single-element recipe.
-Its variant choices and compound `className` values are also primitive strings.
-Calling it returns the merged string directly and accepts caller `className`.
-
-A non-empty object defines a multi-element recipe:
-
-```ts
-const button = recipe({
-  className: {
-    control: "d:inline-flex align-items:center p:2 p:4@md",
-    icon: "inline-size:4x",
-  },
-  variants: {
-    size: {
-      small: { control: "p:2", icon: "inline-size:3x" },
-      large: { control: "p:4", icon: "inline-size:5x" },
-    },
-    disabled: {
-      true: { control: "opacity:50 pointer-events:none" },
-    },
-  },
-  defaultVariants: {
-    size: "small",
-    disabled: false,
-  },
-  compoundVariants: [
-    {
-      size: "large",
-      disabled: true,
-      className: {
-        control: "font-weight:700",
-        icon: "inline-size:6x",
-      },
-    },
-    {
-      disabled: true,
-      classKeys: ["control", "icon"],
-      className: "opacity:80",
-    },
-  ],
-});
-
-const classes = button({ size: "large" });
-classes.control({ disabled: true, className: "p:6" });
-classes.icon();
-
-type ButtonProps = VariantProps<typeof button> & ClassProp;
-
-function buttonClassName({ className, ...variants }: ButtonProps) {
-  return button(variants).control({ className });
-}
-```
-
-Every key in the object form is an ordinary named class. `root` has no special
-meaning and is not required. Variant choices are always class-target maps. A
-multi-element compound either uses a non-empty `className` target map, or pairs
-a primitive-string `className` with a non-empty `classKeys` array to broadcast
-that class to several effective named classes. The array may name declared or
-inherited classes and must be dense and duplicate-free. Matching compounds
-contribute to each selected class in compound declaration order. These two
-compound forms are mutually exclusive.
-
-A recipe call captures shared selections and returns one resolver per named
-class; a resolver call may locally replace selections and append `className`
-without changing sibling resolvers. `classKeys` is reserved as a variant name;
-`parts`, `styles`, and `styleKeys` are available as ordinary variant names.
-Nested `compoundVariants[].classKeys` is supported; the retired top-level
-definition field `styles` and former nested `parts` selector are not aliases.
-
-The repeated `className` spelling has a boundary-specific meaning:
-`definition.className` selects the recipe mode and supplies base classes,
-`compoundVariants[].className` supplies a matching compound output, and caller
-`className` is accepted by a single-element recipe call or one named resolver.
-A multi-element recipe call itself accepts shared selections only.
-
-In either mode, a single `"true"` choice makes `disabled` boolean-capable:
-`false` is a valid branchless state that contributes no variant fragment but
-can still match a compound. Responsive behavior remains in suffix-form class
-values such as `p:4@md`.
-
-Definitions without `extend` must declare `className`. A child may omit
-`className` to inherit the parent's string or object mode, base fragments, and
-existing named classes. If the child declares `className`, it must keep the
-same mode; an object child may add new class names. Children extend only
-recipes created by the exact same reciper:
-
-```ts
-const primaryBadge = recipe({
-  extend: badge,
-  variants: {
-    emphasis: {
-      strong: "font-weight:700",
-    },
-  },
-});
-```
-
-`@teacss/classes` deliberately exports `createReciper` instead of any
-pre-bound reciper. Integration authors bind their merger once through
-`createReciper({ merge })` and export the resulting integration-owned reciper.
-Its type-only `Reciper` return contract keeps that exported reciper
-nameable in generated declarations.
-
-Typed recipe definitions use one finite, concrete key set. Narrow optional or
-union-valued schemas and avoid open index signatures before passing named-class
-maps, variants, choices, or parent recipes to `recipe()` so the exposed API
-always matches the runtime branch.
+A primitive-string top-level `className` defines a single-element recipe that
+returns the merged string. An object defines named elements whose call returns
+one resolver per class, and `extend` derives a child from a parent created by
+the same reciper. The complete contract — multi-element form, compound
+`classKeys` broadcasting, reserved names, boolean variants, and extension
+identity — lives in the
+[`@teacss/classes` README](packages-engine/classes/README.md#recipe-composition)
+and the published skill's runtime-classes reference.
 
 ## Runtime Class Merging
 
@@ -321,17 +218,10 @@ earlier token when the winner emits no CSS:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-Reset profiles are bare class names, never `property:value` utilities — `reset`
-is not a CSS property. Eight exist: `reset-heading`, `reset-list`,
-`reset-button`, `reset-select`, `reset-textarea`, `reset-input`,
-`reset-checkbox`, and `reset-radio`. Use `reset-input` only for text-like
-inputs; button-like input types use `reset-button`. Element deltas that
-ordinary utilities already express carry no profile — write
-`text-color:inherit decoration-line:none` for a link and
-`d:block text-align:unset` for a list item. The merger treats the profiles as
-one opaque family: they replace one another without conflicting with ordinary
-property utilities. Document-root and shadow-host defaults come from the
-standard preset's automatic preflight instead of a reset utility.
+The eight bare-name reset profiles form one opaque merge family: they replace
+one another without conflicting with ordinary property utilities. Their exact
+scope and element pairings are documented in the
+[`@teacss/preset-standard` README](packages-presets/preset-standard/README.md).
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/classes` when only low-level class factories or
@@ -378,16 +268,14 @@ with normal utilities:
 </article>
 ```
 
-`article:base` is a fixed semantic-descendant utility that styles only supported
-semantic descendants with zero-specificity defaults. Its rules default to the
-built-in `shortcuts` layer. Under the default layer order, they are emitted
-before ordinary utilities in the `utilities` layer. It does not set declarations
-on the article element. Use
+`article:base` is a fixed semantic-descendant utility: zero-specificity
+defaults for supported semantic descendants, no declarations on the article
+element itself, and ordinary utilities override it. Use
 `data-teacss-article-exclude` to keep an embedded application-UI subtree out of
-the utility. Autocomplete enumerates and prefix-suggests `article:base` when the
-preset is configured. Import the zero-option factory from
-`@teacss/preset-articles` or `teacss/preset-articles`; the root `teacss` entry
-does not re-export it.
+it. Import the zero-option factory from `@teacss/preset-articles` or
+`teacss/preset-articles`; the root `teacss` entry does not re-export it. The
+[`@teacss/preset-articles` README](packages-presets/preset-articles/README.md)
+documents the covered element set and the Han-script variants.
 
 ## Working in This Repository
 

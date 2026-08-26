@@ -87,14 +87,13 @@ Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior
 Reserve the term recipe for typed runtime composition created by an
 integration-owned `recipe`, including `teacss#recipe`.
 `createReciper` constructs that integration-owned `recipe`; it does not
-introduce another recipe concept. Core and preset rules remain utilities;
-multi-declaration rule-layer tokens are composite utilities. The retired Core
-structured recipe model is not current TeaCSS behavior.
-Use `teacss#recipe` in normal applications; the integration creates it
-once from the official `cn`. `@teacss/classes` exports
+introduce another recipe concept, and it is not exported from `teacss`. Core
+and preset rules remain utilities; multi-declaration rule-layer tokens are
+composite utilities. The retired Core structured recipe model is not current
+TeaCSS behavior. Use `teacss#recipe` in normal applications; the integration
+creates it once from the official `cn`. `@teacss/classes` exports
 `createReciper({ merge })` and no pre-bound reciper; custom integrations
-create and export their own reciper. `createReciper` is not exported from
-`teacss`.
+create and export their own reciper.
 
 Every recipe definition without `extend` owns a top-level `className`. A
 primitive string selects single-element mode: variant choices and compound
