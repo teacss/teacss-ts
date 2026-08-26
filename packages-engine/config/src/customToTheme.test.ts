@@ -87,7 +87,66 @@ describe("customToTheme — modes", () => {
   });
 });
 
+describe("customToTheme — theme variants", () => {
+  const BASE_THEME = { colors: { brand: { "500": "#0f766e" } }, radius: { md: "0.5rem" } };
+
+  test("theme block -> theme.themes[name][ns]", () => {
+    const blocks: EntryCustomBlock[] = [{ theme: "ocean", declarations: [{ property: "--color-brand-500", value: "#0e7490" }] }];
+    const { theme, unknown, undeclared } = customToTheme(blocks, KEYS, BASE_THEME);
+    expect(theme).toEqual({ themes: { ocean: { colors: { brand: { "500": "#0e7490" } } } } });
+    expect(unknown).toEqual([]);
+    expect(undeclared).toEqual([]);
+  });
+  test("theme dark block -> theme.themes[name].modes.dark[ns]", () => {
+    const blocks: EntryCustomBlock[] = [{ theme: "ocean", mode: "dark", declarations: [{ property: "--color-brand-500", value: "#22d3ee" }] }];
+    expect(customToTheme(blocks, KEYS, BASE_THEME).theme).toEqual({ themes: { ocean: { modes: { dark: { colors: { brand: { "500": "#22d3ee" } } } } } } });
+  });
+  test("undeclared base value → undeclared, not registered", () => {
+    const blocks: EntryCustomBlock[] = [
+      {
+        theme: "ocean",
+        declarations: [
+          { property: "--color-accent-500", value: "#fff" },
+          { property: "--radius-md", value: "0.75rem" },
+          { property: "--radius-xl", value: "2rem" },
+        ],
+      },
+    ];
+    const { theme, unknown, undeclared } = customToTheme(blocks, KEYS, BASE_THEME);
+    expect(theme).toEqual({ themes: { ocean: { radius: { md: "0.75rem" } } } });
+    expect(unknown).toEqual([]);
+    expect(undeclared).toEqual(["--color-accent-500", "--radius-xl"]);
+  });
+  test("a base @custom declaration counts as declared, in any block order", () => {
+    const blocks: EntryCustomBlock[] = [
+      { theme: "ocean", declarations: [{ property: "--color-accent-500", value: "#0ea5e9" }] },
+      { mode: undefined, declarations: [{ property: "--color-accent-500", value: "#38bdf8" }] },
+    ];
+    const { theme, undeclared } = customToTheme(blocks, KEYS, BASE_THEME);
+    expect(undeclared).toEqual([]);
+    expect(theme.themes).toEqual({ ocean: { colors: { accent: { "500": "#0ea5e9" } } } });
+  });
+  test("without baseTheme the contract check is off (back-compat)", () => {
+    const blocks: EntryCustomBlock[] = [{ theme: "ocean", declarations: [{ property: "--color-accent-500", value: "#fff" }] }];
+    const { theme, undeclared } = customToTheme(blocks, KEYS);
+    expect(undeclared).toEqual([]);
+    expect(theme).toEqual({ themes: { ocean: { colors: { accent: { "500": "#fff" } } } } });
+  });
+  test("unknown prefixes in a theme block stay on unknown; the variant record itself still registers", () => {
+    const blocks: EntryCustomBlock[] = [{ theme: "ocean", declarations: [{ property: "--nope-1", value: "x" }] }];
+    const { theme, unknown, undeclared } = customToTheme(blocks, KEYS, BASE_THEME);
+    expect(theme).toEqual({ themes: { ocean: {} } });
+    expect(unknown).toEqual(["--nope-1"]);
+    expect(undeclared).toEqual([]);
+  });
+});
+
 describe("scaleThemeKeys", () => {
+  test("drops the themes record even when empty", () => {
+    const theme = { spacing: { "1x": "4px" }, themes: {} };
+    expect(scaleThemeKeys(theme)).toEqual(["spacing"]);
+  });
+
   test("keeps flat scales and the two-level colors scale", () => {
     const theme = { colors: { red: { "500": "#f00" } }, spacing: { "1x": "4px" }, shadow: { px: ["0 1px red"] }, fontWeight: { "1x": 100 } };
     expect(scaleThemeKeys(theme).sort()).toEqual(["colors", "fontWeight", "shadow", "spacing"]);

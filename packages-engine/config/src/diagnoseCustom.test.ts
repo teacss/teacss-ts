@@ -73,3 +73,45 @@ describe("diagnoseCustom", () => {
     expect(diagnoseCustom(`@@@ not css {{{`, KEYS)).toEqual([]);
   });
 });
+
+describe("diagnoseCustom — theme variants", () => {
+  const BASE_THEME = { colors: { brand: { "500": "#0f766e" } }, radius: { md: "0.5rem" } };
+
+  test("variant overriding an undeclared variable → undeclared-theme-variable at the property range", () => {
+    const css = `@custom theme ocean { --color-accent-500: #fff; --radius-md: 0.75rem; }`;
+    const out = diagnoseCustom(css, KEYS, BASE_THEME);
+    expect(out).toHaveLength(1);
+    expect(out[0].reason).toBe("undeclared-theme-variable");
+    expect(out[0].property).toBe("--color-accent-500");
+    expect(css.slice(out[0].start, out[0].end)).toBe("--color-accent-500");
+  });
+
+  test("a base @custom block in the same css counts as declared", () => {
+    const css = `@custom { --color-accent-500: #38bdf8; }\n@custom theme ocean { --color-accent-500: #0ea5e9; }`;
+    expect(diagnoseCustom(css, KEYS, BASE_THEME)).toEqual([]);
+  });
+
+  test("variant dark blocks get the same contract check", () => {
+    const out = diagnoseCustom(`@custom theme ocean dark { --color-accent-500: #fff; }`, KEYS, BASE_THEME);
+    expect(out.map((d) => d.reason)).toEqual(["undeclared-theme-variable"]);
+  });
+
+  test("without a base theme the contract check is off, namespace checks stay on", () => {
+    const out = diagnoseCustom(`@custom theme ocean { --color-accent-500: #fff; --bogus: 1; }`, KEYS);
+    expect(out.map((d) => d.reason)).toEqual(["unknown-prefix"]);
+  });
+
+  test("invalid theme prelude → block-level invalid-theme-prelude, declarations skipped", () => {
+    const css = `@custom theme dark { --color-brand-500: #fff; --bogus: 1; }`;
+    const out = diagnoseCustom(css, KEYS, BASE_THEME);
+    expect(out).toHaveLength(1);
+    expect(out[0].reason).toBe("invalid-theme-prelude");
+    expect(out[0].property).toBe("theme dark");
+    expect(css.slice(out[0].start, out[0].end)).toContain("theme dark");
+  });
+
+  test("bare `theme` and extra-word preludes are invalid too", () => {
+    expect(diagnoseCustom(`@custom theme { --color-brand-500: #fff; }`, KEYS, BASE_THEME).map((d) => d.reason)).toEqual(["invalid-theme-prelude"]);
+    expect(diagnoseCustom(`@custom theme ocean light { --color-brand-500: #fff; }`, KEYS, BASE_THEME).map((d) => d.reason)).toEqual(["invalid-theme-prelude"]);
+  });
+});

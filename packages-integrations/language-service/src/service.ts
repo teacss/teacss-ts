@@ -401,7 +401,7 @@ export class TeacssLanguageService {
       if (isCssId(id)) {
         const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
         const themeKeys = scaleThemeKeys(theme);
-        diagnostics = diagnoseCustom(code, themeKeys).map((d) => ({
+        diagnostics = diagnoseCustom(code, themeKeys, theme).map((d) => ({
           range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
           message: d.message,
           severity: DiagnosticSeverity.Warning,

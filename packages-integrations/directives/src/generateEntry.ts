@@ -20,6 +20,8 @@ export interface GenerateEntryResult {
   files: string[];
   /** `@custom` var names that matched no namespace / illegal step (decision 11 — for LSP diagnostics). */
   unknown: string[];
+  /** `@custom theme` var names overriding no declared base value (not registered — for diagnostics). */
+  undeclared: string[];
   /** Number of utilities matched. */
   matched: number;
   /** Whether the entry has a `@teacss;` placeholder. */
@@ -57,6 +59,7 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
     layers: result.getLayers() || "",
     files,
     unknown: resolved.unknown,
+    undeclared: resolved.undeclared,
     matched: result.matched.size,
     hasTeacss: resolved.hasTeacss,
     hasPreset: Boolean(resolved.config.presets?.length),

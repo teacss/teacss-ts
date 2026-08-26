@@ -15,9 +15,38 @@ export interface EntryCustomDecl {
 }
 
 export interface EntryCustomBlock {
-  /** Mode name from the prelude (`@custom dark`); undefined for the base `@custom {}`. */
+  /**
+   * Mode name from the prelude (`@custom dark`); undefined for the base
+   * `@custom {}`. On a theme variant block, the `dark` sub-block mode.
+   */
   mode?: string;
+  /** Theme variant name from a `@custom theme <name> [dark]` prelude. */
+  theme?: string;
   declarations: EntryCustomDecl[];
+}
+
+/** A `@custom` prelude, interpreted: base block, mode block, theme variant block, or invalid. */
+export type CustomPrelude = { kind: "base" } | { kind: "mode"; mode: string } | { kind: "theme"; theme: string; mode?: "dark" } | { kind: "invalid" };
+
+const THEME_NAME_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+
+/**
+ * Interpret a `@custom` prelude. The `theme` leading word claims the theme
+ * variant grammar (`theme <name>` / `theme <name> dark`, kebab names, `dark` /
+ * `light` reserved); anything else `theme`-led is invalid and its block must
+ * register nothing. Non-`theme` preludes keep their historic meaning: the
+ * whole prelude is the mode name. Shared by `parseEntry` and `diagnoseCustom`
+ * so the build and the editor agree on which blocks are alive.
+ */
+export function parseCustomPrelude(prelude: string | undefined): CustomPrelude {
+  if (!prelude) return { kind: "base" };
+  const words = prelude.split(/\s+/);
+  if (words[0] !== "theme") return { kind: "mode", mode: prelude };
+  const name = words[1];
+  if (!name || !THEME_NAME_RE.test(name) || name === "dark" || name === "light") return { kind: "invalid" };
+  if (words.length === 2) return { kind: "theme", theme: name };
+  if (words.length === 3 && words[2] === "dark") return { kind: "theme", theme: name, mode: "dark" };
+  return { kind: "invalid" };
 }
 
 export interface EntryShortcut {
@@ -125,10 +154,17 @@ export function parseEntry(css: string): EntryConfig {
   }
 
   const custom: EntryCustomBlock[] = hasCustom
-    ? scanCustomBlocks(css).map(({ mode, declarations }) => ({
-        mode,
-        declarations: declarations.map(({ property, value }) => ({ property, value: stripComments(value).trim() })),
-      }))
+    ? scanCustomBlocks(css).flatMap(({ mode, declarations }) => {
+        const prelude = parseCustomPrelude(mode);
+        if (prelude.kind === "invalid") return [];
+        return [
+          {
+            mode: prelude.kind === "base" ? undefined : prelude.mode,
+            ...(prelude.kind === "theme" ? { theme: prelude.theme } : {}),
+            declarations: declarations.map(({ property, value }) => ({ property, value: stripComments(value).trim() })),
+          },
+        ];
+      })
     : [];
 
   return { presets, sources, custom, shortcuts, safelist, hasTeacss };

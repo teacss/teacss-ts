@@ -14,6 +14,8 @@ export interface ScannedCustomDeclaration {
 export interface ScannedCustomBlock {
   mode?: string;
   declarations: ScannedCustomDeclaration[];
+  /** Offset of the at-rule's `@` (for block-level diagnostics). */
+  start: number;
   /** Offsets of the block's opening and closing braces. */
   open: number;
   close: number;
@@ -260,6 +262,7 @@ export function scanCustomBlocks(css: string): ScannedCustomBlock[] {
     blocks.push({
       mode: rule.prelude || undefined,
       declarations: scanDeclarations(css, open + 1, close),
+      start: rule.start,
       open,
       close,
     });

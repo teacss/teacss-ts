@@ -82,6 +82,30 @@ describe("parseEntry — @custom", () => {
   test("empty block → no declarations", () => {
     expect(parseEntry(`@custom {}`).custom).toEqual([{ mode: undefined, declarations: [] }]);
   });
+  test("theme variant block → theme name, no mode", () => {
+    const out = parseEntry(`@custom theme ocean { --color-brand-500: #0e7490; }`);
+    expect(out.custom).toEqual([{ theme: "ocean", mode: undefined, declarations: [{ property: "--color-brand-500", value: "#0e7490" }] }]);
+  });
+  test("theme variant dark block → theme name + dark mode", () => {
+    const out = parseEntry(`@custom theme ocean dark { --color-brand-500: #22d3ee; }`);
+    expect(out.custom).toEqual([{ theme: "ocean", mode: "dark", declarations: [{ property: "--color-brand-500", value: "#22d3ee" }] }]);
+  });
+  test("reserved and malformed theme preludes drop the block", () => {
+    expect(parseEntry(`@custom theme dark { --color-brand-500: #fff; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme light { --color-brand-500: #fff; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme { --color-brand-500: #fff; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme Ocean { --color-brand-500: #fff; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme ocean light { --color-brand-500: #fff; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme ocean dark extra { --color-brand-500: #fff; }`).custom).toEqual([]);
+  });
+  test("base, mode, and theme blocks coexist in source order", () => {
+    const out = parseEntry(`@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@custom theme ocean { --c: #0ea5e9; }`);
+    expect(out.custom).toEqual([
+      { mode: undefined, declarations: [{ property: "--c", value: "#fff" }] },
+      { mode: "dark", declarations: [{ property: "--c", value: "#111" }] },
+      { theme: "ocean", mode: undefined, declarations: [{ property: "--c", value: "#0ea5e9" }] },
+    ]);
+  });
   test("balanced blocks, strings, and semicolons stay inside declaration values", () => {
     const out = parseEntry(`@custom {
   --font-family-display: "Tea; Serif";

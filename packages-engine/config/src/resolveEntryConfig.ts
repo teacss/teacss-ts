@@ -11,6 +11,8 @@ export interface ResolveEntryResult {
   config: UserConfig;
   /** `@custom` var names that didn't register (decision 11 — for diagnostics/warnings). */
   unknown: string[];
+  /** `@custom theme` var names overriding no declared base value (not registered — for diagnostics/warnings). */
+  undeclared: string[];
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
   /** Absolute files that drive this config: followed `@import`s, `@source`-matched `.css`, and local preset modules. */
@@ -91,7 +93,7 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
   // @custom into a theme patch (deep-merged by the generator).
   const probe = await resolveConfig({ presets });
   const themeKeys = scaleThemeKeys(probe.theme as Record<string, unknown>);
-  const { theme, unknown } = customToTheme(entry.custom, themeKeys);
+  const { theme, unknown, undeclared } = customToTheme(entry.custom, themeKeys, probe.theme as Record<string, unknown>);
 
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];
 
@@ -108,6 +110,7 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
     // would silently scan nothing.
     config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
     unknown,
+    undeclared,
     // The insertion point belongs to the entry file itself — a stray bare
     // `@teacss` inside an imported file must not flip it.
     hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss).hasTeacss,
