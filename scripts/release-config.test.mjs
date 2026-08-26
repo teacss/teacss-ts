@@ -42,34 +42,34 @@ describe("release configuration", () => {
     }
   });
 
-  it("keeps every versioned package at 0.4.4", () => {
+  it("keeps every versioned package at 0.4.5", () => {
     const versions = readVersionedManifests()
       .map(({ manifest }) => `${manifest.name}@${manifest.version}`)
       .sort();
 
     expect(versions).toEqual([
-      "@teacss/astro@0.4.4",
-      "@teacss/autocomplete@0.4.4",
-      "@teacss/bun@0.4.4",
-      "@teacss/classes@0.4.4",
-      "@teacss/cli@0.4.4",
-      "@teacss/config@0.4.4",
-      "@teacss/core@0.4.4",
-      "@teacss/directives@0.4.4",
-      "@teacss/inspector@0.4.4",
-      "@teacss/language-server@0.4.4",
-      "@teacss/language-service@0.4.4",
-      "@teacss/postcss@0.4.4",
-      "@teacss/preset-articles@0.4.4",
-      "@teacss/preset-icons@0.4.4",
-      "@teacss/preset-standard@0.4.4",
-      "@teacss/rsbuild@0.4.4",
-      "@teacss/rule-helpers@0.4.4",
-      "@teacss/runtime@0.4.4",
-      "@teacss/vite@0.4.4",
-      "@teacss/vscode@0.4.4",
-      "@teacss/workspace@0.4.4",
-      "teacss@0.4.4",
+      "@teacss/astro@0.4.5",
+      "@teacss/autocomplete@0.4.5",
+      "@teacss/bun@0.4.5",
+      "@teacss/classes@0.4.5",
+      "@teacss/cli@0.4.5",
+      "@teacss/config@0.4.5",
+      "@teacss/core@0.4.5",
+      "@teacss/directives@0.4.5",
+      "@teacss/inspector@0.4.5",
+      "@teacss/language-server@0.4.5",
+      "@teacss/language-service@0.4.5",
+      "@teacss/postcss@0.4.5",
+      "@teacss/preset-articles@0.4.5",
+      "@teacss/preset-icons@0.4.5",
+      "@teacss/preset-standard@0.4.5",
+      "@teacss/rsbuild@0.4.5",
+      "@teacss/rule-helpers@0.4.5",
+      "@teacss/runtime@0.4.5",
+      "@teacss/vite@0.4.5",
+      "@teacss/vscode@0.4.5",
+      "@teacss/workspace@0.4.5",
+      "teacss@0.4.5",
     ]);
   });
 
@@ -78,7 +78,7 @@ describe("release configuration", () => {
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
     expect(versions.length).toEqual(21);
-    expect([...new Set(versions)]).toEqual(["0.4.4"]);
+    expect([...new Set(versions)]).toEqual(["0.4.5"]);
   });
 
   it("keeps the partial-release runbook pinned to the release version", () => {
