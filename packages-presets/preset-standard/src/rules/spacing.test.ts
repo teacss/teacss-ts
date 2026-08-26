@@ -402,6 +402,12 @@ describe("space rules", () => {
   assertRule("space-a:1x", ":where(.space-a\\:1x>:not(:last-child)){--T-space-a-reverse:0;margin-inline-start: calc(var(--spacing-1x) * var(--T-space-a-reverse));margin-inline-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-a-reverse)));}");
   assertRule("space-c:1x", ":where(.space-c\\:1x>:not(:last-child)){--T-space-c-reverse:0;margin-block-start: calc(var(--spacing-1x) * var(--T-space-c-reverse));margin-block-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-c-reverse)));}");
   assertProperties("space-y:1x", '@property --T-space-y-reverse{syntax:"*";inherits:false;initial-value:0;}');
+
+  // A condition attaches to the subject, then the rule reaches its children —
+  // hovering the container spaces its children. Wrapped the other way the
+  // suffix landed on the child (`:where(…>:not(:last-child)):hover`), a rule
+  // only a hovered non-last child could match.
+  assertRule("space-x:2@hover", ":where(.space-x\\:2\\@hover:hover>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}");
   assertProperties("space-a:1x", '@property --T-space-a-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-x:0.5", ":where(.space-x\\:0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 0.5) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:[12px]", ":where(.space-y\\:\\[12px\\]>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(12px * var(--T-space-y-reverse));margin-bottom: calc(12px * calc(1 - var(--T-space-y-reverse)));}");

@@ -2662,6 +2662,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const setVariant = (variant: (typeof variants)[number]) => {
           variants = [variant, ...variants];
         };
+        // A rule's selector transform describes how its declarations attach to
+        // the styled element, so it has to receive that element last — after
+        // the token's own conditions have shaped it. Prepended like the others
+        // it would wrap first, and a suffix such as `:hover` would land on the
+        // wrapper's target (`:where(.x>:not(:last-child)):hover`, the hovered
+        // child) instead of the subject.
+        const appendVariant = (variant: (typeof variants)[number]) => {
+          variants = [...variants, variant];
+        };
         const setMeta = (partial: Partial<RuleMeta>) => {
           entryMeta = {
             ...entryMeta,
@@ -2688,7 +2697,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               setVariant({ parent: ownValue() as string });
               break;
             case symbols.selector:
-              setVariant({ selector: ownValue() as (selector: string) => string });
+              appendVariant({ selector: ownValue() as (selector: string) => string });
               break;
             case symbols.layer:
               setVariant({ layer: ownValue() as string });

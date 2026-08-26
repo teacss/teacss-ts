@@ -10,6 +10,8 @@ const DIVIDE_PROPERTIES = '@property --T-divide-x-width{syntax:"<length>";inheri
 
 describe("dividers", () => {
   assertRule("divide-y-width:2", `:where(.divide-y-width\\:2>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_COMPOSITION}}`);
+  // The subject carries the condition; the children carry the border.
+  assertRule("divide-y-width:2@hover", `:where(.divide-y-width\\:2\\@hover:hover>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x-width:-2", "");
   assertRule("divide-x-width:2rpx", "");
   assertRule("divide-x-width:[-2px]", `:where(.divide-x-width\\:\\[-2px\\]>:not(:last-child)){--T-divide-x-width:-2px;${DIVIDE_COMPOSITION}}`);
