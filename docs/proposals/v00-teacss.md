@@ -389,7 +389,9 @@ a Standard dynamic rule that matches declared variants only and emits the
 single internal `--T-theme: <name>` indicator — the token stays matched (no
 unmatched noise, inspector-visible, devtools show the active variant) while
 the variant CSS itself comes from the preflight. An undeclared `theme-*`
-name matches nothing.
+name matches nothing, and because `@apply` and compile-class inline a
+utility's own declarations, they carry only the indicator: themes activate
+through the literal class.
 
 Standard keyword vocabularies keep the escape hatch open: every direct
 `prefix → property` rule accepts `[…]` and `$var` forms, and a `[…]` value

@@ -130,12 +130,12 @@ activate the dark theme variables by itself.
 @custom theme ocean dark { --color-brand-500: #22d3ee; }
 ```
 
-The bare `theme-ocean` class re-skins its subtree; dark composes wherever the
-`.dark` scope sits. Base blocks take every scalar namespace, names are
-kebab-case (`dark`/`light` reserved), and a variant may only override a value
-the preset theme or a base `@custom` block declares — anything else registers
-nothing and is reported. Declared names autocomplete; in `cn` a later theme
-class replaces an earlier one.
+The bare `theme-ocean` class re-skins its subtree; dark composes wherever
+`.dark` sits. Base blocks take every scalar namespace, names are kebab-case
+(`dark`/`light` reserved), and a variant may only override a declared base
+value — others are dropped and reported. Names autocomplete; in `cn` a later
+theme class replaces an earlier one. Activate themes with the literal
+class — `@apply`/`:css:` inline just the `--T-theme` indicator.
 
 Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
 `./src/index.css`. A conventional entry is discovered only when it contains a

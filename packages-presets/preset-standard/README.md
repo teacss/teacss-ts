@@ -256,7 +256,9 @@ entries.
 The bare `theme-<name>` class is a dynamic rule that matches declared variants
 only and emits one internal indicator declaration, `--T-theme: <name>`, so
 the token stays matched and devtools show the active variant; the override CSS
-itself comes from the preflight. In the preset-aware merger, bare kebab
+itself comes from the preflight. Activate themes with the literal class in
+markup — `@apply theme-<name>` (and compile-class strings) inline only that
+indicator declaration, never the variant's variables. In the preset-aware merger, bare kebab
 `theme-*` classes form one opaque merge family like the reset profiles: a
 later theme class replaces an earlier one and never conflicts with ordinary
 property utilities. `@teacss/config` enforces the variant contract — a
