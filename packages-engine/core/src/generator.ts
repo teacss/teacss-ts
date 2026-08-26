@@ -6,7 +6,7 @@ import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
-import { intrinsicRegExpFlags, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
+import { intrinsicRegExpFlags, intrinsicRegExpGlobalOrSticky, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
 import type {
   BlocklistMeta,
@@ -66,6 +66,39 @@ type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
 type ExpansionResult = [(string | ExpansionInlineValue)[], RuleMeta | undefined];
 type ExpansionPrefixes = readonly (string | undefined)[];
 type InternalExpansionResult = [...ExpansionResult, matchedPrefixes: ExpansionPrefixes];
+
+interface StaticExpansionHit<Theme extends object> {
+  entry: ExpansionEntry<Theme>;
+  /** Position of the candidate this hit stands for within its entry's candidate list. */
+  candidateRank: number;
+  /** The matched prefix this hit reports: its own fixed prefix, or the caller's inherited one. */
+  kind: "fixed" | "inherited";
+  order: number;
+  prefix: string | undefined;
+  /** For a prefixed entry's whole-input candidate: valid only when the inherited prefix is one of these. */
+  requiresPrefixes?: readonly string[];
+}
+
+interface DynamicExpansionIndexEntry<Theme extends object> {
+  entry: ExpansionEntry<Theme>;
+  order: number;
+}
+
+interface ExpansionIndex<Theme extends object> {
+  dynamics: DynamicExpansionIndexEntry<Theme>[];
+  entries: readonly ExpansionEntry<Theme>[];
+  /** The entry list as indexed, slot by slot; any drift rebuilds the index. */
+  slots: readonly (ExpansionEntry<Theme> | undefined)[];
+  statics: Map<string, StaticExpansionHit<Theme>[]>;
+}
+
+function sameExpansionSlots<Theme extends object>(slots: readonly (ExpansionEntry<Theme> | undefined)[], entries: readonly ExpansionEntry<Theme>[]): boolean {
+  if (slots.length !== entries.length) return false;
+  for (let index = 0; index < slots.length; index++) {
+    if (slots[index] !== entries[index]) return false;
+  }
+  return true;
+}
 
 export interface PreparedGeneratorConfig<Theme extends object = object> {
   readonly config: ResolvedConfig<Theme>;
@@ -190,7 +223,16 @@ function comparePresentCodeUnits(left: string | undefined, right: string | undef
 }
 
 function appendOwn<T>(target: T[], value: T): void {
-  Object.defineProperty(target, target.length, { configurable: true, enumerable: true, value, writable: true });
+  const index = target.length;
+  // Own index properties always sit below `length`, so `in` here can only see the
+  // prototype chain. A clean chain lets plain assignment create the identical own
+  // data property; only a polluted one needs the define path, which never consults
+  // prototype accessors.
+  if (index in target) {
+    Object.defineProperty(target, index, { configurable: true, enumerable: true, value, writable: true });
+  } else {
+    target[index] = value;
+  }
 }
 
 function appendOwnValues<T>(target: T[], values: Iterable<T>): void {
@@ -333,13 +375,12 @@ function normalizedSelector(selector: string | undefined, raw: string) {
 
 function matchRegex(input: string, matcher: RegExp): RegExpExecArray | null {
   const exec = matcher.exec;
-  const flags = intrinsicRegExpFlags(matcher);
-  if (!flags.includes("g") && !flags.includes("y")) return exec.call(matcher, input);
+  if (!intrinsicRegExpGlobalOrSticky(matcher)) return exec.call(matcher, input);
 
   const lastIndex = Object.getOwnPropertyDescriptor(matcher, "lastIndex");
   if (lastIndex?.writable === false) {
     if (exec !== nativeRegExpExec) return exec.call(matcher, input);
-    const executable = new RegExp(intrinsicRegExpSource(matcher), flags);
+    const executable = new RegExp(intrinsicRegExpSource(matcher), intrinsicRegExpFlags(matcher));
     return nativeRegExpExec.call(executable, input);
   }
 
@@ -451,9 +492,21 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
 // A selector list is discarded in full when any selector fails to parse, and
 // browsers reject other vendors' pseudos — merging a vendor-prefixed selector
 // with a plain one silently drops the plain rule. Such selectors never merge.
-// The lookbehind skips escaped class-name text (`\:\:-moz-…`), matching only a
-// real pseudo position.
-const fragileVendorPseudoRe = /(?<!\\)::?-[a-zA-Z]/;
+// Skips escaped class-name text (`\:\:-moz-…`), matching only a real pseudo
+// position: an unescaped `:` or `::` followed by `-` and a letter, exactly the
+// former `/(?<!\\)::?-[a-zA-Z]/` — hand-rolled because the lookbehind scan
+// dominated CSS emission in profiles.
+function hasFragileVendorPseudo(selector: string): boolean {
+  for (let index = selector.indexOf(":"); index !== -1; index = selector.indexOf(":", index + 1)) {
+    if (index > 0 && selector[index - 1] === "\\") continue;
+    let next = index + 1;
+    if (selector.charCodeAt(next) === 58 /* ":" */) next++;
+    if (selector.charCodeAt(next) !== 45 /* "-" */) continue;
+    const code = selector.charCodeAt(next + 1) | 32;
+    if (code >= 97 /* "a" */ && code <= 122 /* "z" */) return true;
+  }
+  return false;
+}
 
 function mergeIdenticalRuleBodies(ascendingRules: PreparedRule[]): void {
   const targetsWithSelectors = new Map<string, PreparedRule>();
@@ -571,6 +624,9 @@ function splitParentChain(parent: string): string[] {
 
 function findScopePlaceholders(css: string): Array<readonly [start: number, end: number]> {
   const ranges: Array<readonly [number, number]> = [];
+  // Every placeholder carries a literal `$$`, so text without one — nearly all of
+  // it — never needs the comment/quote state machine below.
+  if (!css.includes("$$")) return ranges;
   let comment = false;
   let quote: string | undefined;
 
@@ -1317,7 +1373,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
           const effectiveScope = ruleMetaValue(meta, "noScope") ? undefined : scope;
           const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
           const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
-          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && fragileVendorPseudoRe.test(scopedSelector))]);
+          appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragileVendorPseudo(scopedSelector))]);
         }
         if (!sorted.length) return undefined;
         if (mergeSelectors) mergeIdenticalRuleBodies(sorted);
@@ -1416,6 +1472,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Property-prefix dispatch index for `config.rulesDynamic`, rebuilt when the config changes. */
   private _dynamicIndex?: DynamicRuleIndex<Theme> & { config: ResolvedConfig<Theme> };
+  private _expansionIndex?: ExpansionIndex<Theme>;
   private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
   private _expansionPrefixes = new WeakMap<object, ExpansionPrefixes>();
   private _generationContexts = new WeakSet<RuleContext<Theme>>();
@@ -1467,6 +1524,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   private clearRuntimeCaches(invalidateInFlight: boolean) {
     if (invalidateInFlight) this._runtimeRevision++;
+    this._expansionIndex = undefined;
     this._variantCacheOwner = {};
     this.blocked.clear();
     this._warnedUnmatched.clear();
@@ -1533,32 +1591,62 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (context?.currentSelector !== undefined) this._stringifiedCurrentSelectors.set(target, context.currentSelector);
   }
 
-  private copyStringifiedUtil(item: StringifiedUtil<Theme>, transferMetadata: boolean, materializeMeta = false): StringifiedUtil<Theme> {
+  private copyStringifiedUtil(item: StringifiedUtil<Theme>, transferMetadata: boolean, materializeMeta = false, shareContext = false): StringifiedUtil<Theme> {
     const sourceMeta = item[4];
     let meta: RuleMeta | undefined;
     if (sourceMeta) {
-      const descriptors = Object.create(null) as Record<PropertyKey, PropertyDescriptor>;
-      for (const key of Reflect.ownKeys(sourceMeta)) {
-        const sourceDescriptor = Object.getOwnPropertyDescriptor(sourceMeta, key);
-        if (!sourceDescriptor) continue;
-        let descriptor = sourceDescriptor;
-        if (materializeMeta) {
-          descriptor = {
-            configurable: !!descriptor.configurable,
-            enumerable: !!descriptor.enumerable,
-            value: "value" in descriptor ? descriptor.value : Reflect.get(sourceMeta, key),
-            writable: true,
-          };
+      const sourceDescriptors = Object.getOwnPropertyDescriptors(sourceMeta) as Record<PropertyKey, PropertyDescriptor>;
+      const keys = Reflect.ownKeys(sourceDescriptors);
+      // Engine- and preset-built metas carry only plain data properties, and for
+      // those the descriptor rebuild below — `materializeMeta`'s writable rewrite
+      // included — reproduces exactly what plain assignment creates. The own
+      // `value` probe keeps an accessor descriptor out even when a polluted
+      // Object.prototype answers its missing flags.
+      let plain = true;
+      for (const key of keys) {
+        const descriptor = sourceDescriptors[key];
+        if (descriptor.writable !== true || descriptor.enumerable !== true || descriptor.configurable !== true || !Object.hasOwn(descriptor, "value")) {
+          plain = false;
+          break;
         }
-        if ((key === "prefix" || key === "autocomplete") && "value" in descriptor && Array.isArray(descriptor.value)) {
-          descriptor = { ...descriptor, value: [...toArray(descriptor.value)] };
-        }
-        descriptors[key] = descriptor;
       }
-      meta = Object.defineProperties(Object.create(null), descriptors);
+      if (plain) {
+        const copy = Object.create(null) as Record<PropertyKey, unknown>;
+        for (const key of keys) {
+          const value: unknown = (sourceDescriptors[key]).value;
+          copy[key] = (key === "prefix" || key === "autocomplete") && Array.isArray(value) ? [...toArray(value)] : value;
+        }
+        meta = copy as RuleMeta;
+      } else {
+        const descriptors = Object.create(null) as Record<PropertyKey, PropertyDescriptor>;
+        for (const key of keys) {
+          let descriptor = sourceDescriptors[key];
+          if (materializeMeta) {
+            descriptor = {
+              configurable: !!descriptor.configurable,
+              enumerable: !!descriptor.enumerable,
+              value: "value" in descriptor ? descriptor.value : Reflect.get(sourceMeta, key),
+              writable: true,
+            };
+          }
+          if ((key === "prefix" || key === "autocomplete") && "value" in descriptor && Array.isArray(descriptor.value)) {
+            descriptor = { ...descriptor, value: [...toArray(descriptor.value)] };
+          }
+          descriptors[key] = descriptor;
+        }
+        meta = Object.defineProperties(Object.create(null), descriptors);
+      }
     }
 
     const sourceContext = item[5];
+    // Generation itself only ever reads `context.currentSelector`, so the sheet
+    // copy shares the context; every consumer-facing copy — parseToken results,
+    // details data, the preflight payload — still deep-copies it from here.
+    if (shareContext) {
+      const shared: StringifiedUtil<Theme> = [item[0], item[1], item[2], item[3], meta, sourceContext, item[6]];
+      if (transferMetadata) this.transferStringifiedMetadata(item, shared);
+      return shared;
+    }
     const context = sourceContext
       ? {
           ...sourceContext,
@@ -1576,36 +1664,43 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       else delete context.variants;
     }
     const copied: StringifiedUtil<Theme> = [item[0], item[1], item[2], item[3], meta, context, item[6]];
-
-    if (transferMetadata) {
-      const currentSelector = this._stringifiedCurrentSelectors.get(item);
-      if (currentSelector !== undefined) this._stringifiedCurrentSelectors.set(copied, currentSelector);
-      const outputOrder = this._stringifiedOutputOrders.get(item);
-      if (outputOrder) this._stringifiedOutputOrders.set(copied, outputOrder);
-      const parentOrder = this._stringifiedParentOrders.get(item);
-      if (parentOrder !== undefined) this._stringifiedParentOrders.set(copied, parentOrder);
-    }
-
+    if (transferMetadata) this.transferStringifiedMetadata(item, copied);
     return copied;
   }
 
-  private copyValidatedStringifiedUtils(items: readonly StringifiedUtil<Theme>[], transferMetadata: boolean, materializeMeta = false): StringifiedUtil<Theme>[] {
+  private transferStringifiedMetadata(source: StringifiedUtil<Theme>, target: StringifiedUtil<Theme>) {
+    const currentSelector = this._stringifiedCurrentSelectors.get(source);
+    if (currentSelector !== undefined) this._stringifiedCurrentSelectors.set(target, currentSelector);
+    const outputOrder = this._stringifiedOutputOrders.get(source);
+    if (outputOrder) this._stringifiedOutputOrders.set(target, outputOrder);
+    const parentOrder = this._stringifiedParentOrders.get(source);
+    if (parentOrder !== undefined) this._stringifiedParentOrders.set(target, parentOrder);
+  }
+
+  private copyValidatedStringifiedUtils(items: readonly StringifiedUtil<Theme>[], transferMetadata: boolean, materializeMeta = false, shareContext = false): StringifiedUtil<Theme>[] {
     const sources = items;
-    const copies = sources.map((item) => this.copyStringifiedUtil(item, transferMetadata, materializeMeta));
+    const copies = sources.map((item) => this.copyStringifiedUtil(item, transferMetadata, materializeMeta, shareContext));
     if (transferMetadata) {
-      const copiedBySource = new Map<StringifiedUtil<Theme>, StringifiedUtil<Theme>>();
-      for (let index = 0; index < sources.length; index++) copiedBySource.set(sources[index], copies[index]);
-      const copiedOrders = new Map<object, ShortcutMergeOrder<Theme>>();
+      // Merge orders exist only for shortcut members, so plain utils — the bulk
+      // of every payload — skip building the transfer maps entirely.
+      let copiedBySource: Map<StringifiedUtil<Theme>, StringifiedUtil<Theme>> | undefined;
+      let copiedOrders: Map<object, ShortcutMergeOrder<Theme>> | undefined;
       for (let index = 0; index < sources.length; index++) {
         const order = this._shortcutMergeOrders.get(sources[index]);
         if (!order) continue;
+        if (!copiedBySource || !copiedOrders) {
+          copiedBySource = new Map();
+          for (let sourceIndex = 0; sourceIndex < sources.length; sourceIndex++) copiedBySource.set(sources[sourceIndex], copies[sourceIndex]);
+          copiedOrders = new Map();
+        }
+        const membersBySource = copiedBySource;
         let copiedOrder = copiedOrders.get(order.group);
         if (!copiedOrder) {
           const copyMember = (member: StringifiedUtil<Theme>) => {
-            let copied = copiedBySource.get(member);
+            let copied = membersBySource.get(member);
             if (!copied) {
-              copied = this.copyStringifiedUtil(member, true, materializeMeta);
-              copiedBySource.set(member, copied);
+              copied = this.copyStringifiedUtil(member, true, materializeMeta, shareContext);
+              membersBySource.set(member, copied);
             }
             return copied;
           };
@@ -1620,6 +1715,50 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
     }
     return copies;
+  }
+
+  /**
+   * Index one expansion-entry list so a lookup replaces the per-token scan:
+   * static names — with each configured prefix folded into the key — resolve
+   * through one map read, and only regex entries still walk in order. Bodies
+   * and metas are read from the live tuples at match time; the shape captured
+   * here goes stale only with the same config mutations that already stale the
+   * token cache, and every cache reset drops the index with it. The list is
+   * also revalidated slot by slot on every lookup, because registration flows
+   * such as compile-class splice entries into the live array between parses.
+   */
+  private getExpansionIndex(entries: readonly ExpansionEntry<Theme>[]): ExpansionIndex<Theme> {
+    const cached = this._expansionIndex;
+    if (cached && cached.entries === entries && sameExpansionSlots(cached.slots, entries)) return cached;
+    const statics = new Map<string, StaticExpansionHit<Theme>[]>();
+    const dynamics: DynamicExpansionIndexEntry<Theme>[] = [];
+    const addHit = (key: string, hit: StaticExpansionHit<Theme>) => {
+      const hits = statics.get(key);
+      if (hits) appendOwn(hits, hit);
+      else statics.set(key, [hit]);
+    };
+    for (let order = 0; order < entries.length; order++) {
+      if (!Object.hasOwn(entries, order)) continue;
+      const entry = entries[order];
+      if (!Array.isArray(entry) || !Object.hasOwn(entry, 0) || !Object.hasOwn(entry, 1)) continue;
+      const entryMeta = Object.hasOwn(entry, 2) ? entry[2] : undefined;
+      if (!isString(entry[0])) {
+        appendOwn(dynamics, { entry, order });
+        continue;
+      }
+      const name = entry[0];
+      const prefixes = entryMeta?.prefix ? toArray(entryMeta.prefix) : undefined;
+      if (!prefixes) {
+        addHit(name, { candidateRank: 0, entry, kind: "inherited", order, prefix: undefined });
+        continue;
+      }
+      for (let rank = 0; rank < prefixes.length; rank++) {
+        addHit(prefixes[rank] + name, { candidateRank: rank, entry, kind: "fixed", order, prefix: prefixes[rank] });
+      }
+      addHit(name, { candidateRank: prefixes.length, entry, kind: "inherited", order, prefix: undefined, requiresPrefixes: prefixes });
+    }
+    this._expansionIndex = { dynamics, entries, slots: Array.from(entries), statics };
+    return this._expansionIndex;
   }
 
   private getDynamicIndex(config: ResolvedConfig<Theme>) {
@@ -1826,7 +1965,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       setBoundedMapValue(this.cache, cacheKey, cached);
       const compactItems = cached ? toArray(cached) : cached;
       if (!compactItems || compactItems.length === 0) return compactItems;
-      const cachedItems = compactItems.filter(isStringifiedUtilTuple);
+      // The cache holds engine-built tuples, so a fresh filter copy per read is
+      // waste; reuse the cached array unless something in it fails validation.
+      let allTuples = true;
+      for (let index = 0; index < compactItems.length; index++) {
+        if (!isStringifiedUtilTuple(compactItems[index])) {
+          allTuples = false;
+          break;
+        }
+      }
+      const cachedItems = allTuples ? compactItems : compactItems.filter(isStringifiedUtilTuple);
       if (cachedItems.length > 0) {
         if (!generationCall) this.collectValidatedParentOrders(cachedItems, this.parentOrders);
         return cachedItems;
@@ -2080,7 +2228,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw) && !Object.hasOwn(config.rulesStaticMap, tokenConditionBase(raw))) appendOwn(unmatchedTokens, raw);
           continue;
         }
-        const generationPayload = this.copyValidatedStringifiedUtils(payload, true, true);
+        const generationPayload = this.copyValidatedStringifiedUtils(payload, true, true, true);
         positivePayloadCount++;
         if (retainedKeysUnchanged && !generationCache!.isRetained(raw)) retainedKeysUnchanged = false;
 
@@ -2830,10 +2978,27 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     let inlineResult: ExpansionInlineValue[] | undefined;
     let matchedPrefix = inheritedPrefix;
 
-    expansionLoop: for (const entry of configuredEntries) {
-      if (!Array.isArray(entry) || !Object.hasOwn(entry, 0) || !Object.hasOwn(entry, 1)) continue;
+    const index = this.getExpansionIndex(configuredEntries);
+    let staticHit: StaticExpansionHit<Theme> | undefined;
+    const staticHits = index.statics.get(normalizedInput);
+    if (staticHits) {
+      for (const hit of staticHits) {
+        if (hit.requiresPrefixes && !(inheritedPrefix && hit.requiresPrefixes.includes(inheritedPrefix))) continue;
+        if (!hit.entry[1]) continue;
+        staticHit = hit;
+        break;
+      }
+    }
+    const staticOrder = staticHit ? staticHit.order : Number.POSITIVE_INFINITY;
+
+    // Entries without a prefix all try this same single candidate; sharing it
+    // keeps the scan from allocating per entry. The prefix branch below builds
+    // its own list and never mutates this one.
+    const defaultCandidates: Array<{ prefix: string | undefined; value: string }> = [{ prefix: inheritedPrefix, value: normalizedInput }];
+    expansionLoop: for (const { entry, order } of index.dynamics) {
+      if (order >= staticOrder) break;
       const entryMeta = Object.hasOwn(entry, 2) ? entry[2] : undefined;
-      let unprefixedCandidates: Array<{ prefix: string | undefined; value: string }> = [{ prefix: inheritedPrefix, value: normalizedInput }];
+      let unprefixedCandidates = defaultCandidates;
       if (entryMeta?.prefix) {
         const prefixes = toArray(entryMeta.prefix);
         unprefixedCandidates = prefixes.filter((prefix) => normalizedInput.startsWith(prefix)).map((prefix) => ({ prefix, value: normalizedInput.slice(prefix.length) }));
@@ -2843,6 +3008,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       for (const candidate of unprefixedCandidates) {
         if (isString(entry[0])) {
+          // The matcher mutated into a name after indexing; the next cache
+          // reset re-buckets it. Until then, match it as the string it now is.
           if (entry[0] !== candidate.value) continue;
           result = entry[1] as string | ExpansionValue[];
         } else {
@@ -2854,6 +3021,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         meta = meta || entryMeta;
         recordExpansion(entry);
         break expansionLoop;
+      }
+    }
+
+    if (!result && staticHit) {
+      const entry = staticHit.entry;
+      result = entry[1] as string | ExpansionValue[];
+      if (result) {
+        matchedPrefix = staticHit.kind === "fixed" ? staticHit.prefix : inheritedPrefix;
+        meta = Object.hasOwn(entry, 2) ? (entry[2] as RuleMeta | undefined) : undefined;
+        recordExpansion(entry);
       }
     }
 

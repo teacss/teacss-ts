@@ -10,10 +10,18 @@ const flagGetters = [
   ["y", Object.getOwnPropertyDescriptor(RegExp.prototype, "sticky")?.get],
 ] as const;
 
+const globalGetter = Object.getOwnPropertyDescriptor(RegExp.prototype, "global")?.get;
+const stickyGetter = Object.getOwnPropertyDescriptor(RegExp.prototype, "sticky")?.get;
+
 export const nativeRegExpExec = RegExp.prototype.exec;
 
 export function intrinsicRegExpSource(value: RegExp): string {
   return Reflect.apply(sourceGetter, value, []);
+}
+
+/** The `g`/`y` answer alone, for callers that branch on it without paying the full flag walk. */
+export function intrinsicRegExpGlobalOrSticky(value: RegExp): boolean {
+  return !!((globalGetter && Reflect.apply(globalGetter, value, [])) || (stickyGetter && Reflect.apply(stickyGetter, value, [])));
 }
 
 export function intrinsicRegExpFlags(value: RegExp): string {
