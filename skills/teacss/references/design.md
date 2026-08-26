@@ -48,13 +48,13 @@ States move along a band, never across one:
   `crimson-800`), not by lightness.
 
 Dark mode needs no class changes: the variables flip. Never write a step swap
-such as `bg-color:gray-100 bg-color:gray-900@dark`. Black-based shadows vanish
-on dark surfaces — add a border or raise the surface step. Register a brand
-family with `@custom` and `@custom dark` before use, including every step used.
+such as `bg-color:gray-100 bg-color:gray-900@dark`. Black shadows vanish on
+dark surfaces — add a border or raise the surface step. Register a brand family
+with `@custom` and `@custom dark` first, including every step used.
 
 ## Typography
 
-The scales are index-aligned, and tracking tightens as size grows, so use one
+The scales are index-aligned and tracking tightens as size grows, so use one
 index across `font-size:`, `line-height:`, and `letter-spacing:`.
 
 | Role | Tokens |
@@ -129,8 +129,8 @@ resolve exactly — **outer = inner + padding**. An `rd:4x` control wants
 ## Layout
 
 `hstack`, `vstack`, `centered`, and `inline-centered` cover most structure.
-Use `align-items:baseline` when mixed type sizes share a row, and grid when
-items align across rows:
+Use `align-items:baseline` when mixed type sizes share a row, grid when items
+align across rows:
 `d:grid grid-columns:[repeat(auto-fit,_minmax(16rem,_1fr))] gap:4`.
 
 | Relationship | Gap |
@@ -170,10 +170,10 @@ items align across rows:
 ## Motion
 
 Transitions handle state changes because they interrupt cleanly; keyframes
-are for elements that arrive or leave once. Name the properties —
-`transition-all` and `transition-property:all` sweep in unintended work.
+are for elements that arrive or leave once. Name the properties: `transition-all`
+and `transition-property:all` sweep in unintended work.
 `transition-property:` takes `colors`, `opacity`, `shadow`, `transform`, or an
-exact list such as `[opacity,_scale]`.
+exact list like `[opacity,_scale]`.
 
 | Duration | Use | Timing | Use |
 | --- | --- | --- | --- |
@@ -182,8 +182,8 @@ exact list such as `[opacity,_scale]`.
 | `200` – `300` | Small element enter or exit | `smooth` | State that stays |
 | `300` – `400` | Dialog, drawer, sheet | `tooltip` | Overlays that snap |
 
-Bare numbers are milliseconds; above `400` an interface feels slow. `linear`
-is for continuous motion only, and `ease-in` never fits something entering.
+Bare numbers are milliseconds; above `400` feels slow. `linear` is for
+continuous motion only, and `ease-in` never fits something entering.
 
 ```html
 <div class="animation:fade-in-up animation-duration:200 animation-timing:decelerate

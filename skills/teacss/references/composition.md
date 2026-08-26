@@ -1,7 +1,7 @@
 # Composing Standard Utilities
 
 Some Standard utilities coordinate through shared CSS variables or generated
-resources. Their output cannot be understood as isolated declarations.
+resources; their output is not isolated declarations.
 
 ## Gradients
 
@@ -18,17 +18,17 @@ g-* -> {bg|border|mask}-g-* -> mask-g-{linear|radial|conic}-*
 </div>
 ```
 
-Stops use indexes `1` through `9`; there is no `0`. Linear and radial stops use
-positions, while conic stops may use angles. `N:none` disables one stop in its
+Stops use indexes `1` through `9`; there is no `0`. Linear and radial stops
+take positions, conic stops may take angles. `N:none` disables one stop in its
 current scope.
 
-`bg-g:*` and `border-g:*` accept linear, radial, conic, and repeating forms. A
-border gradient also needs visible border width and style.
+`bg-g:*` and `border-g:*` accept linear, radial, conic, and repeating forms.
+A border gradient also needs visible border width and style.
 
 `mask-g:<type>` selects one mask layer. The bare `mask-g-linear`,
-`mask-g-radial`, and `mask-g-conic` are additive activators whose output order
-is always linear, radial, then conic. Complete `mask-image:*` values replace
-generated mask sources under normal merge rules.
+`mask-g-radial`, and `mask-g-conic` are additive activators, always output in
+that order. Complete `mask-image:*` values replace generated mask sources under
+normal merge rules.
 
 ## Filters
 

@@ -271,6 +271,9 @@ Put the element before the `&`: write `@[li&]`, `@[li.active&]`, and
 unmatched. A class, ID, attribute, pseudo-class, or combinator may still follow
 it — `@[&.active]`, `@[&>div]`.
 
+Prefer a utility where one exists: `space-a:-3` beats
+`m-e:-3@[&>*:not(:last-child)]`, at zero specificity. Positive gaps want `gap:3`.
+
 Only these functional at-rule names are available:
 
 ```txt

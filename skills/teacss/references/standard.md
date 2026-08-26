@@ -1,10 +1,10 @@
 # Standard Preset
 
-The Standard preset provides TeaCSS's default utility vocabulary, theme, color
-palette, conditions, shortcuts, preflight, and element reset profiles.
+Standard provides TeaCSS's default utility vocabulary, theme, color palette,
+conditions, shortcuts, preflight, and element reset profiles.
 
-For programmatic tooling, the root `teacss` entry re-exports Standard constant
-tables such as `breakpointKeywords` and `primaryColors`:
+The root `teacss` entry re-exports Standard constant tables such as
+`breakpointKeywords` and `primaryColors`:
 
 ```ts
 import { breakpointKeywords, primaryColors } from "teacss";
@@ -53,10 +53,9 @@ The default named scales are:
 | letter spacing (em) | .0025 | 0 | 0 | -.0025 | -.005 | -.00625 | -.0075 | -.01 | -.025 |
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
-The spacing scale is not a linear numeric sequence after `4x`; for example,
-`5x` is `1.5rem`. Radius values are multiplied by `--T-radius-factor`, whose
-default is `1`. The `1c…9c` scale is a sizing scale, not the responsive
-breakpoint scale.
+The spacing scale is not a linear numeric sequence after `4x`; `5x` is `1.5rem`.
+Radius values are multiplied by `--T-radius-factor` (default `1`). The `1c…9c`
+scale sizes elements; it is not the breakpoint scale.
 
 Unqualified numbers also have prefix-specific meaning:
 
@@ -106,9 +105,8 @@ text-color:teal-950
 border-color:blue-600/50
 ```
 
-The opacity suffix is supported only by color-aware prefixes that document it.
-The theme changes the underlying variables in dark mode; the class name stays
-the same.
+The opacity suffix works only on color-aware prefixes that document it. Dark
+mode changes the underlying variables; the class name stays the same.
 
 ### Choosing a family
 
