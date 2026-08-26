@@ -34,6 +34,12 @@ export const MEDIA_FEATURES: Record<string, string> = {
   "transparency-safe": "@media (prefers-reduced-transparency: no-preference)",
   "transparency-reduce": "@media (prefers-reduced-transparency: reduce)",
   // pointer / hover capabilities — atomic features, compose freely (e.g. `@pointer-fine`)
+  // `@hover` itself stays the bare `:hover` CSS names; gate it with
+  // `@hover@hover-hover` where touch's sticky hover matters.
+  "hover-hover": "@media (hover: hover)",
+  "hover-none": "@media (hover: none)",
+  "any-hover-hover": "@media (any-hover: hover)",
+  "any-hover-none": "@media (any-hover: none)",
   "pointer-coarse": "@media (pointer: coarse)",
   "pointer-fine": "@media (pointer: fine)",
   "pointer-none": "@media (pointer: none)",

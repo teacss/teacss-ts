@@ -42,6 +42,8 @@ short structural aliases map as noted.
 
 - Interaction: `@hover`, `@focus`, `@focus-visible`, `@focus-within`,
   `@active`, `@visited`, `@target`.
+  `@hover` is bare CSS `:hover`, never media-wrapped (unlike Tailwind).
+  Touch latches it after a tap; gate where it matters: `p:2@hover@hover-hover`.
 - Forms: `@checked`, `@disabled`, `@enabled`, `@required`, `@optional`,
   `@valid`, `@invalid`, `@user-valid`, `@user-invalid`, `@in-range`,
   `@out-of-range`, `@read-only`, `@read-write`, `@default`,
@@ -143,6 +145,7 @@ Closed environment/media names:
 @portrait @landscape @print @starting
 @os-dark @os-light
 @transparency-safe @transparency-reduce
+@hover-hover @hover-none @any-hover-hover @any-hover-none
 @pointer-coarse @pointer-fine @pointer-none
 @any-pointer-coarse @any-pointer-fine @any-pointer-none
 @touch @stylus @inverted-colors @noscript

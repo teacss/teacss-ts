@@ -240,6 +240,19 @@ describe("inversion, scripting, and additional pointer media conditions", () => 
     expect(build("x@inverted-colors", ".x").parents).toEqual(["@media (inverted-colors: inverted)"]);
     expect(build("x@noscript", ".x").parents).toEqual(["@media (scripting: none)"]);
   });
+  test("hover-{hover,none} / any-hover-{hover,none}", () => {
+    expect(build("x@hover-hover", ".x").parents).toEqual(["@media (hover: hover)"]);
+    expect(build("x@hover-none", ".x").parents).toEqual(["@media (hover: none)"]);
+    expect(build("x@any-hover-hover", ".x").parents).toEqual(["@media (any-hover: hover)"]);
+    expect(build("x@any-hover-none", ".x").parents).toEqual(["@media (any-hover: none)"]);
+  });
+
+  test("@hover composes with the hover capability gate", () => {
+    const built = build("bg-color:red-500@hover@hover-hover", ".bg-color\\:red-500");
+    expect(built.parents).toEqual(["@media (hover: hover)"]);
+    expect(built.selector.endsWith(":hover")).toEqual(true);
+  });
+
   test("pointer-none / any-pointer-{fine,coarse,none}", () => {
     expect(build("x@pointer-none", ".x").parents).toEqual(["@media (pointer: none)"]);
     expect(build("x@any-pointer-fine", ".x").parents).toEqual(["@media (any-pointer: fine)"]);
