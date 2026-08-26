@@ -85,6 +85,10 @@ unquoted HTML class attributes such as `class=p:4`. HTML grouping like
 expressions. Attached bracket and function regions remain one token even when
 they contain spaces.
 
+Generated selectors are the expanded names, so a group left literal in
+served markup styles nothing. `cn` and recipes expand at runtime,
+`@apply`/`@safelist` in the entry, `:css:` rewrites the source.
+
 ## CSS Entry Directives
 
 ```css
