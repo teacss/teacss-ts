@@ -27,10 +27,10 @@ problems before continuing.
 ## 2. Inventory the registry
 
 The following zsh/bash snippet separates the 20 public packages into published
-and missing lists for 0.4.3:
+and missing lists for 0.4.4:
 
 ```sh
-release_version=0.4.3
+release_version=0.4.4
 release_registry=https://registry.npmjs.org/
 release_packages=(
   @teacss/astro
@@ -82,7 +82,7 @@ do not continue from an incomplete inventory. For every package reported as
 published, record its registry metadata:
 
 ```sh
-npm view "@teacss/core@0.4.3" name version dist.integrity dist.tarball --json \
+npm view "@teacss/core@0.4.4" name version dist.integrity dist.tarball --json \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -152,7 +152,7 @@ bun publish \
 
 Confirm the exact package name and version, expected files, public access, and
 registry. The repository packaging gate separately verifies that each
-`workspace:*` dependency becomes 0.4.3 in the packed manifest.
+`workspace:*` dependency becomes 0.4.4 in the packed manifest.
 
 After that package's dry-run and registry inventory pass, publish it by
 removing only `--dry-run`:
@@ -178,7 +178,7 @@ Run the inventory again; `missing_packages` must be empty. For every package,
 verify both the exact version and `latest` tag:
 
 ```sh
-npm view "@teacss/core@0.4.3" version --registry=https://registry.npmjs.org/
+npm view "@teacss/core@0.4.4" version --registry=https://registry.npmjs.org/
 npm view "@teacss/core" dist-tags.latest --registry=https://registry.npmjs.org/
 ```
 
@@ -186,13 +186,13 @@ If the tarball is correct but only the tag is missing, repair the tag for that
 verified package:
 
 ```sh
-npm dist-tag add "@teacss/core@0.4.3" latest \
+npm dist-tag add "@teacss/core@0.4.4" latest \
   --registry=https://registry.npmjs.org/
 ```
 
 Finally, create a clean temporary consumer outside the repository, install
-`teacss@0.4.3` plus one explicit adapter and its host tool—for example
-`@teacss/vite@0.4.3` and `vite`—then import representative root and integration
+`teacss@0.4.4` plus one explicit adapter and its host tool—for example
+`@teacss/vite@0.4.4` and `vite`—then import representative root and integration
 exports and run its production build. Verify at least one generated utility
 and one runtime `cn`/`recipe` result.
 
@@ -211,14 +211,14 @@ Create and push the annotated release tag only after the npm packages, VS Code
 extension, and consumer smoke test pass:
 
 ```sh
-git tag -a v0.4.3 -m "TeaCSS 0.4.3"
-git push origin v0.4.3
+git tag -a v0.4.4 -m "TeaCSS 0.4.4"
+git push origin v0.4.4
 ```
 
 ## If the published tarball is wrong
 
 Do not overwrite or unpublish it. Because TeaCSS uses fixed workspace
-versioning, prepare 0.4.3 for the complete public release group, repeat the
+versioning, prepare 0.4.4 for the complete public release group, repeat the
 normal verification and dry-run gates, and publish the patch. Deprecate the
 defective package version only after reviewing the message and affected
 consumers.

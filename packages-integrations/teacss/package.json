@@ -1,6 +1,6 @@
 {
   "name": "teacss",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "The TeaCSS application entry with the official `cn`, `recipe`, engine, and preset subpaths.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",

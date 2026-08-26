@@ -1,6 +1,6 @@
 {
   "name": "@teacss/language-service",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Framework-agnostic editor intelligence for TeaCSS (completion, hover, color, token highlighting).",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
