@@ -173,3 +173,54 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--T-color:green;}");
   });
 });
+
+describe("preflightTheme — theme variants", () => {
+  it("emits variant blocks after base and mode blocks, dark scoped to every class arrangement", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        colors: { brand: { "500": "#0f766e" } },
+        modes: { dark: { colors: { brand: { "500": "#2dd4bf" } } } },
+        themes: {
+          ocean: {
+            radius: { md: "0.75rem" },
+            colors: { brand: { "500": "#0e7490" } },
+            modes: { dark: { colors: { brand: { "500": "#22d3ee" } } } },
+          },
+        },
+      },
+    );
+    expect(css).toBe(
+      ":where(:root){--color-brand-500:#0f766e;}:where(.dark){--color-brand-500:#2dd4bf;}:where(.theme-ocean){--radius-md:0.75rem;--color-brand-500:#0e7490;}:where(.dark .theme-ocean,.theme-ocean:is(.dark),.theme-ocean .dark){--color-brand-500:#22d3ee;}",
+    );
+  });
+
+  it("honors the configured dark selector in variant mode scopes", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true, modeSelectors: { dark: "[data-theme=dark]" } },
+      { themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } },
+    );
+    expect(css).toBe(":where([data-theme=dark] .theme-ocean,.theme-ocean:is([data-theme=dark]),.theme-ocean [data-theme=dark]){--color-background:#020617;}");
+  });
+
+  it("skips the default mode inside a variant like the top-level modes", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      { defaultMode: "dark", themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } },
+    );
+    expect(css).toBe("");
+  });
+
+  it("on-demand keeps variant overrides of referenced variables and drops the rest", async () => {
+    const css = await preflightTheme({ preflight: "on-demand" }).getCSS({
+      theme: {
+        colors: { brand: { "500": "#0f766e" } },
+        letterSpacing: { "9x": "0.1em" },
+        themes: { ocean: { colors: { brand: { "500": "#0e7490" } }, letterSpacing: { "9x": "0.2em" } } },
+      } as never,
+      generated: [[0, ".btn", "background:var(--color-brand-500);", undefined, undefined]] as never,
+      generator: { activatedRules: new Set() } as never,
+    });
+    expect(css).toBe(":where(:root){--color-brand-500:#0f766e;}:where(.theme-ocean){--color-brand-500:#0e7490;}");
+  });
+});

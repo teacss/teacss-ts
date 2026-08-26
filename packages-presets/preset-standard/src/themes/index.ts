@@ -15,6 +15,10 @@ export const theme = {
   semanticColors,
   modes,
   defaultMode: "light" as const,
+  // Named theme variants land here from `@custom theme <name>` blocks; the
+  // empty default keeps `theme.themes` reliably present for the activator
+  // rule and programmatic readers.
+  themes: {},
   breakpoint,
   container,
   radius,

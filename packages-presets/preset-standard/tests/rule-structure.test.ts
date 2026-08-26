@@ -38,6 +38,7 @@ describe("rule file structure", () => {
   test("keeps the cascade-sensitive rule-group order", () => {
     expect(canonicalGroups()).toEqual([
       "bases",
+      "themes",
       "spacing",
       "sizing",
       "layouts",

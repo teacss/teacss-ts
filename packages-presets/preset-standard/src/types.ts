@@ -50,10 +50,27 @@ export interface Theme {
   modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
+  /**
+   * Named theme variants (`@custom theme <name>`): subtree-scoped variable
+   * overrides emitted under `:where(.theme-<name>)` after the base and mode
+   * blocks. The bare `theme-<name>` class activates one. A variant may only
+   * override values the base theme declares — `@teacss/config` enforces that
+   * contract for entry-declared variants.
+   */
+  themes?: Record<string, ThemeVariant>;
   /** Root selector(s) used when emitting preflight CSS custom properties */
   preflightRoot?: Arrayable<string>;
   /** Additional CSS custom properties merged after the default theme-derived preflight variables */
   preflightBase?: Record<string, string | number>;
+}
+
+/**
+ * One named theme variant: the scalar scales plus color-only mode overrides
+ * (entry-authored variants carry only `dark`). Structural records, mode
+ * bookkeeping, and preflight options stay top-level-theme-only.
+ */
+export interface ThemeVariant extends Omit<Theme, "animation" | "modes" | "defaultMode" | "themes" | "preflightRoot" | "preflightBase"> {
+  modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
 }
 
 export type CustomRule = Rule<Theme>;

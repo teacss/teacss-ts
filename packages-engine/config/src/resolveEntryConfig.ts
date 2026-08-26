@@ -104,11 +104,16 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
 
   const safelist = [...new Set([...sourceScan.safelist, ...entry.safelist].flatMap((tokens) => splitClassTokens(expandClassGroups(tokens))))];
 
+  // Declared theme variants get a concrete autocomplete template. The names
+  // are entry-declared config, not preset vocabulary, so the alternation is
+  // assembled here; the kebab name grammar keeps it group-syntax safe.
+  const themeNames = [...new Set(entry.custom.map((block) => block.theme).filter((name): name is string => !!name))];
+
   return {
     // No `@source` leaves `content` undeclared so integrations keep their
     // default-glob implicit source discovery — an empty `filesystem` array
     // would silently scan nothing.
-    config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
+    config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}), ...(themeNames.length ? { autocomplete: { templates: [`theme-(${themeNames.join("|")})`] } } : {}) } as UserConfig,
     unknown,
     undeclared,
     // The insertion point belongs to the entry file itself — a stray bare

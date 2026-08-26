@@ -173,6 +173,13 @@ const declarationGroups = nullRecord<readonly string[] | null>({
 
 const resetProfileGroup = atomGroup(standardAtom("reset"));
 
+// One theme variant per element: a later `theme-<name>` replaces an earlier
+// one, while direct utilities stay untouched — mirrors the reset profiles.
+// Shape-driven like all merging: any bare kebab `theme-*` name joins, whether
+// or not the entry declares it.
+const themeVariantGroup = atomGroup(standardAtom("theme-variant"));
+const themeVariantRE = /^theme-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+
 const exactKeywordGroups = nullRecord({
   hstack: layoutShortcutGroup,
   vstack: layoutShortcutGroup,
@@ -783,7 +790,7 @@ function maskEdgeGroup(token: MergerTokenView): readonly string[] | null {
 }
 
 function groupStandardToken(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword) return exactKeywordGroups[token.prefix] ?? null;
+  if (token.keyword) return exactKeywordGroups[token.prefix] ?? (themeVariantRE.test(token.prefix) ? themeVariantGroup : null);
 
   const declaration = declarationGroups[token.prefix];
   if (declaration !== undefined && declaration !== null) return declaration;

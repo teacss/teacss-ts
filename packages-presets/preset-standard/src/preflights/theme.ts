@@ -1,5 +1,5 @@
 import type { Preflight } from "@teacss/core";
-import { entriesToCss, toArray } from "@teacss/core";
+import { entriesToCss, escapeSelector, toArray } from "@teacss/core";
 import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { camelToKebab } from "@teacss/rule-helpers/value-resolvers";
 import { modeSelector } from "../conditions/media";
@@ -114,6 +114,44 @@ function createModeBlocks(theme: Theme, selectors?: ModeSelectors): ModeBlock[] 
   return blocks;
 }
 
+/**
+ * Theme variant CSS. Each `theme.themes` entry emits its variables under the
+ * subtree-scoped `.theme-<name>` class, after the base and mode blocks so a
+ * same-element collision resolves to the variant. A variant's non-default
+ * modes (entry-authored variants carry only color-only `dark`) emit last,
+ * scoped to every arrangement of the two classes: mode above, same element,
+ * and mode below.
+ */
+function createThemeVariantBlocks(theme: Theme, selectors?: ModeSelectors): ModeBlock[] {
+  const themes = getOwn(theme as unknown as Record<string, Theme["themes"]>, "themes");
+  if (!themes) return [];
+  const defaultMode = getOwn(theme as unknown as Record<string, Theme["defaultMode"]>, "defaultMode") ?? "light";
+
+  const blocks: ModeBlock[] = [];
+  for (const [name, variant] of Object.entries(themes)) {
+    if (!variant) continue;
+    const scope = `.theme-${escapeSelector(name)}`;
+    const baseEntries = Object.entries(createPreflightBase(variant as Theme));
+    if (baseEntries.length > 0) blocks.push({ selector: scope, entries: baseEntries });
+
+    const variantModes = getOwn(variant as unknown as Record<string, Theme["modes"]>, "modes");
+    if (!variantModes) continue;
+    for (const [mode, def] of Object.entries(variantModes)) {
+      if (mode === defaultMode || !def) continue;
+      const modeColors = getOwn(def as Record<string, Theme["colors"]>, "colors");
+      const modeSemanticColors = getOwn(def as Record<string, Theme["semanticColors"]>, "semanticColors");
+      const entries = Object.entries({
+        ...(modeColors ? paletteToEntries(modeColors) : {}),
+        ...(modeSemanticColors ? semanticColorsToEntries(modeSemanticColors) : {}),
+      });
+      if (entries.length === 0) continue;
+      const modeScope = modeSelector(mode, selectors);
+      blocks.push({ selector: `${modeScope} ${scope},${scope}:is(${modeScope}),${scope} ${modeScope}`, entries });
+    }
+  }
+  return blocks;
+}
+
 function prefixedEntries(entries: [string, ThemeVariableValue][], variablePrefix: string): [string, ThemeVariableValue][] {
   return entries.map(([key, value]) => [rewriteInternalVariableName(key, variablePrefix), typeof value === "string" ? rewriteInternalVariableReferences(value, variablePrefix) : value]);
 }
@@ -171,6 +209,9 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
       const customBase = getOwn(theme as unknown as Record<string, Theme["preflightBase"]>, "preflightBase");
       const preflightBase = { ...createPreflightBase(theme), ...customBase };
       const modeBlocks = createModeBlocks(theme, options.modeSelectors);
+      // Variant blocks share the mode-block plumbing (closure, filtering,
+      // `:where()` emission) and always land after the mode blocks.
+      const scopedBlocks = [...modeBlocks, ...createThemeVariantBlocks(theme, options.modeSelectors)];
       const variablePrefix = options.variablePrefix ?? "T-";
 
       let entries = Object.entries(preflightBase);
@@ -178,11 +219,11 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
       if (options.preflight === "on-demand") {
         const generatedReferences = generated.flatMap((utility) => extractCssVariableReferences(utility[2]));
         const generatedMetaKeys = generated.flatMap((utility) => utility[4]?.custom?.preflightKeys ?? []);
-        includedKeys = referencedVariableClosure([...resetPreflightVariableReferences, ...generatedReferences, ...generatedMetaKeys], entries, modeBlocks, variablePrefix);
+        includedKeys = referencedVariableClosure([...resetPreflightVariableReferences, ...generatedReferences, ...generatedMetaKeys], entries, scopedBlocks, variablePrefix);
         entries = entries.filter(([key]) => includedKeys?.has(decodeCssIdentifier(key)));
       }
 
-      const modeCSS = createModeCSS(modeBlocks, variablePrefix, includedKeys);
+      const modeCSS = createModeCSS(scopedBlocks, variablePrefix, includedKeys);
 
       if (entries.length > 0) {
         const css = entriesToCss(prefixedEntries(entries, variablePrefix));

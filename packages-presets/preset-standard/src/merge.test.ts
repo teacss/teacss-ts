@@ -531,3 +531,19 @@ describe("element reset profile family", () => {
     expect(cn("reset-button", "d:block")).toEqual("reset-button d:block");
   });
 });
+
+describe("theme variant family", () => {
+  it("keeps one theme class per element under normal importance and condition rules", () => {
+    expect(cn("theme-ocean", "theme-forest")).toEqual("theme-forest");
+    expect(cn("theme-ocean!", "theme-forest")).toEqual("theme-ocean!");
+    expect(cn("theme-ocean@md", "theme-forest")).toEqual("theme-ocean@md theme-forest");
+    expect(cn("theme-ocean@md", "theme-forest@md")).toEqual("theme-forest@md");
+  });
+
+  it("never removes or is removed by another prefix", () => {
+    expect(cn("d:block", "theme-ocean")).toEqual("d:block theme-ocean");
+    expect(cn("theme-ocean", "d:block")).toEqual("theme-ocean d:block");
+    expect(cn("theme-ocean", "reset-list")).toEqual("theme-ocean reset-list");
+    expect(cn("p:4!", "theme-ocean")).toEqual("p:4! theme-ocean");
+  });
+});

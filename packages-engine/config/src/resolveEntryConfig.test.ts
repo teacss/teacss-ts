@@ -30,6 +30,27 @@ describe("resolveEntryConfig", () => {
     expect(hasTeacss).toBe(true);
   });
 
+  test("theme variants land in the config with contract diagnostics and an autocomplete template", async () => {
+    const entry = `
+@preset "@teacss/preset-standard";
+@custom { --color-brand-500: #0f766e; }
+@custom theme ocean { --color-brand-500: #0e7490; --color-accent-500: #fff; }
+@custom theme forest-mist dark { --color-brand-500: #14b8a6; }
+@teacss;
+`;
+    const { config, undeclared } = await resolveEntryConfig(entry, here);
+    expect((config.theme as any).themes.ocean.colors.brand["500"]).toBe("#0e7490");
+    expect((config.theme as any).themes["forest-mist"].modes.dark.colors.brand["500"]).toBe("#14b8a6");
+    expect(undeclared).toEqual(["--color-accent-500"]);
+    expect(config.autocomplete?.templates).toEqual(["theme-(ocean|forest-mist)"]);
+  });
+
+  test("no theme variants → no autocomplete templates entry", async () => {
+    const { config, undeclared } = await resolveEntryConfig(ENTRY, here);
+    expect(config.autocomplete).toBeUndefined();
+    expect(undeclared).toEqual([]);
+  });
+
   test("the resolved config drives a generator: bg-color:brand-500 resolves to the registered var", async () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(ENTRY, here);
