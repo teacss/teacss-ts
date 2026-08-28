@@ -66,7 +66,11 @@ overriding a variable the base theme never declares, or an invalid
 Inside recognized `class` and `className` attributes, unmatched TeaCSS tokens
 are underlined and generator-validated replacements are available as Quick
 Fixes. This catches migrations such as `p-4` → `p:4` and `hover:p:4` →
-`p:4@hover` without treating URLs or ordinary strings as utilities. Braced
+`p:4@hover` without treating URLs or ordinary strings as utilities. Because
+TeaCSS coexists with user-defined class names, a plain word such as
+`site-mono` is only reported when something proves TeaCSS intent — a
+`prefix:value` shape, a condition chain, a group span, or a replacement the
+generator validated; otherwise it is left alone as a custom class. Braced
 spans are judged by their group expansion: `{p:2;m:2}@hover` stays quiet
 because its pieces generate CSS, and an expression binding such as
 `class={heroClass}` is host syntax rather than a mistyped group, so it is

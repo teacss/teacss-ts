@@ -4,7 +4,7 @@ import { presetStandard } from "../index";
 import { resetPreflightCSS } from "../preflights/reset";
 import { extractCssVariableReferences } from "./theme-variable-usage";
 
-const defaultSansDeclaration = "--font-family-sans:ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
+const defaultSansDeclaration = "--font-family-sans:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
 
 function themePreflightCSS(css: string | undefined): string {
   return css?.startsWith(resetPreflightCSS) ? css.slice(resetPreflightCSS.length) : (css ?? "");

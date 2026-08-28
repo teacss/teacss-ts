@@ -714,6 +714,32 @@ it("skips expression-binding class values instead of reporting them unmatched", 
   expect(diagnostics.map((diagnostic) => (diagnostic.data as { token: string }).token)).toEqual(["typo:x"]);
 });
 
+it("ignores user-defined class names alongside TeaCSS utilities", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="site-mono m-b:8"></div>\n');
+
+  expect(await service.getDiagnostics(doc)).toEqual([]);
+});
+
+it("keeps the migration catch while leaving custom names alone", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = '<div class="btn sidebar-widget p-4"></div>\n';
+  const doc = makeDoc(root, code);
+
+  const diagnostics = await service.getDiagnostics(doc);
+  expect(diagnostics.map((diagnostic) => (diagnostic.data as { token: string }).token)).toEqual(["p-4"]);
+  expect((diagnostics[0].data as { suggestions: string[] }).suggestions[0]).toBe("p:4");
+});
+
+it("still reports an unknown base behind a condition chain", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = '<div class="card@hover"></div>\n';
+  const doc = makeDoc(root, code);
+
+  const diagnostics = await service.getDiagnostics(doc);
+  expect(diagnostics.map((diagnostic) => (diagnostic.data as { token: string }).token)).toEqual(["card@hover"]);
+});
+
 it("does not report a class group whose expansion generates CSS", async () => {
   const { root, service } = await sharedWorkspace();
   const doc = makeDoc(root, '<div class="{p:2;m:2}@hover"></div>\n');

@@ -437,16 +437,23 @@ export class TeacssLanguageService {
 
         const possibleRepairs = Array.from(new Set(Array.from(proposed.values()).flat()));
         const validRepairs = possibleRepairs.length ? (await ctx.generator.generate(new Set(possibleRepairs), { preflights: false, safelist: false })).matched : new Set<string>();
-        diagnostics = unmatched.map(([start, end, token]) => {
+        diagnostics = unmatched.flatMap(([start, end, token]) => {
           const suggestions = (proposed.get(token) ?? []).filter((suggestion) => validRepairs.has(suggestion)).slice(0, 3);
-          return {
-            range: { start: snapshot.positionAt(start), end: snapshot.positionAt(end) },
-            message: suggestions.length ? `Unmatched TeaCSS token \`${token}\`. Did you mean ${suggestions.map((suggestion) => `\`${suggestion}\``).join(", ")}?` : `Unmatched TeaCSS token \`${token}\` generates no CSS.`,
-            severity: DiagnosticSeverity.Warning,
-            source: "teacss",
-            code: "unmatched-token",
-            data: { token, suggestions },
-          };
+          // TeaCSS coexists with user-defined class names, so a plain word only
+          // reads as a mistyped token when something proves TeaCSS intent: a
+          // `prefix:value` shape, a condition chain, a group span, or a repair
+          // the generator validated (the `p-4` -> `p:4` migration catch).
+          if (!suggestions.length && !isTokenShaped(token) && tokenConditionBase(token) === token && !token.includes("{")) return [];
+          return [
+            {
+              range: { start: snapshot.positionAt(start), end: snapshot.positionAt(end) },
+              message: suggestions.length ? `Unmatched TeaCSS token \`${token}\`. Did you mean ${suggestions.map((suggestion) => `\`${suggestion}\``).join(", ")}?` : `Unmatched TeaCSS token \`${token}\` generates no CSS.`,
+              severity: DiagnosticSeverity.Warning,
+              source: "teacss",
+              code: "unmatched-token",
+              data: { token, suggestions },
+            },
+          ];
         });
       } else diagnostics = [];
 
