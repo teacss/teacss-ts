@@ -705,6 +705,31 @@ it("reports unmatched tokens only inside confirmed class attributes", async () =
   ]);
 });
 
+it("skips expression-binding class values instead of reporting them unmatched", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = '<section class={productHeroVisualClass}><div class="p:2 typo:x"></div></section>\n';
+  const doc = makeDoc(root, code);
+
+  const diagnostics = await service.getDiagnostics(doc);
+  expect(diagnostics.map((diagnostic) => (diagnostic.data as { token: string }).token)).toEqual(["typo:x"]);
+});
+
+it("does not report a class group whose expansion generates CSS", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="{p:2;m:2}@hover"></div>\n');
+
+  expect(await service.getDiagnostics(doc)).toEqual([]);
+});
+
+it("still reports a class group with a mistyped member", async () => {
+  const { root, service } = await sharedWorkspace();
+  const code = '<div class="{typo:2;m:2}@hover"></div>\n';
+  const doc = makeDoc(root, code);
+
+  const diagnostics = await service.getDiagnostics(doc);
+  expect(diagnostics.map((diagnostic) => code.slice(doc.offsetAt(diagnostic.range.start), doc.offsetAt(diagnostic.range.end)))).toEqual(["{typo:2;m:2}@hover"]);
+});
+
 it("returns quick fixes for unmatched-token suggestions", async () => {
   const { root, service } = await sharedWorkspace();
   const doc = makeDoc(root, '<div class="flexx:1" />\n');

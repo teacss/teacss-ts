@@ -5,7 +5,7 @@ import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete, searchAttrContext, searchAttrKey } from "@teacss/autocomplete";
 import { diagnoseCustom, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
-import { diagnoseUnmatchedToken, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, tokenConditionBase } from "@teacss/core";
+import { diagnoseUnmatchedToken, expandClassGroups, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, isTokenShaped, splitClassTokens, tokenConditionBase } from "@teacss/core";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import { DEFAULT_SOURCE_IGNORE } from "@teacss/runtime/source-generation";
 import { createFilter } from "unplugin-utils";
@@ -413,7 +413,19 @@ export class TeacssLanguageService {
         const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);
         const positions = getMatchedPositions(code, candidates, [], { excludeRanges: getIdeCommentRanges(code, id) }).filter(([start, end]) => isClassAttributeAt(code, Math.max(start + 1, end - 1)));
         const generated = await ctx.generator.generate(new Set(positions.map((position) => position[2])), { preflights: false, safelist: false });
-        const unmatched = positions.filter((position) => !generated.matched.has(position[2]));
+        // A braced span is judged by its group expansion: the generator records
+        // only the expanded pieces, so a group whose pieces all match generates
+        // CSS and is fine, while one whose unmatched pieces are not even
+        // token-shaped is host syntax — a JSX/Astro `class={expression}`
+        // binding — rather than a mistyped TeaCSS group.
+        const unmatched = positions.filter(([, , token]) => {
+          if (generated.matched.has(token)) return false;
+          if (!token.includes("{")) return true;
+          const parts = splitClassTokens(expandClassGroups(token));
+          if (parts.length === 1 && parts[0] === token) return true;
+          if (parts.every((part) => generated.matched.has(part))) return false;
+          return parts.some((part) => !generated.matched.has(part) && isTokenShaped(part));
+        });
         const proposed = new Map<string, string[]>();
 
         for (const [, , token] of unmatched) {
