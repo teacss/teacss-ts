@@ -15,6 +15,9 @@ packages-integrations/storybooks/src/
 stories/
   articles/                    # article preset pages
   concept/                     # concepts, syntax, installation, and editor guides
+    w3cPropertyCoverage.types.ts # coverage data contract
+    w3cPropertyCoverage.data.ts  # authored W3C property matrix
+    w3cPropertyCoverage.ts       # counters and public derived model
   icons/                       # icon preset catalogues
   shortcuts/                   # shortcut specimens, preserving commons/components internally
   standard/

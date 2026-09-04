@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
 import { w3cCssPropertyLinks } from "@teacss/storybooks/standard/w3cCssPropertyLinks.generated";
 import { w3cPropertyCoverageGroups, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
@@ -9,6 +10,17 @@ function coverageRow(property: string) {
 }
 
 describe("W3C coverage invariants", () => {
+  it("keeps the coverage contract, data, and derivation in separate modules", () => {
+    const contractSource = readFileSync(new URL("./w3cPropertyCoverage.types.ts", import.meta.url), "utf8");
+    const dataSource = readFileSync(new URL("./w3cPropertyCoverage.data.ts", import.meta.url), "utf8");
+    const derivationSource = readFileSync(new URL("./w3cPropertyCoverage.ts", import.meta.url), "utf8");
+
+    expect(contractSource).toContain("export type W3cPropertyCoverageRow");
+    expect(dataSource).toContain("export const rawW3cPropertyCoverageGroups");
+    expect(derivationSource.split("\n").length < 100).toEqual(true);
+    expect(derivationSource).not.toContain('"property": "azimuth"');
+  });
+
   it("covers each property in the local W3C index exactly once", () => {
     const coverageProperties = coverageRows.map((row) => row.property);
 
