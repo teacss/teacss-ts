@@ -13,7 +13,7 @@ import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 export const button = recipe({
   className: [
-    "inline-centered gap:2 rd:4x font-weight:5x text-wrap:nowrap",
+    "d:inline-flex align-items:center justify-content:center gap:2 rd:4x font-weight:5x text-wrap:nowrap",
     "transition-property:[background-color,_border-color,_color,_scale]",
     "transition-duration:150 transition-timing:smooth",
     "outline-width:2@focus-visible outline-offset:2 outline-color:iris-800",
@@ -44,11 +44,11 @@ Icon-only: same recipe with `w:9 h:9 p:0`,
 ## Field
 
 ```html
-<div class="vstack gap:1">
+<div class="d:flex flex-direction:column gap:1">
   <label class="font-size:2x font-weight:5x" for="email">Email</label>
   <input
     id="email"
-    class="reset-input peer w:100% h:9 p-x:3 rd:4x font-size:3x
+    class="peer w:100% h:9 p-x:3 rd:4x font-size:3x
            bg-color:gray-150 text-color:gray-950
            border-width:1 border-color:gray-600 border-color:gray-700@hover
            border-color:iris-800@focus-visible
@@ -64,19 +64,19 @@ Icon-only: same recipe with `w:9 h:9 p:0`,
 ```
 
 A text input always matches `@focus-visible`, so one condition covers pointer
-and keyboard. `reset-input` keeps the browser outline; if you remove it, this
-ring replaces it.
+and keyboard. If application CSS removes the browser outline, this ring must
+replace it.
 
 ## Card
 
 ```html
-<article class="vstack gap:4 p:4 rd:8x bg-color:gray-150
+<article class="d:flex flex-direction:column gap:4 p:4 rd:8x bg-color:gray-150
                 border-width:1 border-color:gray-500
                 shadow:2x shadow:3x@hover
                 transition-property:shadow transition-duration:150">
   <h3 class="font-size:4x line-height:4x font-weight:6x">Title</h3>
   <p class="font-size:3x line-height:3x max-w:[65ch]">Body copy.</p>
-  <footer class="hstack gap:2 justify-content:end">
+  <footer class="d:flex flex-direction:row align-items:center gap:2 justify-content:end">
     <button class="rd:4x p-x:3 h:8">Cancel</button>
   </footer>
 </article>
@@ -89,10 +89,10 @@ ring. Nested cards are usually a grouping mistake — use a divider or spacing.
 ## Dialog
 
 ```html
-<div class="pos:fixed i:0 z-index:50 centered p:4 bg-color:black/50">
+<div class="pos:fixed i:0 z-index:50 d:flex align-items:center justify-content:center p:4 bg-color:black/50">
   <div
     role="dialog"
-    class="vstack gap:5x w:100% max-w:3c max-h:[85dvh]
+    class="d:flex flex-direction:column gap:5x w:100% max-w:3c max-h:[85dvh]
            overflow-y:auto overscroll-behavior:contain
            p:5x rd:9x bg-color:gray-150 shadow:5x
            animation:fade-in-up animation-duration:200
@@ -102,7 +102,7 @@ ring. Nested cards are usually a grouping mistake — use a divider or spacing.
       Delete project
     </h2>
     <p class="font-size:3x line-height:3x text-color:gray-900">This cannot be undone.</p>
-    <div class="hstack gap:2 justify-content:end">...</div>
+    <div class="d:flex flex-direction:row align-items:center gap:2 justify-content:end">...</div>
   </div>
 </div>
 ```
@@ -113,12 +113,12 @@ Content behind the dialog takes `interactivity:inert`.
 ## Menu
 
 ```html
-<div class="vstack p:1 rd:5x bg-color:gray-150 shadow:4x border-width:1 border-color:gray-500">
-  <button class="hstack gap:2 w:100% p-x:3 h:9 rd:4x text-align:start
+<div class="d:flex flex-direction:column p:1 rd:5x bg-color:gray-150 shadow:4x border-width:1 border-color:gray-500">
+  <button class="d:flex flex-direction:row align-items:center gap:2 w:100% p-x:3 h:9 rd:4x text-align:start
                  bg-color:gray-200@hover bg-color:gray-300@aria-selected
                  outline-width:2@focus-visible outline-offset:[-2px]
                  transition-property:colors transition-duration:75">
-    <span class="flex-grow:1 truncate min-w:0">Rename</span>
+    <span class="flex-grow:1 overflow:hidden text-overflow:ellipsis white-space:nowrap min-w:0">Rename</span>
     <span class="font-size:1x text-color:gray-900 flex-shrink:0">⌘R</span>
   </button>
 </div>
@@ -139,7 +139,7 @@ The row's `rd:4x` (8px) plus the container's `p:1` (4px) matches its `rd:5x`
   </thead>
   <tbody class="divide-y divide-color:gray-500">
     <tr class="bg-color:gray-200@hover transition-property:colors transition-duration:75">
-      <td class="p-y:2 p-x:3 truncate max-w:[32ch]">Invoice</td>
+      <td class="p-y:2 p-x:3 overflow:hidden text-overflow:ellipsis white-space:nowrap max-w:[32ch]">Invoice</td>
       <td class="p-y:2 p-x:3 text-align:end font-variant-numeric:tabular-nums">1,240.00</td>
     </tr>
   </tbody>
@@ -152,14 +152,14 @@ a measure. Dense tables shrink spacing before type.
 ## Status and empty states
 
 ```html
-<span class="inline-centered gap:1 h:6 p-x:2 rd:9999px font-size:1x font-weight:5x
+<span class="d:inline-flex align-items:center justify-content:center gap:1 h:6 p-x:2 rd:9999px font-size:1x font-weight:5x
              bg-color:green-200 text-color:green-950">
   Active
 </span>
 ```
 
 The word carries the meaning; the color reinforces it. An empty state
-(`vstack gap:4 centered p:8x text-align:center`, explanation capped at
+(`d:flex flex-direction:column align-items:center justify-content:center gap:4 p:8x text-align:center`, explanation capped at
 `max-w:[42ch] text-wrap:pretty`) names what is missing, says what it is for,
-and offers the action. Loading is not empty — use `skeleton` placeholders
-shaped like the real content.
+and offers the action. Loading is not empty — use application-owned
+placeholders shaped like the real content.

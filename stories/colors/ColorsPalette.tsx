@@ -67,7 +67,7 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
 
   return (
     <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label="palette matrix">
-      <span className="sr-only" aria-live="polite" aria-atomic="true">
+      <span className="story-visually-hidden" aria-live="polite" aria-atomic="true">
         {copiedToken ? `copied ${copiedToken}` : ""}
       </span>
       <div style={{ width: "100%", minWidth: 0, overflowX: "auto", overflowY: "hidden", paddingBottom: 1 }}>

@@ -137,10 +137,6 @@ const scaleZAtom = standardAtom("scale", "z");
 const scaleXFootprint = atomGroup(scaleXAtom);
 const scaleXYZFootprint = atomGroup(scaleXAtom, scaleYAtom, scaleZAtom);
 const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "source");
-const layoutShortcutGroup = atomGroup(standardAtom("shortcut", "layout"));
-const transitionShortcutGroup = atomGroup(standardAtom("shortcut", "transition"));
-const screenReaderShortcutGroup = atomGroup(standardAtom("shortcut", "screen-reader"));
-const arrowShortcutGroup = atomGroup(standardAtom("shortcut", "arrow"));
 
 const declarationGroups = nullRecord<readonly string[] | null>({
   "space-x": atomGroup(standardAtom("space", "x", "value")),
@@ -171,48 +167,14 @@ const declarationGroups = nullRecord<readonly string[] | null>({
   "box-shadow": fullShadowFootprint,
 });
 
-const resetProfileGroup = atomGroup(standardAtom("reset"));
-
 // One theme variant per element: a later `theme-<name>` replaces an earlier
-// one, while direct utilities stay untouched — mirrors the reset profiles.
+// one, while direct utilities stay untouched.
 // Shape-driven like all merging: any bare kebab `theme-*` name joins, whether
 // or not the entry declares it.
 const themeVariantGroup = atomGroup(standardAtom("theme-variant"));
 const themeVariantRE = /^theme-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 const exactKeywordGroups = nullRecord({
-  hstack: layoutShortcutGroup,
-  vstack: layoutShortcutGroup,
-  centered: layoutShortcutGroup,
-  "inline-centered": layoutShortcutGroup,
-  "transition-none": transitionShortcutGroup,
-  "transition-all": transitionShortcutGroup,
-  "transition-colors": transitionShortcutGroup,
-  "transition-opacity": transitionShortcutGroup,
-  "transition-shadow": transitionShortcutGroup,
-  "transition-transform": transitionShortcutGroup,
-  "sr-only": screenReaderShortcutGroup,
-  "sr-visible": screenReaderShortcutGroup,
-  // One mark per element: both families own the same `::after`, so a later
-  // arrow replaces an earlier one instead of fighting it over that pseudo.
-  "chevron-up": arrowShortcutGroup,
-  "chevron-down": arrowShortcutGroup,
-  "chevron-left": arrowShortcutGroup,
-  "chevron-right": arrowShortcutGroup,
-  "triangle-up": arrowShortcutGroup,
-  "triangle-down": arrowShortcutGroup,
-  "triangle-left": arrowShortcutGroup,
-  "triangle-right": arrowShortcutGroup,
-  // One reset profile per element: a later profile replaces an earlier one,
-  // while direct utilities stay untouched so the cascade resolves them.
-  "reset-heading": resetProfileGroup,
-  "reset-list": resetProfileGroup,
-  "reset-button": resetProfileGroup,
-  "reset-select": resetProfileGroup,
-  "reset-textarea": resetProfileGroup,
-  "reset-input": resetProfileGroup,
-  "reset-checkbox": resetProfileGroup,
-  "reset-radio": resetProfileGroup,
   "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
   "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
   "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),

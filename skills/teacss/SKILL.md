@@ -1,11 +1,11 @@
 ---
 name: teacss
-description: "Implement or debug TeaCSS utilities, CSS entry directives, runtime APIs, build adapters, tooling, and generated CSS. Use for TeaCSS code; pair with an owning better-* skill for interface design decisions."
+description: "Implement TeaCSS utilities, directives, APIs, adapters, tooling, and CSS; pair with an owning better-* skill for interface design decisions."
 ---
 
 # TeaCSS
 
-TeaCSS uses explicit, CSS-shaped classes for predictable output.
+TeaCSS uses CSS-shaped classes for predictable output.
 
 ## Route interface decisions
 
@@ -27,7 +27,7 @@ For one domain, load only its owner. For a holistic review, let
 `better-interface` coordinate the available owners. After the owner decides
 what should change, use TeaCSS to express and verify it. Reviews remain
 read-only unless the user asks for implementation. If an owning skill is
-unavailable, say that its domain was not reviewed and do not recreate its rules.
+unavailable, say that its domain was not reviewed.
 
 ## Work from evidence
 
@@ -57,8 +57,9 @@ unavailable, say that its domain was not reviewed and do not recreate its rules.
 - Multiple conditions are AND conditions: `bg-color:red-600@hover@md`.
 - Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
   `$name|fallback` for CSS variable values.
-- Bare tokens such as `hstack` form a closed preset vocabulary. Do not invent
-  aliases or assume a prefix accepts a value.
+- Bare Standard tokens such as `divide-x` form a closed rule-owned vocabulary.
+  Do not invent aliases or assume a prefix accepts a value. Reusable bare-name
+  compositions must be declared by the application with `@shortcut`.
 
 ## Preserve application contracts
 
@@ -82,7 +83,7 @@ Read only the row or rows required by the current request:
 | First setup or CSS entry | [setup](references/setup.md) |
 | Token grammar, scanning, directives, or shortcuts | [syntax](references/syntax.md) |
 | States, responsive behavior, selectors, or arbitrary conditions | [conditions](references/conditions.md) |
-| Standard scales, colors, named values, resets, or Tailwind translation | [Standard preset](references/standard.md) |
+| Standard scales, colors, named values, preflight, or Tailwind translation | [Standard preset](references/standard.md) |
 | An unfamiliar utility prefix or accepted value | Exact page from the [property index](references/properties/index.md) |
 | Gradients, filters, shadows, transforms, animation, overflow, or SVG | [visual composition](references/composition.md) |
 | `cn`, `recipe`, variants, component types, or extension | [runtime classes](references/classes.md) |

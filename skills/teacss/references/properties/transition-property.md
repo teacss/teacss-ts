@@ -8,7 +8,6 @@ Controls transition property, one part of how property changes animate between s
 | --- | --- | --- |
 | `transition-property:` | named forms `none`, `all`, `colors`, `opacity`, `shadow`, `transform`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `transition-property:none`, `transition-property:[color,_opacity]`, `transition-property:$property` |
 
-The named forms on this prefix only set `transition-property`. The bare
-`transition-none`, `transition-all`, `transition-colors`,
-`transition-opacity`, `transition-shadow`, and `transition-transform`
-shortcuts additionally set the Standard `150ms` / `ease` defaults.
+The named forms on this prefix only set `transition-property`. Add
+`transition-duration:150 transition-timing:ease` explicitly when those are the
+desired application defaults.

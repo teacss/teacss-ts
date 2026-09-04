@@ -35,22 +35,21 @@ describe("preset-standard autocomplete", () => {
     expect((await autocomplete.suggest("font-size:")).includes("font-size:1x")).toEqual(true);
     expect(await autocomplete.suggest("corner-shape:$")).toEqual(["corner-shape:$"]);
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
-    expect(await autocomplete.suggest("hsta")).toEqual(["hstack"]);
-    expect(await autocomplete.suggest("vsta")).toEqual(["vstack"]);
-    expect(await autocomplete.suggest("cent")).toEqual(["centered"]);
-    expect(await autocomplete.suggest("inline-c")).toEqual(["inline-centered"]);
+    expect(await autocomplete.suggest("hsta")).toEqual([]);
+    expect(await autocomplete.suggest("vsta")).toEqual([]);
+    expect(await autocomplete.suggest("cent")).toEqual([]);
+    expect(await autocomplete.suggest("inline-c")).toEqual([]);
     // The bare position keywords are retired: only the property:value form exists.
     for (const prefix of ["stat", "rela", "abso", "fixe", "stick"]) {
       expect(await autocomplete.suggest(prefix)).toEqual([]);
     }
     expect((await autocomplete.suggest("pos:")).includes("pos:absolute")).toEqual(true);
-    expect(await autocomplete.suggest("trun")).toEqual(["truncate"]);
-    expect(await autocomplete.suggest("skel")).toEqual(["skeleton"]);
+    expect(await autocomplete.suggest("trun")).toEqual([]);
+    expect(await autocomplete.suggest("skel")).toEqual([]);
     expect(await autocomplete.suggest("csta")).toEqual([]);
     expect(await autocomplete.suggest("layout:")).toEqual([]);
-    // `reset` is not a CSS property: the profiles are bare class names.
     expect(await autocomplete.suggest("reset:")).toEqual([]);
-    expect(await autocomplete.suggest("reset-")).toEqual(["reset-button", "reset-checkbox", "reset-heading", "reset-input", "reset-list", "reset-radio", "reset-select", "reset-textarea"]);
+    expect(await autocomplete.suggest("reset-")).toEqual([]);
     const numericVariants = await autocomplete.suggest("font-variant-numeric:");
     expect(numericVariants.includes("font-variant-numeric:normal")).toEqual(true);
     expect(numericVariants.includes("font-variant-numeric:ordinal")).toEqual(true);
@@ -82,57 +81,8 @@ describe("preset-standard autocomplete", () => {
   it("documents the complete built-in bare token inventory", async () => {
     const bareUtilities = (await enumeratedTokensPromise).filter((token) => !token.includes(":")).sort();
 
-    expect(bareUtilities).toEqual([
-      "centered",
-      "chevron-down",
-      "chevron-left",
-      "chevron-right",
-      "chevron-up",
-      "divide-x",
-      "divide-y",
-      "hstack",
-      "inline-centered",
-      "mask-g-conic",
-      "mask-g-linear",
-      "mask-g-radial",
-      "reset-button",
-      "reset-checkbox",
-      "reset-heading",
-      "reset-input",
-      "reset-list",
-      "reset-radio",
-      "reset-select",
-      "reset-textarea",
-      "skeleton",
-      "space-a-reverse",
-      "space-c-reverse",
-      "space-x-reverse",
-      "space-y-reverse",
-      "sr-only",
-      "sr-visible",
-      "transition-all",
-      "transition-colors",
-      "transition-none",
-      "transition-opacity",
-      "transition-shadow",
-      "transition-transform",
-      "triangle-down",
-      "triangle-left",
-      "triangle-right",
-      "triangle-up",
-      "truncate",
-      "vstack",
-    ]);
-    const documentedBareTokens = `hstack vstack centered inline-centered
-truncate skeleton
-chevron-up chevron-down chevron-left chevron-right
-triangle-up triangle-down triangle-left triangle-right
-sr-only sr-visible
-transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
-reset-heading reset-list
-reset-button reset-select reset-textarea reset-input
-reset-checkbox reset-radio
-mask-g-linear mask-g-radial mask-g-conic
+    expect(bareUtilities).toEqual(["divide-x", "divide-y", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse"]);
+    const documentedBareTokens = `mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
 

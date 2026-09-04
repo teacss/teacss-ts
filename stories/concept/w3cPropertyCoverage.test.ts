@@ -69,11 +69,11 @@ describe("public W3C coverage exceptions", () => {
     expect(coverageRow("scroll-padding-block")?.syntax).toEqual(["scroll-p-c:"]);
   });
 
-  it("does not present named element reset profiles as the CSS all property", () => {
+  it("does not expose the CSS all property", () => {
     expect(coverageRow("all")?.teacss).toEqual("unsupported");
     expect(coverageRow("all")?.relation).toEqual("not-provided");
     expect(coverageRow("all")?.syntax).toEqual([]);
-    expect(coverageRow("all")?.note.includes("`reset:` element profiles")).toEqual(true);
+    expect(coverageRow("all")?.note.includes("Applications own any element-reset CSS")).toEqual(true);
   });
 
   it("does not expose the user-agent-only overlay property as author syntax", () => {

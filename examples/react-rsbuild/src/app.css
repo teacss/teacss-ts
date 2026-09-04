@@ -7,7 +7,7 @@
 }
 
 .rsbuild-button {
-  @apply d:inline-flex align-items:center rd:2x bg-color:rs-500 p-x:4 p-y:2 text-color:white transition-colors;
+  @apply d:inline-flex align-items:center rd:2x bg-color:rs-500 p-x:4 p-y:2 text-color:white transition-property:colors transition-duration:150 transition-timing:ease;
 }
 
 .rsbuild-button:hover {

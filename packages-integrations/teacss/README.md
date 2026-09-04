@@ -325,25 +325,16 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
-cn("reset-list", "reset-heading"); // "reset-heading"
-cn("d:block", "reset-list"); // "d:block reset-list"
 ```
 
 The default `cn` is one direct merger composed from `pluginStandard` and
 `pluginIcon`; it does not chain preset-local mergers. Resolution is based
 on parsed shape, conditions, importance, and declared footprints. It does not
-validate values, so an unsupported winner may emit no CSS. The eight reset
-profiles apply to the current element and are bare class names, never
-`property:value` utilities: `reset-heading`, `reset-list`, `reset-button`,
-`reset-select`, `reset-textarea`, `reset-input`, `reset-checkbox`, and
-`reset-radio`. `reset-input` is only for text-like inputs; button-like input
-types use `reset-button`, and box controls take `reset-checkbox` /
-`reset-radio`.
-Element deltas expressible with ordinary utilities carry no profile — use
-`text-color:inherit decoration-line:none` for a link and
-`d:block text-align:unset` for a list item. Profiles replace one another as a
-single opaque family and never delete an unrelated utility. Document-root and shadow-host
-defaults come from the standard preset's automatic preflight.
+validate values, so an unsupported winner may emit no CSS. Standard owns no
+shortcuts or element-specific reset profiles. Define reusable
+compositions in application CSS with `@shortcut`, or through Core's
+programmatic custom-shortcut API. Document-root and shadow-host defaults come
+from the standard preset's automatic preflight.
 
 Generic class merging is a separate package for custom conflict metadata:
 

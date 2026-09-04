@@ -55,7 +55,7 @@ export const transitions: Rule<Theme>[] = [
   ...makeGlobalRules("view-transition-group", constants.viewTransitionGroupValues),
   ...makeGlobalRules("view-transition-scope", constants.viewTransitionScopeValues),
   [/^transition-behavior:(.+)$/, ([, v]) => ({ "transition-behavior": resolveKeywordList(v, transitionBehaviorValues) })],
-  // The root owns the native shorthand. Convenience presets are bare shortcuts.
+  // The root owns the native shorthand; common bundles use explicit longhands.
   [
     /^transition:(.+)$/,
     ([, v]) => {

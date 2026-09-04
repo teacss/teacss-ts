@@ -3,7 +3,6 @@ import { definePreset } from "@teacss/core";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
 import { rules } from "./rules";
-import { shortcuts } from "./shortcuts";
 import { shorthands } from "./shorthands";
 import { theme } from "./themes";
 import transformerCompileClass from "./transformers/compile-class";
@@ -12,7 +11,7 @@ import { variants } from "./variants";
 
 export type { CompileClassOptions } from "./transformers/compile-class";
 export { default as transformerCompileClass } from "./transformers/compile-class";
-export type { CustomRule, CustomShortcut, Theme } from "./types";
+export type { CustomRule, Theme } from "./types";
 
 function blocksCommaCssVarFallback(raw: string) {
   if (!raw.includes(":$")) return false;
@@ -63,11 +62,6 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     name: "@teacss/preset-standard",
     rules,
     blocklist: [blocksCommaCssVarFallback],
-    // Resets establish a neutral baseline, so they sort before shortcuts and
-    // utilities: pairing `reset-button` with a display-setting shortcut must
-    // yield the shortcut's display.
-    layers: { resets: -60 },
-    shortcuts,
     theme,
     variants: variants(resolvedOptions),
     preflights: preflights(resolvedOptions),

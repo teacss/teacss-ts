@@ -105,38 +105,21 @@ property; compose those explicitly when an effect needs them.
 ## Transitions
 
 `transition:none`, `transition:[…]`, and `transition:$value` are complete
-native shorthands. The Standard convenience sets are bare shortcuts:
+native shorthands. Compose common transitions explicitly with
+`transition-property:`, `transition-duration:`, and `transition-timing:`:
 
 ```txt
-transition-none transition-all transition-colors
-transition-opacity transition-shadow transition-transform
+transition-property:colors transition-duration:150 transition-timing:ease
 ```
 
-Each shortcut expands to an explicit `transition-property`, `150ms` duration,
-and `ease` timing function. Use `transition-property:`,
-`transition-duration:`, and `transition-timing:` directly for another
-combination. Property-shaped forms such as `transition:colors` are unmatched.
+Property-shaped shorthand forms such as `transition:colors` and former bare
+transition shortcut names are unmatched.
 
 ## Directional marks
 
-The eight bare arrow shortcuts draw a mark on the host's `::after`:
-
-```txt
-chevron-up chevron-down chevron-left chevron-right
-triangle-up triangle-down triangle-left triangle-right
-```
-
-A chevron is a small square showing only its right and bottom borders, rotated
-until that corner points where the name says; a triangle is the same box filled
-and clipped to three corners. Both transition the transform group, so a rotation
-composes into a disclosure toggle:
-
-```txt
-chevron-right rotate:90@::after@[[aria-expanded="true"]&]
-```
-
-Utilities aimed at the mark carry `@::after`; without it they style the host
-box. `text-color` is the exception — set on the host, the mark inherits it.
+Standard does not bundle directional-mark shortcuts. Use an icon preset,
+inline SVG, or an application-owned `@shortcut` whose pseudo-element behavior
+is part of that application's contract.
 
 ## Truncation and overflow
 
@@ -144,10 +127,10 @@ box. `text-color` is the exception — set on the host, the mark inherits it.
 Visible one-line truncation also needs constrained inline space, hidden
 overflow, and no wrapping.
 
-The bare `truncate` shortcut emits those three declarations:
+Compose those declarations explicitly or declare an application shortcut:
 
 ```txt
-truncate w:100% max-w:[260px]
+overflow:hidden text-overflow:ellipsis white-space:nowrap w:100% max-w:[260px]
 ```
 
 `text-overflow:truncate` is unmatched so every `text-overflow:*` utility

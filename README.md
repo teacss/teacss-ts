@@ -55,6 +55,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
+- [Standard shortcut removal](docs/knowledge/preset-standard-shortcut-removal.md)
+  moves all reusable compositions out of `@teacss/preset-standard` and into
+  application-owned `@shortcut` declarations or programmatic configuration.
 - [CLI explicit preset migration](docs/knowledge/cli-explicit-preset-migration.md)
   removes the CLI-only Standard fallback and documents `--preset standard` for
   standalone commands without a CSS entry.
@@ -204,8 +207,6 @@ import { cn } from "teacss";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
-cn("reset-list", "reset-heading"); // "reset-heading"
-cn("d:block", "reset-list"); // "d:block reset-list"
 ```
 
 Merging is shape-driven: parsed token footprints, conditions, and importance
@@ -217,11 +218,6 @@ earlier token when the winner emits no CSS:
 ```ts
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
-
-The eight bare-name reset profiles form one opaque merge family: they replace
-one another without conflicting with ordinary property utilities. Their exact
-scope and element pairings are documented in the
-[`@teacss/preset-standard` README](packages-presets/preset-standard/README.md).
 
 Use `@teacss/preset-standard/merge` or `@teacss/preset-icons/merge` for a
 preset-local `cn`, and `@teacss/classes` when only low-level class factories or
@@ -250,30 +246,27 @@ block after the base and dark-mode variables, so nesting and same-element
 combinations resolve predictably. The contract is enforced: a variant may only
 override values the base theme declares — an undeclared override registers
 nothing and is reported in the build and the editor. Declared names
-autocomplete, and in `cn` the `theme-*` classes form one opaque merge family
-like the reset profiles. See the
+autocomplete, and in `cn` the `theme-*` classes form one opaque merge family.
+See the
 [`@teacss/preset-standard` README](packages-presets/preset-standard/README.md#theme-variants)
 for the emission contract.
 
-## Standard Shortcuts
+## Application Shortcuts
 
-The standard preset includes a finite set of bare Shortcuts. Layout shortcuts
-use `hstack`, `vstack`, `centered`, and `inline-centered`; `truncate` supplies
-single-line text truncation; and `skeleton` supplies a visual loading
-placeholder:
+The standard preset does not own shortcuts. Put reusable product or design-
+system compositions in the consuming project so their names and behavior stay
+local:
 
-```html
-<div aria-busy="true">
-  <span class="skeleton" aria-hidden="true"></span>
-</div>
+```css
+@preset "standard";
+@shortcut hstack "d:flex flex-direction:row align-items:center";
+@source "./src/**/*.{ts,tsx}";
+@teacss;
 ```
 
-An empty `skeleton` becomes a block with a `3x` height. Its visual reset and
-standard skeleton animation hide placeholder content without synthesizing
-loading or accessibility semantics. Components remain responsible for
-attributes such as `aria-busy` and `aria-hidden`. See the
-[`@teacss/preset-standard` README](packages-presets/preset-standard/README.md#skeleton-shortcut)
-for the exact TeaCSS expansion and inline-placeholder behavior.
+Core also accepts programmatic custom shortcuts. See the
+[`@teacss/preset-standard` README](packages-presets/preset-standard/README.md#application-shortcuts)
+for the ownership boundary.
 
 ## Readable Articles
 

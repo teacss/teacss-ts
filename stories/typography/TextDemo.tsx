@@ -54,7 +54,6 @@ function textGuidance(property: string, value: string, className: string): React
   }
   if (property === "text-overflow") {
     if (value === "clip") return "Clips overflowing inline text without adding a marker.";
-    if (value === "truncate") return "Combines hidden overflow, an ellipsis marker, and no wrapping for one-line truncation.";
     return "Shows an ellipsis marker when overflowing inline text is clipped.";
   }
   if (property === "block-ellipsis") {
@@ -109,10 +108,10 @@ function InlineOverflowSample({ className, children }: { className: string; chil
   );
 }
 
-function TextTruncateSample() {
+function OneLineOverflowSample() {
   return (
-    <LabeledSample label="truncate" className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
-      <p className={`truncate w:[220px] max-w:100% ${textFrameClassName}`} data-text-overflow-sample="truncate">
+    <LabeledSample label="overflow:hidden text-overflow:ellipsis white-space:nowrap" className="min-w:0 max-w:100% overflow-x:auto grid-columns:[minmax(0,1fr)]">
+      <p className={`overflow:hidden text-overflow:ellipsis white-space:nowrap w:[220px] max-w:100% ${textFrameClassName}`} data-text-overflow-sample="one-line">
         This filename is intentionally long so it demonstrates single-line truncation.
       </p>
     </LabeledSample>
@@ -202,7 +201,6 @@ export function TextOverflowDemo() {
       property="text-overflow"
       label="text-overflow:"
       note="Use text-overflow for the marker choice, then pair it with overflow hidden or clip and a nowrap line."
-      isSupportedForm={(row) => row.value === "truncate"}
       {...overflowReferenceProps}
     >
       <DemoSection label="Ellipsis marker" note="ellipsis marks clipped inline text with the familiar trailing marker.">
@@ -217,9 +215,9 @@ export function TextOverflowDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="Single-line truncation" note="truncate is the bundled one-line form: hidden overflow, an ellipsis marker, and no wrapping.">
+      <DemoSection label="Single-line truncation" note="Compose hidden overflow, an ellipsis marker, and no wrapping for a one-line result.">
         <div className={demoSampleGridClassName}>
-          <TextTruncateSample />
+          <OneLineOverflowSample />
         </div>
       </DemoSection>
     </TextCanvas>

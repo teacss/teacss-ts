@@ -41,16 +41,12 @@ Current language rules:
 
 - Use colon syntax such as `p:4`, never dash syntax such as `p-4`. Negative
   values stay on the value side: `m:-4`.
-- Built-in bare `keyword` names come from closed preset-owned vocabularies; they
-  are not inferred CSS keyword shortcuts. Custom generator rules and shortcuts
-  can add names. The standard preset currently owns the
-  `hstack` / `vstack` / `centered` / `inline-centered` layout shortcuts, the
-  `truncate` text shortcut, the `skeleton` visual-placeholder shortcut, the
-  four `chevron-*` and four `triangle-*` directional marks, the
-  `sr-only` / `sr-visible` screen-reader shortcuts, the six `transition-*`
-  transition presets, the eight `reset-*` element profiles, the
-  three `mask-g-*` generated-mask activators, `divide-x` / `divide-y`, and the
-  four `space-*-reverse` modifiers. A bare name is reserved for behavior that
+- Built-in bare `keyword` names come from closed preset-owned rule vocabularies;
+  they are not inferred CSS keyword shortcuts. Custom generator rules and
+  externally owned shortcuts can add names. The standard preset owns no
+  shortcuts. Its bare rules are the three `mask-g-*` generated-mask
+  activators, `divide-x` / `divide-y`, and the four `space-*-reverse`
+  modifiers. A bare name is reserved for behavior that
   no `property:value` token expresses: an alias that merely restates one is
   retired, which is why the former `static` / `relative` / `absolute` /
   `fixed` / `sticky` keywords are gone and `pos:*` is the only spelling,
@@ -101,9 +97,9 @@ Current language rules:
   spellings. Icons use `icon:<collection>-<icon-name>`, optionally followed by
   `?mask`, `?bg`, or `?auto`. `<icon-name>` is the collection's own kebab-case
   id; its camelCase spelling resolves to the same icon, and nothing else does.
-- Official preset-owned shortcuts use bare keyword names without `:`; within
-  official vocabulary, `:` remains the `property:value` separator. Core's
-  custom shortcut mechanism remains syntax-neutral.
+- Core's custom shortcut mechanism is syntax-neutral. Applications decide
+  shortcut names; within Standard vocabulary, `:` remains the
+  `property:value` separator and no shortcut names are registered.
 
 ## Core Model
 
@@ -140,8 +136,7 @@ token set -> parse -> condition resolution -> normalization
   theme, and class-aware composition belongs in `extendTheme`. A non-empty
   plain overlay on a non-plain theme is rejected.
 - The default internal layer order is `imports`, `properties`, `preflights`,
-  `shortcuts`, `primitives`, then `utilities`; the Standard preset adds a
-  `resets` layer between `preflights` and `shortcuts`. Equal rule bodies may
+  `shortcuts`, `primitives`, then `utilities`. Equal rule bodies may
   merge selectors — except selectors containing a vendor-prefixed pseudo
   (`::-`/`:-` at a real pseudo position), which always emit as their own rule
   so a foreign-vendor pseudo cannot drop an unrelated selector's rule. Internal
@@ -239,7 +234,7 @@ Applications configure TeaCSS in CSS, not in `teacss.config.*`:
 ## Official Presets
 
 `@teacss/preset-standard` provides the official utilities, theme, conditions,
-shortcuts, preflights, autocomplete data, and merge footprints across common
+preflights, autocomplete data, and merge footprints across common
 layout, typography, visual, animation, SVG, accessibility, and interaction use.
 Its `/constants` public subpath exports property value tables separately:
 `*Values` contains only common property values, while `globalKeywords` is a
@@ -261,117 +256,18 @@ compatibility alias. This class-prefix change does not rename
 `theme.radius`, generated `--radius-*` variables, native CSS radius properties,
 or the separate `corner:*` and `corner-shape:*` families.
 
-The standard preset includes four fixed, theme-neutral flexbox shortcuts:
-`hstack` expands to `d:flex flex-direction:row align-items:center`, `vstack`
-expands to `d:flex flex-direction:column`, and `centered` expands to
-`d:flex align-items:center justify-content:center`. `inline-centered` expands to
-`d:inline-flex align-items:center justify-content:center`. They emit in the
-built-in `shortcuts` layer, so later ordinary utilities can supply spacing,
-sizing, or overrides. Equally conditioned and equally important layout
-shortcuts form one last-token-wins merge family.
+The standard preset owns no shortcuts. Layout stacks, text truncation,
+loading placeholders, directional marks, screen-reader helpers, transition
+bundles, and element reset profiles are application or design-system
+compositions. Consumers define them with CSS-entry `@shortcut` declarations,
+Core programmatic custom shortcuts, ordinary utilities, or authored CSS.
+Consequently these former names emit no CSS, are absent from Standard
+autocomplete, and have no Standard merge-family metadata.
 
-The standard preset also includes the bare `truncate` text Shortcut. It
-expands to `overflow:hidden text-overflow:ellipsis white-space:nowrap` in the
-built-in `shortcuts` layer, so later ordinary utilities can override any
-default. `text-overflow:*` remains a one-property family; the property-shaped
-`text-overflow:truncate` spelling is unmatched.
-
-The standard preset also includes eight bare directional-mark Shortcuts.
-`chevron-up` / `chevron-down` / `chevron-left` / `chevron-right` draw a stroked
-corner — a square showing only its right and bottom borders, rotated — and
-`triangle-up` / `triangle-down` / `triangle-left` / `triangle-right` draw a solid
-one, the same box filled and clipped to three corners. Every declaration lands on
-the host's `::after`, so a utility aimed at a mark carries `@::after`. All eight
-form one last-token-wins merge family, because they own that one pseudo-element.
-
-The standard preset also includes the bare `skeleton` visual-placeholder
-Shortcut with this exact TeaCSS expansion:
-
-```txt
-rd:1x
-border-style:none!
-bg-image:none!
-bg-clip:border-box!
-shadow:none!
-box-decoration-break:clone!
-text-color:transparent!
-outline-style:none!
-user-select:none!
-pointer-events:none!
-cursor:default!
-animation:skeleton!
-
-vis:hidden!@::after
-vis:hidden!@::before
-vis:hidden!@>*
-
-d:block@empty
-h:3x@empty
-
-rd-l:inherit@[:where(:first-child)]
-rd-r:inherit@[:where(:nth-last-child(2))]
-
-line-height:1@[:where([data-inline-skeleton])]
-font-family:sans@[:where([data-inline-skeleton])]
-```
-
-It emits in the built-in `shortcuts` layer. The important visual reset,
-interaction, and animation declarations intentionally resist ordinary
-non-important utilities; the non-important radius, empty sizing, and inline
-typography declarations retain normal layer precedence. Empty skeletons become
-blocks with the existing `3x` height. Direct children and both pseudo-elements
-are hidden. A present `data-inline-skeleton` attribute applies direct line
-height `1` and the standard sans family, while the zero-specificity structural
-conditions inherit edge radii.
-
-`animation:skeleton!` reuses the standard gray skeleton animation and its
-on-demand keyframes. Shortcut-level conditions apply to the skeleton selectors,
-not to the generated keyframe resource. CSS synthesizes no loading or
-accessibility semantics; components remain responsible for `aria-busy`,
-`aria-hidden`, `inert`, and replacement content where appropriate. There are no
-`skeleton:*` variants, aliases, component APIs, or generated accessibility
-attributes.
-
-The standard preset also includes six bare transition preset Shortcuts:
-`transition-none`, `transition-all`, `transition-colors`,
-`transition-opacity`, `transition-shadow`, and `transition-transform`. Each
-expands to the token list
-`transition-property:<preset> transition-timing:ease transition-duration:150`
-in the built-in `shortcuts` layer, so later ordinary utilities can retune any
-longhand. `transition:` itself accepts only the raw native shorthand forms —
-`none`, a complete `[…]` value, `$var`, or a CSS-wide keyword — so the former
-property-shaped preset spellings such as `transition:colors` are unmatched.
-
-The standard preset also includes the bare `sr-only` and `sr-visible`
-screen-reader Shortcuts. `sr-only` visually hides an element while assistive
-technology still reads it; `sr-visible` restores static position, auto sizing,
-visible overflow, and normal wrapping. They expand to declarations rather than
-to a token list because no token spells the legacy `clip:rect(0,0,0,0)` hiding
-stack. The former `sr:only` / `sr:visible` spellings are unmatched.
-
-The standard preset emits a low-specificity foundational reset and theme
-variables by default. `preflight: "on-demand"` retains the reset and emits only
+The standard preset still emits a low-specificity foundational reset and theme
+variables by default. `preflight: "on-demand"` retains that reset and emits only
 variables referenced by generated utilities or the reset itself;
-`preflight: false` disables both. Element-local
-`reset:*` profiles remain explicit utilities and still generate without the
-preflight. They are preset-owned shortcuts with bare class names, never
-`property:value` utilities: `reset` is not a CSS property and each profile is
-an opaque bundle. They expand to declarations rather than to a token list
-because no token spells `-webkit-appearance`, `font: inherit`, `font: unset`,
-or the `list-style` shorthand. Eight profiles exist, only where ordinary
-utilities cannot express the delta —
-`reset-heading` (the `font` shorthand), `reset-list` (the `list-style`
-shorthand), and `reset-button`, `reset-select`, `reset-textarea`,
-`reset-input` (which need `-webkit-appearance` and `font: inherit`), plus
-`reset-checkbox` and `reset-radio`, which drop the typography half of the
-control bundle because a void element renders no text and differ only by the
-radius that keeps each shape.
-Element deltas that are plain token combinations carry no profile: links use
-`text-color:inherit decoration-line:none` and list items use
-`d:block text-align:unset`. There is no generic input profile or CSS `all`
-reset. Resets emit into the `resets`
-layer, ordered before `shortcuts`, so any shortcut or utility that sets the
-same property wins the cascade.
+`preflight: false` disables both. Element-specific normalization is external.
 
 Named theme variants land in `theme.themes` (the Standard default is an empty
 record) and emit with the theme preflight: after the base `:root` and mode
@@ -773,8 +669,6 @@ import { cn } from "teacss";
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
 cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
-cn("reset-list", "reset-heading"); // "reset-heading"
-cn("d:block", "reset-list"); // "d:block reset-list"
 ```
 
 - Only tokens with the same ordered condition sequence can conflict. When
@@ -798,8 +692,6 @@ cn("d:block", "reset-list"); // "d:block reset-list"
   `()` CSS functions remain literal. Finite named interfaces are accepted as
   class dictionaries and static conflict tables; runtime protocol validation
   checks their conflict atoms.
-- `reset:*` forms one isolated conflict family: profiles replace one another
-  without conflicting with ordinary property utilities.
 - Bare kebab `theme-*` names form one isolated conflict family the same way:
   a later theme variant class replaces an earlier one and never conflicts
   with ordinary property utilities. Like all merging this is shape-driven —

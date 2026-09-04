@@ -4,6 +4,9 @@
 
 ## Index
 
+- [Standard Shortcut Removal](preset-standard-shortcut-removal.md): move all
+  preset-owned reusable compositions into application CSS or programmatic Core
+  configuration.
 - [CLI Explicit Preset Migration](cli-explicit-preset-migration.md): remove the
   CLI-only implicit Standard fallback and use `--preset standard` explicitly
   for standalone commands without a CSS entry.

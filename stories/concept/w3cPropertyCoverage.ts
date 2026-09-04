@@ -1984,7 +1984,7 @@ const rawW3cPropertyCoverageGroups = [
         "teacss": "unsupported",
         "w3cStatus": "CR",
         "syntax": [],
-        "note": "Not provided because TeaCSS does not expose the CSS `all` property as a standard utility. The named `reset:` element profiles instead remove selected browser defaults from the current element, so presenting that family as an alias for `all` would teach the wrong syntax and merge model."
+        "note": "Not provided because TeaCSS does not expose the CSS `all` property as a Standard utility. Applications own any element-reset CSS and should scope it to their actual markup and browser requirements."
       }
     ],
   },
@@ -6261,7 +6261,7 @@ const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "transition:"
         ],
-        "note": "Every `transition:*` value represents the complete native CSS shorthand. TeaCSS convenience sets use bare shortcuts such as `transition-all` and `transition-colors`, while `transition:[…]` and `transition:$value` remain explicit whole-shorthand forms."
+        "note": "Every `transition:*` value represents the complete native CSS shorthand. Compose named `transition-property:*` values with explicit duration and timing utilities; `transition:[…]` and `transition:$value` remain explicit whole-shorthand forms."
       },
       {
         "property": "transition-delay",

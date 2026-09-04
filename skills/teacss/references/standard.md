@@ -1,7 +1,7 @@
 # Standard Preset
 
 Standard provides TeaCSS's default utility vocabulary, theme, color palette,
-conditions, shortcuts, preflight, and element reset profiles.
+conditions, and preflight. It owns no shortcuts or element reset profiles.
 
 The root `teacss` entry re-exports Standard constant tables such as
 `breakpointKeywords` and `primaryColors`:
@@ -213,82 +213,35 @@ Variable fallbacks are raw CSS, not palette references: `bg-color:$brand|red-500
 emits `var(--brand, red-500)`, which is invalid. Write a real CSS color such
 as `bg-color:$brand|#0f766e`.
 
-## Bare utilities and shortcuts
+## Bare utilities
 
 The complete Standard no-colon vocabulary is:
 
 ```txt
-hstack vstack centered inline-centered
-truncate skeleton
-chevron-up chevron-down chevron-left chevron-right
-triangle-up triangle-down triangle-left triangle-right
-sr-only sr-visible
-transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
-reset-heading reset-list
-reset-button reset-select reset-textarea reset-input
-reset-checkbox reset-radio
 mask-g-linear mask-g-radial mask-g-conic
 divide-x divide-y
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-Do not infer another bare token from a CSS keyword. One dynamic family
-exists: `theme-<name>` matches only variants declared via `@custom theme`
-([setup](setup.md)); undeclared names emit nothing.
+These are rule-owned utilities, not shortcuts. Standard registers no shortcuts;
+applications define reusable compositions with `@shortcut` as described in
+[syntax](syntax.md#shortcuts). Do not infer another bare token from a CSS
+keyword. One dynamic family exists: `theme-<name>` matches only variants
+declared via `@custom theme` ([setup](setup.md)); undeclared names emit nothing.
 
 | Token | Behavior |
 | --- | --- |
-| `hstack` | `d:flex flex-direction:row align-items:center` |
-| `vstack` | `d:flex flex-direction:column` |
-| `centered` | `d:flex align-items:center justify-content:center` |
-| `inline-centered` | `d:inline-flex align-items:center justify-content:center` |
-| `truncate` | single-line `overflow:hidden`, ellipsis, and no wrapping |
-| `skeleton` | visual loading-placeholder reset and animation |
-| `chevron-up`, `chevron-down`, `chevron-left`, `chevron-right` | draw a stroked directional chevron on `::after` from a square's right and bottom borders |
-| `triangle-up`, `triangle-down`, `triangle-left`, `triangle-right` | draw a solid directional triangle on `::after` by clipping the same box to three corners |
-| `sr-only` | visually hide content while keeping it readable by assistive technology |
-| `sr-visible` | restore static position, auto size, visible overflow, and normal wrapping |
-| `transition-none`, `transition-all`, `transition-colors`, `transition-opacity`, `transition-shadow`, `transition-transform` | expand to `transition-property:<preset> transition-timing:ease transition-duration:150` |
-| `reset-heading` | `font: unset` — drops the heading's browser typography |
-| `reset-list` | `list-style: none` — drops list markers on any list container |
-| `reset-button`, `reset-select`, `reset-textarea`, `reset-input` | neutralize a native control's appearance, display, radius, background, and typography |
-| `reset-checkbox`, `reset-radio` | neutralize a native box control without the typography half; the radius keeps each shape (square, round) |
 | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | activate composable mask-gradient layers; use the matching `mask-g-*:` components to configure each layer |
 | `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
 | `space-x-reverse`, `space-y-reverse`, `space-a-reverse`, `space-c-reverse` | reverse the edge used by the matching sibling `space-*:<size>` utility; they do not create a gap alone |
 
-Conditions and importance apply to the complete shortcut:
-
-```txt
-hstack@md truncate@hover vstack!
-```
-
-Ordinary utility declarations emit after shortcut declarations and can
-override them:
-
-```txt
-hstack flex-direction:column
-truncate overflow:visible
-```
-
-`truncate` still needs constrained or shrinkable inline space. `skeleton`
-provides visuals only; add loading and accessibility semantics in markup. It
-hides descendants and renders an empty element as a block; add
-`data-inline-skeleton` when an inline text-shaped placeholder is required.
-
-Every `chevron-*` and `triangle-*` declaration lands on the host's `::after`, so
-overriding one takes an `@::after` condition — `triangle-right w:3@::after`, not
-`triangle-right w:3`. The mark is a `2`-scale square painted in `currentColor`
-with a 200ms transform transition that `@motion-reduce` disables. All eight are
-one merge family: a later mark replaces an earlier one.
-
-## Preflight and element resets
+## Preflight
 
 Standard emits foundational preflight and theme variables by default. The
 reset applies border-box sizing, removes default margins and padding, gives
 borders a predictable zero-width solid baseline, and establishes root
-typography and rendering defaults. Element-specific semantics remain opt-in
-through the bare-name reset profiles.
+typography and rendering defaults. Element-specific normalization remains an
+application concern.
 
 Programmatic `presetStandard()` users can choose:
 
@@ -296,17 +249,8 @@ Programmatic `presetStandard()` users can choose:
 - `preflight: "on-demand"`: reset and referenced theme variables;
 - `preflight: false`: neither.
 
-Reset profiles apply an element-local delta and remain available when
-preflight is disabled. They are preset-owned shortcuts with bare class names,
-never `property:value` utilities — `reset` is not a CSS property.
-
-Element deltas that ordinary utilities already express carry no profile: write
-`text-color:inherit decoration-line:none` for a link and
-`d:block text-align:unset` for a list item.
-
-They are not a generic CSS `all` reset. Use `reset-input` only for
-text-like inputs; button-like input types use `reset-button`, and checkboxes
-and radios take `reset-checkbox` / `reset-radio`.
+If a design system needs control or element resets, declare the exact
+declarations externally instead of assuming a generic preset bundle.
 
 ## Translating Tailwind intent
 
@@ -352,7 +296,7 @@ Common utilities whose Tailwind spelling does not survive translation:
 | `col-span-2`, `col-span-full` | `grid-column-span:2`, `grid-column:[1/-1]` |
 | `w-min`, `w-max`, `w-fit` | `w:min`, `w:max`, `w:fit` (`w:min-content` does not match) |
 | `select-none` | `user-select:none` |
-| `sr-only` | `sr-only` |
+| `sr-only` | define an application accessibility shortcut or explicit visually-hidden CSS |
 | `duration-150`, `delay-75` | `transition-duration:150`, `transition-delay:75` (bare numbers mean `ms`) |
 | `scale-105` | `scale:105` (see false friends below) |
 | `bg-gradient-to-r from-red-500 to-blue-500` | `bg-g:linear g-to:right g-1-color:red-500 g-9-color:blue-500` |
@@ -380,8 +324,8 @@ produced them:
 - The opacity suffix takes a plain percentage number: `red-500/50` works,
   `red-500/[0.35]` does not match.
 - `full` is not a TeaCSS value; `w:full`, `rd:full`, and `transition:full`
-  match nothing. Write `w:100%`, `rd:100%`, or the bare `transition-all`
-  shortcut.
+  match nothing. Write `w:100%`, `rd:100%`, or
+  `transition-property:all transition-timing:ease transition-duration:150`.
 - A fraction is always a containing-block percentage, never a spacing
   multiplier — `m:1/2` and `w:1/2` are both `50%`. Length-only properties
   such as `scroll-m:` reject fractions.

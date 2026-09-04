@@ -111,7 +111,8 @@ function loadStorybookInputs() {
 
 async function createStorybookGenerator({ base, entry, sources }) {
   const presets = await resolvePresets(entry.presets, base);
-  const generator = await createGenerator({ presets });
+  const shortcuts = entry.shortcuts.map(({ name, expansion }) => [name, expansion]);
+  const generator = await createGenerator({ presets, shortcuts });
   const source = sources.join("\n");
   const result = await generator.generate(source, { preflights: false });
   return { generator, scanned: result.matched };

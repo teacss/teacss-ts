@@ -69,11 +69,13 @@ index across `font-size:`, `line-height:`, and `letter-spacing:`.
 - Weight carries emphasis inside a role: `4x` normal, `5x` UI emphasis, `6x`
   headings. `7x` at body size reads as shouting.
 - Heading level is semantic; when the visual size differs, keep the element
-  and apply `reset-heading` plus role tokens.
+  and apply the role tokens. Put any browser-style normalization in application
+  CSS.
 - Running text takes `max-w:[65ch]`, headings `text-wrap:balance`, paragraphs
   `text-wrap:pretty`, URLs and IDs `overflow-wrap:break-word`.
-- `truncate` needs constrained inline space — inside a flex child also set
-  `min-w:0`; `line-clamp:2` is the multi-line form. Truncated text must stay
+- One-line truncation needs `overflow:hidden text-overflow:ellipsis
+  white-space:nowrap` plus constrained inline space; inside a flex child also
+  set `min-w:0`. `line-clamp:2` is the multi-line form. Truncated text must stay
   reachable another way.
 - `font-variant-numeric:tabular-nums` for aligned or live numbers,
   `slashed-zero` for identifiers, `letter-spacing:wide` for uppercase labels.
@@ -123,14 +125,15 @@ resolve exactly — **outer = inner + padding**. An `rd:4x` control wants
             shadow-outline-color:white/10@dark" />
 ```
 
-- `skeleton` is visuals only: keep its box the size of the real content and
-  announce loading in markup.
+- Loading placeholders are application components: keep each box the size of
+  the real content and announce loading in markup.
 
 ## Layout
 
-`hstack`, `vstack`, `centered`, and `inline-centered` cover most structure.
-Use `align-items:baseline` when mixed type sizes share a row, grid when items
-align across rows:
+Use explicit flex declarations for rows, columns, and centered containers.
+Applications may name repeated arrangements with `@shortcut`. Use
+`align-items:baseline` when mixed type sizes share a row, grid when items align
+across rows:
 `d:grid grid-columns:[repeat(auto-fit,_minmax(16rem,_1fr))] gap:4`.
 
 | Relationship | Gap |
@@ -152,7 +155,7 @@ align across rows:
 
 ```html
 <section class="container-type:inline-size">
-  <article class="vstack gap:2 hstack@container-md gap:4@container-md">...</article>
+  <article class="d:flex flex-direction:column gap:2 flex-direction:row@container-md align-items:center@container-md gap:4@container-md">...</article>
 </section>
 ```
 
@@ -170,8 +173,8 @@ align across rows:
 ## Motion
 
 Transitions handle state changes because they interrupt cleanly; keyframes
-are for elements that arrive or leave once. Name the properties: `transition-all`
-and `transition-property:all` sweep in unintended work.
+are for elements that arrive or leave once. Name the properties:
+`transition-property:all` sweeps in unintended work.
 `transition-property:` takes `colors`, `opacity`, `shadow`, `transform`, or an
 exact list like `[opacity,_scale]`.
 
@@ -228,13 +231,13 @@ Every interactive element defines rest, `@hover`, `@active`,
 - Labels are visible, placeholders are hints (`@::placeholder`). Validate with
   `@user-invalid`, not `@invalid`, and let siblings react through
   `@peer-user-invalid`.
-- Reset profiles clear native controls, after which every state including
+- When application CSS clears native control styles, every state including
   focus must be redrawn. `field-sizing:content` grows a textarea with content.
 - `disabled` leaves the tab order — prefer `aria-disabled` when the reason
   matters, styled `opacity:60@aria-disabled cursor:not-allowed@aria-disabled`
   and still readable. `interactivity:inert` removes a subtree behind a modal.
-- `sr-only` keeps content announced but unseen; `sr-only sr-visible@focus` is
-  the skip link.
+- Keep visually hidden and focus-revealed accessibility helpers in application
+  CSS, with behavior verified against the project's supported browsers.
 
 ## Common mistakes
 
@@ -242,7 +245,7 @@ Every interactive element defines rest, `@hover`, `@active`,
 | --- | --- |
 | `scale:1.05` for a hover zoom | `scale:105` — scale values are percentages |
 | `bg-color:gray-100 bg-color:gray-900@dark` | Drop it; palette steps already flip |
-| `transition-all` on a control | Name the properties |
+| `transition-property:all` on a control | Name the properties |
 | A border used only for depth | `shadow:2x`; keep borders structural |
 | Equal `rd:` on a card and its inner button | Make them concentric |
 | `outline-style:none` on a focusable control | Replace it with a `@focus-visible` ring |

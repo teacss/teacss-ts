@@ -108,20 +108,15 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_334);
-    expect(new Set(generatedClasses).size).toEqual(19_770);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("0a0e3aca76a1d06159d835755c14adbe8fa59f6fa1b391281fdc65d292e4f7b5");
+    expect(generatedClasses.length).toEqual(20_328);
+    expect(new Set(generatedClasses).size).toEqual(19_764);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("db7dfc1d57a9bab10fdc0d7f9d091cfb41e3943ec8520d4176e005115a94cad5");
   });
 
-  it("keeps dedicated shortcut stories out of property vocabulary while publishing property-owned bare shortcuts", () => {
-    // Reset profiles are preset-owned shortcuts, documented in the standard
-    // reference's bare-token table — the same treatment as hstack/truncate.
-    // Their per-profile CSS is locked in preset-standard's shortcut tests.
+  it("keeps removed preset shortcuts out of property vocabulary", () => {
     expect(Object.keys(tables.bases)).toEqual(["variable"]);
     expect(Object.hasOwn(metadata.bases, "reset")).toEqual(false);
-    expect(tables.transitions.transition.slice(0, 6).map((row) => row.class)).toEqual(["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"]);
-    // The screen-reader shortcuts are dedicated shortcut stories, not
-    // property vocabulary; only their bare tokens exist.
+    expect(tables.transitions.transition.some((row) => !row.class.includes(":"))).toEqual(false);
     expect(Object.hasOwn(tables.navigations, "screen-reader")).toEqual(false);
   });
 
@@ -295,23 +290,8 @@ describe("gen-vocab script", () => {
     expect(functionClasses.includes("spatial-navigation-function:grid")).toEqual(false);
   });
 
-  it("separates bare transition presets from complete shorthand escapes", () => {
-    expect(tables.transitions.transition.map((row) => row.class)).toEqual([
-      "transition-none",
-      "transition-all",
-      "transition-colors",
-      "transition-opacity",
-      "transition-shadow",
-      "transition-transform",
-      "transition:none",
-      "transition:[opacity_200ms_ease]",
-      "transition:$transition",
-      "transition:inherit",
-      "transition:initial",
-      "transition:revert",
-      "transition:revert-layer",
-      "transition:unset",
-    ]);
+  it("publishes only complete transition shorthand escapes", () => {
+    expect(tables.transitions.transition.map((row) => row.class)).toEqual(["transition:none", "transition:[opacity_200ms_ease]", "transition:$transition", "transition:inherit", "transition:initial", "transition:revert", "transition:revert-layer", "transition:unset"]);
   });
 
   it("keeps normalized and complete flex shorthand forms on the public surface", () => {

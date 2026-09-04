@@ -2,10 +2,6 @@ import { describe, expect, it } from "bun:test";
 import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 describe("W3C Storybook property links", () => {
-  it("does not link reset profiles to the CSS all property", () => {
-    expect(w3cCssPropertyReferenceForTitle("reset")).toEqual(null);
-  });
-
   it("uses published W3C URLs for properties whose index entry points to an editor draft", () => {
     expect(w3cCssPropertyReferenceForTitle("z-index")?.url).toEqual("https://www.w3.org/TR/CSS2/visuren.html#z-index");
     expect(w3cCssPropertyReferenceForTitle("scroll-initial-target")?.url).toEqual("https://www.w3.org/TR/css-scroll-snap-2/#propdef-scroll-initial-target");

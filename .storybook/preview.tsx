@@ -35,8 +35,6 @@ const preview: Preview = {
           ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],
           "icons",
           ["lucide", "carbon", "flagpack", "crypto"],
-          "shortcuts",
-          ["layout", "truncate", "skeleton", "reset"],
           "standard",
           [
             "bases",

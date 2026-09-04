@@ -5,7 +5,7 @@ Append each condition to a complete utility or bare token:
 ```txt
 bg-color:red-500@hover
 p:4@md
-truncate@focus
+popup-surface@focus
 bg-color:red-500@group-hover@hover@md
 ```
 

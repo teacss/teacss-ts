@@ -135,36 +135,13 @@ function addRecord(records, record) {
   if (previous == null) records.set(key, { relation: record.relation, input: [...record.input], baselineOutput: record.baselineOutput });
 }
 
-function isOpaqueBareComposite(row) {
-  return !row.class.includes(":") && row.kind === "composite";
-}
-
-function addOpaqueShortcutBoundaryRecords(records, shortcuts, utilities) {
-  for (const shortcut of shortcuts) {
-    for (const utility of utilities) {
-      addRecord(records, { relation: "shortcut-boundary", input: [shortcut.class, utility.class], baselineOutput: `${shortcut.class} ${utility.class}` });
-      addRecord(records, { relation: "shortcut-boundary", input: [utility.class, shortcut.class], baselineOutput: `${utility.class} ${shortcut.class}` });
-    }
-  }
-}
-
 function addPageRecords(records, property, rows, vocabularyTokens) {
   const sortedRows = [...rows].sort((left, right) => compareText(left.class, right.class));
   for (const row of sortedRows) vocabularyTokens.add(row.class);
-  if (property === "reset") return;
-
-  // Preset-owned bare composite shortcuts emit from the earlier `shortcuts`
-  // layer. Their expanded declarations describe generated CSS, not merger
-  // ownership over later `utilities`-layer tokens, so keep that boundary
-  // opaque instead of deriving false shorthand/longhand containment.
-  const opaqueShortcuts = sortedRows.filter(isOpaqueBareComposite);
-  const utilityRows = sortedRows.filter((row) => !isOpaqueBareComposite(row));
-  addOpaqueShortcutBoundaryRecords(records, opaqueShortcuts, utilityRows);
-
-  const pageProperties = [...new Set(utilityRows.flatMap((row) => declarationProperties(row.css)))].sort(compareText);
+  const pageProperties = [...new Set(sortedRows.flatMap((row) => declarationProperties(row.css)))].sort(compareText);
   const groups = new Map();
 
-  for (const row of utilityRows) {
+  for (const row of sortedRows) {
     const token = tokenParts(row.class);
     const ownProperties = declarationProperties(row.css);
     const footprint = ownProperties.includes(property) ? [...new Set([...ownProperties, ...pageProperties])].sort(compareText) : ownProperties;
@@ -200,24 +177,6 @@ function addPageRecords(records, property, rows, vocabularyTokens) {
   }
 }
 
-function addResetRecords(records, vocabularyTokens) {
-  const resetTokens = [...vocabularyTokens].filter((token) => token.startsWith("reset:")).sort(compareText);
-  const otherTokens = [...vocabularyTokens].filter((token) => !token.startsWith("reset:")).sort(compareText);
-
-  for (const earlier of resetTokens) {
-    for (const later of resetTokens) {
-      if (earlier !== later) addRecord(records, { relation: "reset-family", input: [earlier, later], baselineOutput: later });
-    }
-  }
-
-  for (const resetToken of resetTokens) {
-    for (const token of otherTokens) {
-      addRecord(records, { relation: "reset-boundary", input: [token, resetToken], baselineOutput: `${token} ${resetToken}` });
-      addRecord(records, { relation: "reset-boundary", input: [resetToken, token], baselineOutput: `${resetToken} ${token}` });
-    }
-  }
-}
-
 /** Build the deterministic semantic corpus consumed by the vocabulary merge audit. */
 export function buildVocabularyMergeCorpus(tables) {
   const records = new Map();
@@ -229,8 +188,6 @@ export function buildVocabularyMergeCorpus(tables) {
     const orderedPages = Object.entries(pages).sort(([left], [right]) => compareText(left, right));
     for (const [property, rows] of orderedPages) addPageRecords(records, property, rows, vocabularyTokens);
   }
-  addResetRecords(records, vocabularyTokens);
-
   return [...records.values()].sort((left, right) => compareText(left.relation, right.relation) || compareText(left.input.join(" "), right.input.join(" ")) || compareText(left.baselineOutput, right.baselineOutput));
 }
 

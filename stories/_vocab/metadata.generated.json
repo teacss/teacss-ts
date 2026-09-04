@@ -10301,8 +10301,8 @@
   "transitions": {
     "transition": {
       "tier": "stable",
-      "kind": "mixed",
-      "kinds": ["composite", "shorthand"],
+      "kind": "shorthand",
+      "kinds": ["shorthand"],
       "aliases": [],
       "forms": {
         "arbitrary": true,

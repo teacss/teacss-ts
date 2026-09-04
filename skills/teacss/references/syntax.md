@@ -163,8 +163,8 @@ while the class form is `icon:lucide-sun`.
 
 ## Shortcuts
 
-Official preset shortcuts use bare names such as `hstack`; Core's custom
-shortcut mechanism is syntax-neutral. A condition on a shortcut applies to
+Standard owns no shortcuts; applications and integrations define them through
+Core's syntax-neutral custom shortcut mechanism. A condition on a shortcut applies to
 the shortcut selector itself—it does not distribute into the shortcut body.
 Use a local group when distribution is required.
 
@@ -224,13 +224,11 @@ Default order:
 
 ```txt
 imports(-200) properties(-150) preflights(-100)
-resets(-60) shortcuts(-50) primitives(-10) utilities(0)
+shortcuts(-50) primitives(-10) utilities(0)
 ```
 
-Reset profiles live in the `resets` layer, so pairing a reset with any
-shortcut or utility that sets the same property yields the later layer's
-value — `reset-button inline-centered` renders with the shortcut's
-`display:inline-flex`.
+Application shortcuts use the `shortcuts` layer, so ordinary utilities can
+override their non-important declarations.
 
 Later normal layers win. Important declarations beat normal declarations;
 native CSS layers reverse layer priority among important declarations.

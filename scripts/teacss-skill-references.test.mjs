@@ -33,7 +33,7 @@ function includesExactCondition(source, token) {
 }
 
 // Bare Standard tokens carry no colon, so the token shape below cannot spot them.
-const BARE_TOKENS = new Set(["hstack", "vstack", "centered", "inline-centered", "truncate", "skeleton", "divide-x", "divide-y", "reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"]);
+const BARE_TOKENS = new Set(["mask-g-linear", "mask-g-radial", "mask-g-conic", "divide-x", "divide-y", "space-x-reverse", "space-y-reverse", "space-a-reverse", "space-c-reverse"]);
 // `<name>`, `…`, and a capitalized stand-in such as `line-clamp:N` mark a
 // placeholder the reader fills in; `$` and `&` are not generatable alone.
 const PLACEHOLDER = /[<>…&$A-Z]/;
@@ -352,7 +352,7 @@ describe("TeaCSS skill", () => {
 
   it("keeps representative Skill examples executable by Standard", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
-    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "content:empty@::before", "hstack", "truncate", "container-type:inline-size", "grid-columns:2@container-sm"];
+    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "content:empty@::before", "divide-x", "mask-g-linear", "container-type:inline-size", "grid-columns:2@container-sm"];
     const { matched } = await generator.generate(tokens, {
       minify: true,
       preflights: false,

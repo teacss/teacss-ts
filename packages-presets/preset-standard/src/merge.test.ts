@@ -179,11 +179,11 @@ describe("standard merge plugin", () => {
   });
 
   it("keeps observable group footprints stable and rejects lookalike prefixes", () => {
-    expect(pluginStandard.group?.(view("hstack", "hstack", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:layout"]);
+    expect(pluginStandard.group?.(view("hstack", "hstack", undefined, true))).toEqual(null);
     expect(pluginStandard.group?.(view("space-x:1", "space-x", "1", false))).toEqual(["@teacss/preset-standard:space:x:value"]);
     expect(pluginStandard.group?.(view("translate:1", "translate", "1", false))).toEqual(["@teacss/preset-standard:translate:x", "@teacss/preset-standard:translate:y", "@teacss/preset-standard:translate:z"]);
-    expect(pluginStandard.group?.(view("transition-all", "transition-all", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:transition"]);
-    expect(pluginStandard.group?.(view("sr-only", "sr-only", undefined, true))).toEqual(["@teacss/preset-standard:shortcut:screen-reader"]);
+    expect(pluginStandard.group?.(view("transition-all", "transition-all", undefined, true))).toEqual(null);
+    expect(pluginStandard.group?.(view("sr-only", "sr-only", undefined, true))).toEqual(null);
     expect(pluginStandard.group?.(view("g-to:right", "g-to", "right", false))).toEqual(["@teacss/preset-standard:gradient:g:linear-direction"]);
     expect(pluginStandard.group?.(view("mxxx-x-1-color:red", "mxxx-x-1-color", "red", false))).toEqual(null);
   });
@@ -514,24 +514,6 @@ describe("standard sequence finalizer", () => {
   });
 });
 
-describe("element reset profile family", () => {
-  it("merges reset only with reset under normal importance and condition rules", () => {
-    expect(cn("reset-list", "reset-heading")).toEqual("reset-heading");
-    expect(cn("reset-list!", "reset-heading")).toEqual("reset-list!");
-    expect(cn("reset-list@hover", "reset-heading")).toEqual("reset-list@hover reset-heading");
-    expect(cn("reset-list@hover", "reset-heading@hover")).toEqual("reset-heading@hover");
-    expect(cn("reset-button", "reset-select")).toEqual("reset-select");
-  });
-
-  it("never removes or is removed by another prefix", () => {
-    expect(cn("d:block", "reset-list")).toEqual("d:block reset-list");
-    expect(cn("reset-list", "d:block")).toEqual("reset-list d:block");
-    expect(cn("p:4!", "reset-list")).toEqual("p:4! reset-list");
-    expect(cn("reset-list!", "p:4")).toEqual("reset-list! p:4");
-    expect(cn("reset-button", "d:block")).toEqual("reset-button d:block");
-  });
-});
-
 describe("theme variant family", () => {
   it("keeps one theme class per element under normal importance and condition rules", () => {
     expect(cn("theme-ocean", "theme-forest")).toEqual("theme-forest");
@@ -543,7 +525,7 @@ describe("theme variant family", () => {
   it("never removes or is removed by another prefix", () => {
     expect(cn("d:block", "theme-ocean")).toEqual("d:block theme-ocean");
     expect(cn("theme-ocean", "d:block")).toEqual("theme-ocean d:block");
-    expect(cn("theme-ocean", "reset-list")).toEqual("theme-ocean reset-list");
+    expect(cn("theme-ocean", "unowned-token")).toEqual("theme-ocean unowned-token");
     expect(cn("p:4!", "theme-ocean")).toEqual("p:4! theme-ocean");
   });
 });

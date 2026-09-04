@@ -99,7 +99,6 @@ const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "
 const filterPercentRamp = [...percentRamp, "125", "150", "200"];
 const animationNames = Object.keys(animation.keyframes);
 const timingValues = [...c.easingKeywords, ...Object.keys(timing), "[cubic-bezier(.2,0,.1,1)]", "[steps(4,end)]", "$timing"] as const;
-const transitionPresetShortcutValues = ["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] as const;
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
@@ -784,7 +783,6 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   transitions: [
-    { property: "transition", bare: true, prefixes: [], values: transitionPresetShortcutValues, tokenKinds: Object.fromEntries(transitionPresetShortcutValues.map((token) => [token, "composite"] as const)) },
     { property: "transition", prefixes: ["transition"], values: ["none", "[opacity_200ms_ease]", "$transition"], kind: "shorthand", globals: true },
     { property: "transition-property", prefixes: ["transition-property"], values: [...c.transitionPropertyValues, "[color,_opacity]", "$property"], globals: true },
     { property: "transition-duration", prefixes: ["transition-duration"], values: ["0", "75", "100", "150", "200", "300", "500", "700", "1000", "[250ms]", "$duration"], globals: true },

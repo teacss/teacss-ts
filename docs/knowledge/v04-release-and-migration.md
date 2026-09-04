@@ -1,5 +1,9 @@
 # TeaCSS 0.4.0 Release Notes and Migration
 
+> Historical note: the directional-mark shortcuts introduced in this release
+> were later removed from Standard. See
+> [Standard Shortcut Removal](preset-standard-shortcut-removal.md).
+
 TeaCSS 0.4.0 keeps the 0.3.x package layout, CSS-entry configuration model, and
 token language. Applications on 0.3.x update by bumping the version; the
 breaking changes below are narrow, and each one replaces output a browser

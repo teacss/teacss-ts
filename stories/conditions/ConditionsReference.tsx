@@ -79,7 +79,7 @@ const relationControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:
 const relationButtonClassName = "appearance:none min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:$color-background text-color:$color-foreground font-family:mono font-size:[12px] cursor:pointer outline-offset:3";
 const relationStatusClassName = "font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const relationResultClassName =
-  "min-w:0 d:grid gap:1x p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] border-color:$color-foreground@group-data-active bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] bg-color:$color-foreground@group-data-active text-color:$color-background@group-data-active transition-all transition-property:colors";
+  "min-w:0 d:grid gap:1x p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] border-color:$color-foreground@group-data-active bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] bg-color:$color-foreground@group-data-active text-color:$color-background@group-data-active transition-property:colors transition-duration:150 transition-timing:ease";
 const relationResultTitleClassName = "m:0 font-size:[13px] font-weight:7x";
 const relationResultCopyClassName = "m:0 font-family:mono font-size:[11.5px] overflow-wrap:anywhere";
 

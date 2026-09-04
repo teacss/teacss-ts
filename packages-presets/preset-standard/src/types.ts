@@ -1,4 +1,4 @@
-import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } from "@teacss/core";
+import type { Arrayable, PresetOptions, Rule } from "@teacss/core";
 import type { CompileClassOptions } from "./transformers/compile-class";
 
 /** A named color palette: each color name -> a step scale (`100...950`, see `themes/colors.ts`). */
@@ -74,7 +74,6 @@ export interface ThemeVariant extends Omit<Theme, "animation" | "modes" | "defau
 }
 
 export type CustomRule = Rule<Theme>;
-export type CustomShortcut = StaticShortcut | DynamicShortcut<Theme>;
 
 /** Ancestor selectors for the class-triggered `dark` / `light` modes. @default `.dark` / `.light` */
 export interface ModeSelectors {
