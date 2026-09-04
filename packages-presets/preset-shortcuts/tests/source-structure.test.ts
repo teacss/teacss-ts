@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { accessibilityShortcuts } from "./commons/accessibility";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { accessibilityShortcuts } from "../src/commons/accessibility";
 
-const SRC = import.meta.dir;
+const SRC = resolve(import.meta.dir, "../src");
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -19,6 +19,12 @@ test("authors shortcut groups as typed TypeScript arrays", () => {
 
   expect(files.filter((file) => file.endsWith(".css"))).toEqual([]);
   expect(source.includes("export const accessibilityShortcuts: CustomShortcut[] = [")).toEqual(true);
+});
+
+test("keeps entry contracts beside the entry and cross-file audits under tests", () => {
+  expect(existsSync(join(SRC, "index.test.ts"))).toEqual(true);
+  expect(existsSync(join(SRC, "source-format.test.ts"))).toEqual(false);
+  expect(existsSync(join(import.meta.dir, "guardrails.test.ts"))).toEqual(true);
 });
 
 test("stores accessibility expansions as TeaCSS token arrays", () => {

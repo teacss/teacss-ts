@@ -140,9 +140,10 @@ a generated intermediate file. Foundational stacks and scrolling live in
 
 ## Guardrails
 
-`src/index.test.ts` runs under `bun test` and is the only thing standing between a
-catalogue edit and a stylesheet that quietly does less than it says. Every failure it
-catches is otherwise silent:
+The focused `src/index.test.ts` covers the public preset contract. Cross-file catalogue,
+documentation, and Storybook audits live in `tests/guardrails.test.ts`, while
+`tests/source-structure.test.ts` protects the TypeScript authoring format. Together they
+run under `bun test` and turn otherwise silent catalogue failures into explicit checks:
 
 | assertion | the silent failure it turns into a red test |
 | --- | --- |
