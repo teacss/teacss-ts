@@ -78,7 +78,7 @@ export function auditStoryStructure({ root = process.cwd() } = {}) {
     if (source.includes('from "react-dom/server"')) issues.push(`${workspacePath(root, path)}: import the shared Storybook test renderer`);
   }
 
-  const shortcutPackageStories = filesUnder(resolve(root, "packages-integrations/shortcuts")).filter((path) => path.endsWith(".stories.tsx"));
+  const shortcutPackageStories = filesUnder(resolve(root, "packages-presets/preset-shortcuts")).filter((path) => path.endsWith(".stories.tsx"));
   for (const path of shortcutPackageStories) issues.push(`${workspacePath(root, path)}: move shortcut stories under stories/shortcuts`);
 
   return {

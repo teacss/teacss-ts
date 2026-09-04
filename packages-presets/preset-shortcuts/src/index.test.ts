@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { presetStandard } from "@teacss/preset-standard";
+import { presetShortcuts } from "./index";
 
 const SRC = import.meta.dir;
 const ROOT = resolve(SRC, "../../..");
@@ -169,30 +171,21 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
   return uses;
 }
 
-async function resolveLibrary() {
-  const { resolveEntryConfig } = await import("@teacss/config");
-  // Resolve the library the way a consumer does: a preset plus a relative
-  // import of the barrel, with no workspace theme. A shortcut that only
-  // generates against reactsim's `@custom` block is not portable, and this
-  // entry is what catches that.
-  const entry = `@preset "standard";\n@import "./packages-integrations/shortcuts/src/index.css";\n@teacss;\n`;
-  return resolveEntryConfig(entry, ROOT, join(ROOT, "index.css"));
-}
-
-const library = await resolveLibrary();
-const shortcuts = library.config.shortcuts as Record<string, string>;
+const shortcutPreset = presetShortcuts();
+const shortcuts = shortcutPreset.shortcuts as Record<string, string>;
+const libraryConfig = { presets: [presetStandard(), shortcutPreset] };
 const names = Object.keys(shortcuts);
 
 describe("catalogue registration", () => {
-  test("the barrel registers every .css file in the package", () => {
-    const onDisk = cssFiles(SRC).sort();
-    const registered = library.sources.filter((f) => f.endsWith(".css")).sort();
-    expect(registered).toEqual(onDisk);
+  test("the generated preset contains every authored CSS declaration", () => {
+    const authored = Object.fromEntries(cssFiles(SRC).flatMap((file) => [...readFileSync(file, "utf8").matchAll(/^@shortcut\s+([\w-]+)\s+"((?:[^"\\]|\\.)*)";$/gmu)].map((match) => [match[1], match[2]])));
+
+    expect(shortcuts).toEqual(authored);
   });
 
   test("an empty consumer emits no library shortcuts", async () => {
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(), { preflights: false });
     const css = generated.getLayers() ?? "";
     const forced = names.filter((name) => css.includes(`.${name}`));
@@ -220,7 +213,7 @@ describe("catalogue registration", () => {
     const composed = Object.entries(shortcuts)
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token: token.split("@")[0] ?? "" })))
       .filter(({ token }) => REMOVED_BUTTON_MODIFIERS.includes(token));
-    const documented = [...storySources(), readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8")].flatMap((source) => REMOVED_BUTTON_MODIFIERS.filter((name) => new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u").test(source)));
+    const documented = [...storySources(), readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8")].flatMap((source) => REMOVED_BUTTON_MODIFIERS.filter((name) => new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u").test(source)));
 
     expect(registered).toEqual([]);
     expect(composed).toEqual([]);
@@ -244,11 +237,9 @@ describe("catalogue registration", () => {
 });
 
 describe("commons shortcut ownership", () => {
-  test("the shortcuts barrel registers commons through CSS only", () => {
-    const barrel = readFileSync(join(SRC, "index.css"), "utf8");
-
-    expect(barrel).not.toContain("@preset");
-    for (const file of Object.keys(COMMON_SHORTCUT_FILES)) expect(library.sources).toContain(join(SRC, "commons", file));
+  test("the preset owns commons as internal CSS source data", () => {
+    expect(shortcutPreset.name).toEqual("@teacss/preset-shortcuts");
+    for (const file of Object.keys(COMMON_SHORTCUT_FILES)) expect(cssFiles(SRC)).toContain(join(SRC, "commons", file));
     expect(readdirSync(join(SRC, "commons"))).not.toContain("shortcuts.ts");
   });
 
@@ -294,7 +285,7 @@ describe("commons shortcut ownership", () => {
       "text-pretty": "typography.stories.tsx",
       "text-eyebrow": "typography.stories.tsx",
     };
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     for (const [name, body] of Object.entries(expected)) {
       expect(shortcuts[name]).toBe(body);
@@ -341,7 +332,7 @@ describe("commons shortcut ownership", () => {
     const layoutCss = readFileSync(join(commons, "layout.css"), "utf8");
     const typographyStory = readFileSync(join(STORIES, "commons", "typography.stories.tsx"), "utf8");
     const layoutStory = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
-    const documentation = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const documentation = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     for (const helper of helpers) {
       expect(typographyCss).toContain(`@shortcut ${helper} `);
@@ -369,9 +360,8 @@ describe("commons shortcut ownership", () => {
   });
 
   test("generates all commons shortcuts when Standard supplies no shortcuts", async () => {
-    const [{ createGenerator }, standardModule] = await Promise.all([import("teacss/core"), import("teacss/preset-standard")]);
-    const standard = standardModule.default();
-    const generator = await createGenerator({ ...library.config, presets: [{ ...standard, shortcuts: [] }] } as never);
+    const { createGenerator } = await import("teacss/core");
+    const generator = await createGenerator({ presets: [{ ...presetStandard(), shortcuts: [] }, shortcutPreset] } as never);
     const generated = await generator.generate([...COMMON_SHORTCUT_NAMES], { preflights: false });
     const css = generated.getLayers() ?? "";
 
@@ -382,13 +372,14 @@ describe("commons shortcut ownership", () => {
 });
 
 describe("catalogue documentation", () => {
-  test("the package ships the CSS entry documented for consumers", () => {
-    const manifest = JSON.parse(readFileSync(join(ROOT, "packages-integrations/shortcuts/package.json"), "utf8")) as { files?: string[] };
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+  test("the package ships a preset entry instead of exposing its CSS sources", () => {
+    const manifest = JSON.parse(readFileSync(join(ROOT, "packages-presets/preset-shortcuts/package.json"), "utf8")) as { files?: string[]; name?: string };
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
-    expect(manifest.files).toContain("src/**/*.css");
-    expect(readme).toContain("@teacss/shortcuts/src/index.css");
-    expect(readme).not.toContain("@teacss/shortcuts/dist/index.css");
+    expect(manifest.name).toEqual("@teacss/preset-shortcuts");
+    expect(manifest.files).not.toContain("src/**/*.css");
+    expect(readme).toContain('@preset "shortcuts";');
+    expect(readme).not.toContain("@import");
   });
 
   test("stories use the shared CSF factory authoring pattern", () => {
@@ -431,7 +422,7 @@ describe("catalogue documentation", () => {
   });
 
   test("package documentation uses the current Storybook groups", () => {
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     expect(readme).toContain("`shortcuts/*`");
     expect(readme).not.toContain("`commons/*` and `components/*`");
@@ -506,7 +497,7 @@ describe("catalogue correctness", () => {
 
   test("component modifiers use the global double-hyphen convention", async () => {
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
     const modifiers = Object.values(COMPONENT_MODIFIER_RENAMES).sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -515,7 +506,7 @@ describe("catalogue correctness", () => {
       .map((file) => readFileSync(join(SRC, "components", file), "utf8"))
       .join("\n");
     const stories = storySources().join("\n");
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     expect(names.filter((name) => name.includes("--")).sort()).toEqual(modifiers);
     for (const [oldName, modifier] of Object.entries(COMPONENT_MODIFIER_RENAMES)) {
@@ -534,7 +525,7 @@ describe("catalogue correctness", () => {
 
   test("avatars replaces the old avatar-group name everywhere", () => {
     const story = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     expect(shortcuts.avatars).toContain("inline-hstack");
     expect(shortcuts["avatar-group"]).toBeUndefined();
@@ -559,7 +550,7 @@ describe("catalogue correctness", () => {
   test("alert direction modifiers stay removed", () => {
     const base = shortcuts.alert ?? "";
     const story = readFileSync(join(STORIES, "components/alert.stories.tsx"), "utf8");
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     expect(shortcuts["alert-vertical"]).toBeUndefined();
     expect(shortcuts["alert-responsive"]).toBeUndefined();
@@ -598,7 +589,7 @@ describe("catalogue correctness", () => {
 
   test("every shortcut generates CSS, with no unmatched token in any body", async () => {
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
 
     const warnings: string[] = [];
     const warn = console.warn;
@@ -1094,11 +1085,11 @@ describe("catalogue correctness", () => {
 
   test("custom collapses associate their trigger, panel and state icon", async () => {
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["collapse-icon"]), { preflights: false });
     const css = generated.getLayers() ?? "";
     const story = readFileSync(join(STORIES, "components/collapse.stories.tsx"), "utf8");
-    const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
     const icon = shortcuts["collapse-icon"] ?? "";
 
     expect(story).toContain("aria-controls={contentId}");
@@ -1131,7 +1122,7 @@ describe("catalogue correctness", () => {
 
   test("otp-slot centers native input values", async () => {
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["otp-slot"]), { preflights: false });
     const css = generated.getLayers() ?? "";
 
@@ -1200,7 +1191,7 @@ describe("catalogue correctness", () => {
     // ignoring `rows` and `field-sizing`. Measured before the fix: rows={6}
     // rendered at 64px instead of 138px.
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["textarea"]), { preflights: false });
     const css = generated.getLayers() ?? "";
 
@@ -1316,7 +1307,7 @@ describe("catalogue correctness", () => {
     // emitted first and the base won. This resolves the cascade the way a
     // browser does instead of reasoning about order.
     const { createGenerator } = await import("teacss/core");
-    const generator = await createGenerator(library.config as never);
+    const generator = await createGenerator(libraryConfig as never);
 
     const specificity = (selector: string) => {
       const inWhere = selector.replace(/:where\([^)]*\)/gu, "");

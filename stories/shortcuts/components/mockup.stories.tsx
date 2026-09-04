@@ -23,7 +23,7 @@ const rows = [
             </span>
           </div>
           <pre className={GUTTER} data-prefix="$" id="mockup-install-command">
-            <code className="text-color:$color-background">bun add @teacss/shortcuts</code>
+            <code className="text-color:$color-background">bun add @teacss/preset-shortcuts</code>
           </pre>
           <pre className={GUTTER} data-prefix=">">
             <code className="text-color:$color-background">resolving dependencies</code>

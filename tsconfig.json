@@ -25,6 +25,7 @@
       "@teacss/preset-standard/merge": ["./packages-presets/preset-standard/src/merge.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
       "@teacss/preset-icons/merge": ["./packages-presets/preset-icons/src/merge.ts"],
+      "@teacss/preset-shortcuts": ["./packages-presets/preset-shortcuts/src/index.ts"],
       "@teacss/bun": ["./packages-integrations/bun/src/index.ts"],
       "@teacss/cli": ["./packages-integrations/cli/src/index.ts"],
       "@teacss/postcss": ["./packages-integrations/postcss/src/index.ts"],
@@ -34,7 +35,6 @@
       "@teacss/storybooks/standard": ["./packages-integrations/storybooks/src/standard/index.ts"],
       "@teacss/storybooks/standard/*": ["./packages-integrations/storybooks/src/standard/*"],
       "@teacss/storybooks/testing": ["./packages-integrations/storybooks/src/testing.ts"],
-      "@teacss/shortcuts": ["./packages-integrations/shortcuts/src/index.ts"],
       "@teacss/vite": ["./packages-integrations/vite/src/index.ts"],
       "@teacss/astro": ["./packages-integrations/astro/src/index.ts"],
       "@teacss/directives": ["./packages-integrations/directives/src/index.ts"],
@@ -47,6 +47,7 @@
       "teacss/core": ["./packages-integrations/teacss/src/core.ts"],
       "teacss/preset-articles": ["./packages-integrations/teacss/src/preset-articles.ts"],
       "teacss/preset-icons": ["./packages-integrations/teacss/src/preset-icons.ts"],
+      "teacss/preset-shortcuts": ["./packages-integrations/teacss/src/preset-shortcuts.ts"],
       "teacss/preset-standard": ["./packages-integrations/teacss/src/preset-standard.ts"],
       "#.storybook/*": ["./.storybook/*"]
     },

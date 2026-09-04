@@ -2,6 +2,27 @@
 
 Select only the vocabularies used by the application.
 
+## Structural shortcuts
+
+Use the optional shortcuts preset when the project asks for shared bare
+structural classes such as `hstack`, `card`, `card-header`, or `card--side`:
+
+```css
+@preset "standard";
+@preset "shortcuts";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
+```
+
+Always keep `standard` explicit: `shortcuts` registers compositions but does
+not enable the utility vocabulary they use. Do not add this preset merely
+because a bare word resembles a component name, and do not invent catalogue
+names; inspect the package documentation or the existing project first.
+
+Programmatic configuration imports `presetShortcuts` from
+`@teacss/preset-shortcuts` or `teacss/preset-shortcuts` and pairs it with
+`presetStandard()`. Unused shortcuts remain absent from generated CSS.
+
 ## Icons
 
 Add the icon preset:

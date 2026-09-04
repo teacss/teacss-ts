@@ -80,17 +80,15 @@ Generation rules:
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/preset-articles` | Fixed semantic-descendant utilities `article:base`, `article:hans`, and `article:hant` for readable long-form HTML. |
 | `@teacss/preset-icons` | Bundled `lucide`, `carbon`, `flagpack`, and `crypto` utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
-| `@teacss/shortcuts` | Optional structural component catalogue expressed as bare semantic shortcuts such as `card`, `card-header`, and `card--side`. |
+| `@teacss/preset-shortcuts` | Optional structural component catalogue expressed as bare semantic shortcuts such as `card`, `card-header`, and `card--side`. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
 
 Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Use `@teacss/shortcuts` only when the project imports its CSS entry or explicitly
-asks for its structural catalogue. Do not guess that a bare component class is
-available from its name alone. Register the published catalogue with a relative
-CSS import such as
-`@import "./node_modules/@teacss/shortcuts/src/index.css";`; TeaCSS `@import` does
-not resolve bare package specifiers.
+Use `@preset "shortcuts"` only when the project explicitly asks for the
+structural catalogue, and pair it with `@preset "standard"`; Shortcuts does not
+enable the utility vocabulary implicitly. Do not guess that a bare component
+class is available from its name alone.
 Reserve the term recipe for typed runtime composition created by an
 integration-owned `recipe`, including `teacss#recipe`.
 `createReciper` constructs that integration-owned `recipe`; it does not
@@ -164,7 +162,8 @@ vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
 for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
 `createMerger()`. Runtime merge is shape-driven: unsupported values can win.
 Standard owns no shortcuts or element reset profiles; applications define
-reusable compositions with `@shortcut` or Core programmatic configuration.
+reusable compositions with `@shortcut` or Core programmatic configuration, or
+explicitly select the separate `@preset "shortcuts"` structural catalogue.
 Document-root and shadow-host defaults belong to Standard preflight.
 
 Select a fixed semantic-descendant utility — `article:base`, `article:hans`,

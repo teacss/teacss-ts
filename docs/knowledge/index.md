@@ -4,9 +4,10 @@
 
 ## Index
 
-- [Shortcuts Package Migration](shortcuts-package-namespace-migration.md):
-  move the Stylesim catalogue from `@teasim/styles` to `@teacss/shortcuts` and
-  keep its Storybook support package private as `@teacss/storybooks`.
+- [Preset Shortcuts Migration](preset-shortcuts-migration.md): move the
+  structural catalogue from the CSS-import package `@teacss/shortcuts` to the
+  explicit `@teacss/preset-shortcuts` preset while keeping Storybook helpers
+  private.
 - [Standard Shortcut Removal](preset-standard-shortcut-removal.md): move all
   preset-owned reusable compositions into application CSS or programmatic Core
   configuration.

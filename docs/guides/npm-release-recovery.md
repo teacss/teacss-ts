@@ -47,11 +47,11 @@ release_packages=(
   @teacss/postcss
   @teacss/preset-articles
   @teacss/preset-icons
+  @teacss/preset-shortcuts
   @teacss/preset-standard
   @teacss/rsbuild
   @teacss/rule-helpers
   @teacss/runtime
-  @teacss/shortcuts
   @teacss/vite
   teacss
 )
@@ -118,12 +118,12 @@ tiers. Finish an earlier tier before starting the next:
 | --- | --- | --- |
 | 0 | `@teacss/classes` | `packages-engine/classes` |
 | 0 | `@teacss/core` | `packages-engine/core` |
-| 0 | `@teacss/shortcuts` | `packages-integrations/shortcuts` |
 | 1 | `@teacss/autocomplete` | `packages-engine/autocomplete` |
 | 1 | `@teacss/config` | `packages-engine/config` |
 | 1 | `@teacss/inspector` | `packages-integrations/inspector` |
 | 1 | `@teacss/preset-articles` | `packages-presets/preset-articles` |
 | 1 | `@teacss/preset-icons` | `packages-presets/preset-icons` |
+| 1 | `@teacss/preset-shortcuts` | `packages-presets/preset-shortcuts` |
 | 1 | `@teacss/rule-helpers` | `packages-engine/rule-helpers` |
 | 2 | `@teacss/preset-standard` | `packages-presets/preset-standard` |
 | 2 | `@teacss/runtime` | `packages-engine/runtime` |

@@ -264,6 +264,15 @@ Core programmatic custom shortcuts, ordinary utilities, or authored CSS.
 Consequently these former names emit no CSS, are absent from Standard
 autocomplete, and have no Standard merge-family metadata.
 
+`@teacss/preset-shortcuts` is a separate optional structural catalogue. It
+owns bare semantic classes such as `hstack`, `card`, `card-header`, and
+`card--side`, but does not enable Standard implicitly; CSS entries select it
+with `@preset "shortcuts"` alongside `@preset "standard"`. Its focused CSS
+files are package-internal authoring sources compiled into a committed
+TypeScript shortcut map. The public package and `teacss/preset-shortcuts`
+facade expose the zero-option `presetShortcuts` factory, and unused shortcut
+names emit no CSS.
+
 The standard preset still emits a low-specificity foundational reset and theme
 variables by default. `preflight: "on-demand"` retains that reset and emits only
 variables referenced by generated utilities or the reset itself;
@@ -371,11 +380,10 @@ property-side pseudo and variant helper APIs are not exported.
 | --- | --- | --- |
 | Engine | `@teacss/core`, `@teacss/config`, `@teacss/runtime`, `@teacss/autocomplete`, `@teacss/rule-helpers` | Parsing and generation, CSS-entry resolution, integration state, completion candidates, and shared rule/value/CSS grammar helpers. |
 | Classes | `@teacss/classes` | Generator-independent class joining, typed recipe composition, conflict resolution, extension, and plugin APIs. |
-| Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons` | Official vocabulary and the fixed semantic-descendant utility. |
+| Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/preset-shortcuts` | Official utility vocabularies, semantic descendant utilities, and optional structural shortcuts. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
-| Shortcuts | `@teacss/shortcuts` | Optional bare structural component shortcuts, registered through its CSS entry and emitted only when used. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
-| Facade | `teacss` | Official `cn`, integration-owned `recipe`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, and `preset-icons` subpaths. |
+| Facade | `teacss` | Official `cn`, integration-owned `recipe`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, `preset-icons`, and `preset-shortcuts` subpaths. |
 
 Standard vocabulary is never hard-coded into Core. Low-level integration APIs
 stay in their owning packages: `@teacss/directives/core` shares directive

@@ -55,9 +55,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
-- [Shortcuts package migration](docs/knowledge/shortcuts-package-namespace-migration.md)
-  moves the Stylesim packages into this workspace as `@teacss/shortcuts` and the
-  private `@teacss/storybooks` Storybook support package.
+- [Preset shortcuts migration](docs/knowledge/preset-shortcuts-migration.md)
+  upgrades the structural catalogue from the CSS-import package
+  `@teacss/shortcuts` to the explicit `@teacss/preset-shortcuts` preset.
 - [Standard shortcut removal](docs/knowledge/preset-standard-shortcut-removal.md)
   moves all reusable compositions out of `@teacss/preset-standard` and into
   application-owned `@shortcut` declarations or programmatic configuration.
@@ -112,7 +112,8 @@ complete workflow and other supported build systems.
 ├── packages-presets/
 │   ├── preset-standard/      # @teacss/preset-standard
 │   ├── preset-articles/      # @teacss/preset-articles
-│   └── preset-icons/         # @teacss/preset-icons
+│   ├── preset-icons/         # @teacss/preset-icons
+│   └── preset-shortcuts/     # @teacss/preset-shortcuts
 ├── packages-integrations/
 │   ├── teacss/               # teacss
 │   ├── bun/                  # @teacss/bun
@@ -121,7 +122,6 @@ complete workflow and other supported build systems.
 │   ├── vite/                 # @teacss/vite
 │   ├── astro/                # @teacss/astro
 │   ├── rsbuild/              # @teacss/rsbuild
-│   ├── shortcuts/            # @teacss/shortcuts
 │   ├── storybooks/           # @teacss/storybooks (private)
 │   ├── directives/           # @teacss/directives
 │   ├── inspector/            # @teacss/inspector
@@ -277,6 +277,23 @@ local:
 Core also accepts programmatic custom shortcuts. See the
 [`@teacss/preset-standard` README](packages-presets/preset-standard/README.md#application-shortcuts)
 for the ownership boundary.
+
+## Structural Shortcuts
+
+Select the optional structural catalogue explicitly when an application wants
+shared semantic classes such as `hstack`, `card`, and `card-header`:
+
+```css
+@preset "standard";
+@preset "shortcuts";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
+```
+
+Shortcuts does not enable Standard implicitly, and unused catalogue classes
+emit no CSS. Programmatic consumers import `presetShortcuts` from
+`@teacss/preset-shortcuts` or `teacss/preset-shortcuts`; see the
+[`@teacss/preset-shortcuts` README](packages-presets/preset-shortcuts/README.md).
 
 ## Readable Articles
 

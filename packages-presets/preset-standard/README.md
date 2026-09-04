@@ -9,9 +9,9 @@ sizing, typography, color, interaction, and related CSS. It includes the preset
 factory, theme defaults, condition aliases, preflights, public value constants,
 and Standard-specific class-merge metadata.
 
-The package intentionally owns no shortcuts. Reusable application or design-
-system compositions belong in the consuming project, where their names and
-semantics can follow that project's conventions. Core continues to support
+The package intentionally owns no shortcuts. Applications may define reusable
+compositions locally or explicitly select the separate
+`@teacss/preset-shortcuts` structural catalogue. Core continues to support
 CSS-entry `@shortcut` declarations and programmatic custom shortcuts.
 
 ## Usage

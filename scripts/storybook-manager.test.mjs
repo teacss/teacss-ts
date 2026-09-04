@@ -49,19 +49,20 @@ describe("Storybook preview config", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
     expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
-    expect(source).not.toContain("packages-integrations/shortcuts/src/**/*.stories.tsx");
+    expect(source).not.toContain("packages-presets/preset-shortcuts/src/**/*.stories.tsx");
     expect(source).toContain("test: /\\.stories\\.tsx$/");
   });
 
   it("scans structural stories and their shared presentation helpers", () => {
     const source = readFileSync("index.css", "utf8");
 
-    expect(source).not.toContain('@source "./packages-integrations/shortcuts/src/**/*.stories.tsx";');
+    expect(source).not.toContain('@source "./packages-presets/preset-shortcuts/src/**/*.stories.tsx";');
     expect(source).toContain('@source "!./stories/{articles,concept,icons,standard}/**/*.stories.tsx";');
     expect(source).not.toContain('@source "!./stories/**/*.stories.tsx";');
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
-    expect(source).toContain('@import "./packages-integrations/shortcuts/src/index.css";');
+    expect(source).toContain('@preset "shortcuts";');
+    expect(source).not.toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 
   it("keeps shared Storybook focus treatment visible in forced-colour modes", () => {

@@ -81,6 +81,9 @@ Create a TeaCSS entry at `index.css` or `src/index.css`:
 ```
 
 Add `@preset "icons";` when the app uses the official icon vocabulary.
+Add `@preset "shortcuts";` alongside Standard when the app uses the optional
+bare structural catalogue (`hstack`, `card`, `card-header`, and related names).
+The shortcuts preset does not enable Standard implicitly.
 Add `@preset "articles";` for the fixed semantic-descendant utility
 `article:base`:
 
@@ -105,6 +108,12 @@ import presetArticles, { presetArticles as namedPresetArticles } from "teacss/pr
 ```
 
 The root `teacss` entry does not re-export it.
+
+The shortcuts factory is likewise available only from its explicit subpath:
+
+```ts
+import presetShortcuts, { presetShortcuts as namedPresetShortcuts } from "teacss/preset-shortcuts";
+```
 
 Import the generated stylesheet once from your app entry:
 

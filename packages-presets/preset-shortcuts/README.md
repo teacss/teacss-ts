@@ -1,8 +1,8 @@
-# @teacss/shortcuts
+# @teacss/preset-shortcuts
 
-The shared structure layer for TeaCSS: semantic classes authored as `@shortcut`
-declarations in `.css`, so consumers compose named structure instead of
-repeating long utility strings.
+The optional shared structure preset for TeaCSS. Its semantic classes are
+maintained as focused `@shortcut` declarations and compiled into a typed preset,
+so consumers compose named structure instead of repeating long utility strings.
 
 This README is the package usage contract. The repository-wide TeaCSS contract
 lives in `docs/proposals/v00-teacss.md`.
@@ -103,33 +103,30 @@ which is what makes that difference irreducible rather than a spelling choice.
 
 ## Consuming it
 
-Import the barrel **relatively**. A bare package specifier does not resolve and fails
-silently — TeaCSS `@import` is a path resolve plus a file stat, with no module
-resolution:
+Install the preset with TeaCSS, then select both its required utility vocabulary
+and the shortcut catalogue explicitly:
 
 ```css
-@import "./node_modules/@teacss/shortcuts/src/index.css";   /* published */
-@import "./packages-integrations/shortcuts/src/index.css";                /* workspace */
+@preset "standard";
+@preset "shortcuts";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
 ```
 
-The barrel registers the whole CSS catalogue through `@source`. `@teacss/config`
-0.4.7 documents the mechanism: a matched `.css` file registers its `@shortcut`
-declarations. Entry directives stay entry-scoped and the entry and its `@import`s win
-name conflicts.
-Registration crosses the `@import`; the usage-scan set does not, which is why a
-consumer pays only for the classes it actually writes.
+`shortcuts` does not enable `standard` implicitly. Keeping both directives visible
+makes the application's vocabulary predictable, while generation remains on-demand:
+an unused `card`, `field`, or `modal` emits no CSS.
 
-Measured, not assumed: commenting the two globs out and rebuilding drops `.hstack`,
-`.plain-list`, `.card`, `.field`, `.input`, `.modal` and `.textarea` to zero emitted rules.
-Those two lines register the complete catalogue, including the Standard-derived
-shortcuts now owned by `commons`. Foundational stacks and horizontal scrolling stay in
-`layout.css`; list and heading normalization, type metrics, balanced wrapping, and
-truncation live in `typography.css`. Shared control foundations, accessibility,
-chevrons, resets, skeletons, and transitions each have a focused file.
+Programmatic users may import `presetShortcuts` from
+`teacss/preset-shortcuts` or `@teacss/preset-shortcuts`; the root `teacss`
+entry does not export it. Pair it with `presetStandard()` in the preset list.
 
-Keep the barrel minimal for a second reason: `@import` content is inlined into the
-emitted stylesheet, so ordinary CSS in this file reaches the output verbatim. The
-`@source` directives are consumed at build time and shortcut bodies remain on-demand.
+The CSS files under `src/commons` and `src/components` are package-internal
+authoring sources. `scripts/gen-preset-shortcuts.mjs` compiles them into the
+committed TypeScript map used by the runtime preset, and the repository checks
+that the generated file is current. Foundational stacks and scrolling live in
+`layout.css`; list normalization, type metrics, wrapping, and truncation live in
+`typography.css`.
 
 ## Guardrails
 
@@ -139,7 +136,7 @@ catches is otherwise silent:
 
 | assertion | the silent failure it turns into a red test |
 | --- | --- |
-| the barrel registers every `.css` file, including commons shortcuts | a new file or broken glob unregisters shortcuts with no error |
+| the generated preset matches every authored `.css` declaration | a new file, duplicate name, or stale generated map changes the public catalogue silently |
 | commons generates with Standard shortcuts removed | the local stylesheet still depends on the upstream shortcut bundle |
 | an empty consumer emits no library shortcuts | a safelist or test sentinel leaks unused CSS into every consumer |
 | no shortcut ends in a size suffix | component-owned sizes drift back into the shared structural vocabulary |
@@ -177,9 +174,9 @@ The RTL guard is static, so here is the measurement behind it. With `dir="rtl"`,
 direction-dependent token in the catalogue is logical. One `m-l:` would end that
 silently.
 
-The suite resolves the library against a bare preset plus its own barrel, not against
-the workspace entry. A shortcut that only compiles against this repo's `@custom` block
-fails here rather than on the Astro side later.
+The suite resolves the catalogue against Standard without the workspace entry. A
+shortcut that only compiles against this repo's `@custom` block fails here rather
+than in an application later.
 
 ## The catalogue
 
@@ -197,11 +194,9 @@ Component modifiers use a double hyphen on the element they modify: `card--side`
 hyphen: `card-title`, `carousel-item`, and `carousel-control`. A modifier is always
 used alongside its base or part class on the same element.
 
-The former programmatic reset profiles used raw declarations in a dedicated `resets`
-layer. CSS `@shortcut` accepts token strings only, so the local reset profiles use
-Standard longhand utilities and live in the ordinary `shortcuts` layer. This keeps them
-on-demand and removes the runtime preset module; direct utilities still emit later and
-override them.
+The reset profiles use Standard longhand utilities and live in the ordinary
+`shortcuts` layer. This keeps them on-demand; direct utilities still emit later
+and override them.
 
 ```txt
   commons/accessibility  sr-only sr-visible
@@ -325,5 +320,6 @@ and four captions that claimed things the CSS did not do.
 
 ## Status
 
-Not published, and nothing consumes it. That is the current plan rather than a gap —
-breadth first, replacement afterwards and gradually, once the catalogue has been reviewed.
+The package is public and selected explicitly as `@preset "shortcuts"`. Its CSS
+authoring files remain internal; the generated TypeScript preset is the supported
+runtime contract.

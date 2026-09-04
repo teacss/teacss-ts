@@ -5,15 +5,16 @@ import languageServiceConfig from "../packages-integrations/language-service/tsd
 import teacssConfig from "../packages-integrations/teacss/tsdown.config.mts";
 import vscodeConfigs from "../packages-integrations/vscode/tsdown.config.mts";
 import presetArticlesConfig from "../packages-presets/preset-articles/tsdown.config.mts";
+import presetShortcutsConfig from "../packages-presets/preset-shortcuts/tsdown.config.mts";
 
 const presetArticlesManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-articles/package.json", import.meta.url), "utf8"));
+const presetShortcutsManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-shortcuts/package.json", import.meta.url), "utf8"));
 const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"));
 const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-server/package.json", import.meta.url), "utf8"));
 const languageServiceManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-service/package.json", import.meta.url), "utf8"));
 const rsbuildManifest = JSON.parse(readFileSync(new URL("../packages-integrations/rsbuild/package.json", import.meta.url), "utf8"));
 const storybooksManifest = JSON.parse(readFileSync(new URL("../packages-integrations/storybooks/package.json", import.meta.url), "utf8"));
-const shortcutsManifest = JSON.parse(readFileSync(new URL("../packages-integrations/shortcuts/package.json", import.meta.url), "utf8"));
 const teacssManifest = JSON.parse(readFileSync(new URL("../packages-integrations/teacss/package.json", import.meta.url), "utf8"));
 
 describe("integration build configuration", () => {
@@ -29,15 +30,23 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["@teacss/helpers"]).toEqual(undefined);
   });
 
-  it("keeps the structural shortcuts catalogue public and its Storybook helpers private", () => {
-    expect(rootManifest.devDependencies["@teacss/shortcuts"]).toEqual("workspace:*");
+  it("keeps the structural shortcuts preset public and its Storybook helpers private", () => {
+    expect(rootManifest.devDependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
     expect(rootManifest.devDependencies["@teacss/storybooks"]).toEqual("workspace:*");
-    expect(rootTsconfig.compilerOptions.paths["@teacss/shortcuts"]).toEqual(["./packages-integrations/shortcuts/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/preset-shortcuts"]).toEqual(["./packages-presets/preset-shortcuts/src/index.ts"]);
     expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks"]).toEqual(["./packages-integrations/storybooks/src/index.ts"]);
-    expect(shortcutsManifest.publishConfig).toEqual({ access: "public" });
-    expect(shortcutsManifest.devDependencies["@teacss/storybooks"]).toEqual(undefined);
-    expect(shortcutsManifest.devDependencies["lucide-react"]).toEqual(undefined);
-    expect(shortcutsManifest.devDependencies.react).toEqual(undefined);
+    expect(presetShortcutsConfig.entry).toEqual(["src/index.ts"]);
+    expect(presetShortcutsConfig.deps?.neverBundle).toEqual(["@teacss/core"]);
+    expect(presetShortcutsManifest.publishConfig).toEqual({ access: "public" });
+    expect(presetShortcutsManifest.dependencies).toEqual({ "@teacss/core": "workspace:*" });
+    expect(presetShortcutsManifest.devDependencies).toEqual({ "@teacss/preset-standard": "workspace:*" });
+    expect(presetShortcutsManifest.files).not.toContain("src/**/*.css");
+    expect(rsbuildManifest.devDependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
+    expect(rootTsconfig.compilerOptions.paths["teacss/preset-shortcuts"]).toEqual(["./packages-integrations/teacss/src/preset-shortcuts.ts"]);
+    expect(teacssConfig.entry["preset-shortcuts"]).toEqual("src/preset-shortcuts.ts");
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-shortcuts")).toEqual(true);
+    expect(teacssManifest.dependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
+    expect(teacssManifest.exports["./preset-shortcuts"]).toEqual("./dist/preset-shortcuts.js");
     expect(storybooksManifest.private).toEqual(true);
   });
 

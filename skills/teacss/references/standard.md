@@ -225,9 +225,11 @@ space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 
 These are rule-owned utilities, not shortcuts. Standard registers no shortcuts;
 applications define reusable compositions with `@shortcut` as described in
-[syntax](syntax.md#shortcuts). Do not infer another bare token from a CSS
-keyword. One dynamic family exists: `theme-<name>` matches only variants
-declared via `@custom theme` ([setup](setup.md)); undeclared names emit nothing.
+[syntax](syntax.md#shortcuts), or explicitly select the optional structural
+catalogue described in [presets](presets.md#structural-shortcuts). Do not infer
+another bare token from a CSS keyword. One dynamic family exists:
+`theme-<name>` matches only variants declared via `@custom theme`
+([setup](setup.md)); undeclared names emit nothing.
 
 | Token | Behavior |
 | --- | --- |

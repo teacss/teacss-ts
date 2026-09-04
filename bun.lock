@@ -20,10 +20,10 @@
         "@storybook/addon-themes": "^10.5.4",
         "@storybook/react": "^10.5.4",
         "@teacss/preset-articles": "workspace:*",
+        "@teacss/preset-shortcuts": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "@teacss/rsbuild": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",
-        "@teacss/shortcuts": "workspace:*",
         "@teacss/storybooks": "workspace:*",
         "@types/css-tree": "catalog:",
         "@types/react": "^19.2.17",
@@ -370,19 +370,12 @@
       "devDependencies": {
         "@rsbuild/core": "^2.1.8",
         "@teacss/preset-articles": "workspace:*",
+        "@teacss/preset-shortcuts": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "consola": "catalog:",
       },
       "peerDependencies": {
         "@rsbuild/core": "^2",
-      },
-    },
-    "packages-integrations/shortcuts": {
-      "name": "@teacss/shortcuts",
-      "version": "0.4.7",
-      "devDependencies": {
-        "@teacss/config": "0.4.7",
-        "teacss": "0.4.7",
       },
     },
     "packages-integrations/storybooks": {
@@ -401,6 +394,7 @@
         "@teacss/core": "workspace:*",
         "@teacss/preset-articles": "workspace:*",
         "@teacss/preset-icons": "workspace:*",
+        "@teacss/preset-shortcuts": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
       },
     },
@@ -455,6 +449,16 @@
         "@iconify/utils": "catalog:",
         "@teacss/classes": "workspace:*",
         "@teacss/core": "workspace:*",
+      },
+    },
+    "packages-presets/preset-shortcuts": {
+      "name": "@teacss/preset-shortcuts",
+      "version": "0.4.7",
+      "dependencies": {
+        "@teacss/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@teacss/preset-standard": "workspace:*",
       },
     },
     "packages-presets/preset-standard": {
@@ -1365,6 +1369,8 @@
 
     "@teacss/preset-icons": ["@teacss/preset-icons@workspace:packages-presets/preset-icons"],
 
+    "@teacss/preset-shortcuts": ["@teacss/preset-shortcuts@workspace:packages-presets/preset-shortcuts"],
+
     "@teacss/preset-standard": ["@teacss/preset-standard@workspace:packages-presets/preset-standard"],
 
     "@teacss/rsbuild": ["@teacss/rsbuild@workspace:packages-integrations/rsbuild"],
@@ -1372,8 +1378,6 @@
     "@teacss/rule-helpers": ["@teacss/rule-helpers@workspace:packages-engine/rule-helpers"],
 
     "@teacss/runtime": ["@teacss/runtime@workspace:packages-engine/runtime"],
-
-    "@teacss/shortcuts": ["@teacss/shortcuts@workspace:packages-integrations/shortcuts"],
 
     "@teacss/storybooks": ["@teacss/storybooks@workspace:packages-integrations/storybooks"],
 

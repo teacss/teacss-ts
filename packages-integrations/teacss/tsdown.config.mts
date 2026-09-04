@@ -8,11 +8,12 @@ export default defineConfig({
     "preset-articles": "src/preset-articles.ts",
     "preset-standard": "src/preset-standard.ts",
     "preset-icons": "src/preset-icons.ts",
+    "preset-shortcuts": "src/preset-shortcuts.ts",
   },
   format: ["esm"],
   platform: "node",
   deps: {
-    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-articles", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-standard/merge", "@teacss/preset-icons", "@teacss/preset-icons/merge"],
+    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-articles", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-standard/merge", "@teacss/preset-icons", "@teacss/preset-icons/merge", "@teacss/preset-shortcuts"],
   },
   sourcemap: false,
   treeshake: true,

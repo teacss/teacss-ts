@@ -23,10 +23,11 @@ consumers use its resolved config and source-dependency list.
 ```
 
 The official preset roots have short names: `@preset "standard";`,
-`@preset "articles";`, and `@preset "icons";`. They resolve from either the
-application-facing `teacss` package or the matching scoped preset package. The
-articles short name maps to `@teacss/preset-articles`. Explicit package and
-local-file specifiers remain supported.
+`@preset "articles";`, `@preset "icons";`, and `@preset "shortcuts";`. They
+resolve from either the application-facing `teacss` package or the matching
+scoped preset package. The shortcuts short name maps to
+`@teacss/preset-shortcuts`; it does not enable Standard implicitly. Explicit
+package and local-file specifiers remain supported.
 
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";

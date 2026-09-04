@@ -164,8 +164,10 @@ while the class form is `icon:lucide-sun`.
 ## Shortcuts
 
 Standard owns no shortcuts; applications and integrations define them through
-Core's syntax-neutral custom shortcut mechanism. A condition on a shortcut applies to
-the shortcut selector itself—it does not distribute into the shortcut body.
+Core's syntax-neutral custom shortcut mechanism. Projects that want TeaCSS's
+optional structural catalogue select `@preset "shortcuts"` separately; see
+[presets](presets.md#structural-shortcuts). A condition on a shortcut applies
+to the shortcut selector itself—it does not distribute into the shortcut body.
 Use a local group when distribution is required.
 
 Applications declare their own with `@shortcut` — in the CSS entry, in a

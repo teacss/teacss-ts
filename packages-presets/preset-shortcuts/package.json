@@ -1,7 +1,7 @@
 {
-  "name": "@teacss/shortcuts",
+  "name": "@teacss/preset-shortcuts",
   "version": "0.4.7",
-  "description": "TeaCSS structural component shortcut catalogue.",
+  "description": "TeaCSS structural component shortcut preset.",
   "homepage": "https://css.teasim.com",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
@@ -14,18 +14,19 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "src/**/*.css",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown --config tsdown.config.mts",
+    "build": "bun run ../../scripts/gen-preset-shortcuts.mjs --check && bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
     "dev": "tsdown --watch --config tsdown.config.mts",
     "prepack": "bun run build"
   },
+  "dependencies": {
+    "@teacss/core": "workspace:*"
+  },
   "devDependencies": {
-    "@teacss/config": "0.4.7",
-    "teacss": "0.4.7"
+    "@teacss/preset-standard": "workspace:*"
   },
   "engines": {
     "node": ">=22.12.0"

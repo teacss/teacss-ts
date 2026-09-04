@@ -33,12 +33,12 @@
       "@teacss/postcss",
       "@teacss/preset-articles",
       "@teacss/preset-icons",
+      "@teacss/preset-shortcuts",
       "@teacss/preset-standard",
       "@teacss/rsbuild",
       "@teacss/rule-helpers",
       "@teacss/runtime",
       "@teacss/storybooks",
-      "@teacss/shortcuts",
       "@teacss/vite",
       "@teacss/vscode",
       "teacss"
