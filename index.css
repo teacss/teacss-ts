@@ -3,15 +3,14 @@
 @preset "articles";
 @shortcut story-visually-hidden "pos:absolute w:1px h:1px p:0 m:-1px overflow:hidden clip-path:[inset(50%)] white-space:nowrap border-width:0";
 @source "./stories/**/*.{js,ts,jsx,tsx}";
-@source "./packages-integrations/shortcuts/src/**/*.stories.tsx";
 @source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";
 @source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";
-@source "!./stories/**/*.stories.tsx";
+@source "!./stories/{articles,concept,icons,standard}/**/*.stories.tsx";
 @source "!./stories/**/*.test.{ts,tsx}";
-@source "!./stories/_vocab/categories.ts";
-@source "!./stories/colors/ColorsPalette.tsx";
-@source "!./stories/conditions/ConditionsReference.tsx";
-@source "!./stories/syntax/syntax.examples.ts";
+@source "!./stories/standard/_vocab/categories.ts";
+@source "!./stories/concept/colors/ColorsPalette.tsx";
+@source "!./stories/standard/conditions/ConditionsReference.tsx";
+@source "!./stories/concept/syntax/syntax.examples.ts";
 @import "./packages-integrations/shortcuts/src/index.css";
 @teacss;
 

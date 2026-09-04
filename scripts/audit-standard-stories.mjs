@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { categories } from "../stories/_vocab/categories.ts";
-import { parseStandardStories } from "../stories/_vocab/standardStorySource.ts";
-import tables from "../stories/_vocab/tables.generated.ts";
+import { categories } from "../stories/standard/_vocab/categories.ts";
+import { parseStandardStories } from "../stories/standard/_vocab/standardStorySource.ts";
+import tables from "../stories/standard/_vocab/tables.generated.ts";
 
 const colorCssRe = /(?:^|-)color:|var\(--color-|color-mix\(|currentColor|#[0-9a-fA-F]{3,8}\b|(?:rgb|hsl|lab|lch|oklab|oklch)\(/;
 const lengthCssRe =
@@ -26,7 +26,7 @@ function referenceProfileFor(property, rows) {
 }
 
 function storyPathFor(root, category) {
-  return join(root, "stories", category, `${category}.stories.tsx`);
+  return join(root, "stories", "standard", category, `${category}.stories.tsx`);
 }
 
 export function createStandardStoryAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables, readFile = readFileSync, fileExists = existsSync } = {}) {

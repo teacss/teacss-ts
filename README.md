@@ -137,6 +137,11 @@ complete workflow and other supported build systems.
 │   ├── react-tailwind/
 │   └── react-vite/
 ├── stories/
+│   ├── articles/
+│   ├── concept/
+│   ├── icons/
+│   ├── shortcuts/
+│   └── standard/
 └── scripts/
 ```
 

@@ -5,10 +5,10 @@ import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
 import { w3cCssPropertyAliases } from "@teacss/storybooks/standard/w3cCssPropertyAliases";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { categories } from "../stories/_vocab/categories.ts";
-import { parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
-import tables from "../stories/_vocab/tables.generated.ts";
-import { directReferenceRows } from "../stories/_vocab/vocabRender.tsx";
+import { categories } from "../stories/standard/_vocab/categories.ts";
+import { parseStandardStoryExports } from "../stories/standard/_vocab/standardStorySource.ts";
+import tables from "../stories/standard/_vocab/tables.generated.ts";
+import { directReferenceRows } from "../stories/standard/_vocab/vocabRender.tsx";
 import { decodeRenderedHtml } from "./rendered-html.mjs";
 import { loadedStoryContext } from "./story-loaders.mjs";
 
@@ -87,14 +87,14 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-icon-cell=", count: 2_000 }],
   },
   {
-    storyPath: "stories/bases/bases.stories.tsx",
+    storyPath: "stories/standard/bases/bases.stories.tsx",
     exportName: "Condition",
     displayName: "condition",
     profile: "reference",
     requiredText: ["Pseudo-classes", "Pseudo-elements", "Selector conditions", "at-rule conditions", "Combining conditions"],
   },
   {
-    storyPath: "stories/bases/bases.stories.tsx",
+    storyPath: "stories/standard/bases/bases.stories.tsx",
     exportName: "Responsive",
     displayName: "responsive",
     profile: "reference",
@@ -102,7 +102,7 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
   },
   {
-    storyPath: "stories/themes/themes.stories.tsx",
+    storyPath: "stories/standard/themes/themes.stories.tsx",
     exportName: "ThemeVariants",
     displayName: "theme variants",
     profile: "reference",
@@ -111,7 +111,7 @@ const companionStories = [
     requiredText: ["Declare variants in the CSS entry", "Activate with one class", "Emitted shape", "@custom theme ocean", "theme-ocean"],
   },
   {
-    storyPath: "stories/gradients/gradients.stories.tsx",
+    storyPath: "stories/standard/gradients/gradients.stories.tsx",
     exportName: "CommonGradient",
     displayName: "common-gradient",
     profile: "reference",
@@ -119,7 +119,7 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-common-gradient-example-row", count: 2 }],
   },
   {
-    storyPath: "stories/syntax/syntax.stories.tsx",
+    storyPath: "stories/concept/syntax/syntax.stories.tsx",
     exportName: "Syntax",
     displayName: "syntax",
     profile: "reference",
@@ -131,7 +131,7 @@ const companionStories = [
     ],
   },
   {
-    storyPath: "stories/colors/colors.stories.tsx",
+    storyPath: "stories/concept/colors/colors.stories.tsx",
     exportName: "Palette",
     displayName: "palette",
     profile: "reference",
@@ -152,8 +152,8 @@ const companionStories = [
     minimumCodeSamples: 10,
   },
   { storyPath: "stories/concept/w3c-properties.stories.tsx", exportName: "Coverage", displayName: "coverage", profile: "coverage" },
-  { storyPath: "stories/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
-  { storyPath: "stories/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
+  { storyPath: "stories/concept/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
+  { storyPath: "stories/concept/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
 ];
 
 function textContent(value) {
@@ -298,7 +298,7 @@ async function discoverStoryExports(root) {
     }
   }
 
-  visit(resolve(root, "stories"));
+  for (const group of ["articles", "concept", "icons", "standard"]) visit(resolve(root, "stories", group));
   const storyExports = [];
   for (const storyPath of storyPaths) {
     const relativePath = storyPath.slice(root.length + 1);
@@ -324,7 +324,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
   const pages = [];
 
   for (const category of Object.keys(categoriesInput)) {
-    const storyPath = resolve(root, "stories", category, `${category}.stories.tsx`);
+    const storyPath = resolve(root, "stories", "standard", category, `${category}.stories.tsx`);
     const source = readFileSync(storyPath, "utf8");
     const storyExports = parseStandardStoryExports(source);
     const module = await import(pathToFileURL(storyPath).href);
@@ -337,7 +337,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
       const kind = categoriesInput[category].find((page) => page.property === storyExport.property && page.kind != null)?.kind ?? "direct";
       const displayName = story?.name ?? storyExport.property;
       const html = story?.render ? await renderStory(story) : "";
-      if (story?.render) onRenderedStory?.({ storyPath: `stories/${category}/${category}.stories.tsx`, exportName: storyExport.exportName, html });
+      if (story?.render) onRenderedStory?.({ storyPath: `stories/standard/${category}/${category}.stories.tsx`, exportName: storyExport.exportName, html });
       const referenceValues = directReferenceRows(rows).map((row) => row.class);
       const issues = inspectRenderedStory({
         category,
@@ -353,7 +353,7 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
 
       pages.push({
         kind: "property",
-        storyPath: `stories/${category}/${category}.stories.tsx`,
+        storyPath: `stories/standard/${category}/${category}.stories.tsx`,
         category,
         property: storyExport.property,
         displayName,

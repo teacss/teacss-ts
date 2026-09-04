@@ -3,8 +3,8 @@ import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas"
 import { type ReactNode, useState } from "react";
 // Import static condition data without pulling resolver or core runtime code
 // into the browser bundle.
-import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/vocabulary";
-import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME } from "../syntax/syntaxColors";
+import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../../packages-presets/preset-standard/src/conditions/vocabulary";
+import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME } from "../../concept/syntax/syntaxColors";
 import { conditionsReferenceSourceHint } from "./ConditionsReference.source";
 
 // A reference for the whole `@` condition axis. Most rows are sourced directly

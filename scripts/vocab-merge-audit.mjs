@@ -270,7 +270,7 @@ export async function auditVocabularyMergeTables(tables) {
 }
 
 export async function runVocabularyMergeAuditCheck() {
-  const tables = (await import("../stories/_vocab/tables.generated.ts")).default;
+  const tables = (await import("../stories/standard/_vocab/tables.generated.ts")).default;
   const { corpus, result } = await auditVocabularyMergeTables(tables);
   const relationCounts = {};
   for (const record of corpus) relationCounts[record.relation] = (relationCounts[record.relation] ?? 0) + 1;

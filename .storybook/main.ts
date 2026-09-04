@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
 import type { StorybookConfig } from "storybook-react-rsbuild";
-import { parseDirectStandardStoryExports } from "../stories/_vocab/standardStorySource";
+import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/standardStorySource";
 
 const storybookAliases = {
   "#.storybook/preview$": fileURLToPath(new URL("./preview.tsx", import.meta.url)),
@@ -84,9 +84,9 @@ const legacyStoryRedirectScript = `
 const config: StorybookConfig = {
   title: "css.teasim.com",
 
-  stories: ["../stories/**/*.stories.tsx", "../packages-integrations/shortcuts/src/**/*.stories.tsx"],
+  stories: ["../stories/**/*.stories.tsx"],
 
-  staticDirs: [{ from: "../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
+  staticDirs: [{ from: "../stories/standard/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
 
   addons: ["@storybook/addon-themes"],
 

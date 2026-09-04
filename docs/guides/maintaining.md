@@ -32,7 +32,7 @@ Standard vocabulary, autocomplete, and the published property reference share
 one executable contract. Keep all four directions green when changing a rule:
 
 - `bun run gen:vocab --check` expands the authored groups in
-  `stories/_vocab/categories.ts` and rejects every representative token that
+  `stories/standard/_vocab/categories.ts` and rejects every representative token that
   emits no CSS.
 - `scripts/preset-autocomplete.test.mjs` requires every published value prefix
   to return at least one autocomplete result.

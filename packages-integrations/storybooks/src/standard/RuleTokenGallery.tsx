@@ -1,6 +1,6 @@
 import { isValidElement, type ReactNode, useState } from "react";
-import { formatCss } from "../../../../stories/_vocab/formatCss";
-import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../../../../stories/syntax/syntaxColors";
+import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../../../../stories/concept/syntax/syntaxColors";
+import { formatCss } from "../../../../stories/standard/_vocab/formatCss";
 import { HighlightedCode } from "./CodeHighlight";
 import { explainCssDeclarations } from "./cssValueLearning";
 import { useStandardExamplesContext } from "./DemoCanvas";

@@ -25,9 +25,6 @@
   },
   "devDependencies": {
     "@teacss/config": "0.4.7",
-    "@teacss/storybooks": "workspace:*",
-    "lucide-react": "^1.41.0",
-    "react": "^19.2.8",
     "teacss": "0.4.7"
   },
   "engines": {

@@ -25,4 +25,5 @@ bare, semantic `@shortcut` declarations; this move does not change its shortcut
 names or emitted CSS.
 
 `@teacss/storybooks` is not a public runtime dependency. It exists only to share
-Storybook specimens and interaction helpers within this repository.
+Storybook presentation and interaction helpers within this repository; the
+specimens themselves live under the root `stories/` groups.

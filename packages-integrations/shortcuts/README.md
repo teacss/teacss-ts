@@ -313,7 +313,8 @@ composes `control-disabled` and then writes a native-disabled cursor.
 ## Documentation
 
 Every class has a specimen. The unified `shortcuts/*` Storybook group provides one story
-per source file from the internal `commons/` and `components/` directories, written as
+per source file under the root `stories/shortcuts/commons/` and
+`stories/shortcuts/components/` directories, written as
 plain markup carrying the structural class plus the
 colour utilities a consumer would write on the element — because that pairing is the
 model, and because the package ships no components to build a story from.

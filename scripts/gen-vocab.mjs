@@ -1,7 +1,7 @@
 // Generate the vocabulary reference tables from the preset — the single source
-// of truth. Reads the authored per-category mapping (stories/_vocab/categories.ts),
+// of truth. Reads the authored per-category mapping (stories/standard/_vocab/categories.ts),
 // expands every value to a token, runs each through presetStandard, and writes
-// the emitted CSS to category-scoped files under stories/_vocab/tables.generated,
+// the emitted CSS to category-scoped files under stories/standard/_vocab/tables.generated,
 // the Node/Bun aggregate and browser loader modules, metadata, and the static
 // typography scanner hint.
 //
@@ -12,22 +12,22 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { globalKeywords } from "@teacss/preset-standard/constants";
-import { categories } from "../stories/_vocab/categories.ts";
-import { declsOf } from "../stories/_vocab/declsOf.ts";
+import { categories } from "../stories/standard/_vocab/categories.ts";
+import { declsOf } from "../stories/standard/_vocab/declsOf.ts";
 
-const TABLES_DIR = "stories/_vocab/tables.generated";
-const TABLES_INDEX_OUT = "stories/_vocab/tables.generated.ts";
-const TABLE_LOADERS_OUT = "stories/_vocab/tableLoaders.generated.ts";
-const LEGACY_TABLES_OUT = "stories/_vocab/tables.generated.json";
-const METADATA_OUT = "stories/_vocab/metadata.generated.json";
-const TYPOGRAPHY_SOURCE_OUT = "stories/typography/typographyExampleSource.generated.ts";
+const TABLES_DIR = "stories/standard/_vocab/tables.generated";
+const TABLES_INDEX_OUT = "stories/standard/_vocab/tables.generated.ts";
+const TABLE_LOADERS_OUT = "stories/standard/_vocab/tableLoaders.generated.ts";
+const LEGACY_TABLES_OUT = "stories/standard/_vocab/tables.generated.json";
+const METADATA_OUT = "stories/standard/_vocab/metadata.generated.json";
+const TYPOGRAPHY_SOURCE_OUT = "stories/standard/typography/typographyExampleSource.generated.ts";
 const MAX_UTILITY_DECLARATIONS_LENGTH = 2000;
 const GLOBAL_KEYWORDS = new Set(globalKeywords);
 const FORM_PROBE_VALUES = { arbitrary: "[inherit]", variable: "$__teacss_vocab_probe", global: "inherit" };
 const check = process.argv.includes("--check");
 
 // Reduce the generated CSS to the utility's own declarations: take the last
-// `{ … }` block — see `stories/_vocab/declsOf.ts` (shared with the parity test).
+// `{ … }` block — see `stories/standard/_vocab/declsOf.ts` (shared with the parity test).
 
 const gen = await createGenerator({ presets: [presetStandard()] });
 const out = {};

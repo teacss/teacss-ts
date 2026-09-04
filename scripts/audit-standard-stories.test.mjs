@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { ruleGroups } from "../packages-presets/preset-standard/src/rules/index.ts";
-import { categories } from "../stories/_vocab/categories.ts";
-import { parseDirectStandardStoryExports, parseStandardStories, parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
+import { categories } from "../stories/standard/_vocab/categories.ts";
+import { parseDirectStandardStoryExports, parseStandardStories, parseStandardStoryExports } from "../stories/standard/_vocab/standardStorySource.ts";
 import { createStandardStoryAudit, hasStandardStoryAuditFailures, uniqueProperties } from "./audit-standard-stories.mjs";
 
 describe("audit-standard-stories", () => {
@@ -91,7 +91,7 @@ describe("audit-standard-stories", () => {
 
   it("keeps spacing space before inset in vocabulary and Storybook navigation", () => {
     const properties = uniqueProperties(categories.spacing);
-    const stories = parseStandardStories(readFileSync(new URL("../stories/spacing/spacing.stories.tsx", import.meta.url), "utf8"));
+    const stories = parseStandardStories(readFileSync(new URL("../stories/standard/spacing/spacing.stories.tsx", import.meta.url), "utf8"));
 
     expect(properties[0]).toEqual("padding");
     expect(properties[1]).toEqual("margin");
@@ -106,7 +106,7 @@ describe("audit-standard-stories", () => {
 
   it("keeps grid-template-areas before grid-template-columns in vocabulary and Storybook navigation", () => {
     const properties = uniqueProperties(categories.grids);
-    const stories = parseStandardStories(readFileSync(new URL("../stories/grids/grids.stories.tsx", import.meta.url), "utf8"));
+    const stories = parseStandardStories(readFileSync(new URL("../stories/standard/grids/grids.stories.tsx", import.meta.url), "utf8"));
 
     expect(properties[0]).toEqual("grid-areas");
     expect(properties[1]).toEqual("grid-columns");
@@ -118,7 +118,7 @@ describe("audit-standard-stories", () => {
   it("places visual surface groups immediately before containments in vocabulary and Storybook navigation", () => {
     const categoriesOrder = Object.keys(categories);
     const containmentsIndex = categoriesOrder.indexOf("containments");
-    const storySource = readFileSync(new URL("../stories/gradients/gradients.stories.tsx", import.meta.url), "utf8");
+    const storySource = readFileSync(new URL("../stories/standard/gradients/gradients.stories.tsx", import.meta.url), "utf8");
     const stories = parseStandardStories(storySource);
 
     expect(categoriesOrder.slice(containmentsIndex - 6, containmentsIndex + 1)).toEqual(["gradients", "backgrounds", "masking", "borders", "outlines", "dividers", "containments"]);
@@ -135,7 +135,7 @@ describe("audit-standard-stories", () => {
 
   it("merges gap and rule axis variants into their parent Storybook pages", () => {
     const properties = uniqueProperties(categories.gutters);
-    const storySource = readFileSync(new URL("../stories/gutters/gutters.stories.tsx", import.meta.url), "utf8");
+    const storySource = readFileSync(new URL("../stories/standard/gutters/gutters.stories.tsx", import.meta.url), "utf8");
     const stories = parseStandardStories(storySource);
 
     expect(properties[0]).toEqual("gap");
@@ -173,7 +173,7 @@ describe("audit-standard-stories", () => {
 
   it("keeps contain intrinsic pages named by emitted CSS properties", () => {
     const properties = uniqueProperties(categories.containments);
-    const storySource = readFileSync(new URL("../stories/containments/containments.stories.tsx", import.meta.url), "utf8");
+    const storySource = readFileSync(new URL("../stories/standard/containments/containments.stories.tsx", import.meta.url), "utf8");
     const stories = parseStandardStories(storySource);
 
     expect(properties[4]).toEqual("contain-intrinsic-width");
@@ -189,7 +189,7 @@ describe("audit-standard-stories", () => {
 
   it("keeps timeline longhands while dropping timeline shorthand pages", () => {
     const properties = uniqueProperties(categories.scrolling);
-    const stories = parseStandardStories(readFileSync(new URL("../stories/scrolling/scrolling.stories.tsx", import.meta.url), "utf8"));
+    const stories = parseStandardStories(readFileSync(new URL("../stories/standard/scrolling/scrolling.stories.tsx", import.meta.url), "utf8"));
 
     expect(properties.includes("scroll-timeline")).toEqual(false);
     expect(properties.includes("view-timeline")).toEqual(false);
@@ -204,7 +204,7 @@ describe("audit-standard-stories", () => {
 
   it("exposes the box-shadow whole-surface escape while keeping its longhands Planned", () => {
     const properties = uniqueProperties(categories.shadows);
-    const stories = parseStandardStories(readFileSync(new URL("../stories/shadows/shadows.stories.tsx", import.meta.url), "utf8"));
+    const stories = parseStandardStories(readFileSync(new URL("../stories/standard/shadows/shadows.stories.tsx", import.meta.url), "utf8"));
 
     expect(properties[0]).toEqual("shadow");
     expect(properties[1]).toEqual("shadow-color");

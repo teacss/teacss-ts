@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { existsSync, readFileSync } from "node:fs";
-import { categories } from "../stories/_vocab/categories.ts";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { categories } from "../stories/standard/_vocab/categories.ts";
 
 describe("Storybook manager config", () => {
   it("uses a compact global sidebar width", () => {
@@ -48,14 +48,36 @@ describe("Storybook preview config", () => {
   it("loads only canonical TSX story files", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('stories: ["../stories/**/*.stories.tsx", "../packages-integrations/shortcuts/src/**/*.stories.tsx"]');
+    expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
+    expect(source).not.toContain("packages-integrations/shortcuts/src/**/*.stories.tsx");
     expect(source).toContain("test: /\\.stories\\.tsx$/");
+  });
+
+  it("organizes every Storybook source under the five public groups", () => {
+    const groups = readdirSync("stories", { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+    const shortcutPackageStories = ["commons", "components"].flatMap((group) => readdirSync(`packages-integrations/shortcuts/src/${group}`).filter((name) => name.endsWith(".stories.tsx")));
+    const misplacedStories = readdirSync("stories", { recursive: true })
+      .filter((path) => typeof path === "string" && path.endsWith(".stories.tsx"))
+      .flatMap((path) => {
+        const group = path.split(/[\\/]/u)[0];
+        const title = /title:\s*"([^"]+)"/u.exec(readFileSync(`stories/${path}`, "utf8"))?.[1];
+        return title?.startsWith(`${group}/`) ? [] : [{ path, title }];
+      });
+
+    expect(groups).toEqual(["articles", "concept", "icons", "shortcuts", "standard"]);
+    expect(shortcutPackageStories).toEqual([]);
+    expect(misplacedStories).toEqual([]);
   });
 
   it("scans structural stories and their shared presentation helpers", () => {
     const source = readFileSync("index.css", "utf8");
 
-    expect(source).toContain('@source "./packages-integrations/shortcuts/src/**/*.stories.tsx";');
+    expect(source).not.toContain('@source "./packages-integrations/shortcuts/src/**/*.stories.tsx";');
+    expect(source).toContain('@source "!./stories/{articles,concept,icons,standard}/**/*.stories.tsx";');
+    expect(source).not.toContain('@source "!./stories/**/*.stories.tsx";');
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
     expect(source).toContain('@import "./packages-integrations/shortcuts/src/index.css";');
@@ -104,7 +126,7 @@ describe("Storybook preview config", () => {
   it("ships bundled font licenses with the static Storybook artifact", () => {
     const mainSource = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(mainSource).toContain('../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses"');
+    expect(mainSource).toContain('../stories/standard/fonts/fixtures/licenses", to: "/font-fixture-licenses"');
   });
 
   it("runs structural and learning audits before building Storybook", () => {

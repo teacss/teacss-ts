@@ -1,7 +1,7 @@
 import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
 import { type CSSProperties, useState } from "react";
-import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
-import { modes } from "../../packages-presets/preset-standard/src/themes/modes";
+import { colors } from "../../../packages-presets/preset-standard/src/themes/colors";
+import { modes } from "../../../packages-presets/preset-standard/src/themes/modes";
 
 // A Radix-style color reference (radix-ui.com/colors): every named family as a
 // 12-step row, rendered from the palette source. Light/dark is driven by the

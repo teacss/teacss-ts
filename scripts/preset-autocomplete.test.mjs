@@ -4,7 +4,7 @@ import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
 import { presetArticles } from "@teacss/preset-articles";
 import { presetStandard } from "@teacss/preset-standard";
-import { categories } from "../stories/_vocab/categories.ts";
+import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generatorPromise = createGenerator({ presets: [presetStandard()] });
 // Shared across the enumerate-based tests: building the full suggestion index is

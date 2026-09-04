@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "@teacss/storybooks/testing";
-import { animation } from "../../packages-presets/preset-standard/src/themes/animation";
+import { animation } from "../../../packages-presets/preset-standard/src/themes/animation";
 import { AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo } from "./AnimationAuthoredDemo";
 import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 import { animationThemeSourceTokens } from "./AnimationTheme.source";

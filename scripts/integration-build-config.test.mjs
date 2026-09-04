@@ -35,7 +35,9 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["@teacss/shortcuts"]).toEqual(["./packages-integrations/shortcuts/src/index.ts"]);
     expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks"]).toEqual(["./packages-integrations/storybooks/src/index.ts"]);
     expect(shortcutsManifest.publishConfig).toEqual({ access: "public" });
-    expect(shortcutsManifest.devDependencies["@teacss/storybooks"]).toEqual("workspace:*");
+    expect(shortcutsManifest.devDependencies["@teacss/storybooks"]).toEqual(undefined);
+    expect(shortcutsManifest.devDependencies["lucide-react"]).toEqual(undefined);
+    expect(shortcutsManifest.devDependencies.react).toEqual(undefined);
     expect(storybooksManifest.private).toEqual(true);
   });
 

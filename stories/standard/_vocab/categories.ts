@@ -7,10 +7,10 @@
 // reference page per property. Groups sharing a `property` merge into one page.
 
 import * as c from "@teacss/preset-standard/constants";
-import { animation } from "../../packages-presets/preset-standard/src/themes/animation";
-import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
-import { spacing } from "../../packages-presets/preset-standard/src/themes/spacing";
-import { timing } from "../../packages-presets/preset-standard/src/themes/transition";
+import { animation } from "../../../packages-presets/preset-standard/src/themes/animation";
+import { colors } from "../../../packages-presets/preset-standard/src/themes/colors";
+import { spacing } from "../../../packages-presets/preset-standard/src/themes/spacing";
+import { timing } from "../../../packages-presets/preset-standard/src/themes/transition";
 
 export type VocabGroup = {
   /** Page name for this group — shared values merge into one page (e.g. "width"). */

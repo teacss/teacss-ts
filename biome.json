@@ -12,9 +12,9 @@
       "!**/.vscode/**/*",
       "!**/.next/**/*",
       "!**/.nx/**/*",
-      "!stories/_vocab/tables.generated/**/*",
-      "!stories/_vocab/tables.generated.ts",
-      "!stories/_vocab/tableLoaders.generated.ts",
+      "!stories/standard/_vocab/tables.generated/**/*",
+      "!stories/standard/_vocab/tables.generated.ts",
+      "!stories/standard/_vocab/tableLoaders.generated.ts",
       "!index.css",
       "!examples/**/*.css",
       "!packages-integrations/vscode/demo/**/*.css"
@@ -47,7 +47,7 @@
       }
     },
     {
-      "includes": ["packages-integrations/shortcuts/src/**/*.ts", "packages-integrations/shortcuts/src/**/*.tsx", "!packages-integrations/shortcuts/src/**/*.stories.ts", "!packages-integrations/shortcuts/src/**/*.stories.tsx"],
+      "includes": ["packages-integrations/shortcuts/src/**/*.ts", "packages-integrations/shortcuts/src/**/*.tsx"],
       "linter": {
         "rules": {
           "style": {

@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 
 const SRC = import.meta.dir;
 const ROOT = resolve(SRC, "../../..");
+const STORIES = resolve(ROOT, "stories/shortcuts");
 
 /** One rung under the engine's cap of 5, so a consumer can wrap any name once. */
 const MAX_NESTING = 4;
@@ -137,7 +138,7 @@ function storySources(): string[] {
       else if (entry.name.endsWith(".stories.tsx")) out.push(readFileSync(path, "utf8"));
     }
   };
-  walk(SRC);
+  walk(STORIES);
   return out;
 }
 
@@ -270,7 +271,7 @@ describe("commons shortcut ownership", () => {
   });
 
   test("registers inline-hstack as a documented layout primitive", () => {
-    const story = readFileSync(join(SRC, "commons", "layout.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
 
     expect(shortcuts["inline-hstack"]).toBe("d:inline-flex flex-direction:row align-items:center");
     expect(story).toContain("inline-hstack");
@@ -297,7 +298,7 @@ describe("commons shortcut ownership", () => {
 
     for (const [name, body] of Object.entries(expected)) {
       expect(shortcuts[name]).toBe(body);
-      expect(readFileSync(join(SRC, "commons", stories[name as keyof typeof stories]), "utf8")).toContain(`specimenRow("${name}"`);
+      expect(readFileSync(join(STORIES, "commons", stories[name as keyof typeof stories]), "utf8")).toContain(`specimenRow("${name}"`);
       expect(readme).toMatch(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u"));
     }
 
@@ -319,8 +320,8 @@ describe("commons shortcut ownership", () => {
   test("component stories demonstrate canonical commons fragments", () => {
     const redundant: { file: string; use: string }[] = [];
 
-    for (const file of readdirSync(join(SRC, "components")).filter((name) => name.endsWith(".stories.tsx"))) {
-      const source = readFileSync(join(SRC, "components", file), "utf8");
+    for (const file of readdirSync(join(STORIES, "components")).filter((name) => name.endsWith(".stories.tsx"))) {
+      const source = readFileSync(join(STORIES, "components", file), "utf8");
       const classNames = [...source.matchAll(/<([a-z][\w-]*)\b[^>]*\bclassName=(?:"([^"]*)"|\{`([^`]*)`\}|\{"([^"]*)"\})/gu)].map((match) => ({ body: match[2] ?? match[3] ?? match[4] ?? "", paragraph: match[1] === "p" }));
       const constants = [...source.matchAll(/^const\s+[A-Z][A-Z0-9_]*\s*=\s*"([^"]*)";/gmu)].map((match) => match[1] ?? "");
 
@@ -338,8 +339,8 @@ describe("commons shortcut ownership", () => {
     const helpers = ["plain-list", "heading-inherit"];
     const typographyCss = readFileSync(join(commons, "typography.css"), "utf8");
     const layoutCss = readFileSync(join(commons, "layout.css"), "utf8");
-    const typographyStory = readFileSync(join(commons, "typography.stories.tsx"), "utf8");
-    const layoutStory = readFileSync(join(commons, "layout.stories.tsx"), "utf8");
+    const typographyStory = readFileSync(join(STORIES, "commons", "typography.stories.tsx"), "utf8");
+    const layoutStory = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
     const documentation = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
 
     for (const helper of helpers) {
@@ -399,35 +400,17 @@ describe("catalogue documentation", () => {
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
   });
 
-  test("general foundations keep their CSS and stories together under commons", () => {
+  test("general foundations keep matching CSS and Storybook groups under commons", () => {
     const rootFoundations = readdirSync(SRC, { withFileTypes: true })
       .filter((entry) => entry.isFile() && /^(?:control|layout|type|typography)\./u.test(entry.name))
       .map((entry) => entry.name);
     const commonFiles = readdirSync(join(SRC, "commons")).sort();
-    const commonTitles = commonFiles
-      .filter((file) => file.endsWith(".stories.tsx"))
-      .map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(SRC, "commons", file), "utf8"))?.[1])
-      .sort();
+    const commonStoryFiles = readdirSync(join(STORIES, "commons")).sort();
+    const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);
-    expect(commonFiles).toEqual([
-      "accessibility.css",
-      "accessibility.stories.tsx",
-      "chevron.css",
-      "chevron.stories.tsx",
-      "control.css",
-      "control.stories.tsx",
-      "layout.css",
-      "layout.stories.tsx",
-      "reset.css",
-      "reset.stories.tsx",
-      "skeleton.css",
-      "skeleton.stories.tsx",
-      "transition.css",
-      "transition.stories.tsx",
-      "typography.css",
-      "typography.stories.tsx",
-    ]);
+    expect(commonFiles).toEqual(["accessibility.css", "chevron.css", "control.css", "layout.css", "reset.css", "skeleton.css", "transition.css", "typography.css"]);
+    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
     expect(commonTitles).toEqual(["shortcuts/accessibility", "shortcuts/chevron", "shortcuts/control", "shortcuts/layout", "shortcuts/reset", "shortcuts/skeleton", "shortcuts/transition", "shortcuts/typography"]);
   });
 
@@ -467,9 +450,9 @@ describe("catalogue documentation", () => {
 describe("catalogue correctness", () => {
   test("listbox owns selection primitives outside menu", () => {
     const listbox = readFileSync(join(SRC, "components/listbox.css"), "utf8");
-    const listboxStory = readFileSync(join(SRC, "components/listbox.stories.tsx"), "utf8");
+    const listboxStory = readFileSync(join(STORIES, "components/listbox.stories.tsx"), "utf8");
     const menu = readFileSync(join(SRC, "components/menu.css"), "utf8");
-    const menuStory = readFileSync(join(SRC, "components/menu.stories.tsx"), "utf8");
+    const menuStory = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
     for (const name of ["listbox", "listbox-option", "listbox-group", "listbox-empty"]) {
       expect(listbox).toContain(`@shortcut ${name} `);
@@ -492,7 +475,7 @@ describe("catalogue correctness", () => {
 
     for (const [file, family] of Object.entries(expected)) {
       const css = readFileSync(join(SRC, "components", `${file}.css`), "utf8");
-      const story = readFileSync(join(SRC, "components", `${file}.stories.tsx`), "utf8");
+      const story = readFileSync(join(STORIES, "components", `${file}.stories.tsx`), "utf8");
       for (const name of family) {
         expect(shortcuts[name]).toBeDefined();
         expect(css).toContain(`@shortcut ${name} `);
@@ -502,11 +485,11 @@ describe("catalogue correctness", () => {
   });
 
   test("new component stories preserve native interaction semantics", () => {
-    const popover = readFileSync(join(SRC, "components/popover.stories.tsx"), "utf8");
-    const sheet = readFileSync(join(SRC, "components/sheet.stories.tsx"), "utf8");
-    const pagination = readFileSync(join(SRC, "components/pagination.stories.tsx"), "utf8");
-    const empty = readFileSync(join(SRC, "components/empty.stories.tsx"), "utf8");
-    const prose = readFileSync(join(SRC, "components/prose.stories.tsx"), "utf8");
+    const popover = readFileSync(join(STORIES, "components/popover.stories.tsx"), "utf8");
+    const sheet = readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8");
+    const pagination = readFileSync(join(STORIES, "components/pagination.stories.tsx"), "utf8");
+    const empty = readFileSync(join(STORIES, "components/empty.stories.tsx"), "utf8");
+    const prose = readFileSync(join(STORIES, "components/prose.stories.tsx"), "utf8");
 
     expect(popover).toContain('popover="auto"');
     expect(popover).toContain('popoverTarget="popover-demo"');
@@ -550,7 +533,7 @@ describe("catalogue correctness", () => {
   });
 
   test("avatars replaces the old avatar-group name everywhere", () => {
-    const story = readFileSync(join(SRC, "components/avatar.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
 
     expect(shortcuts.avatars).toContain("inline-hstack");
@@ -562,20 +545,20 @@ describe("catalogue correctness", () => {
   });
 
   test("loaded avatars hide covered fallback initials from assistive technology", () => {
-    const story = readFileSync(join(SRC, "components/avatar.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
 
     expect(story).toMatch(/<span aria-hidden="true" className=\{`avatar-fallback \$\{INITIALS\}`\}>\s*AL\s*<\/span>/u);
   });
 
   test("card specimens use headings for visible card titles", () => {
-    const story = readFileSync(join(SRC, "components/card.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/card.stories.tsx"), "utf8");
 
     expect(story).not.toMatch(/<p className="card-title">/u);
   });
 
   test("alert direction modifiers stay removed", () => {
     const base = shortcuts.alert ?? "";
-    const story = readFileSync(join(SRC, "components/alert.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/alert.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
 
     expect(shortcuts["alert-vertical"]).toBeUndefined();
@@ -598,7 +581,7 @@ describe("catalogue correctness", () => {
   });
 
   test("alert actions stay outside live status regions", () => {
-    const story = readFileSync(join(SRC, "components/alert.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/alert.stories.tsx"), "utf8");
 
     expect(story).not.toMatch(/className=\{`alert[^`]*`\} role="status"/u);
     expect(story).toMatch(/<div role="status">[\s\S]*?<\/div>[\s\S]*?<button/u);
@@ -606,7 +589,7 @@ describe("catalogue correctness", () => {
 
   test("alert specimens use one base-owned icon size", () => {
     const body = shortcuts.alert ?? "";
-    const story = readFileSync(join(SRC, "components/alert.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/alert.stories.tsx"), "utf8");
 
     expect(body).toContain("w:4@[:where(&)>svg]");
     expect(body).toContain("h:4@[:where(&)>svg]");
@@ -646,7 +629,7 @@ describe("catalogue correctness", () => {
   });
 
   test("loading status semantics stay outside the rotating glyph", () => {
-    const story = readFileSync(join(SRC, "components/loading.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/loading.stories.tsx"), "utf8");
 
     expect(story.match(/aria-label="Loading" className="loading-shell" role="status"/gu)?.length).toBe(3);
     expect(story).not.toMatch(/className=\{`loading[^`]*`\} role="status"/u);
@@ -654,7 +637,7 @@ describe("catalogue correctness", () => {
   });
 
   test("list titles use headings inside flow containers", () => {
-    const story = readFileSync(join(SRC, "components/list.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/list.stories.tsx"), "utf8");
 
     expect(story).not.toContain('<span className="list-content">');
     expect(story).not.toContain('<span className="list-title">');
@@ -666,7 +649,7 @@ describe("catalogue correctness", () => {
   });
 
   test("navigation menus expose current pages and valid decorative separators", () => {
-    const story = readFileSync(join(SRC, "components/menu.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
     expect(story).toContain('const SELECTED = "bg-color:$color-accent text-color:$color-foreground font-weight:5x";');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-drafts"/u);
@@ -676,7 +659,7 @@ describe("catalogue correctness", () => {
   });
 
   test("code mockup actions navigate to a real target", () => {
-    const story = readFileSync(join(SRC, "components/mockup.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
 
     expect(story).toContain('href="#mockup-install-command"');
     expect(story).toContain('id="mockup-install-command"');
@@ -684,7 +667,7 @@ describe("catalogue correctness", () => {
   });
 
   test("destructive modal specimens require explicit confirmation", () => {
-    const story = readFileSync(join(SRC, "components/modal.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8");
 
     expect(story.match(/<form[^>]*method="dialog"/gu)?.length).toBe(2);
     expect(story.match(/pattern="Teasim"/gu)?.length).toBe(2);
@@ -694,7 +677,7 @@ describe("catalogue correctness", () => {
   });
 
   test("navbar specimens use named navigation and explicit destinations", () => {
-    const story = readFileSync(join(SRC, "components/navbar.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/navbar.stories.tsx"), "utf8");
 
     expect(story).toContain('<nav aria-label="Primary"');
     expect(story).toContain('<nav aria-label="Account"');
@@ -706,7 +689,7 @@ describe("catalogue correctness", () => {
 
   test("otp inputs stay selectable and expose named groups", () => {
     const body = shortcuts["otp-slot"] ?? "";
-    const story = readFileSync(join(SRC, "components/otp.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/otp.stories.tsx"), "utf8");
 
     expect(body).not.toContain("user-select:none");
     expect(story.match(/<fieldset/gu)?.length).toBe(2);
@@ -715,7 +698,7 @@ describe("catalogue correctness", () => {
   });
 
   test("live progress uses descriptive controls and announces its value", () => {
-    const story = readFileSync(join(SRC, "components/progress.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/progress.stories.tsx"), "utf8");
 
     expect(story).toContain('id="upload-progress"');
     expect(story).toContain('aria-live="polite"');
@@ -727,7 +710,7 @@ describe("catalogue correctness", () => {
   });
 
   test("rail specimens avoid duplicate page landmarks and expose disclosure state", () => {
-    const story = readFileSync(join(SRC, "components/rail.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/rail.stories.tsx"), "utf8");
 
     expect(story).not.toContain("<main");
     expect(story).toContain('aria-controls="rail-sections"');
@@ -739,7 +722,7 @@ describe("catalogue correctness", () => {
   });
 
   test("range specimens align their stated scale and disabled behavior", () => {
-    const story = readFileSync(join(SRC, "components/range.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/range.stories.tsx"), "utf8");
 
     expect(story).toMatch(/defaultValue=\{3\}[^>]*id="range-rating"[^>]*max=\{5\}[^>]*min=\{1\}[^>]*step=\{1\}/u);
     expect(story).toContain('<div aria-hidden="true"');
@@ -748,7 +731,7 @@ describe("catalogue correctness", () => {
 
   test("rating targets remain at least 24px and support boundary keys", () => {
     const body = shortcuts.rating ?? "";
-    const story = readFileSync(join(SRC, "components/rating.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/rating.stories.tsx"), "utf8");
 
     expect(body).not.toMatch(/[wh]:5@/u);
     expect(story).toContain("const SCORES = [1, 2, 3, 4, 5] as const;");
@@ -757,7 +740,7 @@ describe("catalogue correctness", () => {
   });
 
   test("stat specimens use description-list semantics", () => {
-    const story = readFileSync(join(SRC, "components/stat.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/stat.stories.tsx"), "utf8");
 
     expect(story).toContain("<dl");
     expect(story).toContain("<dt");
@@ -766,7 +749,7 @@ describe("catalogue correctness", () => {
   });
 
   test("step specimens expose consumer-ready markup", () => {
-    const story = readFileSync(join(SRC, "components/steps.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/steps.stories.tsx"), "utf8");
 
     expect(story).not.toContain("function Step");
     expect(story).not.toMatch(/<Step\b/u);
@@ -775,7 +758,7 @@ describe("catalogue correctness", () => {
   });
 
   test("swap faces stay out of the accessibility tree", () => {
-    const story = readFileSync(join(SRC, "components/swap.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/swap.stories.tsx"), "utf8");
     const faces = story.match(/className="swap-(?:off|on|indeterminate)[^"]*"/gu) ?? [];
     const hiddenFaces = story.match(/aria-hidden="true" className="swap-(?:off|on|indeterminate)[^"]*"/gu) ?? [];
 
@@ -785,7 +768,7 @@ describe("catalogue correctness", () => {
   });
 
   test("table specimens identify numeric columns and keyboard-scroll regions", () => {
-    const story = readFileSync(join(SRC, "components/table.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/table.stories.tsx"), "utf8");
 
     expect(story.match(/aria-label="Scrollable [^"]+ table"/gu)?.length).toBe(3);
     expect(story.match(/<section aria-label="Scrollable [^"]+ table"[^>]*tabIndex=\{0\}/gu)?.length).toBe(3);
@@ -806,7 +789,7 @@ describe("catalogue correctness", () => {
 
   test("toggle moves its thumb with a compositor-only transition", () => {
     const body = shortcuts.toggle ?? "";
-    const story = readFileSync(join(SRC, "components/toggle.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/toggle.stories.tsx"), "utf8");
 
     expect(body).toContain("w:10.5 h:6");
     expect(body).not.toContain("i-s:[calc(100%_-_0.125rem)]");
@@ -820,13 +803,13 @@ describe("catalogue correctness", () => {
 
   test("mark-based controls only demonstrate complete consumer compositions", () => {
     for (const name of ["checkbox", "radio", "toggle"]) {
-      const story = readFileSync(join(SRC, `components/${name}.stories.tsx`), "utf8");
+      const story = readFileSync(join(STORIES, `components/${name}.stories.tsx`), "utf8");
       expect(story).not.toContain("Without the fill utility");
     }
   });
 
   test("every tab specimen demonstrates the complete interaction contract", () => {
-    const story = readFileSync(join(SRC, "components/tabs.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/tabs.stories.tsx"), "utf8");
     const content = shortcuts["tab-content"] ?? "";
 
     expect(story).not.toContain("aria-pressed");
@@ -845,7 +828,7 @@ describe("catalogue correctness", () => {
   });
 
   test("timeline specimens use ordered lists and decorative connectors", () => {
-    const story = readFileSync(join(SRC, "components/timeline.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/timeline.stories.tsx"), "utf8");
     const connectors = story.match(/<hr\b/gu) ?? [];
     const presentationalConnectors = story.match(/<hr className=\{RULE\} role="presentation"/gu) ?? [];
 
@@ -856,7 +839,7 @@ describe("catalogue correctness", () => {
   });
 
   test("toast dismissal restores focus to its trigger", () => {
-    const story = readFileSync(join(SRC, "components/toast.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/toast.stories.tsx"), "utf8");
 
     expect(story).toContain("const trigger = useRef<HTMLButtonElement>(null);");
     expect(story).toContain("trigger.current?.focus();");
@@ -885,14 +868,14 @@ describe("catalogue correctness", () => {
   });
 
   test("the tooltip specimen keeps hover, focus and Escape on one state", () => {
-    const story = readFileSync(join(SRC, "components/tooltip.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8");
 
     expect(story).toContain('if (!event.currentTarget.matches(":focus")) setOpen(false);');
     expect(story).toContain('if (event.key === "Escape") setOpen(false);');
   });
 
   test("static tooltip specimens use a named render helper and neutral associated anchors", () => {
-    const story = readFileSync(join(SRC, "components/tooltip.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8");
 
     expect(story).toContain("function renderStaticTooltip");
     expect(story).not.toContain("function staticTooltip");
@@ -912,7 +895,7 @@ describe("catalogue correctness", () => {
   });
 
   test("toast actions stay outside live status regions", () => {
-    const story = readFileSync(join(SRC, "components/toast.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/toast.stories.tsx"), "utf8");
 
     expect(story).not.toMatch(/className=\{`alert[^`]*`\} role="status"/u);
     expect(story).toContain('<span className="sr-only" role="status">');
@@ -922,15 +905,15 @@ describe("catalogue correctness", () => {
   });
 
   test("the ARIA switch specimen uses native button activation", () => {
-    const story = readFileSync(join(SRC, "components/toggle.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/toggle.stories.tsx"), "utf8");
 
     expect(story).not.toContain('<span aria-checked="true" aria-label="Aria-checked"');
     expect(story).toMatch(/<button[\s\S]*?aria-checked=\{checked\}[\s\S]*?role="switch"[\s\S]*?type="button"/u);
   });
 
   test("ARIA checked-state specimens do not contradict native inputs", () => {
-    const checkbox = readFileSync(join(SRC, "components/checkbox.stories.tsx"), "utf8");
-    const radio = readFileSync(join(SRC, "components/radio.stories.tsx"), "utf8");
+    const checkbox = readFileSync(join(STORIES, "components/checkbox.stories.tsx"), "utf8");
+    const radio = readFileSync(join(STORIES, "components/radio.stories.tsx"), "utf8");
 
     expect(checkbox).not.toMatch(/<input[^>]*aria-checked/u);
     expect(checkbox).toContain("<button aria-checked={checked}");
@@ -951,7 +934,7 @@ describe("catalogue correctness", () => {
   });
 
   test("the custom meter exposes its value and label", () => {
-    const story = readFileSync(join(SRC, "components/meter.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/meter.stories.tsx"), "utf8");
 
     expect(story).toContain("aria-labelledby={labelId}");
     expect(story).toContain("aria-valuenow={64}");
@@ -959,7 +942,7 @@ describe("catalogue correctness", () => {
   });
 
   test("ARIA-disabled control specimens keep their native button semantics", () => {
-    const stories = ["menu", "tabs"].map((name) => readFileSync(join(SRC, `components/${name}.stories.tsx`), "utf8"));
+    const stories = ["menu", "tabs"].map((name) => readFileSync(join(STORIES, `components/${name}.stories.tsx`), "utf8"));
 
     for (const story of stories) {
       expect(story).not.toMatch(/<span aria-disabled="true" className=\{`(?:menu-action|tab)/u);
@@ -969,17 +952,17 @@ describe("catalogue correctness", () => {
 
   test("ARIA-disabled specimens gate their native activation paths", () => {
     for (const name of ["btn", "checkbox", "dock", "file-input", "menu", "tabs"]) {
-      const story = readFileSync(join(SRC, `components/${name}.stories.tsx`), "utf8");
+      const story = readFileSync(join(STORIES, `components/${name}.stories.tsx`), "utf8");
       expect(story).toContain("blockActivation");
       expect(story).toMatch(/aria-disabled="true"[^>]*onClick=\{blockActivation\}/u);
     }
 
-    const select = readFileSync(join(SRC, "components/select.stories.tsx"), "utf8");
+    const select = readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8");
     expect(select).toMatch(/aria-disabled="true"[^>]*onKeyDown=\{blockActivation\}[^>]*onPointerDown=\{blockActivation\}/u);
   });
 
   test("dock navigation specimens use named landmarks and links", () => {
-    const story = readFileSync(join(SRC, "components/dock.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/dock.stories.tsx"), "utf8");
     const item = shortcuts["dock-item"] ?? "";
 
     expect(story).toContain('<nav aria-label="Primary"');
@@ -992,7 +975,7 @@ describe("catalogue correctness", () => {
   });
 
   test("the live dropdown closes on Escape and restores trigger focus", () => {
-    const story = readFileSync(join(SRC, "components/dropdown.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/dropdown.stories.tsx"), "utf8");
 
     expect(story).toContain("function closeDropdownOnEscape");
     expect(story).toContain('if (event.key !== "Escape") return;');
@@ -1002,7 +985,7 @@ describe("catalogue correctness", () => {
   });
 
   test("the live FAB exposes and restores its action group", () => {
-    const story = readFileSync(join(SRC, "components/fab.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/fab.stories.tsx"), "utf8");
 
     expect(story).toContain("const actionsId = useId();");
     expect(story).toContain("const trigger = useRef<HTMLButtonElement>(null);");
@@ -1015,7 +998,7 @@ describe("catalogue correctness", () => {
   });
 
   test("file upload specimens align visible labels and picker constraints", () => {
-    const story = readFileSync(join(SRC, "components/file-input.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
 
     expect(story).toContain('accept="image/png,image/jpeg"');
     expect(story).toContain('<input className="dropzone-input" type="file" />');
@@ -1024,7 +1007,7 @@ describe("catalogue correctness", () => {
   });
 
   test("identity field specimens expose autofill-ready semantics", () => {
-    const story = readFileSync(join(SRC, "components/field.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/field.stories.tsx"), "utf8");
 
     expect(story.match(/autoComplete="email"/gu)?.length).toBe(4);
     expect(story.match(/name="email"/gu)?.length).toBe(4);
@@ -1039,7 +1022,7 @@ describe("catalogue correctness", () => {
 
   test("base controls preserve hidden state and filter groups are named", () => {
     const control = shortcuts["control-base"] ?? "";
-    const story = readFileSync(join(SRC, "components/filter.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/filter.stories.tsx"), "utf8");
 
     expect(control).toContain("d:none@[[hidden]]");
     expect(story.match(/<fieldset/gu)?.length).toBe(6);
@@ -1049,7 +1032,7 @@ describe("catalogue correctness", () => {
   });
 
   test("every footer navigation landmark has a name", () => {
-    const story = readFileSync(join(SRC, "components/footer.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/footer.stories.tsx"), "utf8");
     const navigationTags = [...story.matchAll(/<nav\b[^>]*>/gu)].map(([tag]) => tag);
 
     expect(navigationTags.length).toBeGreaterThan(0);
@@ -1057,7 +1040,7 @@ describe("catalogue correctness", () => {
   });
 
   test("hero navigation calls to action use links with real targets", () => {
-    const story = readFileSync(join(SRC, "components/hero.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/hero.stories.tsx"), "utf8");
 
     expect(story).toContain('href="#hero-layout"');
     expect(story).toContain('href="#hero-directions"');
@@ -1067,7 +1050,7 @@ describe("catalogue correctness", () => {
   });
 
   test("indicator specimens associate visible status with their targets", () => {
-    const story = readFileSync(join(SRC, "components/indicator.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/indicator.stories.tsx"), "utf8");
 
     expect(story).toContain("const POSITIONS =");
     expect(story).not.toContain("CORNERS");
@@ -1077,7 +1060,7 @@ describe("catalogue correctness", () => {
   });
 
   test("joined choice and field specimens expose state and visible labels", () => {
-    const story = readFileSync(join(SRC, "components/join.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/join.stories.tsx"), "utf8");
 
     expect(story).toContain("function ViewSwitcher");
     expect(story).toContain('<legend className="sr-only">Time range</legend>');
@@ -1090,7 +1073,7 @@ describe("catalogue correctness", () => {
   });
 
   test("carousel control specimens operate their scroll track", () => {
-    const story = readFileSync(join(SRC, "components/carousel.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/carousel.stories.tsx"), "utf8");
 
     expect(story).toContain("function CarouselDemo");
     expect(story).toContain("aria-controls={trackId}");
@@ -1102,7 +1085,7 @@ describe("catalogue correctness", () => {
   });
 
   test("chat conversation specimens expose list semantics", () => {
-    const story = readFileSync(join(SRC, "components/chat.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/chat.stories.tsx"), "utf8");
 
     expect(story).toContain('<ol aria-label="Conversation" className="vstack plain-list');
     expect(story).toContain('<li className="chat chat--start">');
@@ -1114,7 +1097,7 @@ describe("catalogue correctness", () => {
     const generator = await createGenerator(library.config as never);
     const generated = await generator.generate(new Set(["collapse-icon"]), { preflights: false });
     const css = generated.getLayers() ?? "";
-    const story = readFileSync(join(SRC, "components/collapse.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/collapse.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
     const icon = shortcuts["collapse-icon"] ?? "";
 
@@ -1130,7 +1113,7 @@ describe("catalogue correctness", () => {
   });
 
   test("divider specimens use native separators for structural rules", () => {
-    const story = readFileSync(join(SRC, "components/divider.stories.tsx"), "utf8");
+    const story = readFileSync(join(STORIES, "components/divider.stories.tsx"), "utf8");
     const divider = shortcuts.divider ?? "";
 
     expect(divider).toContain("border-width:0");

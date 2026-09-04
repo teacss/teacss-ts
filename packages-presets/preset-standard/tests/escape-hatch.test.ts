@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { categories } from "../../../stories/_vocab/categories";
+import { categories } from "../../../stories/standard/_vocab/categories";
 import { presetStandard } from "../src";
 
 // Every property prefix must accept the escape hatch — `[…]` or `$var` — so a
