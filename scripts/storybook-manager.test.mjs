@@ -86,6 +86,14 @@ describe("Storybook preview config", () => {
     expect(invalidFiles).toEqual([]);
   });
 
+  it("routes Story tests through the shared server renderer", () => {
+    const directRendererImports = readdirSync("stories", { recursive: true })
+      .filter((path) => typeof path === "string" && path.endsWith(".test.tsx"))
+      .filter((path) => readFileSync(`stories/${path}`, "utf8").includes('from "react-dom/server"'));
+
+    expect(directRendererImports).toEqual([]);
+  });
+
   it("scans structural stories and their shared presentation helpers", () => {
     const source = readFileSync("index.css", "utf8");
 

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ForcedColorAdjustDemo } from "./A11yDemo";
 
 describe("accessibility demos", () => {
   it("compares forced-color behavior without pretending ordinary color mode proves it", () => {
-    const html = renderToStaticMarkup(<ForcedColorAdjustDemo />);
+    const html = renderStoryNode(<ForcedColorAdjustDemo />);
 
     expect(html.includes('data-forced-color-sample="auto"')).toEqual(true);
     expect(html.includes('data-forced-color-sample="none"')).toEqual(true);

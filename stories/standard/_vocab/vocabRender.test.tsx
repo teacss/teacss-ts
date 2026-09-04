@@ -1,12 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import tables from "./tables.generated";
 import type { VocabRow, VocabTable } from "./types";
 import { directReferenceRows, GeneratedTokenReference, propRender, referenceRowsWithoutDuplicateEscapes } from "./vocabRender";
 
 function renderProperty(category: string, property: string, table: VocabTable) {
   const render = propRender(category, property);
-  return renderToStaticMarkup(render({}, { loaded: { standardVocabTable: table } }));
+  return renderStoryNode(render({}, { loaded: { standardVocabTable: table } }));
 }
 
 describe("propRender", () => {
@@ -24,7 +24,7 @@ describe("propRender", () => {
 
   it("groups merged gutter references by emitted CSS property", () => {
     const rows = tables.gutters.gap;
-    const html = renderToStaticMarkup(<GeneratedTokenReference category="gutters" property="gap" rows={rows} />);
+    const html = renderStoryNode(<GeneratedTokenReference category="gutters" property="gap" rows={rows} />);
 
     expect(html.includes('data-property="gap"')).toEqual(true);
     expect(html.includes('data-property="column-gap"')).toEqual(true);
@@ -76,7 +76,7 @@ describe("propRender", () => {
   it("surfaces token-level experimental support without demoting the whole page", () => {
     const html = renderProperty("shadows", "text-shadow", tables.shadows);
     const rowsWithoutInlineStatus = (tables.shadows["text-shadow"] as VocabRow[]).map(({ tier: _tier, browserGate: _browserGate, ...row }) => row);
-    const referenceHtml = renderToStaticMarkup(<GeneratedTokenReference category="shadows" property="text-shadow" rows={rowsWithoutInlineStatus} />);
+    const referenceHtml = renderStoryNode(<GeneratedTokenReference category="shadows" property="text-shadow" rows={rowsWithoutInlineStatus} />);
 
     expect(html.includes('data-vocab-tier="stable"')).toEqual(true);
     expect(html.includes("1 experimental token is labeled in Token reference.")).toEqual(true);

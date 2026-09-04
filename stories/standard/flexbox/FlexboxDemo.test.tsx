@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { FlexBasisDemo, FlexDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("shows both axes without reviving the removed shorthand syntax", () => {
-    const html = renderToStaticMarkup(<FlexDirectionDemo />);
+    const html = renderStoryNode(<FlexDirectionDemo />);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes('data-flex-direction-sample="flex-direction:row"')).toEqual(true);
@@ -23,7 +23,7 @@ describe("FlexDirectionDemo", () => {
 
 describe("OrderDemo", () => {
   it("covers semantic, numeric, dynamic, and cascade order forms", () => {
-    const html = renderToStaticMarkup(<OrderDemo />);
+    const html = renderStoryNode(<OrderDemo />);
 
     expect(html.includes('data-order-sample="order:-2 order:0 order:1 order:2"')).toEqual(true);
     expect(html.includes("Semantic shortcuts")).toEqual(true);
@@ -39,7 +39,7 @@ describe("OrderDemo", () => {
 
 describe("FlexShrinkDemo", () => {
   it("compares shrinking with dynamic and cascade forms", () => {
-    const html = renderToStaticMarkup(<FlexShrinkDemo />);
+    const html = renderStoryNode(<FlexShrinkDemo />);
 
     expect(html.includes('data-flex-shrink-sample="flex-shrink:1"')).toEqual(true);
     expect(html.includes('data-flex-shrink-sample="flex-shrink:0"')).toEqual(true);
@@ -57,7 +57,7 @@ describe("FlexShrinkDemo", () => {
 
 describe("FlexGrowDemo", () => {
   it("compares growth with dynamic and cascade forms", () => {
-    const html = renderToStaticMarkup(<FlexGrowDemo />);
+    const html = renderStoryNode(<FlexGrowDemo />);
 
     expect(html.includes('data-flex-grow-sample="flex-grow:1 / flex-grow:2"')).toEqual(true);
     expect(html.includes("flex-grow:[--var]")).toEqual(true);
@@ -73,7 +73,7 @@ describe("FlexGrowDemo", () => {
 
 describe("FlexBasisDemo", () => {
   it("covers intrinsic, token, dynamic, and cascade basis forms", () => {
-    const html = renderToStaticMarkup(<FlexBasisDemo />);
+    const html = renderStoryNode(<FlexBasisDemo />);
 
     expect(html.includes("CSS keywords")).toEqual(true);
     expect(html.includes("Container tokens")).toEqual(true);
@@ -95,7 +95,7 @@ describe("FlexBasisDemo", () => {
 
 describe("FlexWrapDemo", () => {
   it("shows the wrap range without legacy display shorthands", () => {
-    const html = renderToStaticMarkup(<FlexWrapDemo />);
+    const html = renderStoryNode(<FlexWrapDemo />);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.match(/data-flex-wrap-sample=/g)?.length).toEqual(3);
@@ -112,7 +112,7 @@ describe("FlexWrapDemo", () => {
 
 describe("FlexDemo", () => {
   it("teaches normalized numeric and complete flex shorthand forms", () => {
-    const html = renderToStaticMarkup(<FlexDemo />);
+    const html = renderStoryNode(<FlexDemo />);
 
     expect(html.includes('style="outline')).toEqual(false);
     expect(html.includes('style="background')).toEqual(false);
@@ -129,7 +129,7 @@ describe("FlexDemo", () => {
 
 describe("GapDemo", () => {
   it("covers representative broad-gap value forms", () => {
-    const html = renderToStaticMarkup(<GapDemo />);
+    const html = renderStoryNode(<GapDemo />);
 
     expect(html.includes('style="width')).toEqual(false);
     expect(html.includes('style="display')).toEqual(false);

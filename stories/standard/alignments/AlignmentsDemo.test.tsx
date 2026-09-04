@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo, PlaceItemsDemo, PlaceSelfDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
-    const html = renderToStaticMarkup(<JustifyContentDemo />);
+    const html = renderStoryNode(<JustifyContentDemo />);
     const oversizedItem = html.match(/<span class="[^"]*min-w:\[84px\][^"]*"/)?.[0] ?? "";
 
     expect(html.includes('style="')).toEqual(false);
@@ -39,7 +39,7 @@ describe("JustifyContentDemo", () => {
 
 describe("JustifyItemsDemo", () => {
   it("organizes examples across default stretching, item placement, safe overflow, and globals", () => {
-    const html = renderToStaticMarkup(<JustifyItemsDemo />);
+    const html = renderStoryNode(<JustifyItemsDemo />);
     const oversizedItem = html.match(/<span class="[^"]*min-w:\[108px\][^"]*"/)?.[0] ?? "";
 
     expect(html.includes('style="')).toEqual(false);
@@ -68,7 +68,7 @@ describe("JustifyItemsDemo", () => {
 
 describe("JustifySelfDemo", () => {
   it("organizes examples across auto stretching, self placement, safe overflow, and globals", () => {
-    const html = renderToStaticMarkup(<JustifySelfDemo />);
+    const html = renderStoryNode(<JustifySelfDemo />);
     const oversizedItem = html.match(/<span class="[^"]*justify-self:safe-center[^"]*"/)?.[0] ?? "";
 
     expect(html.includes('style="')).toEqual(false);
@@ -97,7 +97,7 @@ describe("JustifySelfDemo", () => {
 
 describe("AlignContentDemo", () => {
   it("organizes examples across wrapped-row packing, distribution, baseline stretching, and globals", () => {
-    const html = renderToStaticMarkup(<AlignContentDemo />);
+    const html = renderStoryNode(<AlignContentDemo />);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Wrapped-row packing")).toEqual(true);
@@ -128,7 +128,7 @@ describe("AlignContentDemo", () => {
 
 describe("AlignItemsDemo", () => {
   it("organizes examples across cross-axis placement, safe overflow, baseline stretching, and globals", () => {
-    const html = renderToStaticMarkup(<AlignItemsDemo />);
+    const html = renderStoryNode(<AlignItemsDemo />);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Cross-axis placement")).toEqual(true);
@@ -160,7 +160,7 @@ describe("AlignItemsDemo", () => {
 
 describe("AlignSelfDemo", () => {
   it("organizes examples across auto stretching, self placement, safe overflow, baseline alignment, and globals", () => {
-    const html = renderToStaticMarkup(<AlignSelfDemo />);
+    const html = renderStoryNode(<AlignSelfDemo />);
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("Auto and stretch")).toEqual(true);
@@ -190,7 +190,7 @@ describe("AlignSelfDemo", () => {
 
 describe("PlaceContentDemo", () => {
   it("organizes examples across two-axis packing, safe overflow, distribution, stretching, and globals", () => {
-    const html = renderToStaticMarkup(<PlaceContentDemo />);
+    const html = renderStoryNode(<PlaceContentDemo />);
     const oversizedItem = html.match(/<span class="[^"]*min-h:\[104px\][^"]*"/)?.[0] ?? "";
 
     expect(html.includes('style="')).toEqual(false);
@@ -222,7 +222,7 @@ describe("PlaceContentDemo", () => {
 
 describe("PlaceItemsDemo", () => {
   it("organizes examples across two-axis item placement, safe overflow, baseline stretching, and globals", () => {
-    const html = renderToStaticMarkup(<PlaceItemsDemo />);
+    const html = renderStoryNode(<PlaceItemsDemo />);
     const oversizedItem = html.match(/<span class="[^"]*min-h:\[84px\][^"]*"/)?.[0] ?? "";
 
     expect(html.includes('style="')).toEqual(false);
@@ -252,7 +252,7 @@ describe("PlaceItemsDemo", () => {
 
 describe("PlaceSelfDemo", () => {
   it("organizes examples across auto stretching, two-axis self placement, safe overflow, and globals", () => {
-    const html = renderToStaticMarkup(<PlaceSelfDemo />);
+    const html = renderStoryNode(<PlaceSelfDemo />);
     const oversizedItem = html.match(/<span class="[^"]*place-self:safe-center[^"]*"/)?.[0] ?? "";
 
     expect(html.includes('style="')).toEqual(false);

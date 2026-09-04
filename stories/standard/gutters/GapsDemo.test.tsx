@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { RuleBreakDemo, RuleColorDemo, RuleDemo, RuleInsetCapDemo, RuleInsetDemo, RuleInsetEndDemo, RuleInsetJunctionDemo, RuleInsetStartDemo, RuleOverlapDemo, RuleStyleDemo, RuleVisibilityItemsDemo, RuleWidthDemo } from "./GapsDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -8,7 +8,7 @@ function countOccurrences(source: string, needle: string) {
 
 describe("RuleDemo", () => {
   it("keeps broad rule examples", () => {
-    const html = renderToStaticMarkup(<RuleDemo />);
+    const html = renderStoryNode(<RuleDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(2);
     expect(html.includes('data-gutter-token="rule"')).toEqual(false);
@@ -26,7 +26,7 @@ describe("RuleDemo", () => {
 
 describe("RuleBreakDemo", () => {
   it("keeps broad rule-break examples", () => {
-    const html = renderToStaticMarkup(<RuleBreakDemo />);
+    const html = renderStoryNode(<RuleBreakDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(3);
     expect(html.includes("rule-break:normal")).toEqual(true);
@@ -41,7 +41,7 @@ describe("RuleBreakDemo", () => {
 
 describe("RuleInsetDemo", () => {
   it("keeps broad rule-inset examples", () => {
-    const html = renderToStaticMarkup(<RuleInsetDemo />);
+    const html = renderStoryNode(<RuleInsetDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(3);
     expect(html.includes("rule-inset:2")).toEqual(true);
@@ -53,10 +53,10 @@ describe("RuleInsetDemo", () => {
 
 describe("Rule inset component demos", () => {
   it("publishes cap and full-junction shorthands without component endpoint pages", () => {
-    const cap = renderToStaticMarkup(<RuleInsetCapDemo />);
-    const junction = renderToStaticMarkup(<RuleInsetJunctionDemo />);
-    const start = renderToStaticMarkup(<RuleInsetStartDemo />);
-    const end = renderToStaticMarkup(<RuleInsetEndDemo />);
+    const cap = renderStoryNode(<RuleInsetCapDemo />);
+    const junction = renderStoryNode(<RuleInsetJunctionDemo />);
+    const start = renderStoryNode(<RuleInsetStartDemo />);
+    const end = renderStoryNode(<RuleInsetEndDemo />);
 
     expect(cap.includes("rule-inset-cap:2")).toEqual(true);
     expect(junction.includes("rule-inset-junction:2")).toEqual(true);
@@ -69,7 +69,7 @@ describe("Rule inset component demos", () => {
 
 describe("RuleVisibilityItemsDemo", () => {
   it("uses the CSS property name and broad rule-vis tokens", () => {
-    const html = renderToStaticMarkup(<RuleVisibilityItemsDemo />);
+    const html = renderStoryNode(<RuleVisibilityItemsDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(3);
     expect(html.includes("rule-visibility-items")).toEqual(true);
@@ -82,7 +82,7 @@ describe("RuleVisibilityItemsDemo", () => {
 
 describe("RuleColorDemo", () => {
   it("keeps broad rule-color examples", () => {
-    const html = renderToStaticMarkup(<RuleColorDemo />);
+    const html = renderStoryNode(<RuleColorDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(3);
     expect(html.includes("rule-color:red-800")).toEqual(true);
@@ -94,7 +94,7 @@ describe("RuleColorDemo", () => {
 
 describe("RuleOverlapDemo", () => {
   it("keeps both paint-order keywords", () => {
-    const html = renderToStaticMarkup(<RuleOverlapDemo />);
+    const html = renderStoryNode(<RuleOverlapDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(2);
     expect(html.includes("rule-overlap:row-over-column")).toEqual(true);
@@ -106,7 +106,7 @@ describe("RuleOverlapDemo", () => {
 
 describe("RuleStyleDemo", () => {
   it("keeps broad rule-style examples", () => {
-    const html = renderToStaticMarkup(<RuleStyleDemo />);
+    const html = renderStoryNode(<RuleStyleDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(3);
     expect(html.includes("rule-style:solid")).toEqual(true);
@@ -118,7 +118,7 @@ describe("RuleStyleDemo", () => {
 
 describe("RuleWidthDemo", () => {
   it("keeps broad rule-width examples", () => {
-    const html = renderToStaticMarkup(<RuleWidthDemo />);
+    const html = renderStoryNode(<RuleWidthDemo />);
 
     expect(countOccurrences(html, 'data-gutter-example-row=""')).toEqual(4);
     expect(html.includes("rule-width:thin")).toEqual(true);

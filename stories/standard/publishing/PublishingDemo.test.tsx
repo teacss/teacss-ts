@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import {
   BookmarkLabelPublishingDemo,
   BookmarkLevelPublishingDemo,
@@ -25,7 +25,7 @@ function countOccurrences(source: string, needle: string) {
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ColumnCountDemo />);
+    const html = renderStoryNode(<ColumnCountDemo />);
 
     expect(html.includes(">Automatic column count</h3>")).toEqual(true);
     expect(html.includes(">Column count scale</h3>")).toEqual(true);
@@ -51,7 +51,7 @@ describe("ColumnCountDemo", () => {
 
 describe("ColumnWidthDemo", () => {
   it("organizes examples across automatic width, generated widths, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ColumnWidthDemo />);
+    const html = renderStoryNode(<ColumnWidthDemo />);
 
     expect(html.includes(">Automatic column width</h3>")).toEqual(true);
     expect(html.includes(">Generated column widths</h3>")).toEqual(true);
@@ -73,7 +73,7 @@ describe("ColumnWidthDemo", () => {
 
 describe("ColumnHeightDemo", () => {
   it("organizes automatic, generated, dynamic, and cascade height forms", () => {
-    const html = renderToStaticMarkup(<ColumnHeightDemo />);
+    const html = renderStoryNode(<ColumnHeightDemo />);
 
     expect(html.includes(">Automatic column height</h3>")).toEqual(true);
     expect(html.includes(">Generated column heights</h3>")).toEqual(true);
@@ -92,7 +92,7 @@ describe("ColumnHeightDemo", () => {
 
 describe("ColumnWrapDemo", () => {
   it("organizes automatic, direction, dynamic, and cascade wrap forms", () => {
-    const html = renderToStaticMarkup(<ColumnWrapDemo />);
+    const html = renderStoryNode(<ColumnWrapDemo />);
 
     expect(html.includes(">Automatic overflow direction</h3>")).toEqual(true);
     expect(html.includes(">Column overflow direction</h3>")).toEqual(true);
@@ -115,7 +115,7 @@ describe("ColumnWrapDemo", () => {
 
 describe("ColumnFillDemo", () => {
   it("organizes examples across fill keywords, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ColumnFillDemo />);
+    const html = renderStoryNode(<ColumnFillDemo />);
 
     expect(html.includes(">Column fill keywords</h3>")).toEqual(true);
     expect(html.includes(">Dynamic column fill</h3>")).toEqual(true);
@@ -138,7 +138,7 @@ describe("ColumnFillDemo", () => {
 
 describe("ColumnSpanPublishingDemo", () => {
   it("organizes examples across span keywords, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ColumnSpanPublishingDemo />);
+    const html = renderStoryNode(<ColumnSpanPublishingDemo />);
 
     expect(html.includes(">Column span keywords</h3>")).toEqual(true);
     expect(html.includes(">Dynamic column span</h3>")).toEqual(true);
@@ -159,7 +159,7 @@ describe("ColumnSpanPublishingDemo", () => {
 
 describe("BoxDecorationBreakPublishingDemo", () => {
   it("organizes examples across fragment keywords and globals", () => {
-    const html = renderToStaticMarkup(<BoxDecorationBreakPublishingDemo />);
+    const html = renderStoryNode(<BoxDecorationBreakPublishingDemo />);
 
     expect(html.includes(">Fragment painting</h3>")).toEqual(true);
     expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
@@ -177,7 +177,7 @@ describe("BoxDecorationBreakPublishingDemo", () => {
 
 describe("PagePublishingDemo", () => {
   it("keeps real page classes on ordinary-flow fallbacks without simulating printed sheets", () => {
-    const html = renderToStaticMarkup(<PagePublishingDemo />);
+    const html = renderStoryNode(<PagePublishingDemo />);
 
     expect(html.includes("page:auto")).toEqual(true);
     expect(html.includes("page:invoice")).toEqual(true);
@@ -196,7 +196,7 @@ describe("PagePublishingDemo", () => {
 
 describe("OrphansDemo", () => {
   it("applies orphans to real prose without drawing a fake fragment break", () => {
-    const html = renderToStaticMarkup(<OrphansDemo />);
+    const html = renderStoryNode(<OrphansDemo />);
 
     expect(html.includes("orphans:2")).toEqual(true);
     expect(html.includes("orphans:3")).toEqual(true);
@@ -212,7 +212,7 @@ describe("OrphansDemo", () => {
 
 describe("WidowsDemo", () => {
   it("applies widows to real prose without drawing a fake fragment break", () => {
-    const html = renderToStaticMarkup(<WidowsDemo />);
+    const html = renderStoryNode(<WidowsDemo />);
 
     expect(html.includes("widows:2")).toEqual(true);
     expect(html.includes("widows:3")).toEqual(true);
@@ -228,7 +228,7 @@ describe("WidowsDemo", () => {
 
 describe("RunningPublishingDemo", () => {
   it("keeps running sources as semantic headings instead of fake page furniture", () => {
-    const html = renderToStaticMarkup(<RunningPublishingDemo />);
+    const html = renderStoryNode(<RunningPublishingDemo />);
 
     expect(html.includes("running:none")).toEqual(true);
     expect(html.includes("running:chapter")).toEqual(true);
@@ -245,7 +245,7 @@ describe("RunningPublishingDemo", () => {
 
 describe("BookmarkLevelPublishingDemo", () => {
   it("keeps bookmark classes on semantic headings without simulating a PDF outline", () => {
-    const html = renderToStaticMarkup(<BookmarkLevelPublishingDemo />);
+    const html = renderStoryNode(<BookmarkLevelPublishingDemo />);
 
     expect(html.includes("bookmark-level:none")).toEqual(true);
     expect(html.includes("bookmark-level:1")).toEqual(true);
@@ -261,7 +261,7 @@ describe("BookmarkLevelPublishingDemo", () => {
 
 describe("BookmarkLabelPublishingDemo", () => {
   it("keeps bookmark label values on semantic headings without inventing generated labels", () => {
-    const html = renderToStaticMarkup(<BookmarkLabelPublishingDemo />);
+    const html = renderStoryNode(<BookmarkLabelPublishingDemo />);
 
     expect(html.includes("bookmark-label:[content(text)]")).toEqual(true);
     expect(html.includes("bookmark-label:[attr(title)]")).toEqual(true);
@@ -276,7 +276,7 @@ describe("BookmarkLabelPublishingDemo", () => {
 
 describe("BookmarkStatePublishingDemo", () => {
   it("uses semantic section titles and spacing-style token families", () => {
-    const html = renderToStaticMarkup(<BookmarkStatePublishingDemo />);
+    const html = renderStoryNode(<BookmarkStatePublishingDemo />);
 
     expect(html.includes(">Open bookmark state</h3>")).toEqual(true);
     expect(html.includes(">Closed bookmark state</h3>")).toEqual(true);
@@ -293,7 +293,7 @@ describe("BookmarkStatePublishingDemo", () => {
 
 describe("FootnoteDisplayPublishingDemo", () => {
   it("keeps footnote display classes on ordinary-flow asides without simulating a footnote area", () => {
-    const html = renderToStaticMarkup(<FootnoteDisplayPublishingDemo />);
+    const html = renderStoryNode(<FootnoteDisplayPublishingDemo />);
 
     expect(html.includes("footnote-display:block")).toEqual(true);
     expect(html.includes("footnote-display:inline")).toEqual(true);
@@ -308,7 +308,7 @@ describe("FootnoteDisplayPublishingDemo", () => {
 
 describe("FootnotePolicyPublishingDemo", () => {
   it("keeps footnote policy classes on ordinary-flow asides without simulating pagination", () => {
-    const html = renderToStaticMarkup(<FootnotePolicyPublishingDemo />);
+    const html = renderStoryNode(<FootnotePolicyPublishingDemo />);
 
     expect(html.includes("footnote-policy:auto")).toEqual(true);
     expect(html.includes("footnote-policy:line")).toEqual(true);

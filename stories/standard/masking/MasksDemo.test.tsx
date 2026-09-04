@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { MaskClipDemo, MaskCompositeDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -8,7 +8,7 @@ function countOccurrences(source: string, needle: string) {
 
 describe("Mask demos", () => {
   it("applies mask-type to real SVG mask elements", () => {
-    const html = renderToStaticMarkup(<MaskTypeDemo />);
+    const html = renderStoryNode(<MaskTypeDemo />);
 
     expect(countOccurrences(html, "<mask")).toEqual(2);
     expect(/id="mask-type-alpha-[^"]+" class="mask-type:alpha"/.test(html)).toEqual(true);
@@ -19,7 +19,7 @@ describe("Mask demos", () => {
   });
 
   it("keeps SVG mask ids unique when the demo is mounted more than once", () => {
-    const html = renderToStaticMarkup(
+    const html = renderStoryNode(
       <>
         <MaskTypeDemo />
         <MaskTypeDemo />
@@ -32,7 +32,7 @@ describe("Mask demos", () => {
   });
 
   it("uses all four mask-composite operators", () => {
-    const html = renderToStaticMarkup(<MaskCompositeDemo />);
+    const html = renderStoryNode(<MaskCompositeDemo />);
 
     expect(countOccurrences(html, 'data-mask-composite-sample=""')).toEqual(4);
     expect(html.includes("mask-composite:add")).toEqual(true);
@@ -42,15 +42,15 @@ describe("Mask demos", () => {
   });
 
   it("uses a visible luminance source when comparing mask modes", () => {
-    const html = renderToStaticMarkup(<MaskModeDemo />);
+    const html = renderStoryNode(<MaskModeDemo />);
 
     expect(html.includes("mask-image:[radial-gradient(circle_at_center,white_0_28%,gray_29%_45%,transparent_55%)]")).toEqual(true);
     expect(html.includes("luminance fades the gray ring")).toEqual(true);
   });
 
   it("uses a non-square intrinsic SVG fixture for mask position and size", () => {
-    const positionHtml = renderToStaticMarkup(<MaskPositionDemo />);
-    const sizeHtml = renderToStaticMarkup(<MaskSizeDemo />);
+    const positionHtml = renderStoryNode(<MaskPositionDemo />);
+    const sizeHtml = renderStoryNode(<MaskSizeDemo />);
 
     expect(countOccurrences(positionHtml, 'data-mask-fixture="intrinsic-asymmetric"')).toEqual(3);
     expect(countOccurrences(sizeHtml, 'data-mask-fixture="intrinsic-asymmetric"')).toEqual(5);
@@ -66,8 +66,8 @@ describe("Mask demos", () => {
   });
 
   it("isolates mask-clip from origin and mask-origin from clip", () => {
-    const clipHtml = renderToStaticMarkup(<MaskClipDemo />);
-    const originHtml = renderToStaticMarkup(<MaskOriginDemo />);
+    const clipHtml = renderStoryNode(<MaskClipDemo />);
+    const originHtml = renderStoryNode(<MaskOriginDemo />);
 
     expect(clipHtml.includes("mask-clip:content-box mask-origin:border-box")).toEqual(true);
     expect(clipHtml.includes("mask-clip:content-box mask-origin:content-box")).toEqual(false);

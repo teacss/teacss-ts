@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ArticlesDemo } from "./ArticlesDemo";
 
 describe("ArticlesDemo", () => {
   it("keeps Core examples focused on one editorial article template", () => {
-    const html = renderToStaticMarkup(<ArticlesDemo />);
+    const html = renderStoryNode(<ArticlesDemo />);
 
     expect(html.includes(">base</h1>")).toEqual(true);
     expect(html.includes('data-article-template=""')).toEqual(true);
@@ -18,7 +18,7 @@ describe("ArticlesDemo", () => {
   });
 
   it("keeps representative semantic content in the article template", () => {
-    const html = renderToStaticMarkup(<ArticlesDemo />);
+    const html = renderStoryNode(<ArticlesDemo />);
 
     expect(html.includes("<h1")).toEqual(true);
     expect(html.includes("<h2")).toEqual(true);

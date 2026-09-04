@@ -1,11 +1,11 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { SyntaxReference } from "./SyntaxReference";
 import segments from "./segments.generated.json";
 
 describe("SyntaxReference", () => {
   it("shows the generated reference by default without collapsible chrome", () => {
-    const html = renderToStaticMarkup(<SyntaxReference />);
+    const html = renderStoryNode(<SyntaxReference />);
 
     expect(html.includes('data-examples-reference="open"')).toEqual(false);
     expect(html.includes("data-syntax-anatomy")).toEqual(false);
@@ -16,7 +16,7 @@ describe("SyntaxReference", () => {
   });
 
   it("presents the grammar as a grouped reference", () => {
-    const html = renderToStaticMarkup(<SyntaxReference />);
+    const html = renderStoryNode(<SyntaxReference />);
 
     expect(html.includes('data-syntax-reference-group="declarations"')).toEqual(true);
     expect(html.includes('data-syntax-reference-group="conditions"')).toEqual(true);
@@ -27,7 +27,7 @@ describe("SyntaxReference", () => {
   });
 
   it("renders tokenizer colors and layout entirely with TeaCSS utilities", () => {
-    const html = renderToStaticMarkup(<SyntaxReference />);
+    const html = renderStoryNode(<SyntaxReference />);
     const tokens = segments.flatMap((section) => section.tokens.map((token) => token.text));
 
     expect(html.includes("<style")).toEqual(false);
@@ -46,7 +46,7 @@ describe("SyntaxReference", () => {
   });
 
   it("keeps the generated reference in the original flat style", () => {
-    const html = renderToStaticMarkup(<SyntaxReference />);
+    const html = renderStoryNode(<SyntaxReference />);
     const sectionClassName = html.match(/class="([^"]*)" data-syntax-section=""/)?.[1] ?? "";
     const tokenClassName = html.match(/class="([^"]*)" data-syntax-token="p:4"/)?.[1] ?? "";
     const total = segments.reduce((count, section) => count + section.tokens.length, 0);

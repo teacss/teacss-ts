@@ -1,14 +1,14 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { OffsetAnchorDemo, OffsetDistanceDemo, OffsetPathDemo, OffsetPositionDemo, OffsetRotateDemo } from "./MotionsDemo";
 
 describe("motion path stories", () => {
   it("keeps all five properties inspectable in stable static path scenes", async () => {
-    const pathHtml = renderToStaticMarkup(<OffsetPathDemo />);
-    const distanceHtml = renderToStaticMarkup(<OffsetDistanceDemo />);
-    const rotateHtml = renderToStaticMarkup(<OffsetRotateDemo />);
-    const anchorHtml = renderToStaticMarkup(<OffsetAnchorDemo />);
-    const positionHtml = renderToStaticMarkup(<OffsetPositionDemo />);
+    const pathHtml = renderStoryNode(<OffsetPathDemo />);
+    const distanceHtml = renderStoryNode(<OffsetDistanceDemo />);
+    const rotateHtml = renderStoryNode(<OffsetRotateDemo />);
+    const anchorHtml = renderStoryNode(<OffsetAnchorDemo />);
+    const positionHtml = renderStoryNode(<OffsetPositionDemo />);
     const transformsSource = await Bun.file(new URL("../transforms/TransformsDemo.tsx", import.meta.url)).text();
 
     expect(pathHtml.includes("offset-path:border-box offset-distance:50%")).toEqual(true);

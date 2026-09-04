@@ -1,11 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainerTypeDemo />);
+    const html = renderStoryNode(<ContainerTypeDemo />);
 
     expect(html.includes("No query container")).toEqual(true);
     expect(html.includes("Inline-size query container")).toEqual(true);
@@ -25,7 +25,7 @@ describe("ContainerTypeDemo", () => {
   });
 
   it("labels scroll-state forms as experimental in the token reference", () => {
-    const html = renderToStaticMarkup(
+    const html = renderStoryNode(
       <DemoAuditModeProvider mode="force-token-reference">
         <ContainerTypeDemo />
       </DemoAuditModeProvider>,
@@ -40,7 +40,7 @@ describe("ContainerTypeDemo", () => {
 
 describe("ContainerNameDemo", () => {
   it("organizes examples across named containers, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainerNameDemo />);
+    const html = renderStoryNode(<ContainerNameDemo />);
 
     expect(html.includes("No named container")).toEqual(true);
     expect(html.includes("Named query containers")).toEqual(true);
@@ -62,7 +62,7 @@ describe("ContainerNameDemo", () => {
 
 describe("ContainIntrinsicWidthDemo", () => {
   it("organizes examples across width placeholders, value forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainIntrinsicWidthDemo />);
+    const html = renderStoryNode(<ContainIntrinsicWidthDemo />);
 
     expect(html.includes(">contain-intrinsic-width</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-w:none contain-intrinsic-w:1c')).toEqual(true);
@@ -94,7 +94,7 @@ describe("ContainIntrinsicWidthDemo", () => {
 
 describe("ContainIntrinsicHeightDemo", () => {
   it("organizes examples across height placeholders, value forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainIntrinsicHeightDemo />);
+    const html = renderStoryNode(<ContainIntrinsicHeightDemo />);
 
     expect(html.includes(">contain-intrinsic-height</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-h:none contain-intrinsic-h:1c')).toEqual(true);
@@ -126,7 +126,7 @@ describe("ContainIntrinsicHeightDemo", () => {
 
 describe("ContainIntrinsicBlockSizeDemo", () => {
   it("organizes examples across block-size placeholders, value forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainIntrinsicBlockSizeDemo />);
+    const html = renderStoryNode(<ContainIntrinsicBlockSizeDemo />);
 
     expect(html.includes(">contain-intrinsic-block-size</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-block-size:none contain-intrinsic-block-size:2c')).toEqual(true);
@@ -158,7 +158,7 @@ describe("ContainIntrinsicBlockSizeDemo", () => {
 
 describe("ContainIntrinsicInlineSizeDemo", () => {
   it("organizes examples across inline-size placeholders, value forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainIntrinsicInlineSizeDemo />);
+    const html = renderStoryNode(<ContainIntrinsicInlineSizeDemo />);
 
     expect(html.includes(">contain-intrinsic-inline-size</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-inline-size:none contain-intrinsic-inline-size:2c')).toEqual(true);
@@ -190,7 +190,7 @@ describe("ContainIntrinsicInlineSizeDemo", () => {
 
 describe("MinIntrinsicSizingDemo", () => {
   it("organizes min-intrinsic-sizing examples inside containments", () => {
-    const html = renderToStaticMarkup(<MinIntrinsicSizingDemo />);
+    const html = renderStoryNode(<MinIntrinsicSizingDemo />);
 
     expect(html.includes('data-min-intrinsic-sizing-example=""')).toEqual(true);
     expect(html.includes('data-min-intrinsic-sizing-scroll-case=""')).toEqual(true);
@@ -204,7 +204,7 @@ describe("MinIntrinsicSizingDemo", () => {
 
 describe("InterpolateSizeDemo", () => {
   it("renders an effective intrinsic size transition example inside containments", () => {
-    const html = renderToStaticMarkup(<InterpolateSizeDemo />);
+    const html = renderStoryNode(<InterpolateSizeDemo />);
 
     expect(html.includes('data-interpolate-size-example=""')).toEqual(true);
     expect(html.includes('data-interpolate-size-toggle=""')).toEqual(true);
@@ -216,7 +216,7 @@ describe("InterpolateSizeDemo", () => {
 
 describe("ContentVisibilityDemo", () => {
   it("organizes examples across rendering states, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContentVisibilityDemo />);
+    const html = renderStoryNode(<ContentVisibilityDemo />);
 
     expect(html.includes("Always rendered")).toEqual(true);
     expect(html.includes("Skipped subtree")).toEqual(true);
@@ -238,7 +238,7 @@ describe("ContentVisibilityDemo", () => {
 
 describe("ContainDemo", () => {
   it("organizes examples across containment keywords, dynamic forms, and globals", () => {
-    const html = renderToStaticMarkup(<ContainDemo />);
+    const html = renderStoryNode(<ContainDemo />);
 
     expect(html.includes("No containment")).toEqual(true);
     expect(html.includes("Full isolation")).toEqual(true);

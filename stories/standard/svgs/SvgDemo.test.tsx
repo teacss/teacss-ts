@@ -1,12 +1,11 @@
 import { describe, expect, it } from "bun:test";
 import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
-import { renderDemo } from "@teacss/storybooks/testing";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo, renderStoryNode } from "@teacss/storybooks/testing";
 import { FillDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
 
 describe("SVG story presentation", () => {
   it("keeps fill color theme tokens intact in an adaptive layout", () => {
-    const html = renderToStaticMarkup(
+    const html = renderStoryNode(
       <DemoAuditModeProvider mode="force-token-reference">
         <FillDemo />
       </DemoAuditModeProvider>,

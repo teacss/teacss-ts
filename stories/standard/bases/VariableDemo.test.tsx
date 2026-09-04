@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { VariableDemo } from "./VariableDemo";
 
 describe("VariableDemo", () => {
   it("uses real parent variable scopes and child consumers", () => {
-    const html = renderToStaticMarkup(<VariableDemo />);
+    const html = renderStoryNode(<VariableDemo />);
 
     expect(html.match(/data-variable-scope=""/g)?.length).toEqual(7);
     expect(html.match(/data-variable-consumer=""/g)?.length).toEqual(10);
@@ -16,7 +16,7 @@ describe("VariableDemo", () => {
   });
 
   it("uses TeaCSS classes instead of inline presentation", () => {
-    const html = renderToStaticMarkup(<VariableDemo />);
+    const html = renderStoryNode(<VariableDemo />);
 
     expect(html.includes("style=")).toEqual(false);
   });

@@ -3,7 +3,7 @@ import { icons as carbon } from "@iconify-json/carbon";
 import { icons as cryptocurrency } from "@iconify-json/cryptocurrency-color";
 import { icons as flagpack } from "@iconify-json/flagpack";
 import { icons as lucide } from "@iconify-json/lucide";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { CarbonDemo } from "./CarbonDemo";
 import { CryptocurrencyDemo } from "./CryptocurrencyDemo";
 import { FlagpackDemo } from "./FlagpackDemo";
@@ -36,7 +36,7 @@ describe("collectionEntries", () => {
 
 describe("icon catalogs", () => {
   it("renders every lucide icon as a copy button carrying the class name", () => {
-    const html = renderToStaticMarkup(<LucideDemo />);
+    const html = renderStoryNode(<LucideDemo />);
     const entries = collectionEntries(lucide);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
@@ -47,7 +47,7 @@ describe("icon catalogs", () => {
   });
 
   it("renders every flagpack icon on its own aspect ratio", () => {
-    const html = renderToStaticMarkup(<FlagpackDemo />);
+    const html = renderStoryNode(<FlagpackDemo />);
     const entries = collectionEntries(flagpack);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
@@ -56,7 +56,7 @@ describe("icon catalogs", () => {
   });
 
   it("renders every crypto icon, including ids starting with a digit", () => {
-    const html = renderToStaticMarkup(<CryptocurrencyDemo />);
+    const html = renderStoryNode(<CryptocurrencyDemo />);
     const entries = collectionEntries(cryptocurrency);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
@@ -68,7 +68,7 @@ describe("icon catalogs", () => {
   });
 
   it("renders every carbon icon", () => {
-    const html = renderToStaticMarkup(<CarbonDemo />);
+    const html = renderStoryNode(<CarbonDemo />);
     const entries = collectionEntries(carbon);
 
     expect((html.match(/<svg/g) ?? []).length).toEqual(entries.length);
@@ -77,7 +77,7 @@ describe("icon catalogs", () => {
   });
 
   it("names an alias after itself and points at what it aliases", () => {
-    const html = renderToStaticMarkup(<LucideDemo />);
+    const html = renderStoryNode(<LucideDemo />);
 
     expect(html.includes('aria-label="icon:lucide-alarm-check — alias of alarm-clock-check"')).toEqual(true);
   });
@@ -85,7 +85,7 @@ describe("icon catalogs", () => {
   // The class name is a tooltip and an accessible name, never a visible label:
   // that is what keeps the grid dense.
   it("shows no class name as visible text", () => {
-    const html = renderToStaticMarkup(<FlagpackDemo />);
+    const html = renderStoryNode(<FlagpackDemo />);
 
     expect(html.includes(">icon:flagpack-")).toEqual(false);
   });

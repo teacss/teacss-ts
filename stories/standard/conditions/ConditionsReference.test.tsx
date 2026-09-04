@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ConditionsReference } from "./ConditionsReference";
 
 const walkthroughToken = "bg-color:red-500@group-hover@hover@md";
@@ -10,7 +10,7 @@ const walkthroughCss = "@media (min-width: 1024px){.group:hover .bg-color\\:red-
 
 describe("ConditionsReference", () => {
   it("parses one complete utility from token parts through normalized output", () => {
-    const html = renderToStaticMarkup(<ConditionsReference />);
+    const html = renderStoryNode(<ConditionsReference />);
 
     expect(html.includes('data-condition-anatomy=""')).toEqual(true);
     expect(html.includes('data-condition-part="property"')).toEqual(true);
@@ -35,7 +35,7 @@ describe("ConditionsReference", () => {
   });
 
   it("groups visible examples by CSS condition family instead of generated selector role", () => {
-    const html = renderToStaticMarkup(<ConditionsReference />);
+    const html = renderStoryNode(<ConditionsReference />);
 
     expect(html.includes('data-condition-learning-path=""')).toEqual(true);
     expect(html.includes('data-condition-learning-step="families"')).toEqual(true);
@@ -68,7 +68,7 @@ describe("ConditionsReference", () => {
   });
 
   it("distinguishes target state from subject state and documents composition boundaries", () => {
-    const html = renderToStaticMarkup(<ConditionsReference />);
+    const html = renderStoryNode(<ConditionsReference />);
 
     expect(html.includes('data-condition-target-compare=""')).toEqual(true);
     expect(html.includes('aria-labelledby="condition-target-comparison-title"')).toEqual(true);
@@ -88,7 +88,7 @@ describe("ConditionsReference", () => {
   });
 
   it("provides a deterministic keyboard-operable relation demo", () => {
-    const html = renderToStaticMarkup(<ConditionsReference />);
+    const html = renderStoryNode(<ConditionsReference />);
 
     expect(html.includes('aria-labelledby="condition-relation-heading"')).toEqual(true);
     expect(html.includes('aria-describedby="condition-relation-description"')).toEqual(true);
@@ -108,7 +108,7 @@ describe("ConditionsReference", () => {
   });
 
   it("groups the reference by condition family and labels each compiled output", () => {
-    const html = renderToStaticMarkup(
+    const html = renderStoryNode(
       <DemoAuditModeProvider mode="force-token-reference">
         <ConditionsReference />
       </DemoAuditModeProvider>,
@@ -134,7 +134,7 @@ describe("ConditionsReference", () => {
   });
 
   it("keeps the Story authored with TeaCSS utilities and source-scannable live classes", () => {
-    const html = renderToStaticMarkup(<ConditionsReference />);
+    const html = renderStoryNode(<ConditionsReference />);
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(' style="')).toEqual(false);

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
-import { renderDemo } from "@teacss/storybooks/testing";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo, renderStoryNode } from "@teacss/storybooks/testing";
 import {
   BorderColorDemo,
   BorderDemo,
@@ -80,7 +79,7 @@ describe("border story presentation", () => {
   });
 
   it("shows canonical directional color forms without repeating the palette", () => {
-    const html = renderToStaticMarkup(
+    const html = renderStoryNode(
       <DemoAuditModeProvider mode="force-token-reference">
         <BorderColorDemo />
       </DemoAuditModeProvider>,

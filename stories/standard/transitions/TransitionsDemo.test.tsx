@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { TransitionBehaviorDemo, TransitionDelayDemo, TransitionDemo, TransitionDurationDemo, TransitionPropertyDemo, TransitionTimingFunctionDemo, ViewTransitionClassDemo, ViewTransitionGroupDemo, ViewTransitionScopeDemo } from "./TransitionsDemo";
 
 describe("TransitionBehaviorDemo", () => {
   it("keeps the trigger present while the discrete child hides", () => {
-    const html = renderToStaticMarkup(<TransitionBehaviorDemo />);
+    const html = renderStoryNode(<TransitionBehaviorDemo />);
 
     expect(html.match(/data-transition-trigger=""/g)?.length).toEqual(2);
     expect(html.match(/<button(?=[^>]*data-transition-trigger="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(2);
@@ -18,7 +18,7 @@ describe("TransitionBehaviorDemo", () => {
 
 describe("basic Transition demos", () => {
   it("uses keyboard-operable TeaCSS controls without inline presentation", () => {
-    const html = [<TransitionDemo key="transition" />, <TransitionPropertyDemo key="property" />, <TransitionTimingFunctionDemo key="timing" />, <TransitionDurationDemo key="duration" />, <TransitionDelayDemo key="delay" />].map((demo) => renderToStaticMarkup(demo)).join("");
+    const html = [<TransitionDemo key="transition" />, <TransitionPropertyDemo key="property" />, <TransitionTimingFunctionDemo key="timing" />, <TransitionDurationDemo key="duration" />, <TransitionDelayDemo key="delay" />].map((demo) => renderStoryNode(demo)).join("");
 
     expect(html.match(/data-transition-sample=""/g)?.length).toEqual(29);
     expect(html.match(/data-transition-comparison=""/g)?.length).toEqual(5);
@@ -34,7 +34,7 @@ describe("basic Transition demos", () => {
   });
 
   it("separates named TeaCSS presets from complete CSS shorthand escapes", () => {
-    const html = renderToStaticMarkup(<TransitionDemo />);
+    const html = renderStoryNode(<TransitionDemo />);
 
     expect(html.includes("transition-property:all opts every changing property into the transition.")).toEqual(true);
     expect(html.includes("Values after transition: always represent the complete native CSS shorthand.")).toEqual(true);
@@ -42,8 +42,8 @@ describe("basic Transition demos", () => {
   });
 
   it("gives active color states explicit priority over their base color", () => {
-    const transitionHtml = renderToStaticMarkup(<TransitionDemo />);
-    const propertyHtml = renderToStaticMarkup(<TransitionPropertyDemo />);
+    const transitionHtml = renderStoryNode(<TransitionDemo />);
+    const propertyHtml = renderStoryNode(<TransitionPropertyDemo />);
 
     expect(transitionHtml.includes('data-transition-active-class="bg-color:green-600!"')).toEqual(true);
     expect(propertyHtml.includes('data-transition-active-class="bg-color:pink-500!"')).toEqual(true);
@@ -52,7 +52,7 @@ describe("basic Transition demos", () => {
 
 describe("View Transition demos", () => {
   it("drives scope changes with real controls and labels the browser-gated boundary", () => {
-    const html = renderToStaticMarkup(<ViewTransitionScopeDemo />);
+    const html = renderStoryNode(<ViewTransitionScopeDemo />);
 
     expect(html.match(/data-view-transition-trigger=""/g)?.length).toEqual(2);
     expect(html.match(/<button(?=[^>]*data-view-transition-trigger="")(?=[^>]*type="button")[^>]*>/g)?.length).toEqual(2);
@@ -68,7 +68,7 @@ describe("View Transition demos", () => {
   });
 
   it("gives every transition class a capture name before presenting it as a styling hook", () => {
-    const html = renderToStaticMarkup(<ViewTransitionClassDemo />);
+    const html = renderStoryNode(<ViewTransitionClassDemo />);
 
     expect(html.match(/data-view-transition-trigger=""/g)?.length).toEqual(3);
     expect(html.match(/data-view-transition-capture="class"/g)?.length).toEqual(3);
@@ -79,7 +79,7 @@ describe("View Transition demos", () => {
   });
 
   it("models nested groups with independently named parents and children", () => {
-    const html = renderToStaticMarkup(<ViewTransitionGroupDemo />);
+    const html = renderStoryNode(<ViewTransitionGroupDemo />);
 
     expect(html.match(/data-view-transition-trigger=""/g)?.length).toEqual(3);
     expect(html.match(/data-view-transition-parent=""/g)?.length).toEqual(3);

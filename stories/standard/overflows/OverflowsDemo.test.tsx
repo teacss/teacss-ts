@@ -1,12 +1,12 @@
 import { describe, expect, it } from "bun:test";
 import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/storybooks/standard/LayoutContextDemos";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo, OverflowWrapDemo } from "../typography/TypographyDemo";
 
 describe("overflows demos", () => {
   it("organizes overflow examples like spacing", () => {
-    const html = renderToStaticMarkup(<OverflowDemo />);
+    const html = renderStoryNode(<OverflowDemo />);
 
     expect(html.includes(">Both-axis overflow</h3>")).toEqual(true);
     expect(html.includes(">Horizontal overflow with overflow-x</h3>")).toEqual(true);
@@ -16,7 +16,7 @@ describe("overflows demos", () => {
   });
 
   it("organizes overflow-anchor examples around anchoring states", () => {
-    const html = renderToStaticMarkup(<OverflowAnchorDemo />);
+    const html = renderStoryNode(<OverflowAnchorDemo />);
 
     expect(html.includes(">Scroll anchoring states</h3>")).toEqual(true);
     expect(html.includes("overflow-anchor:auto")).toEqual(true);
@@ -27,7 +27,7 @@ describe("overflows demos", () => {
   });
 
   it("keeps overflow-clip-margin examples grouped by emitted property", () => {
-    const html = renderToStaticMarkup(<OverflowClipMarginDemo />);
+    const html = renderStoryNode(<OverflowClipMarginDemo />);
 
     expect(html.includes(">Shorthand values</h3>")).toEqual(true);
     expect(html.includes(">Axis pairs</h3>")).toEqual(true);
@@ -38,7 +38,7 @@ describe("overflows demos", () => {
   });
 
   it("organizes text-overflow examples around visible inline clipping behavior", () => {
-    const html = renderToStaticMarkup(<TextOverflowDemo />);
+    const html = renderStoryNode(<TextOverflowDemo />);
 
     expect(html.includes(">Ellipsis marker</h3>")).toEqual(true);
     expect(html.includes(">Flush clipping</h3>")).toEqual(true);
@@ -50,7 +50,7 @@ describe("overflows demos", () => {
   });
 
   it("organizes line-clamp examples around clamped and one-line forms", () => {
-    const html = renderToStaticMarkup(<LineClampDemo />);
+    const html = renderStoryNode(<LineClampDemo />);
     const lineClampSample = html.match(/<p class="[^"]*" data-line-clamp-sample="line-clamp:3"[^>]*>/)?.[0] ?? "";
     const oneLineSample = html.match(/<p class="[^"]*" data-line-clamp-sample="overflow:hidden text-overflow:ellipsis white-space:nowrap"[^>]*>/)?.[0] ?? "";
 
@@ -65,7 +65,7 @@ describe("overflows demos", () => {
   });
 
   it("contains intrinsic overflow-wrap comparisons inside the sample area", () => {
-    const html = renderToStaticMarkup(<OverflowWrapDemo />);
+    const html = renderStoryNode(<OverflowWrapDemo />);
 
     expect(html.includes('data-min-content-comparison="overflow-wrap"')).toEqual(true);
     expect(html.includes("grid-columns:[repeat(2,minmax(0,1fr))]")).toEqual(true);

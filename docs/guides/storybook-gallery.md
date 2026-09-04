@@ -10,7 +10,7 @@ packages-integrations/storybooks/src/
     DemoCanvas.tsx             # shared scaffold: title, Core examples, Token reference, DemoSection
     w3cCssPropertyLinks.generated.ts
                                # generated W3C/CSSWG spec links (from gen:w3c-css)
-  testing.ts                   # cached static renderer used by story tests
+  testing.ts                   # shared server-render boundary used by story tests
 
 stories/
   articles/                    # article preset pages
@@ -86,6 +86,7 @@ stories/
 
 - TeaCSS colon syntax (`p:4`, `bg-color:red-500`, `d:flex`) — never dash-style.
 - Storybook's own static styling should use TeaCSS utilities from `@teacss/preset-standard`; do not add a docs-only preset, Tailwind syntax, CSS modules, or a styling dependency for gallery chrome.
+- Story tests must render through `@teacss/storybooks/testing`: use `renderDemo` for zero-prop components and `renderStoryNode` for composed JSX. Do not import `react-dom/server` directly from individual Story test files.
 - Inline `style` is allowed when the value is example data: CSS custom properties, dynamic dimensions, generated swatch colors, anchor/diagram geometry, complex background images, or selector/at-rule behavior that belongs in CSS.
 - Standard property pages must keep the order title → `Core examples` → `Token reference`. `Core examples` stays open by default; `Token reference` stays collapsed by default and must include every generated `data-token` row for the page.
 - Every visible page title must exactly match its Storybook sidebar name, and every introduction must explain the learning goal and link to the corresponding W3C CSS material. Concept reference pages such as `syntax`, `palette`, `condition`, and `responsive` use the same open `Core examples` and collapsed `Token reference` structure; task guides use numbered steps and runnable code samples instead of inventing token tables.

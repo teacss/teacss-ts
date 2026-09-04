@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { CueAfterDemo, CueBeforeDemo, PauseAfterDemo, PauseBeforeDemo, RestAfterDemo, RestBeforeDemo, SpeakDemo, VoiceFamilyDemo } from "./SpeechDemo";
 
 describe("Speech boundary demos", () => {
   it("keeps the seven-column aural rail inside a local horizontal scroller", () => {
-    const html = renderToStaticMarkup(<PauseBeforeDemo />);
+    const html = renderStoryNode(<PauseBeforeDemo />);
     const rail = html.match(/<section[^>]*data-speech-aural-rail=""[^>]*>/)?.[0] ?? "";
 
     expect(rail.includes("d:grid")).toEqual(true);
@@ -19,7 +19,7 @@ describe("Speech boundary demos", () => {
   });
 
   it("uses TeaCSS classes for ordinary speech presentation", () => {
-    const html = renderToStaticMarkup(<PauseBeforeDemo />) + renderToStaticMarkup(<SpeakDemo />) + renderToStaticMarkup(<VoiceFamilyDemo />);
+    const html = renderStoryNode(<PauseBeforeDemo />) + renderStoryNode(<SpeakDemo />) + renderStoryNode(<VoiceFamilyDemo />);
 
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes("grid-columns:[repeat(auto-fit,minmax(150px,1fr))]")).toEqual(true);
@@ -27,7 +27,7 @@ describe("Speech boundary demos", () => {
   });
 
   it("teaches only explicit before and after speech boundaries", () => {
-    const html = renderToStaticMarkup(<PauseBeforeDemo />) + renderToStaticMarkup(<PauseAfterDemo />) + renderToStaticMarkup(<RestBeforeDemo />) + renderToStaticMarkup(<RestAfterDemo />) + renderToStaticMarkup(<CueBeforeDemo />) + renderToStaticMarkup(<CueAfterDemo />);
+    const html = renderStoryNode(<PauseBeforeDemo />) + renderStoryNode(<PauseAfterDemo />) + renderStoryNode(<RestBeforeDemo />) + renderStoryNode(<RestAfterDemo />) + renderStoryNode(<CueBeforeDemo />) + renderStoryNode(<CueAfterDemo />);
 
     expect(html.includes("pause-before:strong")).toEqual(true);
     expect(html.includes("pause-after:strong")).toEqual(true);

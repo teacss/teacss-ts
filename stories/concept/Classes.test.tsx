@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { Classes, cnDemoClassName } from "./Classes";
 
 function classNameFor(html: string, marker: string): string {
@@ -25,7 +25,7 @@ describe("concept/classes", () => {
   });
 
   it("renders an inspectable cn result and the combined nine-step usage guide", () => {
-    const html = renderToStaticMarkup(<Classes />);
+    const html = renderStoryNode(<Classes />);
 
     expect((html.match(/data-learning-step=""/g) ?? []).length).toEqual(9);
     expect((html.match(/data-learning-code=""/g) ?? []).length).toEqual(10);
@@ -60,7 +60,7 @@ describe("concept/classes", () => {
   });
 
   it("renders single-element, multi-element, and inherited-class recipes", () => {
-    const html = renderToStaticMarkup(<Classes />);
+    const html = renderStoryNode(<Classes />);
     const single = classNameFor(html, "single");
 
     expect(single.includes("d:inline-flex")).toEqual(true);
@@ -78,7 +78,7 @@ describe("concept/classes", () => {
   });
 
   it("isolates a resolver selection while applying its compound and caller override", () => {
-    const html = renderToStaticMarkup(<Classes />);
+    const html = renderStoryNode(<Classes />);
     const localFrame = classNameFor(html, "local-frame");
     const siblingTitle = classNameFor(html, "local-sibling-title");
 
@@ -91,7 +91,7 @@ describe("concept/classes", () => {
   });
 
   it("renders without inline styles or an internal token panel", () => {
-    const html = renderToStaticMarkup(<Classes />);
+    const html = renderStoryNode(<Classes />);
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);

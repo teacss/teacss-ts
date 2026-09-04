@@ -1,7 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
-import { renderDemo } from "@teacss/storybooks/testing";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo, renderStoryNode } from "@teacss/storybooks/testing";
 import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo, MaskGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -54,12 +53,12 @@ describe("Gradient assembly demos", () => {
   });
 
   it("keeps shared gradient values in every consuming property reference", () => {
-    const borderHtml = renderToStaticMarkup(
+    const borderHtml = renderStoryNode(
       <DemoAuditModeProvider mode="force-token-reference">
         <BorderGradientDemo />
       </DemoAuditModeProvider>,
     );
-    const maskHtml = renderToStaticMarkup(
+    const maskHtml = renderStoryNode(
       <DemoAuditModeProvider mode="force-token-reference">
         <MaskGradientDemo />
       </DemoAuditModeProvider>,

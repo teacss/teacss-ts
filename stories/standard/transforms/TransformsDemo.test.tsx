@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { BackfaceVisibilityDemo, PerspectiveDemo, PerspectiveOriginDemo, RotateDemo, ScaleDemo, ScaleZDemo, SkewDemo, TransformBoxDemo, TransformDemo, TransformOriginDemo, TransformStyleDemo, TranslateDemo, TranslateXDemo, TranslateYDemo, TranslateZDemo, ZoomDemo } from "./TransformsDemo";
 
 describe("ScaleZDemo", () => {
   it("uses separated child depth layers inside a real 3D context", () => {
-    const html = renderToStaticMarkup(<ScaleZDemo />);
+    const html = renderStoryNode(<ScaleZDemo />);
 
     expect(html.includes('data-transform-context="scale-z-depth"')).toEqual(true);
     expect(html.includes("perspective:300")).toEqual(true);
@@ -20,7 +20,7 @@ describe("ScaleZDemo", () => {
 
 describe("TransformStyleDemo", () => {
   it("compares flat and preserve-3d with nested translated children", () => {
-    const html = renderToStaticMarkup(<TransformStyleDemo />);
+    const html = renderStoryNode(<TransformStyleDemo />);
 
     expect(html.includes('data-transform-context="transform-style-depth"')).toEqual(true);
     expect(html.includes("rotate-y:35 transform-style:preserve-3d")).toEqual(true);
@@ -31,7 +31,7 @@ describe("TransformStyleDemo", () => {
 
 describe("PerspectiveDemo", () => {
   it("applies perspective to the parent of the rotated child", () => {
-    const html = renderToStaticMarkup(<PerspectiveDemo />);
+    const html = renderStoryNode(<PerspectiveDemo />);
 
     expect(html.includes('data-perspective-stage="none"')).toEqual(true);
     expect(html.includes('data-perspective-stage="600"')).toEqual(true);
@@ -44,7 +44,7 @@ describe("PerspectiveDemo", () => {
 
 describe("TransformDemo", () => {
   it("distinguishes an authored transform list from individual transform properties", () => {
-    const html = renderToStaticMarkup(<TransformDemo />);
+    const html = renderStoryNode(<TransformDemo />);
 
     expect(html.includes("compose into a single transform")).toEqual(false);
     expect(html.includes("transform:[translateX(6px)_rotate(12deg)_scale(1.1)]")).toEqual(true);
@@ -54,7 +54,7 @@ describe("TransformDemo", () => {
 
 describe("representative transform values", () => {
   it("includes authored dynamic values and only length values on the z translate axis", () => {
-    const html = renderToStaticMarkup(
+    const html = renderStoryNode(
       <>
         <ScaleDemo />
         <TranslateDemo />
@@ -74,7 +74,7 @@ describe("representative transform values", () => {
 
 describe("TransformBoxDemo", () => {
   it("demonstrates SVG reference boxes on real SVG geometry", () => {
-    const html = renderToStaticMarkup(<TransformBoxDemo />);
+    const html = renderStoryNode(<TransformBoxDemo />);
 
     expect(html.includes('<svg role="img"')).toEqual(true);
     expect(html.includes("transform-box:fill-box")).toEqual(true);
@@ -88,9 +88,9 @@ describe("TransformBoxDemo", () => {
 
 describe("cascade transform samples", () => {
   it("give inherit and initial an explicit parent value", () => {
-    const transformOriginHtml = renderToStaticMarkup(<TransformOriginDemo />);
-    const perspectiveOriginHtml = renderToStaticMarkup(<PerspectiveOriginDemo />);
-    const backfaceHtml = renderToStaticMarkup(<BackfaceVisibilityDemo />);
+    const transformOriginHtml = renderStoryNode(<TransformOriginDemo />);
+    const perspectiveOriginHtml = renderStoryNode(<PerspectiveOriginDemo />);
+    const backfaceHtml = renderStoryNode(<BackfaceVisibilityDemo />);
 
     expect(transformOriginHtml.includes("transform-origin:top-left")).toEqual(true);
     expect(transformOriginHtml.includes("rotate:45 transform-origin:inherit")).toEqual(true);
@@ -106,9 +106,9 @@ describe("cascade transform samples", () => {
 
 describe("focused transform sample grids", () => {
   it("keeps angle coverage representative and translated boxes visible", () => {
-    const rotateHtml = renderToStaticMarkup(<RotateDemo />);
-    const translateXHtml = renderToStaticMarkup(<TranslateXDemo />);
-    const translateYHtml = renderToStaticMarkup(<TranslateYDemo />);
+    const rotateHtml = renderStoryNode(<RotateDemo />);
+    const translateXHtml = renderStoryNode(<TranslateXDemo />);
+    const translateYHtml = renderStoryNode(<TranslateYDemo />);
 
     expect(rotateHtml.match(/data-transform-target=""/g)?.length).toEqual(5);
     expect(translateXHtml.includes("translate-x:100%")).toEqual(true);
@@ -118,14 +118,14 @@ describe("focused transform sample grids", () => {
   });
 
   it("keeps transform-origin pivots clear of labels and stage edges", () => {
-    const html = renderToStaticMarkup(<TransformOriginDemo />);
+    const html = renderStoryNode(<TransformOriginDemo />);
 
     expect(html.includes("min(100%,240px)")).toEqual(true);
     expect(html.includes("h:[220px]")).toEqual(true);
   });
 
   it("keeps the 45 degree skew and exact two-angle skew inside wide sample cells", () => {
-    const html = renderToStaticMarkup(<SkewDemo />);
+    const html = renderStoryNode(<SkewDemo />);
 
     expect(html.includes("skew:45")).toEqual(true);
     expect(html.includes("skew:[12deg_6deg]")).toEqual(true);

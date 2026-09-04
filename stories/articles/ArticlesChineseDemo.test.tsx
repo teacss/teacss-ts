@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ArticlesChineseDemo } from "./ArticlesChineseDemo";
 
 const variants = ["hans", "hant"] as const;
@@ -14,7 +14,7 @@ function articles(html: string): string[] {
 describe("Chinese article demos", () => {
   it("shows each script flat and turned, differing by one ordinary utility", () => {
     for (const variant of variants) {
-      const html = renderToStaticMarkup(<ArticlesChineseDemo variant={variant} />);
+      const html = renderStoryNode(<ArticlesChineseDemo variant={variant} />);
 
       expect(html.includes(`class="article:${variant}"`)).toEqual(true);
       expect(html.includes(`class="article:${variant} writing-mode:vertical-rl"`)).toEqual(true);
@@ -25,7 +25,7 @@ describe("Chinese article demos", () => {
 
   it("leaves every descendant of both articles unclassed", () => {
     for (const variant of variants) {
-      const html = renderToStaticMarkup(<ArticlesChineseDemo variant={variant} />);
+      const html = renderStoryNode(<ArticlesChineseDemo variant={variant} />);
       const samples = articles(html).filter((article) => article.includes("data-article-template"));
 
       expect(samples.length).toEqual(2);
@@ -47,7 +47,7 @@ describe("Chinese article demos", () => {
     } as const;
 
     for (const variant of variants) {
-      const samples = articles(renderToStaticMarkup(<ArticlesChineseDemo variant={variant} />)).filter((article) => article.includes("data-article-template"));
+      const samples = articles(renderStoryNode(<ArticlesChineseDemo variant={variant} />)).filter((article) => article.includes("data-article-template"));
 
       expect(samples.length).toEqual(2);
       // Asserted per sample: a page whose turned article fell back to the other
@@ -58,7 +58,7 @@ describe("Chinese article demos", () => {
 
   it("keeps the mixed digits that text-autospace has to separate from Han", () => {
     for (const variant of variants) {
-      const html = renderToStaticMarkup(<ArticlesChineseDemo variant={variant} />);
+      const html = renderStoryNode(<ArticlesChineseDemo variant={variant} />);
 
       expect(html.split("前 551 年 9 月 28 日").length - 1).toEqual(2);
     }
