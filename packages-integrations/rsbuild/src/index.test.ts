@@ -119,11 +119,12 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     expect(presetResolutions).toEqual(0);
   });
 
-  it("registers the standard, icons, and articles preset aliases as watch dependencies", async () => {
+  it("registers every official preset alias as a watch dependency", async () => {
     for (const [alias, packageName] of [
       ["standard", "@teacss/preset-standard"],
       ["icons", "@teacss/preset-icons"],
       ["articles", "@teacss/preset-articles"],
+      ["shortcuts", "@teacss/preset-shortcuts"],
     ] as const) {
       const dependencies: string[] = [];
       const root = await mkdtemp(join(tmpdir(), `teacss-rsbuild-${alias}-facade-`));
