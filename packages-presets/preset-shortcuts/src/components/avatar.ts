@@ -1,0 +1,29 @@
+import type { CustomShortcut } from "../types";
+
+export const avatarShortcuts: CustomShortcut[] = [
+  [
+    "avatar",
+    [
+      "inline-centered",
+      "pos:relative",
+      "flex-shrink:0",
+      "align-self:center",
+      "aspect-ratio:square",
+      "font-size:1x",
+      "font-weight:5x",
+      "w:8",
+      "w:7@sm",
+      "overflow:hidden",
+      "rd:50%",
+      "d:block@[:where(&)_img]",
+      "w:100%@[:where(&)_img]",
+      "h:100%@[:where(&)_img]",
+      "object-fit:cover@[:where(&)_img]",
+      "pos:relative@[:where(&)_img]",
+      "z-index:1@[:where(&)_img]",
+      "d:none@[:where(&)_img[data-avatar-hidden]]",
+    ],
+  ],
+  ["avatar-fallback", ["centered", "pos:absolute", "i:0", "rd:50%", "font-weight:5x", "line-height:1", "d:none@data-avatar-hidden"]],
+  ["avatars", ["inline-hstack", "border-width:2@[&_>_*]", "m-s:-2@[&_>_*_+_*]"]],
+];

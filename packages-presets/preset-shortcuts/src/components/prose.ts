@@ -1,0 +1,37 @@
+import type { CustomShortcut } from "../types";
+
+export const proseShortcuts: CustomShortcut[] = [
+  [
+    "prose",
+    [
+      "text-pretty",
+      "w:100%",
+      "max-w:65ch",
+      "m-x:auto",
+      "font-size:3x",
+      "line-height:4x",
+      "m-u:0@[&_>_:first-child]",
+      "m-n:0@[&_>_:last-child]",
+      "text-wrap:balance@[&_:is(h1,h2,h3,h4,h5,h6)]",
+      "font-weight:6x@[&_:is(h1,h2,h3,h4,h5,h6)]",
+      "m-u:8@[&_:is(h2,h3,h4,h5,h6)]",
+      "m-n:3@[&_:is(h1,h2,h3,h4,h5,h6)]",
+      "font-size:7x@[&_h1]",
+      "line-height:7x@[&_h1]",
+      "font-size:5x@[&_h2]",
+      "line-height:5x@[&_h2]",
+      "font-size:4x@[&_h3]",
+      "line-height:4x@[&_h3]",
+      "m-y:4@[&_p]",
+      "m-y:4@[&_ul]",
+      "m-y:4@[&_ol]",
+      "p-s:6@[&_ul]",
+      "p-s:6@[&_ol]",
+      "m-y:6@[&_blockquote]",
+      "p-s:4@[&_blockquote]",
+      "border-s-width:1@[&_blockquote]",
+      "underline-offset:2@[&_a]",
+      "decoration-thickness:from-font@[&_a]",
+    ],
+  ],
+];

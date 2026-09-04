@@ -21,7 +21,10 @@ names; inspect the package documentation or the existing project first.
 
 Programmatic configuration imports `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts` and pairs it with
-`presetStandard()`. Unused shortcuts remain absent from generated CSS.
+`presetStandard()`. The direct package entry also exports the combined
+`shortcuts` array and `CustomShortcut`, the Standard-theme-aware union of Core's
+static and dynamic shortcut types. Unused shortcuts remain absent from
+generated CSS.
 
 ## Icons
 

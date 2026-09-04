@@ -120,13 +120,23 @@ an unused `card`, `field`, or `modal` emits no CSS.
 Programmatic users may import `presetShortcuts` from
 `teacss/preset-shortcuts` or `@teacss/preset-shortcuts`; the root `teacss`
 entry does not export it. Pair it with `presetStandard()` in the preset list.
+The direct package entry also exports the combined `shortcuts` array and its
+authoring type:
 
-The CSS files under `src/commons` and `src/components` are package-internal
-authoring sources. `scripts/gen-preset-shortcuts.mjs` compiles them into the
-committed TypeScript map used by the runtime preset, and the repository checks
-that the generated file is current. Foundational stacks and scrolling live in
-`layout.css`; list normalization, type metrics, wrapping, and truncation live in
-`typography.css`.
+```ts
+import type { CustomShortcut } from "@teacss/preset-shortcuts";
+
+export const applicationShortcuts: CustomShortcut[] = [
+  ["surface", ["p:4", "rd:2x"]],
+];
+```
+
+The TypeScript files under `src/commons` and `src/components` are the
+package-internal authoring sources. Each file exports a focused
+`CustomShortcut[]` group, and the preset combines those groups directly without
+a generated intermediate file. Foundational stacks and scrolling live in
+`layout.ts`; list normalization, type metrics, wrapping, and truncation live in
+`typography.ts`.
 
 ## Guardrails
 
@@ -136,7 +146,7 @@ catches is otherwise silent:
 
 | assertion | the silent failure it turns into a red test |
 | --- | --- |
-| the generated preset matches every authored `.css` declaration | a new file, duplicate name, or stale generated map changes the public catalogue silently |
+| the preset combines every authored TypeScript group exactly once | a new file, duplicate name, or missing group changes the public catalogue silently |
 | commons generates with Standard shortcuts removed | the local stylesheet still depends on the upstream shortcut bundle |
 | an empty consumer emits no library shortcuts | a safelist or test sentinel leaks unused CSS into every consumer |
 | no shortcut ends in a size suffix | component-owned sizes drift back into the shared structural vocabulary |

@@ -15,7 +15,6 @@
       "!stories/standard/_vocab/tables.generated/**/*",
       "!stories/standard/_vocab/tables.generated.ts",
       "!stories/standard/_vocab/tableLoaders.generated.ts",
-      "!packages-presets/preset-shortcuts/src/shortcuts.generated.ts",
       "!index.css",
       "!examples/**/*.css",
       "!packages-integrations/vscode/demo/**/*.css"
@@ -32,21 +31,6 @@
     }
   },
   "overrides": [
-    {
-      "includes": ["packages-presets/preset-shortcuts/src/**/*.css"],
-      "css": {
-        "parser": {
-          "tailwindDirectives": true
-        }
-      },
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "noUnknownAtRules": "off"
-          }
-        }
-      }
-    },
     {
       "includes": ["packages-presets/preset-shortcuts/src/**/*.ts", "packages-presets/preset-shortcuts/src/**/*.tsx"],
       "linter": {

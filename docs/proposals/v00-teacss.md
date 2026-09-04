@@ -267,9 +267,9 @@ autocomplete, and have no Standard merge-family metadata.
 `@teacss/preset-shortcuts` is a separate optional structural catalogue. It
 owns bare semantic classes such as `hstack`, `card`, `card-header`, and
 `card--side`, but does not enable Standard implicitly; CSS entries select it
-with `@preset "shortcuts"` alongside `@preset "standard"`. Its focused CSS
-files are package-internal authoring sources compiled into a committed
-TypeScript shortcut map. The public package and `teacss/preset-shortcuts`
+with `@preset "shortcuts"` alongside `@preset "standard"`. Its focused TypeScript
+files are package-internal authoring sources combined directly by the preset.
+The public package and `teacss/preset-shortcuts`
 facade expose the zero-option `presetShortcuts` factory, and unused shortcut
 names emit no CSS.
 

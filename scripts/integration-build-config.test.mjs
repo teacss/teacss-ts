@@ -38,8 +38,8 @@ describe("integration build configuration", () => {
     expect(presetShortcutsConfig.entry).toEqual(["src/index.ts"]);
     expect(presetShortcutsConfig.deps?.neverBundle).toEqual(["@teacss/core"]);
     expect(presetShortcutsManifest.publishConfig).toEqual({ access: "public" });
-    expect(presetShortcutsManifest.dependencies).toEqual({ "@teacss/core": "workspace:*" });
-    expect(presetShortcutsManifest.devDependencies).toEqual({ "@teacss/preset-standard": "workspace:*" });
+    expect(presetShortcutsManifest.dependencies).toEqual({ "@teacss/core": "workspace:*", "@teacss/preset-standard": "workspace:*" });
+    expect(presetShortcutsManifest.devDependencies).toEqual(undefined);
     expect(presetShortcutsManifest.files).not.toContain("src/**/*.css");
     expect(rsbuildManifest.devDependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
     expect(rootTsconfig.compilerOptions.paths["teacss/preset-shortcuts"]).toEqual(["./packages-integrations/teacss/src/preset-shortcuts.ts"]);

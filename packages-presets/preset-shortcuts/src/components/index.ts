@@ -1,0 +1,108 @@
+import type { CustomShortcut } from "../types";
+import { alertShortcuts } from "./alert";
+import { avatarShortcuts } from "./avatar";
+import { badgeShortcuts } from "./badge";
+import { breadcrumbsShortcuts } from "./breadcrumbs";
+import { btnShortcuts } from "./btn";
+import { cardShortcuts } from "./card";
+import { carouselShortcuts } from "./carousel";
+import { chatShortcuts } from "./chat";
+import { checkboxShortcuts } from "./checkbox";
+import { collapseShortcuts } from "./collapse";
+import { dividerShortcuts } from "./divider";
+import { dockShortcuts } from "./dock";
+import { dropdownShortcuts } from "./dropdown";
+import { emptyShortcuts } from "./empty";
+import { fabShortcuts } from "./fab";
+import { fieldShortcuts } from "./field";
+import { fileInputShortcuts } from "./file-input";
+import { filterShortcuts } from "./filter";
+import { footerShortcuts } from "./footer";
+import { heroShortcuts } from "./hero";
+import { indicatorShortcuts } from "./indicator";
+import { joinShortcuts } from "./join";
+import { kbdShortcuts } from "./kbd";
+import { listShortcuts } from "./list";
+import { listboxShortcuts } from "./listbox";
+import { loadingShortcuts } from "./loading";
+import { menuShortcuts } from "./menu";
+import { meterShortcuts } from "./meter";
+import { mockupShortcuts } from "./mockup";
+import { modalShortcuts } from "./modal";
+import { navbarShortcuts } from "./navbar";
+import { otpShortcuts } from "./otp";
+import { paginationShortcuts } from "./pagination";
+import { popoverShortcuts } from "./popover";
+import { progressShortcuts } from "./progress";
+import { proseShortcuts } from "./prose";
+import { radioShortcuts } from "./radio";
+import { railShortcuts } from "./rail";
+import { rangeShortcuts } from "./range";
+import { ratingShortcuts } from "./rating";
+import { selectShortcuts } from "./select";
+import { sheetShortcuts } from "./sheet";
+import { statShortcuts } from "./stat";
+import { statusShortcuts } from "./status";
+import { stepsShortcuts } from "./steps";
+import { swapShortcuts } from "./swap";
+import { tableShortcuts } from "./table";
+import { tabsShortcuts } from "./tabs";
+import { timelineShortcuts } from "./timeline";
+import { toastShortcuts } from "./toast";
+import { toggleShortcuts } from "./toggle";
+import { tooltipShortcuts } from "./tooltip";
+
+export const componentsShortcuts: CustomShortcut[] = [
+  ...alertShortcuts,
+  ...avatarShortcuts,
+  ...badgeShortcuts,
+  ...breadcrumbsShortcuts,
+  ...btnShortcuts,
+  ...cardShortcuts,
+  ...carouselShortcuts,
+  ...chatShortcuts,
+  ...checkboxShortcuts,
+  ...collapseShortcuts,
+  ...dividerShortcuts,
+  ...dockShortcuts,
+  ...dropdownShortcuts,
+  ...emptyShortcuts,
+  ...fabShortcuts,
+  ...fieldShortcuts,
+  ...fileInputShortcuts,
+  ...filterShortcuts,
+  ...footerShortcuts,
+  ...heroShortcuts,
+  ...indicatorShortcuts,
+  ...joinShortcuts,
+  ...kbdShortcuts,
+  ...listShortcuts,
+  ...listboxShortcuts,
+  ...loadingShortcuts,
+  ...menuShortcuts,
+  ...meterShortcuts,
+  ...mockupShortcuts,
+  ...modalShortcuts,
+  ...navbarShortcuts,
+  ...otpShortcuts,
+  ...paginationShortcuts,
+  ...popoverShortcuts,
+  ...progressShortcuts,
+  ...proseShortcuts,
+  ...radioShortcuts,
+  ...railShortcuts,
+  ...rangeShortcuts,
+  ...ratingShortcuts,
+  ...selectShortcuts,
+  ...sheetShortcuts,
+  ...statShortcuts,
+  ...statusShortcuts,
+  ...stepsShortcuts,
+  ...swapShortcuts,
+  ...tableShortcuts,
+  ...tabsShortcuts,
+  ...timelineShortcuts,
+  ...toastShortcuts,
+  ...toggleShortcuts,
+  ...tooltipShortcuts,
+];

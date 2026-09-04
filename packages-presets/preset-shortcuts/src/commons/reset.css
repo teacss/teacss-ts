@@ -1,8 +1,0 @@
-@shortcut reset-heading "font-family:unset font-size:unset font-style:unset font-weight:unset font-stretch:unset line-height:unset";
-@shortcut reset-list "list-style-type:none list-style-position:outside list-style-image:none";
-@shortcut reset-button "appearance:none d:inline-block rd:none bg-image:none bg-color:transparent text-color:inherit font-family:inherit font-size:inherit font-stretch:inherit line-height:inherit font-weight:normal font-style:normal letter-spacing:inherit text-align:inherit text-indent:initial";
-@shortcut reset-select "appearance:none d:inline-block rd:none bg-image:none bg-color:transparent text-color:inherit font-family:inherit font-size:inherit font-stretch:inherit line-height:inherit font-weight:normal font-style:normal letter-spacing:inherit text-align:start text-indent:initial";
-@shortcut reset-textarea "appearance:none d:block rd:none bg-image:none bg-color:transparent text-color:inherit font-family:inherit font-size:inherit font-stretch:inherit line-height:inherit font-weight:normal font-style:normal letter-spacing:inherit text-align:start text-indent:initial cursor:text white-space:pre-wrap";
-@shortcut reset-input "appearance:none d:block rd:none bg-image:none bg-color:transparent text-color:inherit font-family:inherit font-size:inherit font-stretch:inherit line-height:inherit font-weight:normal font-style:normal letter-spacing:inherit text-align:start text-indent:initial cursor:text";
-@shortcut reset-checkbox "appearance:none d:inline-block rd:none bg-image:none bg-color:transparent text-color:inherit";
-@shortcut reset-radio "appearance:none d:inline-block rd:50% bg-image:none bg-color:transparent text-color:inherit";

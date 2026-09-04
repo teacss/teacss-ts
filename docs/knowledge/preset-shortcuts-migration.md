@@ -31,9 +31,10 @@ import { presetShortcuts } from "@teacss/preset-shortcuts";
 // or: import { presetShortcuts } from "teacss/preset-shortcuts";
 ```
 
-The focused CSS files under the package remain the internal authoring format.
-They are compiled into a committed TypeScript shortcut map and are no longer
-published as a consumer entry.
+The focused TypeScript files under the package are the internal authoring
+format. Each group exports `CustomShortcut[]` entries and the preset combines
+them directly; the package root exports that type and the combined `shortcuts`
+array. There is no generated shortcut map or CSS consumer entry.
 
 `@teacss/storybooks` is not a public runtime dependency. It exists only to share
 Storybook presentation and interaction helpers within this repository; the

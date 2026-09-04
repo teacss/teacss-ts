@@ -1,8 +1,19 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import type { StaticShortcut } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { presetShortcuts } from "./index";
+import { commonsShortcuts } from "./commons";
+import { accessibilityShortcuts } from "./commons/accessibility";
+import { chevronShortcuts } from "./commons/chevron";
+import { layoutShortcuts } from "./commons/layout";
+import { resetShortcuts } from "./commons/reset";
+import { skeletonShortcuts } from "./commons/skeleton";
+import { transitionShortcuts } from "./commons/transition";
+import { typographyShortcuts } from "./commons/typography";
+import { componentsShortcuts } from "./components";
+import { presetShortcuts, shortcuts as shortcutEntries } from "./index";
+import type { CustomShortcut } from "./types";
 
 const SRC = import.meta.dir;
 const ROOT = resolve(SRC, "../../..");
@@ -109,26 +120,32 @@ const COMPONENT_MODIFIER_RENAMES = {
 } as const;
 
 const COMMON_SHORTCUT_FILES = {
-  "accessibility.css": ["sr-only", "sr-visible"],
-  "chevron.css": ["chevron-up", "chevron-down", "chevron-left", "chevron-right"],
-  "layout.css": ["hstack", "vstack", "centered", "inline-centered"],
-  "reset.css": ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"],
-  "skeleton.css": ["skeleton"],
-  "transition.css": ["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"],
-  "typography.css": ["truncate"],
+  "accessibility.ts": { entries: accessibilityShortcuts, expected: ["sr-only", "sr-visible"] },
+  "chevron.ts": { entries: chevronShortcuts, expected: ["chevron-up", "chevron-down", "chevron-left", "chevron-right"] },
+  "layout.ts": { entries: layoutShortcuts, expected: ["hstack", "vstack", "centered", "inline-centered"] },
+  "reset.ts": { entries: resetShortcuts, expected: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"] },
+  "skeleton.ts": { entries: skeletonShortcuts, expected: ["skeleton"] },
+  "transition.ts": { entries: transitionShortcuts, expected: ["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] },
+  "typography.ts": { entries: typographyShortcuts, expected: ["truncate"] },
 } as const;
 
 /** Colour is out of scope by design — see the README's scope table. */
 const COLOUR = /(?:^|-)color:|^fill:|^stroke:/u;
 
-function cssFiles(dir: string): string[] {
-  const out: string[] = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...cssFiles(path));
-    else if (entry.name.endsWith(".css")) out.push(path);
-  }
-  return out;
+function staticShortcutMap(entries: CustomShortcut[]): Record<string, string> {
+  return Object.fromEntries(
+    entries.flatMap((entry) => {
+      if (typeof entry[0] !== "string") return [];
+      const [matcher, expansion] = entry as StaticShortcut;
+      const values = typeof expansion === "string" ? [expansion] : expansion;
+      const body = values
+        .filter((value): value is string => typeof value === "string")
+        .flatMap((value) => value.split(/\s+/u))
+        .filter(Boolean)
+        .join(" ");
+      return [[matcher, body]];
+    }),
+  );
 }
 
 function storySources(): string[] {
@@ -172,15 +189,16 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
 }
 
 const shortcutPreset = presetShortcuts();
-const shortcuts = shortcutPreset.shortcuts as Record<string, string>;
+const shortcuts = staticShortcutMap(shortcutEntries);
 const libraryConfig = { presets: [presetStandard(), shortcutPreset] };
 const names = Object.keys(shortcuts);
 
 describe("catalogue registration", () => {
-  test("the generated preset contains every authored CSS declaration", () => {
-    const authored = Object.fromEntries(cssFiles(SRC).flatMap((file) => [...readFileSync(file, "utf8").matchAll(/^@shortcut\s+([\w-]+)\s+"((?:[^"\\]|\\.)*)";$/gmu)].map((match) => [match[1], match[2]])));
-
-    expect(shortcuts).toEqual(authored);
+  test("the preset combines every authored TypeScript group exactly once", () => {
+    expect(shortcutPreset.shortcuts).toEqual(shortcutEntries);
+    expect(shortcutEntries).toEqual([...commonsShortcuts, ...componentsShortcuts]);
+    expect(names.length).toEqual(shortcutEntries.length);
+    expect(new Set(names).size).toEqual(shortcutEntries.length);
   });
 
   test("an empty consumer emits no library shortcuts", async () => {
@@ -237,10 +255,11 @@ describe("catalogue registration", () => {
 });
 
 describe("commons shortcut ownership", () => {
-  test("the preset owns commons as internal CSS source data", () => {
+  test("the preset owns commons as internal TypeScript source data", () => {
     expect(shortcutPreset.name).toEqual("@teacss/preset-shortcuts");
-    for (const file of Object.keys(COMMON_SHORTCUT_FILES)) expect(cssFiles(SRC)).toContain(join(SRC, "commons", file));
-    expect(readdirSync(join(SRC, "commons"))).not.toContain("shortcuts.ts");
+    const files = readdirSync(join(SRC, "commons"));
+    for (const file of Object.keys(COMMON_SHORTCUT_FILES)) expect(files.includes(file)).toEqual(true);
+    expect(files).not.toContain("shortcuts.ts");
   });
 
   test("locally owns every shortcut migrating out of Standard", () => {
@@ -252,10 +271,9 @@ describe("commons shortcut ownership", () => {
   test("groups commons shortcuts by responsibility", () => {
     const commons = join(SRC, "commons");
 
-    expect(readdirSync(commons)).not.toContain("shortcuts.css");
-    for (const [file, expected] of Object.entries(COMMON_SHORTCUT_FILES)) {
-      const source = readFileSync(join(commons, file), "utf8");
-      const owned = [...source.matchAll(/@shortcut\s+([\w-]+)/gu)].map((match) => match[1] as (typeof COMMON_SHORTCUT_NAMES)[number]).filter((name) => COMMON_SHORTCUT_NAMES.includes(name));
+    expect(readdirSync(commons)).not.toContain("shortcuts.ts");
+    for (const { entries, expected } of Object.values(COMMON_SHORTCUT_FILES)) {
+      const owned = Object.keys(staticShortcutMap([...entries])).filter((name) => COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]));
 
       expect(owned).toEqual([...expected]);
     }
@@ -297,7 +315,7 @@ describe("commons shortcut ownership", () => {
   });
 
   test("component shortcuts reuse canonical commons fragments", () => {
-    const componentNames = new Set(cssFiles(join(SRC, "components")).flatMap((file) => [...readFileSync(file, "utf8").matchAll(/@shortcut\s+([\w-]+)/gu)].map((match) => match[1] ?? "")));
+    const componentNames = new Set(Object.keys(staticShortcutMap(componentsShortcuts)));
     const redundant: { name: string; use: string }[] = [];
 
     for (const [name, body] of Object.entries(shortcuts)) {
@@ -328,22 +346,22 @@ describe("commons shortcut ownership", () => {
   test("keeps typography helpers and their stories under typography", () => {
     const commons = join(SRC, "commons");
     const helpers = ["plain-list", "heading-inherit"];
-    const typographyCss = readFileSync(join(commons, "typography.css"), "utf8");
-    const layoutCss = readFileSync(join(commons, "layout.css"), "utf8");
+    const typographySource = readFileSync(join(commons, "typography.ts"), "utf8");
+    const layoutSource = readFileSync(join(commons, "layout.ts"), "utf8");
     const typographyStory = readFileSync(join(STORIES, "commons", "typography.stories.tsx"), "utf8");
     const layoutStory = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
     const documentation = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     for (const helper of helpers) {
-      expect(typographyCss).toContain(`@shortcut ${helper} `);
-      expect(layoutCss).not.toContain(`@shortcut ${helper} `);
+      expect(typographySource).toContain(`"${helper}"`);
+      expect(layoutSource).not.toContain(`"${helper}"`);
       expect(typographyStory).toContain(`specimenRow("${helper}"`);
       expect(layoutStory).not.toContain(`specimenRow("${helper}"`);
     }
 
     expect(typographyStory).toContain('title: "shortcuts/typography"');
-    expect(documentation).toContain("typography.css");
-    expect(documentation).not.toMatch(/\btype\.css\b/u);
+    expect(documentation).toContain("typography.ts");
+    expect(documentation).not.toMatch(/\btype\.ts\b/u);
 
     expect(names).not.toContain("slotted-heading");
     expect(Object.values(shortcuts).some((body) => body.split(/\s+/u).includes("slotted-heading"))).toBe(false);
@@ -391,7 +409,7 @@ describe("catalogue documentation", () => {
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
   });
 
-  test("general foundations keep matching CSS and Storybook groups under commons", () => {
+  test("general foundations keep matching TypeScript and Storybook groups under commons", () => {
     const rootFoundations = readdirSync(SRC, { withFileTypes: true })
       .filter((entry) => entry.isFile() && /^(?:control|layout|type|typography)\./u.test(entry.name))
       .map((entry) => entry.name);
@@ -400,7 +418,7 @@ describe("catalogue documentation", () => {
     const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);
-    expect(commonFiles).toEqual(["accessibility.css", "chevron.css", "control.css", "layout.css", "reset.css", "skeleton.css", "transition.css", "typography.css"]);
+    expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
     expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
     expect(commonTitles).toEqual(["shortcuts/accessibility", "shortcuts/chevron", "shortcuts/control", "shortcuts/layout", "shortcuts/reset", "shortcuts/skeleton", "shortcuts/transition", "shortcuts/typography"]);
   });
@@ -440,16 +458,16 @@ describe("catalogue documentation", () => {
 
 describe("catalogue correctness", () => {
   test("listbox owns selection primitives outside menu", () => {
-    const listbox = readFileSync(join(SRC, "components/listbox.css"), "utf8");
+    const listbox = readFileSync(join(SRC, "components/listbox.ts"), "utf8");
     const listboxStory = readFileSync(join(STORIES, "components/listbox.stories.tsx"), "utf8");
-    const menu = readFileSync(join(SRC, "components/menu.css"), "utf8");
+    const menu = readFileSync(join(SRC, "components/menu.ts"), "utf8");
     const menuStory = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
     for (const name of ["listbox", "listbox-option", "listbox-group", "listbox-empty"]) {
-      expect(listbox).toContain(`@shortcut ${name} `);
+      expect(listbox).toMatch(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u"));
       expect(listboxStory).toMatch(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u"));
     }
-    expect(menu).not.toContain("@shortcut listbox-");
+    expect(menu).not.toContain('"listbox-');
     expect(menuStory).not.toContain("ListboxDemo");
     expect(listboxStory).toContain('role="listbox"');
     expect(listboxStory).toContain('role="option"');
@@ -465,11 +483,11 @@ describe("catalogue correctness", () => {
     } as const;
 
     for (const [file, family] of Object.entries(expected)) {
-      const css = readFileSync(join(SRC, "components", `${file}.css`), "utf8");
+      const source = readFileSync(join(SRC, "components", `${file}.ts`), "utf8");
       const story = readFileSync(join(STORIES, "components", `${file}.stories.tsx`), "utf8");
       for (const name of family) {
         expect(shortcuts[name]).toBeDefined();
-        expect(css).toContain(`@shortcut ${name} `);
+        expect(source).toMatch(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u"));
         expect(story).toMatch(new RegExp(`(?<![\\w-])${name}(?![\\w-])`, "u"));
       }
     }
@@ -502,7 +520,7 @@ describe("catalogue correctness", () => {
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
     const componentSources = readdirSync(join(SRC, "components"))
-      .filter((file) => file.endsWith(".css") || file.endsWith(".stories.tsx"))
+      .filter((file) => file.endsWith(".ts"))
       .map((file) => readFileSync(join(SRC, "components", file), "utf8"))
       .join("\n");
     const stories = storySources().join("\n");

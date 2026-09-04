@@ -1,7 +1,14 @@
 import type { Preset } from "@teacss/core";
-import { shortcuts } from "./shortcuts.generated";
+import type { Theme } from "@teacss/preset-standard";
+import { commonsShortcuts } from "./commons";
+import { componentsShortcuts } from "./components";
+import type { CustomShortcut } from "./types";
 
-export function presetShortcuts(): Preset<object> {
+export type { CustomShortcut } from "./types";
+
+export const shortcuts: CustomShortcut[] = [...commonsShortcuts, ...componentsShortcuts];
+
+export function presetShortcuts(): Preset<Theme> {
   return {
     name: "@teacss/preset-shortcuts",
     shortcuts,

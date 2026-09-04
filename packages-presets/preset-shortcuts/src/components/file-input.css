@@ -1,9 +1,0 @@
-@shortcut file-input "text-field field-disabled box-sizing:border-box inline-hstack w:100% min-inline-size:0 h:9 h:8@sm rd:4x border-width:1 p-s:0 p-e:3 cursor:pointer user-select:none h:100%@[&::file-selector-button] m-e:3@[&::file-selector-button] p-x:4@[&::file-selector-button] border-style:solid@[&::file-selector-button] border-t-width:0@[&::file-selector-button] border-b-width:0@[&::file-selector-button] border-s-width:0@[&::file-selector-button] border-e-width:1@[&::file-selector-button] cursor:pointer@[&::file-selector-button] cursor:not-allowed@disabled@[&::file-selector-button] cursor:not-allowed@aria-disabled@[&::file-selector-button] user-select:none@[&::file-selector-button] font-family:inherit@[&::file-selector-button] font-size:inherit@[&::file-selector-button] font-weight:5x@[&::file-selector-button]";
-
-@shortcut dropzone "pos:relative d:grid place-items:center w:100% min-h:32 overflow:hidden rd:5x border-width:1 border-style:dashed p:6 text-align:center cursor:pointer border-style:solid@data-dragover opacity:64@[&:has(input:disabled)] cursor:not-allowed@[&:has(input:disabled)]";
-
-@shortcut dropzone-input "pos:absolute i:0 z-index:1 w:100% h:100% opacity:0 cursor:pointer cursor:not-allowed@disabled cursor:pointer@[&::file-selector-button] cursor:not-allowed@disabled@[&::file-selector-button]";
-
-@shortcut dropzone-content "vstack text-body align-items:center gap:2 font-weight:5x pointer-events:none user-select:none";
-
-@shortcut dropzone-selection "max-w:100% pointer-events:none overflow-wrap:anywhere font-size:2x line-height:3x font-size:1x@sm line-height:2x@sm";
