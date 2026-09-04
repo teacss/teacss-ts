@@ -29,5 +29,66 @@
         "noThenProperty": "off"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["packages-integrations/shortcuts/src/**/*.css"],
+      "css": {
+        "parser": {
+          "tailwindDirectives": true
+        }
+      },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUnknownAtRules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages-integrations/shortcuts/src/**/*.ts", "packages-integrations/shortcuts/src/**/*.tsx", "!packages-integrations/shortcuts/src/**/*.stories.ts", "!packages-integrations/shortcuts/src/**/*.stories.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@teacss/stories", "@teacss/stories/**"],
+                    "message": "Production code in @teacss/shortcuts must not depend on stories."
+                  },
+                  {
+                    "group": ["../**/../stories", "../**/../stories/**"],
+                    "message": "Cross-package source imports must use a declared workspace package dependency, not a relative path."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages-integrations/stories/src/**/*.ts", "packages-integrations/stories/src/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**/../styles", "../**/../styles/**"],
+                    "message": "Cross-package source imports must use a declared workspace package dependency, not a relative path."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,0 +1,7 @@
+@shortcut toast "pos:fixed vstack gap:2 i-s:4 i-e:4 z-index:50 pointer-events:none pointer-events:auto@[&>*] d:none@[[hidden]] m:0@[:where(&)] p:0@[:where(&)] w:auto@[:where(&)] border-width:0@[:where(&)] overflow:visible@[:where(&)] align-items:end@[:where(&)] i-t:auto@[:where(&)] i-b:[max(1rem,env(safe-area-inset-bottom))]@[:where(&)]";
+@shortcut toast-list "plain-list vstack gap:3 w:100% max-w:[min(22.5rem,calc(100vw_-_2rem))] max-h:[calc(100dvh_-_4rem)] overflow-y:auto overscroll-behavior:contain pointer-events:auto";
+@shortcut toast-motion "vis:hidden opacity:0 translate-y:2 pointer-events:none vis:visible@data-[state=open] opacity:100@data-[state=open] translate:none@data-[state=open] pointer-events:auto@data-[state=open] opacity:0@data-[state=open]@starting translate-y:2@data-[state=open]@starting transition:[opacity_150ms_ease-out,translate_150ms_ease-out,visibility_150ms_ease-out] transition:none@motion-reduce";
+
+@shortcut toast--top "i-t:[max(1rem,env(safe-area-inset-top))] i-b:auto";
+@shortcut toast--middle "i-t:0 i-b:0 justify-content:center";
+@shortcut toast--bottom "i-t:auto i-b:[max(1rem,env(safe-area-inset-bottom))]";

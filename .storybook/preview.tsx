@@ -1,10 +1,12 @@
 /// <reference path="./global.d.ts" />
 
 import { withThemeByClassName } from "@storybook/addon-themes";
-import type { Preview } from "storybook-react-rsbuild";
+import { definePreview } from "storybook-react-rsbuild";
 import "../index.css";
 
-const preview: Preview = {
+const preview = definePreview({
+  addons: [],
+  initialGlobals: { theme: "light" },
   decorators: [
     withThemeByClassName({
       themes: {
@@ -27,6 +29,7 @@ const preview: Preview = {
         color: /(background|color)$/i,
         date: /Date$/,
       },
+      exclude: ["rows"],
     },
     options: {
       storySort: {
@@ -78,6 +81,8 @@ const preview: Preview = {
           ],
           "articles",
           ["base", "hans", "hant"],
+          "commons",
+          "components",
           "*",
         ],
         // No `method` → within each category, stories keep their CSF export order,
@@ -87,8 +92,7 @@ const preview: Preview = {
     msw: {
       handlers: [],
     },
-    backgrounds: { padding: 0 },
   },
-};
+});
 
 export default preview;

@@ -55,6 +55,9 @@ complete workflow and other supported build systems.
 
 ## Release Information
 
+- [Shortcuts package migration](docs/knowledge/shortcuts-package-namespace-migration.md)
+  moves the Stylesim packages into this workspace as `@teacss/shortcuts` and the
+  private `@teacss/stories` Storybook support package.
 - [Standard shortcut removal](docs/knowledge/preset-standard-shortcut-removal.md)
   moves all reusable compositions out of `@teacss/preset-standard` and into
   application-owned `@shortcut` declarations or programmatic configuration.
@@ -118,6 +121,8 @@ complete workflow and other supported build systems.
 │   ├── vite/                 # @teacss/vite
 │   ├── astro/                # @teacss/astro
 │   ├── rsbuild/              # @teacss/rsbuild
+│   ├── shortcuts/            # @teacss/shortcuts
+│   ├── stories/              # @teacss/stories (private)
 │   ├── directives/           # @teacss/directives
 │   ├── inspector/            # @teacss/inspector
 │   ├── language-service/     # @teacss/language-service

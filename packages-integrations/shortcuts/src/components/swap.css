@@ -1,0 +1,10 @@
+@shortcut swap "pos:relative d:inline-grid place-content:center vertical-align:middle flex-shrink:0 cursor:pointer user-select:none grid-column-start:1@[:where(&)_>_*] grid-row-start:1@[:where(&)_>_*] transition-property:[opacity,rotate,scale]@[:where(&)_>_*] transition-duration:300@[:where(&)_>_*] transition-timing:[cubic-bezier(0.2,0,0,1)]@[:where(&)_>_*] transition:none@motion-reduce@[:where(&)_>_*] appearance:none@[:where(&)_>_input] w:0@[:where(&)_>_input] h:0@[:where(&)_>_input] m:0@[:where(&)_>_input] p:0@[:where(&)_>_input] border-width:0@[:where(&)_>_input] outline-style:auto@[&:has(>input:focus-visible)] outline-offset:2@[&:has(>input:focus-visible)]";
+@shortcut swap-on "opacity:0 pointer-events:none opacity:100@[.swap_input:checked_~_&] opacity:0@[.swap_input:indeterminate_~_&]";
+@shortcut swap-off "opacity:100 pointer-events:none opacity:0@[.swap_input:checked_~_&] opacity:0@[.swap_input:indeterminate_~_&]";
+
+@shortcut swap-indeterminate "opacity:0 pointer-events:none opacity:100@[.swap_input:indeterminate_~_&]";
+@shortcut swap--active "opacity:100@[&_.swap-on] opacity:0@[&_.swap-off]";
+
+@shortcut swap--rotate "rotate:45@[&_.swap-on] rotate:0@[&_input:is(:checked,:indeterminate)_~_.swap-on] rotate:-45@[&_input:is(:checked,:indeterminate)_~_.swap-off] rotate:0@[&.swap--active_.swap-on] rotate:-45@[&.swap--active_.swap-off] rotate:none@motion-reduce@[&_.swap-on] rotate:none@motion-reduce@[&_input:is(:checked,:indeterminate)_~_.swap-off] rotate:none@motion-reduce@[&.swap--active_.swap-off]";
+
+@shortcut swap--scale "scale:25@[&_.swap-on] scale:100@[&_input:is(:checked,:indeterminate)_~_.swap-on] scale:25@[&_input:is(:checked,:indeterminate)_~_.swap-off] scale:100@[&.swap--active_.swap-on] scale:25@[&.swap--active_.swap-off] scale:none@motion-reduce@[&_.swap-on] scale:none@motion-reduce@[&_input:is(:checked,:indeterminate)_~_.swap-off] scale:none@motion-reduce@[&.swap--active_.swap-off]";

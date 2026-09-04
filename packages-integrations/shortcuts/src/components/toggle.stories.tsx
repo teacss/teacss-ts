@@ -1,0 +1,89 @@
+import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { useState } from "react";
+import preview from "#.storybook/preview";
+
+const TRACK = "border-color:$color-input bg-color:$color-muted";
+const KNOB = "text-color:$color-foreground bg-color:currentColor@::before";
+const ON = "bg-color:$color-primary@checked border-color:transparent@checked text-color:$color-primary-foreground@checked";
+
+function AriaSwitch() {
+  const [checked, setChecked] = useState(true);
+
+  return <button aria-checked={checked} aria-label="Automatic updates" className={`toggle ${TRACK} ${KNOB}`} onClick={() => setChecked((current) => !current)} role="switch" type="button" />;
+}
+
+const rows = [
+  specimenRow("toggle", [
+    {
+      caption: "toggle · bg-color:currentColor@::before — A native checkbox rendered as a switch",
+      node: <input aria-label="Notifications" className={`toggle ${TRACK} ${KNOB}`} defaultChecked type="checkbox" />,
+    },
+  ]),
+  specimenRow("ARIA switch", [
+    {
+      caption: "aria-checked — A button switch using native click, Enter and Space activation",
+      node: <AriaSwitch />,
+    },
+  ]),
+  specimenRow("state", [
+    {
+      caption: "disabled · disabled and checked — Native disabled switch states",
+      node: (
+        <>
+          <input aria-label="Disabled, off" className={`toggle ${TRACK} ${KNOB}`} disabled type="checkbox" />
+          <input aria-label="Disabled, on" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked disabled type="checkbox" />
+        </>
+      ),
+    },
+    {
+      caption: ":has(:checked) — A wrapping label can own the visible track",
+      node: (
+        <label className={`toggle ${TRACK} ${KNOB}`}>
+          <input aria-label="Wrapped input" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked type="checkbox" />
+        </label>
+      ),
+    },
+  ]),
+  specimenRow("direction", [
+    {
+      caption: "checked in LTR and RTL — The thumb follows logical direction without layout animation",
+      node: (
+        <>
+          <label className={`hstack gap:2 ${tone.text}`} dir="ltr">
+            <input aria-label="Left-to-right switch" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
+            LTR
+          </label>
+          <label className={`hstack gap:2 ${tone.text}`} dir="rtl">
+            <input aria-label="Right-to-left switch" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
+            RTL
+          </label>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("in a label", [
+    {
+      caption: "field-row · toggle — A switch paired with a visible label",
+      node: (
+        <div className="vstack gap:2 w:[20rem] max-w:100%">
+          <label className={`field-row ${tone.text}`}>
+            <input className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
+            Ship build notifications
+          </label>
+          <label className={`field-row ${tone.text}`}>
+            <input className={`toggle ${TRACK} ${KNOB} ${ON}`} type="checkbox" />
+            Require review before every deploy, on a label long enough to wrap
+          </label>
+        </div>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "components/toggle",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Toggle = meta.story({ name: "toggle" });

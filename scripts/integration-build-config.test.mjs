@@ -12,6 +12,8 @@ const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.
 const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-server/package.json", import.meta.url), "utf8"));
 const languageServiceManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-service/package.json", import.meta.url), "utf8"));
 const rsbuildManifest = JSON.parse(readFileSync(new URL("../packages-integrations/rsbuild/package.json", import.meta.url), "utf8"));
+const storiesManifest = JSON.parse(readFileSync(new URL("../packages-integrations/stories/package.json", import.meta.url), "utf8"));
+const shortcutsManifest = JSON.parse(readFileSync(new URL("../packages-integrations/shortcuts/package.json", import.meta.url), "utf8"));
 const teacssManifest = JSON.parse(readFileSync(new URL("../packages-integrations/teacss/package.json", import.meta.url), "utf8"));
 
 describe("integration build configuration", () => {
@@ -20,6 +22,16 @@ describe("integration build configuration", () => {
     expect(rootManifest.devDependencies["@teacss/helpers"]).toEqual(undefined);
     expect(rootTsconfig.compilerOptions.paths["@teacss/rule-helpers"]).toEqual(["./packages-engine/rule-helpers/src/index.ts"]);
     expect(rootTsconfig.compilerOptions.paths["@teacss/helpers"]).toEqual(undefined);
+  });
+
+  it("keeps the structural shortcuts catalogue public and its Storybook helpers private", () => {
+    expect(rootManifest.devDependencies["@teacss/shortcuts"]).toEqual("workspace:*");
+    expect(rootManifest.devDependencies["@teacss/stories"]).toEqual("workspace:*");
+    expect(rootTsconfig.compilerOptions.paths["@teacss/shortcuts"]).toEqual(["./packages-integrations/shortcuts/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/stories"]).toEqual(["./packages-integrations/stories/src/index.ts"]);
+    expect(shortcutsManifest.publishConfig).toEqual({ access: "public" });
+    expect(shortcutsManifest.devDependencies["@teacss/stories"]).toEqual("workspace:*");
+    expect(storiesManifest.private).toEqual(true);
   });
 
   it("keeps the articles preset and facade as explicit external package entries", () => {

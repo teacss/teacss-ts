@@ -26,7 +26,7 @@ problems before continuing.
 
 ## 2. Inventory the registry
 
-The following zsh/bash snippet separates the 20 public packages into published
+The following zsh/bash snippet separates the 21 public packages into published
 and missing lists for 0.4.7:
 
 ```sh
@@ -51,6 +51,7 @@ release_packages=(
   @teacss/rsbuild
   @teacss/rule-helpers
   @teacss/runtime
+  @teacss/shortcuts
   @teacss/vite
   teacss
 )
@@ -117,6 +118,7 @@ tiers. Finish an earlier tier before starting the next:
 | --- | --- | --- |
 | 0 | `@teacss/classes` | `packages-engine/classes` |
 | 0 | `@teacss/core` | `packages-engine/core` |
+| 0 | `@teacss/shortcuts` | `packages-integrations/shortcuts` |
 | 1 | `@teacss/autocomplete` | `packages-engine/autocomplete` |
 | 1 | `@teacss/config` | `packages-engine/config` |
 | 1 | `@teacss/inspector` | `packages-integrations/inspector` |

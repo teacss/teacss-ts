@@ -6,6 +6,7 @@ import type { StorybookConfig } from "storybook-react-rsbuild";
 import { parseDirectStandardStoryExports } from "../stories/_vocab/standardStorySource";
 
 const storybookAliases = {
+  "#.storybook/preview$": fileURLToPath(new URL("./preview.tsx", import.meta.url)),
   "@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)),
   "@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js", import.meta.url)),
   "@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js", import.meta.url)),
@@ -83,7 +84,7 @@ const legacyStoryRedirectScript = `
 const config: StorybookConfig = {
   title: "css.teasim.com",
 
-  stories: ["../stories/**/*.stories.tsx"],
+  stories: ["../stories/**/*.stories.tsx", "../packages-integrations/shortcuts/src/**/*.stories.tsx"],
 
   staticDirs: [{ from: "../stories/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
 
@@ -128,6 +129,18 @@ const config: StorybookConfig = {
     const aliases = rsbuildConfig.resolve?.alias;
     return {
       ...rsbuildConfig,
+      output: {
+        ...rsbuildConfig.output,
+        minify: {
+          jsOptions: {
+            minimizerOptions: {
+              // Specimen snippets use React function names as copyable tag names.
+              compress: { keep_fnames: true },
+              mangle: { keep_fnames: true },
+            },
+          },
+        },
+      },
       resolve: {
         ...rsbuildConfig.resolve,
         alias: [...(Array.isArray(aliases) ? aliases : aliases === undefined ? [] : [aliases]), storybookAliases],

@@ -1,0 +1,9 @@
+@shortcut timeline "plain-list d:flex pos:relative min-inline-size:0";
+
+@shortcut timeline--vertical "flex-direction:column";
+@shortcut timeline-item "d:grid pos:relative flex-shrink:0 align-items:center grid-rows:[minmax(0,1fr)_auto_minmax(0,1fr)] grid-columns:[minmax(0,1fr)_auto_minmax(0,1fr)] border-width:0@[:where(&)_hr] w:100%@[:where(&)_hr] h:1px@[:where(&)_hr] grid-row-start:2@[:where(&)_hr:first-child] grid-column-start:1@[:where(&)_hr:first-child] grid-row-start:2@[:where(&)_hr:last-child] grid-column-start:3@[:where(&)_hr:last-child] justify-items:center@[.timeline--vertical_&] w:1px@[.timeline--vertical_&_hr] h:100%@[.timeline--vertical_&_hr] grid-row-start:1@[.timeline--vertical_&_hr:first-child] grid-column-start:2@[.timeline--vertical_&_hr:first-child] grid-row-start:3@[.timeline--vertical_&_hr:last-child] grid-column-start:2@[.timeline--vertical_&_hr:last-child]";
+@shortcut timeline-start "grid-area:[1/1/2/4] place-self:[end_center] m:1 min-inline-size:0 grid-area:[1/1/4/2]@[.timeline--vertical_&] place-self:[center_end]@[.timeline--vertical_&]";
+@shortcut timeline-middle "centered grid-row-start:2 grid-column-start:2";
+@shortcut timeline-end "grid-area:[3/1/4/4] place-self:[start_center] m:1 min-inline-size:0 grid-area:[1/3/4/4]@[.timeline--vertical_&] place-self:[center_start]@[.timeline--vertical_&]";
+
+@shortcut timeline-box "d:block min-inline-size:0 rd:6x border-width:1 p-y:2 p-x:4";

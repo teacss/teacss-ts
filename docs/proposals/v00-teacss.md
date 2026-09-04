@@ -373,6 +373,7 @@ property-side pseudo and variant helper APIs are not exported.
 | Classes | `@teacss/classes` | Generator-independent class joining, typed recipe composition, conflict resolution, extension, and plugin APIs. |
 | Presets | `@teacss/preset-standard`, `@teacss/preset-articles`, `@teacss/preset-icons` | Official vocabulary and the fixed semantic-descendant utility. |
 | CSS adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` | Shared directives plus build-system and command-line integration. |
+| Shortcuts | `@teacss/shortcuts` | Optional bare structural component shortcuts, registered through its CSS entry and emitted only when used. |
 | Tools | `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` | Development inspection and editor intelligence from transport-neutral service through LSP and VS Code. |
 | Facade | `teacss` | Official `cn`, integration-owned `recipe`, and Standard preset constants from the root entry, plus `core`, `preset-standard`, `preset-articles`, and `preset-icons` subpaths. |
 

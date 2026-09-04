@@ -48,8 +48,17 @@ describe("Storybook preview config", () => {
   it("loads only canonical TSX story files", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
+    expect(source).toContain('stories: ["../stories/**/*.stories.tsx", "../packages-integrations/shortcuts/src/**/*.stories.tsx"]');
     expect(source).toContain("test: /\\.stories\\.tsx$/");
+  });
+
+  it("scans structural stories and their shared presentation helpers", () => {
+    const source = readFileSync("index.css", "utf8");
+
+    expect(source).toContain('@source "./packages-integrations/shortcuts/src/**/*.stories.tsx";');
+    expect(source).toContain('@source "./packages-integrations/stories/src/**/*.{ts,tsx}";');
+    expect(source).toContain('@source "!./packages-integrations/stories/src/**/*.test.{ts,tsx}";');
+    expect(source).toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 
   it("loads the teacss entry from source while resolving its built runtime dependencies", () => {
@@ -65,6 +74,12 @@ describe("Storybook preview config", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
     expect(source).toContain('"@teacss/rule-helpers/constants$": fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts"');
+  });
+
+  it("resolves the typed preview used by the structural catalogue stories", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('"#.storybook/preview$": fileURLToPath(new URL("./preview.tsx"');
   });
 
   it("indexes standard sidebar stories with property-only names", () => {
@@ -117,7 +132,7 @@ describe("Storybook preview config", () => {
     const chineseDemoSource = readFileSync("stories/articles/ArticlesChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"\*"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"commons",\s*"components",\s*"\*"/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/base"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Base: Story")).toEqual(true);

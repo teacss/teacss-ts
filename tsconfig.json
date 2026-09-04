@@ -30,6 +30,8 @@
       "@teacss/postcss": ["./packages-integrations/postcss/src/index.ts"],
       "@teacss/postcss/esm": ["./packages-integrations/postcss/src/esm.ts"],
       "@teacss/rsbuild": ["./packages-integrations/rsbuild/src/index.ts"],
+      "@teacss/stories": ["./packages-integrations/stories/src/index.ts"],
+      "@teacss/shortcuts": ["./packages-integrations/shortcuts/src/index.ts"],
       "@teacss/vite": ["./packages-integrations/vite/src/index.ts"],
       "@teacss/astro": ["./packages-integrations/astro/src/index.ts"],
       "@teacss/directives": ["./packages-integrations/directives/src/index.ts"],
@@ -42,7 +44,8 @@
       "teacss/core": ["./packages-integrations/teacss/src/core.ts"],
       "teacss/preset-articles": ["./packages-integrations/teacss/src/preset-articles.ts"],
       "teacss/preset-icons": ["./packages-integrations/teacss/src/preset-icons.ts"],
-      "teacss/preset-standard": ["./packages-integrations/teacss/src/preset-standard.ts"]
+      "teacss/preset-standard": ["./packages-integrations/teacss/src/preset-standard.ts"],
+      "#.storybook/*": ["./.storybook/*"]
     },
     "types": ["bun-types"],
     "removeComments": false,

@@ -1,0 +1,19 @@
+{
+  "name": "@teacss/stories",
+  "version": "0.4.7",
+  "private": true,
+  "description": "Private Storybook support components for the TeaCSS workspace.",
+  "homepage": "https://css.teasim.com",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

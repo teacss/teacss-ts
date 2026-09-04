@@ -66,6 +66,8 @@ describe("release configuration", () => {
       "@teacss/rsbuild@0.4.7",
       "@teacss/rule-helpers@0.4.7",
       "@teacss/runtime@0.4.7",
+      "@teacss/shortcuts@0.4.7",
+      "@teacss/stories@0.4.7",
       "@teacss/vite@0.4.7",
       "@teacss/vscode@0.4.7",
       "@teacss/workspace@0.4.7",
@@ -77,7 +79,7 @@ describe("release configuration", () => {
     const workspaceSection = readFileSync("bun.lock", "utf8").split('\n  "patchedDependencies":')[0];
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
-    expect(versions.length).toEqual(21);
+    expect(versions.length).toEqual(23);
     expect([...new Set(versions)]).toEqual(["0.4.7"]);
   });
 

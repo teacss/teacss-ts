@@ -1,0 +1,7 @@
+@shortcut hstack "d:flex flex-direction:row align-items:center";
+@shortcut inline-hstack "d:inline-flex flex-direction:row align-items:center";
+@shortcut vstack "d:flex flex-direction:column";
+@shortcut centered "d:flex align-items:center justify-content:center";
+@shortcut inline-centered "d:inline-flex align-items:center justify-content:center";
+@shortcut scroll-x "min-inline-size:0 overflow-x:auto overscroll-behavior-x:contain";
+@shortcut scroll-y "min-block-size:0 overflow-y:auto overscroll-behavior-y:contain";

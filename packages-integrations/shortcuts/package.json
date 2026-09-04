@@ -1,0 +1,39 @@
+{
+  "name": "@teacss/shortcuts",
+  "version": "0.4.7",
+  "description": "TeaCSS structural component shortcut catalogue.",
+  "homepage": "https://css.teasim.com",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/**/*.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown --config tsdown.config.mts",
+    "dev": "tsdown --watch --config tsdown.config.mts",
+    "prepack": "bun run build"
+  },
+  "devDependencies": {
+    "@teacss/config": "0.4.7",
+    "@teacss/stories": "workspace:*",
+    "lucide-react": "^1.41.0",
+    "react": "^19.2.8",
+    "teacss": "0.4.7"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
