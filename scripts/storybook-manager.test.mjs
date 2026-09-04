@@ -72,6 +72,20 @@ describe("Storybook preview config", () => {
     expect(misplacedStories).toEqual([]);
   });
 
+  it("binds each generated Standard story file to its category once", () => {
+    const files = readdirSync("stories/standard", { recursive: true })
+      .filter((path) => typeof path === "string" && path.endsWith(".stories.tsx") && path !== "themes/themes.stories.tsx")
+      .map((path) => `stories/standard/${path}`);
+    const invalidFiles = files.flatMap((file) => {
+      const category = file.split("/")[2];
+      const source = readFileSync(file, "utf8");
+      const binding = `const story = standardStories("${category}");`;
+      return source.includes(binding) && !source.includes("standardStory(") ? [] : [file];
+    });
+
+    expect(invalidFiles).toEqual([]);
+  });
+
   it("scans structural stories and their shared presentation helpers", () => {
     const source = readFileSync("index.css", "utf8");
 

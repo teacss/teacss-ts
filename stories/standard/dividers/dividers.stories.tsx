@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { DivideColorDemo, DivideStyleDemo, DivideWidthDemo } from "../borders/BordersDemo";
 
 const meta = {
@@ -8,7 +8,8 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("dividers");
 
-export const DivideWidth: Story = standardStory("dividers", "divide-width", DivideWidthDemo);
-export const DivideStyle: Story = standardStory("dividers", "divide-style", DivideStyleDemo);
-export const DivideColor: Story = standardStory("dividers", "divide-color", DivideColorDemo);
+export const DivideWidth: Story = story("divide-width", DivideWidthDemo);
+export const DivideStyle: Story = story("divide-style", DivideStyleDemo);
+export const DivideColor: Story = story("divide-color", DivideColorDemo);

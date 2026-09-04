@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo, PlaceItemsDemo, PlaceSelfDemo } from "./AlignmentsDemo";
 
 const meta = {
@@ -8,13 +8,14 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("alignments");
 
-export const JustifyContent: Story = standardStory("alignments", "justify-content", JustifyContentDemo);
-export const JustifyItems: Story = standardStory("alignments", "justify-items", JustifyItemsDemo);
-export const JustifySelf: Story = standardStory("alignments", "justify-self", JustifySelfDemo);
-export const AlignContent: Story = standardStory("alignments", "align-content", AlignContentDemo);
-export const AlignItems: Story = standardStory("alignments", "align-items", AlignItemsDemo);
-export const AlignSelf: Story = standardStory("alignments", "align-self", AlignSelfDemo);
-export const PlaceContent: Story = standardStory("alignments", "place-content", PlaceContentDemo);
-export const PlaceItems: Story = standardStory("alignments", "place-items", PlaceItemsDemo);
-export const PlaceSelf: Story = standardStory("alignments", "place-self", PlaceSelfDemo);
+export const JustifyContent: Story = story("justify-content", JustifyContentDemo);
+export const JustifyItems: Story = story("justify-items", JustifyItemsDemo);
+export const JustifySelf: Story = story("justify-self", JustifySelfDemo);
+export const AlignContent: Story = story("align-content", AlignContentDemo);
+export const AlignItems: Story = story("align-items", AlignItemsDemo);
+export const AlignSelf: Story = story("align-self", AlignSelfDemo);
+export const PlaceContent: Story = story("place-content", PlaceContentDemo);
+export const PlaceItems: Story = story("place-items", PlaceItemsDemo);
+export const PlaceSelf: Story = story("place-self", PlaceSelfDemo);

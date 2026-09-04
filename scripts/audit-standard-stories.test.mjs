@@ -24,6 +24,28 @@ describe("audit-standard-stories", () => {
     ]);
   });
 
+  it("parses category-bound standard story factories", () => {
+    const source = `
+      const story = standardStories("sizing");
+      export const Width: Story = story("width", WidthDemo);
+      export const Height: Story = story("height");
+      export const GridColumns: Story = {
+        ...story("grid-columns", GridColumnsDemo),
+        name: "grid-template-columns",
+      };
+    `;
+
+    expect(parseStandardStoryExports(source)).toEqual([
+      { exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" },
+      { exportName: "Height", category: "sizing", property: "height", demo: null },
+      { exportName: "GridColumns", category: "sizing", property: "grid-columns", demo: "GridColumnsDemo" },
+    ]);
+    expect(parseDirectStandardStoryExports(source)).toEqual([
+      { exportName: "Width", category: "sizing", property: "width", demo: "WidthDemo" },
+      { exportName: "Height", category: "sizing", property: "height", demo: null },
+    ]);
+  });
+
   it("maps direct and renamed story exports back to their vocabulary property", () => {
     const stories = parseStandardStoryExports(`
       export const Width: Story = standardStory("sizing", "width", WidthDemo);

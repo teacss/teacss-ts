@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/storybooks/standard/LayoutContextDemos";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo } from "../typography/TypographyDemo";
 
@@ -10,9 +10,10 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("overflows");
 
-export const Overflow: Story = standardStory("overflows", "overflow", OverflowDemo);
-export const OverflowAnchor: Story = standardStory("overflows", "overflow-anchor", OverflowAnchorDemo);
-export const OverflowClipMargin: Story = standardStory("overflows", "overflow-clip-margin", OverflowClipMarginDemo);
-export const TextOverflow: Story = standardStory("overflows", "text-overflow", TextOverflowDemo);
-export const LineClamp: Story = standardStory("overflows", "line-clamp", LineClampDemo);
+export const Overflow: Story = story("overflow", OverflowDemo);
+export const OverflowAnchor: Story = story("overflow-anchor", OverflowAnchorDemo);
+export const OverflowClipMargin: Story = story("overflow-clip-margin", OverflowClipMarginDemo);
+export const TextOverflow: Story = story("text-overflow", TextOverflowDemo);
+export const LineClamp: Story = story("line-clamp", LineClampDemo);

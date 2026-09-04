@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import {
   BackdropBlurDemo,
   BackdropBrightnessDemo,
@@ -34,29 +34,30 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("filters");
 
-export const Blur: Story = standardStory("filters", "blur", BlurDemo);
-export const Brightness: Story = standardStory("filters", "brightness", BrightnessDemo);
-export const Contrast: Story = standardStory("filters", "contrast", ContrastDemo);
-export const Grayscale: Story = standardStory("filters", "grayscale", GrayscaleDemo);
-export const Invert: Story = standardStory("filters", "invert", InvertDemo);
-export const Saturate: Story = standardStory("filters", "saturate", SaturateDemo);
-export const Sepia: Story = standardStory("filters", "sepia", SepiaDemo);
-export const HueRotate: Story = standardStory("filters", "hue-rotate", HueRotateDemo);
-export const DropShadow: Story = standardStory("filters", "drop-shadow", DropShadowDemo);
-export const FilterOpacity: Story = standardStory("filters", "filter-opacity", FilterOpacityDemo);
-export const Filter: Story = standardStory("filters", "filter", FilterDemo);
-export const BackdropBlur: Story = standardStory("filters", "backdrop-blur", BackdropBlurDemo);
-export const BackdropBrightness: Story = standardStory("filters", "backdrop-brightness", BackdropBrightnessDemo);
-export const BackdropContrast: Story = standardStory("filters", "backdrop-contrast", BackdropContrastDemo);
-export const BackdropGrayscale: Story = standardStory("filters", "backdrop-grayscale", BackdropGrayscaleDemo);
-export const BackdropInvert: Story = standardStory("filters", "backdrop-invert", BackdropInvertDemo);
-export const BackdropSaturate: Story = standardStory("filters", "backdrop-saturate", BackdropSaturateDemo);
-export const BackdropSepia: Story = standardStory("filters", "backdrop-sepia", BackdropSepiaDemo);
-export const BackdropHueRotate: Story = standardStory("filters", "backdrop-hue-rotate", BackdropHueRotateDemo);
-export const BackdropOpacity: Story = standardStory("filters", "backdrop-opacity", BackdropOpacityDemo);
-export const BackdropFilter: Story = standardStory("filters", "backdrop-filter", BackdropFilterDemo);
-export const ColorInterpolationFilters: Story = standardStory("filters", "color-interpolation-filters", ColorInterpolationFiltersDemo);
-export const FloodColor: Story = standardStory("filters", "flood-color", FloodColorDemo);
-export const FloodOpacity: Story = standardStory("filters", "flood-opacity", FloodOpacityDemo);
-export const LightingColor: Story = standardStory("filters", "lighting-color", LightingColorDemo);
+export const Blur: Story = story("blur", BlurDemo);
+export const Brightness: Story = story("brightness", BrightnessDemo);
+export const Contrast: Story = story("contrast", ContrastDemo);
+export const Grayscale: Story = story("grayscale", GrayscaleDemo);
+export const Invert: Story = story("invert", InvertDemo);
+export const Saturate: Story = story("saturate", SaturateDemo);
+export const Sepia: Story = story("sepia", SepiaDemo);
+export const HueRotate: Story = story("hue-rotate", HueRotateDemo);
+export const DropShadow: Story = story("drop-shadow", DropShadowDemo);
+export const FilterOpacity: Story = story("filter-opacity", FilterOpacityDemo);
+export const Filter: Story = story("filter", FilterDemo);
+export const BackdropBlur: Story = story("backdrop-blur", BackdropBlurDemo);
+export const BackdropBrightness: Story = story("backdrop-brightness", BackdropBrightnessDemo);
+export const BackdropContrast: Story = story("backdrop-contrast", BackdropContrastDemo);
+export const BackdropGrayscale: Story = story("backdrop-grayscale", BackdropGrayscaleDemo);
+export const BackdropInvert: Story = story("backdrop-invert", BackdropInvertDemo);
+export const BackdropSaturate: Story = story("backdrop-saturate", BackdropSaturateDemo);
+export const BackdropSepia: Story = story("backdrop-sepia", BackdropSepiaDemo);
+export const BackdropHueRotate: Story = story("backdrop-hue-rotate", BackdropHueRotateDemo);
+export const BackdropOpacity: Story = story("backdrop-opacity", BackdropOpacityDemo);
+export const BackdropFilter: Story = story("backdrop-filter", BackdropFilterDemo);
+export const ColorInterpolationFilters: Story = story("color-interpolation-filters", ColorInterpolationFiltersDemo);
+export const FloodColor: Story = story("flood-color", FloodColorDemo);
+export const FloodOpacity: Story = story("flood-opacity", FloodOpacityDemo);
+export const LightingColor: Story = story("lighting-color", LightingColorDemo);

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, StringSetDemo } from "./CountersDemo";
 
 const meta = {
@@ -8,14 +8,15 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("contents");
 
-export const Content: Story = standardStory("contents", "content", ContentDemo);
-export const Quotes: Story = standardStory("contents", "quotes", QuotesDemo);
-export const StringSet: Story = standardStory("contents", "string-set", StringSetDemo);
-export const ListStyleType: Story = standardStory("contents", "list-style-type", ListStyleTypeDemo);
-export const ListStylePosition: Story = standardStory("contents", "list-style-position", ListStylePositionDemo);
-export const ListStyleImage: Story = standardStory("contents", "list-style-image", ListImageDemo);
-export const MarkerSide: Story = standardStory("contents", "marker-side", MarkerSideDemo);
-export const CounterIncrement: Story = standardStory("contents", "counter-increment", CounterIncrementDemo);
-export const CounterReset: Story = standardStory("contents", "counter-reset", CounterResetDemo);
-export const CounterSet: Story = standardStory("contents", "counter-set", CounterSetDemo);
+export const Content: Story = story("content", ContentDemo);
+export const Quotes: Story = story("quotes", QuotesDemo);
+export const StringSet: Story = story("string-set", StringSetDemo);
+export const ListStyleType: Story = story("list-style-type", ListStyleTypeDemo);
+export const ListStylePosition: Story = story("list-style-position", ListStylePositionDemo);
+export const ListStyleImage: Story = story("list-style-image", ListImageDemo);
+export const MarkerSide: Story = story("marker-side", MarkerSideDemo);
+export const CounterIncrement: Story = story("counter-increment", CounterIncrementDemo);
+export const CounterReset: Story = story("counter-reset", CounterResetDemo);
+export const CounterSet: Story = story("counter-set", CounterSetDemo);

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { BorderColorDemo, BorderDemo, BorderImageDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageSourceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderRepeatDemo, BorderShapeDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo } from "./BordersDemo";
 
 const meta = {
@@ -8,18 +8,19 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("borders");
 
-export const Border: Story = standardStory("borders", "border", BorderDemo);
-export const BorderWidth: Story = standardStory("borders", "border-width", BorderWidthDemo);
-export const BorderStyle: Story = standardStory("borders", "border-style", BorderStyleDemo);
-export const BorderColor: Story = standardStory("borders", "border-color", BorderColorDemo);
-export const BorderShape: Story = standardStory("borders", "border-shape", BorderShapeDemo);
-export const BorderImage: Story = standardStory("borders", "border-image", BorderImageDemo);
-export const BorderImageSource: Story = standardStory("borders", "border-image-source", BorderImageSourceDemo);
-export const BorderImageSlice: Story = standardStory("borders", "border-image-slice", BorderImageSliceDemo);
-export const BorderImageWidth: Story = standardStory("borders", "border-image-width", BorderImageWidthDemo);
-export const BorderImageOutset: Story = standardStory("borders", "border-image-outset", BorderImageOutsetDemo);
-export const BorderRepeat: Story = standardStory("borders", "border-repeat", BorderRepeatDemo);
-export const BorderRadius: Story = standardStory("borders", "border-radius", BorderRadiusDemo);
-export const Corner: Story = standardStory("borders", "corner", CornerDemo);
-export const CornerShape: Story = standardStory("borders", "corner-shape", CornerShapeDemo);
+export const Border: Story = story("border", BorderDemo);
+export const BorderWidth: Story = story("border-width", BorderWidthDemo);
+export const BorderStyle: Story = story("border-style", BorderStyleDemo);
+export const BorderColor: Story = story("border-color", BorderColorDemo);
+export const BorderShape: Story = story("border-shape", BorderShapeDemo);
+export const BorderImage: Story = story("border-image", BorderImageDemo);
+export const BorderImageSource: Story = story("border-image-source", BorderImageSourceDemo);
+export const BorderImageSlice: Story = story("border-image-slice", BorderImageSliceDemo);
+export const BorderImageWidth: Story = story("border-image-width", BorderImageWidthDemo);
+export const BorderImageOutset: Story = story("border-image-outset", BorderImageOutsetDemo);
+export const BorderRepeat: Story = story("border-repeat", BorderRepeatDemo);
+export const BorderRadius: Story = story("border-radius", BorderRadiusDemo);
+export const Corner: Story = story("corner", CornerDemo);
+export const CornerShape: Story = story("corner-shape", CornerShapeDemo);

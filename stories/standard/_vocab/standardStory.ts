@@ -13,3 +13,7 @@ export function standardStory(category: string, property: string, Demo?: Compone
     render: propRender(category, property, Demo),
   };
 }
+
+export function standardStories(category: string) {
+  return (property: string, Demo?: ComponentType): StandardStory => standardStory(category, property, Demo);
+}

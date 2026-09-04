@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { CueAfterDemo, CueBeforeDemo, PauseAfterDemo, PauseBeforeDemo, RestAfterDemo, RestBeforeDemo, SpeakDemo, VoiceBalanceDemo, VoiceDurationDemo, VoiceFamilyDemo, VoicePitchDemo, VoiceRangeDemo, VoiceRateDemo, VoiceStressDemo, VoiceVolumeDemo } from "./SpeechDemo";
 
 const meta = {
@@ -8,19 +8,20 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("speech");
 
-export const Speak: Story = standardStory("speech", "speak", SpeakDemo);
-export const VoiceFamily: Story = standardStory("speech", "voice-family", VoiceFamilyDemo);
-export const VoiceRate: Story = standardStory("speech", "voice-rate", VoiceRateDemo);
-export const VoicePitch: Story = standardStory("speech", "voice-pitch", VoicePitchDemo);
-export const VoiceRange: Story = standardStory("speech", "voice-range", VoiceRangeDemo);
-export const VoiceVolume: Story = standardStory("speech", "voice-volume", VoiceVolumeDemo);
-export const VoiceStress: Story = standardStory("speech", "voice-stress", VoiceStressDemo);
-export const VoiceBalance: Story = standardStory("speech", "voice-balance", VoiceBalanceDemo);
-export const VoiceDuration: Story = standardStory("speech", "voice-duration", VoiceDurationDemo);
-export const PauseBefore: Story = standardStory("speech", "pause-before", PauseBeforeDemo);
-export const PauseAfter: Story = standardStory("speech", "pause-after", PauseAfterDemo);
-export const RestBefore: Story = standardStory("speech", "rest-before", RestBeforeDemo);
-export const RestAfter: Story = standardStory("speech", "rest-after", RestAfterDemo);
-export const CueBefore: Story = standardStory("speech", "cue-before", CueBeforeDemo);
-export const CueAfter: Story = standardStory("speech", "cue-after", CueAfterDemo);
+export const Speak: Story = story("speak", SpeakDemo);
+export const VoiceFamily: Story = story("voice-family", VoiceFamilyDemo);
+export const VoiceRate: Story = story("voice-rate", VoiceRateDemo);
+export const VoicePitch: Story = story("voice-pitch", VoicePitchDemo);
+export const VoiceRange: Story = story("voice-range", VoiceRangeDemo);
+export const VoiceVolume: Story = story("voice-volume", VoiceVolumeDemo);
+export const VoiceStress: Story = story("voice-stress", VoiceStressDemo);
+export const VoiceBalance: Story = story("voice-balance", VoiceBalanceDemo);
+export const VoiceDuration: Story = story("voice-duration", VoiceDurationDemo);
+export const PauseBefore: Story = story("pause-before", PauseBeforeDemo);
+export const PauseAfter: Story = story("pause-after", PauseAfterDemo);
+export const RestBefore: Story = story("rest-before", RestBeforeDemo);
+export const RestAfter: Story = story("rest-after", RestAfterDemo);
+export const CueBefore: Story = story("cue-before", CueBeforeDemo);
+export const CueAfter: Story = story("cue-after", CueAfterDemo);

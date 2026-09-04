@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { ConditionsReference } from "../conditions/ConditionsReference";
 import { ResponsiveDemo } from "../responsive/ResponsiveDemo";
 import { VariableDemo } from "./VariableDemo";
@@ -10,7 +10,8 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("bases");
 
-export const Variable: Story = standardStory("bases", "variable", VariableDemo);
+export const Variable: Story = story("variable", VariableDemo);
 export const Condition: Story = { name: "condition", render: () => <ConditionsReference /> };
 export const Responsive: Story = { name: "responsive", render: () => <ResponsiveDemo /> };

@@ -63,17 +63,18 @@ stories/
    property index changes, run `bun run gen:w3c-css` to refresh the local
    property-to-spec links used by `DemoCanvas`.
 
-5. **Story file** `stories/standard/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Keep the default `meta` export as an object literal because Storybook's CSF indexer requires it. Use the shared `standardStory` helper for story name and generated render wiring. Pass the property's demo component as the third arg, or omit it for reference-only pages:
+5. **Story file** `stories/standard/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Keep the default `meta` export as an object literal because Storybook's CSF indexer requires it. Bind the shared `standardStories` helper to the category once, then pass each property's demo component as the second argument, or omit it for reference-only pages:
    ```tsx
    const meta = {
      title: "standard/sizing",
    } satisfies Meta;
    export default meta;
-   export const Width: Story = standardStory("sizing", "width", WidthDemo);
-   export const Height: Story = standardStory("sizing", "height");
+   const story = standardStories("sizing");
+   export const Width: Story = story("width", WidthDemo);
+   export const Height: Story = story("height");
    ```
 
-   `standardStory` loads only the current group's generated table, then delegates to `propRender`, which wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows render inside the default-collapsed `Token reference`.
+   `standardStories` keeps the category in one place and returns the property-level factory. It loads only the current group's generated table, then delegates to `propRender`, which wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows render inside the default-collapsed `Token reference`.
 
 6. **storySort**: keep the `standard` order array in `.storybook/preview.tsx` identical to the top-level key order in `stories/standard/_vocab/categories.ts`.
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { standardStory } from "../_vocab/standardStory";
+import { standardStories } from "../_vocab/standardStory";
 import { InsetDemo, MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
 
 const meta = {
@@ -8,8 +8,9 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+const story = standardStories("spacing");
 
-export const Padding: Story = standardStory("spacing", "padding", PaddingDemo);
-export const Margin: Story = standardStory("spacing", "margin", MarginDemo);
-export const Space: Story = standardStory("spacing", "space", SpaceDemo);
-export const Inset: Story = standardStory("spacing", "inset", InsetDemo);
+export const Padding: Story = story("padding", PaddingDemo);
+export const Margin: Story = story("margin", MarginDemo);
+export const Space: Story = story("space", SpaceDemo);
+export const Inset: Story = story("inset", InsetDemo);
