@@ -27,7 +27,6 @@ stories/
       tables.generated/          # generated category-scoped class→CSS data (from gen:vocab)
       tables.generated.ts        # aggregate entry for Bun audit scripts
       tableLoaders.generated.ts  # lazy category loaders for Storybook
-      categoryOrder.generated.ts # lightweight Storybook sidebar order
       declsOf.ts                 # shared CSS→declarations reducer used by generation/check scripts
       types.ts                   # generated vocabulary row metadata shared by renderers
       formatCss.ts               # pretty-prints a row's emitted CSS into a readable rule
@@ -81,7 +80,7 @@ stories/
 
    `standardStories` keeps the category in one place and returns the property-level factory. It loads only the current group's generated table, then delegates to `propRender`, which wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows render inside the default-collapsed `Token reference`.
 
-6. **storySort**: `gen:vocab` derives `categoryOrder.generated.ts` from the top-level key order in `stories/standard/_vocab/categories.ts`; `.storybook/preview.tsx` consumes that lightweight generated array. Change the taxonomy only in `categories.ts` instead of maintaining a second sidebar list.
+6. **storySort**: `gen:vocab` derives the marked, inline Standard category block in `.storybook/preview.tsx` from the top-level key order in `stories/standard/_vocab/categories.ts`. Storybook requires this configuration to be an inline literal during static indexing, so do not replace the block with an import or spread. Change the taxonomy only in `categories.ts` instead of maintaining a second sidebar list.
 
 ## Rules
 

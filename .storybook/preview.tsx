@@ -2,7 +2,6 @@
 
 import { withThemeByClassName } from "@storybook/addon-themes";
 import { definePreview } from "storybook-react-rsbuild";
-import { standardCategoryOrder } from "../stories/standard/_vocab/categoryOrder.generated";
 import "../index.css";
 
 const preview = definePreview({
@@ -41,7 +40,48 @@ const preview = definePreview({
           "icons",
           ["lucide", "carbon", "flagpack", "crypto"],
           "standard",
-          [...standardCategoryOrder],
+          [
+            // gen:vocab standard categories:start
+            "bases",
+            "themes",
+            "spacing",
+            "sizing",
+            "layouts",
+            "flexbox",
+            "grids",
+            "alignments",
+            "gutters",
+            "gradients",
+            "backgrounds",
+            "masking",
+            "borders",
+            "outlines",
+            "dividers",
+            "containments",
+            "tables",
+            "publishing",
+            "wrapping",
+            "overflows",
+            "scrolling",
+            "scrollbars",
+            "fonts",
+            "typography",
+            "decorations",
+            "contents",
+            "speech",
+            "shadows",
+            "graphics",
+            "svgs",
+            "filters",
+            "compositing",
+            "transforms",
+            "motions",
+            "transitions",
+            "animations",
+            "adjustments",
+            "navigations",
+            // gen:vocab standard categories:end
+          ],
           "articles",
           ["base", "hans", "hant"],
           "shortcuts",

@@ -135,7 +135,7 @@ describe("Storybook preview config", () => {
   });
 
   it("places visual surface groups immediately before containments in the standard sidebar", () => {
-    const source = readFileSync("stories/standard/_vocab/categoryOrder.generated.ts", "utf8");
+    const source = readFileSync(".storybook/preview.tsx", "utf8");
 
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
@@ -175,12 +175,12 @@ describe("Storybook preview config", () => {
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
-    const generatedSource = readFileSync("stories/standard/_vocab/categoryOrder.generated.ts", "utf8");
+    const generatedSource = previewSource.match(/\/\/ gen:vocab standard categories:start\n([\s\S]*?)\n\s*\/\/ gen:vocab standard categories:end/)?.[1] ?? "";
     const categoryOrder = [...generatedSource.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
     expect(categoryOrder).toEqual(Object.keys(categories));
-    expect(previewSource).toContain('import { standardCategoryOrder } from "../stories/standard/_vocab/categoryOrder.generated";');
-    expect(/"standard",\s*\[\.\.\.standardCategoryOrder\]/u.test(previewSource)).toEqual(true);
+    expect(previewSource.includes("standardCategoryOrder")).toEqual(false);
+    expect(/"standard",\s*\[\s*\/\/ gen:vocab standard categories:start/u.test(previewSource)).toEqual(true);
   });
 
   it("redirects old gutter story ids without indexing legacy stories", () => {
