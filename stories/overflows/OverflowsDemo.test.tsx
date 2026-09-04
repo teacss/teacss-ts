@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/stories/standard/LayoutContextDemos";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../_shared/LayoutContextDemos";
 import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo, OverflowWrapDemo } from "../typography/TypographyDemo";
 
@@ -8,9 +8,9 @@ describe("overflows demos", () => {
   it("organizes overflow examples like spacing", () => {
     const html = renderToStaticMarkup(<OverflowDemo />);
 
-    expect(html.includes(">Both-axis overflow</h4>")).toEqual(true);
-    expect(html.includes(">Horizontal overflow with overflow-x</h4>")).toEqual(true);
-    expect(html.includes(">Vertical overflow with overflow-y</h4>")).toEqual(true);
+    expect(html.includes(">Both-axis overflow</h3>")).toEqual(true);
+    expect(html.includes(">Horizontal overflow with overflow-x</h3>")).toEqual(true);
+    expect(html.includes(">Vertical overflow with overflow-y</h3>")).toEqual(true);
     expect(html.includes('data-overflow-sample="overflow-x:auto"')).toEqual(true);
     expect(html.includes('data-overflow-axis="inline"')).toEqual(true);
   });
@@ -18,7 +18,7 @@ describe("overflows demos", () => {
   it("organizes overflow-anchor examples around anchoring states", () => {
     const html = renderToStaticMarkup(<OverflowAnchorDemo />);
 
-    expect(html.includes(">Scroll anchoring states</h4>")).toEqual(true);
+    expect(html.includes(">Scroll anchoring states</h3>")).toEqual(true);
     expect(html.includes("overflow-anchor:auto")).toEqual(true);
     expect(html.includes("overflow-anchor:none")).toEqual(true);
     expect(html.includes('data-overflow-anchor-sample="overflow-anchor:auto"')).toEqual(true);
@@ -29,10 +29,10 @@ describe("overflows demos", () => {
   it("keeps overflow-clip-margin examples grouped by emitted property", () => {
     const html = renderToStaticMarkup(<OverflowClipMarginDemo />);
 
-    expect(html.includes(">Shorthand values</h4>")).toEqual(true);
-    expect(html.includes(">Axis pairs</h4>")).toEqual(true);
-    expect(html.includes(">Logical edges</h4>")).toEqual(true);
-    expect(html.includes(">Physical edges</h4>")).toEqual(true);
+    expect(html.includes(">Shorthand values</h3>")).toEqual(true);
+    expect(html.includes(">Axis pairs</h3>")).toEqual(true);
+    expect(html.includes(">Logical edges</h3>")).toEqual(true);
+    expect(html.includes(">Physical edges</h3>")).toEqual(true);
     expect(html.includes('data-overflow-clip-margin-sample="overflow-m:4"')).toEqual(true);
     expect(html.includes('data-overflow-clip-margin-sample="overflow-m-a:4"')).toEqual(true);
   });
@@ -40,9 +40,9 @@ describe("overflows demos", () => {
   it("organizes text-overflow examples around visible inline clipping behavior", () => {
     const html = renderToStaticMarkup(<TextOverflowDemo />);
 
-    expect(html.includes(">Ellipsis marker</h4>")).toEqual(true);
-    expect(html.includes(">Flush clipping</h4>")).toEqual(true);
-    expect(html.includes(">Single-line truncation</h4>")).toEqual(true);
+    expect(html.includes(">Ellipsis marker</h3>")).toEqual(true);
+    expect(html.includes(">Flush clipping</h3>")).toEqual(true);
+    expect(html.includes(">Single-line truncation</h3>")).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:ellipsis"')).toEqual(true);
     expect(html.includes('data-text-overflow-sample="text-overflow:clip"')).toEqual(true);
     expect(html.includes('data-text-overflow-sample="one-line"')).toEqual(true);
@@ -55,8 +55,8 @@ describe("overflows demos", () => {
     const oneLineSample = html.match(/<p class="[^"]*" data-line-clamp-sample="overflow:hidden text-overflow:ellipsis white-space:nowrap"[^>]*>/)?.[0] ?? "";
 
     expect(html.includes("line-clamp:none")).toEqual(false);
-    expect(html.includes(">Multi-line clamps</h4>")).toEqual(true);
-    expect(html.includes(">Single-line composition</h4>")).toEqual(true);
+    expect(html.includes(">Multi-line clamps</h3>")).toEqual(true);
+    expect(html.includes(">Single-line composition</h3>")).toEqual(true);
     expect(html.includes('data-line-clamp-sample="line-clamp:3"')).toEqual(true);
     expect(html.includes('data-line-clamp-sample="overflow:hidden text-overflow:ellipsis white-space:nowrap"')).toEqual(true);
     expect(lineClampSample.includes("max-w:[250px]")).toEqual(true);

@@ -3,8 +3,8 @@ import { inspectRenderedCompanionStory, inspectRenderedStory, parseStoryExportNa
 
 const completeHtml = `
   <section>
-    <header><h2>display</h2><p>Chooses the element layout mode and explains when each TeaCSS class should be used. <a href="https://www.w3.org/TR/css-display-3/#propdef-display">W3C CSS: display</a></p></header>
-    <details data-examples-reference="open"><summary><span>Core examples</span></summary><article><h4>Layout modes</h4><p>Compare block, flex, and grid layout behavior.</p></article></details>
+    <header><h1>display</h1><p>Chooses the element layout mode and explains when each TeaCSS class should be used. <a href="https://www.w3.org/TR/css-display-3/#propdef-display">W3C CSS: display</a></p></header>
+    <details data-examples-reference="open"><summary><span>Core examples</span></summary><article><h3>Layout modes</h3><p>Compare block, flex, and grid layout behavior.</p></article></details>
     <details data-token-reference="collapsed"><summary><span>Token reference</span></summary><fieldset data-family="css-keywords"><span data-token="display:block"></span></fieldset></details>
   </section>
 `;
@@ -125,7 +125,7 @@ describe("inspectRenderedStory", () => {
         category: "fonts",
         property: "font-synthesis-weight",
         displayName: "font-synthesis-weight",
-        html: "<h2>wrong title</h2>",
+        html: "<h1>wrong title</h1>",
         hasDemo: false,
         referenceValues: ["font-synthesis-weight:auto", "font-synthesis-weight:none"],
         colorReference: false,
@@ -188,7 +188,7 @@ describe("inspectRenderedCompanionStory", () => {
   });
 
   it("accepts a preview-only Core examples section when group explanations are optional", () => {
-    const previewOnlyHtml = completeHtml.replace("<article><h4>Layout modes</h4><p>Compare block, flex, and grid layout behavior.</p></article>", '<article data-example-preview=""></article>');
+    const previewOnlyHtml = completeHtml.replace("<article><h3>Layout modes</h3><p>Compare block, flex, and grid layout behavior.</p></article>", '<article data-example-preview=""></article>');
 
     expect(
       inspectRenderedCompanionStory({

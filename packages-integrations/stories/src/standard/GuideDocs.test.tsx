@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Introduce } from "../concept/Introduce";
-import { W3cProperties } from "../concept/W3cProperties";
-import { Editors } from "../using/Editors";
-import { Using } from "../using/Using";
-import { cssEntryExample } from "./GuideDocs";
+import { Introduce } from "../../../../stories/concept/Introduce";
+import { W3cProperties } from "../../../../stories/concept/W3cProperties";
+import { Editors } from "../../../../stories/using/Editors";
+import { Using } from "../../../../stories/using/Using";
+import { cssEntryExample, GuideCode, GuideTable } from "./GuideDocs";
 
 describe("beginner guide pages", () => {
   it("renders the introduction with shared TeaCSS guide primitives", () => {
@@ -29,6 +29,7 @@ describe("beginner guide pages", () => {
     expect(cssEntryExample.includes("./src/**/*.{ts,tsx,html}")).toEqual(true);
     expect(firstStepClassName.includes("border-t-width:0")).toEqual(true);
     expect(firstStepClassName.includes("border-t-width:1")).toEqual(false);
+    expect(html.includes('aria-label="TeaCSS build integrations"')).toEqual(true);
   });
 
   it("renders editor guidance without guide-specific CSS classes", () => {
@@ -38,6 +39,7 @@ describe("beginner guide pages", () => {
     expect(html.includes(" style=")).toEqual(false);
     expect(html.includes('class="guide-')).toEqual(false);
     expect(html.includes("Troubleshoot empty completions")).toEqual(true);
+    expect(html.includes('aria-label="TeaCSS editor settings"')).toEqual(true);
   });
 
   it("renders W3C coverage with stable and accessible row semantics", () => {
@@ -67,5 +69,26 @@ describe("beginner guide pages", () => {
     expect(compatibilityRow.includes(">line-clamp:</code>")).toEqual(true);
     expect(compatibilityRow.includes(">Compatibility<")).toEqual(false);
     expect(unsupportedRow.includes('aria-label="Not provided decision note for azimuth"')).toEqual(true);
+  });
+
+  it("keeps horizontally scrollable references keyboard reachable and direction neutral", () => {
+    const codeHtml = renderToStaticMarkup(<GuideCode>{"const veryLongExample = true;"}</GuideCode>);
+    const tableHtml = renderToStaticMarkup(
+      <GuideTable ariaLabel="Editor support">
+        <tbody>
+          <tr>
+            <td>VS Code</td>
+          </tr>
+        </tbody>
+      </GuideTable>,
+    );
+
+    expect(codeHtml.includes('aria-label="Code example"')).toEqual(true);
+    expect(codeHtml.includes('tabindex="0"')).toEqual(true);
+    expect(tableHtml.includes("<section")).toEqual(true);
+    expect(tableHtml.includes('aria-label="Editor support"')).toEqual(true);
+    expect(tableHtml.includes('tabindex="0"')).toEqual(true);
+    expect(tableHtml.includes("overflow-x:auto")).toEqual(true);
+    expect(tableHtml.includes("text-align:start@_th")).toEqual(true);
   });
 });

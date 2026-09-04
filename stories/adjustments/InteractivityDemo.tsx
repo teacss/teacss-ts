@@ -1,11 +1,11 @@
+import { DemoCanvasWithReference, DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoFrameClassName } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { StandardGeneratedTokenReference, standardGeneratedRows } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
-import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoFrameClassName } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedTokenReference, standardGeneratedRows } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import adjustmentsGeneratedTable from "../_vocab/tables.generated/adjustments.json";
 
 const accentComparisonClassName = "d:grid gap:2x";

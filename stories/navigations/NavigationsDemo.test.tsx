@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { NavDownDemo, NavLeftDemo, NavRightDemo, NavUpDemo, ReadingFlowDemo, ReadingOrderDemo, SpatialNavigationActionDemo, SpatialNavigationContainDemo, SpatialNavigationFunctionDemo } from "./NavigationsDemo";
 
 describe("directional navigation teaching", () => {

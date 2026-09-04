@@ -1,7 +1,7 @@
+import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
 import type { ReactNode } from "react";
-import { LabeledSample } from "../_shared/DemoPrimitives";
-import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
 
 const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border-box p:[10px]`;

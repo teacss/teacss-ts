@@ -8,10 +8,36 @@
   "author": "Billgo <hi@billgo.me>",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./standard": "./src/standard/index.ts",
+    "./standard/AnchorPositioningDemos": "./src/standard/AnchorPositioningDemos.tsx",
+    "./standard/CodeHighlight": "./src/standard/CodeHighlight.tsx",
+    "./standard/cssValueLearning": "./src/standard/cssValueLearning.ts",
+    "./standard/cssWideKeywords": "./src/standard/cssWideKeywords.ts",
+    "./standard/DemoCanvas": "./src/standard/DemoCanvas.tsx",
+    "./standard/DemoPrimitives": "./src/standard/DemoPrimitives.tsx",
+    "./standard/generatedGuidance": "./src/standard/generatedGuidance.ts",
+    "./standard/GuideDocs": "./src/standard/GuideDocs.tsx",
+    "./standard/LayoutContextDemos": "./src/standard/LayoutContextDemos.tsx",
+    "./standard/motionTiming": "./src/standard/motionTiming.ts",
+    "./standard/PaletteReference": "./src/standard/PaletteReference.ts",
+    "./standard/PositioningContextDemos": "./src/standard/PositioningContextDemos.tsx",
+    "./standard/PositioningGuidance": "./src/standard/PositioningGuidance.tsx",
+    "./standard/propertyLearning": "./src/standard/propertyLearning.ts",
+    "./standard/RuleTokenGallery": "./src/standard/RuleTokenGallery.tsx",
+    "./standard/StandardGeneratedSections": "./src/standard/StandardGeneratedSections.tsx",
+    "./standard/StandardStorySections": "./src/standard/StandardStorySections.tsx",
+    "./standard/SupportNotes": "./src/standard/SupportNotes.tsx",
+    "./standard/TextDemoCanvas": "./src/standard/TextDemoCanvas.tsx",
+    "./standard/tokenReferenceRows": "./src/standard/tokenReferenceRows.ts",
+    "./standard/viewTransitions": "./src/standard/viewTransitions.ts",
+    "./standard/w3cCssPropertyAliases": "./src/standard/w3cCssPropertyAliases.ts",
+    "./standard/w3cCssPropertyLinks.generated": "./src/standard/w3cCssPropertyLinks.generated.ts",
+    "./testing": "./src/testing.ts"
   },
   "peerDependencies": {
-    "react": "^19.2.8"
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "engines": {
     "node": ">=22.12.0"

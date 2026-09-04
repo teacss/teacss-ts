@@ -61,6 +61,18 @@ describe("Storybook preview config", () => {
     expect(source).toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 
+  it("keeps shared Storybook focus treatment visible in forced-colour modes", () => {
+    const source = readFileSync("index.css", "utf8");
+
+    expect(source).toContain("-webkit-font-smoothing: antialiased");
+    expect(source).toContain("-moz-osx-font-smoothing: grayscale");
+    expect(source).toContain("outline: 2px solid transparent");
+    expect(source).toContain("@media (forced-colors: active)");
+    expect(source).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(source).toContain("outline-color: CanvasText");
+    expect(source).toContain("text-align: start");
+  });
+
   it("loads the teacss entry from source while resolving its built runtime dependencies", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 

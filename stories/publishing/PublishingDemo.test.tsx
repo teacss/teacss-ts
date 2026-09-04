@@ -27,11 +27,11 @@ describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnCountDemo />);
 
-    expect(html.includes(">Automatic column count</h4>")).toEqual(true);
-    expect(html.includes(">Column count scale</h4>")).toEqual(true);
-    expect(html.includes(">Dynamic column count</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">column-count</h4>")).toEqual(false);
+    expect(html.includes(">Automatic column count</h3>")).toEqual(true);
+    expect(html.includes(">Column count scale</h3>")).toEqual(true);
+    expect(html.includes(">Dynamic column count</h3>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
+    expect(html.includes(">column-count</h3>")).toEqual(false);
     expect(html.includes("column-count:auto")).toEqual(true);
     expect(html.includes("column-count:1")).toEqual(true);
     expect(html.includes("column-count:2")).toEqual(true);
@@ -53,10 +53,10 @@ describe("ColumnWidthDemo", () => {
   it("organizes examples across automatic width, generated widths, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnWidthDemo />);
 
-    expect(html.includes(">Automatic column width</h4>")).toEqual(true);
-    expect(html.includes(">Generated column widths</h4>")).toEqual(true);
-    expect(html.includes(">Dynamic column width</h4>")).toEqual(true);
-    expect(html.includes(">column-width</h4>")).toEqual(false);
+    expect(html.includes(">Automatic column width</h3>")).toEqual(true);
+    expect(html.includes(">Generated column widths</h3>")).toEqual(true);
+    expect(html.includes(">Dynamic column width</h3>")).toEqual(true);
+    expect(html.includes(">column-width</h3>")).toEqual(false);
     expect(html.includes("column-width:auto")).toEqual(true);
     expect(html.includes("column-width:12")).toEqual(true);
     expect(html.includes("column-width:1c")).toEqual(true);
@@ -75,9 +75,9 @@ describe("ColumnHeightDemo", () => {
   it("organizes automatic, generated, dynamic, and cascade height forms", () => {
     const html = renderToStaticMarkup(<ColumnHeightDemo />);
 
-    expect(html.includes(">Automatic column height</h4>")).toEqual(true);
-    expect(html.includes(">Generated column heights</h4>")).toEqual(true);
-    expect(html.includes(">Dynamic column height</h4>")).toEqual(true);
+    expect(html.includes(">Automatic column height</h3>")).toEqual(true);
+    expect(html.includes(">Generated column heights</h3>")).toEqual(true);
+    expect(html.includes(">Dynamic column height</h3>")).toEqual(true);
     expect(html.includes("column-height:12")).toEqual(true);
     expect(html.includes("column-height:1c")).toEqual(true);
     expect(html.includes("column-height:[20ch]")).toEqual(true);
@@ -94,10 +94,10 @@ describe("ColumnWrapDemo", () => {
   it("organizes automatic, direction, dynamic, and cascade wrap forms", () => {
     const html = renderToStaticMarkup(<ColumnWrapDemo />);
 
-    expect(html.includes(">Automatic overflow direction</h4>")).toEqual(true);
-    expect(html.includes(">Column overflow direction</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">column-wrap</h4>")).toEqual(false);
+    expect(html.includes(">Automatic overflow direction</h3>")).toEqual(true);
+    expect(html.includes(">Column overflow direction</h3>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
+    expect(html.includes(">column-wrap</h3>")).toEqual(false);
     expect(html.includes("column-wrap:auto")).toEqual(true);
     expect(html.includes("column-wrap:nowrap")).toEqual(true);
     expect(html.includes("column-wrap:wrap")).toEqual(true);
@@ -117,10 +117,10 @@ describe("ColumnFillDemo", () => {
   it("organizes examples across fill keywords, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnFillDemo />);
 
-    expect(html.includes(">Column fill keywords</h4>")).toEqual(true);
-    expect(html.includes(">Dynamic column fill</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">column-fill</h4>")).toEqual(false);
+    expect(html.includes(">Column fill keywords</h3>")).toEqual(true);
+    expect(html.includes(">Dynamic column fill</h3>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
+    expect(html.includes(">column-fill</h3>")).toEqual(false);
     expect(html.includes("column-fill:auto")).toEqual(true);
     expect(html.includes("column-fill:balance")).toEqual(true);
     expect(html.includes("column-fill:balance-all")).toEqual(true);
@@ -140,10 +140,10 @@ describe("ColumnSpanPublishingDemo", () => {
   it("organizes examples across span keywords, dynamic forms, and globals", () => {
     const html = renderToStaticMarkup(<ColumnSpanPublishingDemo />);
 
-    expect(html.includes(">Column span keywords</h4>")).toEqual(true);
-    expect(html.includes(">Dynamic column span</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">column-span</h4>")).toEqual(false);
+    expect(html.includes(">Column span keywords</h3>")).toEqual(true);
+    expect(html.includes(">Dynamic column span</h3>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
+    expect(html.includes(">column-span</h3>")).toEqual(false);
     expect(html.includes("column-span:none")).toEqual(true);
     expect(html.includes("column-span:all")).toEqual(true);
     expect(html.includes("column-span:[all]")).toEqual(true);
@@ -161,9 +161,9 @@ describe("BoxDecorationBreakPublishingDemo", () => {
   it("organizes examples across fragment keywords and globals", () => {
     const html = renderToStaticMarkup(<BoxDecorationBreakPublishingDemo />);
 
-    expect(html.includes(">Fragment painting</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">box-decoration-break</h4>")).toEqual(false);
+    expect(html.includes(">Fragment painting</h3>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
+    expect(html.includes(">box-decoration-break</h3>")).toEqual(false);
     expect(html.includes("box-decoration-break:slice")).toEqual(true);
     expect(html.includes("box-decoration-break:clone")).toEqual(true);
     expect(html.includes("box-decoration-break:inherit")).toEqual(true);
@@ -278,10 +278,10 @@ describe("BookmarkStatePublishingDemo", () => {
   it("uses semantic section titles and spacing-style token families", () => {
     const html = renderToStaticMarkup(<BookmarkStatePublishingDemo />);
 
-    expect(html.includes(">Open bookmark state</h4>")).toEqual(true);
-    expect(html.includes(">Closed bookmark state</h4>")).toEqual(true);
-    expect(html.includes(">Variable bookmark state</h4>")).toEqual(true);
-    expect(html.includes(">bookmark-state</h4>")).toEqual(false);
+    expect(html.includes(">Open bookmark state</h3>")).toEqual(true);
+    expect(html.includes(">Closed bookmark state</h3>")).toEqual(true);
+    expect(html.includes(">Variable bookmark state</h3>")).toEqual(true);
+    expect(html.includes(">bookmark-state</h3>")).toEqual(false);
     expect(html.includes("bookmark-state:open")).toEqual(true);
     expect(html.includes("bookmark-state:closed")).toEqual(true);
     expect(html.includes("bookmark-state:$state")).toEqual(true);

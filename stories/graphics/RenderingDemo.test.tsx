@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { DynamicRangeLimitDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
 describe("Rendering demo presentation", () => {

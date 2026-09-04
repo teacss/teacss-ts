@@ -1,12 +1,12 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { groupPaletteRows } from "@teacss/stories/standard/PaletteReference";
+import { type RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { groupPaletteRows } from "../_shared/PaletteReference";
-import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import backgroundsGeneratedTable from "../_vocab/tables.generated/backgrounds.json";
 
 const swatchClassName = "box-sizing:border-box d:grid place-items:center font-family:mono";

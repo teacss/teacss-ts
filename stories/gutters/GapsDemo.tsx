@@ -1,15 +1,15 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
+import { cssLearningDeclarations } from "@teacss/stories/standard/cssValueLearning";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { groupPaletteRows } from "@teacss/stories/standard/PaletteReference";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "@teacss/stories/standard/RuleTokenGallery";
+import { standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
+import { isGlobalKeywordValue, referenceRows, rowsByValue } from "@teacss/stories/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
-import { cssLearningDeclarations } from "../_shared/cssValueLearning";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { groupPaletteRows } from "../_shared/PaletteReference";
-import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
-import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 
 const guttersTable = guttersGeneratedTable as GeneratedVocabTable;

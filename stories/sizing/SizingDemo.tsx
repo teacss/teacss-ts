@@ -1,10 +1,10 @@
+import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "@teacss/stories/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { tokenGroupsByTokenValue, tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
 import { Fragment, type ReactNode } from "react";
-import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import sizingGeneratedTable from "../_vocab/tables.generated/sizing.json";
 
 const sizingTable = sizingGeneratedTable as GeneratedVocabTable;

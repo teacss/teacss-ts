@@ -7,7 +7,7 @@ import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 type RuleReferenceContent = ReactNode | (() => ReactNode);
 
 const RuleReferenceContext = createContext<{ content: RuleReferenceContent; note?: ReactNode; inlineReference: boolean } | null>(null);
-const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
+const StandardExamplesContext = createContext<{ sectionHeadingLevel: 2 | 3; suppressInlineReferences: boolean } | null>(null);
 export type DemoAuditMode = "default" | "force-token-reference" | "suppress-token-reference";
 const DemoAuditModeContext = createContext<DemoAuditMode>("default");
 
@@ -34,22 +34,23 @@ export function DemoAuditModeProvider({ mode, children }: { mode: DemoAuditMode;
 
 export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: ReactNode }) {
   const w3cReference = w3cCssPropertyReferenceForTitle(title);
-  if (!intro && !w3cReference) return null;
 
   return (
     <header className={headerClassName}>
-      <h2 className={titleClassName}>{title}</h2>
-      <p className={introClassName}>
-        {intro}
-        {w3cReference ? (
-          <>
-            {intro ? " " : null}
-            <a href={w3cReference.url} target="_blank" rel="noreferrer" className={referenceLinkClassName}>
-              W3C CSS: {w3cReference.property}
-            </a>
-          </>
-        ) : null}
-      </p>
+      <h1 className={titleClassName}>{title}</h1>
+      {intro || w3cReference ? (
+        <p className={introClassName}>
+          {intro}
+          {w3cReference ? (
+            <>
+              {intro ? " " : null}
+              <a href={w3cReference.url} target="_blank" rel="noreferrer" className={referenceLinkClassName}>
+                W3C CSS: {w3cReference.property}
+              </a>
+            </>
+          ) : null}
+        </p>
+      ) : null}
     </header>
   );
 }
@@ -67,7 +68,9 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
     <section className={canvasClassName}>
       <PropertyIntro title={title} intro={intro} />
       {children == null ? null : inlineExamples ? (
-        <StandardExamplesContent suppressInlineReferences={Boolean(ruleReferenceContent)}>{children}</StandardExamplesContent>
+        <StandardExamplesContent sectionHeadingLevel={2} suppressInlineReferences={Boolean(ruleReferenceContent)}>
+          {children}
+        </StandardExamplesContent>
       ) : (
         <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
           {children}
@@ -114,9 +117,9 @@ export function useStandardExamplesContext() {
   return useContext(StandardExamplesContext);
 }
 
-function StandardExamplesContent({ suppressInlineReferences, children }: { suppressInlineReferences: boolean; children: ReactNode }) {
+function StandardExamplesContent({ sectionHeadingLevel, suppressInlineReferences, children }: { sectionHeadingLevel: 2 | 3; suppressInlineReferences: boolean; children: ReactNode }) {
   return (
-    <StandardExamplesContext.Provider value={{ suppressInlineReferences }}>
+    <StandardExamplesContext.Provider value={{ sectionHeadingLevel, suppressInlineReferences }}>
       <div className="dc-sections">{children}</div>
     </StandardExamplesContext.Provider>
   );
@@ -130,14 +133,16 @@ export function CoreExamplesSection({ note = "Representative authored examples f
   return (
     <details open data-collapsible-reference="" data-examples-reference="open">
       <summary className={collapsibleSummaryClassName}>
-        {/* biome-ignore lint/a11y/useSemanticElements: a native h3 cannot share this summary with the sibling note content. */}
-        <span role="heading" aria-level={3} className={collapsibleTitleClassName}>
+        {/* biome-ignore lint/a11y/useSemanticElements: a native h2 cannot share this summary with the sibling note content. */}
+        <span role="heading" aria-level={2} className={collapsibleTitleClassName}>
           Core examples
         </span>
         <span className={collapsibleNoteClassName}>{note}</span>
       </summary>
       <div className={collapsibleBodyClassName} data-collapsible-body="" data-examples-reference-body="">
-        <StandardExamplesContent suppressInlineReferences={suppressInlineReferences}>{children}</StandardExamplesContent>
+        <StandardExamplesContent sectionHeadingLevel={3} suppressInlineReferences={suppressInlineReferences}>
+          {children}
+        </StandardExamplesContent>
       </div>
     </details>
   );
@@ -155,8 +160,8 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
   return (
     <details data-collapsible-reference="" data-token-reference={expanded ? "open" : "collapsed"} onToggle={(event) => setExpanded(event.currentTarget.open)}>
       <summary className={collapsibleSummaryClassName}>
-        {/* biome-ignore lint/a11y/useSemanticElements: a native h3 cannot share this summary with the sibling note content. */}
-        <span role="heading" aria-level={3} className={collapsibleTitleClassName}>
+        {/* biome-ignore lint/a11y/useSemanticElements: a native h2 cannot share this summary with the sibling note content. */}
+        <span role="heading" aria-level={2} className={collapsibleTitleClassName}>
           Token reference
         </span>
         <span className={collapsibleNoteClassName}>{note}</span>
@@ -171,12 +176,15 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
 // `label` is the literal class string being demonstrated (e.g. "p:4x"), rendered
 // as a code chip; the same string is applied as a className on `children`.
 export function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
+  const examplesContext = useContext(StandardExamplesContext);
+  const Heading = examplesContext?.sectionHeadingLevel === 2 ? "h2" : "h3";
+
   return (
     <article className={sectionClassName} data-demo-section-row="">
       <div className={sectionInfoClassName}>
-        <h4 className={sectionTitleClassName}>
+        <Heading className={sectionTitleClassName}>
           <code className={labelClassName}>{label}</code>
-        </h4>
+        </Heading>
         {note ? <p className={noteClassName}>{note}</p> : null}
       </div>
       <div className={sectionSampleClassName} data-demo-section-samples="">

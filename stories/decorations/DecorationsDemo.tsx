@@ -1,10 +1,10 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
+import type { GeneratedGuidanceRow, GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { supportedValueGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { colorGuidance, SampleSupport, TextDemoCanvas, type TextSample, TextSamples, textFrameClassName } from "@teacss/stories/standard/TextDemoCanvas";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import type { GeneratedGuidanceRow, GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { supportedValueGuidance } from "../_shared/generatedGuidance";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { colorGuidance, SampleSupport, TextDemoCanvas, type TextSample, TextSamples, textFrameClassName } from "../_shared/TextDemoCanvas";
 import decorationsGeneratedTable from "../_vocab/tables.generated/decorations.json";
 
 const decorationsTable = decorationsGeneratedTable as GeneratedVocabTable;

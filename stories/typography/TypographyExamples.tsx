@@ -1,11 +1,11 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoCompactFrameClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
+import type { GeneratedGuidanceRow } from "@teacss/stories/standard/generatedGuidance";
+import type { StandardGeneratedExampleGroup } from "@teacss/stories/standard/StandardGeneratedSections";
+import { tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { isGlobalKeywordValue } from "@teacss/stories/standard/tokenReferenceRows";
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { demoCompactFrameClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import type { GeneratedGuidanceRow } from "../_shared/generatedGuidance";
-import type { StandardGeneratedExampleGroup } from "../_shared/StandardGeneratedSections";
-import { tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue } from "../_shared/tokenReferenceRows";
 
 export { typographyExampleSourceHint } from "./typographyExampleSource.generated";
 

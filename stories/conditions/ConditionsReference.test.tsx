@@ -1,8 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
+import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { ConditionsReference } from "./ConditionsReference";
 
 const walkthroughToken = "bg-color:red-500@group-hover@hover@md";

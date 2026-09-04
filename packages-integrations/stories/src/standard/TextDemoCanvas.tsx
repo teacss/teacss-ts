@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { completeTypographyExampleGroups, isSupportedTypographyForm } from "../typography/TypographyExamples";
+import { completeTypographyExampleGroups, isSupportedTypographyForm } from "../../../../stories/typography/TypographyExamples";
 import { demoCompactFrameClassName, demoSampleGridClassName, LabeledSample, TokenLabel } from "./DemoPrimitives";
 import type { GeneratedGuidanceRow, GeneratedVocabTable } from "./generatedGuidance";
 import { StandardGeneratedDemo, standardGeneratedRows } from "./StandardGeneratedSections";

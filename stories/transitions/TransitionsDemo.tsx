@@ -1,13 +1,13 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable, supportedValueGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { motionTimingThemeValues } from "@teacss/stories/standard/motionTiming";
+import { ruleFrameClassName, rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { StandardGeneratedDemo } from "@teacss/stories/standard/StandardGeneratedSections";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { startViewTransition, type ViewTransitionHost } from "@teacss/stories/standard/viewTransitions";
 import { createContext, type ReactNode, useContext, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
-import { motionTimingThemeValues } from "../_shared/motionTiming";
-import { ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { startViewTransition, type ViewTransitionHost } from "../_shared/viewTransitions";
 import transitionsTable from "../_vocab/tables.generated/transitions.json";
 
 const transitionTable = transitionsTable as GeneratedVocabTable;

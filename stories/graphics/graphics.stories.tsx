@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../_shared/LayoutContextDemos";
+import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "@teacss/stories/standard/LayoutContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 import { DynamicRangeLimitDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
 

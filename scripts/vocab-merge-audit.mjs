@@ -1,4 +1,4 @@
-import { cssLearningDeclarations } from "../stories/_shared/cssValueLearning.ts";
+import { cssLearningDeclarations } from "@teacss/stories/standard/cssValueLearning";
 
 const GLOBAL_KEYWORDS = ["inherit", "initial", "revert", "revert-layer", "unset"];
 const GLOBAL_KEYWORD_SET = new Set(GLOBAL_KEYWORDS);

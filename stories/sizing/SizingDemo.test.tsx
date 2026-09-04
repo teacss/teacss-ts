@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { BlockSizeDemo, HeightDemo, InlineSizeDemo, WidthDemo } from "./SizingDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -22,10 +22,10 @@ describe("WidthDemo", () => {
     const html = renderDemo(WidthDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
-    expect(html.includes(">Preferred width</h4>")).toEqual(true);
-    expect(html.includes(">Minimum width</h4>")).toEqual(true);
-    expect(html.includes(">Maximum width</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">Preferred width</h3>")).toEqual(true);
+    expect(html.includes(">Minimum width</h3>")).toEqual(true);
+    expect(html.includes(">Maximum width</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("w:[120px]")).toEqual(true);
     expect(html.includes("w:$size")).toEqual(true);
@@ -39,10 +39,10 @@ describe("HeightDemo", () => {
     const html = renderDemo(HeightDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
-    expect(html.includes(">Preferred height</h4>")).toEqual(true);
-    expect(html.includes(">Minimum height</h4>")).toEqual(true);
-    expect(html.includes(">Maximum height</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">Preferred height</h3>")).toEqual(true);
+    expect(html.includes(">Minimum height</h3>")).toEqual(true);
+    expect(html.includes(">Maximum height</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("h:[72px]")).toEqual(true);
     expect(html.includes("h:$size")).toEqual(true);
@@ -56,10 +56,10 @@ describe("InlineSizeDemo", () => {
     const html = renderDemo(InlineSizeDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
-    expect(html.includes(">Preferred inline size</h4>")).toEqual(true);
-    expect(html.includes(">Minimum inline size</h4>")).toEqual(true);
-    expect(html.includes(">Maximum inline size</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">Preferred inline size</h3>")).toEqual(true);
+    expect(html.includes(">Minimum inline size</h3>")).toEqual(true);
+    expect(html.includes(">Maximum inline size</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("inline-size:[120px]")).toEqual(true);
     expect(html.includes("inline-size:$size")).toEqual(true);
@@ -90,10 +90,10 @@ describe("BlockSizeDemo", () => {
     const html = renderDemo(BlockSizeDemo);
 
     expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(4);
-    expect(html.includes(">Preferred block size</h4>")).toEqual(true);
-    expect(html.includes(">Minimum block size</h4>")).toEqual(true);
-    expect(html.includes(">Maximum block size</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">Preferred block size</h3>")).toEqual(true);
+    expect(html.includes(">Minimum block size</h3>")).toEqual(true);
+    expect(html.includes(">Maximum block size</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes('data-sizing-example-sample-layout="cards"')).toEqual(true);
     expect(html.includes("block-size:[72px]")).toEqual(true);
     expect(html.includes("block-size:$size")).toEqual(true);

@@ -10,12 +10,15 @@ export interface VariantGridRow {
 
 export interface VariantGridProps {
   rows: VariantGridRow[];
+  /** Accessible page title for the isolated story canvas. */
+  title?: string;
 }
 
 /** One labeled section per variant, state, or composition row. */
-export function VariantGrid({ rows }: VariantGridProps): ReactElement {
+export function VariantGrid({ rows, title = "Shortcut specimens" }: VariantGridProps): ReactElement {
   return (
     <div className="d:flex flex-direction:column gap:8 align-items:stretch">
+      <h1 className="story-visually-hidden">{title}</h1>
       {rows.map((row) => (
         <section className="d:flex flex-direction:column gap:3 min-w:0" key={row.label}>
           <h2 className="d:flex align-items:center gap:2.5 m:0 min-w:0 font-size:2x font-weight:6x line-height:[1.4] text-color:$color-foreground">

@@ -1,5 +1,5 @@
+import { DemoCanvas } from "@teacss/stories/standard/DemoCanvas";
 import type { ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
 
 const mediaPreview = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 480'%3E%3Crect width='960' height='480' fill='%230f766e'/%3E%3Ccircle cx='480' cy='240' r='120' fill='%2399f6e4'/%3E%3C/svg%3E";
 

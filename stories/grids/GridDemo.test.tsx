@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { GridAreasDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowEndDemo, GridRowsDemo } from "./GridDemo";
 import { GridAreas, GridColumns, GridRows } from "./grids.stories";
 
@@ -7,15 +7,15 @@ describe("GridColumnsDemo", () => {
   it("uses the CSS property name for the page title while keeping grid-columns utility examples", () => {
     const html = renderDemo(GridColumnsDemo);
 
-    expect(html.includes(">grid-template-columns</h2>")).toEqual(true);
+    expect(html.includes(">grid-template-columns</h1>")).toEqual(true);
     expect(html.includes("grid-columns:3")).toEqual(true);
   });
 
   it("organizes core examples like spacing", () => {
     const html = renderDemo(GridColumnsDemo);
 
-    expect(html.includes(">Column count scale</h4>")).toEqual(true);
-    expect(html.includes(">Custom column tracks</h4>")).toEqual(true);
+    expect(html.includes(">Column count scale</h3>")).toEqual(true);
+    expect(html.includes(">Custom column tracks</h3>")).toEqual(true);
     expect(html.includes("grid-columns:3")).toEqual(true);
     expect(html.includes("grid-template-columns:3")).toEqual(false);
   });
@@ -37,15 +37,15 @@ describe("GridRowsDemo", () => {
   it("uses the CSS property name for the page title while keeping grid-rows utility examples", () => {
     const html = renderDemo(GridRowsDemo);
 
-    expect(html.includes(">grid-template-rows</h2>")).toEqual(true);
+    expect(html.includes(">grid-template-rows</h1>")).toEqual(true);
     expect(html.includes("grid-rows:3")).toEqual(true);
   });
 
   it("uses semantic core example groups", () => {
     const html = renderDemo(GridRowsDemo);
 
-    expect(html.includes(">Row count scale</h4>")).toEqual(true);
-    expect(html.includes(">Custom row tracks</h4>")).toEqual(true);
+    expect(html.includes(">Row count scale</h3>")).toEqual(true);
+    expect(html.includes(">Custom row tracks</h3>")).toEqual(true);
   });
 
   it("uses the CSS property name in Storybook navigation", () => {
@@ -57,15 +57,15 @@ describe("GridAreasDemo", () => {
   it("uses the CSS property name for the page title while keeping grid-areas utility examples", () => {
     const html = renderDemo(GridAreasDemo);
 
-    expect(html.includes(">grid-template-areas</h2>")).toEqual(true);
+    expect(html.includes(">grid-template-areas</h1>")).toEqual(true);
     expect(html.includes("grid-areas:$layout")).toEqual(true);
   });
 
   it("uses semantic grid-area example groups", () => {
     const html = renderDemo(GridAreasDemo);
 
-    expect(html.includes(">Named area template</h4>")).toEqual(true);
-    expect(html.includes(">Clear named template</h4>")).toEqual(true);
+    expect(html.includes(">Named area template</h3>")).toEqual(true);
+    expect(html.includes(">Clear named template</h3>")).toEqual(true);
   });
 
   it("uses the CSS property name in Storybook navigation", () => {
@@ -77,7 +77,7 @@ describe("GridColumnSpanDemo", () => {
   it("keeps span utilities visible", () => {
     const html = renderDemo(GridColumnSpanDemo);
 
-    expect(html.includes(">Span 2 columns</h4>")).toEqual(true);
+    expect(html.includes(">Span 2 columns</h3>")).toEqual(true);
     expect(html.includes("grid-column:[1/-1]")).toEqual(true);
     expect(html.includes("grid-column-span:2")).toEqual(true);
   });
@@ -87,17 +87,17 @@ describe("grid placement endpoint demos", () => {
   it("derives column-end titles from the column-end token instead of the leading start token", () => {
     const html = renderDemo(GridColumnEndDemo);
 
-    expect(html.includes(">Column end line 2</h4>")).toEqual(true);
-    expect(html.includes(">Column end line -1</h4>")).toEqual(true);
-    expect(html.includes(">Column end line 1</h4>")).toEqual(false);
+    expect(html.includes(">Column end line 2</h3>")).toEqual(true);
+    expect(html.includes(">Column end line -1</h3>")).toEqual(true);
+    expect(html.includes(">Column end line 1</h3>")).toEqual(false);
   });
 
   it("derives row-end titles from the row-end token instead of the leading start token", () => {
     const html = renderDemo(GridRowEndDemo);
 
-    expect(html.includes(">Row end line 2</h4>")).toEqual(true);
-    expect(html.includes(">Row end line -1</h4>")).toEqual(true);
-    expect(html.includes(">Row end line 1</h4>")).toEqual(false);
+    expect(html.includes(">Row end line 2</h3>")).toEqual(true);
+    expect(html.includes(">Row end line -1</h3>")).toEqual(true);
+    expect(html.includes(">Row end line 1</h3>")).toEqual(false);
   });
 });
 

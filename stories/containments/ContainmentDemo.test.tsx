@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
 import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
@@ -64,7 +64,7 @@ describe("ContainIntrinsicWidthDemo", () => {
   it("organizes examples across width placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicWidthDemo />);
 
-    expect(html.includes(">contain-intrinsic-width</h2>")).toEqual(true);
+    expect(html.includes(">contain-intrinsic-width</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-w:none contain-intrinsic-w:1c')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-axis="width"')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
@@ -96,7 +96,7 @@ describe("ContainIntrinsicHeightDemo", () => {
   it("organizes examples across height placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicHeightDemo />);
 
-    expect(html.includes(">contain-intrinsic-height</h2>")).toEqual(true);
+    expect(html.includes(">contain-intrinsic-height</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-h:none contain-intrinsic-h:1c')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-axis="height"')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
@@ -128,7 +128,7 @@ describe("ContainIntrinsicBlockSizeDemo", () => {
   it("organizes examples across block-size placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicBlockSizeDemo />);
 
-    expect(html.includes(">contain-intrinsic-block-size</h2>")).toEqual(true);
+    expect(html.includes(">contain-intrinsic-block-size</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-block-size:none contain-intrinsic-block-size:2c')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-axis="block-size"')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);
@@ -160,7 +160,7 @@ describe("ContainIntrinsicInlineSizeDemo", () => {
   it("organizes examples across inline-size placeholders, value forms, and globals", () => {
     const html = renderToStaticMarkup(<ContainIntrinsicInlineSizeDemo />);
 
-    expect(html.includes(">contain-intrinsic-inline-size</h2>")).toEqual(true);
+    expect(html.includes(">contain-intrinsic-inline-size</h1>")).toEqual(true);
     expect(html.includes('data-source="contain-intrinsic-inline-size:none contain-intrinsic-inline-size:2c')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-axis="inline-size"')).toEqual(true);
     expect(html.includes('data-contain-intrinsic-placeholder=""')).toEqual(true);

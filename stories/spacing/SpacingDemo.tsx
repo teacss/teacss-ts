@@ -1,13 +1,13 @@
+import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "@teacss/stories/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleLabelClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
+import type { GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { PositioningCanvas } from "@teacss/stories/standard/PositioningGuidance";
+import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { tokenGroupsByTokenValue, tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
 import { Fragment, type ReactNode } from "react";
-import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleLabelClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { PositioningCanvas } from "../_shared/PositioningGuidance";
-import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import spacingGeneratedTable from "../_vocab/tables.generated/spacing.json";
 
 const spacingTable = spacingGeneratedTable as GeneratedVocabTable;

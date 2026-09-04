@@ -1,9 +1,9 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { type GeneratedVocabTable, supportedValueGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { SampleSupport, type TextCanvasProps, TextDemoCanvas, TextSamples, textFrameClassName } from "@teacss/stories/standard/TextDemoCanvas";
 import type { ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { SampleSupport, type TextCanvasProps, TextDemoCanvas, TextSamples, textFrameClassName } from "../_shared/TextDemoCanvas";
 import overflowsTable from "../_vocab/tables.generated/overflows.json";
 import typographyTable from "../_vocab/tables.generated/typography.json";
 import { typographyExampleSourceHint } from "./TypographyExamples";

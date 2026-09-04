@@ -1,11 +1,11 @@
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { motionTimingThemeValues } from "@teacss/stories/standard/motionTiming";
+import { standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "@teacss/stories/standard/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, rowsByValue, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
 import { type ReactNode, useState } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { motionTimingThemeValues } from "../_shared/motionTiming";
-import { standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
-import { globalKeywordValues, isGlobalKeywordValue, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import animationsGeneratedTable from "../_vocab/tables.generated/animations.json";
 
 export type AnimationDemoRow = GeneratedGuidanceRow & {

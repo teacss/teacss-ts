@@ -1,5 +1,5 @@
 import { createElement, Fragment, type ReactNode } from "react";
-import type { VocabRow } from "../_vocab/types";
+import type { VocabRow } from "../../../../stories/_vocab/types";
 import type { RuleGuidanceRow } from "./RuleTokenGallery";
 import { tokenValueFromClassName } from "./tokenReferenceRows";
 

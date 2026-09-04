@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { w3cPropertyCoverageGroups } from "../concept/w3cPropertyCoverage";
 import { BoxShadowDemo, ShadowDemo, TextShadowDemo } from "./ShadowDemo";
 

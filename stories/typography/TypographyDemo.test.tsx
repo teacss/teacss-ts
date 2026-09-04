@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { HyphenateLimitLastDemo, HyphenateLimitZoneDemo, LinePaddingDemo, RubyAlignDemo, RubyMergeDemo, RubyOverhangDemo, RubyPositionDemo, TextAlignAllDemo, TextAutospaceDemo, TextSpacingTrimDemo, UnicodeBidiDemo, WordSpaceTransformDemo, WrapAfterDemo, WrapBeforeDemo, WrapInsideDemo } from "./ExtendedTypographyDemo";
 import {
   BaselineSourceDemo,
@@ -39,8 +39,8 @@ describe("typography demos", () => {
     const html = coreExamples(renderDemo(WhiteSpaceDemo));
 
     expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
-    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(html.includes(">white-space</h4>")).toEqual(false);
+    expect(html.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(html.includes(">white-space</h3>")).toEqual(false);
     expect(html.includes('data-typography-core-token="white-space:normal"')).toEqual(true);
     expect(html.includes('data-typography-core-token="white-space:nowrap"')).toEqual(true);
     expect(html.includes('data-typography-core-token="white-space:pre"')).toEqual(true);
@@ -53,8 +53,8 @@ describe("typography demos", () => {
     const html = coreExamples(renderDemo(LineHeightDemo));
 
     expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(3);
-    expect(html.indexOf(">Theme tokens</h4>") < html.indexOf(">CSS keywords</h4>")).toEqual(true);
-    expect(html.indexOf(">CSS keywords</h4>") < html.indexOf(">Supported forms</h4>")).toEqual(true);
+    expect(html.indexOf(">Theme tokens</h3>") < html.indexOf(">CSS keywords</h3>")).toEqual(true);
+    expect(html.indexOf(">CSS keywords</h3>") < html.indexOf(">Supported forms</h3>")).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:1x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:2x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:3x"')).toEqual(true);
@@ -65,7 +65,7 @@ describe("typography demos", () => {
     expect(html.includes('data-typography-core-token="line-height:8x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:9x"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:1"')).toEqual(true);
-    expect(html.indexOf(">Supported forms</h4>") < html.indexOf('data-typography-core-token="line-height:1"')).toEqual(true);
+    expect(html.indexOf(">Supported forms</h3>") < html.indexOf('data-typography-core-token="line-height:1"')).toEqual(true);
     expect(html.includes('data-typography-core-token="line-height:none"')).toEqual(false);
     expect(html.includes('data-typography-core-token="line-height:normal"')).toEqual(true);
   });
@@ -74,7 +74,7 @@ describe("typography demos", () => {
     const html = coreExamples(renderDemo(TextAlignAllDemo));
 
     expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
-    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes(">CSS keywords</h3>")).toEqual(true);
     expect(html.includes('data-typography-core-token="text-align-all:start"')).toEqual(true);
     expect(html.includes('data-typography-core-token="text-align-all:end"')).toEqual(true);
     expect(html.includes('data-typography-core-token="text-align-all:left"')).toEqual(true);
@@ -88,8 +88,8 @@ describe("typography demos", () => {
     const html = renderDemo(BlockStepDemo);
     const examples = coreExamples(html);
 
-    expect(examples.includes(">Supported forms</h4>")).toEqual(true);
-    expect(examples.includes(">CSS keywords</h4>")).toEqual(false);
+    expect(examples.includes(">Supported forms</h3>")).toEqual(true);
+    expect(examples.includes(">CSS keywords</h3>")).toEqual(false);
     expect(examples.includes('data-typography-core-token="block-step"')).toEqual(false);
     expect(examples.includes('data-typography-core-token="block-step:[24px_padding-box_start_nearest]"')).toEqual(true);
     expect(examples.includes('data-typography-core-token="block-step:$value"')).toEqual(true);

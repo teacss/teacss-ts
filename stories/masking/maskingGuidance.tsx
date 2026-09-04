@@ -1,8 +1,8 @@
+import { demoSampleGridClassName } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "@teacss/stories/standard/StandardStorySections";
+import { isGlobalKeywordValue, rowsByValue } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
-import { demoSampleGridClassName } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
-import { isGlobalKeywordValue, rowsByValue } from "../_shared/tokenReferenceRows";
 import maskingGeneratedTable from "../_vocab/tables.generated/masking.json";
 
 const maskingTable = maskingGeneratedTable as GeneratedVocabTable;

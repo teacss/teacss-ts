@@ -1,6 +1,6 @@
 // concept/introduce - README-aligned introduction for TeaCSS.
 
-import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideStrong, GuideSummary, GuideW3cLink, minimalCssEntryExample } from "../_shared/GuideDocs";
+import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideStrong, GuideSummary, GuideW3cLink, minimalCssEntryExample } from "@teacss/stories/standard/GuideDocs";
 
 const principles = [
   ["Predictability over brevity", "A model should be able to infer the emitted CSS from the source token."],

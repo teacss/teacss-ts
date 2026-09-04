@@ -1,12 +1,12 @@
+import { cssLearningDeclarations } from "@teacss/stories/standard/cssValueLearning";
+import { DemoCanvasWithReference, DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { type RuleReferenceGroup, type RuleReferenceSubgroup, rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
 import { Children, type CSSProperties, Fragment, isValidElement, type ReactNode } from "react";
-import { cssLearningDeclarations } from "../_shared/cssValueLearning";
-import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, type RuleReferenceSubgroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import gridsTable from "../_vocab/tables.generated/grids.json";
 
 const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";

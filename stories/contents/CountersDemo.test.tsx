@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, StringSetDemo } from "./CountersDemo";
 
 describe("content and counter demos", () => {
@@ -30,12 +30,12 @@ describe("fonts-standard core example groups", () => {
     const quotesHtml = renderDemo(QuotesDemo);
     const stringSetHtml = renderDemo(StringSetDemo);
 
-    expect(contentHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(contentHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(quotesHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(quotesHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(stringSetHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(stringSetHtml.includes(">Supported forms</h4>")).toEqual(true);
+    expect(contentHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(contentHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(quotesHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(quotesHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(stringSetHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(stringSetHtml.includes(">Supported forms</h3>")).toEqual(true);
   });
 
   it("separates list-property keywords from supported forms", () => {
@@ -44,14 +44,14 @@ describe("fonts-standard core example groups", () => {
     const imageHtml = renderDemo(ListImageDemo);
     const markerSideHtml = renderDemo(MarkerSideDemo);
 
-    expect(typeHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(typeHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(positionHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(positionHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(imageHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(imageHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(markerSideHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(markerSideHtml.includes(">Supported forms</h4>")).toEqual(true);
+    expect(typeHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(typeHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(positionHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(positionHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(imageHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(imageHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(markerSideHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(markerSideHtml.includes(">Supported forms</h3>")).toEqual(true);
   });
 
   it("separates counter keywords from supported forms", () => {
@@ -59,12 +59,12 @@ describe("fonts-standard core example groups", () => {
     const resetHtml = renderDemo(CounterResetDemo);
     const setHtml = renderDemo(CounterSetDemo);
 
-    expect(incrementHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(incrementHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(resetHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(resetHtml.includes(">Supported forms</h4>")).toEqual(true);
-    expect(setHtml.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(setHtml.includes(">Supported forms</h4>")).toEqual(true);
+    expect(incrementHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(incrementHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(resetHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(resetHtml.includes(">Supported forms</h3>")).toEqual(true);
+    expect(setHtml.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(setHtml.includes(">Supported forms</h3>")).toEqual(true);
   });
 });
 

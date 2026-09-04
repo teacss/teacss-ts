@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
+import { renderDemo } from "@teacss/stories/testing";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { BackgroundGradientDemo, BorderGradientDemo, CommonGradientDemo, MaskGradientDemo } from "./GradientAssemblyDemo";
 
 function countOccurrences(source: string, needle: string) {
@@ -13,7 +13,7 @@ describe("Gradient assembly demos", () => {
     const html = renderDemo(CommonGradientDemo);
 
     expect(countOccurrences(html, 'data-common-gradient-example-row=""')).toEqual(2);
-    expect(html.includes(">common-gradient</h2>")).toEqual(true);
+    expect(html.includes(">common-gradient</h1>")).toEqual(true);
     expect(html.includes("g-1 ... g-9 shared stops")).toEqual(true);
     expect(html.includes("g-0 ... g-9 shared stops")).toEqual(false);
     expect(html.includes("bg-g:linear border-g:linear mask-g-linear")).toEqual(true);
@@ -24,7 +24,7 @@ describe("Gradient assembly demos", () => {
     const html = renderDemo(BackgroundGradientDemo);
 
     expect(countOccurrences(html, 'data-background-gradient-example-row=""')).toEqual(3);
-    expect(html.includes(">background-gradient</h2>")).toEqual(true);
+    expect(html.includes(">background-gradient</h1>")).toEqual(true);
     expect(html.includes("bg-g:linear g-to:right g-1-color:teal-500 g-9-color:pink-500")).toEqual(true);
     expect(html.includes("bg-g:conic g-from:0deg bg-g-from:45deg")).toEqual(true);
     expect(html.includes("bg-g:repeating-radial bg-color:slate-950")).toEqual(true);
@@ -34,7 +34,7 @@ describe("Gradient assembly demos", () => {
     const html = renderDemo(BorderGradientDemo);
 
     expect(countOccurrences(html, 'data-border-gradient-example-row=""')).toEqual(3);
-    expect(html.includes(">border-gradient</h2>")).toEqual(true);
+    expect(html.includes(">border-gradient</h1>")).toEqual(true);
     expect(html.includes("border-width:6 border-style:solid")).toEqual(true);
     expect(html.includes("border-g:conic g-from:0deg border-g-from:45deg")).toEqual(true);
     expect(html.includes("border-g:repeating-radial")).toEqual(true);
@@ -44,7 +44,7 @@ describe("Gradient assembly demos", () => {
     const html = renderDemo(MaskGradientDemo);
 
     expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(8);
-    expect(html.includes(">mask-gradient</h2>")).toEqual(true);
+    expect(html.includes(">mask-gradient</h1>")).toEqual(true);
     expect(html.includes("mask-g-linear mask-g-radial mask-g-conic")).toEqual(true);
     expect(html.includes("mask-g-linear-angle:45deg")).toEqual(true);
     expect(html.includes("mask-g-radial-at:center")).toEqual(true);

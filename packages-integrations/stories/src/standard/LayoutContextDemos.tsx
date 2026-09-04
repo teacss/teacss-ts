@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import basesTable from "../_vocab/tables.generated/bases.json";
-import graphicsTable from "../_vocab/tables.generated/graphics.json";
-import overflowsTable from "../_vocab/tables.generated/overflows.json";
-import publishingTable from "../_vocab/tables.generated/publishing.json";
-import wrappingTable from "../_vocab/tables.generated/wrapping.json";
+import basesTable from "../../../../stories/_vocab/tables.generated/bases.json";
+import graphicsTable from "../../../../stories/_vocab/tables.generated/graphics.json";
+import overflowsTable from "../../../../stories/_vocab/tables.generated/overflows.json";
+import publishingTable from "../../../../stories/_vocab/tables.generated/publishing.json";
+import wrappingTable from "../../../../stories/_vocab/tables.generated/wrapping.json";
 import { DemoSection } from "./DemoCanvas";
 import { demoSampleGridClassName, LabeledSample } from "./DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";

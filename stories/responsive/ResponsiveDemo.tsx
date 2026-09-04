@@ -1,8 +1,8 @@
+import { HighlightedCode } from "@teacss/stories/standard/CodeHighlight";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoFrameClassName, demoLabeledSampleClassName, demoSampleGridClassName, demoSampleLabelClassName } from "@teacss/stories/standard/DemoPrimitives";
+import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/stories/standard/StandardStorySections";
 import { Fragment, type ReactNode, useState } from "react";
-import { HighlightedCode } from "../_shared/CodeHighlight";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoFrameClassName, demoLabeledSampleClassName, demoSampleGridClassName, demoSampleLabelClassName } from "../_shared/DemoPrimitives";
-import { type CoreExampleGroup, CoreExampleGroups } from "../_shared/StandardStorySections";
 
 // How to do responsive design in TeaCSS (mirrors tailwindcss.com/docs/responsive-design,
 // TeaCSS syntax). The demos use real TeaCSS classes — the PostCSS plugin scans this

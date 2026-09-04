@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
+import { renderDemo } from "@teacss/stories/testing";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
 import {
   BorderColorDemo,
   BorderDemo,
@@ -31,11 +31,11 @@ describe("border story presentation", () => {
     const html = renderDemo(BorderRadiusDemo);
 
     expect(countOccurrences(html, 'data-borderradius-example-row=""')).toEqual(6);
-    expect(html.includes(">All corners</h4>")).toEqual(true);
-    expect(html.includes(">Physical side shorthands</h4>")).toEqual(true);
-    expect(html.includes(">Logical side shorthands</h4>")).toEqual(true);
-    expect(html.includes(">Physical corners</h4>")).toEqual(true);
-    expect(html.includes(">Logical corners</h4>")).toEqual(true);
+    expect(html.includes(">All corners</h3>")).toEqual(true);
+    expect(html.includes(">Physical side shorthands</h3>")).toEqual(true);
+    expect(html.includes(">Logical side shorthands</h3>")).toEqual(true);
+    expect(html.includes(">Physical corners</h3>")).toEqual(true);
+    expect(html.includes(">Logical corners</h3>")).toEqual(true);
     expect(html.includes("rd:[10px_20px/16px_32px]")).toEqual(true);
     expect(html.includes("rd-tl:[10px_20px/30px_40px]")).toEqual(false);
     expect(html.includes("rounded:")).toEqual(false);

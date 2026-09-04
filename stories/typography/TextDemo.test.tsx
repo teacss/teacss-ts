@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import { TextAlignDemo, TextColorDemo, TextIndentDemo, TextJustifyDemo, TextOrientationDemo, TextOverflowDemo, TextTransformDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
 
 function coreExamples(html: string) {
@@ -15,8 +15,8 @@ describe("text demos", () => {
     const html = coreExamples(renderDemo(TextAlignDemo));
 
     expect(countOccurrences(html, 'data-typography-example-row=""')).toEqual(1);
-    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
-    expect(html.includes(">text-align</h4>")).toEqual(false);
+    expect(html.includes(">CSS keywords</h3>")).toEqual(true);
+    expect(html.includes(">text-align</h3>")).toEqual(false);
     expect(html.includes(">text-align:</code>")).toEqual(false);
     expect(html.includes('data-typography-core-token="text-align:left"')).toEqual(true);
     expect(html.includes('data-typography-core-token="text-align:center"')).toEqual(true);
@@ -45,8 +45,8 @@ describe("text demos", () => {
     const fullHtml = renderDemo(TextColorDemo);
     const html = coreExamples(fullHtml);
 
-    expect(html.includes(">Theme tokens</h4>")).toEqual(true);
-    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes(">Theme tokens</h3>")).toEqual(true);
+    expect(html.includes(">CSS keywords</h3>")).toEqual(true);
     expect(html.includes('data-typography-core-token="text-color:red-900"')).toEqual(true);
     expect(html.includes('data-typography-core-token="text-color:green-900"')).toEqual(true);
     expect(html.includes('data-typography-core-token="text-color:current"')).toEqual(true);

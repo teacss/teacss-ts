@@ -16,6 +16,8 @@ describe("CoreExampleGroups", () => {
     expect(html.includes("grid-columns:[minmax(168px,0.55fr)_minmax(300px,1.45fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
     expect(html.includes("p-t:0@first")).toEqual(true);
+    expect(html.includes("<h3")).toEqual(true);
+    expect(html.includes("<h4")).toEqual(false);
   });
 });
 

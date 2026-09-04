@@ -1,11 +1,11 @@
+import { cssWideGuidanceRows } from "@teacss/stories/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { referenceRows, rowsByTokenValue } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
-import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 type CompositingRow = RuleGuidanceRow;
 type CompositingExampleGroup = CoreExampleGroup<ReactNode>;

@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
+import { w3cCssPropertyAliases } from "@teacss/stories/standard/w3cCssPropertyAliases";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../stories/_shared/DemoCanvas.tsx";
-import { w3cCssPropertyAliases } from "../stories/_shared/w3cCssPropertyAliases.ts";
 import { categories } from "../stories/_vocab/categories.ts";
 import { parseStandardStoryExports } from "../stories/_vocab/standardStorySource.ts";
 import tables from "../stories/_vocab/tables.generated.ts";
@@ -163,7 +163,7 @@ function textContent(value) {
 }
 
 function pageTitle(html) {
-  return textContent(html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? "");
+  return textContent(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "");
 }
 
 function firstLearningTitle(html) {
@@ -200,7 +200,7 @@ function requiresW3cPropertyLink(property, kind) {
 
 function hasExplainedCoreGroups(html) {
   const core = coreExamplesHtml(html);
-  return /<h4\b/.test(core) && /<p\b/.test(core);
+  return /<h3\b/.test(core) && /<p\b/.test(core);
 }
 
 function hasCompleteColorReference(html, requiresGlobalGroup) {

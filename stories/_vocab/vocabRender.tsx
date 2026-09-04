@@ -1,11 +1,11 @@
+import { cssLearningDeclarations, explainCssDeclarations } from "@teacss/stories/standard/cssValueLearning";
+import { DemoCanvas, RuleReferenceProvider } from "@teacss/stories/standard/DemoCanvas";
+import { groupCssBackedPaletteRows } from "@teacss/stories/standard/PaletteReference";
+import { learningIntroForProperty } from "@teacss/stories/standard/propertyLearning";
+import { type RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
+import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { compatibilityAliasGroup, globalKeywordValues } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ComponentType, CSSProperties } from "react";
-import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
-import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
-import { groupCssBackedPaletteRows } from "../_shared/PaletteReference";
-import { learningIntroForProperty } from "../_shared/propertyLearning";
-import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { compatibilityAliasGroup, globalKeywordValues } from "../_shared/tokenReferenceRows";
 import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
 import type { VocabRow, VocabTable } from "./types";
 

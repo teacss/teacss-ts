@@ -2,8 +2,9 @@
 // language-service tokenizer output (segments.generated.json, produced by
 // scripts/gen-syntax.mjs). Each example is decomposed into its grammatical parts
 // and colored by role, matching the TeaCSS VS Code extension's active light/dark palette.
+
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
 import type { ReactNode } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import data from "./segments.generated.json";
 import { SYNTAX_BACKGROUND_CLASS_NAMES, SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "./syntaxColors";
 

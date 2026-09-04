@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { w3cCssPropertyLinks } from "../_shared/w3cCssPropertyLinks.generated";
+import { w3cCssPropertyLinks } from "@teacss/stories/standard/w3cCssPropertyLinks.generated";
 import { w3cPropertyCoverageGroups, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
 const coverageRows = w3cPropertyCoverageGroups.flatMap((group) => group.rows);

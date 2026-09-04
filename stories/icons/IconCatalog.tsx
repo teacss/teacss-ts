@@ -1,6 +1,6 @@
 import type { IconifyJSON } from "@iconify/types";
+import { DemoCanvas } from "@teacss/stories/standard/DemoCanvas";
 import { useMemo, useState } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
 
 export interface IconEntry {
   /** Icon id within the collection, as written after the collection prefix. */

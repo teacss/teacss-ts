@@ -1,7 +1,7 @@
+import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { motionTimingThemeValues } from "@teacss/stories/standard/motionTiming";
 import type { ReactNode } from "react";
 import { animation as animationTheme } from "../../packages-presets/preset-standard/src/themes/animation";
-import { LabeledSample } from "../_shared/DemoPrimitives";
-import { motionTimingThemeValues } from "../_shared/motionTiming";
 import { animationThemeSourceTokens } from "./AnimationTheme.source";
 import { type AnimationDemoRow, type AnimationExampleGroup, AnimationReplayGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows, animationSampleReplayKey } from "./animationGuidance";
 

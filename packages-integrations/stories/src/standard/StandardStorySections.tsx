@@ -81,7 +81,7 @@ export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSamp
         {groups.map((group, index) => (
           <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} className={exampleRowClassName} {...dataAttribute(rowAttribute)}>
             <div className={exampleInfoClassName}>
-              <h4 className={exampleTitleClassName}>{group.title}</h4>
+              <h3 className={exampleTitleClassName}>{group.title}</h3>
               <p className={exampleNoteClassName}>{group.note}</p>
             </div>
             {renderSamples(group, index)}

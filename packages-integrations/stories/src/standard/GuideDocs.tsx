@@ -31,7 +31,7 @@ const linkClassName = "text-color:$teacss-accent decoration-thickness:1 underlin
 const summaryClassName = "d:grid grid-columns:[minmax(0,1fr)]@max-[860px] gap:[10px] m-t:[2px]";
 const summaryColumnClassNames = { adaptive: "grid-columns:[repeat(auto-fit,minmax(145px,1fr))]", four: "grid-columns:[repeat(4,minmax(0,1fr))]" } as const;
 const summaryItemBaseClassName =
-  "min-w:0 border-t-width:3 border-r-width:1 border-b-width:1 border-l-width:1 border-style:solid border-r-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-b-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-l-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p-y:[11px] p-x:3x";
+  "min-w:0 border-t-width:3 border-e-width:1 border-b-width:1 border-s-width:1 border-style:solid border-e-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-b-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-s-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p-y:[11px] p-x:3x";
 const summaryAccentClassNames = "border-t-color:$teacss-accent border-t-color:#2563eb border-t-color:#b45309 border-t-color:#be123c border-t-color:#6d28d9".split(" ");
 const summaryLabelClassName = "d:block m-t:0 m-x:0 m-b:[2px] font-family:mono font-size:[11px] font-weight:[650] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const summaryValueClassName = "d:block m:0 font-size:[13px] font-weight:7x text-color:$color-foreground";
@@ -56,9 +56,10 @@ const splitClassName = "d:grid grid-columns:[minmax(220px,0.82fr)_minmax(300px,1
 const stackClassName = "d:grid gap:[10px] min-w:0";
 const flowClassName = "d:flex flex-wrap:wrap gap:2x m:0 p:0 list-style-type:none";
 const flowItemClassName = "d:flex align-items:center min-h:[28px] p-y:1x p-x:[9px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-size:[12.5px] font-weight:[650]";
-const listClassName = `m:0 p-l:[18px] d:grid gap:[5px] font-size:[13px] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] ${inlineCodeClassName}`;
-const noteClassName = `m:0 p-y:[10px] p-x:3x border-l-width:3 border-l-style:solid border-l-color:$teacss-accent bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_8%,transparent)] font-size:[13px] text-color:[color-mix(in_oklab,currentColor_78%,transparent)] ${inlineCodeClassName}`;
-const tableClassName = `w:100% border-collapse:collapse m:0 font-size:[12.5px] text-align:left@_th font-weight:7x@_th text-color:[color-mix(in_oklab,currentColor_82%,transparent)]@_th border-b-width:1@_th border-b-style:solid@_th border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)]@_th p-y:[7px]@_th p-x:2x@_th border-b-width:1@_td border-b-style:solid@_td border-b-color:[color-mix(in_oklab,currentColor_9%,transparent)]@_td p-y:[7px]@_td p-x:2x@_td vertical-align:top@_td ${inlineCodeClassName}`;
+const listClassName = `m:0 p-s:[18px] d:grid gap:[5px] font-size:[13px] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] ${inlineCodeClassName}`;
+const noteClassName = `m:0 p-y:[10px] p-x:3x border-s-width:3 border-s-style:solid border-s-color:$teacss-accent bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_8%,transparent)] font-size:[13px] text-color:[color-mix(in_oklab,currentColor_78%,transparent)] ${inlineCodeClassName}`;
+const tableRegionClassName = "max-w:100% overflow-x:auto outline-offset:3";
+const tableClassName = `w:100% border-collapse:collapse m:0 font-size:[12.5px] text-align:start@_th font-weight:7x@_th text-color:[color-mix(in_oklab,currentColor_82%,transparent)]@_th border-b-width:1@_th border-b-style:solid@_th border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)]@_th p-y:[7px]@_th p-x:2x@_th border-b-width:1@_td border-b-style:solid@_td border-b-color:[color-mix(in_oklab,currentColor_9%,transparent)]@_td p-y:[7px]@_td p-x:2x@_td vertical-align:top@_td ${inlineCodeClassName}`;
 
 export function GuidePage({ children, className, wide = false }: { children: ReactNode; className?: string; wide?: boolean }) {
   const widthClassName = wide ? pageWidthClassNames.wide : pageWidthClassNames.default;
@@ -110,11 +111,14 @@ export function GuideSummary({ ariaLabel, columns = "four", items }: { ariaLabel
 }
 
 export const GuideCode = ({ children, language = "auto" }: { children: string; language?: CodeLanguage }) => (
-  <pre className={codeClassName} data-learning-code="">
-    <code>
-      <HighlightedCode code={children} language={language} />
-    </code>
-  </pre>
+  // biome-ignore lint/a11y/noNoninteractiveTabindex: the named scroll region must be keyboard reachable when code overflows.
+  <section className={codeClassName} data-learning-code="" aria-label="Code example" tabIndex={0}>
+    <pre className="m:0 font-family:inherit white-space:inherit">
+      <code>
+        <HighlightedCode code={children} language={language} />
+      </code>
+    </pre>
+  </section>
 );
 
 export function GuideGrid({ children }: { children: ReactNode }) {
@@ -180,8 +184,13 @@ export function GuideNote({ children }: { children: ReactNode }) {
   return <p className={noteClassName}>{children}</p>;
 }
 
-export function GuideTable({ children }: { children: ReactNode }) {
-  return <table className={tableClassName}>{children}</table>;
+export function GuideTable({ ariaLabel = "Reference table", children }: { ariaLabel?: string; children: ReactNode }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: the named scroll region must be keyboard reachable when the table overflows.
+    <section className={tableRegionClassName} aria-label={ariaLabel} tabIndex={0}>
+      <table className={tableClassName}>{children}</table>
+    </section>
+  );
 }
 
 export function GuideStep({ n, title, first = false, children }: { n: number; title: string; first?: boolean; children: ReactNode }) {

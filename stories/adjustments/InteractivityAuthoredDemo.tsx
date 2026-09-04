@@ -1,7 +1,7 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
 import { type ReactNode, useState } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { LabeledSample } from "../_shared/DemoPrimitives";
-import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import { AdjustmentGeneratedCanvas } from "./InteractivityDemo";
 
 const outlineClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";

@@ -1,10 +1,10 @@
+import { cssWideGuidanceRows } from "@teacss/stories/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { LabeledSample as TableSample } from "@teacss/stories/standard/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { referenceRows, rowsByClassName, rowsByTokenValue } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
-import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 const cellClassName = "border:[1px_solid_rgb(94_234_212)] p-y:[6px] p-x:[10px] bg-color:white";
 const captionClassName = "p:[4px] text-color:gray-900";

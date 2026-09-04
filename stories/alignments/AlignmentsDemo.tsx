@@ -1,7 +1,7 @@
+import { demoCompactFrameClassName as frameClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "@teacss/stories/standard/StandardGeneratedSections";
 import type { ReactNode } from "react";
-import { demoCompactFrameClassName as frameClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "../_shared/StandardGeneratedSections";
 import alignmentsGeneratedTable from "../_vocab/tables.generated/alignments.json";
 
 const alignmentsTable = alignmentsGeneratedTable as GeneratedVocabTable;

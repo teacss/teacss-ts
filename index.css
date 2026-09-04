@@ -74,6 +74,8 @@ html,
 body {
   background: var(--color-background, #ffffff);
   color: var(--color-foreground, #18181b);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #storybook-root {
@@ -138,8 +140,9 @@ body {
   color: var(--teacss-accent);
   background: transparent;
   cursor: default;
-  outline: none;
-  text-align: left;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  text-align: start;
   transition:
     color 0.1s ease,
     background 0.1s ease,
@@ -147,7 +150,6 @@ body {
 }
 
 .rg-token:hover,
-.rg-token:focus,
 .rg-token:focus-visible {
   color: var(--teacss-accent-hover);
   background: color-mix(in oklab, var(--teacss-accent) 9%, transparent);
@@ -155,6 +157,19 @@ body {
 
 .rg-token:focus-visible {
   box-shadow: 0 0 0 2px color-mix(in oklab, var(--teacss-accent) 35%, transparent);
+}
+
+@media (forced-colors: active) {
+  .rg-token:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-token {
+    transition: none;
+  }
 }
 
 .rg-card {

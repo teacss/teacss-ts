@@ -1,7 +1,7 @@
 // concept/installation - install, configure the CSS entry, add the build
 // plugin, write classes.
 
-import { cssEntryExample, GuideCard, GuideChoice, GuideChoiceGrid, GuideCode, GuideFlow, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideSummary, GuideTable, GuideW3cLink, packageEntryExample } from "../_shared/GuideDocs";
+import { cssEntryExample, GuideCard, GuideChoice, GuideChoiceGrid, GuideCode, GuideFlow, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideSummary, GuideTable, GuideW3cLink, packageEntryExample } from "@teacss/stories/standard/GuideDocs";
 
 const setupSummary = [
   {
@@ -100,7 +100,7 @@ export function Using() {
           <GuideCode>{`// vite.config.ts\nimport { defineConfig } from "vite";\nimport { pluginTeacss } from "@teacss/vite";\n\nexport default defineConfig({\n  plugins: [pluginTeacss()],\n});`}</GuideCode>
           <GuideCode>{`// your entry, once\nimport "virtual:teacss.css";`}</GuideCode>
         </GuideSplit>
-        <GuideTable>
+        <GuideTable ariaLabel="TeaCSS build integrations">
           <thead>
             <tr>
               <th>Integration</th>

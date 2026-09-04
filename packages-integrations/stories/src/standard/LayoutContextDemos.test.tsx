@@ -30,10 +30,10 @@ describe("ColumnsDemo", () => {
   it("organizes examples across automatic counts, fixed counts, width hints, and dynamic forms", () => {
     const html = renderToStaticMarkup(<ColumnsDemo />);
 
-    expect(html.includes(">Automatic and fixed counts</h4>")).toEqual(true);
-    expect(html.includes(">Preferred column widths</h4>")).toEqual(true);
-    expect(html.includes(">Complete and variable forms</h4>")).toEqual(true);
-    expect(html.includes(">columns</h4>")).toEqual(false);
+    expect(html.includes(">Automatic and fixed counts</h3>")).toEqual(true);
+    expect(html.includes(">Preferred column widths</h3>")).toEqual(true);
+    expect(html.includes(">Complete and variable forms</h3>")).toEqual(true);
+    expect(html.includes(">columns</h3>")).toEqual(false);
     expect(html.includes("columns:auto")).toEqual(true);
     expect(html.includes("columns:2")).toEqual(true);
     expect(html.includes("columns:4")).toEqual(true);
@@ -71,8 +71,8 @@ describe("break edge demos", () => {
     expect(countOccurrences(afterHtml, "data-fragmentation-sample=")).toEqual(6);
     expect(countOccurrences(beforeHtml, "data-fragmentation-fallback=")).toEqual(13);
     expect(countOccurrences(afterHtml, "data-fragmentation-fallback=")).toEqual(13);
-    expect(beforeHtml.includes(">Automatic before behavior</h4>")).toEqual(true);
-    expect(afterHtml.includes(">Automatic after behavior</h4>")).toEqual(true);
+    expect(beforeHtml.includes(">Automatic before behavior</h3>")).toEqual(true);
+    expect(afterHtml.includes(">Automatic after behavior</h3>")).toEqual(true);
     expect(beforeHtml.includes('data-fragmentation-sample="break-before:column"')).toEqual(true);
     expect(afterHtml.includes('data-fragmentation-sample="break-after:column"')).toEqual(true);
     expect(beforeHtml.includes('data-break-mode="before"')).toEqual(true);
@@ -93,13 +93,13 @@ describe("BreakInsideDemo", () => {
   it("organizes examples across neutral, avoid, page, column, region, and global break values", () => {
     const html = renderToStaticMarkup(<BreakInsideDemo />);
 
-    expect(html.includes(">Automatic split behavior</h4>")).toEqual(true);
-    expect(html.includes(">Avoid splitting</h4>")).toEqual(true);
-    expect(html.includes(">Avoid page splits</h4>")).toEqual(true);
-    expect(html.includes(">Avoid column splits</h4>")).toEqual(true);
-    expect(html.includes(">Avoid region splits</h4>")).toEqual(true);
-    expect(html.includes(">Cascade keywords</h4>")).toEqual(true);
-    expect(html.includes(">break-inside</h4>")).toEqual(false);
+    expect(html.includes(">Automatic split behavior</h3>")).toEqual(true);
+    expect(html.includes(">Avoid splitting</h3>")).toEqual(true);
+    expect(html.includes(">Avoid page splits</h3>")).toEqual(true);
+    expect(html.includes(">Avoid column splits</h3>")).toEqual(true);
+    expect(html.includes(">Avoid region splits</h3>")).toEqual(true);
+    expect(html.includes(">Cascade keywords</h3>")).toEqual(true);
+    expect(html.includes(">break-inside</h3>")).toEqual(false);
     expect(html.includes("break-inside:auto")).toEqual(true);
     expect(html.includes("break-inside:avoid")).toEqual(true);
     expect(html.includes("break-inside:avoid-page")).toEqual(true);
@@ -124,9 +124,9 @@ describe("OverflowDemo", () => {
   it("organizes examples across shorthand, overflow-x, and overflow-y forms", () => {
     const html = renderToStaticMarkup(<OverflowDemo />);
 
-    expect(html.includes(">Both-axis overflow</h4>")).toEqual(true);
-    expect(html.includes(">Horizontal overflow with overflow-x</h4>")).toEqual(true);
-    expect(html.includes(">Vertical overflow with overflow-y</h4>")).toEqual(true);
+    expect(html.includes(">Both-axis overflow</h3>")).toEqual(true);
+    expect(html.includes(">Horizontal overflow with overflow-x</h3>")).toEqual(true);
+    expect(html.includes(">Vertical overflow with overflow-y</h3>")).toEqual(true);
     expect(html.includes("overflow:visible")).toEqual(true);
     expect(html.includes("overflow:hidden")).toEqual(true);
     expect(html.includes("overflow:clip")).toEqual(true);

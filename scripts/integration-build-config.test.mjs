@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import languageServerConfig from "../packages-integrations/language-server/tsdown.config.mts";
 import languageServiceConfig from "../packages-integrations/language-service/tsdown.config.mts";
 import teacssConfig from "../packages-integrations/teacss/tsdown.config.mts";
@@ -32,6 +32,18 @@ describe("integration build configuration", () => {
     expect(shortcutsManifest.publishConfig).toEqual({ access: "public" });
     expect(shortcutsManifest.devDependencies["@teacss/stories"]).toEqual("workspace:*");
     expect(storiesManifest.private).toEqual(true);
+  });
+
+  it("owns shared Storybook presentation through explicit stories package entries", () => {
+    expect(existsSync("stories/_shared")).toEqual(false);
+    expect(existsSync("packages-integrations/stories/src/standard/DemoCanvas.tsx")).toEqual(true);
+    expect(existsSync("packages-integrations/stories/src/testing.ts")).toEqual(true);
+    expect(storiesManifest.exports["./standard"]).toEqual("./src/standard/index.ts");
+    expect(storiesManifest.exports["./standard/DemoCanvas"]).toEqual("./src/standard/DemoCanvas.tsx");
+    expect(storiesManifest.exports["./testing"]).toEqual("./src/testing.ts");
+    expect(rootTsconfig.compilerOptions.paths["@teacss/stories/standard"]).toEqual(["./packages-integrations/stories/src/standard/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/stories/standard/*"]).toEqual(["./packages-integrations/stories/src/standard/*"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/stories/testing"]).toEqual(["./packages-integrations/stories/src/testing.ts"]);
   });
 
   it("keeps the articles preset and facade as explicit external package entries", () => {

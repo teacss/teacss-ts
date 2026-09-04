@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import {
   FontFamilyDemo,
   FontFeatureSettingsDemo,
@@ -38,8 +38,8 @@ describe("font theme token examples", () => {
 
     expect(countOccurrences(html, 'data-fonts-example-row=""')).toEqual(2);
     expect(countOccurrences(html, 'data-font-sample="font-size:')).toEqual(19);
-    expect(html.includes(">Theme tokens</h4>")).toEqual(true);
-    expect(html.includes(">CSS keywords</h4>")).toEqual(true);
+    expect(html.includes(">Theme tokens</h3>")).toEqual(true);
+    expect(html.includes(">CSS keywords</h3>")).toEqual(true);
     expect(html.includes('data-font-sample="font-size:1x"')).toEqual(true);
     expect(html.includes('data-font-sample="font-size:9x"')).toEqual(true);
     expect(html.includes('data-font-sample="font-size:xx-small"')).toEqual(true);

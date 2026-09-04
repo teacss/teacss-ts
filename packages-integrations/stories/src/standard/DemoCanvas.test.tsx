@@ -15,6 +15,8 @@ describe("DemoCanvas", () => {
     expect(html.includes("grid-columns:[minmax(220px,0.8fr)_minmax(280px,1.2fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
     expect(html.includes("border-t-width:0@first")).toEqual(true);
+    expect(html.includes("<h1")).toEqual(true);
+    expect(html.includes("<h3")).toEqual(true);
   });
 
   it("keeps collapsible summaries valid phrasing content", () => {
@@ -28,8 +30,8 @@ describe("DemoCanvas", () => {
     expect(summaries?.length).toEqual(2);
     expect(summaries?.[0]?.includes("<p")).toEqual(false);
     expect(summaries?.[1]?.includes("<p")).toEqual(false);
-    expect(summaries?.[0]?.includes('role="heading" aria-level="3"')).toEqual(true);
-    expect(summaries?.[1]?.includes('role="heading" aria-level="3"')).toEqual(true);
+    expect(summaries?.[0]?.includes('role="heading" aria-level="2"')).toEqual(true);
+    expect(summaries?.[1]?.includes('role="heading" aria-level="2"')).toEqual(true);
     expect(summaries?.[0]?.includes("content:normal@::marker")).toEqual(true);
     expect(summaries?.[1]?.includes("content:normal@::marker")).toEqual(true);
     expect(summaries?.[0]?.includes("Compare the core examples.")).toEqual(true);
@@ -63,6 +65,7 @@ describe("DemoCanvas", () => {
     expect(html.includes("dc-sections")).toEqual(false);
     expect(html.includes("data-examples-reference")).toEqual(false);
     expect(html.includes('data-token-reference="collapsed"')).toEqual(true);
+    expect(html.includes("<h1")).toEqual(true);
   });
 
   it("renders an inline reference without collapsible chrome", () => {

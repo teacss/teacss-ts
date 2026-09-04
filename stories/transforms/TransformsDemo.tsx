@@ -1,8 +1,8 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { type GeneratedVocabTable, supportedValueGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { StandardGeneratedDemo } from "@teacss/stories/standard/StandardGeneratedSections";
+import { tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { type GeneratedVocabTable, supportedValueGuidance } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import transformsGeneratedTable from "../_vocab/tables.generated/transforms.json";
 
 const transformsTable = transformsGeneratedTable as GeneratedVocabTable;

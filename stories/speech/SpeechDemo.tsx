@@ -1,10 +1,10 @@
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoFrameClassName, demoSampleLabelClassName } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import type { RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { isGlobalKeywordValue, referenceRows } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoFrameClassName, demoSampleLabelClassName } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import speechGeneratedTable from "../_vocab/tables.generated/speech.json";
 
 const speechTable = speechGeneratedTable as GeneratedVocabTable;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
+import { renderDemo } from "@teacss/stories/testing";
 import {
   OverscrollBehaviorDemo,
   ScrollbarColorDemo,
@@ -50,9 +50,9 @@ describe("ScrollbarColorDemo", () => {
     const html = renderDemo(ScrollbarColorDemo);
 
     expect(countOccurrences(html, 'data-scrollbarcolor-example-row=""')).toEqual(3);
-    expect(html.includes(">CSS variable fallback</h4>")).toEqual(true);
-    expect(html.includes(">Arbitrary two-color value</h4>")).toEqual(true);
-    expect(html.includes(">Complete scrollbar-color value</h4>")).toEqual(true);
+    expect(html.includes(">CSS variable fallback</h3>")).toEqual(true);
+    expect(html.includes(">Arbitrary two-color value</h3>")).toEqual(true);
+    expect(html.includes(">Complete scrollbar-color value</h3>")).toEqual(true);
     expect(html.includes("scrollbar-color:$scrollbar|auto")).toEqual(true);
     expect(html.includes("scrollbar-color:[lab(50%_40_59.5)_transparent]")).toEqual(true);
     expect(html.includes("scrollbar-color:[#0f766e_#ccfbf1]")).toEqual(true);
@@ -66,11 +66,11 @@ describe("ScrollMarginDemo", () => {
   it("organizes examples like spacing with separated direction suffixes", () => {
     const html = renderDemo(ScrollMarginDemo);
 
-    expect(html.includes(">All sides</h4>")).toEqual(true);
-    expect(html.includes(">Axis pairs</h4>")).toEqual(true);
-    expect(html.includes(">Logical edges</h4>")).toEqual(true);
-    expect(html.includes(">Physical edges</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">All sides</h3>")).toEqual(true);
+    expect(html.includes(">Axis pairs</h3>")).toEqual(true);
+    expect(html.includes(">Logical edges</h3>")).toEqual(true);
+    expect(html.includes(">Physical edges</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes("scroll-m-x:4x")).toEqual(true);
     expect(html.includes("scroll-m-a:4x")).toEqual(true);
     expect(html.includes("scroll-m-s:4x")).toEqual(true);
@@ -84,11 +84,11 @@ describe("ScrollPaddingDemo", () => {
   it("organizes examples like spacing with separated direction suffixes", () => {
     const html = renderDemo(ScrollPaddingDemo);
 
-    expect(html.includes(">All sides</h4>")).toEqual(true);
-    expect(html.includes(">Axis pairs</h4>")).toEqual(true);
-    expect(html.includes(">Logical edges</h4>")).toEqual(true);
-    expect(html.includes(">Physical edges</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">All sides</h3>")).toEqual(true);
+    expect(html.includes(">Axis pairs</h3>")).toEqual(true);
+    expect(html.includes(">Logical edges</h3>")).toEqual(true);
+    expect(html.includes(">Physical edges</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes("scroll-p-x:4x")).toEqual(true);
     expect(html.includes("scroll-p-a:4x")).toEqual(true);
     expect(html.includes("scroll-p-s:4x")).toEqual(true);
@@ -133,18 +133,18 @@ describe("scroll snap demos", () => {
     const alignHtml = renderDemo(ScrollSnapAlignDemo);
     const stopHtml = renderDemo(ScrollSnapStopDemo);
 
-    expect(typeHtml.includes(">Axis keywords</h4>")).toEqual(true);
-    expect(typeHtml.includes(">Strict snapping</h4>")).toEqual(true);
+    expect(typeHtml.includes(">Axis keywords</h3>")).toEqual(true);
+    expect(typeHtml.includes(">Strict snapping</h3>")).toEqual(true);
     expect(typeHtml.includes("scroll-snap-type:x-mandatory")).toEqual(true);
     expect(hasStandaloneToken(typeHtml, "snap-type:x-mandatory")).toEqual(false);
 
-    expect(alignHtml.includes(">Start alignment</h4>")).toEqual(true);
-    expect(alignHtml.includes(">Center alignment</h4>")).toEqual(true);
+    expect(alignHtml.includes(">Start alignment</h3>")).toEqual(true);
+    expect(alignHtml.includes(">Center alignment</h3>")).toEqual(true);
     expect(alignHtml.includes("scroll-snap-align:center")).toEqual(true);
     expect(hasStandaloneToken(alignHtml, "snap-align:center")).toEqual(false);
 
-    expect(stopHtml.includes(">Normal stop</h4>")).toEqual(true);
-    expect(stopHtml.includes(">Forced stop</h4>")).toEqual(true);
+    expect(stopHtml.includes(">Normal stop</h3>")).toEqual(true);
+    expect(stopHtml.includes(">Forced stop</h3>")).toEqual(true);
     expect(stopHtml.includes("scroll-snap-stop:always")).toEqual(true);
     expect(hasStandaloneToken(stopHtml, "snap-stop:always")).toEqual(false);
   });
@@ -154,9 +154,9 @@ describe("ScrollMarkerGroupDemo", () => {
   it("organizes examples like padding with semantic groups", () => {
     const html = renderDemo(ScrollMarkerGroupDemo);
 
-    expect(html.includes(">Disabled marker group</h4>")).toEqual(true);
-    expect(html.includes(">Generated marker groups</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">Disabled marker group</h3>")).toEqual(true);
+    expect(html.includes(">Generated marker groups</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes("scroll-marker-group:none")).toEqual(true);
     expect(html.includes("scroll-marker-group:before")).toEqual(true);
     expect(html.includes("scroll-marker-group:after")).toEqual(true);
@@ -171,9 +171,9 @@ describe("ScrollTargetGroupDemo", () => {
   it("organizes examples like padding with semantic groups", () => {
     const html = renderDemo(ScrollTargetGroupDemo);
 
-    expect(html.includes(">Browser grouping</h4>")).toEqual(true);
-    expect(html.includes(">Opt out</h4>")).toEqual(true);
-    expect(html.includes(">Supported value forms</h4>")).toEqual(true);
+    expect(html.includes(">Browser grouping</h3>")).toEqual(true);
+    expect(html.includes(">Opt out</h3>")).toEqual(true);
+    expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes("scroll-target-group:auto")).toEqual(true);
     expect(html.includes("scroll-target-group:none")).toEqual(true);
     expect(html.includes("scroll-target-group:$group")).toEqual(true);

@@ -1,6 +1,6 @@
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
 import { type CSSProperties, useId } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { LabeledSample } from "../_shared/DemoPrimitives";
 import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference } from "./maskingGuidance";
 
 const maskSampleClassName = "box-sizing:border-box w:[140px] h:[140px] bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]";

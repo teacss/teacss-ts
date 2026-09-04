@@ -1,10 +1,10 @@
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { isGlobalKeywordValue, rowsByValue } from "@teacss/stories/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
-import { isGlobalKeywordValue, rowsByValue } from "../_shared/tokenReferenceRows";
 import navigationsGeneratedTable from "../_vocab/tables.generated/navigations.json";
 
 const frameClassName = "box-sizing:border-box min-w:0 max-w:100% outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";

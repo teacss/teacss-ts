@@ -1,9 +1,9 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
+import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "../_shared/StandardGeneratedSections";
-import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import publishingGeneratedTable from "../_vocab/tables.generated/publishing.json";
 
 const articleText = "TeaCSS documents long-form layouts with stable, explicit utilities so generated articles, manuals, and paged output stay predictable across templates.";

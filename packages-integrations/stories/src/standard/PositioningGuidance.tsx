@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import layoutsTable from "../_vocab/tables.generated/layouts.json";
-import spacingTable from "../_vocab/tables.generated/spacing.json";
+import layoutsTable from "../../../../stories/_vocab/tables.generated/layouts.json";
+import spacingTable from "../../../../stories/_vocab/tables.generated/spacing.json";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "./generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 

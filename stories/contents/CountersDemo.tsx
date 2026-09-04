@@ -1,11 +1,11 @@
+import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { StandardGeneratedDemo } from "@teacss/stories/standard/StandardGeneratedSections";
+import { tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { ruleFrameClassName } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import contentsTable from "../_vocab/tables.generated/contents.json";
 
 const frameClassName = `${ruleFrameClassName} box-sizing:border-box max-w:[360px] p:2x`;

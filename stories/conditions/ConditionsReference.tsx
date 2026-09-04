@@ -1,9 +1,9 @@
+import { HighlightedCode } from "@teacss/stories/standard/CodeHighlight";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
 import { type ReactNode, useState } from "react";
 // Import static condition data without pulling resolver or core runtime code
 // into the browser bundle.
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/vocabulary";
-import { HighlightedCode } from "../_shared/CodeHighlight";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME } from "../syntax/syntaxColors";
 import { conditionsReferenceSourceHint } from "./ConditionsReference.source";
 
@@ -276,9 +276,9 @@ function ConditionLearningStep({ children, id, note, number, title }: { children
           {number}
         </span>
         <div className={learningHeaderCopyClassName}>
-          <h4 id={headingId} className={learningTitleClassName}>
+          <h3 id={headingId} className={learningTitleClassName}>
             {title}
-          </h4>
+          </h3>
           <p className={learningNoteClassName}>{note}</p>
         </div>
       </header>

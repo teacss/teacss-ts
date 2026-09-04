@@ -1,11 +1,11 @@
+import { cssWideGuidanceRows, cssWideKeywords } from "@teacss/stories/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoChipClassName as chipClassName, demoFrameClassName as frameClassName, LabeledSample as Sample } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import { type RuleReferenceGroup, ruleFrameClassName, ruleMono, rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { referenceRows, rowsByValue, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
-import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoChipClassName as chipClassName, demoFrameClassName as frameClassName, LabeledSample as Sample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName, ruleMono, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import containmentsTable from "../_vocab/tables.generated/containments.json";
 
 const containmentTable = containmentsTable as GeneratedVocabTable;

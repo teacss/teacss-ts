@@ -1,12 +1,12 @@
+import { DemoCanvasWithReference, DemoSection } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
+import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
+import { StandardGeneratedDemo } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
+import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, ruleFrameClassName, rulePreviewRowClassName } from "../_shared/RuleTokenGallery";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
-import { globalKeywordValues, referenceRows, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import scrollbarsTable from "../_vocab/tables.generated/scrollbars.json";
 import scrollingGeneratedTable from "../_vocab/tables.generated/scrolling.json";
 

@@ -1,6 +1,6 @@
 // concept/editors - editor setup and language tooling overview.
 
-import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideList, GuidePage, GuideParagraph, GuideStep, GuideTable, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
+import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideList, GuidePage, GuideParagraph, GuideStep, GuideTable, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "@teacss/stories/standard/GuideDocs";
 
 export function Editors() {
   return (
@@ -39,7 +39,7 @@ export function Editors() {
       <GuideStep n={3} title="Tune editor behavior">
         <GuideParagraph>The VS Code extension exposes focused settings for syntax coloring, completion matching, color previews, rem-to-px hints, and workspace roots.</GuideParagraph>
         <GuideCode>{`{\n  "teacss.syntaxHighlight": true,\n  "teacss.colorPreview": false,\n  "teacss.autocomplete.matchType": "prefix",\n  "teacss.root": null\n}`}</GuideCode>
-        <GuideTable>
+        <GuideTable ariaLabel="TeaCSS editor settings">
           <thead>
             <tr>
               <th>Setting</th>

@@ -1,12 +1,12 @@
+import { cssWideKeywords } from "@teacss/stories/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "@teacss/stories/standard/RuleTokenGallery";
+import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "@teacss/stories/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
+import { referenceRows, rowsByValue } from "@teacss/stories/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
-import { cssWideKeywords } from "../_shared/cssWideKeywords";
-import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoSampleLabelClassName, demoCompactFrameClassName as frameClassName, TokenLabel } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import type { RuleReferenceGroup, RuleReferenceSubgroup } from "../_shared/RuleTokenGallery";
-import { standardGeneratedGlobalRows as globalRows, standardGeneratedValueRow as valueRow } from "../_shared/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
-import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import flexboxGeneratedTable from "../_vocab/tables.generated/flexbox.json";
 import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 

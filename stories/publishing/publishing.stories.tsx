@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "../_shared/LayoutContextDemos";
+import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "@teacss/stories/standard/LayoutContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 import {
   BookmarkLabelPublishingDemo,

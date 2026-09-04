@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
+import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
+import { renderDemo } from "@teacss/stories/testing";
 import { renderToStaticMarkup } from "react-dom/server";
-import { DemoAuditModeProvider } from "../_shared/DemoCanvas";
-import { renderDemo } from "../_shared/renderDemo.testUtils";
 import { FillDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
 
 describe("SVG story presentation", () => {
