@@ -67,7 +67,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/steps",
+  title: "shortcuts/steps",
   component: VariantGrid,
   args: { rows },
 });

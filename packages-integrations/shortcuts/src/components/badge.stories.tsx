@@ -72,7 +72,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/badge",
+  title: "shortcuts/badge",
   component: VariantGrid,
   args: { rows },
 });

@@ -130,7 +130,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/chat",
+  title: "shortcuts/chat",
   component: VariantGrid,
   args: { rows },
 });

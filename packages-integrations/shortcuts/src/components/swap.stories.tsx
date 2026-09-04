@@ -134,7 +134,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/swap",
+  title: "shortcuts/swap",
   component: VariantGrid,
   args: { rows },
 });

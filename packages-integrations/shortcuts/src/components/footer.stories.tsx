@@ -135,7 +135,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/footer",
+  title: "shortcuts/footer",
   component: VariantGrid,
   args: { rows },
 });

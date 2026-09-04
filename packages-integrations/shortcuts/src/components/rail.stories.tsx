@@ -129,7 +129,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/rail",
+  title: "shortcuts/rail",
   component: VariantGrid,
   args: { rows },
 });

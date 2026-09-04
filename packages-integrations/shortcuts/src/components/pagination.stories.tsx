@@ -50,7 +50,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/pagination",
+  title: "shortcuts/pagination",
   component: VariantGrid,
   args: { rows },
 });

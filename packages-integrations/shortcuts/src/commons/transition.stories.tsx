@@ -22,7 +22,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/transition",
+  title: "shortcuts/transition",
   component: VariantGrid,
   args: { rows },
 });

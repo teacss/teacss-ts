@@ -106,7 +106,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/control",
+  title: "shortcuts/control",
   component: VariantGrid,
   args: { rows },
 });

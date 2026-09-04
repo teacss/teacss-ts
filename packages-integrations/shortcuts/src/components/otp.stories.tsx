@@ -99,7 +99,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/otp",
+  title: "shortcuts/otp",
   component: VariantGrid,
   args: { rows },
 });

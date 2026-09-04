@@ -18,7 +18,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/accessibility",
+  title: "shortcuts/accessibility",
   component: VariantGrid,
   args: { rows },
 });

@@ -144,7 +144,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/stat",
+  title: "shortcuts/stat",
   component: VariantGrid,
   args: { rows },
 });

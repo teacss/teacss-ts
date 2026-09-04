@@ -94,7 +94,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/radio",
+  title: "shortcuts/radio",
   component: VariantGrid,
   args: { rows },
 });

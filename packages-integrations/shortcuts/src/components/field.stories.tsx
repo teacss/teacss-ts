@@ -210,7 +210,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/field",
+  title: "shortcuts/field",
   component: VariantGrid,
   args: { rows },
 });

@@ -31,7 +31,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/meter",
+  title: "shortcuts/meter",
   component: VariantGrid,
   args: { rows },
 });

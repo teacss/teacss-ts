@@ -89,7 +89,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/progress",
+  title: "shortcuts/progress",
   component: VariantGrid,
   args: { rows },
 });

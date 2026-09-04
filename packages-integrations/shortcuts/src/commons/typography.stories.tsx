@@ -126,7 +126,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/typography",
+  title: "shortcuts/typography",
   component: VariantGrid,
   args: { rows },
 });

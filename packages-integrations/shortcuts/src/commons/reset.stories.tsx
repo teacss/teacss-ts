@@ -34,7 +34,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/reset",
+  title: "shortcuts/reset",
   component: VariantGrid,
   args: { rows },
 });

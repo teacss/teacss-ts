@@ -26,7 +26,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/prose",
+  title: "shortcuts/prose",
   component: VariantGrid,
   args: { rows },
 });

@@ -349,7 +349,7 @@ describe("commons shortcut ownership", () => {
       expect(layoutStory).not.toContain(`specimenRow("${helper}"`);
     }
 
-    expect(typographyStory).toContain('title: "commons/typography"');
+    expect(typographyStory).toContain('title: "shortcuts/typography"');
     expect(documentation).toContain("typography.css");
     expect(documentation).not.toMatch(/\btype\.css\b/u);
 
@@ -404,8 +404,10 @@ describe("catalogue documentation", () => {
       .filter((entry) => entry.isFile() && /^(?:control|layout|type|typography)\./u.test(entry.name))
       .map((entry) => entry.name);
     const commonFiles = readdirSync(join(SRC, "commons")).sort();
-    const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
-    const commons = titles.filter((title) => title?.startsWith("commons/")).sort();
+    const commonTitles = commonFiles
+      .filter((file) => file.endsWith(".stories.tsx"))
+      .map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(SRC, "commons", file), "utf8"))?.[1])
+      .sort();
 
     expect(rootFoundations).toEqual([]);
     expect(commonFiles).toEqual([
@@ -426,14 +428,17 @@ describe("catalogue documentation", () => {
       "typography.css",
       "typography.stories.tsx",
     ]);
-    expect(commons).toEqual(["commons/accessibility", "commons/chevron", "commons/control", "commons/layout", "commons/reset", "commons/skeleton", "commons/transition", "commons/typography"]);
-    expect(titles.every((title) => title?.startsWith("commons/") || title?.startsWith("components/"))).toBe(true);
+    expect(commonTitles).toEqual(["shortcuts/accessibility", "shortcuts/chevron", "shortcuts/control", "shortcuts/layout", "shortcuts/reset", "shortcuts/skeleton", "shortcuts/transition", "shortcuts/typography"]);
   });
 
-  test("Storybook orders commons before components", () => {
+  test("Storybook merges commons and components into one shortcuts group", () => {
     const preview = readFileSync(join(ROOT, ".storybook/preview.tsx"), "utf8");
+    const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
-    expect(/"commons",\s*"components"/u.test(preview)).toBe(true);
+    expect(preview).toContain('"shortcuts",');
+    expect(preview).not.toContain('"commons",');
+    expect(preview).not.toContain('"components",');
+    expect(titles.every((title) => title?.startsWith("shortcuts/"))).toBe(true);
   });
 
   test("Storybook declares the theme global used by its theme switcher", () => {
@@ -445,7 +450,8 @@ describe("catalogue documentation", () => {
   test("package documentation uses the current Storybook groups", () => {
     const readme = readFileSync(join(ROOT, "packages-integrations/shortcuts/README.md"), "utf8");
 
-    expect(readme).toContain("`commons/*` and `components/*`");
+    expect(readme).toContain("`shortcuts/*`");
+    expect(readme).not.toContain("`commons/*` and `components/*`");
     expect(readme).not.toContain("`styles/*`");
   });
 

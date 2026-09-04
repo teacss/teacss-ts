@@ -78,7 +78,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/dock",
+  title: "shortcuts/dock",
   component: VariantGrid,
   args: { rows },
 });

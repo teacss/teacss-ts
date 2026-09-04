@@ -101,7 +101,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/timeline",
+  title: "shortcuts/timeline",
   component: VariantGrid,
   args: { rows },
 });

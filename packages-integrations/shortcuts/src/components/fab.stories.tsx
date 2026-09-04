@@ -105,7 +105,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/fab",
+  title: "shortcuts/fab",
   component: VariantGrid,
   args: { rows },
 });

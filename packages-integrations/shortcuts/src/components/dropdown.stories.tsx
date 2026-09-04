@@ -138,7 +138,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/dropdown",
+  title: "shortcuts/dropdown",
   component: VariantGrid,
   args: { rows },
 });

@@ -105,7 +105,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/modal",
+  title: "shortcuts/modal",
   component: VariantGrid,
   args: { rows },
 });

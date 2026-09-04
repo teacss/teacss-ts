@@ -71,7 +71,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/hero",
+  title: "shortcuts/hero",
   component: VariantGrid,
   args: { rows },
 });

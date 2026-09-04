@@ -60,7 +60,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/popover",
+  title: "shortcuts/popover",
   component: VariantGrid,
   args: { rows },
 });

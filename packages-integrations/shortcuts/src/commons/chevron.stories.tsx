@@ -18,7 +18,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/chevron",
+  title: "shortcuts/chevron",
   component: VariantGrid,
   args: { rows },
 });

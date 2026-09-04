@@ -51,7 +51,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/listbox",
+  title: "shortcuts/listbox",
   component: VariantGrid,
   args: { rows },
 });

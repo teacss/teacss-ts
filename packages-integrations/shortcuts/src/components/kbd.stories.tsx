@@ -82,7 +82,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/kbd",
+  title: "shortcuts/kbd",
   component: VariantGrid,
   args: { rows },
 });

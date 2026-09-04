@@ -13,7 +13,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "commons/skeleton",
+  title: "shortcuts/skeleton",
   component: VariantGrid,
   args: { rows },
 });

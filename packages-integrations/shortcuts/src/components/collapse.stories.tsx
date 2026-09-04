@@ -109,7 +109,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/collapse",
+  title: "shortcuts/collapse",
   component: VariantGrid,
   args: { rows },
 });

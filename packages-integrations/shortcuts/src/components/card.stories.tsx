@@ -116,7 +116,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/card",
+  title: "shortcuts/card",
   component: VariantGrid,
   args: { rows },
 });

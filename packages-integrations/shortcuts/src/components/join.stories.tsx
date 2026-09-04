@@ -132,7 +132,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/join",
+  title: "shortcuts/join",
   component: VariantGrid,
   args: { rows },
 });

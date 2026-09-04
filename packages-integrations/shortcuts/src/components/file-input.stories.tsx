@@ -86,7 +86,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/file-input",
+  title: "shortcuts/file-input",
   component: VariantGrid,
   args: { rows },
 });

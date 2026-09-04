@@ -116,7 +116,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/toast",
+  title: "shortcuts/toast",
   component: VariantGrid,
   args: { rows },
 });

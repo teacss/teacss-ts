@@ -44,7 +44,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/sheet",
+  title: "shortcuts/sheet",
   component: VariantGrid,
   args: { rows },
 });

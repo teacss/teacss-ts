@@ -102,7 +102,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "components/navbar",
+  title: "shortcuts/navbar",
   component: VariantGrid,
   args: { rows },
 });
