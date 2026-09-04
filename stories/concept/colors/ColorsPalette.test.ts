@@ -1,11 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { ColorsPalette, copyToken } from "./ColorsPalette";
 
 describe("ColorsPalette", () => {
   it("shows the palette matrix by default without example or reference chrome", () => {
-    const html = renderToStaticMarkup(createElement(ColorsPalette));
+    const html = renderDemo(ColorsPalette);
 
     expect(html.includes('data-examples-reference="open"')).toEqual(false);
     expect(html.includes("data-demo-section-row")).toEqual(false);

@@ -1,0 +1,27 @@
+import { describe, expect, it } from "bun:test";
+import { auditStoryStructure, inspectShortcutStory } from "./audit-story-structure.mjs";
+
+describe("Story structure audit", () => {
+  it("covers the complete five-group Storybook source tree", () => {
+    const audit = auditStoryStructure();
+
+    expect(audit.summary).toEqual({ groups: 5, stories: 112, shortcuts: 60, standard: 38, testFiles: 49 });
+    expect(audit.issues).toEqual([]);
+  });
+
+  it("reports shortcut metadata that drifts from the filename", () => {
+    const issues = inspectShortcutStory(
+      "stories/shortcuts/components/file-input.stories.tsx",
+      `
+        const meta = preview.meta({
+          title: "shortcuts/file",
+          component: VariantGrid,
+          args: { rows },
+        });
+        export const File = meta.story({ name: "file" });
+      `,
+    );
+
+    expect(issues).toEqual(["stories/shortcuts/components/file-input.stories.tsx: title must be shortcuts/file-input", "stories/shortcuts/components/file-input.stories.tsx: export must be FileInput", "stories/shortcuts/components/file-input.stories.tsx: story name must be file-input"]);
+  });
+});

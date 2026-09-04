@@ -34,6 +34,7 @@ const preview = definePreview({
     },
     options: {
       storySort: {
+        // biome-ignore format: keep each top-level group paired with its nested order.
         order: [
           "concept",
           ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],

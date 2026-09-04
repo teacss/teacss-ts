@@ -13,6 +13,7 @@ packages-integrations/storybooks/src/
   testing.ts                   # shared server-render boundary used by story tests
 
 stories/
+  README.md                    # source boundaries and verification entry point
   articles/                    # article preset pages
   concept/                     # concepts, syntax, installation, and editor guides
     w3cPropertyCoverage.types.ts # coverage data contract
@@ -99,6 +100,9 @@ stories/
 
 ## Verify
 
+- `bun run audit:story-structure` — checks the five-group source layout,
+  title and filename alignment, Standard category bindings, Shortcut metadata,
+  and Story test rendering boundaries.
 - `bun run gen:vocab` — deterministic Storybook vocabulary data with every
   property page non-empty.
 - `bun run gen:syntax` — deterministic syntax-highlighting segments for `concept/syntax`.

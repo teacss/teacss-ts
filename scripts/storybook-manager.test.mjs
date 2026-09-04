@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 describe("Storybook manager config", () => {
@@ -51,47 +51,6 @@ describe("Storybook preview config", () => {
     expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
     expect(source).not.toContain("packages-integrations/shortcuts/src/**/*.stories.tsx");
     expect(source).toContain("test: /\\.stories\\.tsx$/");
-  });
-
-  it("organizes every Storybook source under the five public groups", () => {
-    const groups = readdirSync("stories", { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-      .sort();
-    const shortcutPackageStories = ["commons", "components"].flatMap((group) => readdirSync(`packages-integrations/shortcuts/src/${group}`).filter((name) => name.endsWith(".stories.tsx")));
-    const misplacedStories = readdirSync("stories", { recursive: true })
-      .filter((path) => typeof path === "string" && path.endsWith(".stories.tsx"))
-      .flatMap((path) => {
-        const group = path.split(/[\\/]/u)[0];
-        const title = /title:\s*"([^"]+)"/u.exec(readFileSync(`stories/${path}`, "utf8"))?.[1];
-        return title?.startsWith(`${group}/`) ? [] : [{ path, title }];
-      });
-
-    expect(groups).toEqual(["articles", "concept", "icons", "shortcuts", "standard"]);
-    expect(shortcutPackageStories).toEqual([]);
-    expect(misplacedStories).toEqual([]);
-  });
-
-  it("binds each generated Standard story file to its category once", () => {
-    const files = readdirSync("stories/standard", { recursive: true })
-      .filter((path) => typeof path === "string" && path.endsWith(".stories.tsx") && path !== "themes/themes.stories.tsx")
-      .map((path) => `stories/standard/${path}`);
-    const invalidFiles = files.flatMap((file) => {
-      const category = file.split("/")[2];
-      const source = readFileSync(file, "utf8");
-      const binding = `const story = standardStories("${category}");`;
-      return source.includes(binding) && !source.includes("standardStory(") ? [] : [file];
-    });
-
-    expect(invalidFiles).toEqual([]);
-  });
-
-  it("routes Story tests through the shared server renderer", () => {
-    const directRendererImports = readdirSync("stories", { recursive: true })
-      .filter((path) => typeof path === "string" && path.endsWith(".test.tsx"))
-      .filter((path) => readFileSync(`stories/${path}`, "utf8").includes('from "react-dom/server"'));
-
-    expect(directRendererImports).toEqual([]);
   });
 
   it("scans structural stories and their shared presentation helpers", () => {
@@ -155,6 +114,7 @@ describe("Storybook preview config", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const command = manifest.scripts["docs:build"];
 
+    expect(command).toContain("bun run audit:story-structure");
     expect(command).toContain("bun run audit:stories");
     expect(command).toContain("bun run audit:learning");
     expect(command.endsWith("bunx --bun storybook build --disable-telemetry")).toEqual(true);
@@ -220,7 +180,7 @@ describe("Storybook preview config", () => {
 
     expect(categoryOrder).toEqual(Object.keys(categories));
     expect(previewSource).toContain('import { standardCategoryOrder } from "../stories/standard/_vocab/categoryOrder.generated";');
-    expect(previewSource).toContain('"standard",\n          [...standardCategoryOrder]');
+    expect(/"standard",\s*\[\.\.\.standardCategoryOrder\]/u.test(previewSource)).toEqual(true);
   });
 
   it("redirects old gutter story ids without indexing legacy stories", () => {
