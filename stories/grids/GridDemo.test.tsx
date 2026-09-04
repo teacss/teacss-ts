@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { GridAreasDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowEndDemo, GridRowsDemo } from "./GridDemo";
 import { GridAreas, GridColumns, GridRows } from "./grids.stories";
 

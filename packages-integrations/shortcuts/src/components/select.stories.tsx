@@ -1,4 +1,4 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const rows = [

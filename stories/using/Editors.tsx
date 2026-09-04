@@ -1,6 +1,6 @@
 // concept/editors - editor setup and language tooling overview.
 
-import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideList, GuidePage, GuideParagraph, GuideStep, GuideTable, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "@teacss/stories/standard/GuideDocs";
+import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideList, GuidePage, GuideParagraph, GuideStep, GuideTable, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "@teacss/storybooks/standard/GuideDocs";
 
 export function Editors() {
   return (

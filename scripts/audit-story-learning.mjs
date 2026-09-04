@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
-import { w3cCssPropertyAliases } from "@teacss/stories/standard/w3cCssPropertyAliases";
+import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
+import { w3cCssPropertyAliases } from "@teacss/storybooks/standard/w3cCssPropertyAliases";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { categories } from "../stories/_vocab/categories.ts";

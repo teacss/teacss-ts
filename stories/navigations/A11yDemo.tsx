@@ -1,10 +1,10 @@
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import type { RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
-import { globalKeywordValues, referenceRows, rowsByValue } from "@teacss/stories/standard/tokenReferenceRows";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import type { RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedNote } from "@teacss/storybooks/standard/SupportNotes";
+import { globalKeywordValues, referenceRows, rowsByValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 import adjustmentsTable from "../_vocab/tables.generated/adjustments.json";
 

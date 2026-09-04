@@ -1,7 +1,7 @@
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoFrameClassName, demoSampleGridClassName, demoWrapRowClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "@teacss/stories/standard/StandardStorySections";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoFrameClassName, demoSampleGridClassName, demoWrapRowClassName, LabeledSample, TokenLabel } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "@teacss/storybooks/standard/StandardStorySections";
 import { Fragment, type ReactNode } from "react";
 
 const chipClassName = "d:inline-block p-y:2x p-x:3x rd:[6px]";

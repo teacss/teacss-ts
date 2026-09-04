@@ -1,7 +1,7 @@
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import type { RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
-import { TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import type { RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "@teacss/storybooks/standard/tokenReferenceRows";
 import gradientsGeneratedTable from "../_vocab/tables.generated/gradients.json";
 
 const gradientsTable = gradientsGeneratedTable as GeneratedVocabTable;

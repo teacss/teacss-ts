@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Indicator placement composes one logical inline axis with one block axis. */

@@ -1,5 +1,5 @@
 {
-  "name": "@teacss/stories",
+  "name": "@teacss/storybooks",
   "version": "0.4.7",
   "private": true,
   "description": "Private Storybook support components for the TeaCSS workspace.",

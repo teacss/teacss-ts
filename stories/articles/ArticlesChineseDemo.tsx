@@ -1,4 +1,4 @@
-import { DemoCanvas } from "@teacss/stories/standard/DemoCanvas";
+import { DemoCanvas } from "@teacss/storybooks/standard/DemoCanvas";
 import type { ReactNode } from "react";
 import { AnalectsContent } from "./AnalectsContent";
 import { AnalectsTraditional } from "./AnalectsTraditional";

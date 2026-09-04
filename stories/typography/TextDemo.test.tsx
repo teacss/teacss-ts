@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { TextAlignDemo, TextColorDemo, TextIndentDemo, TextJustifyDemo, TextOrientationDemo, TextOverflowDemo, TextTransformDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
 
 function coreExamples(html: string) {

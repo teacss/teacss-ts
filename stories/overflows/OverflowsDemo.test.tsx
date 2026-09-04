@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/stories/standard/LayoutContextDemos";
+import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/storybooks/standard/LayoutContextDemos";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo, OverflowWrapDemo } from "../typography/TypographyDemo";

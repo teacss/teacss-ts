@@ -37,7 +37,7 @@
       "@teacss/rsbuild",
       "@teacss/rule-helpers",
       "@teacss/runtime",
-      "@teacss/stories",
+      "@teacss/storybooks",
       "@teacss/shortcuts",
       "@teacss/vite",
       "@teacss/vscode",

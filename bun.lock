@@ -23,7 +23,7 @@
         "@teacss/preset-standard": "workspace:*",
         "@teacss/rsbuild": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",
-        "@teacss/stories": "workspace:*",
+        "@teacss/storybooks": "workspace:*",
         "@teacss/shortcuts": "workspace:*",
         "@types/css-tree": "catalog:",
         "@types/react": "^19.2.17",
@@ -377,8 +377,8 @@
         "@rsbuild/core": "^2",
       },
     },
-    "packages-integrations/stories": {
-      "name": "@teacss/stories",
+    "packages-integrations/storybooks": {
+      "name": "@teacss/storybooks",
       "version": "0.4.7",
       "peerDependencies": {
         "react": "^19.2.8",
@@ -390,7 +390,7 @@
       "version": "0.4.7",
       "devDependencies": {
         "@teacss/config": "0.4.7",
-        "@teacss/stories": "workspace:*",
+        "@teacss/storybooks": "workspace:*",
         "lucide-react": "^1.41.0",
         "react": "^19.2.8",
         "teacss": "0.4.7",
@@ -1376,7 +1376,7 @@
 
     "@teacss/runtime": ["@teacss/runtime@workspace:packages-engine/runtime"],
 
-    "@teacss/stories": ["@teacss/stories@workspace:packages-integrations/stories"],
+    "@teacss/storybooks": ["@teacss/storybooks@workspace:packages-integrations/storybooks"],
 
     "@teacss/shortcuts": ["@teacss/shortcuts@workspace:packages-integrations/shortcuts"],
 

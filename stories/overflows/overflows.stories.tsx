@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/stories/standard/LayoutContextDemos";
+import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "@teacss/storybooks/standard/LayoutContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo } from "../typography/TypographyDemo";

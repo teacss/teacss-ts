@@ -56,8 +56,8 @@ describe("Storybook preview config", () => {
     const source = readFileSync("index.css", "utf8");
 
     expect(source).toContain('@source "./packages-integrations/shortcuts/src/**/*.stories.tsx";');
-    expect(source).toContain('@source "./packages-integrations/stories/src/**/*.{ts,tsx}";');
-    expect(source).toContain('@source "!./packages-integrations/stories/src/**/*.test.{ts,tsx}";');
+    expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
+    expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
     expect(source).toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 

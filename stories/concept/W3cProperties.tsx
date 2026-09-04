@@ -1,6 +1,6 @@
 // concept/coverage - W3C CSS property coverage matrix for TeaCSS.
 
-import { GuideHeader, GuideLead, GuidePage, GuideSummary, GuideW3cLink } from "@teacss/stories/standard/GuideDocs";
+import { GuideHeader, GuideLead, GuidePage, GuideSummary, GuideW3cLink } from "@teacss/storybooks/standard/GuideDocs";
 import type { ReactNode } from "react";
 import { type W3cTeaCssCoverage, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 

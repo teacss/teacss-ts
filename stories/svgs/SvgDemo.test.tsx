@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
-import { renderDemo } from "@teacss/stories/testing";
+import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FillDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeWidthDemo } from "./SvgDemo";
 

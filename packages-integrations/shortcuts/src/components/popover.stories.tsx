@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-lg";

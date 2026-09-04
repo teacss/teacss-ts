@@ -12,11 +12,16 @@ const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.
 const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-server/package.json", import.meta.url), "utf8"));
 const languageServiceManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-service/package.json", import.meta.url), "utf8"));
 const rsbuildManifest = JSON.parse(readFileSync(new URL("../packages-integrations/rsbuild/package.json", import.meta.url), "utf8"));
-const storiesManifest = JSON.parse(readFileSync(new URL("../packages-integrations/stories/package.json", import.meta.url), "utf8"));
+const storybooksManifest = JSON.parse(readFileSync(new URL("../packages-integrations/storybooks/package.json", import.meta.url), "utf8"));
 const shortcutsManifest = JSON.parse(readFileSync(new URL("../packages-integrations/shortcuts/package.json", import.meta.url), "utf8"));
 const teacssManifest = JSON.parse(readFileSync(new URL("../packages-integrations/teacss/package.json", import.meta.url), "utf8"));
 
 describe("integration build configuration", () => {
+  it("names the private Storybook support package storybooks", () => {
+    expect(existsSync("packages-integrations/storybooks/package.json")).toEqual(true);
+    expect(existsSync("packages-integrations/stories")).toEqual(false);
+  });
+
   it("declares the Storybook rule-helper source dependency directly", () => {
     expect(rootManifest.devDependencies["@teacss/rule-helpers"]).toEqual("workspace:*");
     expect(rootManifest.devDependencies["@teacss/helpers"]).toEqual(undefined);
@@ -26,24 +31,24 @@ describe("integration build configuration", () => {
 
   it("keeps the structural shortcuts catalogue public and its Storybook helpers private", () => {
     expect(rootManifest.devDependencies["@teacss/shortcuts"]).toEqual("workspace:*");
-    expect(rootManifest.devDependencies["@teacss/stories"]).toEqual("workspace:*");
+    expect(rootManifest.devDependencies["@teacss/storybooks"]).toEqual("workspace:*");
     expect(rootTsconfig.compilerOptions.paths["@teacss/shortcuts"]).toEqual(["./packages-integrations/shortcuts/src/index.ts"]);
-    expect(rootTsconfig.compilerOptions.paths["@teacss/stories"]).toEqual(["./packages-integrations/stories/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks"]).toEqual(["./packages-integrations/storybooks/src/index.ts"]);
     expect(shortcutsManifest.publishConfig).toEqual({ access: "public" });
-    expect(shortcutsManifest.devDependencies["@teacss/stories"]).toEqual("workspace:*");
-    expect(storiesManifest.private).toEqual(true);
+    expect(shortcutsManifest.devDependencies["@teacss/storybooks"]).toEqual("workspace:*");
+    expect(storybooksManifest.private).toEqual(true);
   });
 
-  it("owns shared Storybook presentation through explicit stories package entries", () => {
+  it("owns shared Storybook presentation through explicit storybooks package entries", () => {
     expect(existsSync("stories/_shared")).toEqual(false);
-    expect(existsSync("packages-integrations/stories/src/standard/DemoCanvas.tsx")).toEqual(true);
-    expect(existsSync("packages-integrations/stories/src/testing.ts")).toEqual(true);
-    expect(storiesManifest.exports["./standard"]).toEqual("./src/standard/index.ts");
-    expect(storiesManifest.exports["./standard/DemoCanvas"]).toEqual("./src/standard/DemoCanvas.tsx");
-    expect(storiesManifest.exports["./testing"]).toEqual("./src/testing.ts");
-    expect(rootTsconfig.compilerOptions.paths["@teacss/stories/standard"]).toEqual(["./packages-integrations/stories/src/standard/index.ts"]);
-    expect(rootTsconfig.compilerOptions.paths["@teacss/stories/standard/*"]).toEqual(["./packages-integrations/stories/src/standard/*"]);
-    expect(rootTsconfig.compilerOptions.paths["@teacss/stories/testing"]).toEqual(["./packages-integrations/stories/src/testing.ts"]);
+    expect(existsSync("packages-integrations/storybooks/src/standard/DemoCanvas.tsx")).toEqual(true);
+    expect(existsSync("packages-integrations/storybooks/src/testing.ts")).toEqual(true);
+    expect(storybooksManifest.exports["./standard"]).toEqual("./src/standard/index.ts");
+    expect(storybooksManifest.exports["./standard/DemoCanvas"]).toEqual("./src/standard/DemoCanvas.tsx");
+    expect(storybooksManifest.exports["./testing"]).toEqual("./src/testing.ts");
+    expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks/standard"]).toEqual(["./packages-integrations/storybooks/src/standard/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks/standard/*"]).toEqual(["./packages-integrations/storybooks/src/standard/*"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks/testing"]).toEqual(["./packages-integrations/storybooks/src/testing.ts"]);
   });
 
   it("keeps the articles preset and facade as explicit external package entries", () => {

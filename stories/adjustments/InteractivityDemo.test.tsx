@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import * as adjustmentStories from "./adjustments.stories";
 import { AppearanceDemo, CaretAnimationDemo, CaretShapeDemo, FieldSizingDemo, InteractivityControlDemo, InterestDelayEndDemo, InterestDelayStartDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, WindowDragDemo } from "./InteractivityAuthoredDemo";
 import * as interactivityModule from "./InteractivityDemo";

@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Hero siblings share one grid cell; content remains in normal flow. */

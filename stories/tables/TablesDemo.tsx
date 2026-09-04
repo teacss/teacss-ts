@@ -1,9 +1,9 @@
-import { cssWideGuidanceRows } from "@teacss/stories/standard/cssWideKeywords";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { LabeledSample as TableSample } from "@teacss/stories/standard/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { referenceRows, rowsByClassName, rowsByTokenValue } from "@teacss/stories/standard/tokenReferenceRows";
+import { cssWideGuidanceRows } from "@teacss/storybooks/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { LabeledSample as TableSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRowClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { referenceRows, rowsByClassName, rowsByTokenValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 
 const cellClassName = "border:[1px_solid_rgb(94_234_212)] p-y:[6px] p-x:[10px] bg-color:white";

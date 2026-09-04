@@ -1,4 +1,4 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 

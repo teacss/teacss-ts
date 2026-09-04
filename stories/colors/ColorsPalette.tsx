@@ -1,4 +1,4 @@
-import { PropertyIntro } from "@teacss/stories/standard/DemoCanvas";
+import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
 import { type CSSProperties, useState } from "react";
 import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../packages-presets/preset-standard/src/themes/modes";

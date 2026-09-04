@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const SOURCE_URL = "https://www.w3.org/Style/CSS/all-properties.en.json";
-const OUT = "packages-integrations/stories/src/standard/w3cCssPropertyLinks.generated.ts";
+const OUT = "packages-integrations/storybooks/src/standard/w3cCssPropertyLinks.generated.ts";
 const check = process.argv.includes("--check");
 
 function normalizeUrl(url) {

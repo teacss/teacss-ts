@@ -1,12 +1,12 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import { groupPaletteRows } from "@teacss/stories/standard/PaletteReference";
-import { type RuleReferenceGroup, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import { groupPaletteRows } from "@teacss/storybooks/standard/PaletteReference";
+import { type RuleReferenceGroup, ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { standardGeneratedReferenceRow } from "@teacss/storybooks/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 import filtersTable from "../_vocab/tables.generated/filters.json";
 

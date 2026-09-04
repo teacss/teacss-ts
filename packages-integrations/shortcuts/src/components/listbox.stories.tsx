@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 

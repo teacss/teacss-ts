@@ -1,10 +1,10 @@
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import { ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedCssNote, CssSupportStatus, FontFixtureStatus, FontGatedNote } from "@teacss/stories/standard/SupportNotes";
-import { isGlobalKeywordValue, tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import { ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedCssNote, CssSupportStatus, FontFixtureStatus, FontGatedNote } from "@teacss/storybooks/standard/SupportNotes";
+import { isGlobalKeywordValue, tokenValueFromClassName } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 import fontsGeneratedTable from "../_vocab/tables.generated/fonts.json";
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { AnchorNameDemo, AnchorScopeDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryDemo, PositionVisibilityDemo } from "@teacss/stories/standard/AnchorPositioningDemos";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "@teacss/stories/standard/PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryDemo, PositionVisibilityDemo } from "@teacss/storybooks/standard/AnchorPositioningDemos";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "@teacss/storybooks/standard/PositioningContextDemos";
 import { standardStory } from "../_vocab/standardStory";
 
 const meta = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { MaskEdgesDemo } from "./MaskEdgesDemo";
 
 function fragmentBetween(html: string, startMarker: string, endMarker: string) {

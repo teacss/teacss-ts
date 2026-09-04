@@ -1,10 +1,10 @@
-import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
-import { ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { StandardGeneratedDemo } from "@teacss/stories/standard/StandardGeneratedSections";
-import { tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { DemoSection } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable } from "@teacss/storybooks/standard/generatedGuidance";
+import { ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { StandardGeneratedDemo } from "@teacss/storybooks/standard/StandardGeneratedSections";
+import { tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/storybooks/standard/SupportNotes";
 import type { CSSProperties, ReactNode } from "react";
 import contentsTable from "../_vocab/tables.generated/contents.json";
 

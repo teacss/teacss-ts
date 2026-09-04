@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const UPCOMING_MARKER = "bg-color:$color-background text-color:$color-muted-foreground border-color:$color-border";

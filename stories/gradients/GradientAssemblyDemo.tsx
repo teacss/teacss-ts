@@ -1,9 +1,9 @@
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import type { RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "@teacss/stories/standard/StandardStorySections";
-import { referenceRows } from "@teacss/stories/standard/tokenReferenceRows";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import type { RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups } from "@teacss/storybooks/standard/StandardStorySections";
+import { referenceRows } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
 import gradientsGeneratedTable from "../_vocab/tables.generated/gradients.json";
 

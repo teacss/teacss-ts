@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
+import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo } from "./ContainmentDemo";
 

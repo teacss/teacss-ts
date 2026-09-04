@@ -73,7 +73,7 @@
     "@teacss/rsbuild": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",
     "@teacss/shortcuts": "workspace:*",
-    "@teacss/stories": "workspace:*",
+    "@teacss/storybooks": "workspace:*",
     "@types/css-tree": "catalog:",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

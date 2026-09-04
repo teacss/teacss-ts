@@ -1,10 +1,10 @@
-import { DemoCanvasWithReference, DemoSection } from "@teacss/stories/standard/DemoCanvas";
-import { demoFrameClassName } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
-import { rulePreviewRowClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { StandardGeneratedTokenReference, standardGeneratedRows } from "@teacss/stories/standard/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { DemoCanvasWithReference, DemoSection } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoFrameClassName } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/storybooks/standard/generatedGuidance";
+import { rulePreviewRowClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { StandardGeneratedTokenReference, standardGeneratedRows } from "@teacss/storybooks/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/storybooks/standard/SupportNotes";
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import adjustmentsGeneratedTable from "../_vocab/tables.generated/adjustments.json";
 

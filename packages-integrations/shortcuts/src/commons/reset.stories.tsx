@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const BOX = `min-h:8 p-x:3 rd:$radius-md border-width:1 ${tone.outline}`;

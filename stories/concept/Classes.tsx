@@ -1,6 +1,6 @@
 // concept/classes - guide and interactive examples for TeaCSS class composition.
 
-import { GuideCode, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideStep, GuideStrong, GuideSummary, GuideW3cLink } from "@teacss/stories/standard/GuideDocs";
+import { GuideCode, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideStep, GuideStrong, GuideSummary, GuideW3cLink } from "@teacss/storybooks/standard/GuideDocs";
 import { useState } from "react";
 import { cn, recipe } from "teacss";
 

@@ -1,4 +1,4 @@
-import { DemoCanvas } from "@teacss/stories/standard/DemoCanvas";
+import { DemoCanvas } from "@teacss/storybooks/standard/DemoCanvas";
 import type { ReactNode } from "react";
 
 // A reference for named theme variants. The class family is dynamic — every

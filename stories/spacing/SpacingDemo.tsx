@@ -1,12 +1,12 @@
-import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "@teacss/stories/standard/cssWideKeywords";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleLabelClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
-import type { GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
-import { PositioningCanvas } from "@teacss/stories/standard/PositioningGuidance";
-import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { tokenGroupsByTokenValue, tokenValueFromClassName } from "@teacss/stories/standard/tokenReferenceRows";
+import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "@teacss/storybooks/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleLabelClassName, LabeledSample, TokenLabel } from "@teacss/storybooks/standard/DemoPrimitives";
+import type { GeneratedVocabTable } from "@teacss/storybooks/standard/generatedGuidance";
+import { PositioningCanvas } from "@teacss/storybooks/standard/PositioningGuidance";
+import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "@teacss/storybooks/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { tokenGroupsByTokenValue, tokenValueFromClassName } from "@teacss/storybooks/standard/tokenReferenceRows";
 import { Fragment, type ReactNode } from "react";
 import spacingGeneratedTable from "../_vocab/tables.generated/spacing.json";
 

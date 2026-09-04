@@ -1,5 +1,5 @@
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
 import { type CSSProperties, useId } from "react";
 import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference } from "./maskingGuidance";
 

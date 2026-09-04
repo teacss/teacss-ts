@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
 
 describe("Compositing demos", () => {

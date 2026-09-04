@@ -1,4 +1,4 @@
-import { specimenRow, VariantGrid } from "@teacss/stories";
+import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const BAR = "border-width:1 border-color:$color-border rd:6x bg-color:$color-card text-color:$color-card-foreground";

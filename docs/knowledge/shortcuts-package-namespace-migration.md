@@ -6,7 +6,7 @@ The Stylesim packages now live in the TeaCSS workspace under
 | Previous package | Current package | Availability |
 | --- | --- | --- |
 | `@teasim/styles` | `@teacss/shortcuts` | Public CSS shortcut catalogue |
-| `@teasim/stories` | `@teacss/stories` | Private workspace Storybook helpers |
+| `@teasim/stories` | `@teacss/storybooks` | Private workspace Storybook helpers |
 
 Applications that consumed the published CSS catalogue should replace the
 package name and update the relative CSS import:
@@ -24,5 +24,5 @@ Workspace consumers should import
 bare, semantic `@shortcut` declarations; this move does not change its shortcut
 names or emitted CSS.
 
-`@teacss/stories` is not a public runtime dependency. It exists only to share
+`@teacss/storybooks` is not a public runtime dependency. It exists only to share
 Storybook specimens and interaction helpers within this repository.

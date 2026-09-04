@@ -1,10 +1,10 @@
-import { cssWideGuidanceRows } from "@teacss/stories/standard/cssWideKeywords";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
-import { referenceRows, rowsByTokenValue } from "@teacss/stories/standard/tokenReferenceRows";
+import { cssWideGuidanceRows } from "@teacss/storybooks/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/storybooks/standard/SupportNotes";
+import { referenceRows, rowsByTokenValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 
 type CompositingRow = RuleGuidanceRow;

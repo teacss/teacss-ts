@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { BackdropBrightnessDemo, BackdropFilterDemo, BackdropOpacityDemo, BrightnessDemo, ContrastDemo, FilterDemo, FilterOpacityDemo, GrayscaleDemo, SaturateDemo } from "./FiltersDemo";
 
 describe("filter story presentation", () => {

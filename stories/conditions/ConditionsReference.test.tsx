@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { DemoAuditModeProvider } from "@teacss/stories/standard/DemoCanvas";
+import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ConditionsReference } from "./ConditionsReference";
 

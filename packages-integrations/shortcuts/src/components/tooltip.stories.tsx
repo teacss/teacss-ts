@@ -1,4 +1,4 @@
-import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useId, useState } from "react";
 import preview from "#.storybook/preview";
 

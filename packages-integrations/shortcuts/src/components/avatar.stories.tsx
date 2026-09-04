@@ -1,4 +1,4 @@
-import { specimenRow, VariantGrid } from "@teacss/stories";
+import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const INITIALS = "bg-color:$color-secondary text-color:$color-foreground text-dense";

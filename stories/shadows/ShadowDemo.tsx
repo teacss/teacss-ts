@@ -1,12 +1,12 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import { groupPaletteRows } from "@teacss/stories/standard/PaletteReference";
-import type { RuleReferenceGroup } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
-import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import { groupPaletteRows } from "@teacss/storybooks/standard/PaletteReference";
+import type { RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/storybooks/standard/SupportNotes";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
 import shadowsGeneratedTable from "../_vocab/tables.generated/shadows.json";
 

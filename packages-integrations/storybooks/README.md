@@ -1,4 +1,4 @@
-# @teacss/stories
+# @teacss/storybooks
 
 Private Storybook support components for the TeaCSS workspace.
 
@@ -6,9 +6,9 @@ This private, source-only package is consumed by the root Storybook development 
 
 Use the entry that matches the Storybook surface:
 
-- `@teacss/stories` for shortcut specimen presentation.
-- `@teacss/stories/standard/<module>` for standard, concept, and article presentation, guidance, and reference data. Story files use explicit module entries so dependency ownership stays visible and circular barrel initialization is avoided.
-- `@teacss/stories/testing` for server-rendering story demos in tests.
+- `@teacss/storybooks` for shortcut specimen presentation.
+- `@teacss/storybooks/standard/<module>` for standard, concept, and article presentation, guidance, and reference data. Story files use explicit module entries so dependency ownership stays visible and circular barrel initialization is avoided.
+- `@teacss/storybooks/testing` for server-rendering story demos in tests.
 
 ## What it provides
 

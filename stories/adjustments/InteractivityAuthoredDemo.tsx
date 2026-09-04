@@ -1,6 +1,6 @@
-import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
-import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
+import { DemoSection } from "@teacss/storybooks/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/storybooks/standard/SupportNotes";
 import { type ReactNode, useState } from "react";
 import { AdjustmentGeneratedCanvas } from "./InteractivityDemo";
 

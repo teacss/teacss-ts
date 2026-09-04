@@ -1,13 +1,13 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import { type CssWideKeyword, cssWideKeywordGuidance } from "@teacss/stories/standard/cssWideKeywords";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import { groupPaletteRows } from "@teacss/stories/standard/PaletteReference";
-import { type RuleReferenceGroup, ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
-import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "@teacss/stories/standard/tokenReferenceRows";
+import { type CssWideKeyword, cssWideKeywordGuidance } from "@teacss/storybooks/standard/cssWideKeywords";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import { groupPaletteRows } from "@teacss/storybooks/standard/PaletteReference";
+import { type RuleReferenceGroup, ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, standardReferenceGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedCssNote } from "@teacss/storybooks/standard/SupportNotes";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 import svgsTable from "../_vocab/tables.generated/svgs.json";
 

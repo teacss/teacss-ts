@@ -1,4 +1,4 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { CloudUploadIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 

@@ -1,5 +1,5 @@
-import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { motionTimingThemeValues } from "@teacss/stories/standard/motionTiming";
+import { LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { motionTimingThemeValues } from "@teacss/storybooks/standard/motionTiming";
 import type { ReactNode } from "react";
 import { animation as animationTheme } from "../../packages-presets/preset-standard/src/themes/animation";
 import { animationThemeSourceTokens } from "./AnimationTheme.source";

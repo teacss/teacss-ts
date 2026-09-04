@@ -1,5 +1,5 @@
-import { HighlightedCode } from "@teacss/stories/standard/CodeHighlight";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
+import { HighlightedCode } from "@teacss/storybooks/standard/CodeHighlight";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
 import { type ReactNode, useState } from "react";
 // Import static condition data without pulling resolver or core runtime code
 // into the browser bundle.

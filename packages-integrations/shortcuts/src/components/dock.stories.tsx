@@ -1,4 +1,4 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { HouseIcon, InboxIcon, SettingsIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 

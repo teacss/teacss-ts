@@ -1,6 +1,6 @@
-import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
-import { type GeneratedVocabTable, supportedValueGuidance } from "@teacss/stories/standard/generatedGuidance";
-import { StandardGeneratedDemo } from "@teacss/stories/standard/StandardGeneratedSections";
+import { DemoSection } from "@teacss/storybooks/standard/DemoCanvas";
+import { type GeneratedVocabTable, supportedValueGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import { StandardGeneratedDemo } from "@teacss/storybooks/standard/StandardGeneratedSections";
 import type { ReactNode } from "react";
 import motionsGeneratedTable from "../_vocab/tables.generated/motions.json";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { renderDemo } from "@teacss/stories/testing";
+import { renderDemo } from "@teacss/storybooks/testing";
 import { HyphenateLimitLastDemo, HyphenateLimitZoneDemo, LinePaddingDemo, RubyAlignDemo, RubyMergeDemo, RubyOverhangDemo, RubyPositionDemo, TextAlignAllDemo, TextAutospaceDemo, TextSpacingTrimDemo, UnicodeBidiDemo, WordSpaceTransformDemo, WrapAfterDemo, WrapBeforeDemo, WrapInsideDemo } from "./ExtendedTypographyDemo";
 import {
   BaselineSourceDemo,

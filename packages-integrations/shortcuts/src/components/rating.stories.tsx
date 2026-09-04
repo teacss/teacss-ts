@@ -1,4 +1,4 @@
-import { specimenRow, VariantGrid } from "@teacss/stories";
+import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import { StarIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";

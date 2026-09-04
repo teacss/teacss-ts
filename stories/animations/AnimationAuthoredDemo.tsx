@@ -1,6 +1,6 @@
-import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { ruleFrameClassName } from "@teacss/stories/standard/RuleTokenGallery";
-import { BrowserGatedCssNote } from "@teacss/stories/standard/SupportNotes";
+import { LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { ruleFrameClassName } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { BrowserGatedCssNote } from "@teacss/storybooks/standard/SupportNotes";
 import type { ReactNode } from "react";
 import { type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywordRows, animationReferenceRow, animationRows } from "./animationGuidance";
 

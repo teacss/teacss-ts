@@ -1,4 +1,4 @@
-import { cssLearningDeclarations } from "@teacss/stories/standard/cssValueLearning";
+import { cssLearningDeclarations } from "@teacss/storybooks/standard/cssValueLearning";
 
 // CSS-escape a class token into a selector: `shadow:4x` → `.shadow\:4x`.
 // Matches what the generator emits (every non `[A-Za-z0-9_-]` char is escaped).

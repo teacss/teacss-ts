@@ -1,14 +1,14 @@
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
-import { cssLearningDeclarations } from "@teacss/stories/standard/cssValueLearning";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/stories/standard/generatedGuidance";
-import { groupPaletteRows } from "@teacss/stories/standard/PaletteReference";
-import type { RuleReferenceGroup, RuleReferenceSubgroup } from "@teacss/stories/standard/RuleTokenGallery";
-import { standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/stories/standard/StandardStorySections";
-import { BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
-import { isGlobalKeywordValue, referenceRows, rowsByValue } from "@teacss/stories/standard/tokenReferenceRows";
+import { cssLearningDeclarations } from "@teacss/storybooks/standard/cssValueLearning";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, demoCompactFrameClassName as frameClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "@teacss/storybooks/standard/generatedGuidance";
+import { groupPaletteRows } from "@teacss/storybooks/standard/PaletteReference";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "@teacss/storybooks/standard/RuleTokenGallery";
+import { standardGeneratedReferenceRow } from "@teacss/storybooks/standard/StandardGeneratedSections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
+import { BrowserGatedNote } from "@teacss/storybooks/standard/SupportNotes";
+import { isGlobalKeywordValue, referenceRows, rowsByValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { CSSProperties, ReactNode } from "react";
 import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 

@@ -1,7 +1,28 @@
 // concept/installation - install, configure the CSS entry, add the build
 // plugin, write classes.
 
-import { cssEntryExample, GuideCard, GuideChoice, GuideChoiceGrid, GuideCode, GuideFlow, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideSummary, GuideTable, GuideW3cLink, packageEntryExample } from "@teacss/stories/standard/GuideDocs";
+import {
+  cssEntryExample,
+  GuideCard,
+  GuideChoice,
+  GuideChoiceGrid,
+  GuideCode,
+  GuideFlow,
+  GuideGrid,
+  GuideHeader,
+  GuideLead,
+  GuideNote,
+  GuidePage,
+  GuideParagraph,
+  GuideSectionLabel,
+  GuideSplit,
+  GuideStack,
+  GuideStep,
+  GuideSummary,
+  GuideTable,
+  GuideW3cLink,
+  packageEntryExample,
+} from "@teacss/storybooks/standard/GuideDocs";
 
 const setupSummary = [
   {

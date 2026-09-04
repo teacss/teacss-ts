@@ -56,8 +56,8 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@teacss/stories", "@teacss/stories/**"],
-                    "message": "Production code in @teacss/shortcuts must not depend on stories."
+                    "group": ["@teacss/storybooks", "@teacss/storybooks/**"],
+                    "message": "Production code in @teacss/shortcuts must not depend on @teacss/storybooks."
                   },
                   {
                     "group": ["../**/../stories", "../**/../stories/**"],
@@ -71,7 +71,7 @@
       }
     },
     {
-      "includes": ["packages-integrations/stories/src/**/*.ts", "packages-integrations/stories/src/**/*.tsx"],
+      "includes": ["packages-integrations/storybooks/src/**/*.ts", "packages-integrations/storybooks/src/**/*.tsx"],
       "linter": {
         "rules": {
           "style": {

@@ -1,8 +1,8 @@
-import { DemoSection } from "@teacss/stories/standard/DemoCanvas";
-import { LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
-import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "@teacss/stories/standard/StandardGeneratedSections";
-import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/stories/standard/SupportNotes";
+import { DemoSection } from "@teacss/storybooks/standard/DemoCanvas";
+import { LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/storybooks/standard/generatedGuidance";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup, type StandardGeneratedExampleGroupInput, standardGeneratedReferenceRow } from "@teacss/storybooks/standard/StandardGeneratedSections";
+import { BrowserGatedCssNote, BrowserGatedNote } from "@teacss/storybooks/standard/SupportNotes";
 import type { CSSProperties, ReactNode } from "react";
 import publishingGeneratedTable from "../_vocab/tables.generated/publishing.json";
 

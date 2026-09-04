@@ -1,4 +1,4 @@
-import { specimenRow, VariantGrid } from "@teacss/stories";
+import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const TILE = "centered h:20 rd:6x border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";

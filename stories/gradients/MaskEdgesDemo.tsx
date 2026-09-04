@@ -1,6 +1,6 @@
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoSampleGridClassName, LabeledSample } from "@teacss/stories/standard/DemoPrimitives";
-import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/stories/standard/StandardStorySections";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoSampleGridClassName, LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/storybooks/standard/StandardStorySections";
 import type { CSSProperties, ReactNode } from "react";
 import { MaskEdgesTokenReference } from "./maskEdgesGuidance";
 

@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/stories";
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { EllipsisIcon, UserIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 

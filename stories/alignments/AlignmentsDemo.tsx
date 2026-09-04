@@ -1,6 +1,6 @@
-import { demoCompactFrameClassName as frameClassName, LabeledSample, TokenLabel } from "@teacss/stories/standard/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/stories/standard/generatedGuidance";
-import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "@teacss/stories/standard/StandardGeneratedSections";
+import { demoCompactFrameClassName as frameClassName, LabeledSample, TokenLabel } from "@teacss/storybooks/standard/DemoPrimitives";
+import { cascadeGuidance, type GeneratedVocabTable } from "@teacss/storybooks/standard/generatedGuidance";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "@teacss/storybooks/standard/StandardGeneratedSections";
 import type { ReactNode } from "react";
 import alignmentsGeneratedTable from "../_vocab/tables.generated/alignments.json";
 

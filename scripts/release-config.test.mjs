@@ -67,7 +67,7 @@ describe("release configuration", () => {
       "@teacss/rule-helpers@0.4.7",
       "@teacss/runtime@0.4.7",
       "@teacss/shortcuts@0.4.7",
-      "@teacss/stories@0.4.7",
+      "@teacss/storybooks@0.4.7",
       "@teacss/vite@0.4.7",
       "@teacss/vscode@0.4.7",
       "@teacss/workspace@0.4.7",

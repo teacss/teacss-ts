@@ -1,7 +1,7 @@
-import { HighlightedCode } from "@teacss/stories/standard/CodeHighlight";
-import { DemoCanvasWithReference } from "@teacss/stories/standard/DemoCanvas";
-import { demoFrameClassName, demoLabeledSampleClassName, demoSampleGridClassName, demoSampleLabelClassName } from "@teacss/stories/standard/DemoPrimitives";
-import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/stories/standard/StandardStorySections";
+import { HighlightedCode } from "@teacss/storybooks/standard/CodeHighlight";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
+import { demoFrameClassName, demoLabeledSampleClassName, demoSampleGridClassName, demoSampleLabelClassName } from "@teacss/storybooks/standard/DemoPrimitives";
+import { type CoreExampleGroup, CoreExampleGroups } from "@teacss/storybooks/standard/StandardStorySections";
 import { Fragment, type ReactNode, useState } from "react";
 
 // How to do responsive design in TeaCSS (mirrors tailwindcss.com/docs/responsive-design,

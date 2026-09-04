@@ -1,5 +1,5 @@
 import type { IconifyJSON } from "@iconify/types";
-import { DemoCanvas } from "@teacss/stories/standard/DemoCanvas";
+import { DemoCanvas } from "@teacss/storybooks/standard/DemoCanvas";
 import { useMemo, useState } from "react";
 
 export interface IconEntry {
