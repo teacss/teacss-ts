@@ -20,46 +20,54 @@ interface RuntimeModuleState {
 const states = new WeakMap<TeacssPluginContext, RuntimeModuleState>();
 interface ModuleCleanupScope {
   active: boolean;
-  activeIds: ReadonlySet<string>;
   context: TeacssPluginContext;
+  id: string;
   onStagedLifecycleMutation?: (id: string) => void;
+  parent?: ModuleCleanupScope;
   stagedLifecycleIds?: ReadonlySet<string>;
   stagedLifecycleMutations?: Set<string>;
+  stagedLifecycleOwner?: ModuleCleanupScope;
 }
 
 const cleanupScopes = new AsyncLocalStorage<ModuleCleanupScope>();
 
-export function isModuleCleanupActive(context: TeacssPluginContext, id: string) {
+function currentCleanupScope(context: TeacssPluginContext) {
   const scope = cleanupScopes.getStore();
-  return scope?.active === true && scope.context === context && scope.activeIds.has(id);
+  return scope?.active === true && scope.context === context ? scope : undefined;
+}
+
+export function isModuleCleanupActive(context: TeacssPluginContext, id: string) {
+  for (let scope = currentCleanupScope(context); scope; scope = scope.parent) {
+    if (scope.active && scope.id === id) return true;
+  }
+  return false;
 }
 
 export function markModuleCleanupMutation(context: TeacssPluginContext, id: string): void {
-  const scope = cleanupScopes.getStore();
-  if (scope?.active === true && scope.context === context && scope.stagedLifecycleIds?.has(id)) {
+  const scope = currentCleanupScope(context);
+  if (scope?.stagedLifecycleOwner?.active === true && scope.stagedLifecycleIds?.has(id)) {
     scope.stagedLifecycleMutations?.add(id);
     scope.onStagedLifecycleMutation?.(id);
   }
 }
 
 function isModuleLifecycleHeldByCleanup(context: TeacssPluginContext, id: string) {
-  const scope = cleanupScopes.getStore();
-  return scope?.active === true && scope.context === context && (scope.activeIds.has(id) || scope.stagedLifecycleIds?.has(id) === true);
+  const scope = currentCleanupScope(context);
+  return isModuleCleanupActive(context, id) || (scope?.stagedLifecycleOwner?.active === true && scope.stagedLifecycleIds?.has(id) === true);
 }
 
 export async function runModuleCleanup<T>(context: TeacssPluginContext, id: string, cleanup: () => T | Promise<T>, stagedLifecycleIds?: ReadonlySet<string>, stagedLifecycleMutations?: Set<string>, onStagedLifecycleMutation?: (id: string) => void): Promise<T> {
-  const parent = cleanupScopes.getStore();
-  const inherited = parent?.active === true && parent.context === context ? parent : undefined;
-  const activeIds = new Set(inherited?.activeIds);
-  activeIds.add(id);
+  const inherited = currentCleanupScope(context);
   const scope: ModuleCleanupScope = {
     active: true,
-    activeIds,
     context,
+    id,
     onStagedLifecycleMutation: onStagedLifecycleMutation ?? inherited?.onStagedLifecycleMutation,
+    parent: inherited,
     stagedLifecycleIds: stagedLifecycleIds ?? inherited?.stagedLifecycleIds,
     stagedLifecycleMutations: stagedLifecycleMutations ?? inherited?.stagedLifecycleMutations,
   };
+  scope.stagedLifecycleOwner = stagedLifecycleIds ? scope : inherited?.stagedLifecycleOwner;
   return await cleanupScopes.run(scope, async () => {
     try {
       return await cleanup();

@@ -24,6 +24,9 @@ runtime state while exposing current source dependencies for recovery.
 Overlapping transforms reconcile to the newest source and context. Stateful
 transformers should key data by `ctx` or `ctx.generator`, and cleanup must be
 idempotent. `onReload` and `onInvalidate` return disposers.
+Nested cleanup retains access only to ancestor cleanups that are still active.
+Work outliving an ancestor must respect new locks for that ancestor's modules;
+inherited staged-module access and mutation notifications expire with their owner.
 
 `getModuleOutput(ctx, id)` reads the latest successful full-pipeline output,
 including output from a module currently excluded by global content filtering.
