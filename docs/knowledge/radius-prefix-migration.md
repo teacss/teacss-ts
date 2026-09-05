@@ -1,131 +1,65 @@
 # Radius Utility Prefix Migration
 
-TeaCSS now authors Standard border-radius utilities with the closed `rd*`
-prefix family. The previous `radius*` class prefixes are retired without
-compatibility aliases.
-
-This is a class-token rename, not a change to radius values or emitted
-declarations. Each replacement keeps its existing theme values, arbitrary
-values, variables, important marker, suffix conditions, physical or logical
-corner ownership, and declaration order. The generated class selector changes
-to the corresponding `rd*` spelling.
-
-## Prefix mapping
-
-| Previous prefix | Replacement prefix | CSS target |
-| --- | --- | --- |
-| `radius:` | `rd:` | all corners through `border-radius` |
-| `radius-t:` | `rd-t:` | physical top corners |
-| `radius-r:` | `rd-r:` | physical right corners |
-| `radius-b:` | `rd-b:` | physical bottom corners |
-| `radius-l:` | `rd-l:` | physical left corners |
-| `radius-s:` | `rd-s:` | logical inline-start corners |
-| `radius-e:` | `rd-e:` | logical inline-end corners |
-| `radius-u:` | `rd-u:` | logical block-start corners |
-| `radius-n:` | `rd-n:` | logical block-end corners |
-| `radius-tl:` | `rd-tl:` | physical top-left corner |
-| `radius-tr:` | `rd-tr:` | physical top-right corner |
-| `radius-br:` | `rd-br:` | physical bottom-right corner |
-| `radius-bl:` | `rd-bl:` | physical bottom-left corner |
-| `radius-ss:` | `rd-ss:` | logical start-start corner |
-| `radius-se:` | `rd-se:` | logical start-end corner |
-| `radius-es:` | `rd-es:` | logical end-start corner |
-| `radius-ee:` | `rd-ee:` | logical end-end corner |
-
-For example:
-
-```txt
-radius:3x                         -> rd:3x
-radius-t:[10px_28px]@hover       -> rd-t:[10px_28px]@hover
-radius-ss:$cornerRadius!@md       -> rd-ss:$cornerRadius!@md
-```
-
-There is no bare `rd` utility. The family does not add `rd-x:`, `rd-y:`,
-`rd-a:`, `rd-c:`, `rd-d:`, or long direction-name aliases.
-
-## No compatibility alias
-
-The Standard preset no longer matches `radius:*` or `radius-*:*`, does not
-offer those prefixes through autocomplete, and emits no CSS for them. This
-keeps one canonical authoring vocabulary instead of teaching both an old and a
-new spelling.
-
-The runtime `cn` helper merges class syntax but does not validate whether a
-token can generate CSS. A retired `radius*` token may therefore remain in the
-string returned by `cn` as an opaque token even though the Standard generator
-emits no rule for it. Do not use `cn` output as proof that migration is
-complete.
-
-## What remains unchanged
-
-Do not rename radius concepts that are not TeaCSS class prefixes:
-
-- the Standard theme key remains `theme.radius`;
-- generated theme variables remain `--radius-*`;
-- the factor variable remains `--T-radius-factor`;
-- native CSS properties remain `border-radius` and the physical or logical
-  `border-*-radius` longhands;
-- CSS variable names such as `--card-radius` and value references such as
-  `$cornerRadius` remain application-owned;
-- internal helpers and filenames may retain `radius` when they describe CSS
-  semantics;
-- the separate `corner:*` and `corner-shape:*` utility families remain
-  unchanged.
-
-The current accepted values and examples are documented in the
-[border-radius property reference](../../skills/teacss/references/properties/border-radius.md).
-
-## Safe migration
-
-Migrate the TeaCSS package update and application source in one reversible
+Standard radius utilities now use the closed `rd*` family. The retired
+`radius*` forms have no compatibility aliases. Values, declarations,
+conditions, importance, and merge behavior are unchanged; only class prefixes
 change.
 
-1. Replace complete class prefixes according to the table above in markup,
-   component class strings, recipe definitions, `@apply` declarations, custom
-   shortcuts, tests, and snapshots.
-2. Review dynamically assembled class names separately. TeaCSS source scanning
-   expects complete static candidates, so prefer writing the resulting `rd*`
-   tokens explicitly.
-3. Regenerate generated CSS, vocabulary data, or snapshots owned by the
-   application.
-4. Run both the development and production builds and inspect representative
-   all-corner, side, logical, arbitrary-value, important, and conditioned
-   utilities.
+## Mapping
 
-A regex-capable, token-aware editor can replace only the `radius` portion of
-the retired prefixes with `rd` by searching for:
+| Previous                                | Replacement                         | Target           |
+| --------------------------------------- | ----------------------------------- | ---------------- |
+| `radius:`                               | `rd:`                               | all corners      |
+| `radius-t:` / `-r:` / `-b:` / `-l:`     | `rd-t:` / `-r:` / `-b:` / `-l:`     | physical sides   |
+| `radius-s:` / `-e:` / `-u:` / `-n:`     | `rd-s:` / `-e:` / `-u:` / `-n:`     | logical sides    |
+| `radius-tl:` / `-tr:` / `-br:` / `-bl:` | `rd-tl:` / `-tr:` / `-br:` / `-bl:` | physical corners |
+| `radius-ss:` / `-se:` / `-es:` / `-ee:` | `rd-ss:` / `-se:` / `-es:` / `-ee:` | logical corners  |
+
+Examples:
+
+```text
+radius:3x                   -> rd:3x
+radius-t:[10px_28px]@hover -> rd-t:[10px_28px]@hover
+radius-ss:$cornerRadius!@md -> rd-ss:$cornerRadius!@md
+```
+
+There is no bare `rd`, `rd-x:`, `rd-y:`, `rd-a:`, `rd-c:`, or
+`rd-d:` utility. See the
+[border-radius reference](../../skills/teacss/references/properties/border-radius.md)
+for accepted values.
+
+## Unchanged names
+
+Do not rename `theme.radius`, `--radius-*`, `--T-radius-factor`, native
+`border-*-radius` properties, application CSS variables, semantic internal
+filenames, or the separate `corner:*` family.
+
+`cn` is vocabulary-blind: it may preserve an obsolete `radius*` token even
+though Standard emits no CSS. Generator output, not merged text, proves the
+migration.
+
+## Migrate
+
+Replace complete class prefixes in markup, recipe definitions, `@apply`,
+shortcuts, tests, and snapshots. Review dynamic construction separately and
+prefer complete static `rd*` candidates.
+
+A token-aware search pattern is:
 
 ```regex
 (?<![A-Za-z0-9_-])radius(?=(?:-(?:tl|tr|br|bl|ss|se|es|ee|t|r|b|l|s|e|u|n))?:(?![\s{]))
 ```
 
-Review every replacement. Do not use a global text replacement for the word
-`radius`; it would corrupt valid theme keys, CSS variables, native properties,
-prose, and internal semantic names.
+Review every replacement; a global replacement of the word `radius` will
+corrupt valid CSS and theme names.
 
-## Verification
-
-Search application source for any retired class prefix. For example:
+Then regenerate application artifacts and check all-corner, side, logical,
+arbitrary, important, and conditioned forms. Search for remaining live tokens:
 
 ```sh
 rg -n --pcre2 '(?<![A-Za-z0-9_-])radius(?:-(?:tl|tr|br|bl|ss|se|es|ee|t|r|b|l|s|e|u|n))?:(?![\s{])' src
 ```
 
-Run the search against every application source directory that can contain
-TeaCSS candidates, not dependencies or historical migration notes. Then
-confirm:
-
-- the search reports no live retired class token;
-- autocomplete proposes `rd*` and not `radius*`;
-- generated selectors use escaped `rd*` class names;
-- the emitted radius declarations and values are unchanged;
-- components using recipe, `cn`, `@apply`, shortcuts, or suffix conditions
-  render as before.
-
-## Rollback
-
-Keep the dependency update, authored class changes, and regenerated artifacts
-in the same branch or commit series. To roll back, restore all of them
-together and pin a TeaCSS release that still supports the previous `radius*`
-family. Restoring only the old class strings while keeping a release that
-supports only `rd*` leaves those utilities unmatched.
+Keep the dependency update, source changes, and generated output reversible
+together. A rollback must restore all three and pin a release that still
+supports `radius*`.

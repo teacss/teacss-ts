@@ -1,46 +1,21 @@
 # Recipe Class-Field Migration
 
-TeaCSS 0.3.1 makes two coordinated recipe field changes:
+TeaCSS 0.3.1 makes two hard field renames:
 
-- top-level `styles` becomes top-level `className`; and
-- multi-element `compoundVariants[].parts` becomes
-  `compoundVariants[].classKeys`.
+- top-level `styles` becomes `className`;
+- multi-element `compoundVariants[].parts` becomes `classKeys`.
 
-TeaCSS 0.3.0 published `styles` and `parts`, so applications updating from that
-release must migrate both fields. This is a hard switch with no compatibility
-aliases.
+## Base classes
 
-## Top-level base classes
-
-The top-level `className` value selects the recipe mode and supplies its base
-classes.
-
-For a single-element recipe, use a primitive string:
+`className` supplies base classes and selects recipe mode:
 
 ```ts
-// TeaCSS 0.3.0
-const badge = recipe({
-  styles: "d:inline-flex p:2",
-});
-
-// TeaCSS 0.3.1
+// Single element
 const badge = recipe({
   className: "d:inline-flex p:2",
 });
-```
 
-For a multi-element recipe, use a non-empty named-class map:
-
-```ts
-// TeaCSS 0.3.0
-const notice = recipe({
-  styles: {
-    frame: "d:grid gap:2x",
-    icon: "w:4x h:4x",
-  },
-});
-
-// TeaCSS 0.3.1
+// Multiple named elements
 const notice = recipe({
   className: {
     frame: "d:grid gap:2x",
@@ -49,25 +24,15 @@ const notice = recipe({
 });
 ```
 
-Every object key is an ordinary named class and becomes a resolver in the
-recipe result. `root` is not required or special. An object with one key still
-selects multi-element mode.
+A string selects single-element mode. A non-empty map, even with one key,
+selects multi-element mode. `root` has no special meaning.
 
 ## Compound broadcasts
 
-A multi-element compound may target classes with a non-empty `className` map,
-or broadcast one primitive-string `className` through a non-empty `classKeys`
-array.
+A multi-element compound either targets a `className` map or broadcasts one
+string through `classKeys`:
 
 ```ts
-// TeaCSS 0.3.0
-{
-  tone: "accent",
-  parts: ["title", "message"],
-  className: "opacity:80",
-}
-
-// TeaCSS 0.3.1
 {
   tone: "accent",
   classKeys: ["title", "message"],
@@ -75,73 +40,42 @@ array.
 }
 ```
 
-`classKeys` may contain declared or inherited class names and must be dense,
-unique, and free of unknown names. The targeted-map and broadcast forms remain
-mutually exclusive, and matching compounds continue to contribute in
-declaration order.
+`classKeys` must be non-empty, dense, unique, and contain only declared or
+inherited names. Map targeting and broadcast targeting are mutually exclusive.
 
-## `className` boundaries
+The `className` field means:
 
-The same field spelling has a predictable meaning at each structural boundary:
+- recipe definition: base classes and mode;
+- compound: output for a matching compound;
+- recipe call or named resolver: caller classes.
 
-- `definition.className` supplies base classes and selects string or
-  named-class-map mode;
-- `compoundVariants[].className` supplies the output of a matching compound;
-- caller `className` appends to a single-element recipe call or to one named
-  resolver; and
-- a multi-element recipe call itself accepts shared variant selections only.
-
-In a single-element recipe, compound `className` is a primitive string. In a
-multi-element recipe, it is either a non-empty named-class target map or a
-primitive string paired with `classKeys`.
+A multi-element recipe call accepts shared variants; caller classes belong on
+a named resolver.
 
 ## Reserved names
 
-`class`, `className`, and `classKeys` are reserved variant names. `parts`,
-`styles`, and `styleKeys` are available as ordinary variant names when they are
-declared under `variants`.
+`class`, `className`, and `classKeys` cannot be variant names.
+`styles`, `styleKeys`, and `parts` remain valid when explicitly declared
+as variants.
 
-Named class keys have their own reserved set: `class`, `className`, `then`,
-`toJSON`, `toString`, and `valueOf`.
+Named class keys cannot be `class`, `className`, `then`, `toJSON`,
+`toString`, or `valueOf`.
 
-## Migration
+## Migrate
 
-1. Search recipe definitions, tests, and fixtures for `styles:` and `parts:`.
-2. Rename only the top-level recipe definition field `styles` to `className`.
-3. Rename only broadcast selectors nested directly in `compoundVariants`
-   entries from `parts` to `classKeys`.
-4. Leave compound output `className`, caller `className`, named class keys, and
-   intentionally declared `styles`, `styleKeys`, or `parts` variants unchanged.
-5. Type-check and test every recipe consumer after updating the aligned TeaCSS
-   packages.
+1. Search recipe definitions, tests, and fixtures:
+   ```sh
+   rg -n "\\b(styles|parts)\\s*:" .
+   ```
+2. Rename only a definition's top-level `styles` to `className`.
+3. Rename only compound broadcast selectors from `parts` to `classKeys`.
+4. Leave output and caller `className`, named keys, and intentionally declared
+   `styles`, `styleKeys`, or `parts` variants unchanged.
+5. Type-check and test every recipe consumer.
 
-For example:
+Verify that output mode and class order remain unchanged, no live compound uses
+`parts`, inherited targets still work, and invalid targets still fail at the
+`classKeys` boundary.
 
-```sh
-rg -n "\\b(styles|parts)\\s*:" .
-```
-
-Review every match rather than applying an unrestricted text replacement.
-
-## Verification
-
-Confirm that:
-
-- every root definition without `extend` has its own `className`;
-- string and named-class-map definitions retain their previous output mode;
-- no live compound uses `parts` as its broadcast selector;
-- declared and inherited `classKeys` targets produce the same merged class
-  strings in the same order;
-- `classKeys` is rejected as a variant name;
-- `styles` and `styleKeys` work when intentionally declared as variants; and
-- invalid empty, duplicate, or unknown broadcast targets still fail at the
-  corresponding `classKeys` boundary.
-
-## Rollback
-
-Keep the TeaCSS package update and recipe-source migration in one reversible
-change. To roll back, restore top-level `className` fields to `styles`, restore
-compound `classKeys` selectors to `parts`, and pin the runtime package that
-owns the recipe reciper together with its aligned TeaCSS packages to 0.3.0.
-Restoring only one field or downgrading only part of the package set leaves the
-recipe contract inconsistent.
+Keep the package update and both renames in one reversible change. Rolling back
+requires restoring both field names and the aligned 0.3.0 package set.
