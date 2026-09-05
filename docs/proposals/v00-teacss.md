@@ -203,6 +203,9 @@ variant reloads cannot mix old rules with new postprocessors.
 Direct `parseUtil()` retries obsolete variant/rule failures as well as results
 after in-place edits to its current prepared configuration. Genuine failures
 retain their rejection value, and replaced-config contexts are not rebound.
+Activation records are guarded by the parse's config identity and runtime
+revision: an obsolete async result cannot restore retired rules after a
+concurrent call has already refreshed prepared-config indexes.
 Condition descriptor caches separate retained old configurations from the live
 configuration revision, including cached unresolved conditions. Parsing either
 configuration cannot populate or consume the other's descriptors.

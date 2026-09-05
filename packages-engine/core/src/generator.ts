@@ -2817,7 +2817,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         staticPending = undefined;
         if (!rule?.[1] || (!internal && ruleMetaValue(rule[2], "internal"))) return undefined;
         if (!internal && (config.unmatched === "warn" || config.unmatched === "error")) this._matchedStaticContexts.add(context);
-        return this.resolveCSSResult(raw, rule[1], rule, scopeContext);
+        return this.resolveCSSResult(raw, rule[1], rule, scopeContext, runtimeRevision);
       };
 
       // Dispatch by property prefix: a `prop:value` token only scans its prefix
@@ -2886,7 +2886,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             }
           }
 
-          const resolvedResult = this.resolveCSSResult(raw, result as CSSValueInput | string | (CSSValueInput | string)[], rule, scopeContext);
+          const resolvedResult = this.resolveCSSResult(raw, result as CSSValueInput | string | (CSSValueInput | string)[], rule, scopeContext, runtimeRevision);
           if (resolvedResult) {
             return resolvedResult;
           }
@@ -2927,15 +2927,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return parsed;
   }
 
-  private resolveCSSResult = (raw: string, result: CSSValueInput | string | (CSSValueInput | string)[], rule: Rule<Theme>, context: RuleContext<Theme>) => {
+  private resolveCSSResult = (raw: string, result: CSSValueInput | string | (CSSValueInput | string)[], rule: Rule<Theme>, context: RuleContext<Theme>, runtimeRevision: number) => {
     const entries = normalizeCSSValues(result).filter((i) => i.length) as (string | CSSEntriesInput)[];
     if (entries.length) {
       const config = this.getContextConfig(context);
       if (config.details) {
         appendOwn(context.rules!, rule);
       }
-      if (config === this.config) context.generator.activatedRules.add(rule);
+      if (config === this.config && runtimeRevision === this._runtimeRevision) context.generator.activatedRules.add(rule);
       const meta = rule[2];
+      const ruleIndex = ruleMetaValue(meta, "__index")!;
       const outputGroup = {};
       let outputIndex = 0;
       const recordOutput = <T extends ParsedUtil | RawUtil>(parsed: T): T => {
@@ -2944,18 +2945,16 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       };
 
       return entries.flatMap((css): (ParsedUtil | RawUtil)[] => {
-        let parsed: ParsedUtil | RawUtil;
         if (isString(css)) {
           const constructed = this._constructedCSSResults.get(context)?.get(css);
           if (constructed) {
             return constructed.map((part) => {
-              const rawUtil: RawUtil = [ruleMetaValue(meta, "__index")!, part.body, meta];
+              const rawUtil: RawUtil = [ruleIndex, part.body, meta];
               this._rawUtilMetadata.set(rawUtil, part);
               return recordOutput(rawUtil);
             });
           }
-          parsed = [ruleMetaValue(meta, "__index")!, css, meta];
-          return [recordOutput(parsed)];
+          return [recordOutput<RawUtil>([ruleIndex, css, meta])];
         }
 
         // Extract variants from special symbols
@@ -3027,8 +3026,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           }
         }
 
-        parsed = [ruleMetaValue(meta, "__index")!, raw, resolvedEntries, entryMeta, variants];
-        return [recordOutput(parsed)];
+        return [recordOutput<ParsedUtil>([ruleIndex, raw, resolvedEntries, entryMeta, variants])];
       });
     }
   };

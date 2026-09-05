@@ -1015,6 +1015,79 @@ it("does not retry class hook accessors that return fresh bound functions", asyn
   expect(extractor.calls).toEqual(1);
 });
 
+it("does not reactivate obsolete rules after another call refreshes prepared indexes", async () => {
+  let release!: () => void;
+  let started!: () => void;
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const entered = new Promise<void>((resolve) => {
+    started = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      [
+        /^old$/,
+        async () => {
+          started();
+          await paused;
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+  const candidate = prepared.generator;
+  const pending = candidate.generate(["old"], { minify: true, preflights: false });
+  await entered;
+  prepared.config.rules = [["new", { color: "blue" }]];
+  const current = await candidate.generate(["new"], { minify: true, preflights: false });
+  release();
+
+  const previous = await pending;
+
+  expect(current.css).toEqual(".new{color:blue;}");
+  expect(previous.css).toEqual("");
+  expect([...candidate.activatedRules].map((rule) => rule[0])).toEqual(["new"]);
+});
+
+it("does not reactivate an obsolete static fallback after an asynchronous rule finishes", async () => {
+  let release!: () => void;
+  let started!: () => void;
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const entered = new Promise<void>((resolve) => {
+    started = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      ["old", { color: "red" }],
+      [
+        /^old$/,
+        async () => {
+          started();
+          await paused;
+          return undefined;
+        },
+      ],
+    ],
+  });
+  const candidate = prepared.generator;
+  const pending = candidate.generate(["old"], { minify: true, preflights: false });
+  await entered;
+  prepared.config.rules = [["new", { color: "blue" }]];
+  const current = await candidate.generate(["new"], { minify: true, preflights: false });
+  release();
+
+  const previous = await pending;
+
+  expect(current.css).toEqual(".new{color:blue;}");
+  expect(previous.css).toEqual("");
+  expect([...candidate.activatedRules].map((rule) => rule[0])).toEqual(["new"]);
+});
+
 it("preserves falsy parseUtil failures when the prepared config is unchanged", async () => {
   let calls = 0;
   const generator = await createGenerator();

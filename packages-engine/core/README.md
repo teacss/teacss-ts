@@ -125,6 +125,9 @@ variant replaces the generator configuration in between.
 Direct `parseUtil()` calls retry both results and failures made obsolete by
 in-place edits to the current prepared config. Unchanged-config failures still
 reject with their original value; contexts for replaced configs stay bound.
+Rule activation checks both config identity and runtime revision, so an obsolete
+async result cannot repopulate `activatedRules` after another call refreshes
+prepared-config indexes.
 Retained contexts for an older configuration use a separate condition cache:
 neither resolved nor unrecognized conditions can leak between old and live
 configurations. Live configuration revisions still invalidate their cache.
