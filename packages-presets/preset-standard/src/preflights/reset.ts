@@ -131,8 +131,8 @@ const css = `
   vertical-align: baseline;
 }
 
-/* Restore native dialog centering after the universal spacing reset. */
-:where(dialog) {
+/* Restore native dialog/popover centering without overriding open/closed display. */
+:where(dialog, [popover]) {
   margin: auto;
 }
 

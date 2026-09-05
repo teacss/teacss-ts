@@ -243,8 +243,8 @@ Low-specificity reset: border-box, zero spacing, solid zero-width borders,
 root type. Headings inherit size/weight; links inherit color/decoration; lists
 lose markers; media is block; images/videos fit. Tables, rules, mono/control
 type are normalized. Small: 80%; sub/sup: 75%, zero line-height; titled abbr:
-dotted underline; progress: baseline; dialog: auto margins. File buttons inherit
-input type/color; fieldsets can shrink (size children separately).
+dotted underline; progress: baseline; dialog/popover: auto margins. File buttons
+inherit type/color; fieldsets shrink (size children separately).
 Native appearance, focus, disabled/disclosure behavior remain. Uncontrolled
 audio and `hidden` stay hidden; case-insensitive `until-found` keeps discovery.
 Display utilities can override.

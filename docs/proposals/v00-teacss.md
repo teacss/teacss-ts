@@ -260,8 +260,9 @@ The reset includes heading/link/list normalization, block and responsive media,
 table and horizontal-rule baselines, theme-aware monospace text, inherited
 control typography, and solid zero-width pseudo-element borders. Small text
 uses 80%; sub/sup use 75% without expanding line boxes; titled abbreviations
-have dotted underlines; progress aligns to the baseline. Dialog auto margins
-restore native centering after the universal spacing reset. It preserves
+have dotted underlines; progress aligns to the baseline. Dialog and popover auto
+margins restore native centering after the universal spacing reset without
+overriding their open/closed display. Explicit margin utilities still win. It preserves
 native control appearance, focus, disabled state, and disclosure behavior;
 uncontrolled audio remains hidden. A low-specificity hidden-attribute rule
 prevents media/summary resets from revealing hidden elements, excluding the

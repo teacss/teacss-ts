@@ -12,6 +12,10 @@ const markup = `
   <p><small id="small">Small print</small> H<sub id="sub">2</sub>O x<sup id="sup">2</sup> <abbr id="abbr" title="Hypertext Markup Language">HTML</abbr></p>
   <p><small id="styled-small" class="font-size:24px">Explicit small size</small> <progress id="progress" aria-label="Completion" value="1" max="2"></progress></p>
   <section><dialog id="modal-dialog" aria-label="Centered dialog">Native modal centering</dialog></section>
+  <section>
+    <div id="native-popover" popover="manual">Native popover centering</div>
+    <div id="styled-popover" popover="manual" class="m:0">Explicit popover margins</div>
+  </section>
   <p><a id="link" href="#controls">Inherited link</a> · <code id="code">const baseline = true;</code></p>
   <ul id="list" role="list"><li>Unstyled list with explicit semantics</li></ul>
   <ul id="styled-list" class="list-style-type:disc p-s:6"><li>Explicit list marker</li></ul>
@@ -65,6 +69,17 @@ function checkBrowser() {
   const rect = modal.getBoundingClientRect();
   check("native modal stays centered", Math.abs(rect.left + rect.width / 2 - innerWidth / 2) < 1 && Math.abs(rect.top + rect.height / 2 - innerHeight / 2) < 1);
   modal.close();
+  const popover = element("native-popover");
+  check("closed popover stays hidden", style("native-popover").display === "none");
+  popover.showPopover();
+  const popoverRect = popover.getBoundingClientRect();
+  check("native popover stays centered", Math.abs(popoverRect.left + popoverRect.width / 2 - innerWidth / 2) < 1 && Math.abs(popoverRect.top + popoverRect.height / 2 - innerHeight / 2) < 1);
+  popover.hidePopover();
+  check("popover hides after closing", style("native-popover").display === "none");
+  const styledPopover = element("styled-popover");
+  styledPopover.showPopover();
+  check("popover margin utilities win", styledPopover.getBoundingClientRect().left === 0 && styledPopover.getBoundingClientRect().top === 0);
+  styledPopover.hidePopover();
   check("link inherits decoration", style("link").textDecorationLine === "none");
   check("lists are unstyled", style("list").listStyleType === "none");
   check("list utilities win", style("styled-list").listStyleType === "disc");

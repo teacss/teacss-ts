@@ -57,7 +57,8 @@ markers; images and videos fit their container without losing aspect ratio.
 Use utilities or the Articles preset to author their visible presentation.
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
-Dialogs retain native auto-margin centering after the universal spacing reset.
+Dialogs and popovers retain native auto-margin centering after the universal
+spacing reset; opening and closing remain browser-controlled.
 File-selector buttons inherit input typography and color while keeping native
 appearance. Fieldsets use `min-inline-size: 0` so their boxes can shrink inside
 narrow containers; oversized descendants still need responsive sizing.

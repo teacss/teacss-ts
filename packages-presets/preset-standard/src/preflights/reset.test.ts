@@ -58,10 +58,11 @@ describe("preflightReset", () => {
     expect(declarations(":where(progress)")).toEqual({ "vertical-align": "baseline" });
   });
 
-  it("restores native dialog auto margins without forcing closed dialogs to display", async () => {
+  it("restores native dialog and popover auto margins without overriding their display", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
     const result = await generator.generate("", { minify: true, safelist: false });
-    expect(declarations(":where(dialog)", result.getLayer("preflights"))).toEqual({ margin: "auto" });
+    expect(declarations(":where(dialog,[popover])")).toEqual({ margin: "auto" });
+    expect(declarations(":where(dialog,[popover])", result.getLayer("preflights"))).toEqual({ margin: "auto" });
   });
 
   it("emits the foundational universal and document-root reset", async () => {

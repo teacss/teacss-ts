@@ -17,7 +17,8 @@ preset name, or configuration field is required: `@preset "standard"` enables it
   explicit display utilities can still override the low-specificity baseline.
 - Small text uses 80%; sub/sup use 75% without enlarging surrounding line boxes.
   Titled abbreviations have dotted underlines, and progress aligns to text.
-  Dialogs retain auto margins for native centering; closed dialogs stay hidden.
+  Dialogs and popovers retain auto margins for native centering; closed elements
+  stay hidden. Use explicit margin utilities for custom positioning.
 - Code, keyboard, sample, and preformatted text use the theme's monospace stack
   at the surrounding font size. Form controls inherit application typography
   and text color, with transparent backgrounds and zero border radius.
