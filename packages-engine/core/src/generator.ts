@@ -1538,7 +1538,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _utilParentOrders = new WeakMap<UtilObject, number>();
 
   private reportConfigObserverErrors(errors: unknown[]) {
-    console.error("[@teacss/core] Configuration observer failed:", new AggregateError(errors, "Configuration observers failed"));
+    try {
+      console.error("[@teacss/core] Configuration observer failed:", new AggregateError(errors, "Configuration observers failed"));
+    } catch {
+      // Post-commit diagnostics must not turn a successful commit into a failure
+      // or orphan a rejected async observer when a custom logging sink throws.
+    }
   }
 
   private dispatchConfig(config: ResolvedConfig<Theme>) {

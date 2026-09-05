@@ -277,6 +277,8 @@ diagnostics are not canceled or rolled back.
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
+Post-commit observer diagnostics cannot fail the commit or orphan asynchronous
+rejections if their logging sink throws; pre-commit hook failures still propagate.
 Public extraction preserves a supplied `CountableSet` in its return type; an
 omitted or undefined accumulator returns a plain `Set`.
 Generation returns a `Map` type only for required `extendedInfo: true`; runtime

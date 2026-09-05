@@ -713,6 +713,58 @@ it("commits configuration while isolating observer failures", async () => {
   }
 });
 
+it("keeps successful commits successful when the observer diagnostic sink throws", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["next", { color: "green" }]] });
+  const report = spyOn(console, "error").mockImplementation(() => {
+    throw new Error("report failed");
+  });
+  let laterObserverCalls = 0;
+  generator.events.on("config", () => {
+    throw new Error("observer failed");
+  });
+  generator.events.on("config", () => {
+    laterObserverCalls++;
+  });
+
+  try {
+    expect(generator.commitConfig(prepared)).toEqual(true);
+    expect(laterObserverCalls).toEqual(1);
+    expect(report.mock.calls.length).toEqual(1);
+    expect((await generator.generate(["next"], { minify: true })).css).toEqual(".next{color:green;}");
+  } finally {
+    report.mockRestore();
+  }
+});
+
+it("does not orphan asynchronous observer failures when their diagnostic sink throws", async () => {
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      "--eval",
+      `
+      import { createGenerator } from ${JSON.stringify(new URL("../src/index.ts", import.meta.url).href)};
+      const unhandled = [];
+      process.on("unhandledRejection", (error) => unhandled.push(error.message));
+      const generator = await createGenerator();
+      let reports = 0;
+      console.error = () => { reports++; throw new Error("report failed"); };
+      generator.events.on("config", async () => { throw new Error("observer failed"); });
+      await generator.setConfig({ rules: [["next", { color: "green" }]] });
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      const { css } = await generator.generate(["next"], { minify: true });
+      console.log(JSON.stringify({ css, reports, unhandled }));
+    `,
+    ],
+    { stdout: "pipe", stderr: "pipe" },
+  );
+  const output = await new Response(child.stdout).text();
+  const errors = await new Response(child.stderr).text();
+  expect(await child.exited).toEqual(0);
+  expect(errors).toEqual("");
+  expect(JSON.parse(output)).toEqual({ css: ".next{color:green;}", reports: 1, unhandled: [] });
+});
+
 it("configuration dispatch ignores inherited sparse listeners", async () => {
   const generator = await createGenerator();
   const calls: string[] = [];

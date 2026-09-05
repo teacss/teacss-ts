@@ -128,6 +128,9 @@ replaced without rerunning their failing hooks.
 `commitConfig(prepared)` switches the live generator only when that candidate
 is still current. A successful commit preserves generator identity and reports
 observer failures as diagnostics.
+If the diagnostic sink itself throws, that logging failure is ignored: the
+committed configuration stays successful and async observers leave no unhandled
+rejection. This does not suppress `configResolved()` failures before commit.
 Commit validation rechecks candidate identity after reading mutable configuration;
 if a getter reconfigures the candidate, the commit is rejected without touching
 the live configuration or dispatching its observers.
