@@ -687,6 +687,13 @@ describe("expandClassGroups", () => {
     expect(expandClassGroups("{{m:2}@hover}@md")).toEqual("m:2@hover@md");
   });
 
+  test("distributes outer conditions to every expanded inner member", () => {
+    expect(expandClassGroups("{{p:4;m:2}}@hover")).toEqual("p:4@hover m:2@hover");
+    expect(expandClassGroups("{d:block;{p:4;m:2}@hover}@md")).toEqual("d:block@md p:4@hover@md m:2@hover@md");
+    expect(expandClassGroups("{{{p:4;m:2}@hover}@md}@.active")).toEqual("p:4@hover@md@.active m:2@hover@md@.active");
+    expect(expandClassGroups('{ {content:["a b;c"];w:calc(100% - 1rem)}@hover }@md')).toEqual('content:["a b;c"]@hover@md w:calc(100% - 1rem)@hover@md');
+  });
+
   test("keeps a literal whole while an enclosing nested group expands", () => {
     expect(expandClassGroups('{p:4;{content:["{a;b}"]}@hover}@md')).toEqual('p:4@md content:["{a;b}"]@hover@md');
     expect(expandClassGroups("{p:4;{custom:fn({a;b})}@hover}@md")).toEqual("p:4@md custom:fn({a;b})@hover@md");

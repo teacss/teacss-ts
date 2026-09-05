@@ -11,6 +11,78 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
 }
 
 describe("shortcut generation", () => {
+  it("keeps nested group conditions consistent in scanned and explicit token input", async () => {
+    const g = await gen({
+      rules: [
+        ["p:4", { padding: "4px" }],
+        ["m:2", { margin: "2px" }],
+      ],
+      variants: [createConditionVariant([])],
+    });
+    const explicit = await g.generate(new Set(["{{p:4;m:2}}@.active"]), { preflights: false, minify: true });
+    const scanned = await g.generate('<div class="{{p:4;m:2}}@.active"></div>', { preflights: false, minify: true });
+    expect(explicit.matched).toEqual(new Set(["p:4@.active", "m:2@.active"]));
+    expect(scanned.css).toEqual(explicit.css);
+    expect(scanned.matched).toEqual(explicit.matched);
+  });
+
+  it("retains a preset prefix while expanding grouped shortcut members", async () => {
+    const g = await gen({
+      variants: [createConditionVariant([])],
+      presets: [{ name: "grouped", prefix: "x-", rules: [["p:4", { padding: "4px" }]], shortcuts: { combo: "{p:4}@.active" } }],
+    });
+    expect((await g.generate("x-combo", { preflights: false, minify: true })).css).toEqual(".x-combo.active{padding:4px;}");
+  });
+
+  it("expands suffix groups in static shortcut bodies", async () => {
+    const g = await gen({
+      rules: [
+        ["p:4", { padding: "4px" }],
+        ["m:2", { margin: "2px" }],
+      ],
+      variants: [createConditionVariant([])],
+      shortcuts: { combo: "{p:4;m:2}@.active" },
+    });
+    const result = await g.generate("combo", { preflights: false, minify: true });
+    expect(result.getLayer("shortcuts")).toEqual(".combo.active{padding:4px;margin:2px;}");
+    expect(result.getLayer("utilities")).toEqual("");
+  });
+
+  it("expands groups returned by dynamic shortcuts alongside inline declarations", async () => {
+    const g = await gen({
+      rules: [
+        ["p:4", { padding: "4px" }],
+        ["m:2", { margin: "2px" }],
+      ],
+      shortcuts: [[/^combo:(.+)$/, ([, color]) => ["{p:4;m:2}", { color }]]],
+    });
+    expect((await g.generate("combo:red", { preflights: false, minify: true })).css).toEqual(".combo\\:red{padding:4px;margin:2px;color:red;}");
+  });
+
+  it("expands nested groups and recursive shortcut members", async () => {
+    const g = await gen({
+      rules: [
+        ["p:4", { padding: "4px" }],
+        ["m:2", { margin: "2px" }],
+        ["d:block", { display: "block" }],
+      ],
+      variants: [createConditionVariant([])],
+      shortcuts: { inner: "{p:4;m:2}", outer: "{{inner;d:block}}@.active" },
+    });
+    expect((await g.generate("outer", { preflights: false, minify: true })).css).toEqual(".outer.active{padding:4px;margin:2px;display:block;}");
+  });
+
+  it("preserves arbitrary-value braces inside grouped shortcut bodies", async () => {
+    const g = await gen({
+      rules: [
+        ['content:["{a;b}"]', { content: '"{a;b}"' }],
+        ["p:4", { padding: "4px" }],
+      ],
+      shortcuts: { quoted: '{content:["{a;b}"];p:4}' },
+    });
+    expect((await g.generate("quoted", { preflights: false, minify: true })).css).toEqual('.quoted{content:"{a;b}";padding:4px;}');
+  });
+
   it("static shortcut compiles to a same-named class with merged styles", async () => {
     const g = await gen({
       rules: [

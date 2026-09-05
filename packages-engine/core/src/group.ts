@@ -121,8 +121,8 @@ function readTrailingConditions(code: string, from: number, limit = code.length)
   return { conds: code.slice(from, i), end: i };
 }
 
-/** Split the group body on depth-0 `;` (literal regions protected). */
-function splitDeclarations(body: string): string[] {
+/** Keep host classification semicolon-only; expansion also splits settled inner members. */
+function splitDeclarations(body: string, includeWhitespace = false): string[] {
   const out: string[] = [];
   const state: LiteralState = { closers: [] };
   let start = 0;
@@ -133,7 +133,7 @@ function splitDeclarations(body: string): string[] {
       i = consumed;
       continue;
     }
-    if (ch === ";" && state.closers.length === 0) {
+    if ((ch === ";" || (includeWhitespace && /\s/.test(ch))) && state.closers.length === 0) {
       appendOwn(out, body.slice(start, i));
       start = i + 1;
     }
@@ -175,7 +175,7 @@ function expandUnambiguousJsxTextGroup(code: string, open: number): ExpandedJsxT
   if (boundary.kind !== "close") return;
   const body = code.slice(open + 1, boundary.index);
   if (!isUnambiguousJsxTextGroupBody(body)) return;
-  const declarations = splitDeclarations(body);
+  const declarations = splitDeclarations(body, true);
   if (declarations.length === 0) return;
   const { conds, end } = readTrailingConditions(code, boundary.index + 1);
   return {
@@ -2156,7 +2156,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
 
     const body = code.slice(i + 1, end);
     const { conds, end: after } = readTrailingConditions(code, end + 1, literalLimit);
-    const decls = splitDeclarations(body);
+    const decls = splitDeclarations(body, true);
     if (decls.length === 0) {
       out += ch;
       i++;
@@ -2355,7 +2355,7 @@ function expandClassGroupPass(code: string, nesting?: NestedGroupSignal): string
     const end = boundary.index;
     const body = code.slice(index + 1, end);
     const { conds, end: after } = readTrailingConditions(code, end + 1);
-    const declarations = splitDeclarations(body);
+    const declarations = splitDeclarations(body, true);
     if (declarations.length === 0) {
       out += ch;
       index++;

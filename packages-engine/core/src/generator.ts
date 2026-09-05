@@ -3084,7 +3084,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const expansionValues = (isString(result) ? [result] : toArray(result)) as ExpansionValue[];
       stringResult = expansionValues
         .filter((value): value is string => isString(value))
-        .flatMap((value) => splitClassTokens(expandVariantGroup(value.trim(), config.separators)))
+        .flatMap((value) => splitClassTokens(expandVariantGroup(expandClassGroups(value.trim()), config.separators)))
         .map((value) => ({ prefix: matchedPrefix, value }));
       inlineResult = expansionValues.filter((value): value is Exclude<ExpansionValue, string> => !isString(value)).map((value) => ({ handles: [], value }));
     }

@@ -44,6 +44,12 @@ describe("splitCode — plain tokens (no brackets)", () => {
 });
 
 describe("splitCode — `{decl;decl}@cond` groups still expand", () => {
+  it("distributes enclosing conditions to all nested group members in class strings", () => {
+    expect(tokens('class="{{p:4;m:2}}@hover"')).toEqual(["class=", "p:4@hover", "m:2@hover"]);
+    expect(tokens('<div class="{d:block;{p:4;m:2}@hover}@md"></div>')).toEqual(expect.arrayContaining(["d:block@md", "p:4@hover@md", "m:2@hover@md"]));
+    expect(tokens("const classes = \"{{content:['a b;c'];p:4}@hover}@md\"")).toEqual(expect.arrayContaining(["content:['a b;c']@hover@md", "p:4@hover@md"]));
+  });
+
   it("expands a brace group and distributes its trailing @cond", () => {
     expect(splitCode("{p:4;m:2}@hover")).toEqual(["p:4@hover", "m:2@hover"]);
   });

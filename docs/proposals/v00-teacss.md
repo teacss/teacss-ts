@@ -94,6 +94,8 @@ subject: use `@[li&]`, not `@[li]` or `@[&li]`.
 `{a;b}@condition` expands to atomic tokens with the outer condition appended.
 Groups may nest up to five levels and work in scanned classes, explicit token
 lists, shortcuts, `@apply`, and compile-class.
+Each enclosing condition is appended to every nested member, not just the last:
+`{{p:4;m:2}@hover}@md` becomes `p:4@hover@md m:2@hover@md`.
 
 Extraction splits on whitespace only outside attached literal regions.
 Unquoted HTML `class` attributes are supported; JSX and TSX braces remain host
