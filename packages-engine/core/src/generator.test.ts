@@ -3294,6 +3294,69 @@ test("generation still observes commits queued by a warning sink", async () => {
   }
 });
 
+test("failed warning delivery can be retried without losing the diagnostic", async () => {
+  const generator = await createGenerator({ rules: [["tone:blue", { color: "blue" }]], unmatched: "warn" });
+  const error = new Error("warning sink failed");
+  let fail = true;
+  const warning = spyOn(console, "warn").mockImplementation(() => {
+    if (fail) throw error;
+  });
+  try {
+    await expect(generator.generate(["tone:red"], { preflights: false })).rejects.toEqual(error);
+    fail = false;
+    await generator.generate(["tone:red"], { preflights: false });
+    expect(warning.mock.calls).toEqual([
+      ["[Teacss]", 'unmatched token "tone:red"'],
+      ["[Teacss]", 'unmatched token "tone:red"'],
+    ]);
+    await generator.generate(["tone:red"], { preflights: false });
+    expect(warning.mock.calls.length).toEqual(2);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("a partially delivered warning batch retries only undelivered diagnostics", async () => {
+  const generator = await createGenerator({ rules: [["tone:blue", { color: "blue" }]], unmatched: "warn" });
+  const error = new Error("second warning failed");
+  let calls = 0;
+  const warning = spyOn(console, "warn").mockImplementation(() => {
+    if (++calls === 2) throw error;
+  });
+  try {
+    await expect(generator.generate(["tone:red", "tone:green"], { preflights: false })).rejects.toEqual(error);
+    await generator.generate(["tone:red", "tone:green"], { preflights: false });
+    expect(warning.mock.calls).toEqual([
+      ["[Teacss]", 'unmatched token "tone:red"'],
+      ["[Teacss]", 'unmatched token "tone:green"'],
+      ["[Teacss]", 'unmatched token "tone:green"'],
+    ]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("a warning sink config commit stops the obsolete warning batch", async () => {
+  const generator = await createGenerator({ rules: [["tone:blue", { color: "blue" }]], unmatched: "warn" });
+  const prepared = await generator.prepareConfig({
+    rules: [
+      ["tone:red", { color: "red" }],
+      ["tone:green", { color: "green" }],
+    ],
+    unmatched: "warn",
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {
+    generator.commitConfig(prepared);
+  });
+  try {
+    const result = await generator.generate(["tone:red", "tone:green"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:red{color:red;}.tone\\:green{color:green;}");
+    expect(warning.mock.calls).toEqual([["[Teacss]", 'unmatched token "tone:red"']]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
 test("failed result materialization does not publish unmatched warnings", async () => {
   const error = new Error("layer sorting failed");
   let fail = true;

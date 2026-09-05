@@ -2401,8 +2401,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // reintroduced after a config change warns again in watch mode.
           for (const entry of diagnosed) {
             if (this._warnedUnmatched.has(entry.token)) continue;
-            addBoundedSetValue(this._warnedUnmatched, entry.token);
             console.warn("[Teacss]", `unmatched token ${describe(entry)}`);
+            if (isStale()) return;
+            addBoundedSetValue(this._warnedUnmatched, entry.token);
           }
         };
       }

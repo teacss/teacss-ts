@@ -167,6 +167,9 @@ publishing stale warnings or errors, including callback-scheduled microtasks.
 Unmatched warnings are published only after result construction succeeds and
 its layer hooks have settled; failed or superseded construction does not consume
 warning deduplication. Commits queued by a custom warning sink still trigger a retry.
+Only successfully delivered warnings consume deduplication; a throwing sink
+leaves that warning retryable without repeating earlier successful deliveries.
+A synchronous sink config commit stops the remaining obsolete warning batch.
 
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
