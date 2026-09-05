@@ -41,6 +41,14 @@ Useful focused checks:
 suites, and committed `.only` calls. Keep rule tests explicit and assert real
 CSS or matching output.
 
+For shortcut layout regressions, run
+`bun packages-presets/preset-shortcuts/tests/browser.ts` and open its printed
+localhost URL in Chromium. The page reports computed-style assertions for
+resizing, RTL, nested components, and conditional overrides. Repeat with
+DevTools' forced-colors emulation enabled and reload; native checked marks and
+outlined non-native toggle thumbs must remain visible. This browser check is
+manual and complements, rather than runs inside, `bun run verify`.
+
 ### Standard documentation contract
 
 Standard vocabulary, completion, Storybook, and the published property

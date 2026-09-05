@@ -210,6 +210,16 @@ Component modifiers use complete descriptive words after `--`, for example
 `popover-content--block-start-inline-end`; Standard's compact direction values
 remain specific to atomic utility syntax.
 
+Dropdown alignment targets directly owned content, and collapse icons react
+only to their owning root's state. Inline sheet motion, indicators, and toggles
+use the subject's resolved direction, including self and nested `dir` overrides.
+Toggle thumb travel follows the actual track width through an inline-size query
+container; width/height utilities may resize its definite dimensions while its
+zero padding and fixed thumb gaps remain intact. Forced colors restore native
+input appearance and preserve an outlined thumb for non-native switches.
+Compound modifier selectors require an equal-specificity utility condition to
+override them, such as `flex-direction:column@[.card&]` with `card card--side`.
+
 ### Icons
 
 `@teacss/preset-icons` generates CSS masks or backgrounds with no runtime

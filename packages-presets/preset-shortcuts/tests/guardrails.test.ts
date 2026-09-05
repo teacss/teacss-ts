@@ -781,8 +781,6 @@ describe("catalogue correctness", () => {
 
     expect(body).toContain("w:10.5 h:6");
     expect(body).not.toContain("i-s:[calc(100%_-_0.125rem)]");
-    expect(body).toContain("translate:[100%_0]@[&:is(:checked,[aria-checked=true],:has(:checked))]@::before");
-    expect(body).toContain("translate:[-100%_0]@[&:is(:checked,[aria-checked=true],:has(:checked))]@::before@rtl");
     expect(body).toContain("transition:[translate_150ms_ease-out]@::before");
     expect(body).not.toMatch(/transition:\[[^\]]*inset-inline-start/u);
     expect(story).not.toContain("Without the fill utility");
@@ -1092,11 +1090,9 @@ describe("catalogue correctness", () => {
     expect(story).toContain("aria-controls={contentId}");
     expect(story).toContain("id={contentId}");
     expect(story).toContain('className="collapse-icon chevron-down"');
-    expect(icon).toContain("rotate:180@[[open]_.collapse-title_>_&]");
-    expect(icon).toContain("rotate:180@[[data-open]_.collapse-title_>_&]");
     expect(icon).toContain("transition:none@motion-reduce");
-    expect(css).toContain("[open] .collapse-title > .collapse-icon");
-    expect(css).toContain("[data-open] .collapse-title > .collapse-icon");
+    expect(css).toContain(".collapse[open] > .collapse-title > .collapse-icon");
+    expect(css).toContain(".collapse[data-open] > .collapse-title > .collapse-icon");
     expect(readme).toMatch(/collapse\s+collapse collapse-title collapse-icon collapse-content collapse-folds/u);
   });
 
@@ -1240,12 +1236,9 @@ describe("catalogue correctness", () => {
     expect(offenders).toEqual([]);
   });
 
-  test("no body uses a physical direction property, so the catalogue mirrors under RTL", () => {
-    // Measured in the browser: with `dir="rtl"`, a join's first child
-    // moves from x=544 to x=671 and its radius flips from `8px 0 0 8px` to
-    // `0 8px 8px 0`. That only holds while every direction-dependent token is
-    // logical, and a single `m-l:`/`p-r:`/`rd-tl:` would break it silently in
-    // exactly the locales least likely to be reviewed here.
+  test("component bodies prefer logical horizontal properties", () => {
+    // This vocabulary guard does not prove RTL behavior: physical translations
+    // and self/nested dir attributes need emitted-CSS and browser regressions.
     const PHYSICAL = /^(?:m|p|i|border|rd)-(?:l|r|tl|tr|bl|br)[:-]|^(?:left|right):|^text-align:(?:left|right)$/u;
 
     const offenders = Object.entries(shortcuts)
@@ -1406,7 +1399,8 @@ describe("catalogue correctness", () => {
       [/(?:^|[^\w-])(?:m|p|i|gap|w|h|max-w|max-h|min-w|min-inline-size|min-h|rd|border-width|letter-spacing|animation-duration|transition-duration)(?:-[a-z]{1,2})?:\[-?\d+(?:\.\d+)?(?:px|rem|em|ch|%|dvh|dvw|vh|vw)?\]/u, "the bare length or percentage"],
       [/gap:\[var\(--spacing-\dx\)_var\(--spacing-\dx\)\]/u, "gap-row:N gap-column:N"],
       [/@\[\[dir=rtl\]_&(?::not\(:root\))?\]/u, "@rtl"],
-      [/:dir\(rtl\)\]/u, "@rtl"],
+      // :dir(rtl) is deliberately not canonicalized to @rtl: the latter
+      // matches dir ancestors, not the subject's resolved direction.
       [/place-(?:self|items|content):\[[^\]]*flex-(?:start|end)/u, "start / end"],
     ];
 

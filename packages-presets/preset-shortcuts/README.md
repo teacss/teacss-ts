@@ -55,6 +55,29 @@ specificity. Repeat a shortcut's condition when overriding a conditional rule:
 <input class="input opacity:100@disabled" disabled />
 ```
 
+Some modifiers use a compound selector to win over their base. For example,
+`card--side` sets direction through `.card.card--side`; an unconditional
+`flex-direction:column` cannot override it. Match the base condition instead:
+
+```html
+<div class="card card--side flex-direction:column@[.card&]">...</div>
+```
+
+Keep `dropdown-content` directly inside its `dropdown` root. Likewise,
+`collapse-title` belongs directly inside `collapse`, and `collapse-icon`
+directly inside that title. These ownership boundaries keep outer modifiers
+and open states from affecting nested components.
+
+`toggle` supports width and height utility overrides using an inline-size
+query container and a fixed `0.125rem` thumb gap. Keep a definite width and
+height, zero track padding, and the container type when resizing it. Applications
+still supply the thumb fill, for example `bg-color:current@::before`. In forced
+colors, native inputs recover their native appearance; non-native switches keep
+an outlined thumb. Applications remain responsible for labels and interaction.
+
+Inline sheet motion, indicators, and toggles resolve RTL from the element's
+own direction, including a self `dir` attribute and nested direction overrides.
+
 ## Catalogue
 
 Commons:

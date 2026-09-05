@@ -25,6 +25,15 @@ Keep component modifier names explicit after `--`: use
 Standard's atomic direction values; those abbreviations apply only to utility
 syntax.
 
+Utilities override equal-specificity shortcut declarations. For a compound
+modifier selector, repeat its base condition: use
+`card card--side flex-direction:column@[.card&]`, not an unconditional
+`flex-direction:column`. Keep `dropdown-content` directly inside `dropdown`,
+and use `collapse > collapse-title > collapse-icon` ownership for nested
+disclosures. Resize `toggle` with definite width/height utilities while retaining
+its query container and zero padding; supply a thumb fill such as
+`bg-color:current@::before` and accessible labels and interaction.
+
 Programmatic configuration imports `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts` and pairs it with
 `presetStandard()`. The direct package entry also exports the combined

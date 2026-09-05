@@ -22,7 +22,7 @@ export const collapseShortcuts: CustomShortcut[] = [
     ],
   ],
   ["collapse-title", ["hstack", "gap:2", "w:100%", "min-inline-size:0", "min-h:[1lh]", "grid-row-start:1", "grid-column-start:1", "list-style-type:none", "d:none@[&::-webkit-details-marker]", "p:4", "p-e:12", "pos:relative", "text-align:start", "cursor:pointer"]],
-  ["collapse-icon", ["pos:absolute", "i-e:4", "inline-centered", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[[open]_.collapse-title_>_&]", "rotate:180@[[data-open]_.collapse-title_>_&]"]],
+  ["collapse-icon", ["pos:absolute", "i-e:4", "inline-centered", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[.collapse[open]_>_.collapse-title_>_&]", "rotate:180@[.collapse[data-open]_>_.collapse-title_>_&]"]],
   ["collapse-folds", ["d:none@[&:not([open])_>_*:not(summary)]"]],
   [
     "collapse-content",

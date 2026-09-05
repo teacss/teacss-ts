@@ -1,0 +1,122 @@
+// Run with Bun, open the printed localhost URL, then emulate forced colors and
+// reload. This fixture checks real layout without adding a browser dependency.
+import { createGenerator, type Preset } from "@teacss/core";
+import { presetStandard, type Theme } from "@teacss/preset-standard";
+import { presetShortcuts } from "../src";
+
+const markup = `
+<h1>Shortcuts browser regressions</h1>
+<section>
+  <label>Default <input id="default" type="checkbox" checked class="toggle bg-color:current@::before"></label>
+  <label>Wide <input id="wide" type="checkbox" checked class="toggle w:16 bg-color:current@::before"></label>
+  <label>Tall <input id="tall" type="checkbox" checked class="toggle w:20 h:8 border-width:2 bg-color:current@::before"></label>
+  <label>RTL <input id="rtl" dir="rtl" type="checkbox" checked class="toggle w:16 bg-color:current@::before"></label>
+  <label>Off <input id="off" type="checkbox" class="toggle bg-color:current@::before"></label>
+  <button id="switch-on" type="button" role="switch" aria-label="On switch" aria-checked="true" class="toggle w:16 bg-color:current@::before"></button>
+  <button id="switch-off" type="button" role="switch" aria-label="Off switch" aria-checked="false" class="toggle w:16 bg-color:current@::before"></button>
+</section>
+<section dir="rtl">
+  <label dir="ltr">Nested LTR <input id="nested-ltr" type="checkbox" checked class="toggle w:16 bg-color:current@::before"></label>
+  <div class="indicator"><span id="indicator-self" dir="rtl" class="indicator-item">RTL</span></div>
+  <div class="indicator"><span id="indicator-ltr" dir="ltr" class="indicator-item">LTR</span></div>
+  <div class="indicator"><span id="indicator-start" dir="rtl" class="indicator-item indicator-item--start">Start</span></div>
+</section>
+<details open class="collapse">
+  <summary class="collapse-title">Outer open <span id="outer-icon" class="collapse-icon chevron-down"></span></summary>
+  <div class="collapse-content">
+    <details class="collapse">
+      <summary class="collapse-title">Inner closed <span id="inner-icon" class="collapse-icon chevron-down"></span></summary>
+      <div class="collapse-content">Inner content</div>
+    </details>
+  </div>
+</details>
+<section>
+  <div class="dropdown dropdown--end dropdown--top">
+    Outer
+    <div id="outer-panel" class="dropdown-content">
+      <div class="dropdown">Inner <div id="inner-panel" class="dropdown-content">Default alignment</div></div>
+    </div>
+  </div>
+  <div id="card" class="card card--side flex-direction:column@[.card&]">Conditional utility override</div>
+</section>
+<div class="sheet-fixtures" aria-hidden="true">
+  <div id="sheet-end" dir="rtl" class="sheet sheet--inline-end d:block transition:none"></div>
+  <div id="sheet-start" dir="rtl" class="sheet sheet--inline-start d:block transition:none"></div>
+  <dialog id="sheet-open" open dir="rtl" class="sheet sheet--inline-end transition:none"></dialog>
+</div>
+<pre id="results" role="status">Checking…</pre>`;
+
+function checkBrowser() {
+  const element = (id: string) => document.getElementById(id)!;
+  const style = (id: string, pseudo?: string) => getComputedStyle(element(id), pseudo);
+  const results: { name: string; passed: boolean }[] = [];
+  const check = (name: string, passed: boolean) => results.push({ name, passed });
+  const forcedColors = matchMedia("(forced-colors: active)").matches;
+
+  // Computed translate retains percentages. Resolve its linear px/% terms
+  // against the thumb's reference box to measure the painted end gap.
+  function thumbTravel(id: string) {
+    const thumb = style(id, "::before");
+    const x = thumb.translate
+      .replace(/\s+0px$/, "")
+      .replace(/calc\((.*)\)/, "$1")
+      .replace(/\s+/g, "");
+    const terms = x.match(/[+-]?[\d.]+(?:px|%)/g) ?? [];
+    return terms.reduce((sum, term) => sum + Number.parseFloat(term) * (term.endsWith("%") ? Number.parseFloat(thumb.width) / 100 : 1), 0);
+  }
+
+  function reachesEnd(id: string) {
+    const track = style(id);
+    const thumb = style(id, "::before");
+    const innerWidth = Number.parseFloat(track.width) - Number.parseFloat(track.borderLeftWidth) - Number.parseFloat(track.borderRightWidth);
+    const gap = innerWidth - Number.parseFloat(thumb.insetInlineStart) - Number.parseFloat(thumb.width) - Math.abs(thumbTravel(id));
+    return Math.abs(gap - 2) < 0.1;
+  }
+
+  if (forcedColors) {
+    check("native checked fallback", style("default").appearance === "auto" && style("default", "::before").display === "none");
+    check("native unchecked fallback", style("off").appearance === "auto" && style("off", "::before").display === "none");
+    check("ARIA thumb remains outlined", style("switch-on", "::before").borderTopWidth === "1px" && style("switch-off", "::before").borderTopWidth === "1px");
+  } else {
+    check("default thumb reaches end", reachesEnd("default"));
+    check("wide thumb reaches end", reachesEnd("wide"));
+    check("height and border overrides", reachesEnd("tall"));
+    check("RTL thumb reaches end", reachesEnd("rtl") && thumbTravel("rtl") < 0);
+    check("nested LTR thumb reaches end", reachesEnd("nested-ltr") && thumbTravel("nested-ltr") > 0);
+    check("unchecked thumb stays at start", thumbTravel("off") === 0);
+  }
+  check("ARIA checked thumb reaches end", reachesEnd("switch-on"));
+  check("ARIA unchecked thumb stays at start", thumbTravel("switch-off") === 0);
+  check("indicator self RTL", style("indicator-self").translate === "-50% -50%");
+  check("indicator nested LTR", style("indicator-ltr").translate === "50% -50%");
+  check("indicator modifier wins", style("indicator-start").translate === "50% -50%");
+  check("outer collapse rotates", style("outer-icon").rotate === "180deg");
+  check("inner closed collapse stays closed", style("inner-icon").rotate === "none");
+  check("outer dropdown aligns to end/top", style("outer-panel").insetInlineEnd === "0px" && Number.parseFloat(style("outer-panel").top) < 0);
+  check("nested dropdown keeps default alignment", style("inner-panel").insetInlineStart === "0px" && Number.parseFloat(style("inner-panel").top) >= 0);
+  check("conditional utility overrides modifier", style("card").flexDirection === "column");
+  check("RTL inline-end sheet exits outward", element("sheet-end").getBoundingClientRect().right <= 0);
+  check("RTL inline-start sheet exits outward", element("sheet-start").getBoundingClientRect().left >= innerWidth);
+  check("RTL open sheet stays in place", Number.parseFloat(style("sheet-open").translate) === 0 && element("sheet-open").getBoundingClientRect().left === 0);
+  element("results").textContent = JSON.stringify({ forcedColors, passed: results.every((result) => result.passed), results }, null, 2);
+}
+
+const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetShortcuts()] });
+const { css } = await generator.generate(markup);
+const server = Bun.serve({
+  hostname: "127.0.0.1",
+  port: 0,
+  fetch() {
+    return new Response(
+      `<!doctype html><html lang="en"><meta charset="utf-8"><title>Shortcuts regressions</title>
+      <style>${css}
+      body{padding:24px;font:16px system-ui} section{display:flex;gap:24px;align-items:center;margin:32px 0}
+      label{display:flex;gap:8px;align-items:center}.sheet-fixtures{visibility:hidden;pointer-events:none}
+      .indicator{min-width:100px} section:has(.dropdown){margin-top:100px}
+      pre{margin-top:80px;font-size:12px} *,*::before{transition:none!important}
+      </style>${markup}<script>(${checkBrowser.toString()})();</script></html>`,
+      { headers: { "content-type": "text/html" } },
+    );
+  },
+});
+console.log(`Shortcuts browser regressions: ${server.url}`);
