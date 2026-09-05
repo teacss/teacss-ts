@@ -1,4 +1,5 @@
 import { defineArrayAppend as appendOwn } from "./array-internal";
+import { defineOwnValue } from "./property-internal";
 import type { DynamicRule, ResolvedConfig, Rule, Shortcut } from "./types";
 import { isStaticRule, toArray } from "./utils";
 
@@ -8,7 +9,7 @@ function setRuleMetaValue(meta: object, key: PropertyKey, value: unknown): void 
   if (owner !== null && owner !== Object.prototype) {
     if (!Reflect.set(meta, key, value)) throw new TypeError(`Cannot assign rule metadata "${String(key)}"`);
   } else {
-    Object.defineProperty(meta, key, { configurable: true, enumerable: true, value, writable: true });
+    defineOwnValue(meta, key, value);
   }
 }
 

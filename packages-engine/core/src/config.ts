@@ -2,6 +2,7 @@ import { defineArrayAppend as appendOwn } from "./array-internal";
 import { DEFAULT_LAYERS } from "./constants";
 import { extensionValue } from "./extension-internal";
 import { extractorSplit } from "./extractors";
+import { defineOwnValue } from "./property-internal";
 import { cloneRuleEntry, indexRules, refreshRuleIndex } from "./rule-index";
 import type { AutoCompleteExtractor, AutoCompleteFunction, AutoCompleteTemplate, ContentOptions, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
 import { clone, isObject, mergeDeep, normalizeVariant, RESET_KEY, toArray, uniq } from "./utils";
@@ -333,10 +334,6 @@ function snapshotEnumerableObject<T extends object>(source: T): T {
 
 function snapshotOwnValue<T>(source: object, snapshot: object, key: PropertyKey): T | undefined {
   return Object.hasOwn(snapshot, key) ? (Reflect.get(snapshot, key) as T) : ownValue<T>(source, key);
-}
-
-function defineOwnValue(target: object, key: PropertyKey, value: unknown): void {
-  Object.defineProperty(target, key, { configurable: true, enumerable: true, value, writable: true });
 }
 
 function normalizeMergeAutocomplete(autocomplete: NonNullable<UserConfig["autocomplete"]>): NonNullable<UserConfig["autocomplete"]> {
