@@ -156,6 +156,11 @@ Selector-list boundary cleanup removes only CSS whitespace. Escaped whitespace,
 hex-escape terminators (including CRLF), and non-ASCII identifier characters
 remain intact in both generated selectors and scope lists.
 
+Rule declaration tuples are copied before variant or postprocessor callbacks
+receive them. In-place edits cannot rewrite the original static/dynamic rule
+body, inline shortcut values, or input passed to `constructCSS`. The no-extension
+path avoids copying declarations that Core only reads.
+
 Layers may emit as native CSS `@layer` blocks. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one
 unsupported selector cannot invalidate another.

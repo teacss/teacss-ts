@@ -1051,6 +1051,73 @@ test("generation does not mutate rule result entries", async () => {
   expect(entries).toEqual([[bodyKey, "color:red;"]]);
 });
 
+test("mutating variant bodies cannot rewrite a static rule's declaration tuples", async () => {
+  const entries: CSSEntriesInput = [["color", "red"]];
+  const generator = await createGenerator({
+    rules: [["paint", entries]],
+    variants: [
+      (matcher) =>
+        matcher.endsWith("@blue")
+          ? {
+              matcher: matcher.slice(0, -5),
+              body(entries) {
+                entries[0][1] = "blue";
+                return entries;
+              },
+            }
+          : undefined,
+    ],
+  });
+
+  expect((await generator.generate(["paint@blue"], { minify: true, preflights: false })).css).toEqual(".paint\\@blue{color:blue;}");
+  expect((await generator.generate(["paint"], { minify: true, preflights: false })).css).toEqual(".paint{color:red;}");
+  expect(entries).toEqual([["color", "red"]]);
+});
+
+test("postprocessors cannot accumulate changes in a reused dynamic rule result", async () => {
+  const entries: CSSEntriesInput = [["padding", "1px"]];
+  const generator = await createGenerator({
+    rules: [[/^space:(a|b)$/, () => entries]],
+    postprocess(util) {
+      util.entries[0][1] = `calc(${util.entries[0][1]} * 2)`;
+    },
+  });
+
+  expect((await generator.generate(["space:a"], { minify: true, preflights: false })).css).toEqual(".space\\:a{padding:calc(1px * 2);}");
+  expect((await generator.generate(["space:b"], { minify: true, preflights: false })).css).toEqual(".space\\:b{padding:calc(1px * 2);}");
+  expect(entries).toEqual([["padding", "1px"]]);
+});
+
+test("constructCSS postprocessing cannot mutate the supplied declaration tuples", async () => {
+  const entries: CSSEntriesInput = [["color", "red"]];
+  const generator = await createGenerator({
+    rules: [[/^paint$/, (_match, context) => context.constructCSS(entries)]],
+    postprocess(util) {
+      util.entries[0][1] = "blue";
+    },
+  });
+
+  expect((await generator.generate(["paint"], { minify: true, preflights: false })).css).toEqual(".paint{color:blue;}");
+  expect(entries).toEqual([["color", "red"]]);
+});
+
+test("inline shortcut declarations remain reusable after in-place postprocessing", async () => {
+  const entries: [string, string][] = [["padding", "1px"]];
+  const generator = await createGenerator({
+    shortcuts: [
+      ["first", [entries]],
+      ["second", [entries]],
+    ],
+    postprocess(util) {
+      util.entries[0][1] = `calc(${util.entries[0][1]} * 2)`;
+    },
+  });
+
+  expect((await generator.generate(["first"], { minify: true, preflights: false })).css).toEqual(".first{padding:calc(1px * 2);}");
+  expect((await generator.generate(["second"], { minify: true, preflights: false })).css).toEqual(".second{padding:calc(1px * 2);}");
+  expect(entries).toEqual([["padding", "1px"]]);
+});
+
 test("rule results ignore iterators inherited from Object.prototype", async () => {
   const previous = Object.getOwnPropertyDescriptor(Object.prototype, Symbol.iterator);
   Object.defineProperty(Object.prototype, Symbol.iterator, {

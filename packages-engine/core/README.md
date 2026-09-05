@@ -76,6 +76,10 @@ replacing a scalar; the caller's patch is left unchanged.
 Preset preflights receive the generator, theme, and the current call's generated
 utilities through `context.generated`.
 
+Variants and postprocessors may edit their declaration tuples in place without
+rewriting source rule bodies. Core isolates those inputs, including inline
+shortcut declarations and the body passed to `constructCSS`.
+
 This package does not load filesystem configuration, manage build-tool
 lifecycle, or provide runtime class composition.
 

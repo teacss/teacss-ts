@@ -2554,11 +2554,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // already sorted, so skip the slice + sort allocations (the common case).
     const capturedHandlers = toArray(variantHandlers).map(snapshotVariantHandler);
     const ordered = capturedHandlers.length > 1 ? capturedHandlers.sort((a, b) => (a.order || 0) - (b.order || 0)) : capturedHandlers;
+    const config = this.getContextConfig(context);
+    const postprocessors = toArray(config.postprocess);
     const initialVariantContext: VariantHandlerContext = {
       prefix: "",
       selector,
       pseudo: "",
-      entries: parsed[2],
+      // Extension callbacks may edit tuples in place; rule bodies can be shared
+      // across tokens, generators, or repeated constructCSS calls.
+      entries: ordered.length || postprocessors.length ? clone(toArray(parsed[2])) : parsed[2],
     };
     const variantContextResult = ordered.length
       ? ordered.reduceRight(
@@ -2594,7 +2598,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const parent = extensionValue<string>(variantContextResult, "parent");
     const parentOrder = extensionValue<number>(variantContextResult, "parentOrder");
-    const config = this.getContextConfig(context);
 
     const obj: UtilObject = {
       selector: [extensionValue<string>(variantContextResult, "prefix") ?? "", extensionValue<string>(variantContextResult, "selector") ?? "", extensionValue<string>(variantContextResult, "pseudo") ?? ""].join(""),
@@ -2606,7 +2609,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     };
     if (parent != null && parentOrder != null) this._utilParentOrders.set(obj, parentOrder);
 
-    const postprocessors = toArray(config.postprocess);
     if (!postprocessors.length) return [obj];
 
     return postprocessors.reduce<UtilObject[]>(
