@@ -1,7 +1,22 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
+import { generate, parse, walk } from "css-tree";
 import { presetStandard } from "../index";
 import { preflightReset, resetPreflightCSS } from "./reset";
+
+function declarations(selector: string, css = resetPreflightCSS) {
+  const result: Partial<Record<string, string>> = {};
+  walk(parse(css), {
+    visit: "Rule",
+    enter(rule) {
+      if (rule.prelude.type !== "SelectorList" || !rule.prelude.children.some((entry) => generate(entry) === selector)) return;
+      rule.block.children.forEach((entry) => {
+        if (entry.type === "Declaration") result[entry.property] = generate(entry.value);
+      });
+    },
+  });
+  return result;
+}
 
 describe("preflightReset", () => {
   it("emits the foundational universal and document-root reset", async () => {
@@ -11,24 +26,96 @@ describe("preflightReset", () => {
         generator: {} as never,
       })) ?? "";
 
-    expect(css).toEqual(
-      ":where(*), :where(*)::before, :where(*)::after { box-sizing: border-box; } ::backdrop { box-sizing: border-box; } :where(*) { margin: 0; padding: 0; border: 0 solid; } :where(html, :host) { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: var(--font-family-sans, 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'); font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }",
-    );
+    expect(css).toEqual(resetPreflightCSS);
+    expect(declarations(":where(*)")).toEqual({ "box-sizing": "border-box", margin: "0", padding: "0", border: "0 solid" });
+    expect(declarations("::backdrop")["box-sizing"]).toEqual("border-box");
+    expect(declarations(":where(html,:host)")["line-height"]).toEqual("1.5");
+    expect(declarations(":where(html,:host)")["font-family"]?.startsWith("var(--font-family-sans,")).toEqual(true);
   });
 
-  it("keeps its font-family theme dependency on demand and is disabled with all preflights", async () => {
+  it("initializes pseudo-element borders without forcing pseudo-element content", () => {
+    expect(declarations(":where(*)::before")["box-sizing"]).toEqual("border-box");
+    expect(declarations(":where(*)::before").border).toEqual("0 solid");
+    expect(declarations(":where(*)::after").border).toEqual("0 solid");
+    expect(declarations(":where(*)::before").content).toEqual(undefined);
+    expect(declarations(":where(*)::after").content).toEqual(undefined);
+  });
+
+  it("normalizes headings, links, and lists with zero-specificity element selectors", () => {
+    expect(declarations(":where(h1,h2,h3,h4,h5,h6)")).toEqual({ "font-size": "inherit", "font-weight": "inherit" });
+    expect(declarations(":where(a)")).toEqual({ color: "inherit", "text-decoration": "inherit" });
+    expect(declarations(":where(ol,ul,menu)")).toEqual({ "list-style": "none" });
+  });
+
+  it("normalizes replaced-element alignment and constrains intrinsic images and videos", () => {
+    expect(declarations(":where(img,svg,video,canvas,audio,iframe,embed,object)")).toEqual({ display: "block", "vertical-align": "middle" });
+    expect(declarations(":where(img,video)")).toEqual({ "max-width": "100%", height: "auto" });
+    expect(declarations(":where(audio:not([controls]))")).toEqual({ display: "none" });
+  });
+
+  it("preserves summary markers and semantic bold text", () => {
+    expect(declarations(":where(summary)")).toEqual({ display: "list-item" });
+    expect(declarations(":where(b,strong)")).toEqual({ "font-weight": "bolder" });
+  });
+
+  it("keeps horizontal rules visible and tables independent of browser spacing defaults", () => {
+    expect(declarations(":where(hr)")).toEqual({ height: "0", color: "inherit", "border-top-width": "1px" });
+    expect(declarations(":where(table)")).toEqual({ "text-indent": "0", "border-color": "inherit", "border-collapse": "collapse" });
+  });
+
+  it("lets form controls inherit application typography and text color", () => {
+    expect(declarations(":where(button,input,optgroup,select,textarea)")).toEqual({
+      font: "inherit",
+      "font-feature-settings": "inherit",
+      "font-variation-settings": "inherit",
+      "letter-spacing": "inherit",
+      color: "inherit",
+      "background-color": "transparent",
+      "border-radius": "0",
+    });
+    expect(declarations(":where(select:is([multiple],[size]) optgroup)")).toEqual({ "font-weight": "bolder" });
+  });
+
+  it("uses the theme monospace family for code without shrinking its font size", () => {
+    const code = declarations(":where(code,kbd,samp,pre)");
+    expect(code["font-size"]).toEqual("1em");
+    expect(/^var\(--font-family-mono,.+monospace\)$/.test(code["font-family"] ?? "")).toEqual(true);
+  });
+
+  it("preserves native appearance and focus indicators without global transitions", () => {
+    const unsafe: string[] = [];
+    walk(parse(resetPreflightCSS), {
+      visit: "Declaration",
+      enter(entry) {
+        const value = generate(entry.value);
+        if ((entry.property.endsWith("appearance") && value === "none") || (entry.property === "outline" && (value === "none" || value === "0")) || entry.property.startsWith("transition")) {
+          unsafe.push(`${entry.property}:${value}`);
+        }
+      },
+    });
+    expect(unsafe).toEqual([]);
+  });
+
+  it("keeps both font-family theme dependencies on demand", async () => {
     const onDemandGenerator = await createGenerator({
       presets: [presetStandard({ preflight: "on-demand" })],
-      theme: { fontFamily: { sans: "AuditSans" } },
+      theme: { fontFamily: { sans: "AuditSans", mono: "AuditMono" } },
     });
+    const onDemand = await onDemandGenerator.generate("", { preflights: true, minify: true, safelist: false });
+
+    expect(declarations(":where(:root)", onDemand.getLayer("preflights"))).toEqual({ "--font-family-sans": "AuditSans", "--font-family-mono": "AuditMono" });
+    expect(declarations(":where(code,kbd,samp,pre)", onDemand.getLayer("preflights"))["font-size"]).toEqual("1em");
+  });
+
+  it("can be disabled at the preset or per-generation level", async () => {
     const disabledGenerator = await createGenerator({
       presets: [presetStandard({ preflight: false })],
     });
-
-    const onDemand = await onDemandGenerator.generate("", { preflights: true, minify: true, safelist: false });
+    const enabledGenerator = await createGenerator({ presets: [presetStandard()] });
     const disabled = await disabledGenerator.generate("", { preflights: true, minify: true, safelist: false });
+    const perGenerationDisabled = await enabledGenerator.generate("p:4", { preflights: false, safelist: false });
 
-    expect(onDemand.getLayer("preflights")).toEqual(`${resetPreflightCSS}:where(:root){--font-family-sans:AuditSans;}`);
     expect(disabled.getLayer("preflights")).toEqual("");
+    expect(perGenerationDisabled.getLayer("preflights")).toEqual("");
   });
 });

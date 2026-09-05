@@ -257,7 +257,8 @@ const backdropResetRE = /::backdrop\s*\{\s*box-sizing:\s*border-box;\s*\}/;
 if (!backdropResetRE.test(downstreamCss)) {
   invalidDownstreamCss.push("backdrop box sizing   missing after downstream CSS processing");
 }
-const universalSpacingResetRE = /:where\(\*\)\s*\{(?=[^}]*margin:\s*0;)(?=[^}]*padding:\s*0;)(?=[^}]*border:\s*0(?:px)?\s+solid;)[^}]*\}/;
+// Downstream optimization merges identical element and pseudo-element declarations.
+const universalSpacingResetRE = /:where\(\*\),\s*:where\(\*\):before,\s*:where\(\*\):after\s*\{(?=[^}]*margin:\s*0;)(?=[^}]*padding:\s*0;)(?=[^}]*border:\s*0(?:px)?\s+solid;)[^}]*\}/;
 if (!universalSpacingResetRE.test(downstreamCss)) {
   invalidDownstreamCss.push("universal margin, padding, and border reset   missing after downstream CSS processing");
 }

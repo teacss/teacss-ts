@@ -49,6 +49,12 @@ DevTools' forced-colors emulation enabled and reload; native checked marks and
 outlined non-native toggle thumbs must remain visible. This browser check is
 manual and complements, rather than runs inside, `bun run verify`.
 
+For Standard's global reset, run
+`bun packages-presets/preset-standard/tests/preflight-browser.ts`. Its browser
+checks cover native elements, utility overrides, Articles/Shortcuts composition,
+and native-control preservation. Repeat under forced colors, then use Tab to
+verify a visible native focus indicator and Space to toggle the checkbox.
+
 ### Standard documentation contract
 
 Standard vocabulary, completion, Storybook, and the published property

@@ -7,6 +7,7 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Standard preflight now normalizes common HTML elements    | [Expanded Standard preflight](standard-preflight-expansion.md)          |
 | Shortcuts moved to an explicit preset                     | [Preset shortcuts](preset-shortcuts-migration.md)                       |
 | Standard no longer owns shortcuts                         | [Standard shortcut removal](preset-standard-shortcut-removal.md)        |
 | Standalone CLI requires an explicit preset                | [CLI preset selection](cli-explicit-preset-migration.md)                |

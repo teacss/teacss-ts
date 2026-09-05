@@ -4,6 +4,7 @@ import { presetStandard } from "../src/index";
 import { resetPreflightCSS } from "../src/preflights/reset";
 
 const defaultSansDeclaration = "--font-family-sans:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
+const defaultMonoDeclaration = "--font-family-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
 
 function themePreflightCSS(css: string | undefined): string {
   return css?.startsWith(resetPreflightCSS) ? css.slice(resetPreflightCSS.length) : (css ?? "");
@@ -24,7 +25,7 @@ describe("on-demand theme preflight", () => {
       fontFamily: { sans: "AuditSans", classic: "AuditClassic", mono: "AuditMono" },
     });
 
-    expect(css).toEqual(":where(:root){--font-family-sans:AuditSans;}");
+    expect(css).toEqual(":where(:root){--font-family-sans:AuditSans;--font-family-mono:AuditMono;}");
   });
 
   it("pulls emphasis color variables only through the explicit text-emphasis-color utility", async () => {
@@ -64,7 +65,7 @@ describe("on-demand theme preflight", () => {
       },
     });
 
-    expect(css).toEqual(`:where(:root){${defaultSansDeclaration}}`);
+    expect(css).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}}`);
   });
 
   it("includes transitive dependencies from base and mode variable values", async () => {
@@ -101,12 +102,12 @@ describe("on-demand theme preflight", () => {
     const empty = await generator.generate("", { preflights: true, minify: true, safelist: false });
     const [parallelA, parallelB] = await Promise.all([generator.generate("text-color:$audit-a", { preflights: true, minify: true, safelist: false }), generator.generate("text-color:$audit-b", { preflights: true, minify: true, safelist: false })]);
 
-    expect(themePreflightCSS(first.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--audit-a:red;}`);
-    expect(themePreflightCSS(second.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--audit-b:blue;}`);
-    expect(themePreflightCSS(cached.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--audit-a:red;}`);
-    expect(themePreflightCSS(empty.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}}`);
-    expect(themePreflightCSS(parallelA.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--audit-a:red;}`);
-    expect(themePreflightCSS(parallelB.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--audit-b:blue;}`);
+    expect(themePreflightCSS(first.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;}`);
+    expect(themePreflightCSS(second.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-b:blue;}`);
+    expect(themePreflightCSS(cached.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;}`);
+    expect(themePreflightCSS(empty.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}}`);
+    expect(themePreflightCSS(parallelA.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;}`);
+    expect(themePreflightCSS(parallelB.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-b:blue;}`);
   });
 
   it("maps the configured output prefix back to canonical theme variables", async () => {
@@ -116,6 +117,6 @@ describe("on-demand theme preflight", () => {
     });
     const result = await generator.generate("text-color:[var(--my-brand)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--my-brand:red;}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand:red;}`);
   });
 });

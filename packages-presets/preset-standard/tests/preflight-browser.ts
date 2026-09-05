@@ -1,0 +1,87 @@
+// Run with Bun and open the printed URL. Repeat with forced-colors emulation;
+// native controls and keyboard focus must remain usable after the global reset.
+import { createGenerator } from "@teacss/core";
+import { presetArticles } from "@teacss/preset-articles";
+import { presetShortcuts } from "@teacss/preset-shortcuts";
+import { presetStandard } from "../src";
+
+const markup = `
+<main>
+  <h1 id="heading">Standard reset</h1>
+  <h2 id="styled-heading" class="font-size:32px font-weight:700">Utilities still win</h2>
+  <p><a id="link" href="#controls">Inherited link</a> · <code id="code">const baseline = true;</code></p>
+  <ul id="list" role="list"><li>Unstyled list with explicit semantics</li></ul>
+  <ul id="styled-list" class="list-style-type:disc p-s:6"><li>Explicit list marker</li></ul>
+  <hr id="rule">
+  <div style="width:160px"><img id="image" width="320" height="160" alt="Proportional placeholder" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Crect width='320' height='160' fill='silver'/%3E%3C/svg%3E"></div>
+  <svg id="icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor"/></svg>
+  <svg id="inline-icon" class="d:inline" width="20" height="20" aria-hidden="true"></svg>
+  <audio id="silent-audio"></audio>
+  <table id="table"><tr><th>Header</th><td>Cell</td></tr></table>
+  <section id="controls">
+    <label>Name <input id="input" placeholder="Native text input"></label>
+    <label>Choice <select id="select"><option>Native select</option></select></label>
+    <label>Notes <textarea id="textarea">Editable</textarea></label>
+    <label>Checked <input id="checkbox" type="checkbox" checked></label>
+    <label>Unchecked <input type="checkbox"></label>
+    <label>Radio <input id="radio" type="radio" checked></label>
+    <label>Disabled <input id="disabled" disabled value="Disabled"></label>
+    <button id="button" type="button">Native button</button>
+  </section>
+  <details><summary id="summary">Native disclosure</summary><p>Disclosure content</p></details>
+  <dialog id="closed-dialog">Closed dialog</dialog>
+  <span id="pseudo" class="content:empty@::before border-width:1@::before">Pseudo border baseline</span>
+  <article class="article:base"><h2 id="article-heading">Article typography</h2><ul id="article-list"><li>Article list marker</li></ul></article>
+  <h2 id="reset-heading" class="reset-heading">Local reset remains compatible</h2>
+  <pre id="results" role="status">Checking…</pre>
+</main>`;
+
+function checkBrowser() {
+  const element = (id: string) => document.getElementById(id)!;
+  const style = (id: string, pseudo?: string) => getComputedStyle(element(id), pseudo);
+  const results: { name: string; passed: boolean }[] = [];
+  const check = (name: string, passed: boolean) => results.push({ name, passed });
+  check("headings inherit type", style("heading").fontSize === "20px" && style("heading").fontWeight === "400");
+  check("heading utilities win", style("styled-heading").fontSize === "32px" && style("styled-heading").fontWeight === "700");
+  check("link inherits decoration", style("link").textDecorationLine === "none");
+  check("lists are unstyled", style("list").listStyleType === "none");
+  check("list utilities win", style("styled-list").listStyleType === "disc");
+  check("media is block and proportional", style("image").display === "block" && element("image").getBoundingClientRect().width === 160 && element("image").getBoundingClientRect().height === 80);
+  check("SVG display is overridable", style("icon").display === "block" && style("inline-icon").display === "inline");
+  check("audio without controls stays hidden", style("silent-audio").display === "none");
+  check("hr has one border", style("rule").borderTopWidth === "1px" && style("rule").borderBottomWidth === "0px");
+  check("table borders collapse", style("table").borderCollapse === "collapse");
+  check("code uses theme mono without shrinking", style("code").fontFamily === "monospace" && style("code").fontSize === "20px");
+  check("input inherits font", style("input").fontSize === "20px" && style("input").fontFamily === "Arial");
+  check("select inherits font", style("select").fontSize === "20px");
+  check("textarea inherits font", style("textarea").fontSize === "20px");
+  check("button inherits font", style("button").fontSize === "20px");
+  check("native checkable appearances survive", style("checkbox").appearance !== "none" && style("radio").appearance !== "none");
+  check("disabled state survives", element("disabled").matches(":disabled"));
+  check("summary remains a list item", style("summary").display === "list-item");
+  check("closed dialog stays hidden", style("closed-dialog").display === "none");
+  check("pseudo border utilities work", style("pseudo", "::before").borderTopWidth === "1px" && style("pseudo", "::before").borderTopStyle === "solid");
+  check("article headings override reset", Number.parseFloat(style("article-heading").fontSize) > 20);
+  check("article lists override reset", style("article-list").listStyleType === "disc");
+  check("local reset-heading stays usable", style("reset-heading").fontSize === "20px");
+  element("results").textContent = JSON.stringify({ forcedColors: matchMedia("(forced-colors: active)").matches, passed: results.every((result) => result.passed), results }, null, 2);
+}
+
+const generator = await createGenerator({
+  presets: [presetStandard(), presetShortcuts(), presetArticles()],
+  theme: { fontFamily: { sans: "Arial", mono: "monospace" } },
+} as never);
+const { css } = await generator.generate(markup);
+const server = Bun.serve({
+  hostname: "127.0.0.1",
+  port: 0,
+  fetch() {
+    return new Response(
+      `<!doctype html><html lang="en"><meta charset="utf-8"><title>Standard reset regressions</title>
+      <style>${css} main{padding:24px;font-size:20px;font-weight:400} main>*{margin-block:16px} #controls{display:flex;flex-wrap:wrap;gap:16px} #results{font-size:12px}</style>
+      ${markup}<script>addEventListener('load', ${checkBrowser.toString()});</script></html>`,
+      { headers: { "content-type": "text/html" } },
+    );
+  },
+});
+console.log(`Standard reset regressions: ${server.url}`);

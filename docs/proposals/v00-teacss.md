@@ -190,8 +190,16 @@ in application `@shortcut` declarations, custom Core configuration, or the
 optional Shortcuts preset.
 
 The default preflight emits a low-specificity reset and theme variables.
+The reset includes heading/link/list normalization, block and responsive media,
+table and horizontal-rule baselines, theme-aware monospace text, inherited
+control typography, and solid zero-width pseudo-element borders. It preserves
+native control appearance, focus, disabled state, and disclosure behavior;
+uncontrolled audio remains hidden. Palette and global motion are not reset
+responsibilities. Marker-free semantic lists should retain `role="list"` for
+Safari/VoiceOver, and utilities or Articles restore authored text presentation.
 `preflight: "on-demand"` retains the reset but limits variables to the
-referenced closure; `preflight: false` disables both.
+referenced closure (including sans and mono fonts); `preflight: false` disables
+both. No separate reset preset or additional directive is required.
 
 Theme variants emit zero-specificity variable scopes and are activated by their
 literal `theme-<name>` class. Only declared variants match. Arbitrary and

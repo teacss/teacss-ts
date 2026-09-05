@@ -47,8 +47,20 @@ wins. Programmatic shortcuts use Core's generic `UserConfig` types.
 
 Preflight emits low-specificity reset rules and theme variables. Set
 `preflight: false` to disable both, or `preflight: "on-demand"` to keep the
-reset while limiting variables to referenced keys. Element-specific control
-resets are not included.
+reset while limiting variables to referenced keys (including the reset's sans
+and monospace families).
+
+Selecting `@preset "standard"` also normalizes headings, links, lists, media,
+tables, horizontal rules, code typography, and form-control typography. Headings
+inherit size and weight; links inherit color and decoration; lists lose their
+markers; images and videos fit their container without losing aspect ratio.
+Use utilities or the Articles preset to author their visible presentation.
+
+Native control appearance, focus outlines, disabled state, and disclosure
+behavior remain intact. Marker-free semantic lists should use `role="list"`
+for Safari/VoiceOver. The reset adds no brand palette or global motion policy.
+Element-local `reset-*` shortcuts remain in the optional Shortcuts preset;
+Standard does not register those classes.
 
 CSS entries declare named variants with `@custom theme <name> {}`. Each emits
 zero-specificity variable overrides and a dynamic `theme-<name>` class.

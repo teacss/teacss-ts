@@ -5,6 +5,7 @@ import { resetPreflightCSS } from "../preflights/reset";
 import { extractCssVariableReferences } from "./theme-variable-usage";
 
 const defaultSansDeclaration = "--font-family-sans:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
+const defaultMonoDeclaration = "--font-family-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
 
 function themePreflightCSS(css: string | undefined): string {
   return css?.startsWith(resetPreflightCSS) ? css.slice(resetPreflightCSS.length) : (css ?? "");
@@ -36,7 +37,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("animation:probe", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--color-probe:blue;}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--color-probe:blue;}`);
   });
 
   it("keeps referenced internal preflightBase variables", async () => {
@@ -46,7 +47,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("text-color:[var(--T-brand)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--my-brand:red;}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand:red;}`);
     expect(result.getLayer("utilities")).toEqual(".text-color\\:\\[var\\(--T-brand\\)\\]{color:var(--my-brand);}");
   });
 
@@ -57,7 +58,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("text-color:[var(--T-brand\\.tone)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--my-brand\\.tone:red;}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand\\.tone:red;}`);
     expect(result.getLayer("utilities")).toEqual(".text-color\\:\\[var\\(--T-brand\\\\\\.tone\\)\\]{color:var(--my-brand\\.tone);}");
   });
 
@@ -71,7 +72,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate(["text-color:$色", "bg-color:$brand.tone", "border-color:[var(--\\31 foo)]"], { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--色:red;--brand\\.tone:blue;--\\31 foo:green;}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--色:red;--brand\\.tone:blue;--\\31 foo:green;}`);
   });
 
   it("matches equivalent escaped references to canonical preflight keys", async () => {
@@ -81,7 +82,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate(["text-color:[var(--\\63 olor-probe)]"], { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}--color-probe:red;}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--color-probe:red;}`);
   });
 
   it("does not emit variables mentioned only as generated-content text", async () => {
@@ -91,7 +92,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("content:[quoted:var(--literal)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}}`);
+    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}}`);
     expect(result.getLayer("utilities")).toEqual('.content\\:\\[quoted\\:var\\(--literal\\)\\]{content:"var(--literal)";}');
   });
 });

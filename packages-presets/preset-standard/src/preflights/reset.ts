@@ -1,5 +1,6 @@
 import type { Preflight } from "@teacss/core";
 import { LAYER_PREFLIGHTS } from "@teacss/core";
+import { fontFamily } from "../themes/typography";
 import type { Theme } from "../types";
 
 function compressCSS(css: string) {
@@ -28,6 +29,14 @@ const css = `
   border: 0 solid;
 }
 
+/* Pseudo-element utilities need the same solid zero-width border baseline. */
+:where(*)::before,
+:where(*)::after {
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
 :where(html, :host) {
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
@@ -36,6 +45,77 @@ const css = `
   font-feature-settings: normal;
   font-variation-settings: normal;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Type and decoration are authored by the consumer, not browser heading/link defaults. */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+:where(b, strong) {
+  font-weight: bolder;
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--font-family-mono, ${fontFamily.mono});
+  font-size: 1em;
+}
+
+/* Marker-free semantic lists should carry role="list" for Safari/VoiceOver. */
+:where(ol, ul, menu) {
+  list-style: none;
+}
+
+:where(img, svg, video, canvas, audio, iframe, embed, object) {
+  display: block;
+  vertical-align: middle;
+}
+
+:where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Do not give an otherwise invisible audio player a layout box. */
+:where(audio:not([controls])) {
+  display: none;
+}
+
+:where(hr) {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+
+:where(table) {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+:where(summary) {
+  display: list-item;
+}
+
+/* Inherit text styling without suppressing native controls or keyboard focus. */
+:where(button, input, optgroup, select, textarea) {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+:where(select:is([multiple], [size]) optgroup) {
+  font-weight: bolder;
 }
 `;
 

@@ -239,20 +239,22 @@ another bare token from a CSS keyword. One dynamic family exists:
 
 ## Preflight
 
-Standard emits foundational preflight and theme variables by default. The
-reset applies border-box sizing, removes default margins and padding, gives
-borders a predictable zero-width solid baseline, and establishes root
-typography and rendering defaults. Element-specific normalization remains an
-application concern.
+Standard defaults to reset plus theme variables: border-box sizing, zero spacing,
+solid zero-width element/pseudo borders, and root typography. Headings inherit
+size/weight; links inherit color/decoration; lists lose markers; media is block;
+images/videos fit their container. It normalizes tables, rules, monospace text,
+and control typography without removing native appearance, focus, disabled state,
+or disclosure behavior. Audio without controls stays hidden.
 
-Programmatic `presetStandard()` users can choose:
+Use utilities or Articles for presentation. Marker-free semantic lists need
+`role="list"` for Safari/VoiceOver. Brand colors and global motion stay local;
+element-local `reset-*` classes belong to Shortcuts, not Standard.
 
-- default or `preflight: true`: reset and all theme variables;
-- `preflight: "on-demand"`: reset and referenced theme variables;
+Programmatic `presetStandard()` options:
+
+- `preflight: true` (default): reset and all theme variables;
+- `preflight: "on-demand"`: reset and referenced variables, including sans/mono;
 - `preflight: false`: neither.
-
-If a design system needs control or element resets, declare the exact
-declarations externally instead of assuming a generic preset bundle.
 
 ## Translating Tailwind intent
 

@@ -79,6 +79,10 @@ Enable only what the project uses:
 Shortcuts does not enable Standard automatically. See
 [Presets](skills/teacss/references/presets.md) for package imports and options.
 
+Standard includes a default element reset for headings, links, lists, media,
+tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)
+for its coverage and how to author presentation on top of it.
+
 ## Runtime classes
 
 The `teacss` package exports `cn` for conflict-aware class merging and `recipe`
