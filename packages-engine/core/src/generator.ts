@@ -6,6 +6,7 @@ import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
+import { appendOwnArrayValue as appendOwn } from "./literal-internal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
 import type {
@@ -222,19 +223,6 @@ function compareCodeUnits(left: string, right: string): number {
 
 function comparePresentCodeUnits(left: string | undefined, right: string | undefined): number {
   return compareCodeUnits(left ?? "", right ?? "");
-}
-
-function appendOwn<T>(target: T[], value: T): void {
-  const index = target.length;
-  // Own index properties always sit below `length`, so `in` here can only see the
-  // prototype chain. A clean chain lets plain assignment create the identical own
-  // data property; only a polluted one needs the define path, which never consults
-  // prototype accessors.
-  if (index in target) {
-    Object.defineProperty(target, index, { configurable: true, enumerable: true, value, writable: true });
-  } else {
-    target[index] = value;
-  }
 }
 
 function appendOwnValues<T>(target: T[], values: Iterable<T>): void {

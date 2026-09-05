@@ -5,6 +5,10 @@ export interface BracketRange {
 
 export function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
   const index = target.length;
+  // Own index properties always sit below `length`, so `in` here can only see the
+  // prototype chain. A clean chain lets plain assignment create the identical own
+  // data property; only a polluted one needs the define path, which never consults
+  // prototype accessors.
   if (index in target) {
     Object.defineProperty(target, index, {
       configurable: true,
