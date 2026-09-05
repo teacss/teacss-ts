@@ -1,4 +1,4 @@
-import type { SourceCodeTransformer, TeacssPluginContext } from "@teacss/core";
+import { type SourceCodeTransformer, type TeacssPluginContext, toArray } from "@teacss/core";
 import { runModuleCleanup } from "./module-state";
 
 export async function collectModuleCleanupErrors(
@@ -11,7 +11,7 @@ export async function collectModuleCleanupErrors(
   onStagedLifecycleMutation?: (id: string) => void,
 ): Promise<unknown[]> {
   const errors: unknown[] = [];
-  for (const transformer of transformers) {
+  for (const transformer of toArray(transformers)) {
     try {
       if (!("onModuleRemoved" in transformer)) continue;
       await runModuleCleanup(

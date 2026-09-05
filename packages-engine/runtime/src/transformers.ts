@@ -1,7 +1,7 @@
 import type { EncodedSourceMap } from "@jridgewell/remapping";
 import remapping from "@jridgewell/remapping";
 import type { SourceCodeTransformer, SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/core";
-import { IGNORE_COMMENT } from "@teacss/core";
+import { IGNORE_COMMENT, toArray } from "@teacss/core";
 import MagicString from "magic-string";
 import { collectModuleCleanupErrors } from "./module-cleanup";
 import {
@@ -76,7 +76,7 @@ function throwTransformFailure(error: unknown, secondaryErrors: readonly unknown
 }
 
 function selectTransformers(transformerContext: TeacssPluginContext, enforce: SourceCodeTransformerEnforce): SourceCodeTransformer[] {
-  return (transformerContext.generator.config.transformers ?? []).filter((transformer) => (transformer.enforce || "default") === enforce);
+  return toArray(transformerContext.generator.config.transformers ?? []).filter((transformer) => (transformer.enforce || "default") === enforce);
 }
 
 function throwSkipRestoreError(id: string): never {
@@ -298,7 +298,7 @@ async function restoreLatestTransformerState(ctx: TeacssPluginContext, id: strin
     const pipelineVersion = getModulePipelineVersion(ctx, id);
     const removalVersion = getModuleRemovalVersion(ctx, id);
     const transformerContext = getTransformerContext(ctx);
-    const transformers = [...(transformerContext.generator.config.transformers ?? [])];
+    const transformers = [...toArray(transformerContext.generator.config.transformers ?? [])];
     let result: Awaited<ReturnType<typeof runTransformerPipeline>>;
     try {
       result = await runTransformerPipeline(transformerContext, source, id);
@@ -326,7 +326,7 @@ async function restoreSuccessfulTransformerState(ctx: TeacssPluginContext, id: s
     if (source == null) return;
     const removalVersion = getModuleRemovalVersion(ctx, id);
     const transformerContext = getTransformerContext(ctx);
-    const transformers = [...(transformerContext.generator.config.transformers ?? [])];
+    const transformers = [...toArray(transformerContext.generator.config.transformers ?? [])];
     let result: Awaited<ReturnType<typeof runTransformerPipeline>>;
     try {
       result = await runTransformerPipeline(transformerContext, source, id);
@@ -356,7 +356,7 @@ export async function applyTransformerPipeline(ctx: TeacssPluginContext, origina
     if (getModulePipelineVersion(ctx, id) === request.version) rememberModuleSource(ctx, id, original);
     let transformerContext = getTransformerContext(ctx);
     while (true) {
-      const transformers = [...(transformerContext.generator.config.transformers ?? [])];
+      const transformers = [...toArray(transformerContext.generator.config.transformers ?? [])];
       let result: Awaited<ReturnType<typeof runTransformerPipeline>>;
       try {
         result = await runTransformerPipeline(transformerContext, original, id);

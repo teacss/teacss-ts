@@ -3,7 +3,7 @@ import process from "node:process";
 import type { LoadConfigResult } from "@teacss/config";
 import { createRecoveryConfigLoader, getConfigSourcesFromError } from "@teacss/config";
 import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
-import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
+import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT, toArray } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { type ExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
@@ -428,7 +428,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       tokens.replaceOwned(moduleTokens.values());
     };
     try {
-      const retainedTransformers = new Set(prepared.config.transformers ?? []);
+      const retainedTransformers = new Set(toArray(prepared.config.transformers ?? []));
       const removedTransformers = previousTransformers.filter((transformer) => !retainedTransformers.has(transformer));
       for (const module of stagedModules) {
         const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
@@ -492,7 +492,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     configFileList = result.sources;
     resolveConfigResult(result);
 
-    const previousTransformers = [...(generator.config.transformers ?? [])];
+    const previousTransformers = [...toArray(generator.config.transformers ?? [])];
 
     while (version === reloadVersion) {
       const prepared = await generator.prepareConfig(result.config);

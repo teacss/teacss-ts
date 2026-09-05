@@ -3439,11 +3439,83 @@ describe("defaults", () => {
 
     expect(removed).toEqual(["app.tsx"]);
   });
+
+  it("does not promote inherited transformers into a reload cleanup snapshot", async () => {
+    const calls: string[] = [];
+    const oldTransformer: SourceCodeTransformer = {
+      name: "old",
+      transform() {},
+      onModuleRemoved() {
+        calls.push("own");
+      },
+    };
+    const config: UserConfig = { transformers: [oldTransformer] };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await ctx.extract("token", "app.tsx");
+    const sparse = new Array<SourceCodeTransformer>(3);
+    sparse[1] = oldTransformer;
+    const prototype = Object.create(Array.prototype);
+    prototype[0] = {
+      name: "inherited",
+      transform() {},
+      onModuleRemoved() {
+        calls.push("inherited");
+      },
+    };
+    Object.setPrototypeOf(sparse, prototype);
+    ctx.generator.config.transformers = sparse;
+
+    config.transformers = [];
+    await ctx.reloadConfig();
+
+    expect(calls).toEqual(["own"]);
+  });
 });
 
 describe("applyTransformers", () => {
   // Minimal stand-in for TeacssPluginContext — only the fields applyTransformers reads.
   const ctxWith = (transformers: any[]): any => ({ generator: { config: { transformers } }, filter: () => true });
+
+  it("does not select inherited transformer entries for a phase", async () => {
+    const transformers = new Array<SourceCodeTransformer>(2);
+    transformers[1] = {
+      name: "own",
+      transform: (code) => {
+        code.appendLeft(code.original.length, "!");
+      },
+    };
+    const prototype = Object.create(Array.prototype);
+    prototype[0] = {
+      name: "inherited",
+      transform: (code: MagicString) => {
+        code.append("?");
+      },
+    };
+    Object.setPrototypeOf(transformers, prototype);
+
+    const result = await applyTransformers(ctxWith(transformers), "a", "a.ts");
+
+    expect(result?.code).toEqual("a!");
+  });
+
+  it("does not add sparse-list cleanup errors to a pipeline failure", async () => {
+    const failure = new Error("transform failed");
+    let cleanupCalls = 0;
+    const transformers = new Array<SourceCodeTransformer>(2);
+    transformers[1] = {
+      name: "own",
+      transform() {
+        throw failure;
+      },
+      onModuleRemoved() {
+        cleanupCalls++;
+      },
+    };
+
+    await expect(applyTransformerPipeline(ctxWith(transformers), "a", "a.ts")).rejects.toEqual(failure);
+    expect(cleanupCalls).toEqual(1);
+  });
 
   it("returns before selecting phases when no transformers are configured", async () => {
     let lengthReads = 0;

@@ -279,6 +279,8 @@ Reading or validating the caller's input-check option has the same terminal
 failure boundary; successful option getters remain single-read across retries.
 Runtime extraction snapshots compare own array entries, matching Core extraction;
 filling a sparse slot invalidates the batch without reading inherited slots.
+Transformer selection, reload snapshots, and removal cleanup likewise ignore
+sparse and inherited list slots instead of running unconfigured hooks.
 Omission preserves existing behavior; running hooks and already-delivered
 diagnostics are not canceled or rolled back.
 

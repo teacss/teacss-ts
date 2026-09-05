@@ -3,6 +3,33 @@ import type { SourceCodeTransformer, TeacssPluginContext } from "@teacss/core";
 import { collectModuleCleanupErrors } from "../src/module-cleanup";
 import { isModuleCleanupActive } from "../src/module-state";
 
+it("cleans only own transformer entries in a sparse list", async () => {
+  const calls: string[] = [];
+  const transformers = new Array<SourceCodeTransformer>(3);
+  transformers[1] = {
+    name: "own",
+    transform() {},
+    onModuleRemoved: () => {
+      calls.push("own");
+    },
+  };
+  const prototype = Object.create(Array.prototype);
+  prototype[0] = {
+    name: "inherited",
+    transform() {},
+    onModuleRemoved: () => {
+      calls.push("inherited");
+    },
+  };
+  Object.setPrototypeOf(transformers, prototype);
+  const context = {} as TeacssPluginContext;
+
+  const errors = await collectModuleCleanupErrors(transformers, "app.tsx", context, context);
+
+  expect(calls).toEqual(["own"]);
+  expect(errors).toEqual([]);
+});
+
 it("collects cleanup errors in transformer order and continues after failures", async () => {
   const firstError = new Error("first cleanup failed");
   const thirdError = new Error("third cleanup failed");
