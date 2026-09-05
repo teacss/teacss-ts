@@ -798,6 +798,57 @@ it("configuration dispatch captures its event store once", async () => {
   expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
 });
 
+it("keeps a committed configuration successful when reading its observer store throws", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["probe", { color: "red" }]] });
+  const failure = new Error("observer store unavailable");
+  Object.defineProperty(generator.events, "events", {
+    get() {
+      throw failure;
+    },
+  });
+  const report = spyOn(console, "error").mockImplementation(() => {});
+
+  try {
+    expect(generator.commitConfig(prepared)).toEqual(true);
+    expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+    expect(report.mock.calls.length).toEqual(1);
+    expect((report.mock.calls[0]?.[1] as AggregateError | undefined)?.errors).toEqual([failure]);
+  } finally {
+    report.mockRestore();
+  }
+});
+
+it("reports a failed observer snapshot without partial dispatch and allows later notifications", async () => {
+  const generator = await createGenerator();
+  const calls: string[] = [];
+  const first = () => calls.push("first");
+  const listeners = [first, () => calls.push("second")];
+  const failure = new Error("observer unavailable");
+  Object.defineProperty(listeners, "1", {
+    get() {
+      throw failure;
+    },
+  });
+  generator.events.events.config = listeners;
+  const report = spyOn(console, "error").mockImplementation(() => {});
+
+  try {
+    await generator.setConfig({ rules: [["probe", { color: "red" }]] });
+    expect(calls).toEqual([]);
+    expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+    expect(report.mock.calls.length).toEqual(1);
+    expect((report.mock.calls[0]?.[1] as AggregateError | undefined)?.errors).toEqual([failure]);
+
+    generator.events.events.config = [first];
+    await generator.setConfig({ rules: [["probe", { color: "blue" }]] });
+    expect(calls).toEqual(["first"]);
+    expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:blue;}");
+  } finally {
+    report.mockRestore();
+  }
+});
+
 it("configuration dispatch ignores inherited listeners exposed during its snapshot", async () => {
   const generator = await createGenerator();
   const calls: string[] = [];

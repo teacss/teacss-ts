@@ -1550,21 +1550,25 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private dispatchConfig(config: ResolvedConfig<Theme>) {
-    const eventStore = this.events.events;
-    const listeners = Array.from(ownArrayValues(Object.hasOwn(eventStore, "config") ? eventStore.config : undefined));
     const errors: unknown[] = [];
-    for (const listener of listeners) {
-      try {
-        const result = listener(config) as unknown;
-        const pending = snapshotThenable(result);
-        if (pending) {
-          void Promise.resolve(pending).catch((error) => {
-            this.reportConfigObserverErrors([error]);
-          });
+    try {
+      const eventStore = this.events.events;
+      const listeners = Array.from(ownArrayValues(Object.hasOwn(eventStore, "config") ? eventStore.config : undefined));
+      for (const listener of listeners) {
+        try {
+          const result = listener(config) as unknown;
+          const pending = snapshotThenable(result);
+          if (pending) {
+            void Promise.resolve(pending).catch((error) => {
+              this.reportConfigObserverErrors([error]);
+            });
+          }
+        } catch (error) {
+          appendOwn(errors, error);
         }
-      } catch (error) {
-        appendOwn(errors, error);
       }
+    } catch (error) {
+      appendOwn(errors, error);
     }
     if (!errors.length) return;
     this.reportConfigObserverErrors(errors);

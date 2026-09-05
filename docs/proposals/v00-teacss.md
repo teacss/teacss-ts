@@ -446,6 +446,8 @@ each read, so getter-driven deletions cannot expose inherited listeners.
 Changes made by callbacks affect subsequent dispatches only.
 Generator configuration notifications likewise capture one store and only own
 listener slots, without changing post-commit observer-error isolation.
+Failure to read a configuration-observer snapshot is reported without undoing or
+rejecting the committed configuration; no partial batch is dispatched.
 Unsubscription likewise snapshots own listener slots before filtering; a getter
 failure leaves storage unchanged and the unsubscribe function retryable.
 Collection deduplication and `BetterMap.flatMap()` recheck array-slot ownership

@@ -274,6 +274,9 @@ rechecking each slot after earlier getters run. Subscription changes made by
 listeners apply to subsequent dispatches, not the current snapshot.
 Generator configuration notifications use the same single-store, own-slot
 snapshot while retaining their separate observer-error isolation.
+If reading that snapshot fails, the committed configuration remains successful:
+the error is reported, that notification batch is skipped, and later notifications
+can proceed after the listener storage is repaired.
 Unsubscription uses the same own-slot snapshot before filtering, so deletions
 by getters cannot retain inherited listeners. A failed snapshot leaves listener
 storage unchanged and permits retrying the unsubscribe function.
