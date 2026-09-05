@@ -133,6 +133,9 @@ reject with their original value; contexts for replaced configs stay bound.
 Rule activation checks both config identity and runtime revision, so an obsolete
 async result cannot repopulate `activatedRules` after another call refreshes
 prepared-config indexes.
+Late branches from an obsolete parse also skip rule-detail recording, so they
+cannot append retired rules to the shared `context.rules` after a retry.
+Direct parsing with a retained older configuration still records its own details.
 Retained contexts for an older configuration use a separate condition cache:
 neither resolved nor unrecognized conditions can leak between old and live
 configurations. Live configuration revisions still invalidate their cache.

@@ -2865,7 +2865,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           if (!result) continue;
 
           // Handle generator result
-          if (typeof result !== "string" && (typeof result === "object" || typeof result === "function")) {
+          if (typeof result === "object" || typeof result === "function") {
             const asyncIterator = !Array.isArray(result) ? extensionValue<() => AsyncIterator<CSSValueInput | string>>(result, Symbol.asyncIterator) : undefined;
             if (asyncIterator) {
               const entries: (CSSValueInput | string)[] = [];
@@ -2931,9 +2931,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const entries = normalizeCSSValues(result).filter((i) => i.length) as (string | CSSEntriesInput)[];
     if (entries.length) {
       const config = this.getContextConfig(context);
-      if (config.details) {
-        appendOwn(context.rules!, rule);
-      }
+      // A failed parallel branch can trigger a retry while siblings still run.
+      // Those obsolete siblings must not append to the retry's shared details.
+      if (config.details && (config !== this.config || runtimeRevision === this._runtimeRevision)) appendOwn(context.rules!, rule);
       if (config === this.config && runtimeRevision === this._runtimeRevision) context.generator.activatedRules.add(rule);
       const meta = rule[2];
       const ruleIndex = ruleMetaValue(meta, "__index")!;
@@ -3022,7 +3022,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               appendOwn(resolvedEntries, [VirtualKey, ownValue() as string]);
               break;
             default:
-              if (typeof key === "string") appendOwn(resolvedEntries, entry as CSSEntries[number]);
+              if (isString(key)) appendOwn(resolvedEntries, entry as CSSEntries[number]);
           }
         }
 

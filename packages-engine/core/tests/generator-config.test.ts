@@ -1152,6 +1152,70 @@ it("retries public parseUtil when an obsolete prepared rule rejects", async () =
   expect(context.rules?.[0]?.[0]).toEqual("x");
 });
 
+it("does not append late obsolete branch details after public parseUtil retries", async () => {
+  const failure = Promise.withResolvers<void>();
+  const slow = Promise.withResolvers<void>();
+  const entered = Promise.withResolvers<void>();
+  const normalized = Promise.withResolvers<void>();
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    details: true,
+    variants: [(matcher) => (matcher === "both" ? [{ matcher: "fast" }, { matcher: "slow" }] : undefined)],
+    rules: [
+      [
+        /^fast$/,
+        async () => {
+          await failure.promise;
+          throw new Error("obsolete branch");
+        },
+      ],
+      [
+        /^slow$/,
+        async () => {
+          entered.resolve();
+          await slow.promise;
+          return {
+            get color() {
+              normalized.resolve();
+              return "red";
+            },
+          };
+        },
+      ],
+    ],
+  });
+  const candidate = prepared.generator;
+  const context = candidate.makeContext("both", ["both", "both", [], new Set()]);
+  const retainedRules = (context.rules = []);
+  const pending = candidate.parseUtil("both", context);
+  await entered.promise;
+  prepared.config.rules = [["both", { color: "blue" }]];
+  prepared.config.variants = [];
+  failure.resolve();
+  const parsed = await pending;
+  slow.resolve();
+  // The property is read during synchronous result normalization, so the old
+  // result has reached detail recording before this continuation resumes.
+  await normalized.promise;
+
+  expect(parsed?.flatMap((utility) => candidate.stringifyUtil(utility, context) ?? []).map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(context.rules === retainedRules).toEqual(true);
+  expect(context.rules?.map((rule) => rule[0])).toEqual(["both"]);
+});
+
+it("still records rule details when directly parsing a retained configuration context", async () => {
+  const generator = await createGenerator({ details: true, rules: [["old", { color: "red" }]] });
+  const matched = (await generator.matchVariants("old"))[0];
+  const context = generator.makeContext("old", matched);
+  await generator.setConfig({ rules: [["new", { color: "blue" }]] });
+
+  const parsed = await generator.parseUtil(matched, context);
+
+  expect(parsed?.flatMap((utility) => generator.stringifyUtil(utility, context) ?? []).map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(context.rules?.map((rule) => rule[0])).toEqual(["old"]);
+  expect(generator.activatedRules.size).toEqual(0);
+});
+
 it("retries public parseUtil when an obsolete prepared variant rejects", async () => {
   let release!: () => void;
   let started!: () => void;
