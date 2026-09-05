@@ -35,7 +35,7 @@ type PhysicalEdge = (typeof PHYSICAL_EDGES)[number];
 type ResolvedMaskStop = readonly [field: "color" | "position", value: string];
 type ComponentResolver = (value: string) => string | undefined;
 
-const allGradientProps: CSSValueInput[] = makeGradientProperties();
+const gradientProperties = makeGradientProperties();
 const MASK_EDGE_BASE_IMAGE: CSSObject = {
   "mask-image": "var(--T-mask-l), var(--T-mask-r), var(--T-mask-b), var(--T-mask-t)",
   "mask-composite": "intersect",
@@ -83,7 +83,7 @@ function maskEdgeStop(edge: MaskEdge, index: MaskEdgeStopIndex, value: string, t
 
 const indexedEdgeStop: DynamicMatcher<Theme> = ([, edge, index, field, value], { theme }) => maskEdgeStop(edge as MaskEdge, index as MaskEdgeStopIndex, value, theme, field as MaskStopField);
 
-function makeGradientProperties(): CSSValueInput[] {
+function makeGradientProperties(): Map<string, CSSValueInput> {
   const names = new Set<CSSCustomPropertyName>();
   const add = (name: CSSCustomPropertyName) => names.add(name);
   const addScoped = (scope: GradientSurface, name: string) => add(`--T-g-${scope}-${name}`);
@@ -112,7 +112,23 @@ function makeGradientProperties(): CSSValueInput[] {
     }
   }
 
-  return [...names].map((name) => defineProperty(name)).concat(MASK_GRADIENT_TYPES.map((family) => defineProperty(`--T-g-mask-${family}`, { initialValue: MASK_NEUTRAL_LAYER })));
+  const properties = new Map<string, CSSValueInput>([...names].map((name) => [name, defineProperty(name)]));
+  for (const family of MASK_GRADIENT_TYPES) properties.set(`--T-g-mask-${family}`, defineProperty(`--T-g-mask-${family}`, { initialValue: MASK_NEUTRAL_LAYER }));
+  return properties;
+}
+
+function withGradientProperties(css: CSSObject): CSSValueInput[] {
+  const names = new Set<string>();
+  for (const [name, value] of Object.entries(css)) {
+    if (gradientProperties.has(name)) names.add(name);
+    if (typeof value !== "string") continue;
+    // Include fallback references too: inherited stop fragments must not leak
+    // into another element. Only preset-owned names can acquire registrations.
+    for (const match of value.matchAll(/var\((--T-g-[\w-]+)/g)) {
+      if (gradientProperties.has(match[1])) names.add(match[1]);
+    }
+  }
+  return [css, ...[...names].map((name) => gradientProperties.get(name)!)];
 }
 
 function kindOf(type: GradientType): GradientKind {
@@ -212,7 +228,7 @@ function generatedMaskSource(family: MaskGradientType): (CSSValueInput | string)
     "mask-composite": "intersect",
     [`--T-g-mask-${family}`]: maskFamilyGradientValue(family),
   };
-  return [css, ...allGradientProps];
+  return withGradientProperties(css);
 }
 
 function primitiveDeclaration(property: string, value: string): CSSValueInput {
@@ -225,14 +241,13 @@ function primitiveDeclaration(property: string, value: string): CSSValueInput {
 function surfaceGradient(surface: GradientSurface, type: GradientType): (CSSValueInput | string)[] {
   const css: CSSObject = surface === "bg" ? { "background-image": gradientValue(surface, type) } : surface === "border" ? { "border-image-source": gradientValue(surface, type) } : { "mask-image": gradientValue(surface, type) };
 
-  const out: (CSSValueInput | string)[] = [css];
+  const out: (CSSValueInput | string)[] = withGradientProperties(css);
   if (surface === "border") out.push(primitiveDeclaration("border-image-slice", "1"));
-  out.push(...allGradientProps);
   return out;
 }
 
 function maskFamilyComponentRule(family: MaskGradientType, name: string, value: string): (CSSValueInput | string)[] {
-  return [{ [maskFamilyName(family, name)]: value }, ...allGradientProps];
+  return withGradientProperties({ [maskFamilyName(family, name)]: value });
 }
 
 function maskFamilyComponentMatcher(family: MaskGradientType, name: string, resolve: ComponentResolver): DynamicMatcher<Theme> {
@@ -250,7 +265,7 @@ function scopedProperty(scope: string | undefined, name: string): string | undef
 function componentRule(scope: string | undefined, name: string, value: string): (CSSValueInput | string)[] | undefined {
   const property = scopedProperty(scope, name);
   if (property == null) return;
-  return [{ [property]: value }, ...allGradientProps];
+  return withGradientProperties({ [property]: value });
 }
 
 function componentMatcher(name: string, resolve: ComponentResolver): DynamicMatcher<Theme> {
@@ -299,7 +314,7 @@ function deactivateStop(scope: string | undefined, index: number): (CSSValueInpu
   const position = scopedProperty(scope, `${index}-position`);
   const angle = scopedProperty(scope, `${index}-angle`);
   if (position == null || angle == null) return;
-  return [{ [position]: " ", [angle]: " " }, ...allGradientProps];
+  return withGradientProperties({ [position]: " ", [angle]: " " });
 }
 
 function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
@@ -337,7 +352,7 @@ function stopRule([, rawScope, rawIndex, field, value]: string[], { theme }: Rul
   }
 
   activateStop(css, scope, index, activationKinds);
-  return [css, ...allGradientProps];
+  return withGradientProperties(css);
 }
 
 function authoredMaskFamilyStopFragment(family: MaskGradientType, index: number, kind: StopPositionKind): string {
@@ -352,7 +367,7 @@ function maskFamilyStopRule([, rawFamily, rawIndex, field, value]: string[], { t
 
   if (field == null) {
     if (value !== "none") return;
-    return [{ [maskFamilyName(family, `${index}-${kind}`)]: " " }, ...allGradientProps];
+    return withGradientProperties({ [maskFamilyName(family, `${index}-${kind}`)]: " " });
   }
   if (value === "none" || (field !== "color" && field !== kind)) return;
 
@@ -367,7 +382,7 @@ function maskFamilyStopRule([, rawFamily, rawIndex, field, value]: string[], { t
     css[maskFamilyName(family, `${index}-at-${kind}`)] = position;
   }
   css[maskFamilyName(family, `${index}-${kind}`)] = authoredMaskFamilyStopFragment(family, index, kind);
-  return [css, ...allGradientProps];
+  return withGradientProperties(css);
 }
 
 export const gradients: Rule<Theme>[] = [

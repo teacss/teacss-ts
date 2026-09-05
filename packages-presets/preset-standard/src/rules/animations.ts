@@ -1,6 +1,6 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
-import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isCssString, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { resolveTimingFunction } from "../helpers";
@@ -102,7 +102,9 @@ function isViewTimelineFunction(value: string): boolean {
 function resolveAnimationTimeline(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  const candidate = h.bracket(value) ?? value;
+  const arbitrary = h.bracket(value);
+  if (arbitrary != null) return arbitrary;
+  const candidate = value;
   const items = splitTopLevelCommas(candidate);
   const valid = items.length > 0 && items.every((item) => item === "auto" || item === "none" || /^--[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(item) || isScrollTimelineFunction(item) || isViewTimelineFunction(item));
   return valid ? candidate : undefined;
@@ -112,24 +114,12 @@ function isKeyframesName(value: string): boolean {
   return value.toLowerCase() !== "none" && h.customIdent(value) != null;
 }
 
-function withoutCssComments(value: string): string {
-  return value.replace(/\/\*[\s\S]*?\*\//g, " ").trim();
-}
-
 function resolveAnimationName(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
-  if (arbitrary == null) return value === "none" || isKeyframesName(value) ? value : undefined;
-  const items = splitTopLevelCommas(arbitrary);
-  return items.length > 0 &&
-    items.every((item) => {
-      if (isCssString(item)) return true;
-      const candidate = withoutCssComments(item);
-      return candidate === "none" || isKeyframesName(candidate);
-    })
-    ? arbitrary
-    : undefined;
+  if (arbitrary != null) return arbitrary;
+  return value === "none" || isKeyframesName(value) ? value : undefined;
 }
 
 function isAnimationRangeEndpoint(components: string[]): boolean {

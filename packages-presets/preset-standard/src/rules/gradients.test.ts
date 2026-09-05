@@ -288,8 +288,8 @@ describe("generated gradient shared components", () => {
 });
 
 describe("gradient custom property registrations", () => {
-  it("registers every mask surface component exactly once", async () => {
-    const css = (await (await testerPromise).properties("mask-g-to:right")) ?? "";
+  it("registers each used mask surface component exactly once", async () => {
+    const css = (await (await testerPromise).properties("mask-g-linear mask-g-conic mask-g-to:right")) ?? "";
 
     expect(css.match(/@property --T-g-mask-linear\{/g)?.length).toEqual(1);
     expect(css.match(/@property --T-g-mask-conic\{/g)?.length).toEqual(1);
@@ -488,6 +488,60 @@ describe("removed gradient vocabulary", () => {
 });
 
 describe("generated gradient component properties", () => {
+  it("registers only the background linear dependencies and shared fallbacks", async () => {
+    const css = await (await testerPromise).css("bg-g:linear");
+
+    expect(css.includes('@property --T-g-bg-linear{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-linear{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-bg-1-color{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-1-at-position{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes("@property --T-g-border-")).toEqual(false);
+    expect(css.includes("@property --T-g-mask-")).toEqual(false);
+    expect(css.includes("@property --T-g-bg-conic{")).toEqual(false);
+    expect(css.includes("@property --T-g-1-at-angle{")).toEqual(false);
+  });
+
+  it("registers only the border conic dependencies and shared fallbacks", async () => {
+    const css = await (await testerPromise).css("border-g:conic");
+
+    expect(css.includes('@property --T-g-border-conic{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-pivot{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-1-at-angle{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes("@property --T-g-bg-")).toEqual(false);
+    expect(css.includes("@property --T-g-mask-")).toEqual(false);
+    expect(css.includes("@property --T-g-border-linear{")).toEqual(false);
+    expect(css.includes("@property --T-g-1-at-position{")).toEqual(false);
+  });
+
+  it("registers standalone shared stops without activating unrelated surfaces or stops", async () => {
+    const css = await (await testerPromise).css("g-1-color:red-500");
+
+    expect(css.includes('@property --T-g-1-color{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-1-position{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-1-angle{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-1-at-position{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-1-at-angle{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes("@property --T-g-bg-")).toEqual(false);
+    expect(css.includes("@property --T-g-border-")).toEqual(false);
+    expect(css.includes("@property --T-g-mask-")).toEqual(false);
+    expect(css.includes("@property --T-g-2-")).toEqual(false);
+  });
+
+  it("keeps additive mask layers neutral while registering only active family parameters", async () => {
+    const css = await (await testerPromise).css("mask-g-linear mask-g-conic g-1-color:red-500 mask-g-conic-1-angle:45deg");
+
+    expect(css.includes('@property --T-g-mask-linear{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff);}')).toEqual(true);
+    expect(css.includes('@property --T-g-mask-radial{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff);}')).toEqual(true);
+    expect(css.includes('@property --T-g-mask-conic{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff);}')).toEqual(true);
+    expect(css.includes('@property --T-g-mask-linear-1-at-position{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes('@property --T-g-mask-conic-1-at-angle{syntax:"*";inherits:false;}')).toEqual(true);
+    expect(css.includes("var(--T-g-mask-conic-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
+    expect(css.includes("--T-g-mask-conic-1-at-angle:45deg")).toEqual(true);
+    expect(css.includes("@property --T-g-mask-radial-")).toEqual(false);
+    expect(css.includes("@property --T-g-bg-")).toEqual(false);
+    expect(css.includes("@property --T-g-border-")).toEqual(false);
+  });
+
   it("uses explicit position and angle stop-position dimensions", async () => {
     const css = await (await testerPromise).css("g-5-position:50% g-5-angle:50% bg-g-5-position:20px border-g-5-angle:180deg g-6:none");
 

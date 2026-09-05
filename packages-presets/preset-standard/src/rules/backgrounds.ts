@@ -1,5 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { isNegativeNumericLiteral } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { colorHandler, placementMap, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -27,7 +28,7 @@ export const backgrounds: Rule<Theme>[] = [
   // Bare numbers ride the shared --spacing scale with spacing theme keys.
   [/^bg-position:(.+)$/, ([, s], { theme }) => ({ "background-position": h.bracket.cssvar.global(s) ?? (/rpx$/i.test(s) ? undefined : (resolveStandardThemeVariable(theme, "spacing", s) ?? h.spacing.rem(s))) }), { autocomplete: "bg-position:[]" }],
   makeGlobalValueRule(/^bg-image:(.+)$/, "background-image", "bg-image:[]"),
-  [/^bg-size:(.+)$/, ([, s], { theme }) => ({ "background-size": h.bracket.cssvar.global(s) ?? (/rpx$/i.test(s) ? undefined : (resolveStandardThemeVariable(theme, "spacing", s) ?? h.spacing.rem(s))) }), { autocomplete: "bg-size:[]" }],
+  [/^bg-size:(.+)$/, ([, s], { theme }) => ({ "background-size": h.bracket.cssvar.global(s) ?? (isNegativeNumericLiteral(s) || /rpx$/i.test(s) ? undefined : (resolveStandardThemeVariable(theme, "spacing", s) ?? h.spacing.rem(s))) }), { autocomplete: "bg-size:[]" }],
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],
   [/^bg-clip:(.+)$/, ([, s]) => ({ "background-clip": h.bracket.cssvar.global(s) })],
   [/^bg-origin:(.+)$/, ([, s]) => ({ "background-origin": h.bracket.cssvar.global(s) })],

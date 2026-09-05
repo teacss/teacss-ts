@@ -3,7 +3,7 @@ import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import { cssPercentageRe, inferNumericFunction, isNegativeNumericLiteral, isNonnegativeCssLengthPercentageValue, nonnegativeCssLengthPercentageRe, nonnegativeCssNumberRe, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
-import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, directionSort, isDirectionKey, radiusConflictKeys, radiusCornersForConflict, resolveStandardThemeVariable } from "../helpers";
+import { applyColor, cornerMap, type DirectionKey, directionKeys, directionMap, directionMaximumComponents, directionSort, isDirectionKey, radiusConflictKeys, radiusCornersForConflict, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 type BorderComponent = "width" | "style";
@@ -275,7 +275,7 @@ const matchBorderWidth: DynamicMatcher<Theme> = ([, directionOrValue = "", match
   const direction = matchedValue == null ? "" : directionOrValue;
   const value = matchedValue ?? directionOrValue;
   if (!isDirectionKey(direction) || value === "px") return;
-  const width = resolveBorderWidth(value, theme, direction === "" ? 4 : 1);
+  const width = resolveBorderWidth(value, theme, directionMaximumComponents(direction));
   return width == null ? undefined : { [symbols.sort]: directionSort(direction), ...borderPropertyDeclaration(direction, "width", width) };
 };
 
@@ -283,7 +283,7 @@ const matchBorderStyle: DynamicMatcher<Theme> = ([, directionOrValue = "", match
   const direction = matchedValue == null ? "" : directionOrValue;
   const value = matchedValue ?? directionOrValue;
   if (!isDirectionKey(direction)) return;
-  const style = resolveBorderStyle(value, direction === "" ? 4 : 1);
+  const style = resolveBorderStyle(value, directionMaximumComponents(direction));
   return style == null ? undefined : { [symbols.sort]: directionSort(direction), ...propertiesDeclaration(borderPropertyNames(direction, "style"), style) };
 };
 
@@ -332,6 +332,14 @@ function resolveBorderImageRepeat(value: string): string | undefined {
 }
 
 export const borders: Rule<Theme>[] = [
+  // Native shorthands precede their component overrides, including exact rules.
+  makeGlobalValueRule(/^border:(.+)$/, "border", "border:[]"),
+  [
+    /^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/,
+    ([, direction, value]: string[], { symbols }: RuleContext<Theme>) => (isDirectionKey(direction) ? { [symbols.sort]: directionSort(direction), ...globalValueDeclarations(borderPropertyPrefixes(direction), value) } : undefined),
+    { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" },
+  ],
+  makeGlobalValueRule(/^border-image:(.+)$/, "border-image", "border-image:[]"),
   // Interleave exact and fallback rules by directional scope so rule-index
   // ordering remains root → axis → edge across every value grammar.
   ...borderStaticRules("width", constants.borderWidthValues, 0, borderWidthValue),
@@ -362,14 +370,6 @@ export const borders: Rule<Theme>[] = [
       return declaration == null ? undefined : { [context.symbols.sort]: directionSort(direction), ...declaration };
     },
     { autocomplete: ["border-color:$colors", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-color:$colors"] },
-  ],
-  // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
-  // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
-  makeGlobalValueRule(/^border:(.+)$/, "border", "border:[]"),
-  [
-    /^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/,
-    ([, direction, value]: string[], { symbols }: RuleContext<Theme>) => (isDirectionKey(direction) ? { [symbols.sort]: directionSort(direction), ...globalValueDeclarations(borderPropertyPrefixes(direction), value) } : undefined),
-    { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" },
   ],
 
   // ── CSS Borders 4 corner-shape / corner / border-shape ─────────────────────
@@ -425,5 +425,4 @@ export const borders: Rule<Theme>[] = [
   [/^border-image-width:(.+)$/, ([, value]) => ({ "border-image-width": resolveBorderImageWidth(value) }), { autocomplete: "border-image-width:<num>" }],
   [/^border-image-outset:(.+)$/, ([, value]) => ({ "border-image-outset": resolveBorderImageOutset(value) }), { autocomplete: "border-image-outset:<num>" }],
   [/^border-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": resolveBorderImageRepeat(value) }), { autocomplete: "border-repeat:[]" }],
-  makeGlobalValueRule(/^border-image:(.+)$/, "border-image", "border-image:[]"),
 ];

@@ -3,7 +3,7 @@ import { createGenerator } from "@teacss/core";
 import { categories } from "../../../stories/standard/_vocab/categories";
 import { presetStandard } from "../src";
 
-// Every property prefix must accept the escape hatch — `[…]` or `$var` — so a
+// Every property prefix must accept both escape hatches — `[…]` and `$var` — so a
 // stale keyword table can never make correct CSS unwritable. Composed engines
 // whose value feeds a typed slot are consciously excluded below; adding a new
 // prefix without a hatch (or an exclusion here) fails this sweep.
@@ -20,12 +20,12 @@ const EXCLUDED_COMPOSED_PREFIXES = new Set([
   "grid-row-span",
 ]);
 
-const HATCH_PAYLOADS = ["[a]", "[1px]", "[1s]", "[red]", "[45deg]", "[1]", "$x"];
+const BRACKET_PAYLOADS = ["[var(--x)]", "[a]", "[1px]", "[1s]", "[red]", "[45deg]", "[1]"];
 
 const generator = await createGenerator({ presets: [presetStandard()] });
 
-async function acceptsAnyHatchPayload(prefix: string): Promise<boolean> {
-  for (const payload of HATCH_PAYLOADS) {
+async function acceptsBracketPayload(prefix: string): Promise<boolean> {
+  for (const payload of BRACKET_PAYLOADS) {
     const result = await generator.generate([`${prefix}:${payload}`], { preflights: false, minify: true });
     if (String(result.css ?? "").includes("{")) return true;
   }
@@ -33,7 +33,7 @@ async function acceptsAnyHatchPayload(prefix: string): Promise<boolean> {
 }
 
 describe("escape hatch sweep", () => {
-  it("every vocabulary prefix accepts a bracket or variable value, or is a documented composed exclusion", async () => {
+  it("every vocabulary prefix accepts bracket and variable values independently, or is a documented composed exclusion", async () => {
     const prefixes = new Set<string>();
     for (const groups of Object.values(categories)) {
       for (const group of groups) {
@@ -46,9 +46,13 @@ describe("escape hatch sweep", () => {
     const missing: string[] = [];
     const staleExclusions: string[] = [];
     for (const prefix of [...prefixes].sort()) {
-      const hatch = await acceptsAnyHatchPayload(prefix);
-      if (!hatch && !EXCLUDED_COMPOSED_PREFIXES.has(prefix)) missing.push(prefix);
-      if (hatch && EXCLUDED_COMPOSED_PREFIXES.has(prefix)) staleExclusions.push(prefix);
+      const bracket = await acceptsBracketPayload(prefix);
+      const variable = (await generator.generate([`${prefix}:$x`], { preflights: false })).matched.has(`${prefix}:$x`);
+      if (!EXCLUDED_COMPOSED_PREFIXES.has(prefix)) {
+        if (!bracket) missing.push(`${prefix}:[]`);
+        if (!variable) missing.push(`${prefix}:$x`);
+      }
+      if ((bracket || variable) && EXCLUDED_COMPOSED_PREFIXES.has(prefix)) staleExclusions.push(prefix);
     }
 
     expect(missing).toEqual([]);

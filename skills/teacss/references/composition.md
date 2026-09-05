@@ -25,6 +25,10 @@ current scope.
 `bg-g:*` and `border-g:*` accept linear, radial, conic, and repeating forms.
 A border gradient also needs visible border width and style.
 
+Gradient internal properties are registered only when written or referenced.
+Shared stop fallbacks and neutral additive-mask layers are retained; unrelated
+surfaces and gradient families do not add registrations.
+
 `mask-g:<type>` selects one mask layer. The bare `mask-g-linear`,
 `mask-g-radial`, and `mask-g-conic` are additive activators, always output in
 that order. Complete `mask-image:*` values replace generated mask sources under

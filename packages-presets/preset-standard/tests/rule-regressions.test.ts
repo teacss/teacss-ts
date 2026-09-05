@@ -1,0 +1,67 @@
+import { describe, it } from "bun:test";
+import { assertMatched, assertProperties, assertRule, testerPromise } from "./testers";
+
+describe("merged shorthand and longhand output", () => {
+  it("preserves an explicit border edge override after merging", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("border:[1px_solid_red]", "border-t-width:4"), ".border\\:\\[1px_solid_red\\]{border:1px solid red;}.border-t-width\\:4{border-top-width:4px;}");
+    await tester.assertRule(tester.merge("border-t-width:4", "border:[1px_solid_red]"), ".border\\:\\[1px_solid_red\\]{border:1px solid red;}");
+  });
+  it("preserves directional border overrides", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("border-x:[1px_solid_red]", "border-l-width:4"), ".border-x\\:\\[1px_solid_red\\]{border-left:1px solid red;border-right:1px solid red;}.border-l-width\\:4{border-left-width:4px;}");
+  });
+  it("preserves outline width overrides", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("outline:[1px_solid_red]", "outline-width:4"), ".outline\\:\\[1px_solid_red\\]{outline:1px solid red;}.outline-width\\:4{outline-width:4px;}");
+  });
+  it("preserves border image slice overrides", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("border-image:[linear-gradient(red,blue)_20]", "border-image-slice:30"), ".border-image\\:\\[linear-gradient\\(red\\,blue\\)_20\\]{border-image:linear-gradient(red,blue) 20;}.border-image-slice\\:30{border-image-slice:30;}");
+  });
+  it("preserves transition behavior overrides", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("transition:[opacity_1s]", "transition-behavior:allow-discrete"), ".transition\\:\\[opacity_1s\\]{transition:opacity 1s;}.transition-behavior\\:allow-discrete{transition-behavior:allow-discrete;}");
+  });
+  it("preserves grid line overrides", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("grid-column:[1/3]", "grid-column-start:2"), ".grid-column\\:\\[1\\/3\\]{grid-column:1/3;}.grid-column-start\\:2{grid-column-start:2;}");
+    await tester.assertRule(tester.merge("grid-area:[1/1/3/3]", "grid-row:[2/4]"), ".grid-area\\:\\[1\\/1\\/3\\/3\\]{grid-area:1/1/3/3;}.grid-row\\:\\[2\\/4\\]{grid-row:2/4;}");
+  });
+  it("preserves important conditioned overrides", async () => {
+    const tester = await testerPromise;
+    await tester.assertRule(tester.merge("border:[1px_solid_red]!@hover", "border-t-width:4!@hover"), ".border\\:\\[1px_solid_red\\]\\!\\@hover:hover{border:1px solid red !important;}.border-t-width\\:4\\!\\@hover:hover{border-top-width:4px !important;}");
+  });
+});
+
+describe("logical border native component budgets", () => {
+  assertRule("border-a-width:[1px_2px]", ".border-a-width\\:\\[1px_2px\\]{border-inline-width:1px 2px;}");
+  assertRule("border-c-width:[1px_2px]", ".border-c-width\\:\\[1px_2px\\]{border-block-width:1px 2px;}");
+  assertRule("border-a-style:[solid_dashed]", ".border-a-style\\:\\[solid_dashed\\]{border-inline-style:solid dashed;}");
+  assertRule("border-c-style:[solid_dashed]", ".border-c-style\\:\\[solid_dashed\\]{border-block-style:solid dashed;}");
+  assertMatched("border-a-width:[1px_2px_3px]", []);
+  assertMatched("border-x-width:[1px_2px]", []);
+  assertMatched("border-s-style:[solid_dashed]", []);
+});
+
+describe("arbitrary variable expressions remain writable", () => {
+  assertRule("animation-name:[var(--name)]", ".animation-name\\:\\[var\\(--name\\)\\]{animation-name:var(--name);}");
+  assertRule("animation-timeline:[var(--timeline)]", ".animation-timeline\\:\\[var\\(--timeline\\)\\]{animation-timeline:var(--timeline);}");
+  assertRule("transition-property:[var(--props)]", ".transition-property\\:\\[var\\(--props\\)\\]{transition-property:var(--props);}");
+  assertRule("animation-name:[var(--name,fade),slide]", ".animation-name\\:\\[var\\(--name\\,fade\\)\\,slide\\]{animation-name:var(--name,fade),slide;}");
+  assertRule("animation-timeline:[scroll(var(--axis))]", ".animation-timeline\\:\\[scroll\\(var\\(--axis\\)\\)\\]{animation-timeline:scroll(var(--axis));}");
+});
+
+describe("image sizes reject negative bare values but retain raw escapes", () => {
+  assertMatched("bg-size:-1px", []);
+  assertMatched("mask-size:-1px", []);
+  assertMatched("bg-size:-4", []);
+  assertMatched("mask-size:-10%", []);
+  assertRule("bg-size:[-1px]", ".bg-size\\:\\[-1px\\]{background-size:-1px;}");
+  assertRule("mask-size:[-1px]", ".mask-size\\:\\[-1px\\]{mask-size:-1px;}");
+});
+
+describe("border spacing axes isolate internal state", () => {
+  assertProperties("border-spacing-x:20px", '@property --T-bsp-x{syntax:"*";inherits:false;}@property --T-bsp-y{syntax:"*";inherits:false;}');
+  assertProperties("border-spacing-y:[3px]", '@property --T-bsp-x{syntax:"*";inherits:false;}@property --T-bsp-y{syntax:"*";inherits:false;}');
+});

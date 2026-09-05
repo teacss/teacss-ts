@@ -64,6 +64,8 @@ export const grids: Rule<Theme>[] = [
     { autocomplete: ["(grid-columns|grid-rows):<integer>", "(grid-columns|grid-rows):(none|subgrid|stretch)"] },
   ],
 
+  // Native shorthands precede axis and individual line overrides.
+  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
   // ── grid-column / grid-row ───────────────────────────────────────────────
   [
     /^grid-(column|row)-span:(.+)$/,
@@ -72,12 +74,9 @@ export const grids: Rule<Theme>[] = [
     },
     { autocomplete: ["(grid-column|grid-row)-span:<integer>"] },
   ],
-  [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<nonzero-integer>"] }],
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row):<nonzero-integer>", "(grid-column|grid-row):auto"] }],
+  [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: gridLineValue(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<nonzero-integer>"] }],
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridAutoTrackValue(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
-
-  // ── grid-area ────────────────────────────────────────────────────────────
-  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
 
   // ── grid-template-areas ──────────────────────────────────────────────────
   // W3C `none | <string>+`. A single quoted row can use `[quoted:a_a]`; complete

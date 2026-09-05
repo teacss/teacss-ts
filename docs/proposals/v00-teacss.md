@@ -48,6 +48,20 @@ bg-color:red-500@hover@md
   where the position is ambiguous.
 - Presets own accepted names and value grammars. An unknown value emits no CSS.
 
+Standard emits native `border`, `border-image`, `outline`, `grid-area`,
+`grid-column` / `grid-row`, and `transition` shorthands before their component
+overrides. This preserves explicit longhands retained by `cn`.
+Logical `border-a/c-width` and `border-a/c-style` accept two bracketed
+components; physical x/y and single-edge forms accept one. Bare `bg-size` and
+`mask-size` reject negative numeric literals; bracketed values remain raw.
+Animation name/timeline and transition-property brackets also remain raw,
+including nested variable expressions.
+
+Border-spacing axis state uses non-inheriting internal properties, with zero
+fallbacks. Gradient rules register only preset-owned properties they write or
+reference, including shared fallbacks and the neutral layers needed for
+additive masks; unrelated surfaces and families are not registered.
+
 Bare names are allowed only for behavior that has no useful
 `property:value` form. Standard's bare rules are generated-mask activators,
 `divide-x` / `divide-y`, `space-*-reverse`, and declared

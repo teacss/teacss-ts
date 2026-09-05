@@ -1,5 +1,5 @@
 import type { CSSObject, DynamicMatcher, Rule } from "@teacss/core";
-import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { defineProperty, h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { isCssLengthValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { resolveStandardThemeVariable } from "../helpers";
@@ -24,15 +24,18 @@ function borderSpacingAxisDeclarations(value: string | number, axis: string): CS
   return { [`--T-bsp-${axis}`]: value, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
 }
 
+const borderSpacingProperties = [defineProperty("--T-bsp-x"), defineProperty("--T-bsp-y")];
+
 const borderSpacingAxis: DynamicMatcher<Theme> = ([, axis, size], { theme }) => {
   const arbitrary = h.bracket(size);
   // Raw escape hatch: structural checks plus the single-value slot budget.
   if (arbitrary != null) {
     if (splitTopLevelWhitespace(arbitrary).length !== 1) return;
-    return { [`--T-bsp-${axis}`]: arbitrary, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
+    return [{ [`--T-bsp-${axis}`]: arbitrary, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" }, ...borderSpacingProperties];
   }
   const value = resolveBorderSpacingValue(theme, size);
-  return value == null ? undefined : borderSpacingAxisDeclarations(value, axis);
+  const declarations = value == null ? undefined : borderSpacingAxisDeclarations(value, axis);
+  return declarations == null ? undefined : [declarations, ...borderSpacingProperties];
 };
 
 const borderSpacing: DynamicMatcher<Theme> = ([, size], { theme }) => {

@@ -124,15 +124,15 @@ describe("animation-name", () => {
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
   assertRule("animation-name:[spin,_pulse]", ".animation-name\\:\\[spin\\,_pulse\\]{animation-name:spin, pulse;}");
   assertRule("animation-name:[spin/*,*/,_pulse]", ".animation-name\\:\\[spin\\/\\*\\,\\*\\/\\,_pulse\\]{animation-name:spin/*,*/, pulse;}");
-  assertRule("animation-name:[sp/*x*/in]", "");
-  assertRule("animation-name:[spin,_foo()]", "");
+  assertRule("animation-name:[sp/*x*/in]", ".animation-name\\:\\[sp\\/\\*x\\*\\/in\\]{animation-name:sp/*x*/in;}");
+  assertRule("animation-name:[spin,_foo()]", ".animation-name\\:\\[spin\\,_foo\\(\\)\\]{animation-name:spin, foo();}");
   assertRule("animation-name:$x", ".animation-name\\:\\$x{animation-name:var(--x);}");
   assertRule("animation-name:$x|spin", ".animation-name\\:\\$x\\|spin{animation-name:var(--x, spin);}");
   assertRule("animation-name:$x,spin", "");
   assertRule("animation-name:1spin", "");
   assertRule("animation-name:spin/flash", "");
   assertRule("animation-name:NONE", "");
-  assertRule("animation-name:[NONE]", "");
+  assertRule("animation-name:[NONE]", ".animation-name\\:\\[NONE\\]{animation-name:NONE;}");
   assertRule("animation-name:default", "");
   assertRule("animation-name:DEFAULT", "");
 
@@ -297,14 +297,17 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-timeline:[scroll()]", ".animation-timeline\\:\\[scroll\\(\\)\\]{animation-timeline:scroll();}");
   assertRule("animation-timeline:[scroll(root_x)]", ".animation-timeline\\:\\[scroll\\(root_x\\)\\]{animation-timeline:scroll(root x);}");
   assertRule("animation-timeline:[scroll(x_nearest)]", ".animation-timeline\\:\\[scroll\\(x_nearest\\)\\]{animation-timeline:scroll(x nearest);}");
-  assertRule("animation-timeline:[scroll(foo)]", "");
-  assertRule("animation-timeline:[scroll(root_nearest)]", "");
+  // Brackets are a raw escape; semantic validation belongs to bare values.
+  assertRule("animation-timeline:scroll(foo)", "");
+  assertRule("animation-timeline:[scroll(foo)]", ".animation-timeline\\:\\[scroll\\(foo\\)\\]{animation-timeline:scroll(foo);}");
+  assertRule("animation-timeline:[scroll(root_nearest)]", ".animation-timeline\\:\\[scroll\\(root_nearest\\)\\]{animation-timeline:scroll(root nearest);}");
   assertRule("animation-timeline:[view(block_auto_10%)]", ".animation-timeline\\:\\[view\\(block_auto_10\\%\\)\\]{animation-timeline:view(block auto 10%);}");
-  assertRule("animation-timeline:[view(nope)]", "");
-  assertRule("animation-timeline:[view(block_inline)]", "");
-  assertRule("animation-timeline:[view(auto_10%_20%)]", "");
+  assertRule("animation-timeline:[view(nope)]", ".animation-timeline\\:\\[view\\(nope\\)\\]{animation-timeline:view(nope);}");
+  assertRule("animation-timeline:[view(block_inline)]", ".animation-timeline\\:\\[view\\(block_inline\\)\\]{animation-timeline:view(block inline);}");
+  assertRule("animation-timeline:[view(auto_10%_20%)]", ".animation-timeline\\:\\[view\\(auto_10\\%_20\\%\\)\\]{animation-timeline:view(auto 10% 20%);}");
   assertRule("animation-timeline:[auto,_--t,_scroll()]", ".animation-timeline\\:\\[auto\\,_--t\\,_scroll\\(\\)\\]{animation-timeline:auto, --t, scroll();}");
-  assertRule("animation-timeline:[foo]", "");
+  assertRule("animation-timeline:foo", "");
+  assertRule("animation-timeline:[foo]", ".animation-timeline\\:\\[foo\\]{animation-timeline:foo;}");
   assertRule("animation-range:normal", "");
   assertRule("animation-range:scroll", "");
   assertRule("animation-range:[entry_10%_exit_90%]", "");

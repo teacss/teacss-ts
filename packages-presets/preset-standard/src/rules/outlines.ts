@@ -32,6 +32,7 @@ function outlineOffset(value: string): string | number | undefined {
 }
 
 export const outlines: Rule<Theme>[] = [
+  makeGlobalValueRule(/^outline:(.+)$/, "outline", "outline:[]"),
   ...makeGlobalRules("outline-width", constants.outlineWidthValues),
   ...makeGlobalRules("outline-style", constants.outlineStyleValues),
 
@@ -39,5 +40,4 @@ export const outlines: Rule<Theme>[] = [
   makeArbitraryValueRule(/^outline-style:(.+)$/, "outline-style", "outline-style:[]"),
   [/^outline-offset:(.+)$/, ([, v]) => ({ "outline-offset": outlineOffset(v) }), { autocomplete: "outline-offset:<num>" }],
   [/^outline-color:(.+)$/, colorHandler("outline-color", new Set(["auto"])), { autocomplete: ["outline-color:$colors", "outline-color:auto"] }],
-  makeGlobalValueRule(/^outline:(.+)$/, "outline", "outline:[]"),
 ];

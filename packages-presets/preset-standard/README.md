@@ -74,6 +74,21 @@ import { pluginStandard } from "@teacss/preset-standard/merge";
 const cn = createMerger({ plugins: [pluginStandard, pluginIcon] });
 ```
 
+Native shorthands are emitted before their component overrides. For example,
+`cn("border:[1px_solid_red]", "border-t-width:4")` retains both classes and
+produces a 4px top border. Reversing those arguments leaves only the shorthand.
+
+## Value and composition boundaries
+
+- Logical border width/style pairs accept two arbitrary components, such as
+  `border-a-width:[1px_2px]`; physical x/y and single-edge forms accept one.
+- `[…]` keeps structurally valid arbitrary CSS, including
+  `animation-name:[var(--name)]`. It does not guarantee browser support.
+- Bare background/mask sizes cannot be negative.
+- Border-spacing axis variables do not inherit into nested tables.
+- Gradient properties are registered on demand, retaining shared fallbacks
+  and neutral additive-mask layers without registering unrelated families.
+
 ## Bare utilities
 
 The closed built-in bare-token inventory is:

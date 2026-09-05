@@ -1,5 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { isNegativeNumericLiteral } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { placementMap, resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -24,7 +25,7 @@ export const masking: Rule<Theme>[] = [
   makeGlobalValueRule(/^mask-mode:(.+)$/, "mask-mode", "mask-mode:[]"),
   makeGlobalValueRule(/^mask-composite:(.+)$/, "mask-composite", "mask-composite:[]"),
   // Bare numbers ride the shared --spacing scale with spacing theme keys.
-  [/^mask-size:(.+)$/, ([, value], { theme }) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-size:[]" }],
+  [/^mask-size:(.+)$/, ([, value], { theme }) => ({ "mask-size": h.bracket.cssvar.global(value) ?? (isNegativeNumericLiteral(value) || /rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-size:[]" }],
   [/^mask-position:(.+)$/, ([, value], { theme }) => ({ "mask-position": h.bracket.cssvar.global(value) ?? (/rpx$/i.test(value) ? undefined : (resolveStandardThemeVariable(theme, "spacing", value) ?? h.spacing.rem(value))) }), { autocomplete: "mask-position:[]" }],
   makeGlobalValueRule(/^mask-image:(.+)$/, "mask-image", "mask-image:[]"),
 ];

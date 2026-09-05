@@ -13,3 +13,4 @@ Controls border spacing, one part of the border drawn around the element.
 
 - A root `$variable` or bracketed whole `var()` / `env()` value owns the complete shorthand and is emitted directly, so the runtime value may contain either one or two lengths.
 - An x/y variable is one scalar component. TeaCSS combines it with the other axis through the border-spacing composition variables.
+- Internal axis variables do not inherit. An unspecified axis falls back to zero, so a nested table does not reuse an ancestor's axis state.

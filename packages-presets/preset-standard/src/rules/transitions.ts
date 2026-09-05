@@ -24,10 +24,8 @@ function resolveTransitionProperty(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
   const arbitrary = h.bracket(value);
-  if (arbitrary == null) return;
-  const items = splitTopLevelCommas(arbitrary);
-  if (items.length === 1 && (items[0] === "none" || h.global(items[0]) != null)) return arbitrary;
-  return items.length > 0 && items.every((item) => item === "all" || (item !== "none" && h.customIdent(item) != null)) ? arbitrary : undefined;
+  // The native list-valued property's raw escape checks structure only.
+  return arbitrary;
 }
 
 function resolveSingleCustomIdent(value: string, keywords: ReadonlySet<string> = new Set()): string | undefined {
@@ -50,11 +48,6 @@ function resolveCustomIdentSequence(value: string): string | undefined {
 }
 
 export const transitions: Rule<Theme>[] = [
-  // transition-behavior
-  ...makeGlobalRules("transition-behavior", constants.transitionBehaviorValues),
-  ...makeGlobalRules("view-transition-group", constants.viewTransitionGroupValues),
-  ...makeGlobalRules("view-transition-scope", constants.viewTransitionScopeValues),
-  [/^transition-behavior:(.+)$/, ([, v]) => ({ "transition-behavior": resolveKeywordList(v, transitionBehaviorValues) })],
   // The root owns the native shorthand; common bundles use explicit longhands.
   [
     /^transition:(.+)$/,
@@ -64,6 +57,11 @@ export const transitions: Rule<Theme>[] = [
     },
     { autocomplete: ["transition:none", "transition:[]"] },
   ],
+  // Native shorthand resets transition-behavior, so all overrides follow it.
+  ...makeGlobalRules("transition-behavior", constants.transitionBehaviorValues),
+  ...makeGlobalRules("view-transition-group", constants.viewTransitionGroupValues),
+  ...makeGlobalRules("view-transition-scope", constants.viewTransitionScopeValues),
+  [/^transition-behavior:(.+)$/, ([, v]) => ({ "transition-behavior": resolveKeywordList(v, transitionBehaviorValues) })],
   // transition-property (full name only — no `property:` abbrev)
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": resolveTransitionProperty(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],
 

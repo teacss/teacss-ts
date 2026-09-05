@@ -54,7 +54,7 @@ describe("transition-property", () => {
   assertRule("transition-property:[width,height]", ".transition-property\\:\\[width\\,height\\]{transition-property:width,height;}");
   assertRule("transition-property:[width]", ".transition-property\\:\\[width\\]{transition-property:width;}");
   assertRule("transition-property:[width,_height]", ".transition-property\\:\\[width\\,_height\\]{transition-property:width, height;}");
-  assertRule("transition-property:[width,_foo()]", "");
+  assertRule("transition-property:[width,_foo()]", ".transition-property\\:\\[width\\,_foo\\(\\)\\]{transition-property:width, foo();}");
   assertRule("transition-property:$x", ".transition-property\\:\\$x{transition-property:var(--x);}");
   assertRule("transition-property:inherit", ".transition-property\\:inherit{transition-property:inherit;}");
   assertRule("transition-property:width", "");
