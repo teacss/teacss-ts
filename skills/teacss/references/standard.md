@@ -1,7 +1,7 @@
 # Standard Preset
 
-Standard provides TeaCSS's default utility vocabulary, theme, color palette,
-conditions, and preflight. It owns no shortcuts or element reset profiles.
+Standard supplies utilities, theme/colors, conditions, and preflight—not
+shortcuts or element-local reset profiles.
 
 The root `teacss` entry re-exports Standard constant tables such as
 `breakpointKeywords` and `primaryColors`:
@@ -239,24 +239,24 @@ another bare token from a CSS keyword. One dynamic family exists:
 
 ## Preflight
 
-Low-specificity reset: border-box, zero spacing, solid zero-width borders,
-root type. Headings inherit size/weight; links inherit color/decoration; lists
-lose markers; media is block; images/videos fit. Tables, rules, mono/control
-type are normalized. Small: 80%; sub/sup: 75%, zero line-height; titled abbr:
+Low-specificity reset: border-box, zero spacing, zero-width solid borders.
+Headings inherit size/weight; links inherit color/decoration; lists lose markers;
+media is block; images/videos fit. Root/mono/control type, tables and rules are
+normalized. Small: 80%; sub/sup: 75%, zero line-height; titled abbr:
 dotted underline; progress: baseline; dialog/popover: auto margins. File buttons
 inherit type/color; fieldsets shrink (size children separately).
-Native appearance, focus, disabled/disclosure behavior remain. Uncontrolled
-audio and `hidden` stay hidden; case-insensitive `until-found` keeps discovery.
-Display utilities can override.
+Grouped options in multiple/size selects indent 20px inline-start.
+Native appearance, focus, disabled/disclosure behavior remain. Audio without
+controls and `hidden` stay hidden; `until-found` (case-insensitive) keeps discovery.
+Utilities override the reset.
 
-Use utilities or Articles. Marker-free lists need
-`role="list"` for Safari/VoiceOver. Brand colors/motion stay local;
-element-local `reset-*` classes belong to Shortcuts.
+Use Articles for prose. Marker-free lists need `role="list"` for Safari/VoiceOver.
+Brand/motion stay local; `reset-*` belongs to Shortcuts.
 
 `presetStandard()` options:
 
-- `preflight: true` (default): reset and all theme variables;
-- `preflight: "on-demand"`: reset and referenced variables, including sans/mono;
+- `preflight: true` (default): reset + all theme variables;
+- `preflight: "on-demand"`: reset + used variables, including sans/mono;
 - `preflight: false`: neither.
 
 ## Translating Tailwind intent

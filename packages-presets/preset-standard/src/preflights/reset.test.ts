@@ -19,6 +19,16 @@ function declarations(selector: string, css = resetPreflightCSS) {
 }
 
 describe("preflightReset", () => {
+  it("restores grouped listbox option indentation after the universal padding reset", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const result = await generator.generate("", { minify: true, safelist: false });
+    const selector = ":where(select:is([multiple],[size]) optgroup option)";
+
+    expect(declarations(selector)).toEqual({ "padding-inline-start": "20px" });
+    expect(declarations(selector, result.getLayer("preflights"))).toEqual({ "padding-inline-start": "20px" });
+    expect(declarations(":where(option)")).toEqual({});
+  });
+
   it("lets fieldsets shrink within their container without changing control behavior", () => {
     expect(declarations(":where(fieldset)")).toEqual({ "min-inline-size": "0" });
   });

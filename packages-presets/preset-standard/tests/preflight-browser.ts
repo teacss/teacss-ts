@@ -38,6 +38,8 @@ const markup = `
     <label>Styled file <input id="styled-file" type="file" class="font-size:24px@::file-selector-button"></label>
     <label>Name <input id="input" placeholder="Native text input"></label>
     <label>Choice <select id="select"><option>Native select</option></select></label>
+    <label>Grouped choices <select multiple size="4"><optgroup label="Group"><option id="grouped-option">Indented option</option><option id="styled-grouped-option" class="p-s:8px">Custom indentation</option></optgroup><option id="ungrouped-option">Ungrouped option</option></select></label>
+    <label>RTL choices <select dir="rtl" size="3"><optgroup label="Group"><option id="rtl-grouped-option">Indented from the right</option></optgroup></select></label>
     <label>Notes <textarea id="textarea">Editable</textarea></label>
     <label>Checked <input id="checkbox" type="checkbox" checked></label>
     <label>Unchecked <input type="checkbox"></label>
@@ -101,6 +103,9 @@ function checkBrowser() {
   check("file button keeps native appearance", style("file", "::file-selector-button").appearance !== "none");
   check("file button utilities win", style("styled-file", "::file-selector-button").fontSize === "24px");
   check("select inherits font", style("select").fontSize === "20px");
+  check("grouped options retain visual hierarchy", style("grouped-option").paddingInlineStart === "20px" && style("ungrouped-option").paddingInlineStart === "0px");
+  check("group indentation follows RTL", style("rtl-grouped-option").paddingRight === "20px" && style("rtl-grouped-option").paddingLeft === "0px");
+  check("group indentation utilities win", style("styled-grouped-option").paddingInlineStart === "8px");
   check("textarea inherits font", style("textarea").fontSize === "20px");
   check("button inherits font", style("button").fontSize === "20px");
   check("native checkable appearances survive", style("checkbox").appearance !== "none" && style("radio").appearance !== "none");

@@ -151,6 +151,11 @@ const css = `
   font-weight: bolder;
 }
 
+/* Restore grouped listbox hierarchy erased by the universal padding reset. */
+:where(select:is([multiple], [size]) optgroup option) {
+  padding-inline-start: 20px;
+}
+
 /* The UA styles this button separately from its input; keep its native affordance. */
 :where(input)::file-selector-button {
   font: inherit;

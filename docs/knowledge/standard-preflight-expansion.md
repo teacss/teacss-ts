@@ -33,6 +33,9 @@ spacing, and color without resetting their native border, background, or
 appearance. Fieldsets use `min-inline-size: 0` instead of the native intrinsic
 minimum, allowing their boxes to shrink in narrow layouts. This does not wrap
 or resize oversized descendants; keep the appropriate content-sizing rules.
+Grouped options in `select[multiple]` and `select[size]` restore a 20px
+inline-start indent, preserving visual hierarchy in both LTR and RTL. Ungrouped
+options are unchanged, and explicit padding utilities can override the indent.
 
 ## Migrating a site
 

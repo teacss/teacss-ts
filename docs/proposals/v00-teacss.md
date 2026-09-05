@@ -289,6 +289,8 @@ The default preflight emits a low-specificity reset and theme variables.
 File-selector buttons inherit input typography and color without suppressing
 native appearance. Fieldsets have `min-inline-size: 0` to permit shrinking
 below their intrinsic content width; descendants retain their own sizing.
+Grouped options in `select[multiple]` and `select[size]` restore 20px of
+inline-start padding after the universal reset; explicit utilities still win.
 The reset includes heading/link/list normalization, block and responsive media,
 table and horizontal-rule baselines, theme-aware monospace text, inherited
 control typography, and solid zero-width pseudo-element borders. Small text
