@@ -124,6 +124,185 @@ it("rule-generator async", async () => {
     `);
 });
 
+it("prefers an async rule iterator without reading its sync iterator", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (async function* () {
+            yield { color: "red" };
+          })();
+          Object.defineProperty(values, Symbol.iterator, {
+            get() {
+              throw new Error("sync iterator must not be read");
+            },
+          });
+          return values;
+        },
+      ],
+    ],
+  });
+
+  expect((await generator.generate(["rule"], { minify: true, preflights: false })).css).toEqual(".rule{color:red;}");
+});
+
+it("captures a sync rule iterator next method once", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (function* () {
+            yield { color: "red" };
+          })();
+          const next = values.next;
+          Object.defineProperty(values, "next", {
+            get() {
+              if (++reads > 1) throw new Error("next was read twice");
+              return next;
+            },
+          });
+          return values;
+        },
+      ],
+    ],
+  });
+
+  expect((await generator.generate(["rule"], { minify: true, preflights: false })).css).toEqual(".rule{color:red;}");
+  expect(reads).toEqual(1);
+});
+
+it("captures an async rule iterator next method once", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (async function* () {
+            yield { color: "red" };
+          })();
+          const next = values.next;
+          Object.defineProperty(values, "next", {
+            get() {
+              if (++reads > 1) throw new Error("next was read twice");
+              return next;
+            },
+          });
+          return values;
+        },
+      ],
+    ],
+  });
+
+  expect((await generator.generate(["rule"], { minify: true, preflights: false })).css).toEqual(".rule{color:red;}");
+  expect(reads).toEqual(1);
+});
+
+it("reads each sync rule iterator value once", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (function* () {
+            yield { color: "red" };
+          })();
+          const next = values.next;
+          values.next = () => {
+            const step = next.call(values);
+            if (!step.done)
+              Object.defineProperty(step, "value", {
+                get() {
+                  return { color: ++reads === 1 ? "red" : "blue" };
+                },
+              });
+            return step;
+          };
+          return values;
+        },
+      ],
+    ],
+  });
+
+  expect((await generator.generate(["rule"], { minify: true, preflights: false })).css).toEqual(".rule{color:red;}");
+  expect(reads).toEqual(1);
+});
+
+it("reads each async rule iterator value once", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (async function* () {
+            yield { color: "red" };
+          })();
+          const next = values.next;
+          values.next = async () => {
+            const step = await next.call(values);
+            if (!step.done)
+              Object.defineProperty(step, "value", {
+                get() {
+                  return { color: ++reads === 1 ? "red" : "blue" };
+                },
+              });
+            return step;
+          };
+          return values;
+        },
+      ],
+    ],
+  });
+
+  expect((await generator.generate(["rule"], { minify: true, preflights: false })).css).toEqual(".rule{color:red;}");
+  expect(reads).toEqual(1);
+});
+
+it("rejects primitive sync rule iterator steps", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (function* () {
+            yield { color: "red" };
+          })();
+          let calls = 0;
+          values.next = () => (++calls === 1 ? (1 as never) : { done: true, value: undefined });
+          return values;
+        },
+      ],
+    ],
+  });
+
+  await expect(generator.generate(["rule"], { minify: true, preflights: false })).rejects.toThrow(TypeError);
+});
+
+it("rejects primitive async rule iterator steps", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^rule$/,
+        () => {
+          const values = (async function* () {
+            yield { color: "red" };
+          })();
+          let calls = 0;
+          values.next = async () => (++calls === 1 ? (1 as never) : { done: true, value: undefined });
+          return values;
+        },
+      ],
+    ],
+  });
+
+  await expect(generator.generate(["rule"], { minify: true, preflights: false })).rejects.toThrow(TypeError);
+});
+
 it("rule-generator bail out", async () => {
   const uno = await createGenerator({
     rules: [

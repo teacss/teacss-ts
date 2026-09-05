@@ -129,6 +129,10 @@ groups or 256 prefix combinations; these optimization limits do not reject rules
 Generation may run rules concurrently, but output remains deterministic.
 Rule, variant, and configuration-observer results capture a callable `then` once
 before asynchronous assimilation; synchronous results keep their fast path.
+Rule-generator results prefer an available async iterator without consulting
+the sync iterator. Native iteration captures `next` once, reads each yielded
+value once, and rejects non-object iterator steps; shared-prototype iterator
+hooks remain excluded.
 Matched tokens preserve input order; CSS sorts by layer, parent, rule, and
 configured ordering. Width media queries emit after other at-rule parents for
 the mobile-first cascade. Only the current parent query's actual bounds affect

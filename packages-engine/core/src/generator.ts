@@ -2800,25 +2800,22 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // Handle generator result
           if (typeof result !== "string" && (typeof result === "object" || typeof result === "function")) {
             const asyncIterator = !Array.isArray(result) ? extensionValue<() => AsyncIterator<CSSValueInput | string>>(result, Symbol.asyncIterator) : undefined;
-            const iterator = !Array.isArray(result) ? extensionValue<() => Iterator<CSSValueInput | string>>(result, Symbol.iterator) : undefined;
             if (asyncIterator) {
               const entries: (CSSValueInput | string)[] = [];
-              const values = asyncIterator.call(result);
-              for (;;) {
-                const next = await values.next();
-                if (next.done) break;
-                if (next.value) appendOwn(entries, next.value);
+              // Native iteration captures next, validates steps, and reads each value once.
+              for await (const value of { [Symbol.asyncIterator]: () => asyncIterator.call(result) }) {
+                if (value) appendOwn(entries, value);
               }
               result = entries;
-            } else if (iterator) {
-              const entries: (CSSValueInput | string)[] = [];
-              const values = iterator.call(result);
-              for (;;) {
-                const next = values.next();
-                if (next.done) break;
-                if (next.value != null) appendOwn(entries, next.value);
+            } else {
+              const iterator = !Array.isArray(result) ? extensionValue<() => Iterator<CSSValueInput | string>>(result, Symbol.iterator) : undefined;
+              if (iterator) {
+                const entries: (CSSValueInput | string)[] = [];
+                for (const value of { [Symbol.iterator]: () => iterator.call(result) }) {
+                  if (value != null) appendOwn(entries, value);
+                }
+                result = entries;
               }
-              result = entries;
             }
           }
 
