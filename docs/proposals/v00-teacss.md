@@ -112,6 +112,11 @@ Unquoted HTML `class` attributes are supported; JSX and TSX braces remain host
 expressions. JavaScript, TypeScript, JSX, TSX, and MDX use file-aware parsing
 rather than HTML guesses.
 
+Compatibility variant-group helpers prevalidate all `MagicStringLike` target
+ranges before writing. Existing edit conflicts or unreadable ranges cannot leave
+earlier groups partially expanded; unrelated edits remain intact. Custom
+`overwrite()` failures are not transactionally rolled back.
+
 ## Engine and generation
 
 ```text

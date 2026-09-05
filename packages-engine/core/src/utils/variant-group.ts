@@ -176,12 +176,12 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
 
           hasChanged = true;
           changedThisPass = true;
-          const from = content.slice(groupOffset, groupOffset + maskedFrom.length);
+          const groupLength = maskedFrom.length;
           const pre = content.slice(groupOffset, groupOffset + maskedPre.length);
           prefixes.add(pre + sep);
           const bodyOffset = groupOffset + pre.length + sep.length + 1;
           const body = content.slice(bodyOffset, bodyOffset + maskedBody.length);
-          const group: VariantGroup = { length: from.length, items: [] };
+          const group: VariantGroup = { length: groupLength, items: [] };
           groupsByOffset.set(groupOffset, group);
 
           let itemSearchOffset = 0;
@@ -213,8 +213,8 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
           // the next pass). The final value of `content` won't be used; we construct the final result
           // below using groupsByOffset.
           nextContent += content.slice(previousEnd, groupOffset);
-          nextContent += "$".repeat(from.length);
-          previousEnd = groupOffset + from.length;
+          nextContent += "$".repeat(groupLength);
+          previousEnd = groupOffset + groupLength;
         }
         if (changedThisPass) content = nextContent + content.slice(previousEnd);
         depth -= 1;
@@ -237,10 +237,15 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
     expanded += str.slice(prevOffset);
   } else {
     expanded = str;
+    // Validate every range before writing: a conflict in a later group must
+    // not leave earlier groups partially expanded in the caller's buffer.
     for (const [offset, group] of orderedGroups) {
-      if (expanded.slice(offset, offset + group.length) !== source.slice(offset, offset + group.length)) {
+      const end = offset + group.length;
+      if (expanded.slice(offset, end) !== source.slice(offset, end)) {
         throw new Error("Cannot expand a variant group that overlaps an existing MagicString edit");
       }
+    }
+    for (const [offset, group] of orderedGroups) {
       expanded.overwrite(offset, offset + group.length, group.items.map((item) => item.className).join(" "));
     }
   }

@@ -36,6 +36,12 @@ The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so
 host expressions are not mistaken for TeaCSS groups.
 
+The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
+accept a `MagicStringLike` buffer. They check all target ranges against the
+original source before writing, so a pre-existing overlapping edit or unreadable
+range rejects without partially expanding earlier groups. Edits outside the
+groups are preserved. This does not roll back failures from a custom `overwrite()`.
+
 Programmatic `safelist` entries and callback results accept `{a;b}@condition`
 groups, like explicit token lists. Expanded members respect the blocklist and
 do not increase existing source occurrence counts. Pass `safelist: false` to
