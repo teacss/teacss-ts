@@ -2756,15 +2756,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const runtimeRevision = this._runtimeRevision;
     const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
 
-    const parse = async ([raw, processed, variantHandlers]: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
+    const parse = async (matched: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
+      const [raw, processed, variantHandlers] = matched;
       if (config.details) context.rules = context.rules ?? [];
 
       // Avoid context pollution in loop with await
       const scopeContext: RuleContext<Theme> = {
         ...context,
+        currentSelector: processed,
         variantHandlers,
+        variantMatch: matched,
       };
-      this._contextConfigs.set(scopeContext, this.getContextConfig(context));
+      this._contextConfigs.set(scopeContext, config);
       let shortcutConstructContext: RuleContext<Theme> | undefined;
       scopeContext.constructCSS = (...args) => {
         if (!internal || !context.variantHandlers.length) return this.constructCustomCSS(scopeContext, ...args);
@@ -2777,7 +2780,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             ...scopeContext,
             variantHandlers: mergeShortcutVariantHandlers(scopeContext.variantHandlers, context.variantHandlers),
           };
-          this._contextConfigs.set(shortcutConstructContext, this.getContextConfig(context));
+          this._contextConfigs.set(shortcutConstructContext, config);
         }
         const rendered = this.constructNormalizedCSS(shortcutConstructContext, normalizedBody, args[1]);
         const constructed = this._constructedCSSResults.get(shortcutConstructContext)?.get(rendered);

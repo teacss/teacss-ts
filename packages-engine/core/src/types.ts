@@ -61,6 +61,8 @@ export interface RuleContext<Theme extends object = object> {
   rawSelector: string;
   /**
    * Current selector for rule matching
+   * In shortcut leaf rule callbacks, this is the leaf after variant matching;
+   * rawSelector remains the outer token being styled.
    */
   currentSelector: string;
   /**
@@ -80,7 +82,7 @@ export interface RuleContext<Theme extends object = object> {
    */
   variantHandlers: VariantHandler[];
   /**
-   * The result of variant matching.
+   * The result of variant matching for the current parse branch.
    */
   variantMatch: VariantMatchedResult<Theme>;
   /**

@@ -94,6 +94,12 @@ replacing a scalar; the caller's patch is left unchanged.
 Preset preflights receive the generator, theme, and the current call's generated
 utilities through `context.generated`.
 
+Rule callbacks receive `currentSelector` and `variantMatch` for their local parse
+branch, including shortcut leaves; `rawSelector` remains the outer styled token.
+`parseUtil()` does not rewrite its caller's matching context. Its rule and
+`constructCSS()` callbacks use the same captured configuration even if an async
+variant replaces the generator configuration in between.
+
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline
 shortcut declarations and the body passed to `constructCSS`.

@@ -1,6 +1,100 @@
 import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 
+it("gives shortcut leaf rules their current selector after variant matching", async () => {
+  const observed: string[][] = [];
+  const generator = await createGenerator({
+    shortcuts: { swatch: "tone:red@active" },
+    variants: [(token) => (token.endsWith("@active") ? { matcher: token.slice(0, -7), selector: (selector) => `${selector}:hover` } : undefined)],
+    rules: [
+      [
+        /^tone:red$/,
+        (_match, context) => {
+          observed.push([context.rawSelector, context.currentSelector, context.variantMatch[0], context.variantMatch[1]]);
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+  const result = await generator.generate(["swatch"], { minify: true, preflights: false });
+  expect(observed).toEqual([["swatch", "tone:red", "tone:red@active", "tone:red"]]);
+  expect(result.css).toEqual(".swatch:hover{color:red;}");
+});
+
+it("keeps current selectors local to concurrent shortcut leaf parses", async () => {
+  const observed: string[] = [];
+  const generator = await createGenerator({
+    shortcuts: { swatch: "tone:red tone:blue" },
+    rules: [
+      [
+        /^tone:(red|blue)$/,
+        async (_match, context) => {
+          await Promise.resolve();
+          observed.push(context.currentSelector);
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+  await generator.generate(["swatch"], { preflights: false });
+  expect(observed).toEqual(["tone:red", "tone:blue"]);
+});
+
+it("public parseUtil derives the current selector without changing its caller context", async () => {
+  let currentSelector: string | undefined;
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^tone:red$/,
+        (_match, context) => {
+          currentSelector = context.currentSelector;
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+  const context = generator.makeContext("outer", (await generator.matchVariants("outer"))[0]);
+  await generator.parseUtil("tone:red", context);
+  expect(currentSelector).toEqual("tone:red");
+  expect(context.currentSelector).toEqual("outer");
+});
+
+it("binds a detached rule context to the parse configuration across variant reloads", async () => {
+  let rendered: string | undefined;
+  const generator = await createGenerator({
+    postprocess: [
+      (utility) => {
+        utility.entries.push(["--config", "old"]);
+      },
+    ],
+    variants: [
+      async (token) => {
+        if (token === "tone:red")
+          await generator.setConfig({
+            postprocess: [
+              (utility) => {
+                utility.entries.push(["--config", "new"]);
+              },
+            ],
+          });
+        return undefined;
+      },
+    ],
+    rules: [
+      [
+        /^tone:red$/,
+        (_match, context) => {
+          rendered = context.constructCSS({ color: "red" });
+          return rendered;
+        },
+      ],
+    ],
+  });
+  const context = { ...generator.makeContext("outer", (await generator.matchVariants("outer"))[0]) };
+  await generator.parseUtil("tone:red", context);
+  expect(rendered).toEqual(".outer{color:red;--config:old;}");
+});
+
 it("matches static rule names that overlap Object prototype keys", async () => {
   const uno = await createGenerator({
     rules: [

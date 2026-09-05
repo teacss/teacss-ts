@@ -174,6 +174,11 @@ Rule declaration tuples are copied before variant or postprocessor callbacks
 receive them. In-place edits cannot rewrite the original static/dynamic rule
 body, inline shortcut values, or input passed to `constructCSS`. The no-extension
 path avoids copying declarations that Core only reads.
+Rule callbacks bind `currentSelector` and `variantMatch` to their own parse
+branch, including shortcut leaves, while retaining the outer `rawSelector` for
+styling. `parseUtil()` preserves its caller's matching context and binds local
+rule/`constructCSS()` callbacks to the captured parse configuration; asynchronous
+variant reloads cannot mix old rules with new postprocessors.
 
 Functional `symbols.variants` callbacks receive a private handler array for the
 current rule output. List edits cannot change the matched context or sibling
