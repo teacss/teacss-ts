@@ -23,6 +23,18 @@ test("does not merge an extractor accumulator into itself", async () => {
   expect(extracted.getCount("token")).toEqual(1);
 });
 
+test("unchanged extraction preserves CountableSet membership and counts", async () => {
+  const generator = await createGenerator({ extractorDefault: false });
+  const extracted = new CountableSet<string>();
+  extracted.setCount("zero", 0);
+  extracted.setCount("large", Number.MAX_SAFE_INTEGER);
+
+  expect(await generator.applyExtractors("source", undefined, extracted)).toEqual(extracted);
+  expect([...extracted]).toEqual(["zero", "large"]);
+  expect(extracted.getCount("zero")).toEqual(0);
+  expect(extracted.getCount("large")).toEqual(Number.MAX_SAFE_INTEGER);
+});
+
 test("extractor arrays ignore empty sparse slots", async () => {
   const generator = await createGenerator({
     extractorDefault: false,
@@ -88,16 +100,19 @@ test("public extraction applies CountableSet deltas without losing concurrent ca
       },
     ],
   });
-  const extracted = new CountableSet(["existing"]);
+  const extracted = new CountableSet(["existing", "cleared-count"]);
   const pending = generator.applyExtractors("source", undefined, extracted);
   await started;
   extracted.setCount("external", 4);
+  extracted.setCount("cleared-count", 0);
   release();
   await pending;
 
   expect(extracted.getCount("existing")).toEqual(1);
   expect(extracted.getCount("external")).toEqual(4);
   expect(extracted.getCount("extracted")).toEqual(2);
+  expect(extracted.has("cleared-count")).toEqual(true);
+  expect(extracted.getCount("cleared-count")).toEqual(0);
 });
 
 test("extractor arrays ignore inherited sparse values", async () => {

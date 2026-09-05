@@ -266,7 +266,9 @@ function applyExtractedSetDelta<T>(target: Set<T> | CountableSet<T>, baseline: S
   if (isCountableSet<T>(target) && isCountableSet<T>(baseline) && isCountableSet<T>(source)) {
     const keys = new Set([...baseline, ...source]);
     for (const key of keys) {
-      const nextCount = target.getCount(key) + source.getCount(key) - baseline.getCount(key);
+      const delta = source.getCount(key) - baseline.getCount(key);
+      if (delta === 0 && source.has(key) === baseline.has(key)) continue;
+      const nextCount = target.getCount(key) + delta;
       if (nextCount > 0) target.setCount(key, nextCount);
       else target.delete(key);
     }

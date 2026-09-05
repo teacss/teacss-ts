@@ -45,6 +45,10 @@ groups are preserved. This does not roll back failures from a custom `overwrite(
 `getPath(id)` removes the first `?` and everything after it, including any line
 terminators in the query. The path before it is preserved verbatim.
 
+`applyExtractors()` commits only changes made by successful extraction. Unchanged
+`CountableSet` members and counts are left alone, including zero-count members
+and caller changes made while asynchronous extraction is pending.
+
 Programmatic `safelist` entries and callback results accept `{a;b}@condition`
 groups, like explicit token lists. Expanded members respect the blocklist and
 do not increase existing source occurrence counts. Pass `safelist: false` to
