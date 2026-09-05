@@ -14,8 +14,9 @@ export async function readSourceFile(file: string): Promise<string> {
   }
 }
 
-function extractSource(generator: TeacssGenerator, source: SourceContent, file: string | undefined) {
-  return typeof source === "string" ? generator.applyExtractors(source, file, new Set<string>()) : source.then((code) => generator.applyExtractors(code, file, new Set<string>()));
+async function extractSource(generator: TeacssGenerator, source: SourceContent, file: string | undefined) {
+  const code = typeof source === "string" ? source : await source;
+  return generator.applyExtractors(code, file, new Set<string>());
 }
 
 export async function generateSources(generator: TeacssGenerator, files: readonly string[], sources: readonly SourceContent[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>> {

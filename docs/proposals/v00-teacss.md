@@ -166,6 +166,8 @@ does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
 Runtime file-source generation re-extracts the complete source batch when the
 generator configuration is replaced during extraction or CSS generation.
+Each file-source startup is observed asynchronously, so a synchronous startup
+failure cannot orphan rejections from other in-flight sources.
 Grouped nested preset lists and autocomplete template/extractor arrays use only
 their own array entries: holes and inherited numeric entries are ignored without
 mutating the caller's arrays, consistently with top-level preset lists.

@@ -2,6 +2,43 @@ import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { generateSources } from "../src/generation";
 
+it("observes pending source failures after another source throws while starting", async () => {
+  const core = new URL("../../core/src/index.ts", import.meta.url).href;
+  const generation = new URL("../src/generation.ts", import.meta.url).href;
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      "--eval",
+      `
+      import { createGenerator } from ${JSON.stringify(core)};
+      import { generateSources } from ${JSON.stringify(generation)};
+      const unhandled = [];
+      process.on("unhandledRejection", (error) => unhandled.push(error.message));
+      let rejectPending;
+      const pending = new Promise((_, reject) => { rejectPending = reject; });
+      class Source extends Promise {}
+      const failing = Source.resolve("source");
+      Object.defineProperty(failing, "then", { get() { throw new Error("source startup failed"); } });
+      const generator = await createGenerator();
+      let message;
+      try {
+        await generateSources(generator, ["a.html", "b.html"], [pending, failing]);
+      } catch (error) { message = error.message; }
+      rejectPending(new Error("pending source failed"));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      console.log(JSON.stringify({ message, unhandled }));
+    `,
+    ],
+    { stdout: "pipe", stderr: "pipe" },
+  );
+  const output = await new Response(child.stdout).text();
+  const errors = await new Response(child.stderr).text();
+
+  expect(await child.exited).toEqual(0);
+  expect(errors).toEqual("");
+  expect(JSON.parse(output)).toEqual({ message: "source startup failed", unhandled: [] });
+});
+
 it("resolves asynchronous inline sources before generation", async () => {
   const generator = await createGenerator({ rules: [["source:matched", { color: "red" }]] });
   const result = await generateSources(generator, [], [Promise.resolve('<div class="source:matched"></div>')], { preflights: false });
