@@ -313,6 +313,9 @@ cloning use own-slot reads too, including rule-index rebuilds after config hooks
 Top-level and child preset lists use own-slot flattening for both list and
 group entries. `mergeConfigs()` rechecks input ownership after reading each
 configuration, so earlier getters cannot introduce inherited presets or configs.
+Merged configuration lists, autocomplete templates/extractors and shorthand
+alternatives, content sources, and pipeline filters snapshot only own items
+before flattening or joining, excluding inherited values exposed during reads.
 
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline

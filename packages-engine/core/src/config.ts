@@ -11,6 +11,10 @@ function ownValue<T>(source: object | null | undefined, key: PropertyKey): T | u
   return source != null && Object.hasOwn(source, key) ? (Reflect.get(source, key) as T) : undefined;
 }
 
+function toOwnArray<T>(value: T | T[] | undefined): T[] {
+  return [...ownArrayValues(toArray(value) as T[])];
+}
+
 function prependOwn<T>(target: T[], value: T): void {
   for (let index = target.length; index > 0; index--) {
     Object.defineProperty(target, index, { configurable: true, enumerable: true, value: target[index - 1], writable: true });
@@ -192,10 +196,10 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
     if (pipelineExcludes.length) mergedContent.pipeline.exclude = uniq(mergeFilterPatterns(pipelineExcludes));
   }
   if (filesystem.length) {
-    mergedContent.filesystem = uniq(filesystem.flatMap((value) => toArray(value))) as ContentOptions["filesystem"];
+    mergedContent.filesystem = uniq(filesystem.flatMap(toOwnArray)) as ContentOptions["filesystem"];
   }
   if (inline.length) {
-    mergedContent.inline = uniq(inline.flatMap((value) => toArray(value))) as ContentOptions["inline"];
+    mergedContent.inline = uniq(inline.flatMap(toOwnArray)) as ContentOptions["inline"];
   }
 
   return mergedContent;
@@ -204,7 +208,7 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
   const config = mergeDefinedConfig(defaults, userConfig);
   const configuredPresets = ownValue<NonNullable<UserConfig<Theme>["presets"]>>(config, "presets") ?? [];
-  const presets = Array.from(ownArrayValues(toArray(configuredPresets)), (entry) => [...ownArrayValues(toArray(entry))]).flat();
+  const presets = Array.from(ownArrayValues(toArray(configuredPresets)), toOwnArray).flat();
   const rawPresets = uniqueNamed((await Promise.all(presets.map(resolvePresets))).flat());
 
   const presetOrders = Array.from(rawPresets, (preset) => ({
@@ -219,7 +223,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const layers = sources.reduce<Record<string, number>>((result, source) => ({ ...result, ...ownValue<Record<string, number>>(source, "layers") }), { ...DEFAULT_LAYERS });
 
   function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
-    return uniq(sources.flatMap((source) => toArray(ownValue(source, key)) as any[])) as any;
+    return uniq(sources.flatMap((source) => toOwnArray(ownValue(source, key)))) as any;
   }
 
   const extractors = getMerged("extractors");
@@ -233,12 +237,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const { rulesSize, rulesStaticMap, rulesDynamic } = indexRules(rules);
 
   const autocompletes = sources.map((source) => ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(source, "autocomplete"));
-  const autocompleteValues = <T>(key: "templates" | "extractors"): T[] =>
-    autocompletes.flatMap((value): T[] => {
-      const configured = ownValue<T | T[]>(value, key);
-      if (configured === undefined) return [];
-      return Array.isArray(configured) ? toArray(configured) : [configured as T];
-    });
+  const autocompleteValues = <T>(key: "templates" | "extractors"): T[] => autocompletes.flatMap((value) => toOwnArray<T>(ownValue<T | T[]>(value, key)));
   const autocomplete = {
     templates: uniq(autocompleteValues<AutoCompleteFunction | AutoCompleteTemplate>("templates")),
     extractors: sortByExtensionOrder(autocompleteValues<AutoCompleteExtractor>("extractors")),
@@ -448,7 +447,7 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
     for (const key of Object.keys(b)) {
       const value = b[key];
       if (Array.isArray(value)) {
-        const alternatives = toArray(value);
+        const alternatives = toOwnArray(value);
         rs[key] = alternatives.length === 1 ? (alternatives[0] ?? "") : `(${alternatives.join("|")})`;
       } else rs[key] = value;
     }
@@ -460,7 +459,7 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
 }
 
 function mergeFilterPatterns(filterPatterns: FilterPattern[]): Array<string | RegExp> {
-  return filterPatterns.flatMap((pattern) => toArray(flattenFilterPattern(pattern)));
+  return filterPatterns.flatMap((pattern) => toOwnArray(flattenFilterPattern(pattern)));
 }
 
 function flattenFilterPattern(pattern?: FilterPattern): Array<string | RegExp> {

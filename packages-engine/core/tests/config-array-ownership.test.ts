@@ -5,6 +5,84 @@ it("continues rejecting an explicit undefined child preset", async () => {
   await expect(resolvePresets({ name: "root", presets: [undefined as never] })).rejects.toThrow("Invalid TeaCSS preset: expected an object, received undefined.");
 });
 
+it("does not merge inherited safelist entries exposed by an earlier getter", async () => {
+  const safelist = ["own", "removed"];
+  Object.setPrototypeOf(safelist, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(safelist, "0", {
+    get() {
+      Reflect.deleteProperty(safelist, "1");
+      return "own";
+    },
+  });
+
+  expect((await resolveConfig({ safelist })).safelist).toEqual(["own"]);
+});
+
+it("does not merge inherited autocomplete templates exposed by an earlier getter", async () => {
+  const templates = ["own", "removed"];
+  Object.setPrototypeOf(templates, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(templates, "0", {
+    get() {
+      Reflect.deleteProperty(templates, "1");
+      return "own";
+    },
+  });
+
+  expect((await resolveConfig({ autocomplete: { templates } })).autocomplete.templates).toEqual(["own"]);
+});
+
+it("does not merge inherited filesystem sources exposed by an earlier getter", async () => {
+  const filesystem = ["own.html", "removed.html"];
+  Object.setPrototypeOf(filesystem, Object.assign([], { 1: "inherited.html" }));
+  Object.defineProperty(filesystem, "0", {
+    get() {
+      Reflect.deleteProperty(filesystem, "1");
+      return "own.html";
+    },
+  });
+
+  expect((await resolveConfig({ content: { filesystem } })).content?.filesystem).toEqual(["own.html"]);
+});
+
+it("does not merge inherited inline sources exposed by an earlier getter", async () => {
+  const inline = ["own", "removed"];
+  Object.setPrototypeOf(inline, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(inline, "0", {
+    get() {
+      Reflect.deleteProperty(inline, "1");
+      return "own";
+    },
+  });
+
+  expect((await resolveConfig({ content: { inline } })).content?.inline).toEqual(["own"]);
+});
+
+it("does not merge inherited pipeline filters exposed by an earlier getter", async () => {
+  const include = ["own.html", "removed.html"];
+  Object.setPrototypeOf(include, Object.assign([], { 1: "inherited.html" }));
+  Object.defineProperty(include, "0", {
+    get() {
+      Reflect.deleteProperty(include, "1");
+      return "own.html";
+    },
+  });
+
+  expect((await resolveConfig({ content: { pipeline: { include } } })).content?.pipeline).toEqual({ include: ["own.html"] });
+});
+
+it("does not join inherited autocomplete alternatives exposed by an earlier getter", async () => {
+  const alternatives = ["own", "removed"];
+  Object.setPrototypeOf(alternatives, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(alternatives, "0", {
+    get() {
+      Reflect.deleteProperty(alternatives, "1");
+      return "own";
+    },
+  });
+
+  expect((await resolveConfig({ autocomplete: { shorthands: { tone: alternatives } } })).autocomplete.shorthands).toEqual({ tone: "own" });
+});
+
 it("continues omitting an undefined top-level preset entry", async () => {
   expect((await resolveConfig({ presets: [undefined as never] })).presets).toEqual([]);
 });
