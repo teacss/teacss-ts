@@ -95,6 +95,16 @@ disabled. It moves without shrinking the label; the placeholder is hidden
 until focus to avoid overlapping the label. Supply an associated label and
 an opaque label background that matches the input surface.
 
+`rating` keeps unselected choices at 80% opacity and focused choices at full
+opacity. Native inputs restore native appearance in forced colors. Shape a
+decorative pseudo-element instead of clipping the input itself, and hide that
+decoration in forced colors. Supply an additional score cue (text or outlined
+versus filled glyphs) and verify contrast with the application's palette.
+
+`transition-*` helpers stop transitions under reduced motion. Prefer a
+property-specific helper over `transition-all`. `prose` restores unordered and
+ordered list markers and link underlines after Standard's preflight.
+
 ## Catalogue
 
 Commons:

@@ -19,7 +19,7 @@ async function declarations(input: string, property: string) {
     visit: "Rule",
     enter(rule) {
       const selector = generate(rule.prelude);
-      const scope = this.atrule?.name === "starting-style" ? "@starting-style " : "";
+      const scope = this.atrule?.name === "starting-style" ? "@starting-style " : this.atrule?.name === "media" && this.atrule.prelude ? `@media ${generate(this.atrule.prelude)} ` : "";
       rule.block.children.forEach((declaration) => {
         if (declaration.type === "Declaration" && declaration.property === property) {
           entries.push(`${scope}${selector}{${property}:${generate(declaration.value)}}`);
@@ -32,6 +32,21 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("restores native rating inputs in forced colors without fading focus", async () => {
+    expect(await declarations("rating", "appearance")).toEqual([":where(.rating)>input{appearance:none}", "@media (forced-colors:active) :where(.rating)>input{appearance:auto}"]);
+    expect((await declarations("rating", "opacity")).some((entry) => entry.includes(":where(.rating)>:focus-visible") && entry.endsWith("{opacity:100%}"))).toEqual(true);
+  });
+
+  it("disables standalone motion transitions under reduced motion", async () => {
+    expect(await declarations("transition-transform", "transition")).toEqual(["@media (prefers-reduced-motion:reduce) .transition-transform{transition:none}"]);
+    expect(await declarations("transition-all", "transition")).toEqual(["@media (prefers-reduced-motion:reduce) .transition-all{transition:none}"]);
+  });
+
+  it("restores list markers and link affordances inside prose", async () => {
+    expect(await declarations("prose", "list-style-type")).toEqual([".prose ul{list-style-type:disc}", ".prose ol{list-style-type:decimal}"]);
+    expect(await declarations("prose", "text-decoration-line")).toEqual([".prose a{text-decoration-line:underline}"]);
+  });
+
   it("reverses inline-end sheet entry and exit in RTL without displacing the open sheet", async () => {
     expect(await declarations("sheet--inline-end", "--T-translate-x")).toEqual([
       ".sheet--inline-end{--T-translate-x:100%}",

@@ -645,6 +645,12 @@ empty, filled, and disabled states, move without scaling the text, and hide
 placeholder text until focus. Palette and positioning policies remain
 application-owned.
 
+Rating choices use 80% unselected opacity and full focus opacity; native rating
+inputs restore their native appearance in forced colors. Consumers keep the
+control's focus perimeter unclipped and supply a non-color score cue. Common
+transition helpers disable transitions under reduced motion. Prose restores
+disc/decimal list markers and link underlines after preflight.
+
 ### Icons
 
 `@teacss/preset-icons` generates CSS masks or backgrounds with no runtime

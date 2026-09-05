@@ -868,7 +868,7 @@ describe("catalogue correctness", () => {
   test("the tooltip specimen keeps hover, focus and Escape on one state", () => {
     const story = readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8");
 
-    expect(story).toContain('if (!event.currentTarget.matches(":focus")) setOpen(false);');
+    expect(story).toContain('if (!event.currentTarget.matches(":focus-within")) setOpen(false);');
     expect(story).toContain('if (event.key === "Escape") setOpen(false);');
   });
 

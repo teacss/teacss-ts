@@ -1,5 +1,5 @@
 import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import preview from "#.storybook/preview";
 
 const BUBBLE = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border";
@@ -9,25 +9,33 @@ function HoverTooltip() {
   const id = useId();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, []);
+
   return (
-    <span className="tooltip">
-      <button
-        aria-describedby={open ? id : undefined}
-        className={`btn ${tone.outline}`}
-        onBlur={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setOpen(false);
-        }}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={(event) => {
-          if (!event.currentTarget.matches(":focus")) setOpen(false);
-        }}
-        type="button"
-      >
+    // The wrapper's padding bridges the visual gap, so slow pointer movement
+    // between trigger and bubble never leaves the hover target.
+    // biome-ignore lint/a11y/noStaticElementInteractions: this wrapper delegates native-button focus and includes the hoverable tooltip; it is not an additional control.
+    <span
+      className="tooltip p-t:2 m-t:-2"
+      onBlur={(event) => {
+        if (!event.currentTarget.matches(":hover") && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onFocus={() => setOpen(true)}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={(event) => {
+        if (!event.currentTarget.matches(":focus-within")) setOpen(false);
+      }}
+    >
+      <button aria-describedby={open ? id : undefined} className={`btn ${tone.outline}`} type="button">
         Hover or focus me
       </button>
-      <span className={`tooltip-content tooltip-content--top tooltip-content--motion ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
+      <span className={`tooltip-content tooltip-content--top tooltip-content--motion i-b:100% ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
         Visible on hover and keyboard focus
       </span>
     </span>

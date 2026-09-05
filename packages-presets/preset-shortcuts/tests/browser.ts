@@ -49,6 +49,13 @@ const markup = `
   <label id="floating-filled" class="floating-label"><span>Saved workspace</span><input class="input" placeholder="acme-inc" value="Acme"></label>
   <div id="bounded" class="overlay-bounds">Bounded surface</div>
 </section>
+<section>
+  <div class="rating" role="radiogroup" aria-label="Regression rating">
+    <input id="rating-checked" type="radio" name="rating" aria-label="One" checked>
+    <input id="rating-unchecked" type="radio" name="rating" aria-label="Two" class="content:empty@::before d:block@::before w:100%@::before h:100%@::before bg-color:current@::before clip-path:[circle(40%)]@::before d:none@forced-colors@::before">
+  </div>
+  <article class="prose"><ul id="prose-ul"><li>Unordered</li></ul><ol id="prose-ol"><li>Ordered</li></ol><a id="prose-link" href="#results">Read results</a></article>
+</section>
 <div class="sheet-fixtures" aria-hidden="true">
   <div id="sheet-end" dir="rtl" class="sheet sheet--inline-end d:block transition:none"></div>
   <div id="sheet-start" dir="rtl" class="sheet sheet--inline-start d:block transition:none"></div>
@@ -119,6 +126,13 @@ function checkBrowser() {
   check("focused placeholder is available", getComputedStyle(element("floating-empty").querySelector("input")!, "::placeholder").opacity === "1");
   check("filled label stays unscaled", getComputedStyle(element("floating-filled").querySelector("span")!).scale === "none");
   check("overlays share viewport bounds", Number.parseFloat(style("bounded").maxWidth) === innerWidth - 32 && Number.parseFloat(style("bounded").maxHeight) === innerHeight - 32 && style("bounded").overflowY === "auto");
+  check("rating choices remain visible", style("rating-unchecked").opacity === (forcedColors ? "1" : "0.8"));
+  if (forcedColors) check("rating restores native controls", style("rating-checked").appearance === "auto" && style("rating-unchecked", "::before").display === "none");
+  element("rating-unchecked").focus();
+  check("rating focus is not faded or clipped", style("rating-unchecked").opacity === "1" && style("rating-unchecked").clipPath === "none" && style("rating-unchecked").outlineStyle === "auto");
+  check("prose restores unordered markers", style("prose-ul").listStyleType === "disc");
+  check("prose restores ordered markers", style("prose-ol").listStyleType === "decimal");
+  check("prose restores link underlines", style("prose-link").textDecorationLine === "underline");
   element("results").textContent = JSON.stringify({ forcedColors, passed: results.every((result) => result.passed), results }, null, 2);
 }
 

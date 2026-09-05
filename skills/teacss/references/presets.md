@@ -34,6 +34,7 @@ its query container and zero padding; supply a thumb fill such as
 fields; dropzone and swap include it. `overlay-bounds` caps surfaces to the
 viewport and contains scrolling. `floating-label` keeps text visible and
 unscaled; associate the label and match its background to the input.
+Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 
 Pair `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts` with
