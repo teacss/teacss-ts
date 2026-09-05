@@ -117,6 +117,69 @@ it("does not retry a caller's false input check after it changes extraction", as
   expect(checks).toEqual(1);
 });
 
+it("preserves input-check getter errors even when the getter changes extraction", async () => {
+  const failure = new Error("input-check getter failed");
+  let reads = 0;
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [["tone:green", { color: "green" }]],
+  });
+
+  await expect(
+    generateSources(generator, ["entry.html"], ["source"], {
+      get isInputCurrent() {
+        if (++reads === 1) {
+          generator.config.extractors[0].extract = () => ["tone:green"];
+          throw failure;
+        }
+        return () => true;
+      },
+    }),
+  ).rejects.toEqual(failure);
+  expect(reads).toEqual(1);
+});
+
+it("preserves invalid input-check options even when their getter changes extraction", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [["tone:green", { color: "green" }]],
+  });
+
+  await expect(
+    generateSources(generator, ["entry.html"], ["source"], {
+      get isInputCurrent() {
+        if (++reads === 1) {
+          generator.config.extractors[0].extract = () => ["tone:green"];
+          return 42 as never;
+        }
+        return () => true;
+      },
+    }),
+  ).rejects.toThrow("isInputCurrent must be a function");
+  expect(reads).toEqual(1);
+});
+
+it("captures a valid input-check getter once across extraction retries", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [["tone:green", { color: "green" }]],
+  });
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], {
+    minify: true,
+    get isInputCurrent() {
+      reads++;
+      generator.config.extractors[0].extract = () => ["tone:green"];
+      return () => true;
+    },
+  });
+
+  expect(result.css).toEqual(".tone\\:green{color:green;}");
+  expect(reads).toEqual(1);
+});
+
 it("does not retry an invalid caller input-check result after extraction changes", async () => {
   let checks = 0;
   const generator = await createGenerator({

@@ -56,6 +56,8 @@ before publication, leaving later genuine diagnostics eligible to warn. A
 caller-supplied `isInputCurrent` check is composed with the extraction snapshot;
 caller failures, false returns, and invalid return types are terminal even when
 the check also changes extraction. Only internal snapshot invalidation retries.
+Errors reading the caller's input-check option or validating its function type
+are terminal too; a valid option getter is captured once across retries.
 Running hooks and diagnostics already delivered before invalidation are not
 rolled back.
 

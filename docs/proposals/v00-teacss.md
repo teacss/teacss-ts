@@ -275,6 +275,8 @@ refresh external input before generating again. Checks are isolated between
 concurrent calls.
 File-source generation also preserves caller-check failures when the same check
 invalidates extraction; internal snapshot retries cannot revive rejected input.
+Reading or validating the caller's input-check option has the same terminal
+failure boundary; successful option getters remain single-read across retries.
 Omission preserves existing behavior; running hooks and already-delivered
 diagnostics are not canceled or rolled back.
 

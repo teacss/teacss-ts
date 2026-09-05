@@ -36,9 +36,14 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
       const extracted = await Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
       if (!isCurrent()) continue;
       if (!capturedOptions) {
-        callerCheck = options && Object.hasOwn(options, "isInputCurrent") ? options.isInputCurrent : undefined;
-        if (callerCheck !== undefined && typeof callerCheck !== "function") throw new TypeError("[@teacss/core] isInputCurrent must be a function.");
-        capturedOptions = true;
+        try {
+          callerCheck = options && Object.hasOwn(options, "isInputCurrent") ? options.isInputCurrent : undefined;
+          if (callerCheck !== undefined && typeof callerCheck !== "function") throw new TypeError("[@teacss/core] isInputCurrent must be a function.");
+          capturedOptions = true;
+        } catch (error) {
+          callerFailure = { error };
+          throw error;
+        }
       }
       const tokens = new Set<string>();
       for (const fileTokens of extracted) {
