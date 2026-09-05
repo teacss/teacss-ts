@@ -441,6 +441,9 @@ Each merge/replacement decision reads its own `$reset` marker once; stripping
 the marker does not invoke its accessor again.
 Core event unsubscribe functions are inert after a successful call, so repeated
 cleanup cannot remove a later subscription of the same callback.
+Event dispatch captures one event store and checks listener-slot ownership at
+each read, so getter-driven deletions cannot expose inherited listeners.
+Changes made by callbacks affect subsequent dispatches only.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

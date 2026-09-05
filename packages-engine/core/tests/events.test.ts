@@ -106,3 +106,60 @@ it("exports Emitter as a type-only contract", async () => {
   expect(typeof emitter.emit).toEqual("function");
   expect(Object.hasOwn(core, "Emitter")).toEqual(false);
 });
+
+it("reads the event store once when dispatching", () => {
+  const emitter = createNanoEvents<{ tick: () => void }>();
+  const calls: string[] = [];
+  const first = { tick: [() => calls.push("first")] };
+  const second = { tick: [() => calls.push("second")] };
+  let reads = 0;
+  Object.defineProperty(emitter, "events", {
+    get() {
+      return ++reads === 1 ? first : second;
+    },
+  });
+
+  emitter.emit("tick");
+
+  expect(reads).toEqual(1);
+  expect(calls).toEqual(["first"]);
+});
+
+it("applies subscription changes from a callback only to subsequent dispatches", () => {
+  const emitter = createNanoEvents<{ tick: () => void }>();
+  const calls: string[] = [];
+  emitter.on("tick", () => {
+    calls.push("first");
+    unsubscribe();
+    emitter.on("tick", () => calls.push("added"));
+  });
+  const unsubscribe = emitter.on("tick", () => calls.push("second"));
+
+  emitter.emit("tick");
+  expect(calls).toEqual(["first", "second"]);
+  emitter.emit("tick");
+  expect(calls).toEqual(["first", "second", "first", "added"]);
+});
+
+it("does not inherit a listener removed while the dispatch snapshot is being read", () => {
+  const emitter = createNanoEvents<{ tick: () => void }>();
+  const calls: string[] = [];
+  const first = () => calls.push("first");
+  const listeners = [first, () => calls.push("removed")];
+  const prototype = Object.assign([], { 1: () => calls.push("inherited") });
+  Object.setPrototypeOf(listeners, prototype);
+  let reads = 0;
+  Object.defineProperty(listeners, "0", {
+    get() {
+      reads++;
+      Reflect.deleteProperty(listeners, "1");
+      return first;
+    },
+  });
+  emitter.events.tick = listeners;
+
+  emitter.emit("tick");
+
+  expect(reads).toEqual(1);
+  expect(calls).toEqual(["first"]);
+});

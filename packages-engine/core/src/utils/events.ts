@@ -86,16 +86,21 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
   return {
     events: Object.create(null),
     emit(event, ...args) {
-      const candidate = Object.hasOwn(this.events, event) ? this.events[event] : undefined;
-      const registered = Array.isArray(candidate) ? candidate : [];
-      const listeners = toArray(registered).map((listener) => listener);
+      const eventStore = this.events;
+      const candidate = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
+      const listeners: Events[typeof event][] = [];
+      if (Array.isArray(candidate)) {
+        for (let index = 0, length = candidate.length; index < length; index++) {
+          if (Object.hasOwn(candidate, index)) defineArrayAppend(listeners, candidate[index]);
+        }
+      }
       for (const listener of listeners) listener(...args);
     },
     on(event, cb) {
       const eventStore = this.events;
       const existing = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
       const listeners = Array.isArray(existing) ? existing : [];
-      if (!Array.isArray(existing)) {
+      if (listeners !== existing) {
         setEventValue(eventStore, event, listeners);
       }
       defineArrayAppend(listeners, cb);

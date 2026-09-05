@@ -267,6 +267,9 @@ Condition results, delimiter stacks, and pseudo-element chains use the same
 own-entry writes, preserving both resolved and unresolved conditions.
 Group expansion/collapse and unmatched-token suggestions likewise preserve
 collected items and edit-distance rows through inherited numeric setters.
+Event dispatch reads its event store once and snapshots only own listener slots,
+rechecking each slot after earlier getters run. Subscription changes made by
+listeners apply to subsequent dispatches, not the current snapshot.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
