@@ -98,6 +98,10 @@ or pseudo-class colon and its name, and the two pseudo-element colons
 (`@:/**/:before` is a pseudo-element condition). The same applies to states
 following `::part()`. Comments do not join split identifiers, hash tokens,
 or function tokens: `#/**/id` and `:not/**/(...)` remain invalid.
+Function arguments in supported pseudo-element chains treat only CSS whitespace
+as empty, preserving non-ASCII identifiers such as NBSP. Chain gaps accept only
+comments or permitted part states, never whitespace or extra identifier characters;
+the same validation applies to resolver-authored contributions.
 Structural whitespace checks use CSS whitespace, not JavaScript `\s`, preserving
 non-ASCII identifier characters such as NBSP in subject and target conditions.
 Quoted structural strings reject raw CSS newlines (LF, CR, form feed), but retain

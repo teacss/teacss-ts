@@ -131,6 +131,10 @@ Comments may separate a class dot or pseudo-class colon from its name, and
 the two pseudo-element colons: `./**/active`, `:/**/hover`, `:/**/:before`.
 They cannot split a hash token (`#/**/id`), an identifier, or the name and opening
 parenthesis of a function (`:not/**/(...)`). Part states follow the same rules.
+Functional chain arguments preserve non-ASCII identifiers, including NBSP.
+Between chained pseudo-elements, only comments or permitted part states are
+allowed; neither CSS whitespace nor non-ASCII space-like characters are erased.
+This chain check also applies to resolver-authored suffixes and pseudo-elements.
 Structural identifiers preserve non-ASCII characters such as NBSP; JavaScript
 whitespace is not interchangeable with CSS whitespace during selector validation.
 Quoted structural strings reject raw LF, CR, and form-feed characters, while

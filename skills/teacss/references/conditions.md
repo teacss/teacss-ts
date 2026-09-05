@@ -249,9 +249,9 @@ text-color:red-500@>li:hover  # hovered li
 text-color:red-500@>li@hover  # hovered classed subject
 ```
 
-`@::<name>` styles the final element; `@::5`, `@::-5`, `@::-` are invalid.
-Escapes preserve legacy pseudo-element identity and valid chains such as
-`@::part(tab):hover::before`.
+`@::<name>` needs a CSS identifier. Escapes keep identity.
+Chains like `@::part(tab):hover::before` allow non-ASCII arguments, but no
+whitespace between pseudo-elements.
 
 ## Arbitrary Selectors and At-rules
 

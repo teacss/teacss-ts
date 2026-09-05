@@ -117,13 +117,12 @@ function nonEmptyFunctionalArgument(value: string, open: number, before: number,
     } else if (char === ")") {
       depth--;
       if (depth === 0) {
-        const argument = value
-          .slice(open + 1, index)
-          .replaceAll(/\/\*[\s\S]*?\*\//g, "")
-          .trim();
-        const gap = value.slice(index + 1, before).trim();
-        const emptyGap = gap.replaceAll(/\/\*[\s\S]*?\*\//g, "").trim().length === 0;
-        return argument.length > 0 && (emptyGap || (allowPseudoClasses && isValidPseudoClassSequence(gap)));
+        const argument = value.slice(open + 1, index).replaceAll(/\/\*[\s\S]*?\*\//g, "");
+        const gap = value.slice(index + 1, before);
+        // Non-ASCII spaces can be identifiers, but no whitespace can separate
+        // chained pseudo-elements. Only comments or permitted part states fit.
+        const emptyGap = skipComments(gap, 0) === gap.length;
+        return /[^ \t\n\r\f]/.test(argument) && (emptyGap || (allowPseudoClasses && isValidPseudoClassSequence(gap)));
       }
       if (depth < 0) return false;
     }
