@@ -23,6 +23,9 @@ export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
 const bracketSkipFlag = "@teacss-skip-bracket-";
 const bracketSkipRE = /@teacss-skip-bracket-[\da-z]{6}/g;
 const splitBoundaryRE = /[\s'"`;{}]/;
+const structuralConditionRE = /^!?[.#>_+~:]/;
+// CSS identifier characters that JS treats as whitespace, excluding source line breaks.
+const conditionUnicodeSpaceRE = /[^\S\t\n\v\f\r \u2028\u2029]/;
 
 function isMarkupTagStart(code: string, index: number): boolean {
   return /[A-Z_$]/i.test(code[index + 1] ?? "");
@@ -136,7 +139,7 @@ function normalizeUnquotedClassAttributes(code: string, allowBracedClassValue: b
     if (!code[valueStart] || (allowBracedClassValue ? /[\s"'`=<>]/ : /[\s"'`={<>]/).test(code[valueStart])) continue;
 
     let valueEnd = valueStart + 1;
-    while (valueEnd < code.length && !/[\s"'`=<>]/.test(code[valueEnd])) valueEnd++;
+    while (valueEnd < code.length && !/[ \t\n\r\f"'`=<>]/.test(code[valueEnd])) valueEnd++;
     appendOwnArrayValue(tagReplacements, { end: valueEnd, start: index, valueStart });
     index = valueEnd - 1;
   }
@@ -360,7 +363,7 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
     if (stack.length === 0) {
       if (isSplitBoundary(ch)) structuralCondition = tokenHasSlash = false;
       else if (ch === "/") tokenHasSlash = true;
-      if (ch === "@" && !isEscapedHostCharacter(code, i)) structuralCondition = i > 0 && (!isSplitBoundary(code[i - 1]) || code[i - 1] === "}") && /^!?[.#>_+~:]/.test(code.slice(i + 1));
+      if (ch === "@" && !code.startsWith(bracketSkipFlag, i) && !isEscapedHostCharacter(code, i)) structuralCondition = i > 0 && (!isSplitBoundary(code[i - 1]) || code[i - 1] === "}") && structuralConditionRE.test(code.slice(i + 1));
       if (structuralCondition && ch === "\\") {
         if (/\s/.test(code[i + 1])) structuralCondition = false;
         i++;
@@ -636,18 +639,20 @@ function maskAttachedParentheses(code: string, map: Map<string, string>): string
   return maskRanges(code, attachedParenthesisRanges(code), map);
 }
 
-function maskConditionEscapes(code: string, map: Map<string, string>): string {
+function maskConditionLiterals(code: string, map: Map<string, string>): string {
   const ranges: Array<readonly [number, number]> = [];
-  let condition = false;
+  let condition = 0; // 0: none, 1: other condition, 2: structural selector
   for (let index = 0; index < code.length; index++) {
     const char = code[index];
     if (char === "\\") {
       const next = code[index + 1];
-      if (condition && next && /['"`;{}]/.test(next)) appendOwnArrayValue(ranges, [index, index + 2]);
-      else if (isSplitBoundary(next)) condition = false;
+      if (condition && next && (/['"`;{}]/.test(next) || (condition === 2 && conditionUnicodeSpaceRE.test(next)))) appendOwnArrayValue(ranges, [index, index + 2]);
+      else if (isSplitBoundary(next)) condition = 0;
       index++;
-    } else if (isSplitBoundary(char)) condition = false;
-    else if (char === "@") condition = true;
+    } else if (isSplitBoundary(char)) {
+      if (condition === 2 && conditionUnicodeSpaceRE.test(char)) appendOwnArrayValue(ranges, [index, index + 1]);
+      else condition = 0;
+    } else if (char === "@") condition = structuralConditionRE.test(code.slice(index + 1)) ? 2 : 1;
   }
   return maskRanges(code, ranges, map);
 }
@@ -664,6 +669,8 @@ function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): 
 
 function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): string[] {
   const skipMap = new Map<string, string>();
+  // Keep Unicode selector characters intact before group and attribute scanning.
+  if (conditionUnicodeSpaceRE.test(code)) code = maskConditionLiterals(code, skipMap);
   // Protect only utility-shaped bracket regions before group expansion. This
   // keeps group-like literal text intact without hiding JavaScript arrays whose
   // string elements may themselves contain native TeaCSS groups.
@@ -693,7 +700,7 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
   if (code.includes("[")) code = maskBracketRegions(code, skipMap);
   if (code.includes("(")) code = maskAttachedParentheses(code, skipMap);
   // Preserve selector escapes without changing ordinary host quote/newline splits.
-  if (code.includes("\\")) code = maskConditionEscapes(code, skipMap);
+  if (code.includes("\\")) code = maskConditionLiterals(code, skipMap);
   const tokens = code.split(defaultSplitMatcher);
   if (!skipMap.size) return tokens;
   return tokens.map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));

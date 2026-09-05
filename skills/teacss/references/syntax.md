@@ -77,13 +77,12 @@ Groups and scanning preserve escaped condition punctuation like `\;`.
 
 ## Source Scanning
 
-Write every candidate as a complete static token. Put runtime conditions
-around full literals instead of constructing property or value fragments.
+Write complete static tokens, not runtime-built property/value fragments.
 
-Scanning accepts quoted classes and unquoted HTML `class=p:4` or
-`class={p:4;m:2}@hover`; JSX/TSX braces remain host expressions.
-Attached brackets, functions, and structural attributes such as
-`p:4@_li[title="x"]` stay intact, including quoted spaces.
+Quoted classes and unquoted HTML `class=p:4` / `class={p:4;m:2}@hover` work;
+JSX/TSX braces stay host expressions. Attached brackets, functions and
+structural attributes (`p:4@_li[title="x"]`) preserve quoted spaces.
+Structural conditions preserve NBSP-like Unicode spaces, not line breaks.
 
 Generated selectors are the expanded names, so a group left literal in
 served markup styles nothing. `cn` and recipes expand at runtime,

@@ -51,6 +51,10 @@ turn a condition into a shorter selector.
 Quoted attributes on structural conditions, such as `probe@_li[title="x"]`
 and `probe@.active[title=""]`, also stay intact during scanning and group
 expansion. Ordinary host arrays and decorator indexes remain extractable.
+Structural selector conditions preserve NBSP-like Unicode spaces before group
+expansion and attribute masking, including escaped forms and unquoted HTML
+class values. Ordinary source whitespace and U+2028/U+2029 line separators
+remain boundaries; named conditions do not gain Unicode-space continuation.
 
 The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
 accept a `MagicStringLike` buffer. They check all target ranges against the

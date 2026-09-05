@@ -140,6 +140,11 @@ Before its final split, the default extractor masks escaped quote/backtick,
 semicolon, and brace characters in condition suffixes, then restores each token.
 This does not change host quote splitting outside conditions or whitespace
 boundaries, and authored placeholder text remains intact.
+Structural selector conditions additionally preserve non-ASCII space-like
+identifier characters such as NBSP, including escaped forms. Protection happens
+before group expansion and attribute scanning, and unquoted HTML class values
+are not truncated at those characters. Source line separators U+2028/U+2029 and
+whitespace outside structural conditions retain their existing boundary behavior.
 Quoted attributes attached to structural condition selectors are masked too,
 including consecutive attributes, empty values, and quoted spaces. This applies
 to source groups as well as individual tokens. Host arrays and decorator indexes
