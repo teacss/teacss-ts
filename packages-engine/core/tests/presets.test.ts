@@ -109,6 +109,34 @@ it("resolves a grouped nested preset entry", async () => {
   expect((await generator.generate("child", { minify: true, preflights: false })).css).toEqual(".child{color:red;}");
 });
 
+it("ignores holes in grouped nested presets while preserving own child order", async () => {
+  const children = new Array<Preset>(3);
+  children[1] = { name: "first", rules: [["child", { color: "red" }]] };
+  children[2] = { name: "last", rules: [["child", { color: "blue" }]] };
+  const generator = await createGenerator({ presets: [{ name: "root", presets: [children] }] });
+
+  expect(generator.config.presets.map((preset) => preset.name)).toEqual(["root", "first", "last"]);
+  expect((await generator.generate("child", { minify: true, preflights: false })).css).toEqual(".child{color:blue;}");
+  expect(Object.hasOwn(children, 0)).toEqual(false);
+});
+
+it("does not invoke inherited factories in grouped nested presets", async () => {
+  let calls = 0;
+  const inherited = Object.assign([], {
+    0: () => {
+      calls++;
+      return { name: "inherited" };
+    },
+  });
+  const children = new Array<Preset>(2);
+  children[1] = { name: "child" };
+  Object.setPrototypeOf(children, inherited);
+  const generator = await createGenerator({ presets: [{ name: "root", presets: [children] }] });
+
+  expect(generator.config.presets.map((preset) => preset.name)).toEqual(["root", "child"]);
+  expect(calls).toEqual(0);
+});
+
 it("reports a stable error when a preset factory resolves to a non-object", async () => {
   let message: string | undefined;
   try {

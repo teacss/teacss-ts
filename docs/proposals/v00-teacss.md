@@ -148,6 +148,9 @@ publishing stale warnings or errors, including callback-scheduled microtasks.
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
+Grouped nested preset lists and autocomplete template/extractor arrays use only
+their own array entries: holes and inherited numeric entries are ignored without
+mutating the caller's arrays, consistently with top-level preset lists.
 The configuration source graph includes package preset entry files and bounded
 local preset dependencies. Failed resolution retains imported stylesheets and
 previously discovered dependencies so correcting them can trigger a retry.

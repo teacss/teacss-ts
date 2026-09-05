@@ -1,5 +1,46 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, mergeConfigs, type Preset, type Rule, resolveConfig, type SourceCodeTransformer } from "@teacss/core";
+import { type AutoCompleteExtractor, createGenerator, mergeConfigs, type Preset, type Rule, resolveConfig, type SourceCodeTransformer } from "@teacss/core";
+
+describe("resolveConfig sparse autocomplete arrays", () => {
+  it("ignores holes in templates and extractors", async () => {
+    const templates = new Array<string>(2);
+    templates[1] = "safe";
+    const extractor: AutoCompleteExtractor = { name: "safe", extract: () => null };
+    const extractors = new Array<AutoCompleteExtractor>(2);
+    extractors[1] = extractor;
+    const config = await resolveConfig({ autocomplete: { templates, extractors } });
+
+    expect(config.autocomplete.templates).toEqual(["safe"]);
+    expect(config.autocomplete.extractors).toEqual([extractor]);
+    expect(Object.hasOwn(templates, 0)).toEqual(false);
+    expect(Object.hasOwn(extractors, 0)).toEqual(false);
+  });
+
+  it("ignores inherited autocomplete entries rather than promoting them to own configuration", async () => {
+    let orderReads = 0;
+    const templates = new Array<string>(1);
+    Object.setPrototypeOf(templates, Object.assign([], { 0: "inherited" }));
+    const extractors = new Array<AutoCompleteExtractor>(1);
+    Object.setPrototypeOf(
+      extractors,
+      Object.assign([], {
+        0: {
+          name: "inherited",
+          get order() {
+            orderReads++;
+            return 0;
+          },
+          extract: () => null,
+        },
+      }),
+    );
+    const config = await resolveConfig({ autocomplete: { templates, extractors } });
+
+    expect(config.autocomplete.templates).toEqual([]);
+    expect(config.autocomplete.extractors).toEqual([]);
+    expect(orderReads).toEqual(0);
+  });
+});
 
 describe("resolveConfig content", () => {
   it("does not synthesize an empty pipeline filter for other content sources", async () => {

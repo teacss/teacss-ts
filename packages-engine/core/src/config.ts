@@ -145,7 +145,7 @@ async function resolvePresetsWithin<Theme extends object>(preset: PresetOrFactor
   const root = await resolvePreset(preset);
   const childPresets = ownValue<NonNullable<Preset<Theme>["presets"]>>(root, "presets");
   if (!childPresets) return [root];
-  const children = toArray(childPresets).flatMap((child): PresetOrFactoryAwaitable<Theme>[] => (Array.isArray(child) ? [...child] : [child]));
+  const children = toArray(childPresets).flatMap((child): PresetOrFactoryAwaitable<Theme>[] => (Array.isArray(child) ? toArray(child) : [child]));
   const nested = (await Promise.all(children.map((child) => resolvePresetsWithin(child, nextAncestors)))).flat();
   return [root, ...nested];
 }
@@ -251,7 +251,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     autocompletes.flatMap((value): T[] => {
       const configured = ownValue<T | T[]>(value, key);
       if (configured === undefined) return [];
-      return Array.isArray(configured) ? [...configured] : [configured as T];
+      return Array.isArray(configured) ? toArray(configured) : [configured as T];
     });
   const autocomplete = {
     templates: uniq(autocompleteValues<AutoCompleteFunction | AutoCompleteTemplate>("templates")),
