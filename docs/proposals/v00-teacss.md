@@ -278,6 +278,9 @@ a new branch or replacing a scalar. These branches use the same recursive marker
 cleanup as explicit replacements, without mutating the caller's patch.
 Deep merges reuse each original object's enumerable-own snapshot: overlapping
 keys do not reread source getters or promote non-enumerable source properties.
+Array patches copy their containers and ignore sparse/inherited slots even when
+introducing a key or replacing a non-array value. The `mergeArray` argument only
+concatenates when both values are arrays; other array patches replace the value.
 Each merge/replacement decision reads its own `$reset` marker once; stripping
 the marker does not invoke its accessor again.
 Core event unsubscribe functions are inert after a successful call, so repeated

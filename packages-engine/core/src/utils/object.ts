@@ -162,7 +162,7 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     // Reuse the enumerable-own snapshot instead of reading source accessors again.
     const ov = Object.hasOwn(output, key) ? Reflect.get(output, key) : undefined;
     // Let the recursive entry decide replacement so each reset marker is read once.
-    if (isObject(pv) || (Array.isArray(ov) && Array.isArray(pv))) {
+    if (isObject(pv) || Array.isArray(pv)) {
       setOwn(output, key, mergeDeep<unknown>(ov, pv, mergeArray));
     } else {
       setOwn(output, key, pv);

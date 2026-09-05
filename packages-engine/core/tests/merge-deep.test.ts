@@ -150,6 +150,27 @@ it("replaces a non-array original with an array patch when array merging is enab
   });
 });
 
+it("copies newly introduced array patches instead of retaining the caller's array", () => {
+  const patch = { values: ["authored"] };
+  const result = mergeDeep<{ values?: string[] }>({}, patch);
+
+  patch.values.push("later");
+
+  expect(result).toEqual({ values: ["authored"] });
+  expect(patch).toEqual({ values: ["authored", "later"] });
+});
+
+it("normalizes sparse array patches when replacing non-array values", () => {
+  const values = new Array<string>(2);
+  values[1] = "authored";
+  Object.setPrototypeOf(values, Object.assign([], { 0: "inherited" }));
+
+  expect(mergeDeep<Record<string, unknown>>({}, { values })).toEqual({ values: ["authored"] });
+  expect(mergeDeep<Record<string, unknown>>({ values: "old" }, { values }, true)).toEqual({ values: ["authored"] });
+  expect(values.length).toEqual(2);
+  expect(Object.hasOwn(values, 0)).toEqual(false);
+});
+
 it("keeps prototype-shaped patch keys as own data properties", () => {
   const patch = Object.create(null);
   Reflect.set(patch, "__proto__", { __teacss_safe_probe__: true });

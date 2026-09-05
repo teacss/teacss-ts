@@ -110,6 +110,9 @@ atomic; replace it, reset to a plain object with `{ $reset: true }`, or combine
 it through `extendTheme`.
 New plain-object branches also consume nested `$reset` markers, including when
 replacing a scalar; the caller's patch is left unchanged.
+`mergeDeep()` copies array-patch containers and retains only their own items,
+including new fields and replacements of non-array values. Passing `true` as the
+third argument concatenates only when both values are arrays.
 
 Preset preflights receive the generator, theme, and the current call's generated
 utilities through `context.generated`.
