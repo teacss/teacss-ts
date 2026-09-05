@@ -57,6 +57,8 @@ Rule metadata `noScope` bypasses scoping; raw CSS and preflights are not scoped.
 An empty string disables scoping. Empty or comment-only list arms reject
 `generate()` with a `TypeError`, even when there is no generated CSS; this
 guards against accidental unscoped output, not all invalid selector syntax.
+Selector-list cleanup preserves escaped whitespace, hexadecimal escape
+terminators, and non-ASCII identifier characters such as NBSP.
 
 ## Configuration lifecycle
 

@@ -152,6 +152,9 @@ scope root itself. Rule metadata `noScope` continues to bypass scoping.
 An empty string disables scoping. Empty or comment-only list arms reject
 generation with a `TypeError` before returning a lazy result, including empty
 builds. This is not a complete CSS selector validator.
+Selector-list boundary cleanup removes only CSS whitespace. Escaped whitespace,
+hex-escape terminators (including CRLF), and non-ASCII identifier characters
+remain intact in both generated selectors and scope lists.
 
 Layers may emit as native CSS `@layer` blocks. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one

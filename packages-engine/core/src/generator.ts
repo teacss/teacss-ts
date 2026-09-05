@@ -1219,7 +1219,7 @@ interface ShortcutMergeOrder<Theme extends object> {
 function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, resolveUnmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
   const scopes = scope ? (scope.includes(",") ? splitTopLevelSelectors(scope) : [scope]) : undefined;
-  if (scopes?.some((selector) => !selector.replace(/\/\*[\s\S]*?\*\//g, "").trim())) {
+  if (scopes?.some((selector) => !/[^ \t\n\r\f]/.test(selector.replace(/\/\*[\s\S]*?\*\//g, "")))) {
     throw new TypeError("[Teacss] scope selector list must not contain empty selectors");
   }
   const configuredLayers = { ...config.layers };
@@ -3435,6 +3435,7 @@ function splitTopLevelSelectors(selector: string): string[] {
   let parentheses = 0;
   let quote: string | undefined;
   let start = 0;
+  let end = 0;
 
   for (let index = 0; index < selector.length; index++) {
     const char = selector[index];
@@ -3450,7 +3451,17 @@ function splitTopLevelSelectors(selector: string): string[] {
       comment = true;
       index++;
     } else if (char === "\\") {
-      index++;
+      // An escape's optional hex terminator (or directly escaped space) is
+      // part of the identifier, not trailing selector-list padding.
+      let escapeEnd = index + 1;
+      while (escapeEnd < index + 7 && /[\da-f]/i.test(selector[escapeEnd] ?? "")) escapeEnd++;
+      if (escapeEnd > index + 1) {
+        if (/[ \t\n\r\f]/.test(selector[escapeEnd] ?? "")) {
+          if (selector[escapeEnd] === "\r" && selector[escapeEnd + 1] === "\n") escapeEnd++;
+          escapeEnd++;
+        }
+        index = escapeEnd - 1;
+      } else index++;
     } else if (char === '"' || char === "'") {
       quote = char;
     } else if (char === "[") {
@@ -3462,11 +3473,14 @@ function splitTopLevelSelectors(selector: string): string[] {
     } else if (char === ")") {
       if (parentheses > 0) parentheses--;
     } else if (char === "," && brackets === 0 && parentheses === 0) {
-      appendOwn(selectors, selector.slice(start, index).trim());
+      appendOwn(selectors, selector.slice(start, end).replace(/^[ \t\n\r\f]+/, ""));
       start = index + 1;
+      end = start;
+      continue;
     }
+    if (comment || quote || !/[ \t\n\r\f]/.test(char)) end = index + 1;
   }
-  appendOwn(selectors, selector.slice(start).trim());
+  appendOwn(selectors, selector.slice(start, end).replace(/^[ \t\n\r\f]+/, ""));
   return selectors;
 }
 

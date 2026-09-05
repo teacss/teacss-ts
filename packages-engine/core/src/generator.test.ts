@@ -2030,6 +2030,44 @@ test("scope lists keep functional, quoted, escaped, and commented commas intact"
   expect(result.css).toEqual(':is(.one,.two) .foo,[data-app="a,b"] .foo,.escaped\\,comma/* , */ .foo{color:red;}');
 });
 
+test("scope lists preserve hexadecimal escape terminators before descendant selectors", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".\\31 , .other" })).css).toEqual(".\\31  .foo,.other .foo{color:red;}");
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".\\000031\r\n, .other" })).css).toEqual(".\\000031\r\n .foo,.other .foo{color:red;}");
+});
+
+test("scope lists distinguish escaped trailing whitespace from ordinary padding", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "#app\\ , .other" })).css).toEqual("#app\\  .foo,.other .foo{color:red;}");
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".path\\\\ , .other" })).css).toEqual(".path\\\\ .foo,.other .foo{color:red;}");
+});
+
+test("selector arms preserve non-ASCII identifier characters that JavaScript trims", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".app\u00a0, .other" })).css).toEqual(".app\u00a0 .foo,.other .foo{color:red;}");
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "\u00a0" })).css).toEqual("\u00a0 .foo{color:red;}");
+});
+
+test("generated selector lists preserve escaped whitespace and non-ASCII endings", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^foo$/,
+        () =>
+          [
+            [symbols.selector, () => "#target\\ , .other\u00a0"],
+            ["color", "red"],
+          ] as CSSEntriesInput,
+      ],
+    ],
+  });
+
+  expect((await generator.generate(["foo"], { minify: true, preflights: false })).css).toEqual("#target\\ ,.other\u00a0{color:red;}");
+});
+
 test("scope resolves a placeholder at the start of each selector arm", async () => {
   const generator = await createGenerator({
     rules: [
