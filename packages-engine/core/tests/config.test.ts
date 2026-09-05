@@ -681,6 +681,87 @@ describe("resolveConfig input isolation", () => {
 });
 
 describe("resolveConfig hooks", () => {
+  it("awaits preset and user hooks in order before rebuilding rule indexes", async () => {
+    const events: string[] = [];
+    let enter = () => {};
+    let release = () => {};
+    const started = new Promise<void>((resolve) => {
+      enter = resolve;
+    });
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const pending = resolveConfig({
+      rules: [["before", { color: "red" }]],
+      presets: [
+        {
+          name: "first",
+          async configResolved(config) {
+            events.push("first:start");
+            enter();
+            await gate;
+            config.rules = [
+              ["after", { color: "blue" }],
+              [/^tone:(.+)$/, ([, color]) => ({ color })],
+            ];
+            events.push("first:end");
+          },
+        },
+        {
+          name: "second",
+          configResolved(config) {
+            events.push(`second:${config.rules[0][0]}`);
+          },
+        },
+      ],
+      async configResolved(config) {
+        await Promise.resolve();
+        events.push(`user:${config.rules[0][0]}`);
+        config.rules = [...config.rules, ["user", { display: "block" }]];
+      },
+    });
+    await started;
+    const beforeRelease = [...events];
+    release();
+    const config = await pending;
+
+    expect(beforeRelease).toEqual(["first:start"]);
+    expect(events).toEqual(["first:start", "first:end", "second:after", "user:after"]);
+    expect(Object.keys(config.rulesStaticMap)).toEqual(["after", "user"]);
+    expect(config.rulesDynamic[0][0].source).toEqual("^tone:(.+)$");
+    expect(config.rulesSize).toEqual(3);
+  });
+
+  it("propagates rejected hooks without running subsequent hooks", async () => {
+    const failure = new Error("hook failed");
+    const rejected = Promise.reject(failure);
+    void rejected.catch(() => {});
+    const events: string[] = [];
+    const outcome = await resolveConfig({
+      presets: [{ name: "failed", configResolved: () => rejected }],
+      configResolved() {
+        events.push("user");
+      },
+    }).then(
+      () => undefined,
+      (error) => error,
+    );
+
+    expect(outcome).toEqual(failure);
+    expect(events).toEqual([]);
+  });
+
+  it("keeps synchronous hooks with ignored return values compatible", async () => {
+    const counts: number[] = [];
+    const config = await resolveConfig({
+      rules: [["added", { color: "red" }]],
+      configResolved: (config) => counts.push(config.rules.length),
+    });
+
+    expect(counts).toEqual([1]);
+    expect(config.rulesStaticMap.added?.[1]).toEqual({ color: "red" });
+  });
+
   it("rebuilds rule lookups after configResolved replaces rules", async () => {
     const replacementRules: Rule[] = [
       ["after", { color: "blue" }],

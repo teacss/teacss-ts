@@ -566,7 +566,11 @@ export interface ConfigBase<Theme extends object = object> {
   /**
    * Hook to modify the resolved config.
    *
-   * First presets runs first and the user config
+   * Hooks run sequentially in resolved preset order, then the user hook.
+   * Returned promises are awaited; a throw or rejection aborts resolution.
+   * Rule indexes are rebuilt after all hooks finish. Return values are ignored.
+   * The void callback type accepts async functions while preserving existing
+   * synchronous callbacks that return an ignored value.
    */
   configResolved?: (config: ResolvedConfig<Theme>) => void;
 

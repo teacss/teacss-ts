@@ -141,6 +141,13 @@ stringification, then emitted in expansion order only while the config remains
 current. Failed stringification does not consume warning deduplication.
 
 Generation may run rules concurrently, but output remains deterministic.
+Configuration `configResolved` hooks run sequentially in resolved preset order,
+then the user hook. Returned promises are awaited before rebuilding rule indexes;
+throws and rejections abort resolution without committing a failed candidate.
+Return values are ignored and hooks modify the supplied config directly. The
+existing void callback type retains compatibility with async functions and
+synchronous callbacks returning ignored values; config-event observers keep
+their separate post-commit diagnostic behavior.
 Rule, variant, and configuration-observer results capture a callable `then` once
 before asynchronous assimilation; synchronous results keep their fast path.
 Rule-generator results prefer an available async iterator without consulting

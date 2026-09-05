@@ -45,6 +45,61 @@ it("preserves the active configuration when setConfig fails", async () => {
   expect(Array.from(result.matched)).toEqual(["initial"]);
 });
 
+it("preserves the active configuration when an asynchronous configResolved hook rejects", async () => {
+  const initial: UserConfig = { rules: [["initial", { color: "blue" }]] };
+  const generator = await createGenerator(initial);
+  const previousConfig = generator.config;
+  const failure = new Error("broken hook");
+  const rejected = Promise.reject(failure);
+  void rejected.catch(() => {});
+  let events = 0;
+  generator.events.on("config", () => {
+    events++;
+  });
+
+  const outcome = await generator
+    .setConfig({
+      rules: [["next", { color: "red" }]],
+      configResolved: () => rejected,
+    })
+    .then(
+      () => undefined,
+      (error) => error,
+    );
+
+  expect(outcome).toEqual(failure);
+  expect(generator.config === previousConfig).toEqual(true);
+  expect(generator.userConfig).toEqual(initial);
+  expect(events).toEqual(0);
+  expect((await generator.generate(["initial", "next"], { minify: true, preflights: false })).css).toEqual(".initial{color:blue;}");
+});
+
+it("does not let a slow asynchronous configResolved hook overwrite a newer configuration", async () => {
+  let enter = () => {};
+  let release = () => {};
+  const started = new Promise<void>((resolve) => {
+    enter = resolve;
+  });
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator();
+  const slow = generator.setConfig({
+    async configResolved(config) {
+      enter();
+      await gate;
+      config.rules = [["slow", { color: "red" }]];
+    },
+  });
+
+  await started;
+  await generator.setConfig({ rules: [["fast", { color: "green" }]] });
+  release();
+  await slow;
+
+  expect((await generator.generate(["slow", "fast"], { minify: true, preflights: false })).css).toEqual(".fast{color:green;}");
+});
+
 it("prepares configuration and candidate extraction without mutating the live generator", async () => {
   const initial: UserConfig = {
     extractors: [{ name: "initial", extract: () => ["initial"] }],

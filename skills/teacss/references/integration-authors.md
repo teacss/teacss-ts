@@ -43,6 +43,9 @@ the package owning their reciper; duplicate instances break extension.
 
 ## Related Low-Level APIs
 
+`configResolved` awaits preset hooks in order, then the user hook. Failures
+abort; rule indexes rebuild after success.
+
 Custom CSS adapters can reuse the directive primitives:
 
 ```ts

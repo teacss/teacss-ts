@@ -85,6 +85,12 @@ terminators, and non-ASCII identifier characters such as NBSP.
 is still current. A successful commit preserves generator identity and reports
 observer failures as diagnostics.
 
+`configResolved(config)` hooks may be synchronous or asynchronous. Core awaits
+them sequentially in resolved preset order, then awaits the user hook, and
+rebuilds rule indexes afterward. Return values are ignored; modify `config`
+directly. A throw or rejection aborts resolution, so failed `setConfig()` calls
+leave the live configuration unchanged. Config-event observers remain separate.
+
 Themes are deep-merged only while they are plain objects. A non-plain theme is
 atomic; replace it, reset to a plain object with `{ $reset: true }`, or combine
 it through `extendTheme`.

@@ -308,7 +308,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     const hook = ownValue<UserConfig<Theme>["configResolved"]>(source, "configResolved");
     if (hook == null) continue;
     hasConfigResolvedHooks = true;
-    hook(resolved);
+    await hook(resolved);
   }
 
   // `configResolved` is explicitly allowed to modify the resolved config. Rules
