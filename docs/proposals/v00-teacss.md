@@ -268,7 +268,9 @@ the declaration, including for partial `getLayers()` reads; aliases and `null`
 opt-outs still apply. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one
 unsupported selector cannot invalidate another. This check distinguishes escaped
-class-name text from real pseudos after paired backslashes.
+class-name text from real pseudos after paired backslashes and recognizes CSS
+comments between a pseudo's colon and its vendor-prefixed name. Pseudo-like
+text inside comments and attribute strings does not disable merging.
 
 Unmatched output is silent by default. `unmatched: "warn" | "error"` enables
 near-miss diagnostics for candidates with a known or near-known prefix.

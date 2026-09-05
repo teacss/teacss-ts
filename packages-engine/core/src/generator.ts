@@ -511,17 +511,13 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
 // A selector list is discarded in full when any selector fails to parse, and
 // browsers reject other vendors' pseudos — merging a vendor-prefixed selector
 // with a plain one silently drops the plain rule. Such selectors never merge.
-// Skips escaped class-name text (`\:\:-moz-…`), matching only a real pseudo
-// position: an unescaped `:` followed by `-` and a letter (also the second
-// colon in `::`). Backslashes escape in pairs, so only an odd preceding run
-// escapes the colon. Search candidate positions rather than scanning each byte.
+// Consume escapes, strings, and comments whole so their contents cannot match
+// or repeatedly restart the search. A real pseudo starts with an unescaped `:`
+// followed by optional comments, `-`, and a letter (also the second colon in
+// `::`). Candidate comments stop at the first `*/`, even on a failed match.
 function hasFragileVendorPseudo(selector: string): boolean {
-  for (let index = selector.indexOf(":-"); index !== -1; index = selector.indexOf(":-", index + 2)) {
-    const code = selector.charCodeAt(index + 2) | 32;
-    if (code < 97 /* "a" */ || code > 122 /* "z" */) continue;
-    let start = index;
-    while (start > 0 && selector[start - 1] === "\\") start--;
-    if ((index - start) % 2 === 0) return true;
+  for (const [token] of selector.matchAll(/\\[\s\S]|(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1|\/\*[\s\S]*?(?:\*\/|$)|:(?:\/\*(?:[^*]|\*(?!\/))*\*\/)*-[a-z]/gi)) {
+    if (token[0] === ":") return true;
   }
   return false;
 }
