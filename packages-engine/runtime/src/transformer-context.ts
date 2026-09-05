@@ -204,6 +204,18 @@ class SwitchableMap<K, V> extends BetterMap<K, V> {
     return this.target.get(key);
   }
 
+  getOrInsert(key: K, defaultValue: V): V {
+    return this.getFallback(key, defaultValue);
+  }
+
+  getOrInsertComputed(key: K, callback: (key: K) => V): V {
+    if (typeof callback !== "function") throw new TypeError("Map callback must be callable");
+    if (this.has(key)) return this.get(key)!;
+    const value = callback((key as unknown) === 0 ? (0 as K) : key);
+    this.set(key, value);
+    return value;
+  }
+
   override has(key: K) {
     return this.target.has(key);
   }

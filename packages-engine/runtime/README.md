@@ -36,6 +36,9 @@ Failures in the diagnostic sink cannot fail a committed reload or interrupt
 module removal cleanup after an observer fails.
 Reload staging and cleanup preserve large error lists, including their order and
 object identity, without expanding them into function arguments.
+Map views exposed to transformers route `getOrInsert` and `getOrInsertComputed`
+to their current storage, including staged and detached contexts, rather than
+writing into the view's unused native Map storage.
 
 `getModuleOutput(ctx, id)` reads the latest successful full-pipeline output,
 including output from a module currently excluded by global content filtering.
