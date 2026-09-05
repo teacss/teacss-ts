@@ -110,8 +110,10 @@ running hooks or rollback of diagnostics already delivered while the input was c
 
 Selector merging isolates vendor-prefixed pseudo selectors, including those
 following escaped backslashes or comments after the colon, so unsupported
-pseudos cannot invalidate ordinary selectors. Pseudo-like text inside escaped
-class names, comments, and attribute strings can still merge.
+pseudos cannot invalidate ordinary selectors. Escaped vendor-name characters
+receive the same protection; escaped standard pseudo names can still merge.
+Pseudo-like text inside escaped class names, comments, and attribute strings
+can still merge.
 
 Structural subject and target conditions reject empty, CSS-whitespace-only, or
 comment-only attribute selectors such as `@.active[]` and `@_li[/**/]`.

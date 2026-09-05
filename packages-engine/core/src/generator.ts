@@ -511,13 +511,16 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
 // A selector list is discarded in full when any selector fails to parse, and
 // browsers reject other vendors' pseudos — merging a vendor-prefixed selector
 // with a plain one silently drops the plain rule. Such selectors never merge.
-// Consume escapes, strings, and comments whole so their contents cannot match
-// or repeatedly restart the search. A real pseudo starts with an unescaped `:`
-// followed by optional comments, `-`, and a letter (also the second colon in
-// `::`). Candidate comments stop at the first `*/`, even on a failed match.
+// Scan escapes, strings, and comments as whole tokens. Only the first two
+// decoded characters after a real colon matter: a hyphen and an ASCII letter.
+// Comments may precede the identifier, but cannot join its characters.
 function hasFragileVendorPseudo(selector: string): boolean {
-  for (const [token] of selector.matchAll(/\\[\s\S]|(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1|\/\*[\s\S]*?(?:\*\/|$)|:(?:\/\*(?:[^*]|\*(?!\/))*\*\/)*-[a-z]/gi)) {
-    if (token[0] === ":") return true;
+  let state = 0; // 1: colon, 2: leading hyphen
+  for (const [token, hex] of selector.matchAll(/\\(?:([\da-f]{1,6})(?:\r\n|[ \t\n\r\f])?|.)|(["'])(?:\\.|(?!\2)[^\\])*\2|\/\*.*?(?:\*\/|$)|[^:\\/"'-]+|./gis)) {
+    if (token.startsWith("/*") && state !== 2) continue;
+    const code = hex ? Number.parseInt(hex, 16) : token.charCodeAt(token[0] === "\\" ? 1 : 0);
+    if (state === 2 && (code | 32) >= 97 && (code | 32) <= 122) return true;
+    state = token === ":" ? 1 : state === 1 && code === 45 ? 2 : 0;
   }
   return false;
 }

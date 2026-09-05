@@ -271,6 +271,9 @@ unsupported selector cannot invalidate another. This check distinguishes escaped
 class-name text from real pseudos after paired backslashes and recognizes CSS
 comments between a pseudo's colon and its vendor-prefixed name. Pseudo-like
 text inside comments and attribute strings does not disable merging.
+Vendor detection reads escaped hyphens and letters, including bounded hex
+escapes and their CSS-whitespace terminators, without rewriting selector text.
+Escaped standard pseudo names and escaped class-name colons remain mergeable.
 
 Unmatched output is silent by default. `unmatched: "warn" | "error"` enables
 near-miss diagnostics for candidates with a known or near-known prefix.
