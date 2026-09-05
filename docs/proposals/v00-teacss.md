@@ -277,6 +277,8 @@ diagnostics are not canceled or rolled back.
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
+Public extraction preserves a supplied `CountableSet` in its return type; an
+omitted or undefined accumulator returns a plain `Set`.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
 including zero-count members and concurrent caller updates to unchanged tokens.
 Extraction also preserves explicitly authored zero-count membership when the

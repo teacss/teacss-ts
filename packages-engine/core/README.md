@@ -45,7 +45,10 @@ groups are preserved. This does not roll back failures from a custom `overwrite(
 `getPath(id)` removes the first `?` and everything after it, including any line
 terminators in the query. The path before it is preserved verbatim.
 
-`applyExtractors()` commits only changes made by successful extraction. Unchanged
+`applyExtractors()` returns the supplied accumulator. Passing a `CountableSet`
+preserves its counting methods in the inferred return type; omitting the
+accumulator or passing `undefined` creates and returns a plain `Set`.
+It commits only changes made by successful extraction. Unchanged
 `CountableSet` members and counts are left alone, including zero-count members
 and caller changes made while asynchronous extraction is pending.
 Explicit zero-count members returned or set by extractors are retained when the

@@ -1901,8 +1901,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return true;
   }
 
+  applyExtractors(code: string, id: string | undefined, extracted: CountableSet<string>): Promise<CountableSet<string>>;
   applyExtractors(code: string, id?: string, extracted?: Set<string>): Promise<Set<string>>;
-  applyExtractors(code: string, id?: string, extracted?: CountableSet<string>): Promise<CountableSet<string>>;
   async applyExtractors(code: string, id?: string, extracted: Set<string> | CountableSet<string> = new Set<string>()): Promise<Set<string> | CountableSet<string>> {
     return this.applyExtractorsCurrent(code, id, extracted);
   }

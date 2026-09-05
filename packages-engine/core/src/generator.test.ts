@@ -18,10 +18,23 @@ test("does not merge an extractor accumulator into itself", async () => {
   });
   const extracted = new CountableSet<string>();
 
-  await generator.applyExtractors("token", undefined, extracted);
+  const result = await generator.applyExtractors("token", undefined, extracted);
 
-  expect(extracted.getCount("token")).toEqual(1);
+  expect(result === extracted).toEqual(true);
+  expect(result.getCount("token")).toEqual(1);
 });
+
+function assertExtractionReturnTypes(generator: TeacssGenerator) {
+  const counted: Promise<CountableSet<string>> = generator.applyExtractors("source", "file.ts", new CountableSet<string>());
+  // @ts-expect-error Omitting the accumulator creates a plain Set.
+  const omitted: Promise<CountableSet<string>> = generator.applyExtractors("source");
+  // @ts-expect-error An explicit undefined accumulator also creates a plain Set.
+  const undefinedAccumulator: Promise<CountableSet<string>> = generator.applyExtractors("source", undefined, undefined);
+  // @ts-expect-error A plain Set does not gain counting methods.
+  const plain: Promise<CountableSet<string>> = generator.applyExtractors("source", undefined, new Set<string>());
+  void [counted, omitted, undefinedAccumulator, plain];
+}
+void assertExtractionReturnTypes;
 
 test("unchanged extraction preserves CountableSet membership and counts", async () => {
   const generator = await createGenerator({ extractorDefault: false });

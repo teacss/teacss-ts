@@ -138,5 +138,5 @@ to Core `generate()`: use a synchronous, side-effect-free boolean check. False
 rejects; refresh input before retrying. Callback errors propagate. Checks repeat
 across generation boundaries; they cannot undo running hooks or prior warnings.
 
-These APIs are for adapter authors; applications install and import the
-published adapter instead.
+`applyExtractors` preserves a supplied `CountableSet` return type;
+otherwise it returns a plain `Set`.
