@@ -248,7 +248,7 @@ text-color:red-500@>li@hover  # hovered classed subject
 
 Use `@::<name>` on the final styled element, for example `@::before`,
 `@::after`, `@::marker`, `@::placeholder`, `@::selection`, or `@::backdrop`.
-Supported structural chains such as `@::part(tab)::before` stay one condition.
+Chains such as `@::part(tab):hover::before` retain the part's state.
 
 ## Arbitrary Selectors and At-rules
 

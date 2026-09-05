@@ -1,3 +1,5 @@
+import { isValidPseudoClassSequence } from "./utils/selector-target";
+
 const LEGACY_PSEUDO_ELEMENTS = [":before", ":after", ":first-line", ":first-letter"] as const;
 
 function isIdentifierContinuation(char: string | undefined): boolean {
@@ -97,7 +99,7 @@ function pseudoElementName(value: string, index: number): { end: number; name: s
   return cursor === start ? undefined : { end: cursor, name: value.slice(start, cursor).toLowerCase() };
 }
 
-function nonEmptyFunctionalArgument(value: string, open: number, before: number): boolean {
+function nonEmptyFunctionalArgument(value: string, open: number, before: number, allowPseudoClasses: boolean): boolean {
   let depth = 0;
   let quote: string | undefined;
   for (let index = open; index < before; index++) {
@@ -124,8 +126,9 @@ function nonEmptyFunctionalArgument(value: string, open: number, before: number)
           .slice(open + 1, index)
           .replaceAll(/\/\*[\s\S]*?\*\//g, "")
           .trim();
-        const gap = value.slice(index + 1, before).replaceAll(/\/\*[\s\S]*?\*\//g, "");
-        return argument.length > 0 && gap.trim().length === 0;
+        const gap = value.slice(index + 1, before).trim();
+        const emptyGap = gap.replaceAll(/\/\*[\s\S]*?\*\//g, "").trim().length === 0;
+        return argument.length > 0 && (emptyGap || (allowPseudoClasses && isValidPseudoClassSequence(gap)));
       }
       if (depth < 0) return false;
     }
@@ -157,7 +160,7 @@ export function isSupportedTopLevelPseudoElementChain(value: string): boolean {
   const target = targetToken.name;
   if (source !== "part" && source !== "slotted") return false;
   if (value[sourceToken.index + 1] !== ":" || value[sourceToken.end] !== "(") return false;
-  if (!nonEmptyFunctionalArgument(value, sourceToken.end, targetToken.index)) return false;
+  if (!nonEmptyFunctionalArgument(value, sourceToken.end, targetToken.index, source === "part")) return false;
   if (target === "before" || target === "after" || target === "marker" || target === "placeholder" || target === "file-selector-button") return true;
   return source === "part" && (target === "first-line" || target === "first-letter");
 }

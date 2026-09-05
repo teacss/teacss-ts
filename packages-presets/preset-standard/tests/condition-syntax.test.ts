@@ -1,6 +1,12 @@
 import { describe } from "bun:test";
 import { assertMatched, assertRule } from "./testers";
 
+describe("states on part pseudo-element chains", () => {
+  assertRule("d:none@::part(tab):hover::before", String.raw`.d\:none\@\:\:part\(tab\)\:hover\:\:before::part(tab):hover::before{display:none;}`);
+  assertMatched("d:none@::part(tab):not(:active):hover::after", ["d:none@::part(tab):not(:active):hover::after"]);
+  assertMatched("d:none@::part(tab):hover@::before", ["d:none@::part(tab):hover@::before"]);
+});
+
 describe("comments between chained pseudo-elements", () => {
   assertMatched("d:none@::part(tab)/*gap*/::before", ["d:none@::part(tab)/*gap*/::before"]);
   assertMatched("d:none@::slotted(*)/*gap*/::after", ["d:none@::slotted(*)/*gap*/::after"]);

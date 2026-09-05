@@ -89,6 +89,9 @@ Condition splitting preserves CSS escapes and block comments outside brackets,
 so escaped `@` or punctuation inside comments cannot create condition boundaries.
 Supported `::part()` / `::slotted()` pseudo-element chains also allow intervening
 CSS comments, including when the chain spans separate condition segments.
+For `::part()`, intervening pseudo-classes remain on the part, as in
+`@::part(tab):hover::before`; this does not permit class/id/attribute insertions
+or extend the same state syntax to `::slotted()` chains.
 Target-selector validation ignores CSS comment contents, including inside
 functions and attributes; missing closing delimiters still leave tokens unmatched.
 

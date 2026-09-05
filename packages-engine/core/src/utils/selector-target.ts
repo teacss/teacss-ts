@@ -143,6 +143,25 @@ function consumeCompound(value: string, start: number): number | undefined {
   return parts > 0 ? index : undefined;
 }
 
+/** Internal structural check for pseudo-classes following an exposed part. */
+export function isValidPseudoClassSequence(value: string): boolean {
+  let index = skipComments(value, 0);
+  if (index === value.length) return false;
+  while (index < value.length) {
+    if (value[index] !== ":" || value[index + 1] === ":") return false;
+    const name = consumeIdentifier(value, index + 1);
+    if (name === undefined) return false;
+    index = name;
+    if (value[index] === "(") {
+      const end = consumeBalanced(value, index, "(", ")");
+      if (end === undefined) return false;
+      index = end;
+    }
+    index = skipComments(value, index);
+  }
+  return true;
+}
+
 /** True when `target` is one complex selector that can begin a compound. */
 export function isValidTargetSelector(target: string): boolean {
   if (!target) return false;

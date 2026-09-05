@@ -197,6 +197,20 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(() => resolveConditions(parseConditions(["::before/*gap*/::after"]))).toThrow(/at most one pseudo-element/);
   });
 
+  test("part pseudo-element chains preserve intervening pseudo-classes", () => {
+    expect(resolveConditions(parseConditions(["::part(tab):hover::before"])).resolved).toEqual([{ pseudoElement: "::part(tab):hover::before" }]);
+    expect(resolveConditions(parseConditions(["::part(tab)/*gap*/:not(:active):hover::after"])).resolved).toEqual([{ pseudoElement: "::part(tab)/*gap*/:not(:active):hover::after" }]);
+    expect(resolveConditions(parseConditions(["::part(tab):hover", "::before"])).resolved).toEqual([{ pseudoElement: "::part(tab):hover" }, { pseudoElement: "::before" }]);
+  });
+
+  test("part chain states cannot introduce another selector or an incomplete pseudo-class", () => {
+    expect(() => resolveConditions(parseConditions(["::part(tab).active::before"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions(["::part(tab)[open]::before"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions(["::part(tab):hover#active::before"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions(["::part(tab):123::before"]))).toThrow(/at most one pseudo-element/);
+    expect(() => resolveConditions(parseConditions(["::slotted(*):hover::before"]))).toThrow(/at most one pseudo-element/);
+  });
+
   test("requires part and slotted chain sources to use functional syntax", () => {
     expect(() => resolveConditions(parseConditions(["::part::before"]))).toThrow(/at most one pseudo-element/);
     expect(() => resolveConditions(parseConditions(["::slotted::after"]))).toThrow(/at most one pseudo-element/);
