@@ -176,7 +176,7 @@ function cloneNested<T>(value: T): T {
 export function clone<T>(val: T): T {
   if (Array.isArray(val)) {
     const out = Array.from({ length: val.length });
-    for (let index = val.length - 1; index >= 0; index--) out[index] = Object.hasOwn(val, index) ? cloneNested(val[index]) : undefined;
+    for (let index = out.length - 1; index >= 0; index--) out[index] = Object.hasOwn(val, index) ? cloneNested(val[index]) : undefined;
     return out as T;
   }
 

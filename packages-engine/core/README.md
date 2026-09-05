@@ -282,6 +282,8 @@ so getter-driven deletions cannot promote inherited items into merged config.
 CSS entry normalization checks ownership as entries are filtered. CSS value-list
 normalization snapshots own items once before classification and conversion,
 avoiding repeated top-level getters and retaining entry-tuple metadata.
+`clone()` uses the same captured array length for allocation and copying, retaining
+own `undefined` slots when source entries disappear during the reverse traversal.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.

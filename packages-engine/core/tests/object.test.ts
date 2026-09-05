@@ -334,6 +334,40 @@ describe("isObject", () => {
 });
 
 describe("clone", () => {
+  it("uses one array-length snapshot for allocation and copying", () => {
+    const values = [{ value: 1 }, { value: 2 }];
+    let lengthReads = 0;
+    const source = new Proxy(values, {
+      get(target, key, receiver) {
+        if (key === "length") return ++lengthReads === 1 ? 2 : 1;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+
+    const result = clone(source);
+
+    expect(result).toEqual([{ value: 1 }, { value: 2 }]);
+    expect(lengthReads).toEqual(1);
+    expect(result[0] === values[0]).toEqual(false);
+    expect(result[1] === values[1]).toEqual(false);
+  });
+
+  it("keeps deleted earlier array slots undefined instead of cloning inherited values", () => {
+    const source: ({ value: number } | undefined)[] = [{ value: 1 }, { value: 2 }];
+    Object.setPrototypeOf(source, Object.assign([], { 0: { value: 99 } }));
+    Object.defineProperty(source, "1", {
+      get() {
+        Reflect.deleteProperty(source, "0");
+        return { value: 2 };
+      },
+    });
+
+    const result = clone(source);
+
+    expect(result).toEqual([undefined, { value: 2 }]);
+    expect(Object.hasOwn(result, 0)).toEqual(true);
+  });
+
   it("deep clones nested objects", () => {
     const src = { a: 1, nested: { b: 2 } };
     const out = clone(src);
