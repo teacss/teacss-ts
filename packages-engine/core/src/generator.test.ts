@@ -2949,6 +2949,55 @@ test("CSS materialization snapshots layer metadata before partitioning", async (
   expect(layerReads).toEqual(1);
 });
 
+test("CSS materialization ignores inherited descriptor values", async () => {
+  const generator = await createGenerator();
+  const meta = {
+    get layer() {
+      return "utilities";
+    },
+  };
+  generator.cache.set("probe", [[0, ".probe", "color:red;", undefined, meta, undefined, undefined]]);
+  const previous = Object.getOwnPropertyDescriptor(Object.prototype, "value");
+  let css: string | undefined;
+
+  try {
+    Object.defineProperty(Object.prototype, "value", { configurable: true, value: "injected", writable: true });
+    const result = await generator.generate(["probe"], { minify: true, preflights: false });
+    css = result.getLayer("utilities");
+  } finally {
+    delete (Object.prototype as { value?: unknown }).value;
+    if (previous) Object.defineProperty(Object.prototype, "value", previous);
+  }
+
+  expect(css).toEqual(".probe{color:red;}");
+});
+
+test("direct parsing preserves accessor metadata under descriptor-value pollution", async () => {
+  const generator = await createGenerator();
+  const meta = {
+    get layer() {
+      return "utilities";
+    },
+  };
+  generator.cache.set("probe", [[0, ".probe", "color:red;", undefined, meta, undefined, undefined]]);
+  const previous = Object.getOwnPropertyDescriptor(Object.prototype, "value");
+  let layer: string | undefined;
+  let getter: unknown;
+
+  try {
+    Object.defineProperty(Object.prototype, "value", { configurable: true, value: "injected", writable: true });
+    const result = await generator.parseToken("probe");
+    layer = result?.[0][4]?.layer;
+    getter = Object.getOwnPropertyDescriptor(result![0][4]!, "layer")?.get;
+  } finally {
+    delete (Object.prototype as { value?: unknown }).value;
+    if (previous) Object.defineProperty(Object.prototype, "value", previous);
+  }
+
+  expect(layer).toEqual("utilities");
+  expect(getter).toEqual(Object.getOwnPropertyDescriptor(meta, "layer")?.get);
+});
+
 test("CSS materialization snapshots each metadata descriptor once", async () => {
   let descriptorReads = 0;
   const metadata = new Proxy(

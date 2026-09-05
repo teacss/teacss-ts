@@ -285,6 +285,8 @@ boolean flags or optional true options expose the `Set | Map` result union.
 Multi-result variants filter each blocklisted matcher before rule matching or
 shortcut expansion; allowed siblings still generate, and wholly blocked tokens
 remain excluded from unmatched diagnostics.
+Rule-metadata copies ignore inherited descriptor fields and use prototype-free
+descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
 including zero-count members and concurrent caller updates to unchanged tokens.
 Extraction also preserves explicitly authored zero-count membership when the

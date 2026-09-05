@@ -1665,14 +1665,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             descriptor = {
               configurable: !!descriptor.configurable,
               enumerable: !!descriptor.enumerable,
-              value: "value" in descriptor ? descriptor.value : Reflect.get(sourceMeta, key),
+              value: Object.hasOwn(descriptor, "value") ? descriptor.value : Reflect.get(sourceMeta, key),
               writable: true,
             };
           }
-          if ((key === "prefix" || key === "autocomplete") && "value" in descriptor && Array.isArray(descriptor.value)) {
+          if ((key === "prefix" || key === "autocomplete") && Object.hasOwn(descriptor, "value") && Array.isArray(descriptor.value)) {
             descriptor = { ...descriptor, value: [...toArray(descriptor.value)] };
           }
-          descriptors[key] = descriptor;
+          descriptors[key] = Object.assign(Object.create(null), descriptor);
         }
         meta = Object.defineProperties(Object.create(null), descriptors);
       }

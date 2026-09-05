@@ -169,6 +169,8 @@ neither resolved nor unrecognized conditions can leak between old and live
 configurations. Live configuration revisions still invalidate their cache.
 Copied contexts exposed by `parseToken()`, extended-info data, and preflight
 utilities retain that configuration binding when reused with Core methods.
+Copied rule metadata uses own descriptor fields and prototype-free descriptors,
+so ambient descriptor properties cannot replace accessors or redirect layers.
 
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline
