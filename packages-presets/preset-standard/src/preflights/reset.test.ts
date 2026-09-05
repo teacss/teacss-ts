@@ -19,6 +19,24 @@ function declarations(selector: string, css = resetPreflightCSS) {
 }
 
 describe("preflightReset", () => {
+  it("lets fieldsets shrink within their container without changing control behavior", () => {
+    expect(declarations(":where(fieldset)")).toEqual({ "min-inline-size": "0" });
+  });
+
+  it("inherits file button typography without removing its native appearance", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const result = await generator.generate("", { minify: true, safelist: false });
+    const expected = {
+      font: "inherit",
+      "font-feature-settings": "inherit",
+      "font-variation-settings": "inherit",
+      "letter-spacing": "inherit",
+      color: "inherit",
+    };
+    expect(declarations(":where(input)::file-selector-button")).toEqual(expected);
+    expect(declarations(":where(input)::file-selector-button", result.getLayer("preflights"))).toEqual(expected);
+  });
+
   it("restores hidden elements without suppressing until-found discovery", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
     const result = await generator.generate("", { minify: true, safelist: false });

@@ -28,6 +28,10 @@ const markup = `
   <section id="until-found-uppercase" hidden="UNTIL-FOUND"><p>Case-insensitive hidden content</p></section>
   <table id="table"><tr><th>Header</th><td>Cell</td></tr></table>
   <section id="controls">
+    <div style="width:160px"><fieldset id="fieldset"><legend>Details</legend><label>Wide input <input style="width:320px"></label></fieldset></div>
+    <fieldset disabled><legend>Disabled group</legend><input id="fieldset-disabled" aria-label="Disabled group input"></fieldset>
+    <label>File <input id="file" type="file" style="letter-spacing:2px"></label>
+    <label>Styled file <input id="styled-file" type="file" class="font-size:24px@::file-selector-button"></label>
     <label>Name <input id="input" placeholder="Native text input"></label>
     <label>Choice <select id="select"><option>Native select</option></select></label>
     <label>Notes <textarea id="textarea">Editable</textarea></label>
@@ -76,6 +80,11 @@ function checkBrowser() {
   check("table borders collapse", style("table").borderCollapse === "collapse");
   check("code uses theme mono without shrinking", style("code").fontFamily === "monospace" && style("code").fontSize === "20px");
   check("input inherits font", style("input").fontSize === "20px" && style("input").fontFamily === "Arial");
+  check("fieldset can shrink below its content width", element("fieldset").getBoundingClientRect().width === 160 && style("fieldset").minInlineSize === "0px");
+  check("fieldset keeps native disabled behavior", element("fieldset-disabled").matches(":disabled"));
+  check("file button inherits typography", style("file", "::file-selector-button").fontSize === "20px" && style("file", "::file-selector-button").fontFamily === "Arial" && style("file", "::file-selector-button").letterSpacing === "2px");
+  check("file button keeps native appearance", style("file", "::file-selector-button").appearance !== "none");
+  check("file button utilities win", style("styled-file", "::file-selector-button").fontSize === "24px");
   check("select inherits font", style("select").fontSize === "20px");
   check("textarea inherits font", style("textarea").fontSize === "20px");
   check("button inherits font", style("button").fontSize === "20px");

@@ -27,6 +27,12 @@ preset name, or configuration field is required: `@preset "standard"` enables it
 Native appearance, keyboard focus outlines, disabled state, and disclosure
 behavior remain available. This is not a brand theme or a global motion policy.
 
+File-selector buttons also inherit the input's font, font settings, letter
+spacing, and color without resetting their native border, background, or
+appearance. Fieldsets use `min-inline-size: 0` instead of the native intrinsic
+minimum, allowing their boxes to shrink in narrow layouts. This does not wrap
+or resize oversized descendants; keep the appropriate content-sizing rules.
+
 ## Migrating a site
 
 Remove only site-level declarations that exactly duplicate the new baseline.

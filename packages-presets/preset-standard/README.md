@@ -58,6 +58,9 @@ Use utilities or the Articles preset to author their visible presentation.
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
 Dialogs retain native auto-margin centering after the universal spacing reset.
+File-selector buttons inherit input typography and color while keeping native
+appearance. Fieldsets use `min-inline-size: 0` so their boxes can shrink inside
+narrow containers; oversized descendants still need responsive sizing.
 Hidden elements remain hidden despite media/summary display resets, while
 `hidden="until-found"` (case-insensitive) retains native discovery behavior.
 Explicit display utilities can still override this low-specificity baseline.

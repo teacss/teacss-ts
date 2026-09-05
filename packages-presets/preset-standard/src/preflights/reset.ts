@@ -151,6 +151,20 @@ const css = `
   font-weight: bolder;
 }
 
+/* The UA styles this button separately from its input; keep its native affordance. */
+:where(input)::file-selector-button {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* The native min-content minimum otherwise prevents responsive fieldsets from shrinking. */
+:where(fieldset) {
+  min-inline-size: 0;
+}
+
 /* Keep element display resets from revealing hidden content. Leave until-found to the UA. */
 :where([hidden]:not([hidden="until-found" i])) {
   display: none;

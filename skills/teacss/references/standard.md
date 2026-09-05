@@ -239,16 +239,17 @@ another bare token from a CSS keyword. One dynamic family exists:
 
 ## Preflight
 
-Low-specificity reset: border-box, zero spacing, solid zero-width element/pseudo
-borders, root type. Headings inherit size/weight;
-links inherit color/decoration; lists lose markers; media is block; images/videos
-fit. Tables, rules, mono/control type are normalized. Small: 80%; sub/sup: 75%
-with zero line-height; titled abbr: dotted underline; progress: baseline;
-dialog: auto margins. Native appearance, focus, disabled/disclosure behavior,
-and hidden uncontrolled audio remain. `hidden` stays hidden; `until-found`
-(case-insensitive) retains native discovery. Display utilities can override.
+Low-specificity reset: border-box, zero spacing, solid zero-width borders,
+root type. Headings inherit size/weight; links inherit color/decoration; lists
+lose markers; media is block; images/videos fit. Tables, rules, mono/control
+type are normalized. Small: 80%; sub/sup: 75%, zero line-height; titled abbr:
+dotted underline; progress: baseline; dialog: auto margins. File buttons inherit
+input type/color; fieldsets can shrink (size children separately).
+Native appearance, focus, disabled/disclosure behavior remain. Uncontrolled
+audio and `hidden` stay hidden; case-insensitive `until-found` keeps discovery.
+Display utilities can override.
 
-Style with utilities or Articles. Marker-free lists need
+Use utilities or Articles. Marker-free lists need
 `role="list"` for Safari/VoiceOver. Brand colors/motion stay local;
 element-local `reset-*` classes belong to Shortcuts.
 
