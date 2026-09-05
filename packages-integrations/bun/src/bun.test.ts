@@ -826,8 +826,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
         },
       );
 
-      writeFileSync(source, '<div class="m:2"></div>\n');
-      await waitFor(() => callbackStarted, "the in-flight error callback");
+      await rewriteUntilObserved(source, '<div class="m:2"></div>\n', () => callbackStarted, "the in-flight error callback");
 
       let firstDisposed = false;
       let secondDisposed = false;
@@ -884,8 +883,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
         },
       );
 
-      writeFileSync(source, '<div class="m:2"></div>\n');
-      await waitFor(() => callbackDisposeStarted, "the onBuild callback disposal");
+      await rewriteUntilObserved(source, '<div class="m:2"></div>\n', () => callbackDisposeStarted, "the onBuild callback disposal");
       await waitFor(() => callbackDisposed, "the onBuild callback to finish disposal");
 
       expect(session.version).toEqual(2);
@@ -937,8 +935,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
         },
       );
 
-      writeFileSync(source, '<div class="m:2"></div>\n');
-      await waitFor(() => callbackStarted, "the in-flight onError callback");
+      await rewriteUntilObserved(source, '<div class="m:2"></div>\n', () => callbackStarted, "the in-flight onError callback");
       const externalDisposal = session.dispose().then(() => {
         externalDisposed = true;
       });
@@ -992,8 +989,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
         },
       );
 
-      writeFileSync(source, '<div class="m:2"></div>\n');
-      await waitFor(() => buildCalls >= 2, "the in-flight build");
+      await rewriteUntilObserved(source, '<div class="m:2"></div>\n', () => buildCalls >= 2, "the in-flight build");
       const disposal = session.dispose();
       releaseBuild?.();
       await disposal;
