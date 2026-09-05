@@ -44,25 +44,25 @@ composition.
 
 ## Grouping
 
-Distribute one condition chain with semicolon-separated utilities:
+Share conditions across `;`-separated utilities:
 
 ```txt
 {bg-color:red-500;text-color:white;p:4}@hover
 ```
 
-This expands to:
+Result:
 
 ```txt
 bg-color:red-500@hover text-color:white@hover p:4@hover
 ```
 
-A group body may hold another group. The outer chain lands after the inner one:
+Nested groups append outer conditions after inner ones:
 
 ```txt
 {p:4;{m:2}@hover}@md
 ```
 
-This expands to:
+Result:
 
 ```txt
 p:4@md m:2@hover@md
@@ -72,7 +72,8 @@ Groups nest five levels deep. Past that, scanned source drops the outermost
 condition chain with no diagnostic, and `@apply` reports the leftover group as an
 unmatched token.
 
-The group emits no CSS itself. Do not use spaces as group separators.
+Groups emit no CSS; separate members with `;`, not spaces.
+Groups preserve escaped condition punctuation such as `\;`.
 
 ## Source Scanning
 

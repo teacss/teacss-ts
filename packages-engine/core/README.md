@@ -36,6 +36,10 @@ The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so
 host expressions are not mistaken for TeaCSS groups.
 
+Group expansion preserves CSS escapes in conditions, including escaped `;`,
+commas, and brackets. They remain part of each member's condition instead of
+ending a group, splitting its members, or swallowing following classes.
+
 The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
 accept a `MagicStringLike` buffer. They check all target ranges against the
 original source before writing, so a pre-existing overlapping edit or unreadable

@@ -113,6 +113,9 @@ Groups may nest up to five levels and work in scanned classes, explicit token
 lists, programmatic safelists (including callbacks), shortcuts, `@apply`, and compile-class.
 Each enclosing condition is appended to every nested member, not just the last:
 `{{p:4;m:2}@hover}@md` becomes `p:4@hover@md m:2@hover@md`.
+Group scans preserve CSS escapes outside literal brackets too: escaped condition
+punctuation is neither a member separator nor a group/suffix boundary, including
+when an expanded inner group is read again by its enclosing group.
 
 Extraction splits on whitespace only outside attached literal regions.
 Unquoted HTML `class` attributes are supported; JSX and TSX braces remain host

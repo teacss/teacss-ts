@@ -23,7 +23,7 @@ interface LiteralState {
   quote?: string;
 }
 
-/** Consume a delimiter/string character that is protected inside `()` / `[]`. */
+/** Consume CSS escapes, or delimiter/string characters protected inside `()` / `[]`. */
 function consumeLiteral(code: string, index: number, state: LiteralState): number | undefined {
   const ch = code[index];
   if (state.blockComment) {
@@ -46,7 +46,7 @@ function consumeLiteral(code: string, index: number, state: LiteralState): numbe
     state.quote = ch;
     return index;
   }
-  if (state.closers.length > 0 && ch === "\\") return index + 1;
+  if (ch === "\\") return index + 1;
   if (ch === "(" || ch === "[") {
     appendOwn(state.closers, ch === "(" ? ")" : "]");
     return index;
