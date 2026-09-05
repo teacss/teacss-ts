@@ -310,6 +310,9 @@ Metadata prefix/autocomplete arrays and copied context handler arrays also
 recheck item ownership while reading, excluding inherited items exposed by getters.
 Configuration shortcut parsing, preset and rule prefix copies, and rule-list
 cloning use own-slot reads too, including rule-index rebuilds after config hooks.
+Top-level and child preset lists use own-slot flattening for both list and
+group entries. `mergeConfigs()` rechecks input ownership after reading each
+configuration, so earlier getters cannot introduce inherited presets or configs.
 
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline

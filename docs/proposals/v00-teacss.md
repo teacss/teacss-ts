@@ -476,6 +476,9 @@ exclude inherited items exposed by earlier getters without altering descriptors.
 Configuration shortcut parsing and preset/rule prefix copying also recheck own
 slots. Initial rule-list copies and post-hook index rebuilds share the same
 own-entry cloning path, preventing inherited rules from becoming registrations.
+Top-level and child preset lists flatten only own list/group items. Configuration
+merging likewise rechecks input slots after earlier field getters, preventing
+inherited presets or configurations from being loaded or merged.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

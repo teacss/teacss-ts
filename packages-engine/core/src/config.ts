@@ -138,7 +138,7 @@ async function resolvePresetsWithin<Theme extends object>(preset: PresetOrFactor
   const root = await resolvePresetWithTracking(preset, track);
   const childPresets = ownValue<NonNullable<Preset<Theme>["presets"]>>(root, "presets");
   if (!childPresets) return [root];
-  const children = toArray(childPresets).flatMap((child): PresetOrFactoryAwaitable<Theme>[] => (Array.isArray(child) ? toArray(child) : [child]));
+  const children = Array.from(ownArrayValues(toArray(childPresets)), (child): PresetOrFactoryAwaitable<Theme>[] => (Array.isArray(child) ? [...ownArrayValues(child)] : [child])).flat();
   const nested = (await Promise.all(children.map((child) => resolvePresetsWithin(child, nextAncestors)))).flat();
   return [root, ...nested];
 }
@@ -204,15 +204,8 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
 export async function resolveConfig<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<ResolvedConfig<Theme>> {
   const config = mergeDefinedConfig(defaults, userConfig);
   const configuredPresets = ownValue<NonNullable<UserConfig<Theme>["presets"]>>(config, "presets") ?? [];
-  const rawPresets = uniqueNamed(
-    (
-      await Promise.all(
-        toArray(configuredPresets)
-          .flatMap((entry) => toArray(entry))
-          .map((preset) => resolvePresets(preset)),
-      )
-    ).flat(),
-  );
+  const presets = Array.from(ownArrayValues(toArray(configuredPresets)), (entry) => [...ownArrayValues(toArray(entry))]).flat();
+  const rawPresets = uniqueNamed((await Promise.all(presets.map(resolvePresets))).flat());
 
   const presetOrders = Array.from(rawPresets, (preset) => ({
     enforce: ownValue<Preset<Theme>["enforce"]>(preset, "enforce"),
@@ -387,53 +380,51 @@ function normalizeMergeCli(cli: NonNullable<UserConfig["cli"]>): NonNullable<Use
 
 export function mergeConfigs<Theme extends object = object>(configs: UserConfig<Theme>[]): UserConfig<Theme> {
   const maybeArrays = ["shortcuts", "preprocess", "postprocess", "extendTheme", "separators"];
-  const config = toArray(configs)
-    .map((config) =>
-      Object.entries(config).reduce<UserConfig<Theme>>((acc, [key, value]) => {
-        if (value === undefined) return acc;
-        const normalized = key === "autocomplete" && value ? normalizeMergeAutocomplete(value) : key === "cli" && value ? normalizeMergeCli(value) : maybeArrays.includes(key) ? toArray(value) : value;
-        return { ...acc, [key]: normalized };
-      }, {}),
-    )
-    .reduce<UserConfig<Theme>>((earlier, later) => {
-      const autocompleteA = ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(earlier, "autocomplete");
-      const autocompleteB = ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(later, "autocomplete");
-      const contentA = ownValue<NonNullable<UserConfig<Theme>["content"]>>(earlier, "content");
-      const contentB = ownValue<NonNullable<UserConfig<Theme>["content"]>>(later, "content");
-      const extractorDefaultA = ownValue<UserConfig<Theme>["extractorDefault"]>(earlier, "extractorDefault");
-      const extractorDefaultB = ownValue<UserConfig<Theme>["extractorDefault"]>(later, "extractorDefault");
-      const themeA = ownValue<Theme>(earlier, "theme");
-      const themeB = ownValue<Theme>(later, "theme");
-      const a = { ...earlier };
-      const b = { ...later };
-      delete a.autocomplete;
-      delete a.content;
-      delete a.extractorDefault;
-      delete a.theme;
-      delete b.autocomplete;
-      delete b.content;
-      delete b.extractorDefault;
-      delete b.theme;
-      const c = mergeDeep<UserConfig<Theme>>(a, b, true);
+  const config = Array.from(ownArrayValues(configs), (config) =>
+    Object.entries(config).reduce<UserConfig<Theme>>((acc, [key, value]) => {
+      if (value === undefined) return acc;
+      const normalized = key === "autocomplete" && value ? normalizeMergeAutocomplete(value) : key === "cli" && value ? normalizeMergeCli(value) : maybeArrays.includes(key) ? toArray(value) : value;
+      return { ...acc, [key]: normalized };
+    }, {}),
+  ).reduce<UserConfig<Theme>>((earlier, later) => {
+    const autocompleteA = ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(earlier, "autocomplete");
+    const autocompleteB = ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(later, "autocomplete");
+    const contentA = ownValue<NonNullable<UserConfig<Theme>["content"]>>(earlier, "content");
+    const contentB = ownValue<NonNullable<UserConfig<Theme>["content"]>>(later, "content");
+    const extractorDefaultA = ownValue<UserConfig<Theme>["extractorDefault"]>(earlier, "extractorDefault");
+    const extractorDefaultB = ownValue<UserConfig<Theme>["extractorDefault"]>(later, "extractorDefault");
+    const themeA = ownValue<Theme>(earlier, "theme");
+    const themeB = ownValue<Theme>(later, "theme");
+    const a = { ...earlier };
+    const b = { ...later };
+    delete a.autocomplete;
+    delete a.content;
+    delete a.extractorDefault;
+    delete a.theme;
+    delete b.autocomplete;
+    delete b.content;
+    delete b.extractorDefault;
+    delete b.theme;
+    const c = mergeDeep<UserConfig<Theme>>(a, b, true);
 
-      if (autocompleteA || autocompleteB) {
-        Object.defineProperty(c, "autocomplete", { configurable: true, enumerable: true, value: mergeAutocompleteOptions(autocompleteA, autocompleteB), writable: true });
-      }
+    if (autocompleteA || autocompleteB) {
+      Object.defineProperty(c, "autocomplete", { configurable: true, enumerable: true, value: mergeAutocompleteOptions(autocompleteA, autocompleteB), writable: true });
+    }
 
-      if (themeA || themeB) {
-        Object.defineProperty(c, "theme", { configurable: true, enumerable: true, value: mergeThemes([themeA, themeB]), writable: true });
-      }
+    if (themeA || themeB) {
+      Object.defineProperty(c, "theme", { configurable: true, enumerable: true, value: mergeThemes([themeA, themeB]), writable: true });
+    }
 
-      if (contentA || contentB) {
-        Object.defineProperty(c, "content", { configurable: true, enumerable: true, value: mergeContentOptions([contentA || {}, contentB || {}]), writable: true });
-      }
+    if (contentA || contentB) {
+      Object.defineProperty(c, "content", { configurable: true, enumerable: true, value: mergeContentOptions([contentA || {}, contentB || {}]), writable: true });
+    }
 
-      if (extractorDefaultA !== undefined || extractorDefaultB !== undefined) {
-        defineOwnValue(c, "extractorDefault", extractorDefaultB === undefined ? extractorDefaultA : extractorDefaultB);
-      }
+    if (extractorDefaultA !== undefined || extractorDefaultB !== undefined) {
+      defineOwnValue(c, "extractorDefault", extractorDefaultB === undefined ? extractorDefaultA : extractorDefaultB);
+    }
 
-      return c;
-    }, {});
+    return c;
+  }, {});
   return config;
 }
 

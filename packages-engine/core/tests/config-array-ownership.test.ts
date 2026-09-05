@@ -1,5 +1,90 @@
 import { expect, it } from "bun:test";
-import { createGenerator, type Rule, resolveConfig, resolvePreset, resolveShortcuts, type StaticShortcut } from "@teacss/core";
+import { createGenerator, mergeConfigs, type Preset, type Rule, resolveConfig, resolvePreset, resolvePresets, resolveShortcuts, type StaticShortcut, type UserConfig } from "@teacss/core";
+
+it("continues rejecting an explicit undefined child preset", async () => {
+  await expect(resolvePresets({ name: "root", presets: [undefined as never] })).rejects.toThrow("Invalid TeaCSS preset: expected an object, received undefined.");
+});
+
+it("continues omitting an undefined top-level preset entry", async () => {
+  expect((await resolveConfig({ presets: [undefined as never] })).presets).toEqual([]);
+});
+
+it("does not resolve inherited top-level presets exposed by an earlier getter", async () => {
+  const first: Preset = { name: "own" };
+  const presets: Preset[] = [first, { name: "removed" }];
+  Object.setPrototypeOf(presets, Object.assign([], { 1: { name: "inherited" } }));
+  Object.defineProperty(presets, "0", {
+    get() {
+      Reflect.deleteProperty(presets, "1");
+      return first;
+    },
+  });
+
+  const config = await resolveConfig({ presets });
+  expect(config.presets.length).toEqual(1);
+  expect(config.presets[0].name).toEqual("own");
+});
+
+it("does not resolve inherited items in a top-level preset group", async () => {
+  const first: Preset = { name: "own" };
+  const group: Preset[] = [first, { name: "removed" }];
+  Object.setPrototypeOf(group, Object.assign([], { 1: { name: "inherited" } }));
+  Object.defineProperty(group, "0", {
+    get() {
+      Reflect.deleteProperty(group, "1");
+      return first;
+    },
+  });
+
+  const config = await resolveConfig({ presets: [group] });
+  expect(config.presets.length).toEqual(1);
+  expect(config.presets[0].name).toEqual("own");
+});
+
+it("does not resolve inherited child presets exposed by an earlier getter", async () => {
+  const first: Preset = { name: "own" };
+  const presets: Preset[] = [first, { name: "removed" }];
+  Object.setPrototypeOf(presets, Object.assign([], { 1: { name: "inherited" } }));
+  Object.defineProperty(presets, "0", {
+    get() {
+      Reflect.deleteProperty(presets, "1");
+      return first;
+    },
+  });
+
+  const resolved = await resolvePresets({ name: "root", presets });
+  expect(resolved.length).toEqual(2);
+  expect(resolved[1].name).toEqual("own");
+});
+
+it("does not resolve inherited items in a child preset group", async () => {
+  const first: Preset = { name: "own" };
+  const group: Preset[] = [first, { name: "removed" }];
+  Object.setPrototypeOf(group, Object.assign([], { 1: { name: "inherited" } }));
+  Object.defineProperty(group, "0", {
+    get() {
+      Reflect.deleteProperty(group, "1");
+      return first;
+    },
+  });
+
+  const resolved = await resolvePresets({ name: "root", presets: [group] });
+  expect(resolved.length).toEqual(2);
+  expect(resolved[1].name).toEqual("own");
+});
+
+it("does not merge inherited configurations exposed by an earlier field getter", () => {
+  const first: UserConfig = {
+    get separators() {
+      Reflect.deleteProperty(configs, "1");
+      return [":"];
+    },
+  };
+  const configs: UserConfig[] = [first, { separators: ["removed"] }];
+  Object.setPrototypeOf(configs, Object.assign([], { 1: { separators: ["inherited"] } }));
+
+  expect(mergeConfigs(configs).separators).toEqual([":"]);
+});
 
 it("does not resolve inherited shortcuts exposed by an earlier getter", () => {
   const first: StaticShortcut = ["own", "color:red"];
