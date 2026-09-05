@@ -8,6 +8,7 @@ import { extensionValue } from "./extension-internal";
 import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
 import { appendOwnArrayValue as appendOwn } from "./literal-internal";
+import { defineOwnValue } from "./property-internal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
 import type {
@@ -238,7 +239,7 @@ function prependOwn<T>(target: T[], value: T): void {
       delete target[index];
     }
   }
-  Object.defineProperty(target, 0, { configurable: true, enumerable: true, value, writable: true });
+  defineOwnValue(target, 0, value);
 }
 
 function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
@@ -359,7 +360,7 @@ async function mapWithConcurrency<Input, Output>(values: readonly Input[], concu
       const index = nextIndex++;
       try {
         const value = await transform(values[index]);
-        Object.defineProperty(results, index, { configurable: true, enumerable: true, value, writable: true });
+        defineOwnValue(results, index, value);
       } catch (error) {
         stopped = true;
         throw error;
@@ -940,12 +941,7 @@ function captureRuleSnapshot<Theme extends object>(rules: readonly Rule<Theme>[]
       metaSnapshot: captureMutableValue(meta, undefined, { functionsByIdentity: true, ignoreRegExpLastIndex: true }),
       rule,
     };
-    Object.defineProperty(snapshots, index, {
-      configurable: true,
-      enumerable: true,
-      value: snapshot,
-      writable: true,
-    });
+    defineOwnValue(snapshots, index, snapshot);
   }
   return snapshots;
 }
