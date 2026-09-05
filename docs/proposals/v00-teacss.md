@@ -145,6 +145,9 @@ The deprecated constructor shares one lazy initialization attempt among waiting
 calls. Failure rejects those calls and releases the attempt so a later operation
 can retry; it never schedules a background retry. `createGenerator()` remains
 the recommended entrypoint.
+Initial rule snapshots are captured before publishing live config. A snapshot
+failure leaves the generator uninitialized and retryable; reentrant replacement
+during capture is preserved without an obsolete initialization event.
 Explicit replacement preparation does not initialize the old constructor
 configuration; `setConfig()` can recover from an invalid initial configuration,
 and `prepareConfig()` keeps an uninitialized live generator untouched.

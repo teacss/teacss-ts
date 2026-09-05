@@ -1829,16 +1829,19 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   protected async ensureInitialized(): Promise<void> {
     if (this.config) return;
     if (!this._initialization) {
-      this._initialization = (async () => {
-        const config = await resolveConfig(this.userConfig, this.defaults);
-        if (this.config) return;
-        this.config = config;
-        this._indexedRules = config.rules;
-        this._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
-        this.dispatchConfig(config);
-      })().finally(() => {
-        this._initialization = undefined;
-      });
+      this._initialization = resolveConfig(this.userConfig, this.defaults)
+        .then((config) => {
+          if (this.config) return;
+          const rules = config.rules;
+          const snapshot = captureRuleSnapshot(rules);
+          // Snapshot reads may fail or commit a replacement through user code.
+          if (this.config) return;
+          this.config = config;
+          this._indexedRules = rules;
+          this._indexedRuleSnapshot = snapshot;
+          this.dispatchConfig(config);
+        })
+        .finally(() => (this._initialization = undefined));
     }
     await this._initialization;
   }

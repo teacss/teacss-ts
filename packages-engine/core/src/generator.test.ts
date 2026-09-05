@@ -3790,6 +3790,62 @@ test("generation retries when the config changes during synchronous materializat
   expect(result.css).toEqual(".changing{color:blue;}");
 });
 
+test("lazy initialization does not publish config when capturing rule state fails", async () => {
+  let attempts = 0;
+  let fail = true;
+  let events = 0;
+  const failure = new Error("rule snapshot failed");
+  const body = new Proxy(() => ({ color: "blue" }), {
+    ownKeys(target) {
+      if (fail) throw failure;
+      return Reflect.ownKeys(target);
+    },
+  });
+  const generator = new TeacssGenerator({
+    rules: [[/^ready$/, body]],
+    configResolved() {
+      attempts++;
+    },
+  });
+  generator.events.on("config", () => {
+    events++;
+  });
+
+  await expect(generator.generate(["ready"], { preflights: false })).rejects.toThrow(failure);
+
+  expect(generator.config === undefined).toEqual(true);
+  expect(events).toEqual(0);
+  fail = false;
+  expect((await generator.generate(["ready"], { minify: true, preflights: false })).css).toEqual(".ready{color:blue;}");
+  expect(attempts).toEqual(2);
+  expect(events).toEqual(1);
+});
+
+test("lazy initialization preserves a replacement committed while capturing rule state", async () => {
+  let commitReplacement = () => {};
+  let events = 0;
+  const body = new Proxy(() => ({ color: "red" }), {
+    ownKeys(target) {
+      commitReplacement();
+      return Reflect.ownKeys(target);
+    },
+  });
+  const generator = new TeacssGenerator({ rules: [[/^old$/, body]] });
+  const replacement = await generator.prepareConfig({ rules: [["new", { color: "blue" }]] });
+  commitReplacement = () => {
+    generator.commitConfig(replacement);
+  };
+  generator.events.on("config", () => {
+    events++;
+  });
+
+  const result = await generator.generate(["old", "new"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".new{color:blue;}");
+  expect(generator.config === replacement.config).toEqual(true);
+  expect(events).toEqual(1);
+});
+
 test("lazy initialization can retry after an asynchronous configuration hook fails", async () => {
   let attempts = 0;
   const failure = new Error("temporary hook failure");

@@ -83,6 +83,9 @@ terminators, and non-ASCII identifier characters such as NBSP.
 Prefer `await createGenerator()`. The deprecated constructor initializes lazily:
 concurrent calls share one attempt; after it fails, a later call can retry.
 The failed calls still reject, and no automatic background retry is scheduled.
+Initialization publishes config only after rule snapshots succeed. A snapshot
+failure leaves initialization retryable; a replacement committed during snapshot
+reads stays active without a duplicate config event.
 An explicit replacement via `setConfig()` or `prepareConfig()` does not first
 initialize the unrelated constructor config, so invalid initial configs can be
 replaced without rerunning their failing hooks.
