@@ -134,6 +134,8 @@ Direct shortcut expansion checks current prepared-config changes before lookup,
 so renamed entries, edited prefix arrays, and static/dynamic matcher changes do
 not leave obsolete index keys active. Generation-owned contexts keep their
 existing boundary checks instead of rescanning per recursive expansion.
+That exemption ends when the context's parsing finishes or throws; subsequent
+public calls with a retained context check current prepared-config edits again.
 
 Generation may run rules concurrently, but output remains deterministic.
 Rule, variant, and configuration-observer results capture a callable `then` once

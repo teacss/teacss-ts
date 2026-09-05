@@ -90,6 +90,8 @@ Direct shortcut expansion checks edits to the current prepared configuration
 before lookup, including renamed matchers and mutated prefix arrays.
 External lists passed to `expandConfiguredExpansions` are indexed from their
 current contents on each lookup, without replacing the cached config index.
+Contexts retained by extension hooks resume normal prepared-config checks after
+their generation parsing finishes, including when it fails.
 
 This package does not load filesystem configuration, manage build-tool
 lifecycle, or provide runtime class composition.

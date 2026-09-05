@@ -2098,12 +2098,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const context = this.makeContextForConfig(source, [alias || matched[0], matched[1], matched[2], matched[3]], config);
       if (generationCall) this._generationContexts.add(context);
 
-      if (config.details) context.variants = [...matched[3]];
+      try {
+        if (config.details) context.variants = [...matched[3]];
 
-      const expandedShortcut = await this.expandMatchedShortcut(context);
-      const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
+        const expandedShortcut = await this.expandMatchedShortcut(context);
+        const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
 
-      return { direct: !expandedShortcut, utils, staticMatched: (config.unmatched === "warn" || config.unmatched === "error") && this._matchedStaticContexts.has(context) };
+        return { direct: !expandedShortcut, utils, staticMatched: (config.unmatched === "warn" || config.unmatched === "error") && this._matchedStaticContexts.has(context) };
+      } finally {
+        // Extension hooks may retain a context; later public calls must no
+        // longer rely on the completed generation's config-boundary checks.
+        if (generationCall) this._generationContexts.delete(context);
+      }
     };
 
     let handledResults: Awaited<ReturnType<typeof handleVariantResult>>[];

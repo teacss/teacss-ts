@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { type ConditionResolver, createConditionVariant, createGenerator } from "../src";
+import { type ConditionResolver, createConditionVariant, createGenerator, type RuleContext } from "../src";
 
 /**
  * Confirm TeaCSS shortcut behavior: a shortcut compiles to a
@@ -11,6 +11,86 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
 }
 
 describe("shortcut generation", () => {
+  it("refreshes direct expansion when a completed generation context is reused", async () => {
+    let savedContext!: RuleContext;
+    const owner = await gen({});
+    const prepared = await owner.prepareConfig({
+      rules: [["paint", { color: "red" }]],
+      shortcuts: [
+        ["old", "paint"],
+        [
+          /^capture$/,
+          (_match, context) => {
+            savedContext = context;
+            return "paint";
+          },
+        ],
+      ],
+    });
+    const g = prepared.generator;
+    expect((await g.generate("capture", { minify: true, preflights: false })).css).toEqual(".capture{color:red;}");
+
+    prepared.config.shortcuts.find(([name]) => name === "old")![0] = "new";
+
+    expect(await g.expandShortcut("old", savedContext)).toEqual(undefined);
+    expect((await g.expandShortcut("new", savedContext))?.[0]).toEqual(["paint"]);
+  });
+
+  it("refreshes direct expansion when a failed generation context is reused", async () => {
+    let savedContext!: RuleContext;
+    const failure = new Error("shortcut failed");
+    const owner = await gen({});
+    const prepared = await owner.prepareConfig({
+      shortcuts: [
+        ["old", "paint"],
+        [
+          /^capture$/,
+          (_match, context) => {
+            savedContext = context;
+            throw failure;
+          },
+        ],
+      ],
+    });
+    const g = prepared.generator;
+    let rejected: unknown;
+    try {
+      await g.generate("capture");
+    } catch (error) {
+      rejected = error;
+    }
+    expect(rejected).toEqual(failure);
+
+    prepared.config.shortcuts.find(([name]) => name === "old")![0] = "new";
+
+    expect(await g.expandShortcut("old", savedContext)).toEqual(undefined);
+    expect((await g.expandShortcut("new", savedContext))?.[0]).toEqual(["paint"]);
+  });
+
+  it("refreshes direct utility parsing when a completed generation context is reused", async () => {
+    let savedContext!: RuleContext;
+    const owner = await gen({});
+    const prepared = await owner.prepareConfig({
+      rules: [["paint", { color: "red" }]],
+      shortcuts: [
+        [
+          /^capture$/,
+          (_match, context) => {
+            savedContext = context;
+            return "paint";
+          },
+        ],
+      ],
+    });
+    const g = prepared.generator;
+    expect((await g.generate("capture", { minify: true, preflights: false })).css).toEqual(".capture{color:red;}");
+
+    prepared.config.rules[0][0] = "new-paint";
+
+    expect(await g.parseUtil("paint", savedContext)).toEqual(undefined);
+    expect((await g.parseUtil("new-paint", savedContext))?.length).toEqual(1);
+  });
+
   it("uses renamed entries from an external expansion list without a config reload", async () => {
     const g = await gen({});
     const context = g.makeContext("old", ["old", "old", [], new Set()]);
