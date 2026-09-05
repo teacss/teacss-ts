@@ -207,7 +207,10 @@ uses 80%; sub/sup use 75% without expanding line boxes; titled abbreviations
 have dotted underlines; progress aligns to the baseline. Dialog auto margins
 restore native centering after the universal spacing reset. It preserves
 native control appearance, focus, disabled state, and disclosure behavior;
-uncontrolled audio remains hidden. Palette and global motion are not reset
+uncontrolled audio remains hidden. A low-specificity hidden-attribute rule
+prevents media/summary resets from revealing hidden elements, excluding the
+case-insensitive `until-found` state to preserve native discovery. Explicit
+display utilities can still override it. Palette and global motion are not reset
 responsibilities. Marker-free semantic lists should retain `role="list"` for
 Safari/VoiceOver, and utilities or Articles restore authored text presentation.
 `preflight: "on-demand"` retains the reset but limits variables to the

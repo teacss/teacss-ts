@@ -58,6 +58,9 @@ Use utilities or the Articles preset to author their visible presentation.
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
 Dialogs retain native auto-margin centering after the universal spacing reset.
+Hidden elements remain hidden despite media/summary display resets, while
+`hidden="until-found"` (case-insensitive) retains native discovery behavior.
+Explicit display utilities can still override this low-specificity baseline.
 
 Native control appearance, focus outlines, disabled state, and disclosure
 behavior remain intact. Marker-free semantic lists should use `role="list"`

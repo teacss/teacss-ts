@@ -19,6 +19,14 @@ function declarations(selector: string, css = resetPreflightCSS) {
 }
 
 describe("preflightReset", () => {
+  it("restores hidden elements without suppressing until-found discovery", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const result = await generator.generate("", { minify: true, safelist: false });
+    expect(declarations(':where([hidden]:not([hidden="until-found"i]))')).toEqual({ display: "none" });
+    expect(declarations(':where([hidden]:not([hidden="until-found"i]))', result.getLayer("preflights"))).toEqual({ display: "none" });
+    expect(declarations(":where([hidden])")).toEqual({});
+  });
+
   it("normalizes small text and keeps superscripts and subscripts out of line sizing", () => {
     expect(declarations(":where(small)")).toEqual({ "font-size": "80%" });
     expect(declarations(":where(sub,sup)")).toEqual({ "font-size": "75%", "line-height": "0", position: "relative", "vertical-align": "baseline" });

@@ -12,6 +12,9 @@ preset name, or configuration field is required: `@preset "standard"` enables it
 - Replaced media is block-level; images and videos have `max-width: 100%` and
   `height: auto`. Audio without controls stays hidden.
 - Tables collapse borders; horizontal rules get one current-color top border.
+- Hidden elements stay hidden despite media/summary display resets. The
+  case-insensitive `hidden="until-found"` state retains native discovery;
+  explicit display utilities can still override the low-specificity baseline.
 - Small text uses 80%; sub/sup use 75% without enlarging surrounding line boxes.
   Titled abbreviations have dotted underlines, and progress aligns to text.
   Dialogs retain auto margins for native centering; closed dialogs stay hidden.

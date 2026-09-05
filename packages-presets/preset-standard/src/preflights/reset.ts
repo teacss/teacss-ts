@@ -150,6 +150,11 @@ const css = `
 :where(select:is([multiple], [size]) optgroup) {
   font-weight: bolder;
 }
+
+/* Keep element display resets from revealing hidden content. Leave until-found to the UA. */
+:where([hidden]:not([hidden="until-found" i])) {
+  display: none;
+}
 `;
 
 export const resetPreflightCSS = compressCSS(css);
