@@ -2184,7 +2184,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>>;
-  generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<true>): Promise<GenerateResult<Map<string, ExtendedTokenInfo<Theme>>>>;
+  generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<true> & { extendedInfo: true }): Promise<GenerateResult<Map<string, ExtendedTokenInfo<Theme>>>>;
+  generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<boolean>): Promise<GenerateResult<Set<string> | Map<string, ExtendedTokenInfo<Theme>>>>;
   async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
     const collectionGeneration = isString(input) ? undefined : ++this._collectionGeneration;
     const isInputCurrent = ownGenerateOption(options, "isInputCurrent");

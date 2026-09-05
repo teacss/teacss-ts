@@ -69,6 +69,11 @@ await generator.generate(tokens, { tokenConcurrency: 256 });
 Omitting the option preserves unbounded scheduling. Output order remains
 deterministic.
 
+`generate()` infers `matched` as a `Map` when `extendedInfo: true` is required
+by the supplied options type, and as a `Set` when known to be disabled or omitted. Runtime
+booleans and optional `GenerateOptions<true>` return `Set | Map`; narrow with
+`matched instanceof Map` before reading extended token information.
+
 With `outputToCssLayers: { allLayers: true }`, the native layer-order declaration
 includes both configured layers (even unused ones) and layers used by rules or
 preflights. Custom layers retain their sorted cascade position, including when

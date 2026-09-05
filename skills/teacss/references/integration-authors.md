@@ -1,7 +1,7 @@
 # Integration Authors
 
-Use `@teacss/classes` only when building a custom integration or merger.
-Normal applications should import `cn` and `recipe` from `teacss`.
+Use `@teacss/classes` for custom integrations or mergers; applications use
+`cn` and `recipe` from `teacss`.
 
 ## Bind One Reciper
 
@@ -138,5 +138,5 @@ to Core `generate()`: use a synchronous, side-effect-free boolean check. False
 rejects; refresh input before retrying. Callback errors propagate. Checks repeat
 across generation boundaries; they cannot undo running hooks or prior warnings.
 
-`applyExtractors` preserves a supplied `CountableSet` return type;
-otherwise it returns a plain `Set`.
+`applyExtractors` keeps `CountableSet` typing; the default is `Set`.
+For boolean `extendedInfo`, narrow `matched` with `instanceof Map`.
