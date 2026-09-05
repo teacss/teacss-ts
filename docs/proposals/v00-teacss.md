@@ -135,6 +135,8 @@ complete set before failing generation.
 Spelling suggestions retain declaration importance; editor quick fixes also
 retain the original condition chain. Diagnostic boundaries use the shared token
 parser, including comments inside literal values.
+If a diagnostic callback commits a new configuration, generation retries before
+publishing stale warnings or errors, including callback-scheduled microtasks.
 
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths

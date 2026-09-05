@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, spyOn, test } from "bun:test";
 import { comparableWidth, compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
 import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, StringifiedUtil, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
@@ -3141,6 +3141,100 @@ test("generation retries when a stale safelist commits and throws", async () => 
   const result = await generator.generate(["changing"], { minify: true, preflights: false });
 
   expect(result.css).toEqual(".changing{color:blue;}");
+});
+
+test("generation discards unmatched errors when a diagnostic matcher commits a new config", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  let generator!: TeacssGenerator;
+  let probes = 0;
+  const matcher = /^never$/;
+  matcher.exec = (input) => {
+    if (++probes === 2) generator.commitConfig(prepared);
+    return /^tone:(.+)$/.exec(input);
+  };
+  generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "error" });
+  prepared = await generator.prepareConfig({ rules: [["tone:blue", { color: "blue" }]], unmatched: "error" });
+
+  const result = await generator.generate(["tone:blue"], { preflights: false, minify: true });
+  expect(probes).toEqual(2);
+  expect(result.css).toEqual(".tone\\:blue{color:blue;}");
+  expect(result.diagnostics.unmatched).toEqual([]);
+});
+
+test("generation retries when a diagnostic matcher commits and throws", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  let generator!: TeacssGenerator;
+  let probes = 0;
+  const matcher = /^never$/;
+  matcher.exec = (input) => {
+    if (++probes === 2) {
+      generator.commitConfig(prepared);
+      throw new Error("stale diagnostic failure");
+    }
+    return /^tone:(.+)$/.exec(input);
+  };
+  generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "error" });
+  prepared = await generator.prepareConfig({ rules: [["tone:blue", { color: "blue" }]], unmatched: "error" });
+
+  const result = await generator.generate(["tone:blue"], { preflights: false, minify: true });
+  expect(probes).toEqual(2);
+  expect(result.css).toEqual(".tone\\:blue{color:blue;}");
+});
+
+test("generation observes a diagnostic-scheduled config commit before reporting errors", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  let generator!: TeacssGenerator;
+  let probes = 0;
+  const matcher = /^never$/;
+  matcher.exec = (input) => {
+    if (++probes === 2) queueMicrotask(() => generator.commitConfig(prepared));
+    return /^tone:(.+)$/.exec(input);
+  };
+  generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "error" });
+  prepared = await generator.prepareConfig({ rules: [["tone:blue", { color: "blue" }]], unmatched: "error" });
+
+  const result = await generator.generate(["tone:blue"], { preflights: false, minify: true });
+  expect(probes).toEqual(2);
+  expect(result.css).toEqual(".tone\\:blue{color:blue;}");
+  expect(result.diagnostics.unmatched).toEqual([]);
+});
+
+test("generation retries a thrown diagnostic failure after its queued config commit", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  let generator!: TeacssGenerator;
+  let probes = 0;
+  const matcher = /^never$/;
+  matcher.exec = (input) => {
+    if (++probes === 2) {
+      queueMicrotask(() => generator.commitConfig(prepared));
+      throw new Error("queued stale diagnostic failure");
+    }
+    return /^tone:(.+)$/.exec(input);
+  };
+  generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "error" });
+  prepared = await generator.prepareConfig({ rules: [["tone:blue", { color: "blue" }]], unmatched: "error" });
+
+  expect((await generator.generate(["tone:blue"], { preflights: false, minify: true })).css).toEqual(".tone\\:blue{color:blue;}");
+});
+
+test("generation does not publish stale unmatched warnings after a diagnostic config commit", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  let generator!: TeacssGenerator;
+  let probes = 0;
+  const matcher = /^never$/;
+  matcher.exec = (input) => {
+    if (++probes === 2) queueMicrotask(() => generator.commitConfig(prepared));
+    return /^tone:(.+)$/.exec(input);
+  };
+  generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "warn" });
+  prepared = await generator.prepareConfig({ rules: [["tone:blue", { color: "blue" }]], unmatched: "warn" });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect((await generator.generate(["tone:blue"], { preflights: false, minify: true })).css).toEqual(".tone\\:blue{color:blue;}");
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
 });
 
 test("generation retries when stale token materialization commits and throws", async () => {

@@ -2350,7 +2350,17 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return resolvedUnmatched;
     };
     if (unmatchedTokens.length && config.unmatched !== "off" && config.unmatched !== undefined) {
-      const diagnosed = resolveUnmatched();
+      let diagnosed: UnmatchedTokenDiagnostic[];
+      try {
+        // Diagnostic matchers are callbacks too: observe their queued commits
+        // before publishing warnings or errors from this config snapshot.
+        diagnosed = await Promise.resolve().then(resolveUnmatched);
+        if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      } catch (error) {
+        if (isStaleAfterError()) return retry();
+        throw error;
+      }
+      if (isStale()) return retry();
       const describe = ({ token, suggestions }: UnmatchedTokenDiagnostic) => (suggestions.length ? `"${token}" (did you mean ${suggestions.map((s) => `"${s}"`).join(", ")}?)` : `"${token}"`);
       if (config.unmatched === "error") {
         if (diagnosed.length) throw new Error(`[@teacss/core] ${diagnosed.length} token${diagnosed.length === 1 ? "" : "s"} matched no rule: ${diagnosed.map(describe).join("; ")}`);
