@@ -217,6 +217,26 @@ describe("replaceAsync", () => {
     expect(result).toEqual("<0>😀<2>a<3>");
   });
 
+  it("honors Unicode sticky lastIndex and retains literal replacement markers", async () => {
+    const matcher = /./uy;
+    matcher.lastIndex = 2;
+
+    const result = await replaceAsync("😀ab", matcher, async (_match, offset) => `${offset}[$&]`);
+
+    expect(result).toEqual("😀2[$&]b");
+    expect(matcher.lastIndex).toEqual(3);
+  });
+
+  it("resets global sticky lastIndex and stops at the first unmatched position", async () => {
+    const matcher = /a/gy;
+    matcher.lastIndex = 2;
+
+    const result = await replaceAsync("a-a", matcher, async () => "X");
+
+    expect(result).toEqual("X-a");
+    expect(matcher.lastIndex).toEqual(0);
+  });
+
   it("assembles replacement text in match order when promises settle in reverse", async () => {
     const first = Promise.withResolvers<string>();
     const second = Promise.withResolvers<string>();
