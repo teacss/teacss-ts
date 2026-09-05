@@ -207,6 +207,17 @@ Only successfully delivered warnings consume deduplication; a throwing sink
 leaves that warning retryable without repeating earlier successful deliveries.
 A synchronous sink config commit stops the remaining obsolete warning batch.
 
+`GenerateOptions.isInputCurrent?: () => boolean` is captured once per call and
+checked across generation boundaries, config retries, and before Core diagnostic
+publication (including shortcut warnings). It must be synchronous and
+side-effect-free. False rejects with
+`Error("[@teacss/core] Generation input is no longer current.")`; callback errors
+propagate and invalid callback types or non-boolean returns reject with
+`TypeError`. Failure is terminal for that call; adapters must refresh external
+input before generating again. Checks are isolated between concurrent calls.
+Omission preserves existing behavior; running hooks and already-delivered
+diagnostics are not canceled or rolled back.
+
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
@@ -214,6 +225,8 @@ Runtime file-source generation re-extracts the complete source batch when the
 generator configuration is replaced during extraction or CSS generation, or its
 extractor list, extraction hooks, or environment mode changes in place. Obsolete
 results and failures trigger the same batch retry for prepared configurations.
+Runtime composes this extraction snapshot check with any caller input check,
+preventing obsolete token warnings from consuming diagnostic deduplication.
 Each file-source startup is observed asynchronously, so a synchronous startup
 failure cannot orphan rejections from other in-flight sources.
 Grouped nested preset lists and autocomplete template/extractor arrays use only

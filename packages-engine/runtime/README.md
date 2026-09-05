@@ -42,6 +42,11 @@ If the generator configuration is replaced, or its extractor list, extraction
 hooks, or environment mode changes during file extraction or generation, it
 re-extracts all supplied file sources before returning a result. This also covers
 in-place edits to prepared configurations, preventing mixed or obsolete tokens.
+Its Core input-validity check also stops obsolete unmatched and shortcut warnings
+before publication, leaving later genuine diagnostics eligible to warn. A
+caller-supplied `isInputCurrent` check is composed with the extraction snapshot;
+caller failures propagate when the snapshot is current. Running hooks and
+diagnostics already delivered before invalidation are not rolled back.
 
 This package defines no utility vocabulary or application-facing class API.
 

@@ -23,6 +23,10 @@ async function extractSource(generator: TeacssGenerator, source: SourceContent, 
 export async function generateSources(generator: TeacssGenerator, files: readonly string[], sources: readonly SourceContent[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>> {
   if (!files.length) return generator.generate((await Promise.all(sources)).join("\n"), options);
 
+  let callerCheck: GenerateOptions<false>["isInputCurrent"];
+  let capturedOptions = false;
+  let callerFailure: { error: unknown } | undefined;
+
   for (;;) {
     const config = generator.config;
     const extraction = snapshotExtraction(config);
@@ -30,15 +34,37 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
     try {
       const extracted = await Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
       if (!isCurrent()) continue;
+      if (!capturedOptions) {
+        callerCheck = options && Object.hasOwn(options, "isInputCurrent") ? options.isInputCurrent : undefined;
+        if (callerCheck !== undefined && typeof callerCheck !== "function") throw new TypeError("[@teacss/core] isInputCurrent must be a function.");
+        capturedOptions = true;
+      }
       const tokens = new Set<string>();
       for (const fileTokens of extracted) {
         for (const token of fileTokens) tokens.add(token);
       }
-      const result = await generator.generate(tokens, options);
+      // Preserve own option descriptors, including non-enumerable options and
+      // lazy getters, without admitting inherited configuration.
+      const descriptors = options ? Object.getOwnPropertyDescriptors(options) : {};
+      descriptors.isInputCurrent = {
+        value: () => {
+          if (!isCurrent()) return false;
+          try {
+            return callerCheck ? callerCheck() : true;
+          } catch (error) {
+            callerFailure = { error };
+            throw error;
+          }
+        },
+        configurable: true,
+        enumerable: true,
+      };
+      const result = await generator.generate(tokens, Object.defineProperties({}, descriptors));
       // Core retries generation after reloads, but its token set cannot re-extract files.
       if (!isCurrent()) continue;
       return result;
     } catch (error) {
+      if (callerFailure) throw callerFailure.error;
       if (isCurrent()) throw error;
     }
   }

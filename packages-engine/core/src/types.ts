@@ -1057,6 +1057,15 @@ export interface GenerateOptions<T extends boolean> {
   tokenConcurrency?: number;
 
   /**
+   * Synchronous, side-effect-free check for externally extracted input.
+   * Called repeatedly across generation boundaries and before diagnostics.
+   * Returning false rejects generation; thrown errors propagate. Omit to
+   * preserve normal config retries. This does not cancel running hooks or
+   * undo previously published diagnostics.
+   */
+  isInputCurrent?: () => boolean;
+
+  /**
    * Scope generated selectors to a CSS selector or selector list. Each scope
    * arm is applied independently, preserving its own specificity.
    * An empty string disables scoping; empty or comment-only list arms reject

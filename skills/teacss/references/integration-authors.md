@@ -33,18 +33,13 @@ export const recipe = createReciper({ merge }) as Reciper;
 
 ## Preserve Extension Identity
 
-The returned function owns the runtime identity used by `extend`. Export that
-exact reciper beside every extendable parent. Recreating a reciper from the
-same merger is not equivalent.
+`extend` requires the exact reciper instance; export it beside extendable
+parents. Recreating it from the same merger breaks identity. `VariantProps`
+is type-only and has no identity requirement.
 
-Libraries using the official `recipe` from `teacss` should peer-depend on and
-externalize `teacss`. A custom integration should peer-depend on
-`@teacss/classes`, export its exact reciper, and ensure consumers deduplicate
-the package that owns that reciper. A duplicate integration instance can break
-extension even when types and merge behavior look identical.
-
-`VariantProps` extraction is type-level and does not require runtime identity;
-only `extend` does.
+Libraries using official `recipe` should peer-depend on and externalize `teacss`.
+Custom integrations should peer-depend on `@teacss/classes` and deduplicate
+the package owning their reciper; duplicate instances break extension.
 
 ## Related Low-Level APIs
 
@@ -107,29 +102,14 @@ offsets. The final boolean defaults to `true`; pass `false` to receive
 `undefined`, the adapter must leave the original function source unchanged:
 
 ```ts
-import type { FunctionNode } from "css-tree";
-
-async function resolveFunction(
-  generator: TeacssGenerator,
-  node: FunctionNode,
-  source: string,
-) {
-  return await resolveCssFunction(
-    generator,
-    node,
-    (start, end) => source.slice(start, end),
-    true,
-  );
-}
+await resolveCssFunction(generator, node, (start, end) => source.slice(start, end), true);
 ```
 
 - `resolveScreenQuery(name, theme)` returns the media condition for `md`,
   `lt-md`, or `at-md`-style breakpoint names.
 
-An adapter that emits its own sheet from parsed utilities should order parent
-blocks with `compareParentAtRules(generator.parentOrders, a, b)` from
-`@teacss/core` rather than restating the rule, so its cascade matches
-`generate()` exactly.
+Order custom sheets' parent blocks with Core's
+`compareParentAtRules(generator.parentOrders, a, b)` to match `generate()`.
 
 Node-based adapters can reuse source aggregation:
 
@@ -149,6 +129,11 @@ disappeared during a watch cycle as empty and rethrows other read errors.
 `generateSources(generator, files, sources, options?)` runs the generator's
 extractors per indexed file, unions the tokens, then generates once. For indexed
 inputs, keep `files[index]` aligned with `sources[index]`.
+It re-extracts when config or extractor state changes, guarding obsolete warnings.
+Custom extraction adapters can pass `isInputCurrent: () => revision === captured`
+to Core `generate()`: use a synchronous, side-effect-free boolean check. False
+rejects; refresh input before retrying. Callback errors propagate. Checks repeat
+across generation boundaries; they cannot undo running hooks or prior warnings.
 
 These APIs are for adapter authors; applications install and import the
 published adapter instead.

@@ -1531,6 +1531,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _preparedConfigMutable = false;
   private _preparedCacheReliable = true;
   private _startingGenerationParse = 0;
+  private _startingInputCheck: (() => void) | undefined;
+  private _contextInputChecks = new WeakMap<RuleContext<Theme>, () => void>();
   private _runtimeRevision = 0;
   private _variantCacheOwner: object = {};
   private _initialization?: Promise<void>;
@@ -1983,13 +1985,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     const generationCall = this._startingGenerationParse > 0;
-    const result = await this.parseTokenInternal(raw, alias, generationCall, false);
+    const result = await this.parseTokenInternal(raw, alias, generationCall, false, this._startingInputCheck);
     if (!generationCall && result?.length === 0 && this._emptyStaticPayloads.has(result)) return undefined;
     return result && !generationCall ? this.copyValidatedStringifiedUtils(result, true) : result;
   }
 
-  private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, _retrying: boolean): Promise<StringifiedUtil<Theme>[] | undefined | null> {
+  private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, _retrying: boolean, checkInput?: () => void): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     await this.ensureInitialized();
+    checkInput?.();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable && !generationCall);
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
@@ -2000,7 +2003,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
       return isStale();
     };
-    const retry = () => this.parseTokenInternal(raw, alias, generationCall, true);
+    const retry = () => this.parseTokenInternal(raw, alias, generationCall, true, checkInput);
 
     if (cacheReliable && this.blocked.has(raw)) {
       addBoundedSetValue(this.blocked, raw);
@@ -2097,6 +2100,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const handleVariantResult = async (matched: VariantMatchedResult<Theme>) => {
       const context = this.makeContextForConfig(source, [alias || matched[0], matched[1], matched[2], matched[3]], config);
       if (generationCall) this._generationContexts.add(context);
+      if (checkInput) this._contextInputChecks.set(context, checkInput);
 
       try {
         if (config.details) context.variants = [...matched[3]];
@@ -2109,6 +2113,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         // Extension hooks may retain a context; later public calls must no
         // longer rely on the completed generation's config-boundary checks.
         if (generationCall) this._generationContexts.delete(context);
+        this._contextInputChecks.delete(context);
       }
     };
 
@@ -2151,12 +2156,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (sharedCache) setBoundedMapValue(this.cache, cacheKey, null);
   }
 
-  private parseTokenForGeneration(raw: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
+  private parseTokenForGeneration(raw: string, checkInput?: () => void): Promise<StringifiedUtil<Theme>[] | undefined | null> {
+    const previousInputCheck = this._startingInputCheck;
+    this._startingInputCheck = checkInput;
     this._startingGenerationParse++;
     try {
       return this.parseToken(raw);
     } finally {
       this._startingGenerationParse--;
+      this._startingInputCheck = previousInputCheck;
     }
   }
 
@@ -2179,18 +2187,39 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>>;
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<true>): Promise<GenerateResult<Map<string, ExtendedTokenInfo<Theme>>>>;
-  generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
+  async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
     const collectionGeneration = isString(input) ? undefined : ++this._collectionGeneration;
-    return this.generateInternal(input, options, false, collectionGeneration);
+    const isInputCurrent = ownGenerateOption(options, "isInputCurrent");
+    if (isInputCurrent !== undefined && typeof isInputCurrent !== "function") throw new TypeError("[@teacss/core] isInputCurrent must be a function.");
+    let inputFailure: { error: unknown } | undefined;
+    const checkInput =
+      isInputCurrent === undefined
+        ? undefined
+        : () => {
+            if (inputFailure) throw inputFailure.error;
+            try {
+              const current = isInputCurrent();
+              if (typeof current !== "boolean") throw new TypeError("[@teacss/core] isInputCurrent must return a boolean synchronously.");
+              if (!current) throw new Error("[@teacss/core] Generation input is no longer current.");
+            } catch (error) {
+              inputFailure = { error };
+              throw error;
+            }
+          };
+    return this.generateInternal(input, options, false, collectionGeneration, checkInput);
   }
 
-  private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, _retrying: boolean, collectionGeneration: number | undefined): Promise<GenerateResult<unknown>> {
+  private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, _retrying: boolean, collectionGeneration: number | undefined, checkInput?: () => void): Promise<GenerateResult<unknown>> {
     await this.ensureInitialized();
+    checkInput?.();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
     const cacheReliable = !this._preparedConfigMutable || this._preparedCacheReliable;
-    const isStale = () => this.config !== config || this._runtimeRevision !== runtimeRevision;
+    const isStale = () => {
+      checkInput?.();
+      return this.config !== config || this._runtimeRevision !== runtimeRevision;
+    };
     const isStaleAfterError = () => {
       if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
       return isStale();
@@ -2209,7 +2238,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const safelist = safelistOption === undefined ? true : safelistOption;
     const minify = minifyOption === undefined ? false : minifyOption;
     const extendedInfo = extendedInfoOption === undefined ? false : extendedInfoOption;
-    const retry = () => this.generateInternal(input, options, true, collectionGeneration);
+    const retry = () => this.generateInternal(input, options, true, collectionGeneration, checkInput);
     validateTokenConcurrency(tokenConcurrency);
 
     let tokens: Set<string> | CountableSet<string>;
@@ -2268,7 +2297,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const tokenValues = Array.from(tokens);
     let tokenPayloads: (StringifiedUtil<Theme>[] | null | undefined)[];
     try {
-      tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, (raw) => this.parseTokenForGeneration(raw));
+      tokenPayloads = await mapWithConcurrency(tokenValues, tokenConcurrency, (raw) => this.parseTokenForGeneration(raw, checkInput));
     } catch (error) {
       if (isStaleAfterError()) return retry();
       throw error;
@@ -2412,6 +2441,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // Deduped per generator (not per process) so a token fixed and
           // reintroduced after a config change warns again in watch mode.
           for (const entry of diagnosed) {
+            checkInput?.();
             if (this._warnedUnmatched.has(entry.token)) continue;
             console.warn("[Teacss]", `unmatched token ${describe(entry)}`);
             if (isStale()) return;
@@ -3401,6 +3431,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       await Promise.resolve();
       if (config === this.config && this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
       for (const [, message] of pendingWarnings.sort((a, b) => a[0] - b[0])) {
+        this._contextInputChecks.get(context)?.();
         if (config !== this.config || runtimeRevision !== this._runtimeRevision) break;
         warnOnce(message);
       }

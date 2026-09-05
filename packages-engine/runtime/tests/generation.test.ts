@@ -1,6 +1,145 @@
-import { expect, it } from "bun:test";
+import { expect, it, spyOn } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { generateSources } from "../src/generation";
+
+it("preserves caller input checks for file and inline sources", async () => {
+  const generator = await createGenerator();
+  await expect(generateSources(generator, ["entry.html"], ["source"], { isInputCurrent: () => false })).rejects.toThrow("Generation input is no longer current");
+  await expect(generateSources(generator, [], ["source"], { isInputCurrent: () => false })).rejects.toThrow("Generation input is no longer current");
+  const failure = new Error("caller input check failed");
+  await expect(
+    generateSources(generator, ["entry.html"], ["source"], {
+      isInputCurrent() {
+        throw failure;
+      },
+    }),
+  ).rejects.toEqual(failure);
+});
+
+it("preserves own non-enumerable generation options without using inherited checks", async () => {
+  const generator = await createGenerator({ rules: [["tone:red", { color: "red" }]] });
+  const options = Object.create({ isInputCurrent: () => false });
+  Object.defineProperty(options, "minify", { value: true });
+  const result = await generateSources(generator, ["entry.html"], ['<div class="tone:red"></div>'], options);
+  expect(result.css).toEqual(".tone\\:red{color:red;}");
+});
+
+it("does not publish diagnostics for file tokens made obsolete by a config reload", async () => {
+  const generator = await createGenerator({
+    extractorDefault: { name: "old", extract: () => ["tone:red"] },
+    rules: [
+      [
+        /^tone:red$/,
+        async () => {
+          await generator.setConfig({
+            extractorDefault: { name: "new", extract: () => ["tone:green"] },
+            rules: [["tone:green", { color: "green" }]],
+            unmatched: "warn",
+          });
+          return { color: "red" };
+        },
+      ],
+    ],
+    unmatched: "warn",
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:green{color:green;}");
+    expect(result.diagnostics.unmatched).toEqual([]);
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+it("does not publish diagnostics for file tokens made obsolete by an extractor edit", async () => {
+  const generator = await createGenerator();
+  const extractNew = () => ["tone:green"];
+  const prepared = await generator.prepareConfig({
+    extractorDefault: { name: "old", extract: () => ["tone:red", "tone:obsolete"] },
+    rules: [
+      [
+        /^tone:red$/,
+        () => {
+          prepared.config.extractors[0].extract = extractNew;
+          return { color: "red" };
+        },
+      ],
+      ["tone:green", { color: "green" }],
+    ],
+    unmatched: "warn",
+  });
+  generator.commitConfig(prepared);
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:green{color:green;}");
+    expect(result.diagnostics.unmatched).toEqual([]);
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+it("does not publish obsolete file diagnostics after editing an initially resolved extractor", async () => {
+  const extractNew = () => ["tone:green"];
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red", "tone:obsolete"] },
+    rules: [
+      [
+        /^tone:red$/,
+        () => {
+          generator.config.extractors[0].extract = extractNew;
+          return { color: "red" };
+        },
+      ],
+      ["tone:green", { color: "green" }],
+    ],
+    unmatched: "warn",
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:green{color:green;}");
+    expect(result.diagnostics.unmatched).toEqual([]);
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+it("does not let obsolete file warnings suppress a later genuine diagnostic", async () => {
+  const generator = await createGenerator({
+    extractorDefault: { name: "old", extract: () => ["tone:red"] },
+    rules: [
+      [
+        /^tone:red$/,
+        async () => {
+          await generator.setConfig({
+            extractorDefault: { name: "new", extract: ({ code }) => (code === "valid" ? ["tone:green"] : ["tone:red"]) },
+            rules: [["tone:green", { color: "green" }]],
+            unmatched: "warn",
+          });
+          return { color: "red" };
+        },
+      ],
+    ],
+    unmatched: "warn",
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const first = await generateSources(generator, ["first.html"], ["valid"], { minify: true, preflights: false });
+    expect(first.css).toEqual(".tone\\:green{color:green;}");
+    warning.mockClear();
+
+    const second = await generateSources(generator, ["second.html"], ["invalid"], { minify: true, preflights: false });
+    expect(second.diagnostics.unmatched).toEqual([{ token: "tone:red", suggestions: [] }]);
+    expect(warning.mock.calls).toEqual([["[Teacss]", 'unmatched token "tone:red"']]);
+  } finally {
+    warning.mockRestore();
+  }
+});
 
 it("observes pending source failures after another source throws while starting", async () => {
   const core = new URL("../../core/src/index.ts", import.meta.url).href;

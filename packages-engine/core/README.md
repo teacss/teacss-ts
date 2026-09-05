@@ -50,6 +50,17 @@ await generator.generate(tokens, { tokenConcurrency: 256 });
 Omitting the option preserves unbounded scheduling. Output order remains
 deterministic.
 
+Adapters holding externally extracted tokens may pass
+`isInputCurrent: () => sourceRevision === extractedRevision`. Core captures this
+optional callback once per `generate()` call and checks it repeatedly across
+generation boundaries, including config retries and diagnostic publication.
+It must be synchronous and side-effect-free: `false` rejects with
+`Error("[@teacss/core] Generation input is no longer current.")`; callback errors
+propagate, and invalid callback types or non-boolean results reject with
+`TypeError`. Re-extract before starting another call. Omitting it preserves the
+existing behavior. This is not cancellation of running hooks or rollback of
+diagnostics already delivered while the input was current.
+
 The experimental `scope` generation option accepts a selector or selector list:
 `{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,
 preserving each scope arm's specificity. It does not style the roots themselves.
