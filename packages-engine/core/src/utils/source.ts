@@ -5,7 +5,7 @@ const hashSuffixRE = /^[\da-z]{6}$/;
 const cssIdMatcher = /\.(css|postcss|sass|scss|less|stylus|styl)($|\?)/;
 
 export function getPath(id: string) {
-  return id.replace(/\?.*$/, "");
+  return id.replace(/\?.*$/s, "");
 }
 
 export function isCssId(id: string) {

@@ -11,6 +11,18 @@ describe("getPath", () => {
     expect(getPath("a.css")).toBe("a.css");
     expect(getPath("/abs/path/file.ts")).toBe("/abs/path/file.ts");
   });
+
+  it("strips the whole query even when it contains line terminators", () => {
+    expect(getPath("a.css?value=first\nsecond")).toEqual("a.css");
+    expect(getPath("a.css?value=first\r\nsecond")).toEqual("a.css");
+    expect(getPath("a.css?value=first\u2028second\u2029third")).toEqual("a.css");
+    expect(getPath("a.css?value=first\n")).toEqual("a.css");
+  });
+
+  it("preserves line terminators in the path itself", () => {
+    expect(getPath("/line\nbreak.css?inline\n")).toEqual("/line\nbreak.css");
+    expect(getPath("/line\nbreak.css")).toEqual("/line\nbreak.css");
+  });
 });
 
 describe("isCssId", () => {

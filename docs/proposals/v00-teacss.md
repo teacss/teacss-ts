@@ -309,6 +309,9 @@ The configuration source graph includes package preset entry files and bounded
 local preset dependencies. Failed resolution retains imported stylesheets and
 previously discovered dependencies so correcting them can trigger a retry.
 
+`getPath(id)` strips the entire first-`?` query suffix, including line terminators,
+without modifying the path before it.
+
 ## CSS entry
 
 Applications configure TeaCSS in CSS:

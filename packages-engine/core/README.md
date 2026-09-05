@@ -42,6 +42,9 @@ original source before writing, so a pre-existing overlapping edit or unreadable
 range rejects without partially expanding earlier groups. Edits outside the
 groups are preserved. This does not roll back failures from a custom `overwrite()`.
 
+`getPath(id)` removes the first `?` and everything after it, including any line
+terminators in the query. The path before it is preserved verbatim.
+
 Programmatic `safelist` entries and callback results accept `{a;b}@condition`
 groups, like explicit token lists. Expanded members respect the blocklist and
 do not increase existing source occurrence counts. Pass `safelist: false` to
