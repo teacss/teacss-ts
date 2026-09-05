@@ -11,7 +11,7 @@ function LiveProgress() {
   return (
     <div className="vstack gap:2 w:[18rem] max-w:100%">
       <progress aria-label="Upload progress" className={`progress ${PRIMARY}`} id="upload-progress" max={100} value={value} />
-      <div className="hstack gap:2">
+      <div className="hstack flex-wrap:wrap gap:2">
         <button aria-label="Decrease progress by 30%" className={`btn ${tone.outline}`} onClick={() => setValue((current) => Math.max(0, current - 30))} type="button">
           Decrease 30%
         </button>

@@ -19,7 +19,7 @@ function TriStateSwap() {
   }, [state]);
 
   return (
-    <div className="hstack gap:4">
+    <div className="hstack flex-wrap:wrap gap:4">
       <label className={`swap ${SURFACE} font-size:3x font-weight:5x`}>
         <input aria-label={`Sort direction: ${STATE_LABELS[state]}`} onChange={(event) => setState(event.currentTarget.checked ? "on" : "off")} ref={ref} type="checkbox" />
         <span aria-hidden="true" className="swap-off">
@@ -32,7 +32,7 @@ function TriStateSwap() {
           Descending
         </span>
       </label>
-      <fieldset className="hstack gap:1 border-width:0 m:0 p:0">
+      <fieldset className="hstack flex-wrap:wrap gap:1 border-width:0 m:0 p:0">
         <legend className="sr-only">Set sort direction</legend>
         {(["off", "on", "mixed"] as const).map((option) => (
           <button aria-pressed={state === option} className={`btn ${tone.outline}`} key={option} onClick={() => setState(option)} type="button">
@@ -48,7 +48,7 @@ function ActiveSwap() {
   const [active, setActive] = useState(false);
 
   return (
-    <div className="hstack gap:4">
+    <div className="hstack flex-wrap:wrap gap:4">
       <span aria-hidden="true" className={`swap swap--rotate ${active ? "swap--active" : ""} ${SURFACE}`}>
         <MenuIcon aria-hidden="true" className="swap-off w:6 h:6" />
         <XIcon aria-hidden="true" className="swap-on w:6 h:6" />

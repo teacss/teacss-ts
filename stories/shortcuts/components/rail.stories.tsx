@@ -2,7 +2,7 @@ import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 
-const SHELL = "border-width:1 border-color:$color-border rd:6x overflow:hidden bg-color:$color-card text-color:$color-card-foreground";
+const SHELL = "flex-wrap:wrap border-width:1 border-color:$color-border rd:6x overflow:hidden bg-color:$color-card text-color:$color-card-foreground";
 const RAIL = "border-e-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground";
 const NAV_LINK = "d:block p-y:2 p-x:3 rd:4x text-control text-color:$color-card-foreground";
 
@@ -32,7 +32,7 @@ function ToggleableRail() {
           </ul>
         </nav>
       ) : null}
-      <div className="rail-main p:4">
+      <div className="rail-main flex:[1_1_14rem] p:4">
         <button aria-controls="rail-sections" aria-expanded={open} className="btn border-color:$color-border" onClick={() => setOpen((value) => !value)} type="button">
           {open ? "Hide sections" : "Show sections"}
         </button>
@@ -67,11 +67,11 @@ const rows = [
               </li>
             </ul>
           </nav>
-          <section aria-labelledby="rail-inbox-title" className="rail-main p:4">
+          <section aria-labelledby="rail-inbox-title" className="rail-main flex:[1_1_14rem] p:4">
             <h3 className="m:0 text-body font-weight:6x" id="rail-inbox-title">
               Inbox
             </h3>
-            <p className="text-description m-t:2 text-color:$color-muted-foreground">The content region remains readable beside the fixed-width rail.</p>
+            <p className="text-description m-t:2 text-color:$color-muted-foreground">Content sits beside the rail when space allows and wraps below it in a narrow container.</p>
           </section>
         </div>
       ),
@@ -82,7 +82,7 @@ const rows = [
       caption: "DOM order — The side region can follow the main region.",
       node: (
         <div className={`rail ${SHELL} w:[34rem] max-w:100%`}>
-          <section aria-label="Main content" className="rail-main p:4">
+          <section aria-label="Main content" className="rail-main flex:[1_1_14rem] p:4">
             Main content comes first.
           </section>
           <nav aria-label="Trailing sections" className={`rail-side ${RAIL} h:[9rem] w:[10rem] p:3`}>
@@ -111,7 +111,7 @@ const rows = [
               </li>
             </ul>
           </nav>
-          <div className="rail-main p:4">
+          <div className="rail-main flex:[1_1_14rem] p:4">
             <div className="overflow-x:auto">
               <p className="text-description white-space:nowrap text-color:$color-muted-foreground">A single unbreakable line of tabular content that is far wider than the column it sits in</p>
             </div>
