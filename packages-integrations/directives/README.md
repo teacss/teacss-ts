@@ -1,19 +1,6 @@
 # @teacss/directives
 
-**CSS directive transforms for TeaCSS.**
-
-## Purpose
-
-This package expands authoring helpers such as `@apply`, `@screen`,
-`theme(...)`, and `icon(...)` before CSS is emitted by integrations.
-
-It is a shared implementation for TeaCSS build-integration authors. The main
-entry provides the source-transformer and CSS-entry helpers used by official
-pipelines, while `@teacss/directives/core` exposes adapter-neutral primitives
-for other CSS ASTs. It does not own source scanning, watching, or bundler
-lifecycle; applications should normally select a build integration instead.
-
-## Usage
+Shared transforms for TeaCSS CSS authoring helpers.
 
 ```css
 .button {
@@ -29,26 +16,15 @@ lifecycle; applications should normally select a build integration instead.
 }
 ```
 
-`icon()` receives `<collection>-<icon-name>` without the class utility's
-`icon:` property prefix.
+The package handles `@apply`, `@screen`, `theme(...)`, and `icon(...)`.
+`icon()` receives `<collection>-<icon-name>` without the `icon:` utility
+prefix. Group syntax and attached `[]` values follow the same parsing rules as
+class lists.
 
-`@apply` splits only whitespace outside attached `[]` literal regions, so
-spaces in arbitrary values remain part of one TeaCSS utility.
+Official Vite, PostCSS, Rsbuild, Bun, and CLI pipelines use these transforms
+automatically.
 
-`@apply` also reads `{a;b}@cond` group syntax, in both the at-rule and
-`--at-apply` forms, like every other class-list surface; a group body may hold
-another group, and the outer condition chain lands after the inner one.
-`theme("key", fallback)` inside an arbitrary value resolves the fallback when
-the key is missing.
-
-Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
-When an integration splices a CSS entry, a BOM and native `@charset` remain
-before hoisted `@import` rules.
-
-## Integration-author API
-
-CSS adapters can reuse the same directive semantics through the public core
-subpath:
+Integration authors can reuse adapter-neutral semantics from the Core subpath:
 
 ```ts
 import {
@@ -59,11 +35,8 @@ import {
 } from "@teacss/directives/core";
 ```
 
-The subpath also exports the apply rendering helpers and their public types.
-It does not parse or mutate an adapter's stylesheet; callers provide the host
-AST and source-range operations needed by their CSS implementation.
+Core helpers do not mutate a stylesheet. The adapter supplies its AST and source
+operations. When an integration splices an entry, native `@charset` and hoisted
+`@import` rules stay before generated content.
 
-## Status
-
-Pre-1.0 public API for integration authors. Most applications should use a
-TeaCSS build integration instead.
+Pre-1.0. Applications should normally use a build adapter.

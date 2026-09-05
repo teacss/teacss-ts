@@ -1,26 +1,6 @@
 # @teacss/vite
 
-**Vite plugin for TeaCSS.**
-
-## Purpose
-
-The plugin scans Vite modules, generates utilities, transforms TeaCSS CSS
-directives, and serves the generated stylesheet as `virtual:teacss.css`.
-
-Use this package when Vite owns the application's module graph and development
-or production build. It owns TeaCSS extraction, stylesheet HMR, and final CSS
-asset generation inside Vite; Astro applications should use `@teacss/astro` for
-Astro lifecycle and automatic page injection, while the optional
-`@teacss/inspector` only observes this plugin's development context.
-
-Production builds collect every transformed module before finalizing the
-stylesheet, run generated rules through the configured Vite CSS transform and
-minifier, and derive hashed asset names from the final CSS. Dependent JavaScript
-chunks include the final CSS digest, so late stylesheet-reference changes also
-invalidate their hashes. Fixed asset names remain fixed. Generated utility CSS
-currently has no build sourcemap.
-
-## Usage
+Vite plugin for TeaCSS.
 
 ```ts
 import { defineConfig } from "vite";
@@ -35,15 +15,19 @@ export default defineConfig({
 import "virtual:teacss.css";
 ```
 
-Configure TeaCSS in `index.css` or `src/index.css`:
-
 ```css
 @preset "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```
 
-## Status
+The plugin scans Vite modules, transforms TeaCSS directives, provides stylesheet
+HMR, and emits final CSS assets. Production waits for transformed modules,
+passes generated rules through Vite's CSS transform and minifier, and includes
+the final CSS digest in dependent chunk hashes. Fixed asset names stay fixed.
+Generated utility CSS has no build sourcemap.
 
-Pre-1.0. `@teacss/vite` is the owning Vite adapter. Applications install it
-beside the `teacss` runtime and import it directly from `@teacss/vite`.
+Astro projects should use `@teacss/astro`. Add `@teacss/inspector` only for
+development inspection.
+
+Pre-1.0. Install this adapter beside `teacss`.

@@ -1,18 +1,7 @@
 # @teacss/astro
 
-**Astro integration for TeaCSS.**
-
-## Purpose
-
-The integration registers the TeaCSS Vite plugin and injects the generated
-stylesheet into Astro pages.
-
-Use this package when an Astro application should configure TeaCSS through
-Astro's `integrations` array. It owns the Astro lifecycle and page injection
-around `@teacss/vite`; non-Astro Vite applications should use the Vite
-integration directly.
-
-## Usage
+Astro integration for TeaCSS. It registers `@teacss/vite` and injects the
+generated stylesheet into Astro pages.
 
 ```ts
 import { defineConfig } from "astro/config";
@@ -23,20 +12,16 @@ export default defineConfig({
 });
 ```
 
-Use `injectEntry: false` when you want to import `virtual:teacss.css` yourself.
-A string value fully replaces that default import, so it must import
-`virtual:teacss.css` itself when the generated stylesheet is still needed.
-Use `injectExtra` to keep the default and add other module statements:
+Set `injectEntry: false` to import `virtual:teacss.css` yourself. A string
+`injectEntry` fully replaces the default import and must be a complete module
+statement. Use `injectExtra` to append statements while keeping the default:
 
 ```ts
 teacss({
-  injectExtra: ['import "./src/styles.css";', 'import "./src/fonts.css";'],
+  injectExtra: ['import "./src/styles.css";'],
 });
 ```
 
-All string values are complete module statements, not bare paths.
+Use `@teacss/vite` directly for non-Astro Vite applications.
 
-## Status
-
-Pre-1.0. `@teacss/astro` is the owning Astro adapter. Applications install it
-beside the `teacss` runtime and import it directly from `@teacss/astro`.
+Pre-1.0. Install this adapter beside `teacss`.

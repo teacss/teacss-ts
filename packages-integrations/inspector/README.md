@@ -1,40 +1,25 @@
 # @teacss/inspector
 
-**Development inspector for TeaCSS Vite projects.**
-
-## Purpose
-
-The inspector mounts a small UI at `/__teacss` and exposes project, module, and
-REPL data from the live TeaCSS generator context.
-
-Use this package alongside `@teacss/vite` when developers need to inspect the
-current dev server's scanned modules and generated CSS. It consumes the Vite
-plugin's live TeaCSS context and runs only during development; it neither
-generates the application's production stylesheet nor provides editor
-language features.
-
-## Usage
+Development inspector for TeaCSS Vite projects.
 
 ```ts
 import { defineConfig } from "vite";
-import { pluginTeacss } from "@teacss/vite";
 import { pluginInspector } from "@teacss/inspector";
+import { pluginTeacss } from "@teacss/vite";
 
 export default defineConfig({
   plugins: [pluginTeacss(), pluginInspector()],
 });
 ```
 
-Start Vite and open `http://localhost:5173/__teacss/`.
+Start Vite and open `http://localhost:5173/__teacss/` to inspect the active
+project, scanned modules, generated CSS, and REPL output.
 
-## Local access
+Inspector APIs return project data and module source only when both the request
+host and actual socket peer are loopback. Exposing Vite on a network interface
+does not expose this data remotely.
 
-Inspector project data and module source are available only when both the
-request `Host` and the request's actual socket peer are loopback. IPv4, IPv6,
-and IPv4-mapped loopback connections are supported. Exposing the Vite server
-on a network interface does not implicitly expose Inspector API data to remote
-clients.
+The inspector observes the Vite plugin's live context and does not generate
+production CSS or provide editor features.
 
-## Status
-
-Pre-1.0. The inspector reflects modules loaded by the current dev server.
+Pre-1.0.
