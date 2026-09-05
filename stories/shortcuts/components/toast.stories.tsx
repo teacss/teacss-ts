@@ -48,12 +48,12 @@ const rows = [
   ]),
   specimenRow("block placement", [
     {
-      caption: "toast--t · toast--middle · toast--b — Block-axis placement within the viewport",
+      caption: "toast--top · toast--middle · toast--bottom — Block-axis placement within the viewport",
       node: (
         <>
           <div className={VIEWPORT}>
-            <div className="toast toast--t pos:absolute">
-              <span className={CHIP}>toast--t</span>
+            <div className="toast toast--top pos:absolute">
+              <span className={CHIP}>toast--top</span>
             </div>
           </div>
           <div className={VIEWPORT}>
@@ -62,8 +62,8 @@ const rows = [
             </div>
           </div>
           <div className={VIEWPORT}>
-            <div className="toast toast--b pos:absolute">
-              <span className={CHIP}>toast--b</span>
+            <div className="toast toast--bottom pos:absolute">
+              <span className={CHIP}>toast--bottom</span>
             </div>
           </div>
         </>
@@ -99,7 +99,7 @@ const rows = [
       caption: "toast-list — Multiple notifications in a viewport-capped scrolling list",
       node: (
         <div className={VIEWPORT}>
-          <div className="toast toast--b pos:absolute">
+          <div className="toast toast--bottom pos:absolute">
             <ul className="toast-list">
               <li className={`${CHIP} toast-motion`} data-state="open">
                 Message sent

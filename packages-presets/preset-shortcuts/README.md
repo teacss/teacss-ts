@@ -39,23 +39,10 @@ block--modifier   card--side
 Use `-` for an owned part and `--` for a structural variation on the same
 element. A modifier is always used with its base or part.
 
-Directional modifiers reuse Standard's direction codes instead of spelling
-out CSS directions:
-
-| Code | Meaning |
-| --- | --- |
-| `x`, `y` | physical horizontal and vertical axes |
-| `a`, `c` | logical inline and block axes |
-| `s`, `e` | inline start and inline end |
-| `u`, `n` | block start and block end |
-| `t`, `r`, `b`, `l` | physical top, right, bottom, and left edges |
-
-For example, use `menu--a`, `divider--c`, `sheet--u`, and
-`tooltip-content--s`. Compound popover placements concatenate their direction
-codes with the primary side first, so `popover-content--ue` means block-start
-with inline-end alignment. Do not insert another hyphen between the codes.
-Semantic part names remain readable words: `navbar-start` and `timeline-end`
-are parts, not directional modifiers.
+Component modifiers use complete, descriptive words such as
+`carousel--vertical`, `sheet--block-start`, and
+`popover-content--block-start-inline-end`. Standard's compact direction values
+belong to atomic utilities; they are not abbreviations for component names.
 
 The preset owns structure: layout, sizing, geometry, type metrics, interaction
 mechanics, and color-independent motion. Applications own palette, tone,
@@ -92,13 +79,13 @@ badge         badge badge--link
 breadcrumbs   breadcrumbs breadcrumbs-list breadcrumbs-item breadcrumbs-link breadcrumbs-current
 btn           btn
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
-carousel      carousel-root carousel carousel--y carousel-item carousel-control carousel-control--s carousel-control--e carousel-control--t carousel-control--b
-chat          chat chat--s chat--e chat-media chat-header chat-footer chat-bubble
+carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom
+chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble
 checkbox      checkbox checkbox-control checkbox-indicator checkbox-indicator-mixed
 collapse      collapse collapse-title collapse-icon collapse-content collapse-folds
-divider       divider divider--c
+divider       divider divider--block
 dock          dock dock-item dock-label
-dropdown      dropdown dropdown-panel dropdown-content dropdown--e dropdown--t
+dropdown      dropdown dropdown-panel dropdown-content dropdown--end dropdown--top
 dropzone      dropzone dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
@@ -107,17 +94,17 @@ file-input    file-input
 filter        filter filter-reset
 footer        footer footer--center footer-title
 hero          hero hero-content hero-actions hero-decoration
-indicator     indicator indicator-item indicator-item--s indicator-item--center indicator-item--e indicator-item--t indicator-item--middle indicator-item--b
-join          join join--c join-separator join-text
+indicator     indicator indicator-item indicator-item--start indicator-item--center indicator-item--end indicator-item--top indicator-item--middle indicator-item--bottom
+join          join join--block join-separator join-text
 kbd           kbd kbd-group
 list          list list-row list-content list-media list-media--icon list-media--image list-title list-description list-col-wrap
 listbox       listbox listbox-option listbox-group listbox-empty
 loading       loading-shell loading
-menu          menu menu--a menu-item menu-action menu-indicator menu-label menu-submenu menu-separator menu-shortcut
+menu          menu menu--horizontal menu-item menu-action menu-indicator menu-label menu-submenu menu-separator menu-shortcut
 meter         meter meter-header meter-value meter-track meter-indicator
 mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-phone mockup-phone-camera mockup-phone-display
 modal         modal modal-header modal-title modal-body modal-footer modal--motion modal--backdrop-motion
-popover       popover popover-content popover-header popover-title popover-description popover-content--u popover-content--us popover-content--ue popover-content--e popover-content--eu popover-content--en popover-content--n popover-content--ns popover-content--ne popover-content--s popover-content--su popover-content--sn
+popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
 pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
@@ -125,20 +112,20 @@ prose         prose
 progress      progress progress-indicator progress-indicator--indeterminate
 radio         radio
 rail          rail rail-side rail-main
-range         range range--y
+range         range range--vertical
 rating        rating
 select        select
-sheet         sheet sheet--u sheet--e sheet--n sheet--s
-stat          stats stats--c stats--a stat stat-title stat-value stat-desc stat-figure stat-actions
+sheet         sheet sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
+stat          stats stats--vertical stats--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
 status        status
-steps         steps steps--c step step-row step-title step-content step-marker step-connector
+steps         steps steps--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale
 table         table-scroll table table-row table-body table-footer table-numeric table-caption table--pin-rows table--pin-cols
-tabs          tabs tab-list tab-list--c tab tab-content
-timeline      timeline timeline--c timeline-item timeline-start timeline-middle timeline-end timeline-box
-toast         toast toast-list toast-motion toast--t toast--middle toast--b
+tabs          tabs tab-list tab-list--vertical tab tab-content
+timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
+toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
 toggle        toggle
-tooltip       tooltip tooltip-content tooltip-content--t tooltip-content--b tooltip-content--s tooltip-content--e tooltip-content--motion
+tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
 ```
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.

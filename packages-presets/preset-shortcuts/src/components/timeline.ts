@@ -2,7 +2,7 @@ import type { CustomShortcut } from "../types";
 
 export const timelineShortcuts: CustomShortcut[] = [
   ["timeline", ["plain-list", "d:flex", "pos:relative", "min-inline-size:0"]],
-  ["timeline--c", ["flex-direction:column"]],
+  ["timeline--vertical", ["flex-direction:column"]],
   [
     "timeline-item",
     [
@@ -19,17 +19,17 @@ export const timelineShortcuts: CustomShortcut[] = [
       "grid-column-start:1@[:where(&)_hr:first-child]",
       "grid-row-start:2@[:where(&)_hr:last-child]",
       "grid-column-start:3@[:where(&)_hr:last-child]",
-      "justify-items:center@[.timeline--c_&]",
-      "w:1px@[.timeline--c_&_hr]",
-      "h:100%@[.timeline--c_&_hr]",
-      "grid-row-start:1@[.timeline--c_&_hr:first-child]",
-      "grid-column-start:2@[.timeline--c_&_hr:first-child]",
-      "grid-row-start:3@[.timeline--c_&_hr:last-child]",
-      "grid-column-start:2@[.timeline--c_&_hr:last-child]",
+      "justify-items:center@[.timeline--vertical_&]",
+      "w:1px@[.timeline--vertical_&_hr]",
+      "h:100%@[.timeline--vertical_&_hr]",
+      "grid-row-start:1@[.timeline--vertical_&_hr:first-child]",
+      "grid-column-start:2@[.timeline--vertical_&_hr:first-child]",
+      "grid-row-start:3@[.timeline--vertical_&_hr:last-child]",
+      "grid-column-start:2@[.timeline--vertical_&_hr:last-child]",
     ],
   ],
-  ["timeline-start", ["grid-area:[1/1/2/4]", "place-self:[end_center]", "m:1", "min-inline-size:0", "grid-area:[1/1/4/2]@[.timeline--c_&]", "place-self:[center_end]@[.timeline--c_&]"]],
+  ["timeline-start", ["grid-area:[1/1/2/4]", "place-self:[end_center]", "m:1", "min-inline-size:0", "grid-area:[1/1/4/2]@[.timeline--vertical_&]", "place-self:[center_end]@[.timeline--vertical_&]"]],
   ["timeline-middle", ["centered", "grid-row-start:2", "grid-column-start:2"]],
-  ["timeline-end", ["grid-area:[3/1/4/4]", "place-self:[start_center]", "m:1", "min-inline-size:0", "grid-area:[1/3/4/4]@[.timeline--c_&]", "place-self:[center_start]@[.timeline--c_&]"]],
+  ["timeline-end", ["grid-area:[3/1/4/4]", "place-self:[start_center]", "m:1", "min-inline-size:0", "grid-area:[1/3/4/4]@[.timeline--vertical_&]", "place-self:[center_start]@[.timeline--vertical_&]"]],
   ["timeline-box", ["d:block", "min-inline-size:0", "rd:6x", "border-width:1", "p-y:2", "p-x:4"]],
 ];

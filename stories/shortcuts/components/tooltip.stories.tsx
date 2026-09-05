@@ -27,7 +27,7 @@ function HoverTooltip() {
       >
         Hover or focus me
       </button>
-      <span className={`tooltip-content tooltip-content--t tooltip-content--motion ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
+      <span className={`tooltip-content tooltip-content--top tooltip-content--motion ${BUBBLE}`} data-open={open ? "" : undefined} id={id} role="tooltip">
         Visible on hover and keyboard focus
       </span>
     </span>
@@ -50,19 +50,19 @@ function renderStaticTooltip({ hidden = false, id, label, message, placement }: 
 const rows = [
   specimenRow("live", [
     {
-      caption: "tooltip · tooltip-content · tooltip-content--t · tooltip-content--motion — One state for hover, focus and Escape",
+      caption: "tooltip · tooltip-content · tooltip-content--top · tooltip-content--motion — One state for hover, focus and Escape",
       node: <HoverTooltip />,
     },
   ]),
   specimenRow("placement", [
     {
-      caption: "tooltip-content--t · tooltip-content--b · tooltip-content--s · tooltip-content--e — Logical placement around an anchor",
+      caption: "tooltip-content--top · tooltip-content--bottom · tooltip-content--inline-start · tooltip-content--inline-end — Logical placement around an anchor",
       node: (
         <>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-top", label: "top anchor", message: "above", placement: "tooltip-content--t" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-bottom", label: "bottom anchor", message: "below", placement: "tooltip-content--b" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-start", label: "start anchor", message: "before", placement: "tooltip-content--s" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-end", label: "end anchor", message: "after", placement: "tooltip-content--e" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-top", label: "top anchor", message: "above", placement: "tooltip-content--top" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-bottom", label: "bottom anchor", message: "below", placement: "tooltip-content--bottom" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-start", label: "start anchor", message: "before", placement: "tooltip-content--inline-start" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-end", label: "end anchor", message: "after", placement: "tooltip-content--inline-end" })}</Canvas>
         </>
       ),
     },
@@ -73,7 +73,7 @@ const rows = [
       node: (
         <>
           <Canvas className="pos:relative w:[16rem] h:[7rem]">{renderStaticTooltip({ id: "tip-runtime", label: "runtime anchor", message: "Placed by ordinary utilities", placement: "i-t:2 i-s:2" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ hidden: true, id: "tip-hidden", label: "hidden contract", message: "hidden tooltip", placement: "tooltip-content--t" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ hidden: true, id: "tip-hidden", label: "hidden contract", message: "hidden tooltip", placement: "tooltip-content--top" })}</Canvas>
         </>
       ),
     },
@@ -83,8 +83,8 @@ const rows = [
       caption: 'dir="rtl" — Logical placement mirrors with document direction',
       node: (
         <div dir="rtl">
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-top", label: "فوق", message: "still centred", placement: "tooltip-content--t" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", message: "now on the right", placement: "tooltip-content--s" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-top", label: "فوق", message: "still centred", placement: "tooltip-content--top" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", message: "now on the right", placement: "tooltip-content--inline-start" })}</Canvas>
         </div>
       ),
     },

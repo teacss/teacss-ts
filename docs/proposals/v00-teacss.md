@@ -188,10 +188,10 @@ CSS properties, and `corner:*` remain unchanged.
 `@teacss/preset-shortcuts` is an optional catalogue of bare structural
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.
-Directional modifiers reuse Standard's `x/y`, `a/c`, `s/e/u/n`, and
-`t/r/b/l` direction codes. Compound codes are contiguous and preserve the
-primary side first (`popover-content--ue`); semantic part names remain
-unabbreviated.
+Component modifiers use complete descriptive words after `--`, for example
+`carousel--vertical`, `sheet--block-start`, and
+`popover-content--block-start-inline-end`; Standard's compact direction values
+remain specific to atomic utility syntax.
 
 ### Icons
 

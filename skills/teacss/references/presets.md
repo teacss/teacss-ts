@@ -19,21 +19,18 @@ not enable the utility vocabulary they use. Do not add this preset merely
 because a bare word resembles a component name, and do not invent catalogue
 names; inspect the package documentation or the existing project first.
 
+Keep component modifier names explicit after `--`: use
+`carousel--vertical`, `sheet--block-start`, or
+`popover-content--block-start-inline-end`. Do not shorten these names to
+Standard's atomic direction values; those abbreviations apply only to utility
+syntax.
+
 Programmatic configuration imports `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts` and pairs it with
 `presetStandard()`. The direct package entry also exports the combined
 `shortcuts` array and `CustomShortcut`, the Standard-theme-aware union of Core's
 static and dynamic shortcut types. Unused shortcuts remain absent from
 generated CSS.
-
-Component modifiers use the same direction codes as Standard utilities:
-`x/y` for physical axes, `a/c` for logical axes, `s/e` for inline edges,
-`u/n` for block edges, and `t/r/b/l` for physical edges. For example, use
-`menu--a`, `divider--c`, `sheet--u`, and `tooltip-content--s`. Compound
-popover placements concatenate the codes with the primary side first, as in
-`popover-content--ue`; never insert another hyphen between direction codes. Do
-not expand these modifier suffixes into words or abbreviate semantic part names
-such as `navbar-start`.
 
 ## Icons
 

@@ -8,7 +8,6 @@ Release notes and focused migration guides. Current behavior belongs in the
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Shortcuts moved to an explicit preset                     | [Preset shortcuts](preset-shortcuts-migration.md)                       |
-| Shortcut modifiers share Standard direction codes         | [Shortcut direction modifiers](shortcut-direction-modifiers.md)         |
 | Standard no longer owns shortcuts                         | [Standard shortcut removal](preset-standard-shortcut-removal.md)        |
 | Standalone CLI requires an explicit preset                | [CLI preset selection](cli-explicit-preset-migration.md)                |
 | Recipe fields use `className` and `classKeys`             | [Recipe fields](recipe-class-fields-migration.md)                       |

@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-xl bg-color:black/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
 
-function SheetDemo({ label, side }: { label: string; side: "sheet--u" | "sheet--e" | "sheet--n" | "sheet--s" }) {
+function SheetDemo({ label, side }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start" }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = `sheet-${side}-title`;
@@ -36,10 +36,10 @@ function SheetDemo({ label, side }: { label: string; side: "sheet--u" | "sheet--
 
 const rows = [
   specimenRow("logical side", [
-    { caption: "sheet · sheet--u", node: <SheetDemo label="block start" side="sheet--u" /> },
-    { caption: "sheet · sheet--e", node: <SheetDemo label="inline end" side="sheet--e" /> },
-    { caption: "sheet · sheet--n", node: <SheetDemo label="block end" side="sheet--n" /> },
-    { caption: "sheet · sheet--s", node: <SheetDemo label="inline start" side="sheet--s" /> },
+    { caption: "sheet · sheet--block-start", node: <SheetDemo label="block start" side="sheet--block-start" /> },
+    { caption: "sheet · sheet--inline-end", node: <SheetDemo label="inline end" side="sheet--inline-end" /> },
+    { caption: "sheet · sheet--block-end", node: <SheetDemo label="block end" side="sheet--block-end" /> },
+    { caption: "sheet · sheet--inline-start", node: <SheetDemo label="inline start" side="sheet--inline-start" /> },
   ]),
 ];
 

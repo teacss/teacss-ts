@@ -43,11 +43,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("steps--c", [
+  specimenRow("steps--vertical", [
     {
-      caption: "steps--c — A vertical progress sequence with shrinkable content",
+      caption: "steps--vertical — A vertical progress sequence with shrinkable content",
       node: (
-        <ol className="steps steps--c w:[20rem] max-w:100%">
+        <ol className="steps steps--vertical w:[20rem] max-w:100%">
           {renderStepItem({ body: "Prepare the first version", current: true, index: 1, label: "Draft" })}
           {renderStepItem({ body: "OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep", index: 2, label: "Review" })}
           {renderStepItem({ body: "Ready for publication", index: 3, label: "Publish" })}
@@ -57,7 +57,7 @@ const rows = [
     {
       caption: "dir=rtl — Logical alignment and connectors mirror with document direction",
       node: (
-        <ol className="steps steps--c" dir="rtl">
+        <ol className="steps steps--vertical" dir="rtl">
           {renderStepItem({ body: "مسودة", current: true, index: 1, label: "البدء" })}
           {renderStepItem({ body: "مراجعة المحتوى", index: 2, label: "المراجعة" })}
         </ol>

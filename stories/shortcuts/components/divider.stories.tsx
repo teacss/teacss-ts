@@ -40,13 +40,13 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("divider--c", [
+  specimenRow("divider--block", [
     {
-      caption: "divider--c — the rule follows the block axis and exposes vertical separator orientation",
+      caption: "divider--block — the rule follows the block axis and exposes vertical separator orientation",
       node: (
         <div className="hstack gap:2 w:[22rem] max-w:100%">
           <div className={`${TILE} flex:1`}>content</div>
-          <div className={`divider divider--c ${LABEL}`}>OR</div>
+          <div className={`divider divider--block ${LABEL}`}>OR</div>
           <div className={`${TILE} flex:1`}>content</div>
         </div>
       ),
@@ -56,7 +56,7 @@ const rows = [
       node: (
         <div className="hstack gap:2 w:[22rem] max-w:100%">
           <div className={`${TILE} flex:1`}>content</div>
-          <hr aria-orientation="vertical" className={`divider divider--c ${RULE}`} />
+          <hr aria-orientation="vertical" className={`divider divider--block ${RULE}`} />
           <div className={`${TILE} flex:1`}>content</div>
         </div>
       ),

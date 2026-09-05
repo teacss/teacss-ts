@@ -41,7 +41,7 @@ export const toastShortcuts: CustomShortcut[] = [
       "transition:none@motion-reduce",
     ],
   ],
-  ["toast--t", ["i-t:[max(1rem,env(safe-area-inset-top))]", "i-b:auto"]],
+  ["toast--top", ["i-t:[max(1rem,env(safe-area-inset-top))]", "i-b:auto"]],
   ["toast--middle", ["i-t:0", "i-b:0", "justify-content:center"]],
-  ["toast--b", ["i-t:auto", "i-b:[max(1rem,env(safe-area-inset-bottom))]"]],
+  ["toast--bottom", ["i-t:auto", "i-b:[max(1rem,env(safe-area-inset-bottom))]"]],
 ];

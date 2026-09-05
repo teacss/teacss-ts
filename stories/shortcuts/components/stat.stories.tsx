@@ -73,7 +73,7 @@ const rows = [
   ]),
   specimenRow("direction", [
     {
-      caption: "stats · stats--c — Horizontal and vertical metric groups",
+      caption: "stats · stats--vertical — Horizontal and vertical metric groups",
       node: (
         <>
           <dl className={`stats ${tone.card} m:0 max-w:100%`}>
@@ -86,7 +86,7 @@ const rows = [
               <dd className="stat-value m:0">21K</dd>
             </div>
           </dl>
-          <dl className={`stats stats--c ${tone.card} m:0 max-w:100%`}>
+          <dl className={`stats stats--vertical ${tone.card} m:0 max-w:100%`}>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Sent</dt>
               <dd className="stat-value m:0">31K</dd>
@@ -100,9 +100,9 @@ const rows = [
       ),
     },
     {
-      caption: "stats--a — Explicit horizontal direction for responsive composition",
+      caption: "stats--horizontal — Explicit horizontal direction for responsive composition",
       node: (
-        <dl className={`stats stats--a ${tone.card} m:0 max-w:100%`}>
+        <dl className={`stats stats--horizontal ${tone.card} m:0 max-w:100%`}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Downloads</dt>
             <dd className="stat-value m:0">31K</dd>
@@ -119,7 +119,7 @@ const rows = [
     {
       caption: "stat-figure — The optional figure column does not reserve empty space",
       node: (
-        <dl className={`stats stats--c ${tone.card} m:0 w:[19rem] max-w:100%`}>
+        <dl className={`stats stats--vertical ${tone.card} m:0 w:[19rem] max-w:100%`}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>No figure</dt>
             <dd className="stat-value m:0">1,204</dd>

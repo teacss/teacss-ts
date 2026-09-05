@@ -23,17 +23,17 @@ function CarouselDemo({ vertical = false }: { vertical?: boolean }) {
 
   return (
     <div className={vertical ? "carousel-root w:[12rem]" : "carousel-root w:[24rem] max-w:100%"}>
-      <button aria-controls={trackId} aria-label="Previous slide" className={`carousel-control ${vertical ? "carousel-control--t" : "carousel-control--s"} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(-1)} type="button">
+      <button aria-controls={trackId} aria-label="Previous slide" className={`carousel-control ${vertical ? "carousel-control--top" : "carousel-control--start"} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(-1)} type="button">
         {vertical ? "↑" : "‹"}
       </button>
-      <section aria-label={vertical ? "Vertical slides" : "Slides"} aria-roledescription="carousel" className={vertical ? `carousel carousel--y ${TRACK} gap:2 h:[11rem]` : `carousel ${TRACK} gap:2`} id={trackId} ref={track}>
+      <section aria-label={vertical ? "Vertical slides" : "Slides"} aria-roledescription="carousel" className={vertical ? `carousel carousel--vertical ${TRACK} gap:2 h:[11rem]` : `carousel ${TRACK} gap:2`} id={trackId} ref={track}>
         {SLIDES.map((slide, index) => (
           <article aria-label={`${index + 1} of ${SLIDES.length}`} aria-roledescription="slide" className={vertical ? `carousel-item ${SLIDE} h:[5rem]` : `carousel-item ${SLIDE} w:[7rem] h:[5rem]`} key={slide}>
             {slide}
           </article>
         ))}
       </section>
-      <button aria-controls={trackId} aria-label="Next slide" className={`carousel-control ${vertical ? "carousel-control--b" : "carousel-control--e"} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(1)} type="button">
+      <button aria-controls={trackId} aria-label="Next slide" className={`carousel-control ${vertical ? "carousel-control--bottom" : "carousel-control--end"} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(1)} type="button">
         {vertical ? "↓" : "›"}
       </button>
       {!vertical && (
@@ -48,7 +48,7 @@ function CarouselDemo({ vertical = false }: { vertical?: boolean }) {
 const rows = [
   specimenRow("carousel", [
     {
-      caption: "carousel-root · carousel · carousel-item · carousel-control--s/end — controls advance the labelled scroll-snap track",
+      caption: "carousel-root · carousel · carousel-item · carousel-control--start/end — controls advance the labelled scroll-snap track",
       node: <CarouselDemo />,
     },
   ]),
@@ -72,9 +72,9 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("carousel--y", [
+  specimenRow("carousel--vertical", [
     {
-      caption: "carousel--y — the same controls and snap behavior follow the block axis",
+      caption: "carousel--vertical — the same controls and snap behavior follow the block axis",
       node: <CarouselDemo vertical />,
     },
   ]),
