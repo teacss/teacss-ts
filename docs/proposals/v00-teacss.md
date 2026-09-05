@@ -279,6 +279,10 @@ failure cannot orphan rejections from other in-flight sources.
 Grouped nested preset lists and autocomplete template/extractor arrays use only
 their own array entries: holes and inherited numeric entries are ignored without
 mutating the caller's arrays, consistently with top-level preset lists.
+Nested preset cycles are detected using both wrapper and resolved source
+identities on the current ancestor path. Fresh promises/factories cannot hide
+cycles, while shared presets in sibling branches remain valid. Single-preset
+resolution still does not traverse children.
 Plain-object theme patches consume nested `$reset` markers even when introducing
 a new branch or replacing a scalar. These branches use the same recursive marker
 cleanup as explicit replacements, without mutating the caller's patch.

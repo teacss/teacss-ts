@@ -77,14 +77,9 @@ function clonePresetWithName<Theme extends object>(preset: Preset<Theme>, name: 
     const descriptor = Object.getOwnPropertyDescriptor(preset, key);
     if (!descriptor?.enumerable) continue;
     const value = Reflect.get(preset, key);
-    Object.defineProperty(cloned, key, {
-      value: key === "prefix" && Array.isArray(value) ? [...toArray(value)] : value,
-      configurable: true,
-      enumerable: true,
-      writable: true,
-    });
+    defineOwnValue(cloned, key, key === "prefix" && Array.isArray(value) ? [...toArray(value)] : value);
   }
-  Object.defineProperty(cloned, "name", { value: name, configurable: true, enumerable: true, writable: true });
+  defineOwnValue(cloned, "name", name);
   return cloned;
 }
 
@@ -92,12 +87,17 @@ function clonePresetWithName<Theme extends object>(preset: Preset<Theme>, name: 
  * Resolve a single preset, nested presets are ignored
  */
 export async function resolvePreset<Theme extends object = object>(presetInput: PresetOrFactoryAwaitable<Theme>): Promise<Preset<Theme>> {
+  return resolvePresetWithTracking(presetInput);
+}
+
+async function resolvePresetWithTracking<Theme extends object>(presetInput: PresetOrFactoryAwaitable<Theme>, track?: (preset: unknown) => void): Promise<Preset<Theme>> {
   let preset = typeof presetInput === "function" ? await presetInput() : await presetInput;
 
   if (preset == null || typeof preset !== "object" || Array.isArray(preset)) {
     const received = preset === null ? "null" : Array.isArray(preset) ? "array" : typeof preset;
     throw new TypeError(`Invalid TeaCSS preset: expected an object, received ${received}.`);
   }
+  track?.(preset);
   const name = Object.hasOwn(preset, "name") ? Reflect.get(preset, "name") : undefined;
   if (typeof name !== "string" || name.trim() === "") {
     throw new TypeError("Invalid TeaCSS preset: expected a non-empty string name.");
@@ -138,11 +138,13 @@ export async function resolvePresets<Theme extends object = object>(preset: Pres
 }
 
 async function resolvePresetsWithin<Theme extends object>(preset: PresetOrFactoryAwaitable<Theme>, ancestors: ReadonlySet<unknown>): Promise<Preset<Theme>[]> {
-  if (ancestors.has(preset)) throw new TypeError("Circular TeaCSS preset reference detected.");
-
   const nextAncestors = new Set(ancestors);
-  nextAncestors.add(preset);
-  const root = await resolvePreset(preset);
+  const track = (entry: unknown) => {
+    if (ancestors.has(entry)) throw new TypeError("Circular TeaCSS preset reference detected.");
+    nextAncestors.add(entry);
+  };
+  track(preset);
+  const root = await resolvePresetWithTracking(preset, track);
   const childPresets = ownValue<NonNullable<Preset<Theme>["presets"]>>(root, "presets");
   if (!childPresets) return [root];
   const children = toArray(childPresets).flatMap((child): PresetOrFactoryAwaitable<Theme>[] => (Array.isArray(child) ? toArray(child) : [child]));

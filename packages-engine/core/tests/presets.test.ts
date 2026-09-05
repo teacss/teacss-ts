@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createGenerator, type Preset } from "@teacss/core";
+import { createGenerator, type Preset, resolvePreset, resolvePresets } from "@teacss/core";
 
 it("normal presets", async () => {
   const uno = await createGenerator({
@@ -202,6 +202,63 @@ it("reports a circular nested preset instead of recursing forever", async () => 
   }
 
   expect(message).toEqual("Circular TeaCSS preset reference detected.");
+});
+
+it("detects preset cycles hidden by freshly created promise wrappers", async () => {
+  let reads = 0;
+  const circular: Preset = {
+    name: "circular",
+    get presets() {
+      if (++reads > 4) throw new Error("cycle detection was bypassed");
+      return [Promise.resolve(circular)];
+    },
+  };
+
+  await expect(createGenerator({ presets: [circular] })).rejects.toThrow("Circular TeaCSS preset reference detected.");
+  expect(reads).toEqual(1);
+});
+
+it("detects preset cycles hidden by freshly created factories", async () => {
+  let reads = 0;
+  const circular: Preset = {
+    name: "circular",
+    get presets() {
+      if (++reads > 4) throw new Error("cycle detection was bypassed");
+      return [() => circular];
+    },
+  };
+
+  await expect(createGenerator({ presets: [() => circular] })).rejects.toThrow("Circular TeaCSS preset reference detected.");
+  expect(reads).toEqual(1);
+});
+
+it("still reports invalid factory results before checking resolved-object cycles", async () => {
+  const root = (): Preset => ({ name: "root", presets: [() => root as never] });
+
+  await expect(createGenerator({ presets: [root] })).rejects.toThrow("Invalid TeaCSS preset: expected an object, received function.");
+});
+
+it("allows sibling branches to resolve the same preset through different wrappers", async () => {
+  const shared: Preset = { name: "shared" };
+  const resolved = await resolvePresets({
+    name: "root",
+    presets: [
+      { name: "left", presets: [Promise.resolve(shared)] },
+      { name: "right", presets: [() => shared] },
+    ],
+  });
+
+  expect(resolved.map((preset) => preset.name)).toEqual(["root", "left", "shared", "right", "shared"]);
+});
+
+it("resolvePreset still ignores nested presets when resolving a single preset", async () => {
+  const circular: Preset = { name: "standalone" };
+  circular.presets = [circular];
+
+  const resolved = await resolvePreset(() => circular);
+
+  expect(resolved.name).toEqual("standalone");
+  expect(resolved.presets?.[0] === circular).toEqual(true);
 });
 
 it("does not trust inherited internal preset markers", async () => {

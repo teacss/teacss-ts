@@ -80,6 +80,11 @@ terminators, and non-ASCII identifier characters such as NBSP.
 
 ## Configuration lifecycle
 
+Nested preset resolution tracks both factory/promise wrappers and resolved source
+objects along each ancestor path. Fresh wrappers cannot hide a cycle; sibling
+branches may still reuse the same preset. `resolvePreset()` resolves one preset
+without traversing its children.
+
 Prefer `await createGenerator()`. The deprecated constructor initializes lazily:
 concurrent calls share one attempt; after it fails, a later call can retry.
 The failed calls still reject, and no automatic background retry is scheduled.
