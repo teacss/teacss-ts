@@ -1,6 +1,109 @@
 import { expect, it } from "bun:test";
 import { createGenerator, type Extractor, type Postprocessor, type Preflight, type Preprocessor, type VariantHandler, type VariantObject } from "@teacss/core";
 
+it("does not generate inherited input tokens exposed by an earlier getter", async () => {
+  const tokens = ["own", "removed"];
+  Object.setPrototypeOf(tokens, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(tokens, "0", {
+    get() {
+      Reflect.deleteProperty(tokens, "1");
+      return "own";
+    },
+  });
+  const generator = await createGenerator({
+    rules: [
+      ["own", { color: "red" }],
+      ["inherited", { color: "blue" }],
+    ],
+  });
+
+  expect((await generator.generate(tokens, { minify: true })).css).toEqual(".own{color:red;}");
+});
+
+it("does not generate inherited safelist results exposed by an earlier getter", async () => {
+  const tokens = ["own", "removed"];
+  Object.setPrototypeOf(tokens, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(tokens, "0", {
+    get() {
+      Reflect.deleteProperty(tokens, "1");
+      return "own";
+    },
+  });
+  const generator = await createGenerator({
+    rules: [
+      ["own", { color: "red" }],
+      ["inherited", { color: "blue" }],
+    ],
+    safelist: [() => tokens],
+  });
+
+  expect((await generator.generate([], { minify: true })).css).toEqual(".own{color:red;}");
+});
+
+it("does not retain inherited sorted layers exposed by an earlier getter", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["own", { color: "red" }, { layer: "own" }],
+      ["inherited", { color: "blue" }, { layer: "inherited" }],
+    ],
+    sortLayers() {
+      const layers = ["own", "removed"];
+      Object.setPrototypeOf(layers, Object.assign([], { 1: "inherited" }));
+      Object.defineProperty(layers, "0", {
+        get() {
+          Reflect.deleteProperty(layers, "1");
+          return "own";
+        },
+      });
+      return layers;
+    },
+  });
+  const result = await generator.generate(["own", "inherited"], { minify: true });
+
+  expect(result.layers).toEqual(["own"]);
+  expect(result.css).toEqual(".own{color:red;}");
+});
+
+it("does not include inherited layers exposed by an earlier include getter", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["own", { color: "red" }, { layer: "own" }],
+      ["inherited", { color: "blue" }, { layer: "inherited" }],
+    ],
+  });
+  const result = await generator.generate(["own", "inherited"], { minify: true });
+  const includes = ["own", "removed"];
+  Object.setPrototypeOf(includes, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(includes, "0", {
+    get() {
+      Reflect.deleteProperty(includes, "1");
+      return "own";
+    },
+  });
+
+  expect(result.getLayers(includes)).toEqual(".own{color:red;}");
+});
+
+it("does not exclude inherited layers exposed by an earlier exclude getter", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["own", { color: "red" }, { layer: "own" }],
+      ["inherited", { color: "blue" }, { layer: "inherited" }],
+    ],
+  });
+  const result = await generator.generate(["own", "inherited"], { minify: true });
+  const excludes = ["own", "removed"];
+  Object.setPrototypeOf(excludes, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(excludes, "0", {
+    get() {
+      Reflect.deleteProperty(excludes, "1");
+      return "own";
+    },
+  });
+
+  expect(result.getLayers(["own", "inherited"], excludes)).toEqual(".inherited{color:blue;}");
+});
+
 it("does not execute an inherited extractor exposed after awaiting an earlier extractor", async () => {
   const generator = await createGenerator({ extractorDefault: false });
   const extractors: Extractor[] = [

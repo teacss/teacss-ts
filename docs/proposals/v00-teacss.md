@@ -465,6 +465,9 @@ earlier callbacks and awaits. Extractor-returned arrays likewise exclude inherit
 tokens exposed by earlier getters.
 Variant branch copying, handler snapshots, postprocessor result traversal, and
 preflight grouping likewise skip inherited entries exposed during earlier reads.
+Generation input arrays, safelist result arrays, sorted layer results, and
+`getLayers()` include/exclude lists also recheck ownership while reading, preventing
+deleted slots from introducing inherited tokens or changing layer selection.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

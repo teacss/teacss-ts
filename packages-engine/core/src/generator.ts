@@ -1228,7 +1228,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   const mergeSelectors = config.mergeSelectors;
   const sortLayerNames = config.sortLayers;
   const layerOrder = (layer: string) => (Object.hasOwn(configuredLayers, layer) ? (configuredLayers[layer] ?? 0) : 0);
-  const sortLayers = (layers: string[]) => toArray(Reflect.apply(sortLayerNames, config, [layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b))])).map((layer) => layer);
+  const sortLayers = (layers: string[]) => Array.from(ownArrayValues<string>(Reflect.apply(sortLayerNames, config, [layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b))])));
   const orderedLayers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
   const singleSheetLayer = layerSet.size === 1 ? layerSet.values().next().value : undefined;
@@ -1456,8 +1456,8 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   };
 
   const getLayers = (includes = orderedLayers, excludes?: string[]) => {
-    const includedLayers = toArray(includes).map((layer) => layer);
-    const excludedLayers = new Set(toArray(excludes).map((layer) => layer));
+    const includedLayers = Array.from(ownArrayValues(includes));
+    const excludedLayers = new Set(ownArrayValues(excludes));
     const selectedLayers = includedLayers.filter((layer) => !excludedLayers.has(layer));
     const css = selectedLayers.map(getLayer).filter(Boolean);
 
@@ -2261,7 +2261,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       tokens = isString(input)
         ? await this.applyExtractorsForConfig(config, input, id, extendedInfo ? new CountableSet<string>() : new Set<string>())
         : Array.isArray(input)
-          ? expandInputGroups(new Set<string>(toArray(input)))
+          ? expandInputGroups(new Set<string>(ownArrayValues(input)))
           : isCountableSet(input)
             ? expandInputGroups(copyCountableSet(input))
             : expandInputGroups(new Set(input));
@@ -2282,7 +2282,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           if (!Object.hasOwn(config.safelist, index)) continue;
           const configured = config.safelist[index];
           const resolved = typeof configured === "function" ? configured(safelistContext) : configured;
-          for (const s of toArray(resolved)) {
+          for (const s of ownArrayValues(toArray(resolved))) {
             const trimmedS = s.trim();
             if (!trimmedS) continue;
             const members = trimmedS.includes("{") ? expandInputGroups(new Set([trimmedS])) : [trimmedS];

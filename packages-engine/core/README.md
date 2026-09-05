@@ -297,6 +297,9 @@ the same own-slot reads, so deleted entries cannot introduce inherited tokens.
 Variant branch results, handler snapshots, postprocessor result arrays, and
 preflight grouping also recheck ownership after earlier getters run, preserving
 authored ordering without promoting inherited branches, selectors, or preflights.
+Generation input arrays, safelist result arrays, sorted layer results, and
+`getLayers()` include/exclude lists use the same own-slot reads, so getters cannot
+expose inherited tokens or alter layer selection through deleted entries.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
