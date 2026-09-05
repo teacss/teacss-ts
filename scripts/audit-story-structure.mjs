@@ -27,7 +27,8 @@ function shortcutExportName(name) {
 
 export function inspectShortcutStory(path, source) {
   const shortcut = basename(path, ".stories.tsx");
-  const expectedTitle = `shortcuts/${shortcut}`;
+  const section = path.split("/").at(-2);
+  const expectedTitle = section === "commons" ? "shortcuts/commons" : `shortcuts/${shortcut}`;
   const expectedExport = shortcutExportName(shortcut);
   const issues = [];
   const title = /title:\s*"([^"]+)"/u.exec(source)?.[1];
@@ -63,7 +64,8 @@ export function auditStoryStructure({ root = process.cwd() } = {}) {
     const title = /title:\s*"([^"]+)"/u.exec(source)?.[1];
     if (title == null) issues.push(`${relativePath}: static title is missing`);
     else if (!title.startsWith(`${group}/`)) issues.push(`${relativePath}: title must start with ${group}/`);
-    if (title != null && titles.has(title)) issues.push(`${relativePath}: duplicate title ${title} also belongs to ${titles.get(title)}`);
+    const sharedCommonsTitle = title === "shortcuts/commons" && relativePath.startsWith("stories/shortcuts/commons/");
+    if (title != null && titles.has(title) && !sharedCommonsTitle) issues.push(`${relativePath}: duplicate title ${title} also belongs to ${titles.get(title)}`);
     else if (title != null) titles.set(title, relativePath);
 
     if (relativePath.startsWith("stories/shortcuts/")) issues.push(...inspectShortcutStory(relativePath, source));

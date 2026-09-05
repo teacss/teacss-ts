@@ -24,4 +24,10 @@ describe("Story structure audit", () => {
 
     expect(issues).toEqual(["stories/shortcuts/components/file-input.stories.tsx: title must be shortcuts/file-input", "stories/shortcuts/components/file-input.stories.tsx: export must be FileInput", "stories/shortcuts/components/file-input.stories.tsx: story name must be file-input"]);
   });
+
+  it("groups commons stories under one shared sidebar title", () => {
+    const issues = inspectShortcutStory("stories/shortcuts/commons/accessibility.stories.tsx", ["const meta = preview.meta({", '  title: "shortcuts/commons",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const Accessibility = meta.story({ name: "accessibility" });'].join("\n"));
+
+    expect(issues).toEqual([]);
+  });
 });

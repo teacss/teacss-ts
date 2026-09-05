@@ -20,7 +20,7 @@ stories/
     w3cPropertyCoverage.data.ts  # authored W3C property matrix
     w3cPropertyCoverage.ts       # counters and public derived model
   icons/                       # icon preset catalogues
-  shortcuts/                   # shortcut specimens, preserving commons/components internally
+  shortcuts/                   # commons subgroup plus direct component specimens
   standard/
     _vocab/
       categories.ts              # authored input: canonical group -> rule page mapping

@@ -337,7 +337,7 @@ describe("commons shortcut ownership", () => {
       expect(layoutStory).not.toContain(`specimenRow("${helper}"`);
     }
 
-    expect(typographyStory).toContain('title: "shortcuts/typography"');
+    expect(typographyStory).toContain('title: "shortcuts/commons"');
     expect(documentation).toContain("typography.ts");
     expect(documentation).not.toMatch(/\btype\.ts\b/u);
 
@@ -398,15 +398,15 @@ describe("catalogue documentation", () => {
     expect(rootFoundations).toEqual([]);
     expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
     expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
-    expect(commonTitles).toEqual(["shortcuts/accessibility", "shortcuts/chevron", "shortcuts/control", "shortcuts/layout", "shortcuts/reset", "shortcuts/skeleton", "shortcuts/transition", "shortcuts/typography"]);
+    expect(commonTitles).toEqual(["shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons"]);
   });
 
-  test("Storybook merges commons and components into one shortcuts group", () => {
+  test("Storybook groups commons below shortcuts while keeping components direct", () => {
     const preview = readFileSync(join(ROOT, ".storybook/preview.tsx"), "utf8");
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
-    expect(preview).toContain('"shortcuts",');
-    expect(preview).not.toContain('"commons",');
+    expect(preview).toMatch(/"shortcuts",\s*\[\s*"commons",\s*"\*"\s*\]/u);
+    expect(titles.filter((title) => title === "shortcuts/commons")).toHaveLength(8);
     expect(preview).not.toContain('"components",');
     expect(titles.every((title) => title?.startsWith("shortcuts/"))).toBe(true);
   });
@@ -421,6 +421,7 @@ describe("catalogue documentation", () => {
     const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
     expect(readme).toContain("`shortcuts/*`");
+    expect(readme).toContain("`shortcuts/commons/*`");
     expect(readme).not.toContain("`commons/*` and `components/*`");
     expect(readme).not.toContain("`styles/*`");
   });

@@ -149,7 +149,7 @@ describe("Storybook preview config", () => {
     const chineseDemoSource = readFileSync("stories/articles/ArticlesChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"shortcuts",\s*"\*"/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"shortcuts",\s*\[\s*"commons",\s*"\*"\s*\]/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/base"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Base: Story")).toEqual(true);
@@ -172,6 +172,19 @@ describe("Storybook preview config", () => {
     expect(source).toContain('["articles-overview--articles", "articles-article--article"]');
     expect(source).toContain('["articles--articles", "articles-article--article"]');
     expect(source).toContain('["articles--article", "articles-article--article"]');
+  });
+
+  it("redirects former top-level commons story ids into the commons group", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('["shortcuts-accessibility--accessibility", "shortcuts-commons--accessibility"]');
+    expect(source).toContain('["shortcuts-chevron--chevron", "shortcuts-commons--chevron"]');
+    expect(source).toContain('["shortcuts-control--control", "shortcuts-commons--control"]');
+    expect(source).toContain('["shortcuts-layout--layout", "shortcuts-commons--layout"]');
+    expect(source).toContain('["shortcuts-reset--reset", "shortcuts-commons--reset"]');
+    expect(source).toContain('["shortcuts-skeleton--skeleton", "shortcuts-commons--skeleton"]');
+    expect(source).toContain('["shortcuts-transition--transition", "shortcuts-commons--transition"]');
+    expect(source).toContain('["shortcuts-typography--typography", "shortcuts-commons--typography"]');
   });
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {

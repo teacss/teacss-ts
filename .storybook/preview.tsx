@@ -85,7 +85,7 @@ const preview = definePreview({
           "articles",
           ["base", "hans", "hant"],
           "shortcuts",
-          "*",
+          ["commons", "*"],
         ],
         // No `method` → within each category, stories keep their CSF export order,
         // so related properties stay grouped (the export order is curated per file).
