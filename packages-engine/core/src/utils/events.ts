@@ -1,5 +1,6 @@
 // port from https://github.com/ai/nanoevents
 
+import { defineArrayAppend } from "../array-internal";
 import { toArray } from "./basic";
 
 type EventsMap = Record<string, any>;
@@ -97,12 +98,7 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
       if (!Array.isArray(existing)) {
         setEventValue(eventStore, event, listeners);
       }
-      Object.defineProperty(listeners, listeners.length, {
-        configurable: true,
-        enumerable: true,
-        value: cb,
-        writable: true,
-      });
+      defineArrayAppend(listeners, cb);
       let subscribed = true;
       return () => {
         if (!subscribed) return;
