@@ -1,5 +1,19 @@
 import { describe, expect, it } from "bun:test";
+import { createGenerator, type VariantFunction, type VariantObject } from "../src";
 import { attributifyRE, cssIdRE, isAttributifySelector, isCssId, isRawUtil, isValidSelector, normalizeVariant, notNull, validateFilterRE } from "../src/utils";
+
+function assertNormalizedVariantTypes(fn: VariantFunction<{ state: string }>, obj: VariantObject<{ state: string }>) {
+  const wrapped = normalizeVariant(fn);
+  const preserved = normalizeVariant(obj);
+  const functionTheme: Parameters<typeof wrapped.match>[1]["theme"] = { state: "hover" };
+  const objectTheme: Parameters<typeof preserved.match>[1]["theme"] = { state: "focus" };
+  // @ts-expect-error Normalizing a function must not erase its theme contract.
+  const invalidFunctionTheme: Parameters<typeof wrapped.match>[1]["theme"] = { state: 42 };
+  // @ts-expect-error Normalizing an object must not erase its theme contract.
+  const invalidObjectTheme: Parameters<typeof preserved.match>[1]["theme"] = {};
+  void [functionTheme, objectTheme, invalidFunctionTheme, invalidObjectTheme];
+}
+void assertNormalizedVariantTypes;
 
 describe("isAttributifySelector", () => {
   it("parses an attributify selector into [full, name, value]", () => {
@@ -48,6 +62,19 @@ describe("notNull", () => {
 });
 
 describe("normalizeVariant", () => {
+  it("preserves typed theme access in asynchronous variants", async () => {
+    const fn: VariantFunction<{ state: string }> = async (matcher, { theme }) => (matcher.endsWith("@state") ? { matcher: matcher.slice(0, -6), selector: (selector) => `${selector}:${theme.state}` } : undefined);
+    const variant = normalizeVariant(fn);
+    const generator = await createGenerator({
+      theme: { state: "hover" },
+      variants: [variant],
+      rules: [["a", { color: "red" }]],
+    });
+
+    expect((await generator.generate(["a@state"], { minify: true })).css).toEqual(".a\\@state:hover{color:red;}");
+    expect(variant.match).toEqual(fn);
+  });
+
   it("wraps a function variant into an object with a match method", () => {
     const fn = () => undefined;
     const variant = normalizeVariant(fn);

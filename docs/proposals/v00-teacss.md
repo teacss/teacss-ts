@@ -281,6 +281,7 @@ Public extraction preserves a supplied `CountableSet` in its return type; an
 omitted or undefined accumulator returns a plain `Set`.
 Generation returns a `Map` type only for required `extendedInfo: true`; runtime
 boolean flags or optional true options expose the `Set | Map` result union.
+`normalizeVariant()` preserves the theme type of function and object variants.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
 including zero-count members and concurrent caller updates to unchanged tokens.
 Extraction also preserves explicitly authored zero-count membership when the

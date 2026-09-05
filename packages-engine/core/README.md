@@ -173,6 +173,8 @@ utilities retain that configuration binding when reused with Core methods.
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline
 shortcut declarations and the body passed to `constructCSS`.
+`normalizeVariant()` preserves the input variant's theme type for both function
+and object forms; normalization does not loosen typed theme requirements.
 Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.

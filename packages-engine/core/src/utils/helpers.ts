@@ -18,7 +18,7 @@ export function isValidSelector(selector = ""): selector is string {
   return validateFilterMatcher.test(selector);
 }
 
-export function normalizeVariant(variant: Variant<any>): VariantObject<any> {
+export function normalizeVariant<Theme extends object = object>(variant: Variant<Theme>): VariantObject<Theme> {
   return typeof variant === "function" ? { match: variant } : variant;
 }
 
