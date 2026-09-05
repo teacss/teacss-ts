@@ -59,3 +59,33 @@ it("propagates custom exec errors while clearing mutable lastIndex", () => {
   expect(() => matchRegex("probe", matcher)).toThrow(failure);
   expect(matcher.lastIndex).toEqual(0);
 });
+
+it("preserves a custom result when exec freezes lastIndex during matching", () => {
+  const matcher = /^probe$/g;
+  const result = /^probe$/.exec("probe")!;
+  matcher.lastIndex = 4;
+  let initialIndex = -1;
+  matcher.exec = function () {
+    initialIndex = this.lastIndex;
+    this.lastIndex = 8;
+    Object.freeze(this);
+    return result;
+  };
+
+  expect(matchRegex("probe", matcher) === result).toEqual(true);
+  expect(initialIndex).toEqual(0);
+  expect(matcher.lastIndex).toEqual(8);
+});
+
+it("does not mask a custom failure when exec freezes lastIndex before throwing", () => {
+  const failure = new Error("frozen custom exec failed");
+  const matcher = /^probe$/y;
+  matcher.exec = function () {
+    this.lastIndex = 8;
+    Object.freeze(this);
+    throw failure;
+  };
+
+  expect(() => matchRegex("probe", matcher)).toThrow(failure);
+  expect(matcher.lastIndex).toEqual(8);
+});
