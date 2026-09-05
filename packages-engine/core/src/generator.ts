@@ -1856,10 +1856,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   async setConfig(userConfig?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<void> {
     // No-op on a falsy config (HMR/reload convenience): keep the current config
     // rather than resetting to an empty one.
-    if (!userConfig) return;
-
-    const prepared = await this.prepareConfig(userConfig, defaults);
-    this.commitConfig(prepared);
+    if (userConfig) this.commitConfig(await this.prepareConfig(userConfig, defaults));
   }
 
   /** Resolve a candidate configuration without mutating this live generator. */
@@ -1889,14 +1886,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Commit a prepared configuration if no newer configuration request superseded it. */
   commitConfig(prepared: PreparedGeneratorConfig<Theme>): boolean {
-    if (!this._preparedConfigs.delete(prepared) || prepared.version !== this._configVersion || prepared.generator.config !== prepared.config) return false;
+    if (!this._preparedConfigs.delete(prepared) || prepared.version !== this._configVersion) return false;
 
     const candidate = prepared.generator as TeacssGeneratorInternal<Theme>;
+    const config = prepared.config;
+    if (candidate.config !== config) return false;
     candidate.ensureRuleIndexesCurrent(true);
+    // Validation can invoke getters that reconfigure the candidate itself.
+    if (candidate.config !== config) return false;
     this.defaults = prepared.defaults;
     this.userConfig = prepared.userConfig;
     this.clearRuntimeCaches(true);
-    this.config = prepared.config;
+    this.config = config;
     this._indexedRules = candidate._indexedRules;
     this._indexedRuleSnapshot = candidate._indexedRuleSnapshot;
     this._preparedCacheSnapshot = candidate._preparedCacheSnapshot;

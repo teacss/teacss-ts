@@ -641,6 +641,55 @@ it("rejects a prepared candidate that was reconfigured before commit", async () 
   expect(Array.from((await generator.generate(["initial", "prepared", "misused"], { preflights: false })).matched)).toEqual(["initial"]);
 });
 
+it("rejects a candidate reconfigured while commit validation reads its configuration", async () => {
+  const generator = await createGenerator({ rules: [["initial", { color: "blue" }]] });
+  const original = generator.config;
+  const prepared = await generator.prepareConfig({ rules: [["prepared", { color: "green" }]] });
+  const replacement = await prepared.generator.prepareConfig({ rules: [["replacement", { color: "red" }]] });
+  const preprocess = prepared.config.preprocess;
+  let armed = true;
+  let nestedCommit = false;
+  let events = 0;
+  generator.events.on("config", () => {
+    events++;
+  });
+  Object.defineProperty(prepared.config, "preprocess", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      if (armed) {
+        armed = false;
+        nestedCommit = prepared.generator.commitConfig(replacement);
+      }
+      return preprocess;
+    },
+  });
+
+  const committed = generator.commitConfig(prepared);
+
+  expect(nestedCommit).toEqual(true);
+  expect(committed).toEqual(false);
+  expect(generator.config === original).toEqual(true);
+  expect(events).toEqual(0);
+  expect((await generator.generate(["initial", "prepared", "replacement"], { minify: true, preflights: false })).css).toEqual(".initial{color:blue;}");
+});
+
+it("rejects unowned prepared wrappers before reading their properties", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["next", { color: "green" }]] });
+  let reads = 0;
+  const wrapper = new Proxy(prepared, {
+    get(target, key, receiver) {
+      reads++;
+      return Reflect.get(target, key, receiver);
+    },
+  });
+
+  expect(generator.commitConfig(wrapper)).toEqual(false);
+  expect(reads).toEqual(0);
+  expect(generator.commitConfig(prepared)).toEqual(true);
+});
+
 it("commits configuration while isolating observer failures", async () => {
   const generator = await createGenerator({ rules: [["initial", { color: "blue" }]] });
   const prepared = await generator.prepareConfig({ rules: [["next", { color: "green" }]] });

@@ -92,6 +92,9 @@ replaced without rerunning their failing hooks.
 `commitConfig(prepared)` switches the live generator only when that candidate
 is still current. A successful commit preserves generator identity and reports
 observer failures as diagnostics.
+Commit validation rechecks candidate identity after reading mutable configuration;
+if a getter reconfigures the candidate, the commit is rejected without touching
+the live configuration or dispatching its observers.
 
 `configResolved(config)` hooks may be synchronous or asynchronous. Core awaits
 them sequentially in resolved preset order, then awaits the user hook, and

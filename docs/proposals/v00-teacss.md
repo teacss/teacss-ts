@@ -149,6 +149,9 @@ Explicit replacement preparation does not initialize the old constructor
 configuration; `setConfig()` can recover from an invalid initial configuration,
 and `prepareConfig()` keeps an uninitialized live generator untouched.
 Calling `setConfig()` without a replacement does not trigger initialization.
+Candidate identity is rechecked after commit validation reads mutable config:
+reentrant candidate replacement rejects the outer commit before changing live
+state or notifying observers.
 Configuration `configResolved` hooks run sequentially in resolved preset order,
 then the user hook. Returned promises are awaited before rebuilding rule indexes;
 throws and rejections abort resolution without committing a failed candidate.
