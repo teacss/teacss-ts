@@ -152,6 +152,9 @@ token -> parse -> conditions -> normalize -> match -> generate -> tooling
 rules and shortcuts, preflights, layers, and generation.
 Bounded map computed insertion validates callbacks before cache-hit returns and
 passes canonical positive zero for either signed zero key.
+Bounded map capacity checks count native storage minus retained entries, not
+the eviction index. Equal-size native key replacements and later stale-key
+reuse cannot bypass direct, helper, or retained-replacement capacity checks.
 Dynamic-rule prefix indexing falls back to full matching beyond 64 nested
 groups or 256 prefix combinations; these optimization limits do not reject rules.
 Static and dynamic shortcut lookup ignores `prefix` inherited from

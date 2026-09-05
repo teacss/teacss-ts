@@ -140,7 +140,9 @@ export class BoundedMap<K, V> extends Map<K, V> {
     super.set(key, value);
     if (!exists && !this.retained.has(key)) this.order.add(key);
     this._revision++;
-    while (this.order.size > this.maxEntries) {
+    // Native writes may replace keys without changing size. Reusing a stale
+    // indexed key can then undercount the sidecar, so capacity follows storage.
+    while (this.size - this.retained.size > this.maxEntries) {
       if (!this.deleteOldest()) break;
     }
     return this;
@@ -183,7 +185,7 @@ export class BoundedMap<K, V> extends Map<K, V> {
       super.set(key, value);
       this.order.add(key);
     }
-    if (this.order.size > maxEntries) this.deleteOldest();
+    if (this.size - this.retained.size > maxEntries) this.deleteOldest();
     return this;
   }
 
@@ -222,7 +224,7 @@ export class BoundedMap<K, V> extends Map<K, V> {
   }
 
   private enforceInstanceLimit(): void {
-    while (this.order.size > this.maxEntries) {
+    while (this.size - this.retained.size > this.maxEntries) {
       if (!this.deleteOldest()) break;
     }
   }
