@@ -5,7 +5,7 @@ import { hash } from "../utils/source";
 
 // Split source on whitespace, quotes, backticks, semicolons, and braces.
 const defaultSplitMatcher = /[\\:]?[\s'"`;{}]+/g;
-export const defaultSplitRE = new RegExp(defaultSplitMatcher.source, defaultSplitMatcher.flags);
+export const defaultSplitRE = new RegExp(defaultSplitMatcher);
 
 // A different rule than the plain-whitespace split, for handling `:(...)` syntax.
 export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
@@ -25,7 +25,7 @@ const bracketSkipRE = /@teacss-skip-bracket-[\da-z]{6}/g;
 const splitBoundaryRE = /[\s'"`;{}]/;
 
 function isMarkupTagStart(code: string, index: number): boolean {
-  return code[index + 1] !== "/" && /[A-Z_$]/i.test(code[index + 1] ?? "");
+  return /[A-Z_$]/i.test(code[index + 1] ?? "");
 }
 
 function isSourceCommentStart(code: string, index: number, braceDepth: number): boolean {
@@ -605,8 +605,7 @@ function attachedParenthesisRanges(code: string): Array<readonly [start: number,
 
 function maskRanges(code: string, ranges: ReadonlyArray<readonly [start: number, end: number]>, map: Map<string, string>): string {
   if (!ranges.length) return code;
-  const sourceKeys = new Set([...code.matchAll(bracketSkipRE)].map((match) => match[0]));
-  const occupied = new Set([...map.keys(), ...sourceKeys]);
+  const sourceKeys = new Set(code.match(bracketSkipRE));
   const out: string[] = [];
   let cursor = 0;
   for (const [start, end] of ranges) {
@@ -618,10 +617,8 @@ function maskRanges(code: string, ranges: ReadonlyArray<readonly [start: number,
       salt++;
       // Repeated values can share a key; a placeholder already authored in the
       // source cannot, or restoration would rewrite user text too.
-      if (map.get(key) === matched && !sourceKeys.has(key)) break;
-      if (!occupied.has(key)) break;
+      if (!sourceKeys.has(key) && (!map.has(key) || map.get(key) === matched)) break;
     }
-    occupied.add(key);
     map.set(key, matched);
     appendOwnArrayValue(out, code.slice(cursor, start));
     appendOwnArrayValue(out, key);
