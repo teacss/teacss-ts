@@ -1949,7 +1949,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       envMode: config.envMode,
     };
 
-    for (const extractor of toArray(config.extractors)) {
+    for (const extractor of ownArrayValues(config.extractors)) {
       const extract = extensionValue<NonNullable<(typeof extractor)["extract"]>>(extractor, "extract");
       const result = await (extract == null ? undefined : Reflect.apply(extract, extractor, [context]));
 
@@ -1958,7 +1958,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (isCountableSet(result) && isCountableSet(extracted)) {
         for (const token of result) extracted.setCount(token, extracted.getCount(token) + result.getCount(token));
       } else {
-        for (const token of Array.isArray(result) ? toArray(result) : result) extracted.add(token);
+        for (const token of Array.isArray(result) ? ownArrayValues(result) : result) extracted.add(token);
       }
     }
 
@@ -2047,7 +2047,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     const source = raw;
     let current = source;
-    for (const preprocess of toArray(config.preprocess)) {
+    for (const preprocess of ownArrayValues(config.preprocess)) {
       let processed: string | undefined;
       try {
         processed = preprocess(current);
@@ -2544,7 +2544,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // Retained contexts can still parse a retired config after a reload. Their
     // descriptors must neither read nor populate the live revision's cache.
     registerVariantContextConfig(context, config === this.config ? this._variantCacheOwner : config);
-    const configuredVariants = toArray(config.variants);
+    const configuredVariants = config.variants;
 
     const match = async (result: VariantMatchedResult<Theme>): Promise<VariantMatchedResult<Theme>[]> => {
       let applied = true;
@@ -2552,7 +2552,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       while (applied) {
         applied = false;
         const processed = result[1];
-        for (const v of configuredVariants) {
+        for (const v of ownArrayValues(configuredVariants)) {
           const multiPass = extensionValue<boolean>(v, "multiPass") ?? false;
           if (!multiPass && variants.has(v)) continue;
           // Sync fast path: only await variants that actually return a thenable.
@@ -2662,31 +2662,28 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     };
     if (parent != null && parentOrder != null) this._utilParentOrders.set(obj, parentOrder);
 
-    if (!postprocessors.length) return [obj];
-
-    return postprocessors.reduce<UtilObject[]>(
-      (utilities, p) => {
-        const result: UtilObject[] = [];
-        for (const util of utilities) {
-          const parentOrder = this._utilParentOrders.get(util);
-          const originalParent = util.parent;
-          if (parentOrder != null) this._utilParentOrders.delete(util);
-          const processed = p(util);
-          if (Array.isArray(processed)) {
-            for (const item of toArray(processed).filter(notNull)) {
-              if (parentOrder != null && item.parent === originalParent) this._utilParentOrders.set(item, parentOrder);
-              appendOwn(result, item);
-            }
-          } else {
-            const item = processed || util;
+    let utilities: UtilObject[] = [obj];
+    for (const p of ownArrayValues(postprocessors)) {
+      const result: UtilObject[] = [];
+      for (const util of utilities) {
+        const parentOrder = this._utilParentOrders.get(util);
+        const originalParent = util.parent;
+        if (parentOrder != null) this._utilParentOrders.delete(util);
+        const processed = p(util);
+        if (Array.isArray(processed)) {
+          for (const item of toArray(processed).filter(notNull)) {
             if (parentOrder != null && item.parent === originalParent) this._utilParentOrders.set(item, parentOrder);
             appendOwn(result, item);
           }
+        } else {
+          const item = processed || util;
+          if (parentOrder != null && item.parent === originalParent) this._utilParentOrders.set(item, parentOrder);
+          appendOwn(result, item);
         }
-        return result;
-      },
-      [obj],
-    );
+      }
+      utilities = result;
+    }
+    return utilities;
   }
 
   constructCustomCSS(context: Readonly<RuleContext<Theme>>, body: CSSObjectInput | CSSEntriesInput, overrideSelector?: string): string {

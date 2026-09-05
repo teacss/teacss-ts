@@ -291,6 +291,9 @@ normalization snapshots own items once before classification and conversion,
 avoiding repeated top-level getters and retaining entry-tuple metadata.
 `clone()` uses the same captured array length for allocation and copying, retaining
 own `undefined` slots when source entries disappear during the reverse traversal.
+Extractor, preprocessor, variant, and postprocessor traversal rechecks own slots
+after earlier callbacks, including async waits. Extractor-returned arrays use
+the same own-slot reads, so deleted entries cannot introduce inherited tokens.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
