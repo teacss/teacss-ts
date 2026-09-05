@@ -1218,6 +1218,10 @@ interface ShortcutMergeOrder<Theme extends object> {
 
 function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrders, config, currentSelectors, layerSet, matched, minify, parentOrders, preflights, preflightsMap, scope, sheet, shortcutMergeOrders, resolveUnmatched }: GenerateResultOptions<Theme, Matched>): GenerateResult<Matched> {
   const nl = minify ? "" : "\n";
+  const scopes = scope ? (scope.includes(",") ? splitTopLevelSelectors(scope) : [scope]) : undefined;
+  if (scopes?.some((selector) => !selector.replace(/\/\*[\s\S]*?\*\//g, "").trim())) {
+    throw new TypeError("[Teacss] scope selector list must not contain empty selectors");
+  }
   const configuredLayers = { ...config.layers };
   const mergeSelectors = config.mergeSelectors;
   const sortLayerNames = config.sortLayers;
@@ -1409,7 +1413,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
         const sorted: PreparedRule[] = [];
         for (const [, selector, body, , meta, , variantNoMerge] of sortUtilities(items)) {
           if (selector === "") continue;
-          const effectiveScope = ruleMetaValue(meta, "noScope") ? undefined : scope;
+          const effectiveScope = ruleMetaValue(meta, "noScope") ? undefined : scopes;
           const scopedSelector = selector ? applyScope(selector, effectiveScope) : selector;
           const selectorSortPair: [string, number][] = scopedSelector == null ? [] : [[scopedSelector, ruleMetaValue(meta, "sort") ?? 0]];
           appendOwn(sorted, [selectorSortPair, body, !!(variantNoMerge ?? ruleMetaValue(meta, "noMerge")) || (scopedSelector != null && hasFragileVendorPseudo(scopedSelector))]);
@@ -3466,12 +3470,11 @@ function splitTopLevelSelectors(selector: string): string[] {
   return selectors;
 }
 
-function applyScope(css: string, scope?: string) {
-  const scopes = scope?.includes(",") ? splitTopLevelSelectors(scope) : [scope];
+function applyScope(css: string, scopes?: readonly string[]) {
   return splitTopLevelSelectors(css)
     .flatMap((selector) => {
       const scopeAwareSelector = selector.startsWith("$$") && /\s/.test(selector[2] ?? "") ? ` ${selector}` : selector;
-      if (!scope) return resolveScopePlaceholders(scopeAwareSelector);
+      if (!scopes) return resolveScopePlaceholders(scopeAwareSelector);
       const hasPlaceholder = hasScopePlaceholder(scopeAwareSelector);
       return scopes.map((scope) => (hasPlaceholder ? resolveScopePlaceholders(scopeAwareSelector, scope) : `${scope} ${selector}`));
     })

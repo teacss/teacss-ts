@@ -1979,6 +1979,28 @@ test("scope lists target descendants in every scope without styling the scope ro
   expect(result.css).toEqual(".app-a .foo,.app-b .foo{color:red;}");
 });
 
+test("scope lists reject empty arms instead of emitting unscoped selectors", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+
+  await expect(generator.generate(["foo"], { scope: ", .app" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+  await expect(generator.generate(["foo"], { scope: ".app," })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+  await expect(generator.generate(["foo"], { scope: ".app-a, , .app-b" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+});
+
+test("scope lists reject whitespace-only and comment-only arms before lazy rendering", async () => {
+  const generator = await createGenerator();
+
+  await expect(generator.generate([], { scope: " \t " })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+  await expect(generator.generate([], { scope: ".app, /* missing scope */" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+});
+
+test("an empty scope still disables scoping and comments on a real scope remain valid", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "" })).css).toEqual(".foo{color:red;}");
+  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "/* scope */ .app" })).css).toEqual("/* scope */ .app .foo{color:red;}");
+});
+
 test("scope lists compose with every selector arm and explicit scope placeholder", async () => {
   const generator = await createGenerator({
     rules: [

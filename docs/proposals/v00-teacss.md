@@ -149,6 +149,9 @@ applies independently to every generated selector arm, including explicit
 scope placeholders; functional, quoted, escaped, and commented commas are not
 list separators. This preserves each arm's specificity without styling the
 scope root itself. Rule metadata `noScope` continues to bypass scoping.
+An empty string disables scoping. Empty or comment-only list arms reject
+generation with a `TypeError` before returning a lazy result, including empty
+builds. This is not a complete CSS selector validator.
 
 Layers may emit as native CSS `@layer` blocks. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one

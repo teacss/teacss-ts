@@ -1058,6 +1058,8 @@ export interface GenerateOptions<T extends boolean> {
   /**
    * Scope generated selectors to a CSS selector or selector list. Each scope
    * arm is applied independently, preserving its own specificity.
+   * An empty string disables scoping; empty or comment-only list arms reject
+   * generation rather than emitting unscoped selectors.
    * @experimental
    */
   scope?: string;

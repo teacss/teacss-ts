@@ -54,6 +54,9 @@ The experimental `scope` generation option accepts a selector or selector list:
 `{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,
 preserving each scope arm's specificity. It does not style the roots themselves.
 Rule metadata `noScope` bypasses scoping; raw CSS and preflights are not scoped.
+An empty string disables scoping. Empty or comment-only list arms reject
+`generate()` with a `TypeError`, even when there is no generated CSS; this
+guards against accidental unscoped output, not all invalid selector syntax.
 
 ## Configuration lifecycle
 
