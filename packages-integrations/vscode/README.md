@@ -1,16 +1,14 @@
-# TeaCSS IntelliSense for Visual Studio Code
+# TeaCSS for Visual Studio Code
 
-TeaCSS IntelliSense provides project-aware completion, hover previews, semantic
-syntax highlighting, color tools, references, and focused diagnostics for
-TeaCSS projects.
+Project-aware completion, hover previews, semantic highlighting, color tools,
+references, class normalization, and diagnostics for TeaCSS.
 
-**[Install from the Visual Studio Code Marketplace →](https://marketplace.visualstudio.com/items?itemName=yiqilaitech.teacss)**
+[Install from the Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=yiqilaitech.teacss)
 
-## Installation
+## Setup
 
-Install the extension, open a trusted workspace, and add a TeaCSS CSS entry to
-your project. A conventional entry is named `index.css` or `src/index.css` and
-contains a top-level `@teacss` directive. For a root-level `index.css`:
+The extension requires Visual Studio Code 1.125 or later and a trusted
+workspace. Add a conventional `index.css` or `src/index.css` entry:
 
 ```css
 @preset "standard";
@@ -18,120 +16,48 @@ contains a top-level `@teacss` directive. For a root-level `index.css`:
 @teacss;
 ```
 
-The extension requires Visual Studio Code 1.125 or later. Its language server
-is bundled, so no separate editor tooling is required. The extension does not
-generate your application stylesheet; keep the appropriate TeaCSS build
-integration configured in the project. See the
-[TeaCSS documentation](https://css.teasim.com) for application setup.
+The language server is bundled. A TeaCSS build integration is still required
+to generate the application stylesheet.
 
-## Features
-
-### Autocomplete
-
-Get completion suggestions for utilities exposed by the presets in the active
-TeaCSS entry. Completion supports prefix and fuzzy matching, optional
-strict matching within recognized class attributes, and configurable result
-limits.
-
-### Hover previews
-
-Hover over a matched utility in markup or script documents to inspect its
-generated CSS. `rem` values include their `px` equivalents by default.
-
-### Semantic syntax highlighting
-
-TeaCSS tokens are highlighted by role, including properties, values,
-conditions, pseudo-classes, pseudo-elements, selectors, variables, arbitrary
-values, and important modifiers. Highlighting is applied only to ranges
-confirmed by the TeaCSS language server.
-
-### Color previews
-
-Enable `teacss.colorPreview` to show color swatches in source documents and
-completion suggestions. Recognized colors also integrate with the Visual
-Studio Code color picker.
-
-### References and diagnostics
-
-Use **Find All References** to locate equivalent uses of a TeaCSS utility in
-every file covered by the active entry's `@source` graph. Use **TeaCSS:
-Normalize Classes** to order confirmed TeaCSS utilities by the generator's
-actual CSS order while leaving unrelated framework or application classes in
-place. In CSS documents, the extension reports focused
-diagnostics for `@custom` variables that cannot be registered, such as an
-unknown theme namespace, an invalid color step, a `@custom theme` variant
-overriding a variable the base theme never declares, or an invalid
-`@custom theme` prelude.
-
-Inside recognized `class` and `className` attributes, unmatched TeaCSS tokens
-are underlined and generator-validated replacements are available as Quick
-Fixes. This catches migrations such as `p-4` → `p:4` and `hover:p:4` →
-`p:4@hover` without treating URLs or ordinary strings as utilities. Because
-TeaCSS coexists with user-defined class names, a plain word such as
-`site-mono` is only reported when something proves TeaCSS intent — a
-`prefix:value` shape, a condition chain, a group span, or a replacement the
-generator validated; otherwise it is left alone as a custom class. Braced
-spans are judged by their group expansion: `{p:2;m:2}@hover` stays quiet
-because its pieces generate CSS, and an expression binding such as
-`class={heroClass}` is host syntax rather than a mistyped group, so it is
-never flagged.
-
-### Project-aware configuration
-
-The language server follows the nearest TeaCSS entry, reloads when active
-configuration sources change, and updates when workspace folders are added or
-removed.
-
-Click the TeaCSS status-bar item or run **TeaCSS: Show Project Status** to see
-the resolved entry, presets, source globs, active-file coverage, matched and
-unmatched counts, rules, shortcuts, and actionable project issues.
-
-## Project Discovery
-
-The language server starts automatically after the extension discovers a
-TeaCSS entry. Discovery recognizes:
-
-- `index.css` or `src/index.css` containing an empty, top-level `@teacss`
-  directive.
-- A custom entry declared in `package.json`:
-
-  ```json
-  {
-    "teacss": {
-      "entry": "styles/teacss.css"
-    }
-  }
-  ```
-
-The custom entry takes priority when it exists. For an open supported file,
-the extension also searches parent directories up to the nearest workspace
-folder.
-
-If automatic discovery is not appropriate for your workspace, set
-`teacss.root` to one or more project directories:
+For a custom entry, declare its workspace-relative path in `package.json`:
 
 ```json
 {
-  "teacss.root": ["packages/web", "packages/admin"]
+  "teacss": {
+    "entry": "styles/teacss.css"
+  }
 }
 ```
 
-## Supported Languages
+This declaration takes priority over conventional entries. In monorepos or
+unusual layouts, set `teacss.root` to one or more project directories.
 
-TeaCSS features are available for file-backed documents with these Visual
-Studio Code language identifiers:
+## Features
 
-- Markup and templates: `html`, `vue`, `svelte`, `astro`, `php`, `markdown`,
-  `mdx`
-- Scripts: `javascript`, `javascriptreact`, `typescript`,
-  `typescriptreact`, `jsx`, `tsx`
-- Stylesheets: `css`, `postcss`, `scss`, `sass`, `less`
+- Completion uses the active entry's presets and supports prefix or fuzzy
+  matching.
+- Hover previews show generated CSS and optional `rem`-to-`px` conversions.
+- Semantic highlighting distinguishes properties, values, conditions,
+  selectors, variables, arbitrary values, and important modifiers.
+- Optional color previews add swatches and Visual Studio Code color-picker
+  support.
+- Find All References searches files covered by the entry's `@source` graph.
+- Normalize Classes follows TeaCSS generation order without moving unknown
+  classes.
+- Diagnostics report invalid `@custom` declarations and likely mistyped
+  TeaCSS tokens. Plain custom classes remain valid unless their shape clearly
+  signals TeaCSS intent.
+- Project Status shows the resolved entry, presets, source coverage,
+  vocabulary counts, and setup issues.
 
-## Recommended Visual Studio Code Settings
+Supported language identifiers are `html`, `vue`, `svelte`, `astro`, `php`,
+`markdown`, `mdx`, `javascript`, `javascriptreact`, `typescript`,
+`typescriptreact`, `jsx`, `tsx`, `css`, `postcss`, `scss`, `sass`, and `less`.
 
-Visual Studio Code may not automatically request completions inside string
-content. Enable string suggestions when you want completions to appear as you
-type in JSX or other string-based class attributes:
+## Recommended editor settings
+
+Enable suggestions inside strings for JSX and other string-based class
+attributes:
 
 ```json
 {
@@ -141,8 +67,7 @@ type in JSX or other string-based class attributes:
 }
 ```
 
-Source-document color decorators require both the Visual Studio Code color
-decorator and the TeaCSS color preview setting:
+Source color swatches require both settings:
 
 ```json
 {
@@ -151,77 +76,57 @@ decorator and the TeaCSS color preview setting:
 }
 ```
 
-## Extension Settings
+## Settings
 
-| Setting | Type | Default | Description |
-| --- | --- | --- | --- |
-| `teacss.colorPreview` | `boolean` | `false` | Show color swatches in source documents and completion suggestions. |
-| `teacss.remToPxPreview` | `boolean` | `true` | Show `px` equivalents for `rem` values in completion and hover previews. |
-| `teacss.remToPxRatio` | `number` | `16` | Set the positive root font size used for `rem` to `px` conversion. |
-| `teacss.syntaxHighlight` | `boolean` | `true` | Highlight the structural parts of matched TeaCSS tokens. |
-| `teacss.strictAnnotationMatch` | `boolean` | `false` | Limit highlighting, hover, colors, and references to recognized class attributes. |
-| `teacss.unmatchedDiagnostics` | `boolean` | `true` | Warn about unmatched tokens in recognized class attributes and offer Quick Fixes. |
-| `teacss.root` | `string`, `string[]`, or `null` | `null` | Set one or more directories from which TeaCSS configuration is resolved. |
-| `teacss.autocomplete.matchType` | `"prefix"` or `"fuzzy"` | `"prefix"` | Choose how typed text is matched against completion candidates. |
-| `teacss.autocomplete.strict` | `boolean` | `false` | Offer completion only inside recognized class attributes. |
-| `teacss.autocomplete.maxItems` | `integer` | `1000` | Limit completion results to a value from `0` through `10,000`. |
+| Setting                         | Type                            | Default    | Purpose                                              |
+| ------------------------------- | ------------------------------- | ---------- | ---------------------------------------------------- |
+| `teacss.colorPreview`           | `boolean`                       | `false`    | Show color swatches.                                 |
+| `teacss.remToPxPreview`         | `boolean`                       | `true`     | Show `px` equivalents for `rem` values.              |
+| `teacss.remToPxRatio`           | `number`                        | `16`       | Set the positive root font size used for conversion. |
+| `teacss.syntaxHighlight`        | `boolean`                       | `true`     | Highlight matched TeaCSS token parts.                |
+| `teacss.strictAnnotationMatch`  | `boolean`                       | `false`    | Limit annotations to recognized class attributes.    |
+| `teacss.unmatchedDiagnostics`   | `boolean`                       | `true`     | Warn about unmatched tokens and offer fixes.         |
+| `teacss.root`                   | `string`, `string[]`, or `null` | `null`     | Set configuration search directories.                |
+| `teacss.autocomplete.matchType` | `"prefix"` or `"fuzzy"`         | `"prefix"` | Choose completion matching.                          |
+| `teacss.autocomplete.strict`    | `boolean`                       | `false`    | Complete only in recognized class attributes.        |
+| `teacss.autocomplete.maxItems`  | `integer`                       | `1000`     | Limit results from `0` through `10,000`.             |
 
-## Extension Commands
+## Commands
 
-| Command | Description |
-| --- | --- |
-| `TeaCSS: Reload` | Reload the active TeaCSS configuration without restarting the language server. |
-| `TeaCSS: Restart Language Server` | Stop and restart the language server, including when automatic project discovery is not applicable. |
-| `TeaCSS: Show Project Status` | Show the resolved entry, presets, source coverage, vocabulary counts, and setup issues. |
-| `TeaCSS: Normalize Classes` | Canonically order confirmed utilities in `class` and `className` values without moving unknown classes. |
-
-Run commands from the **Command Palette**. The TeaCSS status bar item indicates
-whether the language server is waiting, starting, running, or has failed to
-start.
+| Command                           | Purpose                                      |
+| --------------------------------- | -------------------------------------------- |
+| `TeaCSS: Reload`                  | Reload active configuration.                 |
+| `TeaCSS: Restart Language Server` | Restart discovery and language features.     |
+| `TeaCSS: Show Project Status`     | Inspect the active project and setup issues. |
+| `TeaCSS: Normalize Classes`       | Order confirmed utilities canonically.       |
 
 ## Troubleshooting
 
-If TeaCSS features do not activate:
+If features do not activate:
 
-1. Confirm that the workspace is trusted.
-2. Confirm that `index.css` or `src/index.css` contains a top-level
-   `@teacss;`, or declare the entry through `package.json#teacss.entry`.
-3. Confirm that the entry declares the presets you use and that its `@source`
-   patterns include the current file. Source patterns are relative to the
-   entry file.
-4. For monorepos or non-standard layouts, configure `teacss.root`.
-5. Confirm that every preset or local configuration module referenced by the
-   entry can be resolved by the project.
-6. Run `TeaCSS: Restart Language Server`.
-7. Open the **Output** panel and select **TeaCSS** for configuration or startup
-   errors.
+1. Confirm the workspace is trusted.
+2. Confirm the entry contains a top-level `@teacss;`, or set
+   `package.json#teacss.entry`.
+3. Confirm presets resolve and `@source` includes the current file. Patterns
+   are relative to the entry.
+4. Set `teacss.root` for non-standard layouts.
+5. Run `TeaCSS: Restart Language Server`, then inspect the **TeaCSS** output
+   channel.
 
-If completion works only after invoking it manually, enable
-`editor.quickSuggestions.strings`. If color swatches are missing, enable both
-`editor.colorDecorators` and `teacss.colorPreview` for source-document
-decorators.
-
-## Workspace Trust
-
-TeaCSS configuration, preset modules, and Plug'n'Play modules may execute
-workspace code. The extension is disabled in Restricted Mode. Trust only
-workspaces whose code and dependencies you have reviewed.
+TeaCSS configuration and preset modules may execute workspace code, so the
+extension remains disabled in Restricted Mode.
 
 ## Development
 
-From the TeaCSS repository root:
+From the repository root:
 
 ```sh
 bun run --filter @teacss/vscode build
 code --extensionDevelopmentPath=packages-integrations/vscode packages-integrations/vscode/demo
 ```
 
-Create a local VSIX package with:
-
-```sh
-bun run --filter @teacss/vscode package
-```
+Build a VSIX with `bun run --filter @teacss/vscode package`.
 
 ## License
 
-MIT License
+MIT
