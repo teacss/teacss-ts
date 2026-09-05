@@ -53,6 +53,37 @@ describe("bounded edit distance", () => {
 });
 
 describe("generate() diagnostics", () => {
+  it("does not suggest internal static values but still diagnoses their direct use", async () => {
+    const generator = await createGenerator({
+      rules: [
+        ["align-items:center", { "align-items": "center" }],
+        ["align-items:central", { "align-items": "center" }, { internal: true }],
+        ["private:ready", { display: "block" }, { internal: true }],
+      ],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["align-items:centrall", "private:ready", "private:readi"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "align-items:centrall", suggestions: ["align-items:center"] },
+      { token: "private:ready", suggestions: [] },
+      { token: "private:readi", suggestions: [] },
+    ]);
+  });
+
+  it("does not suggest internal dynamic prefixes or prevent shortcuts from using them", async () => {
+    const generator = await createGenerator({
+      rules: [[/^secret:(.+)$/, () => ({ display: "block" }), { internal: true, prefix: "x-" }]],
+      shortcuts: { panel: "x-secret:yes" },
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["x-secrett:yes", "x-secret:yes", "panel"], { preflights: false });
+    expect([...result.matched]).toEqual(["panel"]);
+    expect(result.diagnostics.unmatched).toEqual([{ token: "x-secret:yes", suggestions: [] }]);
+    expect(result.css.includes("display:block")).toEqual(true);
+  });
+
   it("indexes the first property segment when a configured prefix contains a colon", async () => {
     const generator = await createGenerator({
       rules: [[/^spacing:(.+)$/, ([, value]) => ({ padding: value }), { prefix: "themed:" }]],

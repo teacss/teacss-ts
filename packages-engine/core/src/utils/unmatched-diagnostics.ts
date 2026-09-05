@@ -71,6 +71,8 @@ interface SuggestionIndex {
   prefixValues: Map<string, Set<string>>;
   /** prefixes reachable only through dynamic rules */
   dynamicPrefixes: Set<string>;
+  /** Internal vocabulary can identify invalid direct use, but never supplies repairs. */
+  internalPrefixes: Set<string>;
 }
 
 /** Literal `^prefix:` extraction, mirroring the autocomplete-facing shape of dynamic rules. */
@@ -84,14 +86,17 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
 }
 
 /** Mirror rule matching without consulting shared prototype metadata. */
-function configuredRulePrefixes(rule: SuggestionSource["rulesDynamic"][number]): readonly string[] {
+function ruleMetadataValue<Key extends keyof RuleMeta>(rule: readonly unknown[], key: Key): RuleMeta[Key] | undefined {
   const meta = Object.hasOwn(rule, 2) ? (rule[2] as RuleMeta | undefined) : undefined;
   let owner: object | null | undefined = meta;
   while (owner != null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
-    if (Object.hasOwn(owner, "prefix")) return toArray((Reflect.get(meta!, "prefix") as RuleMeta["prefix"]) || "");
+    if (Object.hasOwn(owner, key)) return Reflect.get(meta!, key) as RuleMeta[Key];
     owner = Object.getPrototypeOf(owner);
   }
-  return [""];
+}
+
+function configuredRulePrefixes(rule: SuggestionSource["rulesDynamic"][number]): readonly string[] {
+  return toArray(ruleMetadataValue(rule, "prefix") || "");
 }
 
 /**
@@ -122,11 +127,17 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
 
   const prefixValues = new Map<string, Set<string>>();
   const dynamicPrefixes = new Set<string>();
+  const internalPrefixes = new Set<string>();
 
   for (const key of Object.keys(config.rulesStaticMap)) {
     const separator = key.indexOf(":");
     if (separator <= 0) continue;
     const prefix = key.slice(0, separator);
+    const rule = config.rulesStaticMap[key];
+    if (rule && ruleMetadataValue(rule, "internal")) {
+      internalPrefixes.add(prefix);
+      continue;
+    }
     let values = prefixValues.get(prefix);
     if (!values) {
       values = new Set();
@@ -140,11 +151,12 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
     for (const configuredPrefix of configuredRulePrefixes(rule)) {
       // Diagnostic tokens split at their first colon, including one supplied by metadata.
       const qualified = (configuredPrefix + prefix).split(":", 1)[0];
-      if (!prefixValues.has(qualified)) dynamicPrefixes.add(qualified);
+      if (ruleMetadataValue(rule, "internal")) internalPrefixes.add(qualified);
+      else if (!prefixValues.has(qualified)) dynamicPrefixes.add(qualified);
     }
   }
 
-  const index: SuggestionIndex = { prefixValues, dynamicPrefixes };
+  const index: SuggestionIndex = { prefixValues, dynamicPrefixes, internalPrefixes };
   suggestionIndexes.set(config.rulesStaticMap, index);
   return index;
 }
@@ -228,10 +240,10 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
   if (separator <= 0) return undefined;
   const prefix = base.slice(0, separator);
   const value = base.slice(separator + 1);
-  const { prefixValues, dynamicPrefixes } = suggestionIndexFor(config);
+  const { prefixValues, dynamicPrefixes, internalPrefixes } = suggestionIndexFor(config);
 
   const ranked: { suggestion: string; score: number }[] = [];
-  const knownPrefix = prefixValues.has(prefix) || dynamicPrefixes.has(prefix) || matchesAnyDynamicRule(base, config.rulesDynamic);
+  const knownPrefix = prefixValues.has(prefix) || dynamicPrefixes.has(prefix) || internalPrefixes.has(prefix) || matchesAnyDynamicRule(base, config.rulesDynamic);
 
   if (knownPrefix) {
     // Known prefix, unmatched value: suggest the nearest known values.

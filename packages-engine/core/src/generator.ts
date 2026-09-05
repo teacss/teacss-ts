@@ -2254,9 +2254,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // Diagnose only token-shaped candidates: extracted source text is
           // mostly not TeaCSS. Deliberately excluded tokens (blocklist,
           // preprocess, blocked variants — all recorded in `this.blocked`)
-          // and tokens whose exact static rule matched but stringified to
+          // and tokens whose exact public static rule matched but stringified to
           // nothing are not "unmatched".
-          if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw) && !Object.hasOwn(config.rulesStaticMap, tokenConditionBase(raw))) appendOwn(unmatchedTokens, raw);
+          if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw)) {
+            const base = tokenConditionBase(raw);
+            const staticRule = Object.hasOwn(config.rulesStaticMap, base) ? config.rulesStaticMap[base] : undefined;
+            if (!staticRule || ruleMetaValue(staticRule[2], "internal")) appendOwn(unmatchedTokens, raw);
+          }
           continue;
         }
         const generationPayload = this.copyValidatedStringifiedUtils(payload, true, true, true);
