@@ -136,6 +136,9 @@ not leave obsolete index keys active. Generation-owned contexts keep their
 existing boundary checks instead of rescanning per recursive expansion.
 That exemption ends when the context's parsing finishes or throws; subsequent
 public calls with a retained context check current prepared-config edits again.
+Missing-utility warnings inside shortcuts are staged until successful shortcut
+stringification, then emitted in expansion order only while the config remains
+current. Failed stringification does not consume warning deduplication.
 
 Generation may run rules concurrently, but output remains deterministic.
 Rule, variant, and configuration-observer results capture a callable `then` once

@@ -3380,6 +3380,86 @@ test("generation retries a thrown diagnostic failure after its queued config com
   expect((await generator.generate(["tone:blue"], { preflights: false, minify: true })).css).toEqual(".tone\\:blue{color:blue;}");
 });
 
+test("shortcut warnings wait for successful stringification without consuming deduplication on failure", async () => {
+  const failure = new Error("shortcut postprocess failed");
+  let fail = true;
+  const generator = await createGenerator({
+    shortcuts: [["failed-warning", "missing:failed-warning paint"]],
+    rules: [["paint", { color: "red" }]],
+    postprocess: [
+      () => {
+        if (fail) throw failure;
+      },
+    ],
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    let rejected: unknown;
+    try {
+      await generator.generate("failed-warning", { preflights: false });
+    } catch (error) {
+      rejected = error;
+    }
+    expect(rejected).toEqual(failure);
+    expect(warning.mock.calls).toEqual([]);
+
+    fail = false;
+    expect((await generator.generate("failed-warning", { preflights: false, minify: true })).css).toEqual(".failed-warning{color:red;}");
+    expect(warning.mock.calls).toEqual([["[Teacss]", 'unmatched utility "missing:failed-warning" in shortcut "failed-warning"']]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("shortcut warnings discard an expansion whose asynchronous rule reloads the config", async () => {
+  const generator = await createGenerator({
+    shortcuts: [["reload-warning", "missing:reload-warning reload"]],
+    rules: [
+      [
+        /^reload$/,
+        async () => {
+          await generator.setConfig({
+            shortcuts: [["reload-warning", "paint"]],
+            rules: [["paint", { color: "blue" }]],
+          });
+          return { color: "red" };
+        },
+      ],
+    ],
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect((await generator.generate("reload-warning", { preflights: false, minify: true })).css).toEqual(".reload-warning{color:blue;}");
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("shortcut warnings observe config commits queued by postprocessing", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  const generator = await createGenerator({
+    shortcuts: [["queued-warning", "missing:queued-warning paint"]],
+    rules: [["paint", { color: "red" }]],
+    postprocess: [
+      () => {
+        queueMicrotask(() => generator.commitConfig(prepared));
+      },
+    ],
+  });
+  prepared = await generator.prepareConfig({
+    shortcuts: [["queued-warning", "paint"]],
+    rules: [["paint", { color: "blue" }]],
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    expect((await generator.generate("queued-warning", { preflights: false, minify: true })).css).toEqual(".queued-warning{color:blue;}");
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
 test("generation does not publish stale unmatched warnings after a diagnostic config commit", async () => {
   let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
   let generator!: TeacssGenerator;

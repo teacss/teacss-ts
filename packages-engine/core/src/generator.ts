@@ -3217,6 +3217,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta, matchedPrefixes?: ExpansionPrefixes): Promise<StringifiedUtil<Theme>[] | undefined> {
     await this.ensureInitialized();
     const config = this.getContextConfig(context);
+    const runtimeRevision = this._runtimeRevision;
+    const pendingWarnings: Array<[number, string]> = [];
     meta = { ...meta, layer: ruleMetaValue(meta, "layer") ?? config.shortcutsLayer };
     const shortcutPrefixes = matchedPrefixes ?? this._expansionPrefixes.get(expanded) ?? [];
     type SegmentEntry = [entries: CSSEntriesInput, noMerge: boolean, sort: number, ruleIndex: number];
@@ -3242,7 +3244,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             : // inline CSS value from an expansion
               [[Number.POSITIVE_INFINITY, "{inline}", normalizeCSSEntries(i.value), undefined, i.handles] as ParsedUtil];
 
-          if (!result && config.warn) warnOnce(`unmatched utility "${i}" in shortcut "${parent[1]}"`);
+          if (!result && config.warn) appendOwn(pendingWarnings, [index, `unmatched utility "${i}" in shortcut "${parent[1]}"`]);
           return result || [];
         }),
       )
@@ -3392,7 +3394,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return grouped.flat(1).filter(Boolean) as StringifiedUtil<Theme>[];
     });
     for (const stringified of groupedStringifiedUtil) recordShortcutOutput(stringified);
-    return directStringifiedUtil.concat(groupedStringifiedUtil);
+    const result = directStringifiedUtil.concat(groupedStringifiedUtil);
+    if (pendingWarnings.length) {
+      // Parsing and stringification can fail or replace the config. Do not
+      // publish those discarded attempts or consume warnOnce's deduplication.
+      await Promise.resolve();
+      if (config === this.config && this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      for (const [, message] of pendingWarnings.sort((a, b) => a[0] - b[0])) {
+        if (config !== this.config || runtimeRevision !== this._runtimeRevision) break;
+        warnOnce(message);
+      }
+    }
+    return result;
   }
 
   isBlocked(raw: string): boolean {

@@ -92,6 +92,9 @@ External lists passed to `expandConfiguredExpansions` are indexed from their
 current contents on each lookup, without replacing the cached config index.
 Contexts retained by extension hooks resume normal prepared-config checks after
 their generation parsing finishes, including when it fails.
+Missing-utility warnings inside shortcuts wait until that shortcut finishes
+stringification, and are discarded if its config becomes obsolete. Failed
+stringification does not consume warning deduplication for a later retry.
 
 This package does not load filesystem configuration, manage build-tool
 lifecycle, or provide runtime class composition.
