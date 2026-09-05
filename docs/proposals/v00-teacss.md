@@ -476,6 +476,9 @@ exclude inherited items exposed by earlier getters without altering descriptors.
 Configuration shortcut parsing and preset/rule prefix copying also recheck own
 slots. Initial rule-list copies and post-hook index rebuilds share the same
 own-entry cloning path, preventing inherited rules from becoming registrations.
+Rule and shortcut tuple cloning checks each required slot immediately before
+reading it, rejecting bodies deleted by matcher getters while retaining matcher
+values already read from own slots.
 Top-level and child preset lists flatten only own list/group items. Configuration
 merging likewise rechecks input slots after earlier field getters, preventing
 inherited presets or configurations from being loaded or merged.

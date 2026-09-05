@@ -22,16 +22,19 @@ function ruleMetaValue<T>(meta: object, key: PropertyKey): T | undefined {
 }
 
 export function cloneRuleEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T {
-  if (!Object.hasOwn(entry, 0) || !Object.hasOwn(entry, 1)) {
-    throw new TypeError("[Teacss] invalid rule or shortcut entry: matcher and body must be own tuple values");
+  const cloned: unknown[] = [undefined, undefined, undefined];
+  for (let index = 0; index < 2; index++) {
+    if (!Object.hasOwn(entry, index)) {
+      throw new TypeError("[Teacss] invalid rule or shortcut entry: matcher and body must be own tuple values");
+    }
+    cloned[index] = entry[index];
   }
-
-  const cloned: unknown[] = [entry[0], entry[1], undefined];
   const sourceMeta = Object.hasOwn(entry, 2) ? entry[2] : undefined;
   if (sourceMeta !== undefined) {
     const meta = { ...sourceMeta };
-    const prefix = Object.hasOwn(meta, "prefix") ? meta.prefix : undefined;
-    if (Array.isArray(prefix)) setRuleMetaValue(meta, "prefix", [...ownArrayValues(prefix)]);
+    // The spread creates writable own data properties on this private copy.
+    const prefix = Object.hasOwn(meta, "prefix") && meta.prefix;
+    if (Array.isArray(prefix)) meta.prefix = [...ownArrayValues(prefix)];
     cloned[2] = meta;
   }
   return cloned as unknown as T;
