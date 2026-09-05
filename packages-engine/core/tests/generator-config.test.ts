@@ -649,6 +649,29 @@ it("reports asynchronous observer failures without rolling back the committed co
   }
 });
 
+it("reads an asynchronous configuration observer's then accessor once", async () => {
+  const generator = await createGenerator();
+  class ObserverResult extends Promise<void> {}
+  const result = new ObserverResult((resolve) => resolve());
+  let reads = 0;
+  Object.defineProperty(result, "then", {
+    get() {
+      if (++reads > 1) throw new Error("then read twice");
+      return Promise.prototype.then;
+    },
+  });
+  generator.events.on("config", () => result);
+  const report = spyOn(console, "error").mockImplementation(() => {});
+  try {
+    await generator.setConfig({ rules: [["probe", { color: "red" }]] });
+    await Bun.sleep(0);
+    expect(reads).toEqual(1);
+    expect(report.mock.calls.length).toEqual(0);
+  } finally {
+    report.mockRestore();
+  }
+});
+
 it("does not execute an inherited extractor after a prepared array slot is deleted", async () => {
   const generator = await createGenerator();
   const prepared = await generator.prepareConfig({

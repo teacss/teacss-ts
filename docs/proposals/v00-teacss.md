@@ -127,6 +127,8 @@ Dynamic-rule prefix indexing falls back to full matching beyond 64 nested
 groups or 256 prefix combinations; these optimization limits do not reject rules.
 
 Generation may run rules concurrently, but output remains deterministic.
+Rule, variant, and configuration-observer results capture a callable `then` once
+before asynchronous assimilation; synchronous results keep their fast path.
 Matched tokens preserve input order; CSS sorts by layer, parent, rule, and
 configured ordering. Width media queries emit after other at-rule parents for
 the mobile-first cascade. Only the current parent query's actual bounds affect

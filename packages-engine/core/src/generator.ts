@@ -46,7 +46,7 @@ import type {
   VariantHandlerContext,
   VariantMatchedResult,
 } from "./types";
-import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
+import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
 import { diagnoseUnmatchedToken, isTokenShaped } from "./utils/unmatched-diagnostics";
 
@@ -346,6 +346,18 @@ function snapshotVariantHandler(source: VariantHandler): VariantHandlerSnapshot 
     selector: extensionValue(source, "selector"),
     sort: extensionValue(source, "sort"),
     source,
+  };
+}
+
+/** Capture then once, keeping synchronous values off the promise assimilation path. */
+function snapshotThenable<T>(value: T): PromiseLike<Awaited<T>> | undefined {
+  if (value === null || (typeof value !== "object" && typeof value !== "function")) return;
+  const then: unknown = Reflect.get(value, "then");
+  if (typeof then !== "function") return;
+  return {
+    then(onFulfilled, onRejected) {
+      return Reflect.apply(then, value, [onFulfilled, onRejected]);
+    },
   };
 }
 
@@ -1539,8 +1551,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     for (const listener of listeners) {
       try {
         const result = listener(config) as unknown;
-        if (isThenable(result as Promise<void> | void)) {
-          void Promise.resolve(result).catch((error) => {
+        const pending = snapshotThenable(result);
+        if (pending) {
+          void Promise.resolve(pending).catch((error) => {
             this.reportConfigObserverErrors([error]);
           });
         }
@@ -2468,7 +2481,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           const variantMatch = extensionValue<NonNullable<(typeof v)["match"]>>(v, "match");
           if (!variantMatch) continue;
           const matched = variantMatch.call(v, processed, context);
-          let handler = isThenable(matched) ? await matched : matched;
+          const pending = snapshotThenable(matched);
+          let handler = pending ? await pending : (matched as Awaited<typeof matched>);
           if (!handler) continue;
           if (isString(handler)) {
             if (handler === processed) continue;
@@ -2779,7 +2793,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
           // Sync fast path: only await handlers that actually return a thenable.
           const handled = handler(match, scopeContext);
-          let result = isThenable(handled) ? await handled : handled;
+          const pending = snapshotThenable(handled);
+          let result = pending ? await pending : (handled as Awaited<typeof handled>);
           if (!result) continue;
 
           // Handle generator result
