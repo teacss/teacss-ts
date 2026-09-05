@@ -1,6 +1,16 @@
 import { describe } from "bun:test";
 import { assertMatched, assertRule } from "./testers";
 
+describe("self condition identifier validation", () => {
+  assertRule("d:none@.123", "");
+  assertMatched("d:none@.123", []);
+  assertRule("d:none@#-1", "");
+  assertRule("d:none@!.123", "");
+  assertRule("d:none@.active.", "");
+  assertRule("d:none@.123::before", "");
+  assertMatched(String.raw`d:none@.\00003123`, [String.raw`d:none@.\00003123`]);
+});
+
 describe("legacy property-side pseudo syntax", () => {
   assertRule("hover:cursor:pointer", "");
   assertRule("hover-cursor:pointer", "");

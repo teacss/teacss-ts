@@ -187,7 +187,12 @@ function isInvalidStructuralCondition(cond: ParsedCondition): boolean {
   // any of the three structural paths — `@::`, `@>li::`, `@.cls::` alike.
   if (!hasNamedTopLevelPseudoElements(value)) return true;
   if (!isSingleStructuralSelector(value)) return true;
-  return cond.kind === "self" && cond.negate && findTopLevelPseudoElement(value) !== -1;
+  if (cond.kind === "self") {
+    const pseudoElementStart = findTopLevelPseudoElement(value);
+    if (cond.negate && pseudoElementStart !== -1) return true;
+    return !isValidTargetSelector(pseudoElementStart === -1 ? value : value.slice(0, pseudoElementStart));
+  }
+  return false;
 }
 
 /** Resolve the purely-structural kinds that core owns (self, pseudo-element, target). */

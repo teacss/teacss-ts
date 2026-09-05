@@ -118,6 +118,21 @@ describe("parseConditions — integrates with parseClassToken", () => {
 });
 
 describe("resolveConditions — core resolves structural kinds", () => {
+  test("self selectors reject invalid identifiers and incomplete compounds", () => {
+    expect(resolveConditions(parseConditions([".123"]))).toEqual({ resolved: [], unresolved: parseConditions([".123"]) });
+    expect(resolveConditions(parseConditions(["#-1"]))).toEqual({ resolved: [], unresolved: parseConditions(["#-1"]) });
+    expect(resolveConditions(parseConditions(["!.123"]))).toEqual({ resolved: [], unresolved: parseConditions(["!.123"]) });
+    expect(resolveConditions(parseConditions([".active."]))).toEqual({ resolved: [], unresolved: parseConditions([".active."]) });
+    expect(resolveConditions(parseConditions([".123::before"]))).toEqual({ resolved: [], unresolved: parseConditions([".123::before"]) });
+  });
+
+  test("self selectors preserve escaped identifiers, attributes, and states", () => {
+    expect(resolveConditions(parseConditions([String.raw`.\00003123`])).resolved).toEqual([{ suffix: String.raw`.\00003123` }]);
+    expect(resolveConditions(parseConditions([".active[data-open]:hover"])).resolved).toEqual([{ suffix: ".active[data-open]:hover" }]);
+    expect(resolveConditions(parseConditions([".--state"])).resolved).toEqual([{ suffix: ".--state" }]);
+    expect(resolveConditions(parseConditions([".active/*state*/:hover::before"])).resolved).toEqual([{ suffix: ".active/*state*/:hover", pseudoElement: "::before" }]);
+  });
+
   test("self → subject suffix", () => {
     const { resolved, unresolved } = resolveConditions(parseConditions([".is-dragging"]));
     expect(unresolved).toEqual([]);
