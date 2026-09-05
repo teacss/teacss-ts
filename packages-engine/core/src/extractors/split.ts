@@ -646,6 +646,22 @@ function maskAttachedParentheses(code: string, map: Map<string, string>): string
   return maskRanges(code, attachedParenthesisRanges(code), map);
 }
 
+function maskConditionEscapes(code: string, map: Map<string, string>): string {
+  const ranges: Array<readonly [number, number]> = [];
+  let condition = false;
+  for (let index = 0; index < code.length; index++) {
+    const char = code[index];
+    if (char === "\\") {
+      const next = code[index + 1];
+      if (condition && next && /['"`;{}]/.test(next)) appendOwnArrayValue(ranges, [index, index + 2]);
+      else if (isSplitBoundary(next)) condition = false;
+      index++;
+    } else if (isSplitBoundary(char)) condition = false;
+    else if (char === "@") condition = true;
+  }
+  return maskRanges(code, ranges, map);
+}
+
 function restoreBracketRegions(code: string, map: ReadonlyMap<string, string>): string {
   let restored = code;
   for (let depth = 0; depth < map.size && restored.includes(bracketSkipFlag); depth++) {
@@ -686,6 +702,8 @@ function splitCodeWithJsxPolicy(code: string, jsxPolicy: SourceJsxPolicy): strin
   // host object value (`{content:[…];…}`). Mask those on the expanded text too.
   if (code.includes("[")) code = maskBracketRegions(code, skipMap);
   if (code.includes("(")) code = maskAttachedParentheses(code, skipMap);
+  // Preserve selector escapes without changing ordinary host quote/newline splits.
+  if (code.includes("\\")) code = maskConditionEscapes(code, skipMap);
   const tokens = code.split(defaultSplitMatcher);
   if (!skipMap.size) return tokens;
   return tokens.map((tok) => (tok.includes(bracketSkipFlag) ? restoreBracketRegions(tok, skipMap) : tok));

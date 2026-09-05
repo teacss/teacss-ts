@@ -73,7 +73,7 @@ condition chain with no diagnostic, and `@apply` reports the leftover group as a
 unmatched token.
 
 Groups emit no CSS; separate members with `;`, not spaces.
-Groups preserve escaped condition punctuation such as `\;`.
+Groups and scanning preserve escaped condition punctuation like `\;`.
 
 ## Source Scanning
 

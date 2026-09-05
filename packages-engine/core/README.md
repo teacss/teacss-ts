@@ -39,6 +39,10 @@ host expressions are not mistaken for TeaCSS groups.
 Group expansion preserves CSS escapes in conditions, including escaped `;`,
 commas, and brackets. They remain part of each member's condition instead of
 ending a group, splitting its members, or swallowing following classes.
+The default extractor also protects escaped quotes, backticks, semicolons, and
+braces in condition suffixes during its final token split. Ordinary host quotes
+and whitespace remain source boundaries; escaped punctuation cannot silently
+turn a condition into a shorter selector.
 
 The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
 accept a `MagicStringLike` buffer. They check all target ranges against the

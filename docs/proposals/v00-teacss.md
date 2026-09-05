@@ -116,6 +116,10 @@ Each enclosing condition is appended to every nested member, not just the last:
 Group scans preserve CSS escapes outside literal brackets too: escaped condition
 punctuation is neither a member separator nor a group/suffix boundary, including
 when an expanded inner group is read again by its enclosing group.
+Before its final split, the default extractor masks escaped quote/backtick,
+semicolon, and brace characters in condition suffixes, then restores each token.
+This does not change host quote splitting outside conditions or whitespace
+boundaries, and authored placeholder text remains intact.
 
 Extraction splits on whitespace only outside attached literal regions.
 Unquoted HTML `class` attributes are supported; JSX and TSX braces remain host
