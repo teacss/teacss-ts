@@ -510,7 +510,7 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
   for (const token of tokens) {
     if (!token.includes("{")) continue;
     expanded ??= [];
-    expanded.push(token);
+    appendOwn(expanded, token);
   }
   if (!expanded) return tokens;
   for (const token of expanded) {

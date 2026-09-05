@@ -1,3 +1,4 @@
+import { appendOwnArrayValue as appendOwn } from "../literal-internal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex } from "../regexp";
 import { parseClassToken } from "../token";
 import type { RuleMeta, StaticRule } from "../types";
@@ -166,8 +167,10 @@ export function boundedEditDistance(a: string, b: string, limit: number): number
   if (a === b) return 0;
   if (Math.abs(a.length - b.length) > limit) return Number.POSITIVE_INFINITY;
   let previous = Array.from({ length: b.length + 1 }, (_, i) => i);
+  // Reuse two dense rows: updates cannot hit inherited numeric setters.
+  let current = [...previous];
   for (let i = 1; i <= a.length; i++) {
-    const current = [i];
+    current[0] = i;
     let rowMin = i;
     for (let j = 1; j <= b.length; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
@@ -175,7 +178,7 @@ export function boundedEditDistance(a: string, b: string, limit: number): number
       if (current[j] < rowMin) rowMin = current[j];
     }
     if (rowMin > limit) return Number.POSITIVE_INFINITY;
-    previous = current;
+    [previous, current] = [current, previous];
   }
   return previous[b.length] <= limit ? previous[b.length] : Number.POSITIVE_INFINITY;
 }
@@ -250,7 +253,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
     for (const known of prefixValues.get(prefix) ?? []) {
       if (known === value) continue;
       const score = nearMissScore(value, known, KNOWN_PREFIX_VALUE_GATE);
-      if (score !== undefined) ranked.push({ suggestion: `${prefix}:${known}`, score });
+      if (score !== undefined) appendOwn(ranked, { suggestion: `${prefix}:${known}`, score });
     }
   } else {
     if (!options.confirmedIntent && prefix.length < MIN_UNKNOWN_PREFIX_LENGTH) return undefined;
@@ -261,7 +264,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
       const score = nearMissScore(prefix, candidate, options.confirmedIntent ? CONFIRMED_UNKNOWN_PREFIX_GATE : UNKNOWN_PREFIX_GATE);
       if (score === undefined) continue;
       const carriesValue = prefixValues.get(candidate)?.has(value) || dynamicPrefixes.has(candidate);
-      ranked.push({ suggestion: `${candidate}:${value}`, score: carriesValue ? score : score + 10 });
+      appendOwn(ranked, { suggestion: `${candidate}:${value}`, score: carriesValue ? score : score + 10 });
     }
     // An unknown prefix with no near-known candidate is not diagnosable.
     if (ranked.length === 0) return undefined;
@@ -273,7 +276,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
   for (const { suggestion } of ranked) {
     if (seen.has(suggestion) || suggestion === base) continue;
     seen.add(suggestion);
-    suggestions.push(important ? `${suggestion}!` : suggestion);
+    appendOwn(suggestions, important ? `${suggestion}!` : suggestion);
     if (suggestions.length === MAX_SUGGESTIONS) break;
   }
   return suggestions;

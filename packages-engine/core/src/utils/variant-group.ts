@@ -1,6 +1,6 @@
 import { BoundedMap } from "../bounded-cache";
 import { splitClassTokens } from "../literal";
-import { type BracketRange, isHostStringArrayStart, isHostStringArrayValue } from "../literal-internal";
+import { appendOwnArrayValue as appendOwn, type BracketRange, isHostStringArrayStart, isHostStringArrayValue } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
 import { toArray } from "./basic";
 import { escapeRegExp } from "./escape";
@@ -55,7 +55,7 @@ function scanSourceBrackets(input: string, separators: string[]): { barrierStart
     if (attachedStart || (char === "[" && !quote)) {
       const hostStringArrayStart = startsStringArray(input, index) && (!attachedStart || (isHostStringArrayStart(input, index) && !followsVariantGroupOpening(input, index, separators)));
       if (hostStringArrayStart) barrierStarts.add(index);
-      stack.push({ containsCandidate: false, parentQuote: quote, start: index });
+      appendOwn(stack, { containsCandidate: false, parentQuote: quote, start: index });
       quote = undefined;
       continue;
     }
@@ -71,11 +71,11 @@ function scanSourceBrackets(input: string, separators: string[]): { barrierStart
           if (parent) parent.containsCandidate = true;
         }
         quote = undefined;
-      } else if (char === "[") quote.bracketStarts.push({ containsCandidate: false, start: index });
+      } else if (char === "[") appendOwn(quote.bracketStarts, { containsCandidate: false, start: index });
       else if (char === "]") {
         const frame = quote.bracketStarts.pop();
         if (frame && startsWithSeparator(input, index + 1, separators)) {
-          ranges.push({ start: frame.start, end: index + 1 });
+          appendOwn(ranges, { start: frame.start, end: index + 1 });
           barrierStarts.delete(frame.start);
           markParentCandidate();
         } else if (frame?.containsCandidate) {
@@ -85,7 +85,7 @@ function scanSourceBrackets(input: string, separators: string[]): { barrierStart
       }
     } else if (char === '"' || char === "'" || char === "`") {
       quote = { bracketStarts: [], character: char };
-      quoteStates.push(quote);
+      appendOwn(quoteStates, quote);
     } else if (char === "\\") {
       index++;
     } else if (char === "]") {
@@ -95,7 +95,7 @@ function scanSourceBrackets(input: string, separators: string[]): { barrierStart
       const hostStringArray = barrierStarts.has(start) || (isHostStringArrayValue(input, start, end) && !followsVariantGroupOpening(input, start, separators));
       const candidate = (input[start - 1] === ":" || input[start - 1] === "@" || startsWithSeparator(input, end, separators)) && !hostStringArray;
       if (candidate) {
-        ranges.push({ start, end });
+        appendOwn(ranges, { start, end });
         barrierStarts.delete(start);
       } else if (frame.containsCandidate) barrierStarts.add(start);
       quote = frame.parentQuote;
@@ -112,7 +112,7 @@ function scanSourceBrackets(input: string, separators: string[]): { barrierStart
   }
   const outermost: BracketRange[] = [];
   for (const range of ranges.sort((left, right) => left.start - right.start || right.end - left.end)) {
-    if (!outermost.length || range.start >= outermost.at(-1)!.end) outermost.push(range);
+    if (!outermost.length || range.start >= outermost.at(-1)!.end) appendOwn(outermost, range);
   }
   return { barrierStarts, ranges: outermost };
 }
@@ -207,7 +207,7 @@ export function parseVariantGroup(str: string | MagicStringLike, separators = ["
             }
             for (const item of innerItems) {
               item.className = item.className === "~" ? (sep === ":" ? `${pre}${sep}~` : pre) : item.className.replace(/^(!?)(.*)/, (_match, important, body) => `${important}${pre}${sep}${body}`);
-              group.items.push(item);
+              appendOwn(group.items, item);
             }
           }
           // The replacement string just needs to be the same length (so it doesn't mess up offsets)
@@ -275,7 +275,7 @@ export function collapseVariantGroup(str: string, prefixes: string[]): string {
 
       const body = part.slice(prefix.length);
       if (collection.has(prefix)) {
-        collection.get(prefix)!.push(body);
+        appendOwn(collection.get(prefix)!, body);
         return null;
       } else {
         const items = [body];

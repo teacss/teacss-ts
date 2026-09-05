@@ -400,6 +400,8 @@ inherited numeric setters cannot discard prefixes or rules, and keyed/fallback
 scan order is preserved.
 Condition result lists, delimiter stacks, and pseudo-element chains likewise
 retain their own entries through inherited numeric setters.
+Explicit input groups, legacy group expansion/collapse, diagnostic rankings,
+suggestions, and edit-distance rows follow the same own-entry write contract.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,

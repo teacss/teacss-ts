@@ -265,6 +265,8 @@ so inherited numeric setters cannot discard prefixes or rules. Keyed and
 fallback rule order remains identical to the ordinary scan.
 Condition results, delimiter stacks, and pseudo-element chains use the same
 own-entry writes, preserving both resolved and unresolved conditions.
+Group expansion/collapse and unmatched-token suggestions likewise preserve
+collected items and edit-distance rows through inherited numeric setters.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
