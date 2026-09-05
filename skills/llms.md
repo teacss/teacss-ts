@@ -1,212 +1,124 @@
 # TeaCSS LLM Contract
 
-TeaCSS is an LLM-friendly atomic CSS toolkit with a unified `@` condition axis.
+TeaCSS is an LLM-friendly atomic CSS toolkit with one suffix-only condition
+axis. It is pre-1.0: use this bundled Skill as the usage contract and do not
+invent aliases, values, exports, or configuration fields.
 
-## Current Status
+## Syntax
 
-TeaCSS is pre-1.0 and under active development. Syntax, package APIs, CLI behavior, and preset vocabulary may change before a stable release.
-
-Treat this independently published Skill and its bundled references as the
-current usage contract. Do not infer undocumented aliases, values, exports,
-configuration fields, or future behavior.
-
-## Core Syntax Contract
-
-A TeaCSS token has this shape:
-
-```txt
-(property:value | keyword)[!](@cond)*
+```text
+(property:value | keyword)[!](@condition)*
 ```
 
-Examples:
-
-```txt
+```text
 p:4
-bg-color:red-500
 m:-2
-bg-color:red-500@hover
-p:4@md
-{p:4;text-color:red-500}@hover
+bg-color:red-500!@hover@md
+{p:4;text-color:white}@hover
 ```
 
-Generation rules:
+Rules:
 
-- Use colon syntax, not dash syntax: `p:4`, not `p-4`.
-- Put negative values on the value side: `m:-4`, not `-m:4`.
-- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback: `m:$gap|1rem`. A fallback that is itself `$name` nests recursively: `m:$a|$b|1rem`. Do not use `$name,fallback`.
-- Use `!` after the value for important output: `bg-color:red-500!`.
-- Put conditions after the utility: `p:4@hover` and
-  `content:empty@::before`; property-side forms such as `hover:p:4` and
-  `before:content:empty` are unsupported.
-- Use `@!disabled` for representable condition negation; `@!print` emits
-  `@media not print`. Negated prefixes, targets, pseudo-elements, and at-rules
-  without a negatable prelude such as `@starting-style` are unmatched.
-- Treat multiple `@cond` segments as AND conditions.
-- Treat `{…}` grouping as local expansion only; it does not emit CSS itself.
-- Preserve `()` and `[]` literal-region parsing rules.
-- Use `icon:<collection>-<icon-name>` for preset-icons utilities, such as
-  `icon:lucide-sun`; do not invent `i-*`, custom-prefix, or second-colon forms.
-- Treat unmatched tokens as silent: they emit no CSS and no error. Confirm
-  every unfamiliar prefix and value in the bundled property reference before
-  writing it, and enable unmatched-token diagnostics (`unmatched: "warn"` /
-  `"error"` in config, `--unmatched error` on the CLI) during development and
-  CI.
-- Do not port spellings from other frameworks. Frequent mismatches: `d:flex`
-  not `flex`, `z-index:10` not `z:10`, `i-t:0` not `top:0`, `vis:hidden` not
-  `visibility:hidden`, `border-width:0` not `border:none`, gradient stop
-  colors are numbered (`g-1-color:red-500`), and `g-to:`/`g-from:` take a
-  direction/angle, never a color. Numeric meaning is prefix-specific:
-  `scale:105` is a percentage (`scale:1.05` means `1.05%`) and
-  `line-height:6` is the unitless multiplier `6`.
-- Select palette colors by role, not appearance: one neutral family per
-  application for surfaces/borders/text, steps `100–150` backgrounds,
-  `200–400` UI backgrounds, `500–700` borders, `800–850` solids, `900–950`
-  text. Palette variables flip in dark mode automatically — never hand-write
-  `@dark` step swaps. Register custom families with `@custom` before use: color
-  prefixes take colors only, so an unregistered family-step, a bare semantic
-  role name such as `bg-color:background`, and a non-color value such as
-  `bg-color:10px` all emit nothing.
-- Declare repeated utility fragments once as an application `@shortcut` and
-  write the bare name, instead of duplicating the class string across
-  elements.
+- Use colon syntax, never framework spellings such as `p-4`.
+- Put negatives after the colon and `!` before conditions.
+- Append every condition: `p:4@hover`, not `hover:p:4`. Multiple conditions
+  are ordered AND operations.
+- Use `$name`, `$name|fallback`, or nested fallbacks such as
+  `$a|$b|1rem`.
+- Use `[CSS_value]` for arbitrary CSS and `_` for spaces.
+- Groups expand locally and emit only their atomic members.
+- Icons use `icon:<collection>-<icon-name>[?mask|?bg|?auto]`.
+- Keep complete tokens statically visible or add them to `@safelist`.
 
-## Package Boundary Contract
+Accepted values are prefix-specific. TeaCSS silently emits nothing for unknown
+tokens by default, so confirm unfamiliar forms in the property reference and
+enable unmatched diagnostics during development or CI.
 
-| Package | Role |
-| --- | --- |
-| `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
-| `@teacss/classes` | Generic runtime class joining, typed recipe composition, conflict resolution, extension hooks, and merger types. |
-| `@teacss/rule-helpers` | Reusable preset-author rule builders, with dedicated subpaths for TeaCSS value resolvers, CSS grammar, and constants. |
-| `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
-| `@teacss/preset-articles` | Fixed semantic-descendant utilities `article:base`, `article:hans`, and `article:hant` for readable long-form HTML. |
-| `@teacss/preset-icons` | Bundled `lucide`, `carbon`, `flagpack`, and `crypto` utility vocabulary with the canonical `icon:<collection>-<icon>` property. |
-| `@teacss/preset-shortcuts` | Optional structural component catalogue expressed as bare semantic shortcuts such as `card`, `card-header`, and `card--side`. |
-| `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
-| `@teacss/postcss` | PostCSS integration and placeholder injection. |
+Do not translate other frameworks literally. Common corrections include
+`d:flex`, `z-index:10`, `i-t:0`, `vis:hidden`, and
+`border-width:0`. Numeric meaning also depends on the prefix.
 
-Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
-Use `@preset "shortcuts"` only when the project explicitly asks for the
-structural catalogue, and pair it with `@preset "standard"`; Shortcuts does not
-enable the utility vocabulary implicitly. Do not guess that a bare component
-class is available from its name alone.
-Reserve the term recipe for typed runtime composition created by an
-integration-owned `recipe`, including `teacss#recipe`.
-`createReciper` constructs that integration-owned `recipe`; it does not
-introduce another recipe concept, and it is not exported from `teacss`. Core
-and preset rules remain utilities; multi-declaration rule-layer tokens are
-composite utilities. The retired Core structured recipe model is not current
-TeaCSS behavior. Use `teacss#recipe` in normal applications; the integration
-creates it once from the official `cn`. `@teacss/classes` exports
-`createReciper({ merge })` and no pre-bound reciper; custom integrations
-create and export their own reciper.
+## Configuration
 
-Every recipe definition without `extend` owns a top-level `className`. A
-primitive string selects single-element mode: variant choices and compound
-`className` values are primitive strings, the recipe call returns the merged
-string directly, and caller `className` belongs to that call. A non-empty
-object selects multi-element mode: all keys are ordinary named classes (`root`
-is not required or special), variant choices are always class-target maps, and
-the recipe call returns lazy named resolvers. A multi-element compound either
-uses a non-empty `className` target map or broadcasts one primitive-string
-`className` through a non-empty, dense, unique `classKeys` array of declared or
-inherited effective class names. The forms are mutually exclusive and matching
-compounds contribute in declaration order. An extending child may omit
-`className` to inherit the parent mode, base fragments, and existing named
-classes. If declared, child `className` must keep the same mode; an object child
-may add names. A named resolver accepts all selections plus `ClassProp`; its
-local selections and `className` affect only that invocation, and compounds
-are re-evaluated without mutating siblings.
+The CSS entry is the application configuration:
 
-Interpret `className` at its structural boundary: `definition.className`
-supplies base classes and selects the recipe mode;
-`compoundVariants[].className` supplies a compound output; and caller
-`className` belongs to a single-element recipe call or one named resolver.
-Nested `compoundVariants[].classKeys` is the only broadcast target selector.
-The retired top-level `styles` field and former nested `parts` selector are not
-aliases. `ClassProp` exposes optional `className` only, `class` is never an
-alias, and `class`, `className`, plus `classKeys` are reserved variant names.
-`parts`, `styles`, and `styleKeys` remain available as ordinary variant names.
+```css
+@preset "standard";
+@source "./src/**/*.{ts,tsx,html}";
+@custom {
+  --color-brand-500: #0f766e;
+}
+@shortcut hstack "d:flex flex-direction:row align-items:center";
+@teacss;
+```
 
-A one-sided boolean variant remains boolean-capable: the declared side is
-branch-backed, while the opposite boolean is a branchless state that emits no
-fragment but can drive defaults, recipe or resolver-local selections, and
-compounds. The undeclared opposite string remains invalid. Keep responsive
-behavior in static
-suffix conditions such as `p:4@md`; do not invent responsive recipe props.
-Use `VariantProps<typeof recipe> & ClassProp` for component props, destructure
-`className`, and pass it to the single-element recipe call or the selected
-multi-element named resolver.
+TeaCSS has no `teacss.config.*`, implicit preset, or `@theme` directive.
+`@custom` registers supported theme values; it is not a general variable
+container.
 
-Extension accepts one parent created by the exact same reciper, and every child
-inherits or explicitly keeps the parent's primitive-string or object mode.
+Standard owns utilities and preflight, but no shortcuts. Use application
+`@shortcut` declarations for product vocabulary, or explicitly add
+`@preset "shortcuts"` for the optional structural catalogue. Shortcuts does
+not enable Standard.
+
+Choose colors by semantic role and keep one neutral family for surfaces,
+borders, and text. Standard palette steps reverse through theme variables in
+dark mode; do not hand-author opposite `@dark` steps.
+
+## Packages and runtime
+
+| Surface                               | Package                                                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Application runtime and preset facade | `teacss`                                                                                                 |
+| Parser and generator mechanisms       | `@teacss/core`                                                                                           |
+| Class merger and recipe mechanisms    | `@teacss/classes`                                                                                        |
+| Rule-author helpers                   | `@teacss/rule-helpers`                                                                                   |
+| Official vocabularies                 | `@teacss/preset-standard`, `@teacss/preset-shortcuts`, `@teacss/preset-icons`, `@teacss/preset-articles` |
+| Build and CLI adapters                | `@teacss/vite`, `@teacss/astro`, `@teacss/rsbuild`, `@teacss/bun`, `@teacss/postcss`, `@teacss/cli`      |
+
+Applications install `teacss`, then separately install and import the scoped
+adapter and its host tool. Standard vocabulary never belongs in Core.
+
+The application entry exports `cn`, `recipe`, `omitAttributes`,
+`ClassProp`, `RecipeIntrospection`, `VariantProps`, and Standard
+constants. There is no `teacss/constants` subpath.
+
+`cn` merges conflicts by token shape but does not validate values. An invalid
+later token can replace an earlier valid one. Use preset-local merge functions
+for one vocabulary or compose `pluginStandard` and `pluginIcon` through
+`createMerger()`.
+
+`recipe` creates runtime class recipes. A string top-level `className`
+defines a single element; a non-empty object defines ordinary named classes.
+Multi-element variants target those names, and compound broadcasts use
+`classKeys`. `root` is not special. Caller `className` belongs on a
+single-element call or one named resolver, never the multi-element call.
+
+Recipe extension requires the exact reciper function that created the parent.
 Normal recipe libraries peer-depend on and externalize `teacss`; custom
-integrations peer-depend on `@teacss/classes` and
-export the exact custom reciper alongside extendable parents. Consumers
-deduplicate the integration that owns the reciper. A recreated reciper,
-duplicate or different-version runtime, or parent and reciper loaded from
-different provider-package instances fails extension identity even when types
-and mergers match. Deduplicating only `@teacss/classes` is insufficient when a
-custom-reciper provider is duplicated. `VariantProps` extraction needs no
-runtime identity; only `extend` does.
+integrations export their bound `createReciper({ merge })` result.
+Responsive behavior stays in static suffix conditions, not recipe objects.
 
-Import custom merger and plugin APIs only from `@teacss/classes`. It also
-exports the attribute helper `omitAttributes(attributes, ownedNames)` —
-a non-mutating, case-insensitive omit for stripping component-owned
-attributes before spreading.
-`@teacss/core` has no merger export, `generator.merge`, `conflicts` config, or
-`mergePlugins` config. The default `teacss` entry exports `cn`,
-`recipe`, `omitAttributes`, `ClassProp`, `RecipeIntrospection`,
-`VariantProps`, and the
-Standard preset constant tables; there is no `teacss/constants` subpath. Use its `cn` for the standard
-vocabulary plus the canonical icon grammar. Use the preset-local `cn` exports
-for one vocabulary, or compose `pluginStandard` and `pluginIcon` directly with
-`createMerger()`. Runtime merge is shape-driven: unsupported values can win.
-Standard owns no shortcuts or element reset profiles; applications define
-reusable compositions with `@shortcut` or Core programmatic configuration, or
-explicitly select the separate `@preset "shortcuts"` structural catalogue.
-Document-root and shadow-host defaults belong to Standard preflight.
-
-Select a fixed semantic-descendant utility — `article:base`, `article:hans`,
-or `article:hant` — with
-`@preset "articles"`. `article:base` sets no declarations on the article scope,
-and the Chinese variants set only the face, glyph set, and reading measure;
-`writing-mode:vertical-rl` composes with either script for vertical Chinese. Compose
-width, centering, root size, inherited color, breakpoints, and descendant
-overrides with normal utilities. Preset-owned descendant selectors default to
-the built-in `shortcuts` layer (`LAYER_SHORTCUTS`). Under the default layer
-order, they emit before normal utilities in the `utilities` layer. They have
-zero specificity and derive muted values from `currentColor`. Add the
-presence attribute
-`data-teacss-article-exclude` to keep an embedded UI subtree out of direct
-article selectors. Conditions resolve on the article scope; pseudo-element
-article conditions emit no CSS. The factory is available from
-`@teacss/preset-articles` and `teacss/preset-articles`, not the root `teacss`
-entry. Do not invent article size/color modifiers, an invert utility,
-compatibility prose vocabulary, options, or a merge plugin.
+The Articles preset provides `article:base`, `article:hans`, and
+`article:hant`. Compose layout, color, root type, and breakpoints with normal
+utilities. The Icons preset bundles `lucide`, `carbon`, `flagpack`, and
+`crypto`; unbundled collections require programmatic configuration.
 
 ## Bundled Reference Map
 
-Use only documentation distributed with this Skill:
+Load only the reference needed for the task:
 
-- Start with [the Agent entry point](teacss/SKILL.md).
-- Configure an application with [setup](teacss/references/setup.md).
-- Resolve language questions with
-  [syntax](teacss/references/syntax.md) and
-  [conditions](teacss/references/conditions.md).
-- Choose Standard values from
-  [the Standard guide](teacss/references/standard.md) and
-  [the property index](teacss/references/properties/index.md).
-- Compose components with
-  [runtime classes](teacss/references/classes.md).
-- Use advanced utility families through
-  [composition](teacss/references/composition.md).
-- Select optional vocabularies from
-  [presets](teacss/references/presets.md).
-- Configure non-Vite tools with
-  [build integrations](teacss/references/integrations.md).
-- Diagnose editor or generation behavior with
-  [tooling](teacss/references/tooling.md).
-- Translate approved interface decisions into TeaCSS — palette roles, type
-  scales, elevation, layout rhythm, motion, and accessible interaction — with
-  [design](teacss/references/design.md) and its
-  [component blueprints](teacss/references/patterns.md).
+- [Agent entry point](teacss/SKILL.md)
+- [Setup and CSS entry](teacss/references/setup.md)
+- [Syntax and scanning](teacss/references/syntax.md)
+- [Conditions and responsive behavior](teacss/references/conditions.md)
+- [Standard values and colors](teacss/references/standard.md)
+- [Exact property forms](teacss/references/properties/index.md)
+- [Runtime classes](teacss/references/classes.md)
+- [Advanced composition](teacss/references/composition.md)
+- [Optional presets](teacss/references/presets.md)
+- [Build integrations](teacss/references/integrations.md)
+- [Tooling and diagnostics](teacss/references/tooling.md)
+- [Low-level integration APIs](teacss/references/integration-authors.md)
+- [Design implementation](teacss/references/design.md)
+- [Component blueprints](teacss/references/patterns.md)
