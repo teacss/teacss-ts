@@ -196,6 +196,9 @@ interface GeneratorSnapshot {
 }
 
 interface EntryGeneratorSnapshot extends GeneratorSnapshot {
+  hasEntryConfig: boolean;
+  safelist: string[];
+  scanBase?: string;
   hasPreset: boolean;
   unknown: string[];
   undeclared: string[];
@@ -208,11 +211,20 @@ interface EntryRecoverySnapshot {
   state: EntryGeneratorSnapshot;
 }
 
+async function entrySourcePatterns(generator: TeacssGenerator): Promise<{ includes: string[]; excludes: string[] }> {
+  const configured = generator.config.content?.filesystem;
+  const globs = configured ?? (await import("@teacss/runtime")).defaultFilesystemGlobs;
+  return {
+    includes: globs.filter((source) => !source.startsWith("!")),
+    excludes: [...globs.filter((source) => source.startsWith("!")).map((source) => source.slice(1)), ...(configured === undefined ? DEFAULT_SOURCE_IGNORE : [])],
+  };
+}
+
 async function generateEntryCssWithState(entryCss: string, options: GenerateEntryCssOptions, state: EntryGeneratorSnapshot): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; undeclared: string[]; hasPreset: boolean }> {
-  const [{ parseEntry }, { spliceEntry }] = await Promise.all([import("@teacss/config"), import("@teacss/directives")]);
-  const entry = parseEntry(entryCss);
-  const includes = entry.sources.filter((source) => !source.exclude).map((source) => source.glob);
-  const excludes = entry.sources.filter((source) => source.exclude).map((source) => source.glob);
+  const { spliceEntry } = await import("@teacss/directives");
+  // Use the resolved graph: imported directives have already been rebased and
+  // a recovered generator must keep the source configuration it resolved with.
+  const { includes, excludes } = await entrySourcePatterns(state.generator);
   const { files, sources } = options.contents ? { files: [], sources: options.contents } : options.readSources ? await options.readSources(includes, excludes) : { files: [], sources: [] };
   const result = await generateSources(state.generator, files, sources);
   return {
@@ -280,7 +292,15 @@ async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadC
 async function resolveEntryGenerator(entryCss: string, base: string, entryFile?: string): Promise<EntryGeneratorSnapshot> {
   const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
   const { config, sources, unknown, undeclared } = await resolveEntryConfig(entryCss, base, entryFile);
-  return { generator: await createGenerator(config), sources, unknown, undeclared, hasPreset: Boolean(config.presets?.length) };
+  return {
+    generator: await createGenerator(config),
+    sources,
+    unknown,
+    undeclared,
+    hasPreset: Boolean(config.presets?.length),
+    hasEntryConfig: Boolean(config.presets?.length || config.content || config.shortcuts || Object.keys(config.theme ?? {}).length || unknown.length || undeclared.length),
+    safelist: (config.safelist ?? []).filter((token): token is string => typeof token === "string"),
+  };
 }
 
 /**
@@ -356,13 +376,15 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         const applyCandidate = hasDirectives && matches(applyTest, path);
         if (!entryCandidate && !applyCandidate) return code;
 
-        const { parseEntry } = await import("@teacss/config");
+        const { parseEntry, scanTopLevelAtRules } = await import("@teacss/config");
         const entry = entryCandidate ? parseEntry(code) : undefined;
         // Entry = the configured entry file carrying an exact, top-level
         // `@teacss;` placeholder outside comments, strings, and nested CSS.
         const isEntry = entry?.hasTeacss === true;
         if (!isEntry && !applyCandidate) return code;
-        const hasEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0 || entry.shortcuts.length > 0));
+        const hasDirectEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0 || entry.shortcuts.length > 0));
+        const hasImports = isEntry && scanTopLevelAtRules(code).some((rule) => rule.name === "import" && rule.terminator === ";");
+        const hasEntryConfig = hasDirectEntryConfig || hasImports;
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
         const entryId = resourcePath || resolve(entryBase, "index.css");
         for (const source of entry?.sources ?? []) {
@@ -378,7 +400,19 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         if (isEntry) {
           if (hasEntryConfig) {
             entryGenerator = resolveEntryGenerator(code, entryBase, entryId)
-              .then((state) => {
+              .then(async (state) => {
+                // Ordinary imports do not replace programmatic/discovered
+                // configuration. Imported safelists still augment that config.
+                if (!hasDirectEntryConfig && !state.hasEntryConfig) {
+                  const fallback = await resolveGeneratorWithSources(generateOptions, await getConfigLoader(), state.safelist);
+                  state = {
+                    ...state,
+                    generator: fallback.generator,
+                    sources: [...state.sources, ...fallback.sources],
+                    hasPreset: Boolean(fallback.generator.config.presets.length),
+                    scanBase: fallback.sources[0] ? dirname(fallback.sources[0]) : (generateOptions.cwd ?? process.cwd()),
+                  };
+                }
                 resolvedEntryGenerator = {
                   ...state,
                   sources: Array.from(new Set([entryId, ...state.sources])),
@@ -456,7 +490,11 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         // path; a safelist-only entry augments the programmatic/discovered config.
         if (hasEntryConfig) {
           const state = entryGenerator ? await entryGenerator : await resolveEntryGenerator(working, entryBase, entryId);
-          ({ css: replaced, files, matched: utilities, unknown, undeclared, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, readSources: makeReadSources(entryBase, generateOptions.ignore) }, state));
+          const scanBase = state.scanBase ?? entryBase;
+          for (const source of (await entrySourcePatterns(state.generator)).includes) {
+            addConfigDependency(sourceWatchTarget(scanBase, source), addDependency, addMissingDependency, addContextDependency);
+          }
+          ({ css: replaced, files, matched: utilities, unknown, undeclared, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, contents: generateOptions.contents, readSources: makeReadSources(scanBase, generateOptions.ignore) }, state));
           try {
             resolvedPackagePresetDependencies = packagePresetDependencies(currentPackagePresetSpecifiers, entryBase);
           } catch (error) {

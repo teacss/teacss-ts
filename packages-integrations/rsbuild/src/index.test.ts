@@ -192,6 +192,110 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     }
   });
 
+  it("scans and watches imported source globs with their exclusions", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-imported-sources-"));
+    const styles = join(root, "styles");
+    const content = join(styles, "content");
+    const dependencies: string[] = [];
+    const contexts: string[] = [];
+    try {
+      await mkdir(content, { recursive: true });
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["included", { color: "red" }], ["excluded", { color: "blue" }]] };');
+      await writeFile(join(styles, "sources.css"), '@source "./content/**/*.html";\n@source "!./content/**/*.draft.html";');
+      await writeFile(join(content, "page.html"), '<div class="included"></div>');
+      await writeFile(join(content, "page.draft.html"), '<div class="excluded"></div>');
+      const run = harness(
+        pluginTeacss(),
+        (file) => dependencies.push(file),
+        () => {},
+        (directory) => contexts.push(directory),
+      );
+      const output = text(await run('@preset "./preset.mjs";\n@import "./styles/sources.css";\n@teacss;', join(root, "index.css")));
+
+      expect(output.includes(".included{")).toEqual(true);
+      expect(output.includes(".excluded{")).toEqual(false);
+      expect(dependencies.includes(join(content, "page.html"))).toEqual(true);
+      expect(contexts.includes(content)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("uses inline contents for an entry that declares its own preset", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-contents-"));
+    try {
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["inline-token", { color: "red" }], ["disk-token", { color: "blue" }]] };');
+      await writeFile(join(root, "page.html"), '<div class="disk-token"></div>');
+      const run = harness(pluginTeacss({ contents: ['<div class="inline-token"></div>'] }));
+      const output = text(await run('@preset "./preset.mjs";\n@source "./*.html";\n@teacss;', join(root, "index.css")));
+
+      expect(output.includes(".inline-token{")).toEqual(true);
+      expect(output.includes(".disk-token{")).toEqual(false);
+      const empty = harness(pluginTeacss({ contents: [] }));
+      expect(text(await empty('@preset "./preset.mjs";\n@source "./*.html";\n@teacss;', join(root, "index.css"))).includes(".disk-token{")).toEqual(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("uses implicit discovery when an entry has a preset but no source directive", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-default-sources-"));
+    const contexts: string[] = [];
+    try {
+      await mkdir(join(root, "dist"));
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["page-token", { color: "red" }], ["output-token", { color: "blue" }]] };');
+      await writeFile(join(root, "page.html"), '<div class="page-token"></div>');
+      await writeFile(join(root, "dist", "output.html"), '<div class="output-token"></div>');
+      const run = harness(
+        pluginTeacss(),
+        () => {},
+        () => {},
+        (directory) => contexts.push(directory),
+      );
+      const output = text(await run('@preset "./preset.mjs";\n@teacss;', join(root, "index.css")));
+
+      expect(output.includes(".page-token{")).toEqual(true);
+      expect(output.includes(".output-token{")).toEqual(false);
+      expect(contexts.includes(root)).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("resolves an import-only entry from transform input and shares it with apply", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-import-only-entry-"));
+    try {
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["imported-token", { color: "red" }]] };');
+      await writeFile(join(root, "config.css"), '@preset "./preset.mjs";\n@source "./*.html";');
+      await writeFile(join(root, "page.html"), '<div class="imported-token"></div>');
+      const run = harness(pluginTeacss({ ...CONFIG, cwd: root }));
+      const output = text(await run('@import "./config.css";\n.example { @apply imported-token; }\n@teacss;', join(root, "index.css")));
+
+      expect(output.includes(".imported-token{")).toEqual(true);
+      expect(output.includes(".example { color:red; }")).toEqual(true);
+      expect(text(await run(".other { @apply imported-token; }", join(root, "other.css")))).toEqual(".other { color:red; }");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("preserves programmatic config for ordinary imports and imported safelists", async () => {
+    const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-import-fallback-"));
+    try {
+      await writeFile(join(root, "plain.css"), ".plain { color: red }");
+      await writeFile(join(root, "safelist.css"), '@safelist "p:4";');
+      const run = harness(pluginTeacss({ ...CONFIG, contents: ['<div class="m:2"></div>'] }));
+      const plain = text(await run('@import "./plain.css";\n@teacss;', join(root, "index.css")));
+      const safelist = text(await run('@import "./safelist.css";\n@teacss;', join(root, "index.css")));
+
+      expect(plain.includes(".m\\:2{")).toEqual(true);
+      expect(safelist.includes(".m\\:2{")).toEqual(true);
+      expect(safelist.includes(".p\\:4{")).toEqual(true);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
   it("registers and reloads a local preset dependency graph", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-preset-graph-"));
     const entry = join(root, "index.css");

@@ -61,6 +61,11 @@ import "./index.css";
 ```
 
 Positive `@source` globs participate in rebuild tracking.
+This includes `@source` declared in unconditional local CSS imports; its paths
+remain relative to the imported file. A preset-only entry uses default source
+discovery. For programmatic content, `pluginTeacss({ contents: [...] })`
+replaces scanning even with entry-owned configuration; `contents: []` scans
+no content. Imported configuration also supplies the entry's `@apply` rules.
 
 ## Bun Build
 

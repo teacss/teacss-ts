@@ -301,6 +301,11 @@ All adapters share the same CSS entry, runtime, generator, and directive
 semantics. Explicit `@source` is authoritative; implicit discovery skips
 dependencies and common build output.
 
+Rsbuild scans and watches the resolved source graph, including rebased
+directives from unconditional local CSS imports. Import-only configuration
+also supplies its `@apply` generator. Its `contents` option replaces scanning
+on both programmatic and CSS-entry paths, including an explicit empty array.
+
 Vite, PostCSS, Rsbuild, Astro, Bun, and CLI integrations track source and
 configuration changes through their host systems. Generated CSS is finalized
 after module collection and passes through the host's normal CSS transformation

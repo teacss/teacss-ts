@@ -21,6 +21,15 @@ The plugin generates utilities, transforms TeaCSS directives, tracks positive
 `@source` roots, and can optimize output with Lightning CSS. Stable source
 roots let new matching files trigger rebuilds; negative patterns are not watch
 roots. Explicit sources may include directories skipped by default discovery.
+The resolved source graph includes directives from unconditional local CSS
+imports, with paths relative to the declaring file. Entries without `@source`
+use default discovery, excluding dependencies and build output. The `contents`
+option replaces content scanning even when the entry declares its own preset;
+an empty array scans no content.
+
+An entry may keep all its configuration in imported CSS. Its utilities and
+`@apply` share that resolved configuration. Ordinary CSS imports preserve
+programmatic configuration, and imported safelists augment it.
 
 A custom entry `test` is combined with the directive transform matcher, so
 entries such as `.pcss` still reach TeaCSS.
