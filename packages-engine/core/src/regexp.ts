@@ -35,18 +35,18 @@ export function intrinsicRegExpFlags(value: RegExp): string {
 /** Match from the start without leaking state, preserving custom exec behavior. */
 export function matchRegex(input: string, matcher: RegExp): RegExpExecArray | null {
   const exec = matcher.exec;
-  if (!intrinsicRegExpGlobalOrSticky(matcher)) return exec.call(matcher, input);
+  if (!intrinsicRegExpGlobalOrSticky(matcher)) return Reflect.apply(exec, matcher, [input]);
 
   const lastIndex = Object.getOwnPropertyDescriptor(matcher, "lastIndex");
   if (lastIndex?.writable === false) {
-    if (exec !== nativeRegExpExec) return exec.call(matcher, input);
+    if (exec !== nativeRegExpExec) return Reflect.apply(exec, matcher, [input]);
     const executable = new RegExp(intrinsicRegExpSource(matcher), intrinsicRegExpFlags(matcher));
-    return nativeRegExpExec.call(executable, input);
+    return Reflect.apply(nativeRegExpExec, executable, [input]);
   }
 
   matcher.lastIndex = 0;
   try {
-    return exec.call(matcher, input);
+    return Reflect.apply(exec, matcher, [input]);
   } finally {
     if (Object.getOwnPropertyDescriptor(matcher, "lastIndex")?.writable !== false) matcher.lastIndex = 0;
   }

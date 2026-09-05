@@ -1,0 +1,61 @@
+import { expect, it } from "bun:test";
+import { createGenerator } from "./generator";
+import { matchRegex } from "./regexp";
+
+function customMatcher(flags = "") {
+  const matcher = new RegExp("^probe$", flags);
+  const exec = function (this: RegExp, input: string) {
+    expect(this === matcher).toEqual(true);
+    return /^probe$/.exec(input);
+  };
+  Object.defineProperty(exec, "call", {
+    get() {
+      throw new Error("exec.call must not be read");
+    },
+  });
+  matcher.exec = exec;
+  return matcher;
+}
+
+it("invokes a non-global custom exec without reading its call property", () => {
+  const matcher = customMatcher();
+
+  expect(matchRegex("probe", matcher)?.[0]).toEqual("probe");
+  expect(matchRegex("missing", matcher)).toEqual(null);
+});
+
+it("invokes a global custom exec and clears its lastIndex", () => {
+  const matcher = customMatcher("g");
+  matcher.lastIndex = 4;
+
+  expect(matchRegex("probe", matcher)?.[0]).toEqual("probe");
+  expect(matcher.lastIndex).toEqual(0);
+});
+
+it("invokes a frozen sticky custom exec without attempting to reset lastIndex", () => {
+  const matcher = customMatcher("y");
+  matcher.lastIndex = 4;
+  Object.freeze(matcher);
+
+  expect(matchRegex("probe", matcher)?.[0]).toEqual("probe");
+  expect(matcher.lastIndex).toEqual(4);
+});
+
+it("generates dynamic rules with a decorated exec callback", async () => {
+  const generator = await createGenerator({ rules: [[customMatcher(), () => ({ color: "red" })]] });
+
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;}");
+});
+
+it("propagates custom exec errors while clearing mutable lastIndex", () => {
+  const failure = new Error("custom exec failed");
+  const matcher = /^probe$/g;
+  matcher.exec = function () {
+    this.lastIndex = 8;
+    throw failure;
+  };
+  Object.defineProperty(matcher.exec, "call", { value: undefined });
+
+  expect(() => matchRegex("probe", matcher)).toThrow(failure);
+  expect(matcher.lastIndex).toEqual(0);
+});

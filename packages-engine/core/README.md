@@ -199,6 +199,9 @@ and object forms; normalization does not loosen typed theme requirements.
 For multi-result variants, each branch's matcher is checked against `blocklist`
 before rules or shortcuts run. Allowed branches still emit CSS; an entirely
 blocked result stays excluded from unmatched diagnostics.
+Regular-expression matching invokes custom `exec` callbacks with the matcher
+as receiver, without reading the function's `call` property. This also applies
+to global, sticky, and frozen matchers, preserving their existing index handling.
 Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.
