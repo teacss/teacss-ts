@@ -47,7 +47,7 @@ const rows = [
   ]),
   specimenRow("placement", [
     {
-      caption: "dropdown--end · dropdown--top — logical placement modifiers",
+      caption: "dropdown--e · dropdown--t — logical placement modifiers",
       node: (
         <>
           <Canvas className={`${SLOT} justify-content:start`}>
@@ -61,8 +61,8 @@ const rows = [
             </details>
           </Canvas>
           <Canvas className={`${SLOT} justify-content:start`}>
-            <details className="dropdown dropdown--end" open>
-              <summary className={`btn ${tone.outline} w:100%`}>dropdown--end</summary>
+            <details className="dropdown dropdown--e" open>
+              <summary className={`btn ${tone.outline} w:100%`}>dropdown--e</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Anchored to the end edge
@@ -71,8 +71,8 @@ const rows = [
             </details>
           </Canvas>
           <Canvas className={`${SLOT} justify-content:end`}>
-            <details className="dropdown dropdown--top" open>
-              <summary className={`btn ${tone.outline} w:100%`}>dropdown--top</summary>
+            <details className="dropdown dropdown--t" open>
+              <summary className={`btn ${tone.outline} w:100%`}>dropdown--t</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Above, with the margin moved to the block end

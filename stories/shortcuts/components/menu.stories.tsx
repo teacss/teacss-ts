@@ -83,11 +83,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("menu--horizontal", [
+  specimenRow("menu--a", [
     {
-      caption: "menu--horizontal — wrapping horizontal navigation",
+      caption: "menu--a — wrapping horizontal navigation",
       node: (
-        <ul className={`menu menu--horizontal ${PANEL}`}>
+        <ul className={`menu menu--a ${PANEL}`}>
           <li className="menu-item">
             <a aria-current="page" className={`menu-action ${SELECTED}`} href="#menu-overview">
               Overview

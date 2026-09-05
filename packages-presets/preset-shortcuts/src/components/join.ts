@@ -17,7 +17,7 @@ export const joinShortcuts: CustomShortcut[] = [
     ],
   ],
   [
-    "join--block",
+    "join--c",
     [
       "flex-direction:column@[&:not(:root)]",
       "rd-u:4x@[&:not(:root)_>_*:not([hidden])]",

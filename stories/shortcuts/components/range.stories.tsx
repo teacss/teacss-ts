@@ -33,10 +33,10 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("range--vertical", [
+  specimenRow("range--y", [
     {
-      caption: "range--vertical — The slider exposes its orientation and increases upward.",
-      node: <input aria-label="Vertical volume" aria-orientation="vertical" className={`range range--vertical ${ACCENT}`} defaultValue={65} type="range" />,
+      caption: "range--y — The slider exposes its orientation and increases upward.",
+      node: <input aria-label="Vertical volume" aria-orientation="vertical" className={`range range--y ${ACCENT}`} defaultValue={65} type="range" />,
     },
   ]),
   specimenRow("measure", [

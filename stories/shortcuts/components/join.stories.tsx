@@ -75,11 +75,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("join--block", [
+  specimenRow("join--c", [
     {
-      caption: "join--block — vertically welded actions",
+      caption: "join--c — vertically welded actions",
       node: (
-        <div className="join join--block w:[12rem]">
+        <div className="join join--c w:[12rem]">
           <button className={`btn ${tone.card}`} type="button">
             Duplicate
           </button>
@@ -93,9 +93,9 @@ const rows = [
       ),
     },
     {
-      caption: "join--block@md — responsive axis modifier",
+      caption: "join--c@md — responsive axis modifier",
       node: (
-        <div className="join join--block@md w:[12rem]@md">
+        <div className="join join--c@md w:[12rem]@md">
           <button className={`btn ${tone.card}`} type="button">
             Duplicate
           </button>

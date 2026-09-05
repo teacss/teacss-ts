@@ -23,5 +23,5 @@ export const dividerShortcuts: CustomShortcut[] = [
       "gap:4@[:where(&):has(>*)]",
     ],
   ],
-  ["divider--block", ["flex-direction:column", "min-h:0", "w:4", "border-t-width:0@::before", "border-t-width:0@::after", "border-s-width:1@::before", "border-s-width:1@::after"]],
+  ["divider--c", ["flex-direction:column", "min-h:0", "w:4", "border-t-width:0@::before", "border-t-width:0@::after", "border-s-width:1@::before", "border-s-width:1@::after"]],
 ];

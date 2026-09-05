@@ -23,9 +23,9 @@ export const sheetShortcuts: CustomShortcut[] = [
       "transition:none@motion-reduce",
     ],
   ],
-  ["sheet--block-start", ["i-u:0", "i-e:0", "i-n:auto", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:0", "border-e-width:0", "border-n-width:1", "border-s-width:0", "translate-y:-100%", "translate-y:0@open", "translate-y:-100%@open@starting", "p-u:[max(2rem,env(safe-area-inset-top))]"]],
+  ["sheet--u", ["i-u:0", "i-e:0", "i-n:auto", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:0", "border-e-width:0", "border-n-width:1", "border-s-width:0", "translate-y:-100%", "translate-y:0@open", "translate-y:-100%@open@starting", "p-u:[max(2rem,env(safe-area-inset-top))]"]],
   [
-    "sheet--inline-end",
+    "sheet--e",
     [
       "i-u:0",
       "i-e:0",
@@ -44,9 +44,9 @@ export const sheetShortcuts: CustomShortcut[] = [
       "p-n:[max(2rem,env(safe-area-inset-bottom))]",
     ],
   ],
-  ["sheet--block-end", ["i-u:auto", "i-e:0", "i-n:0", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:1", "border-e-width:0", "border-n-width:0", "border-s-width:0", "translate-y:100%", "translate-y:0@open", "translate-y:100%@open@starting", "p-n:[max(2rem,env(safe-area-inset-bottom))]"]],
+  ["sheet--n", ["i-u:auto", "i-e:0", "i-n:0", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:1", "border-e-width:0", "border-n-width:0", "border-s-width:0", "translate-y:100%", "translate-y:0@open", "translate-y:100%@open@starting", "p-n:[max(2rem,env(safe-area-inset-bottom))]"]],
   [
-    "sheet--inline-start",
+    "sheet--s",
     [
       "i-u:0",
       "i-e:auto",

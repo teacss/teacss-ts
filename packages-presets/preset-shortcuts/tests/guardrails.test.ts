@@ -56,66 +56,113 @@ const REMOVED_BUTTON_MODIFIERS = ["btn-icon", "btn-toggle", "btn-group", "btn-bl
 const COMPONENT_MODIFIER_RENAMES = {
   "badge-link": "badge--link",
   "card-side": "card--side",
-  "carousel-vertical": "carousel--vertical",
-  "carousel-control-start": "carousel-control--start",
-  "carousel-control-end": "carousel-control--end",
-  "carousel-control-top": "carousel-control--top",
-  "carousel-control-bottom": "carousel-control--bottom",
-  "chat-start": "chat--start",
-  "chat-end": "chat--end",
-  "divider-block": "divider--block",
-  "dropdown-end": "dropdown--end",
-  "dropdown-top": "dropdown--top",
+  "carousel-vertical": "carousel--y",
+  "carousel-control-start": "carousel-control--s",
+  "carousel-control-end": "carousel-control--e",
+  "carousel-control-top": "carousel-control--t",
+  "carousel-control-bottom": "carousel-control--b",
+  "chat-start": "chat--s",
+  "chat-end": "chat--e",
+  "divider-block": "divider--c",
+  "dropdown-end": "dropdown--e",
+  "dropdown-top": "dropdown--t",
   "footer-center": "footer--center",
-  "indicator-start": "indicator-item--start",
+  "indicator-start": "indicator-item--s",
   "indicator-center": "indicator-item--center",
-  "indicator-end": "indicator-item--end",
-  "indicator-top": "indicator-item--top",
+  "indicator-end": "indicator-item--e",
+  "indicator-top": "indicator-item--t",
   "indicator-middle": "indicator-item--middle",
-  "indicator-bottom": "indicator-item--bottom",
-  "join-block": "join--block",
+  "indicator-bottom": "indicator-item--b",
+  "join-block": "join--c",
   "list-media-icon": "list-media--icon",
   "list-media-image": "list-media--image",
-  "menu-horizontal": "menu--horizontal",
+  "menu-horizontal": "menu--a",
   "modal-backdrop-motion": "modal--backdrop-motion",
   "modal-motion": "modal--motion",
-  "popover-content-block-start": "popover-content--block-start",
-  "popover-content-block-start-inline-start": "popover-content--block-start-inline-start",
-  "popover-content-block-start-inline-end": "popover-content--block-start-inline-end",
-  "popover-content-inline-end": "popover-content--inline-end",
-  "popover-content-inline-end-block-start": "popover-content--inline-end-block-start",
-  "popover-content-inline-end-block-end": "popover-content--inline-end-block-end",
-  "popover-content-block-end": "popover-content--block-end",
-  "popover-content-block-end-inline-start": "popover-content--block-end-inline-start",
-  "popover-content-block-end-inline-end": "popover-content--block-end-inline-end",
-  "popover-content-inline-start": "popover-content--inline-start",
-  "popover-content-inline-start-block-start": "popover-content--inline-start-block-start",
-  "popover-content-inline-start-block-end": "popover-content--inline-start-block-end",
+  "popover-content-block-start": "popover-content--u",
+  "popover-content-block-start-inline-start": "popover-content--u-s",
+  "popover-content-block-start-inline-end": "popover-content--u-e",
+  "popover-content-inline-end": "popover-content--e",
+  "popover-content-inline-end-block-start": "popover-content--e-u",
+  "popover-content-inline-end-block-end": "popover-content--e-n",
+  "popover-content-block-end": "popover-content--n",
+  "popover-content-block-end-inline-start": "popover-content--n-s",
+  "popover-content-block-end-inline-end": "popover-content--n-e",
+  "popover-content-inline-start": "popover-content--s",
+  "popover-content-inline-start-block-start": "popover-content--s-u",
+  "popover-content-inline-start-block-end": "popover-content--s-n",
   "progress-indeterminate": "progress-indicator--indeterminate",
-  "range-vertical": "range--vertical",
-  "stats-vertical": "stats--vertical",
-  "stats-horizontal": "stats--horizontal",
-  "steps-vertical": "steps--vertical",
-  "sheet-block-start": "sheet--block-start",
-  "sheet-inline-end": "sheet--inline-end",
-  "sheet-block-end": "sheet--block-end",
-  "sheet-inline-start": "sheet--inline-start",
+  "range-vertical": "range--y",
+  "stats-vertical": "stats--c",
+  "stats-horizontal": "stats--a",
+  "steps-vertical": "steps--c",
+  "sheet-block-start": "sheet--u",
+  "sheet-inline-end": "sheet--e",
+  "sheet-block-end": "sheet--n",
+  "sheet-inline-start": "sheet--s",
   "swap-active": "swap--active",
   "swap-rotate": "swap--rotate",
   "swap-scale": "swap--scale",
   "table-pin-rows": "table--pin-rows",
   "table-pin-cols": "table--pin-cols",
-  "tab-list-vertical": "tab-list--vertical",
-  "timeline-vertical": "timeline--vertical",
-  "toast-top": "toast--top",
+  "tab-list-vertical": "tab-list--c",
+  "timeline-vertical": "timeline--c",
+  "toast-top": "toast--t",
   "toast-middle": "toast--middle",
-  "toast-bottom": "toast--bottom",
-  "tooltip-top": "tooltip-content--top",
-  "tooltip-bottom": "tooltip-content--bottom",
-  "tooltip-inline-start": "tooltip-content--inline-start",
-  "tooltip-inline-end": "tooltip-content--inline-end",
+  "toast-bottom": "toast--b",
+  "tooltip-top": "tooltip-content--t",
+  "tooltip-bottom": "tooltip-content--b",
+  "tooltip-inline-start": "tooltip-content--s",
+  "tooltip-inline-end": "tooltip-content--e",
   "tooltip-motion": "tooltip-content--motion",
   "textarea-autosize": "textarea--autosize",
+} as const;
+
+const STANDARD_DIRECTION_MODIFIER_RENAMES = {
+  "carousel--vertical": "carousel--y",
+  "carousel-control--start": "carousel-control--s",
+  "carousel-control--end": "carousel-control--e",
+  "carousel-control--top": "carousel-control--t",
+  "carousel-control--bottom": "carousel-control--b",
+  "chat--start": "chat--s",
+  "chat--end": "chat--e",
+  "divider--block": "divider--c",
+  "dropdown--end": "dropdown--e",
+  "dropdown--top": "dropdown--t",
+  "indicator-item--start": "indicator-item--s",
+  "indicator-item--end": "indicator-item--e",
+  "indicator-item--top": "indicator-item--t",
+  "indicator-item--bottom": "indicator-item--b",
+  "join--block": "join--c",
+  "menu--horizontal": "menu--a",
+  "popover-content--block-start": "popover-content--u",
+  "popover-content--block-start-inline-start": "popover-content--u-s",
+  "popover-content--block-start-inline-end": "popover-content--u-e",
+  "popover-content--inline-end": "popover-content--e",
+  "popover-content--inline-end-block-start": "popover-content--e-u",
+  "popover-content--inline-end-block-end": "popover-content--e-n",
+  "popover-content--block-end": "popover-content--n",
+  "popover-content--block-end-inline-start": "popover-content--n-s",
+  "popover-content--block-end-inline-end": "popover-content--n-e",
+  "popover-content--inline-start": "popover-content--s",
+  "popover-content--inline-start-block-start": "popover-content--s-u",
+  "popover-content--inline-start-block-end": "popover-content--s-n",
+  "range--vertical": "range--y",
+  "sheet--block-start": "sheet--u",
+  "sheet--inline-end": "sheet--e",
+  "sheet--block-end": "sheet--n",
+  "sheet--inline-start": "sheet--s",
+  "stats--vertical": "stats--c",
+  "stats--horizontal": "stats--a",
+  "steps--vertical": "steps--c",
+  "tab-list--vertical": "tab-list--c",
+  "timeline--vertical": "timeline--c",
+  "toast--top": "toast--t",
+  "toast--bottom": "toast--b",
+  "tooltip-content--top": "tooltip-content--t",
+  "tooltip-content--bottom": "tooltip-content--b",
+  "tooltip-content--inline-start": "tooltip-content--s",
+  "tooltip-content--inline-end": "tooltip-content--e",
 } as const;
 
 const COMMON_SHORTCUT_FILES = {
@@ -458,7 +505,7 @@ describe("catalogue correctness", () => {
       pagination: ["pagination", "pagination-list", "pagination-item", "pagination-link", "pagination-ellipsis", "pagination-ellipsis-label"],
       popover: ["popover", "popover-content", "popover-header", "popover-title", "popover-description"],
       prose: ["prose"],
-      sheet: ["sheet", "sheet--block-start", "sheet--inline-end", "sheet--block-end", "sheet--inline-start"],
+      sheet: ["sheet", "sheet--u", "sheet--e", "sheet--n", "sheet--s"],
     } as const;
 
     for (const [file, family] of Object.entries(expected)) {
@@ -517,6 +564,28 @@ describe("catalogue correctness", () => {
       expect(stories).toContain(modifier);
       expect(componentSources).not.toMatch(oldPattern);
       expect(readme).not.toMatch(oldPattern);
+    }
+  });
+
+  test("component direction modifiers use Standard direction abbreviations", () => {
+    const componentSources = readdirSync(join(SRC, "components"))
+      .filter((file) => file.endsWith(".ts"))
+      .map((file) => readFileSync(join(SRC, "components", file), "utf8"))
+      .join("\n");
+    const stories = storySources().join("\n");
+    const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
+    const expandedDirectionModifiers = names.filter((name) => /--.*(?:horizontal|vertical|inline-start|inline-end|block-start|block-end|top|right|bottom|left|start|end)(?:-|$)/u.test(name));
+
+    expect(expandedDirectionModifiers).toEqual([]);
+
+    for (const [expanded, abbreviated] of Object.entries(STANDARD_DIRECTION_MODIFIER_RENAMES)) {
+      const expandedPattern = new RegExp(`(?<![\\w-])${expanded}(?![\\w-])`, "u");
+
+      expect(shortcuts[expanded]).toBeUndefined();
+      expect(shortcuts[abbreviated]).toBeDefined();
+      expect(componentSources).not.toMatch(expandedPattern);
+      expect(stories).not.toMatch(expandedPattern);
+      expect(readme).not.toMatch(expandedPattern);
     }
   });
 
@@ -1076,8 +1145,8 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/chat.stories.tsx"), "utf8");
 
     expect(story).toContain('<ol aria-label="Conversation" className="vstack plain-list');
-    expect(story).toContain('<li className="chat chat--start">');
-    expect(story).toContain('<li className="chat chat--end">');
+    expect(story).toContain('<li className="chat chat--s">');
+    expect(story).toContain('<li className="chat chat--e">');
   });
 
   test("custom collapses associate their trigger, panel and state icon", async () => {
@@ -1106,7 +1175,7 @@ describe("catalogue correctness", () => {
 
     expect(divider).toContain("border-width:0");
     expect(story).toMatch(/<hr className=\{`divider[^`]*`\} \/>/u);
-    expect(story).toMatch(/<hr aria-orientation="vertical" className=\{`divider divider--block[^`]*`\} \/>/u);
+    expect(story).toMatch(/<hr aria-orientation="vertical" className=\{`divider divider--c[^`]*`\} \/>/u);
   });
 
   test("aria-disabled styling does not create pointer-only disabling", () => {
@@ -1297,10 +1366,10 @@ describe("catalogue correctness", () => {
   });
 
   test("a modifier that redeclares its base's property actually wins", async () => {
-    // The general form of the `stats--vertical` defect. `.stats--vertical` and
+    // The general form of the `stats--c` defect. `.stats--c` and
     // `.stats` both sat at (0,1,0), and the emitted CSS groups rules by
     // declaration rather than by class name, so "the modifier sorts after its
-    // base" is not a rule that can be relied on — `.stats--vertical` was
+    // base" is not a rule that can be relied on — `.stats--c` was
     // emitted first and the base won. This resolves the cascade the way a
     // browser does instead of reasoning about order.
     const { createGenerator } = await import("teacss/core");

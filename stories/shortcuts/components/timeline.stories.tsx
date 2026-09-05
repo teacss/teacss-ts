@@ -39,11 +39,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("timeline--vertical", [
+  specimenRow("timeline--c", [
     {
-      caption: "timeline--vertical — The same ordered events in a vertical flow",
+      caption: "timeline--c — The same ordered events in a vertical flow",
       node: (
-        <ol className="timeline timeline--vertical max-w:100%">
+        <ol className="timeline timeline--c max-w:100%">
           <li className="timeline-item">
             <div className={`timeline-start ${MUTED}`}>2021</div>
             <div className={`timeline-middle ${tone.accent}`}>
@@ -77,7 +77,7 @@ const rows = [
     {
       caption: "timeline-box — A bordered event can appear on either side of the marker",
       node: (
-        <ol className="timeline timeline--vertical max-w:100%">
+        <ol className="timeline timeline--c max-w:100%">
           <li className="timeline-item">
             <div className={`timeline-start timeline-box ${tone.card}`}>Ticket opened</div>
             <div className={`timeline-middle ${tone.accent}`}>

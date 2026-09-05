@@ -59,7 +59,7 @@ function TabsDemo({ label, panes, vertical = false }: TabsDemoProps) {
 
   return (
     <div className="tabs w:[28rem] max-w:100%">
-      <div aria-label={label} aria-orientation={vertical ? "vertical" : undefined} className={`${LIST} ${vertical ? "tab-list--vertical" : ""}`} onKeyDown={onKeyDown} ref={list} role="tablist">
+      <div aria-label={label} aria-orientation={vertical ? "vertical" : undefined} className={`${LIST} ${vertical ? "tab-list--c" : ""}`} onKeyDown={onKeyDown} ref={list} role="tablist">
         {panes.map((pane) => (
           <button aria-controls={`${base}-${pane.id}-panel`} aria-selected={active === pane.id} className={`tab ${active === pane.id ? ACTIVE : tone.muted}`} id={`${base}-${pane.id}-tab`} key={pane.id} onClick={() => setActive(pane.id)} role="tab" tabIndex={active === pane.id ? 0 : -1} type="button">
             {pane.label}
@@ -82,9 +82,9 @@ const rows = [
       node: <TabsDemo label="Workspace sections" panes={WORKSPACE_PANES} />,
     },
   ]),
-  specimenRow("tab-list--vertical", [
+  specimenRow("tab-list--c", [
     {
-      caption: "tab-list--vertical — Up, Down, Home and End follow the declared orientation",
+      caption: "tab-list--c — Up, Down, Home and End follow the declared orientation",
       node: <TabsDemo label="Profile sections" panes={PROFILE_PANES} vertical />,
     },
   ]),

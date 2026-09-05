@@ -13,10 +13,10 @@ function portraitDataUri(hue: number): string {
 const rows = [
   specimenRow("conversation", [
     {
-      caption: "chat chat--start · chat chat--end — direction modifiers place message parts within a semantic conversation list",
+      caption: "chat chat--s · chat chat--e — direction modifiers place message parts within a semantic conversation list",
       node: (
         <ol aria-label="Conversation" className="vstack plain-list gap:2 w:[26rem] max-w:100%">
-          <li className="chat chat--start">
+          <li className="chat chat--s">
             <div className="chat-media avatar">
               <img alt="" src={portraitDataUri(210)} />
             </div>
@@ -28,7 +28,7 @@ const rows = [
             </div>
             <div className={`chat-bubble ${INCOMING}`}>Did the migration finish?</div>
           </li>
-          <li className="chat chat--end">
+          <li className="chat chat--e">
             <div className="chat-media avatar">
               <img alt="" src={portraitDataUri(20)} />
             </div>
@@ -47,13 +47,13 @@ const rows = [
   ]),
   specimenRow("the flattened corner", [
     {
-      caption: "chat--start squares the bubble's block-end start corner; chat--end squares its block-end end corner",
+      caption: "chat--s squares the bubble's block-end start corner; chat--e squares its block-end end corner",
       node: (
         <div className="vstack gap:2 w:[24rem] max-w:100%">
-          <div className="chat chat--start">
+          <div className="chat chat--s">
             <div className={`chat-bubble ${INCOMING}`}>Bottom-start corner squared</div>
           </div>
-          <div className="chat chat--end">
+          <div className="chat chat--e">
             <div className={`chat-bubble ${OUTGOING}`}>Bottom-end corner squared</div>
           </div>
         </div>
@@ -64,7 +64,7 @@ const rows = [
     {
       caption: "chat-media — spans the header and bubble, aligned to the bubble's block end",
       node: (
-        <div className="chat chat--start w:[26rem] max-w:100%">
+        <div className="chat chat--s w:[26rem] max-w:100%">
           <div className="chat-media avatar">
             <img alt="" src={portraitDataUri(150)} />
           </div>
@@ -83,7 +83,7 @@ const rows = [
     {
       caption: "chat-header · chat-footer — compact metadata rows before and after the bubble",
       node: (
-        <div className="chat chat--end w:[26rem] max-w:100%">
+        <div className="chat chat--e w:[26rem] max-w:100%">
           <div className="chat-header">
             You
             <time className={tone.muted} dateTime="2026-09-03T18:30">
@@ -104,10 +104,10 @@ const rows = [
       caption: "min-w:10 · max-w:90% · min-h:8 — short and long messages keep readable bounds",
       node: (
         <div className="vstack gap:2 w:[26rem] max-w:100%">
-          <div className="chat chat--start">
+          <div className="chat chat--s">
             <div className={`chat-bubble ${INCOMING}`}>?</div>
           </div>
-          <div className="chat chat--end">
+          <div className="chat chat--e">
             <div className={`chat-bubble ${OUTGOING}`}>This message is long enough to run past the width of the container it sits in, which is where the 90% ceiling starts doing its work.</div>
           </div>
         </div>
@@ -118,7 +118,7 @@ const rows = [
     {
       caption: "chat-bubble pos:relative — consumer indicators can anchor to the bubble",
       node: (
-        <div className="chat chat--end w:[26rem] max-w:100%">
+        <div className="chat chat--e w:[26rem] max-w:100%">
           <div className={`chat-bubble ${OUTGOING}`}>
             Absolutely positioned against the bubble
             <span aria-hidden="true" className="status pos:absolute i-e:2 i-b:2 bg-color:$color-success" />

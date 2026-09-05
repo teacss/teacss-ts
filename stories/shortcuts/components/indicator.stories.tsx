@@ -6,15 +6,15 @@ const SURFACE = "d:grid place-items:center rd:$radius-xl border-width:1 border-c
 const MARK = "bg-color:$color-secondary text-color:$color-foreground border-color:transparent";
 
 const POSITIONS = [
-  { classes: "indicator-item--top indicator-item--start", label: "top start" },
-  { classes: "indicator-item--top indicator-item--center", label: "top center" },
-  { classes: "indicator-item--top indicator-item--end", label: "top end" },
-  { classes: "indicator-item--middle indicator-item--start", label: "middle start" },
+  { classes: "indicator-item--t indicator-item--s", label: "top start" },
+  { classes: "indicator-item--t indicator-item--center", label: "top center" },
+  { classes: "indicator-item--t indicator-item--e", label: "top end" },
+  { classes: "indicator-item--middle indicator-item--s", label: "middle start" },
   { classes: "indicator-item--middle indicator-item--center", label: "middle center" },
-  { classes: "indicator-item--middle indicator-item--end", label: "middle end" },
-  { classes: "indicator-item--bottom indicator-item--start", label: "bottom start" },
-  { classes: "indicator-item--bottom indicator-item--center", label: "bottom center" },
-  { classes: "indicator-item--bottom indicator-item--end", label: "bottom end" },
+  { classes: "indicator-item--middle indicator-item--e", label: "middle end" },
+  { classes: "indicator-item--b indicator-item--s", label: "bottom start" },
+  { classes: "indicator-item--b indicator-item--center", label: "bottom center" },
+  { classes: "indicator-item--b indicator-item--e", label: "bottom end" },
 ];
 
 const rows = [
@@ -63,7 +63,7 @@ const rows = [
       caption: "inline placement changes at the md breakpoint",
       node: (
         <div className="indicator">
-          <span aria-hidden="true" className={`indicator-item indicator-item--start indicator-item--end@md badge ${tone.solid}`}>
+          <span aria-hidden="true" className={`indicator-item indicator-item--s indicator-item--e@md badge ${tone.solid}`}>
             moves
           </span>
           <div className={`${SURFACE} w:[14rem] h:[6rem]`}>inline axis</div>
@@ -74,7 +74,7 @@ const rows = [
       caption: "block placement changes at the md breakpoint",
       node: (
         <div className="indicator">
-          <span aria-hidden="true" className={`indicator-item indicator-item--bottom indicator-item--top@md badge ${tone.solid}`}>
+          <span aria-hidden="true" className={`indicator-item indicator-item--b indicator-item--t@md badge ${tone.solid}`}>
             moves
           </span>
           <div className={`${SURFACE} w:[14rem] h:[6rem]`}>block axis</div>
@@ -109,7 +109,7 @@ const rows = [
       node: (
         <>
           <div className="indicator">
-            <span aria-hidden="true" className={`indicator-item indicator-item--bottom badge i-b:2 ${MARK}`}>
+            <span aria-hidden="true" className={`indicator-item indicator-item--b badge i-b:2 ${MARK}`}>
               applied
             </span>
             <div className={`${SURFACE} w:[9rem] h:[5rem]`}>i-b:2</div>
