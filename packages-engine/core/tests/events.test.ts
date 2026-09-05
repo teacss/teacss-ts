@@ -1,6 +1,24 @@
 import { expect, it } from "bun:test";
 import { createNanoEvents, type Emitter } from "@teacss/core";
 
+it("does not let a completed unsubscribe remove a later subscription of the same callback", () => {
+  const emitter = createNanoEvents<{ tick: (value: string) => void }>();
+  const calls: string[] = [];
+  const callback = (value: string) => calls.push(value);
+  const unsubscribe = emitter.on("tick", callback);
+
+  emitter.emit("tick", "first");
+  unsubscribe();
+  emitter.emit("tick", "removed");
+  const unsubscribeAgain = emitter.on("tick", callback);
+  unsubscribe();
+  emitter.emit("tick", "second");
+  unsubscribeAgain();
+  emitter.emit("tick", "removed-again");
+
+  expect(calls).toEqual(["first", "second"]);
+});
+
 it("stores prototype-shaped event names as own keys", () => {
   const emitter = createNanoEvents<{ __proto__: (value: string) => void }>();
   const values: string[] = [];

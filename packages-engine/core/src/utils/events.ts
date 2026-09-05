@@ -8,6 +8,7 @@ interface DefaultEvents extends EventsMap {
   [event: string]: (...args: any) => void;
 }
 
+/** Unbind listeners; calls after a successful unsubscribe are no-ops. */
 export type Unsubscribe = () => void;
 
 function setEventValue(target: object, event: PropertyKey, value: unknown): void {
@@ -102,7 +103,9 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
         value: cb,
         writable: true,
       });
+      let subscribed = true;
       return () => {
+        if (!subscribed) return;
         const candidate = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
         const current = Array.isArray(candidate) ? candidate : [];
         setEventValue(
@@ -110,6 +113,7 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
           event,
           toArray(current).filter((i: any) => i !== cb),
         );
+        subscribed = false;
       };
     },
   };

@@ -156,6 +156,8 @@ a new branch or replacing a scalar. These branches use the same recursive marker
 cleanup as explicit replacements, without mutating the caller's patch.
 Deep merges reuse each original object's enumerable-own snapshot: overlapping
 keys do not reread source getters or promote non-enumerable source properties.
+Core event unsubscribe functions are inert after a successful call, so repeated
+cleanup cannot remove a later subscription of the same callback.
 The configuration source graph includes package preset entry files and bounded
 local preset dependencies. Failed resolution retains imported stylesheets and
 previously discovered dependencies so correcting them can trigger a retry.
