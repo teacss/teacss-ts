@@ -23,6 +23,41 @@ async function css(input: string, resolvers: ConditionResolver[] = fakeResolvers
 }
 
 describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
+  test("retained old contexts cannot populate the active configuration's condition cache", async () => {
+    const condition = createConditionVariant<{ bp: string }>([(cond, ctx) => (cond.value === "bp" ? { parent: `@media (min-width: ${(ctx.theme as { bp: string }).bp})` } : undefined)]);
+    const rules: Rule<{ bp: string }>[] = [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]];
+    const gen = await createGenerator({ theme: { bp: "10px" }, variants: [condition], rules });
+    const context = gen.makeContext("outer", (await gen.matchVariants("outer"))[0]);
+    await gen.setConfig({ theme: { bp: "20px" }, variants: [condition], rules });
+
+    await gen.parseUtil("p:4@bp", context);
+    const result = await gen.generate("p:4@bp", { preflights: false, minify: true });
+    expect(result.css).toEqual("@media (min-width: 20px){.p\\:4\\@bp{padding:4px;}}");
+  });
+
+  test("retained old contexts cannot consume the active configuration's cached conditions", async () => {
+    const condition = createConditionVariant<{ bp: string }>([(cond, ctx) => (cond.value === "bp" ? { parent: `@media (min-width: ${(ctx.theme as { bp: string }).bp})` } : undefined)]);
+    const rules: Rule<{ bp: string }>[] = [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]];
+    const gen = await createGenerator({ theme: { bp: "10px" }, variants: [condition], rules });
+    const context = gen.makeContext("outer", (await gen.matchVariants("outer"))[0]);
+    await gen.setConfig({ theme: { bp: "20px" }, variants: [condition], rules });
+    await gen.generate("p:4@bp", { preflights: false });
+
+    const parsed = await gen.parseUtil("p:4@bp", context);
+    expect(gen.stringifyUtil(parsed?.[0], context)?.map((utility) => utility[3])).toEqual(["@media (min-width: 10px)"]);
+  });
+
+  test("unresolved old conditions cannot hide conditions enabled by a new configuration", async () => {
+    const condition = createConditionVariant<{ enabled: boolean }>([(cond, ctx) => (cond.value === "ready" && (ctx.theme as { enabled: boolean }).enabled ? { suffix: ":hover" } : undefined)]);
+    const rules: Rule<{ enabled: boolean }>[] = [["p:4", { padding: "4px" }]];
+    const gen = await createGenerator({ theme: { enabled: false }, variants: [condition], rules });
+    const context = gen.makeContext("outer", (await gen.matchVariants("outer"))[0]);
+    await gen.setConfig({ theme: { enabled: true }, variants: [condition], rules });
+
+    expect(await gen.parseUtil("p:4@ready", context)).toEqual(undefined);
+    const result = await gen.generate("p:4@ready", { preflights: false, minify: true });
+    expect(result.css).toEqual(".p\\:4\\@ready:hover{padding:4px;}");
+  });
   test("suffix condition: p:4@hi → :hover appended to the subject", async () => {
     expect(await css("p:4@hi")).toBe(".p\\:4\\@hi:hover{padding:4px;}");
   });

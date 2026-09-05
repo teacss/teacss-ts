@@ -179,6 +179,9 @@ branch, including shortcut leaves, while retaining the outer `rawSelector` for
 styling. `parseUtil()` preserves its caller's matching context and binds local
 rule/`constructCSS()` callbacks to the captured parse configuration; asynchronous
 variant reloads cannot mix old rules with new postprocessors.
+Condition descriptor caches separate retained old configurations from the live
+configuration revision, including cached unresolved conditions. Parsing either
+configuration cannot populate or consume the other's descriptors.
 
 Functional `symbols.variants` callbacks receive a private handler array for the
 current rule output. List edits cannot change the matched context or sibling

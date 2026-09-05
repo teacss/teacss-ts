@@ -1245,7 +1245,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   const layerAliasCache = new Map<string, string | null>();
   const getLayerAlias = (layer: string) => {
     const cached = layerAliasCache.get(layer);
-    if (cached !== undefined || layerAliasCache.has(layer)) return cached!;
+    if (cached !== undefined) return cached;
     let alias: string | undefined | null = layer;
     if (cssLayerName && typeof outputCssLayers === "object") alias = cssLayerName.call(outputCssLayers, layer);
     const resolved = alias === null ? null : (alias ?? layer);
@@ -2528,7 +2528,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       theme: config.theme,
       generator: this,
     };
-    registerVariantContextConfig(context, this._variantCacheOwner);
+    // Retained contexts can still parse a retired config after a reload. Their
+    // descriptors must neither read nor populate the live revision's cache.
+    registerVariantContextConfig(context, config === this.config ? this._variantCacheOwner : config);
     const configuredVariants = toArray(config.variants);
 
     const match = async (result: VariantMatchedResult<Theme>): Promise<VariantMatchedResult<Theme>[]> => {
