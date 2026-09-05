@@ -53,6 +53,58 @@ describe("bounded edit distance", () => {
 });
 
 describe("generate() diagnostics", () => {
+  it("keeps empty static matches silent after variant normalization and cache replay", async () => {
+    const generator = await createGenerator({
+      rules: [
+        ["empty:body", {}],
+        ["empty:entries", []],
+      ],
+      variants: [(matcher) => (matcher.endsWith("!") ? { matcher: matcher.slice(0, -1) } : undefined)],
+      unmatched: "error",
+    });
+    const result = await generator.generate(["empty:body!", "empty:entries!"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([]);
+    expect([...result.matched]).toEqual([]);
+    expect(result.css).toEqual("");
+    expect((await generator.generate(["empty:body!"], { preflights: false })).diagnostics.unmatched).toEqual([]);
+    expect(await generator.parseToken("empty:body!")).toEqual(undefined);
+    expect(generator.getCachedEquivalentTokens("empty:body!")).toEqual(["empty:body!"]);
+  });
+
+  it("uses actual rule matching instead of stripping unsupported conditions or importance", async () => {
+    const generator = await createGenerator({ rules: [["empty:body", {}]], unmatched: "warn", warn: false });
+    const result = await generator.generate(["empty:body@unsupported", "empty:body!"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "empty:body@unsupported", suggestions: [] },
+      { token: "empty:body!", suggestions: [] },
+    ]);
+  });
+
+  it("retains empty-match evidence from preprocessing without replaying callbacks", async () => {
+    let calls = 0;
+    const generator = await createGenerator({
+      rules: [["empty:body", {}]],
+      preprocess: [
+        (token) => {
+          calls++;
+          return token === "empty:alias" ? "empty:body" : token;
+        },
+      ],
+      unmatched: "warn",
+      warn: false,
+    });
+    expect((await generator.generate(["empty:alias"], { preflights: false })).diagnostics.unmatched).toEqual([]);
+    expect((await generator.generate(["empty:alias"], { preflights: false })).diagnostics.unmatched).toEqual([]);
+    expect(calls).toEqual(1);
+  });
+
+  it("invalidates empty static evidence when configuration changes", async () => {
+    const generator = await createGenerator({ rules: [["empty:body", {}]], unmatched: "warn", warn: false });
+    expect((await generator.generate(["empty:body"], { preflights: false })).diagnostics.unmatched).toEqual([]);
+    await generator.setConfig({ rules: [["empty:body", {}, { internal: true }]], unmatched: "warn", warn: false });
+    expect((await generator.generate(["empty:body"], { preflights: false })).diagnostics.unmatched).toEqual([{ token: "empty:body", suggestions: [] }]);
+  });
+
   it("does not suggest internal static values but still diagnoses their direct use", async () => {
     const generator = await createGenerator({
       rules: [

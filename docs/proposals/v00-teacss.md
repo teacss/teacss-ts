@@ -132,6 +132,9 @@ Unmatched output is silent by default. `unmatched: "warn" | "error"` enables
 near-miss diagnostics for candidates with a known or near-known prefix.
 Matched-but-empty and blocklisted tokens are excluded. Error mode reports the
 complete set before failing generation.
+Empty static matches retain actual parse evidence through preprocessing,
+variants, and cache replay; stripping syntax from an unmatched token does not
+prove a match. They remain absent from emitted utility counts and alias groups.
 Spelling suggestions retain declaration importance; editor quick fixes also
 retain the original condition chain. Diagnostic boundaries use the shared token
 parser, including comments inside literal values.

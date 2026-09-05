@@ -48,7 +48,7 @@ import type {
 } from "./types";
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
-import { diagnoseUnmatchedToken, isTokenShaped, tokenConditionBase } from "./utils/unmatched-diagnostics";
+import { diagnoseUnmatchedToken, isTokenShaped } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
   shortcutsNoMerge: Symbol.for("@teacss/core/shortcut-no-merge") as unknown as ControlSymbols["shortcutsNoMerge"],
@@ -1503,6 +1503,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
   private _expansionPrefixes = new WeakMap<object, ExpansionPrefixes>();
   private _generationContexts = new WeakSet<RuleContext<Theme>>();
+  private _matchedStaticContexts = new WeakSet<RuleContext<Theme>>();
+  /** Tagged empty cache payloads retain match evidence without retaining contexts or raw token keys. */
+  private _emptyStaticPayloads = new WeakSet<StringifiedUtil<Theme>[]>();
   private _configVersion = 0;
   private _collectionGeneration = 0;
   private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
@@ -1962,6 +1965,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     const generationCall = this._startingGenerationParse > 0;
     const result = await this.parseTokenInternal(raw, alias, generationCall, false);
+    if (!generationCall && result?.length === 0 && this._emptyStaticPayloads.has(result)) return undefined;
     return result && !generationCall ? this.copyValidatedStringifiedUtils(result, true) : result;
   }
 
@@ -2080,7 +2084,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const expandedShortcut = await this.expandMatchedShortcut(context);
       const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
 
-      return { direct: !expandedShortcut, utils };
+      return { direct: !expandedShortcut, utils, staticMatched: (config.unmatched === "warn" || config.unmatched === "error") && this._matchedStaticContexts.has(context) };
     };
 
     let handledResults: Awaited<ReturnType<typeof handleVariantResult>>[];
@@ -2110,6 +2114,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return result;
     }
 
+    // A resolved public static rule can intentionally emit nothing. Keep that
+    // evidence with its cache payload, including after preprocess/variant rewrites.
+    if (handledResults.some(({ direct, staticMatched }) => direct && staticMatched)) {
+      this._emptyStaticPayloads.add(result);
+      if (sharedCache) setBoundedMapValue(this.cache, cacheKey, result);
+      return result;
+    }
+
     // set null cache for unmatched result
     if (sharedCache) setBoundedMapValue(this.cache, cacheKey, null);
   }
@@ -2131,7 +2143,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   getCachedEquivalentTokens(raw: string): string[] {
     if (this.config && this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
     const target = this.cache.get(raw);
-    if (!target) return [raw];
+    if (!target?.length) return [raw];
 
     const names = new Set<string>([raw]);
     for (const [name, utils] of this.cache.entries()) {
@@ -2250,17 +2262,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       for (let index = 0; index < tokenValues.length; index++) {
         const raw = tokenValues[index];
         const payload = tokenPayloads[index];
+        if (payload?.length === 0 && this._emptyStaticPayloads.has(payload)) {
+          // Empty matches are neither emitted utilities nor retained positive cache entries.
+          tokenPayloads[index] = null;
+          continue;
+        }
         if (payload == null) {
           // Diagnose only token-shaped candidates: extracted source text is
           // mostly not TeaCSS. Deliberately excluded tokens (blocklist,
           // preprocess, blocked variants — all recorded in `this.blocked`)
-          // and tokens whose exact public static rule matched but stringified to
-          // nothing are not "unmatched".
-          if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw)) {
-            const base = tokenConditionBase(raw);
-            const staticRule = Object.hasOwn(config.rulesStaticMap, base) ? config.rulesStaticMap[base] : undefined;
-            if (!staticRule || ruleMetaValue(staticRule[2], "internal")) appendOwn(unmatchedTokens, raw);
-          }
+          // are not "unmatched". Empty static matches were handled above using
+          // actual parse evidence, not a lookup derived from the original token.
+          if (collectUnmatched && isTokenShaped(raw) && !this.blocked.has(raw) && !this.isBlocked(raw)) appendOwn(unmatchedTokens, raw);
           continue;
         }
         const generationPayload = this.copyValidatedStringifiedUtils(payload, true, true, true);
@@ -2722,6 +2735,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const rule = staticPending;
         staticPending = undefined;
         if (!rule?.[1] || (!internal && ruleMetaValue(rule[2], "internal"))) return undefined;
+        if (!internal && (config.unmatched === "warn" || config.unmatched === "error")) this._matchedStaticContexts.add(context);
         return this.resolveCSSResult(raw, rule[1], rule, scopeContext);
       };
 
