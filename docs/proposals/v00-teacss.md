@@ -235,6 +235,10 @@ media ordering and `@screen at-*` bounds; no pixel ratio is assumed for them.
 overflows the finite numeric range. Such values do not determine numeric ordering
 or bound `@screen at-*` ranges; authored CSS remains unchanged. Finite values
 survive overflow in the six-decimal rounding intermediate without rounding.
+Width values and media-feature boundaries recognize only CSS whitespace: space,
+tab, LF, CR, and form feed. NBSP, Unicode line separators, and other JavaScript-only
+whitespace do not turn unknown units, feature names, or at-keywords into width
+queries. Width values must consume the entire input, including its final character.
 
 The default internal layer order is:
 

@@ -138,3 +138,9 @@ test("resolveScreenQuery excludes overflowing widths from range selection", () =
   expect(resolveScreenQuery("at-overflow", { breakpoint })).toEqual("(min-width: 1e308in)");
   expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "640px", large: "1e308px" } })).toEqual("(min-width: 640px) and (max-width: calc(1e308px - 0.1px))");
 });
+
+test("resolveScreenQuery does not let Unicode spaces turn an unknown unit into a range bound", () => {
+  const breakpoint = { sm: "640px", typo: "768px\u00a0", lg: "1024px" };
+  expect(resolveScreenQuery("at-sm", { breakpoint })).toEqual("(min-width: 640px) and (max-width: 1023.9px)");
+  expect(resolveScreenQuery("at-typo", { breakpoint })).toEqual("(min-width: 768px\u00a0)");
+});

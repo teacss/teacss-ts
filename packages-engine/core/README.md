@@ -39,6 +39,9 @@ not against pixels or other relative units. Numeric media ordering and
 Values that overflow JavaScript's finite numeric range, including during pixel
 conversion, return `null` and do not participate in numeric width comparison.
 This does not reject or rewrite the authored CSS value.
+Width parsing accepts only CSS whitespace (space, tab, LF, CR, and form feed).
+Unicode spaces such as NBSP remain part of the input, so `768px` followed by
+NBSP is not silently treated as a valid pixel width or selected as a range bound.
 
 The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so

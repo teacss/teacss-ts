@@ -151,7 +151,9 @@ const RELATIVE_UNIT_PATTERN = "[sld]?v(?:[whib]|min|max)|cq(?:[whib]|min|max)|r?
  * answer the ratio lookup with a function, and stops the media-query scan below from
  * walking past a bound it cannot read to one it can.
  */
-const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${Object.keys(PX_PER_UNIT).join("|")}|${RELATIVE_UNIT_PATTERN})?$`, "i");
+// Use CSS whitespace and an absolute end check: `$` also matches before a
+// trailing JavaScript line separator, which is not CSS whitespace.
+const WIDTH_RE = new RegExp(`^[ \\t\\n\\r\\f]*([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${Object.keys(PX_PER_UNIT).join("|")}|${RELATIVE_UNIT_PATTERN})?[ \\t\\n\\r\\f]*(?![\\s\\S])`, "i");
 
 /**
  * A CSS width reduced to a comparable scale, or `null` when it cannot be represented
@@ -168,7 +170,7 @@ const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)
  * `theme.breakpoint` — asks generation rather than keeping a copy that drifts.
  */
 export function comparableWidth(size: string): ComparableWidth | null {
-  const length = WIDTH_RE.exec(size.trim());
+  const length = WIDTH_RE.exec(size);
   if (!length) return null;
   let value = Number.parseFloat(length[1]);
   let unit = (length[2] ?? "px").toLowerCase();
@@ -201,18 +203,18 @@ function mediaWidthSortKey(parent: string): ComparableWidth | null {
   // `@container (min-width: …)` is not a media query, and `@media not (…)` matches
   // the complement of its width, so ordering either one by that number places it
   // wrong — and mixing them into the numeric group is what let the comparison cycle.
-  if (!/^@media\b/i.test(head) || /\bnot\b/i.test(head)) return null;
+  if (!/^@media(?=[ \t\n\r\f(])/i.test(head) || /\bnot\b/i.test(head)) return null;
   // A prelude can carry several bounds, only some of them readable. Take the first
   // width that resolves rather than letting an unreadable one hide the rest.
-  for (const match of head.matchAll(/\(\s*min-width\s*:\s*([^)]*?)\s*\)/gi)) {
-    const width = comparableWidth(match[1]);
-    if (width) return width;
+  let maximum: ComparableWidth | null = null;
+  for (const match of head.matchAll(/\([ \t\n\r\f]*(min|max)-width[ \t\n\r\f]*:([^)]*)\)/gi)) {
+    const width = comparableWidth(match[2]);
+    if (!width) continue;
+    if (/min/i.test(match[1])) return width;
+    // Minimums take precedence even when a maximum appears first.
+    maximum ??= { unit: width.unit, value: -width.value };
   }
-  for (const match of head.matchAll(/\(\s*max-width\s*:\s*([^)]*?)\s*\)/gi)) {
-    const width = comparableWidth(match[1]);
-    if (width) return { unit: width.unit, value: -width.value };
-  }
-  return null;
+  return maximum;
 }
 
 function compareCodeUnits(left: string, right: string): number {
