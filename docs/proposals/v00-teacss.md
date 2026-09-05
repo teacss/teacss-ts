@@ -399,6 +399,9 @@ Completed ancestors no longer authorize lock bypass or inherited staged-module
 mutation notifications, even while descendant cleanup remains active.
 Runtime diagnostic logging failures do not interrupt module cleanup or turn
 committed reloads into failures; pre-commit operation errors still propagate.
+Reload and invalidation observers retain synchronous registration-order dispatch.
+Returned promises do not delay publication; their rejections are observed and
+reported as diagnostics, with each thenable's accessor read once.
 Transformer ID filtering reads each optional hook once per decision, preserving
 the transformer receiver; absent hooks fall back to filtering the current code.
 Default pipeline source filtering uses literal supported extensions, including

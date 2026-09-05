@@ -807,11 +807,11 @@ export interface TeacssPluginContext<Config extends UserConfig = UserConfig> {
 
   reloadConfig: () => Promise<LoadConfigResult<Config>>;
   getConfig: () => Promise<Config>;
-  /** Subscribe to config reloads. Returns a function that removes the listener. */
+  /** Subscribe to config reloads. Async failures are reported without delaying publication. Returns a disposer. */
   onReload: (fn: () => void) => () => void;
 
   invalidate: () => void;
-  /** Subscribe to generated-output invalidations. Returns a function that removes the listener. */
+  /** Subscribe to generated-output invalidations. Async failures are reported without delaying notification. Returns a disposer. */
   onInvalidate: (fn: () => void) => () => void;
 
   root: string;

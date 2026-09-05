@@ -26,6 +26,9 @@ runtime state while exposing current source dependencies for recovery.
 Overlapping transforms reconcile to the newest source and context. Stateful
 transformers should key data by `ctx` or `ctx.generator`, and cleanup must be
 idempotent. `onReload` and `onInvalidate` return disposers.
+Observers are invoked synchronously in registration order. Returned promises
+are not awaited by reload or invalidation, but their rejections are reported as
+diagnostics without failing publication. Ordinary void callbacks allocate no promise.
 Nested cleanup retains access only to ancestor cleanups that are still active.
 Work outliving an ancestor must respect new locks for that ancestor's modules;
 inherited staged-module access and mutation notifications expire with their owner.

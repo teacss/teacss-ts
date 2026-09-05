@@ -611,7 +611,8 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     const errors: unknown[] = [];
     for (const callback of [...listeners]) {
       try {
-        callback();
+        const result = callback() as unknown;
+        if (result != null) void new Promise((resolve) => resolve(result)).catch((error) => reportRuntimeErrors(label, [error]));
       } catch (error) {
         errors.push(error);
       }
