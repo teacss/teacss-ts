@@ -1,0 +1,45 @@
+import { expect, it } from "bun:test";
+import { parseConditions, resolveConditions } from "../src/condition";
+import { createConditionVariant } from "../src/condition-variant";
+import { createGenerator } from "../src/generator";
+import { isValidPseudoClassSequence, isValidTargetSelector } from "../src/utils/selector-target";
+
+it("rejects escaped CSS newlines at identifier starts and within names", () => {
+  expect(isValidTargetSelector(".\\\nname")).toEqual(false);
+  expect(isValidTargetSelector("#na\\\rme")).toEqual(false);
+  expect(isValidTargetSelector("na\\\fme")).toEqual(false);
+  expect(isValidTargetSelector(".na\\\r\nme")).toEqual(false);
+  expect(isValidTargetSelector("-\\\nname")).toEqual(false);
+  expect(isValidPseudoClassSequence(":ho\\\nver")).toEqual(false);
+  expect(isValidTargetSelector(".a:is(.na\\\nme)")).toEqual(false);
+  expect(isValidTargetSelector("[title=na\\\rme]")).toEqual(false);
+});
+
+it("keeps invalid escapes unresolved across structural conditions", () => {
+  expect(resolveConditions(parseConditions([".na\\\nme"])).resolved).toEqual([]);
+  expect(resolveConditions(parseConditions(["!#na\\\rme"])).resolved).toEqual([]);
+  expect(resolveConditions(parseConditions([">na\\\fme"])).resolved).toEqual([]);
+  expect(resolveConditions(parseConditions(["::slotted(.na\\\nme)"])).resolved).toEqual([]);
+});
+
+it("preserves valid escapes and quoted string continuations", () => {
+  expect(isValidTargetSelector(".na\\;me")).toEqual(true);
+  expect(isValidTargetSelector(".\\31name")).toEqual(true);
+  expect(isValidTargetSelector(".na\\\u2028me")).toEqual(true);
+  expect(isValidTargetSelector(".na\\\u2029me")).toEqual(true);
+  expect(isValidPseudoClassSequence(":ho\\76er")).toEqual(true);
+  expect(resolveConditions(parseConditions(['.a[title="a\\\nb"]'])).unresolved).toEqual([]);
+  expect(isValidTargetSelector(".a/*\\\n*/")).toEqual(true);
+  expect(resolveConditions(parseConditions([".a/*\\\r\n*/"])).unresolved).toEqual([]);
+});
+
+it("does not merge invalid identifier escapes into valid generated rules", async () => {
+  const generator = await createGenerator({
+    variants: [createConditionVariant([])],
+    rules: [["probe", { color: "red" }]],
+  });
+  const result = await generator.generate(["probe", "probe@.na\\\nme", "probe@>na\\\rme"], { minify: true, preflights: false });
+
+  expect([...result.matched]).toEqual(["probe"]);
+  expect(result.css).toEqual(".probe{color:red;}");
+});

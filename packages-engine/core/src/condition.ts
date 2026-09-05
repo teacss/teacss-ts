@@ -126,7 +126,7 @@ function isSingleStructuralSelector(value: string): boolean {
   for (let index = 0; index < value.length; index++) {
     const char = value[index];
     if (char === "\\") {
-      if (index + 1 >= value.length) return false;
+      if (index + 1 >= value.length || /[\n\r\f]/.test(value[index + 1])) return false;
       index++;
       continue;
     }

@@ -47,12 +47,11 @@ function startsIdentifier(value: string, index: number): boolean {
 /** Consume a possibly escaped identifier, returning the index after it. */
 function consumeIdentifier(value: string, start: number): number | undefined {
   let index = start;
-  if (value[index] === "\\") index += 2;
-  else if (startsIdentifier(value, index)) index++;
-  else return;
+  if (value[index] !== "\\" && !startsIdentifier(value, index)) return;
 
   while (index < value.length) {
     if (value[index] === "\\") {
+      if (/[\n\r\f]/.test(value[index + 1])) return;
       index += 2;
       continue;
     }
@@ -84,8 +83,10 @@ function consumeBalanced(value: string, start: number, open: string, close: stri
   let depth = 0;
   for (let index = start; index < value.length; index++) {
     const character = value[index];
-    if (character === "\\") index++;
-    else if (character === "/" && value[index + 1] === "*") {
+    if (character === "\\") {
+      if (/[\n\r\f]/.test(value[index + 1])) return;
+      index++;
+    } else if (character === "/" && value[index + 1] === "*") {
       const end = value.indexOf("*/", index + 2);
       if (end === -1) return;
       index = end + 1;

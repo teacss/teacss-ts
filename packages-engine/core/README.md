@@ -115,6 +115,8 @@ Structural identifiers preserve non-ASCII characters such as NBSP; JavaScript
 whitespace is not interchangeable with CSS whitespace during selector validation.
 Quoted structural strings reject raw LF, CR, and form-feed characters, while
 preserving CSS escapes and backslash line continuations (including CRLF).
+Outside quoted strings and comments, a backslash followed by LF, CR, or form-feed
+is not a valid selector escape and leaves the structural condition unmatched.
 
 The experimental `scope` generation option accepts a selector or selector list:
 `{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,

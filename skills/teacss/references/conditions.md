@@ -237,8 +237,9 @@ Target forms:
 Identifiers allow non-ASCII, including NBSP. Invalid: `@>-`, `@_-5`, `@+.-`,
 `@~a.-`, `@_5`. Valid: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
 Attributes reject empty or CSS-whitespace/comment-only contents
-(`@.active[]`, `@_[]`, `@>li[/**/]`), but allow `[title=""]` values.
-Quoted strings require escaping CSS newlines.
+(`@.active[]`, `@_[]`, `@>li[/**/]`); `[title=""]` is valid.
+Quoted strings allow escaped newlines. Outside strings/comments,
+backslash-LF/CR/form-feed is invalid.
 
 Keep target-owned state inside the target segment:
 

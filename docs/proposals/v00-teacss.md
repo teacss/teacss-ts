@@ -89,6 +89,9 @@ Structural whitespace checks use CSS whitespace, not JavaScript `\s`, preserving
 non-ASCII identifier characters such as NBSP in subject and target conditions.
 Quoted structural strings reject raw CSS newlines (LF, CR, form feed), but retain
 escaped line continuations, including CRLF as a single normalized newline.
+Outside quoted strings and comments, backslash-LF/CR/form-feed sequences are invalid CSS
+escapes: structural conditions reject them, including inside nested selector
+arguments, instead of merging invalid selectors into otherwise valid rules.
 Condition splitting preserves CSS escapes and block comments outside brackets,
 so escaped `@` or punctuation inside comments cannot create condition boundaries.
 Supported `::part()` / `::slotted()` pseudo-element chains also allow intervening
