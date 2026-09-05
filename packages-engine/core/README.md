@@ -43,6 +43,9 @@ The default extractor also protects escaped quotes, backticks, semicolons, and
 braces in condition suffixes during its final token split. Ordinary host quotes
 and whitespace remain source boundaries; escaped punctuation cannot silently
 turn a condition into a shorter selector.
+Quoted attributes on structural conditions, such as `probe@_li[title="x"]`
+and `probe@.active[title=""]`, also stay intact during scanning and group
+expansion. Ordinary host arrays and decorator indexes remain extractable.
 
 The compatibility helpers `parseVariantGroup()` and `expandVariantGroup()`
 accept a `MagicStringLike` buffer. They check all target ranges against the

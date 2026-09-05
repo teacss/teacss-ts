@@ -334,8 +334,10 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
   let rootEnd: number | undefined;
   let lastSplitBoundary = -1;
   let tokenHasSlash = false;
+  let structuralCondition = false;
 
   function resetBracket() {
+    structuralCondition = false;
     stack.length = 0;
     quotedRanges = [];
     blockComment = false;
@@ -351,12 +353,19 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       if (regexEnd !== -1) {
         i = regexEnd - 1;
         tokenHasSlash = false;
+        structuralCondition = false;
         continue;
       }
     }
     if (stack.length === 0) {
-      if (isSplitBoundary(ch)) tokenHasSlash = false;
+      if (isSplitBoundary(ch)) structuralCondition = tokenHasSlash = false;
       else if (ch === "/") tokenHasSlash = true;
+      if (ch === "@" && !isEscapedHostCharacter(code, i)) structuralCondition = i > 0 && (!isSplitBoundary(code[i - 1]) || code[i - 1] === "}") && /^!?[.#>_+~:]/.test(code.slice(i + 1));
+      if (structuralCondition && ch === "\\") {
+        if (/\s/.test(code[i + 1])) structuralCondition = false;
+        i++;
+        continue;
+      }
       if (ch === "[") {
         appendOwnArrayValue(stack, i);
         hostRegexLikeBracket = tokenHasSlash && code[i - 1] !== ":" && code[i - 1] !== "@";
@@ -369,7 +378,7 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       continue;
     }
     if ((blockComment || quote) && /\s/.test(ch)) {
-      rootEnd ??= balancedLiteralEnd(code, stack.at(-1)!, false, i);
+      rootEnd ??= balancedLiteralEnd(code, stack.at(-1)!, false, structuralCondition ? code.length : i);
       if (rootEnd === undefined) {
         resetBracket();
         continue;
@@ -421,7 +430,7 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       const end = i + 1;
       let candidate = false;
       if (lastSplitBoundary > start) {
-        const attachedToValue = code[start - 1] === ":" || code[start - 1] === "@";
+        const attachedToValue = structuralCondition || code[start - 1] === ":" || code[start - 1] === "@";
         const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]);
         candidate = (attachedToValue && !isHostArrayStart(code, start)) || (attachedToDeclaration && !(preserveHostComputedKeys && isHostComputedKeyBeforeStringArray(code, end)));
         if (candidate) appendOwnArrayValue(candidates, [start, end]);

@@ -120,6 +120,11 @@ Before its final split, the default extractor masks escaped quote/backtick,
 semicolon, and brace characters in condition suffixes, then restores each token.
 This does not change host quote splitting outside conditions or whitespace
 boundaries, and authored placeholder text remains intact.
+Quoted attributes attached to structural condition selectors are masked too,
+including consecutive attributes, empty values, and quoted spaces. This applies
+to source groups as well as individual tokens. Host arrays and decorator indexes
+remain available for class extraction; malformed multiline attributes cannot
+absorb following lines.
 
 Extraction splits on whitespace only outside attached literal regions.
 Unquoted HTML `class` attributes are supported; JSX and TSX braces remain host

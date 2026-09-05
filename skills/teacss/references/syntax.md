@@ -80,11 +80,10 @@ Groups and scanning preserve escaped condition punctuation like `\;`.
 Write every candidate as a complete static token. Put runtime conditions
 around full literals instead of constructing property or value fragments.
 
-The default extractor recognizes ordinary quoted class strings and valid
-unquoted HTML class attributes such as `class=p:4`. HTML grouping like
-`class={p:4;m:2}@hover` is TeaCSS syntax; JSX/TSX braces remain host-language
-expressions. Attached bracket and function regions remain one token even when
-they contain spaces.
+Scanning accepts quoted classes and unquoted HTML `class=p:4` or
+`class={p:4;m:2}@hover`; JSX/TSX braces remain host expressions.
+Attached brackets, functions, and structural attributes such as
+`p:4@_li[title="x"]` stay intact, including quoted spaces.
 
 Generated selectors are the expanded names, so a group left literal in
 served markup styles nothing. `cn` and recipes expand at runtime,
