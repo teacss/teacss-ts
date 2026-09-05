@@ -1,6 +1,55 @@
 import { expect, it, spyOn } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type Extractor } from "@teacss/core";
 import { generateSources } from "../src/generation";
+
+it("re-extracts when a previously empty extractor slot is filled", async () => {
+  const added = { name: "added", extract: () => ["tone:green"] };
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [
+      [
+        /^tone:red$/,
+        () => {
+          generator.config.extractors[0] = added;
+          return { color: "red" };
+        },
+      ],
+      ["tone:green", { color: "green" }],
+    ],
+  });
+  const sparse = new Array<Extractor>(2);
+  sparse[1] = generator.config.extractors[0];
+  generator.config.extractors = sparse;
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:red{color:red;}.tone\\:green{color:green;}");
+  expect(result.matched.has("tone:green")).toEqual(true);
+});
+
+it("ignores inherited extractor slots without invoking their getters", async () => {
+  let reads = 0;
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [["tone:red", { color: "red" }]],
+  });
+  const sparse = new Array<Extractor>(2);
+  sparse[1] = generator.config.extractors[0];
+  const prototype = Object.create(Array.prototype);
+  Object.defineProperty(prototype, 0, {
+    get() {
+      reads++;
+      throw new Error("inherited extractor must not be read");
+    },
+  });
+  Object.setPrototypeOf(sparse, prototype);
+  generator.config.extractors = sparse;
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:red{color:red;}");
+  expect(reads).toEqual(0);
+});
 
 it("does not retry unchanged extractor getters that return fresh bound functions", async () => {
   let reads = 0;

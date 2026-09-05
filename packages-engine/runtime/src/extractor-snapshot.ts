@@ -1,4 +1,4 @@
-import type { Extractor, ResolvedConfig } from "@teacss/core";
+import { type Extractor, type ResolvedConfig, toArray } from "@teacss/core";
 
 type ExtractorEntry = readonly [Extractor, unknown];
 
@@ -18,6 +18,10 @@ export type ExtractionSnapshot = (config: ExtractionConfig) => boolean;
 
 export function snapshotExtraction(config: ExtractionConfig): ExtractionSnapshot {
   const envMode = config.envMode;
-  const extractors: readonly ExtractorEntry[] = config.extractors.map((extractor) => [extractor, extractionHookIdentity(extractor)] as const);
-  return (current) => envMode === current.envMode && extractors.length === current.extractors.length && extractors.every(([extractor, extract], index) => extractor === current.extractors[index] && extract === extractionHookIdentity(extractor));
+  const extractors: readonly ExtractorEntry[] = toArray(config.extractors).map((extractor) => [extractor, extractionHookIdentity(extractor)] as const);
+  return (current) => {
+    if (envMode !== current.envMode) return false;
+    const currentExtractors = toArray(current.extractors);
+    return extractors.length === currentExtractors.length && extractors.every(([extractor, extract], index) => extractor === currentExtractors[index] && extract === extractionHookIdentity(extractor));
+  };
 }

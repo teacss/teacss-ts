@@ -46,6 +46,8 @@ If the generator configuration is replaced, or its extractor list, extraction
 hooks, or environment mode changes during file extraction or generation, it
 re-extracts all supplied file sources before returning a result. This also covers
 in-place edits to prepared configurations, preventing mixed or obsolete tokens.
+Snapshots compare the same own extractor entries Core executes: filling an empty
+array slot invalidates the batch, while inherited slots remain ignored.
 Extraction snapshots track data-property hooks by function identity and accessor
 hooks by getter identity, including class-prototype getters. Snapshot checks do
 not invoke getters: returning a fresh bound function does not cause endless
