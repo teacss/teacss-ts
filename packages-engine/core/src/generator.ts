@@ -2376,8 +2376,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // Synchronous materialization can schedule a config commit in a microtask.
     try {
       await (async () => {
+        if (!preflights) return;
         const configuredPreflights = toArray(config.preflights);
-        if (!preflights || !configuredPreflights.length) return;
+        if (!configuredPreflights.length) return;
 
         const preflightContext: PreflightContext<Theme> = {
           generator: this,

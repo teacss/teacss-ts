@@ -152,6 +152,8 @@ third argument concatenates only when both values are arrays.
 
 Preset preflights receive the generator, theme, and the current call's generated
 utilities through `context.generated`.
+With `preflights: false`, the emission stage skips reading the preflight list;
+configuration resolution and prepared-config validation still run normally.
 
 Rule callbacks receive `currentSelector` and `variantMatch` for their local parse
 branch, including shortcut leaves; `rawSelector` remains the outer styled token.

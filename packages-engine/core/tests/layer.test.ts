@@ -2,6 +2,42 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator, DEFAULT_LAYERS, LAYER_PRIMITIVES, LAYER_SHORTCUTS, LAYER_UTILITIES } from "../src";
 
 describe("layers", () => {
+  it("does not read disabled preflights during generation", async () => {
+    let reads = 0;
+    let calls = 0;
+    const preflights = [
+      {
+        getCSS() {
+          calls++;
+          return "body{margin:0;}";
+        },
+      },
+    ];
+    const generator = await createGenerator({
+      rules: [["plain", { color: "red" }]],
+      configResolved(config) {
+        Object.defineProperty(config, "preflights", {
+          get() {
+            reads++;
+            return preflights;
+          },
+          configurable: true,
+          enumerable: true,
+        });
+      },
+    });
+
+    const disabled = await generator.generate(["plain"], { preflights: false, minify: true });
+    expect(disabled.css).toEqual(".plain{color:red;}");
+    expect(reads).toEqual(0);
+    expect(calls).toEqual(0);
+
+    const enabled = await generator.generate(["plain"], { minify: true });
+    expect(enabled.css).toEqual("body{margin:0;}.plain{color:red;}");
+    expect(reads).toEqual(1);
+    expect(calls).toEqual(1);
+  });
+
   it("allLayers declares used custom layers in the same order as their CSS blocks", async () => {
     const gen = await createGenerator({
       outputToCssLayers: { allLayers: true },
