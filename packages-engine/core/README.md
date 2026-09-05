@@ -150,6 +150,9 @@ replacing a scalar; the caller's patch is left unchanged.
 including new fields and replacements of non-array values. Passing `true` as the
 third argument concatenates only when both values are arrays.
 
+`toArray()` treats optional `undefined` input as an empty array in its return
+type, preserving array mutability and explicit `undefined` elements within arrays.
+
 Preset preflights receive the generator, theme, and the current call's generated
 utilities through `context.generated`.
 With `preflights: false`, the emission stage skips reading the preflight list;

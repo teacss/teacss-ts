@@ -2,6 +2,22 @@ import { describe, expect, it } from "bun:test";
 import type { Rule } from "../src/types";
 import { BetterMap, isString, toArray, uniq, uniqueBy, withLayer } from "../src/utils";
 
+function assertOptionalArrayTypes(value: string | undefined, values: string[] | undefined, readonlyValues: readonly string[] | undefined) {
+  const scalar: string[] = toArray(value);
+  const mutable = toArray(values);
+  const strings: string[] = mutable;
+  mutable.push("new");
+  const readonlyResult = toArray(readonlyValues);
+  const readonlyStrings: readonly string[] = readonlyResult;
+  const empty: [] = toArray<undefined>(undefined);
+  // @ts-expect-error An absent input does not add undefined elements.
+  mutable.push(undefined);
+  // @ts-expect-error Optional readonly input must retain readonly output.
+  readonlyResult.push("new");
+  void [scalar, strings, readonlyStrings, empty];
+}
+void assertOptionalArrayTypes;
+
 describe("toArray", () => {
   it("wraps a non-array value", () => {
     expect(toArray("a")).toEqual(["a"]);
@@ -45,6 +61,16 @@ describe("toArray", () => {
   it("defaults to an empty array", () => {
     expect(toArray()).toEqual([]);
     expect(toArray(undefined)).toEqual([]);
+  });
+
+  it("normalizes optional values without removing explicit null or array elements", () => {
+    const normalize = (value: string | string[] | undefined): string[] => toArray(value);
+
+    expect(normalize(undefined)).toEqual([]);
+    expect(normalize("a")).toEqual(["a"]);
+    expect(normalize(["a"])).toEqual(["a"]);
+    expect(toArray(null)).toEqual([null]);
+    expect(toArray([undefined])).toEqual([undefined]);
   });
 });
 

@@ -296,6 +296,8 @@ omitted or undefined accumulator returns a plain `Set`.
 Generation returns a `Map` type only for required `extendedInfo: true`; runtime
 boolean flags or optional true options expose the `Set | Map` result union.
 `normalizeVariant()` preserves the theme type of function and object variants.
+`toArray()` excludes absent input from its element type without stripping
+explicit undefined array elements or losing readonly-array inference.
 `isThenable()` excludes primitive values before reading `then`, while retaining
 object and function thenables and propagating object getter errors.
 Multi-result variants filter each blocklisted matcher before rule matching or
