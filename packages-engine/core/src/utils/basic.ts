@@ -1,3 +1,5 @@
+import { defineArrayAppend } from "../array-internal";
+
 type ToArrayResult<T, Value = Exclude<T, undefined>> = [Value] extends [never] ? [] : Value extends any[] ? Value[number][] : Value extends readonly (infer U)[] ? readonly U[] : Value[];
 
 export function toArray<T = never>(): T[];
@@ -35,12 +37,7 @@ export function uniqueBy<T>(array: readonly T[], equalFn: (a: T, b: T) => boolea
   return toArray(array as T[]).reduce((acc: T[], cur: T) => {
     const index = acc.findIndex((item: T) => equalFn(cur, item));
     if (index === -1) {
-      Object.defineProperty(acc, acc.length, {
-        configurable: true,
-        enumerable: true,
-        value: cur,
-        writable: true,
-      });
+      defineArrayAppend(acc, cur);
     }
     return acc;
   }, []);

@@ -1,3 +1,4 @@
+import { defineArrayAppend as appendOwn } from "./array-internal";
 import { DEFAULT_LAYERS } from "./constants";
 import { extensionValue } from "./extension-internal";
 import { extractorSplit } from "./extractors";
@@ -7,10 +8,6 @@ import { clone, isObject, mergeDeep, normalizeVariant, RESET_KEY, toArray, uniq 
 
 function ownValue<T>(source: object | null | undefined, key: PropertyKey): T | undefined {
   return source != null && Object.hasOwn(source, key) ? (Reflect.get(source, key) as T) : undefined;
-}
-
-function appendOwn<T>(target: T[], value: T): void {
-  Object.defineProperty(target, target.length, { configurable: true, enumerable: true, value, writable: true });
 }
 
 function prependOwn<T>(target: T[], value: T): void {

@@ -1,3 +1,4 @@
+import { defineArrayAppend as appendOwn } from "./array-internal";
 import type { DynamicRule, ResolvedConfig, Rule, Shortcut } from "./types";
 import { isStaticRule, toArray } from "./utils";
 
@@ -17,10 +18,6 @@ function ruleMetaValue<T>(meta: object, key: PropertyKey): T | undefined {
     if (Object.hasOwn(owner, key)) return Reflect.get(meta, key) as T;
     owner = Object.getPrototypeOf(owner);
   }
-}
-
-function appendOwn<T>(target: T[], value: T): void {
-  Object.defineProperty(target, target.length, { configurable: true, enumerable: true, value, writable: true });
 }
 
 export function cloneRuleEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T {

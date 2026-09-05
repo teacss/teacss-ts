@@ -1,3 +1,4 @@
+import { defineArrayAppend } from "../array-internal";
 import type { CSSEntries, CSSEntriesInput, CSSObjectInput, CSSValue, CSSValueInput, DeepPartial, Rule, Shortcut, StaticRule, StaticShortcut } from "../types";
 import { isString, toArray } from "./basic";
 
@@ -65,12 +66,7 @@ export function clearIdenticalEntries(entry: CSSEntriesInput): CSSEntries {
     if (typeof key !== "string") continue;
     if (key.startsWith("$$")) continue;
     if (key !== VirtualKey && previousKey === key && previousValue === value) continue;
-    Object.defineProperty(result, result.length, {
-      configurable: true,
-      enumerable: true,
-      value: item as CSSEntries[number],
-      writable: true,
-    });
+    defineArrayAppend(result, item as CSSEntries[number]);
     previousKey = key;
     previousValue = value;
   }
