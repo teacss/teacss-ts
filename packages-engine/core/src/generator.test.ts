@@ -1297,6 +1297,26 @@ test("generation does not mutate rule result entries", async () => {
   expect(entries).toEqual([[bodyKey, "color:red;"]]);
 });
 
+test("custom variant bodies can read third-slot data without mutating the source tuple", async () => {
+  const declarations: CSSEntries = [["color", "red", ["custom-data"]]];
+  const generator = await createGenerator({
+    rules: [["x", declarations]],
+    variants: [
+      (matcher) => ({
+        matcher,
+        body(entries) {
+          const entry = entries[0] as CSSEntries[number];
+          if (Array.isArray(entry[2]) && entry[2].pop() === "custom-data") entry[1] = "blue";
+          return entries;
+        },
+      }),
+    ],
+  });
+
+  expect((await generator.generate(["x"], { minify: true, preflights: false })).css).toEqual(".x{color:blue;}");
+  expect(declarations).toEqual([["color", "red", ["custom-data"]]]);
+});
+
 test("mutating variant bodies cannot rewrite a static rule's declaration tuples", async () => {
   const entries: CSSEntriesInput = [["color", "red"]];
   const generator = await createGenerator({

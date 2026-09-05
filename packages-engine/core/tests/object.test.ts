@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import type { CSSEntries } from "../src/types";
 import { clearIdenticalEntries, clone, entriesToCss, isObject, isStaticRule, isStaticShortcut, normalizeCSSEntries, normalizeCSSValues, VirtualKey } from "../src/utils";
 
 describe("normalizeCSSEntries", () => {
@@ -85,6 +86,15 @@ describe("normalizeCSSEntries", () => {
 });
 
 describe("normalizeCSSValues", () => {
+  it("retains optional third-slot data without interpreting it as CSS", () => {
+    const entries: CSSEntries = [["color", "red", ["custom-data"]]];
+
+    expect(normalizeCSSEntries(entries)).toEqual(entries);
+    expect(normalizeCSSValues(entries)).toEqual([entries]);
+    expect(clearIdenticalEntries(entries)).toEqual(entries);
+    expect(entriesToCss(entries)).toEqual("color:red;");
+  });
+
   it("wraps a single entries array", () => {
     expect(
       normalizeCSSValues([

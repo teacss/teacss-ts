@@ -220,6 +220,9 @@ Content pipeline filter merging accepts large preset compositions without
 depending on the runtime's function-argument limit; filter order and identity remain intact.
 Rule, variant, and configuration-observer results capture a callable `then` once
 before asynchronous assimilation; synchronous results keep their fast path.
+Declaration tuples may carry an optional third slot (`operators`). Core preserves
+this entry data for custom processors but does not execute an operator language;
+CSS serialization reads only the property and value.
 Rule-generator results prefer an available async iterator without consulting
 the sync iterator. Native iteration captures `next` once, reads each yielded
 value once, and rejects non-object iterator steps; shared-prototype iterator

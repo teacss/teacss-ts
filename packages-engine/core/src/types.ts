@@ -40,7 +40,8 @@ export type CSSObject = Record<string, string | number | undefined>;
 /**
  * [property, value, operators?]
  *
- * - operators: Used to perform specific operations on value or property.
+ * The optional third slot is retained as entry data for custom processors.
+ * Core does not execute operators; CSS serialization uses only property and value.
  */
 export type CSSEntry = [string, string | number | undefined, Arrayable<string>?];
 export type CSSEntries = CSSEntry[];

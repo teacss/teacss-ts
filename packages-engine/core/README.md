@@ -21,6 +21,10 @@ const { css } = await generator.generate("p:4 bg-color:red-500@hover");
 Most applications should install `teacss` and a build adapter instead. Use Core
 directly for presets, generators, and tooling.
 
+Rule declaration tuples use `[property, value, operators?]`. The optional third
+slot is retained for custom processors; Core does not interpret or execute it.
+Only the property and value are serialized into CSS.
+
 ## Key APIs
 
 | API                    | Purpose                                                          |
