@@ -468,7 +468,8 @@ export interface ConfigBase<Theme extends object = object> {
   blocklist?: BlocklistRule[];
 
   /**
-   * Utilities that always been included
+   * Utilities always included in generation, unless `safelist: false` is passed.
+   * Static entries and callback results support `{a;b}@condition` groups.
    */
   safelist?: (string | ((context: SafeListContext<Theme>) => Arrayable<string>))[];
 

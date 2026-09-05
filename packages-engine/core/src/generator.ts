@@ -2221,9 +2221,13 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           const configured = config.safelist[index];
           const resolved = typeof configured === "function" ? configured(safelistContext) : configured;
           for (const s of toArray(resolved)) {
-            // We don't want to increment count if token is already in the set
             const trimmedS = s.trim();
-            if (trimmedS && !tokens.has(trimmedS)) tokens.add(trimmedS);
+            if (!trimmedS) continue;
+            const members = trimmedS.includes("{") ? expandInputGroups(new Set([trimmedS])) : [trimmedS];
+            for (const member of members) {
+              // Safelist guarantees presence; it must not inflate source occurrence counts.
+              if (!tokens.has(member)) tokens.add(member);
+            }
           }
         }
       }

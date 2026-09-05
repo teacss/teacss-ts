@@ -36,6 +36,11 @@ The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so
 host expressions are not mistaken for TeaCSS groups.
 
+Programmatic `safelist` entries and callback results accept `{a;b}@condition`
+groups, like explicit token lists. Expanded members respect the blocklist and
+do not increase existing source occurrence counts. Pass `safelist: false` to
+`generate()` to omit the configured safelist.
+
 Large direct-input builds may set a positive `tokenConcurrency` limit:
 
 ```ts
