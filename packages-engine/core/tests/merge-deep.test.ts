@@ -182,3 +182,49 @@ it("keeps prototype-shaped patch keys as own data properties", () => {
   expect(Reflect.get(result, "__proto__")).toEqual({ __teacss_safe_probe__: true });
   expect(Object.hasOwn(Object.prototype, "__teacss_safe_probe__")).toEqual(false);
 });
+
+it("does not inherit patch items removed by an earlier array getter", () => {
+  const values = ["authored", "removed", "last"];
+  Object.setPrototypeOf(values, Object.assign([], { 1: "inherited" }));
+  let reads = 0;
+  Object.defineProperty(values, "0", {
+    get() {
+      reads++;
+      Reflect.deleteProperty(values, "1");
+      return "authored";
+    },
+  });
+
+  expect(mergeDeep({ values: ["old"] }, { values })).toEqual({ values: ["authored", "last"] });
+  expect(reads).toEqual(1);
+});
+
+it("does not inherit original items removed while merging arrays", () => {
+  const values = ["original", "removed", "last"];
+  Object.setPrototypeOf(values, Object.assign([], { 1: "inherited" }));
+  Object.defineProperty(values, "0", {
+    get() {
+      Reflect.deleteProperty(values, "1");
+      return "original";
+    },
+  });
+
+  expect(mergeDeep({ values }, { values: ["patch"] }, true)).toEqual({ values: ["original", "last", "patch"] });
+});
+
+it("does not inherit array items removed while stripping reset markers", () => {
+  const first = { $reset: true, value: "authored" };
+  const values = [first, { $reset: true, value: "removed" }];
+  Object.setPrototypeOf(values, Object.assign([], { 1: { value: "inherited" } }));
+  Object.defineProperty(first, "value", {
+    get() {
+      Reflect.deleteProperty(values, "1");
+      return "authored";
+    },
+  });
+
+  const result = mergeDeep<Record<string, unknown>>({ old: true }, { $reset: true, values });
+
+  expect(result).toEqual({ values: [{ value: "authored" }] });
+  expect(first.$reset).toEqual(true);
+});

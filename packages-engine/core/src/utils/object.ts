@@ -1,7 +1,7 @@
-import { defineArrayAppend } from "../array-internal";
+import { defineArrayAppend, ownArrayValues } from "../array-internal";
 import { defineOwnValue } from "../property-internal";
 import type { CSSEntries, CSSEntriesInput, CSSObjectInput, CSSValue, CSSValueInput, DeepPartial, Rule, Shortcut, StaticRule, StaticShortcut } from "../types";
-import { isString, toArray } from "./basic";
+import { isString } from "./basic";
 
 function ownEntryParts(entry: readonly unknown[]): readonly [key: PropertyKey, value: unknown] | undefined {
   if (!Object.hasOwn(entry, 0)) return;
@@ -32,15 +32,17 @@ function enumerableOwnEntries(source: object): CSSEntriesInput {
 
 export function normalizeCSSEntries(obj: string | CSSEntriesInput | CSSObjectInput): string | CSSEntriesInput {
   if (isString(obj)) return obj;
-  return (!Array.isArray(obj) ? enumerableOwnEntries(obj) : toArray(obj)).filter((entry) => {
+  const entries: CSSEntriesInput = [];
+  for (const entry of Array.isArray(obj) ? ownArrayValues(obj) : enumerableOwnEntries(obj)) {
     const parts = ownEntryParts(entry);
-    return parts !== undefined && parts[1] != null;
-  }) as CSSEntriesInput;
+    if (parts !== undefined && parts[1] != null) defineArrayAppend(entries, entry);
+  }
+  return entries;
 }
 
 export function normalizeCSSValues(obj: CSSValueInput | string | (CSSValueInput | string)[]): (string | CSSEntriesInput)[] {
   if (Array.isArray(obj)) {
-    const values = toArray(obj);
+    const values = Array.from(ownArrayValues<(typeof obj)[number]>(obj));
     const isSingleEntriesValue = values.every((value) => Array.isArray(value) && value.length > 0 && !Array.isArray(Object.hasOwn(value, 0) ? value[0] : undefined));
     if (isSingleEntriesValue || values.length === 0) return [values as CSSEntriesInput];
     return (values as (string | CSSValue)[]).map((value) => normalizeCSSEntries(value));
@@ -53,9 +55,7 @@ export function clearIdenticalEntries(entry: CSSEntriesInput): CSSEntries {
   const result: CSSEntries = [];
   let previousKey: string | undefined;
   let previousValue: unknown;
-  for (let index = 0; index < entry.length; index++) {
-    if (!Object.hasOwn(entry, index)) continue;
-    const item = entry[index];
+  for (const item of ownArrayValues(entry)) {
     const parts = ownEntryParts(item);
     if (!parts) continue;
     const [key, value] = parts;
@@ -82,9 +82,8 @@ export function entriesToCss(arr?: CSSEntriesInput) {
   let css = "";
   let previousKey: string | undefined;
   let previousValue: unknown;
-  for (let index = 0; index < arr.length; index++) {
-    if (!Object.hasOwn(arr, index)) continue;
-    const parts = ownEntryParts(arr[index]);
+  for (const item of ownArrayValues(arr)) {
+    const parts = ownEntryParts(item);
     if (!parts) continue;
     const [key, value] = parts;
     if (typeof key !== "string") continue;
@@ -124,8 +123,7 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
   const p = patch as any;
 
   if (Array.isArray(p)) {
-    if (mergeArray && Array.isArray(o)) return [...toArray(o), ...toArray(p)] as any;
-    else return [...toArray(p)] as any;
+    return [...(mergeArray && Array.isArray(o) ? ownArrayValues(o) : []), ...ownArrayValues(p)] as any;
   }
 
   // `$reset: true` on the patch → replace, don't merge. Strip the marker.
@@ -156,7 +154,7 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
 
 /** Recursively drop any `$reset` markers from a replacement subtree. */
 function stripReset(value: any): any {
-  if (Array.isArray(value)) return toArray(value).map(stripReset);
+  if (Array.isArray(value)) return Array.from(ownArrayValues(value), stripReset);
   if (isObject(value)) {
     const out: any = {};
     for (const key of enumerableOwnKeys(value)) {

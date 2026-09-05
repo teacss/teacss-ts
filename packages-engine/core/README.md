@@ -277,6 +277,11 @@ storage unchanged and permits retrying the unsubscribe function.
 at each read, so getters and comparison callbacks cannot expose inherited values.
 These traversals capture the initial array length; `toArray()` still preserves
 the identity of dense arrays.
+Array patches and recursive `$reset` cleanup also recheck ownership while reading,
+so getter-driven deletions cannot promote inherited items into merged config.
+CSS entry normalization checks ownership as entries are filtered. CSS value-list
+normalization snapshots own items once before classification and conversion,
+avoiding repeated top-level getters and retaining entry-tuple metadata.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.

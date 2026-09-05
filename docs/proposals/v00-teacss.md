@@ -449,6 +449,9 @@ failure leaves storage unchanged and the unsubscribe function retryable.
 Collection deduplication and `BetterMap.flatMap()` recheck array-slot ownership
 at each read within the initial length, including after getters or comparisons
 delete later slots. Dense-array identity in `toArray()` remains unchanged.
+Array patch copying and recursive reset cleanup use the same own-slot reads.
+CSS entry filtering likewise excludes newly exposed inherited entries; CSS
+value-list normalization snapshots own items once for classification and conversion.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

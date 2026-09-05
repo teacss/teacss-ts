@@ -3,6 +3,23 @@ import type { CSSEntries } from "../src/types";
 import { clearIdenticalEntries, clone, entriesToCss, isObject, isStaticRule, isStaticShortcut, normalizeCSSEntries, normalizeCSSValues, VirtualKey } from "../src/utils";
 
 describe("normalizeCSSEntries", () => {
+  it("does not normalize inherited entries exposed by an earlier entry getter", () => {
+    const first: CSSEntries[number] = ["color", "red"];
+    const entries: CSSEntries = [first, ["margin", "0"]];
+    Object.setPrototypeOf(entries, Object.assign([], { 1: ["padding", "99px"] }));
+    Object.defineProperty(first, "1", {
+      get() {
+        Reflect.deleteProperty(entries, "1");
+        return "red";
+      },
+    });
+
+    const normalized = normalizeCSSEntries(entries);
+
+    expect(normalized).toEqual([first]);
+    expect(entriesToCss(normalized as CSSEntries)).toEqual("color:red;");
+  });
+
   it("returns strings unchanged", () => {
     expect(normalizeCSSEntries("color:red")).toBe("color:red");
   });
@@ -86,6 +103,22 @@ describe("normalizeCSSEntries", () => {
 });
 
 describe("normalizeCSSValues", () => {
+  it("reads each own value once when classifying and normalizing value arrays", () => {
+    const values = [{ color: "red" }, { margin: "0" }];
+    Object.setPrototypeOf(values, Object.assign([], { 1: { padding: "99px" } }));
+    let reads = 0;
+    Object.defineProperty(values, "0", {
+      get() {
+        reads++;
+        Reflect.deleteProperty(values, "1");
+        return { color: reads === 1 ? "red" : "blue" };
+      },
+    });
+
+    expect(normalizeCSSValues(values)).toEqual([[["color", "red"]]]);
+    expect(reads).toEqual(1);
+  });
+
   it("retains optional third-slot data without interpreting it as CSS", () => {
     const entries: CSSEntries = [["color", "red", ["custom-data"]]];
 
