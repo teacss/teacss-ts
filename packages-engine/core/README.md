@@ -272,6 +272,10 @@ Condition results, delimiter stacks, and pseudo-element chains use the same
 own-entry writes, preserving both resolved and unresolved conditions.
 Group expansion/collapse and unmatched-token suggestions likewise preserve
 collected items and edit-distance rows through inherited numeric setters.
+Unmatched-token indexing captures the static rule map once for both contents
+and cache identity, ignoring absent or deleted static entries. Dynamic rule and
+metadata-prefix traversal reads only own array items, so inherited entries do
+not create diagnostic vocabulary or trigger matcher probes.
 Event dispatch reads its event store once and snapshots only own listener slots,
 rechecking each slot after earlier getters run. Subscription changes made by
 listeners apply to subsequent dispatches, not the current snapshot.

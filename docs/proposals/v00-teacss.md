@@ -407,6 +407,9 @@ recheck own array entries after earlier getters or callbacks. Deleted slots
 cannot introduce inherited conditions, resolver hooks, or selector contributions.
 Explicit input groups, legacy group expansion/collapse, diagnostic rankings,
 suggestions, and edit-distance rows follow the same own-entry write contract.
+Unmatched-token indexing captures one static rule map for its contents and cache
+identity, excluding absent and deleted static entries. Dynamic rule and metadata
+prefix traversal ignores inherited array items for both indexing and probing.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 `withLayer()` rechecks metadata-slot ownership after getters run, creating an own

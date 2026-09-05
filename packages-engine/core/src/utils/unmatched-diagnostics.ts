@@ -1,3 +1,4 @@
+import { ownArrayValues } from "../array-internal";
 import { appendOwnArrayValue as appendOwn } from "../literal-internal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex } from "../regexp";
 import { parseClassToken } from "../token";
@@ -96,8 +97,8 @@ function ruleMetadataValue<Key extends keyof RuleMeta>(rule: readonly unknown[],
   }
 }
 
-function configuredRulePrefixes(rule: SuggestionSource["rulesDynamic"][number]): readonly string[] {
-  return toArray(ruleMetadataValue(rule, "prefix") || "");
+function configuredRulePrefixes(rule: SuggestionSource["rulesDynamic"][number]): Iterable<string> {
+  return ownArrayValues(toArray(ruleMetadataValue(rule, "prefix") || ""));
 }
 
 /**
@@ -109,7 +110,7 @@ function configuredRulePrefixes(rule: SuggestionSource["rulesDynamic"][number]):
  * with a rejected value, however the matcher spells the prefix.
  */
 function matchesAnyDynamicRule(base: string, rules: SuggestionSource["rulesDynamic"]): boolean {
-  for (const rule of rules) {
+  for (const rule of ownArrayValues(rules)) {
     for (const prefix of configuredRulePrefixes(rule)) {
       if (base.startsWith(prefix) && matchRegex(base.slice(prefix.length), rule[0])) return true;
     }
@@ -123,19 +124,21 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
   // Keyed on the static rule map, not the config: mutable configs refresh
   // their rule indexes in place, replacing `rulesStaticMap` while the config
   // object identity stays the same.
-  const cached = suggestionIndexes.get(config.rulesStaticMap);
+  const rulesStaticMap = config.rulesStaticMap;
+  const cached = suggestionIndexes.get(rulesStaticMap);
   if (cached) return cached;
 
   const prefixValues = new Map<string, Set<string>>();
   const dynamicPrefixes = new Set<string>();
   const internalPrefixes = new Set<string>();
 
-  for (const key of Object.keys(config.rulesStaticMap)) {
+  for (const key of Object.keys(rulesStaticMap)) {
     const separator = key.indexOf(":");
     if (separator <= 0) continue;
     const prefix = key.slice(0, separator);
-    const rule = config.rulesStaticMap[key];
-    if (rule && ruleMetadataValue(rule, "internal")) {
+    const rule = Object.hasOwn(rulesStaticMap, key) && rulesStaticMap[key];
+    if (!rule) continue;
+    if (ruleMetadataValue(rule, "internal")) {
       internalPrefixes.add(prefix);
       continue;
     }
@@ -146,7 +149,7 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
     }
     values.add(key.slice(separator + 1));
   }
-  for (const rule of config.rulesDynamic) {
+  for (const rule of ownArrayValues(config.rulesDynamic)) {
     const prefix = literalRulePrefix(rule[0]);
     if (prefix == null) continue;
     for (const configuredPrefix of configuredRulePrefixes(rule)) {
@@ -158,7 +161,7 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
   }
 
   const index: SuggestionIndex = { prefixValues, dynamicPrefixes, internalPrefixes };
-  suggestionIndexes.set(config.rulesStaticMap, index);
+  suggestionIndexes.set(rulesStaticMap, index);
   return index;
 }
 
