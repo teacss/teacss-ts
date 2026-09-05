@@ -121,7 +121,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "shortcuts/tabs",
+  title: "shortcuts/components",
   component: VariantGrid,
   args: { rows },
 });

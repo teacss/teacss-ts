@@ -9,7 +9,7 @@ same group name.
 | `articles/` | Article preset examples and Han-script variants. |
 | `concept/` | Concepts, setup guides, syntax, palette, and coverage. |
 | `icons/` | One searchable catalogue per bundled icon collection. |
-| `shortcuts/` | Structural shortcut specimens; shared foundations appear under the compact `commons` subgroup, while components remain direct children. |
+| `shortcuts/` | Structural shortcut specimens grouped under the compact `commons` and `components` subgroups. |
 | `standard/` | One category file per Standard vocabulary group and its authored property demos. |
 
 ## Source boundaries
@@ -21,10 +21,10 @@ same group name.
 - In Standard category files, call `standardStories("<category>")` once and use
   the returned `story` factory for every property export. The category title,
   factory binding, and directory name must agree.
-- In component Shortcut files, the filename, `shortcuts/<name>` title,
-  PascalCase export, and story `name` describe the same shortcut. Commons files
-  share the `shortcuts/commons` title while their export and story name continue
-  to match the filename. Render the `rows` through `VariantGrid`.
+- Shortcut files share the title for their source folder:
+  `shortcuts/commons` or `shortcuts/components`. Their PascalCase export and
+  story `name` continue to match the filename. Render the `rows` through
+  `VariantGrid`.
 - Use `@teacss/storybooks/testing`: `renderDemo` for a zero-prop component and
   `renderStoryNode` for composed JSX. Story tests must not import
   `react-dom/server` directly.

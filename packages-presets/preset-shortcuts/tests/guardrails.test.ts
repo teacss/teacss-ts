@@ -401,13 +401,13 @@ describe("catalogue documentation", () => {
     expect(commonTitles).toEqual(["shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons"]);
   });
 
-  test("Storybook groups commons below shortcuts while keeping components direct", () => {
+  test("Storybook groups commons and components below shortcuts", () => {
     const preview = readFileSync(join(ROOT, ".storybook/preview.tsx"), "utf8");
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
-    expect(preview).toMatch(/"shortcuts",\s*\[\s*"commons",\s*"\*"\s*\]/u);
+    expect(preview).toMatch(/"shortcuts",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
     expect(titles.filter((title) => title === "shortcuts/commons")).toHaveLength(8);
-    expect(preview).not.toContain('"components",');
+    expect(titles.filter((title) => title === "shortcuts/components")).toHaveLength(52);
     expect(titles.every((title) => title?.startsWith("shortcuts/"))).toBe(true);
   });
 
@@ -420,8 +420,8 @@ describe("catalogue documentation", () => {
   test("package documentation uses the current Storybook groups", () => {
     const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
-    expect(readme).toContain("`shortcuts/*`");
     expect(readme).toContain("`shortcuts/commons/*`");
+    expect(readme).toContain("`shortcuts/components/*`");
     expect(readme).not.toContain("`commons/*` and `components/*`");
     expect(readme).not.toContain("`styles/*`");
   });

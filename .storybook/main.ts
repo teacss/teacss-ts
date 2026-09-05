@@ -67,11 +67,17 @@ const legacyStoryRedirectScript = `
         ["standard-gutters--row-rule-width", "standard-gutters--rule-width"]
       ]);
       const storyPathPrefix = "/story/";
+      function nextLegacyStoryId(id) {
+        const redirected = legacyStoryIds.get(id);
+        if (redirected != null) return redirected;
+        const shortcutComponent = /^shortcuts-(.+)--(.+)$/u.exec(id);
+        return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "shortcuts-components--" + shortcutComponent[1];
+      }
       const url = new URL(window.location.href);
       const id = url.searchParams.get("id");
       const path = url.searchParams.get("path");
-      const nextId = id == null ? null : legacyStoryIds.get(id);
-      const nextPathId = path == null || !path.startsWith(storyPathPrefix) ? null : legacyStoryIds.get(path.slice(storyPathPrefix.length));
+      const nextId = id == null ? null : nextLegacyStoryId(id);
+      const nextPathId = path == null || !path.startsWith(storyPathPrefix) ? null : nextLegacyStoryId(path.slice(storyPathPrefix.length));
       let changed = false;
 
       if (nextId != null) {

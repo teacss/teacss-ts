@@ -83,7 +83,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "shortcuts/avatar",
+  title: "shortcuts/components",
   component: VariantGrid,
   args: { rows },
 });

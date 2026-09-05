@@ -116,7 +116,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "shortcuts/checkbox",
+  title: "shortcuts/components",
   component: VariantGrid,
   args: { rows },
 });

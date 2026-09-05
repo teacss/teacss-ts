@@ -84,7 +84,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "shortcuts/divider",
+  title: "shortcuts/components",
   component: VariantGrid,
   args: { rows },
 });

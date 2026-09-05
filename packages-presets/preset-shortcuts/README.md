@@ -319,8 +319,8 @@ composes `control-disabled` and then writes a native-disabled cursor.
 ## Documentation
 
 Every class has a specimen. Storybook collects shared foundations under the compact
-`shortcuts/commons/*` group, while component stories remain direct `shortcuts/*`
-children. Each source file under `stories/shortcuts/commons/` and
+`shortcuts/commons/*` group and component specimens under
+`shortcuts/components/*`. Each source file under `stories/shortcuts/commons/` and
 `stories/shortcuts/components/` provides one story, written as
 plain markup carrying the structural class plus the
 colour utilities a consumer would write on the element — because that pairing is the

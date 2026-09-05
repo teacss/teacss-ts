@@ -149,7 +149,7 @@ describe("Storybook preview config", () => {
     const chineseDemoSource = readFileSync("stories/articles/ArticlesChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"shortcuts",\s*\[\s*"commons",\s*"\*"\s*\]/.test(previewSource)).toEqual(true);
+    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"shortcuts",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/base"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Base: Story")).toEqual(true);
@@ -185,6 +185,15 @@ describe("Storybook preview config", () => {
     expect(source).toContain('["shortcuts-skeleton--skeleton", "shortcuts-commons--skeleton"]');
     expect(source).toContain('["shortcuts-transition--transition", "shortcuts-commons--transition"]');
     expect(source).toContain('["shortcuts-typography--typography", "shortcuts-commons--typography"]');
+  });
+
+  it("redirects former top-level component story ids into the components group", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain("function nextLegacyStoryId(id)");
+    expect(source).toContain("const shortcutComponent = /^shortcuts-(.+)--(.+)$/u.exec(id);");
+    expect(source).toContain("shortcutComponent[1] !== shortcutComponent[2]");
+    expect(source).toContain('return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "shortcuts-components--" + shortcutComponent[1];');
   });
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {

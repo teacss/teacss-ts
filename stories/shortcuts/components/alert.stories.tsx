@@ -55,7 +55,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "shortcuts/alert",
+  title: "shortcuts/components",
   component: VariantGrid,
   args: { rows },
 });

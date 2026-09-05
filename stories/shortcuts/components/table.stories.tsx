@@ -153,7 +153,7 @@ const rows = [
 ];
 
 const meta = preview.meta({
-  title: "shortcuts/table",
+  title: "shortcuts/components",
   component: VariantGrid,
   args: { rows },
 });
