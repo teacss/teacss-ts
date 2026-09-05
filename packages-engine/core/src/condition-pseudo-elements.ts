@@ -1,4 +1,4 @@
-import { consumeIdentifier, isValidPseudoClassSequence } from "./utils/selector-target";
+import { consumeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
 
 const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
 
@@ -34,9 +34,10 @@ function scanTopLevelPseudoElements(value: string, visit: (index: number) => boo
     } else if (char === ")") {
       if (parentheses > 0) parentheses--;
     } else if (char === ":" && brackets === 0 && parentheses === 0) {
-      if (value[index + 1] === ":") {
+      const next = skipComments(value, index + 1);
+      if (value[next] === ":") {
         if (visit(index)) return;
-        index++;
+        index = next;
       } else if (isLegacyPseudoElement(value, index) && visit(index)) {
         return;
       }
@@ -79,12 +80,8 @@ export function countTopLevelPseudoElements(value: string): number {
 }
 
 function pseudoElementName(value: string, index: number): { end: number; name: string } | undefined {
-  let cursor = index + (value[index + 1] === ":" ? 2 : 1);
-  while (value[cursor] === "/" && value[cursor + 1] === "*") {
-    const commentEnd = value.indexOf("*/", cursor + 2);
-    if (commentEnd === -1) return;
-    cursor = commentEnd + 2;
-  }
+  let cursor = skipComments(value, index + 1);
+  if (value[cursor] === ":") cursor = skipComments(value, cursor + 1);
 
   const end = consumeIdentifier(value, cursor);
   if (end === undefined) return;
@@ -157,7 +154,7 @@ export function isSupportedTopLevelPseudoElementChain(value: string): boolean {
   const source = sourceToken.name;
   const target = targetToken.name;
   if (source !== "part" && source !== "slotted") return false;
-  if (value[sourceToken.index + 1] !== ":" || value[sourceToken.end] !== "(") return false;
+  if (value[skipComments(value, sourceToken.index + 1)] !== ":" || value[sourceToken.end] !== "(") return false;
   if (!nonEmptyFunctionalArgument(value, sourceToken.end, targetToken.index, source === "part")) return false;
   if (target === "before" || target === "after" || target === "marker" || target === "placeholder" || target === "file-selector-button") return true;
   return source === "part" && (target === "first-line" || target === "first-letter");

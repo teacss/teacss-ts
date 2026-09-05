@@ -93,6 +93,11 @@ CSS names, preserving original spelling in output. Escapes and comments between
 the colon and name cannot bypass the pseudo-element count or canonical placement.
 Hex escapes consume at most six digits and one optional CSS whitespace terminator
 (including CRLF as one); additional top-level whitespace remains invalid.
+Structural selectors allow comments between separate CSS tokens: a class dot
+or pseudo-class colon and its name, and the two pseudo-element colons
+(`@:/**/:before` is a pseudo-element condition). The same applies to states
+following `::part()`. Comments do not join split identifiers, hash tokens,
+or function tokens: `#/**/id` and `:not/**/(...)` remain invalid.
 Structural whitespace checks use CSS whitespace, not JavaScript `\s`, preserving
 non-ASCII identifier characters such as NBSP in subject and target conditions.
 Quoted structural strings reject raw CSS newlines (LF, CR, form feed), but retain

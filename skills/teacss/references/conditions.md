@@ -234,8 +234,9 @@ Target forms:
 | `@+span` | next sibling |
 | `@~span` | subsequent siblings |
 
-Identifiers allow non-ASCII, including NBSP. Invalid: `@>-`, `@_-5`, `@+.-`,
-`@~a.-`, `@_5`. Valid: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
+Identifiers allow non-ASCII. Invalid: `@>-`, `@_-5`, `@_5`.
+Valid: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
+`./**/active`, `:/**/hover`, `:/**/:before` work; `#/**/id` does not.
 Attributes reject empty or CSS-whitespace/comment-only contents
 (`@.active[]`, `@_[]`, `@>li[/**/]`); `[title=""]` is valid.
 Quoted strings allow escaped newlines. Outside strings/comments,

@@ -108,11 +108,11 @@ function consumeBalanced(value: string, start: number, open: string, close: stri
 }
 
 /**
- * Skip balanced `/* … *\/` comments, which a class token uses where a
- * stylesheet would use whitespace. An unterminated comment is not skippable
+ * Skip complete CSS comments without treating them as whitespace or joining
+ * surrounding tokens. An unterminated comment is not skippable
  * and leaves the index untouched so the caller rejects it.
  */
-function skipComments(value: string, start: number): number {
+export function skipComments(value: string, start: number): number {
   let index = start;
   while (value[index] === "/" && value[index + 1] === "*") {
     const close = value.indexOf("*/", index + 2);
@@ -120,6 +120,13 @@ function skipComments(value: string, start: number): number {
     index = close + 2;
   }
   return index;
+}
+
+/** Consume a pseudo-class after its colon, without joining tokens across comments. */
+function consumePseudoClass(value: string, start: number): number | undefined {
+  const name = consumeIdentifier(value, skipComments(value, start + 1));
+  if (name === undefined) return;
+  return value[name] === "(" ? consumeBalanced(value, name, "(", ")") : name;
 }
 
 /** Consume one compound selector, returning the index after it. */
@@ -141,7 +148,8 @@ function consumeCompound(value: string, start: number): number | undefined {
     }
     const character = value[index];
     if (character === "." || character === "#") {
-      const name = consumeIdentifier(value, index + 1);
+      // `.` and the name are separate tokens; `#name` must remain one hash token.
+      const name = consumeIdentifier(value, character === "." ? skipComments(value, index + 1) : index + 1);
       if (name === undefined) return;
       index = name;
     } else if (character === "[") {
@@ -152,14 +160,9 @@ function consumeCompound(value: string, start: number): number | undefined {
     } else if (character === ":") {
       // A pseudo-element is split off before validation; a lone `:` here is a
       // pseudo-class, optionally functional.
-      const name = consumeIdentifier(value, index + 1);
-      if (name === undefined) return;
-      index = name;
-      if (value[index] === "(") {
-        const end = consumeBalanced(value, index, "(", ")");
-        if (end === undefined) return;
-        index = end;
-      }
+      const end = consumePseudoClass(value, index);
+      if (end === undefined) return;
+      index = end;
     } else break;
     parts++;
   }
@@ -171,16 +174,10 @@ export function isValidPseudoClassSequence(value: string): boolean {
   let index = skipComments(value, 0);
   if (index === value.length) return false;
   while (index < value.length) {
-    if (value[index] !== ":" || value[index + 1] === ":") return false;
-    const name = consumeIdentifier(value, index + 1);
-    if (name === undefined) return false;
-    index = name;
-    if (value[index] === "(") {
-      const end = consumeBalanced(value, index, "(", ")");
-      if (end === undefined) return false;
-      index = end;
-    }
-    index = skipComments(value, index);
+    if (value[index] !== ":") return false;
+    const end = consumePseudoClass(value, index);
+    if (end === undefined) return false;
+    index = skipComments(value, end);
   }
   return true;
 }

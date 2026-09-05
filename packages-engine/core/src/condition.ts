@@ -22,7 +22,7 @@
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
-import { consumeSelectorEscape, consumeSelectorString, isValidTargetSelector } from "./utils/selector-target";
+import { consumeSelectorEscape, consumeSelectorString, isValidTargetSelector, skipComments } from "./utils/selector-target";
 
 /** How an `@cond` segment is classified by its first character (after a NOT `!`). */
 export type ConditionKind =
@@ -67,13 +67,14 @@ function getCombinator(value: string): string | undefined {
  * Pure and total. A leading `!` sets `negate` and is stripped before dispatch.
  * First-character dispatch follows the current condition grammar:
  *   `::` → pseudo-element · `.`/`#` → self · `> _ + ~` → target · `[` → arbitrary · else → named.
+ * CSS comments may separate the two pseudo-element colons.
  */
 export function parseCondition(raw: string): ParsedCondition {
   const negate = raw.startsWith("!");
   const value = negate ? raw.slice(1) : raw;
 
   let kind: ConditionKind;
-  if (value.startsWith("::")) kind = "pseudo-element";
+  if (value[0] === ":" && value[skipComments(value, 1)] === ":") kind = "pseudo-element";
   else if (value[0] === "." || value[0] === "#") kind = "self";
   else if (getCombinator(value) !== undefined) kind = "target";
   else if (value[0] === "[") kind = "arbitrary";

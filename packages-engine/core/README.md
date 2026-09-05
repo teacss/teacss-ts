@@ -127,6 +127,10 @@ per-token limit. Functional `::part()` / `::slotted()` chains compare decoded
 names too, while emitted selectors preserve the authored spelling. Identifier
 hex escapes consume at most six digits and one optional CSS whitespace terminator
 (CRLF counts as one); extra top-level whitespace remains invalid.
+Comments may separate a class dot or pseudo-class colon from its name, and
+the two pseudo-element colons: `./**/active`, `:/**/hover`, `:/**/:before`.
+They cannot split a hash token (`#/**/id`), an identifier, or the name and opening
+parenthesis of a function (`:not/**/(...)`). Part states follow the same rules.
 Structural identifiers preserve non-ASCII characters such as NBSP; JavaScript
 whitespace is not interchangeable with CSS whitespace during selector validation.
 Quoted structural strings reject raw LF, CR, and form-feed characters, while
