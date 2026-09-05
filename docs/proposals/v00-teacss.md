@@ -158,6 +158,8 @@ Deep merges reuse each original object's enumerable-own snapshot: overlapping
 keys do not reread source getters or promote non-enumerable source properties.
 Core event unsubscribe functions are inert after a successful call, so repeated
 cleanup cannot remove a later subscription of the same callback.
+`replaceAsync` observes every started replacement even if another callback throws
+synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded
 local preset dependencies. Failed resolution retains imported stylesheets and
 previously discovered dependencies so correcting them can trigger a retry.

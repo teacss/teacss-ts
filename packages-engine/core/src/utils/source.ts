@@ -94,7 +94,7 @@ export function replaceAsync(string: string, searchValue: RegExp, replacer: (sub
       });
       return args[0];
     });
-    return Promise.all(matches.map(({ args }) => Promise.resolve(replacer(args[0], ...args.slice(1))))).then((resolved) => {
+    return Promise.all(matches.map(async ({ args }) => replacer(args[0], ...args.slice(1)))).then((resolved) => {
       let cursor = 0;
       let result = "";
       for (let index = 0; index < matches.length; index++) {

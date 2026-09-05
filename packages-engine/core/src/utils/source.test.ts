@@ -141,6 +141,42 @@ describe("transformSkipCode / restoreSkipCode", () => {
 });
 
 describe("replaceAsync", () => {
+  it("observes pending replacements when another callback throws synchronously", async () => {
+    const source = new URL("./source.ts", import.meta.url).href;
+    const child = Bun.spawn(
+      [
+        process.execPath,
+        "--eval",
+        `
+      import { replaceAsync } from ${JSON.stringify(source)};
+      const unhandled = [];
+      process.on("unhandledRejection", (error) => unhandled.push(error.message));
+      let rejectPending;
+      const pending = new Promise((_, reject) => { rejectPending = reject; });
+      let message;
+      try {
+        await replaceAsync("ab", /./g, (value) => {
+          if (value === "a") return pending;
+          throw new Error("callback failed");
+        });
+      } catch (error) {
+        message = error.message;
+      }
+      rejectPending(new Error("pending failed"));
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      console.log(JSON.stringify({ message, unhandled }));
+    `,
+      ],
+      { stdout: "pipe", stderr: "pipe" },
+    );
+    const output = await new Response(child.stdout).text();
+    const errors = await new Response(child.stderr).text();
+
+    expect(await child.exited).toEqual(0);
+    expect(errors).toEqual("");
+    expect(JSON.parse(output)).toEqual({ message: "callback failed", unhandled: [] });
+  });
+
   it("replaces matches with the resolved replacer values", async () => {
     const result = await replaceAsync("a1 b2 c3", /\d/g, async (digit) => `<${digit}>`);
     expect(result).toBe("a<1> b<2> c<3>");
