@@ -406,6 +406,8 @@ Runtime reload staging and cleanup aggregate large error lists without relying
 on function-argument limits, preserving error order and identity.
 Transformer-context Map insertion methods use the active, staged, or detached
 backing map, preserving existing undefined values and lazy callback semantics.
+Map and Set views preserve `forEach` callback receivers and facade identity,
+reject non-callable callbacks even when empty, and do not read `callback.call`.
 Transformer ID filtering reads each optional hook once per decision, preserving
 the transformer receiver; absent hooks fall back to filtering the current code.
 Default pipeline source filtering uses literal supported extensions, including

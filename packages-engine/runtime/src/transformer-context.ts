@@ -52,7 +52,7 @@ class SwitchableSet<T> extends Set<T> {
   }
 
   override forEach(callback: (value: T, value2: T, set: Set<T>) => void, thisArg?: unknown) {
-    this.target.forEach((value, value2) => callback.call(thisArg, value, value2, this));
+    this.target.forEach(typeof callback === "function" ? (value, value2) => Reflect.apply(callback, thisArg, [value, value2, this]) : callback);
   }
 
   override has(value: T) {
@@ -197,7 +197,7 @@ class SwitchableMap<K, V> extends BetterMap<K, V> {
   }
 
   override forEach(callback: (value: V, key: K, map: Map<K, V>) => void, thisArg?: unknown) {
-    this.target.forEach((value, key) => callback.call(thisArg, value, key, this));
+    this.target.forEach(typeof callback === "function" ? (value, key) => Reflect.apply(callback, thisArg, [value, key, this]) : callback);
   }
 
   override get(key: K) {
