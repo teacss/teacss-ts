@@ -14,6 +14,7 @@
  * verbatim, so this is safe to run over whole source strings.
  */
 
+import { defineArrayAppend as appendOwn } from "./array-internal";
 import { attachedBracketRanges, type BracketRange } from "./literal-internal";
 
 interface LiteralState {
@@ -182,15 +183,6 @@ function expandUnambiguousJsxTextGroup(code: string, open: number): ExpandedJsxT
     end,
     value: declarations.map((declaration) => `${declaration}${conds}`).join(" "),
   };
-}
-
-function appendOwn<Value>(values: Value[], value: Value): void {
-  Object.defineProperty(values, values.length, {
-    configurable: true,
-    enumerable: true,
-    value,
-    writable: true,
-  });
 }
 
 type HostQuote = "'" | '"';
