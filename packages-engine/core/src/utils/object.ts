@@ -160,7 +160,8 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     const currentPatch = enumerableOwnValue(p, key);
     if (!currentPatch) return;
     const pv = currentPatch.value;
-    const ov = Object.hasOwn(o, key) ? Reflect.get(o, key) : undefined;
+    // Reuse the enumerable-own snapshot instead of reading source accessors again.
+    const ov = Object.hasOwn(output, key) ? Reflect.get(output, key) : undefined;
     // A nested value carrying its own `$reset` replaces rather than merges.
     if (isObject(pv) && Object.hasOwn(pv, RESET_KEY) && pv[RESET_KEY]) {
       const { [RESET_KEY]: _omit, ...rest } = pv;

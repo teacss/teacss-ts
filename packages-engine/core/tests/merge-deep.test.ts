@@ -1,6 +1,49 @@
 import { expect, it } from "bun:test";
 import { mergeDeep } from "@teacss/core";
 
+it("merges the captured original value without reading its getter twice", () => {
+  let reads = 0;
+  const original = {
+    get theme() {
+      reads++;
+      return { value: reads };
+    },
+  };
+
+  const result = mergeDeep<Record<string, unknown>>(original, { theme: { extra: true } });
+
+  expect(result).toEqual({ theme: { value: 1, extra: true } });
+  expect(reads).toEqual(1);
+});
+
+it("does not promote a non-enumerable original value when its key is patched", () => {
+  let reads = 0;
+  const original = Object.defineProperty({ visible: true }, "theme", {
+    get() {
+      reads++;
+      return { hidden: true };
+    },
+  });
+
+  const result = mergeDeep<Record<string, unknown>>(original, { theme: { extra: true } });
+
+  expect(result).toEqual({ visible: true, theme: { extra: true } });
+  expect(reads).toEqual(0);
+});
+
+it("uses the original snapshot even if a patch getter replaces a source branch", () => {
+  const original = { theme: { value: 1 } };
+  const patch = {
+    get theme() {
+      original.theme = { value: 2 };
+      return { extra: true };
+    },
+  };
+
+  expect(mergeDeep<Record<string, unknown>>(original, patch)).toEqual({ theme: { value: 1, extra: true } });
+  expect(original).toEqual({ theme: { value: 2 } });
+});
+
 it("mergeDeep", () => {
   expect(
     mergeDeep<any>(

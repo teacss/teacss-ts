@@ -154,6 +154,8 @@ mutating the caller's arrays, consistently with top-level preset lists.
 Plain-object theme patches consume nested `$reset` markers even when introducing
 a new branch or replacing a scalar. These branches use the same recursive marker
 cleanup as explicit replacements, without mutating the caller's patch.
+Deep merges reuse each original object's enumerable-own snapshot: overlapping
+keys do not reread source getters or promote non-enumerable source properties.
 The configuration source graph includes package preset entry files and bounded
 local preset dependencies. Failed resolution retains imported stylesheets and
 previously discovered dependencies so correcting them can trigger a retry.
