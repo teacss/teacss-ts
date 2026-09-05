@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { inspectRenderedCompanionStory, inspectRenderedStory, parseStoryExportNames, storyExportNames } from "./audit-story-learning.mjs";
+import { auditableStandardCategories, inspectRenderedCompanionStory, inspectRenderedStory, parseStoryExportNames, storyExportNames } from "./audit-story-learning.mjs";
 
 const completeHtml = `
   <section>
@@ -8,6 +8,12 @@ const completeHtml = `
     <details data-token-reference="collapsed"><summary><span>Token reference</span></summary><fieldset data-family="css-keywords"><span data-token="display:block"></span></fieldset></details>
   </section>
 `;
+
+describe("auditableStandardCategories", () => {
+  it("skips vocabulary categories without property pages", () => {
+    expect(auditableStandardCategories({ bases: [{ property: "variable" }], themes: [] })).toEqual(["bases"]);
+  });
+});
 
 describe("inspectRenderedStory", () => {
   it("accepts a complete standard property learning page", () => {

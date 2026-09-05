@@ -102,9 +102,9 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-responsive-example-row", count: 8 }],
   },
   {
-    storyPath: "stories/standard/themes/themes.stories.tsx",
-    exportName: "ThemeVariants",
-    displayName: "theme variants",
+    storyPath: "stories/standard/bases/bases.stories.tsx",
+    exportName: "Theme",
+    displayName: "theme",
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
@@ -320,10 +320,16 @@ async function renderStory(story) {
   return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, story.render(args, context)));
 }
 
+export function auditableStandardCategories(categoriesInput) {
+  return Object.entries(categoriesInput)
+    .filter(([, pages]) => pages.length > 0)
+    .map(([category]) => category);
+}
+
 export async function createStoryLearningAudit({ root = process.cwd(), categoriesInput = categories, tablesInput = tables, onRenderedStory } = {}) {
   const pages = [];
 
-  for (const category of Object.keys(categoriesInput)) {
+  for (const category of auditableStandardCategories(categoriesInput)) {
     const storyPath = resolve(root, "stories", "standard", category, `${category}.stories.tsx`);
     const source = readFileSync(storyPath, "utf8");
     const storyExports = parseStandardStoryExports(source);

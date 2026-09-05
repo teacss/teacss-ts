@@ -40,10 +40,10 @@ const emittedCode = `:where(:root){--color-brand-500:#0f766e;/* … */}
 :where(.theme-ocean){--radius-md:0.75rem;--color-brand-500:#0e7490;}
 :where(.dark .theme-ocean,.theme-ocean:is(.dark),.theme-ocean .dark){--color-brand-500:#22d3ee;}`;
 
-export function ThemeVariantsReference() {
+export function ThemeReference() {
   return (
     <DemoCanvas
-      title="theme variants"
+      title="theme"
       intro={
         <>
           Named theme variants are subtree-scoped overrides of the theme's CSS custom properties, declared in the CSS entry and activated by one <code>theme-&lt;name&gt;</code> class — no regeneration and zero JavaScript.{" "}

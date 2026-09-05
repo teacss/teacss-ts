@@ -69,7 +69,7 @@ export function auditStoryStructure({ root = process.cwd() } = {}) {
     else if (title != null) titles.set(title, relativePath);
 
     if (relativePath.startsWith("stories/shortcuts/")) issues.push(...inspectShortcutStory(relativePath, source));
-    if (relativePath.startsWith("stories/standard/") && relativePath !== "stories/standard/themes/themes.stories.tsx") {
+    if (relativePath.startsWith("stories/standard/")) {
       const category = relativePath.split("/")[2];
       if (!source.includes(`const story = standardStories("${category}");`) || source.includes("standardStory(")) issues.push(`${relativePath}: bind standardStories to ${category} exactly once`);
     }
