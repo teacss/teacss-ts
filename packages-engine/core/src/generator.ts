@@ -153,14 +153,6 @@ const RELATIVE_UNITS = ["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "s
  */
 const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${[...Object.keys(PX_PER_UNIT), ...RELATIVE_UNITS].sort((a, b) => b.length - a.length).join("|")})?$`, "i");
 
-/** A width reduced to the scale it can be compared on. @see {@link comparableWidth} */
-export interface ComparableWidth {
-  /** `"px"` for every unit with a fixed pixel ratio, else the unit as authored. */
-  unit: string;
-  /** The width on that scale. Negative reverses the direction within it. */
-  value: number;
-}
-
 /**
  * A CSS width reduced to a comparable scale, or `null` when the text is not a length —
  * `calc()`, `var()`, an unknown unit, and malformed values such as `..` among them. A
