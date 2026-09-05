@@ -204,6 +204,9 @@ as receiver, without reading the function's `call` property. This also applies
 to global, sticky, and frozen matchers, preserving their existing index handling.
 Extractor `extract` and preflight `getCSS` hooks likewise ignore an own `call`
 property, retain their owner as receiver, and await results or propagate errors.
+Variant `match`, `body`, `selector`, and `handle` callbacks also ignore an own
+`call` property while retaining their variant or original handler receiver.
+Only `match` supports asynchronous results; CSS handler callbacks remain synchronous.
 Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.

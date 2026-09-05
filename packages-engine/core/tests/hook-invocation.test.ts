@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createGenerator, type Extractor, type Preflight } from "../src";
+import { createGenerator, type Extractor, type Preflight, type VariantHandler, type VariantObject } from "../src";
 
 function guardCall(hook: (...args: never[]) => unknown) {
   Object.defineProperty(hook, "call", {
@@ -63,4 +63,71 @@ it("propagates the original decorated preflight rejection", async () => {
   const generator = await createGenerator({ preflights: [preflight] });
 
   await expect(generator.generate([])).rejects.toThrow(failure);
+});
+
+it("awaits a decorated variant matcher with its receiver intact", async () => {
+  const variant: VariantObject = {
+    async match() {
+      expect(this === variant).toEqual(true);
+      await Promise.resolve();
+      return "probe";
+    },
+  };
+  guardCall(variant.match);
+  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [variant] });
+
+  expect((await generator.generate(["input"], { minify: true, preflights: false })).css).toEqual(".input{color:red;}");
+});
+
+it("calls a decorated variant body with its original handler receiver", async () => {
+  const handler: VariantHandler = {
+    body(entries) {
+      expect(this === handler).toEqual(true);
+      return [...entries, ["display", "block"]];
+    },
+  };
+  guardCall(handler.body!);
+  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [() => handler] });
+
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;display:block;}");
+});
+
+it("calls a decorated variant selector with its original handler receiver", async () => {
+  const handler: VariantHandler = {
+    selector(selector, entries) {
+      expect(this === handler).toEqual(true);
+      expect(entries).toEqual([["color", "red"]]);
+      return `${selector}:hover`;
+    },
+  };
+  guardCall(handler.selector!);
+  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [() => handler] });
+
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe:hover{color:red;}");
+});
+
+it("calls a decorated variant handle with its original receiver and continuation", async () => {
+  const handler: VariantHandler = {
+    handle(input, next) {
+      expect(this === handler).toEqual(true);
+      return next({ ...input, selector: `${input.selector}:focus` });
+    },
+  };
+  guardCall(handler.handle!);
+  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [() => handler] });
+
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe:focus{color:red;}");
+});
+
+it("propagates a decorated variant match rejection", async () => {
+  const failure = new Error("variant failed");
+  const variant: VariantObject = {
+    async match() {
+      throw failure;
+    },
+  };
+  guardCall(variant.match);
+  const generator = await createGenerator({ variants: [variant] });
+
+  await expect(generator.generate(["probe"])).rejects.toThrow(failure);
 });

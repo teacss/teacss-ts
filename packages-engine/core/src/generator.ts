@@ -2544,7 +2544,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // Sync fast path: only await variants that actually return a thenable.
           const variantMatch = extensionValue<NonNullable<(typeof v)["match"]>>(v, "match");
           if (!variantMatch) continue;
-          const matched = variantMatch.call(v, processed, context);
+          const matched = Reflect.apply(variantMatch, v, [processed, context]);
           const pending = snapshotThenable(matched);
           let handler = pending ? await pending : (matched as Awaited<typeof matched>);
           if (!handler) continue;
@@ -2613,13 +2613,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             const inputParent = extensionValue<string>(input, "parent");
             const inputParentOrder = extensionValue<number>(input, "parentOrder");
             const inputSelector = extensionValue<string>(input, "selector") ?? "";
-            const entries = v.body?.call(v.source, inputEntries) || inputEntries;
+            const entries = (v.body == null ? undefined : Reflect.apply(v.body, v.source, [inputEntries])) || inputEntries;
             const nextParent = v.parent || inputParent;
 
-            const selector = v.selector?.call(v.source, inputSelector, entries);
+            const selector = v.selector == null ? undefined : Reflect.apply(v.selector, v.source, [inputSelector, entries]);
 
-            return (v.handle ?? defaultVariantHandler).call(
-              v.source,
+            return Reflect.apply(v.handle ?? defaultVariantHandler, v.source, [
               {
                 ...input,
                 entries,
@@ -2630,7 +2629,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
                 sort: v.sort ?? extensionValue(input, "sort"),
               },
               previous,
-            );
+            ]);
           },
           (input: VariantHandlerContext) => input,
         )(initialVariantContext)

@@ -312,6 +312,8 @@ reading `exec.call`, including global, sticky, and frozen matcher paths.
 Extractor `extract`, preflight `getCSS`, and transformer `idFilter` hooks also
 invoke the function itself without consulting `call`, retaining their receiver
 and existing asynchronous or synchronous execution contract.
+Variant `match`, `body`, `selector`, and `handle` follow the same invocation
+contract; handler snapshots and the synchronous matching fast path are preserved.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
