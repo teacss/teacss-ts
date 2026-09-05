@@ -3041,6 +3041,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     inheritedPrefix?: string,
   ): Promise<ExpansionResult | undefined> {
     await this.ensureInitialized();
+    const config = this.getContextConfig(context);
+    if (config === this.config && this._preparedConfigMutable && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
     const expanded = await this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback, inheritedPrefix);
     if (!expanded) return;
     const result: ExpansionResult = [expanded[0], expanded[1]];
