@@ -231,6 +231,10 @@ width ordering; comments, quoted text, and nested parent queries do not.
 Comparable widths include all small/large/dynamic logical viewport units and
 root-font units (`rex`, `rch`, `rcap`, `ric`). Each stays on its own scale for
 media ordering and `@screen at-*` bounds; no pixel ratio is assumed for them.
+`comparableWidth()` returns `null` when the parsed number or its pixel conversion
+overflows the finite numeric range. Such values do not determine numeric ordering
+or bound `@screen at-*` ranges; authored CSS remains unchanged. Finite values
+survive overflow in the six-decimal rounding intermediate without rounding.
 
 The default internal layer order is:
 

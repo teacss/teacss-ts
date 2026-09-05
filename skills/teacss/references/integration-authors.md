@@ -113,6 +113,7 @@ await resolveCssFunction(generator, node, (start, end) => source.slice(start, en
 
 Order custom sheets' parent blocks with Core's
 `compareParentAtRules(generator.parentOrders, a, b)` to match `generate()`.
+Numeric comparison excludes overflow.
 
 Node-based adapters can reuse source aggregation:
 

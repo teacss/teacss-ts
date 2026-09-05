@@ -154,8 +154,9 @@ const RELATIVE_UNIT_PATTERN = "[sld]?v(?:[whib]|min|max)|cq(?:[whib]|min|max)|r?
 const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${Object.keys(PX_PER_UNIT).join("|")}|${RELATIVE_UNIT_PATTERN})?$`, "i");
 
 /**
- * A CSS width reduced to a comparable scale, or `null` when the text is not a length —
- * `calc()`, `var()`, an unknown unit, and malformed values such as `..` among them. A
+ * A CSS width reduced to a comparable scale, or `null` when it cannot be represented
+ * as a finite number — including conversion overflow, `calc()`, `var()`, unknown
+ * units, and malformed values such as `..`. A
  * non-length must never yield a number: `NaN` compares equal to everything, which marks
  * two unequal parents equal and skips the tiebreak {@link compareParentAtRules} relies
  * on.
@@ -169,15 +170,18 @@ const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)
 export function comparableWidth(size: string): ComparableWidth | null {
   const length = WIDTH_RE.exec(size.trim());
   if (!length) return null;
-  const value = Number.parseFloat(length[1]);
+  let value = Number.parseFloat(length[1]);
+  let unit = (length[2] ?? "px").toLowerCase();
+  if (Object.hasOwn(PX_PER_UNIT, unit)) {
+    value *= PX_PER_UNIT[unit];
+    unit = "px";
+  }
   if (!Number.isFinite(value)) return null;
-  const unit = (length[2] ?? "px").toLowerCase();
-  if (!Object.hasOwn(PX_PER_UNIT, unit)) return { unit, value };
   // Round before anyone compares. The metric ratios do not divide evenly in binary,
   // so `1cm` and `10mm` — one width written two ways — otherwise land a single ULP
   // apart and order as though one were wider than the other.
-  const px = Math.round(value * PX_PER_UNIT[unit] * 1e6) / 1e6;
-  return { unit: "px", value: Number.isFinite(px) ? px : value * PX_PER_UNIT[unit] };
+  const rounded = unit === "px" ? Math.round(value * 1e6) / 1e6 : value;
+  return { unit, value: Number.isFinite(rounded) ? rounded : value };
 }
 
 /**

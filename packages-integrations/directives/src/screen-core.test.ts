@@ -131,3 +131,10 @@ test("resolveScreenQuery reads the signed and exponent forms CSS accepts", () =>
 test("resolveScreenQuery never bounds a range with a malformed width", () => {
   expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "0px", typo: "1.2.3px", md: "1024px" } })).toEqual("(min-width: 0px) and (max-width: 1023.9px)");
 });
+
+test("resolveScreenQuery excludes overflowing widths from range selection", () => {
+  const breakpoint = { sm: "640px", overflow: "1e308in" };
+  expect(resolveScreenQuery("at-sm", { breakpoint })).toEqual("(min-width: 640px)");
+  expect(resolveScreenQuery("at-overflow", { breakpoint })).toEqual("(min-width: 1e308in)");
+  expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "640px", large: "1e308px" } })).toEqual("(min-width: 640px) and (max-width: calc(1e308px - 0.1px))");
+});

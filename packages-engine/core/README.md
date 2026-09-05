@@ -36,6 +36,9 @@ Width comparison includes `svi`, `svb`, `lvi`, `lvb`, `dvi`, `dvb`, `rex`,
 `rch`, `rcap`, and `ric`. These relative units compare within their own scale,
 not against pixels or other relative units. Numeric media ordering and
 `@screen at-*` range selection share this comparison.
+Values that overflow JavaScript's finite numeric range, including during pixel
+conversion, return `null` and do not participate in numeric width comparison.
+This does not reject or rewrite the authored CSS value.
 
 The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so
