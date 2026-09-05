@@ -195,8 +195,10 @@ function mediaWidthSortKey(parent: string): ComparableWidth | null {
   // Only the block's own prelude decides where it sits. A chain carries its
   // descendants' at-rules too, and a nested `@container (min-width: …)` must not
   // place the `@media` wrapping it — the container's width is not the viewport's.
-  const chain = parent.indexOf(" $$ ");
-  const head = chain < 0 ? parent : parent.slice(0, chain);
+  // Reuse the structural chain splitter: a delimiter in a comment or string
+  // is not a nested parent. Mask non-query text before looking for widths or
+  // `not`; neither commented bounds nor quoted feature values affect ordering.
+  const head = splitParentChain(parent)[0].replace(/"(?:\\[\s\S]|[^"\\])*(?:"|$)|'(?:\\[\s\S]|[^'\\])*(?:'|$)|\/\*[\s\S]*?(?:\*\/|$)|\\[\s\S]/g, " ");
   // `@container (min-width: …)` is not a media query, and `@media not (…)` matches
   // the complement of its width, so ordering either one by that number places it
   // wrong — and mixing them into the numeric group is what let the comparison cycle.

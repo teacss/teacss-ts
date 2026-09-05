@@ -2834,6 +2834,33 @@ test("compareParentAtRules places a chain by its own prelude, not a nested at-ru
   expect(compareParentAtRules(none, "@media (max-width: 900px)", chain) < 0).toEqual(true);
 });
 
+test("media width ordering ignores comments rather than treating them as bounds or negation", () => {
+  const none = new Map<string, number>();
+  expect(compareParentAtRules(none, "@media /* (min-width: 9999px) */ (min-width: 100px)", "@media (min-width: 900px)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 100px)", "@media /* not */ (min-width: 900px)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media /* $$ */ (min-width: 100px)", "@media (min-width: 900px)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 100px)", "@media /* $$ */ (min-width: 900px)") < 0).toEqual(true);
+});
+
+test("media width ordering does not read bounds or negation from quoted feature values", () => {
+  const none = new Map<string, number>();
+  expect(compareParentAtRules(none, '@media (custom: "(min-width: 9999px)") and (min-width: 100px)', "@media (min-width: 900px)") < 0).toEqual(true);
+  expect(compareParentAtRules(none, "@media (min-width: 100px)", '@media (custom: "not") and (min-width: 900px)') < 0).toEqual(true);
+});
+
+test("commented media queries preserve the generated mobile-first cascade in either input order", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["small", { color: "red" }],
+      ["large", { color: "blue" }],
+    ],
+    variants: [(matcher) => ({ matcher, parent: matcher === "small" ? "@media /* (min-width: 9999px) */ (min-width: 100px)" : "@media (min-width: 900px)" })],
+  });
+  const expected = "@media /* (min-width: 9999px) */ (min-width: 100px){.small{color:red;}}@media (min-width: 900px){.large{color:blue;}}";
+  expect((await generator.generate(["small", "large"], { preflights: false, minify: true })).css).toEqual(expected);
+  expect((await generator.generate(["large", "small"], { preflights: false, minify: true })).css).toEqual(expected);
+});
+
 test("comparableWidth refuses a value that is not a length", () => {
   expect(comparableWidth("calc(40rem + 2px)")).toEqual(null);
   expect(comparableWidth("var(--bp)")).toEqual(null);

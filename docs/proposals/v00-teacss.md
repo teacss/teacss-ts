@@ -113,7 +113,8 @@ rules and shortcuts, preflights, layers, and generation.
 Generation may run rules concurrently, but output remains deterministic.
 Matched tokens preserve input order; CSS sorts by layer, parent, rule, and
 configured ordering. Width media queries emit after other at-rule parents for
-the mobile-first cascade.
+the mobile-first cascade. Only the current parent query's actual bounds affect
+width ordering; comments, quoted text, and nested parent queries do not.
 
 The default internal layer order is:
 
