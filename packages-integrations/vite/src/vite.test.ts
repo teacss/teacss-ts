@@ -2,6 +2,7 @@ import { afterEach, expect, it, jest, spyOn } from "bun:test";
 import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
 import { build, createServer } from "vite";
@@ -540,7 +541,7 @@ it("does not restore an in-flight module after it is deleted", async () => {
   expect(css.includes(".p\\:4")).toEqual(false);
 });
 
-it("registers the CSS entry and entry-discovery topology as watched files", async () => {
+it("registers the CSS entry, package preset, and entry-discovery topology as watched files", async () => {
   const configRoot = configTempDir("config-watch-");
   const entry = join(configRoot, "index.css");
   writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
@@ -554,7 +555,7 @@ it("registers the CSS entry and entry-discovery topology as watched files", asyn
     },
   });
 
-  expect(watched).toEqual([entry, join(configRoot, "package.json"), join(configRoot, "src", "index.css")]);
+  expect(watched).toEqual([entry, fileURLToPath(import.meta.resolve("@teacss/preset-standard")), join(configRoot, "package.json"), join(configRoot, "src", "index.css")]);
 });
 
 it("watches and reloads a local preset dependency graph", async () => {

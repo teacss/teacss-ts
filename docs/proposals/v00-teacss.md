@@ -117,6 +117,9 @@ complete set before failing generation.
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
+The configuration source graph includes package preset entry files and bounded
+local preset dependencies. Failed resolution retains imported stylesheets and
+previously discovered dependencies so correcting them can trigger a retry.
 
 ## CSS entry
 

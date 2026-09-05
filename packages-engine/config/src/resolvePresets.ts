@@ -565,19 +565,20 @@ async function loadPackagePreset(file: string): Promise<unknown> {
 
 interface ResolvePresetGraphResult<Theme extends object = object> {
   presets: Preset<Theme>[];
-  /** Absolute, real paths for same-package modules behind local specifiers. */
+  /** Package entry files and bounded same-package graphs behind local specifiers. */
   sources: string[];
 }
 
-/** Resolve preset objects together with the module graph behind local specifiers. */
+/** Resolve preset objects with package entries and bounded local module graphs. */
 export async function resolvePresetGraph<Theme extends object = object>(specifiers: string[], base: string): Promise<ResolvePresetGraphResult<Theme>> {
   const presets: Preset<Theme>[] = [];
   const sources = new Set<string>();
   const diskCacheSession: PresetTransformDiskCacheSession = { protectedSlotsByDirectory: new Map() };
 
   for (const spec of specifiers) {
-    const file = resolveSpecifier(spec, base);
+    let file: string | undefined;
     try {
+      file = resolveSpecifier(spec, base);
       let exp: unknown;
       if (isLocalSpecifier(spec)) {
         const loaded = await loadPresetModule(file, spec, diskCacheSession);
@@ -585,12 +586,13 @@ export async function resolvePresetGraph<Theme extends object = object>(specifie
         presets.push(loaded.preset as Preset<Theme>);
         continue;
       } else {
+        sources.add(normalizeFile(file));
         exp = await loadPackagePreset(file);
       }
       if (exp == null) throw new Error(`@preset "${spec}" has no default export (expected a Preset or preset factory)`);
       presets.push((typeof exp === "function" ? await exp() : exp) as Preset<Theme>);
     } catch (error) {
-      addPresetSourcesToError(error, isLocalSpecifier(spec) ? [...sources, normalizeFile(file)] : sources);
+      addPresetSourcesToError(error, file !== undefined && isLocalSpecifier(spec) ? [...sources, normalizeFile(file)] : sources);
       throw error;
     }
   }

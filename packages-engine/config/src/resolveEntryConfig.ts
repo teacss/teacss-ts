@@ -4,7 +4,7 @@ import { glob } from "tinyglobby";
 import { customToTheme, scaleThemeKeys } from "./customToTheme";
 import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
-import { resolvePresetGraph } from "./resolvePresets";
+import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
 
 export interface ResolveEntryResult {
   /** UserConfig assembled from the entry — feed straight to `createGenerator`. */
@@ -15,7 +15,7 @@ export interface ResolveEntryResult {
   undeclared: string[];
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
-  /** Absolute files that drive this config: followed `@import`s, `@source`-matched `.css`, and local preset modules. */
+  /** Absolute config dependencies: followed imports, sourced CSS, package preset entries, and local preset modules. */
   sources: string[];
 }
 
@@ -86,12 +86,18 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
   const imports = expandEntryImports(entryCss, base, entryFile);
   const entry = parseEntry(imports.css);
 
-  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files)]);
+  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files)]).catch((error) => {
+    addPresetSourcesToError(error, imports.files);
+    throw error;
+  });
   const presets = resolvedPresets.presets;
 
   // Discover the theme's scale namespaces from the resolved presets, then map
   // @custom into a theme patch (deep-merged by the generator).
-  const probe = await resolveConfig({ presets });
+  const probe = await resolveConfig({ presets }).catch((error) => {
+    addPresetSourcesToError(error, [...imports.files, ...sourceScan.files, ...resolvedPresets.sources]);
+    throw error;
+  });
   const themeKeys = scaleThemeKeys(probe.theme as Record<string, unknown>);
   const { theme, unknown, undeclared } = customToTheme(entry.custom, themeKeys, probe.theme as Record<string, unknown>);
 

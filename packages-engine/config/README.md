@@ -25,15 +25,18 @@ const loadConfig = createRecoveryConfigLoader();
 const { config, sources } = await loadConfig(process.cwd());
 ```
 
-`sources` contains the CSS entry and its static local preset dependency graph.
-Build integrations watch this list. Package dependency trees and dynamic imports
-are excluded. Local preset entries may use top-level `await`; transitive
+`sources` contains the CSS entry, imported and sourced CSS, package preset entry
+files, and static local preset dependency graphs. Build integrations watch this
+list. Package dependency trees and dynamic imports are excluded. Local preset
+entries may use top-level `await`; transitive
 dependencies must stay synchronous and statically discoverable.
 
 The recovery loader keeps the last valid configuration during temporary edit
 errors. Recovery state is isolated by entry path or inline-config identity, and
 missing dependency candidates remain in `sources` so file creation can trigger
 a retry.
+Failed loads also retain imported stylesheets, resolved package entries, and
+dependencies found before a later specifier failed to resolve.
 
 Local preset transforms use a bounded content-addressed cache under the nearest
 `node_modules/.cache/teacss/preset-transform`. Set

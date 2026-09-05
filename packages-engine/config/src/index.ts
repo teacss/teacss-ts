@@ -18,7 +18,7 @@ export * from "./scanCustom";
 
 export interface LoadConfigResult<U> {
   config: U;
-  /** Files that drive the config (CSS entry plus bounded local preset graph). */
+  /** CSS entry graph, package preset entries, and bounded local preset graphs. */
   sources: string[];
 }
 

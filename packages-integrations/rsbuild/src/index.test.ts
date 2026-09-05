@@ -143,6 +143,11 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
         const resolvedPresetEntry = await realpath(presetEntry);
         expect(dependencies.includes(presetEntry) || dependencies.includes(resolvedPresetEntry)).toEqual(true);
+
+        dependencies.length = 0;
+        await writeFile(join(root, "shared.css"), `@preset "${alias}";`);
+        await run('@import "./shared.css";\n@teacss;', join(root, "index.css"));
+        expect(dependencies.includes(presetEntry) || dependencies.includes(resolvedPresetEntry)).toEqual(true);
       } finally {
         await rm(root, { recursive: true, force: true });
       }

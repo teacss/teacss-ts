@@ -35,7 +35,7 @@ it("resolves config from the index.css entry and merges defaults", async () => {
   const result = await loadConfig(dir, dir, { details: true } as any);
   const config = result.config as any;
 
-  expect(result.sources.length).toBe(1);
+  expect(result.sources.length).toEqual(2);
   expect(result.sources[0]).toContain("index.css");
   expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc"); // @custom registered
   expect(config.details).toBe(true); // defaults survive the merge
@@ -182,7 +182,8 @@ it("resolves a relative config path from the provided cwd", async () => {
 
   const result = await loadConfig(dir, "custom.css");
 
-  expect(result.sources).toEqual([join(dir, "custom.css")]);
+  expect(result.sources[0]).toEqual(join(dir, "custom.css"));
+  expect(result.sources.length).toEqual(2);
   expect((result.config as any).theme?.colors?.brand?.["500"]).toBe("#abcdef");
 });
 
