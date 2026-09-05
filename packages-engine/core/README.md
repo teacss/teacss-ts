@@ -50,6 +50,9 @@ Negated media queries stay outside numeric width ordering, including CSS-escaped
 `not` keywords. Keyword checks use complete names, not fragments such as
 `not-feature`; comments and strings do not contribute negation. Escapes are
 decoded only for identity checks, without rewriting the emitted query.
+Composed at-rule parents preserve escaped punctuation in their preludes.
+An escaped bracket, parenthesis, or quote cannot swallow the next parent;
+both ordinary generation and `constructCSS()` emit properly nested blocks.
 
 The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so

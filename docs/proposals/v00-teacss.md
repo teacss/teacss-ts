@@ -235,6 +235,9 @@ Negated queries are nonnumeric even when `not` uses CSS identifier escapes.
 Negation checks compare whole names, not fragments within names such as
 `not-feature`. Escape decoding never turns identifier data into width syntax,
 and the emitted query retains its authored spelling.
+Composed parent chains treat escaped punctuation as data, not as quote or block
+boundaries. This keeps subsequent parents separate in both generated utilities
+and `constructCSS()` output, including after a name ending in a hex escape.
 Comparable widths include all small/large/dynamic logical viewport units and
 root-font units (`rex`, `rch`, `rcap`, `ric`). Each stays on its own scale for
 media ordering and `@screen at-*` bounds; no pixel ratio is assumed for them.

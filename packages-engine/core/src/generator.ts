@@ -634,6 +634,11 @@ function splitParentChain(parent: string): string[] {
     } else if (quote) {
       if (char === "\\") index++;
       else if (char === quote) quote = undefined;
+    } else if (char === "\\") {
+      // Escaped punctuation is identifier data, not a quote, block, or comment.
+      // Hex digits carry no structural meaning; leave the appended chain
+      // separator visible even when the preceding name ends in a hex escape.
+      index++;
     } else if (char === "/" && parent[index + 1] === "*") {
       comment = true;
       index++;
