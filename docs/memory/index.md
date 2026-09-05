@@ -1,3 +1,3 @@
 # Memory
 
-This directory currently contains only its index and has no memory entries.
+No memory entries are currently retained.
