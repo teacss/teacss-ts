@@ -72,6 +72,89 @@ it("re-extracts file sources when configuration changes during CSS generation", 
   expect(result.css).toEqual(".new{color:green;}");
 });
 
+it("re-extracts when a prepared extractor hook changes without replacing the config", async () => {
+  const generator = await createGenerator();
+  const extractNew = () => ["new"];
+  const prepared = await generator.prepareConfig({
+    extractorDefault: { name: "source", extract: () => ["old"] },
+    rules: [
+      [
+        /^old$/,
+        () => {
+          prepared.config.extractors[0].extract = extractNew;
+          return { color: "red" };
+        },
+      ],
+      ["new", { color: "green" }],
+    ],
+  });
+  generator.commitConfig(prepared);
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+
+  expect(generator.config === prepared.config).toEqual(true);
+  expect([...result.matched]).toEqual(["new"]);
+  expect(result.css).toEqual(".new{color:green;}");
+});
+
+it("does not combine file extractions across an in-place environment mode change", async () => {
+  let firstExtracted!: () => void;
+  const first = new Promise<void>((resolve) => {
+    firstExtracted = resolve;
+  });
+  let resolveSecond!: (source: string) => void;
+  const second = new Promise<string>((resolve) => {
+    resolveSecond = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    envMode: "dev",
+    extractorDefault: {
+      name: "source",
+      extract: ({ code, envMode }) => {
+        firstExtracted();
+        return [`${envMode}-${code}`];
+      },
+    },
+    rules: [[/^(?:dev|build)-(.+)$/, () => ({ color: "green" })]],
+  });
+  generator.commitConfig(prepared);
+
+  const generating = generateSources(generator, ["a.html", "b.html"], ["a", second], { minify: true, preflights: false });
+  await first;
+  await Bun.sleep(0); // Finish the first extraction while the second source is pending.
+  prepared.config.envMode = "build";
+  resolveSecond("b");
+  const result = await generating;
+
+  expect(generator.config === prepared.config).toEqual(true);
+  expect([...result.matched]).toEqual(["build-a", "build-b"]);
+});
+
+it("re-extracts when obsolete generation fails after an in-place extractor replacement", async () => {
+  const generator = await createGenerator();
+  const extractNew = () => ["new"];
+  const prepared = await generator.prepareConfig({
+    extractorDefault: { name: "source", extract: () => ["old"] },
+    rules: [
+      [
+        /^old$/,
+        () => {
+          prepared.config.extractors[0].extract = extractNew;
+          throw new Error("obsolete generation failed");
+        },
+      ],
+      ["new", { color: "green" }],
+    ],
+  });
+  generator.commitConfig(prepared);
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+
+  expect([...result.matched]).toEqual(["new"]);
+  expect(result.css).toEqual(".new{color:green;}");
+});
+
 it("does not combine file extractions from different configurations", async () => {
   let firstExtracted!: () => void;
   const first = new Promise<void>((resolve) => {

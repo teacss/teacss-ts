@@ -197,7 +197,9 @@ Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
 Runtime file-source generation re-extracts the complete source batch when the
-generator configuration is replaced during extraction or CSS generation.
+generator configuration is replaced during extraction or CSS generation, or its
+extractor list, extraction hooks, or environment mode changes in place. Obsolete
+results and failures trigger the same batch retry for prepared configurations.
 Each file-source startup is observed asynchronously, so a synchronous startup
 failure cannot orphan rejections from other in-flight sources.
 Grouped nested preset lists and autocomplete template/extractor arrays use only

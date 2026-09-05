@@ -38,9 +38,10 @@ import {
 `readSourceFile` treats a missing file as empty and preserves other filesystem
 errors. `generateSources` applies configured extractors to file paths and
 generates directly from supplied source content.
-If the generator configuration is replaced during file extraction or generation,
-it re-extracts all supplied file sources before publishing a result, preventing
-tokens from different configurations from being combined.
+If the generator configuration is replaced, or its extractor list, extraction
+hooks, or environment mode changes during file extraction or generation, it
+re-extracts all supplied file sources before returning a result. This also covers
+in-place edits to prepared configurations, preventing mixed or obsolete tokens.
 
 This package defines no utility vocabulary or application-facing class API.
 
