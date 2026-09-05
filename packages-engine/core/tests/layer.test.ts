@@ -2,6 +2,43 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator, DEFAULT_LAYERS, LAYER_PRIMITIVES, LAYER_SHORTCUTS, LAYER_UTILITIES } from "../src";
 
 describe("layers", () => {
+  it("allLayers declares used custom layers in the same order as their CSS blocks", async () => {
+    const gen = await createGenerator({
+      outputToCssLayers: { allLayers: true },
+      rules: [
+        ["base", { color: "red" }, { layer: "components" }],
+        ["top", { color: "blue" }],
+      ],
+    });
+    const result = await gen.generate(["base", "top"], { minify: true, preflights: false });
+    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, components, utilities;@layer components{.base{color:red;}}@layer utilities{.top{color:blue;}}");
+    expect(result.getLayers(["components"])).toEqual("@layer imports, properties, preflights, shortcuts, primitives, components, utilities;@layer components{.base{color:red;}}");
+  });
+
+  it("allLayers includes custom preflight layers while retaining unused configured layers", async () => {
+    const gen = await createGenerator({
+      outputToCssLayers: { allLayers: true },
+      layers: { reserved: -1 },
+      preflights: [{ layer: "base", getCSS: () => "body{margin:0}" }],
+    });
+    const result = await gen.generate([], { minify: true });
+    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, reserved, base, utilities;@layer base{body{margin:0}}");
+  });
+
+  it("allLayers maps custom aliases and honors layers that opt out", async () => {
+    const gen = await createGenerator({
+      outputToCssLayers: {
+        allLayers: true,
+        cssLayerName: (layer) => (layer === "components" ? "kit" : layer === "omitted" ? null : layer),
+      },
+      rules: [
+        ["base", { color: "red" }, { layer: "components" }],
+        ["plain", { display: "block" }, { layer: "omitted" }],
+      ],
+    });
+    const result = await gen.generate(["base", "plain"], { minify: true, preflights: false });
+    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, kit, utilities;@layer kit{.base{color:red;}}.plain{display:block;}");
+  });
   it("DEFAULT_LAYERS matches the proposal order", () => {
     expect(DEFAULT_LAYERS).toEqual({
       imports: -200,

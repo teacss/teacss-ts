@@ -50,6 +50,12 @@ await generator.generate(tokens, { tokenConcurrency: 256 });
 Omitting the option preserves unbounded scheduling. Output order remains
 deterministic.
 
+With `outputToCssLayers: { allLayers: true }`, the native layer-order declaration
+includes both configured layers (even unused ones) and layers used by rules or
+preflights. Custom layers retain their sorted cascade position, including when
+`getLayers()` selects only part of the result. Aliases and `null` opt-outs apply
+to this declaration as well as the layer blocks.
+
 Adapters holding externally extracted tokens may pass
 `isInputCurrent: () => sourceRevision === extractedRevision`. Core captures this
 optional callback once per `generate()` call and checks it repeatedly across

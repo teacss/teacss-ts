@@ -180,7 +180,11 @@ current rule output. List edits cannot change the matched context or sibling
 outputs, including outputs expanded through shortcuts. Handler objects retain
 their identity and prototype hooks; this boundary copies the list, not handlers.
 
-Layers may emit as native CSS `@layer` blocks. Equal rule bodies can merge
+Layers may emit as native CSS `@layer` blocks. `outputToCssLayers.allLayers`
+declares configured and actually used layers together, preserving sorted cascade
+order for custom rule and preflight layers. Unused configured layers remain in
+the declaration, including for partial `getLayers()` reads; aliases and `null`
+opt-outs still apply. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one
 unsupported selector cannot invalidate another.
 

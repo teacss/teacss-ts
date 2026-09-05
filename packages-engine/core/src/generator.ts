@@ -1241,7 +1241,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   const outputCssLayers = config.outputToCssLayers;
   const cssLayerName = typeof outputCssLayers === "object" ? classExtensionValue<NonNullable<(typeof outputCssLayers)["cssLayerName"]>>(outputCssLayers, "cssLayerName") : undefined;
   const outputAllCssLayers = typeof outputCssLayers === "object" ? classExtensionValue<boolean>(outputCssLayers, "allLayers") : undefined;
-  const allCssLayers = outputAllCssLayers ? sortLayers(Object.keys(configuredLayers)) : undefined;
+  const allCssLayers = outputAllCssLayers ? sortLayers(uniq([...Object.keys(configuredLayers), ...orderedLayers])) : undefined;
   const layerAliasCache = new Map<string, string | null>();
   const getLayerAlias = (layer: string) => {
     const cached = layerAliasCache.get(layer);
@@ -1466,9 +1466,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     const css = selectedLayers.map(getLayer).filter(Boolean);
 
     if (outputCssLayers) {
-      let layerNames = selectedLayers;
-      if (allCssLayers) layerNames = allCssLayers;
-      const cssLayerNames = uniq(layerNames.map(getLayerAlias).filter(notNull));
+      const cssLayerNames = uniq((allCssLayers ?? selectedLayers).map(getLayerAlias).filter(notNull));
       if (cssLayerNames.length > 0) prependOwn(css, `@layer ${cssLayerNames.join(", ")};`);
     }
     return css.join(nl);
