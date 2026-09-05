@@ -446,6 +446,9 @@ each read, so getter-driven deletions cannot expose inherited listeners.
 Changes made by callbacks affect subsequent dispatches only.
 Unsubscription likewise snapshots own listener slots before filtering; a getter
 failure leaves storage unchanged and the unsubscribe function retryable.
+Collection deduplication and `BetterMap.flatMap()` recheck array-slot ownership
+at each read within the initial length, including after getters or comparisons
+delete later slots. Dense-array identity in `toArray()` remains unchanged.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

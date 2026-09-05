@@ -75,6 +75,19 @@ describe("toArray", () => {
 });
 
 describe("uniq", () => {
+  it("ignores inherited values exposed by an earlier getter", () => {
+    const values = [1, 2, 3];
+    Object.setPrototypeOf(values, Object.assign([], { 1: 99 }));
+    Object.defineProperty(values, "0", {
+      get() {
+        Reflect.deleteProperty(values, "1");
+        return 1;
+      },
+    });
+
+    expect(uniq(values)).toEqual([1, 3]);
+  });
+
   it("removes duplicates while preserving first-seen order", () => {
     expect(uniq([1, 2, 2, 3, 1])).toEqual([1, 2, 3]);
     expect(uniq(["a", "a", "b"])).toEqual(["a", "b"]);
@@ -97,6 +110,20 @@ describe("BetterMap", () => {
 });
 
 describe("uniqueBy", () => {
+  it("ignores inherited values exposed by the equality callback", () => {
+    const values = [1, 2, 3];
+    Object.setPrototypeOf(values, Object.assign([], { 2: 99 }));
+    const compared: number[] = [];
+    const result = uniqueBy(values, (current, previous) => {
+      compared.push(current);
+      Reflect.deleteProperty(values, "2");
+      return current === previous;
+    });
+
+    expect(result).toEqual([1, 2]);
+    expect(compared).toEqual([2]);
+  });
+
   it("dedupes by a custom equality function", () => {
     const input = [
       { id: 1, v: "a" },

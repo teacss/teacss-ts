@@ -1,4 +1,4 @@
-import { defineArrayAppend } from "../array-internal";
+import { defineArrayAppend, ownArrayValues } from "../array-internal";
 import { defineOwnValue } from "../property-internal";
 
 type ToArrayResult<T, Value = Exclude<T, undefined>> = [Value] extends [never] ? [] : Value extends any[] ? Value[number][] : Value extends readonly (infer U)[] ? readonly U[] : Value[];
@@ -26,17 +26,18 @@ export function toArray<T>(value: T | undefined = undefined): ToArrayResult<T> |
 }
 
 export function uniq<T>(value: T[]): T[] {
-  return Array.from(new Set(toArray(value)));
+  return Array.from(new Set(ownArrayValues(value)));
 }
 
 export function uniqueBy<T>(array: readonly T[], equalFn: (a: T, b: T) => boolean): T[] {
-  return toArray(array as T[]).reduce((acc: T[], cur: T) => {
+  const acc: T[] = [];
+  for (const cur of ownArrayValues(array)) {
     const index = acc.findIndex((item: T) => equalFn(cur, item));
     if (index === -1) {
       defineArrayAppend(acc, cur);
     }
-    return acc;
-  }, []);
+  }
+  return acc;
 }
 
 export function isString(s: any): s is string {

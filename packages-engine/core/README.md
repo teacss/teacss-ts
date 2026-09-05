@@ -273,6 +273,10 @@ listeners apply to subsequent dispatches, not the current snapshot.
 Unsubscription uses the same own-slot snapshot before filtering, so deletions
 by getters cannot retain inherited listeners. A failed snapshot leaves listener
 storage unchanged and permits retrying the unsubscribe function.
+`uniq()`, `uniqueBy()`, and `BetterMap.flatMap()` likewise check slot ownership
+at each read, so getters and comparison callbacks cannot expose inherited values.
+These traversals capture the initial array length; `toArray()` still preserves
+the identity of dense arrays.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.

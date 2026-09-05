@@ -1,6 +1,6 @@
 // port from https://github.com/ai/nanoevents
 
-import { defineArrayAppend } from "../array-internal";
+import { defineArrayAppend, ownArrayValues } from "../array-internal";
 
 type EventsMap = Record<string, any>;
 
@@ -10,16 +10,6 @@ interface DefaultEvents extends EventsMap {
 
 /** Unbind listeners; calls after a successful unsubscribe are no-ops. */
 export type Unsubscribe = () => void;
-
-function snapshotListeners<T>(candidate: T[] | undefined): T[] {
-  const listeners: T[] = [];
-  if (Array.isArray(candidate)) {
-    for (let index = 0, length = candidate.length; index < length; index++) {
-      if (Object.hasOwn(candidate, index)) defineArrayAppend(listeners, candidate[index]);
-    }
-  }
-  return listeners;
-}
 
 function setEventValue(target: object, event: PropertyKey, value: unknown): void {
   if (Object.hasOwn(target, event)) {
@@ -96,7 +86,8 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
     events: Object.create(null),
     emit(event, ...args) {
       const eventStore = this.events;
-      for (const listener of snapshotListeners(Object.hasOwn(eventStore, event) ? eventStore[event] : undefined)) listener(...args);
+      const listeners = Array.from(ownArrayValues(Object.hasOwn(eventStore, event) ? eventStore[event] : undefined));
+      for (const listener of listeners) listener(...args);
     },
     on(event, cb) {
       const eventStore = this.events;
@@ -112,7 +103,7 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
         setEventValue(
           eventStore,
           event,
-          snapshotListeners(Object.hasOwn(eventStore, event) ? eventStore[event] : undefined).filter((listener) => listener !== cb),
+          Array.from(ownArrayValues(Object.hasOwn(eventStore, event) ? eventStore[event] : undefined)).filter((listener) => listener !== cb),
         );
         subscribed = false;
       };

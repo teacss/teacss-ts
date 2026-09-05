@@ -19,6 +19,20 @@ describe("TwoKeyMap", () => {
 });
 
 describe("BetterMap", () => {
+  it("flatMap ignores inherited values exposed by an earlier getter", () => {
+    const map = new BetterMap([["key", "value"]]);
+    const values = ["first", "removed", "last"];
+    Object.setPrototypeOf(values, Object.assign([], { 1: "inherited" }));
+    Object.defineProperty(values, "0", {
+      get() {
+        Reflect.deleteProperty(values, "1");
+        return "first";
+      },
+    });
+
+    expect(map.flatMap(() => values)).toEqual(["first", "last"]);
+  });
+
   it("flatMap ignores sparse and inherited array slots", () => {
     const map = new BetterMap<string, string>([["key", "value"]]);
     const sparse = new Array<string>(2);

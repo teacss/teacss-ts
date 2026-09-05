@@ -1,6 +1,5 @@
-import { defineArrayAppend } from "../array-internal";
+import { defineArrayAppend, ownArrayValues } from "../array-internal";
 import { defineOwnValue } from "../property-internal";
-import { toArray } from "./basic";
 
 export class TwoKeyMap<K1, K2, V> {
   _map = new Map<K1, Map<K2, V>>();
@@ -76,7 +75,7 @@ export class BetterMap<K, V> extends Map<K, V> {
   flatMap<R extends readonly unknown[]>(mapFn: (value: V, key: K) => R): R[number][] {
     const result: R[number][] = [];
     this.forEach((v, k) => {
-      for (const value of toArray(mapFn(v, k))) {
+      for (const value of ownArrayValues(mapFn(v, k))) {
         defineArrayAppend(result, value);
       }
     });
