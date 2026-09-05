@@ -330,16 +330,12 @@ function snapshotOwnValue<T>(source: object, snapshot: object, key: PropertyKey)
 
 function normalizeMergeAutocomplete(autocomplete: NonNullable<UserConfig["autocomplete"]>): NonNullable<UserConfig["autocomplete"]> {
   const normalized = snapshotEnumerableObject(autocomplete);
-  if (Object.hasOwn(autocomplete, "templates")) {
-    const templates = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["templates"]>(autocomplete, normalized, "templates");
-    if (templates === undefined) delete normalized.templates;
-    else defineOwnValue(normalized, "templates", toArray(templates));
-  }
-  if (Object.hasOwn(autocomplete, "extractors")) {
-    const extractors = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["extractors"]>(autocomplete, normalized, "extractors");
-    if (extractors === undefined) delete normalized.extractors;
-    else defineOwnValue(normalized, "extractors", toArray(extractors));
-  }
+  const templates = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["templates"]>(autocomplete, normalized, "templates");
+  if (templates === undefined) delete normalized.templates;
+  else defineOwnValue(normalized, "templates", toArray(templates));
+  const extractors = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["extractors"]>(autocomplete, normalized, "extractors");
+  if (extractors === undefined) delete normalized.extractors;
+  else defineOwnValue(normalized, "extractors", toArray(extractors));
   if (Object.hasOwn(autocomplete, "shorthands")) {
     const shorthands = snapshotOwnValue<NonNullable<UserConfig["autocomplete"]>["shorthands"]>(autocomplete, normalized, "shorthands");
     if (shorthands === undefined) delete normalized.shorthands;
@@ -369,11 +365,9 @@ function mergeAutocompleteOptions(earlier: NonNullable<UserConfig["autocomplete"
 
 function normalizeMergeCli(cli: NonNullable<UserConfig["cli"]>): NonNullable<UserConfig["cli"]> {
   const normalized = snapshotEnumerableObject(cli);
-  if (Object.hasOwn(cli, "entry")) {
-    const entry = snapshotOwnValue<NonNullable<UserConfig["cli"]>["entry"]>(cli, normalized, "entry");
-    if (entry === undefined) delete normalized.entry;
-    else defineOwnValue(normalized, "entry", toArray(entry));
-  }
+  const entry = snapshotOwnValue<NonNullable<UserConfig["cli"]>["entry"]>(cli, normalized, "entry");
+  if (entry === undefined) delete normalized.entry;
+  else defineOwnValue(normalized, "entry", toArray(entry));
   return normalized;
 }
 
@@ -445,6 +439,7 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
   return shorthands.reduce<Record<string, string>>((a, b) => {
     const rs: Record<string, string> = Object.create(null);
     for (const key of Object.keys(b)) {
+      if (!Object.hasOwn(b, key)) continue;
       const value = b[key];
       if (Array.isArray(value)) {
         const alternatives = toOwnArray(value);

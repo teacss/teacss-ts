@@ -482,6 +482,9 @@ inherited presets or configurations from being loaded or merged.
 Merged configuration fields, autocomplete lists and shorthand alternatives,
 filesystem/inline sources, and pipeline filters snapshot own items before
 flattening or joining, excluding inherited values exposed by earlier getters.
+Shorthand dictionaries recheck own keys while reading. Autocomplete and CLI
+normalization retains captured singleton values after later source-property
+deletions, so subsequent array merges do not discard earlier entries.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

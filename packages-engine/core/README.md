@@ -316,6 +316,9 @@ configuration, so earlier getters cannot introduce inherited presets or configs.
 Merged configuration lists, autocomplete templates/extractors and shorthand
 alternatives, content sources, and pipeline filters snapshot only own items
 before flattening or joining, excluding inherited values exposed during reads.
+Shorthand dictionary keys are rechecked before each read. Nested autocomplete
+and CLI normalization uses captured values even if later getters delete their
+source properties, preserving singleton entries when configurations are merged.
 
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline

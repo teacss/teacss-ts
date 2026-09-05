@@ -5,6 +5,64 @@ it("continues rejecting an explicit undefined child preset", async () => {
   await expect(resolvePresets({ name: "root", presets: [undefined as never] })).rejects.toThrow("Invalid TeaCSS preset: expected an object, received undefined.");
 });
 
+it("does not copy an inherited shorthand exposed by an earlier shorthand getter", async () => {
+  const shorthands = {
+    get keep() {
+      Reflect.deleteProperty(shorthands, "other");
+      return "own";
+    },
+    other: "removed",
+  };
+  Object.setPrototypeOf(shorthands, { other: "inherited" });
+
+  expect((await resolveConfig({ autocomplete: { shorthands } })).autocomplete.shorthands).toEqual({ keep: "own" });
+});
+
+it("normalizes a captured template even when a later getter deletes its source property", () => {
+  const first = () => ["first"];
+  const second = () => ["second"];
+  const autocomplete = {
+    templates: first,
+    get shorthands() {
+      Reflect.deleteProperty(autocomplete, "templates");
+      return {};
+    },
+  };
+
+  const merged = mergeConfigs([{ autocomplete }, { autocomplete: { templates: second } }]);
+  expect(merged.autocomplete?.templates).toEqual([first, second]);
+});
+
+it("normalizes a captured extractor even when a later getter deletes its source property", () => {
+  const first = { name: "first", extract: () => null };
+  const second = { name: "second", extract: () => null };
+  const autocomplete = {
+    extractors: first,
+    get shorthands() {
+      Reflect.deleteProperty(autocomplete, "extractors");
+      return {};
+    },
+  };
+
+  const merged = mergeConfigs([{ autocomplete }, { autocomplete: { extractors: second } }]);
+  expect(merged.autocomplete?.extractors).toEqual([first, second]);
+});
+
+it("normalizes a captured CLI entry even when a later getter deletes its source property", () => {
+  const first = { patterns: ["first.html"], outFile: "first.css" };
+  const second = { patterns: ["second.html"], outFile: "second.css" };
+  const cli = {
+    entry: first,
+    get marker() {
+      Reflect.deleteProperty(cli, "entry");
+      return "kept";
+    },
+  };
+
+  const merged = mergeConfigs([{ cli }, { cli: { entry: second } }]);
+  expect(merged.cli?.entry).toEqual([first, second]);
+});
+
 it("does not merge inherited safelist entries exposed by an earlier getter", async () => {
   const safelist = ["own", "removed"];
   Object.setPrototypeOf(safelist, Object.assign([], { 1: "inherited" }));
