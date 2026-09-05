@@ -794,6 +794,18 @@ it("preserves importance and conditions when fixing a misspelled utility value",
   expect(actions[0].edit).toEqual({ changes: { [doc.uri]: [{ range: diagnostics[0].range, newText: "align-items:center!@hover@md" }] } });
 });
 
+it("offers a valid prefixed dynamic utility as an unmatched-token quick fix", async () => {
+  const { root, service } = await createWorkspace();
+  await writeFile(path.join(root, "preset.ts"), 'export default { name: "prefixed", prefix: "x-", rules: [[/^spacing:(.+)$/, ([, value]) => ({ padding: value + "px" })]] };');
+  await writeFile(path.join(root, "index.css"), '@preset "./preset.ts";\n@teacss;\n');
+  await service.contextManager.reload();
+  const doc = makeDoc(root, '<div class="x-spcing:4" />');
+  const diagnostics = await service.getDiagnostics(doc);
+  const actions = await service.getCodeActions(doc, diagnostics);
+  expect((diagnostics[0].data as { suggestions: string[] }).suggestions).toEqual(["x-spacing:4"]);
+  expect(actions[0].edit).toEqual({ changes: { [doc.uri]: [{ range: diagnostics[0].range, newText: "x-spacing:4" }] } });
+});
+
 it("allows unmatched-token editor diagnostics to be disabled", async () => {
   const { root, service } = await sharedWorkspace();
   sharedSettings.unmatchedDiagnostics = false;

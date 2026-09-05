@@ -1,6 +1,7 @@
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex } from "../regexp";
 import { parseClassToken } from "../token";
-import type { StaticRule } from "../types";
+import type { RuleMeta, StaticRule } from "../types";
+import { toArray } from "./basic";
 
 /** The structural slice of a resolved config the suggestion index reads. */
 export interface SuggestionSource {
@@ -82,6 +83,17 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
   return source[end] === ":" && end > 1 ? source.slice(1, end) : undefined;
 }
 
+/** Mirror rule matching without consulting shared prototype metadata. */
+function configuredRulePrefixes(rule: SuggestionSource["rulesDynamic"][number]): readonly string[] {
+  const meta = Object.hasOwn(rule, 2) ? (rule[2] as RuleMeta | undefined) : undefined;
+  let owner: object | null | undefined = meta;
+  while (owner != null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
+    if (Object.hasOwn(owner, "prefix")) return toArray((Reflect.get(meta!, "prefix") as RuleMeta["prefix"]) || "");
+    owner = Object.getPrototypeOf(owner);
+  }
+  return [""];
+}
+
 /**
  * Whether any dynamic rule's matcher accepts the token base. The prefix index
  * above only reads literal `^prefix:` matchers, so a prefix spelled as an
@@ -92,7 +104,9 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
  */
 function matchesAnyDynamicRule(base: string, rules: SuggestionSource["rulesDynamic"]): boolean {
   for (const rule of rules) {
-    if (matchRegex(base, rule[0])) return true;
+    for (const prefix of configuredRulePrefixes(rule)) {
+      if (base.startsWith(prefix) && matchRegex(base.slice(prefix.length), rule[0])) return true;
+    }
   }
   return false;
 }
@@ -122,7 +136,12 @@ export function suggestionIndexFor(config: SuggestionSource): SuggestionIndex {
   }
   for (const rule of config.rulesDynamic) {
     const prefix = literalRulePrefix(rule[0]);
-    if (prefix != null && !prefixValues.has(prefix)) dynamicPrefixes.add(prefix);
+    if (prefix == null) continue;
+    for (const configuredPrefix of configuredRulePrefixes(rule)) {
+      // Diagnostic tokens split at their first colon, including one supplied by metadata.
+      const qualified = (configuredPrefix + prefix).split(":", 1)[0];
+      if (!prefixValues.has(qualified)) dynamicPrefixes.add(qualified);
+    }
   }
 
   const index: SuggestionIndex = { prefixValues, dynamicPrefixes };

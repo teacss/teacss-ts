@@ -135,6 +135,7 @@ complete set before failing generation.
 Spelling suggestions retain declaration importance; editor quick fixes also
 retain the original condition chain. Diagnostic boundaries use the shared token
 parser, including comments inside literal values.
+Diagnostic matching and spelling suggestions respect preset and rule prefixes.
 If a diagnostic callback commits a new configuration, generation retries before
 publishing stale warnings or errors, including callback-scheduled microtasks.
 

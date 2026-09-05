@@ -53,6 +53,57 @@ describe("bounded edit distance", () => {
 });
 
 describe("generate() diagnostics", () => {
+  it("indexes the first property segment when a configured prefix contains a colon", async () => {
+    const generator = await createGenerator({
+      rules: [[/^spacing:(.+)$/, ([, value]) => ({ padding: value }), { prefix: "themed:" }]],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["themed:spacing:4px", "themedx:spacing:4px"], { preflights: false });
+    expect([...result.matched]).toEqual(["themed:spacing:4px"]);
+    expect(result.diagnostics.unmatched).toEqual([{ token: "themedx:spacing:4px", suggestions: ["themed:spacing:4px"] }]);
+  });
+
+  it("keeps preset prefixes in dynamic-rule diagnostics and typo suggestions", async () => {
+    const generator = await createGenerator({
+      presets: [{ name: "prefixed", prefix: "x-", rules: [[/^spacing:(.+)$/, () => undefined]] }],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["x-spacing:bad", "x-spcing:4", "spacing:bad"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "x-spacing:bad", suggestions: [] },
+      { token: "x-spcing:4", suggestions: ["x-spacing:4"] },
+      { token: "spacing:bad", suggestions: ["x-spacing:bad"] },
+    ]);
+  });
+
+  it("strips each applicable prefix before probing alternation matchers", async () => {
+    const generator = await createGenerator({
+      rules: [[/^(?:tone|paint):(.+)$/, () => undefined, { prefix: ["x", "xy"] }]],
+      unmatched: "warn",
+      warn: false,
+    });
+    expect((await generator.generate(["xtone:bad", "xypaint:bad", "tone:bad"], { preflights: false })).diagnostics.unmatched).toEqual([
+      { token: "xtone:bad", suggestions: [] },
+      { token: "xypaint:bad", suggestions: [] },
+    ]);
+  });
+
+  it("indexes all configured prefixes including an explicit empty prefix", async () => {
+    const generator = await createGenerator({
+      rules: [[/^spacing:(.+)$/, () => undefined, { prefix: ["", "x-", "y-"] }]],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["spacing:bad", "x-spacing:bad", "y-spacing:bad"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "spacing:bad", suggestions: [] },
+      { token: "x-spacing:bad", suggestions: [] },
+      { token: "y-spacing:bad", suggestions: [] },
+    ]);
+  });
+
   it("retains importance in spelling suggestions while excluding conditions", async () => {
     const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
     const result = await generator.generate(["align-items:centerr!@hover"], { preflights: false });
