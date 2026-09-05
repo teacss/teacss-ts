@@ -3379,8 +3379,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const grouped = layerSegments.ordered.map(({ entries: segmentEntries, noScope, parentOrder, selector, parent: joinedParents }) => {
         const stringify = (flatten: boolean, noMerge: boolean, entrySortPairs: Array<[CSSEntriesInput, number, number]>): (StringifiedUtil<Theme> | undefined)[] => {
           if (!entrySortPairs.length) return [];
-          const maxSort = Math.max(...entrySortPairs.map((entry) => entry[1]));
-          const maxRuleIndex = Math.max(...entrySortPairs.map((entry) => entry[2]));
+          let maxSort = Number.NEGATIVE_INFINITY;
+          let maxRuleIndex = Number.NEGATIVE_INFINITY;
+          for (const [, sort, ruleIndex] of entrySortPairs) {
+            maxSort = Math.max(maxSort, sort);
+            maxRuleIndex = Math.max(maxRuleIndex, ruleIndex);
+          }
           const stableEntrySortPairs = flatten && entrySortPairs.length > 1 ? entrySortPairs.map(([entries, sort, ruleIndex]) => [entries.map((entry) => [entry[0], entry[1]] as CSSEntriesInput[number]), sort, ruleIndex] as [CSSEntriesInput, number, number]) : entrySortPairs;
           const entriesList = stableEntrySortPairs.map((entry) => entry[0]);
           return (flatten ? [entriesList.flat(1)] : entriesList).map((entries: CSSEntriesInput, outputIndex): StringifiedUtil<Theme> | undefined => {

@@ -298,6 +298,8 @@ boolean flags or optional true options expose the `Set | Map` result union.
 `normalizeVariant()` preserves the theme type of function and object variants.
 `toArray()` excludes absent input from its element type without stripping
 explicit undefined array elements or losing readonly-array inference.
+Shortcut priority aggregation avoids argument spreading, so large compositions
+do not exceed the runtime's function-argument limit.
 `isThenable()` excludes primitive values before reading `then`, while retaining
 object and function thenables and propagating object getter errors.
 Multi-result variants filter each blocklisted matcher before rule matching or
