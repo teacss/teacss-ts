@@ -37,8 +37,6 @@ const preview = definePreview({
         order: [
           "concepts",
           ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],
-          "icons",
-          ["lucide", "carbon", "flagpack", "crypto"],
           "standard",
           [
             // gen:vocab standard categories:start
@@ -82,10 +80,12 @@ const preview = definePreview({
             "navigations",
             // gen:vocab standard categories:end
           ],
-          "articles",
-          ["base", "hans", "hant"],
           "shortcuts",
           ["commons", "components", "*"],
+          "icons",
+          ["lucide", "carbon", "flagpack", "crypto"],
+          "articles",
+          ["base", "hans", "hant"],
         ],
         // No `method` → within each category, stories keep their CSF export order,
         // so related properties stay grouped (the export order is curated per file).

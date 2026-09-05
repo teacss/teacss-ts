@@ -38,6 +38,12 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
+  it("orders the public groups by learning flow", () => {
+    const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
+
+    expect(/\n\s{10}"concepts",[\s\S]*?\n\s{10}"standard",[\s\S]*?\n\s{10}"shortcuts",[\s\S]*?\n\s{10}"icons",[\s\S]*?\n\s{10}"articles",/u.test(previewSource)).toEqual(true);
+  });
+
   it("uses the plural concepts public group", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
 
@@ -154,7 +160,7 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps articles after standard as a top-level root, one leaf per variant", () => {
+  it("keeps articles as a top-level root with one leaf per variant", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
     const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
     const chineseStorySource = readFileSync("stories/articles/hans.stories.tsx", "utf8");
@@ -162,7 +168,7 @@ describe("Storybook preview config", () => {
     const chineseDemoSource = readFileSync("stories/articles/ArticlesChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
 
-    expect(/"standard",\s*\[[\s\S]*?\],\s*"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\],\s*"shortcuts",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/.test(previewSource)).toEqual(true);
+    expect(/"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\]/.test(previewSource)).toEqual(true);
     expect(storySource.includes('title: "articles/base"')).toEqual(true);
     expect(storySource.includes('title: "presets/')).toEqual(false);
     expect(storySource.includes("export const Base: Story")).toEqual(true);
