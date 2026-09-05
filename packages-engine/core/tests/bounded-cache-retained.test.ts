@@ -1,6 +1,50 @@
 import { expect, it } from "bun:test";
 import { BoundedMap } from "../src/bounded-cache";
 
+it("keeps first insertion order and the latest value for duplicate retained keys", () => {
+  const cache = new BoundedMap<string, number>(1, [["ordinary", 1]]);
+  const revision = cache.revision;
+
+  expect(
+    cache.replaceRetained(
+      [
+        ["first", 2],
+        ["second", 3],
+        ["first", 4],
+      ],
+      revision,
+    ),
+  ).toEqual(true);
+  expect([...cache]).toEqual([
+    ["ordinary", 1],
+    ["first", 4],
+    ["second", 3],
+  ]);
+  expect(cache.retainedSize).toEqual(2);
+
+  cache.setAndTouch("first", 5);
+
+  expect([...cache]).toEqual([
+    ["ordinary", 1],
+    ["first", 5],
+    ["second", 3],
+  ]);
+  expect(cache.revision).toEqual(revision);
+});
+
+it("removes deleted native retained membership before enforcing ordinary capacity", () => {
+  const cache = new BoundedMap<string, number>(1);
+  expect(cache.replaceRetained([["active", 1]], cache.revision)).toEqual(true);
+  cache.set("ordinary", 2);
+  Map.prototype.delete.call(cache, "active");
+
+  cache.set("newer", 3);
+
+  expect([...cache]).toEqual([["newer", 3]]);
+  expect(cache.retainedSize).toEqual(0);
+  expect(cache.isRetained("active")).toEqual(false);
+});
+
 it("rejects a retained snapshot when reading it triggers a newer ordinary write", () => {
   const cache = new BoundedMap<string, number>(1, [["active", 1]]);
   expect(cache.replaceRetained([["active", 1]], cache.revision)).toEqual(true);
