@@ -39,6 +39,16 @@ const markup = `
   </div>
   <div id="card" class="card card--side flex-direction:column@[.card&]">Conditional utility override</div>
 </section>
+<section>
+  <label id="dropzone" class="dropzone"><input id="dropzone-input" type="file" class="dropzone-input">Upload document</label>
+  <label id="proxy-outer" class="focus-proxy">Outer
+    <span id="proxy-inner" class="focus-proxy"><input id="proxy-input" type="checkbox" class="sr-only">Nested input</span>
+  </label>
+  <label id="floating-empty" class="floating-label"><span>Workspace</span><input class="input" placeholder="acme-inc"></label>
+  <label id="floating-disabled" class="floating-label"><span>Disabled workspace</span><input class="input" placeholder="acme-inc" disabled></label>
+  <label id="floating-filled" class="floating-label"><span>Saved workspace</span><input class="input" placeholder="acme-inc" value="Acme"></label>
+  <div id="bounded" class="overlay-bounds">Bounded surface</div>
+</section>
 <div class="sheet-fixtures" aria-hidden="true">
   <div id="sheet-end" dir="rtl" class="sheet sheet--inline-end d:block transition:none"></div>
   <div id="sheet-start" dir="rtl" class="sheet sheet--inline-start d:block transition:none"></div>
@@ -98,6 +108,17 @@ function checkBrowser() {
   check("RTL inline-end sheet exits outward", element("sheet-end").getBoundingClientRect().right <= 0);
   check("RTL inline-start sheet exits outward", element("sheet-start").getBoundingClientRect().left >= innerWidth);
   check("RTL open sheet stays in place", Number.parseFloat(style("sheet-open").translate) === 0 && element("sheet-open").getBoundingClientRect().left === 0);
+  element("dropzone-input").focus();
+  check("hidden file input exposes wrapper focus", element("dropzone-input").matches(":focus-visible") && style("dropzone").outlineStyle === "auto");
+  element("proxy-input").focus();
+  check("focus proxy belongs only to the direct owner", style("proxy-inner").outlineStyle === "auto" && style("proxy-outer").outlineStyle === "none");
+  check("empty floating label remains visible", getComputedStyle(element("floating-empty").querySelector("span")!).opacity === "1");
+  check("disabled floating label remains visible", getComputedStyle(element("floating-disabled").querySelector("span")!).opacity === "1");
+  check("empty placeholder does not overlap the label", getComputedStyle(element("floating-empty").querySelector("input")!, "::placeholder").opacity === "0");
+  element("floating-empty").querySelector("input")!.focus();
+  check("focused placeholder is available", getComputedStyle(element("floating-empty").querySelector("input")!, "::placeholder").opacity === "1");
+  check("filled label stays unscaled", getComputedStyle(element("floating-filled").querySelector("span")!).scale === "none");
+  check("overlays share viewport bounds", Number.parseFloat(style("bounded").maxWidth) === innerWidth - 32 && Number.parseFloat(style("bounded").maxHeight) === innerHeight - 32 && style("bounded").overflowY === "auto");
   element("results").textContent = JSON.stringify({ forcedColors, passed: results.every((result) => result.passed), results }, null, 2);
 }
 

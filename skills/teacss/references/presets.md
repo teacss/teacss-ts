@@ -4,8 +4,7 @@ Select only the vocabularies used by the application.
 
 ## Structural shortcuts
 
-Use this optional preset for shared bare structural classes such as `hstack`,
-`card`, `card-header`, or `card--side`:
+Structural classes include `hstack`, `card`, `card-header`, and `card--side`:
 
 ```css
 @preset "standard";
@@ -14,27 +13,29 @@ Use this optional preset for shared bare structural classes such as `hstack`,
 @teacss;
 ```
 
-`shortcuts` needs Standard's utilities, so keep `standard` explicit. Use only
-catalogue names confirmed in package docs or the project; a component-like bare
-word is not evidence.
+Enable Standard explicitly. Use only confirmed catalogue names; arbitrary
+component-like words emit nothing.
 
 Spell modifiers out after `--`: `carousel--vertical`, `sheet--block-start`,
 `popover-content--block-start-inline-end`. Compact directions belong only to
 Standard utilities.
 
-Use singular bases for component families. Reserve plural bases for
-compositions of multiple singular components.
+Singular bases name families; plural bases compose multiple instances.
 
-Utilities override equal-specificity shortcut declarations. For a compound
-modifier selector, repeat its base condition: use
-`card card--side flex-direction:column@[.card&]`, not an unconditional
+Utilities override equal-specificity declarations. Match a compound modifier's
+condition: `card card--side flex-direction:column@[.card&]`, not bare
 `flex-direction:column`. Keep `dropdown-content` directly inside `dropdown`,
 and use `collapse > collapse-title > collapse-icon` ownership for nested
 disclosures. Resize `toggle` with definite width/height utilities while retaining
 its query container and zero padding; supply a thumb fill such as
 `bg-color:current@::before` and accessible labels and interaction.
 
-Programmatic configuration pairs `presetShortcuts` from
+`focus-proxy` outlines wrappers of directly owned, keyboard-focused native
+fields; dropzone and swap include it. `overlay-bounds` caps surfaces to the
+viewport and contains scrolling. `floating-label` keeps text visible and
+unscaled; associate the label and match its background to the input.
+
+Pair `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts` with
 `presetStandard()`. The direct package also exports `shortcuts` and
 `CustomShortcut`, the Standard-theme-aware union of Core's static and dynamic

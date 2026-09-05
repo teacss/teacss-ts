@@ -381,7 +381,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(60);
+    expect(stories).toHaveLength(61);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows },") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -396,9 +396,9 @@ describe("catalogue documentation", () => {
     const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);
-    expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
-    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
-    expect(commonTitles).toEqual(["shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons", "shortcuts/commons"]);
+    expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "overlay.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
+    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "overlay.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
+    expect(commonTitles).toEqual(Array(commonStoryFiles.length).fill("shortcuts/commons"));
   });
 
   test("Storybook groups commons and components below shortcuts", () => {
@@ -406,7 +406,7 @@ describe("catalogue documentation", () => {
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
     expect(preview).toMatch(/"shortcuts",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
-    expect(titles.filter((title) => title === "shortcuts/commons")).toHaveLength(8);
+    expect(titles.filter((title) => title === "shortcuts/commons")).toHaveLength(9);
     expect(titles.filter((title) => title === "shortcuts/components")).toHaveLength(52);
     expect(titles.every((title) => title?.startsWith("shortcuts/"))).toBe(true);
   });
@@ -850,8 +850,7 @@ describe("catalogue correctness", () => {
     const transition = /transition:\[([^\]]+)\]/u.exec(body)?.[1] ?? "";
 
     expect(transition).toContain("translate_100ms_ease-out");
-    expect(transition).toContain("scale_100ms_ease-out");
-    expect(transition).toContain("opacity_100ms_ease-out");
+    expect(transition).not.toContain("scale_");
     expect(transition).not.toContain("top_");
     expect(body).not.toMatch(/i-t:[^\s]+@\[&:is\(/u);
   });

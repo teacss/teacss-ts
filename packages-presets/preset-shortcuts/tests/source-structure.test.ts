@@ -28,8 +28,8 @@ test("keeps preset tests and cross-file audits under tests", () => {
   expect(existsSync(join(import.meta.dir, "guardrails.test.ts"))).toEqual(true);
 });
 
-test("stores accessibility expansions as TeaCSS token arrays", () => {
-  expect(accessibilityShortcuts).toEqual([
+test("stores screen reader expansions as TeaCSS token arrays", () => {
+  expect(accessibilityShortcuts.filter(([name]) => name === "sr-only" || name === "sr-visible")).toEqual([
     ["sr-only", ["pos:absolute", "w:1px", "h:1px", "p:0", "m:-1px", "overflow:hidden", "clip-path:[inset(50%)]", "white-space:nowrap", "border-width:0"]],
     ["sr-visible", ["pos:static", "w:auto", "h:auto", "p:0", "m:0", "overflow:visible", "clip-path:none", "white-space:normal"]],
   ]);

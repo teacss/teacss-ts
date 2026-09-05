@@ -4,6 +4,7 @@ export const swapShortcuts: CustomShortcut[] = [
   [
     "swap",
     [
+      "focus-proxy",
       "pos:relative",
       "d:inline-grid",
       "place-content:center",
@@ -23,8 +24,6 @@ export const swapShortcuts: CustomShortcut[] = [
       "m:0@[:where(&)_>_input]",
       "p:0@[:where(&)_>_input]",
       "border-width:0@[:where(&)_>_input]",
-      "outline-style:auto@[&:has(>input:focus-visible)]",
-      "outline-offset:2@[&:has(>input:focus-visible)]",
     ],
   ],
   ["swap-on", ["opacity:0", "pointer-events:none", "opacity:100@[.swap_input:checked_~_&]", "opacity:0@[.swap_input:indeterminate_~_&]"]],

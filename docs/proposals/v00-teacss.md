@@ -637,6 +637,14 @@ input appearance and preserve an outlined thumb for non-native switches.
 Compound modifier selectors require an equal-specificity utility condition to
 override them, such as `flex-direction:column@[.card&]` with `card card--side`.
 
+Commons include `focus-proxy`, which outlines a wrapper when its directly owned
+native field matches `:focus-visible` (composed by dropzone and swap), and
+`overlay-bounds`, the shared viewport caps and contained scroll behavior of
+dropdown, popover, and tooltip surfaces. Floating labels remain visible in
+empty, filled, and disabled states, move without scaling the text, and hide
+placeholder text until focus. Palette and positioning policies remain
+application-owned.
+
 ### Icons
 
 `@teacss/preset-icons` generates CSS masks or backgrounds with no runtime

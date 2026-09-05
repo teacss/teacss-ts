@@ -81,15 +81,30 @@ an outlined thumb. Applications remain responsible for labels and interaction.
 Inline sheet motion, indicators, and toggles resolve RTL from the element's
 own direction, including a self `dir` attribute and nested direction overrides.
 
+`focus-proxy` gives a wrapper a native-style outline when a directly owned
+`input`, `textarea`, or `select` matches `:focus-visible`. Use it when the native
+control is visually hidden; `dropzone` and `swap` include it. It does not hide
+the input, provide a label, or forward focus from a nested component.
+
+`overlay-bounds` shares viewport width/height limits and contained scrolling
+across dropdown, popover, and tooltip surfaces. Positioning, collision
+avoidance, focus management, and palette remain application-owned.
+
+`floating-label` keeps its label visible at rest, when filled, and when
+disabled. It moves without shrinking the label; the placeholder is hidden
+until focus to avoid overlapping the label. Supply an associated label and
+an opaque label background that matches the input surface.
+
 ## Catalogue
 
 Commons:
 
 ```txt
-accessibility  sr-only sr-visible
+accessibility  sr-only sr-visible focus-proxy
 chevron       chevron-up chevron-down chevron-left chevron-right
 control       control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
 layout        hstack inline-hstack vstack centered inline-centered scroll-x scroll-y
+overlay       overlay-bounds
 reset         reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
 transition    transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
