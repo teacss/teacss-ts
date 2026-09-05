@@ -1794,7 +1794,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         continue;
       }
       const name = entry[0];
-      const prefixes = entryMeta?.prefix ? toArray(entryMeta.prefix) : undefined;
+      const entryPrefix = ruleMetaValue(entryMeta, "prefix");
+      const prefixes = entryPrefix ? toArray(entryPrefix) : undefined;
       if (!prefixes) {
         addHit(name, { candidateRank: 0, entry, kind: "inherited", order, prefix: undefined });
         continue;
@@ -3096,8 +3097,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (order >= staticOrder) break;
       const entryMeta = Object.hasOwn(entry, 2) ? entry[2] : undefined;
       let unprefixedCandidates = defaultCandidates;
-      if (entryMeta?.prefix) {
-        const prefixes = toArray(entryMeta.prefix);
+      const entryPrefix = ruleMetaValue(entryMeta, "prefix");
+      if (entryPrefix) {
+        const prefixes = toArray(entryPrefix);
         unprefixedCandidates = prefixes.filter((prefix) => normalizedInput.startsWith(prefix)).map((prefix) => ({ prefix, value: normalizedInput.slice(prefix.length) }));
         if (inheritedPrefix && prefixes.includes(inheritedPrefix)) appendOwn(unprefixedCandidates, { prefix: inheritedPrefix, value: normalizedInput });
         if (!unprefixedCandidates.length) continue;

@@ -125,6 +125,9 @@ Bounded map computed insertion validates callbacks before cache-hit returns and
 passes canonical positive zero for either signed zero key.
 Dynamic-rule prefix indexing falls back to full matching beyond 64 nested
 groups or 256 prefix combinations; these optimization limits do not reject rules.
+Static and dynamic shortcut lookup ignores `prefix` inherited from
+`Object.prototype`, while retaining explicitly supplied metadata prototype
+prefixes in prepared configurations. Each lookup branch captures the prefix once.
 
 Generation may run rules concurrently, but output remains deterministic.
 Rule, variant, and configuration-observer results capture a callable `then` once

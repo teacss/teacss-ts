@@ -83,6 +83,10 @@ Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.
 
+Shortcut prefix matching ignores ambient `Object.prototype.prefix` values.
+Explicit metadata prefixes, including metadata prototype accessors in prepared
+configurations, remain supported for static and dynamic shortcuts.
+
 This package does not load filesystem configuration, manage build-tool
 lifecycle, or provide runtime class composition.
 

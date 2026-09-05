@@ -11,6 +11,45 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
 }
 
 describe("shortcut generation", () => {
+  it("ignores shortcut prefixes inherited from Object.prototype", async () => {
+    const g = await gen({
+      rules: [["paint", { color: "red" }]],
+      shortcuts: [
+        ["static", "paint", {}],
+        [/^dynamic$/, () => "paint", {}],
+      ],
+    });
+    const previous = Object.getOwnPropertyDescriptor(Object.prototype, "prefix");
+    Object.defineProperty(Object.prototype, "prefix", { configurable: true, writable: true, value: "injected-" });
+    let staticCSS: string;
+    let dynamicCSS: string;
+    try {
+      staticCSS = (await g.generate("static", { preflights: false, minify: true })).css;
+      dynamicCSS = (await g.generate("dynamic", { preflights: false, minify: true })).css;
+    } finally {
+      if (previous) Object.defineProperty(Object.prototype, "prefix", previous);
+      else delete (Object.prototype as { prefix?: unknown }).prefix;
+    }
+
+    expect(staticCSS).toEqual(".static{color:red;}");
+    expect(dynamicCSS).toEqual(".dynamic{color:red;}");
+  });
+
+  it("retains explicit metadata prototype prefixes in prepared shortcut entries", async () => {
+    class Prefix {
+      get prefix() {
+        return "x-";
+      }
+    }
+    const g = await gen({});
+    const prepared = await g.prepareConfig({ rules: [["paint", { color: "red" }]] });
+    prepared.config.shortcuts.push(["static", "paint", new Prefix()], [/^dynamic$/, () => "paint", new Prefix()]);
+    g.commitConfig(prepared);
+
+    expect((await g.generate("x-static", { preflights: false, minify: true })).css).toEqual(".x-static{color:red;}");
+    expect((await g.generate("x-dynamic", { preflights: false, minify: true })).css).toEqual(".x-dynamic{color:red;}");
+  });
+
   it("keeps nested group conditions consistent in scanned and explicit token input", async () => {
     const g = await gen({
       rules: [
