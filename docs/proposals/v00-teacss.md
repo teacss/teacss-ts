@@ -398,6 +398,8 @@ methods also invoke the function itself, retaining their receiver.
 Dynamic-rule prefix enumeration and dispatch buckets append own array entries;
 inherited numeric setters cannot discard prefixes or rules, and keyed/fallback
 scan order is preserved.
+Condition result lists, delimiter stacks, and pseudo-element chains likewise
+retain their own entries through inherited numeric setters.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,

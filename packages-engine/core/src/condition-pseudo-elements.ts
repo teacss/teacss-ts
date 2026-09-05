@@ -1,3 +1,4 @@
+import { defineArrayAppend as appendOwn } from "./array-internal";
 import { consumeIdentifier, decodeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
 
 const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
@@ -138,7 +139,7 @@ export function isSupportedTopLevelPseudoElementChain(value: string): boolean {
   scanTopLevelPseudoElements(value, (index) => {
     count++;
     const token = pseudoElementName(value, index);
-    if (token) tokens.push({ ...token, index });
+    if (token) appendOwn(tokens, { ...token, index });
     else invalidName = true;
     return count > 2;
   });

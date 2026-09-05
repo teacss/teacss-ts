@@ -263,6 +263,8 @@ utilities retain that configuration binding when reused with Core methods.
 Dynamic-rule prefix enumeration and dispatch buckets append own array entries,
 so inherited numeric setters cannot discard prefixes or rules. Keyed and
 fallback rule order remains identical to the ordinary scan.
+Condition results, delimiter stacks, and pseudo-element chains use the same
+own-entry writes, preserving both resolved and unresolved conditions.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.

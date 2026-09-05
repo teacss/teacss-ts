@@ -19,6 +19,7 @@
  * presets own the vocabulary.
  */
 
+import { defineArrayAppend as appendOwn } from "./array-internal";
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
@@ -145,7 +146,7 @@ function isSingleStructuralSelector(value: string): boolean {
       continue;
     }
     if (char === "[" || char === "(") {
-      delimiters.push(char);
+      appendOwn(delimiters, char);
       continue;
     }
     if (char === "]" || char === ")") {
@@ -276,7 +277,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
 
   for (const cond of conditionList) {
     if (isInvalidStructuralCondition(cond) || (cond.negate && (cond.kind === "pseudo-element" || cond.kind === "target"))) {
-      unresolved.push(cond);
+      appendOwn(unresolved, cond);
       continue;
     }
     if (cond.kind === "self" || cond.kind === "pseudo-element" || cond.kind === "target") {
@@ -295,8 +296,8 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
         if (cond.negate && resolver({ ...cond, raw: cond.value, negate: false }, ctx)) break;
       }
     }
-    if (result) resolved.push(validatePseudoElementContribution(normalizeResolvedCondition(snapshotResolvedCondition(result))));
-    else unresolved.push(cond);
+    if (result) appendOwn(resolved, validatePseudoElementContribution(normalizeResolvedCondition(snapshotResolvedCondition(result))));
+    else appendOwn(unresolved, cond);
   }
 
   const pseudoElement = resolved.map((condition) => condition.pseudoElement ?? "").join("");
