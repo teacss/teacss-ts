@@ -1,4 +1,4 @@
-import { isValidPseudoClassSequence } from "./utils/selector-target";
+import { consumeIdentifier, isValidPseudoClassSequence } from "./utils/selector-target";
 
 const LEGACY_PSEUDO_ELEMENTS = [":before", ":after", ":first-line", ":first-letter"] as const;
 
@@ -62,9 +62,9 @@ export function findTopLevelPseudoElement(value: string): number {
 }
 
 /**
- * Whether every top-level pseudo-element in `value` names something. A bare
- * `::`, or one followed only by a comment, would emit a selector the browser
- * drops whole. An unrecognized name still counts as named — vendor-prefixed
+ * Whether every top-level pseudo-element in `value` starts a CSS identifier.
+ * Missing or invalid names would emit a selector the browser drops whole.
+ * An unrecognized name still counts as named — vendor-prefixed
  * pseudo-elements such as `::-webkit-scrollbar` are legitimate.
  */
 export function hasNamedTopLevelPseudoElements(value: string): boolean {
@@ -94,9 +94,8 @@ function pseudoElementName(value: string, index: number): { end: number; name: s
     cursor = commentEnd + 2;
   }
 
-  const start = cursor;
-  while (/[a-z0-9_-]/i.test(value[cursor] ?? "")) cursor++;
-  return cursor === start ? undefined : { end: cursor, name: value.slice(start, cursor).toLowerCase() };
+  const end = consumeIdentifier(value, cursor);
+  return end === undefined ? undefined : { end, name: value.slice(cursor, end).toLowerCase() };
 }
 
 function nonEmptyFunctionalArgument(value: string, open: number, before: number, allowPseudoClasses: boolean): boolean {

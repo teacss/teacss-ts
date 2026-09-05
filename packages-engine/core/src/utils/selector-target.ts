@@ -45,7 +45,7 @@ function startsIdentifier(value: string, index: number): boolean {
 }
 
 /** Consume a possibly escaped identifier, returning the index after it. */
-function consumeIdentifier(value: string, start: number): number | undefined {
+export function consumeIdentifier(value: string, start: number): number | undefined {
   let index = start;
   if (value[index] !== "\\" && !startsIdentifier(value, index)) return;
 

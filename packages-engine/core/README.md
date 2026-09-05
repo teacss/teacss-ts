@@ -119,6 +119,9 @@ Structural subject and target conditions reject empty, CSS-whitespace-only, or
 comment-only attribute selectors such as `@.active[]` and `@_li[/**/]`.
 Those tokens remain unmatched instead of invalidating merged rules. Empty
 attribute values such as `[title=""]` remain supported.
+Pseudo-element names must start CSS identifiers: `@::5`, `@::-5`, and `@::-`
+remain unmatched, including on subject and target conditions. Names are not
+restricted to a preset vocabulary; non-ASCII and escaped starts are supported.
 Structural identifiers preserve non-ASCII characters such as NBSP; JavaScript
 whitespace is not interchangeable with CSS whitespace during selector validation.
 Quoted structural strings reject raw LF, CR, and form-feed characters, while

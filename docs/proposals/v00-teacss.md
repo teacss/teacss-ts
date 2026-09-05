@@ -85,6 +85,9 @@ conditions. An unresolved condition leaves the complete token unmatched.
 Subject class/id conditions reject invalid identifiers and incomplete compounds,
 including negated forms and prefixes before pseudo-elements; escaped identifiers
 remain supported.
+Pseudo-element names must start CSS identifiers. Invalid starts such as `@::5`,
+`@::-5`, and `@::-` leave structural tokens unmatched; non-ASCII and escaped
+starts remain supported without a preset vocabulary whitelist.
 Structural whitespace checks use CSS whitespace, not JavaScript `\s`, preserving
 non-ASCII identifier characters such as NBSP in subject and target conditions.
 Quoted structural strings reject raw CSS newlines (LF, CR, form feed), but retain

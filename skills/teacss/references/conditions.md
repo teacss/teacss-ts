@@ -248,8 +248,8 @@ text-color:red-500@>li:hover  # hovered li
 text-color:red-500@>li@hover  # hovered classed subject
 ```
 
-Use `@::<name>` on the final styled element, for example `@::before`,
-`@::after`, `@::marker`, `@::placeholder`, `@::selection`, or `@::backdrop`.
+Use `@::<name>` on the final styled element. Names require CSS identifier starts;
+`@::5`, `@::-5`, and `@::-` stay unmatched.
 Chains such as `@::part(tab):hover::before` retain the part's state.
 
 ## Arbitrary Selectors and At-rules
