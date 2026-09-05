@@ -716,7 +716,9 @@ function resolveScopePlaceholders(css: string, scope?: string): string {
   let resolved = "";
   for (const [start, end] of ranges) {
     resolved += css.slice(cursor, start);
-    resolved += start === 0 || css[start - 1] === "{" || css[start - 1] === "," ? (scope ? `${scope} ` : "") : scope ? ` ${scope} ` : " ";
+    // Each input is already one selector arm. Preserve interior separation:
+    // a preceding comma or brace may be escaped identifier data, not syntax.
+    resolved += start === 0 ? (scope ? `${scope} ` : "") : scope ? ` ${scope} ` : " ";
     cursor = end;
   }
   return resolved + css.slice(cursor);

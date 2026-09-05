@@ -172,6 +172,9 @@ An empty string disables scoping. Empty or comment-only list arms reject
 guards against accidental unscoped output, not all invalid selector syntax.
 Selector-list cleanup preserves escaped whitespace, hexadecimal escape
 terminators, and non-ASCII identifier characters such as NBSP.
+Replacing an interior `$$` scope placeholder retains a separating space,
+including after escaped commas or braces. Scoped and unscoped output therefore
+preserve the authored descendant relationship instead of joining compounds.
 
 ## Configuration lifecycle
 

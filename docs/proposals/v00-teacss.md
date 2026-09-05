@@ -267,6 +267,9 @@ builds. This is not a complete CSS selector validator.
 Selector-list boundary cleanup removes only CSS whitespace. Escaped whitespace,
 hex-escape terminators (including CRLF), and non-ASCII identifier characters
 remain intact in both generated selectors and scope lists.
+Interior `$$` placeholder replacement preserves a separating space, even after
+escaped commas or braces; removing or inserting a scope cannot merge the
+surrounding compound selectors. Functional selector lists retain that space too.
 
 Rule declaration tuples are copied before variant or postprocessor callbacks
 receive them. In-place edits cannot rewrite the original static/dynamic rule
