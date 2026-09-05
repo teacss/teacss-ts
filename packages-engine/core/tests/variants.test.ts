@@ -1,6 +1,48 @@
 import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 
+it("filters blocked variant branches before rule matching and shortcut expansion", async () => {
+  const handled: string[] = [];
+  const generator = await createGenerator({
+    blocklist: ["blocked:before", /^blocked:after$/g],
+    variants: [(matcher) => (matcher === "combo" ? [{ matcher: "blocked:before" }, { matcher: "allowed" }, { matcher: "blocked:after" }] : undefined)],
+    rules: [
+      [
+        /^(blocked:before|allowed)$/,
+        ([name]) => {
+          handled.push(name);
+          return { color: name === "allowed" ? "green" : "red" };
+        },
+      ],
+      ["leaf", { background: "blue" }],
+    ],
+    shortcuts: [["blocked:after", "leaf"]],
+  });
+
+  const result = await generator.generate(["combo"], { minify: true });
+  expect(result.css).toEqual(".combo{color:green;}");
+  expect([...result.matched]).toEqual(["combo"]);
+  expect(handled).toEqual(["allowed"]);
+  expect(generator.blocked.has("combo")).toEqual(false);
+  expect((await generator.generate(["combo"], { minify: true })).css).toEqual(result.css);
+  expect(handled).toEqual(["allowed"]);
+});
+
+it("keeps wholly blocked variant results out of unmatched diagnostics", async () => {
+  const generator = await createGenerator({
+    unmatched: "error",
+    blocklist: ["blocked:a", "blocked:b"],
+    variants: [(matcher) => (matcher === "combo:blocked" ? [{ matcher: "blocked:a" }, { matcher: "blocked:b" }] : undefined)],
+    rules: [[/^blocked:/, () => ({ color: "red" })]],
+  });
+
+  const result = await generator.generate(["combo:blocked"], { minify: true });
+  expect(result.css).toEqual("");
+  expect([...result.matched]).toEqual([]);
+  expect(result.diagnostics.unmatched).toEqual([]);
+  expect(generator.blocked.has("combo:blocked")).toEqual(true);
+});
+
 it("basic variants", async () => {
   const uno = await createGenerator({
     rules: [

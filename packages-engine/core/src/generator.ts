@@ -2079,15 +2079,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
     if (isStale()) return retry();
 
-    let variantsBlocked: boolean;
     try {
-      variantsBlocked = variantResults.every((i) => !i || this.isBlocked(i[1]));
+      variantResults = variantResults.filter((i) => i && !this.isBlocked(i[1]));
     } catch (error) {
       if (isStaleAfterError()) return retry();
       throw error;
     }
     if (isStale()) return retry();
-    if (variantsBlocked) {
+    if (!variantResults.length) {
       if (sharedCache) {
         addBoundedSetValue(this.blocked, raw);
         setBoundedMapValue(this.cache, cacheKey, null);
