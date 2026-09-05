@@ -79,7 +79,7 @@ function normalizeUnquotedClassAttributes(code: string, allowBracedClassValue: b
       continue;
     }
     if (lineComment) {
-      if (char === "\n" || char === "\r" || char === "\u2028" || char === "\u2029") lineComment = false;
+      if (isLineBreak(char)) lineComment = false;
       continue;
     }
     if (blockComment) {
@@ -335,6 +335,15 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
   let lastSplitBoundary = -1;
   let tokenHasSlash = false;
 
+  function resetBracket() {
+    stack.length = 0;
+    quotedRanges = [];
+    blockComment = false;
+    hostRegexLikeBracket = false;
+    quote = undefined;
+    rootEnd = undefined;
+  }
+
   for (let i = 0; i < code.length; i++) {
     const ch = code[i];
     if (!blockComment && !quote && ch === "/" && startsHostRegexLiteral(code, i)) {
@@ -351,31 +360,18 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       if (ch === "[") {
         appendOwnArrayValue(stack, i);
         hostRegexLikeBracket = tokenHasSlash && code[i - 1] !== ":" && code[i - 1] !== "@";
-        quotedRanges = [];
-        rootEnd = undefined;
       }
       continue;
     }
     if (isSplitBoundary(ch)) lastSplitBoundary = i;
     if (isLineBreak(ch)) {
-      stack.length = 0;
-      quotedRanges = [];
-      blockComment = false;
-      hostRegexLikeBracket = false;
-      quote = undefined;
-      quoteStart = -1;
-      rootEnd = undefined;
+      resetBracket();
       continue;
     }
     if ((blockComment || quote) && /\s/.test(ch)) {
       rootEnd ??= balancedLiteralEnd(code, stack.at(-1)!, false, i);
       if (rootEnd === undefined) {
-        stack.length = 0;
-        quotedRanges = [];
-        blockComment = false;
-        hostRegexLikeBracket = false;
-        quote = undefined;
-        quoteStart = -1;
+        resetBracket();
         continue;
       }
     }
@@ -384,10 +380,7 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
     // regex character classes, so the inner `[` would otherwise leave this
     // stack open and absorb a later, unrelated `content:[…]` token.
     if (!blockComment && !quote && ch === "/" && hostRegexLikeBracket) {
-      stack.length = 0;
-      quotedRanges = [];
-      hostRegexLikeBracket = false;
-      quoteStart = -1;
+      resetBracket();
       continue;
     }
     if (blockComment) {
@@ -400,17 +393,12 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
     if (quote) {
       if (ch === "\\") {
         if (isLineBreak(code[i + 1])) {
-          stack.length = 0;
-          quotedRanges = [];
-          blockComment = false;
-          quote = undefined;
-          quoteStart = -1;
+          resetBracket();
         } else if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
         i++;
       } else if (ch === quote) {
         appendOwnArrayValue(quotedRanges, [quoteStart + 1, i]);
         quote = undefined;
-        quoteStart = -1;
       }
       continue;
     }
@@ -422,11 +410,7 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       quoteStart = i;
     } else if (ch === "\\") {
       if (isLineBreak(code[i + 1])) {
-        stack.length = 0;
-        quotedRanges = [];
-        blockComment = false;
-        quote = undefined;
-        quoteStart = -1;
+        resetBracket();
       }
       if (isSplitBoundary(code[i + 1])) lastSplitBoundary = i + 1;
       i++;
@@ -436,7 +420,7 @@ function bracketRanges(code: string, preserveHostComputedKeys = false): Array<re
       const start = stack.pop()!;
       const end = i + 1;
       let candidate = false;
-      if (end !== start + 2 && lastSplitBoundary > start) {
+      if (lastSplitBoundary > start) {
         const attachedToValue = code[start - 1] === ":" || code[start - 1] === "@";
         const attachedToDeclaration = code[end] === ":" && !!code[end + 1] && !splitBoundaryRE.test(code[end + 1]);
         candidate = (attachedToValue && !isHostArrayStart(code, start)) || (attachedToDeclaration && !(preserveHostComputedKeys && isHostComputedKeyBeforeStringArray(code, end)));
