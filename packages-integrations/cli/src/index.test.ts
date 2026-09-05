@@ -4,6 +4,26 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "./index";
 
+it("respects empty transformed sources and writes them only with rewrite enabled", async () => {
+  const root = mkdtempSync(join(tmpdir(), "teacss-cli-empty-transform-"));
+  const source = join(root, "page.html");
+  const output = join(root, "tea.css");
+  writeFileSync(source, "removed");
+  writeFileSync(join(root, "index.css"), '@preset "./preset.mjs"; @teacss;');
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "empty-transform", rules: [["removed", { color: "red" }]], transformers: [{ name: "remove-source", transform(code) { code.remove(0, code.original.length); } }] };');
+  try {
+    await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false });
+    expect(readFileSync(source, "utf8")).toEqual("removed");
+    expect(readFileSync(output, "utf8").includes(".removed")).toEqual(false);
+
+    await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, rewrite: true });
+    expect(readFileSync(source, "utf8")).toEqual("");
+    expect(readFileSync(output, "utf8").includes(".removed")).toEqual(false);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 it("starts source reads concurrently within a scan batch", async () => {
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-read-"));
   const first = join(root, "first.html");

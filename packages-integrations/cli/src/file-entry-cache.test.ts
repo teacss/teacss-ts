@@ -82,6 +82,34 @@ it("does not run utility generation for cached CSS inputs", async () => {
   generate.mockRestore();
 });
 
+it("keeps empty transformer output empty and permits rewriting it once", async () => {
+  const ctx = createContext({
+    rules: [["removed", { color: "red" }]],
+    transformers: [
+      {
+        name: "remove-source",
+        transform(code) {
+          code.remove(0, code.original.length);
+        },
+      },
+    ],
+  });
+  await ctx.ready;
+  const source: FileEntryItem = { id: "/repo/index.html", code: "removed", rewrite: true };
+
+  const first = await prepareFileEntry(ctx, source);
+  expect(first.input).toEqual("");
+  expect([...first.tokens]).toEqual([]);
+  expect(first.transformedCode).toEqual("");
+  expect(canRewriteFileEntry(source, first)).toEqual(true);
+
+  const retry = await prepareFileEntry(ctx, source);
+  expect(canRewriteFileEntry(source, retry)).toEqual(true);
+  markFileEntryRewritten(source, retry);
+  expect(source.rewrittenCode).toEqual("");
+  expect((await prepareFileEntry(ctx, source)).shouldRewrite).toEqual(false);
+});
+
 it("reuses the generator matched-token set without copying it", async () => {
   const ctx = createContext({ rules: [["plain", { color: "red" }]] });
   await ctx.ready;

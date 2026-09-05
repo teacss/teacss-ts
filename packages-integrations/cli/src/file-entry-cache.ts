@@ -36,7 +36,7 @@ function cachedFileInput(source: FileEntryItem): PreparedFileInput | undefined {
   return {
     cacheRevision: source.cacheRevision ?? 0,
     input: source.input,
-    shouldRewrite: source.rewrite && Boolean(source.transformedCode) && source.rewrittenCode !== source.transformedCode,
+    shouldRewrite: source.rewrite && source.transformedCode !== undefined && source.rewrittenCode !== source.transformedCode,
     sourceCode: source.processedCode,
     transformedCode: source.transformedCode,
   };
@@ -60,7 +60,7 @@ export function invalidateFileEntry(source: FileEntryItem) {
 }
 
 export function canRewriteFileEntry(source: FileEntryItem, prepared: PreparedFileEntry) {
-  return Boolean(prepared.shouldRewrite && prepared.transformedCode && isPreparedCurrent(source, prepared));
+  return prepared.shouldRewrite && prepared.transformedCode !== undefined && isPreparedCurrent(source, prepared);
 }
 
 export function markFileEntryRewritten(source: FileEntryItem, prepared: PreparedFileEntry) {
@@ -79,7 +79,7 @@ async function transformFileInput(ctx: CliContext, source: FileEntryItem): Promi
   const revision = source.cacheRevision ?? 0;
   const transformsResult = await applyTransformerPipeline(ctx, code, source.id);
   const transformedCode = transformsResult?.code;
-  const input = stripSkippedCode(transformedCode || code);
+  const input = stripSkippedCode(transformedCode ?? code);
 
   const isCurrent = source.code === code && (source.cacheRevision ?? 0) === revision;
   if (isCurrent) {
@@ -93,7 +93,7 @@ async function transformFileInput(ctx: CliContext, source: FileEntryItem): Promi
   return {
     cacheRevision: revision,
     input,
-    shouldRewrite: isCurrent && source.rewrite && Boolean(transformedCode) && source.rewrittenCode !== transformedCode,
+    shouldRewrite: isCurrent && source.rewrite && transformedCode !== undefined && source.rewrittenCode !== transformedCode,
     sourceCode: code,
     transformedCode,
   };

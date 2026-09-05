@@ -323,6 +323,8 @@ graph. The extension activates only in trusted workspaces because configuration
 may execute local code.
 
 The CLI requires `--preset standard` when no CSS entry selects a vocabulary.
+An empty source-transform result remains empty during extraction and is written
+back only when rewriting is enabled.
 `--check` reports the resolved entry, presets, sources, rules, and shortcuts
 without generating CSS.
 

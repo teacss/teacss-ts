@@ -174,6 +174,8 @@ or otherwise include the generated `tea.css` in the application; writing the
 file does not load it automatically. `--rewrite` updates source files after
 source transformers such as `:css:` run; use it intentionally because it
 modifies those files.
+An empty transformer result contributes no original utility tokens;
+`--rewrite` can write the empty result to the source file.
 
 The CLI does not select Standard implicitly. When running without a CSS entry,
 pass `--preset standard` explicitly. Use `--check` to print the resolved entry,

@@ -25,6 +25,10 @@ The CLI never selects a preset implicitly. Without a CSS entry, pass
 `--preset standard`. `--check` prints the resolved project, entry, presets,
 sources, rules, and shortcuts without writing CSS.
 
+Source transformers may produce an empty file; its original classes then emit
+no utilities. `--rewrite` writes that empty result back to the source, while
+normal generation leaves the source file intact.
+
 ## Programmatic watch
 
 ```ts

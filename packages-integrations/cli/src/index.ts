@@ -471,9 +471,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
   for (const file of files) {
     const prepared = preparedFiles.get(file)!;
     const { input } = prepared;
-    if (!input) continue;
-
-    if (file.id.endsWith(".css")) {
+    if (input && file.id.endsWith(".css")) {
       css.push(annotateCssSources ? `/* Source: ${relative(options.cwd, file.id)} */\n${input}`.trim() : input);
     } else {
       prepared.tokens.forEach((token) => tokens.add(token));
