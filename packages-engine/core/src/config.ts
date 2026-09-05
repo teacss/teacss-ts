@@ -1,9 +1,9 @@
-import { defineArrayAppend as appendOwn } from "./array-internal";
+import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
 import { DEFAULT_LAYERS } from "./constants";
 import { extensionValue } from "./extension-internal";
 import { extractorSplit } from "./extractors";
 import { defineOwnValue } from "./property-internal";
-import { cloneRuleEntry, indexRules, refreshRuleIndex } from "./rule-index";
+import { cloneRuleEntries, indexRules, refreshRuleIndex } from "./rule-index";
 import type { AutoCompleteExtractor, AutoCompleteFunction, AutoCompleteTemplate, ContentOptions, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
 import { clone, isObject, mergeDeep, normalizeVariant, RESET_KEY, toArray, uniq } from "./utils";
 
@@ -53,10 +53,10 @@ function mergeDefinedConfig<Theme extends object>(defaults: UserConfigDefaults<T
 }
 
 export function resolveShortcuts<Theme extends object = object>(shortcuts: UserShortcuts<Theme>): Shortcut<Theme>[] {
-  return toArray(shortcuts).flatMap((s) => {
+  return Array.from(ownArrayValues(toArray(shortcuts)), (s) => {
     if (Array.isArray(s)) return [s];
     return Object.entries(s);
-  });
+  }).flat();
 }
 
 const resolvedPresets = new WeakSet<object>();
@@ -68,7 +68,7 @@ function clonePresetWithName<Theme extends object>(preset: Preset<Theme>, name: 
     const descriptor = Object.getOwnPropertyDescriptor(preset, key);
     if (!descriptor?.enumerable) continue;
     const value = Reflect.get(preset, key);
-    defineOwnValue(cloned, key, key === "prefix" && Array.isArray(value) ? [...toArray(value)] : value);
+    defineOwnValue(cloned, key, key === "prefix" && Array.isArray(value) ? [...ownArrayValues(value)] : value);
   }
   defineOwnValue(cloned, "name", name);
   return cloned;
@@ -101,9 +101,9 @@ async function resolvePresetWithTracking<Theme extends object>(presetInput: Pres
 
   const presetShortcuts = ownValue<UserShortcuts<Theme>>(preset, "shortcuts");
   const presetRules = ownValue<Rule<Theme>[]>(preset, "rules");
-  const shortcuts = presetShortcuts ? resolveShortcuts(presetShortcuts).map(cloneRuleEntry) : undefined;
+  const shortcuts = presetShortcuts ? cloneRuleEntries(resolveShortcuts(presetShortcuts)) : undefined;
   preset.shortcuts = shortcuts as any;
-  preset.rules = presetRules ? toArray(presetRules).map(cloneRuleEntry) : undefined;
+  preset.rules = presetRules ? cloneRuleEntries(presetRules) : undefined;
 
   const prefix = ownValue<string | string[]>(preset, "prefix");
   const layer = ownValue<string>(preset, "layer");
@@ -111,7 +111,7 @@ async function resolvePresetWithTracking<Theme extends object>(presetInput: Pres
     const apply = (i: Rule<Theme> | Shortcut) => {
       if (!i[2]) i[2] = {};
       const meta = i[2];
-      if (extensionValue(meta, "prefix") == null && prefix) Object.defineProperty(meta, "prefix", { configurable: true, enumerable: true, value: [...toArray(prefix)], writable: true });
+      if (extensionValue(meta, "prefix") == null && prefix) defineOwnValue(meta, "prefix", [...toArray(prefix)]);
       if (extensionValue(meta, "layer") == null && layer) defineOwnValue(meta, "layer", layer);
     };
     shortcuts?.forEach(apply);
@@ -236,7 +236,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const sortedExtractors = sortByExtensionOrder(extractors);
 
-  const rules = getMerged("rules").map(cloneRuleEntry);
+  const rules = cloneRuleEntries(getMerged("rules"));
   const { rulesSize, rulesStaticMap, rulesDynamic } = indexRules(rules);
 
   const autocompletes = sources.map((source) => ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(source, "autocomplete"));
@@ -284,7 +284,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     preflights: getMerged("preflights"),
     autocomplete,
     variants: sortByExtensionOrder(getMerged("variants").map(normalizeVariant)),
-    shortcuts: resolveShortcuts(getMerged("shortcuts")).map(cloneRuleEntry).reverse(),
+    shortcuts: cloneRuleEntries(resolveShortcuts(getMerged("shortcuts"))).reverse(),
     extractors: sortedExtractors,
     safelist: getMerged("safelist"),
     separators,

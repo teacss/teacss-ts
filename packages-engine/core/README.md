@@ -308,6 +308,8 @@ Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
 Metadata prefix/autocomplete arrays and copied context handler arrays also
 recheck item ownership while reading, excluding inherited items exposed by getters.
+Configuration shortcut parsing, preset and rule prefix copies, and rule-list
+cloning use own-slot reads too, including rule-index rebuilds after config hooks.
 
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline

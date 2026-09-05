@@ -1,4 +1,4 @@
-import { defineArrayAppend as appendOwn } from "./array-internal";
+import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
 import { defineOwnValue } from "./property-internal";
 import type { DynamicRule, ResolvedConfig, Rule, Shortcut } from "./types";
 import { isStaticRule, toArray } from "./utils";
@@ -31,10 +31,14 @@ export function cloneRuleEntry<T extends Rule<any> | Shortcut<any>>(entry: T): T
   if (sourceMeta !== undefined) {
     const meta = { ...sourceMeta };
     const prefix = Object.hasOwn(meta, "prefix") ? meta.prefix : undefined;
-    if (Array.isArray(prefix)) setRuleMetaValue(meta, "prefix", [...toArray(prefix)]);
+    if (Array.isArray(prefix)) setRuleMetaValue(meta, "prefix", [...ownArrayValues(prefix)]);
     cloned[2] = meta;
   }
   return cloned as unknown as T;
+}
+
+export function cloneRuleEntries<T extends Rule<any> | Shortcut<any>>(entries: readonly T[]): T[] {
+  return Array.from(ownArrayValues(entries), cloneRuleEntry);
 }
 
 export function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
@@ -66,7 +70,7 @@ export function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
 }
 
 export function refreshRuleIndex<Theme extends object>(config: ResolvedConfig<Theme>): void {
-  const rules = toArray(config.rules as Rule<Theme>[]).map(cloneRuleEntry);
+  const rules = cloneRuleEntries(config.rules as Rule<Theme>[]);
   const index = indexRules(rules);
   config.rules = rules;
   config.rulesSize = index.rulesSize;

@@ -473,6 +473,9 @@ callback or array results. Shortcut results are snapshotted once before token
 and inline-declaration classification, excluding inherited and repeated reads.
 Copied metadata prefix/autocomplete arrays and context handler arrays likewise
 exclude inherited items exposed by earlier getters without altering descriptors.
+Configuration shortcut parsing and preset/rule prefix copying also recheck own
+slots. Initial rule-list copies and post-hook index rebuilds share the same
+own-entry cloning path, preventing inherited rules from becoming registrations.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded
