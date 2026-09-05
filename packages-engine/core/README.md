@@ -88,6 +88,8 @@ Explicit metadata prefixes, including metadata prototype accessors in prepared
 configurations, remain supported for static and dynamic shortcuts.
 Direct shortcut expansion checks edits to the current prepared configuration
 before lookup, including renamed matchers and mutated prefix arrays.
+External lists passed to `expandConfiguredExpansions` are indexed from their
+current contents on each lookup, without replacing the cached config index.
 
 This package does not load filesystem configuration, manage build-tool
 lifecycle, or provide runtime class composition.

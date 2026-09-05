@@ -1768,14 +1768,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
    * Index one expansion-entry list so a lookup replaces the per-token scan:
    * static names — with each configured prefix folded into the key — resolve
    * through one map read, and only regex entries still walk in order. Bodies
-   * and metas are read from the live tuples at match time; the shape captured
-   * here goes stale only with the same config mutations that already stale the
-   * token cache, and every cache reset drops the index with it. The list is
-   * also revalidated slot by slot on every lookup, because registration flows
-   * such as compile-class splice entries into the live array between parses.
+   * and metas are read from the live tuples at match time. Only config-owned
+   * lists participate in cache invalidation; external lists must be reindexed
+   * on every lookup and must not replace the cached config index. Cached lists
+   * are also revalidated slot by slot, because registration flows such as
+   * compile-class splice entries into the live array between parses.
    */
-  private getExpansionIndex(entries: readonly ExpansionEntry<Theme>[]): ExpansionIndex<Theme> {
-    const cached = this._expansionIndex;
+  private getExpansionIndex(entries: readonly ExpansionEntry<Theme>[], cacheable: boolean): ExpansionIndex<Theme> {
+    const cached = cacheable ? this._expansionIndex : undefined;
     if (cached && cached.entries === entries && sameExpansionSlots(cached.slots, entries)) return cached;
     const statics = new Map<string, StaticExpansionHit<Theme>[]>();
     const dynamics: DynamicExpansionIndexEntry<Theme>[] = [];
@@ -1805,8 +1805,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
       addHit(name, { candidateRank: prefixes.length, entry, kind: "inherited", order, prefix: undefined, requiresPrefixes: prefixes });
     }
-    this._expansionIndex = { dynamics, entries, slots: Array.from(entries), statics };
-    return this._expansionIndex;
+    const index = { dynamics, entries, slots: Array.from(entries), statics };
+    if (cacheable) this._expansionIndex = index;
+    return index;
   }
 
   private getDynamicIndex(config: ResolvedConfig<Theme>) {
@@ -3078,7 +3079,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     let inlineResult: ExpansionInlineValue[] | undefined;
     let matchedPrefix = inheritedPrefix;
 
-    const index = this.getExpansionIndex(configuredEntries);
+    const index = this.getExpansionIndex(configuredEntries, entries === config.shortcuts);
     let staticHit: StaticExpansionHit<Theme> | undefined;
     const staticHits = index.statics.get(normalizedInput);
     if (staticHits) {

@@ -128,6 +128,8 @@ groups or 256 prefix combinations; these optimization limits do not reject rules
 Static and dynamic shortcut lookup ignores `prefix` inherited from
 `Object.prototype`, while retaining explicitly supplied metadata prototype
 prefixes in prepared configurations. Each lookup branch captures the prefix once.
+External expansion lists are reindexed on each lookup without replacing the
+config-owned shortcut index; tuple matcher and prefix edits remain visible.
 Direct shortcut expansion checks current prepared-config changes before lookup,
 so renamed entries, edited prefix arrays, and static/dynamic matcher changes do
 not leave obsolete index keys active. Generation-owned contexts keep their

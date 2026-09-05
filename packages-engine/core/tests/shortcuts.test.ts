@@ -11,6 +11,46 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
 }
 
 describe("shortcut generation", () => {
+  it("uses renamed entries from an external expansion list without a config reload", async () => {
+    const g = await gen({});
+    const context = g.makeContext("old", ["old", "old", [], new Set()]);
+    const entries: typeof g.config.shortcuts = [["old", "paint"]];
+    expect((await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
+
+    entries[0][0] = "new";
+
+    expect(await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut")).toEqual(undefined);
+    expect((await g.expandConfiguredExpansions("new", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
+    expect(g.config.shortcuts).toEqual([]);
+  });
+
+  it("uses edited prefixes from an external expansion list without a config reload", async () => {
+    const g = await gen({});
+    const context = g.makeContext("x-combo", ["x-combo", "x-combo", [], new Set()]);
+    const prefixes = ["x-"];
+    const entries: typeof g.config.shortcuts = [["combo", "paint", { prefix: prefixes }]];
+    expect((await g.expandConfiguredExpansions("x-combo", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
+
+    prefixes[0] = "y-";
+
+    expect(await g.expandConfiguredExpansions("x-combo", context, 5, entries, "shortcut")).toEqual(undefined);
+    expect((await g.expandConfiguredExpansions("y-combo", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
+    expect(g.config.shortcuts).toEqual([]);
+  });
+
+  it("uses a replacement dynamic matcher from an external expansion list", async () => {
+    const g = await gen({});
+    const context = g.makeContext("old", ["old", "old", [], new Set()]);
+    const entries: typeof g.config.shortcuts = [["old", "paint"]];
+    expect((await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut"))?.[0]).toEqual(["paint"]);
+
+    entries[0][0] = /^next:(.+)$/;
+    entries[0][1] = ([, value]: RegExpMatchArray) => `tone:${value}`;
+
+    expect(await g.expandConfiguredExpansions("old", context, 5, entries, "shortcut")).toEqual(undefined);
+    expect((await g.expandConfiguredExpansions("next:red", context, 5, entries, "shortcut"))?.[0]).toEqual(["tone:red"]);
+  });
+
   it("refreshes direct expansion after a prepared shortcut is renamed in place", async () => {
     const owner = await gen({});
     const prepared = await owner.prepareConfig({ shortcuts: [["old", "paint"]] });
