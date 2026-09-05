@@ -402,7 +402,8 @@ committed reloads into failures; pre-commit operation errors still propagate.
 Transformer ID filtering reads each optional hook once per decision, preserving
 the transformer receiver; absent hooks fall back to filtering the current code.
 Default pipeline source filtering uses literal supported extensions, including
-`.vine.ts`; query and fragment suffixes are removed before filtering module IDs.
+`.vine.ts`; complete query and fragment suffixes, including line terminators,
+are removed before filtering module IDs without changing the preceding path.
 `@teacss/directives` implements `@apply`, `@screen`, `theme()`, and
 `icon()`.
 

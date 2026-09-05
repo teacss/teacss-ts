@@ -14,6 +14,8 @@ module-owned registrations.
 Each transformer reads its optional `idFilter` once per filtering decision and
 calls it with the transformer as `this`. Without an ID filter, the pipeline
 filter receives the current transformed code and module ID.
+Pipeline filtering removes the complete query or fragment suffix, including
+line terminators, without changing the path before the first `?` or `#`.
 Transformer selection, reload snapshots, and removal cleanup ignore empty and
 inherited array slots, matching Core's configuration-list handling.
 

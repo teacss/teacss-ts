@@ -101,6 +101,33 @@ describe("defaults", () => {
     expect(ctx.filter("token", "app.tsx#fragment")).toEqual(true);
   });
 
+  it("strips multiline query and fragment suffixes before filtering and reloading modules", async () => {
+    const ctx = createContext({ content: { pipeline: { include: [/[.]tsx$/] } } });
+    await ctx.ready;
+    const id = "app.tsx?source=first\nsecond#fragment";
+
+    expect(ctx.filter("token", id)).toEqual(true);
+    expect(ctx.filter("token", "app.tsx#first\rsecond")).toEqual(true);
+    expect(ctx.filter("token", "app.tsx?first\u2028second")).toEqual(true);
+    expect(ctx.filter("token", "app.tsx#first\u2029second")).toEqual(true);
+    await ctx.extract("module-token", id);
+    await ctx.reloadConfig();
+
+    expect(ctx.modules.get(id)).toEqual("module-token");
+    expect([...ctx.tokens]).toEqual(["module-token"]);
+  });
+
+  it("does not let multiline suffix contents make an excluded path look like a source file", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+
+    expect(ctx.filter("token", "notes.txt?source=\napp.tsx")).toEqual(false);
+    expect(ctx.filter("token", "notes.txt#source=\rapp.tsx")).toEqual(false);
+    expect(ctx.filter("token", "notes.txt?source=\u2028app.tsx")).toEqual(false);
+    expect(ctx.filter("token", "notes.txt#source=\u2029app.tsx")).toEqual(false);
+    expect(ctx.filter("token", "directory\nname/app.tsx")).toEqual(true);
+  });
+
   it("evaluates each tracked module filter once while staging a reload", async () => {
     const include = /[.]tsx$/;
     const test = include.test.bind(include);

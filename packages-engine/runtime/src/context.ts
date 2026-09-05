@@ -245,7 +245,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
   function filterWith(code: string, id: string, pipelineFilter: (id: string) => boolean) {
     if (code.includes(IGNORE_COMMENT)) return false;
-    return code.includes(INCLUDE_COMMENT) || code.includes(CSS_PLACEHOLDER) || pipelineFilter(id.replace(/[?#].*$/, ""));
+    return code.includes(INCLUDE_COMMENT) || code.includes(CSS_PLACEHOLDER) || pipelineFilter(id.replace(/[?#].*$/s, ""));
   }
 
   function reportRuntimeErrors(label: string, errors: readonly unknown[]) {
