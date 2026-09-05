@@ -300,6 +300,9 @@ authored ordering without promoting inherited branches, selectors, or preflights
 Generation input arrays, safelist result arrays, sorted layer results, and
 `getLayers()` include/exclude lists use the same own-slot reads, so getters cannot
 expose inherited tokens or alter layer selection through deleted entries.
+`symbols.variants` snapshots only own handlers in callback inputs, callback
+results, and array values. Shortcut expansion snapshots each own result slot
+once before separating tokens from inline declarations.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.

@@ -2990,10 +2990,10 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               if (typeof value === "function") {
                 // List edits apply to this output only, not the context or
                 // sibling outputs that still reference its matched handlers.
-                const updated = value(toArray(variants).slice());
-                if (updated) variants = toArray(updated).map((variant) => variant);
+                const updated = value([...ownArrayValues(variants)]);
+                if (updated) variants = [...ownArrayValues(updated)];
               } else {
-                variants = [...toArray(value), ...variants];
+                variants = [...ownArrayValues(value), ...variants];
               }
               break;
             }
@@ -3193,7 +3193,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
 
     if (result) {
-      const expansionValues = (isString(result) ? [result] : toArray(result)) as ExpansionValue[];
+      const expansionValues = [...ownArrayValues(toArray(result))];
       stringResult = expansionValues
         .filter((value): value is string => isString(value))
         .flatMap((value) => splitClassTokens(expandVariantGroup(expandClassGroups(value.trim()), config.separators)))

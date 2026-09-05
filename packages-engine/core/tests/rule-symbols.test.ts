@@ -2,6 +2,61 @@ import { expect, it } from "bun:test";
 import type { CSSEntriesInput, VariantHandler } from "@teacss/core";
 import { createGenerator, symbols } from "@teacss/core";
 
+it("excludes inherited handlers exposed while copying a symbol callback result", async () => {
+  const first: VariantHandler = {};
+  const handlers = [first, { selector: () => ".inherited" }];
+  Object.setPrototypeOf(handlers, Object.assign([], { 1: handlers[1] }));
+  Object.defineProperty(handlers, "0", {
+    get() {
+      Reflect.deleteProperty(handlers, "1");
+      return first;
+    },
+  });
+  const generator = await createGenerator({ rules: [[/^probe$/, () => ({ color: "red", [symbols.variants]: () => handlers })]] });
+
+  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
+it("excludes inherited handlers exposed while copying a symbol array", async () => {
+  const first: VariantHandler = {};
+  const handlers = [first, { selector: () => ".inherited" }];
+  Object.setPrototypeOf(handlers, Object.assign([], { 1: handlers[1] }));
+  Object.defineProperty(handlers, "0", {
+    get() {
+      Reflect.deleteProperty(handlers, "1");
+      return first;
+    },
+  });
+  const generator = await createGenerator({ rules: [[/^probe$/, () => ({ color: "red", [symbols.variants]: handlers })]] });
+
+  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
+it("passes only own handlers to a symbol callback when an earlier getter deletes a later slot", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^probe$/,
+        (_match, context) => {
+          const first: VariantHandler = {};
+          const handlers = context.variantHandlers;
+          handlers.push(first, { selector: () => ".inherited" });
+          Object.setPrototypeOf(handlers, Object.assign([], { 1: handlers[1] }));
+          Object.defineProperty(handlers, "0", {
+            get() {
+              Reflect.deleteProperty(handlers, "1");
+              return first;
+            },
+          });
+          return { color: "red", [symbols.variants]: (copied: VariantHandler[]) => copied };
+        },
+      ],
+    ],
+  });
+
+  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
 it("keeps the exported control-symbol table immutable", async () => {
   expect(Object.isFrozen(symbols)).toEqual(true);
   expect(Reflect.set(symbols, "body", "color")).toEqual(false);

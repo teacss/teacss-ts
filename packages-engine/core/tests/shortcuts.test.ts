@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { type ConditionResolver, createConditionVariant, createGenerator, type RuleContext } from "../src";
+import { type ConditionResolver, createConditionVariant, createGenerator, type ExpansionValue, type RuleContext } from "../src";
 
 /**
  * Confirm TeaCSS shortcut behavior: a shortcut compiles to a
@@ -11,6 +11,40 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
 }
 
 describe("shortcut generation", () => {
+  it("does not expand inherited shortcut members exposed by an earlier result getter", async () => {
+    const values = ["own", "removed"];
+    Object.setPrototypeOf(values, Object.assign([], { 1: "inherited" }));
+    Object.defineProperty(values, "0", {
+      get() {
+        Reflect.deleteProperty(values, "1");
+        return "own";
+      },
+    });
+    const generator = await gen({
+      rules: [
+        ["own", { color: "red" }],
+        ["inherited", { color: "blue" }],
+      ],
+      shortcuts: [[/^probe$/, () => values]],
+    });
+
+    expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+  });
+
+  it("reads each shortcut result slot once before separating tokens and inline declarations", async () => {
+    let reads = 0;
+    const values: ExpansionValue[] = ["own"];
+    Object.defineProperty(values, "0", {
+      get() {
+        return ++reads === 1 ? "own" : { color: "blue" };
+      },
+    });
+    const generator = await gen({ rules: [["own", { color: "red" }]], shortcuts: [[/^probe$/, () => values]] });
+
+    expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+    expect(reads).toEqual(1);
+  });
+
   it("refreshes direct expansion when a completed generation context is reused", async () => {
     let savedContext!: RuleContext;
     const owner = await gen({});

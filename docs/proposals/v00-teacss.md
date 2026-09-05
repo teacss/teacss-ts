@@ -468,6 +468,9 @@ preflight grouping likewise skip inherited entries exposed during earlier reads.
 Generation input arrays, safelist result arrays, sorted layer results, and
 `getLayers()` include/exclude lists also recheck ownership while reading, preventing
 deleted slots from introducing inherited tokens or changing layer selection.
+`symbols.variants` copies only own handlers into callback inputs and out of
+callback or array results. Shortcut results are snapshotted once before token
+and inline-declaration classification, excluding inherited and repeated reads.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded
