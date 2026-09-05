@@ -357,6 +357,8 @@ directives are stripped from non-entry output.
 
 `@teacss/config` resolves entries and local presets. `@teacss/runtime` owns
 shared module, token, transformer, watch, and task state.
+Transformer ID filtering reads each optional hook once per decision, preserving
+the transformer receiver; absent hooks fall back to filtering the current code.
 Default pipeline source filtering uses literal supported extensions, including
 `.vine.ts`; query and fragment suffixes are removed before filtering module IDs.
 `@teacss/directives` implements `@apply`, `@screen`, `theme()`, and

@@ -11,6 +11,10 @@ sequence. Use `applyTransformers` when an integration needs one phase.
 Stateful transformers may implement `onModuleRemoved(id, ctx)` to release
 module-owned registrations.
 
+Each transformer reads its optional `idFilter` once per filtering decision and
+calls it with the transformer as `this`. Without an ID filter, the pipeline
+filter receives the current transformed code and module ID.
+
 Reloads are transactional. A candidate configuration replays tracked sources
 and settles staged work before becoming live. Failure preserves the last valid
 runtime state while exposing current source dependencies for recovery.

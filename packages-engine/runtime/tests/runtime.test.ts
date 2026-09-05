@@ -3485,6 +3485,37 @@ describe("applyTransformers", () => {
     expect(res?.code).toBe("a{}/*x*/");
   });
 
+  it("reads a transformer id-filter getter once per decision and preserves its receiver", async () => {
+    let reads = 0;
+    let fallbackCalls = 0;
+    const transformer: SourceCodeTransformer = {
+      name: "getter-filter",
+      get idFilter() {
+        reads++;
+        return reads === 1
+          ? function (this: SourceCodeTransformer, id: string) {
+              return this === transformer && id === "a.ts";
+            }
+          : undefined;
+      },
+      transform(code) {
+        code.appendLeft(code.original.length, "!");
+      },
+    };
+    const ctx = ctxWith([transformer]);
+    ctx.filter = () => {
+      fallbackCalls++;
+      return false;
+    };
+
+    expect((await applyTransformers(ctx, "a", "a.ts"))?.code).toEqual("a!");
+    expect(reads).toEqual(1);
+    expect(fallbackCalls).toEqual(0);
+    expect(await applyTransformers(ctx, "b", "b.ts")).toEqual(undefined);
+    expect(reads).toEqual(2);
+    expect(fallbackCalls).toEqual(1);
+  });
+
   it("uses id filters directly and filters later transformers against current code", async () => {
     const filteredCodes: string[] = [];
     const calls: string[] = [];
