@@ -124,7 +124,8 @@ function nonEmptyFunctionalArgument(value: string, open: number, before: number)
           .slice(open + 1, index)
           .replaceAll(/\/\*[\s\S]*?\*\//g, "")
           .trim();
-        return argument.length > 0 && value.slice(index + 1, before).trim().length === 0;
+        const gap = value.slice(index + 1, before).replaceAll(/\/\*[\s\S]*?\*\//g, "");
+        return argument.length > 0 && gap.trim().length === 0;
       }
       if (depth < 0) return false;
     }

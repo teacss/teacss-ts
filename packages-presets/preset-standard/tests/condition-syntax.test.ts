@@ -1,6 +1,12 @@
 import { describe } from "bun:test";
 import { assertMatched, assertRule } from "./testers";
 
+describe("comments between chained pseudo-elements", () => {
+  assertMatched("d:none@::part(tab)/*gap*/::before", ["d:none@::part(tab)/*gap*/::before"]);
+  assertMatched("d:none@::slotted(*)/*gap*/::after", ["d:none@::slotted(*)/*gap*/::after"]);
+  assertMatched("d:none@::part(tab)/*::ignored[*/@::before", ["d:none@::part(tab)/*::ignored[*/@::before"]);
+});
+
 describe("escaped and commented structural conditions", () => {
   assertRule(String.raw`d:none@.foo\@bar@hover`, String.raw`.d\:none\@\.foo\\\@bar\@hover.foo\@bar:hover{display:none;}`);
   assertMatched(String.raw`d:none@.foo\@bar@hover`, [String.raw`d:none@.foo\@bar@hover`]);

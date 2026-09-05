@@ -190,6 +190,13 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(() => resolveConditions(parseConditions(["::before", "::after"]))).toThrow(/at most one pseudo-element/);
   });
 
+  test("functional pseudo-element chains ignore comments between their elements", () => {
+    expect(resolveConditions(parseConditions(["::part(tab)/*gap*/::before"])).resolved).toEqual([{ pseudoElement: "::part(tab)/*gap*/::before" }]);
+    expect(resolveConditions(parseConditions(["::slotted(*)/*gap*//*more*/::after"])).resolved).toEqual([{ pseudoElement: "::slotted(*)/*gap*//*more*/::after" }]);
+    expect(resolveConditions(parseConditions(["::part(tab)/*::ignored[*/", "::before"])).resolved).toEqual([{ pseudoElement: "::part(tab)/*::ignored[*/" }, { pseudoElement: "::before" }]);
+    expect(() => resolveConditions(parseConditions(["::before/*gap*/::after"]))).toThrow(/at most one pseudo-element/);
+  });
+
   test("requires part and slotted chain sources to use functional syntax", () => {
     expect(() => resolveConditions(parseConditions(["::part::before"]))).toThrow(/at most one pseudo-element/);
     expect(() => resolveConditions(parseConditions(["::slotted::after"]))).toThrow(/at most one pseudo-element/);
