@@ -18,7 +18,8 @@
  * - `()` and `[]` are literal regions; operators inside them (`:` `!` `@` …) do
  *   not participate in parsing.
  * - `!` immediately after the value (before any `@`) is `!important`.
- * - The value extends up to the first depth-0 `!` or `@`.
+ * - The declaration ends at the first depth-0 `@` or the token's end. Only a
+ *   trailing depth-0 `!` is stripped; other bangs remain for later validation.
  * - Zero or more `@cond` segments follow; each is captured verbatim (without its
  *   leading `@`). Interpreting a condition (pseudo / target / media / NOT `!…` …)
  *   belongs to the condition pipeline.

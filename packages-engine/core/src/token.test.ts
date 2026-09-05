@@ -85,6 +85,30 @@ describe("parseClassToken — literal regions are not split", () => {
 });
 
 describe("parseClassToken — important", () => {
+  test("preserves non-trailing bangs instead of truncating the value", () => {
+    expect(parseClassToken("x:a!b@hover")).toEqual({
+      raw: "x:a!b@hover",
+      body: "x:a!b",
+      property: "x",
+      value: "a!b",
+      keyword: false,
+      important: false,
+      conditions: ["hover"],
+    });
+  });
+
+  test("strips only the trailing bang without repairing malformed repeated markers", () => {
+    expect(parseClassToken("x:a!!@hover")).toEqual({
+      raw: "x:a!!@hover",
+      body: "x:a!",
+      property: "x",
+      value: "a!",
+      keyword: false,
+      important: true,
+      conditions: ["hover"],
+    });
+  });
+
   test("trailing ! marks important and is stripped from value", () => {
     const t = parseClassToken("bg:red!");
     expect(t.property).toBe("bg");
