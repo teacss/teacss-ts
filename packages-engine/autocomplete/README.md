@@ -1,18 +1,10 @@
 # @teacss/autocomplete
 
-**Completion suggestions for TeaCSS tooling.**
+Completion suggestions for TeaCSS editors and language tools.
 
-## Purpose
-
-`@teacss/autocomplete` turns the autocomplete metadata from a configured
-TeaCSS generator into bounded utility suggestions for partial tokens and cursor
-positions. It is intended for language-service and editor-tooling authors.
-
-It does not discover CSS-entry configuration, define a utility vocabulary,
-generate CSS, or implement an editor protocol. Callers supply the configured
-generator and decide how suggestions are transported and presented.
-
-## Usage
+`createAutocomplete` reads completion metadata from a configured generator. It
+does not load configuration, define utilities, generate CSS, or implement an
+editor protocol.
 
 ```ts
 import { createAutocomplete } from "@teacss/autocomplete";
@@ -23,16 +15,11 @@ await autocomplete.suggest("bg-color:r");
 await autocomplete.suggestInFile(code, offset);
 ```
 
-File-aware suggestions recognize both quoted class attributes and valid
-unquoted values such as `class=p:`.
+File-aware suggestions support quoted class attributes and valid unquoted HTML
+values such as `class=p:4`.
 
-Used by `@teacss/language-service`.
+Results are bounded to 1,000 suggestions and 600,000 characters. Candidate
+scanning, template concurrency, and caching also have independent limits.
+Completion output follows the generator's resolved configuration.
 
-## Status
-
-Pre-1.0. Completion output follows the resolved TeaCSS config. Each public
-completion request is intentionally bounded to at most 1,000 suggestions and
-600,000 suggestion characters, so very large candidate spaces return a
-query-directed result set instead of an exhaustive list. Candidate scanning,
-async template concurrency, and the shared completion cache are bounded
-independently as well.
+Pre-1.0. Used by `@teacss/language-service`.
