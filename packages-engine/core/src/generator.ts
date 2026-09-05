@@ -143,7 +143,7 @@ const PX_PER_UNIT: Record<string, number> = {
  * Units whose pixel value depends on the viewport, the font, or a query container.
  * Each orders against its own kind and against nothing else.
  */
-const RELATIVE_UNITS = ["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "svi", "svb", "svmin", "svmax", "lvw", "lvh", "lvi", "lvb", "lvmin", "lvmax", "dvw", "dvh", "dvi", "dvb", "dvmin", "dvmax", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax", "ch", "rch", "ex", "rex", "cap", "rcap", "ic", "ric", "lh", "rlh", "%"];
+const RELATIVE_UNIT_PATTERN = "[sld]?v(?:[whib]|min|max)|cq(?:[whib]|min|max)|r?(?:ch|ex|cap|ic|lh)|%";
 
 /**
  * The unit set is closed on purpose. An open one reads any trailing letters as a unit,
@@ -151,7 +151,7 @@ const RELATIVE_UNITS = ["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "s
  * answer the ratio lookup with a function, and stops the media-query scan below from
  * walking past a bound it cannot read to one it can.
  */
-const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${[...Object.keys(PX_PER_UNIT), ...RELATIVE_UNITS].sort((a, b) => b.length - a.length).join("|")})?$`, "i");
+const WIDTH_RE = new RegExp(`^([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:e[+-]?\\d+)?)(${Object.keys(PX_PER_UNIT).join("|")}|${RELATIVE_UNIT_PATTERN})?$`, "i");
 
 /**
  * A CSS width reduced to a comparable scale, or `null` when the text is not a length —
