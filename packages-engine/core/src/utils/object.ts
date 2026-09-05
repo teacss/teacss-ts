@@ -1,4 +1,5 @@
 import { defineArrayAppend } from "../array-internal";
+import { defineOwnValue } from "../property-internal";
 import type { CSSEntries, CSSEntriesInput, CSSObjectInput, CSSValue, CSSValueInput, DeepPartial, Rule, Shortcut, StaticRule, StaticShortcut } from "../types";
 import { isString, toArray } from "./basic";
 
@@ -110,15 +111,6 @@ export function isObject(item: any): item is Record<string, any> {
  */
 export const RESET_KEY = "$reset";
 
-function setOwn(target: Record<PropertyKey, any>, key: PropertyKey, value: any): void {
-  Object.defineProperty(target, key, {
-    value,
-    configurable: true,
-    enumerable: true,
-    writable: true,
-  });
-}
-
 /**
  * Deep merge two objects.
  *
@@ -154,9 +146,9 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     const ov = Object.hasOwn(output, key) ? Reflect.get(output, key) : undefined;
     // Let the recursive entry decide replacement so each reset marker is read once.
     if (isObject(pv) || Array.isArray(pv)) {
-      setOwn(output, key, mergeDeep<unknown>(ov, pv, mergeArray));
+      defineOwnValue(output, key, mergeDeep<unknown>(ov, pv, mergeArray));
     } else {
-      setOwn(output, key, pv);
+      defineOwnValue(output, key, pv);
     }
   });
   return output as T;
@@ -171,7 +163,7 @@ function stripReset(value: any): any {
       if (key === RESET_KEY) continue;
       const current = enumerableOwnValue(value, key);
       if (!current) continue;
-      setOwn(out, key, stripReset(current.value));
+      defineOwnValue(out, key, stripReset(current.value));
     }
     return out;
   }
@@ -195,7 +187,7 @@ export function clone<T>(val: T): T {
     const out: Record<PropertyKey, any> = {};
     for (const key of enumerableOwnKeys(source)) {
       const current = enumerableOwnValue(source, key);
-      if (current) setOwn(out, key, cloneNested(current.value));
+      if (current) defineOwnValue(out, key, cloneNested(current.value));
     }
     return out as T;
   }

@@ -1,4 +1,5 @@
 import { defineArrayAppend } from "../array-internal";
+import { defineOwnValue } from "../property-internal";
 import { toArray } from "./basic";
 
 export class TwoKeyMap<K1, K2, V> {
@@ -67,12 +68,7 @@ export class BetterMap<K, V> extends Map<K, V> {
   map<R>(mapFn: (value: V, key: K) => R): R[] {
     const result: R[] = [];
     this.forEach((v, k) => {
-      Object.defineProperty(result, result.length, {
-        configurable: true,
-        enumerable: true,
-        value: mapFn(v, k),
-        writable: true,
-      });
+      defineOwnValue(result, result.length, mapFn(v, k));
     });
     return result;
   }

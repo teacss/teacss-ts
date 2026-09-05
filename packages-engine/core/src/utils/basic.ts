@@ -1,4 +1,5 @@
 import { defineArrayAppend } from "../array-internal";
+import { defineOwnValue } from "../property-internal";
 
 type ToArrayResult<T, Value = Exclude<T, undefined>> = [Value] extends [never] ? [] : Value extends any[] ? Value[number][] : Value extends readonly (infer U)[] ? readonly U[] : Value[];
 
@@ -16,12 +17,7 @@ export function toArray<T>(value: T | undefined = undefined): ToArrayResult<T> |
     let writeIndex = 0;
     for (let readIndex = 0; readIndex < value.length; readIndex++) {
       if (!Object.hasOwn(value, readIndex)) continue;
-      Object.defineProperty(compact, writeIndex++, {
-        configurable: true,
-        enumerable: true,
-        value: value[readIndex],
-        writable: true,
-      });
+      defineOwnValue(compact, writeIndex++, value[readIndex]);
     }
     return compact as ToArrayResult<T>;
   }
