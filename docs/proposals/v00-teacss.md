@@ -187,6 +187,9 @@ Functional `symbols.variants` callbacks receive a private handler array for the
 current rule output. List edits cannot change the matched context or sibling
 outputs, including outputs expanded through shortcuts. Handler objects retain
 their identity and prototype hooks; this boundary copies the list, not handlers.
+When applying handlers, Core captures their fields and both parent-tuple slots
+before callbacks run. Callback edits cannot rewrite that application's parent
+query or explicit parent order.
 
 Layers may emit as native CSS `@layer` blocks. `outputToCssLayers.allLayers`
 declares configured and actually used layers together, preserving sorted cascade

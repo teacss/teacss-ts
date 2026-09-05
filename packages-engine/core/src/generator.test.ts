@@ -355,6 +355,59 @@ test("variant parent tuples ignore inherited sparse slots", async () => {
   expect(result.css).toEqual(".v\\:probe{color:red;}");
 });
 
+test("variant parent tuples are captured before body callbacks run", async () => {
+  const parent: [string, number] = ["@media original", 0];
+  const generator = await createGenerator({
+    rules: [["probe", { color: "red" }]],
+    variants: [
+      (matcher) =>
+        matcher === "v:probe"
+          ? {
+              matcher: "probe",
+              parent,
+              body(entries) {
+                parent[0] = "@media changed";
+                parent[1] = 99;
+                return entries;
+              },
+            }
+          : undefined,
+    ],
+  });
+
+  const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual("@media original{.v\\:probe{color:red;}}");
+  expect(generator.parentOrders.get("@media original")).toEqual(0);
+});
+
+test("earlier variant callbacks cannot rewrite a later handler's captured parent tuple", async () => {
+  const parent: [string, number] = ["@media original", 5];
+  const generator = await createGenerator({
+    rules: [["probe", { color: "red" }]],
+    variants: [
+      (matcher) => (matcher === "v:probe" ? { matcher: "inner:probe", parent, order: 1 } : undefined),
+      (matcher) =>
+        matcher === "inner:probe"
+          ? {
+              matcher: "probe",
+              order: 0,
+              selector(selector) {
+                parent[0] = "@media changed";
+                parent[1] = 99;
+                return `${selector}:hover`;
+              },
+            }
+          : undefined,
+    ],
+  });
+
+  const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual("@media original{.v\\:probe:hover{color:red;}}");
+  expect(generator.parentOrders.get("@media original")).toEqual(5);
+});
+
 test("variant handlers ignore optional fields inherited from Object.prototype", async () => {
   const previous = Object.getOwnPropertyDescriptor(Object.prototype, "selector");
   Object.defineProperty(Object.prototype, "selector", {

@@ -109,6 +109,8 @@ shortcut declarations and the body passed to `constructCSS`.
 Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.
+Handler fields, including both parent-tuple slots, are captured before applying
+callbacks; callback edits cannot change the current application’s parent or order.
 
 Shortcut prefix matching ignores ambient `Object.prototype.prefix` values.
 Explicit metadata prefixes, including metadata prototype accessors in prepared

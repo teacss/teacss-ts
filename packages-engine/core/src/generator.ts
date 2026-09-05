@@ -330,19 +330,22 @@ interface VariantHandlerSnapshot {
   handle: VariantHandler["handle"];
   layer: VariantHandler["layer"];
   order: VariantHandler["order"];
-  parent: VariantHandler["parent"];
+  parent: string | undefined;
+  parentOrder: number | undefined;
   selector: VariantHandler["selector"];
   sort: VariantHandler["sort"];
   source: VariantHandler;
 }
 
 function snapshotVariantHandler(source: VariantHandler): VariantHandlerSnapshot {
+  const parent = extensionValue<VariantHandler["parent"]>(source, "parent");
   return {
     body: extensionValue(source, "body"),
     handle: extensionValue(source, "handle"),
     layer: extensionValue(source, "layer"),
     order: extensionValue(source, "order"),
-    parent: extensionValue(source, "parent"),
+    parent: Array.isArray(parent) ? ownValue<string>(parent, 0) : parent,
+    parentOrder: Array.isArray(parent) ? ownValue<number>(parent, 1) : undefined,
     selector: extensionValue(source, "selector"),
     sort: extensionValue(source, "sort"),
     source,
@@ -2615,9 +2618,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             const inputParentOrder = extensionValue<number>(input, "parentOrder");
             const inputSelector = extensionValue<string>(input, "selector") ?? "";
             const entries = v.body?.call(v.source, inputEntries) || inputEntries;
-            const parent = Array.isArray(v.parent) ? (Object.hasOwn(v.parent, 0) ? v.parent[0] : undefined) : v.parent;
-            const parentOrder = Array.isArray(v.parent) && Object.hasOwn(v.parent, 1) ? v.parent[1] : undefined;
-            const nextParent = parent || inputParent;
+            const nextParent = v.parent || inputParent;
 
             const selector = v.selector?.call(v.source, inputSelector, entries);
 
@@ -2628,7 +2629,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
                 entries,
                 selector: selector ?? inputSelector,
                 parent: nextParent,
-                parentOrder: parentOrder ?? (nextParent === inputParent ? inputParentOrder : undefined),
+                parentOrder: v.parentOrder ?? (nextParent === inputParent ? inputParentOrder : undefined),
                 layer: v.layer || extensionValue(input, "layer"),
                 sort: v.sort ?? extensionValue(input, "sort"),
               },
