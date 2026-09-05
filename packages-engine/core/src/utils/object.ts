@@ -24,12 +24,7 @@ function enumerableOwnEntries(source: object): CSSEntriesInput {
   for (const key of enumerableOwnKeys(source)) {
     const current = enumerableOwnValue(source, key);
     if (!current) continue;
-    Object.defineProperty(entries, entries.length, {
-      configurable: true,
-      enumerable: true,
-      value: [key, current.value] as CSSEntriesInput[number],
-      writable: true,
-    });
+    defineArrayAppend(entries, [key, current.value] as CSSEntriesInput[number]);
   }
   return entries;
 }
