@@ -16,6 +16,21 @@ describe("defaults", () => {
     expect(defaultFilesystemGlobs.join(",")).toContain("tsx");
   });
 
+  it("matches the literal Vine extension rather than arbitrary characters or path separators", async () => {
+    const ctx = createContext();
+    await ctx.ready;
+
+    expect(defaultPipelineInclude.some((re) => re.test("Component.vine.ts"))).toEqual(true);
+    expect(defaultPipelineInclude.some((re) => re.test("Component.vine.ts?module"))).toEqual(true);
+    expect(defaultPipelineInclude.some((re) => re.test("Component.vineXts"))).toEqual(false);
+    expect(defaultPipelineInclude.some((re) => re.test("components.vine/ts"))).toEqual(false);
+    expect(ctx.filter("token", "Component.vine.ts")).toEqual(true);
+    expect(ctx.filter("token", "Component.vine.ts?module#fragment")).toEqual(true);
+    expect(ctx.filter("token", "Component.vineXts")).toEqual(false);
+    expect(ctx.filter("token", "components.vine/ts")).toEqual(false);
+    expect(ctx.filter("token", "components.vine\\ts")).toEqual(false);
+  });
+
   it("preserves the caller's envMode default after context reload", async () => {
     const ctx = createContext(undefined, { envMode: "build" });
     await ctx.ready;

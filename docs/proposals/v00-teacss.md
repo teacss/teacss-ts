@@ -226,6 +226,8 @@ directives are stripped from non-entry output.
 
 `@teacss/config` resolves entries and local presets. `@teacss/runtime` owns
 shared module, token, transformer, watch, and task state.
+Default pipeline source filtering uses literal supported extensions, including
+`.vine.ts`; query and fragment suffixes are removed before filtering module IDs.
 `@teacss/directives` implements `@apply`, `@screen`, `theme()`, and
 `icon()`.
 
