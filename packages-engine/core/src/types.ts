@@ -820,6 +820,8 @@ export interface TeacssPluginContext<Config extends UserConfig = UserConfig> {
 
   /**
    * Get regexes to match virtual module ids
+   * Full matches include directory prefixes; layer/query captures are preserved.
+   * Virtual names in query or fragment suffixes are not matched as filenames.
    */
   getVMPRegexes: () => Promise<{ prefix: string; RESOLVED_ID_WITH_QUERY_RE: RegExp; RESOLVED_ID_RE: RegExp }>;
 }

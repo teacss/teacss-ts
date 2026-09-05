@@ -422,6 +422,9 @@ the transformer receiver; absent hooks fall back to filtering the current code.
 Default pipeline source filtering uses literal supported extensions, including
 `.vine.ts`; complete query and fragment suffixes, including line terminators,
 are removed before filtering module IDs without changing the preceding path.
+Virtual-module regexes match complete IDs, excluding directory-layer and
+query/fragment impersonations. Query-aware matching includes line terminators;
+layer/query captures are preserved, while full matches include directory prefixes.
 `@teacss/directives` implements `@apply`, `@screen`, `theme()`, and
 `icon()`.
 

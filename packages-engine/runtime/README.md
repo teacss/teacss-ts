@@ -44,6 +44,10 @@ view as their collection argument. Non-callable callbacks are rejected even for
 empty views, and a callable's own `call` property is not consulted.
 Transformer ID filters retain their transformer receiver and are read once per
 decision; invoking them does not consult the function's own `call` property.
+Virtual-module regexes match whole module IDs: layer suffixes cannot span path
+separators, and names inside queries or fragments are not filenames. The
+query-aware matcher includes multiline queries. Layer/query capture groups stay
+unchanged; the full match now includes any directory prefix.
 
 `getModuleOutput(ctx, id)` reads the latest successful full-pipeline output,
 including output from a module currently excluded by global content filtering.
