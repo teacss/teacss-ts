@@ -190,6 +190,10 @@ class RuntimeTokenSet extends Set<string> {
   }
 }
 
+function appendErrors(target: unknown[], errors: Iterable<unknown>): void {
+  for (const error of errors) target.push(error);
+}
+
 function sameRuntimeModuleSnapshot(current: RuntimeModuleSnapshot[], expected: RuntimeModuleSnapshot[]): boolean {
   if (current.length !== expected.length) return false;
   const currentById = new Map(current.map((module) => [module.id, module]));
@@ -343,7 +347,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       try {
         await nextTransformerContext.context.flushTasks();
       } catch (error) {
-        if (error instanceof AggregateError) stagingErrors.push(...error.errors);
+        if (error instanceof AggregateError) appendErrors(stagingErrors, error.errors);
         else stagingErrors.push(error);
       }
       if (!stagingErrors.length) {
@@ -437,7 +441,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
       for (const module of stagedModules) {
         const transformers = stagedRemovedIds.has(module.id) || !module.included || module.source != null ? previousTransformers : removedTransformers;
         if (!transformers.length) continue;
-        cleanupErrors.push(...(await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context, stagedLifecycleIds, stagedLifecycleMutations, refreshStagedCandidateTokens)));
+        appendErrors(cleanupErrors, await notifyModuleRemoved(transformers, module.id, previousTransformerContext?.context ?? context, stagedLifecycleIds, stagedLifecycleMutations, refreshStagedCandidateTokens));
       }
 
       for (const module of stagedModules) {
@@ -460,7 +464,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         if (!module.code) {
           markModuleRemoved(context, module.id);
           clearTrackedModuleState(module.id);
-          cleanupErrors.push(...(await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context, stagedLifecycleIds, stagedLifecycleMutations, refreshStagedCandidateTokens)));
+          appendErrors(cleanupErrors, await notifyModuleRemoved(prepared.config.transformers ?? [], module.id, nextTransformerContext.context, stagedLifecycleIds, stagedLifecycleMutations, refreshStagedCandidateTokens));
           continue;
         }
         modules.set(module.id, module.code);
@@ -575,7 +579,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     const errors: unknown[] = [];
     try {
       for (const id of ids) {
-        errors.push(...(await notifyModuleRemoved(transformers, id, transformerContext.context, stagedLifecycleIds)));
+        appendErrors(errors, await notifyModuleRemoved(transformers, id, transformerContext.context, stagedLifecycleIds));
       }
     } finally {
       transformerContext.detach();
