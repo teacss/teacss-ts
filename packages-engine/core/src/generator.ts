@@ -702,7 +702,9 @@ function findScopePlaceholders(css: string): Array<readonly [start: number, end:
     let end = index + 4;
     while (end < css.length && /\s/.test(css[end])) end++;
     appendOwn(ranges, [index, end]);
-    index = end - 1;
+    // Revisit the last whitespace: it may also introduce the next placeholder.
+    // Adjacent ranges then share that one character, but never a '$'.
+    index = end - 2;
   }
 
   return ranges;
@@ -718,7 +720,8 @@ function resolveScopePlaceholders(css: string, scope?: string): string {
     resolved += css.slice(cursor, start);
     // Each input is already one selector arm. Preserve interior separation:
     // a preceding comma or brace may be escaped identifier data, not syntax.
-    resolved += start === 0 ? (scope ? `${scope} ` : "") : scope ? ` ${scope} ` : " ";
+    // An overlapping range already received its leading space from the prior one.
+    resolved += start === 0 || start < cursor ? (scope ? `${scope} ` : "") : scope ? ` ${scope} ` : " ";
     cursor = end;
   }
   return resolved + css.slice(cursor);

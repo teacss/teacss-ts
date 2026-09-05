@@ -270,6 +270,9 @@ remain intact in both generated selectors and scope lists.
 Interior `$$` placeholder replacement preserves a separating space, even after
 escaped commas or braces; removing or inserting a scope cannot merge the
 surrounding compound selectors. Functional selector lists retain that space too.
+Adjacent placeholders can share boundary whitespace. Each is replaced with the
+current scope arm, preserving repeated nesting; unscoped output removes them all
+without leaving internal markers or extra separators.
 
 Rule declaration tuples are copied before variant or postprocessor callbacks
 receive them. In-place edits cannot rewrite the original static/dynamic rule
