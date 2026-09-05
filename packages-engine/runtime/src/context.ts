@@ -250,7 +250,11 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
 
   function reportRuntimeErrors(label: string, errors: readonly unknown[]) {
     if (!errors.length) return;
-    console.error(`[@teacss/runtime] ${label}:`, new AggregateError(errors, label));
+    try {
+      console.error(`[@teacss/runtime] ${label}:`, new AggregateError(errors, label));
+    } catch {
+      // Logging failures must not interrupt module cleanup or committed state.
+    }
   }
 
   function notifyModuleRemoved(transformers: readonly SourceCodeTransformer[], id: string, transformerContext: TeacssPluginContext = getTransformerContext(context), stagedLifecycleIds?: ReadonlySet<string>, stagedLifecycleMutations?: Set<string>, onStagedLifecycleMutation?: (id: string) => void) {

@@ -27,6 +27,8 @@ idempotent. `onReload` and `onInvalidate` return disposers.
 Nested cleanup retains access only to ancestor cleanups that are still active.
 Work outliving an ancestor must respect new locks for that ancestor's modules;
 inherited staged-module access and mutation notifications expire with their owner.
+Failures in the diagnostic sink cannot fail a committed reload or interrupt
+module removal cleanup after an observer fails.
 
 `getModuleOutput(ctx, id)` reads the latest successful full-pipeline output,
 including output from a module currently excluded by global content filtering.

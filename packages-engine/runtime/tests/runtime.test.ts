@@ -559,6 +559,86 @@ describe("defaults", () => {
     }
   });
 
+  it("keeps a committed reload successful when the diagnostic sink throws", async () => {
+    const config: UserConfig = {
+      transformers: [
+        {
+          name: "old",
+          transform() {},
+          onModuleRemoved() {
+            throw new Error("cleanup failed");
+          },
+        },
+      ],
+    };
+    const ctx = createContext(config);
+    await ctx.ready;
+    await applyTransformerPipeline(ctx, "source", "app.tsx");
+    await ctx.extract("source", "app.tsx");
+    const notifications: string[] = [];
+    ctx.onInvalidate(() => {
+      throw new Error("invalidation failed");
+    });
+    ctx.onInvalidate(() => {
+      notifications.push("invalidate");
+    });
+    ctx.onReload(() => {
+      throw new Error("reload observer failed");
+    });
+    ctx.onReload(() => {
+      notifications.push("reload");
+    });
+    const report = spyOn(console, "error").mockImplementation(() => {
+      throw new Error("diagnostic sink failed");
+    });
+
+    try {
+      config.transformers = [{ name: "replacement", transform() {} }];
+      await ctx.reloadConfig();
+
+      expect(ctx.generator.config.transformers?.[0]?.name).toEqual("replacement");
+      expect((await ctx.getConfig()).transformers?.[0]?.name).toEqual("replacement");
+      expect(notifications).toEqual(["invalidate", "reload"]);
+      expect(report.mock.calls.length).toEqual(3);
+    } finally {
+      report.mockRestore();
+    }
+  });
+
+  it("finishes module removal cleanup when invalidation diagnostics cannot be logged", async () => {
+    const removed: string[] = [];
+    const ctx = createContext({
+      transformers: [
+        {
+          name: "cleanup",
+          transform() {},
+          onModuleRemoved(id) {
+            removed.push(id);
+          },
+        },
+      ],
+    });
+    await ctx.ready;
+    await ctx.extract("source", "app.tsx");
+    ctx.onInvalidate(() => {
+      throw new Error("invalidation failed");
+    });
+    const report = spyOn(console, "error").mockImplementation(() => {
+      throw new Error("diagnostic sink failed");
+    });
+
+    try {
+      await ctx.extract("", "app.tsx");
+
+      expect(removed).toEqual(["app.tsx"]);
+      expect(ctx.modules.has("app.tsx")).toEqual(false);
+      expect([...ctx.tokens]).toEqual([]);
+      expect(report.mock.calls.length).toEqual(1);
+    } finally {
+      report.mockRestore();
+    }
+  });
+
   it("releases module locks and restores the old transformer context when commit throws", async () => {
     const config: UserConfig = { transformers: [{ name: "initial", transform() {} }] };
     const ctx = createContext(config);
