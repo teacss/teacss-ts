@@ -146,6 +146,48 @@ describe("variant-group", () => {
     expect(expandVariantGroup("a-(b c-(d e)) x-(y z)")).toEqual("a-b a-c-d a-c-e x-y x-z");
   });
 
+  it("keeps nested annotations at their original UTF-16 source offsets", () => {
+    const source = '😀 a:(p:4 b:(m:2)) x:(content:["hello world"])';
+    const result = parseVariantGroup(source);
+
+    expect(result.expanded).toEqual('😀 a:p:4 a:b:m:2 x:content:["hello world"]');
+    expect([...result.groupsByOffset]).toEqual([
+      [
+        source.indexOf("a:"),
+        {
+          length: "a:(p:4 b:(m:2))".length,
+          items: [
+            { offset: source.indexOf("p:4"), length: 3, className: "a:p:4" },
+            { offset: source.indexOf("m:2"), length: 3, className: "a:b:m:2" },
+          ],
+        },
+      ],
+      [
+        source.indexOf("x:"),
+        {
+          length: 'x:(content:["hello world"])'.length,
+          items: [{ offset: source.indexOf("content:"), length: 'content:["hello world"]'.length, className: 'x:content:["hello world"]' }],
+        },
+      ],
+    ]);
+  });
+
+  it("reports only expanded inner annotations when the depth limit leaves an outer group intact", () => {
+    const source = "a:(p:4 b:(m:2))";
+    const result = parseVariantGroup(source, [":"], 1);
+
+    expect(result.expanded).toEqual("a:(p:4 b:m:2)");
+    expect([...result.groupsByOffset]).toEqual([
+      [
+        source.indexOf("b:"),
+        {
+          length: "b:(m:2)".length,
+          items: [{ offset: source.indexOf("m:2"), length: 3, className: "b:m:2" }],
+        },
+      ],
+    ]);
+  });
+
   it("spaces", () => {
     expect(expandVariantGroup("a-( ~ b c )")).toEqual("a a-b a-c");
   });
