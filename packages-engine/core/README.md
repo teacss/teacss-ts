@@ -306,6 +306,9 @@ once before separating tokens from inline declarations.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
+`withLayer()` rechecks metadata-slot ownership after reading its getter. A deleted
+slot is recreated as an own property without invoking inherited setters; existing
+readonly metadata slots still reject writes.
 Metadata prefix/autocomplete arrays and copied context handler arrays also
 recheck item ownership while reading, excluding inherited items exposed by getters.
 Configuration shortcut parsing, preset and rule prefix copies, and rule-list

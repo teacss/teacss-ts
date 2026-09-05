@@ -404,6 +404,9 @@ Explicit input groups, legacy group expansion/collapse, diagnostic rankings,
 suggestions, and edit-distance rows follow the same own-entry write contract.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
+`withLayer()` rechecks metadata-slot ownership after getters run, creating an own
+slot when the getter deletes it without invoking inherited setters or failing on
+inherited readonly slots. Existing readonly own slots still reject writes.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
 including zero, infinite, and NaN counts and concurrent caller updates to unchanged tokens.
 No-op detection compares counts directly before computing numeric deltas.
