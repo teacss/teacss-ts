@@ -131,3 +131,72 @@ it("propagates a decorated variant match rejection", async () => {
 
   await expect(generator.generate(["probe"])).rejects.toThrow(failure);
 });
+
+it("calls a decorated layer sorter with the resolved configuration as receiver", async () => {
+  let receiver: unknown;
+  const sortLayers = function (this: unknown, layers: string[]) {
+    receiver = this;
+    return [...layers].reverse();
+  };
+  guardCall(sortLayers);
+  const generator = await createGenerator({
+    sortLayers,
+    rules: [
+      ["a", { color: "red" }, { layer: "first" }],
+      ["b", { color: "blue" }, { layer: "last" }],
+    ],
+  });
+
+  const result = await generator.generate(["a", "b"], { minify: true, preflights: false });
+
+  expect(result.layers).toEqual(["utilities", "last", "first"]);
+  expect(result.css).toEqual(".b{color:blue;}.a{color:red;}");
+  expect(receiver === generator.config).toEqual(true);
+});
+
+it("calls a decorated CSS layer alias hook with its configuration receiver", async () => {
+  let receiver: unknown;
+  const outputToCssLayers = {
+    cssLayerName(this: unknown, layer: string) {
+      receiver = this;
+      return `named-${layer}`;
+    },
+  };
+  guardCall(outputToCssLayers.cssLayerName);
+  const generator = await createGenerator({ outputToCssLayers, rules: [["probe", { color: "red" }, { layer: "components" }]] });
+
+  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual("@layer named-components, named-utilities;@layer named-components{.probe{color:red;}}");
+  expect(receiver === generator.config.outputToCssLayers).toEqual(true);
+});
+
+it("consumes a rule generator whose iterator method has its own call property", async () => {
+  const values = (function* () {
+    yield { color: "red" };
+  })();
+  const iterator = function (this: typeof values) {
+    expect(this === values).toEqual(true);
+    return values;
+  };
+  guardCall(iterator);
+  Object.defineProperty(values, Symbol.iterator, { value: iterator });
+  const generator = await createGenerator({ rules: [[/^probe$/, () => values]] });
+
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;}");
+});
+
+it("consumes an async rule generator whose iterator method has its own call property", async () => {
+  const values = (async function* () {
+    yield { color: "red" };
+  })();
+  const iterator = function (this: typeof values) {
+    expect(this === values).toEqual(true);
+    return values;
+  };
+  guardCall(iterator);
+  Object.defineProperty(values, Symbol.asyncIterator, { value: iterator });
+  const generator = await createGenerator({ rules: [[/^probe$/, () => values]] });
+
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;}");
+});

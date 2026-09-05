@@ -314,6 +314,8 @@ invoke the function itself without consulting `call`, retaining their receiver
 and existing asynchronous or synchronous execution contract.
 Variant `match`, `body`, `selector`, and `handle` follow the same invocation
 contract; handler snapshots and the synchronous matching fast path are preserved.
+Layer sorting, CSS layer aliases, and synchronous/asynchronous rule iterator
+methods also invoke the function itself, retaining their receiver.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,

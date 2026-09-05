@@ -1212,13 +1212,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
   const mergeSelectors = config.mergeSelectors;
   const sortLayerNames = config.sortLayers;
   const layerOrder = (layer: string) => (Object.hasOwn(configuredLayers, layer) ? (configuredLayers[layer] ?? 0) : 0);
-  const sortLayers = (layers: string[]) =>
-    toArray(
-      sortLayerNames.call(
-        config,
-        layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b)),
-      ),
-    ).map((layer) => layer);
+  const sortLayers = (layers: string[]) => toArray(Reflect.apply(sortLayerNames, config, [layers.sort((a, b) => layerOrder(a) - layerOrder(b) || compareCodeUnits(a, b))])).map((layer) => layer);
   const orderedLayers = sortLayers(Array.from(layerSet));
   const layerCache: Record<string, string> = Object.create(null);
   const singleSheetLayer = layerSet.size === 1 ? layerSet.values().next().value : undefined;
@@ -1233,7 +1227,7 @@ function createGenerateResult<Theme extends object, Matched>({ authoredOutputOrd
     const cached = layerAliasCache.get(layer);
     if (cached !== undefined) return cached;
     let alias: string | undefined | null = layer;
-    if (cssLayerName && typeof outputCssLayers === "object") alias = cssLayerName.call(outputCssLayers, layer);
+    if (cssLayerName && typeof outputCssLayers === "object") alias = Reflect.apply(cssLayerName, outputCssLayers, [layer]);
     const resolved = alias === null ? null : (alias ?? layer);
     layerAliasCache.set(layer, resolved);
     return resolved;
@@ -2858,7 +2852,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             if (asyncIterator) {
               const entries: (CSSValueInput | string)[] = [];
               // Native iteration captures next, validates steps, and reads each value once.
-              for await (const value of { [Symbol.asyncIterator]: () => asyncIterator.call(result) }) {
+              for await (const value of { [Symbol.asyncIterator]: () => Reflect.apply(asyncIterator, result, []) }) {
                 if (value) appendOwn(entries, value);
               }
               result = entries;
@@ -2866,7 +2860,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
               const iterator = !Array.isArray(result) ? extensionValue<() => Iterator<CSSValueInput | string>>(result, Symbol.iterator) : undefined;
               if (iterator) {
                 const entries: (CSSValueInput | string)[] = [];
-                for (const value of { [Symbol.iterator]: () => iterator.call(result) }) {
+                for (const value of { [Symbol.iterator]: () => Reflect.apply(iterator, result, []) }) {
                   if (value != null) appendOwn(entries, value);
                 }
                 result = entries;

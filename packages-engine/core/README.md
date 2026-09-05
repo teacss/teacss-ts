@@ -207,6 +207,8 @@ property, retain their owner as receiver, and await results or propagate errors.
 Variant `match`, `body`, `selector`, and `handle` callbacks also ignore an own
 `call` property while retaining their variant or original handler receiver.
 Only `match` supports asynchronous results; CSS handler callbacks remain synchronous.
+`sortLayers`, `outputToCssLayers.cssLayerName`, and synchronous/asynchronous
+rule iterator methods follow the same receiver-preserving invocation contract.
 Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.
