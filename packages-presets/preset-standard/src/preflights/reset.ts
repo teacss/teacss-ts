@@ -62,6 +62,30 @@ const css = `
   font-weight: bolder;
 }
 
+:where(abbr[title]) {
+  text-decoration: underline dotted;
+}
+
+:where(small) {
+  font-size: 80%;
+}
+
+/* Keep annotations from increasing the surrounding line box. */
+:where(sub, sup) {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+:where(sub) {
+  bottom: -0.25em;
+}
+
+:where(sup) {
+  top: -0.5em;
+}
+
 :where(code, kbd, samp, pre) {
   font-family: var(--font-family-mono, ${fontFamily.mono});
   font-size: 1em;
@@ -101,6 +125,15 @@ const css = `
 
 :where(summary) {
   display: list-item;
+}
+
+:where(progress) {
+  vertical-align: baseline;
+}
+
+/* Restore native dialog centering after the universal spacing reset. */
+:where(dialog) {
+  margin: auto;
 }
 
 /* Inherit text styling without suppressing native controls or keyboard focus. */

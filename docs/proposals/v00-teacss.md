@@ -195,7 +195,10 @@ optional Shortcuts preset.
 The default preflight emits a low-specificity reset and theme variables.
 The reset includes heading/link/list normalization, block and responsive media,
 table and horizontal-rule baselines, theme-aware monospace text, inherited
-control typography, and solid zero-width pseudo-element borders. It preserves
+control typography, and solid zero-width pseudo-element borders. Small text
+uses 80%; sub/sup use 75% without expanding line boxes; titled abbreviations
+have dotted underlines; progress aligns to the baseline. Dialog auto margins
+restore native centering after the universal spacing reset. It preserves
 native control appearance, focus, disabled state, and disclosure behavior;
 uncontrolled audio remains hidden. Palette and global motion are not reset
 responsibilities. Marker-free semantic lists should retain `role="list"` for

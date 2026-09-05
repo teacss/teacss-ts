@@ -239,12 +239,13 @@ another bare token from a CSS keyword. One dynamic family exists:
 
 ## Preflight
 
-Standard defaults to reset plus theme variables: border-box sizing, zero spacing,
-solid zero-width element/pseudo borders, and root typography. Headings inherit
-size/weight; links inherit color/decoration; lists lose markers; media is block;
-images/videos fit their container. It normalizes tables, rules, monospace text,
-and control typography without removing native appearance, focus, disabled state,
-or disclosure behavior. Audio without controls stays hidden.
+Defaults: reset plus theme variables; border-box, zero spacing, solid zero-width
+element/pseudo borders, root type. Headings inherit size/weight; links inherit
+color/decoration; lists lose markers; media is block; images/videos fit.
+Tables, rules, mono text, and control type are normalized. Native appearance,
+focus, disabled/disclosure behavior, and hidden uncontrolled audio remain.
+Small text: 80%; sub/sup: 75%, zero line-height; titled abbr: dotted underline;
+progress: baseline; dialog: auto margins for centering. Utilities can override.
 
 Use utilities or Articles for presentation. Marker-free semantic lists need
 `role="list"` for Safari/VoiceOver. Brand colors and global motion stay local;

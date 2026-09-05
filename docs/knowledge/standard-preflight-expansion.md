@@ -12,6 +12,9 @@ preset name, or configuration field is required: `@preset "standard"` enables it
 - Replaced media is block-level; images and videos have `max-width: 100%` and
   `height: auto`. Audio without controls stays hidden.
 - Tables collapse borders; horizontal rules get one current-color top border.
+- Small text uses 80%; sub/sup use 75% without enlarging surrounding line boxes.
+  Titled abbreviations have dotted underlines, and progress aligns to text.
+  Dialogs retain auto margins for native centering; closed dialogs stay hidden.
 - Code, keyboard, sample, and preformatted text use the theme's monospace stack
   at the surrounding font size. Form controls inherit application typography
   and text color, with transparent backgrounds and zero border radius.

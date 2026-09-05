@@ -56,6 +56,9 @@ inherit size and weight; links inherit color and decoration; lists lose their
 markers; images and videos fit their container without losing aspect ratio.
 Use utilities or the Articles preset to author their visible presentation.
 
+Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
+Dialogs retain native auto-margin centering after the universal spacing reset.
+
 Native control appearance, focus outlines, disabled state, and disclosure
 behavior remain intact. Marker-free semantic lists should use `role="list"`
 for Safari/VoiceOver. The reset adds no brand palette or global motion policy.

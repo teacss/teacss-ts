@@ -19,6 +19,25 @@ function declarations(selector: string, css = resetPreflightCSS) {
 }
 
 describe("preflightReset", () => {
+  it("normalizes small text and keeps superscripts and subscripts out of line sizing", () => {
+    expect(declarations(":where(small)")).toEqual({ "font-size": "80%" });
+    expect(declarations(":where(sub,sup)")).toEqual({ "font-size": "75%", "line-height": "0", position: "relative", "vertical-align": "baseline" });
+    expect(declarations(":where(sub)")).toEqual({ bottom: "-0.25em" });
+    expect(declarations(":where(sup)")).toEqual({ top: "-0.5em" });
+  });
+
+  it("marks only abbreviations with a title and aligns progress with text", () => {
+    expect(declarations(":where(abbr[title])")).toEqual({ "text-decoration": "underline dotted" });
+    expect(declarations(":where(abbr)")).toEqual({});
+    expect(declarations(":where(progress)")).toEqual({ "vertical-align": "baseline" });
+  });
+
+  it("restores native dialog auto margins without forcing closed dialogs to display", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const result = await generator.generate("", { minify: true, safelist: false });
+    expect(declarations(":where(dialog)", result.getLayer("preflights"))).toEqual({ margin: "auto" });
+  });
+
   it("emits the foundational universal and document-root reset", async () => {
     const css =
       (await preflightReset().getCSS({
