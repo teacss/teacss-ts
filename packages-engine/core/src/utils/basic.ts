@@ -10,12 +10,12 @@ export function toArray<T>(value: T | undefined = undefined): ToArrayResult<T> |
   if (value === undefined) return [];
   if (!Array.isArray(value)) return [value as T];
 
-  for (let index = 0; index < value.length; index++) {
+  for (let index = 0, length = value.length; index < length; index++) {
     if (Object.hasOwn(value, index)) continue;
 
     const compact: T[] = [];
     let writeIndex = 0;
-    for (let readIndex = 0; readIndex < value.length; readIndex++) {
+    for (let readIndex = 0; readIndex < length; readIndex++) {
       if (!Object.hasOwn(value, readIndex)) continue;
       defineOwnValue(compact, writeIndex++, value[readIndex]);
     }

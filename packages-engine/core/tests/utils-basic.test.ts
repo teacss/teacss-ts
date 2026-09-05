@@ -58,6 +58,37 @@ describe("toArray", () => {
     expect(result).toEqual(["own"]);
   });
 
+  it("uses one length snapshot when compacting a sparse proxy array", () => {
+    const sparse = new Array<string>(2);
+    sparse[1] = "own";
+    let lengthReads = 0;
+    const source = new Proxy(sparse, {
+      get(target, key, receiver) {
+        if (key === "length") return ++lengthReads === 1 ? 2 : 1;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+
+    expect(toArray(source)).toEqual(["own"]);
+    expect(lengthReads).toEqual(1);
+  });
+
+  it("does not extend sparse compaction with items appended by a getter", () => {
+    const sparse = new Array<string>(2);
+    let reads = 0;
+    Object.defineProperty(sparse, "1", {
+      get() {
+        reads++;
+        sparse.push("later");
+        return "own";
+      },
+    });
+
+    expect(toArray(sparse)).toEqual(["own"]);
+    expect(reads).toEqual(1);
+    expect(sparse.length).toEqual(3);
+  });
+
   it("defaults to an empty array", () => {
     expect(toArray()).toEqual([]);
     expect(toArray(undefined)).toEqual([]);

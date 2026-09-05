@@ -449,6 +449,8 @@ failure leaves storage unchanged and the unsubscribe function retryable.
 Collection deduplication and `BetterMap.flatMap()` recheck array-slot ownership
 at each read within the initial length, including after getters or comparisons
 delete later slots. Dense-array identity in `toArray()` remains unchanged.
+`toArray()` uses one initial length for density checks and compaction, excluding
+items appended by getters from the current compacted result.
 Array patch copying and recursive reset cleanup use the same own-slot reads.
 CSS entry filtering likewise excludes newly exposed inherited entries; CSS
 value-list normalization snapshots own items once for classification and conversion.

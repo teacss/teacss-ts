@@ -228,6 +228,8 @@ third argument concatenates only when both values are arrays.
 
 `toArray()` treats optional `undefined` input as an empty array in its return
 type, preserving array mutability and explicit `undefined` elements within arrays.
+It captures array length once for both density checks and sparse compaction;
+items appended by getters are not added to the current compacted result.
 
 Shortcut grouping computes maximum rule and sort priorities incrementally,
 without depending on the JavaScript engine's function-argument limit.
