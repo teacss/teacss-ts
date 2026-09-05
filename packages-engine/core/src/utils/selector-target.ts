@@ -75,7 +75,11 @@ function consumeBalanced(value: string, start: number, open: string, close: stri
       continue;
     }
     if (character === "\\") index++;
-    else if (character === '"' || character === "'") quote = character;
+    else if (character === "/" && value[index + 1] === "*") {
+      const end = value.indexOf("*/", index + 2);
+      if (end === -1) return;
+      index = end + 1;
+    } else if (character === '"' || character === "'") quote = character;
     else if (character === open) depth++;
     else if (character === close && --depth === 0) return index + 1;
   }

@@ -82,6 +82,8 @@ Conditions are ordered AND operations. `@!disabled` negates a condition only
 when CSS has a representable negative form. Core handles subject selectors
 such as `@.class` and targets such as `@>li`; presets add named and arbitrary
 conditions. An unresolved condition leaves the complete token unmatched.
+Target-selector validation ignores CSS comment contents, including inside
+functions and attributes; missing closing delimiters still leave tokens unmatched.
 
 Selector roles assemble in canonical order while conditions within the same
 role keep authored order. Inside `@[…]`, a type selector precedes the implicit

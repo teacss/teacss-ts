@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { ConditionResolver } from "./condition";
 import { createConditionVariant } from "./condition-variant";
-import { createGenerator } from "./generator";
+import { createGenerator, toEscapedSelector } from "./generator";
 import type { Rule } from "./types";
 
 /**
@@ -47,6 +47,13 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
     // Pass an empty vocabulary: self/pseudo-element/combinator are resolved by core itself.
     expect(await css("p:4@::after", [])).toBe(".p\\:4\\@\\:\\:after::after{padding:4px;}");
     expect(await css("p:4@>li", [])).toBe(".p\\:4\\@\\>li > li{padding:4px;}");
+  });
+
+  test("target comments survive extraction, condition resolution, and generation", async () => {
+    const functional = "p:4@>li:is(/*)*/.active)";
+    const attribute = "p:4@>input[type=/*]*/text]";
+    expect(await css(functional, [])).toEqual(`${toEscapedSelector(functional)} > li:is(/*)*/.active){padding:4px;}`);
+    expect(await css(attribute, [])).toEqual(`${toEscapedSelector(attribute)} > input[type=/*]*/text]{padding:4px;}`);
   });
 
   test("structural conditions that cannot be negated leave the token unmatched", async () => {

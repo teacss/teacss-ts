@@ -199,6 +199,18 @@ describe("resolveConditions — core resolves structural kinds", () => {
     expect(resolveConditions(parseConditions([">li/* ::ignored [ */:after"])).resolved).toEqual([{ combinator: " > li/* ::ignored [ */", pseudoElement: ":after" }]);
   });
 
+  test("target functions and attributes ignore delimiters inside CSS comments", () => {
+    expect(resolveConditions(parseConditions([">li:is(/*)*/.active)"])).resolved).toEqual([{ combinator: " > li:is(/*)*/.active)" }]);
+    expect(resolveConditions(parseConditions([">input[type=/*]*/text]"])).resolved).toEqual([{ combinator: " > input[type=/*]*/text]" }]);
+    expect(resolveConditions(parseConditions(['>li:not(/*("*/.inactive)::before'])).resolved).toEqual([{ combinator: ' > li:not(/*("*/.inactive)', pseudoElement: "::before" }]);
+  });
+
+  test("target comments do not hide missing function, attribute, or comment closers", () => {
+    expect(resolveConditions(parseConditions([">li:is(/*)*/.active"])).resolved).toEqual([]);
+    expect(resolveConditions(parseConditions([">input[type=/*]*/text"])).resolved).toEqual([]);
+    expect(resolveConditions(parseConditions([">li:is(/*unterminated)"])).resolved).toEqual([]);
+  });
+
   test("targets that cannot begin a compound selector stay unresolved", () => {
     // `@_5` used to emit `.…\@_5 5{…}`, which the browser drops whole.
     for (const target of ["_5", "_5<", "_x<", ">9", "_li,body", "_.", "_#", "_[a", "_:", "_li>", "_(a)", "_%x", "_li/*unterminated"]) {
