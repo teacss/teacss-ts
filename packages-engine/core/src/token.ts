@@ -24,6 +24,8 @@
  *   belongs to the condition pipeline.
  */
 
+import { appendOwnArrayValue } from "./literal-internal";
+
 export interface ParsedClassToken {
   /** The full original token, unchanged. */
   raw: string;
@@ -39,24 +41,6 @@ export interface ParsedClassToken {
   important: boolean;
   /** Ordered `@cond` segments, each without its leading `@` (e.g. `["hover"]`, `[">li::after"]`). */
   conditions: string[];
-}
-
-function setOwnArrayIndex<Value>(target: Value[], index: number, value: Value): void {
-  Object.defineProperty(target, index, {
-    configurable: true,
-    enumerable: true,
-    value,
-    writable: true,
-  });
-}
-
-function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
-  const index = target.length;
-  if (index in target) {
-    setOwnArrayIndex(target, index, value);
-  } else {
-    target[index] = value;
-  }
 }
 
 /**
