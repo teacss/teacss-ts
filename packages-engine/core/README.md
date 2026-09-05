@@ -50,6 +50,11 @@ await generator.generate(tokens, { tokenConcurrency: 256 });
 Omitting the option preserves unbounded scheduling. Output order remains
 deterministic.
 
+The experimental `scope` generation option accepts a selector or selector list:
+`{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,
+preserving each scope arm's specificity. It does not style the roots themselves.
+Rule metadata `noScope` bypasses scoping; raw CSS and preflights are not scoped.
+
 ## Configuration lifecycle
 
 `prepareConfig(nextConfig)` creates an isolated candidate generator.

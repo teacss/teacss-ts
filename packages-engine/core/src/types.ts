@@ -1056,6 +1056,8 @@ export interface GenerateOptions<T extends boolean> {
   tokenConcurrency?: number;
 
   /**
+   * Scope generated selectors to a CSS selector or selector list. Each scope
+   * arm is applied independently, preserving its own specificity.
    * @experimental
    */
   scope?: string;

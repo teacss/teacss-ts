@@ -1972,6 +1972,42 @@ test("scope applies to every top-level selector arm", async () => {
   expect(result.css).toEqual("#app .foo,#app .global{color:red;}");
 });
 
+test("scope lists target descendants in every scope without styling the scope roots", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const result = await generator.generate(["foo"], { minify: true, preflights: false, scope: ".app-a, .app-b" });
+
+  expect(result.css).toEqual(".app-a .foo,.app-b .foo{color:red;}");
+});
+
+test("scope lists compose with every selector arm and explicit scope placeholder", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^foo$/,
+        () =>
+          [
+            [symbols.selector, () => ".global, .parent $$ .nested"],
+            ["color", "red"],
+          ] as CSSEntriesInput,
+      ],
+    ],
+  });
+  const result = await generator.generate(["foo"], { minify: true, preflights: false, scope: ".app-a, #app-b" });
+
+  expect(result.css).toEqual(".app-a .global,#app-b .global,.parent .app-a .nested,.parent #app-b .nested{color:red;}");
+});
+
+test("scope lists keep functional, quoted, escaped, and commented commas intact", async () => {
+  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const result = await generator.generate(["foo"], {
+    minify: true,
+    preflights: false,
+    scope: ':is(.one,.two), [data-app="a,b"], .escaped\\,comma/* , */',
+  });
+
+  expect(result.css).toEqual(':is(.one,.two) .foo,[data-app="a,b"] .foo,.escaped\\,comma/* , */ .foo{color:red;}');
+});
+
 test("scope resolves a placeholder at the start of each selector arm", async () => {
   const generator = await createGenerator({
     rules: [

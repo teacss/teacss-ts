@@ -144,6 +144,12 @@ The default internal layer order is:
 imports -> properties -> preflights -> shortcuts -> primitives -> utilities
 ```
 
+The experimental generation `scope` accepts a selector list. Every scope arm
+applies independently to every generated selector arm, including explicit
+scope placeholders; functional, quoted, escaped, and commented commas are not
+list separators. This preserves each arm's specificity without styling the
+scope root itself. Rule metadata `noScope` continues to bypass scoping.
+
 Layers may emit as native CSS `@layer` blocks. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one
 unsupported selector cannot invalidate another.

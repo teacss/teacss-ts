@@ -3467,11 +3467,13 @@ function splitTopLevelSelectors(selector: string): string[] {
 }
 
 function applyScope(css: string, scope?: string) {
+  const scopes = scope?.includes(",") ? splitTopLevelSelectors(scope) : [scope];
   return splitTopLevelSelectors(css)
-    .map((selector) => {
+    .flatMap((selector) => {
       const scopeAwareSelector = selector.startsWith("$$") && /\s/.test(selector[2] ?? "") ? ` ${selector}` : selector;
       if (!scope) return resolveScopePlaceholders(scopeAwareSelector);
-      return hasScopePlaceholder(scopeAwareSelector) ? resolveScopePlaceholders(scopeAwareSelector, scope) : `${scope} ${selector}`;
+      const hasPlaceholder = hasScopePlaceholder(scopeAwareSelector);
+      return scopes.map((scope) => (hasPlaceholder ? resolveScopePlaceholders(scopeAwareSelector, scope) : `${scope} ${selector}`));
     })
     .join(",");
 }
