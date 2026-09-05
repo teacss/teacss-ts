@@ -126,7 +126,8 @@ export interface ControlSymbols {
    */
   readonly noScope: typeof SymbolNoScope;
   /**
-   * Additional variants applied to this rule
+   * Additional variants applied to this rule output. Functional values receive
+   * a private handler list; inserting or removing handlers leaves siblings intact.
    */
   readonly variants: typeof SymbolVariants;
   /**

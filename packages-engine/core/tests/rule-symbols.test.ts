@@ -133,6 +133,54 @@ it("variants", async () => {
     `);
 });
 
+it("keeps sibling rule outputs conditioned when a symbol callback clears its handler list", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        "tone",
+        [
+          { color: "red" },
+          {
+            color: "green",
+            [symbols.variants]: (handlers: VariantHandler[]) => {
+              handlers.splice(0);
+              return handlers;
+            },
+          },
+          { color: "blue" },
+        ],
+      ],
+    ],
+    variants: [(matcher) => (matcher.endsWith("@hover") ? { matcher: matcher.slice(0, -6), selector: (selector) => `${selector}:hover` } : undefined)],
+  });
+
+  expect((await generator.generate("tone@hover", { minify: true, preflights: false })).css).toEqual(".tone\\@hover:hover{color:red;}.tone\\@hover{color:green;}.tone\\@hover:hover{color:blue;}");
+});
+
+it("keeps appended symbol handlers local to one dynamic output and its shortcut expansion", async () => {
+  const generator = await createGenerator({
+    rules: [
+      [
+        /^tone$/,
+        function* () {
+          yield {
+            color: "red",
+            [symbols.variants]: (handlers: VariantHandler[]) => {
+              handlers.push({ selector: (selector) => `${selector}:hover` });
+              return handlers;
+            },
+          };
+          yield { color: "blue" };
+        },
+      ],
+    ],
+    shortcuts: [["paint", "tone"]],
+  });
+
+  expect((await generator.generate("tone", { minify: true, preflights: false })).css).toEqual(".tone:hover{color:red;}.tone{color:blue;}");
+  expect((await generator.generate("paint", { minify: true, preflights: false })).css).toEqual(".paint:hover{color:red;}.paint{color:blue;}");
+});
+
 it("parent", async () => {
   const uno1 = await createGenerator({
     rules: [

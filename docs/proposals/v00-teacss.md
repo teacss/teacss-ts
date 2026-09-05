@@ -161,6 +161,11 @@ receive them. In-place edits cannot rewrite the original static/dynamic rule
 body, inline shortcut values, or input passed to `constructCSS`. The no-extension
 path avoids copying declarations that Core only reads.
 
+Functional `symbols.variants` callbacks receive a private handler array for the
+current rule output. List edits cannot change the matched context or sibling
+outputs, including outputs expanded through shortcuts. Handler objects retain
+their identity and prototype hooks; this boundary copies the list, not handlers.
+
 Layers may emit as native CSS `@layer` blocks. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one
 unsupported selector cannot invalidate another.

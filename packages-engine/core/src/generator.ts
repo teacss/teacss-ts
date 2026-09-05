@@ -2929,7 +2929,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             case symbols.variants: {
               const value = ownValue() as VariantHandler[] | ((handlers: VariantHandler[]) => VariantHandler[]);
               if (typeof value === "function") {
-                const updated = value(variants);
+                // List edits apply to this output only, not the context or
+                // sibling outputs that still reference its matched handlers.
+                const updated = value(toArray(variants).slice());
                 if (updated) variants = toArray(updated).map((variant) => variant);
               } else {
                 variants = [...toArray(value), ...variants];
