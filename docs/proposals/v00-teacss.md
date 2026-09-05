@@ -444,6 +444,8 @@ cleanup cannot remove a later subscription of the same callback.
 Event dispatch captures one event store and checks listener-slot ownership at
 each read, so getter-driven deletions cannot expose inherited listeners.
 Changes made by callbacks affect subsequent dispatches only.
+Unsubscription likewise snapshots own listener slots before filtering; a getter
+failure leaves storage unchanged and the unsubscribe function retryable.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

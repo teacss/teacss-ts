@@ -163,3 +163,51 @@ it("does not inherit a listener removed while the dispatch snapshot is being rea
   expect(reads).toEqual(1);
   expect(calls).toEqual(["first"]);
 });
+
+it("does not retain an inherited listener exposed while unsubscribing", () => {
+  const emitter = createNanoEvents<{ tick: () => void }>();
+  const calls: string[] = [];
+  const callback = () => calls.push("unsubscribed");
+  const unsubscribe = emitter.on("tick", callback);
+  const retained = () => calls.push("retained");
+  const listeners = [callback, () => calls.push("removed"), retained];
+  Object.setPrototypeOf(listeners, Object.assign([], { 1: () => calls.push("inherited") }));
+  let reads = 0;
+  Object.defineProperty(listeners, "0", {
+    get() {
+      reads++;
+      Reflect.deleteProperty(listeners, "1");
+      return callback;
+    },
+  });
+  emitter.events.tick = listeners;
+
+  unsubscribe();
+  emitter.emit("tick");
+
+  expect(reads).toEqual(1);
+  expect(calls).toEqual(["retained"]);
+  expect(emitter.events.tick).toEqual([retained]);
+});
+
+it("preserves listener storage and permits retry when an unsubscribe snapshot getter throws", () => {
+  const emitter = createNanoEvents<{ tick: () => void }>();
+  const callback = () => {};
+  const unsubscribe = emitter.on("tick", callback);
+  const listeners = emitter.events.tick!;
+  const failure = new Error("listener unavailable");
+  let reads = 0;
+  Object.defineProperty(listeners, "0", {
+    get() {
+      if (++reads === 1) throw failure;
+      return callback;
+    },
+  });
+
+  expect(unsubscribe).toThrow(failure);
+  expect(emitter.events.tick === listeners).toEqual(true);
+  unsubscribe();
+
+  expect(reads).toEqual(2);
+  expect(emitter.events.tick).toEqual([]);
+});

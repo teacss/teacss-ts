@@ -1,7 +1,6 @@
 // port from https://github.com/ai/nanoevents
 
 import { defineArrayAppend } from "../array-internal";
-import { toArray } from "./basic";
 
 type EventsMap = Record<string, any>;
 
@@ -11,6 +10,16 @@ interface DefaultEvents extends EventsMap {
 
 /** Unbind listeners; calls after a successful unsubscribe are no-ops. */
 export type Unsubscribe = () => void;
+
+function snapshotListeners<T>(candidate: T[] | undefined): T[] {
+  const listeners: T[] = [];
+  if (Array.isArray(candidate)) {
+    for (let index = 0, length = candidate.length; index < length; index++) {
+      if (Object.hasOwn(candidate, index)) defineArrayAppend(listeners, candidate[index]);
+    }
+  }
+  return listeners;
+}
 
 function setEventValue(target: object, event: PropertyKey, value: unknown): void {
   if (Object.hasOwn(target, event)) {
@@ -87,14 +96,7 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
     events: Object.create(null),
     emit(event, ...args) {
       const eventStore = this.events;
-      const candidate = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
-      const listeners: Events[typeof event][] = [];
-      if (Array.isArray(candidate)) {
-        for (let index = 0, length = candidate.length; index < length; index++) {
-          if (Object.hasOwn(candidate, index)) defineArrayAppend(listeners, candidate[index]);
-        }
-      }
-      for (const listener of listeners) listener(...args);
+      for (const listener of snapshotListeners(Object.hasOwn(eventStore, event) ? eventStore[event] : undefined)) listener(...args);
     },
     on(event, cb) {
       const eventStore = this.events;
@@ -107,12 +109,10 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
       let subscribed = true;
       return () => {
         if (!subscribed) return;
-        const candidate = Object.hasOwn(eventStore, event) ? eventStore[event] : undefined;
-        const current = Array.isArray(candidate) ? candidate : [];
         setEventValue(
           eventStore,
           event,
-          toArray(current).filter((i: any) => i !== cb),
+          snapshotListeners(Object.hasOwn(eventStore, event) ? eventStore[event] : undefined).filter((listener) => listener !== cb),
         );
         subscribed = false;
       };
