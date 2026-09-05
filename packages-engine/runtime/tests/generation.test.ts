@@ -95,6 +95,50 @@ it("preserves own non-enumerable generation options without using inherited chec
   expect(result.css).toEqual(".tone\\:red{color:red;}");
 });
 
+it("does not retry a caller's false input check after it changes extraction", async () => {
+  let checks = 0;
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [["tone:green", { color: "green" }]],
+  });
+
+  await expect(
+    generateSources(generator, ["entry.html"], ["source"], {
+      isInputCurrent() {
+        checks++;
+        if (checks === 1) {
+          generator.config.extractors[0].extract = () => ["tone:green"];
+          return false;
+        }
+        return true;
+      },
+    }),
+  ).rejects.toThrow("Generation input is no longer current");
+  expect(checks).toEqual(1);
+});
+
+it("does not retry an invalid caller input-check result after extraction changes", async () => {
+  let checks = 0;
+  const generator = await createGenerator({
+    extractorDefault: { name: "source", extract: () => ["tone:red"] },
+    rules: [["tone:green", { color: "green" }]],
+  });
+
+  await expect(
+    generateSources(generator, ["entry.html"], ["source"], {
+      isInputCurrent() {
+        checks++;
+        if (checks === 1) {
+          generator.config.extractors[0].extract = () => ["tone:green"];
+          return undefined as never;
+        }
+        return true;
+      },
+    }),
+  ).rejects.toThrow("isInputCurrent must return a boolean synchronously");
+  expect(checks).toEqual(1);
+});
+
 it("does not publish diagnostics for file tokens made obsolete by a config reload", async () => {
   const generator = await createGenerator({
     extractorDefault: { name: "old", extract: () => ["tone:red"] },

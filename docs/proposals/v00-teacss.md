@@ -273,6 +273,8 @@ propagate and invalid callback types or non-boolean returns reject with
 additional unhandled rejection. Failure is terminal for that call; adapters must
 refresh external input before generating again. Checks are isolated between
 concurrent calls.
+File-source generation also preserves caller-check failures when the same check
+invalidates extraction; internal snapshot retries cannot revive rejected input.
 Omission preserves existing behavior; running hooks and already-delivered
 diagnostics are not canceled or rolled back.
 

@@ -54,8 +54,10 @@ to a hook's closed-over state require an explicit configuration update.
 Its Core input-validity check also stops obsolete unmatched and shortcut warnings
 before publication, leaving later genuine diagnostics eligible to warn. A
 caller-supplied `isInputCurrent` check is composed with the extraction snapshot;
-caller failures propagate when the snapshot is current. Running hooks and
-diagnostics already delivered before invalidation are not rolled back.
+caller failures, false returns, and invalid return types are terminal even when
+the check also changes extraction. Only internal snapshot invalidation retries.
+Running hooks and diagnostics already delivered before invalidation are not
+rolled back.
 
 This package defines no utility vocabulary or application-facing class API.
 

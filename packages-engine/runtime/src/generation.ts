@@ -26,6 +26,7 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
   let callerCheck: GenerateOptions<false>["isInputCurrent"];
   let capturedOptions = false;
   let callerFailure: { error: unknown } | undefined;
+  let callerReturnedInvalid = false;
 
   for (;;) {
     const config = generator.config;
@@ -50,7 +51,11 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
         value: () => {
           if (!isCurrent()) return false;
           try {
-            return callerCheck ? callerCheck() : true;
+            const current = callerCheck ? callerCheck() : true;
+            // Core validates the result; a caller rejection is terminal even
+            // when that same callback also invalidates extraction.
+            callerReturnedInvalid ||= current !== true;
+            return current;
           } catch (error) {
             callerFailure = { error };
             throw error;
@@ -65,7 +70,7 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
       return result;
     } catch (error) {
       if (callerFailure) throw callerFailure.error;
-      if (isCurrent()) throw error;
+      if (callerReturnedInvalid || isCurrent()) throw error;
     }
   }
 }
