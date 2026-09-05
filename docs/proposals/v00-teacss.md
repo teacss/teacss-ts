@@ -132,6 +132,9 @@ Unmatched output is silent by default. `unmatched: "warn" | "error"` enables
 near-miss diagnostics for candidates with a known or near-known prefix.
 Matched-but-empty and blocklisted tokens are excluded. Error mode reports the
 complete set before failing generation.
+Spelling suggestions retain declaration importance; editor quick fixes also
+retain the original condition chain. Diagnostic boundaries use the shared token
+parser, including comments inside literal values.
 
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths

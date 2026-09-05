@@ -1,4 +1,5 @@
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex } from "../regexp";
+import { parseClassToken } from "../token";
 import type { StaticRule } from "../types";
 
 /** The structural slice of a resolved config the suggestion index reads. */
@@ -40,26 +41,11 @@ const MIN_UNKNOWN_PREFIX_LENGTH = 3;
 const NON_TOKEN_SCHEMES = new Set(["about", "blob", "bun", "chrome", "data", "deno", "file", "ftp", "http", "https", "jsr", "mailto", "node", "npm", "tel", "urn", "vscode", "virtual", "ws", "wss"]);
 
 /**
- * Strip trailing `@…` condition chains: the base ends at the first `@` that
- * sits outside brackets, parentheses, and quotes.
+ * Strip trailing conditions using the shared token grammar, retaining `!`.
  */
 export function tokenConditionBase(token: string): string {
-  let depth = 0;
-  let quote: string | undefined;
-  for (let index = 0; index < token.length; index++) {
-    const character = token[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      continue;
-    }
-    if (character === '"' || character === "'") quote = character;
-    else if (character === "\\") index++;
-    else if (character === "[" || character === "(") depth++;
-    else if (character === "]" || character === ")") depth--;
-    else if (character === "@" && depth === 0) return token.slice(0, index);
-  }
-  return token;
+  const { body, important } = parseClassToken(token);
+  return important ? `${body}!` : body;
 }
 
 /**
@@ -218,7 +204,7 @@ function nearMissScore(written: string, candidate: string, gate: NearMissGate): 
  * near-known prefix is involved.
  */
 export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, options: { confirmedIntent?: boolean } = {}): string[] | undefined {
-  const base = tokenConditionBase(token);
+  const { body: base, important } = parseClassToken(token);
   const separator = base.indexOf(":");
   if (separator <= 0) return undefined;
   const prefix = base.slice(0, separator);
@@ -256,7 +242,7 @@ export function diagnoseUnmatchedToken(token: string, config: SuggestionSource, 
   for (const { suggestion } of ranked) {
     if (seen.has(suggestion) || suggestion === base) continue;
     seen.add(suggestion);
-    suggestions.push(suggestion);
+    suggestions.push(important ? `${suggestion}!` : suggestion);
     if (suggestions.length === MAX_SUGGESTIONS) break;
   }
   return suggestions;

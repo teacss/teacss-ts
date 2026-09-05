@@ -22,6 +22,13 @@ describe("token shape filter", () => {
     expect(tokenConditionBase("p:4")).toEqual("p:4");
   });
 
+  it("uses literal-aware condition boundaries and retains declaration importance", () => {
+    expect(tokenConditionBase("p:4!@hover")).toEqual("p:4!");
+    expect(tokenConditionBase("value:[/*]@*/bad]!@hover")).toEqual("value:[/*]@*/bad]!");
+    expect(tokenConditionBase("value:fn(/*)@*/bad)@focus")).toEqual("value:fn(/*)@*/bad)");
+    expect(tokenConditionBase('content:["!@"]@hover')).toEqual('content:["!@"]');
+  });
+
   it("diagnoses only prefix:value shapes", () => {
     expect(isTokenShaped("text-decoration-line:underline")).toEqual(true);
     expect(isTokenShaped("overscroll:contain@hover")).toEqual(true);
@@ -46,6 +53,12 @@ describe("bounded edit distance", () => {
 });
 
 describe("generate() diagnostics", () => {
+  it("retains importance in spelling suggestions while excluding conditions", async () => {
+    const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
+    const result = await generator.generate(["align-items:centerr!@hover"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([{ token: "align-items:centerr!@hover", suggestions: ["align-items:center!"] }]);
+  });
+
   it("diagnoses rejected values with frozen global and sticky rule matchers", async () => {
     const generator = await createGenerator({
       rules: [

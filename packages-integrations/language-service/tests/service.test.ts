@@ -785,6 +785,15 @@ it("returns quick fixes for unmatched-token suggestions", async () => {
   expect(actions[0].edit).toEqual({ changes: { [doc.uri]: [{ range: diagnostics[0].range, newText: "flex:1" }] } });
 });
 
+it("preserves importance and conditions when fixing a misspelled utility value", async () => {
+  const { root, service } = await sharedWorkspace();
+  const doc = makeDoc(root, '<div class="align-items:centerr!@hover@md" />');
+  const diagnostics = await service.getDiagnostics(doc);
+  const actions = await service.getCodeActions(doc, diagnostics);
+  expect((diagnostics[0].data as { suggestions: string[] }).suggestions[0]).toEqual("align-items:center!@hover@md");
+  expect(actions[0].edit).toEqual({ changes: { [doc.uri]: [{ range: diagnostics[0].range, newText: "align-items:center!@hover@md" }] } });
+});
+
 it("allows unmatched-token editor diagnostics to be disabled", async () => {
   const { root, service } = await sharedWorkspace();
   sharedSettings.unmatchedDiagnostics = false;
