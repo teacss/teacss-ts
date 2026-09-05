@@ -22,7 +22,7 @@
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
-import { consumeSelectorString, isValidTargetSelector } from "./utils/selector-target";
+import { consumeSelectorEscape, consumeSelectorString, isValidTargetSelector } from "./utils/selector-target";
 
 /** How an `@cond` segment is classified by its first character (after a NOT `!`). */
 export type ConditionKind =
@@ -126,8 +126,9 @@ function isSingleStructuralSelector(value: string): boolean {
   for (let index = 0; index < value.length; index++) {
     const char = value[index];
     if (char === "\\") {
-      if (index + 1 >= value.length || /[\n\r\f]/.test(value[index + 1])) return false;
-      index++;
+      const end = consumeSelectorEscape(value, index);
+      if (end === undefined) return false;
+      index = end - 1;
       continue;
     }
     if (char === "/" && value[index + 1] === "*") {

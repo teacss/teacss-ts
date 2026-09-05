@@ -44,6 +44,12 @@ function startsIdentifier(value: string, index: number): boolean {
   return isIdentifierStartCharacter(character);
 }
 
+/** Consume one non-string CSS escape, including a hex escape's whitespace terminator. */
+export function consumeSelectorEscape(value: string, start: number): number | undefined {
+  const escaped = /^(?:[\da-f]{1,6}(?:\r\n|[ \t\n\r\f])?|[^\n\r\f])/i.exec(value.slice(start + 1));
+  return escaped ? start + 1 + escaped[0].length : undefined;
+}
+
 /** Consume a possibly escaped identifier, returning the index after it. */
 export function consumeIdentifier(value: string, start: number): number | undefined {
   let index = start;
@@ -51,8 +57,9 @@ export function consumeIdentifier(value: string, start: number): number | undefi
 
   while (index < value.length) {
     if (value[index] === "\\") {
-      if (/[\n\r\f]/.test(value[index + 1])) return;
-      index += 2;
+      const end = consumeSelectorEscape(value, index);
+      if (end === undefined) return;
+      index = end;
       continue;
     }
     if (!isNameCharacter(value[index])) break;
@@ -84,8 +91,9 @@ function consumeBalanced(value: string, start: number, open: string, close: stri
   for (let index = start; index < value.length; index++) {
     const character = value[index];
     if (character === "\\") {
-      if (/[\n\r\f]/.test(value[index + 1])) return;
-      index++;
+      const end = consumeSelectorEscape(value, index);
+      if (end === undefined) return;
+      index = end - 1;
     } else if (character === "/" && value[index + 1] === "*") {
       const end = value.indexOf("*/", index + 2);
       if (end === -1) return;

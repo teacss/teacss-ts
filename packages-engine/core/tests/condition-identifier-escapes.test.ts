@@ -33,6 +33,15 @@ it("preserves valid escapes and quoted string continuations", () => {
   expect(resolveConditions(parseConditions([".a/*\\\r\n*/"])).unresolved).toEqual([]);
 });
 
+it("consumes identifier hex terminators but rejects incomplete escapes and extra whitespace", () => {
+  expect(isValidTargetSelector(String.raw`.a\000062 c`)).toEqual(true);
+  expect(isValidTargetSelector(".a\\62\r\nc")).toEqual(true);
+  expect(isValidPseudoClassSequence(String.raw`:ho\76 er`)).toEqual(true);
+  expect(isValidTargetSelector(String.raw`.a\000062  c`)).toEqual(false);
+  expect(isValidTargetSelector(".name\\")).toEqual(false);
+  expect(isValidPseudoClassSequence(":hover\\")).toEqual(false);
+});
+
 it("does not merge invalid identifier escapes into valid generated rules", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],

@@ -88,6 +88,11 @@ remain supported.
 Pseudo-element names must start CSS identifiers. Invalid starts such as `@::5`,
 `@::-5`, and `@::-` leave structural tokens unmatched; non-ASCII and escaped
 starts remain supported without a preset vocabulary whitelist.
+Legacy pseudo-elements and supported functional chains are identified by decoded
+CSS names, preserving original spelling in output. Escapes and comments between
+the colon and name cannot bypass the pseudo-element count or canonical placement.
+Hex escapes consume at most six digits and one optional CSS whitespace terminator
+(including CRLF as one); additional top-level whitespace remains invalid.
 Structural whitespace checks use CSS whitespace, not JavaScript `\s`, preserving
 non-ASCII identifier characters such as NBSP in subject and target conditions.
 Quoted structural strings reject raw CSS newlines (LF, CR, form feed), but retain

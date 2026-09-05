@@ -1,18 +1,10 @@
 import { consumeIdentifier, isValidPseudoClassSequence } from "./utils/selector-target";
 
-const LEGACY_PSEUDO_ELEMENTS = [":before", ":after", ":first-line", ":first-letter"] as const;
-
-function isIdentifierContinuation(char: string | undefined): boolean {
-  if (!char) return false;
-  const codePoint = char.codePointAt(0);
-  return char === "-" || char === "_" || char === "\\" || (codePoint !== undefined && ((codePoint >= 48 && codePoint <= 57) || (codePoint >= 65 && codePoint <= 90) || (codePoint >= 97 && codePoint <= 122) || codePoint >= 0x80));
-}
+const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
 
 function isLegacyPseudoElement(value: string, index: number): boolean {
-  for (const pseudoElement of LEGACY_PSEUDO_ELEMENTS) {
-    if (value.slice(index, index + pseudoElement.length).toLowerCase() === pseudoElement && !isIdentifierContinuation(value[index + pseudoElement.length])) return true;
-  }
-  return false;
+  const token = pseudoElementName(value, index);
+  return token !== undefined && LEGACY_PSEUDO_ELEMENTS.has(token.name);
 }
 
 function scanTopLevelPseudoElements(value: string, visit: (index: number) => boolean): void {
@@ -95,7 +87,14 @@ function pseudoElementName(value: string, index: number): { end: number; name: s
   }
 
   const end = consumeIdentifier(value, cursor);
-  return end === undefined ? undefined : { end, name: value.slice(cursor, end).toLowerCase() };
+  if (end === undefined) return;
+  // Decode only for identity checks; selectors retain their authored spelling.
+  const name = value.slice(cursor, end).replace(/\\([\da-f]{1,6})(?:\r\n|[ \t\n\r\f])?|\\([^\n\r\f])/gi, (_, hex: string | undefined, escaped: string) => {
+    if (!hex) return escaped;
+    const code = Number.parseInt(hex, 16);
+    return String.fromCodePoint(code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? 0xfffd : code);
+  });
+  return { end, name: name.toLowerCase() };
 }
 
 function nonEmptyFunctionalArgument(value: string, open: number, before: number, allowPseudoClasses: boolean): boolean {

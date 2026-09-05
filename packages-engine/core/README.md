@@ -122,6 +122,11 @@ attribute values such as `[title=""]` remain supported.
 Pseudo-element names must start CSS identifiers: `@::5`, `@::-5`, and `@::-`
 remain unmatched, including on subject and target conditions. Names are not
 restricted to a preset vocabulary; non-ASCII and escaped starts are supported.
+Escaped legacy names such as `:bef\ore` keep their pseudo-element role and
+per-token limit. Functional `::part()` / `::slotted()` chains compare decoded
+names too, while emitted selectors preserve the authored spelling. Identifier
+hex escapes consume at most six digits and one optional CSS whitespace terminator
+(CRLF counts as one); extra top-level whitespace remains invalid.
 Structural identifiers preserve non-ASCII characters such as NBSP; JavaScript
 whitespace is not interchangeable with CSS whitespace during selector validation.
 Quoted structural strings reject raw LF, CR, and form-feed characters, while
