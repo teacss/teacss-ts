@@ -69,11 +69,9 @@ cn("p:2", "p-x:4!");
 ```
 
 The important inline-axis override cannot erase the surviving block-axis
-padding. Official icon tokens merge as one icon family; the bare-name reset
-profiles, the directional marks (`chevron-*`, `triangle-*`), and bare
-`theme-*` classes each form one opaque family, independent from ordinary
-utilities and each other — a later member replaces an earlier one under the
-same condition sequence.
+padding. Official icon tokens merge as one icon family, while bare
+`theme-*` classes form another. Shortcuts are vocabulary outside the
+official merger and remain opaque unless an integration adds its own plugin.
 
 `cn` merges syntax; it does not generate CSS or validate values:
 
@@ -101,10 +99,12 @@ const badge = recipe({
   defaultVariants: {
     tone: "ready",
   },
-  compoundVariants: [{
-    tone: "ready",
-    className: "font-weight:7x",
-  }],
+  compoundVariants: [
+    {
+      tone: "ready",
+      className: "font-weight:7x",
+    },
+  ],
 });
 
 badge({
@@ -230,13 +230,9 @@ recipe call itself accepts shared selections only.
 ## Component Types
 
 ```ts
-type NoticeProps =
-  VariantProps<typeof notice> & ClassProp;
+type NoticeProps = VariantProps<typeof notice> & ClassProp;
 
-function noticeClassName({
-  className,
-  ...variants
-}: NoticeProps) {
+function noticeClassName({ className, ...variants }: NoticeProps) {
   return notice(variants).frame({ className });
 }
 ```
