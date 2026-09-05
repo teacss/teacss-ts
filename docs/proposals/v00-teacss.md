@@ -85,6 +85,10 @@ conditions. An unresolved condition leaves the complete token unmatched.
 Subject class/id conditions reject invalid identifiers and incomplete compounds,
 including negated forms and prefixes before pseudo-elements; escaped identifiers
 remain supported.
+Structural whitespace checks use CSS whitespace, not JavaScript `\s`, preserving
+non-ASCII identifier characters such as NBSP in subject and target conditions.
+Quoted structural strings reject raw CSS newlines (LF, CR, form feed), but retain
+escaped line continuations, including CRLF as a single normalized newline.
 Condition splitting preserves CSS escapes and block comments outside brackets,
 so escaped `@` or punctuation inside comments cannot create condition boundaries.
 Supported `::part()` / `::slotted()` pseudo-element chains also allow intervening

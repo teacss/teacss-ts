@@ -223,7 +223,7 @@ e.g. `{ containers: { sm: "30rem", card: "20rem" } }` enables
 
 ## Subject, Target, and Pseudo-elements
 
-Add a class or ID to the subject with `@.is-active` or `@#main`.
+Subject class/ID: `@.is-active` / `@#main`.
 
 Target forms:
 
@@ -234,10 +234,11 @@ Target forms:
 | `@+span` | next sibling |
 | `@~span` | subsequent siblings |
 
-Target identifiers follow CSS syntax. Invalid: `@>-`, `@_-5`, `@+.-`,
+Identifiers allow non-ASCII, including NBSP. Invalid: `@>-`, `@_-5`, `@+.-`,
 `@~a.-`, `@_5`. Valid: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
-Subject/target attributes reject empty, CSS-whitespace-only, or comment-only
-contents (`@.active[]`, `@_[]`, `@>li[/**/]`), but allow `[title=""]` values.
+Attributes reject empty or CSS-whitespace/comment-only contents
+(`@.active[]`, `@_[]`, `@>li[/**/]`), but allow `[title=""]` values.
+Quoted strings require escaping CSS newlines.
 
 Keep target-owned state inside the target segment:
 

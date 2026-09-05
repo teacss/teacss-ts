@@ -62,25 +62,38 @@ function consumeIdentifier(value: string, start: number): number | undefined {
   return index > start ? index : undefined;
 }
 
+/** Internal quoted-string scanner; callers have already checked the opening quote. */
+export function consumeSelectorString(value: string, start: number): number | undefined {
+  const quote = value[start];
+  for (let index = start + 1; index < value.length; index++) {
+    const character = value[index];
+    if (character === quote) return index + 1;
+    if (character === "\\") {
+      // Consume one bounded escape, never backtrack across the entire string.
+      // Hex escapes allow one CSS whitespace terminator; CRLF counts as one.
+      const escaped = /^(?:[\da-f]{1,6}(?:\r\n|[ \t\n\r\f])?|\r\n|[\s\S])/i.exec(value.slice(index + 1));
+      if (!escaped) return;
+      index += escaped[0].length;
+    } else if (/[\n\r\f]/.test(character)) return;
+  }
+}
+
 /** Consume a balanced `(…)` or `[…]` region, returning the index after it. */
 function consumeBalanced(value: string, start: number, open: string, close: string): number | undefined {
   if (value[start] !== open) return;
   let depth = 0;
-  let quote: string | undefined;
   for (let index = start; index < value.length; index++) {
     const character = value[index];
-    if (quote) {
-      if (character === "\\") index++;
-      else if (character === quote) quote = undefined;
-      continue;
-    }
     if (character === "\\") index++;
     else if (character === "/" && value[index + 1] === "*") {
       const end = value.indexOf("*/", index + 2);
       if (end === -1) return;
       index = end + 1;
-    } else if (character === '"' || character === "'") quote = character;
-    else if (character === open) depth++;
+    } else if (character === '"' || character === "'") {
+      const end = consumeSelectorString(value, index);
+      if (end === undefined) return;
+      index = end - 1;
+    } else if (character === open) depth++;
     else if (character === close && --depth === 0) return index + 1;
   }
 }

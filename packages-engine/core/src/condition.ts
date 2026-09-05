@@ -22,7 +22,7 @@
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
-import { isValidTargetSelector } from "./utils/selector-target";
+import { consumeSelectorString, isValidTargetSelector } from "./utils/selector-target";
 
 /** How an `@cond` segment is classified by its first character (after a NOT `!`). */
 export type ConditionKind =
@@ -122,19 +122,9 @@ export type ConditionResolver = (cond: ParsedCondition, ctx: ConditionResolveCon
 
 function isSingleStructuralSelector(value: string): boolean {
   const delimiters: ("[" | "(")[] = [];
-  let quote: string | undefined;
 
   for (let index = 0; index < value.length; index++) {
     const char = value[index];
-    if (quote) {
-      if (char === "\\") {
-        if (index + 1 >= value.length) return false;
-        index++;
-      } else if (char === quote) {
-        quote = undefined;
-      }
-      continue;
-    }
     if (char === "\\") {
       if (index + 1 >= value.length) return false;
       index++;
@@ -147,29 +137,24 @@ function isSingleStructuralSelector(value: string): boolean {
       continue;
     }
     if (char === '"' || char === "'") {
-      quote = char;
+      const end = consumeSelectorString(value, index);
+      if (end === undefined) return false;
+      index = end - 1;
       continue;
     }
-    if (char === "[") {
+    if (char === "[" || char === "(") {
       delimiters.push(char);
       continue;
     }
-    if (char === "]") {
-      if (delimiters.pop() !== "[") return false;
+    if (char === "]" || char === ")") {
+      if (delimiters.pop() !== (char === "]" ? "[" : "(")) return false;
       continue;
     }
-    if (char === "(") {
-      delimiters.push(char);
-      continue;
-    }
-    if (char === ")") {
-      if (delimiters.pop() !== "(") return false;
-      continue;
-    }
-    if (delimiters.length === 0 && (char === "," || char === ";" || char === "{" || char === "}" || char === ">" || char === "+" || char === "~" || /\s/.test(char))) return false;
+    // CSS whitespace excludes non-ASCII identifier characters such as NBSP.
+    if (delimiters.length === 0 && /[,;{}>+~ \t\n\r\f]/.test(char)) return false;
   }
 
-  return quote === undefined && delimiters.length === 0;
+  return delimiters.length === 0;
 }
 
 function isInvalidStructuralCondition(cond: ParsedCondition): boolean {
