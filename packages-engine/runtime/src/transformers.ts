@@ -35,21 +35,18 @@ function composeSourceMaps(maps: EncodedSourceMap[], original: string): EncodedS
 function transformResult(code: string, createMap: () => EncodedSourceMap) {
   let map: EncodedSourceMap | undefined;
   let mapFactory: (() => EncodedSourceMap) | undefined = createMap;
-  let mapResolved = false;
   return {
     code,
     get map() {
-      if (!mapResolved) {
-        map = mapFactory!();
+      if (mapFactory) {
+        map = mapFactory();
         mapFactory = undefined;
-        mapResolved = true;
       }
       return map!;
     },
     set map(value) {
       map = value;
       mapFactory = undefined;
-      mapResolved = true;
     },
   };
 }
@@ -82,6 +79,10 @@ function selectTransformers(transformerContext: TeacssPluginContext, enforce: So
   return (transformerContext.generator.config.transformers ?? []).filter((transformer) => (transformer.enforce || "default") === enforce);
 }
 
+function throwSkipRestoreError(id: string): never {
+  throw new Error(`Failed to restore skipped source in "${id}"`);
+}
+
 async function runSelectedTransformers(transformerContext: TeacssPluginContext, transformers: readonly SourceCodeTransformer[], original: string, id: string) {
   if (!transformers.length) return;
 
@@ -108,9 +109,9 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
     await t.transform(s, id, transformerContext);
     if (s.hasChanged()) {
       const activeSkipRegions = skipRegions!;
-      if (hasUnsafeSkipEdits(s, activeSkipRegions)) throw new Error(`Failed to restore skipped source in "${id}"`);
+      if (hasUnsafeSkipEdits(s, activeSkipRegions)) throwSkipRestoreError(id);
       const changed = s.clone();
-      if (hasPartialSkipRelocation(s, activeSkipRegions, activeSkipMap)) throw new Error(`Failed to restore skipped source in "${id}"`);
+      if (hasPartialSkipRelocation(s, activeSkipRegions, activeSkipMap)) throwSkipRestoreError(id);
       let restored;
       if (canResetSkippedRegions(s, activeSkipRegions)) {
         const removed = findRemovedSkipRegions(s, activeSkipRegions);
@@ -130,7 +131,7 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
       } else {
         restored = createSkipRestore(changed.toString(), activeSkipMap);
       }
-      if (!restoresEverySkipRegion(restored, activeSkipRegions)) throw new Error(`Failed to restore skipped source in "${id}"`);
+      if (!restoresEverySkipRegion(restored, activeSkipRegions)) throwSkipRestoreError(id);
       code = restored.code;
       const normalizer = restored.normalizer;
       createMaps ??= [];

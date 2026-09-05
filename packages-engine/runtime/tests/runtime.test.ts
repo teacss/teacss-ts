@@ -4287,6 +4287,37 @@ describe("applyTransformers", () => {
     expect(result?.map.mappings).toEqual(expectedMappings);
   });
 
+  it("retries lazy source-map generation after its factory throws", async () => {
+    const generateMap = spyOn(MagicString.prototype, "generateMap").mockImplementationOnce(() => {
+      throw new Error("mapping failed");
+    });
+    try {
+      const result = (await applyTransformerPipeline(ctxWith([{ transform: (code: MagicString) => code.append("!") }]), "a", "a.ts"))!;
+      expect(() => result.map).toThrow("mapping failed");
+      const recovered = result.map;
+
+      expect(recovered.sourcesContent).toEqual(["a"]);
+      expect(result.map === recovered).toEqual(true);
+      expect(generateMap.mock.calls.length).toEqual(2);
+    } finally {
+      generateMap.mockRestore();
+    }
+  });
+
+  it("accepts a replacement source map before the lazy factory is called", async () => {
+    const generateMap = spyOn(MagicString.prototype, "generateMap");
+    try {
+      const result = (await applyTransformerPipeline(ctxWith([{ transform: (code: MagicString) => code.append("!") }]), "a", "a.ts"))!;
+      const replacement = { version: 3 as const, names: [], sources: ["replacement"], sourcesContent: ["replacement"], mappings: "" };
+      result.map = replacement;
+
+      expect(result.map === replacement).toEqual(true);
+      expect(generateMap.mock.calls.length).toEqual(0);
+    } finally {
+      generateMap.mockRestore();
+    }
+  });
+
   it("stops after a transformer introduces the ignore marker", async () => {
     const calls: string[] = [];
     const result = await replayTransformerPipeline(
