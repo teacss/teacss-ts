@@ -535,17 +535,16 @@ function expandInputGroups<T extends Set<string> | CountableSet<string>>(tokens:
 // browsers reject other vendors' pseudos — merging a vendor-prefixed selector
 // with a plain one silently drops the plain rule. Such selectors never merge.
 // Skips escaped class-name text (`\:\:-moz-…`), matching only a real pseudo
-// position: an unescaped `:` or `::` followed by `-` and a letter, exactly the
-// former `/(?<!\\)::?-[a-zA-Z]/` — hand-rolled because the lookbehind scan
-// dominated CSS emission in profiles.
+// position: an unescaped `:` followed by `-` and a letter (also the second
+// colon in `::`). Backslashes escape in pairs, so only an odd preceding run
+// escapes the colon. Search candidate positions rather than scanning each byte.
 function hasFragileVendorPseudo(selector: string): boolean {
-  for (let index = selector.indexOf(":"); index !== -1; index = selector.indexOf(":", index + 1)) {
-    if (index > 0 && selector[index - 1] === "\\") continue;
-    let next = index + 1;
-    if (selector.charCodeAt(next) === 58 /* ":" */) next++;
-    if (selector.charCodeAt(next) !== 45 /* "-" */) continue;
-    const code = selector.charCodeAt(next + 1) | 32;
-    if (code >= 97 /* "a" */ && code <= 122 /* "z" */) return true;
+  for (let index = selector.indexOf(":-"); index !== -1; index = selector.indexOf(":-", index + 2)) {
+    const code = selector.charCodeAt(index + 2) | 32;
+    if (code < 97 /* "a" */ || code > 122 /* "z" */) continue;
+    let start = index;
+    while (start > 0 && selector[start - 1] === "\\") start--;
+    if ((index - start) % 2 === 0) return true;
   }
   return false;
 }

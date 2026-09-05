@@ -235,7 +235,8 @@ order for custom rule and preflight layers. Unused configured layers remain in
 the declaration, including for partial `getLayers()` reads; aliases and `null`
 opt-outs still apply. Equal rule bodies can merge
 selectors, except vendor-prefixed pseudo selectors, which stay isolated so one
-unsupported selector cannot invalidate another.
+unsupported selector cannot invalidate another. This check distinguishes escaped
+class-name text from real pseudos after paired backslashes.
 
 Unmatched output is silent by default. `unmatched: "warn" | "error"` enables
 near-miss diagnostics for candidates with a known or near-known prefix.

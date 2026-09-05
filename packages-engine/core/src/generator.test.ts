@@ -4163,6 +4163,33 @@ test("vendor-prefixed pseudo selectors never join a merged selector list", async
   expect(plain).toEqual(".a,.a\\@before::before{color:red;}");
 });
 
+test("vendor pseudo-classes after escaped backslashes stay separate", async () => {
+  const generator = await createGenerator({
+    mergeSelectors: true,
+    rules: [
+      ["a", { color: "red" }],
+      ["b", { color: "red" }],
+    ],
+    variants: [(matcher) => (matcher === "a" ? { matcher, selector: () => String.raw`.a\\:-moz-focusring` } : undefined)],
+  });
+
+  const css = (await generator.generate(["a", "b"], { minify: true, preflights: false })).css;
+  expect(css).toEqual(String.raw`.a\\:-moz-focusring{color:red;}.b{color:red;}`);
+});
+
+test("escaped vendor-pseudo text after a literal backslash still merges", async () => {
+  const generator = await createGenerator({
+    mergeSelectors: true,
+    rules: [
+      [String.raw`a\:-moz-focusring`, { color: "red" }],
+      ["b", { color: "red" }],
+    ],
+  });
+
+  const css = (await generator.generate([String.raw`a\:-moz-focusring`, "b"], { minify: true, preflights: false })).css;
+  expect(css).toEqual(String.raw`.a\\\:-moz-focusring,.b{color:red;}`);
+});
+
 test("escaped vendor-pseudo text inside a class name alone still merges", async () => {
   const generator = await createGenerator({
     mergeSelectors: true,

@@ -77,6 +77,10 @@ not become an additional unhandled rejection. Re-extract before starting another
 call. Omitting it preserves existing behavior. This is not cancellation of
 running hooks or rollback of diagnostics already delivered while the input was current.
 
+Selector merging isolates vendor-prefixed pseudo selectors, including those
+following escaped backslashes, so unsupported pseudos cannot invalidate ordinary
+selectors. Escaped pseudo-like text inside class names can still merge.
+
 The experimental `scope` generation option accepts a selector or selector list:
 `{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,
 preserving each scope arm's specificity. It does not style the roots themselves.
