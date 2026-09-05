@@ -57,9 +57,10 @@ generation boundaries, including config retries and diagnostic publication.
 It must be synchronous and side-effect-free: `false` rejects with
 `Error("[@teacss/core] Generation input is no longer current.")`; callback errors
 propagate, and invalid callback types or non-boolean results reject with
-`TypeError`. Re-extract before starting another call. Omitting it preserves the
-existing behavior. This is not cancellation of running hooks or rollback of
-diagnostics already delivered while the input was current.
+`TypeError`. An accidentally asynchronous check's rejection is observed; it does
+not become an additional unhandled rejection. Re-extract before starting another
+call. Omitting it preserves existing behavior. This is not cancellation of
+running hooks or rollback of diagnostics already delivered while the input was current.
 
 The experimental `scope` generation option accepts a selector or selector list:
 `{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,

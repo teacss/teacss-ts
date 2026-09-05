@@ -1906,10 +1906,10 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   applyExtractors(code: string, id?: string, extracted?: Set<string>): Promise<Set<string>>;
   applyExtractors(code: string, id?: string, extracted?: CountableSet<string>): Promise<CountableSet<string>>;
   async applyExtractors(code: string, id?: string, extracted: Set<string> | CountableSet<string> = new Set<string>()): Promise<Set<string> | CountableSet<string>> {
-    return this.applyExtractorsCurrent(code, id, extracted, false);
+    return this.applyExtractorsCurrent(code, id, extracted);
   }
 
-  private async applyExtractorsCurrent(code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>, _retrying: boolean): Promise<Set<string> | CountableSet<string>> {
+  private async applyExtractorsCurrent(code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>): Promise<Set<string> | CountableSet<string>> {
     await this.ensureInitialized();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
     const config = this.config;
@@ -1921,11 +1921,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       result = await this.applyExtractorsForConfig(config, code, id, working);
     } catch (error) {
       if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
-      if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted, true);
+      if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted);
       throw error;
     }
     if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
-    if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted, true);
+    if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.applyExtractorsCurrent(code, id, extracted);
     applyExtractedSetDelta(extracted, baseline, result);
     return extracted;
   }
@@ -1985,12 +1985,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     const generationCall = this._startingGenerationParse > 0;
-    const result = await this.parseTokenInternal(raw, alias, generationCall, false, this._startingInputCheck);
+    const result = await this.parseTokenInternal(raw, alias, generationCall, this._startingInputCheck);
     if (!generationCall && result?.length === 0 && this._emptyStaticPayloads.has(result)) return undefined;
     return result && !generationCall ? this.copyValidatedStringifiedUtils(result, true) : result;
   }
 
-  private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, _retrying: boolean, checkInput?: () => void): Promise<StringifiedUtil<Theme>[] | undefined | null> {
+  private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, checkInput?: () => void): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     await this.ensureInitialized();
     checkInput?.();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable && !generationCall);
@@ -2003,7 +2003,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
       return isStale();
     };
-    const retry = () => this.parseTokenInternal(raw, alias, generationCall, true, checkInput);
+    const retry = () => this.parseTokenInternal(raw, alias, generationCall, checkInput);
 
     if (cacheReliable && this.blocked.has(raw)) {
       addBoundedSetValue(this.blocked, raw);
@@ -2199,17 +2199,22 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             if (inputFailure) throw inputFailure.error;
             try {
               const current = isInputCurrent();
-              if (typeof current !== "boolean") throw new TypeError("[@teacss/core] isInputCurrent must return a boolean synchronously.");
+              if (typeof current !== "boolean") {
+                // Reject async checks without leaving their eventual failures
+                // unobserved after generation has reported the contract error.
+                void Promise.resolve(current).catch(noop);
+                throw new TypeError("[@teacss/core] isInputCurrent must return a boolean synchronously.");
+              }
               if (!current) throw new Error("[@teacss/core] Generation input is no longer current.");
             } catch (error) {
               inputFailure = { error };
               throw error;
             }
           };
-    return this.generateInternal(input, options, false, collectionGeneration, checkInput);
+    return this.generateInternal(input, options, collectionGeneration, checkInput);
   }
 
-  private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, _retrying: boolean, collectionGeneration: number | undefined, checkInput?: () => void): Promise<GenerateResult<unknown>> {
+  private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, collectionGeneration: number | undefined, checkInput?: () => void): Promise<GenerateResult<unknown>> {
     await this.ensureInitialized();
     checkInput?.();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
@@ -2238,7 +2243,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const safelist = safelistOption === undefined ? true : safelistOption;
     const minify = minifyOption === undefined ? false : minifyOption;
     const extendedInfo = extendedInfoOption === undefined ? false : extendedInfoOption;
-    const retry = () => this.generateInternal(input, options, true, collectionGeneration, checkInput);
+    const retry = () => this.generateInternal(input, options, collectionGeneration, checkInput);
     validateTokenConcurrency(tokenConcurrency);
 
     let tokens: Set<string> | CountableSet<string>;
@@ -2498,10 +2503,10 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async matchVariants(raw: string, current?: string): Promise<readonly VariantMatchedResult<Theme>[]> {
-    return this.matchVariantsCurrent(raw, current, false);
+    return this.matchVariantsCurrent(raw, current);
   }
 
-  private async matchVariantsCurrent(raw: string, current: string | undefined, _retrying: boolean): Promise<readonly VariantMatchedResult<Theme>[]> {
+  private async matchVariantsCurrent(raw: string, current: string | undefined): Promise<readonly VariantMatchedResult<Theme>[]> {
     await this.ensureInitialized();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
     const config = this.config;
@@ -2511,11 +2516,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       result = await this.matchVariantsForConfig(raw, current, config);
     } catch (error) {
       if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
-      if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current, true);
+      if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current);
       throw error;
     }
     if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
-    if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current, true);
+    if (this.config !== config || this._runtimeRevision !== runtimeRevision) return this.matchVariantsCurrent(raw, current);
     return result;
   }
 

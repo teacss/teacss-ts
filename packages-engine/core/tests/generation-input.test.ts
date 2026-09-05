@@ -1,6 +1,38 @@
 import { expect, spyOn, test } from "bun:test";
 import { createGenerator, type GenerateOptions } from "../src";
 
+test("rejects asynchronous input checks without orphaning their failures", async () => {
+  const child = Bun.spawn(
+    [
+      process.execPath,
+      "--eval",
+      `
+      import { createGenerator } from ${JSON.stringify(new URL("../src/index.ts", import.meta.url).href)};
+      const unhandled = [];
+      process.on("unhandledRejection", (error) => unhandled.push(error.message));
+      const generator = await createGenerator();
+      let message;
+      try {
+        await generator.generate([], {
+          async isInputCurrent() {
+            await Promise.resolve();
+            throw new Error("asynchronous input failure");
+          },
+        });
+      } catch (error) { message = error.message; }
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      console.log(JSON.stringify({ message, unhandled }));
+    `,
+    ],
+    { stdout: "pipe", stderr: "pipe" },
+  );
+  const output = await new Response(child.stdout).text();
+  const errors = await new Response(child.stderr).text();
+  expect(await child.exited).toEqual(0);
+  expect(errors).toEqual("");
+  expect(JSON.parse(output)).toEqual({ message: "[@teacss/core] isInputCurrent must return a boolean synchronously.", unhandled: [] });
+});
+
 test("validates the input checker contract", async () => {
   const generator = await createGenerator();
   await expect(generator.generate([], { isInputCurrent: true } as unknown as GenerateOptions<false>)).rejects.toThrow("isInputCurrent must be a function");

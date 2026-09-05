@@ -213,8 +213,10 @@ publication (including shortcut warnings). It must be synchronous and
 side-effect-free. False rejects with
 `Error("[@teacss/core] Generation input is no longer current.")`; callback errors
 propagate and invalid callback types or non-boolean returns reject with
-`TypeError`. Failure is terminal for that call; adapters must refresh external
-input before generating again. Checks are isolated between concurrent calls.
+`TypeError`. Rejected asynchronous checks are observed without emitting an
+additional unhandled rejection. Failure is terminal for that call; adapters must
+refresh external input before generating again. Checks are isolated between
+concurrent calls.
 Omission preserves existing behavior; running hooks and already-delivered
 diagnostics are not canceled or rolled back.
 
