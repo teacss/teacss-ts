@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from "bun:test";
 import { comparableWidth, compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
-import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, StringifiedUtil, VariantMatchedResult } from "./types";
+import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, RuleContext, StringifiedUtil, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
 
 test("does not merge an extractor accumulator into itself", async () => {
@@ -673,6 +673,37 @@ test("parseToken results cannot mutate cached utility tuples", async () => {
   expect(result.getLayer("injected")).toEqual("");
 });
 
+test("parseToken context copies retain their original rule configuration after reload", async () => {
+  const generator = await createGenerator({ details: true, rules: [["probe", { color: "red" }]] });
+  const context = (await generator.parseToken("probe"))![0][5]!;
+  await generator.setConfig({ details: true, rules: [["probe", { color: "blue" }]] });
+
+  const parsed = await generator.parseUtil("probe", context);
+
+  expect(generator.stringifyUtil(parsed?.[0], context)?.[0][2]).toEqual("color:red;");
+  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:blue;}");
+});
+
+test("extended-info context copies use the same postprocessors as their constructCSS callback", async () => {
+  const generator = await createGenerator({
+    details: true,
+    rules: [["probe", { color: "red" }]],
+    postprocess: (util) => {
+      util.entries.push(["--config", "old"]);
+    },
+  });
+  const result = await generator.generate(["probe"], { extendedInfo: true, preflights: false });
+  const context = result.matched.get("probe")!.data[0][5]!;
+  await generator.setConfig({
+    postprocess: (util) => {
+      util.entries.push(["--config", "new"]);
+    },
+  });
+
+  expect(context.constructCSS({ color: "red" })).toEqual(".probe{color:red;--config:old;}");
+  expect(generator.constructCustomCSS(context, { color: "red" })).toEqual(".probe{color:red;--config:old;}");
+});
+
 test("extended-info data cannot mutate the generated sheet or parse cache", async () => {
   const generator = await createGenerator({
     rules: [["probe", { color: "red" }, { layer: "original" }]],
@@ -720,6 +751,28 @@ test("preflight generated metadata cannot mutate the generated sheet or parse ca
 
   expect(first.css).toEqual(".probe{color:red;}");
   expect(second.css).toEqual(".probe{color:red;}");
+});
+
+test("preflight context copies retain their rule configuration after reload", async () => {
+  let context: RuleContext | undefined;
+  const generator = await createGenerator({
+    details: true,
+    rules: [["probe", { color: "red" }]],
+    preflights: [
+      {
+        getCSS(preflight) {
+          context = preflight.generated?.[0][5];
+          return "";
+        },
+      },
+    ],
+  });
+  await generator.generate(["probe"]);
+  await generator.setConfig({ details: true, rules: [["probe", { color: "blue" }]] });
+
+  const parsed = await generator.parseUtil("probe", context!);
+
+  expect(generator.stringifyUtil(parsed?.[0], context)?.[0][2]).toEqual("color:red;");
 });
 
 test("public sparse cache payloads ignore inherited entries", async () => {

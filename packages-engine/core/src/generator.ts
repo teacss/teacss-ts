@@ -1706,6 +1706,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         }
       : undefined;
     if (sourceContext && context) {
+      this._contextConfigs.set(context, this.getContextConfig(sourceContext));
       if (Object.hasOwn(sourceContext, "rules")) context.rules = sourceContext.rules ? clone(toArray(sourceContext.rules)) : sourceContext.rules;
       else delete context.rules;
       if (Object.hasOwn(sourceContext, "shortcuts")) context.shortcuts = sourceContext.shortcuts ? clone(toArray(sourceContext.shortcuts)) : sourceContext.shortcuts;

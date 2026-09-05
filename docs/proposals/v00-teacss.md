@@ -182,6 +182,9 @@ variant reloads cannot mix old rules with new postprocessors.
 Condition descriptor caches separate retained old configurations from the live
 configuration revision, including cached unresolved conditions. Parsing either
 configuration cannot populate or consume the other's descriptors.
+Consumer-facing context copies in parsed tokens, extended-info data, and
+preflight utilities preserve their source configuration binding; reusing them
+after a reload cannot mix old context callbacks with new rules or postprocessors.
 
 Functional `symbols.variants` callbacks receive a private handler array for the
 current rule output. List edits cannot change the matched context or sibling

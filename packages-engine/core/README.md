@@ -102,6 +102,8 @@ variant replaces the generator configuration in between.
 Retained contexts for an older configuration use a separate condition cache:
 neither resolved nor unrecognized conditions can leak between old and live
 configurations. Live configuration revisions still invalidate their cache.
+Copied contexts exposed by `parseToken()`, extended-info data, and preflight
+utilities retain that configuration binding when reused with Core methods.
 
 Variants and postprocessors may edit their declaration tuples in place without
 rewriting source rule bodies. Core isolates those inputs, including inline
