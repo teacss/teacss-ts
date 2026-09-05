@@ -48,7 +48,7 @@ export function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
       if (Object.hasOwn(rule, 2)) {
         if (!Reflect.set(rule, 2, meta)) throw new TypeError("Cannot assign rule metadata");
       } else {
-        Object.defineProperty(rule, 2, { configurable: true, enumerable: true, value: meta, writable: true });
+        defineOwnValue(rule, 2, meta);
       }
     }
     setRuleMetaValue(meta, "__index", index);
