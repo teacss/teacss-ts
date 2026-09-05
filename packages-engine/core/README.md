@@ -46,6 +46,10 @@ This does not reject or rewrite the authored CSS value.
 Width parsing accepts only CSS whitespace (space, tab, LF, CR, and form feed).
 Unicode spaces such as NBSP remain part of the input, so `768px` followed by
 NBSP is not silently treated as a valid pixel width or selected as a range bound.
+Negated media queries stay outside numeric width ordering, including CSS-escaped
+`not` keywords. Keyword checks use complete names, not fragments such as
+`not-feature`; comments and strings do not contribute negation. Escapes are
+decoded only for identity checks, without rewriting the emitted query.
 
 The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so

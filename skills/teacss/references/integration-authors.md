@@ -111,9 +111,8 @@ await resolveCssFunction(generator, node, (start, end) => source.slice(start, en
 - `resolveScreenQuery(name, theme)` returns the media condition for `md`,
   `lt-md`, or `at-md`-style breakpoint names.
 
-Match `generate()` ordering with
-`compareParentAtRules(generator.parentOrders, a, b)`.
-Widths with overflow or non-CSS spaces cannot compare.
+Use `compareParentAtRules(generator.parentOrders, a, b)` for CSS ordering.
+Negation (even escaped `not`) and unreadable widths are nonnumeric.
 
 Node-based adapters can reuse source aggregation:
 

@@ -231,6 +231,10 @@ Matched tokens preserve input order; CSS sorts by layer, parent, rule, and
 configured ordering. Width media queries emit after other at-rule parents for
 the mobile-first cascade. Only the current parent query's actual bounds affect
 width ordering; comments, quoted text, and nested parent queries do not.
+Negated queries are nonnumeric even when `not` uses CSS identifier escapes.
+Negation checks compare whole names, not fragments within names such as
+`not-feature`. Escape decoding never turns identifier data into width syntax,
+and the emitted query retains its authored spelling.
 Comparable widths include all small/large/dynamic logical viewport units and
 root-font units (`rex`, `rch`, `rcap`, `ric`). Each stays on its own scale for
 media ordering and `@screen at-*` bounds; no pixel ratio is assumed for them.

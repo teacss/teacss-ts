@@ -1,4 +1,4 @@
-import { consumeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
+import { consumeIdentifier, decodeIdentifier, isValidPseudoClassSequence, skipComments } from "./utils/selector-target";
 
 const LEGACY_PSEUDO_ELEMENTS = new Set(["before", "after", "first-line", "first-letter"]);
 
@@ -86,11 +86,7 @@ function pseudoElementName(value: string, index: number): { end: number; name: s
   const end = consumeIdentifier(value, cursor);
   if (end === undefined) return;
   // Decode only for identity checks; selectors retain their authored spelling.
-  const name = value.slice(cursor, end).replace(/\\([\da-f]{1,6})(?:\r\n|[ \t\n\r\f])?|\\([^\n\r\f])/gi, (_, hex: string | undefined, escaped: string) => {
-    if (!hex) return escaped;
-    const code = Number.parseInt(hex, 16);
-    return String.fromCodePoint(code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? 0xfffd : code);
-  });
+  const name = decodeIdentifier(value.slice(cursor, end));
   return { end, name: name.toLowerCase() };
 }
 

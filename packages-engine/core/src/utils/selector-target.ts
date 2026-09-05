@@ -68,6 +68,15 @@ export function consumeIdentifier(value: string, start: number): number | undefi
   return index > start ? index : undefined;
 }
 
+/** Decode identifier data for identity checks, never to reparse it as CSS syntax. */
+export function decodeIdentifier(value: string): string {
+  return value.replace(/\\([\da-f]{1,6})(?:\r\n|[ \t\n\r\f])?|\\([^\n\r\f])/gi, (_, hex: string | undefined, escaped: string) => {
+    if (!hex) return escaped;
+    const code = Number.parseInt(hex, 16);
+    return String.fromCodePoint(code === 0 || code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff) ? 0xfffd : code);
+  });
+}
+
 /** Internal quoted-string scanner; callers have already checked the opening quote. */
 export function consumeSelectorString(value: string, start: number): number | undefined {
   const quote = value[start];

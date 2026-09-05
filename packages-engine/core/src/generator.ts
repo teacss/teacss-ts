@@ -51,6 +51,7 @@ import type {
 } from "./types";
 import { BetterMap, CountableSet, clone, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isStaticRule, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
+import { decodeIdentifier } from "./utils/selector-target";
 import { diagnoseUnmatchedToken, isTokenShaped } from "./utils/unmatched-diagnostics";
 
 export const symbols: ControlSymbols = Object.freeze({
@@ -199,11 +200,22 @@ function mediaWidthSortKey(parent: string): ComparableWidth | null {
   // Reuse the structural chain splitter: a delimiter in a comment or string
   // is not a nested parent. Mask non-query text before looking for widths or
   // `not`; neither commented bounds nor quoted feature values affect ordering.
-  const head = splitParentChain(parent)[0].replace(/"(?:\\[\s\S]|[^"\\])*(?:"|$)|'(?:\\[\s\S]|[^'\\])*(?:'|$)|\/\*[\s\S]*?(?:\*\/|$)|\\[\s\S]/g, " ");
+  let negated = false;
+  let head = splitParentChain(parent)[0];
+  // Ordinary width queries have no identity or opaque text to scan.
+  if (/["'\\/]|not/i.test(head)) {
+    head = head.replace(/"(?:\\[\s\S]|[^"\\])*(?:"|$)|'(?:\\[\s\S]|[^'\\])*(?:'|$)|\/\*[\s\S]*?(?:\*\/|$)|((?:[-\w\u0080-\uffff]|\\(?:[\da-f]{1,6}(?:\r\n|[ \t\n\r\f])?|[^\n\r\f]))+)|\\[\s\S]/gi, (_match, identifier: string | undefined) => {
+      if (!identifier) return " ";
+      if (decodeIdentifier(identifier).toLowerCase() === "not") negated = true;
+      // Keep escape data opaque to width parsing: an escaped '(' is not a block,
+      // and an escaped leading digit is an identifier, not a numeric dimension.
+      return identifier.includes("\\") ? "_" : identifier;
+    });
+  }
   // `@container (min-width: …)` is not a media query, and `@media not (…)` matches
   // the complement of its width, so ordering either one by that number places it
   // wrong — and mixing them into the numeric group is what let the comparison cycle.
-  if (!/^@media(?=[ \t\n\r\f(])/i.test(head) || /\bnot\b/i.test(head)) return null;
+  if (!/^@media(?=[ \t\n\r\f(])/i.test(head) || negated) return null;
   // A prelude can carry several bounds, only some of them readable. Take the first
   // width that resolves rather than letting an unreadable one hide the rest.
   let maximum: ComparableWidth | null = null;
