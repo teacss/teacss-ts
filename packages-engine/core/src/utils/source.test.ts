@@ -205,6 +205,29 @@ describe("replaceAsync", () => {
     expect(result).toBe("a1@1 b2@4");
   });
 
+  it("preserves named captures, missing captures, offsets, and original input", async () => {
+    const result = await replaceAsync("a ab", /(?<letter>a)(b)?/g, async (_match, _letter, suffix, offset, input, groups) => `${groups.letter}:${suffix ?? "-"}:${offset}:${input.length}`);
+
+    expect(result).toEqual("a:-:0:4 a:b:2:4");
+  });
+
+  it("advances zero-width Unicode matches by code point while keeping UTF-16 offsets", async () => {
+    const result = await replaceAsync("😀a", /(?:)/gu, async (_match, offset) => `<${offset}>`);
+
+    expect(result).toEqual("<0>😀<2>a<3>");
+  });
+
+  it("assembles replacement text in match order when promises settle in reverse", async () => {
+    const first = Promise.withResolvers<string>();
+    const second = Promise.withResolvers<string>();
+    const pending = replaceAsync("a-a", /a/g, (_match, offset) => (offset === 0 ? first.promise : second.promise));
+    second.resolve("second");
+    await Promise.resolve();
+    first.resolve("first");
+
+    expect(await pending).toEqual("first-second");
+  });
+
   it("uses the original match set when the caller mutates the RegExp while replacements are pending", async () => {
     let release!: () => void;
     const paused = new Promise<void>((resolve) => {
