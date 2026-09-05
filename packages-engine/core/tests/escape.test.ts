@@ -18,6 +18,12 @@ describe("escapeRegExp", () => {
 });
 
 describe("escapeSelector", () => {
+  it("escapes percentages and commas in CSS-shaped tokens", () => {
+    expect(escapeSelector("w:50%")).toEqual("w\\:50\\%");
+    expect(escapeSelector("translate:[10%,20%]")).toEqual("translate\\:\\[10\\%\\,20\\%\\]");
+    expect(escapeSelector("%,")).toEqual("\\%\\,");
+  });
+
   it("escapes characters that are invalid in CSS identifiers", () => {
     expect(escapeSelector("p-4!")).toBe("p-4\\!");
     expect(escapeSelector("w-1/2")).toBe("w-1\\/2");

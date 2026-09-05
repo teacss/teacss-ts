@@ -25,18 +25,6 @@ export function escapeSelector(str: string): string {
       continue;
     }
 
-    // Percentage
-    if (codeUnit === 37) {
-      result += "\\%";
-      continue;
-    }
-
-    // Comma
-    if (codeUnit === 44) {
-      result += "\\,";
-      continue;
-    }
-
     if (
       // If the character is in the range [\1-\1F] (U+0001 to U+001F) or is
       // U+007F, […]
