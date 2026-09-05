@@ -279,6 +279,8 @@ does not replace the last valid live generator, while its watched source paths
 remain available for recovery.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
 including zero-count members and concurrent caller updates to unchanged tokens.
+Extraction also preserves explicitly authored zero-count membership when the
+combined count is zero, without reviving concurrently depleted positive counts.
 Runtime file-source generation re-extracts the complete source batch when the
 generator configuration is replaced during extraction or CSS generation, or its
 extractor list, extraction hooks, or environment mode changes in place. Obsolete

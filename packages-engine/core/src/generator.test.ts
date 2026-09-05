@@ -35,6 +35,72 @@ test("unchanged extraction preserves CountableSet membership and counts", async 
   expect(extracted.getCount("large")).toEqual(Number.MAX_SAFE_INTEGER);
 });
 
+test("extraction commits explicit zero-count members without confusing them with deletion", async () => {
+  const added = new CountableSet<string>();
+  added.setCount("added", 0);
+  const generator = await createGenerator({
+    extractorDefault: false,
+    extractors: [
+      {
+        name: "zero-counts",
+        extract({ extracted }) {
+          if (extracted instanceof CountableSet) extracted.setCount("reset", 0);
+          extracted.delete("removed");
+          return added;
+        },
+      },
+    ],
+  });
+  const extracted = new CountableSet(["reset"]);
+  extracted.setCount("removed", 0);
+
+  await generator.applyExtractors("source", undefined, extracted);
+
+  expect([...extracted]).toEqual(["reset", "added"]);
+  expect(extracted.getCount("reset")).toEqual(0);
+  expect(extracted.getCount("added")).toEqual(0);
+  expect([...added]).toEqual(["added"]);
+});
+
+test("extraction does not resurrect counts depleted by concurrent caller removals", async () => {
+  let enter!: () => void;
+  let release!: () => void;
+  const started = new Promise<void>((resolve) => {
+    enter = resolve;
+  });
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const generator = await createGenerator({
+    extractorDefault: false,
+    extractors: [
+      {
+        name: "deplete",
+        async extract({ extracted }) {
+          if (extracted instanceof CountableSet) {
+            extracted.setCount("depleted", 1);
+            extracted.setCount("removed", 0);
+            extracted.setCount("retained", 0);
+          }
+          enter();
+          await gate;
+        },
+      },
+    ],
+  });
+  const extracted = new CountableSet(["depleted", "depleted", "removed", "retained"]);
+  const pending = generator.applyExtractors("source", undefined, extracted);
+  await started;
+  extracted.setCount("depleted", 1);
+  extracted.delete("removed");
+  extracted.setCount("retained", 4);
+  release();
+  await pending;
+
+  expect([...extracted]).toEqual(["retained"]);
+  expect(extracted.getCount("retained")).toEqual(3);
+});
+
 test("extractor arrays ignore empty sparse slots", async () => {
   const generator = await createGenerator({
     extractorDefault: false,

@@ -48,6 +48,9 @@ terminators in the query. The path before it is preserved verbatim.
 `applyExtractors()` commits only changes made by successful extraction. Unchanged
 `CountableSet` members and counts are left alone, including zero-count members
 and caller changes made while asynchronous extraction is pending.
+Explicit zero-count members returned or set by extractors are retained when the
+combined count is zero. Deletions and concurrent decrements that exhaust a
+positive source count still remove the member.
 
 Programmatic `safelist` entries and callback results accept `{a;b}@condition`
 groups, like explicit token lists. Expanded members respect the blocklist and
