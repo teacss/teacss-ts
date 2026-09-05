@@ -2372,6 +2372,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     }
     if (isStale()) return retry();
     let resolvedUnmatched: UnmatchedTokenDiagnostic[] | undefined;
+    let publishWarnings: (() => void) | undefined;
     const resolveUnmatched = () => {
       resolvedUnmatched ??= unmatchedTokens.flatMap((token) => {
         const suggestions = diagnoseUnmatchedToken(token, config);
@@ -2395,13 +2396,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (config.unmatched === "error") {
         if (diagnosed.length) throw new Error(`[@teacss/core] ${diagnosed.length} token${diagnosed.length === 1 ? "" : "s"} matched no rule: ${diagnosed.map(describe).join("; ")}`);
       } else if (config.warn) {
-        // Deduped per generator (not per process) so a token fixed and
-        // reintroduced after a config change warns again in watch mode.
-        for (const entry of diagnosed) {
-          if (this._warnedUnmatched.has(entry.token)) continue;
-          addBoundedSetValue(this._warnedUnmatched, entry.token);
-          console.warn("[Teacss]", `unmatched token ${describe(entry)}`);
-        }
+        publishWarnings = () => {
+          // Deduped per generator (not per process) so a token fixed and
+          // reintroduced after a config change warns again in watch mode.
+          for (const entry of diagnosed) {
+            if (this._warnedUnmatched.has(entry.token)) continue;
+            addBoundedSetValue(this._warnedUnmatched, entry.token);
+            console.warn("[Teacss]", `unmatched token ${describe(entry)}`);
+          }
+        };
       }
     }
     let result: GenerateResult<unknown>;
@@ -2429,6 +2432,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       throw error;
     }
     if (isStale()) return retry();
+    // Result construction can commit or schedule a config change through layer hooks.
+    // Do not publish warnings or consume their deduplication until it has succeeded.
+    if (publishWarnings) {
+      try {
+        publishWarnings();
+        // A custom warning sink can also schedule a configuration commit.
+        await Promise.resolve();
+        if (this._preparedConfigMutable) this.ensureRuleIndexesCurrent(true);
+      } catch (error) {
+        if (isStaleAfterError()) return retry();
+        throw error;
+      }
+      if (isStale()) return retry();
+    }
     if (generationCache && cacheRevision !== undefined && this.cache === generationCache && collectionGeneration === this._collectionGeneration) {
       if (!retainedKeysUnchanged || positivePayloadCount !== generationCache.retainedSize) {
         generationCache.replaceRetained(positiveTokenPayloads(tokenValues, tokenPayloads), cacheRevision);

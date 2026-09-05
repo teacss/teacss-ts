@@ -164,6 +164,9 @@ rule is unmatched, not an intentionally empty public rule; internal expansion
 through shortcuts remains supported.
 If a diagnostic callback commits a new configuration, generation retries before
 publishing stale warnings or errors, including callback-scheduled microtasks.
+Unmatched warnings are published only after result construction succeeds and
+its layer hooks have settled; failed or superseded construction does not consume
+warning deduplication. Commits queued by a custom warning sink still trigger a retry.
 
 Configuration reloads are staged and committed atomically. A failed candidate
 does not replace the last valid live generator, while its watched source paths

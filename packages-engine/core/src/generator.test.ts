@@ -3237,6 +3237,88 @@ test("generation does not publish stale unmatched warnings after a diagnostic co
   }
 });
 
+test("generation does not publish unmatched warnings before a layer-sort config commit", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  const generator = await createGenerator({
+    rules: [["tone:blue", { color: "blue" }]],
+    unmatched: "warn",
+    sortLayers(layers) {
+      generator.commitConfig(prepared);
+      return layers;
+    },
+  });
+  prepared = await generator.prepareConfig({ rules: [["tone:red", { color: "red" }]], unmatched: "warn" });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const result = await generator.generate(["tone:red"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:red{color:red;}");
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("generation waits for queued layer-sort commits before publishing unmatched warnings", async () => {
+  let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
+  const generator = await createGenerator({
+    rules: [["tone:blue", { color: "blue" }]],
+    unmatched: "warn",
+    sortLayers(layers) {
+      queueMicrotask(() => generator.commitConfig(prepared));
+      return layers;
+    },
+  });
+  prepared = await generator.prepareConfig({ rules: [["tone:red", { color: "red" }]], unmatched: "warn" });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    const result = await generator.generate(["tone:red"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:red{color:red;}");
+    expect(warning.mock.calls).toEqual([]);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("generation still observes commits queued by a warning sink", async () => {
+  const generator = await createGenerator({ rules: [["tone:blue", { color: "blue" }]], unmatched: "warn" });
+  const prepared = await generator.prepareConfig({ rules: [["tone:red", { color: "red" }]], unmatched: "warn" });
+  const warning = spyOn(console, "warn").mockImplementation(() => {
+    queueMicrotask(() => generator.commitConfig(prepared));
+  });
+  try {
+    const result = await generator.generate(["tone:red"], { minify: true, preflights: false });
+    expect(result.css).toEqual(".tone\\:red{color:red;}");
+    expect(warning.mock.calls.length).toEqual(1);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
+test("failed result materialization does not publish unmatched warnings", async () => {
+  const error = new Error("layer sorting failed");
+  let fail = true;
+  const generator = await createGenerator({
+    rules: [["tone:blue", { color: "blue" }]],
+    unmatched: "warn",
+    sortLayers(layers) {
+      if (fail) throw error;
+      return layers;
+    },
+  });
+  const warning = spyOn(console, "warn").mockImplementation(() => {});
+  try {
+    await expect(generator.generate(["tone:red"], { minify: true, preflights: false })).rejects.toEqual(error);
+    expect(warning.mock.calls).toEqual([]);
+    fail = false;
+    await generator.generate(["tone:red"], { minify: true, preflights: false });
+    expect(warning.mock.calls).toEqual([["[Teacss]", 'unmatched token "tone:red"']]);
+    await generator.generate(["tone:red"], { minify: true, preflights: false });
+    expect(warning.mock.calls.length).toEqual(1);
+  } finally {
+    warning.mockRestore();
+  }
+});
+
 test("generation retries when stale token materialization commits and throws", async () => {
   const generator = await createGenerator();
   const prepared = await generator.prepareConfig({
