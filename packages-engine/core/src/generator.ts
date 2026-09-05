@@ -6,7 +6,7 @@ import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { expandClassGroups } from "./group";
 import { splitClassTokens } from "./literal";
-import { intrinsicRegExpFlags, intrinsicRegExpGlobalOrSticky, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
+import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
 import type {
   BlocklistMeta,
@@ -417,25 +417,6 @@ function normalizedSelector(selector: string | undefined, raw: string) {
     else if (char === "]" && brackets > 0) brackets--;
   }
   return normalized + selector.slice(cursor);
-}
-
-function matchRegex(input: string, matcher: RegExp): RegExpExecArray | null {
-  const exec = matcher.exec;
-  if (!intrinsicRegExpGlobalOrSticky(matcher)) return exec.call(matcher, input);
-
-  const lastIndex = Object.getOwnPropertyDescriptor(matcher, "lastIndex");
-  if (lastIndex?.writable === false) {
-    if (exec !== nativeRegExpExec) return exec.call(matcher, input);
-    const executable = new RegExp(intrinsicRegExpSource(matcher), intrinsicRegExpFlags(matcher));
-    return nativeRegExpExec.call(executable, input);
-  }
-
-  matcher.lastIndex = 0;
-  try {
-    return exec.call(matcher, input);
-  } finally {
-    if (Object.getOwnPropertyDescriptor(matcher, "lastIndex")?.writable !== false) matcher.lastIndex = 0;
-  }
 }
 
 function sameStringifiedUtils<Theme extends object>(left: readonly StringifiedUtil<Theme>[], leftRaw: string, right: readonly StringifiedUtil<Theme>[], rightRaw: string) {

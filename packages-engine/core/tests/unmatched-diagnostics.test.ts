@@ -46,6 +46,53 @@ describe("bounded edit distance", () => {
 });
 
 describe("generate() diagnostics", () => {
+  it("diagnoses rejected values with frozen global and sticky rule matchers", async () => {
+    const generator = await createGenerator({
+      rules: [
+        [Object.freeze(/^tone:(.+)$/g), () => undefined],
+        [Object.freeze(/^space:(.+)$/y), () => undefined],
+      ],
+      unmatched: "warn",
+      warn: false,
+    });
+    const result = await generator.generate(["tone:invalid", "space:invalid"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([
+      { token: "tone:invalid", suggestions: [] },
+      { token: "space:invalid", suggestions: [] },
+    ]);
+  });
+
+  it("leaves stateful matchers reset after repeated diagnostic probes", async () => {
+    const matcher = /^(?:tone|paint):(.+)$/g;
+    const generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "warn", warn: false });
+    const first = await generator.generate(["tone:invalid"], { preflights: false });
+    expect(first.diagnostics.unmatched).toEqual([{ token: "tone:invalid", suggestions: [] }]);
+    expect(matcher.lastIndex).toEqual(0);
+    const second = await generator.generate(["paint:invalid"], { preflights: false });
+    expect(second.diagnostics.unmatched).toEqual([{ token: "paint:invalid", suggestions: [] }]);
+    expect(matcher.lastIndex).toEqual(0);
+  });
+
+  it("uses the same custom exec semantics for frozen matchers in matching and diagnostics", async () => {
+    const matcher = /^never$/g;
+    Object.defineProperty(matcher, "exec", { value: (input: string) => /^tone:(.+)$/.exec(input) });
+    Object.freeze(matcher);
+    const generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "warn", warn: false });
+    expect((await generator.generate(["tone:invalid"], { preflights: false })).diagnostics.unmatched).toEqual([{ token: "tone:invalid", suggestions: [] }]);
+  });
+
+  it("derives diagnostic prefixes from intrinsic regex source and flags", async () => {
+    const matcher = /^spacing:(.+)$/;
+    Object.defineProperty(matcher, "source", { value: "^injected:(.+)$" });
+    Object.defineProperty(matcher, "flags", {
+      get: () => {
+        throw new Error("shadow flags must not be read");
+      },
+    });
+    const generator = await createGenerator({ rules: [[matcher, () => undefined]], unmatched: "warn", warn: false });
+    expect((await generator.generate(["spcing:4"], { preflights: false })).diagnostics.unmatched).toEqual([{ token: "spcing:4", suggestions: ["spacing:4"] }]);
+  });
+
   it("reports unmatched token-shaped candidates with near-miss suggestions", async () => {
     const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
     const result = await generator.generate(["text-decoration-line:underline", "text-underline-offset:4", "align-items:flex-start", "overscroll:contain", "h:0", "card", "active"], { preflights: false });

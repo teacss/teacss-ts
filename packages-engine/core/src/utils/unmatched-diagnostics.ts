@@ -1,3 +1,4 @@
+import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex } from "../regexp";
 import type { StaticRule } from "../types";
 
 /** The structural slice of a resolved config the suggestion index reads. */
@@ -87,8 +88,8 @@ interface SuggestionIndex {
 
 /** Literal `^prefix:` extraction, mirroring the autocomplete-facing shape of dynamic rules. */
 function literalRulePrefix(matcher: RegExp): string | undefined {
-  if (matcher.flags) return;
-  const source = matcher.source;
+  if (intrinsicRegExpFlags(matcher)) return;
+  const source = intrinsicRegExpSource(matcher);
   if (!source.startsWith("^")) return;
   let end = 1;
   while (end < source.length && /[A-Za-z0-9_-]/.test(source[end])) end++;
@@ -105,10 +106,7 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
  */
 function matchesAnyDynamicRule(base: string, rules: SuggestionSource["rulesDynamic"]): boolean {
   for (const rule of rules) {
-    const matcher = rule[0];
-    // Stateful flags would carry `lastIndex` between probes.
-    if (matcher.global || matcher.sticky) matcher.lastIndex = 0;
-    if (matcher.test(base)) return true;
+    if (matchRegex(base, rule[0])) return true;
   }
   return false;
 }
