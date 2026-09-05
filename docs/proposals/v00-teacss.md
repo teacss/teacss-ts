@@ -395,6 +395,9 @@ Variant `match`, `body`, `selector`, and `handle` follow the same invocation
 contract; handler snapshots and the synchronous matching fast path are preserved.
 Layer sorting, CSS layer aliases, and synchronous/asynchronous rule iterator
 methods also invoke the function itself, retaining their receiver.
+Dynamic-rule prefix enumeration and dispatch buckets append own array entries;
+inherited numeric setters cannot discard prefixes or rules, and keyed/fallback
+scan order is preserved.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,

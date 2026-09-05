@@ -260,6 +260,10 @@ neither resolved nor unrecognized conditions can leak between old and live
 configurations. Live configuration revisions still invalidate their cache.
 Copied contexts exposed by `parseToken()`, extended-info data, and preflight
 utilities retain that configuration binding when reused with Core methods.
+Dynamic-rule prefix enumeration and dispatch buckets append own array entries,
+so inherited numeric setters cannot discard prefixes or rules. Keyed and
+fallback rule order remains identical to the ordinary scan.
+
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
 

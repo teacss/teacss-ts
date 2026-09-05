@@ -1,3 +1,4 @@
+import { defineArrayAppend as appendOwn } from "./array-internal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, nativeRegExpExec } from "./regexp";
 import type { DynamicRule } from "./types";
 
@@ -35,7 +36,7 @@ function ruleMetaValue<T>(meta: object | undefined, key: PropertyKey): T | undef
 function cross(a: readonly string[], b: readonly string[]): string[] | null {
   if (b.length > 0 && a.length > MAX_DYNAMIC_RULE_KEYS / b.length) return null;
   const out: string[] = [];
-  for (const x of a) for (const y of b) out.push(x + y);
+  for (const x of a) for (const y of b) appendOwn(out, x + y);
   return out;
 }
 
@@ -148,7 +149,7 @@ function parseGroup(src: string, i: number, depth: number): { combos: string[]; 
   for (;;) {
     const alt = parseSequence(src, i, "|)", depth);
     if (!alt) return null;
-    combos.push(...alt.combos);
+    for (const value of alt.combos) appendOwn(combos, value);
     if (combos.length > MAX_DYNAMIC_RULE_KEYS) return null;
     i = alt.end;
     if (src[i] === "|") {
@@ -168,7 +169,7 @@ function parseClass(src: string, i: number): { combos: string[]; end: number } |
   while (i < src.length && src[i] !== "]") {
     const c = src[i];
     if (c === "\\" || c === "-") return null; // escapes / ranges → not a plain enumeration
-    chars.push(c);
+    appendOwn(chars, c);
     if (chars.length > MAX_DYNAMIC_RULE_KEYS) return null;
     i++;
   }
@@ -217,11 +218,11 @@ export function buildDynamicIndex<Theme extends object>(rulesDynamic: readonly D
   const fallback: DynamicRule<Theme>[] = [];
   for (const [rule, keys] of keyed) {
     if (keys === null) {
-      fallback.push(rule);
-      for (const bucket of map.values()) bucket.push(rule);
+      appendOwn(fallback, rule);
+      for (const bucket of map.values()) appendOwn(bucket, rule);
       continue;
     }
-    for (const key of keys) map.get(key)!.push(rule);
+    for (const key of keys) appendOwn(map.get(key)!, rule);
   }
 
   return { map, fallback };
