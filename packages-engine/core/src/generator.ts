@@ -2395,7 +2395,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
         const preflightLayerSet = new Set<string>();
         const preflightsByLayer = new Map<string, typeof configuredPreflights>();
-        for (const preflight of configuredPreflights) {
+        for (const preflight of ownArrayValues(configuredPreflights)) {
           const configuredLayer = extensionValue<string>(preflight, "layer");
           const effectiveLayer = configuredLayer || LAYER_PREFLIGHTS;
           layerSet.add(effectiveLayer);
@@ -2570,7 +2570,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
           // If variant return an array of handlers,
           // we clone the matched result and branch the matching items
           if (Array.isArray(handler)) {
-            const branchHandlers = toArray(handler).map((entry) => entry);
+            const branchHandlers = Array.from(ownArrayValues(handler));
             if (!branchHandlers.length) continue;
             if (branchHandlers.length === 1) {
               handler = branchHandlers[0];
@@ -2608,7 +2608,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private applyVariants(parsed: ParsedUtil, variantHandlers = parsed[4], raw = parsed[1], selector = toEscapedSelector(raw), context?: Readonly<RuleContext<Theme>>): UtilObject[] {
     // Order by `order` only when there's more than one — a 0/1-length list is
     // already sorted, so skip the slice + sort allocations (the common case).
-    const capturedHandlers = toArray(variantHandlers).map(snapshotVariantHandler);
+    const capturedHandlers = Array.from(ownArrayValues(variantHandlers), snapshotVariantHandler);
     const ordered = capturedHandlers.length > 1 ? capturedHandlers.sort((a, b) => (a.order || 0) - (b.order || 0)) : capturedHandlers;
     const config = this.getContextConfig(context);
     const postprocessors = toArray(config.postprocess);
@@ -2671,7 +2671,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         if (parentOrder != null) this._utilParentOrders.delete(util);
         const processed = p(util);
         if (Array.isArray(processed)) {
-          for (const item of toArray(processed).filter(notNull)) {
+          for (const item of ownArrayValues(processed)) {
+            if (item == null) continue;
             if (parentOrder != null && item.parent === originalParent) this._utilParentOrders.set(item, parentOrder);
             appendOwn(result, item);
           }

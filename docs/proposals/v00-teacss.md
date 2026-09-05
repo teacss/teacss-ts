@@ -463,6 +463,8 @@ slots become own `undefined` output slots rather than inherited values.
 Extractor, preprocessor, variant, and postprocessor loops recheck own slots after
 earlier callbacks and awaits. Extractor-returned arrays likewise exclude inherited
 tokens exposed by earlier getters.
+Variant branch copying, handler snapshots, postprocessor result traversal, and
+preflight grouping likewise skip inherited entries exposed during earlier reads.
 `replaceAsync` observes every started replacement even if another callback throws
 synchronously, preventing orphaned promise rejections after the operation fails.
 The configuration source graph includes package preset entry files and bounded

@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { createGenerator, type Extractor, type Postprocessor, type Preprocessor, type VariantObject } from "@teacss/core";
+import { createGenerator, type Extractor, type Postprocessor, type Preflight, type Preprocessor, type VariantHandler, type VariantObject } from "@teacss/core";
 
 it("does not execute an inherited extractor exposed after awaiting an earlier extractor", async () => {
   const generator = await createGenerator({ extractorDefault: false });
@@ -79,4 +79,80 @@ it("does not execute an inherited postprocessor exposed by an earlier callback",
   generator.config.postprocess = postprocessors;
 
   expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
+it("does not create an inherited variant branch exposed by a result getter", async () => {
+  const first: VariantHandler = { matcher: "probe" };
+  const branches: VariantHandler[] = [first, { matcher: "removed" }];
+  Object.setPrototypeOf(branches, Object.assign([], { 1: { matcher: "inherited" } }));
+  Object.defineProperty(branches, "0", {
+    get() {
+      Reflect.deleteProperty(branches, "1");
+      return first;
+    },
+  });
+  const generator = await createGenerator({
+    variants: [(token) => (token === "branch" ? branches : undefined)],
+    rules: [
+      ["probe", { color: "red" }],
+      ["inherited", { color: "blue" }],
+    ],
+  });
+
+  expect((await generator.generate(["branch"], { minify: true })).css).toEqual(".branch{color:red;}");
+});
+
+it("does not snapshot inherited variant handlers exposed by an earlier handler getter", async () => {
+  const generator = await createGenerator();
+  const first: VariantHandler = {};
+  const handlers: VariantHandler[] = [first, { selector: () => ".inherited" }];
+  Object.setPrototypeOf(handlers, Object.assign([], { 1: handlers[1] }));
+  Object.defineProperty(first, "selector", {
+    get() {
+      Reflect.deleteProperty(handlers, "1");
+      return (selector: string) => selector;
+    },
+  });
+  const context = generator.makeContext("probe", ["probe", "probe", handlers, new Set()]);
+
+  expect(context.constructCSS({ color: "red" })).toEqual(".probe{color:red;}");
+});
+
+it("does not emit inherited postprocessor results exposed by an earlier getter", async () => {
+  const generator = await createGenerator({
+    rules: [["probe", { color: "red" }]],
+    postprocess: [
+      (utility) => {
+        const results = [utility, { ...utility, selector: ".removed" }];
+        Object.setPrototypeOf(results, Object.assign([], { 1: { ...utility, selector: ".inherited" } }));
+        Object.defineProperty(results, "0", {
+          get() {
+            Reflect.deleteProperty(results, "1");
+            return utility;
+          },
+        });
+        return results;
+      },
+    ],
+  });
+
+  expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
+it("does not group inherited preflights exposed by an earlier layer getter", async () => {
+  const generator = await createGenerator();
+  const preflights: Preflight[] = [
+    {
+      get layer() {
+        Reflect.deleteProperty(preflights, "1");
+        return "preflights";
+      },
+      getCSS: () => ".own{color:red;}",
+    },
+    { getCSS: () => ".inherited{color:blue;}" },
+  ];
+  Object.setPrototypeOf(preflights, Object.assign([], { 1: preflights[1] }));
+  generator.config.preflights = preflights;
+
+  expect((await generator.generate([], { minify: true })).css).toEqual(".own{color:red;}");
 });

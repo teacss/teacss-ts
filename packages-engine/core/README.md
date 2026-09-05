@@ -294,6 +294,9 @@ own `undefined` slots when source entries disappear during the reverse traversal
 Extractor, preprocessor, variant, and postprocessor traversal rechecks own slots
 after earlier callbacks, including async waits. Extractor-returned arrays use
 the same own-slot reads, so deleted entries cannot introduce inherited tokens.
+Variant branch results, handler snapshots, postprocessor result arrays, and
+preflight grouping also recheck ownership after earlier getters run, preserving
+authored ordering without promoting inherited branches, selectors, or preflights.
 
 Copied rule metadata uses own descriptor fields and prototype-free descriptors,
 so ambient descriptor properties cannot replace accessors or redirect layers.
