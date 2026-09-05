@@ -85,6 +85,8 @@ conditions. An unresolved condition leaves the complete token unmatched.
 Subject class/id conditions reject invalid identifiers and incomplete compounds,
 including negated forms and prefixes before pseudo-elements; escaped identifiers
 remain supported.
+Condition splitting preserves CSS escapes and block comments outside brackets,
+so escaped `@` or punctuation inside comments cannot create condition boundaries.
 Target-selector validation ignores CSS comment contents, including inside
 functions and attributes; missing closing delimiters still leave tokens unmatched.
 

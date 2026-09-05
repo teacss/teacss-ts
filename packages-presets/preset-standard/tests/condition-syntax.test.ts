@@ -1,6 +1,14 @@
 import { describe } from "bun:test";
 import { assertMatched, assertRule } from "./testers";
 
+describe("escaped and commented structural conditions", () => {
+  assertRule(String.raw`d:none@.foo\@bar@hover`, String.raw`.d\:none\@\.foo\\\@bar\@hover.foo\@bar:hover{display:none;}`);
+  assertMatched(String.raw`d:none@.foo\@bar@hover`, [String.raw`d:none@.foo\@bar@hover`]);
+  assertMatched(String.raw`d:none@.foo\[bar@hover`, [String.raw`d:none@.foo\[bar@hover`]);
+  assertMatched("d:none@.active/*@[(*/:focus@hover", ["d:none@.active/*@[(*/:focus@hover"]);
+  assertMatched("d:none@>li/*@[(*/:focus@hover", ["d:none@>li/*@[(*/:focus@hover"]);
+});
+
 describe("self condition identifier validation", () => {
   assertRule("d:none@.123", "");
   assertMatched("d:none@.123", []);

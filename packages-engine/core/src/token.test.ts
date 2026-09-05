@@ -116,6 +116,19 @@ describe("parseClassToken — important", () => {
 });
 
 describe("parseClassToken — conditions", () => {
+  test("escaped condition punctuation does not split or open literal regions", () => {
+    expect(parseClassToken(String.raw`d:none@.foo\@bar@hover`).conditions).toEqual([String.raw`.foo\@bar`, "hover"]);
+    expect(parseClassToken(String.raw`d:none@.foo\[bar@hover`).conditions).toEqual([String.raw`.foo\[bar`, "hover"]);
+    expect(parseClassToken(String.raw`d:none@>foo\(bar@hover`).conditions).toEqual([String.raw`>foo\(bar`, "hover"]);
+    expect(parseClassToken(String.raw`d:none@.foo\\@hover`).conditions).toEqual([String.raw`.foo\\`, "hover"]);
+  });
+
+  test("comments in structural conditions do not expose condition operators", () => {
+    expect(parseClassToken("d:none!@.active/*@[(*/:focus@hover").conditions).toEqual([".active/*@[(*/:focus", "hover"]);
+    expect(parseClassToken("d:none!@.active/*@[(*/:focus@hover").important).toEqual(true);
+    expect(parseClassToken("d:none@>li/*@[(*/:focus@hover").conditions).toEqual([">li/*@[(*/:focus", "hover"]);
+  });
+
   test("single @cond", () => {
     const t = parseClassToken("bg:red@hover");
     expect(t.property).toBe("bg");

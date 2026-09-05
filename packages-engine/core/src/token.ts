@@ -83,7 +83,8 @@ export function parseClassToken(raw: string): ParsedClassToken {
       else if (ch === quote) quote = undefined;
       continue;
     }
-    if (closers.length > 0 && ch === "\\") {
+    // Conditions carry CSS selectors, whose escapes/comments also apply outside brackets.
+    if ((closers.length > 0 || firstAt !== -1) && ch === "\\") {
       i++;
       continue;
     }
@@ -91,7 +92,7 @@ export function parseClassToken(raw: string): ParsedClassToken {
       quote = ch;
       continue;
     }
-    if (closers.length > 0 && ch === "/" && raw[i + 1] === "*") {
+    if ((closers.length > 0 || firstAt !== -1) && ch === "/" && raw[i + 1] === "*") {
       const close = raw.indexOf("*/", i + 2);
       if (close < 0) break;
       i = close + 1;
