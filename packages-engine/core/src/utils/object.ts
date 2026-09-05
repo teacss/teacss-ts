@@ -165,8 +165,8 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     if (isObject(pv) && Object.hasOwn(pv, RESET_KEY) && pv[RESET_KEY]) {
       const { [RESET_KEY]: _omit, ...rest } = pv;
       setOwn(output, key, stripReset(rest));
-    } else if ((isObject(ov) && isObject(pv)) || (Array.isArray(ov) && Array.isArray(pv))) {
-      setOwn(output, key, mergeDeep(ov, pv, mergeArray));
+    } else if (isObject(pv) || (Array.isArray(ov) && Array.isArray(pv))) {
+      setOwn(output, key, mergeDeep<unknown>(ov, pv, mergeArray));
     } else {
       setOwn(output, key, pv);
     }

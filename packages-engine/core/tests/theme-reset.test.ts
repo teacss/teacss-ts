@@ -1,7 +1,26 @@
 import { expect, it } from "bun:test";
-import { mergeDeep } from "@teacss/core";
+import { createGenerator, mergeDeep } from "@teacss/core";
 
 // Theme category replacement via `$reset`.
+
+it("mergeDeep $reset: strips nested markers from newly introduced plain branches", () => {
+  const patch = { custom: { nested: { $reset: true, value: 1 } } };
+
+  expect(mergeDeep<Record<string, unknown>>({}, patch)).toEqual({ custom: { nested: { value: 1 } } });
+  expect(patch).toEqual({ custom: { nested: { $reset: true, value: 1 } } });
+});
+
+it("mergeDeep $reset: cleans replacement objects even when the old value is scalar", () => {
+  const patch = { custom: { nested: { $reset: false, value: 1 }, entries: [{ $reset: true, value: 2 }] } };
+
+  expect(mergeDeep<Record<string, unknown>>({ custom: "old" }, patch)).toEqual({ custom: { nested: { value: 1 }, entries: [{ value: 2 }] } });
+});
+
+it("resolved themes do not expose reset directives in a new custom category", async () => {
+  const generator = await createGenerator<Record<string, unknown>>({ theme: { custom: { nested: { $reset: true, value: 1 } } } });
+
+  expect(generator.config.theme).toEqual({ custom: { nested: { value: 1 } } });
+});
 
 it("mergeDeep $reset: deep-merges a category by default (other shades preserved)", () => {
   const base = { colors: { red: { "06": "#a00", "07": "#900" } } };

@@ -60,6 +60,8 @@ observer failures as diagnostics.
 Themes are deep-merged only while they are plain objects. A non-plain theme is
 atomic; replace it, reset to a plain object with `{ $reset: true }`, or combine
 it through `extendTheme`.
+New plain-object branches also consume nested `$reset` markers, including when
+replacing a scalar; the caller's patch is left unchanged.
 
 Preset preflights receive the generator, theme, and the current call's generated
 utilities through `context.generated`.
