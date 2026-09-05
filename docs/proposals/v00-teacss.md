@@ -116,6 +116,8 @@ Compatibility variant-group helpers prevalidate all `MagicStringLike` target
 ranges before writing. Existing edit conflicts or unreadable ranges cannot leave
 earlier groups partially expanded; unrelated edits remain intact. Custom
 `overwrite()` failures are not transactionally rolled back.
+Their bounded separator cache compiles regexes only on a miss; cache hits reuse
+the matcher, while `makeRegexClassGroup()` still returns an independent copy.
 
 ## Engine and generation
 

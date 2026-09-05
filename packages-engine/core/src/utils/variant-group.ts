@@ -130,12 +130,14 @@ function maskBracketLiterals(input: string, separators: string[]): string {
 
 function getRegexClassGroup(separators: string[]): RegExp {
   const key = JSON.stringify(separators);
-  const separatorSource = [...separators]
-    .sort((a, b) => b.length - a.length)
-    .map(escapeRegExp)
-    .join("|");
-  const bracketSource = "\\[[^\\]]*?\\]";
-  const matcher = regexCache.getOrInsert(key, separatorSource ? new RegExp(`((?:[!@*<~\\w+:_-]|${bracketSource})+?)(${separatorSource})\\(((?:[~!@<>\\w\\s:/\\\\,%#.$?-]|${bracketSource})+?)\\)(?!\\s*?=>)`, "gm") : new RegExp("(?!)", "gm"));
+  const matcher = regexCache.getOrInsertComputed(key, () => {
+    const separatorSource = [...separators]
+      .sort((a, b) => b.length - a.length)
+      .map(escapeRegExp)
+      .join("|");
+    const bracketSource = "\\[[^\\]]*?\\]";
+    return separatorSource ? new RegExp(`((?:[!@*<~\\w+:_-]|${bracketSource})+?)(${separatorSource})\\(((?:[~!@<>\\w\\s:/\\\\,%#.$?-]|${bracketSource})+?)\\)(?!\\s*?=>)`, "gm") : new RegExp("(?!)", "gm");
+  });
   matcher.lastIndex = 0;
   return matcher;
 }

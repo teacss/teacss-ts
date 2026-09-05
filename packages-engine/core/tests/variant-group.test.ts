@@ -2,6 +2,30 @@ import { describe, expect, it } from "bun:test";
 import { collapseVariantGroup, expandVariantGroup, makeRegexClassGroup, parseVariantGroup } from "@teacss/core";
 
 describe("variant-group", () => {
+  it("does not construct discarded regexes on warmed separator-cache hits", () => {
+    expandVariantGroup("tone:(red blue)", [":"]);
+    const nativeRegExp = globalThis.RegExp;
+    let constructions = 0;
+    let expanded = "";
+    let plain = "";
+    try {
+      globalThis.RegExp = new Proxy(nativeRegExp, {
+        construct(target, args, newTarget) {
+          constructions++;
+          return Reflect.construct(target, args, newTarget);
+        },
+      });
+      expanded = expandVariantGroup("tone:(red blue)", [":"]);
+      plain = expandVariantGroup("p:4 m:2", [":"]);
+    } finally {
+      globalThis.RegExp = nativeRegExp;
+    }
+
+    expect(expanded).toEqual("tone:red tone:blue");
+    expect(plain).toEqual("p:4 m:2");
+    expect(constructions).toEqual(0);
+  });
+
   it("basic", async () => {
     expect(expandVariantGroup("")).toEqual("");
     expect(expandVariantGroup("a b c")).toEqual("a b c");
