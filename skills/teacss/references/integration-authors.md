@@ -140,4 +140,5 @@ rejects; refresh input before retrying. Callback errors propagate. Checks repeat
 across generation boundaries; they cannot undo running hooks or prior warnings.
 
 `applyExtractors` keeps `CountableSet` typing; the default is `Set`.
+Counts survive no-ops.
 For boolean `extendedInfo`, narrow `matched` with `instanceof Map`.

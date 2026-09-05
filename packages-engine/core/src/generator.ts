@@ -252,12 +252,12 @@ function copyExtractedSet<T>(input: Set<T> | CountableSet<T>): Set<T> | Countabl
 
 function applyExtractedSetDelta<T>(target: Set<T> | CountableSet<T>, baseline: Set<T> | CountableSet<T>, source: Set<T> | CountableSet<T>): void {
   if (isCountableSet<T>(target) && isCountableSet<T>(baseline) && isCountableSet<T>(source)) {
-    const keys = new Set([...baseline, ...source]);
-    for (const key of keys) {
+    for (const key of new Set([...baseline, ...source])) {
       const sourceCount = source.getCount(key);
-      const delta = sourceCount - baseline.getCount(key);
-      if (delta === 0 && source.has(key) === baseline.has(key)) continue;
-      const nextCount = target.getCount(key) + delta;
+      const baselineCount = baseline.getCount(key);
+      // Subtracting unchanged infinities or NaN does not produce a zero delta.
+      if (Object.is(sourceCount, baselineCount) && source.has(key) === baseline.has(key)) continue;
+      const nextCount = target.getCount(key) + (sourceCount - baselineCount);
       if (nextCount > 0 || (nextCount === 0 && sourceCount === 0 && source.has(key))) target.setCount(key, nextCount);
       else target.delete(key);
     }

@@ -48,6 +48,52 @@ test("unchanged extraction preserves CountableSet membership and counts", async 
   expect(extracted.getCount("large")).toEqual(Number.MAX_SAFE_INTEGER);
 });
 
+test("unchanged extraction does not delete tokens with non-finite counts", async () => {
+  const generator = await createGenerator({ extractorDefault: false });
+  const extracted = new CountableSet<string>();
+  extracted.setCount("infinite", Number.POSITIVE_INFINITY);
+  extracted.setCount("negative-infinite", Number.NEGATIVE_INFINITY);
+  extracted.setCount("unknown", Number.NaN);
+
+  const result = await generator.applyExtractors("source", undefined, extracted);
+
+  expect(result === extracted).toEqual(true);
+  expect([...extracted]).toEqual(["infinite", "negative-infinite", "unknown"]);
+  expect(extracted.getCount("infinite")).toEqual(Number.POSITIVE_INFINITY);
+  expect(extracted.getCount("negative-infinite")).toEqual(Number.NEGATIVE_INFINITY);
+  expect(extracted.getCount("unknown")).toEqual(Number.NaN);
+});
+
+test("unchanged non-finite counts do not overwrite concurrent caller corrections", async () => {
+  const entered = Promise.withResolvers<void>();
+  const gate = Promise.withResolvers<void>();
+  const generator = await createGenerator({
+    extractorDefault: false,
+    extractors: [
+      {
+        name: "paused",
+        async extract() {
+          entered.resolve();
+          await gate.promise;
+        },
+      },
+    ],
+  });
+  const extracted = new CountableSet<string>();
+  extracted.setCount("infinite", Number.POSITIVE_INFINITY);
+  extracted.setCount("unknown", Number.NaN);
+  const pending = generator.applyExtractors("source", undefined, extracted);
+  await entered.promise;
+  extracted.setCount("infinite", 2);
+  extracted.setCount("unknown", 3);
+  gate.resolve();
+  await pending;
+
+  expect([...extracted]).toEqual(["infinite", "unknown"]);
+  expect(extracted.getCount("infinite")).toEqual(2);
+  expect(extracted.getCount("unknown")).toEqual(3);
+});
+
 test("extraction commits explicit zero-count members without confusing them with deletion", async () => {
   const added = new CountableSet<string>();
   added.setCount("added", 0);

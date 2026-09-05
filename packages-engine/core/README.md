@@ -75,7 +75,7 @@ terminators in the query. The path before it is preserved verbatim.
 preserves its counting methods in the inferred return type; omitting the
 accumulator or passing `undefined` creates and returns a plain `Set`.
 It commits only changes made by successful extraction. Unchanged
-`CountableSet` members and counts are left alone, including zero-count members
+`CountableSet` members and counts are left alone, including zero, infinite, and NaN counts
 and caller changes made while asynchronous extraction is pending.
 Explicit zero-count members returned or set by extractors are retained when the
 combined count is zero. Deletions and concurrent decrements that exhaust a

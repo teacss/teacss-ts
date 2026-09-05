@@ -382,7 +382,8 @@ methods also invoke the function itself, retaining their receiver.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,
-including zero-count members and concurrent caller updates to unchanged tokens.
+including zero, infinite, and NaN counts and concurrent caller updates to unchanged tokens.
+No-op detection compares counts directly before computing numeric deltas.
 Extraction also preserves explicitly authored zero-count membership when the
 combined count is zero, without reviving concurrently depleted positive counts.
 Runtime file-source generation re-extracts the complete source batch when the
