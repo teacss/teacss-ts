@@ -309,6 +309,9 @@ shortcut expansion; allowed siblings still generate, and wholly blocked tokens
 remain excluded from unmatched diagnostics.
 Custom regular-expression `exec` callbacks keep the matcher as receiver without
 reading `exec.call`, including global, sticky, and frozen matcher paths.
+Extractor `extract`, preflight `getCSS`, and transformer `idFilter` hooks also
+invoke the function itself without consulting `call`, retaining their receiver
+and existing asynchronous or synchronous execution contract.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
 descriptors, preserving accessors and layer output under ambient pollution.
 Public extraction leaves unchanged `CountableSet` members and counts untouched,

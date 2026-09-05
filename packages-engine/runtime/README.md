@@ -42,6 +42,8 @@ writing into the view's unused native Map storage.
 Map and Set view `forEach` callbacks receive the requested `thisArg` and the
 view as their collection argument. Non-callable callbacks are rejected even for
 empty views, and a callable's own `call` property is not consulted.
+Transformer ID filters retain their transformer receiver and are read once per
+decision; invoking them does not consult the function's own `call` property.
 
 `getModuleOutput(ctx, id)` reads the latest successful full-pipeline output,
 including output from a module currently excluded by global content filtering.

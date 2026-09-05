@@ -202,6 +202,8 @@ blocked result stays excluded from unmatched diagnostics.
 Regular-expression matching invokes custom `exec` callbacks with the matcher
 as receiver, without reading the function's `call` property. This also applies
 to global, sticky, and frozen matchers, preserving their existing index handling.
+Extractor `extract` and preflight `getCSS` hooks likewise ignore an own `call`
+property, retain their owner as receiver, and await results or propagate errors.
 Functional `symbols.variants` values receive an independent handler array per
 rule output, so adding, removing, or reordering handlers does not change sibling
 outputs. Handler objects themselves retain their identity and prototype hooks.

@@ -94,7 +94,7 @@ async function runSelectedTransformers(transformerContext: TeacssPluginContext, 
 
   for (const t of transformers) {
     const idFilter = t.idFilter;
-    if (!(idFilter ? idFilter.call(t, id) : transformerContext.filter(code, id))) continue;
+    if (!(idFilter ? Reflect.apply(idFilter, t, [id]) : transformerContext.filter(code, id))) continue;
     if (!s) {
       skipMap ??= new Map<string, string>();
       const masked = maskSkippedCode(code, skipMap);

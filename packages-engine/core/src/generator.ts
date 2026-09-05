@@ -1937,7 +1937,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     for (const extractor of toArray(config.extractors)) {
       const extract = extensionValue<NonNullable<(typeof extractor)["extract"]>>(extractor, "extract");
-      const result = await extract?.call(extractor, context);
+      const result = await (extract == null ? undefined : Reflect.apply(extract, extractor, [context]));
 
       if (!result || result === extracted) continue;
 
@@ -2399,7 +2399,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
                 const preflights = await Promise.all(
                   toArray(preflightsByLayer.get(layer) || []).map(async (preflight) => {
                     const getCSS = extensionValue<NonNullable<(typeof preflight)["getCSS"]>>(preflight, "getCSS");
-                    return getCSS ? await getCSS.call(preflight, preflightContext) : undefined;
+                    return getCSS ? await Reflect.apply(getCSS, preflight, [preflightContext]) : undefined;
                   }),
                 );
                 const css = preflights.filter(Boolean).join(nl);
