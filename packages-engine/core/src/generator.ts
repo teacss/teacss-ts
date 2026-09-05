@@ -2749,22 +2749,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const hadOwnContextRules = Object.hasOwn(context, "rules");
     const initialContextRules = context.rules;
     const initialContextRulesLength = initialContextRules?.length;
-    const restoreContextRules = () => {
-      if (initialContextRules && initialContextRulesLength !== undefined) {
-        initialContextRules.length = initialContextRulesLength;
-        context.rules = initialContextRules;
-      } else if (hadOwnContextRules) {
-        context.rules = initialContextRules;
-      } else {
-        delete context.rules;
-      }
-    };
     const contextConfig = this.getContextConfig(context);
     if (contextConfig === this.config && this._preparedConfigMutable && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
     const config = this.getContextConfig(context);
     const tracksCurrentPreparedConfig = config === this.config && this._preparedConfigMutable && !this._generationContexts.has(context);
     const runtimeRevision = this._runtimeRevision;
-    const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
 
     const parse = async (matched: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
       const [raw, processed, variantHandlers] = matched;
@@ -2907,16 +2896,33 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       return resolveStatic();
     };
 
-    // Common case is a single variant result — skip the Promise.all/flat alloc.
-    const parsed = variantResults.length === 1 ? ((await parse(variantResults[0])) ?? []) : (await Promise.all(variantResults.map((i) => parse(i)))).flat().filter((x) => !!x);
+    let parsed: (ParsedUtil | RawUtil)[] | undefined;
+    // A wrapper distinguishes throwing undefined from successful parsing.
+    let failure: [error: unknown] | undefined;
+    try {
+      const variantResults = isString(input) ? await this.matchVariantsForConfig(input, undefined, config) : [input];
+      // Common case is a single variant result — skip the Promise.all/flat alloc.
+      parsed = variantResults.length === 1 ? await parse(variantResults[0]) : (await Promise.all(variantResults.map(parse))).flat().filter(notNull);
+    } catch (error) {
+      // Obsolete failures need the same prepared-config retry as successful work.
+      failure = [error];
+    }
     if (tracksCurrentPreparedConfig) {
       this.ensureRuleIndexesCurrent(true);
       if (this.config === config && this._runtimeRevision !== runtimeRevision) {
-        restoreContextRules();
+        if (initialContextRules && initialContextRulesLength !== undefined) {
+          initialContextRules.length = initialContextRulesLength;
+          context.rules = initialContextRules;
+        } else if (hadOwnContextRules) {
+          context.rules = initialContextRules;
+        } else {
+          delete context.rules;
+        }
         return this.parseUtil(input, context, internal, shortcutPrefix);
       }
     }
-    if (!parsed.length) return undefined;
+    if (failure) throw failure[0];
+    if (!parsed?.length) return undefined;
 
     return parsed;
   }

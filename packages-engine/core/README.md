@@ -122,6 +122,9 @@ branch, including shortcut leaves; `rawSelector` remains the outer styled token.
 `parseUtil()` does not rewrite its caller's matching context. Its rule and
 `constructCSS()` callbacks use the same captured configuration even if an async
 variant replaces the generator configuration in between.
+Direct `parseUtil()` calls retry both results and failures made obsolete by
+in-place edits to the current prepared config. Unchanged-config failures still
+reject with their original value; contexts for replaced configs stay bound.
 Retained contexts for an older configuration use a separate condition cache:
 neither resolved nor unrecognized conditions can leak between old and live
 configurations. Live configuration revisions still invalidate their cache.

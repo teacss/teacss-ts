@@ -1015,6 +1015,102 @@ it("does not retry class hook accessors that return fresh bound functions", asyn
   expect(extractor.calls).toEqual(1);
 });
 
+it("preserves falsy parseUtil failures when the prepared config is unchanged", async () => {
+  let calls = 0;
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [
+      [
+        /^x$/,
+        () => {
+          calls++;
+          throw undefined;
+        },
+      ],
+    ],
+  });
+  const candidate = prepared.generator;
+  const matched = (await candidate.matchVariants("x"))[0];
+  const context = candidate.makeContext("x", matched);
+  const outcome = await candidate.parseUtil(matched, context).then(
+    () => ({ status: "resolved" }),
+    (error) => ({ status: "rejected", error }),
+  );
+
+  expect(outcome).toEqual({ status: "rejected", error: undefined });
+  expect(calls).toEqual(1);
+});
+
+it("retries public parseUtil when an obsolete prepared rule rejects", async () => {
+  let release!: () => void;
+  let started!: () => void;
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const entered = new Promise<void>((resolve) => {
+    started = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    details: true,
+    rules: [
+      [
+        /^x$/,
+        async () => {
+          started();
+          await paused;
+          throw new Error("obsolete rule");
+        },
+      ],
+    ],
+  });
+  const candidate = prepared.generator;
+  const matched = (await candidate.matchVariants("x"))[0];
+  const context = candidate.makeContext("x", matched);
+  const pending = candidate.parseUtil(matched, context);
+  await entered;
+  prepared.config.rules = [["x", { color: "blue" }]];
+  release();
+
+  const parsed = await pending;
+
+  expect(parsed?.flatMap((utility) => candidate.stringifyUtil(utility, context) ?? []).map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect(context.rules?.length).toEqual(1);
+  expect(context.rules?.[0]?.[0]).toEqual("x");
+});
+
+it("retries public parseUtil when an obsolete prepared variant rejects", async () => {
+  let release!: () => void;
+  let started!: () => void;
+  const paused = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const entered = new Promise<void>((resolve) => {
+    started = resolve;
+  });
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({
+    rules: [["x", { color: "blue" }]],
+    variants: [
+      async () => {
+        started();
+        await paused;
+        throw new Error("obsolete variant");
+      },
+    ],
+  });
+  const candidate = prepared.generator;
+  const context = candidate.makeContext("x", ["x", "x", [], new Set()]);
+  const pending = candidate.parseUtil("x", context);
+  await entered;
+  prepared.config.variants = [];
+  release();
+
+  const parsed = await pending;
+
+  expect(parsed?.flatMap((utility) => candidate.stringifyUtil(utility, context) ?? []).map((utility) => utility[2])).toEqual(["color:blue;"]);
+});
+
 it("retries public parseUtil after current prepared rules change in flight", async () => {
   let release!: () => void;
   let started!: () => void;

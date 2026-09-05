@@ -200,6 +200,9 @@ branch, including shortcut leaves, while retaining the outer `rawSelector` for
 styling. `parseUtil()` preserves its caller's matching context and binds local
 rule/`constructCSS()` callbacks to the captured parse configuration; asynchronous
 variant reloads cannot mix old rules with new postprocessors.
+Direct `parseUtil()` retries obsolete variant/rule failures as well as results
+after in-place edits to its current prepared configuration. Genuine failures
+retain their rejection value, and replaced-config contexts are not rebound.
 Condition descriptor caches separate retained old configurations from the live
 configuration revision, including cached unresolved conditions. Parsing either
 configuration cannot populate or consume the other's descriptors.
