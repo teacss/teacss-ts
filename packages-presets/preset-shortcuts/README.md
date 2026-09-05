@@ -140,7 +140,7 @@ a generated intermediate file. Foundational stacks and scrolling live in
 
 ## Guardrails
 
-The focused `src/index.test.ts` covers the public preset contract. Cross-file catalogue,
+The focused `tests/index.test.ts` covers the public preset contract. Cross-file catalogue,
 documentation, and Storybook audits live in `tests/guardrails.test.ts`, while
 `tests/source-structure.test.ts` protects the TypeScript authoring format. Together they
 run under `bun test` and turn otherwise silent catalogue failures into explicit checks:

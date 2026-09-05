@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { commonsShortcuts } from "./commons";
-import { componentsShortcuts } from "./components";
-import { presetShortcuts, shortcuts } from "./index";
+import { commonsShortcuts } from "../src/commons";
+import { componentsShortcuts } from "../src/components";
+import { presetShortcuts, shortcuts } from "../src/index";
 
 // Match preset-standard's cross-file tests by sharing generator construction
 // when assertions vary only by input.

@@ -21,9 +21,10 @@ test("authors shortcut groups as typed TypeScript arrays", () => {
   expect(source.includes("export const accessibilityShortcuts: CustomShortcut[] = [")).toEqual(true);
 });
 
-test("keeps entry contracts beside the entry and cross-file audits under tests", () => {
-  expect(existsSync(join(SRC, "index.test.ts"))).toEqual(true);
+test("keeps preset tests and cross-file audits under tests", () => {
+  expect(existsSync(join(SRC, "index.test.ts"))).toEqual(false);
   expect(existsSync(join(SRC, "source-format.test.ts"))).toEqual(false);
+  expect(existsSync(join(import.meta.dir, "index.test.ts"))).toEqual(true);
   expect(existsSync(join(import.meta.dir, "guardrails.test.ts"))).toEqual(true);
 });
 
