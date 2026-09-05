@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { fitsTeaser, TEASER_LINES } from "./CodePanel";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CodePanel, fitsTeaser, TEASER_LINES } from "./CodePanel";
 
 /**
  * The panel's one branch, kept honest.
@@ -42,4 +44,14 @@ test("the listing height transition stops under reduced motion", () => {
   const source = readFileSync(new URL("./CodePanel.tsx", import.meta.url), "utf8");
 
   expect(source).toMatch(/const LISTING = [^\n]*transition:none@motion-reduce/u);
+});
+
+test("a collapsed long listing renders a theme-adaptive scrim beneath its fade", () => {
+  const code = Array.from({ length: TEASER_LINES + 1 }, (_, line) => `line ${line}`).join("\n");
+  const html = renderToStaticMarkup(createElement(CodePanel, { code }));
+
+  expect(html).toContain('data-code-veil="true"');
+  expect(html).toContain("bg-color:[color-mix(in_oklab,var(--color-background)_45%,transparent)]");
+  expect(html).toContain("bg-image:[linear-gradient(to_top,var(--color-background)_30%,color-mix(in_oklab,var(--color-background)_60%,transparent))]");
+  expect(html).toContain("opacity:100");
 });

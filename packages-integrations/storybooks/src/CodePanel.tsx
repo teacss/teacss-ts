@@ -12,7 +12,7 @@ export interface CodePanelProps {
 const CONTROL =
   "min-h:6 rd:$radius-md border-width:1 border-color:$color-input bg-color:$color-background p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:$color-foreground transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:$color-ring@hover";
 
-const VEIL_GRADIENT = "bg-image:[linear-gradient(to_top,var(--color-muted)_30%,color-mix(in_oklab,var(--color-muted)_68%,transparent))]";
+const VEIL = "bg-color:[color-mix(in_oklab,var(--color-background)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-background)_30%,color-mix(in_oklab,var(--color-background)_60%,transparent))]";
 
 const LISTING = "min-w:0 overflow-x:auto transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
 
@@ -143,7 +143,7 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
 
         {!fits && (
           <>
-            <span aria-hidden="true" className={`pos:absolute i:0 pointer-events:none transition-property:[opacity] transition-duration:200 transition-timing:ease-in-out ${VEIL_GRADIENT} ${open ? "opacity:0" : "opacity:100"}`} />
+            <span aria-hidden="true" className={`pos:absolute i:0 pointer-events:none transition-property:[opacity] transition-duration:200 transition-timing:ease-in-out ${VEIL} ${open ? "opacity:0" : "opacity:100"}`} data-code-veil={!open} />
 
             <div className="pos:absolute i-b:0 i-x:0 d:flex align-items:end justify-content:center p-y:3 pointer-events:none">
               <button aria-controls={listing} aria-expanded={open} className={`pointer-events:auto ${CONTROL}`} onClick={() => setOpen(!open)} type="button">
