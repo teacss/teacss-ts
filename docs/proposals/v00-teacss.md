@@ -170,6 +170,8 @@ a new branch or replacing a scalar. These branches use the same recursive marker
 cleanup as explicit replacements, without mutating the caller's patch.
 Deep merges reuse each original object's enumerable-own snapshot: overlapping
 keys do not reread source getters or promote non-enumerable source properties.
+Each merge/replacement decision reads its own `$reset` marker once; stripping
+the marker does not invoke its accessor again.
 Core event unsubscribe functions are inert after a successful call, so repeated
 cleanup cannot remove a later subscription of the same callback.
 `replaceAsync` observes every started replacement even if another callback throws

@@ -1,6 +1,36 @@
 import { expect, it } from "bun:test";
 import { mergeDeep } from "@teacss/core";
 
+it("consumes a replacement marker without reading its accessor again", () => {
+  let reads = 0;
+  const patch = {
+    get $reset() {
+      reads++;
+      if (reads > 1) throw new Error("reset marker read twice");
+      return true;
+    },
+    replacement: true,
+  };
+
+  expect(mergeDeep<Record<string, unknown>>({ previous: true }, patch)).toEqual({ replacement: true });
+  expect(reads).toEqual(1);
+});
+
+it("uses a nested reset marker's first value when deciding whether to merge", () => {
+  let reads = 0;
+  const patch = {
+    theme: {
+      get $reset() {
+        return ++reads > 1;
+      },
+      extra: true,
+    },
+  };
+
+  expect(mergeDeep<Record<string, unknown>>({ theme: { previous: true } }, patch)).toEqual({ theme: { previous: true, extra: true } });
+  expect(reads).toEqual(1);
+});
+
 it("merges the captured original value without reading its getter twice", () => {
   let reads = 0;
   const original = {

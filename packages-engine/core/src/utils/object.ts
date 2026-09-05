@@ -147,8 +147,7 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
 
   // `$reset: true` on the patch → replace, don't merge. Strip the marker.
   if (isObject(p) && Object.hasOwn(p, RESET_KEY) && p[RESET_KEY]) {
-    const { [RESET_KEY]: _omit, ...rest } = p;
-    return stripReset(rest) as any;
+    return stripReset(p) as any;
   }
 
   if (!isObject(p)) return p as T;
@@ -162,11 +161,8 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     const pv = currentPatch.value;
     // Reuse the enumerable-own snapshot instead of reading source accessors again.
     const ov = Object.hasOwn(output, key) ? Reflect.get(output, key) : undefined;
-    // A nested value carrying its own `$reset` replaces rather than merges.
-    if (isObject(pv) && Object.hasOwn(pv, RESET_KEY) && pv[RESET_KEY]) {
-      const { [RESET_KEY]: _omit, ...rest } = pv;
-      setOwn(output, key, stripReset(rest));
-    } else if (isObject(pv) || (Array.isArray(ov) && Array.isArray(pv))) {
+    // Let the recursive entry decide replacement so each reset marker is read once.
+    if (isObject(pv) || (Array.isArray(ov) && Array.isArray(pv))) {
       setOwn(output, key, mergeDeep<unknown>(ov, pv, mergeArray));
     } else {
       setOwn(output, key, pv);
