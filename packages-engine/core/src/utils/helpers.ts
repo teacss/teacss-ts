@@ -31,12 +31,11 @@ export function notNull<T>(value: T | null | undefined): value is T {
 }
 
 /**
- * A value is a thenable (promise-like) — used to take a synchronous fast path on
- * the per-token hot path: only genuinely-async handler/variant results are
- * `await`ed, so the common all-synchronous case never allocates a microtask.
+ * Checks for a callable `then` on an object or function, without invoking it.
+ * Primitive values are never thenables. Object getter errors propagate.
  */
 export function isThenable<T>(value: T | PromiseLike<T>): value is PromiseLike<T> {
-  return value != null && typeof (value as PromiseLike<T>).then === "function";
+  return value != null && (typeof value === "object" || typeof value === "function") && typeof (value as PromiseLike<T>).then === "function";
 }
 
 export function noop() {}

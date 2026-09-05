@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator, type VariantFunction, type VariantObject } from "../src";
-import { attributifyRE, cssIdRE, isAttributifySelector, isCssId, isRawUtil, isValidSelector, normalizeVariant, notNull, validateFilterRE } from "../src/utils";
+import { attributifyRE, cssIdRE, isAttributifySelector, isCssId, isRawUtil, isThenable, isValidSelector, normalizeVariant, notNull, validateFilterRE } from "../src/utils";
 
 function assertNormalizedVariantTypes(fn: VariantFunction<{ state: string }>, obj: VariantObject<{ state: string }>) {
   const wrapped = normalizeVariant(fn);
@@ -58,6 +58,70 @@ describe("isRawUtil", () => {
 describe("notNull", () => {
   it("filters out null and undefined", () => {
     expect([1, null, 2, undefined, 0, ""].filter(notNull)).toEqual([1, 2, 0, ""]);
+  });
+});
+
+describe("isThenable", () => {
+  it("does not inspect then on a primitive's prototype", () => {
+    const previous = Object.getOwnPropertyDescriptor(String.prototype, "then");
+    let reads = 0;
+    let result: boolean;
+    Object.defineProperty(String.prototype, "then", {
+      configurable: true,
+      get() {
+        reads++;
+        return () => {};
+      },
+    });
+
+    try {
+      result = isThenable("plain");
+    } finally {
+      if (previous) Object.defineProperty(String.prototype, "then", previous);
+      else Reflect.deleteProperty(String.prototype, "then");
+    }
+
+    expect(result).toEqual(false);
+    expect(reads).toEqual(0);
+  });
+
+  it("accepts promises and object or function thenables", () => {
+    let reads = 0;
+    class Thenable {
+      get then() {
+        reads++;
+        return () => {};
+      }
+    }
+
+    expect(isThenable(Promise.resolve(1))).toEqual(true);
+    expect(isThenable({ then() {} })).toEqual(true);
+    expect(isThenable(Object.assign(() => {}, { then() {} }))).toEqual(true);
+    expect(isThenable(new Thenable())).toEqual(true);
+    expect(reads).toEqual(1);
+  });
+
+  it("rejects primitives and non-callable then properties", () => {
+    expect(isThenable(undefined)).toEqual(false);
+    expect(isThenable(null)).toEqual(false);
+    expect(isThenable("plain")).toEqual(false);
+    expect(isThenable(1)).toEqual(false);
+    expect(isThenable(false)).toEqual(false);
+    expect(isThenable(1n)).toEqual(false);
+    expect(isThenable(Symbol("plain"))).toEqual(false);
+    expect(isThenable({})).toEqual(false);
+    expect(isThenable({ then: true })).toEqual(false);
+  });
+
+  it("propagates an object then getter error", () => {
+    const failure = new Error("then getter failed");
+    const value = {
+      get then() {
+        throw failure;
+      },
+    };
+
+    expect(() => isThenable(value)).toThrow(failure);
   });
 });
 

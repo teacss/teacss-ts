@@ -155,6 +155,10 @@ utilities through `context.generated`.
 With `preflights: false`, the emission stage skips reading the preflight list;
 configuration resolution and prepared-config validation still run normally.
 
+`isThenable()` checks objects and functions for a callable `then`, without invoking
+it. Primitive values are rejected without reading their prototypes; errors from
+object getters still propagate.
+
 Rule callbacks receive `currentSelector` and `variantMatch` for their local parse
 branch, including shortcut leaves; `rawSelector` remains the outer styled token.
 `parseUtil()` does not rewrite its caller's matching context. Its rule and
