@@ -436,6 +436,19 @@ describe("catalogue documentation", () => {
 });
 
 describe("catalogue correctness", () => {
+  test("breadcrumb uses singular component family names", () => {
+    expect(shortcuts.breadcrumb).toEqual("min-inline-size:0 max-w:100%");
+    expect(shortcuts["breadcrumb-list"] === undefined).toEqual(false);
+    expect(shortcuts["breadcrumb-item"] === undefined).toEqual(false);
+    expect(shortcuts["breadcrumb-link"] === undefined).toEqual(false);
+    expect(shortcuts["breadcrumb-current"] === undefined).toEqual(false);
+    expect(shortcuts.breadcrumbs === undefined).toEqual(true);
+    expect(shortcuts["breadcrumbs-list"] === undefined).toEqual(true);
+    expect(shortcuts["breadcrumbs-item"] === undefined).toEqual(true);
+    expect(shortcuts["breadcrumbs-link"] === undefined).toEqual(true);
+    expect(shortcuts["breadcrumbs-current"] === undefined).toEqual(true);
+  });
+
   test("listbox owns selection primitives outside menu", () => {
     const listbox = readFileSync(join(SRC, "components/listbox.ts"), "utf8");
     const listboxStory = readFileSync(join(STORIES, "components/listbox.stories.tsx"), "utf8");

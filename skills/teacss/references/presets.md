@@ -4,8 +4,8 @@ Select only the vocabularies used by the application.
 
 ## Structural shortcuts
 
-Use the optional shortcuts preset when the project asks for shared bare
-structural classes such as `hstack`, `card`, `card-header`, or `card--side`:
+Use this optional preset for shared bare structural classes such as `hstack`,
+`card`, `card-header`, or `card--side`:
 
 ```css
 @preset "standard";
@@ -14,16 +14,16 @@ structural classes such as `hstack`, `card`, `card-header`, or `card--side`:
 @teacss;
 ```
 
-Always keep `standard` explicit: `shortcuts` registers compositions but does
-not enable the utility vocabulary they use. Do not add this preset merely
-because a bare word resembles a component name, and do not invent catalogue
-names; inspect the package documentation or the existing project first.
+`shortcuts` needs Standard's utilities, so keep `standard` explicit. Use only
+catalogue names confirmed in package docs or the project; a component-like bare
+word is not evidence.
 
-Keep component modifier names explicit after `--`: use
-`carousel--vertical`, `sheet--block-start`, or
-`popover-content--block-start-inline-end`. Do not shorten these names to
-Standard's atomic direction values; those abbreviations apply only to utility
-syntax.
+Spell modifiers out after `--`: `carousel--vertical`, `sheet--block-start`,
+`popover-content--block-start-inline-end`. Compact directions belong only to
+Standard utilities.
+
+Use singular bases for component families. Reserve plural bases for
+compositions of multiple singular components.
 
 Utilities override equal-specificity shortcut declarations. For a compound
 modifier selector, repeat its base condition: use
@@ -34,12 +34,11 @@ disclosures. Resize `toggle` with definite width/height utilities while retainin
 its query container and zero padding; supply a thumb fill such as
 `bg-color:current@::before` and accessible labels and interaction.
 
-Programmatic configuration imports `presetShortcuts` from
-`@teacss/preset-shortcuts` or `teacss/preset-shortcuts` and pairs it with
-`presetStandard()`. The direct package entry also exports the combined
-`shortcuts` array and `CustomShortcut`, the Standard-theme-aware union of Core's
-static and dynamic shortcut types. Unused shortcuts remain absent from
-generated CSS.
+Programmatic configuration pairs `presetShortcuts` from
+`@teacss/preset-shortcuts` or `teacss/preset-shortcuts` with
+`presetStandard()`. The direct package also exports `shortcuts` and
+`CustomShortcut`, the Standard-theme-aware union of Core's static and dynamic
+shortcut types. Unused shortcuts emit no CSS.
 
 ## Icons
 

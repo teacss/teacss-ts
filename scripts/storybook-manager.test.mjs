@@ -231,6 +231,12 @@ describe("Storybook preview config", () => {
     expect(/"standard",\s*\[\s*\/\/ gen:vocab standard categories:start/u.test(previewSource)).toEqual(true);
   });
 
+  it("redirects the plural breadcrumb story id to the singular story", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('["shortcuts-components--breadcrumbs", "shortcuts-components--breadcrumb"]');
+  });
+
   it("redirects old gutter story ids without indexing legacy stories", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 

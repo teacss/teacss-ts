@@ -3,23 +3,23 @@ import { FolderIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
 /** Each item owns its separator, so the final crumb cannot strand a chevron. */
-const CURRENT = `breadcrumbs-current ${tone.text}`;
-const ITEM = `breadcrumbs-item ${tone.muted}`;
+const CURRENT = `breadcrumb-current ${tone.text}`;
+const ITEM = `breadcrumb-item ${tone.muted}`;
 
 const rows = [
-  specimenRow("breadcrumbs", [
+  specimenRow("breadcrumb", [
     {
-      caption: "breadcrumbs · breadcrumbs-list · breadcrumbs-item · breadcrumbs-link · breadcrumbs-current — a wrapping trail whose final item suppresses its own chevron",
+      caption: "breadcrumb · breadcrumb-list · breadcrumb-item · breadcrumb-link · breadcrumb-current — a wrapping trail whose final item suppresses its own chevron",
       node: (
-        <nav aria-label="Breadcrumb" className="breadcrumbs">
-          <ol className="breadcrumbs-list">
+        <nav aria-label="Breadcrumb" className="breadcrumb">
+          <ol className="breadcrumb-list">
             <li className={ITEM}>
-              <a className="breadcrumbs-link" href="#crumb-home">
+              <a className="breadcrumb-link" href="#crumb-home">
                 Home
               </a>
             </li>
             <li className={ITEM}>
-              <a className="breadcrumbs-link" href="#crumb-documents">
+              <a className="breadcrumb-link" href="#crumb-documents">
                 Documents
               </a>
             </li>
@@ -38,10 +38,10 @@ const rows = [
       caption: "ltr · rtl — the logical bordered chevron mirrors automatically and disappears on the last item",
       node: (
         <>
-          <nav aria-label="Breadcrumb, left to right" className="breadcrumbs" dir="ltr">
-            <ol className="breadcrumbs-list">
+          <nav aria-label="Breadcrumb, left to right" className="breadcrumb" dir="ltr">
+            <ol className="breadcrumb-list">
               <li className={ITEM}>
-                <a className="breadcrumbs-link" href="#crumb-ltr">
+                <a className="breadcrumb-link" href="#crumb-ltr">
                   Home
                 </a>
               </li>
@@ -52,10 +52,10 @@ const rows = [
               </li>
             </ol>
           </nav>
-          <nav aria-label="Breadcrumb, right to left" className="breadcrumbs" dir="rtl">
-            <ol className="breadcrumbs-list">
+          <nav aria-label="Breadcrumb, right to left" className="breadcrumb" dir="rtl">
+            <ol className="breadcrumb-list">
               <li className={ITEM}>
-                <a className="breadcrumbs-link" href="#crumb-rtl">
+                <a className="breadcrumb-link" href="#crumb-rtl">
                   الرئيسية
                 </a>
               </li>
@@ -72,12 +72,12 @@ const rows = [
   ]),
   specimenRow("with icons", [
     {
-      caption: "breadcrumbs-link — the icon and label share one compact row while the item still owns the separator",
+      caption: "breadcrumb-link — the icon and label share one compact row while the item still owns the separator",
       node: (
-        <nav aria-label="Breadcrumb with icons" className="breadcrumbs">
-          <ol className="breadcrumbs-list">
+        <nav aria-label="Breadcrumb with icons" className="breadcrumb">
+          <ol className="breadcrumb-list">
             <li className={ITEM}>
-              <a className="breadcrumbs-link" href="#crumb-icon-home">
+              <a className="breadcrumb-link" href="#crumb-icon-home">
                 <FolderIcon className="w:4 h:4 flex-shrink:0" />
                 Home
               </a>
@@ -96,11 +96,11 @@ const rows = [
     {
       caption: "flex-wrap:wrap · overflow-wrap:anywhere — a long trail stays inside a narrow shell instead of creating a horizontal scroller",
       node: (
-        <nav aria-label="Breadcrumb, long trail" className="breadcrumbs w:[20rem] max-w:100%">
-          <ol className="breadcrumbs-list">
+        <nav aria-label="Breadcrumb, long trail" className="breadcrumb w:[20rem] max-w:100%">
+          <ol className="breadcrumb-list">
             {["Home", "Workspaces", "Engineering", "Design system", "Components"].map((crumb) => (
               <li className={ITEM} key={crumb}>
-                <a className="breadcrumbs-link" href={`#crumb-${crumb.toLowerCase().replace(" ", "-")}`}>
+                <a className="breadcrumb-link" href={`#crumb-${crumb.toLowerCase().replace(" ", "-")}`}>
                   {crumb}
                 </a>
               </li>
@@ -123,4 +123,4 @@ const meta = preview.meta({
   args: { rows },
 });
 
-export const Breadcrumbs = meta.story({ name: "breadcrumbs" });
+export const Breadcrumb = meta.story({ name: "breadcrumb" });

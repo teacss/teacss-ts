@@ -48,6 +48,7 @@ const legacyStoryRedirectScript = `
         ["shortcuts-skeleton--skeleton", "shortcuts-commons--skeleton"],
         ["shortcuts-transition--transition", "shortcuts-commons--transition"],
         ["shortcuts-typography--typography", "shortcuts-commons--typography"],
+        ["shortcuts-components--breadcrumbs", "shortcuts-components--breadcrumb"],
         ["standard-gutters--column-gap", "standard-gutters--gap"],
         ["standard-gutters--row-gap", "standard-gutters--gap"],
         ["standard-gutters--column-rule", "standard-gutters--rule"],

@@ -39,6 +39,9 @@ block--modifier   card--side
 Use `-` for an owned part and `--` for a structural variation on the same
 element. A modifier is always used with its base or part.
 
+Use a singular component base for one component family. Reserve plural bases
+for compositions that group multiple instances of the singular component.
+
 Component modifiers use complete, descriptive words such as
 `carousel--vertical`, `sheet--block-start`, and
 `popover-content--block-start-inline-end`. Standard's compact direction values
@@ -99,7 +102,7 @@ Components:
 alert         alert alert-title alert-description
 avatar        avatar avatar-fallback avatars
 badge         badge badge--link
-breadcrumbs   breadcrumbs breadcrumbs-list breadcrumbs-item breadcrumbs-link breadcrumbs-current
+breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
 btn           btn
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom

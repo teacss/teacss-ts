@@ -2,7 +2,7 @@ import type { CustomShortcut } from "../types";
 import { alertShortcuts } from "./alert";
 import { avatarShortcuts } from "./avatar";
 import { badgeShortcuts } from "./badge";
-import { breadcrumbsShortcuts } from "./breadcrumbs";
+import { breadcrumbShortcuts } from "./breadcrumb";
 import { btnShortcuts } from "./btn";
 import { cardShortcuts } from "./card";
 import { carouselShortcuts } from "./carousel";
@@ -56,7 +56,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...alertShortcuts,
   ...avatarShortcuts,
   ...badgeShortcuts,
-  ...breadcrumbsShortcuts,
+  ...breadcrumbShortcuts,
   ...btnShortcuts,
   ...cardShortcuts,
   ...carouselShortcuts,
