@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-lg";
-const PLACEMENTS = ["popover-content--u", "popover-content--u-s", "popover-content--u-e", "popover-content--e", "popover-content--e-u", "popover-content--e-n", "popover-content--n", "popover-content--n-s", "popover-content--n-e", "popover-content--s", "popover-content--s-u", "popover-content--s-n"] as const;
+const PLACEMENTS = ["popover-content--u", "popover-content--us", "popover-content--ue", "popover-content--e", "popover-content--eu", "popover-content--en", "popover-content--n", "popover-content--ns", "popover-content--ne", "popover-content--s", "popover-content--su", "popover-content--sn"] as const;
 
 function LivePopover() {
   return (

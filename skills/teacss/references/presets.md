@@ -30,9 +30,10 @@ Component modifiers use the same direction codes as Standard utilities:
 `x/y` for physical axes, `a/c` for logical axes, `s/e` for inline edges,
 `u/n` for block edges, and `t/r/b/l` for physical edges. For example, use
 `menu--a`, `divider--c`, `sheet--u`, and `tooltip-content--s`. Compound
-popover placements keep the primary side first, as in
-`popover-content--u-e`. Do not expand these modifier suffixes into words or
-abbreviate semantic part names such as `navbar-start`.
+popover placements concatenate the codes with the primary side first, as in
+`popover-content--ue`; never insert another hyphen between direction codes. Do
+not expand these modifier suffixes into words or abbreviate semantic part names
+such as `navbar-start`.
 
 ## Icons
 

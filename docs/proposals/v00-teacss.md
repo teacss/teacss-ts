@@ -189,7 +189,9 @@ CSS properties, and `corner:*` remain unchanged.
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.
 Directional modifiers reuse Standard's `x/y`, `a/c`, `s/e/u/n`, and
-`t/r/b/l` direction codes; semantic part names remain unabbreviated.
+`t/r/b/l` direction codes. Compound codes are contiguous and preserve the
+primary side first (`popover-content--ue`); semantic part names remain
+unabbreviated.
 
 ### Icons
 

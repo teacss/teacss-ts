@@ -51,8 +51,9 @@ out CSS directions:
 | `t`, `r`, `b`, `l` | physical top, right, bottom, and left edges |
 
 For example, use `menu--a`, `divider--c`, `sheet--u`, and
-`tooltip-content--s`. Compound popover placements keep the primary side first,
-so `popover-content--u-e` means block-start with inline-end alignment.
+`tooltip-content--s`. Compound popover placements concatenate their direction
+codes with the primary side first, so `popover-content--ue` means block-start
+with inline-end alignment. Do not insert another hyphen between the codes.
 Semantic part names remain readable words: `navbar-start` and `timeline-end`
 are parts, not directional modifiers.
 
@@ -116,7 +117,7 @@ menu          menu menu--a menu-item menu-action menu-indicator menu-label menu-
 meter         meter meter-header meter-value meter-track meter-indicator
 mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-phone mockup-phone-camera mockup-phone-display
 modal         modal modal-header modal-title modal-body modal-footer modal--motion modal--backdrop-motion
-popover       popover popover-content popover-header popover-title popover-description popover-content--u popover-content--u-s popover-content--u-e popover-content--e popover-content--e-u popover-content--e-n popover-content--n popover-content--n-s popover-content--n-e popover-content--s popover-content--s-u popover-content--s-n
+popover       popover popover-content popover-header popover-title popover-description popover-content--u popover-content--us popover-content--ue popover-content--e popover-content--eu popover-content--en popover-content--n popover-content--ns popover-content--ne popover-content--s popover-content--su popover-content--sn
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
 pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label

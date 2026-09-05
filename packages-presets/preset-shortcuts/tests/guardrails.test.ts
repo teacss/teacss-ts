@@ -80,17 +80,17 @@ const COMPONENT_MODIFIER_RENAMES = {
   "modal-backdrop-motion": "modal--backdrop-motion",
   "modal-motion": "modal--motion",
   "popover-content-block-start": "popover-content--u",
-  "popover-content-block-start-inline-start": "popover-content--u-s",
-  "popover-content-block-start-inline-end": "popover-content--u-e",
+  "popover-content-block-start-inline-start": "popover-content--us",
+  "popover-content-block-start-inline-end": "popover-content--ue",
   "popover-content-inline-end": "popover-content--e",
-  "popover-content-inline-end-block-start": "popover-content--e-u",
-  "popover-content-inline-end-block-end": "popover-content--e-n",
+  "popover-content-inline-end-block-start": "popover-content--eu",
+  "popover-content-inline-end-block-end": "popover-content--en",
   "popover-content-block-end": "popover-content--n",
-  "popover-content-block-end-inline-start": "popover-content--n-s",
-  "popover-content-block-end-inline-end": "popover-content--n-e",
+  "popover-content-block-end-inline-start": "popover-content--ns",
+  "popover-content-block-end-inline-end": "popover-content--ne",
   "popover-content-inline-start": "popover-content--s",
-  "popover-content-inline-start-block-start": "popover-content--s-u",
-  "popover-content-inline-start-block-end": "popover-content--s-n",
+  "popover-content-inline-start-block-start": "popover-content--su",
+  "popover-content-inline-start-block-end": "popover-content--sn",
   "progress-indeterminate": "progress-indicator--indeterminate",
   "range-vertical": "range--y",
   "stats-vertical": "stats--c",
@@ -136,17 +136,17 @@ const STANDARD_DIRECTION_MODIFIER_RENAMES = {
   "join--block": "join--c",
   "menu--horizontal": "menu--a",
   "popover-content--block-start": "popover-content--u",
-  "popover-content--block-start-inline-start": "popover-content--u-s",
-  "popover-content--block-start-inline-end": "popover-content--u-e",
+  "popover-content--block-start-inline-start": "popover-content--us",
+  "popover-content--block-start-inline-end": "popover-content--ue",
   "popover-content--inline-end": "popover-content--e",
-  "popover-content--inline-end-block-start": "popover-content--e-u",
-  "popover-content--inline-end-block-end": "popover-content--e-n",
+  "popover-content--inline-end-block-start": "popover-content--eu",
+  "popover-content--inline-end-block-end": "popover-content--en",
   "popover-content--block-end": "popover-content--n",
-  "popover-content--block-end-inline-start": "popover-content--n-s",
-  "popover-content--block-end-inline-end": "popover-content--n-e",
+  "popover-content--block-end-inline-start": "popover-content--ns",
+  "popover-content--block-end-inline-end": "popover-content--ne",
   "popover-content--inline-start": "popover-content--s",
-  "popover-content--inline-start-block-start": "popover-content--s-u",
-  "popover-content--inline-start-block-end": "popover-content--s-n",
+  "popover-content--inline-start-block-start": "popover-content--su",
+  "popover-content--inline-start-block-end": "popover-content--sn",
   "range--vertical": "range--y",
   "sheet--block-start": "sheet--u",
   "sheet--inline-end": "sheet--e",
@@ -587,6 +587,12 @@ describe("catalogue correctness", () => {
       expect(stories).not.toMatch(expandedPattern);
       expect(readme).not.toMatch(expandedPattern);
     }
+  });
+
+  test("compound popover direction modifiers keep Standard codes contiguous", () => {
+    const popoverModifiers = names.filter((name) => name.startsWith("popover-content--")).sort();
+
+    expect(popoverModifiers).toEqual(["popover-content--e", "popover-content--en", "popover-content--eu", "popover-content--n", "popover-content--ne", "popover-content--ns", "popover-content--s", "popover-content--sn", "popover-content--su", "popover-content--u", "popover-content--ue", "popover-content--us"]);
   });
 
   test("avatars replaces the old avatar-group name everywhere", () => {

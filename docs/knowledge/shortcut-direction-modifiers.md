@@ -24,8 +24,9 @@ long names such as `popover-content--block-start-inline-end`.
 | tooltip content | `--top`, `--bottom`, `--inline-start`, `--inline-end` | `--t`, `--b`, `--s`, `--e` |
 
 Popover content follows the same rule, preserving the primary side before the
-alignment: `block-start` becomes `u`, `inline-end-block-start` becomes `e-u`,
-and `block-end-inline-start` becomes `n-s`.
+alignment and concatenating compound codes: `block-start` becomes `u`,
+`inline-end-block-start` becomes `eu`, and `block-end-inline-start` becomes
+`ns`. Forms with another separator, such as `u-e`, are not valid modifiers.
 
 These are replacements rather than compatibility aliases. Semantic child names
 such as `navbar-start` and `timeline-end` remain unchanged because they name
