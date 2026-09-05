@@ -1,4 +1,5 @@
 import { DEFAULT_LAYERS } from "./constants";
+import { extensionValue } from "./extension-internal";
 import { extractorSplit } from "./extractors";
 import { cloneRuleEntry, indexRules, refreshRuleIndex } from "./rule-index";
 import type { AutoCompleteExtractor, AutoCompleteFunction, AutoCompleteTemplate, ContentOptions, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
@@ -6,14 +7,6 @@ import { clone, isObject, mergeDeep, normalizeVariant, RESET_KEY, toArray, uniq 
 
 function ownValue<T>(source: object | null | undefined, key: PropertyKey): T | undefined {
   return source != null && Object.hasOwn(source, key) ? (Reflect.get(source, key) as T) : undefined;
-}
-
-function extensionValue<T>(source: object, key: PropertyKey): T | undefined {
-  let owner: object | null = source;
-  while (owner !== null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
-    if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as T;
-    owner = Object.getPrototypeOf(owner);
-  }
 }
 
 function appendOwn<T>(target: T[], value: T): void {

@@ -20,16 +20,9 @@
  */
 
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
+import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
 import { isValidTargetSelector } from "./utils/selector-target";
-
-function extensionValue<T>(source: object, key: PropertyKey): T | undefined {
-  let owner: object | null = source;
-  while (owner !== null && owner !== Object.prototype && owner !== Array.prototype && owner !== Function.prototype) {
-    if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as T;
-    owner = Object.getPrototypeOf(owner);
-  }
-}
 
 /** How an `@cond` segment is classified by its first character (after a NOT `!`). */
 export type ConditionKind =
