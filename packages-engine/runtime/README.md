@@ -42,6 +42,11 @@ If the generator configuration is replaced, or its extractor list, extraction
 hooks, or environment mode changes during file extraction or generation, it
 re-extracts all supplied file sources before returning a result. This also covers
 in-place edits to prepared configurations, preventing mixed or obsolete tokens.
+Extraction snapshots track data-property hooks by function identity and accessor
+hooks by getter identity, including class-prototype getters. Snapshot checks do
+not invoke getters: returning a fresh bound function does not cause endless
+re-extraction, while replacing the getter still invalidates the batch. Changes
+to a hook's closed-over state require an explicit configuration update.
 Its Core input-validity check also stops obsolete unmatched and shortcut warnings
 before publication, leaving later genuine diagnostics eligible to warn. A
 caller-supplied `isInputCurrent` check is composed with the extraction snapshot;

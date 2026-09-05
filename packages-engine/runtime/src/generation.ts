@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import type { GenerateOptions, GenerateResult, TeacssGenerator } from "@teacss/core";
-import { matchesExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
+import { snapshotExtraction } from "./extractor-snapshot";
 
 export const DEFAULT_SOURCE_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/storybook-static/**"];
 
@@ -30,7 +30,7 @@ export async function generateSources(generator: TeacssGenerator, files: readonl
   for (;;) {
     const config = generator.config;
     const extraction = snapshotExtraction(config);
-    const isCurrent = () => generator.config === config && matchesExtractionSnapshot(extraction, config);
+    const isCurrent = () => generator.config === config && extraction(config);
     try {
       const extracted = await Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
       if (!isCurrent()) continue;

@@ -280,6 +280,11 @@ Runtime file-source generation re-extracts the complete source batch when the
 generator configuration is replaced during extraction or CSS generation, or its
 extractor list, extraction hooks, or environment mode changes in place. Obsolete
 results and failures trigger the same batch retry for prepared configurations.
+Runtime extraction snapshots compare hook definitions without invoking getters:
+data hooks use function identity and accessor hooks use getter identity, including
+class-prototype definitions. Fresh bound return values do not trigger retry loops;
+replacing a getter still invalidates extraction. Closed-over state changes need
+an explicit configuration update.
 Runtime composes this extraction snapshot check with any caller input check,
 preventing obsolete token warnings from consuming diagnostic deduplication.
 Each file-source startup is observed asynchronously, so a synchronous startup

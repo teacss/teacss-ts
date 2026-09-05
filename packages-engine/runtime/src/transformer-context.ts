@@ -1,7 +1,7 @@
 import type { LoadConfigResult } from "@teacss/config";
 import type { PreparedGeneratorConfig, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { BetterMap } from "@teacss/core";
-import { type ExtractionSnapshot, matchesExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
+import { type ExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
 import { stripSkippedCode } from "./skip-code";
 import { drainTaskQueue } from "./task-queue";
 
@@ -321,7 +321,7 @@ export function createTransformerContext<Config extends UserConfig>(
     const candidateConfig = candidateGenerator.config;
     const extraction = snapshotExtraction(candidateConfig);
     await candidateGenerator.applyExtractors(stripSkippedCode(code), id, extracted);
-    return candidateGenerator.config === candidateConfig && matchesExtractionSnapshot(extraction, candidateConfig) ? extraction : undefined;
+    return candidateGenerator.config === candidateConfig && extraction(candidateConfig) ? extraction : undefined;
   };
   const extract = async (code: string, id?: string) => {
     if (mode === "active") return await liveContext.extract(code, id);
@@ -430,7 +430,7 @@ export function createTransformerContext<Config extends UserConfig>(
     },
     async revalidateExtractions() {
       if (mode !== "staging") return;
-      const staleExtractions = [...stagedExtractions.values()].filter(({ code, extraction }) => code && !matchesExtractionSnapshot(extraction, candidateGenerator.config));
+      const staleExtractions = [...stagedExtractions.values()].filter(({ code, extraction }) => code && !extraction?.(candidateGenerator.config));
       const settled = await Promise.allSettled(
         staleExtractions.map(async (stagedExtraction) => {
           const next = new Set<string>();
@@ -443,7 +443,7 @@ export function createTransformerContext<Config extends UserConfig>(
       const errors = settled.filter((result): result is PromiseRejectedResult => result.status === "rejected").map(({ reason }) => reason);
       if (errors.length === 1) throw errors[0];
       if (errors.length > 1) throw new AggregateError(errors, "Failed to reextract transformer-owned content");
-      if (stagedAnonymousExtractions.some(({ extraction }) => !matchesExtractionSnapshot(extraction, candidateGenerator.config))) {
+      if (stagedAnonymousExtractions.some(({ extraction }) => !extraction?.(candidateGenerator.config))) {
         if (tokens.hasInterleavedAnonymousOperations()) {
           throw new Error("Cannot safely replay an anonymous extraction with interleaved token mutations");
         }

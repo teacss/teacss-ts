@@ -6,7 +6,7 @@ import type { Extractor, PreparedGeneratorConfig, SourceCodeTransformer, TeacssG
 import { BetterMap, CSS_PLACEHOLDER, createGenerator, escapeRegExp, extractorSplit, IGNORE_COMMENT, INCLUDE_COMMENT } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
-import { type ExtractionSnapshot, matchesExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
+import { type ExtractionSnapshot, snapshotExtraction } from "./extractor-snapshot";
 import { collectModuleCleanupErrors } from "./module-cleanup";
 import {
   acquireModuleLifecycle,
@@ -289,7 +289,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     const startedWithDefaultExtractor = usesDefaultExtractor(candidateConfig.extractors);
     const extraction = snapshotExtraction(candidateConfig);
     await prepared.generator.applyExtractors(stripSkippedCode(output), id, next);
-    if (prepared.generator.config !== candidateConfig || !matchesExtractionSnapshot(extraction, candidateConfig)) return;
+    if (prepared.generator.config !== candidateConfig || !extraction(candidateConfig)) return;
     if (startedWithDefaultExtractor && usesDefaultExtractor(candidateConfig.extractors)) defaultTokenOutputs.set(next, output);
     return extraction;
   }
@@ -343,7 +343,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
         else stagingErrors.push(error);
       }
       if (!stagingErrors.length) {
-        const staleExtractions = stagedModules.filter((module) => module.included && !matchesExtractionSnapshot(module.extraction, prepared.generator.config));
+        const staleExtractions = stagedModules.filter((module) => module.included && !module.extraction?.(prepared.generator.config));
         const settledReextractions = await Promise.allSettled([
           nextTransformerContext.revalidateExtractions(),
           ...staleExtractions.map(async (module) => {

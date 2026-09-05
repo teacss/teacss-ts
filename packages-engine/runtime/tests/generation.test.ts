@@ -2,6 +2,77 @@ import { expect, it, spyOn } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { generateSources } from "../src/generation";
 
+it("does not retry unchanged extractor getters that return fresh bound functions", async () => {
+  let reads = 0;
+  let calls = 0;
+  class BoundExtractor {
+    name = "bound";
+    run() {
+      calls++;
+      return ["tone:blue"];
+    }
+    get extract() {
+      if (++reads > 20) throw new Error("extractor snapshot never stabilized");
+      return this.run.bind(this);
+    }
+  }
+  const generator = await createGenerator({
+    extractorDefault: new BoundExtractor(),
+    rules: [["tone:blue", { color: "blue" }]],
+  });
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:blue{color:blue;}");
+  expect(calls).toEqual(1);
+  expect(reads).toEqual(1);
+});
+
+it("re-extracts file sources when an extractor getter is replaced", async () => {
+  let reads = 0;
+  const extractor = {
+    name: "getter",
+    get extract() {
+      if (++reads > 20) throw new Error("extractor snapshot never stabilized");
+      return () => ["tone:red"];
+    },
+  };
+  const generator = await createGenerator({
+    extractorDefault: extractor,
+    rules: [
+      [
+        /^tone:red$/,
+        () => {
+          Object.defineProperty(extractor, "extract", { get: () => () => ["tone:green"] });
+          return { color: "red" };
+        },
+      ],
+      ["tone:green", { color: "green" }],
+    ],
+  });
+
+  const result = await generateSources(generator, ["entry.html"], ["source"], { minify: true, preflights: false });
+
+  expect(result.css).toEqual(".tone\\:green{color:green;}");
+});
+
+it("propagates extractor getter failures without retrying an unchanged definition", async () => {
+  const failure = new Error("extractor getter failed");
+  let reads = 0;
+  const generator = await createGenerator({
+    extractorDefault: {
+      name: "broken-getter",
+      get extract(): never {
+        reads++;
+        throw failure;
+      },
+    },
+  });
+
+  await expect(generateSources(generator, ["entry.html"], ["source"])).rejects.toEqual(failure);
+  expect(reads).toEqual(1);
+});
+
 it("preserves caller input checks for file and inline sources", async () => {
   const generator = await createGenerator();
   await expect(generateSources(generator, ["entry.html"], ["source"], { isInputCurrent: () => false })).rejects.toThrow("Generation input is no longer current");
