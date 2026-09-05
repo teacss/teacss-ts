@@ -20,6 +20,8 @@ const LITERAL_RE = /[a-zA-Z0-9_-]/;
 // Beyond this point the index costs more memory than the bounded lookup is worth;
 // returning `null` keeps matching exact by routing the rule through the fallback.
 const MAX_DYNAMIC_RULE_KEYS = 256;
+// Indexing is optional: deeply nested valid regexes must not exhaust our stack.
+const MAX_DYNAMIC_RULE_DEPTH = 64;
 
 function ruleMetaValue<T>(meta: object | undefined, key: PropertyKey): T | undefined {
   let owner: object | null | undefined = meta;
@@ -103,7 +105,7 @@ function enumeratePrefix(source: string): string[] | null {
 }
 
 /** Parse a sequence of atoms from `i` until a top-level char in `stops` (or end). */
-function parseSequence(src: string, i: number, stops: string): { combos: string[]; end: number } | null {
+function parseSequence(src: string, i: number, stops: string, depth = 0): { combos: string[]; end: number } | null {
   let combos = [""];
   while (i < src.length) {
     const c = src[i];
@@ -117,7 +119,7 @@ function parseSequence(src: string, i: number, stops: string): { combos: string[
     }
 
     let atom: { combos: string[]; end: number } | null = null;
-    if (c === "(") atom = parseGroup(src, i);
+    if (c === "(") atom = depth < MAX_DYNAMIC_RULE_DEPTH ? parseGroup(src, i, depth + 1) : null;
     else if (c === "[") atom = parseClass(src, i);
     else return null; // `.` \ + * { | $ … → not enumerable
 
@@ -138,13 +140,13 @@ function parseSequence(src: string, i: number, stops: string): { combos: string[
 }
 
 /** Parse `(…)` / `(?:…)` at `i` (a `(`) into its alternative strings. */
-function parseGroup(src: string, i: number): { combos: string[]; end: number } | null {
+function parseGroup(src: string, i: number, depth: number): { combos: string[]; end: number } | null {
   i++; // past "("
   if (src.startsWith("?:", i)) i += 2;
   else if (src[i] === "?") return null; // lookarounds / named groups → bail
   const combos: string[] = [];
   for (;;) {
-    const alt = parseSequence(src, i, "|)");
+    const alt = parseSequence(src, i, "|)", depth);
     if (!alt) return null;
     combos.push(...alt.combos);
     if (combos.length > MAX_DYNAMIC_RULE_KEYS) return null;

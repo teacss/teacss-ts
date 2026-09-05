@@ -123,6 +123,8 @@ token -> parse -> conditions -> normalize -> match -> generate -> tooling
 rules and shortcuts, preflights, layers, and generation.
 Bounded map computed insertion validates callbacks before cache-hit returns and
 passes canonical positive zero for either signed zero key.
+Dynamic-rule prefix indexing falls back to full matching beyond 64 nested
+groups or 256 prefix combinations; these optimization limits do not reject rules.
 
 Generation may run rules concurrently, but output remains deterministic.
 Matched tokens preserve input order; CSS sorts by layer, parent, rule, and

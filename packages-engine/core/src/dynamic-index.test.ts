@@ -77,6 +77,20 @@ test("dynamicRuleKeys enumerates the literal prefix set, or returns null for the
 
 const body = (utils: { [2]: string }[] | undefined | null) => (utils ?? []).map((u) => u[2]).join("");
 
+test("deeply nested literal prefixes fall back without overflowing the index parser", async () => {
+  const matcher = new RegExp(`^${"(?:".repeat(20_000)}tone${")".repeat(20_000)}:(.+)$`);
+  expect(matcher.exec("tone:red")?.[1]).toEqual("red");
+  expect(dynamicRuleKeys([matcher, () => ({})])).toEqual(null);
+
+  const generator = await createGenerator({ rules: [[matcher, ([, value]) => ({ color: value })]] });
+  expect(body(await generator.parseToken("tone:red"))).toEqual("color:red;");
+});
+
+test("the prefix nesting budget preserves ordinary buckets and falls back at its boundary", () => {
+  expect(dynamicRuleKeys([new RegExp(`^${"(?:".repeat(64)}tone${")".repeat(64)}:(.+)$`), () => ({})])).toEqual(["tone"]);
+  expect(dynamicRuleKeys([new RegExp(`^${"(?:".repeat(65)}tone${")".repeat(65)}:(.+)$`), () => ({})])).toEqual(null);
+});
+
 // The property-prefix dispatch index (generator.ts `buildDynamicIndex`) must be a
 // transparent optimization: every token resolves exactly as a full linear scan
 // would. These lock the two code paths and the priority semantics.
