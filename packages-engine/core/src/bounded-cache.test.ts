@@ -150,6 +150,36 @@ test("bounded maps canonicalize negative zero like native maps", () => {
   expect(Object.is(cache.keys().next().value, 0)).toEqual(true);
 });
 
+test("computed map insertion passes canonical positive zero to the callback", () => {
+  const cache = new BoundedMap<number, boolean>(1);
+  let calls = 0;
+
+  expect(
+    cache.getOrInsertComputed(-0, (key) => {
+      calls++;
+      return Object.is(key, -0);
+    }),
+  ).toEqual(false);
+  expect(
+    cache.getOrInsertComputed(0, () => {
+      calls++;
+      return true;
+    }),
+  ).toEqual(false);
+  expect(calls).toEqual(1);
+  expect([...cache]).toEqual([[0, false]]);
+});
+
+test("computed map insertion validates the callback even for an existing key", () => {
+  const cache = new BoundedMap<string, number>(1, [["present", 1]]);
+  const revision = cache.revision;
+
+  expect(() => cache.getOrInsertComputed("present", undefined as never)).toThrow(TypeError);
+  expect(() => cache.getOrInsertComputed("missing", {} as never)).toThrow(TypeError);
+  expect([...cache]).toEqual([["present", 1]]);
+  expect(cache.revision).toEqual(revision);
+});
+
 test("bounded maps keep native Map slots synchronized", () => {
   const cache = new BoundedMap<string, number>(2, [
     ["first", 1],

@@ -121,6 +121,8 @@ token -> parse -> conditions -> normalize -> match -> generate -> tooling
 
 `@teacss/core` is vocabulary-neutral. It owns parsing, extraction, custom
 rules and shortcuts, preflights, layers, and generation.
+Bounded map computed insertion validates callbacks before cache-hit returns and
+passes canonical positive zero for either signed zero key.
 
 Generation may run rules concurrently, but output remains deterministic.
 Matched tokens preserve input order; CSS sorts by layer, parent, rule, and

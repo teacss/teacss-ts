@@ -158,14 +158,16 @@ export class BoundedMap<K, V> extends Map<K, V> {
   }
 
   getOrInsertComputed(key: K, callback: (key: K) => V): V {
+    if (typeof callback !== "function") throw new TypeError("Map insertion callback must be callable");
     this.reconcileOrder();
     const existing = super.get(key);
     if (existing !== undefined || super.has(key)) {
       this.enforceInstanceLimit();
       return existing as V;
     }
-    const value = callback(key);
-    this.set(key, value);
+    const canonicalKey = (key as unknown) === 0 ? (0 as unknown as K) : key;
+    const value = callback(canonicalKey);
+    this.set(canonicalKey, value);
     return value;
   }
 
