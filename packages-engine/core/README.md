@@ -272,6 +272,8 @@ collected items and edit-distance rows through inherited numeric setters.
 Event dispatch reads its event store once and snapshots only own listener slots,
 rechecking each slot after earlier getters run. Subscription changes made by
 listeners apply to subsequent dispatches, not the current snapshot.
+Generator configuration notifications use the same single-store, own-slot
+snapshot while retaining their separate observer-error isolation.
 Unsubscription uses the same own-slot snapshot before filtering, so deletions
 by getters cannot retain inherited listeners. A failed snapshot leaves listener
 storage unchanged and permits retrying the unsubscribe function.

@@ -1,4 +1,5 @@
 import { version } from "../package.json";
+import { ownArrayValues } from "./array-internal";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
 import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVariantContextConfig } from "./condition-variant-metadata";
 import { resolveConfig } from "./config";
@@ -1549,8 +1550,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private dispatchConfig(config: ResolvedConfig<Theme>) {
-    const registered = Object.hasOwn(this.events.events, "config") ? this.events.events.config : undefined;
-    const listeners = Array.isArray(registered) ? toArray(registered).map((listener) => listener) : [];
+    const eventStore = this.events.events;
+    const listeners = Array.from(ownArrayValues(Object.hasOwn(eventStore, "config") ? eventStore.config : undefined));
     const errors: unknown[] = [];
     for (const listener of listeners) {
       try {

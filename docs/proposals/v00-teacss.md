@@ -444,6 +444,8 @@ cleanup cannot remove a later subscription of the same callback.
 Event dispatch captures one event store and checks listener-slot ownership at
 each read, so getter-driven deletions cannot expose inherited listeners.
 Changes made by callbacks affect subsequent dispatches only.
+Generator configuration notifications likewise capture one store and only own
+listener slots, without changing post-commit observer-error isolation.
 Unsubscription likewise snapshots own listener slots before filtering; a getter
 failure leaves storage unchanged and the unsubscribe function retryable.
 Collection deduplication and `BetterMap.flatMap()` recheck array-slot ownership

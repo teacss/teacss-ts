@@ -779,6 +779,48 @@ it("configuration dispatch ignores inherited sparse listeners", async () => {
   expect(calls).toEqual([]);
 });
 
+it("configuration dispatch captures its event store once", async () => {
+  const generator = await createGenerator();
+  const prepared = await generator.prepareConfig({ rules: [["probe", { color: "red" }]] });
+  const calls: string[] = [];
+  const first = { config: [() => calls.push("first")] };
+  const second = { config: [() => calls.push("second")] };
+  let reads = 0;
+  Object.defineProperty(generator.events, "events", {
+    get() {
+      return ++reads === 1 ? first : second;
+    },
+  });
+
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect(reads).toEqual(1);
+  expect(calls).toEqual(["first"]);
+  expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
+it("configuration dispatch ignores inherited listeners exposed during its snapshot", async () => {
+  const generator = await createGenerator();
+  const calls: string[] = [];
+  const first = () => calls.push("first");
+  const listeners = [first, () => calls.push("removed"), () => calls.push("last")];
+  Object.setPrototypeOf(listeners, Object.assign([], { 1: () => calls.push("inherited") }));
+  let reads = 0;
+  Object.defineProperty(listeners, "0", {
+    get() {
+      reads++;
+      Reflect.deleteProperty(listeners, "1");
+      return first;
+    },
+  });
+  generator.events.events.config = listeners;
+
+  await generator.setConfig({ rules: [["probe", { color: "red" }]] });
+
+  expect(reads).toEqual(1);
+  expect(calls).toEqual(["first", "last"]);
+  expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+});
+
 it("reports asynchronous observer failures without rolling back the committed config", async () => {
   const generator = await createGenerator({ rules: [["initial", { color: "blue" }]] });
   const prepared = await generator.prepareConfig({ rules: [["next", { color: "green" }]] });
