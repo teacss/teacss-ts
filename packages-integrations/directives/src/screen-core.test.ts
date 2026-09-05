@@ -99,6 +99,13 @@ test("resolveScreenQuery compares an absolute unit against pixels by its fixed r
   expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "640px", md: "576pt", lg: "1280px" } })).toEqual("(min-width: 640px) and (max-width: calc(576pt - 0.1px))");
 });
 
+test("resolveScreenQuery bounds logical viewport and root font unit ranges", () => {
+  expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "9svi", md: "10svi" } })).toEqual("(min-width: 9svi) and (max-width: calc(10svi - 0.1px))");
+  expect(resolveScreenQuery("at-sm", { breakpoint: { md: "10dvb", sm: "9dvb" } })).toEqual("(min-width: 9dvb) and (max-width: calc(10dvb - 0.1px))");
+  expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "9rch", md: "10rch" } })).toEqual("(min-width: 9rch) and (max-width: calc(10rch - 0.1px))");
+  expect(resolveScreenQuery("at-sm", { breakpoint: { sm: "9svi", md: "10svb", lg: "100px" } })).toEqual("(min-width: 9svi)");
+});
+
 test("resolveScreenQuery treats metric spellings of one width as the same width", () => {
   // The metric ratios do not divide evenly in binary, so converting 1cm and
   // 10mm lands them a ULP apart. Read as different widths they bound each

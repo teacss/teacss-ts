@@ -176,16 +176,16 @@ Named viewport widths:
 | `@lg` | `@max-lg` | `1280px` |
 | `@xl` | `@max-xl` | `1440px` |
 
-Minimum names mean that width and wider; `@sm` does not mean small screens.
-Maximum queries are inclusive. Stack them for a closed range:
+Minimums match that width and wider; maximums are inclusive.
+Stack them for a closed range:
 
 ```txt
 d:none d:flex@md@max-lg
 @min-[600px] @max-[80rem]
 ```
 
-Arbitrary viewport widths accept valid CSS lengths and unitless zero, not
-percentages.
+Arbitrary viewport widths accept CSS lengths or unitless zero, not percentages.
+Width ordering compares logical viewport and root-font units within each unit.
 
 Named container widths:
 

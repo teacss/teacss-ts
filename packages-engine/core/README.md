@@ -32,6 +32,11 @@ directly for presets, generators, and tooling.
 | `compareParentAtRules` | Applies the generator's deterministic parent-rule order.         |
 | `comparableWidth`      | Normalizes comparable media-query widths.                        |
 
+Width comparison includes `svi`, `svb`, `lvi`, `lvb`, `dvi`, `dvb`, `rex`,
+`rch`, `rcap`, and `ric`. These relative units compare within their own scale,
+not against pixels or other relative units. Numeric media ordering and
+`@screen at-*` range selection share this comparison.
+
 The default extractor understands quoted and valid unquoted HTML classes. It
 keeps JavaScript, TypeScript, JSX, TSX, and MDX on their host-language paths so
 host expressions are not mistaken for TeaCSS groups.

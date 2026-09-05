@@ -143,7 +143,7 @@ const PX_PER_UNIT: Record<string, number> = {
  * Units whose pixel value depends on the viewport, the font, or a query container.
  * Each orders against its own kind and against nothing else.
  */
-const RELATIVE_UNITS = ["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "svmin", "svmax", "lvw", "lvh", "lvmin", "lvmax", "dvw", "dvh", "dvmin", "dvmax", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax", "ch", "ex", "cap", "ic", "lh", "rlh", "%"];
+const RELATIVE_UNITS = ["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "svi", "svb", "svmin", "svmax", "lvw", "lvh", "lvi", "lvb", "lvmin", "lvmax", "dvw", "dvh", "dvi", "dvb", "dvmin", "dvmax", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax", "ch", "rch", "ex", "rex", "cap", "rcap", "ic", "ric", "lh", "rlh", "%"];
 
 /**
  * The unit set is closed on purpose. An open one reads any trailing letters as a unit,

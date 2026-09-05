@@ -17,6 +17,9 @@ Shared transforms for TeaCSS CSS authoring helpers.
 ```
 
 The package handles `@apply`, `@screen`, `theme(...)`, and `icon(...)`.
+`@screen at-*` selects the next greater comparable breakpoint as its upper
+bound, including same-unit logical viewport (`svi`, `dvb`, etc.) and root-font
+(`rex`, `rch`, `rcap`, `ric`) lengths. Different relative units remain incomparable.
 `icon()` receives `<collection>-<icon-name>` without the `icon:` utility
 prefix. Group syntax and attached `[]` values follow the same parsing rules as
 class lists.
