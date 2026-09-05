@@ -162,6 +162,8 @@ earlier groups partially expanded; unrelated edits remain intact. Custom
 `overwrite()` failures are not transactionally rolled back.
 Their bounded separator cache compiles regexes only on a miss; cache hits reuse
 the matcher, while `makeRegexClassGroup()` still returns an independent copy.
+Separator and collapse-prefix snapshots recheck own entries during traversal;
+getter-driven deletions cannot introduce inherited separators or prefixes.
 
 ## Engine and generation
 

@@ -78,6 +78,9 @@ accept a `MagicStringLike` buffer. They check all target ranges against the
 original source before writing, so a pre-existing overlapping edit or unreadable
 range rejects without partially expanding earlier groups. Edits outside the
 groups are preserved. This does not roll back failures from a custom `overwrite()`.
+Compatibility group helpers snapshot only own separator and prefix entries,
+rechecking ownership after earlier getters run. Deleted slots cannot introduce
+inherited separators into matching or inherited prefixes into collapsing.
 
 `getPath(id)` removes the first `?` and everything after it, including any line
 terminators in the query. The path before it is preserved verbatim.

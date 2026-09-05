@@ -1,15 +1,15 @@
+import { ownArrayValues } from "../array-internal";
 import { BoundedMap } from "../bounded-cache";
 import { splitClassTokens } from "../literal";
 import { appendOwnArrayValue as appendOwn, type BracketRange, isHostStringArrayStart, isHostStringArrayValue } from "../literal-internal";
 import type { HighlightAnnotation, MagicStringLike } from "../types";
-import { toArray } from "./basic";
 import { escapeRegExp } from "./escape";
 import { notNull } from "./helpers";
 
 const regexCache = new BoundedMap<string, RegExp>(256, undefined, true);
 
 function snapshotStrings(values: string[]): string[] {
-  return toArray(values).map((value) => value);
+  return [...ownArrayValues(values)];
 }
 
 function startsWithSeparator(input: string, offset: number, separators: string[]): boolean {

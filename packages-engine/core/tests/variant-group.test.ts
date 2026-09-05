@@ -108,6 +108,37 @@ describe("variant-group", () => {
     expect(reads).toEqual(1);
   });
 
+  it("does not expand using an inherited separator exposed by an earlier getter", () => {
+    const separators = ["-", ":"];
+    const prototype = ["-", ":"];
+    Object.setPrototypeOf(separators, prototype);
+    Object.defineProperty(separators, "0", {
+      get() {
+        delete separators[1];
+        return "-";
+      },
+    });
+
+    expect(expandVariantGroup("hover:(p:4 m:2) focus-(a b)", separators)).toEqual("hover:(p:4 m:2) focus-a focus-b");
+  });
+
+  it("does not compile an inherited separator exposed during its snapshot", () => {
+    const separators = ["-", ":"];
+    const prototype = ["-", ":"];
+    Object.setPrototypeOf(separators, prototype);
+    Object.defineProperty(separators, "0", {
+      get() {
+        delete separators[1];
+        return "-";
+      },
+    });
+
+    const matcher = makeRegexClassGroup(separators);
+
+    expect(matcher.test("hover:(p:4 m:2)")).toEqual(false);
+    expect(matcher.test("focus-(a b)")).toEqual(true);
+  });
+
   it("tilde symbol", () => {
     expect(expandVariantGroup("a-(~ b c)")).toEqual("a a-b a-c");
   });
@@ -277,6 +308,20 @@ describe("variant-group", () => {
 });
 
 describe("collapse-variant-group", () => {
+  it("does not collapse using an inherited prefix exposed by an earlier getter", () => {
+    const prefixes = ["a:", "long:"];
+    const prototype = ["a:", "long:"];
+    Object.setPrototypeOf(prefixes, prototype);
+    Object.defineProperty(prefixes, "0", {
+      get() {
+        delete prefixes[1];
+        return "a:";
+      },
+    });
+
+    expect(collapseVariantGroup("a:b a:c long:d long:e", prefixes)).toEqual("a:(b c) long:d long:e");
+  });
+
   it("basic", async () => {
     expect(collapseVariantGroup("", [])).toEqual("");
     expect(collapseVariantGroup("a:b:c a:c:b", [])).toEqual("a:b:c a:c:b");
