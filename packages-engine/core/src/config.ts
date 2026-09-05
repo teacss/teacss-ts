@@ -15,7 +15,7 @@ function prependOwn<T>(target: T[], value: T): void {
   for (let index = target.length; index > 0; index--) {
     Object.defineProperty(target, index, { configurable: true, enumerable: true, value: target[index - 1], writable: true });
   }
-  Object.defineProperty(target, 0, { configurable: true, enumerable: true, value, writable: true });
+  defineOwnValue(target, 0, value);
 }
 
 function uniqueNamed<T extends { readonly name: string }>(entries: readonly T[]): T[] {
@@ -47,7 +47,7 @@ function mergeDefinedConfig<Theme extends object>(defaults: UserConfigDefaults<T
     if (!descriptor?.enumerable) continue;
     const value = Reflect.get(userConfig, key);
     if (value === undefined) continue;
-    Object.defineProperty(merged, key, { value, configurable: true, enumerable: true, writable: true });
+    defineOwnValue(merged, key, value);
   }
   return merged;
 }
@@ -112,7 +112,7 @@ async function resolvePresetWithTracking<Theme extends object>(presetInput: Pres
       if (!i[2]) i[2] = {};
       const meta = i[2];
       if (extensionValue(meta, "prefix") == null && prefix) Object.defineProperty(meta, "prefix", { configurable: true, enumerable: true, value: [...toArray(prefix)], writable: true });
-      if (extensionValue(meta, "layer") == null && layer) Object.defineProperty(meta, "layer", { configurable: true, enumerable: true, value: layer, writable: true });
+      if (extensionValue(meta, "layer") == null && layer) defineOwnValue(meta, "layer", layer);
     };
     shortcuts?.forEach(apply);
     preset.rules?.forEach(apply);
