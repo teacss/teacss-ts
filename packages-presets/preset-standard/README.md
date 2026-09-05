@@ -1,18 +1,9 @@
 # @teacss/preset-standard
 
-**The standard TeaCSS vocabulary.**
+The standard TeaCSS utility vocabulary, theme, conditions, and preflight.
 
-## Purpose
-
-`@teacss/preset-standard` provides general-purpose rules for layout, spacing,
-sizing, typography, color, interaction, and related CSS. It includes the preset
-factory, theme defaults, condition aliases, preflights, public value constants,
-and Standard-specific class-merge metadata.
-
-The package intentionally owns no shortcuts. Applications may define reusable
-compositions locally or explicitly select the separate
-`@teacss/preset-shortcuts` structural catalogue. Core continues to support
-CSS-entry `@shortcut` declarations and programmatic custom shortcuts.
+Standard intentionally owns no shortcuts. Define product compositions with
+`@shortcut` or enable `@teacss/preset-shortcuts` separately.
 
 ## Usage
 
@@ -26,79 +17,54 @@ bun add @teacss/preset-standard
 @teacss;
 ```
 
+Programmatic consumers use `presetStandard()`. Public value tables are
+available from `@teacss/preset-standard/constants`:
+
 ```ts
-import { cn } from "@teacss/preset-standard/merge";
+import {
+  boxDecorationValues,
+  globalKeywords,
+  multiplierKeywords,
+} from "@teacss/preset-standard/constants";
+```
+
+Each `*Values` export contains common property values. CSS-wide keywords are
+separate. `multiplerKeywords` remains a deprecated alias for
+`multiplierKeywords`.
+
+## Application shortcuts
+
+```css
+@shortcut hstack "d:flex flex-direction:row align-items:center";
+@shortcut truncate "overflow:hidden text-overflow:ellipsis white-space:nowrap";
+```
+
+Declarations may live in the CSS entry, imported CSS, or CSS matched by
+`@source`. Conditions remain valid on use, and the last declaration of a name
+wins. Programmatic shortcuts use Core's generic `UserConfig` types.
+
+## Preflight and themes
+
+Preflight emits low-specificity reset rules and theme variables. Set
+`preflight: false` to disable both, or `preflight: "on-demand"` to keep the
+reset while limiting variables to referenced keys. Element-specific control
+resets are not included.
+
+CSS entries declare named variants with `@custom theme <name> {}`. Each emits
+zero-specificity variable overrides and a dynamic `theme-<name>` class.
+Preset-aware merging treats those classes as one opaque family.
+
+## Class merging
+
+```ts
+import { cn, pluginStandard } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-Property value constants are available from the dedicated public entry:
-
-```ts
-import { boxDecorationValues, globalKeywords, multiplierKeywords } from "@teacss/preset-standard/constants";
-```
-
-Each `*Values` export contains only the property's common values.
-`globalKeywords` is exported separately; the preset adds CSS-wide keywords at
-runtime. `multiplierKeywords` is the supported name for the `1x` through `9x`
-scale; the misspelled `multiplerKeywords` export remains as a deprecated
-compatibility alias.
-
-## Application Shortcuts
-
-Declare product-specific compositions outside the preset:
-
-```css
-@preset "standard";
-@shortcut hstack "d:flex flex-direction:row align-items:center";
-@shortcut truncate "overflow:hidden text-overflow:ellipsis white-space:nowrap";
-@source "./src/**/*.{ts,tsx}";
-@teacss;
-```
-
-`@shortcut` may live in the CSS entry, an imported CSS file, or a CSS file
-matched by `@source`. Conditions apply to the resulting shortcut selector, so
-`hstack@md` remains valid. Later declarations of the same shortcut name win.
-
-Programmatic integrations can instead add custom shortcuts through a Core
-`UserConfig`. Import the generic shortcut types from `@teacss/core`; Standard
-does not export a preset-specific shortcut type.
-
-## Preflight
-
-The preset emits a low-specificity foundational reset and theme CSS variables
-by default. It applies `border-box` sizing, removes default margin and padding,
-establishes a zero-width solid border, and normalizes document typography and
-tap highlighting. In the programmatic API, `preflight: false` disables both
-the reset and variables. `preflight: "on-demand"` retains the foundational
-reset while limiting theme variables to referenced keys.
-
-Element-specific reset bundles are not included. Applications that need native
-control normalization should implement it in their own CSS or shortcuts with
-the exact element coverage their design system requires.
-
-## Theme Variants
-
-Named theme variants live in `theme.themes`. CSS entries declare them with
-`@custom theme <name> {}` and optional mode blocks. The preflight emits each
-variant as a zero-specificity variable override, while the dynamic bare
-`theme-<name>` rule emits an internal indicator declaration so the class stays
-matched and visible in developer tools.
-
-The preset-aware merger treats declared `theme-*` classes as one opaque merge
-family. A later theme class replaces an earlier one without conflicting with
-ordinary property utilities.
-
-## Class Merging
-
-The merger uses parsed utility shapes and declared footprints; it does not ask
-the generator whether a value is supported. An unsupported later value can
-therefore replace an earlier token and then emit no CSS.
-
-The `/merge` entry exports `pluginStandard`, a lazy standard-only `cn`, and the
-compatibility `createStandardMerger()` factory. Compose plugins directly when
-building a unified merger:
+The `/merge` entry also exports `createStandardMerger()`. Merge uses token
+shape and does not validate values. Combine preset plugins for a wider merger:
 
 ```ts
 import { createMerger } from "@teacss/classes";
@@ -108,13 +74,9 @@ import { pluginStandard } from "@teacss/preset-standard/merge";
 const cn = createMerger({ plugins: [pluginStandard, pluginIcon] });
 ```
 
-## Vocabulary
+## Bare utilities
 
-The preset covers layout, spacing, sizing, positioning, typography, color,
-border, shadow, transform, transition, animation, SVG, accessibility, and
-interaction utilities.
-
-The built-in bare utility inventory is closed:
+The closed built-in bare-token inventory is:
 
 ```txt
 mask-g-linear mask-g-radial mask-g-conic
@@ -122,14 +84,8 @@ divide-x divide-y
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-These are rule-owned utilities rather than shortcuts. The mask tokens activate
-generated-mask families, the divide tokens create `1px` physical separators,
-and the spacing tokens toggle reverse modifiers for `space-*:<size>`. Declared
-`theme-<name>` variants add dynamic bare theme tokens.
+All other Standard utilities use `property:value`. Values are prefix-specific
+and may support theme references, arbitrary values, CSS-wide keywords, `!`, and
+trailing conditions.
 
-Values support theme references, arbitrary values, CSS-wide keywords, the
-trailing `!` important marker, and stacked suffix-only `@` conditions.
-
-## Status
-
-Pre-1.0. Keep tests and docs aligned when changing utilities.
+Pre-1.0. Keep tests and documentation aligned when changing vocabulary.
