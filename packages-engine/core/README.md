@@ -303,6 +303,9 @@ authored ordering without promoting inherited branches, selectors, or preflights
 Generation input arrays, safelist result arrays, sorted layer results, and
 `getLayers()` include/exclude lists use the same own-slot reads, so getters cannot
 expose inherited tokens or alter layer selection through deleted entries.
+Condition parsing, resolver traversal, and selector assembly likewise recheck
+own array entries after earlier getters or callbacks, excluding inherited
+conditions and resolver hooks exposed by deletions.
 `symbols.variants` snapshots only own handlers in callback inputs, callback
 results, and array values. Shortcut expansion snapshots each own result slot
 once before separating tokens from inline declarations.

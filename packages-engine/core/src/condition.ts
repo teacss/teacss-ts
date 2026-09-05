@@ -19,7 +19,7 @@
  * presets own the vocabulary.
  */
 
-import { defineArrayAppend as appendOwn } from "./array-internal";
+import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
 import { countTopLevelPseudoElements, findTopLevelPseudoElement, hasNamedTopLevelPseudoElements, isSupportedTopLevelPseudoElementChain } from "./condition-pseudo-elements";
 import { extensionValue } from "./extension-internal";
 import { toArray } from "./utils/basic";
@@ -86,7 +86,7 @@ export function parseCondition(raw: string): ParsedCondition {
 
 /** Classify a list of condition segments (e.g. `ParsedClassToken.conditions`). */
 export function parseConditions(conditions: string[]): ParsedCondition[] {
-  return toArray(conditions).map(parseCondition);
+  return Array.from(ownArrayValues(conditions), parseCondition);
 }
 
 /**
@@ -275,7 +275,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
   const resolved: ResolvedCondition[] = [];
   const unresolved: ParsedCondition[] = [];
 
-  for (const cond of conditionList) {
+  for (const cond of ownArrayValues(conditionList)) {
     if (isInvalidStructuralCondition(cond) || (cond.negate && (cond.kind === "pseudo-element" || cond.kind === "target"))) {
       appendOwn(unresolved, cond);
       continue;
@@ -287,7 +287,7 @@ export function resolveConditions(conditions: ParsedCondition[], resolvers: Cond
     }
     let result = resolveStructural(cond);
     if (!result) {
-      for (const resolver of resolverList) {
+      for (const resolver of ownArrayValues(resolverList)) {
         result = resolver(cond, ctx);
         if (result) break;
         // A resolver may own only a negative form. When it does not, probe the
@@ -324,7 +324,7 @@ export interface BuiltConditionSelector {
  * + parents. Conditions within the same role retain their authored order.
  */
 export function buildConditionSelector(subject: string, resolved: ResolvedCondition[]): BuiltConditionSelector {
-  const conditionList = toArray(resolved).map(snapshotResolvedCondition);
+  const conditionList = Array.from(ownArrayValues(resolved), snapshotResolvedCondition);
   const prefixes = conditionList.map((r) => r.prefix).filter(Boolean) as string[];
   const suffixes = conditionList.map((r) => r.suffix).filter(Boolean) as string[];
   const combinators = conditionList.map((r) => r.combinator).filter(Boolean) as string[];

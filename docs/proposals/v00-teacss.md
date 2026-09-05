@@ -402,6 +402,9 @@ inherited numeric setters cannot discard prefixes or rules, and keyed/fallback
 scan order is preserved.
 Condition result lists, delimiter stacks, and pseudo-element chains likewise
 retain their own entries through inherited numeric setters.
+Condition parsing, resolution, resolver-hook traversal, and selector assembly
+recheck own array entries after earlier getters or callbacks. Deleted slots
+cannot introduce inherited conditions, resolver hooks, or selector contributions.
 Explicit input groups, legacy group expansion/collapse, diagnostic rankings,
 suggestions, and edit-distance rows follow the same own-entry write contract.
 Rule-metadata copies ignore inherited descriptor fields and use prototype-free
