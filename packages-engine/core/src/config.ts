@@ -190,8 +190,8 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
     mergedContent.pipeline = false;
   } else if (pipelineConfigured) {
     mergedContent.pipeline = {};
-    if (pipelineIncludes.length) mergedContent.pipeline.include = uniq(mergeFilterPatterns(...pipelineIncludes));
-    if (pipelineExcludes.length) mergedContent.pipeline.exclude = uniq(mergeFilterPatterns(...pipelineExcludes));
+    if (pipelineIncludes.length) mergedContent.pipeline.include = uniq(mergeFilterPatterns(pipelineIncludes));
+    if (pipelineExcludes.length) mergedContent.pipeline.exclude = uniq(mergeFilterPatterns(pipelineExcludes));
   }
   if (filesystem.length) {
     mergedContent.filesystem = uniq(filesystem.flatMap((value) => toArray(value))) as ContentOptions["filesystem"];
@@ -474,7 +474,7 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
   }, {});
 }
 
-function mergeFilterPatterns(...filterPatterns: FilterPattern[]): Array<string | RegExp> {
+function mergeFilterPatterns(filterPatterns: FilterPattern[]): Array<string | RegExp> {
   return filterPatterns.flatMap((pattern) => toArray(flattenFilterPattern(pattern)));
 }
 

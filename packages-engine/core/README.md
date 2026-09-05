@@ -141,6 +141,10 @@ rebuilds rule indexes afterward. Return values are ignored; modify `config`
 directly. A throw or rejection aborts resolution, so failed `setConfig()` calls
 leave the live configuration unchanged. Config-event observers remain separate.
 
+Content pipeline filters merge across presets without expanding the source list
+into function arguments, so large compositions do not hit Node's argument limit.
+Filter order, deduplication, and regular-expression identity are preserved.
+
 Themes are deep-merged only while they are plain objects. A non-plain theme is
 atomic; replace it, reset to a plain object with `{ $reset: true }`, or combine
 it through `extendTheme`.

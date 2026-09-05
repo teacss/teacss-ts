@@ -169,6 +169,8 @@ Return values are ignored and hooks modify the supplied config directly. The
 existing void callback type retains compatibility with async functions and
 synchronous callbacks returning ignored values; config-event observers keep
 their separate post-commit diagnostic behavior.
+Content pipeline filter merging accepts large preset compositions without
+depending on the runtime's function-argument limit; filter order and identity remain intact.
 Rule, variant, and configuration-observer results capture a callable `then` once
 before asynchronous assimilation; synchronous results keep their fast path.
 Rule-generator results prefer an available async iterator without consulting
