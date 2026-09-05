@@ -96,6 +96,11 @@ Selector merging isolates vendor-prefixed pseudo selectors, including those
 following escaped backslashes, so unsupported pseudos cannot invalidate ordinary
 selectors. Escaped pseudo-like text inside class names can still merge.
 
+Structural subject and target conditions reject empty, CSS-whitespace-only, or
+comment-only attribute selectors such as `@.active[]` and `@_li[/**/]`.
+Those tokens remain unmatched instead of invalidating merged rules. Empty
+attribute values such as `[title=""]` remain supported.
+
 The experimental `scope` generation option accepts a selector or selector list:
 `{ scope: ".app-a, .app-b" }` scopes each generated selector to both roots,
 preserving each scope arm's specificity. It does not style the roots themselves.

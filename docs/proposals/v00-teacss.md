@@ -94,6 +94,9 @@ For `::part()`, intervening pseudo-classes remain on the part, as in
 or extend the same state syntax to `::slotted()` chains.
 Target-selector validation ignores CSS comment contents, including inside
 functions and attributes; missing closing delimiters still leave tokens unmatched.
+Structural subject and target conditions also reject empty, CSS-whitespace-only,
+or comment-only attribute selectors, preventing invalid arms in merged rules.
+Empty quoted attribute values and non-ASCII attribute names remain supported.
 
 Selector roles assemble in canonical order while conditions within the same
 role keep authored order. Inside `@[…]`, a type selector precedes the implicit

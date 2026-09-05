@@ -124,7 +124,8 @@ function consumeCompound(value: string, start: number): number | undefined {
       index = name;
     } else if (character === "[") {
       const end = consumeBalanced(value, index, "[", "]");
-      if (end === undefined) return;
+      // Only CSS whitespace is empty here; NBSP can be an attribute name.
+      if (end === undefined || !/[^ \t\n\r\f]/.test(value.slice(index + 1, end - 1).replace(/\/\*[\s\S]*?\*\//g, ""))) return;
       index = end;
     } else if (character === ":") {
       // A pseudo-element is split off before validation; a lone `:` here is a

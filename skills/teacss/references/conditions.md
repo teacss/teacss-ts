@@ -234,10 +234,10 @@ Target forms:
 | `@+span` | next sibling |
 | `@~span` | subsequent siblings |
 
-Every identifier in a target must be one CSS accepts. A lone `-`, or a `-`
-before a digit, is not, so `@>-`, `@_-5`, `@+.-`, and `@~a.-` leave the token
-unmatched — as `@_5` already did. Identifiers that merely begin with a hyphen or
-underscore are fine: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
+Target identifiers follow CSS syntax. Invalid: `@>-`, `@_-5`, `@+.-`,
+`@~a.-`, `@_5`. Valid: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
+Subject/target attributes reject empty, CSS-whitespace-only, or comment-only
+contents (`@.active[]`, `@_[]`, `@>li[/**/]`), but allow `[title=""]` values.
 
 Keep target-owned state inside the target segment:
 
