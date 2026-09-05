@@ -21,10 +21,21 @@ function extractSource(generator: TeacssGenerator, source: SourceContent, file: 
 export async function generateSources(generator: TeacssGenerator, files: readonly string[], sources: readonly SourceContent[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>> {
   if (!files.length) return generator.generate((await Promise.all(sources)).join("\n"), options);
 
-  const extracted = await Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
-  const tokens = new Set<string>();
-  for (const fileTokens of extracted) {
-    for (const token of fileTokens) tokens.add(token);
+  for (;;) {
+    const config = generator.config;
+    try {
+      const extracted = await Promise.all(sources.map((source, index) => extractSource(generator, source, files[index])));
+      if (generator.config !== config) continue;
+      const tokens = new Set<string>();
+      for (const fileTokens of extracted) {
+        for (const token of fileTokens) tokens.add(token);
+      }
+      const result = await generator.generate(tokens, options);
+      // Core retries generation after reloads, but its token set cannot re-extract files.
+      if (generator.config !== config) continue;
+      return result;
+    } catch (error) {
+      if (generator.config === config) throw error;
+    }
   }
-  return generator.generate(tokens, options);
 }
