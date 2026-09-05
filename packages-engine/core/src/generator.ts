@@ -1666,7 +1666,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const copy = Object.create(null) as Record<PropertyKey, unknown>;
         for (const key of keys) {
           const value: unknown = sourceDescriptors[key].value;
-          copy[key] = (key === "prefix" || key === "autocomplete") && Array.isArray(value) ? [...toArray(value)] : value;
+          copy[key] = (key === "prefix" || key === "autocomplete") && Array.isArray(value) ? [...ownArrayValues(value)] : value;
         }
         meta = copy as RuleMeta;
       } else {
@@ -1682,7 +1682,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             };
           }
           if ((key === "prefix" || key === "autocomplete") && Object.hasOwn(descriptor, "value") && Array.isArray(descriptor.value)) {
-            descriptor = { ...descriptor, value: [...toArray(descriptor.value)] };
+            descriptor = { ...descriptor, value: [...ownArrayValues(descriptor.value)] };
           }
           descriptors[key] = Object.assign(Object.create(null), descriptor);
         }
@@ -1703,8 +1703,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       ? {
           ...sourceContext,
           theme: clone(sourceContext.theme),
-          variantHandlers: [...toArray(sourceContext.variantHandlers)],
-          variantMatch: [sourceContext.variantMatch[0], sourceContext.variantMatch[1], [...toArray(sourceContext.variantMatch[2])], new Set(sourceContext.variantMatch[3])] as VariantMatchedResult<Theme>,
+          variantHandlers: [...ownArrayValues(sourceContext.variantHandlers)],
+          variantMatch: [sourceContext.variantMatch[0], sourceContext.variantMatch[1], [...ownArrayValues(sourceContext.variantMatch[2])], new Set(sourceContext.variantMatch[3])] as VariantMatchedResult<Theme>,
         }
       : undefined;
     if (sourceContext && context) {
