@@ -26,7 +26,6 @@ export function useHashRoute(): Route {
 export function useAsync<T>(loader: () => Promise<T>, deps: unknown[]): { data?: T; error?: string; loading: boolean; reload: () => void } {
   const [state, setState] = useState<{ data?: T; error?: string; loading: boolean }>({ loading: true });
   const [nonce, setNonce] = useState(0);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: refetch is keyed by the caller's `deps` plus the reload `nonce`; `loader` is re-created each render and intentionally not a dependency.
   useEffect(() => {
     let active = true;
     setState({ loading: true });

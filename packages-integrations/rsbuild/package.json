@@ -31,7 +31,7 @@
     "tinyglobby": "catalog:"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.1.8",
+    "@rsbuild/core": "^2.2.3",
     "@teacss/preset-articles": "workspace:*",
     "@teacss/preset-shortcuts": "workspace:*",
     "@teacss/preset-standard": "workspace:*",

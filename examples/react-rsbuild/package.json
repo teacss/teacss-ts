@@ -14,11 +14,11 @@
     "teacss": "workspace:*"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.1.8",
+    "@rsbuild/core": "^2.2.3",
     "@rsbuild/plugin-react": "^2.1.0",
     "@teacss/rsbuild": "workspace:*",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
     "typescript": "^7.0.2"
   }
 }

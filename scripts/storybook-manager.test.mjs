@@ -21,19 +21,19 @@ describe("Storybook manager config", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
     const runtime = readFileSync("node_modules/storybook/dist/manager/runtime.js", "utf8");
     const zoomStart = runtime.indexOf("Zoom2 = memo");
-    const zoomPopover = runtime.slice(zoomStart, zoomStart + 1_000);
+    const zoomPopover = runtime.slice(zoomStart, zoomStart + 5_000);
 
-    expect(manifest.patchedDependencies?.["storybook@10.5.4"]).toEqual("patches/storybook@10.5.4.patch");
+    expect(manifest.patchedDependencies).toEqual(undefined);
     expect(zoomStart > -1).toEqual(true);
     expect(zoomPopover).toContain('ariaLabel: "Change zoom level"');
   });
 
-  it("keeps the Storybook toolchain on compatible patched dependency versions", () => {
+  it("keeps the Storybook toolchain on compatible dependency versions", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(manifest.overrides?.["@storybook/react"]).toEqual("10.5.4");
-    expect(manifest.overrides?.esbuild).toEqual("0.28.1");
-    expect(manifest.overrides?.storybook).toEqual("10.5.4");
+    expect(manifest.overrides?.["@storybook/react"]).toEqual("10.6.0");
+    expect(manifest.overrides?.esbuild).toEqual("0.28.2");
+    expect(manifest.overrides?.storybook).toEqual("10.6.0");
   });
 });
 
