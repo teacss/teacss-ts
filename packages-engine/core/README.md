@@ -80,6 +80,14 @@ terminators, and non-ASCII identifier characters such as NBSP.
 
 ## Configuration lifecycle
 
+Prefer `await createGenerator()`. The deprecated constructor initializes lazily:
+concurrent calls share one attempt; after it fails, a later call can retry.
+The failed calls still reject, and no automatic background retry is scheduled.
+An explicit replacement via `setConfig()` or `prepareConfig()` does not first
+initialize the unrelated constructor config, so invalid initial configs can be
+replaced without rerunning their failing hooks.
+`setConfig()` without a replacement stays a no-op, even before initialization.
+
 `prepareConfig(nextConfig)` creates an isolated candidate generator.
 `commitConfig(prepared)` switches the live generator only when that candidate
 is still current. A successful commit preserves generator identity and reports

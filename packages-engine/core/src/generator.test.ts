@@ -3790,6 +3790,131 @@ test("generation retries when the config changes during synchronous materializat
   expect(result.css).toEqual(".changing{color:blue;}");
 });
 
+test("lazy initialization can retry after an asynchronous configuration hook fails", async () => {
+  let attempts = 0;
+  const failure = new Error("temporary hook failure");
+  const generator = new TeacssGenerator({
+    rules: [["probe", { color: "red" }]],
+    async configResolved() {
+      await Promise.resolve();
+      if (++attempts === 1) throw failure;
+    },
+  });
+
+  const first = await generator.generate(["probe"]).then(
+    () => undefined,
+    (error) => error,
+  );
+  expect(first).toEqual(failure);
+  const second = await generator.generate(["probe"], { minify: true, preflights: false }).then(
+    (result) => result.css,
+    (error) => error,
+  );
+
+  expect(second).toEqual(".probe{color:red;}");
+  expect(attempts).toEqual(2);
+});
+
+test("concurrent lazy initialization failures share one attempt and allow a later retry", async () => {
+  let enter = () => {};
+  let release = () => {};
+  const started = new Promise<void>((resolve) => {
+    enter = resolve;
+  });
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let attempts = 0;
+  const failure = new Error("temporary preset failure");
+  const generator = new TeacssGenerator({
+    presets: [
+      async () => {
+        if (++attempts === 1) {
+          enter();
+          await gate;
+          throw failure;
+        }
+        return { name: "ready", rules: [["probe", { color: "blue" }]] };
+      },
+    ],
+  });
+  const first = generator.parseToken("probe").then(
+    () => undefined,
+    (error) => error,
+  );
+  const second = generator.generate(["probe"]).then(
+    () => undefined,
+    (error) => error,
+  );
+  await started;
+  release();
+
+  expect(await Promise.all([first, second])).toEqual([failure, failure]);
+  expect(attempts).toEqual(1);
+  const retried = await generator.generate(["probe"], { minify: true, preflights: false }).then(
+    (result) => result.css,
+    (error) => error,
+  );
+
+  expect(retried).toEqual(".probe{color:blue;}");
+  expect(attempts).toEqual(2);
+});
+
+test("a valid replacement config can recover a failed lazy generator", async () => {
+  const failure = new Error("invalid initial config");
+  let attempts = 0;
+  const generator = new TeacssGenerator({
+    configResolved() {
+      attempts++;
+      throw failure;
+    },
+  });
+  expect(
+    await generator.generate([]).then(
+      () => undefined,
+      (error) => error,
+    ),
+  ).toEqual(failure);
+
+  const outcome = await generator.setConfig({ rules: [["fixed", { color: "green" }]] }).then(
+    () => "committed",
+    (error) => error,
+  );
+
+  expect(outcome).toEqual("committed");
+  expect(attempts).toEqual(1);
+  expect((await generator.generate(["fixed"], { minify: true, preflights: false })).css).toEqual(".fixed{color:green;}");
+});
+
+test("preparing a config does not initialize an unrelated lazy live configuration", async () => {
+  let attempts = 0;
+  const generator = new TeacssGenerator({
+    configResolved() {
+      attempts++;
+    },
+  });
+  const prepared = await generator.prepareConfig({ rules: [["candidate", { color: "blue" }]] });
+
+  expect(attempts).toEqual(0);
+  expect(generator.config === undefined).toEqual(true);
+  expect(generator.commitConfig(prepared)).toEqual(true);
+  expect((await generator.generate(["candidate"], { minify: true, preflights: false })).css).toEqual(".candidate{color:blue;}");
+});
+
+test("setConfig without a replacement remains a no-op before lazy initialization", async () => {
+  let attempts = 0;
+  const generator = new TeacssGenerator({
+    configResolved() {
+      attempts++;
+    },
+  });
+
+  await generator.setConfig();
+
+  expect(attempts).toEqual(0);
+  expect(generator.config === undefined).toEqual(true);
+});
+
 test("factory returns an initialized public generator", async () => {
   const generator = await createGenerator({ rules: [["factory", { color: "red" }]] });
 

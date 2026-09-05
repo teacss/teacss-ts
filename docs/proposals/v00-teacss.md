@@ -141,6 +141,14 @@ stringification, then emitted in expansion order only while the config remains
 current. Failed stringification does not consume warning deduplication.
 
 Generation may run rules concurrently, but output remains deterministic.
+The deprecated constructor shares one lazy initialization attempt among waiting
+calls. Failure rejects those calls and releases the attempt so a later operation
+can retry; it never schedules a background retry. `createGenerator()` remains
+the recommended entrypoint.
+Explicit replacement preparation does not initialize the old constructor
+configuration; `setConfig()` can recover from an invalid initial configuration,
+and `prepareConfig()` keeps an uninitialized live generator untouched.
+Calling `setConfig()` without a replacement does not trigger initialization.
 Configuration `configResolved` hooks run sequentially in resolved preset order,
 then the user hook. Returned promises are awaited before rebuilding rule indexes;
 throws and rejections abort resolution without committing a failed candidate.

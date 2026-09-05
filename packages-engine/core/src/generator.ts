@@ -1836,7 +1836,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         this._indexedRules = config.rules;
         this._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
         this.dispatchConfig(config);
-      })();
+      })().finally(() => {
+        this._initialization = undefined;
+      });
     }
     await this._initialization;
   }
@@ -1852,7 +1854,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async setConfig(userConfig?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<void> {
-    await this.ensureInitialized();
     // No-op on a falsy config (HMR/reload convenience): keep the current config
     // rather than resetting to an empty one.
     if (!userConfig) return;
@@ -1863,7 +1864,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Resolve a candidate configuration without mutating this live generator. */
   async prepareConfig(userConfig: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<PreparedGeneratorConfig<Theme>> {
-    await this.ensureInitialized();
+    // Keep request versioning deferred without initializing the old config.
+    await Promise.resolve();
     const version = ++this._configVersion;
     const nextDefaults = defaults ?? this.defaults;
     const config = await resolveConfig(userConfig, nextDefaults);
