@@ -355,6 +355,8 @@ tokens, color previews, references, class normalization, unmatched-token fixes,
 and project status. Features use the nearest active entry and its `@source`
 graph. The extension activates only in trusted workspaces because configuration
 may execute local code.
+Reference aliases compare complete selector atoms: longer class names and
+class-shaped attribute text are not treated as occurrences of the subject token.
 
 The CLI requires `--preset standard` when no CSS entry selects a vocabulary.
 An empty source-transform result remains empty during extraction and is written

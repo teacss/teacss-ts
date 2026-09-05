@@ -416,6 +416,21 @@ it("does not treat conditioned tokens as equivalent references", async () => {
   expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([first, last]);
 });
 
+it("does not include references whose descendant class names merely share a token prefix", async () => {
+  const { root, service } = await createWorkspace();
+  await writeFile(path.join(root, "preset.ts"), 'export default { name: "reference-regression", rules: [[/^(one|two)$/, () => ({ color: "red" })]], variants: [(matcher) => ({ matcher, selector: (selector) => selector + " " + selector + "-child" })] };');
+  await writeFile(path.join(root, "index.css"), '@preset "./preset.ts";\n@teacss;\n');
+  await service.contextManager.reload();
+  const code = '<div className="one two one" />;\n';
+  const doc = makeDoc(root, code);
+  const first = code.indexOf("one");
+  const last = code.lastIndexOf("one");
+
+  const references = await service.getReferences(doc, doc.positionAt(first + 1));
+
+  expect(references?.map((reference) => doc.offsetAt(reference.range.start))).toEqual([first, last]);
+});
+
 it("finds equivalent references across files in the active @source graph", async () => {
   const { root, service } = await createWorkspace();
   await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@source "!./src/**/*.test.tsx";\n@teacss;\n');

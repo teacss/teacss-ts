@@ -370,7 +370,51 @@ async function mapWithConcurrency<Input, Output>(values: readonly Input[], concu
 }
 
 function normalizedSelector(selector: string | undefined, raw: string) {
-  return selector?.replaceAll(toEscapedSelector(raw), "&");
+  if (selector === undefined) return;
+  const subject = toEscapedSelector(raw);
+  const attributeSubject = subject.startsWith("[");
+  let brackets = 0;
+  let quote: string | undefined;
+  let cursor = 0;
+  let normalized = "";
+
+  // Compare whole selector atoms, never class prefixes, escaped dots, or
+  // class-shaped text inside strings/comments/attribute values.
+  for (let index = 0; index < selector.length; index++) {
+    const char = selector[index];
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+    if (char === "/" && selector[index + 1] === "*") {
+      const end = selector.indexOf("*/", index + 2);
+      if (end === -1) break;
+      index = end + 1;
+      continue;
+    }
+    if (char === "\\") {
+      index++;
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (brackets === 0 && char === subject[0] && selector.startsWith(subject, index)) {
+      const next = selector[index + subject.length];
+      const continued = next !== undefined && (/[\w-]/.test(next) || next === "\\" || next.charCodeAt(0) >= 0x80);
+      if (attributeSubject || !continued) {
+        normalized += `${selector.slice(cursor, index)}&`;
+        cursor = index + subject.length;
+        index = cursor - 1;
+        continue;
+      }
+    }
+    if (char === "[") brackets++;
+    else if (char === "]" && brackets > 0) brackets--;
+  }
+  return normalized + selector.slice(cursor);
 }
 
 function matchRegex(input: string, matcher: RegExp): RegExpExecArray | null {
