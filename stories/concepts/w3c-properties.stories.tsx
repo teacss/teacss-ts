@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { W3cProperties } from "./W3cProperties";
 
 const meta = {
-  title: "concept/coverage",
+  title: "concepts/coverage",
 } satisfies Meta;
 
 export default meta;

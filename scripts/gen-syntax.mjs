@@ -1,5 +1,5 @@
 // Generates the bases/Syntax demo data: runs every authored token
-// (stories/concept/syntax/syntax.examples.ts) through the real language-service
+// (stories/concepts/syntax/syntax.examples.ts) through the real language-service
 // tokenizer and writes role-tagged segments to segments.generated.json.
 // Browser bundles can't import the tokenizer (it pulls @teacss/core → node:crypto),
 // so we pre-tokenize here, mirroring scripts/gen-vocab.mjs. Run: bun run gen:syntax
@@ -8,11 +8,11 @@ import { createGenerator } from "../packages-engine/core/src/index.ts";
 import { createSegmentClassifier } from "../packages-integrations/language-service/src/utils/classifier.ts";
 import { getTokenSegments } from "../packages-integrations/language-service/src/utils/tokenSegments.ts";
 import { presetStandard } from "../packages-presets/preset-standard/src/index.ts";
-import { SECTIONS } from "../stories/concept/syntax/syntax.examples.ts";
+import { SECTIONS } from "../stories/concepts/syntax/syntax.examples.ts";
 
 // Preset-aware classifier, mirroring the language server (service.ts getClassifier).
 const g = await createGenerator({ presets: [presetStandard()] });
-const OUT = "stories/concept/syntax/segments.generated.json";
+const OUT = "stories/concepts/syntax/segments.generated.json";
 const check = process.argv.includes("--check");
 const theme = g.config?.theme ?? {};
 const classify = createSegmentClassifier(theme);

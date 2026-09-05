@@ -1,11 +1,11 @@
-// concept/editors - editor setup and language tooling overview.
+// concepts/editors - editor setup and language tooling overview.
 
 import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideList, GuidePage, GuideParagraph, GuideStep, GuideTable, GuideW3cLink, minimalCssEntryExample, packageEntryExample } from "@teacss/storybooks/standard/GuideDocs";
 
 export function Editors() {
   return (
     <GuidePage>
-      <GuideHeader eyebrow="concept / editors" title="editors">
+      <GuideHeader eyebrow="concepts / editors" title="editors">
         <GuideLead>
           TeaCSS editor support reads the same CSS entry as the build pipeline. That means completions, hover previews, color swatches, references, and token highlighting are based on the utilities your project can actually generate. Its declaration-aware highlighting follows the token model defined by{" "}
           <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax</GuideW3cLink>.

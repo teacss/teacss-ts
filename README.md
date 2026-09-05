@@ -138,7 +138,7 @@ complete workflow and other supported build systems.
 │   └── react-vite/
 ├── stories/
 │   ├── articles/
-│   ├── concept/
+│   ├── concepts/
 │   ├── icons/
 │   ├── shortcuts/
 │   └── standard/

@@ -119,7 +119,7 @@ const companionStories = [
     minimumMarkers: [{ marker: "data-common-gradient-example-row", count: 2 }],
   },
   {
-    storyPath: "stories/concept/syntax/syntax.stories.tsx",
+    storyPath: "stories/concepts/syntax/syntax.stories.tsx",
     exportName: "Syntax",
     displayName: "syntax",
     profile: "reference",
@@ -131,7 +131,7 @@ const companionStories = [
     ],
   },
   {
-    storyPath: "stories/concept/colors/colors.stories.tsx",
+    storyPath: "stories/concepts/colors/colors.stories.tsx",
     exportName: "Palette",
     displayName: "palette",
     profile: "reference",
@@ -142,18 +142,18 @@ const companionStories = [
       { marker: "data-token=", count: 372 },
     ],
   },
-  { storyPath: "stories/concept/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
+  { storyPath: "stories/concepts/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
   {
-    storyPath: "stories/concept/classes.stories.tsx",
+    storyPath: "stories/concepts/classes.stories.tsx",
     exportName: "ClassesStory",
     displayName: "classes",
     profile: "guide",
     minimumSections: 9,
     minimumCodeSamples: 10,
   },
-  { storyPath: "stories/concept/w3c-properties.stories.tsx", exportName: "Coverage", displayName: "coverage", profile: "coverage" },
-  { storyPath: "stories/concept/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
-  { storyPath: "stories/concept/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
+  { storyPath: "stories/concepts/w3c-properties.stories.tsx", exportName: "Coverage", displayName: "coverage", profile: "coverage" },
+  { storyPath: "stories/concepts/using/using.stories.tsx", exportName: "Installation", displayName: "installation", profile: "guide", minimumSections: 4, minimumCodeSamples: 4 },
+  { storyPath: "stories/concepts/using/editors.stories.tsx", exportName: "Editors", displayName: "editors", profile: "guide", minimumSections: 4, minimumCodeSamples: 3 },
 ];
 
 function textContent(value) {
@@ -298,7 +298,7 @@ async function discoverStoryExports(root) {
     }
   }
 
-  for (const group of ["articles", "concept", "icons", "standard"]) visit(resolve(root, "stories", group));
+  for (const group of ["articles", "concepts", "icons", "standard"]) visit(resolve(root, "stories", group));
   const storyExports = [];
   for (const storyPath of storyPaths) {
     const relativePath = storyPath.slice(root.length + 1);

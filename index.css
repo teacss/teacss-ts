@@ -6,12 +6,12 @@
 @source "./stories/**/*.{js,ts,jsx,tsx}";
 @source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";
 @source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";
-@source "!./stories/{articles,concept,icons,standard}/**/*.stories.tsx";
+@source "!./stories/{articles,concepts,icons,standard}/**/*.stories.tsx";
 @source "!./stories/**/*.test.{ts,tsx}";
 @source "!./stories/standard/_vocab/categories.ts";
-@source "!./stories/concept/colors/ColorsPalette.tsx";
+@source "!./stories/concepts/colors/ColorsPalette.tsx";
 @source "!./stories/standard/conditions/ConditionsReference.tsx";
-@source "!./stories/concept/syntax/syntax.examples.ts";
+@source "!./stories/concepts/syntax/syntax.examples.ts";
 @teacss;
 
 :root,

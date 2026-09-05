@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderDemo } from "@teacss/storybooks/testing";
-import { w3cPropertyCoverageGroups } from "../../concept/w3cPropertyCoverage";
+import { w3cPropertyCoverageGroups } from "../../concepts/w3cPropertyCoverage";
 import { BoxShadowDemo, ShadowDemo, TextShadowDemo } from "./ShadowDemo";
 
 describe("shadow story presentation", () => {

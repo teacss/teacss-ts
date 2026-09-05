@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const storyGroups = ["articles", "concept", "icons", "shortcuts", "standard"];
+export const storyGroups = ["articles", "concepts", "icons", "shortcuts", "standard"];
 
 function filesUnder(directory) {
   const files = [];

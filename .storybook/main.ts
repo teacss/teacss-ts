@@ -70,6 +70,7 @@ const legacyStoryRedirectScript = `
       function nextLegacyStoryId(id) {
         const redirected = legacyStoryIds.get(id);
         if (redirected != null) return redirected;
+        if (id.startsWith("concept-")) return "concepts-" + id.slice("concept-".length);
         const shortcutComponent = /^shortcuts-(.+)--(.+)$/u.exec(id);
         return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "shortcuts-components--" + shortcutComponent[1];
       }

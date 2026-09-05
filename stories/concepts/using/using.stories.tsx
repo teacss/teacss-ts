@@ -3,7 +3,7 @@ import { Using } from "./Using";
 
 // Concept guide: install, configure, use.
 const meta = {
-  title: "concept/installation",
+  title: "concepts/installation",
 } satisfies Meta;
 
 export default meta;

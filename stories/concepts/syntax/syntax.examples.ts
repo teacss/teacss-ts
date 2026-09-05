@@ -1,4 +1,4 @@
-// Authored input for the concept/Syntax demo. Each section lists representative
+// Authored input for the concepts/Syntax demo. Each section lists representative
 // tokens for one part of the language; `scripts/gen-syntax.mjs` runs every token
 // through the real language-service tokenizer (`getTokenSegments`) and writes the
 // decomposed, role-tagged segments to `segments.generated.json`, which

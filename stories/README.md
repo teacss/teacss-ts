@@ -1,13 +1,13 @@
 # Storybook Sources
 
 This tree owns the workspace's Storybook pages. Keep source files in exactly one
-of the five public groups below; a story's static `title` must start with the
+of the five source groups below. A story's static `title` must start with the
 same group name.
 
 | Group | Responsibility |
 | --- | --- |
 | `articles/` | Article preset examples and Han-script variants. |
-| `concept/` | Concepts, setup guides, syntax, palette, and coverage. |
+| `concepts/` | Concepts, setup guides, syntax, palette, and coverage. |
 | `icons/` | One searchable catalogue per bundled icon collection. |
 | `shortcuts/` | Structural shortcut specimens grouped under the compact `commons` and `components` subgroups. |
 | `standard/` | One category file per Standard vocabulary group and its authored property demos. |

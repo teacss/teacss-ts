@@ -15,7 +15,7 @@ packages-integrations/storybooks/src/
 stories/
   README.md                    # source boundaries and verification entry point
   articles/                    # article preset pages
-  concept/                     # concepts, syntax, installation, and editor guides
+  concepts/                    # concepts, syntax, installation, and editor guides
     w3cPropertyCoverage.types.ts # coverage data contract
     w3cPropertyCoverage.data.ts  # authored W3C property matrix
     w3cPropertyCoverage.ts       # counters and public derived model
@@ -60,10 +60,10 @@ stories/
 4. **Generate**: `bun run gen:vocab` writes
    `tables.generated/<group>.json`, the aggregate audit entry, and the lazy
    Storybook loader. Every property page must be non-empty; tokens that emit no
-   CSS are dropped and logged. The `concept/syntax` page is generated
+   CSS are dropped and logged. The `concepts/syntax` page is generated
    separately with `bun run gen:syntax` →
-   `stories/concept/syntax/segments.generated.json`; the `concept/coverage` page is
-   maintained in `stories/concept/w3cPropertyCoverage.ts`. When the W3C CSS
+   `stories/concepts/syntax/segments.generated.json`; the `concepts/coverage` page is
+   maintained in `stories/concepts/w3cPropertyCoverage.ts`. When the W3C CSS
    property index changes, run `bun run gen:w3c-css` to refresh the local
    property-to-spec links used by `DemoCanvas`.
 
@@ -104,11 +104,11 @@ stories/
   and Story test rendering boundaries.
 - `bun run gen:vocab` — deterministic Storybook vocabulary data with every
   property page non-empty.
-- `bun run gen:syntax` — deterministic syntax-highlighting segments for `concept/syntax`.
+- `bun run gen:syntax` — deterministic syntax-highlighting segments for `concepts/syntax`.
 - `bun run gen:w3c-css` — refreshes Storybook's local W3C/CSSWG property definition links from the official W3C CSS property index JSON.
 - `bun run check:generated` — verifies committed generated Storybook data, syntax segments, and TeaCSS skill references are fresh.
 - `bun run audit:stories` — reports Standard category/page/token counts, static story alignment, and pages that still need authored `Core examples`.
-- `bun run audit:learning` — discovers every teaching Story export under `articles`, `concept`, `icons`, and `standard`, renders every property and concept/guide page, and checks the title, introduction, W3C link, explained examples, complete small value sets, color grouping, and page-specific learning categories. Shortcut specimens are covered by the shortcuts catalogue tests.
+- `bun run audit:learning` — discovers every teaching Story export under `articles`, `concepts`, `icons`, and `standard`, renders every property and concepts/guide page, and checks the title, introduction, W3C link, explained examples, complete small value sets, color grouping, and page-specific learning categories. Shortcut specimens are covered by the shortcuts catalogue tests.
 - `bun run scripts/check-demo-classes.mjs` — runs the learning audit, reuses that rendered Storybook pass, and checks authored/generated demo tokens still emit CSS and tooltip CSS stays aligned.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
 - `bun run docs:start` (`:3000`, exits if that port is occupied) — `standard/<group>` shows one page per property, each with its demo (if any) above its token reference, no console errors.

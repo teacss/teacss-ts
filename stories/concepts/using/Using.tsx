@@ -1,4 +1,4 @@
-// concept/installation - install, configure the CSS entry, add the build
+// concepts/installation - install, configure the CSS entry, add the build
 // plugin, write classes.
 
 import {

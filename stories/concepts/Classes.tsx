@@ -1,4 +1,4 @@
-// concept/classes - guide and interactive examples for TeaCSS class composition.
+// concepts/classes - guide and interactive examples for TeaCSS class composition.
 
 import { GuideCode, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideStep, GuideStrong, GuideSummary, GuideW3cLink } from "@teacss/storybooks/standard/GuideDocs";
 import { useState } from "react";
@@ -342,7 +342,7 @@ export function Classes() {
 
   return (
     <GuidePage>
-      <GuideHeader eyebrow="concept / classes" title="classes">
+      <GuideHeader eyebrow="concepts / classes" title="classes">
         <GuideLead>
           <GuideStrong>cn</GuideStrong> merges conditional TeaCSS class values, while <GuideStrong>recipe</GuideStrong> turns typed component choices into one class string or a named resolver set. Both APIs return ordinary values for the{" "}
           <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>, and the normal <GuideStrong>teacss</GuideStrong> entry resolves conflicts with the standard and official icon vocabularies.

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Introduce } from "../../../../stories/concept/Introduce";
-import { Editors } from "../../../../stories/concept/using/Editors";
-import { Using } from "../../../../stories/concept/using/Using";
-import { W3cProperties } from "../../../../stories/concept/W3cProperties";
+import { Introduce } from "../../../../stories/concepts/Introduce";
+import { Editors } from "../../../../stories/concepts/using/Editors";
+import { Using } from "../../../../stories/concepts/using/Using";
+import { W3cProperties } from "../../../../stories/concepts/W3cProperties";
 import { cssEntryExample, GuideCode, GuideTable } from "./GuideDocs";
 
 describe("beginner guide pages", () => {

@@ -1,4 +1,4 @@
-// concept/introduce - README-aligned introduction for TeaCSS.
+// concepts/introduce - README-aligned introduction for TeaCSS.
 
 import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideStrong, GuideSummary, GuideW3cLink, minimalCssEntryExample } from "@teacss/storybooks/standard/GuideDocs";
 
@@ -26,7 +26,7 @@ const introductionSummary = [
 export function Introduce() {
   return (
     <GuidePage>
-      <GuideHeader eyebrow="concept / introduce" title="introduce">
+      <GuideHeader eyebrow="concepts / introduce" title="introduce">
         <GuideLead>
           TeaCSS is an <GuideStrong>LLM-friendly atomic CSS toolkit</GuideStrong>. Utility classes read like CSS declarations, so humans can review them and large language models can generate, validate, and reason about them with fewer hidden rules. TeaCSS borrows its declaration-shaped mental model from the{" "}
           <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax specification</GuideW3cLink>.

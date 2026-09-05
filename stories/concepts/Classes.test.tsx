@@ -7,7 +7,7 @@ function classNameFor(html: string, marker: string): string {
   return element.match(/class="([^"]*)"/)?.[1] ?? "";
 }
 
-describe("concept/classes", () => {
+describe("concepts/classes", () => {
   it("composes conditional inputs and keeps the caller override last", () => {
     const className = cnDemoClassName({
       active: true,

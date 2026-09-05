@@ -38,6 +38,19 @@ describe("Storybook manager config", () => {
 });
 
 describe("Storybook preview config", () => {
+  it("uses the plural concepts public group", () => {
+    const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
+
+    expect(previewSource).toContain('"concepts",');
+    expect(readFileSync("stories/concepts/introduce.stories.tsx", "utf8")).toContain('title: "concepts/introduce"');
+    expect(readFileSync("stories/concepts/syntax/syntax.stories.tsx", "utf8")).toContain('title: "concepts/syntax"');
+    expect(readFileSync("stories/concepts/colors/colors.stories.tsx", "utf8")).toContain('title: "concepts/palette"');
+    expect(readFileSync("stories/concepts/w3c-properties.stories.tsx", "utf8")).toContain('title: "concepts/coverage"');
+    expect(readFileSync("stories/concepts/using/using.stories.tsx", "utf8")).toContain('title: "concepts/installation"');
+    expect(readFileSync("stories/concepts/using/editors.stories.tsx", "utf8")).toContain('title: "concepts/editors"');
+    expect(readFileSync("stories/concepts/classes.stories.tsx", "utf8")).toContain('title: "concepts/classes"');
+  });
+
   it("keeps manager-only panel layout out of preview parameters", () => {
     const source = readFileSync(".storybook/preview.tsx", "utf8");
 
@@ -57,7 +70,7 @@ describe("Storybook preview config", () => {
     const source = readFileSync("index.css", "utf8");
 
     expect(source).not.toContain('@source "./packages-presets/preset-shortcuts/src/**/*.stories.tsx";');
-    expect(source).toContain('@source "!./stories/{articles,concept,icons,standard}/**/*.stories.tsx";');
+    expect(source).toContain('@source "!./stories/{articles,concepts,icons,standard}/**/*.stories.tsx";');
     expect(source).not.toContain('@source "!./stories/**/*.stories.tsx";');
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
@@ -172,6 +185,12 @@ describe("Storybook preview config", () => {
     expect(source).toContain('["articles-overview--articles", "articles-article--article"]');
     expect(source).toContain('["articles--articles", "articles-article--article"]');
     expect(source).toContain('["articles--article", "articles-article--article"]');
+  });
+
+  it("redirects former concept story ids into the concepts group", () => {
+    const source = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(source).toContain('if (id.startsWith("concept-")) return "concepts-" + id.slice("concept-".length);');
   });
 
   it("redirects former top-level commons story ids into the commons group", () => {
