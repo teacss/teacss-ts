@@ -3,7 +3,7 @@
 The standard TeaCSS utility vocabulary, theme, conditions, and preflight.
 
 Standard intentionally owns no shortcuts. Define product compositions with
-`@shortcut` or enable `@teacss/preset-shortcut` separately.
+`@shortcut` or enable `@teacss/preset-shortcuts` separately.
 
 ## Usage
 
@@ -54,7 +54,7 @@ Selecting `@preset "standard"` also normalizes headings, links, lists, media,
 tables, horizontal rules, code typography, and form-control typography. Headings
 inherit size and weight; links inherit color and decoration; lists lose their
 markers; images and videos fit their container without losing aspect ratio.
-Use utilities or Shortcut' `prose` family to author their visible presentation.
+Use utilities or Shortcuts' `prose` family to author their visible presentation.
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
 Dialogs and popovers retain native auto-margin centering after the universal
@@ -71,7 +71,7 @@ Explicit display utilities can still override this low-specificity baseline.
 Native control appearance, focus outlines, disabled state, and disclosure
 behavior remain intact. Marker-free semantic lists should use `role="list"`
 for Safari/VoiceOver. The reset adds no brand palette or global motion policy.
-Element-local `reset-*` shortcuts remain in the optional Shortcut preset;
+Element-local `reset-*` shortcuts remain in the optional Shortcuts preset;
 Standard does not register those classes.
 
 CSS entries declare named variants with `@custom theme <name> {}`. Each emits

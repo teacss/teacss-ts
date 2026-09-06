@@ -11,10 +11,10 @@ describe("Story structure audit", () => {
 
   it("reports shortcut metadata that drifts from the filename", () => {
     const issues = inspectShortcutStory(
-      "stories/shortcut/components/file-input.stories.tsx",
+      "stories/shortcuts/components/file-input.stories.tsx",
       `
         const meta = preview.meta({
-          title: "shortcut/file",
+          title: "shortcuts/file",
           component: VariantGrid,
           args: { rows },
         });
@@ -22,17 +22,17 @@ describe("Story structure audit", () => {
       `,
     );
 
-    expect(issues).toEqual(["stories/shortcut/components/file-input.stories.tsx: title must be shortcut/components", "stories/shortcut/components/file-input.stories.tsx: export must be FileInput", "stories/shortcut/components/file-input.stories.tsx: story name must be file-input"]);
+    expect(issues).toEqual(["stories/shortcuts/components/file-input.stories.tsx: title must be shortcuts/components", "stories/shortcuts/components/file-input.stories.tsx: export must be FileInput", "stories/shortcuts/components/file-input.stories.tsx: story name must be file-input"]);
   });
 
   it("groups commons stories under one shared sidebar title", () => {
-    const issues = inspectShortcutStory("stories/shortcut/commons/accessibility.stories.tsx", ["const meta = preview.meta({", '  title: "shortcut/commons",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const Accessibility = meta.story({ name: "accessibility" });'].join("\n"));
+    const issues = inspectShortcutStory("stories/shortcuts/commons/accessibility.stories.tsx", ["const meta = preview.meta({", '  title: "shortcuts/commons",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const Accessibility = meta.story({ name: "accessibility" });'].join("\n"));
 
     expect(issues).toEqual([]);
   });
 
   it("groups component stories under one shared sidebar title", () => {
-    const issues = inspectShortcutStory("stories/shortcut/components/file-input.stories.tsx", ["const meta = preview.meta({", '  title: "shortcut/components",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const FileInput = meta.story({ name: "file-input" });'].join("\n"));
+    const issues = inspectShortcutStory("stories/shortcuts/components/file-input.stories.tsx", ["const meta = preview.meta({", '  title: "shortcuts/components",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const FileInput = meta.story({ name: "file-input" });'].join("\n"));
 
     expect(issues).toEqual([]);
   });

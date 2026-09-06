@@ -41,7 +41,7 @@ release_packages=(
   @teacss/language-service
   @teacss/postcss
   @teacss/preset-icons
-  @teacss/preset-shortcut
+  @teacss/preset-shortcuts
   @teacss/preset-standard
   @teacss/rsbuild
   @teacss/rule-helpers
@@ -98,7 +98,7 @@ individually with Bun, one tier at a time:
 | Tier | Packages                                                                                                                                                             |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0    | `@teacss/classes`, `@teacss/core`                                                                                                                                    |
-| 1    | `@teacss/autocomplete`, `@teacss/config`, `@teacss/inspector`, `@teacss/preset-icons`, `@teacss/preset-shortcut`, `@teacss/rule-helpers` |
+| 1    | `@teacss/autocomplete`, `@teacss/config`, `@teacss/inspector`, `@teacss/preset-icons`, `@teacss/preset-shortcuts`, `@teacss/rule-helpers` |
 | 2    | `@teacss/preset-standard`, `@teacss/runtime`                                                                                                                         |
 | 3    | `@teacss/directives`, `@teacss/language-service`                                                                                                                     |
 | 4    | `@teacss/bun`, `@teacss/cli`, `@teacss/language-server`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/vite`                                                        |

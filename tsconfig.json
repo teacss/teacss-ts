@@ -24,7 +24,7 @@
       "@teacss/preset-standard/merge": ["./packages-presets/preset-standard/src/merge.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
       "@teacss/preset-icons/merge": ["./packages-presets/preset-icons/src/merge.ts"],
-      "@teacss/preset-shortcut": ["./packages-presets/preset-shortcut/src/index.ts"],
+      "@teacss/preset-shortcuts": ["./packages-presets/preset-shortcuts/src/index.ts"],
       "@teacss/bun": ["./packages-integrations/bun/src/index.ts"],
       "@teacss/cli": ["./packages-integrations/cli/src/index.ts"],
       "@teacss/postcss": ["./packages-integrations/postcss/src/index.ts"],
@@ -45,7 +45,7 @@
       "teacss": ["./packages-integrations/teacss/src/index.ts"],
       "teacss/core": ["./packages-integrations/teacss/src/core.ts"],
       "teacss/preset-icons": ["./packages-integrations/teacss/src/preset-icons.ts"],
-      "teacss/preset-shortcut": ["./packages-integrations/teacss/src/preset-shortcut.ts"],
+      "teacss/preset-shortcuts": ["./packages-integrations/teacss/src/preset-shortcuts.ts"],
       "teacss/preset-standard": ["./packages-integrations/teacss/src/preset-standard.ts"],
       "#.storybook/*": ["./.storybook/*"]
     },

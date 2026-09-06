@@ -32,7 +32,7 @@
   },
   "devDependencies": {
     "@rsbuild/core": "^2.2.3",
-    "@teacss/preset-shortcut": "workspace:*",
+    "@teacss/preset-shortcuts": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "consola": "catalog:"
   },

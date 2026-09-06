@@ -80,7 +80,7 @@ const preview = definePreview({
             "navigations",
             // gen:vocab standard categories:end
           ],
-          "shortcut",
+          "shortcuts",
           ["commons", "components", "*"],
           "icons",
           ["lucide", "carbon", "flagpack", "crypto"],

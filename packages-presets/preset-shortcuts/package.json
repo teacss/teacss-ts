@@ -1,0 +1,35 @@
+{
+  "name": "@teacss/preset-shortcuts",
+  "version": "0.5.0",
+  "description": "TeaCSS structural component shortcut preset.",
+  "homepage": "https://css.teasim.com",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "dev": "tsdown --watch --config tsdown.config.mts",
+    "prepack": "bun run build"
+  },
+  "dependencies": {
+    "@teacss/core": "workspace:*",
+    "@teacss/preset-standard": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

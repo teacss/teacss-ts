@@ -66,7 +66,7 @@ Bare names are allowed only for behavior that has no useful
 `property:value` form. Standard's bare rules are generated-mask activators,
 `divide-x` / `divide-y`, `space-*-reverse`, and declared
 `theme-<name>` variants. Standard owns no shortcuts. Application shortcuts
-and the separate Shortcut preset may define other bare names.
+and the separate Shortcuts preset may define other bare names.
 
 ### Conditions
 
@@ -514,7 +514,7 @@ Applications configure TeaCSS in CSS:
 
 ```css
 @preset "standard";
-@preset "shortcut";
+@preset "shortcuts";
 @source "./src/**/*.{ts,tsx}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom {
@@ -582,7 +582,7 @@ preflight, completion data, and merge footprints.
 
 Standard deliberately owns no shortcuts. Reusable product compositions belong
 in application `@shortcut` declarations, custom Core configuration, or the
-optional Shortcut preset.
+optional Shortcuts preset.
 
 The default preflight emits a low-specificity reset and theme variables.
 File-selector buttons inherit input typography and color without suppressing
@@ -615,17 +615,11 @@ variable forms are available only where the property reference lists them.
 The current radius family is `rd:*`; `theme.radius`, `--radius-*`, native
 CSS properties, and `corner:*` remain unchanged.
 
-### Shortcut
+### Shortcuts
 
-`@teacss/preset-shortcut` is an optional catalogue of bare structural
+`@teacss/preset-shortcuts` is an optional catalogue of bare structural
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.
-The package and facade use `preset-shortcut`, the factory is `presetShortcut()`,
-and the CSS preset alias is `shortcut`. The former plural package/factory/alias
-is retired. The `shortcuts` export, Core configuration field and output layer
-remain plural because they represent collections; class names and CSS are unchanged.
-Storybook uses `shortcut/commons` and `shortcut/components`, with redirects for
-the former plural story ids.
 Component modifiers use complete descriptive words after `--`, for example
 `carousel--vertical`, `sheet--block-start`, and
 `popover-content--block-start-inline-end`; Standard's compact direction values
@@ -684,7 +678,7 @@ private rule for the ordered descendant output; programmatic catalogue
 customization must preserve the complete preset, not only its shortcut array.
 
 The separate Articles preset, its factory/facade and `article:*` utilities are
-retired in favor of the prose family in Shortcut. Existing published versions
+retired in favor of the prose family in Shortcuts. Existing published versions
 remain untouched; the current workspace publishes no Articles package.
 
 ### Icons

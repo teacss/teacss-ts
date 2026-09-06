@@ -32,7 +32,7 @@
   },
   "overrides": [
     {
-      "includes": ["packages-presets/preset-shortcut/src/**/*.ts", "packages-presets/preset-shortcut/src/**/*.tsx"],
+      "includes": ["packages-presets/preset-shortcuts/src/**/*.ts", "packages-presets/preset-shortcuts/src/**/*.tsx"],
       "linter": {
         "rules": {
           "style": {
@@ -42,7 +42,7 @@
                 "patterns": [
                   {
                     "group": ["@teacss/storybooks", "@teacss/storybooks/**"],
-                    "message": "Production code in @teacss/preset-shortcut must not depend on @teacss/storybooks."
+                    "message": "Production code in @teacss/preset-shortcuts must not depend on @teacss/storybooks."
                   },
                   {
                     "group": ["../**/../stories", "../**/../stories/**"],

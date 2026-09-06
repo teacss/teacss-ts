@@ -79,7 +79,7 @@ let presetTransformCacheBytes = 0;
 
 const OFFICIAL_PRESET_PACKAGES: Readonly<Record<string, string>> = {
   icons: "@teacss/preset-icons",
-  shortcut: "@teacss/preset-shortcut",
+  shortcuts: "@teacss/preset-shortcuts",
   standard: "@teacss/preset-standard",
 };
 

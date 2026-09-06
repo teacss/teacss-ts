@@ -11,7 +11,7 @@ import { createGenerator } from "./core";
 import * as defaultEntry from "./index";
 import { type ClassProp, cn, omitAttributes, type RecipeIntrospection, recipe, type VariantProps } from "./index";
 import { presetIcons } from "./preset-icons";
-import presetShortcutDefault, { presetShortcut } from "./preset-shortcut";
+import presetShortcutsDefault, { presetShortcuts } from "./preset-shortcuts";
 import * as standardPresetEntry from "./preset-standard";
 import { defineConfig, presetStandard } from "./preset-standard";
 
@@ -331,8 +331,8 @@ describe("teacss meta-package", () => {
   it("the shortcuts facade replaces the retired articles entry", () => {
     const tsconfig = JSON.parse(readFileSync(join(repoRoot, "tsconfig.json"), "utf8"));
 
-    expect(presetShortcutDefault).toEqual(presetShortcut);
-    expect(presetShortcut().name).toEqual("@teacss/preset-shortcut");
+    expect(presetShortcutsDefault).toEqual(presetShortcuts);
+    expect(presetShortcuts().name).toEqual("@teacss/preset-shortcuts");
     expect("presetArticles" in defaultEntry).toEqual(false);
     expect(tsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(undefined);
     expect(tsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(undefined);

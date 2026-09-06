@@ -69,7 +69,7 @@
     "@rsbuild/plugin-svgr": "^2.0.5",
     "@storybook/addon-themes": "^10.6.0",
     "@storybook/react": "^10.6.0",
-    "@teacss/preset-shortcut": "workspace:*",
+    "@teacss/preset-shortcuts": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "@teacss/rsbuild": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",

@@ -7,10 +7,9 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Shortcut package, factory and preset use singular names    | [Shortcut package naming](shortcut-package-rename.md)                   |
 | Articles consolidated into the prose shortcut family      | [Articles to Prose](articles-to-prose-migration.md)                     |
 | Standard preflight now normalizes common HTML elements    | [Expanded Standard preflight](standard-preflight-expansion.md)          |
-| Shortcut moved to an explicit preset                     | [Preset shortcuts](preset-shortcut-migration.md)                       |
+| Shortcuts moved to an explicit preset                     | [Preset shortcuts](preset-shortcuts-migration.md)                       |
 | Breadcrumb shortcuts use singular component names         | [Breadcrumb naming](breadcrumb-shortcut-rename.md)                      |
 | Tooltip placements use explicit inline-start/inline-end names | [Tooltip placement naming](tooltip-placement-rename.md)              |
 | Standard no longer owns shortcuts                         | [Standard shortcut removal](preset-standard-shortcut-removal.md)        |

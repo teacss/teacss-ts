@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { mergeRsbuildConfig, type RsbuildConfig } from "@rsbuild/core";
-import { presetShortcut } from "@teacss/preset-shortcut";
+import { presetShortcuts } from "@teacss/preset-shortcuts";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
@@ -126,7 +126,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     for (const [alias, packageName] of [
       ["standard", "@teacss/preset-standard"],
       ["icons", "@teacss/preset-icons"],
-      ["shortcut", "@teacss/preset-shortcut"],
+      ["shortcuts", "@teacss/preset-shortcuts"],
     ] as const) {
       const dependencies: string[] = [];
       const root = await mkdtemp(join(tmpdir(), `teacss-rsbuild-${alias}-facade-`));
@@ -926,7 +926,7 @@ describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
 
 describe("@teacss/rsbuild optimize", () => {
   it("preserves toggle direction instead of approximating it with language", async () => {
-    const generated = await generate({ config: { presets: [presetStandard(), presetShortcut()] }, contents: ["toggle"] });
+    const generated = await generate({ config: { presets: [presetStandard(), presetShortcuts()] }, contents: ["toggle"] });
     const { css, skipped } = await optimize(generated.css);
 
     expect(css.includes(":dir(rtl)")).toEqual(true);

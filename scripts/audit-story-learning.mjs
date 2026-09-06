@@ -17,7 +17,7 @@ const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported
 
 const companionStories = [
   {
-    storyPath: "stories/shortcut/components/prose.stories.tsx",
+    storyPath: "stories/shortcuts/components/prose.stories.tsx",
     exportName: "Prose",
     displayName: "prose",
     profile: "reference",
@@ -283,7 +283,7 @@ async function discoverStoryExports(root) {
   }
 
   for (const group of ["concepts", "icons", "standard"]) visit(resolve(root, "stories", group));
-  storyPaths.push(resolve(root, "stories/shortcut/components/prose.stories.tsx"));
+  storyPaths.push(resolve(root, "stories/shortcuts/components/prose.stories.tsx"));
   const storyExports = [];
   for (const storyPath of storyPaths) {
     const relativePath = storyPath.slice(root.length + 1);

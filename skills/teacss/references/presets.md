@@ -8,7 +8,7 @@ Structural classes include `hstack`, `card`, `card-header`, and `card--side`:
 
 ```css
 @preset "standard";
-@preset "shortcut";
+@preset "shortcuts";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -35,14 +35,11 @@ viewport and contains scrolling. `floating-label` keeps text visible and
 unscaled; associate the label and match its background to the input.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 
-Pair `presetShortcut` from
-`@teacss/preset-shortcut` or `teacss/preset-shortcut` with
+Pair `presetShortcuts` from
+`@teacss/preset-shortcuts` or `teacss/preset-shortcuts` with
 `presetStandard()`. The direct package also exports `shortcuts` and
 `CustomShortcut`, the Standard-theme-aware union of Core's static and dynamic
 shortcut types. Unused shortcuts emit no CSS.
-
-The former plural package, facade, factory and preset alias now use singular
-`shortcut`; the exported array and configuration field remain `shortcuts`.
 
 ## Icons
 
@@ -105,7 +102,7 @@ The CSS helper receives the raw qualified value:
 
 ## Long-form prose
 
-Use Standard and Shortcut as shown above.
+Use Standard and Shortcuts as shown above.
 
 `prose` supplies root typography, a 65ch logical reading measure, inline
 centering, and zero-specificity defaults for semantic descendants: headings,
@@ -142,13 +139,13 @@ size, color or invert variants. Applications supply link/border colors,
 code backgrounds and muted captions using ordinary utilities.
 
 The former `articles` preset and `article:base` / `article:hans` /
-`article:hant` are retired. Replace them with `shortcut` and `prose` /
+`article:hant` are retired. Replace them with `shortcuts` and `prose` /
 `prose-hans` / `prose-hant`, retaining the explicit Standard preset.
 Unlike the old base, prose supplies root type, measure and centering; override
 those where the previous layout relied on inheritance. Keep
 `data-teacss-article-exclude` unchanged.
 
-Programmatic consumers install the complete `presetShortcut()` from
-`@teacss/preset-shortcut` or `teacss/preset-shortcut`. Preserve its rule
+Programmatic consumers install the complete `presetShortcuts()` from
+`@teacss/preset-shortcuts` or `teacss/preset-shortcuts`. Preserve its rule
 support if customizing the exported `shortcuts` data; copying only that array
 into a fresh preset omits prose's private descendant implementation.

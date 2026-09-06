@@ -1,0 +1,161 @@
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import preview from "#.storybook/preview";
+
+const FRAME = "border-width:1 border-color:$color-border rd:$radius-xl bg-color:$color-card text-color:$color-card-foreground";
+const SEPARATOR = "border-color:$color-border";
+const PINNED = "bg-color:$color-card";
+
+const ROWS = [
+  { name: "Ada Lovelace", plan: "Team", seats: 12, status: "Active" },
+  { name: "Grace Hopper", plan: "Enterprise", seats: 240, status: "Active" },
+  { name: "Alan Turing", plan: "Starter", seats: 1, status: "Invited" },
+  { name: "Katherine Johnson", plan: "Team", seats: 8, status: "Active" },
+  { name: "Barbara Liskov", plan: "Enterprise", seats: 96, status: "Paused" },
+  { name: "Edsger Dijkstra", plan: "Starter", seats: 2, status: "Invited" },
+];
+
+const rows = [
+  specimenRow("composition", [
+    {
+      caption: "table-scroll · table · table-row · table-body · table-footer · table-caption · table-numeric — A labelled, keyboard-scrollable data table",
+      node: (
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
+        <section aria-label="Scrollable workspace members table" className={`table-scroll ${FRAME} w:[30rem]`} tabIndex={0}>
+          <table className="table">
+            <caption className={`table-caption ${tone.muted}`}>Workspace members</caption>
+            <thead>
+              <tr className="table-row">
+                <th className={SEPARATOR} scope="col">
+                  Name
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  Plan
+                </th>
+                <th className={`table-numeric ${SEPARATOR}`} scope="col">
+                  Seats
+                </th>
+              </tr>
+            </thead>
+            <tbody className="table-body">
+              {ROWS.slice(0, 3).map((row) => (
+                <tr className="table-row" key={row.name}>
+                  <td className={SEPARATOR}>{row.name}</td>
+                  <td className={SEPARATOR}>{row.plan}</td>
+                  <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot className="table-footer">
+              <tr className="table-row">
+                <th className={SEPARATOR} colSpan={2} scope="row">
+                  Total
+                </th>
+                <td className={`table-numeric ${SEPARATOR}`}>253</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+      ),
+    },
+  ]),
+  specimenRow("table--pin-rows", [
+    {
+      caption: "table--pin-rows — Keeps the header and footer visible while the table scrolls",
+      node: (
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
+        <section aria-label="Scrollable pinned rows table" className={`table-scroll ${FRAME} w:[24rem] max-h:[13rem]`} tabIndex={0}>
+          <table className="table table--pin-rows">
+            <caption className="sr-only">Workspace members with pinned rows</caption>
+            <thead>
+              <tr className="table-row">
+                <th className={`${PINNED} ${SEPARATOR}`} scope="col">
+                  Name
+                </th>
+                <th className={`${PINNED} ${SEPARATOR}`} scope="col">
+                  Plan
+                </th>
+                <th className={`${PINNED} ${SEPARATOR}`} scope="col">
+                  Status
+                </th>
+              </tr>
+            </thead>
+            <tbody className="table-body">
+              {ROWS.map((row) => (
+                <tr className="table-row" key={row.name}>
+                  <td className={SEPARATOR}>{row.name}</td>
+                  <td className={SEPARATOR}>{row.plan}</td>
+                  <td className={SEPARATOR}>{row.status}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot className="table-footer">
+              <tr className="table-row">
+                <th className={`${PINNED} ${SEPARATOR}`} colSpan={2} scope="row">
+                  6 members
+                </th>
+                <td className={`${PINNED} ${SEPARATOR}`}>4 active</td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+      ),
+    },
+  ]),
+  specimenRow("table--pin-cols", [
+    {
+      caption: "table--pin-cols — Keeps row headers visible during horizontal scrolling",
+      node: (
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The overflow container must be keyboard-scrollable.
+        <section aria-label="Scrollable pinned columns table" className={`table-scroll ${FRAME} w:[22rem]`} tabIndex={0}>
+          <table className="table table--pin-cols">
+            <caption className="sr-only">Workspace members with pinned columns</caption>
+            <thead>
+              <tr className="table-row">
+                <th className={`${PINNED} ${SEPARATOR}`} scope="col">
+                  Name
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  Plan
+                </th>
+                <th className={`table-numeric ${SEPARATOR}`} scope="col">
+                  Seats
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  Status
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  Renews
+                </th>
+                <th className={SEPARATOR} scope="col">
+                  Owner
+                </th>
+              </tr>
+            </thead>
+            <tbody className="table-body">
+              {ROWS.slice(0, 4).map((row) => (
+                <tr className="table-row" key={row.name}>
+                  <th className={`${PINNED} ${SEPARATOR}`} scope="row">
+                    {row.name}
+                  </th>
+                  <td className={SEPARATOR}>{row.plan}</td>
+                  <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
+                  <td className={SEPARATOR}>{row.status}</td>
+                  <td className={SEPARATOR}>1 Jan 2027</td>
+                  <td className={SEPARATOR}>billing@example.com</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "shortcuts/components",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Table = meta.story({ name: "table" });

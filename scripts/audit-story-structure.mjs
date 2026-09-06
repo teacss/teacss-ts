@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const storyGroups = ["concepts", "icons", "shortcut", "standard"];
+export const storyGroups = ["concepts", "icons", "shortcuts", "standard"];
 
 function filesUnder(directory) {
   const files = [];
@@ -28,7 +28,7 @@ function shortcutExportName(name) {
 export function inspectShortcutStory(path, source) {
   const shortcut = basename(path, ".stories.tsx");
   const section = path.split("/").at(-2);
-  const expectedTitle = `shortcut/${section}`;
+  const expectedTitle = `shortcuts/${section}`;
   const expectedExport = shortcutExportName(shortcut);
   const issues = [];
   const title = /title:\s*"([^"]+)"/u.exec(source)?.[1];
@@ -64,11 +64,11 @@ export function auditStoryStructure({ root = process.cwd() } = {}) {
     const title = /title:\s*"([^"]+)"/u.exec(source)?.[1];
     if (title == null) issues.push(`${relativePath}: static title is missing`);
     else if (!title.startsWith(`${group}/`)) issues.push(`${relativePath}: title must start with ${group}/`);
-    const sharedShortcutTitle = (title === "shortcut/commons" && relativePath.startsWith("stories/shortcut/commons/")) || (title === "shortcut/components" && relativePath.startsWith("stories/shortcut/components/"));
+    const sharedShortcutTitle = (title === "shortcuts/commons" && relativePath.startsWith("stories/shortcuts/commons/")) || (title === "shortcuts/components" && relativePath.startsWith("stories/shortcuts/components/"));
     if (title != null && titles.has(title) && !sharedShortcutTitle) issues.push(`${relativePath}: duplicate title ${title} also belongs to ${titles.get(title)}`);
     else if (title != null) titles.set(title, relativePath);
 
-    if (relativePath.startsWith("stories/shortcut/")) issues.push(...inspectShortcutStory(relativePath, source));
+    if (relativePath.startsWith("stories/shortcuts/")) issues.push(...inspectShortcutStory(relativePath, source));
     if (relativePath.startsWith("stories/standard/")) {
       const category = relativePath.split("/")[2];
       if (!source.includes(`const story = standardStories("${category}");`) || source.includes("standardStory(")) issues.push(`${relativePath}: bind standardStories to ${category} exactly once`);
@@ -80,14 +80,14 @@ export function auditStoryStructure({ root = process.cwd() } = {}) {
     if (source.includes('from "react-dom/server"')) issues.push(`${workspacePath(root, path)}: import the shared Storybook test renderer`);
   }
 
-  const shortcutPackageStories = filesUnder(resolve(root, "packages-presets/preset-shortcut")).filter((path) => path.endsWith(".stories.tsx"));
-  for (const path of shortcutPackageStories) issues.push(`${workspacePath(root, path)}: move shortcut stories under stories/shortcut`);
+  const shortcutPackageStories = filesUnder(resolve(root, "packages-presets/preset-shortcuts")).filter((path) => path.endsWith(".stories.tsx"));
+  for (const path of shortcutPackageStories) issues.push(`${workspacePath(root, path)}: move shortcut stories under stories/shortcuts`);
 
   return {
     summary: {
       groups: groups.length,
       stories: storyPaths.length,
-      shortcuts: relativeStoryPaths.filter((path) => path.startsWith("stories/shortcut/")).length,
+      shortcuts: relativeStoryPaths.filter((path) => path.startsWith("stories/shortcuts/")).length,
       standard: relativeStoryPaths.filter((path) => path.startsWith("stories/standard/")).length,
       testFiles: testPaths.length,
     },

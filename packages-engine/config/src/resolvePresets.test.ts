@@ -318,23 +318,23 @@ describe("resolvePresets", () => {
     }
   });
 
-  test("resolves shortcut through its package and the all-in-one package dependency", async () => {
-    const [direct] = await resolvePresets(["@teacss/preset-shortcut"], here);
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-shortcut-facade-"));
+  test("resolves shortcuts through its package and the all-in-one package dependency", async () => {
+    const [direct] = await resolvePresets(["@teacss/preset-shortcuts"], here);
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-shortcuts-facade-"));
     const facadeDirectory = join(directory, "node_modules/teacss");
-    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-shortcut");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-shortcuts");
 
     try {
       mkdirSync(presetDirectory, { recursive: true });
       writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
-      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-shortcut", type: "module", exports: "./index.mjs" }));
+      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-shortcuts", type: "module", exports: "./index.mjs" }));
       writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-shortcuts" };\n');
 
-      const [facade] = await resolvePresets(["shortcut"], directory);
+      const [facade] = await resolvePresets(["shortcuts"], directory);
 
-      expect(direct.name).toEqual("@teacss/preset-shortcut");
+      expect(direct.name).toEqual("@teacss/preset-shortcuts");
       expect(facade.name).toEqual("nested-shortcuts");
-      await expect(resolvePresets(["shortcuts"], directory)).rejects.toThrow();
+      expect(resolvePresets(["shortcut"], directory)).rejects.toThrow();
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
