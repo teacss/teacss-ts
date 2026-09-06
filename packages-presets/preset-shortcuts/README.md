@@ -120,6 +120,60 @@ versus filled glyphs) and verify contrast with the application's palette.
 property-specific helper over `transition-all`. `prose` restores unordered and
 ordered list markers and link underlines after Standard's preflight.
 
+## Site layout
+
+The `site` family shares a page frame across headers, sections and footers.
+`site` has a `100svh` minimum height; a direct `site-main` child grows to keep
+the footer at the bottom of short pages. Use semantic elements as appropriate.
+
+Keep `site-content` directly inside `site-section`. Five tracks provide an
+edge gutter, flexible side space, bounded content, flexible space, and an end
+gutter. Each section owns its full-width bottom rule. Non-interactive pseudo-
+elements draw the gutter and content edges without consuming content width.
+Keep the content wrapper unpadded; pad its children to preserve aligned edges.
+
+Consumers can set inherited CSS variables on a shared ancestor:
+
+| Variable | Default |
+| --- | --- |
+| `--site-content-width` | `80rem` |
+| `--site-gutter` | `clamp(1rem, calc(18.75vw - 6rem), 3rem)` |
+
+The gutter is capped at 25% of each section's width for narrow containers.
+Nested scopes can override either variable. For example,
+`$site-content-width:[60rem] $site-gutter:1rem` changes the frame locally.
+
+`site-intro` centres its content with gap 5, a 48-unit minimum height (192px
+at the default spacing), and padding 6 → 12 at `md` (24px → 48px). It grows
+with content. `site-rule` is an empty, full-width separator band: minimum
+height 3 (12px) and one bottom border. Use `aria-hidden="true"` for decoration
+or an `hr` for a thematic break; height utilities can override either minimum.
+
+`site-grid > site-cell` starts with one column; ordinary grid utilities choose
+columns and breakpoints. The grid owns top/start borders; cells own bottom/end
+borders. Keep it gapless with unspanned cells for continuous one-pixel seams.
+A first grid directly in `site-section > site-content` omits its top border;
+a last grid overlaps the section's bottom rule by one pixel. Standalone grids
+keep their top border and have no negative margin. Use one grid per content
+wrapper when it should meet section edges.
+
+```html
+<section class="site-section border-color:$color-border border-color:$color-border@::before border-color:$color-border@::after">
+  <div class="site-content border-color:$color-border@::before border-color:$color-border@::after">
+    <div class="site-intro">Content grows beyond the minimum height.</div>
+    <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md border-color:$color-border">
+      <div class="site-cell border-color:$color-border">First</div>
+      <div class="site-cell border-color:$color-border">Second</div>
+    </div>
+  </div>
+</section>
+```
+
+Colors, typography, word-breaking and column counts remain consumer-owned.
+Color pseudo-element borders explicitly; borders do not inherit color.
+Avoid clipping focus outlines. Existing `hero`, `navbar`, `footer`, and `frame`
+remain independent compositions. No decorative hatch, node or ruler is included.
+
 ## Code mockups
 
 Use `mockup-code > mockup-code-header + mockup-code-body` to keep metadata
@@ -231,6 +285,7 @@ range         range range--vertical
 rating        rating
 select        select
 sheet         sheet sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
+site          site site-main site-section site-content site-intro site-grid site-cell site-rule
 stat          stats stats--vertical stats--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
 status        status
 steps         steps steps--vertical step step-row step-title step-content step-marker step-connector

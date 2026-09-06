@@ -42,6 +42,20 @@ Pair `presetShortcuts` from
 `CustomShortcut`, the Standard-theme-aware union of Core's static and dynamic
 shortcut types. Unused shortcuts emit no CSS.
 
+### Site frame
+
+`site` has minimum height `100svh`; direct `site-main` fills remaining space.
+Use `site-section > site-content` for aligned content and page rules. Keep the
+content wrapper unpadded; pad children. Inherited `--site-content-width` defaults
+to `80rem`, `--site-gutter` to `clamp(1rem, calc(18.75vw - 6rem), 3rem)`, capped
+at 25% per edge. Color section/content `::before` and `::after` borders explicitly.
+`site-intro`: minimum height 48, gap 5, padding 6 → 12 at `md` (spacing units).
+`site-rule`: empty band, minimum height 3, bottom border; hide decorative bands
+from accessibility. `site-grid > site-cell`: one column; utilities choose columns.
+Keep cells gapless and unspanned for shared lines. In the section/content pair,
+a first grid omits its top rule; a last grid overlaps the section bottom by 1px.
+Standalone grids keep their top rule. Supply palette, typography and text wrapping.
+
 ## Icons
 
 Add the icon preset:
@@ -109,50 +123,30 @@ Supply colors and working, wrapping actions. Legacy direct `pre` still works.
 
 ## Long-form prose
 
-Use Standard and Shortcuts as shown above.
+`prose` supplies root type, a centred 65ch logical measure and zero-specificity
+defaults for headings, paragraphs, links, quotations, rules, lists, code,
+figures, media, captions and tables. Consumers own colors.
 
-`prose` supplies root typography, a 65ch logical reading measure, inline
-centering, and zero-specificity defaults for semantic descendants: headings,
-paragraphs, links, quotations, rules, lists and description lists, code,
-figures, images/video, captions and tables. Colors remain consumer-owned.
-
-`prose-hans` and `prose-hant` are standalone classes, each including the
-semantic baseline. They add SC/TC font stacks and simplified/traditional glyph
-preferences, Han/Latin spacing, punctuation handling, strict line breaking,
-more leading, inter-character justification, ruby placement and a 36em inline
-measure. They do not translate text or convert its script. Set `lang` explicitly.
+Standalone `prose-hans` / `prose-hant` include that baseline plus SC/TC fonts,
+glyph preferences, Han spacing, punctuation, strict line breaking, leading,
+justification, ruby and a 36em measure. Set `lang`; they do not convert text.
 
 ```html
 <article lang="zh-Hans" class="prose-hans">...</article>
 <article lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">...</article>
 ```
 
-Direction is an ordinary utility, not another prose variant. Logical spacing
-turns with the reading axis. Chinese code blocks stay `horizontal-tb`; their
-physical margins separate them from surrounding text even in an orthogonal
-flow. Keep vertical content in a consumer-owned horizontal scroll container.
-For upright digits, wrap the intended run in `text-combine-upright:all`.
+Direction uses ordinary utilities; logical spacing follows it. Chinese code
+stays `horizontal-tb`, separated by physical margins in either flow. Put vertical
+content in a horizontal scroll container; wrap upright digits in
+`text-combine-upright:all`. Override descendants with `font-size:3x@_h1`.
+`prose@hover`, `prose@dark`, `prose-hans@md` condition the scope; pseudo-element
+scopes emit nothing. `data-teacss-article-exclude` excludes embedded UI;
+descendant rules cannot reopen inside, but root font properties inherit.
+No `not-prose`, size, color or invert variants; supply colors with utilities.
 
-Normal utilities such as `font-size:3x@_h1` override descendant defaults.
-
-Conditions such as `prose@hover`, `prose@dark` and `prose-hans@md` apply
-to the prose scope. Pseudo-element scopes emit no CSS.
-
-Exclude embedded application UI with the `data-teacss-article-exclude` attribute.
-
-Descendant rules cannot reopen inside the excluded subtree, even with another
-prose class. Root font properties still inherit. There are no `not-prose`,
-size, color or invert variants. Applications supply link/border colors,
-code backgrounds and muted captions using ordinary utilities.
-
-The former `articles` preset and `article:base` / `article:hans` /
-`article:hant` are retired. Replace them with `shortcuts` and `prose` /
-`prose-hans` / `prose-hant`, retaining the explicit Standard preset.
-Unlike the old base, prose supplies root type, measure and centering; override
-those where the previous layout relied on inheritance. Keep
-`data-teacss-article-exclude` unchanged.
-
-Programmatic consumers install the complete `presetShortcuts()` from
-`@teacss/preset-shortcuts` or `teacss/preset-shortcuts`. Preserve its rule
-support if customizing the exported `shortcuts` data; copying only that array
-into a fresh preset omits prose's private descendant implementation.
+Replace retired `articles` and `article:base` / `article:hans` / `article:hant`
+with Shortcuts' `prose` / `prose-hans` / `prose-hant`, still enabling Standard.
+Override root type, measure and centering if the old layout relied on inheritance;
+keep `data-teacss-article-exclude`. Install the complete `presetShortcuts()`:
+copying only its `shortcuts` array loses prose's private descendant rule support.

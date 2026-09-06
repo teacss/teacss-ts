@@ -41,6 +41,7 @@ import { rangeShortcuts } from "./range";
 import { ratingShortcuts } from "./rating";
 import { selectShortcuts } from "./select";
 import { sheetShortcuts } from "./sheet";
+import { siteShortcuts } from "./site";
 import { statShortcuts } from "./stat";
 import { statusShortcuts } from "./status";
 import { stepsShortcuts } from "./steps";
@@ -95,6 +96,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...ratingShortcuts,
   ...selectShortcuts,
   ...sheetShortcuts,
+  ...siteShortcuts,
   ...statShortcuts,
   ...statusShortcuts,
   ...stepsShortcuts,

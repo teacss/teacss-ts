@@ -632,6 +632,26 @@ layout changes or old-name aliases. The sticky side uses `--frame-offset`
 (formerly `--rail-offset`, still defaulting to `0px`). Storybook uses
 `shortcuts-components--frame`.
 
+`site` supplies a vertical shell with a `100svh` minimum height; `site-main`
+fills remaining space. Direct `site-section > site-content` pairs align five
+tracks (edge gutter, flexible space, bounded content, flexible space, gutter).
+Each section has a full-width bottom rule and non-interactive pseudo-element
+gutter rules; content pseudo-elements draw its edges without consuming width.
+Inherited `--site-content-width` defaults to `80rem`; `--site-gutter` defaults
+to `clamp(1rem, calc(18.75vw - 6rem), 3rem)`, capped at 25% of the section.
+Consumers keep the content wrapper unpadded and pad its children.
+`site-intro` centres content with minimum height 48, gap 5 and padding 6 → 12
+at `md`; `site-rule` is an empty full-width band with minimum height 3 and a
+bottom rule. These heights use the spacing scale and allow content to grow.
+`site-grid > site-cell` defaults to one column with consumer-owned responsive
+columns. The grid owns top/start borders and cells own bottom/end borders.
+Gapless, unspanned cells share one-pixel seams. A first grid directly in the
+section/content pair omits its top border; a last grid overlaps the section's
+bottom rule by one pixel. Standalone grids retain their top rule and margins.
+Palette (including pseudo-element borders), typography, text breaking and
+decorations remain consumer-owned. This adds no aliases or changes to hero,
+navbar, footer or frame. The story ID is `shortcuts-components--site`.
+
 Tooltip uses `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow
 the logical inline axis; the previous `--start`/`--end` tooltip
