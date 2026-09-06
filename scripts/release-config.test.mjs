@@ -60,7 +60,6 @@ describe("release configuration", () => {
       "@teacss/language-server@0.5.0",
       "@teacss/language-service@0.5.0",
       "@teacss/postcss@0.5.0",
-      "@teacss/preset-articles@0.5.0",
       "@teacss/preset-icons@0.5.0",
       "@teacss/preset-shortcuts@0.5.0",
       "@teacss/preset-standard@0.5.0",
@@ -79,7 +78,7 @@ describe("release configuration", () => {
     const workspaceSection = readFileSync("bun.lock", "utf8").split('\n  "patchedDependencies":')[0];
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
-    expect(versions.length).toEqual(23);
+    expect(versions.length).toEqual(22);
     expect([...new Set(versions)]).toEqual(["0.5.0"]);
   });
 

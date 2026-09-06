@@ -19,7 +19,6 @@
         "@rsbuild/plugin-svgr": "^2.0.5",
         "@storybook/addon-themes": "^10.6.0",
         "@storybook/react": "^10.6.0",
-        "@teacss/preset-articles": "workspace:*",
         "@teacss/preset-shortcuts": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "@teacss/rsbuild": "workspace:*",
@@ -369,7 +368,6 @@
       },
       "devDependencies": {
         "@rsbuild/core": "^2.2.3",
-        "@teacss/preset-articles": "workspace:*",
         "@teacss/preset-shortcuts": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "consola": "catalog:",
@@ -392,7 +390,6 @@
       "dependencies": {
         "@teacss/classes": "workspace:*",
         "@teacss/core": "workspace:*",
-        "@teacss/preset-articles": "workspace:*",
         "@teacss/preset-icons": "workspace:*",
         "@teacss/preset-shortcuts": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
@@ -425,16 +422,6 @@
         "@types/vscode": "^1.125.0",
         "@vscode/vsce": "^3.9.2",
         "vscode-languageclient": "^10.1.1",
-      },
-    },
-    "packages-presets/preset-articles": {
-      "name": "@teacss/preset-articles",
-      "version": "0.5.0",
-      "dependencies": {
-        "@teacss/core": "workspace:*",
-      },
-      "devDependencies": {
-        "@teacss/preset-standard": "workspace:*",
       },
     },
     "packages-presets/preset-icons": {
@@ -1369,8 +1356,6 @@
     "@teacss/language-service": ["@teacss/language-service@workspace:packages-integrations/language-service"],
 
     "@teacss/postcss": ["@teacss/postcss@workspace:packages-integrations/postcss"],
-
-    "@teacss/preset-articles": ["@teacss/preset-articles@workspace:packages-presets/preset-articles"],
 
     "@teacss/preset-icons": ["@teacss/preset-icons@workspace:packages-presets/preset-icons"],
 

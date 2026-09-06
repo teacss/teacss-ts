@@ -73,7 +73,7 @@ dark mode; do not hand-author opposite `@dark` steps.
 | Parser and generator mechanisms       | `@teacss/core`                                                                                           |
 | Class merger and recipe mechanisms    | `@teacss/classes`                                                                                        |
 | Rule-author helpers                   | `@teacss/rule-helpers`                                                                                   |
-| Official vocabularies                 | `@teacss/preset-standard`, `@teacss/preset-shortcuts`, `@teacss/preset-icons`, `@teacss/preset-articles` |
+| Official vocabularies                 | `@teacss/preset-standard`, `@teacss/preset-shortcuts`, `@teacss/preset-icons` |
 | Build and CLI adapters                | `@teacss/vite`, `@teacss/astro`, `@teacss/rsbuild`, `@teacss/bun`, `@teacss/postcss`, `@teacss/cli`      |
 
 Applications install `teacss`, then separately install and import the scoped
@@ -99,9 +99,9 @@ Normal recipe libraries peer-depend on and externalize `teacss`; custom
 integrations export their bound `createReciper({ merge })` result.
 Responsive behavior stays in static suffix conditions, not recipe objects.
 
-The Articles preset provides `article:base`, `article:hans`, and
-`article:hant`. Compose layout, color, root type, and breakpoints with normal
-utilities. The Icons preset bundles `lucide`, `carbon`, `flagpack`, and
+Shortcuts provides standalone `prose`, `prose-hans`, and `prose-hant` classes
+for semantic long-form content and Chinese horizontal/vertical typography.
+Compose layout and color with ordinary utilities; prose does not own colors. The Icons preset bundles `lucide`, `carbon`, `flagpack`, and
 `crypto`; unbundled collections require programmatic configuration.
 
 ## Bundled Reference Map

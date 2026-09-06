@@ -11,7 +11,6 @@
   "exports": {
     ".": "./dist/index.js",
     "./core": "./dist/core.js",
-    "./preset-articles": "./dist/preset-articles.js",
     "./preset-icons": "./dist/preset-icons.js",
     "./preset-shortcuts": "./dist/preset-shortcuts.js",
     "./preset-standard": "./dist/preset-standard.js",
@@ -29,7 +28,6 @@
   "dependencies": {
     "@teacss/classes": "workspace:*",
     "@teacss/core": "workspace:*",
-    "@teacss/preset-articles": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
     "@teacss/preset-shortcuts": "workspace:*",
     "@teacss/preset-standard": "workspace:*"

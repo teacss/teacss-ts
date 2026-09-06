@@ -54,7 +54,7 @@ Selecting `@preset "standard"` also normalizes headings, links, lists, media,
 tables, horizontal rules, code typography, and form-control typography. Headings
 inherit size and weight; links inherit color and decoration; lists lose their
 markers; images and videos fit their container without losing aspect ratio.
-Use utilities or the Articles preset to author their visible presentation.
+Use utilities or Shortcuts' `prose` family to author their visible presentation.
 
 Small text, sub/sup, titled abbreviations, and progress have consistent baselines.
 Dialogs and popovers retain native auto-margin centering after the universal

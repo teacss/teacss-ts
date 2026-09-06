@@ -603,7 +603,7 @@ prevents media/summary resets from revealing hidden elements, excluding the
 case-insensitive `until-found` state to preserve native discovery. Explicit
 display utilities can still override it. Palette and global motion are not reset
 responsibilities. Marker-free semantic lists should retain `role="list"` for
-Safari/VoiceOver, and utilities or Articles restore authored text presentation.
+Safari/VoiceOver, and utilities or prose restore authored text presentation.
 `preflight: "on-demand"` retains the reset but limits variables to the
 referenced closure (including sans and mono fonts); `preflight: false` disables
 both. No separate reset preset or additional directive is required.
@@ -677,6 +677,10 @@ entire subtree, without resetting inherited typography. The preset uses a
 private rule for the ordered descendant output; programmatic catalogue
 customization must preserve the complete preset, not only its shortcut array.
 
+The separate Articles preset, its factory/facade and `article:*` utilities are
+retired in favor of the prose family in Shortcuts. Existing published versions
+remain untouched; the current workspace publishes no Articles package.
+
 ### Icons
 
 `@teacss/preset-icons` generates CSS masks or backgrounds with no runtime
@@ -685,14 +689,6 @@ loaded on demand. Other collections require programmatic `collections`
 configuration. Tokens use
 `icon:<collection>-<icon-name>[?mask|?bg|?auto]`; canonical kebab-case names
 and their camelCase spelling resolve.
-
-### Articles
-
-`@teacss/preset-articles` provides fixed zero-specificity descendant styles:
-`article:base`, `article:hans`, and `article:hant`. The Han variants add
-script-aware spacing, punctuation, line breaking, and writing-mode behavior.
-Applications compose width, color, root typography, and responsive behavior
-with ordinary utilities.
 
 ## Package boundaries
 

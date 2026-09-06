@@ -47,10 +47,10 @@ Enable optional vocabularies explicitly:
 @preset "standard";
 @preset "shortcuts";
 @preset "icons";
-@preset "articles";
 ```
 
-Shortcuts does not enable Standard. All preset factories are available from
+Shortcuts includes `prose`, `prose-hans` and `prose-hant` for long-form content;
+the separate Articles preset is retired. Shortcuts does not enable Standard. All preset factories are available from
 subpaths:
 
 | Import                    | Export              |
@@ -58,7 +58,6 @@ subpaths:
 | `teacss/preset-standard`  | `presetStandard`    |
 | `teacss/preset-shortcuts` | `presetShortcuts`   |
 | `teacss/preset-icons`     | `presetIcons`       |
-| `teacss/preset-articles`  | `presetArticles`    |
 | `teacss/core`             | Core engine exports |
 
 ## Runtime classes

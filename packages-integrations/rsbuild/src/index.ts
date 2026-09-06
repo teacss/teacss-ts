@@ -132,7 +132,6 @@ export function makeReadSources(base: string, ignore: string[] = []) {
 }
 
 const OFFICIAL_PRESET_PACKAGES: Readonly<Record<string, string>> = {
-  articles: "@teacss/preset-articles",
   icons: "@teacss/preset-icons",
   shortcuts: "@teacss/preset-shortcuts",
   standard: "@teacss/preset-standard",

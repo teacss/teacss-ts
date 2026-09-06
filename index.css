@@ -1,12 +1,11 @@
 /* TeaCSS entry — @preset / @source / @teacss are TeaCSS directives, consumed by the @teacss/rsbuild plugin (excluded from biome in biome.json). */
 @preset "standard";
-@preset "articles";
 @preset "shortcuts";
 @shortcut story-visually-hidden "pos:absolute w:1px h:1px p:0 m:-1px overflow:hidden clip-path:[inset(50%)] white-space:nowrap border-width:0";
 @source "./stories/**/*.{js,ts,jsx,tsx}";
 @source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";
 @source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";
-@source "!./stories/{articles,concepts,icons,standard}/**/*.stories.tsx";
+@source "!./stories/{concepts,icons,standard}/**/*.stories.tsx";
 @source "!./stories/**/*.test.{ts,tsx}";
 @source "!./stories/standard/_vocab/categories.ts";
 @source "!./stories/concepts/colors/ColorsPalette.tsx";

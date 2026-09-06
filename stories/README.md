@@ -1,16 +1,15 @@
 # Storybook Sources
 
 This tree owns the workspace's Storybook pages. Keep source files in exactly one
-of the five source groups below. A story's static `title` must start with the
+of the four source groups below. A story's static `title` must start with the
 same group name.
 
 | Group        | Responsibility                                                                   |
 | ------------ | -------------------------------------------------------------------------------- |
 | `concepts/`  | Concepts, setup guides, syntax, palette, and coverage.                           |
 | `standard/`  | One category file per Standard vocabulary group and its authored property demos. |
-| `shortcuts/` | Structural shortcut specimens grouped under `commons` and `components`.          |
+| `shortcuts/` | Shortcut specimens under `commons` and `components`, including prose and Han typography. |
 | `icons/`     | One searchable catalogue per bundled icon collection.                            |
-| `articles/`  | Article preset examples and Han-script variants.                                 |
 
 ## Source boundaries
 
@@ -33,7 +32,7 @@ same group name.
 
 ## Verification
 
-- `bun run audit:story-structure` checks all five groups, static titles,
+- `bun run audit:story-structure` checks all four groups, static titles,
   Standard bindings, Shortcut metadata, and the shared test-render boundary.
 - `bun run audit:stories` checks all 453 Standard property pages against the
   vocabulary manifest and generated rows.

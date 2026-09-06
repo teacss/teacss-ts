@@ -10,8 +10,8 @@ import * as coreEntry from "./core";
 import { createGenerator } from "./core";
 import * as defaultEntry from "./index";
 import { type ClassProp, cn, omitAttributes, type RecipeIntrospection, recipe, type VariantProps } from "./index";
-import presetArticlesDefault, { presetArticles } from "./preset-articles";
 import { presetIcons } from "./preset-icons";
+import presetShortcutsDefault, { presetShortcuts } from "./preset-shortcuts";
 import * as standardPresetEntry from "./preset-standard";
 import { defineConfig, presetStandard } from "./preset-standard";
 
@@ -328,13 +328,13 @@ describe("teacss meta-package", () => {
     expect(typeof presetIcons).toEqual("function");
   });
 
-  it("teacss/preset-articles re-exports the default and named preset factory only from its subpath", () => {
+  it("the shortcuts facade replaces the retired articles entry", () => {
     const tsconfig = JSON.parse(readFileSync(join(repoRoot, "tsconfig.json"), "utf8"));
 
-    expect(presetArticlesDefault).toEqual(presetArticles);
-    expect(presetArticles().name).toEqual("@teacss/preset-articles");
+    expect(presetShortcutsDefault).toEqual(presetShortcuts);
+    expect(presetShortcuts().name).toEqual("@teacss/preset-shortcuts");
     expect("presetArticles" in defaultEntry).toEqual(false);
-    expect(tsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(["./packages-presets/preset-articles/src/index.ts"]);
-    expect(tsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(["./packages-integrations/teacss/src/preset-articles.ts"]);
+    expect(tsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(undefined);
+    expect(tsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(undefined);
   });
 });

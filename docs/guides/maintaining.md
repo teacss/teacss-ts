@@ -60,7 +60,7 @@ swap, and side-card media using actual computed CSS.
 
 For Standard's global reset, run
 `bun packages-presets/preset-standard/tests/preflight-browser.ts`. Its browser
-checks cover native elements, utility overrides, Articles/Shortcuts composition,
+checks cover native elements, utility overrides, prose/Shortcuts composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
@@ -104,7 +104,7 @@ its upstream path can use a patched release.
 
 ## Releases
 
-All versioned manifests share the root version. The root release publishes 21
+All versioned manifests share the root version. The root release publishes 20
 public npm packages, then the private `@teacss/vscode` workspace as
 `yiqilaitech.teacss` on the Visual Studio Code Marketplace.
 

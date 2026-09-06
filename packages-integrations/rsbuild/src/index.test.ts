@@ -126,7 +126,6 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     for (const [alias, packageName] of [
       ["standard", "@teacss/preset-standard"],
       ["icons", "@teacss/preset-icons"],
-      ["articles", "@teacss/preset-articles"],
       ["shortcuts", "@teacss/preset-shortcuts"],
     ] as const) {
       const dependencies: string[] = [];

@@ -67,7 +67,6 @@ language contract.
 | `standard`  | Core utility vocabulary, theme, conditions, and preflight.  |
 | `shortcuts` | Structural component shortcuts such as `card` and `hstack`. |
 | `icons`     | Icon utilities backed by bundled or configured collections. |
-| `articles`  | Semantic long-form article styling.                         |
 
 Enable only what the project uses:
 
@@ -78,6 +77,9 @@ Enable only what the project uses:
 
 Shortcuts does not enable Standard automatically. See
 [Presets](skills/teacss/references/presets.md) for package imports and options.
+Its `prose`, `prose-hans`, and `prose-hant` classes cover long-form semantic
+content and Chinese typography. The separate Articles preset has been retired;
+see [Articles to Prose](docs/knowledge/articles-to-prose-migration.md).
 
 Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)
@@ -116,7 +118,7 @@ multi-element components, extension, and custom mergers.
 | Directory                | Responsibility                                                    |
 | ------------------------ | ----------------------------------------------------------------- |
 | `packages-engine/`       | Parser, generator, configuration, runtime, and class composition. |
-| `packages-presets/`      | Standard, shortcuts, icons, and articles vocabularies.            |
+| `packages-presets/`      | Standard, shortcuts, and icons vocabularies.                      |
 | `packages-integrations/` | Build adapters, CLI, editor tooling, and the application package. |
 | `examples/`              | Runnable integration examples.                                    |
 | `stories/`               | Storybook learning and reference pages.                           |

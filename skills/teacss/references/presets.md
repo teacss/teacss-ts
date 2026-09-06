@@ -100,77 +100,52 @@ The CSS helper receives the raw qualified value:
 }
 ```
 
-## Articles
+## Long-form prose
 
-The fixed Articles preset provides three semantic-descendant utilities — `article:base`, `article:hans`, and `article:hant`:
+Use Standard and Shortcuts as shown above.
 
-```css
-@preset "standard";
-@preset "articles";
-@source "./src/**/*.{ts,tsx,html}";
-@teacss;
-```
+`prose` supplies root typography, a 65ch logical reading measure, inline
+centering, and zero-specificity defaults for semantic descendants: headings,
+paragraphs, links, quotations, rules, lists and description lists, code,
+figures, images/video, captions and tables. Colors remain consumer-owned.
 
-```html
-<article
-  class="article:base max-inline-size:65ch m-a:auto font-size:3x
-         font-size:4x@md text-color:$color-foreground"
->
-  <h1>Title</h1>
-  <p>Readable content with <a href="/more">a link</a>.</p>
-</article>
-```
-
-`article:base` styles semantic descendants but sets no declarations on the
-article element itself. Compose root width, spacing, typography, color, modes,
-and breakpoints with ordinary utilities.
-
-It covers headings, paragraphs, links, quotations, rules, lists, code, media
-figures, and tables. It does not style application layout, forms, SVG, MathML,
-iframes, or generic sectioning elements.
-
-`article:hans` and `article:hant` add what Han text needs to that set: CSS Text 4
-`text-autospace` and `text-spacing-trim`, `line-break: strict`, Han leading,
-inter-character justification, and paragraphs separated by space rather than
-indented. They are two variants because the scripts ship as separate faces, so
-each names a font stack and a `font-variant-east-asian` value on the scope,
-along with a `max-inline-size: 36em` measure. Direction is not a variant —
-compose it:
+`prose-hans` and `prose-hant` are standalone classes, each including the
+semantic baseline. They add SC/TC font stacks and simplified/traditional glyph
+preferences, Han/Latin spacing, punctuation handling, strict line breaking,
+more leading, inter-character justification, ruby placement and a 36em inline
+measure. They do not translate text or convert its script. Set `lang` explicitly.
 
 ```html
-<article class="article:hant writing-mode:vertical-rl">...</article>
+<article lang="zh-Hans" class="prose-hans">...</article>
+<article lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">...</article>
 ```
 
-The descendant set is logical throughout, so its axes turn with the flow. The
-one exception is `pre`, pinned to `horizontal-tb` so code never rotates: pinning
-makes it an orthogonal box whose margins resolve in its own mode, so the
-variants give it a physical margin that clears the text either way. Upright
-two-digit runs (縦中横) are not automatic — no engine ships
-`text-combine-upright: digits`, and `all` needs a wrapper per number — so wrap
-those numbers in `text-combine-upright:all` where a turned article needs them.
+Direction is an ordinary utility, not another prose variant. Logical spacing
+turns with the reading axis. Chinese code blocks stay `horizontal-tb`; their
+physical margins separate them from surrounding text even in an orthogonal
+flow. Keep vertical content in a consumer-owned horizontal scroll container.
+For upright digits, wrap the intended run in `text-combine-upright:all`.
 
-Normal utilities override the preset's zero-specificity descendant selectors:
+Normal utilities such as `font-size:3x@_h1` override descendant defaults.
 
-```html
-<article class="article:base font-size:3x@_h1">...</article>
-```
+Conditions such as `prose@hover`, `prose@dark` and `prose-hans@md` apply
+to the prose scope. Pseudo-element scopes emit no CSS.
 
-Conditions such as `article:base@hover`, `article:base@dark`, and
-`article:base@md` resolve on the article scope. Pseudo-element conditions
-cannot represent that scope and emit no CSS.
+Exclude embedded application UI with the `data-teacss-article-exclude` attribute.
 
-Exclude embedded application UI with a presence attribute:
+Descendant rules cannot reopen inside the excluded subtree, even with another
+prose class. Root font properties still inherit. There are no `not-prose`,
+size, color or invert variants. Applications supply link/border colors,
+code backgrounds and muted captions using ordinary utilities.
 
-```html
-<article class="article:base">
-  <p>Article content.</p>
-  <section data-teacss-article-exclude>Application UI</section>
-</article>
-```
+The former `articles` preset and `article:base` / `article:hans` /
+`article:hant` are retired. Replace them with `shortcuts` and `prose` /
+`prose-hans` / `prose-hant`, retaining the explicit Standard preset.
+Unlike the old base, prose supplies root type, measure and centering; override
+those where the previous layout relied on inheritance. Keep
+`data-teacss-article-exclude` unchanged.
 
-The excluded subtree cannot reopen `article:base`. The preset has no options,
-modifiers, theme variables, invert mode, custom breakpoints, or merge plugin.
-
-Programmatic users may import `presetArticles` from
-`teacss/preset-articles` or `@teacss/preset-articles`; the root `teacss`
-entry does not export it.
+Programmatic consumers install the complete `presetShortcuts()` from
+`@teacss/preset-shortcuts` or `teacss/preset-shortcuts`. Preserve its rule
+support if customizing the exported `shortcuts` data; copying only that array
+into a fresh preset omits prose's private descendant implementation.

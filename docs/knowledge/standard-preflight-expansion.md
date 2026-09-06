@@ -41,7 +41,7 @@ options are unchanged, and explicit padding utilities can override the indent.
 
 Remove only site-level declarations that exactly duplicate the new baseline.
 Keep brand fonts and colors, heading scales, control variants, animation curves,
-page decorations, and layout overrides. For prose, use the Articles preset or
+page decorations, and layout overrides. For prose, use Shortcuts' `prose` family or
 explicit typography and list utilities; the reset does not supply a document
 design. Existing element-local `reset-*` shortcuts remain in Shortcuts.
 

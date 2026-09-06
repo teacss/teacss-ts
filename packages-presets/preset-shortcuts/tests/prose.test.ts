@@ -117,3 +117,14 @@ it("does not expose internal rules or invent additional language and exclusion c
   expect([...matched]).toEqual([]);
   expect(css).toEqual("");
 });
+
+it("supports consumer shortcuts when the complete preset is preserved", async () => {
+  const generator = await createGenerator<Theme>({
+    presets: [presetStandard({ preflight: false }) as unknown as Preset<Theme>, presetShortcuts()],
+    shortcuts: [["reading", "prose-hans"]],
+  });
+  const { css, matched } = await generator.generate("reading@hover", { minify: true, preflights: false });
+  expect([...matched]).toEqual(["reading@hover"]);
+  expect(css.includes(`:where(.reading\\@hover:hover p)${exclusion}`)).toEqual(true);
+  expect(css.includes("font-variant-east-asian:simplified;")).toEqual(true);
+});

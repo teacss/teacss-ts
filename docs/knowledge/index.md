@@ -7,6 +7,7 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Articles consolidated into the prose shortcut family      | [Articles to Prose](articles-to-prose-migration.md)                     |
 | Standard preflight now normalizes common HTML elements    | [Expanded Standard preflight](standard-preflight-expansion.md)          |
 | Shortcuts moved to an explicit preset                     | [Preset shortcuts](preset-shortcuts-migration.md)                       |
 | Breadcrumb shortcuts use singular component names         | [Breadcrumb naming](breadcrumb-shortcut-rename.md)                      |

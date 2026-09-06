@@ -92,7 +92,7 @@ served markup styles nothing. `cn` and recipes expand at runtime,
 
 ```css
 @preset "standard";
-@preset "articles";
+@preset "shortcuts";
 @source "./src/**/*.{ts,tsx,html}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom { --color-brand-500: #0f766e; }

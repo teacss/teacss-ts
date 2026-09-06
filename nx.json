@@ -31,7 +31,6 @@
       "@teacss/language-server",
       "@teacss/language-service",
       "@teacss/postcss",
-      "@teacss/preset-articles",
       "@teacss/preset-icons",
       "@teacss/preset-shortcuts",
       "@teacss/preset-standard",

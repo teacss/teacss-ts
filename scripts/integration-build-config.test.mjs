@@ -4,10 +4,8 @@ import languageServerConfig from "../packages-integrations/language-server/tsdow
 import languageServiceConfig from "../packages-integrations/language-service/tsdown.config.mts";
 import teacssConfig from "../packages-integrations/teacss/tsdown.config.mts";
 import vscodeConfigs from "../packages-integrations/vscode/tsdown.config.mts";
-import presetArticlesConfig from "../packages-presets/preset-articles/tsdown.config.mts";
 import presetShortcutsConfig from "../packages-presets/preset-shortcuts/tsdown.config.mts";
 
-const presetArticlesManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-articles/package.json", import.meta.url), "utf8"));
 const presetShortcutsManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-shortcuts/package.json", import.meta.url), "utf8"));
 const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"));
@@ -62,23 +60,16 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks/testing"]).toEqual(["./packages-integrations/storybooks/src/testing.ts"]);
   });
 
-  it("keeps the articles preset and facade as explicit external package entries", () => {
-    expect(presetArticlesConfig.entry).toEqual(["src/index.ts"]);
-    expect(presetArticlesConfig.deps?.neverBundle).toEqual(["@teacss/core"]);
-    expect(presetArticlesManifest.dependencies).toEqual({ "@teacss/core": "workspace:*" });
-    expect(presetArticlesManifest.devDependencies).toEqual({ "@teacss/preset-standard": "workspace:*" });
-    expect(presetArticlesManifest.exports).toEqual({
-      ".": "./dist/index.js",
-      "./package.json": "./package.json",
-    });
-    expect(rootManifest.devDependencies["@teacss/preset-articles"]).toEqual("workspace:*");
-    expect(rootTsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(["./packages-presets/preset-articles/src/index.ts"]);
-    expect(rootTsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(["./packages-integrations/teacss/src/preset-articles.ts"]);
-    expect(rsbuildManifest.devDependencies["@teacss/preset-articles"]).toEqual("workspace:*");
-    expect(teacssConfig.entry["preset-articles"]).toEqual("src/preset-articles.ts");
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-articles")).toEqual(true);
-    expect(teacssManifest.dependencies["@teacss/preset-articles"]).toEqual("workspace:*");
-    expect(teacssManifest.exports["./preset-articles"]).toEqual("./dist/preset-articles.js");
+  it("retires the separate articles package, facade and workspace wiring", () => {
+    expect(existsSync("packages-presets/preset-articles/package.json")).toEqual(false);
+    expect(rootManifest.devDependencies["@teacss/preset-articles"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/preset-articles"]).toEqual(undefined);
+    expect(rootTsconfig.compilerOptions.paths["teacss/preset-articles"]).toEqual(undefined);
+    expect(rsbuildManifest.devDependencies["@teacss/preset-articles"]).toEqual(undefined);
+    expect(teacssConfig.entry["preset-articles"]).toEqual(undefined);
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-articles")).toEqual(false);
+    expect(teacssManifest.dependencies["@teacss/preset-articles"]).toEqual(undefined);
+    expect(teacssManifest.exports["./preset-articles"]).toEqual(undefined);
   });
 
   it("keeps Standard constants on the teacss root entry without a facade subpath", () => {

@@ -1,7 +1,6 @@
 // Run with Bun and open the printed URL. Repeat with forced-colors emulation;
 // native controls and keyboard focus must remain usable after the global reset.
 import { createGenerator } from "@teacss/core";
-import { presetArticles } from "@teacss/preset-articles";
 import { presetShortcuts } from "@teacss/preset-shortcuts";
 import { presetStandard } from "../src";
 
@@ -50,7 +49,7 @@ const markup = `
   <details><summary id="summary">Native disclosure</summary><p>Disclosure content</p></details>
   <dialog id="closed-dialog">Closed dialog</dialog>
   <span id="pseudo" class="content:empty@::before border-width:1@::before">Pseudo border baseline</span>
-  <article class="article:base"><h2 id="article-heading">Article typography</h2><ul id="article-list"><li>Article list marker</li></ul></article>
+  <article class="prose"><h2 id="article-heading">Article typography</h2><ul id="article-list"><li>Article list marker</li></ul></article>
   <h2 id="reset-heading" class="reset-heading">Local reset remains compatible</h2>
   <pre id="results" role="status">Checking…</pre>
 </main>`;
@@ -120,7 +119,7 @@ function checkBrowser() {
 }
 
 const generator = await createGenerator({
-  presets: [presetStandard(), presetShortcuts(), presetArticles()],
+  presets: [presetStandard(), presetShortcuts()],
   theme: { fontFamily: { sans: "Arial", mono: "monospace" } },
 } as never);
 const { css } = await generator.generate(markup);

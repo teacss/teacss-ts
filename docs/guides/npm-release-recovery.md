@@ -1,6 +1,6 @@
 # Recovering a Partial npm Release
 
-Use this runbook when only some of the 21 public packages reach npm. Work from
+Use this runbook when only some of the 20 public packages reach npm. Work from
 the exact clean commit that produced the release. Published versions are
 immutable: never overwrite, unpublish, or rebuild the same version from
 different contents.
@@ -40,7 +40,6 @@ release_packages=(
   @teacss/language-server
   @teacss/language-service
   @teacss/postcss
-  @teacss/preset-articles
   @teacss/preset-icons
   @teacss/preset-shortcuts
   @teacss/preset-standard
@@ -99,7 +98,7 @@ individually with Bun, one tier at a time:
 | Tier | Packages                                                                                                                                                             |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0    | `@teacss/classes`, `@teacss/core`                                                                                                                                    |
-| 1    | `@teacss/autocomplete`, `@teacss/config`, `@teacss/inspector`, `@teacss/preset-articles`, `@teacss/preset-icons`, `@teacss/preset-shortcuts`, `@teacss/rule-helpers` |
+| 1    | `@teacss/autocomplete`, `@teacss/config`, `@teacss/inspector`, `@teacss/preset-icons`, `@teacss/preset-shortcuts`, `@teacss/rule-helpers` |
 | 2    | `@teacss/preset-standard`, `@teacss/runtime`                                                                                                                         |
 | 3    | `@teacss/directives`, `@teacss/language-service`                                                                                                                     |
 | 4    | `@teacss/bun`, `@teacss/cli`, `@teacss/language-server`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/vite`                                                        |
@@ -124,7 +123,7 @@ use `--tolerate-republish`.
 
 ## 5. Validate the release
 
-Run the inventory again; `missing_packages` must be empty. For all 21
+Run the inventory again; `missing_packages` must be empty. For all 20
 packages, verify the exact version and `latest` tag:
 
 ```sh

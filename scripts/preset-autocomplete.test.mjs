@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
-import { presetArticles } from "@teacss/preset-articles";
+import { presetShortcuts } from "@teacss/preset-shortcuts";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
@@ -15,13 +15,14 @@ const standardPresetReadme = readFileSync(new URL("../packages-presets/preset-st
 const standardReference = readFileSync(new URL("../skills/teacss/references/standard.md", import.meta.url), "utf8");
 const propertyIndex = readFileSync(new URL("../skills/teacss/references/properties/index.md", import.meta.url), "utf8");
 
-describe("preset-articles autocomplete", () => {
-  it("suggests every fixed semantic-descendant utility", async () => {
-    const generator = await createGenerator({ presets: [presetArticles()] });
+describe("prose shortcut autocomplete", () => {
+  it("suggests all three public prose classes without leaking internal rules", async () => {
+    const generator = await createGenerator({ presets: [presetShortcuts()] });
     const autocomplete = createAutocomplete(generator);
 
-    expect(await autocomplete.suggest("article:")).toEqual(["article:base", "article:hans", "article:hant"]);
-    expect([...(await autocomplete.enumerate())]).toEqual(["article:base", "article:hans", "article:hant"]);
+    expect(await autocomplete.suggest("prose")).toEqual(["prose", "prose-hans", "prose-hant"]);
+    expect(await autocomplete.suggest("article:")).toEqual([]);
+    expect([...(await autocomplete.enumerate())].filter((token) => token.startsWith("prose"))).toEqual(["prose", "prose-hans", "prose-hant"]);
   });
 });
 

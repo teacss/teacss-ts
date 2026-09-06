@@ -250,7 +250,7 @@ Native appearance, focus, disabled/disclosure behavior remain. Audio without
 controls and `hidden` stay hidden; `until-found` (case-insensitive) keeps discovery.
 Utilities override the reset.
 
-Use Articles for prose. Marker-free lists need `role="list"` for Safari/VoiceOver.
+Use Shortcuts' `prose` family. Marker-free lists need `role="list"` for Safari/VoiceOver.
 Brand/motion stay local; `reset-*` belongs to Shortcuts.
 
 `presetStandard()` options:
