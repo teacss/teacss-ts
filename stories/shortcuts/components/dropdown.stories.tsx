@@ -1,10 +1,44 @@
 import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
-import type { KeyboardEvent } from "react";
+import { type KeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
 const PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border max-inline-size:100%";
+const POPOVER_PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border";
 const SLOT = "flex-direction:column w:[17rem] h:[14rem]";
 const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start justify-content:start border-color:transparent text-color:$color-popover-foreground";
+
+function FloatingPanel() {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  function close() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+  return (
+    <div className="vstack gap:2 max-w:100%">
+      <button aria-controls="dropdown-floating-example" aria-expanded={open} className={`btn ${tone.outline}`} onClick={() => setOpen(!open)} ref={trigger} type="button">
+        Toggle floating panel
+      </button>
+      <section
+        aria-label="Floating panel"
+        className={`dropdown-panel dropdown-panel--floating ${PANEL}`}
+        hidden={!open}
+        id="dropdown-floating-example"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            close();
+          }
+        }}
+      >
+        <p className="m:0 p:2">The consumer owns visibility and position.</p>
+        <button className={ITEM} onClick={close} type="button">
+          Close floating panel
+        </button>
+      </section>
+    </div>
+  );
+}
 
 function closeDropdownOnEscape(event: KeyboardEvent<HTMLDetailsElement>) {
   if (event.key !== "Escape") return;
@@ -39,6 +73,25 @@ function LiveDropdown() {
 }
 
 const rows = [
+  specimenRow("native popover panel", [
+    {
+      caption: "dropdown-panel · dropdown-panel--popover — Native light-dismiss and Escape. Example utilities place it at the viewport's logical start; this class does not anchor to a trigger.",
+      node: (
+        <>
+          <button className={`btn ${tone.outline}`} popoverTarget="dropdown-popover-example" type="button">
+            Open popover panel
+          </button>
+          <section aria-label="Popover panel" className={`dropdown-panel dropdown-panel--popover i-u:4@[.dropdown-panel&] i-s:4@[.dropdown-panel&] ${POPOVER_PANEL}`} id="dropdown-popover-example" popover="auto">
+            <p className="m:0 p:2">Native popover visibility; consumer-owned placement.</p>
+            <button className={ITEM} popoverTarget="dropdown-popover-example" popoverTargetAction="hide" type="button">
+              Close popover panel
+            </button>
+          </section>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("runtime visibility", [{ caption: "dropdown-panel · dropdown-panel--floating — Reads hidden without imposing fixed/absolute positioning. This example supplies state, Escape and focus return, and stays in normal flow.", node: <FloatingPanel /> }]),
   specimenRow("live", [
     {
       caption: "dropdown · dropdown-content — native disclosure with Escape dismissal",

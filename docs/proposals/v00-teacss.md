@@ -617,6 +617,13 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`dropdown-panel--popover` requires `dropdown-panel` on the same element, resets
+margin/inset, fixes position and displays a grid only at `:popover-open`.
+`dropdown-panel--floating` requires the same base, displays a grid and hides at
+`[hidden]`, without owning position. Modes are mutually exclusive; they do not
+add palette, anchor placement, runtime positioning, ARIA menus or keyboard models.
+The placement-free base and legacy `dropdown-content` behavior remain unchanged.
+
 Sheet composes public `sheet-motion` without changing its default emitted CSS.
 The fragment owns only `[open]` opacity/transitions, including starting style and
 reduced motion; callers supply layout, translation, native dialog state and backdrop.

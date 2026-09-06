@@ -539,6 +539,8 @@ describe("catalogue correctness", () => {
       "avatars--ring",
       "toolbar--vertical",
       "sheet--safe-area",
+      "dropdown-panel--popover",
+      "dropdown-panel--floating",
     ].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";

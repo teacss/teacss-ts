@@ -42,6 +42,11 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`dropdown-panel` accepts either `dropdown-panel--popover` (native `popover`,
+fixed position, reset insets/margin) or `dropdown-panel--floating` (`hidden`,
+no position). Supply placement and runtime behavior; never combine modes or
+apply to `dropdown-content`. Match `.dropdown-panel` specificity for overrides.
+
 `sheet-motion` supplies `[open]` transitions without layout or slide direction;
 `sheet` already includes it. Keep native dialog state; opacity does not hide from
 accessibility. `sheet sheet--safe-area` opts into four physical safe-area paddings
@@ -111,25 +116,9 @@ Standalone grids keep their top rule. Supply palette, typography and text wrappi
 
 ## Icons
 
-Add the icon preset:
-
-```css
-@preset "standard";
-@preset "icons";
-@source "./src/**/*.{ts,tsx,html}";
-@teacss;
-```
-
-Bundled offline: `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins).
-No collection install or network request is needed:
-
-```html
-<span class="icon:lucide-sun"></span>
-<span class="icon:lucide-moon@dark"></span>
-<span class="icon:flagpack-nl"></span>
-<span class="icon:crypto-btc"></span>
-<span class="icon:carbon-sun"></span>
-```
+Add `@preset "icons";` beside Standard in the entry above. Bundled offline:
+`lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins), without installation
+or network requests. Example: `<span class="icon:lucide-moon@dark"></span>`.
 
 Use `icon:<collection>-<icon-name>[?mask|?bg|?auto]`, never `i-lucide-sun`
 or `icon:lucide:sun`. Lucide/Carbon default to text-color masks; Flagpack/crypto

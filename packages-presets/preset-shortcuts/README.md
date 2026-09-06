@@ -135,6 +135,15 @@ use `aria-hidden="true"`; colors and control sizes remain consumer-owned.
 
 ### Convention
 
+`dropdown-panel dropdown-panel--popover` is a native `popover` surface: hidden
+until `:popover-open`, fixed position, zero margin and automatic insets. Supply
+placement/anchoring yourself, matching `.dropdown-panel` specificity for utility
+overrides. `dropdown-panel dropdown-panel--floating` uses `[hidden]` instead and
+does not impose position. Do not combine the modes or put them on
+`dropdown-content`. Neither supplies an ARIA menu or its keyboard model.
+Runtime-mode consumers own dismissal and focus return; native mode uses the
+Popover API. The base `dropdown-panel` remains independent of both modes.
+
 `sheet-motion` is a standalone `[open]` transition fragment, already included by
 `sheet`. It does not impose display, placement, slide direction, focus or backdrop.
 Use native dialog state; setting opacity does not make closed content inert.
@@ -377,7 +386,7 @@ checkbox      checkbox checkbox-control checkbox-indicator checkbox-indicator-mi
 collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion
 divider       divider divider--block
 dock          dock dock-item dock-label
-dropdown      dropdown dropdown-panel dropdown-content dropdown--end dropdown--top
+dropdown      dropdown dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content dropdown--end dropdown--top
 dropzone      dropzone dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
