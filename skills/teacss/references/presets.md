@@ -16,8 +16,13 @@ Structural classes include `hstack`, `card`, `card-header`, and `card--side`:
 Enable Standard explicitly. Use only confirmed catalogue names; arbitrary
 component-like words emit nothing.
 
-Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
+Generally use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
+
+For popover, use `popover-content--` plus `u`, `us`, `ue`, `e`, `eu`, `en`,
+`n`, `ns`, `ne`, `s`, `su`, or `sn`, with `popover-content`.
+`u/n` mean block-start/end; `s/e` mean inline-start/end. First letter = side,
+second = alignment. Old long suffixes are removed; positioning is unchanged.
 
 Singular bases name families; plural bases compose multiple instances.
 

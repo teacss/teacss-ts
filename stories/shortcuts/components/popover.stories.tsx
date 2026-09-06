@@ -2,20 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-lg";
-const PLACEMENTS = [
-  "popover-content--block-start",
-  "popover-content--block-start-inline-start",
-  "popover-content--block-start-inline-end",
-  "popover-content--inline-end",
-  "popover-content--inline-end-block-start",
-  "popover-content--inline-end-block-end",
-  "popover-content--block-end",
-  "popover-content--block-end-inline-start",
-  "popover-content--block-end-inline-end",
-  "popover-content--inline-start",
-  "popover-content--inline-start-block-start",
-  "popover-content--inline-start-block-end",
-] as const;
+const PLACEMENTS = ["popover-content--u", "popover-content--us", "popover-content--ue", "popover-content--e", "popover-content--eu", "popover-content--en", "popover-content--n", "popover-content--ns", "popover-content--ne", "popover-content--s", "popover-content--su", "popover-content--sn"] as const;
 
 function LivePopover() {
   return (
@@ -23,7 +10,7 @@ function LivePopover() {
       <button aria-controls="popover-demo" aria-haspopup="dialog" className={`btn ${tone.outline}`} popoverTarget="popover-demo" type="button">
         Open popover
       </button>
-      <div aria-labelledby="popover-demo-title" className={`popover-content popover-content--block-end ${SURFACE}`} id="popover-demo" popover="auto" role="dialog">
+      <div aria-labelledby="popover-demo-title" className={`popover-content popover-content--n ${SURFACE}`} id="popover-demo" popover="auto" role="dialog">
         <div className="popover-header">
           <h2 className="popover-title" id="popover-demo-title">
             Workspace details

@@ -46,10 +46,17 @@ element. A modifier is always used with its base or part.
 Use a singular component base for one component family. Reserve plural bases
 for compositions that group multiple instances of the singular component.
 
-Component modifiers use complete, descriptive words such as
-`carousel--vertical`, `sheet--block-start`, and
-`popover-content--block-start-inline-end`. Standard's compact direction values
-belong to atomic utilities; they are not abbreviations for component names.
+Component modifiers generally use complete, descriptive words such as
+`carousel--vertical` and `sheet--block-start`.
+
+Popover placement suffixes follow Standard's compact logical directions:
+`u` = block-start, `n` = block-end, `s` = inline-start, `e` = inline-end.
+The first letter selects the side; an optional second letter selects alignment
+on the other axis, for example `popover-content--ue` (block-start, inline-end).
+The twelve suffixes are `u`, `us`, `ue`, `e`, `eu`, `en`, `n`, `ns`, `ne`, `s`,
+`su`, and `sn`. Use them with `popover-content`; logical placement and collision
+flipping are unchanged. Previous long-form popover suffixes no longer generate
+CSS. See [Popover placement naming](../../docs/knowledge/popover-placement-rename.md).
 
 Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow the
@@ -202,7 +209,7 @@ menu          menu menu--horizontal menu-item menu-action menu-indicator menu-la
 meter         meter meter-header meter-value meter-track meter-indicator
 mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-phone mockup-phone-camera mockup-phone-display
 modal         modal modal-header modal-title modal-body modal-footer modal--motion modal--backdrop-motion
-popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
+popover       popover popover-content popover-header popover-title popover-description popover-content--u popover-content--us popover-content--ue popover-content--e popover-content--eu popover-content--en popover-content--n popover-content--ns popover-content--ne popover-content--s popover-content--su popover-content--sn
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
 pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label

@@ -12,6 +12,7 @@ Release notes and focused migration guides. Current behavior belongs in the
 | Shortcuts moved to an explicit preset                     | [Preset shortcuts](preset-shortcuts-migration.md)                       |
 | Breadcrumb shortcuts use singular component names         | [Breadcrumb naming](breadcrumb-shortcut-rename.md)                      |
 | Tooltip placements use explicit inline-start/inline-end names | [Tooltip placement naming](tooltip-placement-rename.md)              |
+| Popover placements use Standard's compact logical directions | [Popover placement naming](popover-placement-rename.md)             |
 | Standard no longer owns shortcuts                         | [Standard shortcut removal](preset-standard-shortcut-removal.md)        |
 | Standalone CLI requires an explicit preset                | [CLI preset selection](cli-explicit-preset-migration.md)                |
 | Recipe fields use `className` and `classKeys`             | [Recipe fields](recipe-class-fields-migration.md)                       |
