@@ -617,6 +617,13 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+Sheet composes public `sheet-motion` without changing its default emitted CSS.
+The fragment owns only `[open]` opacity/transitions, including starting style and
+reduced motion; callers supply layout, translation, native dialog state and backdrop.
+`sheet--safe-area` opts a `sheet` into physical four-edge padding of at least 2rem,
+raised to the corresponding device safe-area inset. Logical placement is unchanged;
+default vertical scroll containment remains supplied by `scroll-y`.
+
 `toolbar`, `toolbar-group`, `toolbar-separator` and `toolbar--vertical` provide
 palette-free toolbar geometry. Horizontal roots scroll locally with matching
 padding/scroll padding; groups retain

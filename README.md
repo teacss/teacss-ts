@@ -83,6 +83,8 @@ applications retain colors and interaction. Avatar has explicit image parts and
 an optional outer-ring group mode without changing its default border groups.
 Toolbar provides horizontal/vertical grouping and owned separators, without a
 JavaScript keyboard model.
+`sheet-motion` also works independently of Sheet layout; `sheet--safe-area`
+opts into four-edge device-safe padding.
 Its `prose`, `prose-hans`, and `prose-hant` classes cover long-form semantic
 content and Chinese typography. The separate Articles preset has been retired;
 see [Articles to Prose](docs/knowledge/articles-to-prose-migration.md).

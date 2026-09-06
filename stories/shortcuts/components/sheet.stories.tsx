@@ -4,22 +4,22 @@ import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-xl bg-color:black/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
 
-function SheetDemo({ label, side }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start" }) {
+function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start"; safeArea?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const titleId = `sheet-${side}-title`;
+  const titleId = `sheet-${side}${safeArea ? "-safe" : ""}-title`;
 
   return (
     <>
       <button className={`btn ${tone.outline}`} onClick={() => dialog.current?.showModal()} ref={trigger} type="button">
         Open {label} sheet
       </button>
-      <dialog aria-labelledby={titleId} className={`sheet ${side} modal--backdrop-motion ${SURFACE}`} onClose={() => trigger.current?.focus()} ref={dialog}>
+      <dialog aria-labelledby={titleId} className={`sheet ${side} ${safeArea ? "sheet--safe-area" : ""} modal--backdrop-motion ${SURFACE}`} dir={safeArea ? "rtl" : undefined} onClose={() => trigger.current?.focus()} ref={dialog}>
         <div className="modal-header">
           <h2 className="modal-title" id={titleId}>
             {label} sheet
           </h2>
-          <p className={`text-description ${tone.muted}`}>A native modal panel attached to the logical {label} edge.</p>
+          <p className={`text-description ${tone.muted}`}>{safeArea ? "Logical inline end mirrors in RTL; device-safe padding follows physical screen edges." : `A native modal panel attached to the logical ${label} edge.`}</p>
         </div>
         <div className="modal-body">
           <p className="text-pretty m:0">The sheet reuses modal parts while its base owns edge geometry, scrolling and reduced-motion behavior.</p>
@@ -34,13 +34,37 @@ function SheetDemo({ label, side }: { label: string; side: "sheet--block-start" 
   );
 }
 
+function MotionOnlyDemo() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button className={`btn ${tone.outline}`} onClick={() => dialog.current?.showModal()} type="button">
+        Open motion-only panel
+      </button>
+      <dialog aria-labelledby="sheet-motion-title" className={`modal sheet-motion ${SURFACE}`} ref={dialog}>
+        <h2 className="modal-title" id="sheet-motion-title">
+          Motion-only panel
+        </h2>
+        <p className="m:0">sheet-motion supplies open-state transitions. This panel uses modal geometry, without sheet or a slide direction.</p>
+        <form method="dialog">
+          <button className={`btn ${tone.outline}`} type="submit">
+            Close motion-only panel
+          </button>
+        </form>
+      </dialog>
+    </>
+  );
+}
+
 const rows = [
+  specimenRow("independent motion", [{ caption: "sheet-motion — Layout-free open-state transitions; native dialog owns Escape and focus return.", node: <MotionOnlyDemo /> }]),
   specimenRow("logical side", [
     { caption: "sheet · sheet--block-start", node: <SheetDemo label="block start" side="sheet--block-start" /> },
     { caption: "sheet · sheet--inline-end", node: <SheetDemo label="inline end" side="sheet--inline-end" /> },
     { caption: "sheet · sheet--block-end", node: <SheetDemo label="block end" side="sheet--block-end" /> },
     { caption: "sheet · sheet--inline-start", node: <SheetDemo label="inline start" side="sheet--inline-start" /> },
   ]),
+  specimenRow("safe area", [{ caption: "sheet · sheet--inline-end · sheet--safe-area — RTL placement with physical device-safe padding on all four edges, minimum 2rem.", node: <SheetDemo label="safe area" side="sheet--inline-end" safeArea /> }]),
 ];
 
 const meta = preview.meta({

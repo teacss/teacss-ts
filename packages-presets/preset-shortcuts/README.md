@@ -135,6 +135,13 @@ use `aria-hidden="true"`; colors and control sizes remain consumer-owned.
 
 ### Convention
 
+`sheet-motion` is a standalone `[open]` transition fragment, already included by
+`sheet`. It does not impose display, placement, slide direction, focus or backdrop.
+Use native dialog state; setting opacity does not make closed content inert.
+`sheet sheet--safe-area` opts into physical four-edge `max(2rem, env(...))`
+padding. It preserves logical placement and requires the base on the same element.
+Override its padding with matching `.sheet` specificity if needed.
+
 ```txt
 block             card
 block-part        card-header
@@ -400,7 +407,7 @@ radio         radio
 range         range range--vertical
 rating        rating
 select        select select--customizable
-sheet         sheet sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
+sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
 stat          stats stats--vertical stats--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
 status        status

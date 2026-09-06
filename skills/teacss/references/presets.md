@@ -42,6 +42,11 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`sheet-motion` supplies `[open]` transitions without layout or slide direction;
+`sheet` already includes it. Keep native dialog state; opacity does not hide from
+accessibility. `sheet sheet--safe-area` opts into four physical safe-area paddings
+with a 2rem minimum, without changing logical placement.
+
 `toolbar` scrolls horizontally; `toolbar-group` does not shrink.
 `toolbar toolbar--vertical` stacks groups and turns direct `toolbar-separator`
 borders horizontal, isolating nested toolbars. Supply border colors.
@@ -150,19 +155,7 @@ metadata from LTR scrolling. Direct `pre > code` rows share width and a 3ch
 `data-prefix` gutter, even without a prefix. Label the body (`aria-label` or
 `aria-labelledby`), set `role="region" tabindex="0"`, and preserve focus.
 Supply colors and working, wrapping actions. Legacy direct `pre` still works.
-
-```html
-<div class="mockup-code bg-color:gray-150 border-color:gray-500">
-  <div class="mockup-code-header border-color:gray-500">
-    <span class="mockup-code-title" id="code-title">hello.ts</span>
-    <span class="mockup-code-language">TypeScript</span>
-  </div>
-  <div class="mockup-code-body" role="region" tabindex="0" aria-labelledby="code-title">
-    <pre data-prefix="1"><code>const message = "Hello";</code></pre>
-    <pre data-prefix="2"><code>console.log(message);</code></pre>
-  </div>
-</div>
-```
+Header parts: `mockup-code-title` and `mockup-code-language`.
 
 Use unique IDs per instance. `data-prefix` displays the supplied line number;
 it is not an automatic counter. A Copy button needs an application handler.

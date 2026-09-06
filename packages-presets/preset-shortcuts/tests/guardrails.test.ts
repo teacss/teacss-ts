@@ -526,7 +526,20 @@ describe("catalogue correctness", () => {
   test("component modifiers use the global double-hyphen convention", async () => {
     const { createGenerator } = await import("teacss/core");
     const generator = await createGenerator(libraryConfig as never);
-    const modifiers = [...Object.values(COMPONENT_MODIFIER_RENAMES), "focus-ring--flat", "focus-ring--inset", "input-shell--grid", "input-affix--inline-start", "input-affix--inline-end", "input-affix--block-start", "input-affix--block-end", "select--customizable", "avatars--ring", "toolbar--vertical"].sort();
+    const modifiers = [
+      ...Object.values(COMPONENT_MODIFIER_RENAMES),
+      "focus-ring--flat",
+      "focus-ring--inset",
+      "input-shell--grid",
+      "input-affix--inline-start",
+      "input-affix--inline-end",
+      "input-affix--block-start",
+      "input-affix--block-end",
+      "select--customizable",
+      "avatars--ring",
+      "toolbar--vertical",
+      "sheet--safe-area",
+    ].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
     const componentSources = readdirSync(join(SRC, "components"))
@@ -1305,7 +1318,11 @@ describe("catalogue correctness", () => {
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
       .filter(({ token }) => PHYSICAL.test(token));
 
-    expect(offenders).toEqual([]);
+    // Device safe-area insets refer to physical screen edges, independent of dir.
+    expect(offenders).toEqual([
+      { name: "sheet--safe-area", token: "p-r:[max(2rem,env(safe-area-inset-right))]@[.sheet&]" },
+      { name: "sheet--safe-area", token: "p-l:[max(2rem,env(safe-area-inset-left))]@[.sheet&]" },
+    ]);
   });
 
   test("an override of a ramped property is re-asserted at every breakpoint the base ramps", () => {

@@ -1,28 +1,9 @@
 import type { CustomShortcut } from "../types";
 
 export const sheetShortcuts: CustomShortcut[] = [
-  [
-    "sheet",
-    [
-      "d:none",
-      "d:flex@open",
-      "pos:fixed",
-      "m:0",
-      "max-w:none",
-      "max-h:none",
-      "flex-direction:column",
-      "gap:8",
-      "scroll-y",
-      "border-width:1",
-      "p:8",
-      "opacity:0",
-      "opacity:100@open",
-      "opacity:0@open@starting",
-      "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,display_150ms_allow-discrete,overlay_150ms_allow-discrete]",
-      "transition-duration:200@open",
-      "transition:none@motion-reduce",
-    ],
-  ],
+  ["sheet", ["d:none", "d:flex@open", "pos:fixed", "m:0", "max-w:none", "max-h:none", "flex-direction:column", "gap:8", "scroll-y", "border-width:1", "p:8", "sheet-motion"]],
+  ["sheet-motion", ["opacity:0", "opacity:100@open", "opacity:0@open@starting", "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,display_150ms_allow-discrete,overlay_150ms_allow-discrete]", "transition-duration:200@open", "transition:none@motion-reduce"]],
+  ["sheet--safe-area", ["p-t:[max(2rem,env(safe-area-inset-top))]@[.sheet&]", "p-r:[max(2rem,env(safe-area-inset-right))]@[.sheet&]", "p-b:[max(2rem,env(safe-area-inset-bottom))]@[.sheet&]", "p-l:[max(2rem,env(safe-area-inset-left))]@[.sheet&]"]],
   ["sheet--block-start", ["i-u:0", "i-e:0", "i-n:auto", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:0", "border-e-width:0", "border-n-width:1", "border-s-width:0", "translate-y:-100%", "translate-y:0@open", "translate-y:-100%@open@starting", "p-u:[max(2rem,env(safe-area-inset-top))]"]],
   [
     "sheet--inline-end",
