@@ -668,6 +668,9 @@ keyboard focus guard reads direct controls. Wrapped inputs and nested filters
 do not drive outer selection. Keep `filter-reset` directly inside `filter`
 and `menu-indicator` directly inside `menu-action`; an indicator reads only
 its owning action's `aria-checked="true"`, with zero-specificity owner matching.
+Table pinning follows directly owned `thead`/`tbody`/`tfoot`, rows and cells;
+`table-row` borders affect only direct cells, not an independent nested table.
+The table base's descendant typography is unchanged.
 Toggle thumb travel follows the actual track width through an inline-size query
 container; width/height utilities may resize its definite dimensions while its
 zero padding and fixed thumb gaps remain intact. Forced colors restore native

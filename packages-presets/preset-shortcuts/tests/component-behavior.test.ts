@@ -32,6 +32,13 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("pins only a table's own sections and row headers", async () => {
+    expect(await declarations("table--pin-rows", "top")).toEqual([":where(.table--pin-rows)>thead{top:0}"]);
+    expect(await declarations("table--pin-rows", "bottom")).toEqual([":where(.table--pin-rows)>tfoot{bottom:0}"]);
+    expect(await declarations("table--pin-cols", "z-index")).toEqual([":where(.table--pin-cols)>tbody>tr>th{z-index:1}", ":where(.table--pin-cols)>:is(thead,tfoot)>tr>:first-child{z-index:2}"]);
+    expect(await declarations("table-row", "border-block-end-width")).toEqual([":where(.table-row)>:is(th,td){border-block-end-width:1px}"]);
+  });
+
   it("reads selection and keyboard focus only from a filter's own options", async () => {
     expect(await declarations("filter", "opacity")).toEqual([".filter:not([data-mode=multiple]):not(:has(>:focus-visible)):has(>:is(:checked,[aria-pressed=true]):not(.filter-reset,[type=checkbox]))>:is(input,button):not(:checked,[aria-pressed=true],.filter-reset,[type=reset]){opacity:0%}"]);
     expect(await declarations("filter-reset", "visibility")).toEqual([".filter:not(:has(>:is(:checked,[aria-pressed=true]):not(.filter-reset)))>.filter-reset:not(:focus-visible){visibility:hidden}"]);

@@ -51,7 +51,7 @@ tracks component depth; no uninspected story is implicitly cleared.
 | dock | Read | Pending | Pending |
 | dropdown | Read | Read | 320/768px long labels fit after specimen fix |
 | empty | Read | Pending | Pending |
-| fab | Read | Pending | Pending |
+| fab | Read | Read | Pending |
 | field | Read | Pending | Pending |
 | file-input | Read | Pending | Pending |
 | filter | Read | Read | Ownership, pointer selection/reset, arrow keys passed |
@@ -71,25 +71,25 @@ tracks component depth; no uninspected story is implicitly cleared.
 | navbar | Read | Pending | Pending |
 | otp | Read | Read | 320/768px cells fit after specimen fix |
 | pagination | Read | Pending | Pending |
-| popover | Read | Pending | Pending |
+| popover | Read | Read | Pending |
 | progress | Read | Pending | Pending |
 | prose | Read | Read; supporting demonstrations pending | 320px page width checked |
 | radio | Read | Read | Pending |
 | range | Read | Pending | Pending |
 | rating | Read | Pending | Pending |
 | select | Read | Pending | Pending |
-| sheet | Read | Pending | Pending |
+| sheet | Read | Read | Pending |
 | site | Read | Pending | Pending |
 | stat | Read | Pending | Pending |
 | status | Read | Pending | Pending |
 | steps | Read | Pending | Pending |
 | swap | Read | Pending | Pending |
-| table | Read | Pending | Pending |
+| table | Read | Pending | Nested pinning and border ownership fixture passed |
 | tabs | Read | Read | 320px End/Home scroll selected trigger into view |
 | timeline | Read | Pending | Pending |
-| toast | Read | Pending | Pending |
-| toggle | Read | Pending | Pending |
-| tooltip | Read | Pending | Pending |
+| toast | Read | Read | Pending |
+| toggle | Read | Read | Pending |
+| tooltip | Read | Read | Pending |
 
 Every family above also received an initial 320px page-width check. The 61
 non-prose stories (287 specimens) received a heuristic control-clipping scan;
@@ -110,9 +110,10 @@ tests also need detailed review.
 | 1 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/filter.ts:16` and `menu.ts:35` | Filter descendant `:has(...)` collapses unrelated outer options to `width:0; opacity:0`; reset and menu indicator selectors read unrelated ancestors | Filter selection/focus matches direct controls; reset and menu indicator match their owning direct parent | Hidden options and false selection cues cross component boundaries. Fixed; browser and emitted-CSS regressions passed |
 | 2 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx:20`, `dropdown.stories.tsx:5` | Six 36px OTP cells overflow their narrow specimen; max-content dropdown buttons require horizontal scrolling to read a label | Six-cell specimen uses 28px cells and 4px gaps below sm, preserving 32px desktop cells; panels fit their owner and long button labels wrap | At 320px the last code digit was clipped; long action text exceeded the frame. Fixed in the examples, without changing preset defaults |
 | 3 | HIGH | Accessibility | `stories/shortcuts/components/tabs.stories.tsx:52` | End selects and focuses Settings but leaves its right edge at 305.97px outside the list ending at 271px | Explicit nearest-edge scrolling after keyboard selection | The focused control must remain visible. Browser now reports scrollLeft 36 and right edge 269.97px; Home returns to Overview |
+| 4 | MEDIUM | Layout | `packages-presets/preset-shortcuts/src/components/table.ts:25` | Outer pinning and row-border selectors reach independent nested tables | Match directly owned sections/rows/cells for pinning and direct cells for row borders | Inner header/footer/row header incorrectly became sticky, and its cells gained the outer row's border. Fixed; base typography and utility specificity unchanged |
 
-Open investigation candidates (not confirmed findings): nested table pinning,
-native `hidden` versus shortcut display, focus clipping at overflow edges,
+Open investigation candidates (not confirmed findings): native `hidden`
+versus shortcut display, focus clipping at overflow edges,
 long translated controls, and inert navigation/action examples. Reproduce
 before deciding whether the implementation or the example needs changing.
 
@@ -161,6 +162,12 @@ before deciding whether the implementation or the example needs changing.
   review rather than treating every offscreen tab as a defect.
 - Full repository gate for the second narrow-layout slice passed: **10,782
   tests, zero failures**, plus lint, typecheck, builds, packaging and examples.
+- Nested table regressions: emitted-CSS test failed first; four browser checks
+  failed before the fix. After the fix, the fixture passes all 36 checks;
+  outer header/row header remain sticky, inner sections/cells remain static,
+  and inner cells no longer receive the outer row's border. The relevant
+  behavior/guardrail pair passes all 121 tests. Full gate passed for this slice:
+  **10,783 tests, zero failures**, plus lint, typecheck, builds, packaging and examples.
 - **Not verified yet:** remaining story states, 320px/200% coverage, and theme
   contrast. The repository gate passing does not close these review gaps.
 

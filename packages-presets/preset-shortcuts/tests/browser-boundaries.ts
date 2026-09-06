@@ -51,6 +51,17 @@ const markup = `
   <button role="menuitemcheckbox" aria-checked="true" class="menu-action"><span id="menu-checked" class="menu-indicator" aria-hidden="true">✓</span>Checked</button>
   <button role="menuitemcheckbox" aria-checked="false" class="menu-action"><span id="menu-unchecked" class="menu-indicator" aria-hidden="true">✓</span>Unchecked<span aria-checked="true" aria-hidden="true"><span id="menu-unowned" class="menu-indicator">Decorative state</span></span></button>
 </section>
+<table class="table table--pin-rows table--pin-cols">
+  <caption>Nested tables own their pinning and row borders</caption>
+  <thead id="table-outer-head"><tr><th scope="col">Outer heading</th><th scope="col">Detail</th></tr></thead>
+  <tbody><tr class="table-row"><th id="table-outer-label" scope="row">Outer row</th><td>
+    <table class="table"><caption>Independent inner table</caption>
+      <thead id="table-inner-head"><tr><th scope="col">Inner heading</th><th scope="col">Value</th></tr></thead>
+      <tbody><tr><th id="table-inner-label" scope="row">Inner row</th><td id="table-inner-cell">Inner value</td></tr></tbody>
+      <tfoot id="table-inner-foot"><tr><th scope="row">Total</th><td>1</td></tr></tfoot>
+    </table>
+  </td></tr></tbody>
+</table>
 <pre id="results"></pre>`;
 
 function checkBrowser() {
@@ -86,6 +97,12 @@ function checkBrowser() {
     menuChecked: s("menu-checked").opacity === "1",
     menuUnchecked: s("menu-unchecked").opacity === "0",
     menuUnowned: s("menu-unowned").opacity === "0",
+    tableOuterHead: s("table-outer-head").position === "sticky",
+    tableOuterLabel: s("table-outer-label").position === "sticky",
+    tableInnerHead: s("table-inner-head").position === "static",
+    tableInnerLabel: s("table-inner-label").position === "static",
+    tableInnerFoot: s("table-inner-foot").position === "static",
+    tableInnerCell: s("table-inner-cell").borderBlockEndWidth === "0px",
   };
   document.getElementById("results")!.textContent = JSON.stringify({ passed: Object.values(checks).every(Boolean), checks }, null, 2);
 }

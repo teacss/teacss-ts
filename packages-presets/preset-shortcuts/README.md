@@ -93,6 +93,10 @@ filters do not drive its collapsing or reset visibility. Checkboxes (or
 `menu-indicator` directly inside its `menu-action`; only that action's
 `aria-checked="true"` reveals the marker, not another ancestor's state.
 
+Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
+`table-row` draws borders on its direct cells; nested tables keep their own
+pinning and row separators. Base table typography still flows into content.
+
 `toggle` supports width and height utility overrides using an inline-size
 query container and a fixed `0.125rem` thumb gap. Keep a definite width and
 height, zero track padding, and the container type when resizing it. Applications

@@ -29,6 +29,7 @@ Keep parts directly owned: `dropdown > dropdown-content`,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
 Filter selection/focus and menu checked state read only direct owners, not
 nested controls or unrelated ancestors. Direction uses the subject's resolved `dir`.
+Table pinning follows `table > section > tr > cell`; row borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 
