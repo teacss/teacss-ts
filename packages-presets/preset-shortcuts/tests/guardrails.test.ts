@@ -496,6 +496,10 @@ describe("catalogue correctness", () => {
     expect(popover).toContain('popoverTarget="popover-demo"');
     expect(popover).toContain('popoverTargetAction="hide"');
     expect(popover).toContain('aria-labelledby="popover-demo-title"');
+    expect(popover.includes('aria-describedby="popover-demo-description"')).toEqual(true);
+    expect(popover.includes('id="popover-demo-description"')).toEqual(true);
+    expect(popover.includes('if (event.newState === "open") closeButton.current?.focus();')).toEqual(true);
+    expect(/<button\b[^>]*popoverTargetAction="hide"[^>]*ref=\{closeButton\}/u.test(popover)).toEqual(true);
     expect(sheet).toContain("showModal()");
     expect(sheet).toMatch(/<form[^>]*method="dialog"/u);
     expect(pagination).toContain('aria-label="Search result pages"');

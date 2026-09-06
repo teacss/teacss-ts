@@ -62,6 +62,8 @@ const markup = `
     </table>
   </td></tr></tbody>
 </table>
+<button>Before wrapped toggle</button>
+<label id="toggle-wrapped-track" class="toggle bg-color:currentColor@::before"><input id="toggle-wrapped-input" aria-label="Wrapped toggle" type="checkbox" style="appearance:none;width:0;height:0;margin:0;padding:0;border:0"></label>
 <pre id="results"></pre>`;
 
 function checkBrowser() {

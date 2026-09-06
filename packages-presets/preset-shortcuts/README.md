@@ -109,8 +109,10 @@ direction, including a self `dir` attribute and nested direction overrides.
 
 `focus-proxy` gives a wrapper a native-style outline when a directly owned
 `input`, `textarea`, or `select` matches `:focus-visible`. Use it when the native
-control is visually hidden; `dropzone` and `swap` include it. It does not hide
-the input, provide a label, or forward focus from a nested component.
+control is visually hidden; `dropzone`, `swap`, and `toggle` include it. It does not hide
+the input, provide a label, or forward focus from a nested component. A wrapping
+toggle label keeps its native input directly inside the track so keyboard
+focus outlines the visible control rather than the zero-sized input.
 
 `overlay-bounds` shares viewport width/height limits and contained scrolling
 across dropdown, popover, and tooltip surfaces. Positioning, collision

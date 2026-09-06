@@ -67,18 +67,18 @@ tracks component depth; no uninspected story is implicitly cleared.
 | menu | Read | Read | Ownership, ArrowDown/Space, visible focus passed |
 | meter | Read | Pending | Pending |
 | mockup | Read | Pending | Pending |
-| modal | Read | Read | Pending |
+| modal | Read | Read | 320px dialog fits; initial focus, invalid form and Cancel focus return passed |
 | navbar | Read | Pending | Pending |
 | otp | Read | Read | 320/768px cells fit after specimen fix |
 | pagination | Read | Pending | Pending |
-| popover | Read | Read | Pending |
+| popover | Read | Read | 320px open, initial focus, description, Escape/Close and trigger focus return passed |
 | progress | Read | Pending | Pending |
 | prose | Read | Read; supporting demonstrations pending | 320px page width checked |
 | radio | Read | Read | Pending |
 | range | Read | Pending | Pending |
 | rating | Read | Pending | Pending |
 | select | Read | Pending | Pending |
-| sheet | Read | Read | Pending |
+| sheet | Read | Read | All four directions fit at 320px; initial focus, Escape and trigger focus return passed |
 | site | Read | Pending | Pending |
 | stat | Read | Pending | Pending |
 | status | Read | Pending | Pending |
@@ -88,7 +88,7 @@ tracks component depth; no uninspected story is implicitly cleared.
 | tabs | Read | Read | 320px End/Home scroll selected trigger into view |
 | timeline | Read | Pending | Pending |
 | toast | Read | Read | Pending |
-| toggle | Read | Read | Pending |
+| toggle | Read | Read | Wrapped-input missing focus reproduced; source fixture and rebuilt Storybook now outline track |
 | tooltip | Read | Read | Pending |
 
 Every family above also received an initial 320px page-width check. The 61
@@ -110,7 +110,9 @@ tests also need detailed review.
 | 1 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/filter.ts:16` and `menu.ts:35` | Filter descendant `:has(...)` collapses unrelated outer options to `width:0; opacity:0`; reset and menu indicator selectors read unrelated ancestors | Filter selection/focus matches direct controls; reset and menu indicator match their owning direct parent | Hidden options and false selection cues cross component boundaries. Fixed; browser and emitted-CSS regressions passed |
 | 2 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx:20`, `dropdown.stories.tsx:5` | Six 36px OTP cells overflow their narrow specimen; max-content dropdown buttons require horizontal scrolling to read a label | Six-cell specimen uses 28px cells and 4px gaps below sm, preserving 32px desktop cells; panels fit their owner and long button labels wrap | At 320px the last code digit was clipped; long action text exceeded the frame. Fixed in the examples, without changing preset defaults |
 | 3 | HIGH | Accessibility | `stories/shortcuts/components/tabs.stories.tsx:52` | End selects and focuses Settings but leaves its right edge at 305.97px outside the list ending at 271px | Explicit nearest-edge scrolling after keyboard selection | The focused control must remain visible. Browser now reports scrollLeft 36 and right edge 269.97px; Home returns to Overview |
+| 5 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/toggle.ts:7` | Wrapped input is keyboard-focused at 0×0px while its visible track has `outline:none` | Compose the existing `focus-proxy` so direct native-input focus outlines the track | A keyboard user otherwise cannot locate this switch's focus. Failing emitted-CSS test established the missing rule; the source browser fixture now reports track `outline:auto` with 2px offset |
 | 4 | MEDIUM | Layout | `packages-presets/preset-shortcuts/src/components/table.ts:25` | Outer pinning and row-border selectors reach independent nested tables | Match directly owned sections/rows/cells for pinning and direct cells for row borders | Inner header/footer/row header incorrectly became sticky, and its cells gained the outer row's border. Fixed; base typography and utility specificity unchanged |
+| 6 | MEDIUM | Accessibility | `stories/shortcuts/components/popover.stories.tsx:51` | Opening the dialog-role popover leaves focus on its trigger and its description unassociated | Native open toggle focuses Close; `aria-describedby` connects the visible paragraph | Aligns the dialog demonstration with Radix's focus-managed popover pattern. Pointer/Enter opening, Escape/Close dismissal and focus return passed at 320px; native light-dismiss remains unchanged |
 
 Open investigation candidates (not confirmed findings): native `hidden`
 versus shortcut display, focus clipping at overflow edges,
@@ -170,6 +172,12 @@ before deciding whether the implementation or the example needs changing.
   **10,783 tests, zero failures**, plus lint, typecheck, builds, packaging and examples.
 - **Not verified yet:** remaining story states, 320px/200% coverage, and theme
   contrast. The repository gate passing does not close these review gaps.
+- Focus slice: the wrapped-toggle regression failed first; source fixture and
+  rebuilt Storybook now expose `outline:auto` and `outline-offset:2px` on the
+  visible track during native Tab navigation. Popover pointer/Enter opening
+  focuses Close, and Escape/Close dismissal returns focus to its trigger.
+  Full gate passed: **10,784 tests, zero failures**, plus lint, typecheck,
+  builds, packaging and examples.
 
 ## Verdict
 

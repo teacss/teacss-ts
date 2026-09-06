@@ -32,6 +32,11 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("shows wrapped toggle keyboard focus on the visible track", async () => {
+    expect(await declarations("toggle", "outline-style")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible){outline-style:auto}"]);
+    expect(await declarations("toggle", "outline-offset")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible){outline-offset:2px}"]);
+  });
+
   it("pins only a table's own sections and row headers", async () => {
     expect(await declarations("table--pin-rows", "top")).toEqual([":where(.table--pin-rows)>thead{top:0}"]);
     expect(await declarations("table--pin-rows", "bottom")).toEqual([":where(.table--pin-rows)>tfoot{bottom:0}"]);

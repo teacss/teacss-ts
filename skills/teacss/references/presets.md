@@ -34,7 +34,7 @@ Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 
 `focus-proxy` outlines wrappers of directly owned, keyboard-focused native
-fields; dropzone and swap include it. `overlay-bounds` caps surfaces to the
+fields; dropzone, swap and toggle include it. `overlay-bounds` caps surfaces to the
 viewport and contains scrolling. `floating-label` keeps text visible and
 unscaled; associate the label and match its background to the input.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
