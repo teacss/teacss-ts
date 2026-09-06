@@ -4,6 +4,32 @@ import preview from "#.storybook/preview";
 const FRAME = `hstack gap:2 min-h:8 p-x:3 rd:$radius-md border-width:1 ${tone.outline}`;
 
 const rows = [
+  specimenRow("focus ring", [
+    {
+      caption: "focus-ring — Tab to inspect the native keyboard focus indicator.",
+      node: (
+        <button className={`focus-ring ${FRAME}`} type="button">
+          Default perimeter
+        </button>
+      ),
+    },
+    {
+      caption: "focus-ring · focus-ring--flat — Keep the ring on the edge.",
+      node: (
+        <button className={`focus-ring focus-ring--flat ${FRAME}`} type="button">
+          Flat perimeter
+        </button>
+      ),
+    },
+    {
+      caption: "focus-ring · focus-ring--inset — Keep the ring inside a clipped container.",
+      node: (
+        <button className={`focus-ring focus-ring--inset ${FRAME}`} type="button">
+          Inset perimeter
+        </button>
+      ),
+    },
+  ]),
   specimenRow("focus-proxy", [
     {
       caption: "focus-proxy — Show a native-style outline on a wrapper when its own visually hidden input receives keyboard focus.",

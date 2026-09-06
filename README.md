@@ -77,6 +77,8 @@ Enable only what the project uses:
 
 Shortcuts does not enable Standard automatically. See
 [Presets](skills/teacss/references/presets.md) for package imports and options.
+It also provides native focus rings, standalone disclosure fragments and
+opt-in four-edge input shells; applications retain colors and interaction.
 Its `prose`, `prose-hans`, and `prose-hant` classes cover long-form semantic
 content and Chinese typography. The separate Articles preset has been retired;
 see [Articles to Prose](docs/knowledge/articles-to-prose-migration.md).

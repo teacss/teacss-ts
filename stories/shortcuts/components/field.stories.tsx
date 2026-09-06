@@ -4,6 +4,38 @@ import preview from "#.storybook/preview";
 
 const ERROR = "text-color:$color-destructive-foreground";
 const rows = [
+  specimenRow("four-edge input shell", [
+    {
+      caption: "input-shell · input-shell--grid · input-affix--inline-start · input-affix--inline-end — one native input with logical-edge addons",
+      node: (
+        <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
+          <span className={`input-affix input-affix--inline-start ${tone.muted}`}>https://</span>
+          <input aria-label="Site address" defaultValue="teasim" className="bg-color:transparent" />
+          <span className={`input-affix input-affix--inline-end ${tone.muted}`}>.com</span>
+        </div>
+      ),
+    },
+    {
+      caption: "input-affix--block-start · input-affix--block-end — a textarea grows between full-width addon rows",
+      node: (
+        <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
+          <span className={`input-affix input-affix--block-start ${tone.muted}`}>Release notes</span>
+          <textarea aria-label="Release message" className="bg-color:transparent resize:vertical" rows={4} defaultValue="A native textarea keeps its own focus, editing and resize behavior." />
+          <span className={`input-affix input-affix--block-end ${tone.muted}`}>Markdown supported</span>
+        </div>
+      ),
+    },
+    {
+      caption: "input-shell--grid · dir=rtl — inline-start and inline-end follow the field direction",
+      node: (
+        <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`} dir="rtl">
+          <span className={`input-affix input-affix--inline-start ${tone.muted}`}>ابدأ</span>
+          <input aria-label="RTL field" defaultValue="النص" className="bg-color:transparent" />
+          <span className={`input-affix input-affix--inline-end ${tone.muted}`}>نهاية</span>
+        </div>
+      ),
+    },
+  ]),
   specimenRow("composition", [
     {
       caption: "field · field-label · input · field-hint",

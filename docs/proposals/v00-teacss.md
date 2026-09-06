@@ -617,6 +617,21 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+The first Astra reuse increment adds palette-free `focus-ring` with a native
+2px keyboard-focus perimeter and 2px offset; `focus-ring--flat` and
+`focus-ring--inset` adjust the offset to 0 and -2px. Existing native focus is
+never suppressed. `collapse-marker-reset`, `collapse-chevron` and
+`collapse-motion` are standalone native-disclosure fragments, independent of
+the existing grid-based collapse. Chevron state reads only the direct details
+owner. Native height interpolation is capability-gated and motion-safe only.
+`input-shell--grid` extends `input-shell` with three rows and three columns;
+one direct input/textarea occupies the centre, while direct `input-affix`
+children use explicit `--inline-start`, `--inline-end`, `--block-start` and
+`--block-end` placement. It preserves native focus, textarea sizing, direct
+ownership and the existing inline-shell defaults. No runtime, palette or new
+dependency is introduced. Astra can reuse its already published join, popover
+and list-media classes without depending on these unreleased additions.
+
 `@teacss/preset-shortcuts` is an optional catalogue of bare structural
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.

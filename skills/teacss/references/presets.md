@@ -3,14 +3,8 @@
 Select only the vocabularies used by the application. Shortcuts supplies CSS
 structure, not a JavaScript component library.
 
-| Task | Section |
-| --- | --- |
-| Enable components or understand names, ownership and overrides | [Structural shortcuts](#structural-shortcuts) |
-| Native controls, focus and disabled states | [Interaction boundaries](#interaction-boundaries) |
-| Shared page height, gutters and section lines | [Site frame](#site-frame) |
-| Offline icon collections and rendering modes | [Icons](#icons) |
-| Code panel with line numbers | [Code mockups](#code-mockups) |
-| Semantic articles and Chinese typography | [Long-form prose](#long-form-prose) |
+Sections: [structure](#structural-shortcuts), [interaction](#interaction-boundaries),
+[site](#site-frame), [icons](#icons), [code](#code-mockups), [prose](#long-form-prose).
 
 ## Structural shortcuts
 
@@ -53,6 +47,16 @@ unscaled; associate the label and match its background to the input.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 
 ### Interaction boundaries
+
+`focus-ring`: native 2px keyboard outline/offset; add `focus-ring--flat` (0px)
+or `focus-ring--inset` (-2px). Verify custom colors in forced colors too.
+`collapse-marker-reset` / `collapse-chevron` go on direct `summary` children;
+the arrow reads its own details. `collapse-motion` animates native details
+only when supported and motion-safe; never combine with `collapse`/`collapse-folds`.
+`input-shell input-shell--grid`: one direct input/textarea, plus direct
+`input-affix` with `--inline-start`, `--inline-end`, `--block-start` or
+`--block-end` appended. Inline edges mirror in RTL. Keep DOM/tab order and
+native focus; use a div for interactive addons. Override root via `p:2@[.input-shell&]`.
 
 Classes do not create labels, update ARIA, manage focus or implement keyboard
 navigation. Prefer native controls. For custom tabs, menus and dialogs, supply

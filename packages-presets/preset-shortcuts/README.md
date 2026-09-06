@@ -34,6 +34,37 @@ fields: prose uses a private rule to keep descendant scope and ordering intact.
 
 ## Naming
 
+### Reusable focus, disclosure and field fragments
+
+`focus-ring` preserves a native keyboard-focus outline with a 2px width and
+offset. Use `focus-ring focus-ring--flat` for zero offset or
+`focus-ring focus-ring--inset` for -2px. No palette is supplied; custom outline
+colors/styles remain consumer-owned and must be checked against adjacent colors
+and forced-colors mode. These classes do not suppress native focus.
+
+`collapse-marker-reset` removes summary markers without adding spacing.
+`collapse-chevron` adds a CSS chevron to the summary, reading only its direct
+`details[open]` owner. `collapse-motion` belongs on native `details`: it animates
+`::details-content` only with height-interpolation support and no reduced-motion
+preference. Keep bodies in ordinary native flow. Do not combine it with the
+grid-based `collapse` or the immediate `collapse-folds` hiding contract.
+
+`input-shell input-shell--grid` holds exactly one direct native input or
+textarea in its centre. Direct `input-affix` children require one of
+`input-affix--inline-start`, `input-affix--inline-end`,
+`input-affix--block-start`, or `input-affix--block-end`. Inline edges follow RTL;
+block addons span the shell. Keep DOM order consistent with reading/tab order,
+provide an accessible name for the field, and retain native focus. Use a div
+wrapper when addons contain buttons, not a wrapping label. Supply colors and
+validation presentation. Addon controls are not disabled by CSS; implement
+their behavior in the application. Existing inline shells are unchanged.
+
+Grid modifiers use compound direct-owner selectors. For example, override root
+padding with `p:2@[.input-shell&]`; override an affix edge with a matching
+`.input-shell.input-shell--grid > .input-affix` condition.
+
+### Convention
+
 ```txt
 block             card
 block-part        card-header
@@ -243,7 +274,7 @@ muted captions separately. No `not-prose`, size, color or invert variants exist.
 Commons:
 
 ```txt
-accessibility  sr-only sr-visible focus-proxy
+accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset
 chevron       chevron-up chevron-down chevron-left chevron-right
 control       control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
 layout        hstack inline-hstack vstack centered inline-centered scroll-x scroll-y
@@ -266,14 +297,14 @@ card          card card-header card-body card-footer card-title card-description
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom
 chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble
 checkbox      checkbox checkbox-control checkbox-indicator checkbox-indicator-mixed
-collapse      collapse collapse-title collapse-icon collapse-content collapse-folds
+collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion
 divider       divider divider--block
 dock          dock dock-item dock-label
 dropdown      dropdown dropdown-panel dropdown-content dropdown--end dropdown--top
 dropzone      dropzone dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
-field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-affix floating-label textarea--autosize
+field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
 file-input    file-input
 filter        filter filter-reset
 footer        footer footer--center footer-title
