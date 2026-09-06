@@ -32,7 +32,7 @@
       "@teacss/language-service",
       "@teacss/postcss",
       "@teacss/preset-icons",
-      "@teacss/preset-shortcuts",
+      "@teacss/preset-shortcut",
       "@teacss/preset-standard",
       "@teacss/rsbuild",
       "@teacss/rule-helpers",

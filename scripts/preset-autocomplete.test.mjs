@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { createAutocomplete } from "@teacss/autocomplete";
 import { createGenerator } from "@teacss/core";
-import { presetShortcuts } from "@teacss/preset-shortcuts";
+import { presetShortcut } from "@teacss/preset-shortcut";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
@@ -17,7 +17,7 @@ const propertyIndex = readFileSync(new URL("../skills/teacss/references/properti
 
 describe("prose shortcut autocomplete", () => {
   it("suggests all three public prose classes without leaking internal rules", async () => {
-    const generator = await createGenerator({ presets: [presetShortcuts()] });
+    const generator = await createGenerator({ presets: [presetShortcut()] });
     const autocomplete = createAutocomplete(generator);
 
     expect(await autocomplete.suggest("prose")).toEqual(["prose", "prose-hans", "prose-hant"]);

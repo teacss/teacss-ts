@@ -1,0 +1,86 @@
+import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { HouseIcon, InboxIcon, SettingsIcon } from "lucide-react";
+import preview from "#.storybook/preview";
+
+/** Reparents the fixed dock into a specimen frame. */
+const FLATTENED = "pos:static w:[24rem] max-w:100% border-width:1 rd:6x";
+const rows = [
+  specimenRow("docked", [
+    {
+      caption: "dock — fixed bottom navigation with safe-area padding",
+      node: (
+        <div className="pos:relative contain:layout overflow:hidden w:[20rem] max-w:100% h:[15rem] border-width:1 border-color:$color-border rd:6x bg-color:$color-background text-color:$color-foreground">
+          <p className="text-description p:4">Page content scrolls under the bar; the bar stays welded to the bottom edge.</p>
+          <nav aria-label="Primary" className={`dock ${tone.card} border-t-width:1`}>
+            <a aria-current="page" className={`dock-item ${tone.accent}`} href="#dock-home">
+              <HouseIcon />
+              <span className="dock-label">Home</span>
+            </a>
+            <a className={`dock-item ${tone.muted}`} href="#dock-inbox">
+              <InboxIcon />
+              <span className="dock-label">Inbox</span>
+            </a>
+            <a className={`dock-item ${tone.muted}`} href="#dock-settings">
+              <SettingsIcon />
+              <span className="dock-label">Settings</span>
+            </a>
+          </nav>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("dock-item · dock-label", [
+    {
+      caption: "dock-item · dock-label — equal-width links with a current-page state",
+      node: (
+        <nav aria-label="Dock anatomy" className={`dock ${tone.card} ${FLATTENED}`}>
+          <a aria-current="page" className={`dock-item ${tone.accent}`} href="#dock-home">
+            <HouseIcon />
+            <span className="dock-label">Home</span>
+          </a>
+          <a className={`dock-item ${tone.muted}`} href="#dock-inbox">
+            <InboxIcon />
+            <span className="dock-label">Inbox</span>
+          </a>
+          <a className={`dock-item ${tone.muted}`} href="#dock-settings">
+            <SettingsIcon />
+            <span className="dock-label">Settings</span>
+          </a>
+        </nav>
+      ),
+    },
+    {
+      caption: "dock-label — compact navigation text",
+      node: <span className="dock-label text-color:$color-muted-foreground">Settings</span>,
+    },
+  ]),
+  specimenRow("state", [
+    {
+      caption: "disabled · aria-disabled — unavailable button states",
+      node: (
+        <nav aria-label="Dock availability states" className={`dock ${tone.card} ${FLATTENED}`}>
+          <button className={`dock-item ${tone.muted}`} disabled type="button">
+            <HouseIcon />
+            <span className="dock-label">Disabled</span>
+          </button>
+          <button aria-disabled="true" className={`dock-item ${tone.muted}`} onClick={blockActivation} type="button">
+            <InboxIcon />
+            <span className="dock-label">Aria-disabled</span>
+          </button>
+          <button className={`dock-item ${tone.muted}`} type="button">
+            <SettingsIcon />
+            <span className="dock-label">Enabled</span>
+          </button>
+        </nav>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "shortcut/components",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Dock = meta.story({ name: "dock" });

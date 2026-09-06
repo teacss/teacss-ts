@@ -1,7 +1,7 @@
 // Run with Bun and open the printed URL. Repeat with forced-colors emulation;
 // native controls and keyboard focus must remain usable after the global reset.
 import { createGenerator } from "@teacss/core";
-import { presetShortcuts } from "@teacss/preset-shortcuts";
+import { presetShortcut } from "@teacss/preset-shortcut";
 import { presetStandard } from "../src";
 
 const markup = `
@@ -119,7 +119,7 @@ function checkBrowser() {
 }
 
 const generator = await createGenerator({
-  presets: [presetStandard(), presetShortcuts()],
+  presets: [presetStandard(), presetShortcut()],
   theme: { fontFamily: { sans: "Arial", mono: "monospace" } },
 } as never);
 const { css } = await generator.generate(markup);

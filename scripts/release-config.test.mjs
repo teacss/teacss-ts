@@ -61,7 +61,7 @@ describe("release configuration", () => {
       "@teacss/language-service@0.5.0",
       "@teacss/postcss@0.5.0",
       "@teacss/preset-icons@0.5.0",
-      "@teacss/preset-shortcuts@0.5.0",
+      "@teacss/preset-shortcut@0.5.0",
       "@teacss/preset-standard@0.5.0",
       "@teacss/rsbuild@0.5.0",
       "@teacss/rule-helpers@0.5.0",

@@ -65,18 +65,19 @@ language contract.
 | Preset      | Purpose                                                     |
 | ----------- | ----------------------------------------------------------- |
 | `standard`  | Core utility vocabulary, theme, conditions, and preflight.  |
-| `shortcuts` | Structural component shortcuts such as `card` and `hstack`. |
+| `shortcut`  | Structural component shortcuts such as `card` and `hstack`. |
 | `icons`     | Icon utilities backed by bundled or configured collections. |
 
 Enable only what the project uses:
 
 ```css
 @preset "standard";
-@preset "shortcuts";
+@preset "shortcut";
 ```
 
-Shortcuts does not enable Standard automatically. See
+Shortcut does not enable Standard automatically. See
 [Presets](skills/teacss/references/presets.md) for package imports and options.
+For the former plural package name, see [Shortcut naming](docs/knowledge/shortcut-package-rename.md).
 Its `prose`, `prose-hans`, and `prose-hant` classes cover long-form semantic
 content and Chinese typography. The separate Articles preset has been retired;
 see [Articles to Prose](docs/knowledge/articles-to-prose-migration.md).
@@ -118,7 +119,7 @@ multi-element components, extension, and custom mergers.
 | Directory                | Responsibility                                                    |
 | ------------------------ | ----------------------------------------------------------------- |
 | `packages-engine/`       | Parser, generator, configuration, runtime, and class composition. |
-| `packages-presets/`      | Standard, shortcuts, and icons vocabularies.                      |
+| `packages-presets/`      | Standard, shortcut, and icons vocabularies.                       |
 | `packages-integrations/` | Build adapters, CLI, editor tooling, and the application package. |
 | `examples/`              | Runnable integration examples.                                    |
 | `stories/`               | Storybook learning and reference pages.                           |

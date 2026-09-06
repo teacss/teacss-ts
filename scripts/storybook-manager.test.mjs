@@ -41,7 +41,7 @@ describe("Storybook preview config", () => {
   it("orders the public groups by learning flow", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
 
-    expect(/\n\s{10}"concepts",[\s\S]*?\n\s{10}"standard",[\s\S]*?\n\s{10}"shortcuts",[\s\S]*?\n\s{10}"icons",/u.test(previewSource)).toEqual(true);
+    expect(/\n\s{10}"concepts",[\s\S]*?\n\s{10}"standard",[\s\S]*?\n\s{10}"shortcut",[\s\S]*?\n\s{10}"icons",/u.test(previewSource)).toEqual(true);
   });
 
   it("uses the plural concepts public group", () => {
@@ -68,19 +68,19 @@ describe("Storybook preview config", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
     expect(source).toContain('stories: ["../stories/**/*.stories.tsx"]');
-    expect(source).not.toContain("packages-presets/preset-shortcuts/src/**/*.stories.tsx");
+    expect(source).not.toContain("packages-presets/preset-shortcut/src/**/*.stories.tsx");
     expect(source).toContain("test: /\\.stories\\.tsx$/");
   });
 
   it("scans structural stories and their shared presentation helpers", () => {
     const source = readFileSync("index.css", "utf8");
 
-    expect(source).not.toContain('@source "./packages-presets/preset-shortcuts/src/**/*.stories.tsx";');
+    expect(source).not.toContain('@source "./packages-presets/preset-shortcut/src/**/*.stories.tsx";');
     expect(source).toContain('@source "!./stories/{concepts,icons,standard}/**/*.stories.tsx";');
     expect(source).not.toContain('@source "!./stories/**/*.stories.tsx";');
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
-    expect(source).toContain('@preset "shortcuts";');
+    expect(source).toContain('@preset "shortcut";');
     expect(source).not.toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 
@@ -162,25 +162,25 @@ describe("Storybook preview config", () => {
 
   it("consolidates long-form and both Chinese flows under the prose family", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
-    const storySource = readFileSync("stories/shortcuts/components/prose.stories.tsx", "utf8");
-    const chineseDemoSource = readFileSync("stories/shortcuts/_prose/ProseChineseDemo.tsx", "utf8");
+    const storySource = readFileSync("stories/shortcut/components/prose.stories.tsx", "utf8");
+    const chineseDemoSource = readFileSync("stories/shortcut/_prose/ProseChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
     expect(previewSource.includes('"articles",')).toEqual(false);
-    expect(storySource.includes('title: "shortcuts/components"')).toEqual(true);
+    expect(storySource.includes('title: "shortcut/components"')).toEqual(true);
     expect(storySource.includes('specimenRow("prose-hans"')).toEqual(true);
     expect(storySource.includes('specimenRow("prose-hant"')).toEqual(true);
     expect(chineseDemoSource.includes('"prose-hans writing-mode:vertical-rl"')).toEqual(true);
     expect(chineseDemoSource.includes('"prose-hant writing-mode:vertical-rl"')).toEqual(true);
-    expect(learningAuditSource.includes('storyPath: "stories/shortcuts/components/prose.stories.tsx"')).toEqual(true);
+    expect(learningAuditSource.includes('storyPath: "stories/shortcut/components/prose.stories.tsx"')).toEqual(true);
     expect(existsSync("stories/articles/articles.stories.tsx")).toEqual(false);
   });
 
   it("redirects legacy articles story ids to the article story", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('["articles-overview--articles", "shortcuts-components--prose"]');
-    expect(source).toContain('["articles--articles", "shortcuts-components--prose"]');
-    expect(source).toContain('["articles--article", "shortcuts-components--prose"]');
+    expect(source).toContain('["articles-overview--articles", "shortcut-components--prose"]');
+    expect(source).toContain('["articles--articles", "shortcut-components--prose"]');
+    expect(source).toContain('["articles--article", "shortcut-components--prose"]');
   });
 
   it("redirects former concept story ids into the concepts group", () => {
@@ -192,14 +192,14 @@ describe("Storybook preview config", () => {
   it("redirects former top-level commons story ids into the commons group", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('["shortcuts-accessibility--accessibility", "shortcuts-commons--accessibility"]');
-    expect(source).toContain('["shortcuts-chevron--chevron", "shortcuts-commons--chevron"]');
-    expect(source).toContain('["shortcuts-control--control", "shortcuts-commons--control"]');
-    expect(source).toContain('["shortcuts-layout--layout", "shortcuts-commons--layout"]');
-    expect(source).toContain('["shortcuts-reset--reset", "shortcuts-commons--reset"]');
-    expect(source).toContain('["shortcuts-skeleton--skeleton", "shortcuts-commons--skeleton"]');
-    expect(source).toContain('["shortcuts-transition--transition", "shortcuts-commons--transition"]');
-    expect(source).toContain('["shortcuts-typography--typography", "shortcuts-commons--typography"]');
+    expect(source).toContain('["shortcuts-accessibility--accessibility", "shortcut-commons--accessibility"]');
+    expect(source).toContain('["shortcuts-chevron--chevron", "shortcut-commons--chevron"]');
+    expect(source).toContain('["shortcuts-control--control", "shortcut-commons--control"]');
+    expect(source).toContain('["shortcuts-layout--layout", "shortcut-commons--layout"]');
+    expect(source).toContain('["shortcuts-reset--reset", "shortcut-commons--reset"]');
+    expect(source).toContain('["shortcuts-skeleton--skeleton", "shortcut-commons--skeleton"]');
+    expect(source).toContain('["shortcuts-transition--transition", "shortcut-commons--transition"]');
+    expect(source).toContain('["shortcuts-typography--typography", "shortcut-commons--typography"]');
   });
 
   it("redirects former top-level component story ids into the components group", () => {
@@ -208,7 +208,7 @@ describe("Storybook preview config", () => {
     expect(source).toContain("function nextLegacyStoryId(id)");
     expect(source).toContain("const shortcutComponent = /^shortcuts-(.+)--(.+)$/u.exec(id);");
     expect(source).toContain("shortcutComponent[1] !== shortcutComponent[2]");
-    expect(source).toContain('return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "shortcuts-components--" + shortcutComponent[1];');
+    expect(source).toContain('return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "shortcut-components--" + shortcutComponent[1];');
   });
 
   it("keeps every standard sidebar category in canonical vocabulary order", () => {
@@ -224,7 +224,7 @@ describe("Storybook preview config", () => {
   it("redirects the plural breadcrumb story id to the singular story", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('["shortcuts-components--breadcrumbs", "shortcuts-components--breadcrumb"]');
+    expect(source).toContain('["shortcuts-components--breadcrumbs", "shortcut-components--breadcrumb"]');
   });
 
   it("redirects old gutter story ids without indexing legacy stories", () => {

@@ -40,7 +40,7 @@ Apply the same direct-import change for the other four adapters. Their plugin
 APIs, host peer dependencies, CSS entry configuration, and generated output do
 not change as part of this migration.
 
-The `teacss` root runtime and its `core`, `preset-icons`, `preset-shortcuts`,
+The `teacss` root runtime and its `core`, `preset-icons`, `preset-shortcut`,
 and `preset-standard` subpaths remain available. The former Articles facade
 was subsequently retired; see [Articles to Prose](articles-to-prose-migration.md). The standalone CLI
 continues to use the separate `@teacss/cli` package.

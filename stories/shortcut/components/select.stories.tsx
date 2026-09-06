@@ -1,0 +1,92 @@
+import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import preview from "#.storybook/preview";
+
+const rows = [
+  specimenRow("select", [
+    {
+      caption: "select — A labelled native control with a logical trailing indicator.",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="select-browser">
+            Browser
+          </label>
+          <select aria-describedby="select-browser-hint" className={`select ${tone.input}`} defaultValue="firefox" id="select-browser">
+            <option value="chrome">Chrome</option>
+            <option value="firefox">Firefox</option>
+            <option value="safari">Safari</option>
+          </select>
+          <p className={`field-hint ${tone.muted}`} id="select-browser-hint">
+            The indicator follows the text direction and remains native in forced colours.
+          </p>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("minimum height", [
+    {
+      caption: "min-height — The same base supports single-row selects and listboxes.",
+      node: (
+        <>
+          <select className={`select ${tone.input} w:[13rem]`} defaultValue="melbourne" aria-label="Single-row select">
+            <option value="melbourne">Melbourne, Victoria, Australia</option>
+          </select>
+          <select className={`select ${tone.input} w:[13rem]`} defaultValue={["chrome", "safari"]} multiple aria-label="Multi-row select" size={4}>
+            <option value="chrome">Chrome</option>
+            <option value="firefox">Firefox</option>
+            <option value="safari">Safari</option>
+            <option value="edge">Edge</option>
+          </select>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("overflow", [
+    {
+      caption: "text-overflow:ellipsis — Long selected values stay on one line.",
+      node: (
+        <select className={`select ${tone.input} w:[11rem]`} defaultValue="long" aria-label="Long option">
+          <option value="long">A deployment region with an unreasonably long name</option>
+          <option value="short">us-east-1</option>
+        </select>
+      ),
+    },
+  ]),
+  specimenRow("direction", [
+    {
+      caption: "dir=rtl — Logical padding keeps the indicator at the trailing edge.",
+      node: (
+        <div className="w:[13rem]" dir="rtl">
+          <select className={`select ${tone.input}`} defaultValue="two" aria-label="Right to left select">
+            <option value="one">الخيار الأول</option>
+            <option value="two">الخيار الثاني</option>
+          </select>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("state", [
+    {
+      caption: "disabled · aria-disabled — Both states remain visibly unavailable.",
+      node: (
+        <>
+          <select className={`select ${tone.input} w:[13rem]`} defaultValue="locked" disabled aria-label="Disabled select">
+            <option value="locked">Locked to this plan</option>
+            <option value="upgrade">Upgrade required</option>
+          </select>
+          <select aria-disabled="true" className={`select ${tone.input} w:[13rem]`} defaultValue="locked" aria-label="Aria-disabled select" onKeyDown={blockActivation} onPointerDown={blockActivation}>
+            <option value="locked">Locked to this plan</option>
+            <option value="upgrade">Upgrade required</option>
+          </select>
+        </>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "shortcut/components",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Select = meta.story({ name: "select" });

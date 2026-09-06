@@ -8,7 +8,7 @@ same group name.
 | ------------ | -------------------------------------------------------------------------------- |
 | `concepts/`  | Concepts, setup guides, syntax, palette, and coverage.                           |
 | `standard/`  | One category file per Standard vocabulary group and its authored property demos. |
-| `shortcuts/` | Shortcut specimens under `commons` and `components`, including prose and Han typography. |
+| `shortcut/`  | Shortcut specimens under `commons` and `components`, including prose and Han typography. |
 | `icons/`     | One searchable catalogue per bundled icon collection.                            |
 
 ## Source boundaries
@@ -21,7 +21,7 @@ same group name.
   the returned `story` factory for every property export. The category title,
   factory binding, and directory name must agree.
 - Shortcut files share the title for their source folder:
-  `shortcuts/commons` or `shortcuts/components`. Their PascalCase export and
+  `shortcut/commons` or `shortcut/components`. Their PascalCase export and
   story `name` continue to match the filename. Render the `rows` through
   `VariantGrid`.
 - Use `@teacss/storybooks/testing`: `renderDemo` for a zero-prop component and

@@ -1,0 +1,75 @@
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import preview from "#.storybook/preview";
+
+const UPCOMING_MARKER = "bg-color:$color-background text-color:$color-muted-foreground border-color:$color-border";
+const CONNECTOR = `step-connector ${tone.line}`;
+
+function renderStepItem({ body, current, index, label }: { body: string; current?: boolean; index: number; label: string }) {
+  return (
+    <li aria-current={current ? "step" : undefined} className="step" key={index}>
+      <div className="step-row">
+        <span aria-hidden="true" className={CONNECTOR} />
+        <span className={`step-marker ${current ? tone.solid : UPCOMING_MARKER}`}>{index}</span>
+        <div className="step-content">
+          <strong className="step-title text-color:$color-foreground">{label}</strong>
+          <p className="text-caption text-color:$color-muted-foreground">{body}</p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+const rows = [
+  specimenRow("steps", [
+    {
+      caption: "steps · step · step-row · step-marker · step-connector · step-title · step-content — An ordered progress sequence",
+      node: (
+        <ol className="steps">
+          {renderStepItem({ body: "Create your account", current: true, index: 1, label: "Register" })}
+          {renderStepItem({ body: "Select a workspace tier", index: 2, label: "Choose plan" })}
+          {renderStepItem({ body: "Confirm the order", index: 3, label: "Purchase" })}
+        </ol>
+      ),
+    },
+  ]),
+  specimenRow("terminal connector", [
+    {
+      caption: "step-connector — Hidden automatically on the first step",
+      node: (
+        <ol className="steps">
+          {renderStepItem({ body: "No connector before the first step", current: true, index: 1, label: "First" })}
+          {renderStepItem({ body: "Connected to the preceding step", index: 2, label: "Second" })}
+        </ol>
+      ),
+    },
+  ]),
+  specimenRow("steps--vertical", [
+    {
+      caption: "steps--vertical — A vertical progress sequence with shrinkable content",
+      node: (
+        <ol className="steps steps--vertical w:[20rem] max-w:100%">
+          {renderStepItem({ body: "Prepare the first version", current: true, index: 1, label: "Draft" })}
+          {renderStepItem({ body: "OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep", index: 2, label: "Review" })}
+          {renderStepItem({ body: "Ready for publication", index: 3, label: "Publish" })}
+        </ol>
+      ),
+    },
+    {
+      caption: "dir=rtl — Logical alignment and connectors mirror with document direction",
+      node: (
+        <ol className="steps steps--vertical" dir="rtl">
+          {renderStepItem({ body: "مسودة", current: true, index: 1, label: "البدء" })}
+          {renderStepItem({ body: "مراجعة المحتوى", index: 2, label: "المراجعة" })}
+        </ol>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "shortcut/components",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Steps = meta.story({ name: "steps" });

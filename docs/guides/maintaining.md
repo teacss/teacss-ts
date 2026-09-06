@@ -42,7 +42,7 @@ suites, and committed `.only` calls. Keep rule tests explicit and assert real
 CSS or matching output.
 
 For shortcut layout regressions, run
-`bun packages-presets/preset-shortcuts/tests/browser.ts` and open its printed
+`bun packages-presets/preset-shortcut/tests/browser.ts` and open its printed
 localhost URL in Chromium. The page reports computed-style assertions for
 resizing, RTL, nested components, and conditional overrides. Repeat with
 DevTools' forced-colors emulation enabled and reload; native checked marks and
@@ -53,19 +53,19 @@ breakpoint. Compare the painted dot and ring centers, not only their layout
 boxes: a 7px dot inside a 16px ring can snap half a pixel off-center in normal
 flow even when computed geometry is symmetric.
 
-Also run `bun packages-presets/preset-shortcuts/tests/browser-boundaries.ts`
+Also run `bun packages-presets/preset-shortcut/tests/browser-boundaries.ts`
 and open its URL for self/nested direction and nested part-ownership checks.
 Its results cover select, badge, breadcrumb, tooltip, steps, timeline, chat,
 swap, and side-card media using actual computed CSS.
 
 For Standard's global reset, run
 `bun packages-presets/preset-standard/tests/preflight-browser.ts`. Its browser
-checks cover native elements, utility overrides, prose/Shortcuts composition,
+checks cover native elements, utility overrides, prose/Shortcut composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
 For long-form typography, run
-`bun packages-presets/preset-shortcuts/tests/prose-browser.ts`. Check its results
+`bun packages-presets/preset-shortcut/tests/prose-browser.ts`. Check its results
 in Chromium and WebKit at desktop and narrow widths. It covers semantic utility
 overrides, nested exclusions, code scrolling, media proportions, tables,
 Chinese glyph/measure/refinement order, ruby, vertical code and RTL quotations.
