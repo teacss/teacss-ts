@@ -64,13 +64,13 @@ const rows = [
   ]),
   specimenRow("placement", [
     {
-      caption: "tooltip-content--top · tooltip-content--bottom · tooltip-content--start · tooltip-content--end — Logical placement around an anchor",
+      caption: "tooltip-content--top · tooltip-content--bottom · tooltip-content--inline-start · tooltip-content--inline-end — Logical placement around an anchor",
       node: (
         <>
           <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-top", label: "top anchor", message: "above", placement: "tooltip-content--top" })}</Canvas>
           <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-bottom", label: "bottom anchor", message: "below", placement: "tooltip-content--bottom" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-start", label: "start anchor", message: "before", placement: "tooltip-content--start" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-end", label: "end anchor", message: "after", placement: "tooltip-content--end" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-start", label: "start anchor", message: "before", placement: "tooltip-content--inline-start" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-end", label: "end anchor", message: "after", placement: "tooltip-content--inline-end" })}</Canvas>
         </>
       ),
     },
@@ -92,7 +92,7 @@ const rows = [
       node: (
         <div dir="rtl">
           <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-top", label: "فوق", message: "still centred", placement: "tooltip-content--top" })}</Canvas>
-          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", message: "now on the right", placement: "tooltip-content--start" })}</Canvas>
+          <Canvas className={SLOT}>{renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", message: "now on the right", placement: "tooltip-content--inline-start" })}</Canvas>
         </div>
       ),
     },

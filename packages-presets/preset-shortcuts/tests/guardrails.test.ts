@@ -112,8 +112,8 @@ const COMPONENT_MODIFIER_RENAMES = {
   "toast-bottom": "toast--bottom",
   "tooltip-top": "tooltip-content--top",
   "tooltip-bottom": "tooltip-content--bottom",
-  "tooltip-inline-start": "tooltip-content--start",
-  "tooltip-inline-end": "tooltip-content--end",
+  "tooltip-inline-start": "tooltip-content--inline-start",
+  "tooltip-inline-end": "tooltip-content--inline-end",
   "tooltip-motion": "tooltip-content--motion",
   "textarea-autosize": "textarea--autosize",
 } as const;

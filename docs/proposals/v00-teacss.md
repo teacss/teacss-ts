@@ -628,8 +628,8 @@ Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 
 Tooltip uses `tooltip-content--top`, `tooltip-content--bottom`,
-`tooltip-content--start`, and `tooltip-content--end`. Start/end still mean
-the logical inline axis; the previous `--inline-start`/`--inline-end` tooltip
+`tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow
+the logical inline axis; the previous `--start`/`--end` tooltip
 names no longer generate CSS.
 
 Dropdown, collapse, chat, swap, and side-card modifiers target directly owned

@@ -16,8 +16,8 @@ Structural classes include `hstack`, `card`, `card-header`, and `card--side`:
 Enable Standard explicitly. Use only confirmed catalogue names; arbitrary
 component-like words emit nothing.
 
-Use full words after `--`: `carousel--vertical`, `tooltip-content--start`,
-`tooltip-content--end`. Tooltip start/end follow the inline axis and mirror in RTL.
+Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
+`tooltip-content--inline-end`. Inline placements mirror in RTL.
 
 Singular bases name families; plural bases compose multiple instances.
 
