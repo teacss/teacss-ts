@@ -20,6 +20,18 @@ const EXPLICIT_DIRECTION_MODIFIERS = [
   "indicator-item--bottom",
   "join--block",
   "menu--horizontal",
+  "popover-content--block-start",
+  "popover-content--block-start-inline-start",
+  "popover-content--block-start-inline-end",
+  "popover-content--inline-end",
+  "popover-content--inline-end-block-start",
+  "popover-content--inline-end-block-end",
+  "popover-content--block-end",
+  "popover-content--block-end-inline-start",
+  "popover-content--block-end-inline-end",
+  "popover-content--inline-start",
+  "popover-content--inline-start-block-start",
+  "popover-content--inline-start-block-end",
   "range--vertical",
   "sheet--block-start",
   "sheet--inline-end",
@@ -55,6 +67,18 @@ const ABBREVIATED_DIRECTION_MODIFIERS = [
   "indicator-item--b",
   "join--c",
   "menu--a",
+  "popover-content--u",
+  "popover-content--us",
+  "popover-content--ue",
+  "popover-content--e",
+  "popover-content--eu",
+  "popover-content--en",
+  "popover-content--n",
+  "popover-content--ns",
+  "popover-content--ne",
+  "popover-content--s",
+  "popover-content--su",
+  "popover-content--sn",
   "range--y",
   "sheet--u",
   "sheet--e",
@@ -73,26 +97,9 @@ const ABBREVIATED_DIRECTION_MODIFIERS = [
   "tooltip-content--e",
 ];
 
-test("component direction modifiers other than popover use explicit words", () => {
+test("component direction modifiers use explicit words", () => {
   expect(shortcutNames.filter((name) => EXPLICIT_DIRECTION_MODIFIERS.includes(name)).sort()).toEqual(EXPLICIT_DIRECTION_MODIFIERS);
   expect(shortcutNames.filter((name) => ABBREVIATED_DIRECTION_MODIFIERS.includes(name))).toEqual([]);
   expect(shortcutNames.includes("tooltip-content--start")).toEqual(false);
   expect(shortcutNames.includes("tooltip-content--end")).toEqual(false);
-});
-
-test("popover placements use only Standard's compact logical directions", () => {
-  expect(shortcutNames.filter((name) => name.startsWith("popover-content--")).sort()).toEqual([
-    "popover-content--e",
-    "popover-content--en",
-    "popover-content--eu",
-    "popover-content--n",
-    "popover-content--ne",
-    "popover-content--ns",
-    "popover-content--s",
-    "popover-content--sn",
-    "popover-content--su",
-    "popover-content--u",
-    "popover-content--ue",
-    "popover-content--us",
-  ]);
 });

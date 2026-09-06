@@ -620,14 +620,10 @@ CSS properties, and `corner:*` remain unchanged.
 `@teacss/preset-shortcuts` is an optional catalogue of bare structural
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.
-Component modifiers generally use complete descriptive words after `--`, for
-example `carousel--vertical` and `sheet--block-start`. Popover placements use
-Standard's compact logical directions: `u` (block-start), `n` (block-end),
-`s` (inline-start), and `e` (inline-end). The twelve `popover-content--` suffixes
-are `u`, `us`, `ue`, `e`, `eu`, `en`, `n`, `ns`, `ne`, `s`, `su`, and `sn`.
-The first letter selects the side and the optional second letter selects
-cross-axis alignment. Generated logical placement and collision flipping are
-unchanged; previous long-form popover suffixes no longer generate CSS.
+Component modifiers use complete descriptive words after `--`, for example
+`carousel--vertical`, `sheet--block-start`, and
+`popover-content--block-start-inline-end`; Standard's compact direction values
+remain specific to atomic utility syntax.
 Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 

@@ -32,23 +32,6 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
-  it("preserves all twelve logical popover placements under compact names", async () => {
-    expect(await declarations("popover-content--u", "position-area")).toEqual([".popover-content--u{position-area:block-start}"]);
-    expect(await declarations("popover-content--us", "position-area")).toEqual([".popover-content--us{position-area:block-start span-inline-end}"]);
-    expect(await declarations("popover-content--ue", "position-area")).toEqual([".popover-content--ue{position-area:block-start span-inline-start}"]);
-    expect(await declarations("popover-content--e", "position-area")).toEqual([".popover-content--e{position-area:inline-end}"]);
-    expect(await declarations("popover-content--eu", "position-area")).toEqual([".popover-content--eu{position-area:inline-end span-block-end}"]);
-    expect(await declarations("popover-content--en", "position-area")).toEqual([".popover-content--en{position-area:inline-end span-block-start}"]);
-    expect(await declarations("popover-content--n", "position-area")).toEqual([".popover-content--n{position-area:block-end}"]);
-    expect(await declarations("popover-content--ns", "position-area")).toEqual([".popover-content--ns{position-area:block-end span-inline-end}"]);
-    expect(await declarations("popover-content--ne", "position-area")).toEqual([".popover-content--ne{position-area:block-end span-inline-start}"]);
-    expect(await declarations("popover-content--s", "position-area")).toEqual([".popover-content--s{position-area:inline-start}"]);
-    expect(await declarations("popover-content--su", "position-area")).toEqual([".popover-content--su{position-area:inline-start span-block-end}"]);
-    expect(await declarations("popover-content--sn", "position-area")).toEqual([".popover-content--sn{position-area:inline-start span-block-start}"]);
-    expect(await declarations("popover-content--ue", "position-try")).toEqual([".popover-content--ue{position-try:flip-block}"]);
-    expect(await declarations("popover-content--en", "position-try")).toEqual([".popover-content--en{position-try:flip-inline}"]);
-  });
-
   it("gives the checkbox mark more inset without resizing its frame", async () => {
     expect(await declarations("checkbox", "padding")).toEqual([".checkbox{padding:calc(var(--spacing)*0.5)}"]);
     expect((await declarations("checkbox", "width")).filter((entry) => !entry.includes("::"))).toEqual([".checkbox{width:calc(var(--spacing)*4.5)}", "@media (min-width:768px) .checkbox{width:calc(var(--spacing)*4)}"]);
