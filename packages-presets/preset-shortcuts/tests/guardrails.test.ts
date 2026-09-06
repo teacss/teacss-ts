@@ -42,6 +42,7 @@ const COMMON_SHORTCUT_NAMES = [
   "transition-opacity",
   "transition-shadow",
   "transition-transform",
+  "icon-crossfade",
   "truncate",
   "skeleton",
   "chevron-up",
@@ -124,7 +125,7 @@ const COMMON_SHORTCUT_FILES = {
   "layout.ts": { entries: layoutShortcuts, expected: ["hstack", "vstack", "centered", "inline-centered"] },
   "reset.ts": { entries: resetShortcuts, expected: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"] },
   "skeleton.ts": { entries: skeletonShortcuts, expected: ["skeleton"] },
-  "transition.ts": { entries: transitionShortcuts, expected: ["transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] },
+  "transition.ts": { entries: transitionShortcuts, expected: ["icon-crossfade", "transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] },
   "typography.ts": { entries: typographyShortcuts, expected: ["truncate"] },
 } as const;
 

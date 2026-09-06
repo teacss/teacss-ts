@@ -617,6 +617,11 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+Commons exposes `icon-crossfade`: non-shrinking, non-interactive flex presentation
+with 300ms opacity/scale transitions only under `motion-safe`. It owns no icon
+size, stacking, opacity/scale state, palette or runtime attributes. Existing Swap
+behavior is unchanged; consuming controls own names and state semantics.
+
 `dropdown-panel--popover` requires `dropdown-panel` on the same element, resets
 margin/inset, fixes position and displays a grid only at `:popover-open`.
 `dropdown-panel--floating` requires the same base, displays a grid and hides at

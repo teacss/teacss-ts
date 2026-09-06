@@ -135,6 +135,12 @@ use `aria-hidden="true"`; colors and control sizes remain consumer-owned.
 
 ### Convention
 
+`icon-crossfade` supplies a non-shrinking, non-interactive icon layer with 300ms
+opacity/scale transitions only under `motion-safe`. Consumers supply icon size,
+stacking and state values; gate scale poses with `@motion-safe` too. Put accessible
+names/state on the controlling button and hide decorative icon stacks from AT.
+It does not read copied/error/theme attributes or replace the existing `swap` API.
+
 `dropdown-panel dropdown-panel--popover` is a native `popover` surface: hidden
 until `:popover-open`, fixed position, zero margin and automatic insets. Supply
 placement/anchoring yourself, matching `.dropdown-panel` specificity for utility
@@ -367,7 +373,7 @@ layout        hstack inline-hstack vstack centered inline-centered scroll-x scro
 overlay       overlay-bounds
 reset         reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
-transition    transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
+transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 typography    text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit truncate
 ```
 

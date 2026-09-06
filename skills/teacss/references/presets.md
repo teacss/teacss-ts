@@ -42,6 +42,9 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`icon-crossfade`: motion-safe opacity/scale transitions. Supply size, stacking,
+states and control labels; hide decorative icons. Gate scale poses with `@motion-safe`.
+
 `dropdown-panel` accepts either `dropdown-panel--popover` (native `popover`,
 fixed position, reset insets/margin) or `dropdown-panel--floating` (`hidden`,
 no position). Supply placement and runtime behavior; never combine modes or
@@ -129,13 +132,7 @@ Names accept case-insensitive kebab-case or camelCase; prefer kebab.
 `icon:lucide-bar-chart-3` and `icon:lucide-barChart3` resolve identically;
 partial re-hyphenations such as `icon:lucide-bar-chart3` emit nothing.
 
-The CSS helper receives the raw qualified value:
-
-```css
-.logo {
-  background-image: icon("lucide-sun");
-}
-```
+CSS helper: `background-image: icon("lucide-sun");` uses the raw qualified name.
 
 ## Code mockups
 
@@ -157,12 +154,8 @@ figures, media, captions and tables. Consumers own colors.
 
 Standalone `prose-hans` / `prose-hant` include that baseline plus SC/TC fonts,
 glyphs, Han spacing, punctuation, strict breaking, justification, ruby and 36em
-measure. All prose roots use `overflow-wrap:anywhere`. Set `lang`; no conversion.
-
-```html
-<article lang="zh-Hans" class="prose-hans">...</article>
-<article lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">...</article>
-```
+measure. All prose roots use `overflow-wrap:anywhere`. Set `lang="zh-Hans"` /
+`lang="zh-Hant"`; no conversion. Use `writing-mode:vertical-rl` for vertical text.
 
 Direction uses ordinary utilities; logical spacing follows it. Chinese code
 stays `horizontal-tb`, separated by physical margins in either flow. Put vertical
