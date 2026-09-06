@@ -113,6 +113,26 @@ Existing `avatars` retains its border geometry. A trailing `+3` reuses `avatar`
 with a meaningful accessible label; there is no separate count alias or size API.
 Match the `.avatars` condition when overriding the modifier's child rules.
 
+### Toolbar structure
+
+`toolbar` is a bordered, padded horizontal flex container with local horizontal
+scrolling. `toolbar-group` keeps related controls together without shrinking.
+Verify focus scrolling in target browsers: partially visible controls may need
+consumer-owned `scrollIntoView({ block: "nearest", inline: "nearest" })`, as the
+specimen demonstrates. Root scroll padding matches its padding to leave space
+for native focus outlines; keep both aligned when customizing spacing.
+Put `toolbar-separator` directly inside its owning toolbar and supply its border
+color. `toolbar toolbar--vertical` stacks groups and rotates only its direct
+separators to horizontal rules; nested toolbars keep their own orientation.
+Groups remain horizontal in either orientation. Vertical layout does not impose
+scrolling or height limits; consumers must accommodate wide groups on small screens.
+
+These classes do not create ARIA roles, roving focus, arrow-key navigation or
+selection state. Use a named fieldset for ordinary controls with native Tab order,
+as the specimen does. Only add `role="toolbar"` when the application implements
+the corresponding keyboard model and orientation semantics. Decorative separators
+use `aria-hidden="true"`; colors and control sizes remain consumer-owned.
+
 ### Convention
 
 ```txt
@@ -391,6 +411,7 @@ tabs          tabs tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
 toggle        toggle
+toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
 tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
 ```

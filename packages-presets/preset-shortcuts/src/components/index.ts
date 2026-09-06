@@ -51,6 +51,7 @@ import { tabsShortcuts } from "./tabs";
 import { timelineShortcuts } from "./timeline";
 import { toastShortcuts } from "./toast";
 import { toggleShortcuts } from "./toggle";
+import { toolbarShortcuts } from "./toolbar";
 import { tooltipShortcuts } from "./tooltip";
 import { treeShortcuts } from "./tree";
 
@@ -107,6 +108,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...timelineShortcuts,
   ...toastShortcuts,
   ...toggleShortcuts,
+  ...toolbarShortcuts,
   ...tooltipShortcuts,
   ...treeShortcuts,
 ];

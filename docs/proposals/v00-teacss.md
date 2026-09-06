@@ -617,6 +617,14 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`toolbar`, `toolbar-group`, `toolbar-separator` and `toolbar--vertical` provide
+palette-free toolbar geometry. Horizontal roots scroll locally with matching
+padding/scroll padding; groups retain
+intrinsic widths. Vertical roots stack groups, and only direct separators change
+border axes. Nested horizontal toolbars retain their own axis. Consumers own
+labels, control state, keyboard navigation and wide-group handling in vertical
+layouts; the preset does not imply an ARIA toolbar interaction model.
+
 Avatar exposes `avatar-image` for explicit fill/crop/layering and
 `data-avatar-hidden` presentation; existing descendant image styling is unchanged.
 `avatars--ring` opts direct avatar children into a 2px palette-free outer shadow

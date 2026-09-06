@@ -11,14 +11,12 @@ Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
 @teacss;
 ```
 
-Enable Standard explicitly. Standard alone does not provide `card`, `btn` or
-`hstack`. Do not infer arbitrary component names from those examples.
+Enable Standard explicitly; it alone lacks `card`, `btn`, `hstack`.
+Do not invent component names.
 
-Names follow `block`, `block-part`, `block--modifier`; a modifier needs its
-base on the same element. `card-header` belongs inside `card`, whereas
-`card card--side` changes the card itself. Use singular `breadcrumb`;
-`frame` with `frame-side` / `frame-main` replaces `rail` and has a default
-`--frame-offset` of `0px`.
+Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
+modifiers share their element (`card card--side`). Use singular `breadcrumb`.
+`frame`, `frame-side`, `frame-main` replace `rail`; `--frame-offset` defaults to `0px`.
 
 Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
@@ -44,10 +42,17 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
-`avatar-image` fills/crops over `avatar-fallback`; consumers set `data-avatar-hidden`
-after load/error. `avatars avatars--ring` uses outer rings on direct avatars;
-supply `shadow-outline-color:$color-background@[&_>_.avatar]`. Default borders stay.
-Use `avatar` for a labelled count chip; no count alias.
+`toolbar` scrolls horizontally; `toolbar-group` does not shrink.
+`toolbar toolbar--vertical` stacks groups and turns direct `toolbar-separator`
+borders horizontal, isolating nested toolbars. Supply border colors.
+Use named native groups; `role="toolbar"` requires keyboard/focus logic.
+Groups stay horizontal; accommodate wide content in vertical layouts.
+Verify focus scrolling; use `scrollIntoView` for partially clipped controls.
+
+`avatar-image` fills/crops over `avatar-fallback`; set `data-avatar-hidden` after
+load/error. `avatars avatars--ring` adds direct-avatar outer rings; color with
+`shadow-outline-color:$color-background@[&_>_.avatar]`. Default borders stay.
+Count chips reuse labelled `avatar`.
 
 `focus-ring`: native 2px keyboard outline/offset; add `focus-ring--flat` (0px)
 or `focus-ring--inset` (-2px). Verify custom colors in forced colors too.
@@ -59,10 +64,9 @@ only when supported and motion-safe; never combine with `collapse`/`collapse-fol
 `--block-end` appended. Inline edges mirror in RTL. Keep DOM/tab order and
 native focus; use a div for interactive addons. Override root via `p:2@[.input-shell&]`.
 
-Classes do not create labels, update ARIA, manage focus or implement keyboard
-navigation. Prefer native controls. For custom tabs, menus and dialogs, supply
-the appropriate state and keyboard model; bounding an overlay does not provide
-collision avoidance or initial/return focus.
+Classes do not supply labels, ARIA, focus or keyboard logic. Prefer native controls;
+custom tabs, menus and dialogs need state and keyboard models. Overlay bounds
+do not provide collision avoidance or initial/return focus.
 
 `tree > tree-item > tree-disclosure > tree-summary + tree-branch` uses
 `ul > li > details > summary + ul`, with `role="list"`, not `tree`.
@@ -73,10 +77,9 @@ and outside forced colors; `multiple`/`size` opt out. Label it, keep native stat
 and explicit option values. Optional `button > selectedcontent` truncates;
 verify reset synchronization in target browsers or omit this optional markup.
 
-Use native `disabled` for unavailable controls. Use `aria-disabled="true"`
-when retaining focus is intentional, then prevent activation/value changes in
-code without blocking Tab or Shift+Tab. A read-only text field still submits
-its value; enforce submission policy separately. CSS alone cannot disable it.
+Prefer native `disabled`. With `aria-disabled="true"`, block activation/value
+changes in code, not Tab/Shift+Tab. Read-only fields still submit; enforce
+submission policy separately. CSS cannot disable controls.
 
 ### Programmatic installation
 
@@ -98,8 +101,8 @@ Keep cells gapless and unspanned for shared lines. In the section/content pair,
 a first grid omits its top rule; a last grid overlaps the section bottom by 1px.
 Standalone grids keep their top rule. Supply palette, typography and text wrapping.
 
-`frame` arranges a side region and main region; `site` aligns whole-page
-sections. Compose with existing `hero`, `navbar` or `footer` structures as needed.
+`frame` arranges side/main regions; `site` aligns page sections. Compose with
+`hero`, `navbar` or `footer`.
 
 ## Icons
 

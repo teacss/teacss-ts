@@ -1,0 +1,59 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { createGenerator, type Preset } from "@teacss/core";
+import { presetStandard, type Theme } from "@teacss/preset-standard";
+import { presetShortcuts } from "../src";
+
+const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetShortcuts()] });
+
+test("toolbar confines horizontal overflow and leaves palette and focus to consumers", async () => {
+  const { css, matched } = await generator.generate("toolbar", { preflights: false });
+  expect(matched.has("toolbar")).toEqual(true);
+  expect(css.includes("display:flex")).toEqual(true);
+  expect(css.includes("flex-direction:row")).toEqual(true);
+  expect(css.includes("min-inline-size:calc(var(--spacing) * 0)")).toEqual(true);
+  expect(css.includes("overflow-x:auto")).toEqual(true);
+  expect(css.includes("scroll-padding:calc(var(--spacing) * 1)")).toEqual(true);
+  expect(css.includes("border-color:")).toEqual(false);
+  expect(css.includes("background-color:")).toEqual(false);
+  expect(css.includes("outline:none")).toEqual(false);
+});
+
+test("toolbar groups keep their intrinsic control widths", async () => {
+  const { css, matched } = await generator.generate("toolbar-group", { preflights: false });
+  expect(matched.has("toolbar-group")).toEqual(true);
+  expect(css.includes("display:flex")).toEqual(true);
+  expect(css.includes("flex-shrink:0")).toEqual(true);
+  expect(css.includes("gap:calc(var(--spacing) * 1)")).toEqual(true);
+});
+
+test("vertical toolbar requires its base and does not reverse DOM order", async () => {
+  const { css, matched } = await generator.generate("toolbar--vertical", { preflights: false });
+  expect(matched.has("toolbar--vertical")).toEqual(true);
+  expect(css.includes(".toolbar.toolbar--vertical{")).toEqual(true);
+  expect(css.includes("flex-direction:column")).toEqual(true);
+  expect(css.includes("align-items:stretch")).toEqual(true);
+  expect(css.includes("overflow-x:visible")).toEqual(true);
+  expect(css.includes("reverse")).toEqual(false);
+});
+
+test("toolbar separators change logical border axes only for their direct owner", async () => {
+  const { css, matched } = await generator.generate("toolbar-separator", { preflights: false });
+  expect(matched.has("toolbar-separator")).toEqual(true);
+  expect(css.includes("border-inline-start-width:1px")).toEqual(true);
+  expect(css.includes(".toolbar.toolbar--vertical > .toolbar-separator{")).toEqual(true);
+  expect(css.includes("border-inline-start-width:0px")).toEqual(true);
+  expect(css.includes("border-block-start-width:1px")).toEqual(true);
+  expect(css.includes(".toolbar.toolbar--vertical .toolbar-separator")).toEqual(false);
+  expect(css.includes("flex-basis:1px")).toEqual(true);
+  expect(css.includes("pointer-events:none")).toEqual(true);
+  expect(css.includes("border-color:")).toEqual(false);
+});
+
+test("toolbar specimen owns focus scrolling and keeps native control semantics", () => {
+  const story = readFileSync(new URL("../../../stories/shortcuts/components/toolbar.stories.tsx", import.meta.url), "utf8");
+  expect(story.includes("<fieldset")).toEqual(true);
+  expect(story.includes("onFocusCapture=")).toEqual(true);
+  expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
+  expect(story.includes('role="toolbar"')).toEqual(false);
+});
