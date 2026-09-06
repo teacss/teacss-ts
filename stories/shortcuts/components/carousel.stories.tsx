@@ -22,7 +22,7 @@ function CarouselDemo({ vertical = false }: { vertical?: boolean }) {
   };
 
   return (
-    <div className={vertical ? "carousel-root w:[12rem]" : "carousel-root w:[24rem] max-w:100%"}>
+    <div className={vertical ? "carousel-root w:[12rem] m-y:12" : "carousel-root w:[24rem] max-w:100%"}>
       <button aria-controls={trackId} aria-label="Previous slide" className={`carousel-control ${vertical ? "carousel-control--top" : "carousel-control--start"} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(-1)} type="button">
         {vertical ? "↑" : "‹"}
       </button>

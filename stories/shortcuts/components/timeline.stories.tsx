@@ -7,35 +7,38 @@ const MUTED = "text-caption text-color:$color-muted-foreground";
 const rows = [
   specimenRow("composition", [
     {
-      caption: "timeline · timeline-item · timeline-start · timeline-middle · timeline-end — A horizontal ordered timeline",
+      caption: "timeline · timeline-item · timeline-start · timeline-middle · timeline-end — A horizontal ordered timeline; focus it and use the arrow keys to scroll on narrow screens",
       node: (
-        <ol className="timeline max-w:100%">
-          <li className="timeline-item">
-            <div className={`timeline-start ${MUTED}`}>2021</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
-            </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>First commit</div>
-            <hr className={RULE} role="presentation" />
-          </li>
-          <li className="timeline-item">
-            <hr className={RULE} role="presentation" />
-            <div className={`timeline-start ${MUTED}`}>2023</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
-            </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>Public beta</div>
-            <hr className={RULE} role="presentation" />
-          </li>
-          <li className="timeline-item">
-            <hr className={RULE} role="presentation" />
-            <div className={`timeline-start ${MUTED}`}>2025</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
-            </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>1.0</div>
-          </li>
-        </ol>
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the labelled scroll region needs keyboard access to off-screen events.
+        <section aria-label="Release milestones" className="scroll-x max-w:100% p:1" tabIndex={0}>
+          <ol className="timeline">
+            <li className="timeline-item">
+              <div className={`timeline-start ${MUTED}`}>2021</div>
+              <div className={`timeline-middle ${tone.accent}`}>
+                <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+              </div>
+              <div className={`timeline-end timeline-box ${tone.card}`}>First commit</div>
+              <hr className={RULE} role="presentation" />
+            </li>
+            <li className="timeline-item">
+              <hr className={RULE} role="presentation" />
+              <div className={`timeline-start ${MUTED}`}>2023</div>
+              <div className={`timeline-middle ${tone.accent}`}>
+                <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+              </div>
+              <div className={`timeline-end timeline-box ${tone.card}`}>Public beta</div>
+              <hr className={RULE} role="presentation" />
+            </li>
+            <li className="timeline-item">
+              <hr className={RULE} role="presentation" />
+              <div className={`timeline-start ${MUTED}`}>2025</div>
+              <div className={`timeline-middle ${tone.accent}`}>
+                <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+              </div>
+              <div className={`timeline-end timeline-box ${tone.card}`}>1.0</div>
+            </li>
+          </ol>
+        </section>
       ),
     },
   ]),

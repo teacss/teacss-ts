@@ -1,4 +1,4 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Indicator placement composes one logical inline axis with one block axis. */
@@ -45,16 +45,21 @@ const rows = [
   ]),
   specimenRow("nine positions", [
     {
-      caption: "block and inline modifiers compose into nine positions",
+      caption: "block and inline modifiers compose into nine positions; focus the diagram and use the arrow keys to scroll on narrow screens",
       node: (
-        <div className="indicator" id="indicator-positions">
-          {POSITIONS.map((position) => (
-            <span aria-hidden="true" className={`indicator-item badge ${position.classes} ${MARK}`} key={position.label}>
-              {position.label}
-            </span>
-          ))}
-          <div className={`${SURFACE} w:[16rem] h:[8rem]`}>content</div>
-        </div>
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the labelled placement diagram scrolls by keyboard without compressing its labels.
+        <section aria-label="Indicator positions" className="scroll-x max-w:100%" tabIndex={0}>
+          <Canvas className="w:max p-x:14 p-y:4">
+            <div className="indicator" id="indicator-positions">
+              {POSITIONS.map((position) => (
+                <span aria-hidden="true" className={`indicator-item badge ${position.classes} ${MARK}`} key={position.label}>
+                  {position.label}
+                </span>
+              ))}
+              <div className={`${SURFACE} w:[16rem] h:[8rem]`}>content</div>
+            </div>
+          </Canvas>
+        </section>
       ),
     },
   ]),
