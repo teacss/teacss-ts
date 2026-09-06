@@ -32,6 +32,15 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("centers the radio dot at paint time without changing its responsive inset", async () => {
+    expect(await declarations("radio", "position")).toEqual([".radio::before{position:absolute}", ".radio{position:relative}"]);
+    expect(await declarations("radio", "top")).toEqual([".radio::before{top:50%}"]);
+    expect(await declarations("radio", "inset-inline-start")).toEqual([".radio::before{inset-inline-start:50%}"]);
+    expect(await declarations("radio", "translate")).toEqual([".radio::before{translate:-50% -50%}", ".radio:where(:dir(rtl))::before{translate:50% -50%}"]);
+    expect((await declarations("radio", "width")).filter((entry) => entry.includes("::before"))).toEqual([".radio::before{width:calc(100% - var(--spacing)*2)}", "@media (min-width:768px) .radio::before{width:calc(100% - var(--spacing)*1.75)}"]);
+    expect((await declarations("radio", "height")).filter((entry) => entry.includes("::before"))).toEqual([".radio::before{height:calc(100% - var(--spacing)*2)}", "@media (min-width:768px) .radio::before{height:calc(100% - var(--spacing)*1.75)}"]);
+  });
+
   it("resolves directional decorations from the subject rather than a dir ancestor", async () => {
     expect((await declarations("select", "background-position")).some((entry) => entry.startsWith(".select:where(:dir(rtl)){"))).toEqual(true);
     expect((await declarations("badge--link", "--T-translate-x")).some((entry) => entry.startsWith(".badge--link:where(:dir(rtl))::before{"))).toEqual(true);

@@ -7,6 +7,12 @@ import { presetShortcuts } from "../src";
 const markup = `
 <h1>Shortcuts browser regressions</h1>
 <section>
+  <label>Radio <input id="radio-dot" type="radio" checked class="radio bg-color:current@::before"></label>
+  <label>RTL radio <input id="radio-rtl-dot" dir="rtl" type="radio" checked class="radio bg-color:current@::before"></label>
+  <label>Resized radio <input id="radio-wide-dot" type="radio" checked class="radio w:8 h:8 border-width:2 bg-color:current@::before"></label>
+  <button id="radio-aria-dot" type="button" role="radio" aria-label="ARIA radio" aria-checked="true" class="radio bg-color:current@::before"></button>
+</section>
+<section>
   <label>Default <input id="default" type="checkbox" checked class="toggle bg-color:current@::before"></label>
   <label>Wide <input id="wide" type="checkbox" checked class="toggle w:16 bg-color:current@::before"></label>
   <label>Tall <input id="tall" type="checkbox" checked class="toggle w:20 h:8 border-width:2 bg-color:current@::before"></label>
@@ -70,6 +76,22 @@ function checkBrowser() {
   const check = (name: string, passed: boolean) => results.push({ name, passed });
   const forcedColors = matchMedia("(forced-colors: active)").matches;
 
+  function radioCentered(id: string) {
+    const control = style(id);
+    const dot = style(id, "::before");
+    const innerWidth = Number.parseFloat(control.width) - Number.parseFloat(control.borderLeftWidth) - Number.parseFloat(control.borderRightWidth);
+    const innerHeight = Number.parseFloat(control.height) - Number.parseFloat(control.borderTopWidth) - Number.parseFloat(control.borderBottomWidth);
+    return (
+      dot.position === "absolute" &&
+      dot.translate === (control.direction === "rtl" ? "50% -50%" : "-50% -50%") &&
+      dot.scale === "1" &&
+      Math.abs(Number.parseFloat(dot.insetInlineStart) - innerWidth / 2) < 0.1 &&
+      Math.abs(Number.parseFloat(dot.top) - innerHeight / 2) < 0.1 &&
+      Math.abs(Number.parseFloat(dot.width) - (innerWidth - Number.parseFloat(control.paddingLeft) * 2)) < 0.1 &&
+      Math.abs(Number.parseFloat(dot.height) - (innerHeight - Number.parseFloat(control.paddingTop) * 2)) < 0.1
+    );
+  }
+
   // Computed translate retains percentages. Resolve its linear px/% terms
   // against the thumb's reference box to measure the painted end gap.
   function thumbTravel(id: string) {
@@ -91,10 +113,14 @@ function checkBrowser() {
   }
 
   if (forcedColors) {
+    check("radio restores native forced-color appearance", style("radio-dot").appearance === "auto" && style("radio-dot", "::before").display === "none");
     check("native checked fallback", style("default").appearance === "auto" && style("default", "::before").display === "none");
     check("native unchecked fallback", style("off").appearance === "auto" && style("off", "::before").display === "none");
     check("ARIA thumb remains outlined", style("switch-on", "::before").borderTopWidth === "1px" && style("switch-off", "::before").borderTopWidth === "1px");
   } else {
+    check("radio dot stays centered with its responsive inset", radioCentered("radio-dot"));
+    check("RTL radio dot stays centered", radioCentered("radio-rtl-dot"));
+    check("resized radio dot follows its control and border", radioCentered("radio-wide-dot"));
     check("default thumb reaches end", reachesEnd("default"));
     check("wide thumb reaches end", reachesEnd("wide"));
     check("height and border overrides", reachesEnd("tall"));
@@ -102,6 +128,7 @@ function checkBrowser() {
     check("nested LTR thumb reaches end", reachesEnd("nested-ltr") && thumbTravel("nested-ltr") > 0);
     check("unchecked thumb stays at start", thumbTravel("off") === 0);
   }
+  check("ARIA radio dot stays centered", radioCentered("radio-aria-dot"));
   check("ARIA checked thumb reaches end", reachesEnd("switch-on"));
   check("ARIA unchecked thumb stays at start", thumbTravel("switch-off") === 0);
   check("indicator self RTL", style("indicator-self").translate === "-50% -50%");

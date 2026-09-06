@@ -642,6 +642,9 @@ Toggle thumb travel follows the actual track width through an inline-size query
 container; width/height utilities may resize its definite dimensions while its
 zero padding and fixed thumb gaps remain intact. Forced colors restore native
 input appearance and preserve an outlined thumb for non-native switches.
+Radio dots use absolute, translated centering so odd-sized dots remain visually
+concentric with their outer rings. The existing responsive inset, consumer-owned
+dot color, checked-state scale, and native forced-colors fallback are preserved.
 Compound modifier selectors require an equal-specificity utility condition to
 override them, such as `flex-direction:column@[.card&]` with `card card--side`.
 

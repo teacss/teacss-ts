@@ -48,6 +48,10 @@ resizing, RTL, nested components, and conditional overrides. Repeat with
 DevTools' forced-colors emulation enabled and reload; native checked marks and
 outlined non-native toggle thumbs must remain visible. This browser check is
 manual and complements, rather than runs inside, `bun run verify`.
+Check the radio specimens in WebKit as well, below and above the 768px
+breakpoint. Compare the painted dot and ring centers, not only their layout
+boxes: a 7px dot inside a 16px ring can snap half a pixel off-center in normal
+flow even when computed geometry is symmetric.
 
 Also run `bun packages-presets/preset-shortcuts/tests/browser-boundaries.ts`
 and open its URL for self/nested direction and nested part-ownership checks.
