@@ -645,6 +645,8 @@ input appearance and preserve an outlined thumb for non-native switches.
 Radio dots use absolute, translated centering so odd-sized dots remain visually
 concentric with their outer rings. The existing responsive inset, consumer-owned
 dot color, checked-state scale, and native forced-colors fallback are preserved.
+Checkbox marks use a half-spacing-unit inset (2px at the default scale),
+keeping the tick clear of the border without changing the 18px/16px frame.
 Compound modifier selectors require an equal-specificity utility condition to
 override them, such as `flex-direction:column@[.card&]` with `card card--side`.
 

@@ -9,7 +9,7 @@ export const checkboxShortcuts: CustomShortcut[] = [
       "h:4.5",
       "w:4@sm",
       "h:4@sm",
-      "p:0.25",
+      "p:0.5",
       "rd:2x",
       "border-width:1",
       "content:empty@::before",

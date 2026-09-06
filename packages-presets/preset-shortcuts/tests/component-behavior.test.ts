@@ -32,6 +32,12 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("gives the checkbox mark more inset without resizing its frame", async () => {
+    expect(await declarations("checkbox", "padding")).toEqual([".checkbox{padding:calc(var(--spacing)*0.5)}"]);
+    expect((await declarations("checkbox", "width")).filter((entry) => !entry.includes("::"))).toEqual([".checkbox{width:calc(var(--spacing)*4.5)}", "@media (min-width:768px) .checkbox{width:calc(var(--spacing)*4)}"]);
+    expect((await declarations("checkbox", "height")).filter((entry) => !entry.includes("::"))).toEqual([".checkbox{height:calc(var(--spacing)*4.5)}", "@media (min-width:768px) .checkbox{height:calc(var(--spacing)*4)}"]);
+  });
+
   it("centers the radio dot at paint time without changing its responsive inset", async () => {
     expect(await declarations("radio", "position")).toEqual([".radio::before{position:absolute}", ".radio{position:relative}"]);
     expect(await declarations("radio", "top")).toEqual([".radio::before{top:50%}"]);
