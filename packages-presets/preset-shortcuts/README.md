@@ -135,6 +135,11 @@ use `aria-hidden="true"`; colors and control sizes remain consumer-owned.
 
 ### Convention
 
+`reset-fieldset` removes margins, padding, border width and minimum inline size.
+Keep a native `fieldset` and `legend`: group naming, disabled inheritance and form
+behavior remain native. This is a visual reset, not a form-value reset; style the
+legend and spacing between controls separately.
+
 `icon-crossfade` supplies a non-shrinking, non-interactive icon layer with 300ms
 opacity/scale transitions only under `motion-safe`. Consumers supply icon size,
 stacking and state values; gate scale poses with `@motion-safe` too. Put accessible
@@ -371,7 +376,7 @@ chevron       chevron-up chevron-down chevron-left chevron-right
 control       control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
 layout        hstack inline-hstack vstack centered inline-centered scroll-x scroll-y
 overlay       overlay-bounds
-reset         reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
+reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
 transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
 typography    text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit truncate

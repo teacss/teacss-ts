@@ -87,6 +87,7 @@ JavaScript keyboard model.
 opts into four-edge device-safe padding.
 Dropdown panels support opt-in native Popover and runtime `[hidden]` modes.
 `icon-crossfade` supplies independent motion-safe icon transitions.
+`reset-fieldset` removes native group box spacing without changing form semantics.
 Its `prose`, `prose-hans`, and `prose-hant` classes cover long-form semantic
 content and Chinese typography. The separate Articles preset has been retired;
 see [Articles to Prose](docs/knowledge/articles-to-prose-migration.md).

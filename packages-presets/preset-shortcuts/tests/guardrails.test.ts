@@ -22,6 +22,7 @@ const STORIES = resolve(ROOT, "stories/shortcuts");
 const MAX_NESTING = 4;
 
 const COMMON_SHORTCUT_NAMES = [
+  "reset-fieldset",
   "reset-heading",
   "reset-list",
   "reset-button",
@@ -123,7 +124,7 @@ const COMMON_SHORTCUT_FILES = {
   "accessibility.ts": { entries: accessibilityShortcuts, expected: ["sr-only", "sr-visible"] },
   "chevron.ts": { entries: chevronShortcuts, expected: ["chevron-up", "chevron-down", "chevron-left", "chevron-right"] },
   "layout.ts": { entries: layoutShortcuts, expected: ["hstack", "vstack", "centered", "inline-centered"] },
-  "reset.ts": { entries: resetShortcuts, expected: ["reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"] },
+  "reset.ts": { entries: resetShortcuts, expected: ["reset-fieldset", "reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"] },
   "skeleton.ts": { entries: skeletonShortcuts, expected: ["skeleton"] },
   "transition.ts": { entries: transitionShortcuts, expected: ["icon-crossfade", "transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] },
   "typography.ts": { entries: typographyShortcuts, expected: ["truncate"] },

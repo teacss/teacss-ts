@@ -42,6 +42,9 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`reset-fieldset` resets group box spacing/borders, not values or semantics.
+Keep `fieldset`/`legend`; disabled inheritance stays native.
+
 `icon-crossfade`: motion-safe opacity/scale transitions. Supply size, stacking,
 states and control labels; hide decorative icons. Gate scale poses with `@motion-safe`.
 
@@ -50,17 +53,16 @@ fixed position, reset insets/margin) or `dropdown-panel--floating` (`hidden`,
 no position). Supply placement and runtime behavior; never combine modes or
 apply to `dropdown-content`. Match `.dropdown-panel` specificity for overrides.
 
-`sheet-motion` supplies `[open]` transitions without layout or slide direction;
-`sheet` already includes it. Keep native dialog state; opacity does not hide from
-accessibility. `sheet sheet--safe-area` opts into four physical safe-area paddings
-with a 2rem minimum, without changing logical placement.
+`sheet` includes standalone `sheet-motion` (`[open]` transitions, no layout).
+Keep native dialog state; opacity does not hide from accessibility.
+`sheet sheet--safe-area`: four physical safe-area paddings, minimum 2rem;
+logical placement stays unchanged.
 
 `toolbar` scrolls horizontally; `toolbar-group` does not shrink.
 `toolbar toolbar--vertical` stacks groups and turns direct `toolbar-separator`
-borders horizontal, isolating nested toolbars. Supply border colors.
-Use named native groups; `role="toolbar"` requires keyboard/focus logic.
-Groups stay horizontal; accommodate wide content in vertical layouts.
-Verify focus scrolling; use `scrollIntoView` for partially clipped controls.
+borders horizontal, isolating nested toolbars. Supply colors and keyboard/focus
+logic for `role="toolbar"`; otherwise use named native groups. Groups stay
+horizontal: accommodate wide content. Use `scrollIntoView` for clipped focus.
 
 `avatar-image` fills/crops over `avatar-fallback`; set `data-avatar-hidden` after
 load/error. `avatars avatars--ring` adds direct-avatar outer rings; color with
@@ -96,9 +98,9 @@ submission policy separately. CSS cannot disable controls.
 
 ### Programmatic installation
 
-Pair `presetShortcuts()` (`@teacss/preset-shortcuts` or
-`teacss/preset-shortcuts`) with `presetStandard()`. The direct package exports
-`shortcuts` and theme-aware `CustomShortcut`. Only used classes emit CSS.
+Pair `presetShortcuts()` from `@teacss/preset-shortcuts` or `teacss/preset-shortcuts`
+with `presetStandard()`. Direct exports: `shortcuts`, theme-aware `CustomShortcut`.
+Only used classes emit CSS.
 
 ### Site frame
 
@@ -143,8 +145,8 @@ metadata from LTR scrolling. Direct `pre > code` rows share width and a 3ch
 Supply colors and working, wrapping actions. Legacy direct `pre` still works.
 Header parts: `mockup-code-title` and `mockup-code-language`.
 
-Use unique IDs per instance. `data-prefix` displays the supplied line number;
-it is not an automatic counter. A Copy button needs an application handler.
+Use unique IDs. `data-prefix` is a supplied line number, not a counter.
+Copy buttons need handlers.
 
 ## Long-form prose
 
@@ -152,8 +154,8 @@ it is not an automatic counter. A Copy button needs an application handler.
 defaults for headings, paragraphs, links, quotations, rules, lists, code,
 figures, media, captions and tables. Consumers own colors.
 
-Standalone `prose-hans` / `prose-hant` include that baseline plus SC/TC fonts,
-glyphs, Han spacing, punctuation, strict breaking, justification, ruby and 36em
+Standalone `prose-hans` / `prose-hant` add SC/TC fonts, glyphs, Han spacing,
+punctuation, strict breaking, justification, ruby and 36em
 measure. All prose roots use `overflow-wrap:anywhere`. Set `lang="zh-Hans"` /
 `lang="zh-Hant"`; no conversion. Use `writing-mode:vertical-rl` for vertical text.
 

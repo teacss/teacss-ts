@@ -1,6 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const resetShortcuts: CustomShortcut[] = [
+  ["reset-fieldset", ["m:0", "min-inline-size:0", "p:0", "border-width:0"]],
   ["reset-heading", ["font-family:unset", "font-size:unset", "font-style:unset", "font-weight:unset", "font-stretch:unset", "line-height:unset"]],
   ["reset-list", ["list-style-type:none", "list-style-position:outside", "list-style-image:none"]],
   [
