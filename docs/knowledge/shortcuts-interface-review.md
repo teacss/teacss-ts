@@ -23,9 +23,9 @@ instruction to copy Radix APIs or its theme into this structural preset.
 
 | Domain | Evidence inspected | Result |
 | --- | --- | --- |
-| Accessibility | All source triaged; filter/menu fixtures, keyboard filter focus | Selection ownership fixed; catalogue runtime audit pending |
-| Layout | All source triaged; 30 nested/directional browser checks | Boundary fixture passed; complete narrow/zoom review pending |
-| Writing | Filter story and part of menu story read | Remaining stories and actual action outcomes pending |
+| Accessibility | All source triaged; filter/menu fixtures, keyboard filter and tab focus | Selection ownership and clipped active tab fixed; other interaction states pending |
+| Layout | All source triaged; 30 nested/directional checks; 62 stories at 320px | Initial narrow scan complete; OTP/dropdown specimens fixed; zoom/open-state review pending |
+| Writing | Filter, menu, btn, radio, tabs, OTP, dropdown and prose story sources read | Remaining stories and actual action outcomes pending |
 | Typography | Source type metrics and prose implementation read | Rendered wrapping and zoom review pending |
 | Colors | Structural/color separation source guardrail | Guardrail passed; application palette contrast pending |
 | UI | Source surfaces, transitions, reduced-motion guardrail | Guardrail passed; visual states and motion audit pending |
@@ -49,7 +49,7 @@ tracks component depth; no uninspected story is implicitly cleared.
 | collapse | Read | Pending | Pending |
 | divider | Read | Pending | Pending |
 | dock | Read | Pending | Pending |
-| dropdown | Read | Pending | Pending |
+| dropdown | Read | Read | 320/768px long labels fit after specimen fix |
 | empty | Read | Pending | Pending |
 | fab | Read | Pending | Pending |
 | field | Read | Pending | Pending |
@@ -62,18 +62,18 @@ tracks component depth; no uninspected story is implicitly cleared.
 | join | Read | Pending | Pending |
 | kbd | Read | Pending | Pending |
 | list | Read | Pending | Pending |
-| listbox | Read | Pending | Pending |
+| listbox | Read | Read | Pending |
 | loading | Read | Pending | Pending |
 | menu | Read | Read | Ownership, ArrowDown/Space, visible focus passed |
 | meter | Read | Pending | Pending |
 | mockup | Read | Pending | Pending |
-| modal | Read | Pending | Pending |
+| modal | Read | Read | Pending |
 | navbar | Read | Pending | Pending |
-| otp | Read | Pending | Pending |
+| otp | Read | Read | 320/768px cells fit after specimen fix |
 | pagination | Read | Pending | Pending |
 | popover | Read | Pending | Pending |
 | progress | Read | Pending | Pending |
-| prose | Read | Pending | Pending |
+| prose | Read | Read; supporting demonstrations pending | 320px page width checked |
 | radio | Read | Read | Pending |
 | range | Read | Pending | Pending |
 | rating | Read | Pending | Pending |
@@ -85,22 +85,31 @@ tracks component depth; no uninspected story is implicitly cleared.
 | steps | Read | Pending | Pending |
 | swap | Read | Pending | Pending |
 | table | Read | Pending | Pending |
-| tabs | Read | Read | Pending |
+| tabs | Read | Read | 320px End/Home scroll selected trigger into view |
 | timeline | Read | Pending | Pending |
 | toast | Read | Pending | Pending |
 | toggle | Read | Pending | Pending |
 | tooltip | Read | Pending | Pending |
 
+Every family above also received an initial 320px page-width check. The 61
+non-prose stories (287 specimens) received a heuristic control-clipping scan;
+prose's four specimens currently have page-width coverage only. This scan does
+not prove accessible names, popup states, contrast, zoom, or keyboard behavior.
+"Pending" in the table means deeper runtime review remains.
+
 Commons source triaged: accessibility, chevron, control, layout, overlay,
 reset, skeleton, transition, typography, and their index. All nine commons
-stories still need runtime review. Supporting prose demonstrations and the
-remaining package tests also need detailed review.
+stories received the same initial 320px scan; semantic, interaction and visual
+review remains. Supporting prose demonstrations and the remaining package
+tests also need detailed review.
 
 ## Findings
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/filter.ts:16` and `menu.ts:39` | Filter descendant `:has(...)` collapses unrelated outer options to `width:0; opacity:0`; reset and menu indicator selectors read unrelated ancestors | Filter selection/focus matches direct controls; reset and menu indicator match their owning direct parent | Hidden options and false selection cues cross component boundaries. Fixed; browser and emitted-CSS regressions passed |
+| 1 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/filter.ts:16` and `menu.ts:35` | Filter descendant `:has(...)` collapses unrelated outer options to `width:0; opacity:0`; reset and menu indicator selectors read unrelated ancestors | Filter selection/focus matches direct controls; reset and menu indicator match their owning direct parent | Hidden options and false selection cues cross component boundaries. Fixed; browser and emitted-CSS regressions passed |
+| 2 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx:20`, `dropdown.stories.tsx:5` | Six 36px OTP cells overflow their narrow specimen; max-content dropdown buttons require horizontal scrolling to read a label | Six-cell specimen uses 28px cells and 4px gaps below sm, preserving 32px desktop cells; panels fit their owner and long button labels wrap | At 320px the last code digit was clipped; long action text exceeded the frame. Fixed in the examples, without changing preset defaults |
+| 3 | HIGH | Accessibility | `stories/shortcuts/components/tabs.stories.tsx:52` | End selects and focuses Settings but leaves its right edge at 305.97px outside the list ending at 271px | Explicit nearest-edge scrolling after keyboard selection | The focused control must remain visible. Browser now reports scrollLeft 36 and right edge 269.97px; Home returns to Overview |
 
 Open investigation candidates (not confirmed findings): nested table pinning,
 native `hidden` versus shortcut display, focus clipping at overflow edges,
@@ -114,6 +123,7 @@ before deciding whether the implementation or the example needs changing.
 | `src/components/filter.ts:11` | Animate width/margins to smooth collapsing | Existing opacity/scale motion avoids layout-animation cost and already honors reduced motion |
 | `src/components/menu.ts:39` | Give the checked owner a higher-specificity selector | `:where(...)` preserves ordinary utility overrides while narrowing ownership |
 | `src/components/btn.ts` and shared control metrics | Enlarge every control to 44px | Compact desktop controls are deliberate; target-size spacing and touch/narrow cases need evidence before changing the global scale |
+| `src/components/tabs.ts:5` | Remove horizontal scrolling and wrap every tab list | Horizontal scrolling is appropriate when active keyboard selection is kept visible; fixed the demo focus path instead |
 
 ## Verification
 
@@ -135,9 +145,22 @@ before deciding whether the implementation or the example needs changing.
   byte-budget failure (10,778 other tests passed). Condensed existing guide
   wording; its 20 targeted tests now pass. Full rerun passed: **10,779 tests,
   zero failures**, including lint, typecheck, builds, packaging and examples.
+  This gate belongs to the first ownership slice (`631567e8`).
 - Browser viewport override did not apply (actual `innerWidth` stayed 1749),
   then a stale debugger error interrupted reset. Do not count those attempts
-  as narrow-width coverage; recover the test connection before continuing.
+  as narrow-width coverage. Recovered with `bun packages-presets/preset-shortcuts/tests/story-browser.ts`:
+  an iframe gives an independently measured content viewport. Read its actual
+  `innerWidth` on each visit (320 in all 62 initial story checks).
+- New narrow-specimen guards failed before their fixes: 99 passed, three
+  failed. After fixes, all 102 guardrail tests passed. Demo-class validation
+  passed for 1,688 authored and 4,038 rendered class tokens.
+- Browser after fixes: OTP and dropdown clipping scans report no flags at
+  320px and 768px; desktop OTP cells remain 32px square. Tabs End reveals
+  Settings completely, Home reveals Overview. Other tabs intentionally remain
+  in the horizontally scrollable strip; the scanner flags these for manual
+  review rather than treating every offscreen tab as a defect.
+- Full repository gate for the second narrow-layout slice passed: **10,782
+  tests, zero failures**, plus lint, typecheck, builds, packaging and examples.
 - **Not verified yet:** remaining story states, 320px/200% coverage, and theme
   contrast. The repository gate passing does not close these review gaps.
 

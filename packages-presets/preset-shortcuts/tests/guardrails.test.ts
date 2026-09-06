@@ -708,6 +708,24 @@ describe("catalogue correctness", () => {
     expect(story).toContain('<legend className="sr-only">Centred code cells</legend>');
   });
 
+  test("six-digit OTP specimens fit narrow content without changing default cell sizes", () => {
+    const story = readFileSync(join(STORIES, "components/otp.stories.tsx"), "utf8");
+    expect(story.includes('className="otp gap:1 gap:2@sm"')).toEqual(true);
+    expect(story.includes("otp-slot w:7 h:7 w:8@sm h:8@sm")).toEqual(true);
+    expect(shortcuts["otp-slot"]?.includes("w:9 h:9 w:8@sm h:8@sm")).toEqual(true);
+  });
+
+  test("dropdown specimens constrain panels and wrap long option labels", () => {
+    const story = readFileSync(join(STORIES, "components/dropdown.stories.tsx"), "utf8");
+    expect(story.includes("max-inline-size:100%")).toEqual(true);
+    expect(story.includes("white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm")).toEqual(true);
+  });
+
+  test("keyboard-selected tabs explicitly scroll into view", () => {
+    const story = readFileSync(join(STORIES, "components/tabs.stories.tsx"), "utf8");
+    expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
+  });
+
   test("live progress uses descriptive controls and announces its value", () => {
     const story = readFileSync(join(STORIES, "components/progress.stories.tsx"), "utf8");
 

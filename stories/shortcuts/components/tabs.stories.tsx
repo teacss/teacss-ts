@@ -41,7 +41,9 @@ function TabsDemo({ label, panes, vertical = false }: TabsDemoProps) {
     const next = panes[(index + panes.length) % panes.length];
     if (!next) return;
     setActive(next.id);
-    list.current?.querySelector<HTMLButtonElement>(`#${CSS.escape(`${base}-${next.id}-tab`)}`)?.focus();
+    const trigger = list.current?.querySelector<HTMLButtonElement>(`#${CSS.escape(`${base}-${next.id}-tab`)}`);
+    trigger?.focus();
+    trigger?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {

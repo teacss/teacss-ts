@@ -12,7 +12,7 @@ const rows = [
       node: (
         <fieldset className={GROUP}>
           <legend className="sr-only">Verification code</legend>
-          <div className="otp">
+          <div className="otp gap:1 gap:2@sm">
             {DIGITS.map((digit, index) => (
               <Fragment key={digit}>
                 {index === 3 ? (
@@ -20,7 +20,7 @@ const rows = [
                     —
                   </span>
                 ) : null}
-                <input aria-label={`Digit ${index + 1}`} autoComplete={index === 0 ? "one-time-code" : "off"} className={`otp-slot ${tone.input}`} data-active={index === 3 ? "" : undefined} defaultValue={digit} inputMode="numeric" maxLength={1} />
+                <input aria-label={`Digit ${index + 1}`} autoComplete={index === 0 ? "one-time-code" : "off"} className={`otp-slot w:7 h:7 w:8@sm h:8@sm ${tone.input}`} data-active={index === 3 ? "" : undefined} defaultValue={digit} inputMode="numeric" maxLength={1} />
               </Fragment>
             ))}
           </div>

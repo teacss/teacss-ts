@@ -2,9 +2,9 @@ import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import type { KeyboardEvent } from "react";
 import preview from "#.storybook/preview";
 
-const PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border";
+const PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border max-inline-size:100%";
 const SLOT = "flex-direction:column w:[17rem] h:[14rem]";
-const ITEM = "btn w:100% justify-content:start border-color:transparent text-color:$color-popover-foreground";
+const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start justify-content:start border-color:transparent text-color:$color-popover-foreground";
 
 function closeDropdownOnEscape(event: KeyboardEvent<HTMLDetailsElement>) {
   if (event.key !== "Escape") return;
