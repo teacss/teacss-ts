@@ -28,6 +28,10 @@ export const applicationShortcuts: CustomShortcut[] = [
 ];
 ```
 
+Use the complete `presetShortcuts()` when installing the catalogue. If replacing
+its `shortcuts` array programmatically, preserve the returned preset's other
+fields: prose uses a private rule to keep descendant scope and ordering intact.
+
 ## Naming
 
 ```txt
@@ -116,6 +120,38 @@ versus filled glyphs) and verify contrast with the application's palette.
 property-specific helper over `transition-all`. `prose` restores unordered and
 ordered list markers and link underlines after Standard's preflight.
 
+## Long-form prose
+
+`prose` covers headings h1–h6, paragraphs, links, quotations, rules, lists and
+description lists, inline/block code, figures, media and tables. It supplies a
+16px root type at the default theme scale, a 65ch logical reading measure and
+inline centering. Ordinary utilities can change these defaults.
+
+`prose-hans` and `prose-hant` are standalone script-specific compositions, not
+owned parts or `--` modifiers. Each includes the semantic baseline and adds a
+matching SC/TC font stack, simplified/traditional glyph selection, Han spacing,
+strict line breaking, justification, ruby placement and a 36em inline measure.
+Set `lang` on the content; font preferences do not convert text between scripts.
+
+```html
+<article lang="zh-Hans" class="prose-hans">...</article>
+<article lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">...</article>
+```
+
+Writing direction remains an ordinary utility. Code blocks stay horizontal
+with margins that separate them in either flow; wrap the vertical article in
+an application-owned scroll container. Digit combining requires explicit
+inline wrappers with `text-combine-upright:all`.
+
+Semantic descendant defaults have zero specificity. Conditions such as
+`prose@hover`, `prose@dark` and `prose@md` apply to the scope, and pseudo-element
+scopes emit no CSS. Targeted normal utilities override the defaults. Preserve
+`data-teacss-article-exclude` on embedded UI: the whole subtree is excluded from
+descendant rules, including nested prose scopes, but root typography inherits.
+
+Prose owns no colors. Supply code backgrounds, border colors, link colors and
+muted captions separately. No `not-prose`, size, color or invert variants exist.
+
 ## Catalogue
 
 Commons:
@@ -170,7 +206,7 @@ popover       popover popover-content popover-header popover-title popover-descr
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
 pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
-prose         prose
+prose         prose prose-hans prose-hant
 progress      progress progress-indicator progress-indicator--indeterminate
 radio         radio
 rail          rail rail-side rail-main

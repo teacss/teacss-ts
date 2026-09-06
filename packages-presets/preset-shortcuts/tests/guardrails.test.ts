@@ -383,7 +383,7 @@ describe("catalogue documentation", () => {
 
     expect(stories).toHaveLength(61);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
-    expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows },") && source.includes("meta.story({"))).toBe(true);
+    expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
   });
 
@@ -470,7 +470,7 @@ describe("catalogue correctness", () => {
       empty: ["empty", "empty-header", "empty-media", "empty-title", "empty-description", "empty-content"],
       pagination: ["pagination", "pagination-list", "pagination-item", "pagination-link", "pagination-ellipsis", "pagination-ellipsis-label"],
       popover: ["popover", "popover-content", "popover-header", "popover-title", "popover-description"],
-      prose: ["prose"],
+      prose: ["prose", "prose-hans", "prose-hant"],
       sheet: ["sheet", "sheet--block-start", "sheet--inline-end", "sheet--block-end", "sheet--inline-start"],
     } as const;
 

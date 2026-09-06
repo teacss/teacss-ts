@@ -17,34 +17,18 @@ const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported
 
 const companionStories = [
   {
-    storyPath: "stories/articles/articles.stories.tsx",
-    exportName: "Base",
-    displayName: "base",
+    storyPath: "stories/shortcuts/components/prose.stories.tsx",
+    exportName: "Prose",
+    displayName: "prose",
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["article:base", 'data-article-template=""'],
-    minimumMarkers: [{ marker: 'data-article-template=""', count: 1 }],
-  },
-  {
-    storyPath: "stories/articles/hans.stories.tsx",
-    exportName: "Hans",
-    displayName: "hans",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["article:hans", "article:hans writing-mode:vertical-rl", "论语·学而篇第一", "text-autospace"],
-    minimumMarkers: [{ marker: 'data-article-chinese="hans"', count: 2 }],
-  },
-  {
-    storyPath: "stories/articles/hant.stories.tsx",
-    exportName: "Hant",
-    displayName: "hant",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["article:hant", "article:hant writing-mode:vertical-rl", "論語·學而篇第一", "text-autospace"],
-    minimumMarkers: [{ marker: 'data-article-chinese="hant"', count: 2 }],
+    requiredText: ["prose", "prose-hans", "prose-hant", "prose-hans writing-mode:vertical-rl", "prose-hant writing-mode:vertical-rl", "论语·学而篇第一", "論語·學而篇第一", "text-autospace", "data-teacss-article-exclude", "<table", "<video"],
+    minimumMarkers: [
+      { marker: 'data-article-template=""', count: 5 },
+      { marker: 'data-article-chinese="hans"', count: 2 },
+      { marker: 'data-article-chinese="hant"', count: 2 },
+    ],
   },
   {
     storyPath: "stories/icons/lucide.stories.tsx",
@@ -298,7 +282,8 @@ async function discoverStoryExports(root) {
     }
   }
 
-  for (const group of ["articles", "concepts", "icons", "standard"]) visit(resolve(root, "stories", group));
+  for (const group of ["concepts", "icons", "standard"]) visit(resolve(root, "stories", group));
+  storyPaths.push(resolve(root, "stories/shortcuts/components/prose.stories.tsx"));
   const storyExports = [];
   for (const storyPath of storyPaths) {
     const relativePath = storyPath.slice(root.length + 1);
@@ -315,6 +300,7 @@ function isPaletteReference(property, rows) {
 }
 
 async function renderStory(story) {
+  if (story.Component) return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, createElement(story.Component)));
   const args = story.args ?? {};
   const context = await loadedStoryContext(story, args);
   return renderToStaticMarkup(createElement(DemoAuditModeProvider, { mode: "force-token-reference" }, story.render(args, context)));
@@ -372,8 +358,8 @@ export async function createStoryLearningAudit({ root = process.cwd(), categorie
   for (const companion of companionStories) {
     const module = await import(pathToFileURL(resolve(root, companion.storyPath)).href);
     const story = module[companion.exportName];
-    const html = story?.render ? await renderStory(story) : "";
-    if (story?.render) onRenderedStory?.({ storyPath: companion.storyPath, exportName: companion.exportName, html });
+    const html = story?.render || story?.Component ? await renderStory(story) : "";
+    if (story?.render || story?.Component) onRenderedStory?.({ storyPath: companion.storyPath, exportName: companion.exportName, html });
     const issues = inspectRenderedCompanionStory({ ...companion, html });
 
     pages.push({

@@ -41,7 +41,7 @@ describe("Storybook preview config", () => {
   it("orders the public groups by learning flow", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
 
-    expect(/\n\s{10}"concepts",[\s\S]*?\n\s{10}"standard",[\s\S]*?\n\s{10}"shortcuts",[\s\S]*?\n\s{10}"icons",[\s\S]*?\n\s{10}"articles",/u.test(previewSource)).toEqual(true);
+    expect(/\n\s{10}"concepts",[\s\S]*?\n\s{10}"standard",[\s\S]*?\n\s{10}"shortcuts",[\s\S]*?\n\s{10}"icons",/u.test(previewSource)).toEqual(true);
   });
 
   it("uses the plural concepts public group", () => {
@@ -160,37 +160,27 @@ describe("Storybook preview config", () => {
     expect(/"gradients",\s*"backgrounds",\s*"masking",\s*"borders",\s*"outlines",\s*"dividers",\s*"containments"/.test(source)).toEqual(true);
   });
 
-  it("keeps articles as a top-level root with one leaf per variant", () => {
+  it("consolidates long-form and both Chinese flows under the prose family", () => {
     const previewSource = readFileSync(".storybook/preview.tsx", "utf8");
-    const storySource = readFileSync("stories/articles/articles.stories.tsx", "utf8");
-    const chineseStorySource = readFileSync("stories/articles/hans.stories.tsx", "utf8");
-    const traditionalStorySource = readFileSync("stories/articles/hant.stories.tsx", "utf8");
-    const chineseDemoSource = readFileSync("stories/articles/ArticlesChineseDemo.tsx", "utf8");
+    const storySource = readFileSync("stories/shortcuts/components/prose.stories.tsx", "utf8");
+    const chineseDemoSource = readFileSync("stories/shortcuts/_prose/ProseChineseDemo.tsx", "utf8");
     const learningAuditSource = readFileSync("scripts/audit-story-learning.mjs", "utf8");
-
-    expect(/"articles",\s*\[\s*"base",\s*"hans",\s*"hant"\s*\]/.test(previewSource)).toEqual(true);
-    expect(storySource.includes('title: "articles/base"')).toEqual(true);
-    expect(storySource.includes('title: "presets/')).toEqual(false);
-    expect(storySource.includes("export const Base: Story")).toEqual(true);
-    expect(storySource.includes('name: "base"')).toEqual(true);
-    expect(chineseStorySource.includes('title: "articles/hans"')).toEqual(true);
-    expect(traditionalStorySource.includes('title: "articles/hant"')).toEqual(true);
-    // Direction is not a variant, so it has no leaf: each script page shows the
-    // passage flat and turned instead.
-    expect(existsSync("stories/articles/vertical.stories.tsx")).toEqual(false);
-    expect(chineseDemoSource.includes('"article:hans writing-mode:vertical-rl"')).toEqual(true);
-    expect(chineseDemoSource.includes('"article:hant writing-mode:vertical-rl"')).toEqual(true);
-    expect(learningAuditSource).toContain('storyPath: "stories/articles/articles.stories.tsx",\n    exportName: "Base",\n    displayName: "base"');
-    expect(learningAuditSource).toContain('storyPath: "stories/articles/hans.stories.tsx",\n    exportName: "Hans",\n    displayName: "hans"');
-    expect(learningAuditSource).toContain('storyPath: "stories/articles/hant.stories.tsx",\n    exportName: "Hant",\n    displayName: "hant"');
+    expect(previewSource.includes('"articles",')).toEqual(false);
+    expect(storySource.includes('title: "shortcuts/components"')).toEqual(true);
+    expect(storySource.includes('specimenRow("prose-hans"')).toEqual(true);
+    expect(storySource.includes('specimenRow("prose-hant"')).toEqual(true);
+    expect(chineseDemoSource.includes('"prose-hans writing-mode:vertical-rl"')).toEqual(true);
+    expect(chineseDemoSource.includes('"prose-hant writing-mode:vertical-rl"')).toEqual(true);
+    expect(learningAuditSource.includes('storyPath: "stories/shortcuts/components/prose.stories.tsx"')).toEqual(true);
+    expect(existsSync("stories/articles/articles.stories.tsx")).toEqual(false);
   });
 
   it("redirects legacy articles story ids to the article story", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('["articles-overview--articles", "articles-article--article"]');
-    expect(source).toContain('["articles--articles", "articles-article--article"]');
-    expect(source).toContain('["articles--article", "articles-article--article"]');
+    expect(source).toContain('["articles-overview--articles", "shortcuts-components--prose"]');
+    expect(source).toContain('["articles--articles", "shortcuts-components--prose"]');
+    expect(source).toContain('["articles--article", "shortcuts-components--prose"]');
   });
 
   it("redirects former concept story ids into the concepts group", () => {

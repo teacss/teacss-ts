@@ -4,12 +4,12 @@ import { AnalectsContent } from "./AnalectsContent";
 import { AnalectsTraditional } from "./AnalectsTraditional";
 
 // Written out rather than interpolated so the source scan sees the tokens.
-const scopeClasses = { hans: "article:hans", hant: "article:hant" } as const;
-const verticalClasses = { hans: "article:hans writing-mode:vertical-rl", hant: "article:hant writing-mode:vertical-rl" } as const;
+const scopeClasses = { hans: "prose-hans", hant: "prose-hant" } as const;
+const verticalClasses = { hans: "prose-hans writing-mode:vertical-rl", hant: "prose-hant writing-mode:vertical-rl" } as const;
 
 const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:$teacss-accent overflow-wrap:anywhere";
 const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const sampleFrameClassName = "p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]";
+const sampleFrameClassName = "p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-s-color:[color-mix(in_oklab,currentColor_25%,transparent)]@_blockquote";
 
 /**
  * One canvas per script, showing that script flat and turned.
@@ -17,7 +17,7 @@ const sampleFrameClassName = "p:4x bg-color:[color-mix(in_oklab,currentColor_4%,
  * Direction is not a variant, so the two samples differ by one ordinary
  * utility and by nothing else — which is the comparison the page is for.
  */
-export function ArticlesChineseDemo({ variant }: { variant: "hans" | "hant" }): ReactNode {
+export function ProseChineseDemo({ variant }: { variant: "hans" | "hant" }): ReactNode {
   const traditional = variant === "hant";
   const script = traditional ? "traditional" : "simplified";
   const passage = traditional ? <AnalectsTraditional /> : <AnalectsContent />;
@@ -25,10 +25,10 @@ export function ArticlesChineseDemo({ variant }: { variant: "hans" | "hant" }): 
 
   return (
     <DemoCanvas
-      title={variant}
+      title={`prose-${variant}`}
       intro={
         <>
-          <code>article:{variant}</code> starts from everything <code>article:base</code> emits and adds what Han text needs: the spacing between Han and Latin that{" "}
+          <code>prose-{variant}</code> includes the semantic coverage of <code>prose</code> and adds what Han text needs: the spacing between Han and Latin that{" "}
           <a href="https://www.w3.org/TR/css-text-4/#text-autospace-property" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
             W3C CSS Text 4 text-autospace
           </a>{" "}
@@ -44,7 +44,7 @@ export function ArticlesChineseDemo({ variant }: { variant: "hans" | "hant" }): 
         </p>
         <p className={sampleNoteClassName}>Horizontal is the initial flow, so the variant names no direction at all. The measure caps line length here.</p>
         <div className={sampleFrameClassName}>
-          <article data-article-template="" data-article-chinese={variant} data-article-flow="horizontal" className={scopeClasses[variant]}>
+          <article lang={traditional ? "zh-Hant" : "zh-Hans"} data-article-template="" data-article-chinese={variant} data-article-flow="horizontal" className={scopeClasses[variant]}>
             {passage}
           </article>
         </div>
@@ -63,7 +63,7 @@ export function ArticlesChineseDemo({ variant }: { variant: "hans" | "hant" }): 
           variants give it a physical margin that clears the text either way. Upright two-digit runs (縦中横) stay manual, since no engine has shipped <code>text-combine-upright: digits</code> and <code>all</code> needs a wrapper per number.
         </p>
         <div className={`${sampleFrameClassName} overflow-x:auto`}>
-          <article data-article-template="" data-article-chinese={variant} data-article-flow="vertical" className={verticalClasses[variant]}>
+          <article lang={traditional ? "zh-Hant" : "zh-Hans"} data-article-template="" data-article-chinese={variant} data-article-flow="vertical" className={verticalClasses[variant]}>
             {passage}
           </article>
         </div>

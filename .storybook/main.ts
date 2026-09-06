@@ -37,9 +37,13 @@ const legacyStoryRedirectScript = `
   <script>
     (() => {
       const legacyStoryIds = new Map([
-        ["articles-overview--articles", "articles-article--article"],
-        ["articles--articles", "articles-article--article"],
-        ["articles--article", "articles-article--article"],
+        ["articles-overview--articles", "shortcuts-components--prose"],
+        ["articles--articles", "shortcuts-components--prose"],
+        ["articles--article", "shortcuts-components--prose"],
+        ["articles-article--article", "shortcuts-components--prose"],
+        ["articles-base--base", "shortcuts-components--prose"],
+        ["articles-hans--hans", "shortcuts-components--prose"],
+        ["articles-hant--hant", "shortcuts-components--prose"],
         ["shortcuts-accessibility--accessibility", "shortcuts-commons--accessibility"],
         ["shortcuts-chevron--chevron", "shortcuts-commons--chevron"],
         ["shortcuts-control--control", "shortcuts-commons--control"],

@@ -1,5 +1,7 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { ProseChineseDemo } from "../_prose/ProseChineseDemo";
+import { ProseDemo } from "../_prose/ProseDemo";
 
 const rows = [
   specimenRow("prose", [
@@ -31,12 +33,42 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("semantic coverage", [
+    {
+      caption: "prose — complete content, consumer-owned colors and an excluded embedded subtree",
+      node: (
+        <div className="w:100% min-inline-size:0 grid-columns:[minmax(0,1fr)]@>*">
+          <ProseDemo />
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("prose-hans", [
+    {
+      caption: "prose-hans — simplified Chinese, horizontal and vertical",
+      node: (
+        <div className="w:100% min-inline-size:0 grid-columns:[minmax(0,1fr)]@>*">
+          <ProseChineseDemo variant="hans" />
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("prose-hant", [
+    {
+      caption: "prose-hant — traditional Chinese, horizontal and vertical",
+      node: (
+        <div className="w:100% min-inline-size:0 grid-columns:[minmax(0,1fr)]@>*">
+          <ProseChineseDemo variant="hant" />
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "shortcuts/components",
   component: VariantGrid,
-  args: { rows },
+  args: { rows, title: "prose" },
 });
 
 export const Prose = meta.story({ name: "prose" });

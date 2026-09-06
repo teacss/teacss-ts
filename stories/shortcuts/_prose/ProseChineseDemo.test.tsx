@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderStoryNode } from "@teacss/storybooks/testing";
-import { ArticlesChineseDemo } from "./ArticlesChineseDemo";
+import { ProseChineseDemo } from "./ProseChineseDemo";
 
 const variants = ["hans", "hant"] as const;
 
@@ -14,10 +14,10 @@ function articles(html: string): string[] {
 describe("Chinese article demos", () => {
   it("shows each script flat and turned, differing by one ordinary utility", () => {
     for (const variant of variants) {
-      const html = renderStoryNode(<ArticlesChineseDemo variant={variant} />);
+      const html = renderStoryNode(<ProseChineseDemo variant={variant} />);
 
-      expect(html.includes(`class="article:${variant}"`)).toEqual(true);
-      expect(html.includes(`class="article:${variant} writing-mode:vertical-rl"`)).toEqual(true);
+      expect(html.includes(`class="prose-${variant}"`)).toEqual(true);
+      expect(html.includes(`class="prose-${variant} writing-mode:vertical-rl"`)).toEqual(true);
       // Two samples on the page, and no leaf of its own for the turned one.
       expect(articles(html).filter((article) => article.includes(`data-article-chinese="${variant}"`)).length).toEqual(2);
     }
@@ -25,7 +25,7 @@ describe("Chinese article demos", () => {
 
   it("leaves every descendant of both articles unclassed", () => {
     for (const variant of variants) {
-      const html = renderStoryNode(<ArticlesChineseDemo variant={variant} />);
+      const html = renderStoryNode(<ProseChineseDemo variant={variant} />);
       const samples = articles(html).filter((article) => article.includes("data-article-template"));
 
       expect(samples.length).toEqual(2);
@@ -47,7 +47,7 @@ describe("Chinese article demos", () => {
     } as const;
 
     for (const variant of variants) {
-      const samples = articles(renderStoryNode(<ArticlesChineseDemo variant={variant} />)).filter((article) => article.includes("data-article-template"));
+      const samples = articles(renderStoryNode(<ProseChineseDemo variant={variant} />)).filter((article) => article.includes("data-article-template"));
 
       expect(samples.length).toEqual(2);
       // Asserted per sample: a page whose turned article fell back to the other
@@ -58,7 +58,7 @@ describe("Chinese article demos", () => {
 
   it("keeps the mixed digits that text-autospace has to separate from Han", () => {
     for (const variant of variants) {
-      const html = renderStoryNode(<ArticlesChineseDemo variant={variant} />);
+      const html = renderStoryNode(<ProseChineseDemo variant={variant} />);
 
       expect(html.split("前 551 年 9 月 28 日").length - 1).toEqual(2);
     }

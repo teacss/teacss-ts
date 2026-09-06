@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * {@link ./AnalectsContent | the simplified passage} sentence for sentence.
  *
  * A traditional demo has to carry traditional text: showing simplified glyphs
- * under `article:hant` would demonstrate nothing. The two differ in script
+ * under `prose-hant` would demonstrate nothing. The two differ in script
  * only, so the pages compare the typography rather than the content.
  */
 export function AnalectsTraditional(): ReactNode {

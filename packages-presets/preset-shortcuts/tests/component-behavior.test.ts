@@ -73,8 +73,9 @@ describe("component selector behavior", () => {
   });
 
   it("restores list markers and link affordances inside prose", async () => {
-    expect(await declarations("prose", "list-style-type")).toEqual([".prose ul{list-style-type:disc}", ".prose ol{list-style-type:decimal}"]);
-    expect(await declarations("prose", "text-decoration-line")).toEqual([".prose a{text-decoration-line:underline}"]);
+    const exclusion = ":not(:where([data-teacss-article-exclude],[data-teacss-article-exclude] *))";
+    expect(await declarations("prose", "list-style-type")).toEqual([`:where(.prose ol)${exclusion}{list-style-type:decimal}`, `:where(.prose ul)${exclusion}{list-style-type:disc}`]);
+    expect(await declarations("prose", "text-decoration-line")).toEqual([`:where(.prose a)${exclusion}{text-decoration-line:underline}`]);
   });
 
   it("reverses inline-end sheet entry and exit in RTL without displacing the open sheet", async () => {

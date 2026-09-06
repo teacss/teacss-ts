@@ -1,27 +1,33 @@
 import { describe, expect, it } from "bun:test";
 import { renderStoryNode } from "@teacss/storybooks/testing";
-import { ArticlesDemo } from "./ArticlesDemo";
+import { ProseDemo } from "./ProseDemo";
 
-describe("ArticlesDemo", () => {
+describe("ProseDemo", () => {
   it("keeps Core examples focused on one editorial article template", () => {
-    const html = renderStoryNode(<ArticlesDemo />);
+    const html = renderStoryNode(<ProseDemo />);
 
-    expect(html.includes(">base</h1>")).toEqual(true);
+    expect(html.includes(">Complete semantic content</h1>")).toEqual(true);
     expect(html.includes('data-article-template=""')).toEqual(true);
-    expect(html.includes('<article data-article-template="" class="article:base">')).toEqual(true);
+    expect(html.includes('<article data-article-template="" class="prose">')).toEqual(true);
     expect(html.includes('data-demo-section-row=""')).toEqual(false);
     expect(html.includes("A compact, ready-to-adapt long-form layout built from semantic HTML.")).toEqual(false);
     expect(html.includes("data-article-target")).toEqual(false);
-    expect(html.includes("data-teacss-article-exclude")).toEqual(false);
-    expect(html.includes("<video")).toEqual(false);
-    expect(html.includes("<table")).toEqual(false);
+    expect(html.includes("data-teacss-article-exclude")).toEqual(true);
+    expect(html.includes("<video")).toEqual(true);
+    expect(html.includes("<table")).toEqual(true);
   });
 
   it("keeps representative semantic content in the article template", () => {
-    const html = renderStoryNode(<ArticlesDemo />);
+    const html = renderStoryNode(<ProseDemo />);
 
     expect(html.includes("<h1")).toEqual(true);
     expect(html.includes("<h2")).toEqual(true);
+    expect(html.includes("<h3")).toEqual(true);
+    expect(html.includes("<h4")).toEqual(true);
+    expect(html.includes("<h5")).toEqual(true);
+    expect(html.includes("<h6")).toEqual(true);
+    expect(html.includes("<dl")).toEqual(true);
+    expect(html.includes("<caption")).toEqual(true);
     expect(html.includes("<blockquote")).toEqual(true);
     expect(html.includes("<figure")).toEqual(true);
     expect(html.includes("<ul")).toEqual(true);

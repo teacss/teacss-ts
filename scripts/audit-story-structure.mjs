@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const storyGroups = ["articles", "concepts", "icons", "shortcuts", "standard"];
+export const storyGroups = ["concepts", "icons", "shortcuts", "standard"];
 
 function filesUnder(directory) {
   const files = [];
@@ -38,7 +38,7 @@ export function inspectShortcutStory(path, source) {
   if (title !== expectedTitle) issues.push(`${path}: title must be ${expectedTitle}`);
   if (exports.length !== 1 || exports[0] !== expectedExport) issues.push(`${path}: export must be ${expectedExport}`);
   if (storyName !== shortcut) issues.push(`${path}: story name must be ${shortcut}`);
-  if (!/component:\s*VariantGrid/u.test(source) || !/args:\s*\{\s*rows\s*\}/u.test(source)) issues.push(`${path}: meta must render VariantGrid with rows`);
+  if (!/component:\s*VariantGrid/u.test(source) || !/args:\s*\{\s*rows(?:\s*,\s*title:\s*"[^"]+")?\s*\}/u.test(source)) issues.push(`${path}: meta must render VariantGrid with rows`);
   return issues;
 }
 

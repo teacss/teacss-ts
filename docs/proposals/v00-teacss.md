@@ -662,7 +662,20 @@ Rating choices use 80% unselected opacity and full focus opacity; native rating
 inputs restore their native appearance in forced colors. Consumers keep the
 control's focus perimeter unclipped and supply a non-color score cue. Common
 transition helpers disable transitions under reduced motion. Prose restores
-disc/decimal list markers and link underlines after preflight.
+disc/decimal list markers and link underlines after preflight, and covers all
+headings, description lists, code, figures/media, rules and tables with
+zero-specificity semantic descendants. The `prose` root retains its theme-based
+type scale, 65ch logical reading measure and inline centering.
+Standalone `prose-hans` and `prose-hant` include that baseline plus SC/TC font
+stacks and glyph preferences, Han spacing, punctuation, line breaking,
+justification, ruby placement and a 36em inline measure. Writing direction is
+composed with ordinary utilities; Chinese code blocks stay horizontal and
+retain separating physical margins across orthogonal flows. Colors remain
+consumer-owned. Conditions attach to the prose scope; pseudo-element scopes
+emit no CSS. `data-teacss-article-exclude` prevents descendant styling of the
+entire subtree, without resetting inherited typography. The preset uses a
+private rule for the ordered descendant output; programmatic catalogue
+customization must preserve the complete preset, not only its shortcut array.
 
 ### Icons
 

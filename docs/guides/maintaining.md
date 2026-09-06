@@ -64,6 +64,12 @@ checks cover native elements, utility overrides, Articles/Shortcuts composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
+For long-form typography, run
+`bun packages-presets/preset-shortcuts/tests/prose-browser.ts`. Check its results
+in Chromium and WebKit at desktop and narrow widths. It covers semantic utility
+overrides, nested exclusions, code scrolling, media proportions, tables,
+Chinese glyph/measure/refinement order, ruby, vertical code and RTL quotations.
+
 ### Standard documentation contract
 
 Standard vocabulary, completion, Storybook, and the published property

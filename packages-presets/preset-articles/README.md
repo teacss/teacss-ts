@@ -1,5 +1,11 @@
 # @teacss/preset-articles
 
+Deprecated: migrate to `prose`, `prose-hans` and `prose-hant` from
+`@teacss/preset-shortcuts`. The separate preset is being retired in the current
+unreleased workspace after caller migration. Shortcuts leaves colors to the
+consumer; retain any desired code backgrounds, border and caption colors as
+ordinary utilities.
+
 Readable defaults for semantic long-form HTML.
 
 The preset provides three fixed descendant utilities:
