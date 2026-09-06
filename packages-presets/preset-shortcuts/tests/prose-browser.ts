@@ -1,5 +1,6 @@
 // Run with Bun, then open the printed URL in Chromium and WebKit at desktop
-// and narrow widths. This checks computed CSS, not generator strings alone.
+// and narrow widths. Add ?large=1 for 200% text (not browser zoom).
+// This checks computed CSS, not generator strings alone.
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { presetShortcuts } from "../src";
@@ -26,24 +27,26 @@ function checkBrowser() {
   const style = (selector: string) => getComputedStyle(node(selector));
   const results: { name: string; passed: boolean }[] = [];
   const check = (name: string, passed: boolean) => results.push({ name, passed });
-  check("root typography stays at 16px / 26px", style("#base").fontSize === "16px" && style("#base").lineHeight === "26px");
+  const rem = Number.parseFloat(style("html").fontSize);
+  const near = (value: string, expected: number) => Math.abs(Number.parseFloat(value) - expected) < 0.01;
+  check("root typography follows the 16px / 26px scale", near(style("#base").fontSize, rem) && near(style("#base").lineHeight, rem * 1.625));
   check("root stays inside its frame", node("#base").getBoundingClientRect().width <= node("#base").parentElement!.clientWidth);
   check("semantic descendant utility overrides win", style("#base h2").fontSize === "20px" && style("#hans h2").fontSize === "20px");
   check("nested lists retain markers", style("#base ul ul").listStyleType === "disc");
-  check("inline code shrinks once", style("#base p code").fontSize === "14px" && style("#base pre code").fontSize === "14px");
+  check("inline code shrinks once", near(style("#base p code").fontSize, rem * 0.875) && near(style("#base pre code").fontSize, rem * 0.875));
   check("code scrolls within its measure", style("#base pre").overflowX === "auto" && node("#base pre").scrollWidth > node("#base pre").clientWidth);
   check("media scales proportionally", Math.abs(node("#base img").getBoundingClientRect().width / node("#base img").getBoundingClientRect().height - 2) < 0.01);
-  check("tables preserve cell geometry", style("#base td").paddingInlineStart === "12px" && style("#base td").borderBottomWidth === "1px");
+  check("tables preserve cell geometry", near(style("#base td").paddingInlineStart, rem * 0.75) && near(style("#base td").borderBottomWidth, rem / 16));
   check("prose owns no code fill", style("#base pre").backgroundColor === "rgba(0, 0, 0, 0)");
   check("excluded descendants keep the reset", style("#base [data-teacss-article-exclude] p").marginBlockStart === "0px");
-  check("an exclusion cannot reopen prose descendants", style("#base [data-teacss-article-exclude] h3").fontSize === "16px");
-  check("simplified glyphs and measure", style("#hans").fontVariantEastAsian === "simplified" && style("#hans").maxInlineSize === "576px");
-  check("traditional refinements win even with the base class", style("#hant").fontVariantEastAsian === "traditional" && style("#hant").maxInlineSize === "576px" && Math.abs(Number.parseFloat(style("#hant p").lineHeight) - 28.8) < 0.01);
+  check("an exclusion cannot reopen prose descendants", near(style("#base [data-teacss-article-exclude] h3").fontSize, rem));
+  check("simplified glyphs and measure", style("#hans").fontVariantEastAsian === "simplified" && near(style("#hans").maxInlineSize, rem * 36));
+  check("traditional refinements win even with the base class", style("#hant").fontVariantEastAsian === "traditional" && near(style("#hant").maxInlineSize, rem * 36) && near(style("#hant p").lineHeight, rem * 1.8));
   check("Han line breaking and justification", style("#hans p").lineBreak === "strict" && style("#hans p").textAlign === "justify");
   check("ruby remains over the text", style("#hant ruby").rubyPosition === "over");
-  check("vertical flow and measure compose", style("#vertical").writingMode === "vertical-rl" && node("#vertical").getBoundingClientRect().height <= 576);
-  check("vertical code stays horizontal and separated", style("#vertical pre").writingMode === "horizontal-tb" && style("#vertical pre").marginLeft === "21px" && style("#vertical pre").marginRight === "21px");
-  check("RTL quotation borders use inline start", style("#rtl blockquote").borderRightWidth === "4px" && style("#rtl blockquote").borderLeftWidth === "0px");
+  check("vertical flow and measure compose", style("#vertical").writingMode === "vertical-rl" && node("#vertical").getBoundingClientRect().height <= rem * 36);
+  check("vertical code stays horizontal and separated", style("#vertical pre").writingMode === "horizontal-tb" && near(style("#vertical pre").marginLeft, rem * 1.3125) && near(style("#vertical pre").marginRight, rem * 1.3125));
+  check("RTL quotation borders use inline start", near(style("#rtl blockquote").borderRightWidth, rem * 0.25) && style("#rtl blockquote").borderLeftWidth === "0px");
   check("horizontal specimens do not overflow the page", document.documentElement.scrollWidth <= innerWidth);
   node("#results").textContent = JSON.stringify({ passed: results.every((result) => result.passed), width: innerWidth, results }, null, 2);
 }
@@ -53,10 +56,11 @@ const { css } = await generator.generate(markup);
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
-  fetch() {
+  fetch(request) {
+    const large = new URL(request.url).searchParams.has("large");
     return new Response(
       `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Prose regressions</title>
-      <style>${css} main{padding:16px} .sample{max-width:720px;margin:0 auto 32px;padding:16px;border:1px solid silver}.turned{overflow-x:auto} #results{white-space:pre-wrap;font:12px monospace}</style>
+      <style>${css} html{font-size:${large ? 32 : 16}px} main{padding:16px} .sample{max-width:720px;margin:0 auto 32px;padding:16px;border:1px solid silver}.turned{overflow-x:auto} #results{white-space:pre-wrap;font:12px monospace}</style>
       ${markup}<script>addEventListener('load', ${checkBrowser.toString()});</script></html>`,
       { headers: { "content-type": "text/html" } },
     );

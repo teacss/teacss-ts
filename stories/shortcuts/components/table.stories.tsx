@@ -93,7 +93,7 @@ const rows = [
                 <th className={`${PINNED} ${SEPARATOR}`} colSpan={2} scope="row">
                   6 members
                 </th>
-                <td className={`${PINNED} ${SEPARATOR}`}>4 active</td>
+                <td className={`${PINNED} ${SEPARATOR}`}>3 active</td>
               </tr>
             </tfoot>
           </table>

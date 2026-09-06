@@ -215,6 +215,8 @@ inline centering. Ordinary utilities can change these defaults.
 owned parts or `--` modifiers. Each includes the semantic baseline and adds a
 matching SC/TC font stack, simplified/traditional glyph selection, Han spacing,
 strict line breaking, justification, ruby placement and a 36em inline measure.
+Like the base, they use `overflow-wrap:anywhere` so mixed Latin tokens do not
+force narrow tables wider when text is enlarged.
 Set `lang` on the content; font preferences do not convert text between scripts.
 
 ```html

@@ -34,7 +34,7 @@ const rows = [
         <div className={`card ${tone.card} w:[22rem] max-w:100%`}>
           <div className="card-header">
             <h3 className="card-title">Rendered as an h3</h3>
-            <p className={`card-description text-caption ${tone.muted}`}>Same size and leading as the paragraph above it.</p>
+            <p className={`card-description text-caption ${tone.muted}`}>The title keeps the component's size and line height.</p>
           </div>
         </div>
       ),

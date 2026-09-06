@@ -12,6 +12,12 @@ function articles(html: string): string[] {
 }
 
 describe("Chinese article demos", () => {
+  it("uses the readable theme tone for small explanatory notes", () => {
+    const html = renderStoryNode(<ProseChineseDemo variant="hans" />);
+    expect(html.includes("text-color:$color-muted-foreground")).toEqual(true);
+    expect(html.includes("currentColor_55%")).toEqual(false);
+  });
+
   it("shows each script flat and turned, differing by one ordinary utility", () => {
     for (const variant of variants) {
       const html = renderStoryNode(<ProseChineseDemo variant={variant} />);

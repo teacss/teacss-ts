@@ -214,10 +214,10 @@ const chineseStyles: readonly ProseStyle[] = [
       // Forbid a line starting with closing punctuation or ending with an
       // opening one (避头尾).
       "line-break": "strict",
-      // Han text has no spaces to break at, so leave Latin words whole and let
-      // the CJK breaker do the work.
+      // Keep normal Han boundaries, but let long Latin tokens shrink narrow
+      // min-content columns when necessary.
       "word-break": "normal",
-      "overflow-wrap": "break-word",
+      "overflow-wrap": "anywhere",
     },
   },
   {

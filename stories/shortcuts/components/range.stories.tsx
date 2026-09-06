@@ -65,7 +65,17 @@ const rows = [
       node: (
         <>
           <input aria-label="Disabled range" className={`range ${ACCENT} w:[16rem]`} defaultValue={30} disabled type="range" />
-          <input aria-disabled="true" aria-label="ARIA-disabled range" className={`range ${ACCENT} w:[16rem]`} defaultValue={30} onKeyDown={blockActivation} onPointerDown={blockActivation} type="range" />
+          <input
+            aria-disabled="true"
+            aria-label="ARIA-disabled range"
+            className={`range ${ACCENT} w:[16rem]`}
+            defaultValue={30}
+            onKeyDown={(event) => {
+              if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
+            }}
+            onPointerDown={blockActivation}
+            type="range"
+          />
         </>
       ),
     },

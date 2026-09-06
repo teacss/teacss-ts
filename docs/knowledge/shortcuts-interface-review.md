@@ -2,8 +2,7 @@
 
 ## Scope and Coverage
 
-Full review requested on 2026-09-06. **In progress, not an approval of the
-whole catalogue.** Scope: every file in `packages-presets/preset-shortcuts`,
+Full review requested on 2026-09-06. Scope: every file in `packages-presets/preset-shortcuts`,
 all 62 Shortcuts Storybook exports, and supporting demonstrations and tests.
 Implementation is authorized for confirmed bugs and useful improvements.
 
@@ -23,85 +22,88 @@ instruction to copy Radix APIs or its theme into this structural preset.
 
 | Domain | Evidence inspected | Result |
 | --- | --- | --- |
-| Accessibility | All source triaged; filter/menu fixtures, keyboard filter and tab focus | Selection ownership and clipped active tab fixed; other interaction states pending |
-| Layout | All source triaged; 30 nested/directional checks; 62 stories at 320px | Initial narrow scan complete; OTP/dropdown specimens fixed; zoom/open-state review pending |
-| Writing | Filter, menu, btn, radio, tabs, OTP, dropdown and prose story sources read | Remaining stories and actual action outcomes pending |
-| Typography | Source type metrics and prose implementation read | Rendered wrapping and zoom review pending |
-| Colors | Structural/color separation source guardrail | Guardrail passed; application palette contrast pending |
-| UI | Source surfaces, transitions, reduced-motion guardrail | Guardrail passed; visual states and motion audit pending |
+| Accessibility | All source and story markup; ownership fixtures; keyboard selection, disclosure, dialog and disabled-state paths | Focus/ownership bugs and native keyboard traps fixed; no screen-reader certification claimed |
+| Layout | All 62 stories at 320px; source fixtures for nested controls, overlays, tables, site and mockup | Narrow examples and Han min-content overflow fixed; fixed-width iframe verifies the actual content viewport |
+| Writing | All 62 story sources and supporting prose demonstrations | Incorrect card explanation, active-member count and unenforced upload-size promise corrected; static specimens distinguished from live interactions |
+| Typography | All source metrics; prose Latin/Hans/Hant, RTL and vertical fixtures at 320/768px, including 200% text | Shared scale and overrides retained; enlarged mixed-script tables now fit |
+| Colors | Palette-ownership guardrail; light/dark initial-state text scan across 61 non-prose stories; prose notes and layered hero reviewed separately | Low-contrast small notes fixed using the existing theme token; transparent/disabled/decorative exceptions are not counted as text-contrast passes |
+| UI | All source surfaces, motion and icon geometry; live state tests; emitted reduced-motion/forced-color rules; computed control geometry | Existing compact scale, consumer palette and native focus retained; no new dependency or decorative redesign |
 
-Source triage is not a completed six-domain review. All 67 source files were
+All 67 source files were
 read, including commons, registration/types and the private prose rule.
 Package metadata and build configuration were read. The following table
-tracks component depth; no uninspected story is implicitly cleared.
+tracks deeper runtime evidence beyond the common initial layout/theme scan.
+All Storybook sources, supporting prose components, and package test sources
+were read. Runtime verification is risk-based, not every possible consumer
+composition or every browser/assistive-technology combination.
 
 | Family | Source triage | Story source | Runtime in this review |
 | --- | --- | --- | --- |
-| alert | Read | Pending | Pending |
-| avatar | Read | Pending | Pending |
-| badge | Read | Pending | Pending |
-| breadcrumb | Read | Pending | Pending |
-| btn | Read | Read | Pending |
-| card | Read | Pending | Pending |
-| carousel | Read | Pending | Pending |
-| chat | Read | Pending | Pending |
-| checkbox | Read | Pending | Pending |
-| collapse | Read | Pending | Pending |
-| divider | Read | Pending | Pending |
-| dock | Read | Pending | Pending |
+| alert | Read | Read | Initial layout/theme scan; static status/action anatomy |
+| avatar | Read | Read | Initial layout/theme scan; fallback/alt source reviewed |
+| badge | Read | Read | Initial layout/theme scan; compact target/pseudo-element source reviewed |
+| breadcrumb | Read | Read | Initial layout/theme scan; long trail and RTL |
+| btn | Read | Read | Initial layout/theme scan; native/ARIA-disabled source paths |
+| card | Read | Read | Initial layout/theme scan; heading explanation corrected |
+| carousel | Read | Read | Keyboard Next moves the native scroll track |
+| chat | Read | Read | Initial layout/theme scan; labelled conversation and metadata |
+| checkbox | Read | Read | Space changes native and ARIA mixed states; ARIA focus outlined |
+| collapse | Read | Read | Enter/Space toggles data-open and aria-expanded; nested ownership fixture |
+| divider | Read | Read | Initial layout/theme scan; native separator orientation |
+| dock | Read | Read | Initial layout/theme scan; named navigation and disabled states |
 | dropdown | Read | Read | 320/768px long labels fit after specimen fix |
-| empty | Read | Pending | Pending |
-| fab | Read | Read | Pending |
-| field | Read | Pending | Pending |
-| file-input | Read | Pending | Pending |
+| empty | Read | Read | Initial layout/theme scan; static empty-state anatomy |
+| fab | Read | Read | Enter/Tab opens and reaches actions; Escape closes and restores trigger focus |
+| field | Read | Read | Initial layout/theme scan; label/description/error associations; floating-label fixture |
+| file-input | Read | Read | Focus-proxy fixture; size-validation copy corrected; no file uploaded |
 | filter | Read | Read | Ownership, pointer selection/reset, arrow keys passed |
-| footer | Read | Pending | Pending |
-| frame | Read | Pending | Pending |
-| hero | Read | Pending | Pending |
-| indicator | Read | Pending | Pending |
-| join | Read | Pending | Pending |
-| kbd | Read | Pending | Pending |
-| list | Read | Pending | Pending |
-| listbox | Read | Read | Pending |
-| loading | Read | Pending | Pending |
+| footer | Read | Read | Initial layout/theme scan; named navigation groups |
+| frame | Read | Read | Initial layout/theme scan; disclosure/source and scroll region |
+| hero | Read | Read | Initial layout/theme scan; layered color false positive manually resolved |
+| indicator | Read | Read | Initial scan plus self/nested RTL ownership fixture |
+| join | Read | Read | Space selects Month and clears Day/Week pressed states |
+| kbd | Read | Read | Initial layout/theme scan; inline keycap metrics |
+| list | Read | Read | Initial layout/theme scan; shared divider stays square |
+| listbox | Read | Read | ArrowDown/End/Home updates focus and selection; visible native outline |
+| loading | Read | Read | Initial layout/theme scan; labelled status outside decorative spinner |
 | menu | Read | Read | Ownership, ArrowDown/Space, visible focus passed |
-| meter | Read | Pending | Pending |
-| mockup | Read | Pending | Pending |
+| meter | Read | Read | Initial scan; named meter and value associations |
+| mockup | Read | Read | 18 fixture checks at 320/768px with 200% text: line numbers, full-width rows, RTL, focus, header and scrolling |
 | modal | Read | Read | 320px dialog fits; initial focus, invalid form and Cancel focus return passed |
-| navbar | Read | Pending | Pending |
+| navbar | Read | Read | Initial layout/theme scan; navigation names and truncation |
 | otp | Read | Read | 320/768px cells fit after specimen fix |
-| pagination | Read | Pending | Pending |
+| pagination | Read | Read | Initial layout/theme scan; current-page and disabled semantics |
 | popover | Read | Read | 320px open, initial focus, description, Escape/Close and trigger focus return passed |
-| progress | Read | Pending | Pending |
-| prose | Read | Read; supporting demonstrations pending | 320px page width checked |
-| radio | Read | Read | Pending |
-| range | Read | Pending | Pending |
-| rating | Read | Pending | Pending |
-| select | Read | Pending | Pending |
+| progress | Read | Read | Increase control updates the polite output from 20% to 50% |
+| prose | Read | Read, including supporting demonstrations | 19 fixture checks at 320/768px, 100%/200% text; Han/Latin, exclusion, ruby, code, media, table and RTL |
+| radio | Read | Read | Native/ARIA arrow selection; dot centering and resized/RTL geometry fixture |
+| range | Read | Read | ARIA-disabled value remains 30; Tab/Shift+Tab escape after fix |
+| rating | Read | Read | ARIA End selects 5; ArrowRight wraps to 1; outlined/unclipped focus fixture |
+| select | Read | Read | ARIA-disabled value stays locked; Tab/Shift+Tab escape after fix |
 | sheet | Read | Read | All four directions fit at 320px; initial focus, Escape and trigger focus return passed |
-| site | Read | Pending | Pending |
-| stat | Read | Pending | Pending |
-| status | Read | Pending | Pending |
-| steps | Read | Pending | Pending |
-| swap | Read | Pending | Pending |
-| table | Read | Pending | Nested pinning and border ownership fixture passed |
+| site | Read | Read | 20 fixture checks: 320/768px at 200% text and 1440px baseline; grid/borders/RTL/gutters/natural height |
+| stat | Read | Read | Initial layout/theme scan; description-list semantics |
+| status | Read | Read | Initial layout/theme scan; accessible names and inline status text |
+| steps | Read | Read | Initial layout/theme scan; long token and RTL; ordered/current step semantics |
+| swap | Read | Read | Initial layout/theme scan; state/focus source and reduced-motion rules |
+| table | Read | Read | Nested pinning and border ownership fixture passed; summary count corrected |
 | tabs | Read | Read | 320px End/Home scroll selected trigger into view |
-| timeline | Read | Pending | Pending |
-| toast | Read | Read | Pending |
+| timeline | Read | Read | Initial layout/theme scan; keyboard-scrollable horizontal region, ordered semantics |
+| toast | Read | Read | 320px notification fits; status updates, Dismiss hides and returns focus |
 | toggle | Read | Read | Wrapped-input missing focus reproduced; source fixture and rebuilt Storybook now outline track |
-| tooltip | Read | Read | Pending |
+| tooltip | Read | Read | 320px focused bubble fits and is described; Escape hides it while retaining trigger focus |
 
 Every family above also received an initial 320px page-width check. The 61
 non-prose stories (287 specimens) received a heuristic control-clipping scan;
-prose's four specimens currently have page-width coverage only. This scan does
-not prove accessible names, popup states, contrast, zoom, or keyboard behavior.
-"Pending" in the table means deeper runtime review remains.
+prose's four specimens received page-width checks and separate typography fixtures. This scan does
+not itself prove accessible names, popup states, contrast, zoom, or keyboard
+behavior; the separate checks above cover those selected paths.
 
 Commons source triaged: accessibility, chevron, control, layout, overlay,
 reset, skeleton, transition, typography, and their index. All nine commons
-stories received the same initial 320px scan; semantic, interaction and visual
-review remains. Supporting prose demonstrations and the remaining package
-tests also need detailed review.
+stories received the same initial 320px and light/dark scans. Their source and
+semantics were reviewed; the editable ARIA-disabled field example was corrected
+and rechecked with actual keyboard input and Tab navigation.
 
 ## Findings
 
@@ -110,14 +112,18 @@ tests also need detailed review.
 | 1 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/filter.ts:16` and `menu.ts:35` | Filter descendant `:has(...)` collapses unrelated outer options to `width:0; opacity:0`; reset and menu indicator selectors read unrelated ancestors | Filter selection/focus matches direct controls; reset and menu indicator match their owning direct parent | Hidden options and false selection cues cross component boundaries. Fixed; browser and emitted-CSS regressions passed |
 | 2 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx:20`, `dropdown.stories.tsx:5` | Six 36px OTP cells overflow their narrow specimen; max-content dropdown buttons require horizontal scrolling to read a label | Six-cell specimen uses 28px cells and 4px gaps below sm, preserving 32px desktop cells; panels fit their owner and long button labels wrap | At 320px the last code digit was clipped; long action text exceeded the frame. Fixed in the examples, without changing preset defaults |
 | 3 | HIGH | Accessibility | `stories/shortcuts/components/tabs.stories.tsx:52` | End selects and focuses Settings but leaves its right edge at 305.97px outside the list ending at 271px | Explicit nearest-edge scrolling after keyboard selection | The focused control must remain visible. Browser now reports scrollLeft 36 and right edge 269.97px; Home returns to Overview |
+| 7 | HIGH | Accessibility | `stories/shortcuts/components/range.stories.tsx:68`, `select.stories.tsx:76`, `commons/control.stories.tsx:63` | Blanket key prevention traps Tab/Shift+Tab in disabled range/select; the disabled text-field example still accepts typing | Gate value-changing keys only; use readOnly for the focusable text field | Confirmed with real keyboard input. Values stay unchanged and Tab/Shift+Tab can leave; source guards added |
+| 8 | HIGH | Colors | `stories/shortcuts/_prose/ProseChineseDemo.tsx:12` and `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17` | 12.5–13.5px supporting text uses 55% foreground; measured composition is about 3.95:1 on white | Existing muted-foreground theme tone replaces opacity-based text | Ordinary text needs 4.5:1. New tone measures about 5.92:1 light / 9.55:1 dark; shared demo chrome also benefits without adding preset colors |
+| 9 | HIGH | Typography | `packages-presets/preset-shortcuts/src/prose.ts:220` | At 320px with 200% text, Han prose tables have 299px intrinsic width and extend to x332; break-word does not shrink their min-content width | Han variants retain the base's overflow-wrap:anywhere | Mixed-script words can shrink without losing strict Han line breaking. Before/after browser regression and emitted-CSS assertions passed |
 | 5 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/toggle.ts:7` | Wrapped input is keyboard-focused at 0×0px while its visible track has `outline:none` | Compose the existing `focus-proxy` so direct native-input focus outlines the track | A keyboard user otherwise cannot locate this switch's focus. Failing emitted-CSS test established the missing rule; the source browser fixture now reports track `outline:auto` with 2px offset |
 | 4 | MEDIUM | Layout | `packages-presets/preset-shortcuts/src/components/table.ts:25` | Outer pinning and row-border selectors reach independent nested tables | Match directly owned sections/rows/cells for pinning and direct cells for row borders | Inner header/footer/row header incorrectly became sticky, and its cells gained the outer row's border. Fixed; base typography and utility specificity unchanged |
-| 6 | MEDIUM | Accessibility | `stories/shortcuts/components/popover.stories.tsx:51` | Opening the dialog-role popover leaves focus on its trigger and its description unassociated | Native open toggle focuses Close; `aria-describedby` connects the visible paragraph | Aligns the dialog demonstration with Radix's focus-managed popover pattern. Pointer/Enter opening, Escape/Close dismissal and focus return passed at 320px; native light-dismiss remains unchanged |
+| 6 | MEDIUM | Accessibility | `stories/shortcuts/components/popover.stories.tsx:34` | Opening the dialog-role popover leaves focus on its trigger and its description unassociated | Native open toggle focuses Close; `aria-describedby` connects the visible paragraph | Aligns the dialog demonstration with Radix's focus-managed popover pattern. Pointer/Enter opening, Escape/Close dismissal and focus return passed at 320px; native light-dismiss remains unchanged |
+| 10 | LOW | Writing | `stories/shortcuts/components/card.stories.tsx:37`, `table.stories.tsx:96`, `file-input.stories.tsx:18` | Card references a nonexistent preceding paragraph; table says four active members but has three; upload copy promises an unenforced 2MB limit | Describe the title metrics correctly; show three active; state that size validation belongs in the upload handler | Examples should not teach behavior they do not implement |
 
-Open investigation candidates (not confirmed findings): native `hidden`
-versus shortcut display, focus clipping at overflow edges,
-long translated controls, and inert navigation/action examples. Reproduce
-before deciding whether the implementation or the example needs changing.
+No confirmed finding remains intentionally unfixed. Static navigation/action
+specimens illustrate structure rather than a complete product. Native `hidden`
+versus arbitrary display overrides was reviewed without strengthening the
+global reset: that would change consumer override semantics outside this task.
 
 ## Considered but Rejected
 
@@ -127,6 +133,7 @@ before deciding whether the implementation or the example needs changing.
 | `src/components/menu.ts:39` | Give the checked owner a higher-specificity selector | `:where(...)` preserves ordinary utility overrides while narrowing ownership |
 | `src/components/btn.ts` and shared control metrics | Enlarge every control to 44px | Compact desktop controls are deliberate; target-size spacing and touch/narrow cases need evidence before changing the global scale |
 | `src/components/tabs.ts:5` | Remove horizontal scrolling and wrap every tab list | Horizontal scrolling is appropriate when active keyboard selection is kept visible; fixed the demo focus path instead |
+| `stories/shortcuts/components/hero.stories.tsx:39` | Treat the ancestor-background scanner's 1:1 result as a color defect | The background is painted by overlapping siblings. Reading the actual layers and compositing them gives roughly 9.7:1 light / 12.7:1 dark in clamped sRGB; the scanner's ancestor assumption does not apply |
 
 ## Verification
 
@@ -170,16 +177,51 @@ before deciding whether the implementation or the example needs changing.
   and inner cells no longer receive the outer row's border. The relevant
   behavior/guardrail pair passes all 121 tests. Full gate passed for this slice:
   **10,783 tests, zero failures**, plus lint, typecheck, builds, packaging and examples.
-- **Not verified yet:** remaining story states, 320px/200% coverage, and theme
-  contrast. The repository gate passing does not close these review gaps.
 - Focus slice: the wrapped-toggle regression failed first; source fixture and
   rebuilt Storybook now expose `outline:auto` and `outline-offset:2px` on the
   visible track during native Tab navigation. Popover pointer/Enter opening
   focuses Close, and Escape/Close dismissal returns focus to its trigger.
   Full gate passed: **10,784 tests, zero failures**, plus lint, typecheck,
   builds, packaging and examples.
+- Final accessibility regressions failed before implementation: disabled
+  range/select blocked both Tab and Shift+Tab; the ARIA-disabled text field
+  accepted typing. Real keyboard checks now preserve their values, permit
+  Tab/Shift+Tab navigation, and keep the read-only text field focusable.
+- Small-note regression failed before the color fix. Browser-computed colors
+  give approximately 3.95:1 before, 5.92:1 in light and 9.55:1 in dark after.
+  The shared DemoCanvas change affects documentation chrome, not preset colors.
+- Light/dark scans made 122 visits across 61 non-prose stories at 320px,
+  evaluating 1,452 directly measurable text samples. Four hero flags were
+  manually resolved as layered-background false positives; 1,448 simple
+  samples passed. This heuristic excludes disabled, hidden, translucent,
+  gradient, SVG and other unsupported paint cases; it is not a contrast
+  certification for every state, icon or arbitrary consumer palette.
+- Source fixtures passed: site 20 checks at 320/768px with 200% text and
+  1440px baseline; mockup 18 checks at 320/768px with 200% text; prose 19
+  checks at 320px baseline and 320/768px with 200% text. Before the Han fix,
+  the prose fixture's horizontal-overflow check failed at 320px/200%.
+  These enlarge the root font, not the browser zoom setting.
+- Additional real keyboard paths passed for listbox, native/ARIA radio,
+  native/ARIA checkbox, rating, collapse, segmented join, FAB and toast.
+  Progress announced its changed percentage. Modal validation prevented an
+  invalid submission; Cancel restored trigger focus. All four sheet
+  directions and the focused tooltip fit the 320px content viewport.
+- Not exercised: cross-browser/WebKit/Firefox behavior, screen-reader speech,
+  actual browser zoom, OS forced-colors or OS reduced-motion emulation, and
+  every combination of popup, hover and consumer overrides. Source and
+  emitted-CSS guards cover the existing reduced-motion/forced-color rules;
+  this is not a substitute for those environment checks.
+- Final `bun run verify` passed: **10,787 tests, zero failures**, 14,496
+  assertions across 345 files. Dependency audit, lint, typecheck, builds,
+  recipe types, packaging, examples, generated references, published-guide
+  budget and demo-class checks passed. Rebuilt Storybook at 320px reports
+  `overflow-wrap:anywhere` for all prose roots, no page overflow, the updated
+  supporting-text color, and no browser error logs.
 
 ## Verdict
 
-Pending complete coverage. This progress record deliberately issues no final
-whole-package verdict; the audit remains active.
+**Approve**
+
+All confirmed findings in this review are fixed and regression-checked.
+Approval covers the reviewed source, repository checks and documented Chrome
+paths; the untested environments above remain explicit validation limits.

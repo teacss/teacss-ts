@@ -709,7 +709,9 @@ zero-specificity semantic descendants. The `prose` root retains its theme-based
 type scale, 65ch logical reading measure and inline centering.
 Standalone `prose-hans` and `prose-hant` include that baseline plus SC/TC font
 stacks and glyph preferences, Han spacing, punctuation, line breaking,
-justification, ruby placement and a 36em inline measure. Writing direction is
+justification, ruby placement and a 36em inline measure. All three roots use
+`overflow-wrap:anywhere` to keep mixed-script min-content widths shrinkable,
+including tables under enlarged text. Writing direction is
 composed with ordinary utilities; Chinese code blocks stay horizontal and
 retain separating physical margins across orthogonal flows. Colors remain
 consumer-owned. Conditions attach to the prose scope; pseudo-element scopes

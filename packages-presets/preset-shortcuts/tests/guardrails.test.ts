@@ -436,6 +436,20 @@ describe("catalogue documentation", () => {
 });
 
 describe("catalogue correctness", () => {
+  test("the ARIA-disabled text-field specimen prevents editing without removing focus", () => {
+    const story = readFileSync(join(STORIES, "commons/control.stories.tsx"), "utf8");
+    expect(/<input\b[^>]*aria-disabled="true"[^>]*readOnly[^>]*\/>/u.test(story)).toEqual(true);
+  });
+
+  test("ARIA-disabled range and select specimens keep keyboard navigation available", () => {
+    const range = readFileSync(join(STORIES, "components/range.stories.tsx"), "utf8");
+    const select = readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8");
+    expect(range.includes("onKeyDown={blockActivation}")).toEqual(false);
+    expect(select.includes("onKeyDown={blockActivation}")).toEqual(false);
+    expect(range.includes('["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)')).toEqual(true);
+    expect(select.includes('event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)')).toEqual(true);
+  });
+
   test("breadcrumb uses singular component family names", () => {
     expect(shortcuts.breadcrumb).toEqual("min-inline-size:0 max-w:100%");
     expect(shortcuts["breadcrumb-list"] === undefined).toEqual(false);
@@ -759,7 +773,7 @@ describe("catalogue correctness", () => {
 
     expect(story).toMatch(/defaultValue=\{3\}[^>]*id="range-rating"[^>]*max=\{5\}[^>]*min=\{1\}[^>]*step=\{1\}/u);
     expect(story).toContain('<div aria-hidden="true"');
-    expect(story).toMatch(/aria-disabled="true"[^>]*onKeyDown=\{blockActivation\}[^>]*onPointerDown=\{blockActivation\}/u);
+    expect(story.includes("onPointerDown={blockActivation}")).toEqual(true);
   });
 
   test("rating targets remain at least 24px and support boundary keys", () => {
@@ -988,7 +1002,7 @@ describe("catalogue correctness", () => {
     }
 
     const select = readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8");
-    expect(select).toMatch(/aria-disabled="true"[^>]*onKeyDown=\{blockActivation\}[^>]*onPointerDown=\{blockActivation\}/u);
+    expect(select.includes("onPointerDown={blockActivation}")).toEqual(true);
   });
 
   test("dock navigation specimens use named landmarks and links", () => {

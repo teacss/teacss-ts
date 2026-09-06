@@ -128,8 +128,8 @@ defaults for headings, paragraphs, links, quotations, rules, lists, code,
 figures, media, captions and tables. Consumers own colors.
 
 Standalone `prose-hans` / `prose-hant` include that baseline plus SC/TC fonts,
-glyph preferences, Han spacing, punctuation, strict line breaking, leading,
-justification, ruby and a 36em measure. Set `lang`; they do not convert text.
+glyphs, Han spacing, punctuation, strict breaking, justification, ruby and 36em
+measure. All prose roots use `overflow-wrap:anywhere`. Set `lang`; no conversion.
 
 ```html
 <article lang="zh-Hans" class="prose-hans">...</article>

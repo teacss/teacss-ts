@@ -15,7 +15,7 @@ const rows = [
           </label>
           <input accept="image/png,image/jpeg" aria-describedby="file-avatar-hint" className={`file-input ${tone.input} ${BUTTON}`} id="file-avatar" type="file" />
           <p className={`field-hint ${tone.muted}`} id="file-avatar-hint">
-            PNG or JPEG, up to 2 MB.
+            PNG or JPEG. Validate file size in your upload handler.
           </p>
         </div>
       ),

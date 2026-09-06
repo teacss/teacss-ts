@@ -63,7 +63,7 @@ const rows = [
       node: (
         <div className="vstack gap:2 w:[20rem] max-w:100%">
           <input aria-label="Disabled input specimen" className={`field-base ${tone.input}`} defaultValue="disabled" disabled />
-          <input aria-disabled="true" aria-label="Aria-disabled input specimen" className={`field-base ${tone.input}`} defaultValue="aria-disabled" />
+          <input aria-disabled="true" aria-label="Aria-disabled input specimen" className={`field-base ${tone.input}`} defaultValue="aria-disabled" readOnly />
         </div>
       ),
     },

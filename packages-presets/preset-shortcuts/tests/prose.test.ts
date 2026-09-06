@@ -55,7 +55,8 @@ it("provides standalone simplified and traditional prose including the full base
   expect(hans.css.indexOf("line-height:1.8;") > hans.css.lastIndexOf("line-height:1.75;")).toEqual(true);
   expect(hant.css.indexOf("line-height:1.4;") > hant.css.lastIndexOf("line-height:1.25;")).toEqual(true);
   expect(hans.css.includes("text-autospace:normal;text-spacing-trim:space-first;")).toEqual(true);
-  expect(hans.css.includes("line-break:strict;word-break:normal;overflow-wrap:break-word;")).toEqual(true);
+  expect(hans.css.includes("line-break:strict;word-break:normal;overflow-wrap:anywhere;")).toEqual(true);
+  expect(hant.css.includes("line-break:strict;word-break:normal;overflow-wrap:anywhere;")).toEqual(true);
   expect(hant.css.includes("text-align:justify;text-justify:inter-character;")).toEqual(true);
   expect(hant.css.includes("ruby-position:over;")).toEqual(true);
   expect(hans.css.includes("text-underline-offset:0.15em;")).toEqual(true);

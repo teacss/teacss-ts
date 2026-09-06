@@ -73,7 +73,16 @@ const rows = [
             <option value="locked">Locked to this plan</option>
             <option value="upgrade">Upgrade required</option>
           </select>
-          <select aria-disabled="true" className={`select ${tone.input} w:[13rem]`} defaultValue="locked" aria-label="Aria-disabled select" onKeyDown={blockActivation} onPointerDown={blockActivation}>
+          <select
+            aria-disabled="true"
+            className={`select ${tone.input} w:[13rem]`}
+            defaultValue="locked"
+            aria-label="Aria-disabled select"
+            onKeyDown={(event) => {
+              if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
+            }}
+            onPointerDown={blockActivation}
+          >
             <option value="locked">Locked to this plan</option>
             <option value="upgrade">Upgrade required</option>
           </select>
