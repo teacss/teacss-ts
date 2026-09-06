@@ -1,11 +1,18 @@
 # Optional Presets
 
-Select only the vocabularies used by the application.
+Select only the vocabularies used by the application. Shortcuts supplies CSS
+structure, not a JavaScript component library.
+
+| Task | Section |
+| --- | --- |
+| Enable components or understand names, ownership and overrides | [Structural shortcuts](#structural-shortcuts) |
+| Native controls, focus and disabled states | [Interaction boundaries](#interaction-boundaries) |
+| Shared page height, gutters and section lines | [Site frame](#site-frame) |
+| Offline icon collections and rendering modes | [Icons](#icons) |
+| Code panel with line numbers | [Code mockups](#code-mockups) |
+| Semantic articles and Chinese typography | [Long-form prose](#long-form-prose) |
 
 ## Structural shortcuts
-
-`frame` with `frame-side` / `frame-main` replaces the `rail` family;
-`--frame-offset` defaults to `0px`.
 
 ```css
 @preset "standard";
@@ -14,8 +21,14 @@ Select only the vocabularies used by the application.
 @teacss;
 ```
 
-Enable Standard explicitly. Use only confirmed catalogue names; arbitrary
-component-like words emit nothing.
+Enable Standard explicitly. Standard alone does not provide `card`, `btn` or
+`hstack`. Do not infer arbitrary component names from those examples.
+
+Names follow `block`, `block-part`, `block--modifier`; a modifier needs its
+base on the same element. `card-header` belongs inside `card`, whereas
+`card card--side` changes the card itself. Use singular `breadcrumb`;
+`frame` with `frame-side` / `frame-main` replaces `rail` and has a default
+`--frame-offset` of `0px`.
 
 Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
@@ -39,6 +52,20 @@ viewport and contains scrolling. `floating-label` keeps text visible and
 unscaled; associate the label and match its background to the input.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 
+### Interaction boundaries
+
+Classes do not create labels, update ARIA, manage focus or implement keyboard
+navigation. Prefer native controls. For custom tabs, menus and dialogs, supply
+the appropriate state and keyboard model; bounding an overlay does not provide
+collision avoidance or initial/return focus.
+
+Use native `disabled` for unavailable controls. Use `aria-disabled="true"`
+when retaining focus is intentional, then prevent activation/value changes in
+code without blocking Tab or Shift+Tab. A read-only text field still submits
+its value; enforce submission policy separately. CSS alone cannot disable it.
+
+### Programmatic installation
+
 Pair `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts` with
 `presetStandard()`. The direct package also exports `shortcuts` and
@@ -59,6 +86,25 @@ Keep cells gapless and unspanned for shared lines. In the section/content pair,
 a first grid omits its top rule; a last grid overlaps the section bottom by 1px.
 Standalone grids keep their top rule. Supply palette, typography and text wrapping.
 
+```html
+<div class="site bg-color:gray-100 text-color:gray-950">
+  <main class="site-main">
+    <section class="site-section border-color:gray-500 border-color:gray-500@::before border-color:gray-500@::after">
+      <div class="site-content border-color:gray-500@::before border-color:gray-500@::after">
+        <div class="site-intro">
+          <h1 class="font-size:6x line-height:6x text-wrap:balance">Field notes</h1>
+          <p class="max-w:[40ch] overflow-wrap:anywhere">A shared page frame.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="p:4">Studio journal</footer>
+</div>
+```
+
+`frame` arranges a side region and main region; `site` aligns whole-page
+sections. Compose with existing `hero`, `navbar` or `footer` structures as needed.
+
 ## Icons
 
 Add the icon preset:
@@ -70,8 +116,8 @@ Add the icon preset:
 @teacss;
 ```
 
-Bundled offline: Lucide (UI), Carbon (IBM), Flagpack (flags), and
-Cryptocurrency Color (`crypto`). No extra installation or network access:
+Bundled offline: `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins).
+No collection install or network request is needed:
 
 ```html
 <span class="icon:lucide-sun"></span>
@@ -81,29 +127,14 @@ Cryptocurrency Color (`crypto`). No extra installation or network access:
 <span class="icon:carbon-sun"></span>
 ```
 
-The only icon class grammar is:
+Use `icon:<collection>-<icon-name>[?mask|?bg|?auto]`, never `i-lucide-sun`
+or `icon:lucide:sun`. Lucide/Carbon default to text-color masks; Flagpack/crypto
+to colored backgrounds. Flags use ISO codes (`icon:flagpack-jp`), coins tickers
+(`icon:crypto-0xbtc`). Other collections need `presetIcons({ collections })` data.
 
-```txt
-icon:<collection>-<icon-name>
-```
-
-Always include the collection. Flags use lowercase ISO codes (`icon:flagpack-jp`);
-coins use tickers, including digit prefixes (`icon:crypto-0xbtc`). Optional
-`?mask`, `?bg`, or `?auto` suffixes override mode. Lucide and Carbon default
-to masks using text color; Flagpack and crypto default to colored backgrounds.
-Do not generate `i-lucide-sun`,
-`i-lucide:sun`, `icon:lucide:sun`, or custom prefixes.
-
-`<icon-name>` accepts kebab-case or camelCase, including digit separators:
-`icon:carbon-add-alt` and `icon:carbon-addAlt` are one icon, as are
-`icon:lucide-bar-chart-3` and `icon:lucide-barChart3`. Prefer the kebab id.
-Both spellings are case-insensitive, so `icon:lucide-SUN` resolves too. Nothing
-beyond those two resolves: a partial re-hyphenation such as
-`icon:lucide-bar-chart3`, or an arbitrary one such as `icon:carbon-add--alt`,
-emits no CSS.
-
-Only `lucide`, `carbon`, `flagpack`, and `crypto` have bundled data. Others
-require Iconify data in `presetIcons({ collections })` or emit nothing.
+Names accept case-insensitive kebab-case or camelCase; prefer kebab.
+`icon:lucide-bar-chart-3` and `icon:lucide-barChart3` resolve identically;
+partial re-hyphenations such as `icon:lucide-bar-chart3` emit nothing.
 
 The CSS helper receives the raw qualified value:
 
@@ -120,6 +151,22 @@ metadata from LTR scrolling. Direct `pre > code` rows share width and a 3ch
 `data-prefix` gutter, even without a prefix. Label the body (`aria-label` or
 `aria-labelledby`), set `role="region" tabindex="0"`, and preserve focus.
 Supply colors and working, wrapping actions. Legacy direct `pre` still works.
+
+```html
+<div class="mockup-code bg-color:gray-150 border-color:gray-500">
+  <div class="mockup-code-header border-color:gray-500">
+    <span class="mockup-code-title" id="code-title">hello.ts</span>
+    <span class="mockup-code-language">TypeScript</span>
+  </div>
+  <div class="mockup-code-body" role="region" tabindex="0" aria-labelledby="code-title">
+    <pre data-prefix="1"><code>const message = "Hello";</code></pre>
+    <pre data-prefix="2"><code>console.log(message);</code></pre>
+  </div>
+</div>
+```
+
+Use unique IDs per instance. `data-prefix` displays the supplied line number;
+it is not an automatic counter. A Copy button needs an application handler.
 
 ## Long-form prose
 

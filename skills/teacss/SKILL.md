@@ -1,17 +1,14 @@
 ---
 name: teacss
-description: "Implement TeaCSS utilities, directives, APIs, adapters, tooling, and CSS; pair with an owning better-* skill for interface design decisions."
+description: "Implement and debug TeaCSS utilities, presets, CSS entries, runtime classes, and build integrations; pair with an owning better-* skill for interface design decisions."
 ---
 
 # TeaCSS
 
-TeaCSS uses CSS-shaped classes for predictable output.
-
 ## Route interface decisions
 
-TeaCSS owns implementation syntax, not interface judgment. When a task also
-needs a product or design decision, use the narrowest owning skill alongside
-TeaCSS:
+TeaCSS owns syntax, not interface judgment. For design decisions, use only the
+relevant available owner; syntax and build tasks do not need design review.
 
 | Decision needed | Owning skill |
 |---|---|
@@ -23,25 +20,21 @@ TeaCSS:
 | Palette, contrast, color semantics | `better-colors` |
 | Visual polish, component feel, motion | `better-ui` |
 
-For one domain, load only its owner. For a holistic review, let
-`better-interface` coordinate the available owners. After the owner decides
-what should change, use TeaCSS to express and verify it. Reviews remain
-read-only unless the user asks for implementation. If an owning skill is
-unavailable, say that its domain was not reviewed.
+Reviews are read-only unless implementation is requested. If an owning skill
+is unavailable, say that its domain was not reviewed; TeaCSS implementation can
+still proceed from the user's direction and project conventions.
 
 ## Work from evidence
 
-1. Inspect the CSS entry, TeaCSS imports, existing tokens, and local shortcuts.
-   Preserve them unless the user asks to change them.
-2. Read only the reference rows that match the current task. Do not preload the
-   whole reference tree.
-3. Confirm every unfamiliar prefix and value in the exact property page.
-   TeaCSS silently emits nothing for unmatched tokens.
-4. Keep candidate classes complete and static for source scanning. If a class
-   truly cannot appear literally, declare it with `@safelist "<tokens>"` in the
-   CSS entry or an `@source`-matched `.css` file.
-5. Verify the changed surface. Use `unmatched: "warn"` or `"error"`, or pass
-   `--unmatched error` to the CLI during development or CI.
+1. Inspect the CSS entry, enabled presets, imports and application tokens.
+   Preserve existing configuration outside the requested change.
+2. Load the task's reference below. Look up unknown prefixes/values in their
+   property page; find component names in optional presets.
+3. Keep complete classes statically visible. For genuinely dynamic candidates,
+   use `@safelist "<tokens>"` in the entry or an `@source`-matched `.css` file.
+4. Verify generated CSS with `unmatched: "warn"` / `"error"` or CLI
+   `--unmatched error`. Unmatched tokens emit nothing by default. A match proves
+   generation, not browser support: check experimental gates and actual rendering.
 
 ## Keep syntax predictable
 
@@ -50,16 +43,16 @@ unavailable, say that its domain was not reviewed.
 ```
 
 - Use colon syntax: `p:4`, never `p-4`.
-- Put negatives on the value: `m-t:-2`, never `-m-t:2`.
+- Put negatives on the value: `m-t:-2`.
 - Put conditions after the complete utility: `p:4@md` and
   `content:empty@::before`, never `md:p:4`.
 - Put importance before conditions: `p:4!@hover`.
-- Multiple conditions are AND conditions: `bg-color:red-600@hover@md`.
+- Conditions are ordered AND operations: `bg-color:red-600@hover@md`.
 - Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
   `$name|fallback` for CSS variable values.
-- Bare Standard tokens such as `divide-x` form a closed rule-owned vocabulary.
-  Do not invent aliases or assume a prefix accepts a value. Reusable bare-name
-  compositions must be declared by the application with `@shortcut`.
+- Bare Standard rules (`divide-x`), optional Shortcuts (`card`, `hstack`) and
+  application `@shortcut` names are different vocabularies. Confirm the owner
+  is enabled; do not invent aliases or assume every prefix accepts every value.
 
 ## Preserve application contracts
 
@@ -69,6 +62,8 @@ unavailable, say that its domain was not reviewed.
 - The CSS entry is the application configuration. TeaCSS has no
   `teacss.config.*`, no implicit preset, and no `@theme` directive. Use
   `@custom` to register theme variables.
+- Standard owns atomic rules and preflight; Shortcuts owns reusable structure
+  and does not enable Standard. Applications supply colors and behavior.
 - `cn` merges TeaCSS conflicts but does not validate values; an unsupported
   winning token can still replace a valid earlier token.
 - Use `recipe` for a typed variant API owned by one component, `@shortcut` for
@@ -76,22 +71,21 @@ unavailable, say that its domain was not reviewed.
 
 ## Load references by task
 
-Read only the row or rows required by the current request:
+Read only the matching rows, not the whole reference tree:
 
 | Current task | Read |
 |---|---|
 | First setup or CSS entry | [setup](references/setup.md) |
-| Token grammar, scanning, directives, or shortcuts | [syntax](references/syntax.md) |
+| Token grammar, scanning, directives, or application `@shortcut` | [syntax](references/syntax.md) |
 | States, responsive behavior, selectors, or arbitrary conditions | [conditions](references/conditions.md) |
-| Standard scales, colors, named values, preflight, or Tailwind translation | [Standard preset](references/standard.md) |
-| An unfamiliar utility prefix or accepted value | Exact page from the [property index](references/properties/index.md) |
-| Gradients, filters, shadows, transforms, animation, overflow, or SVG | [visual composition](references/composition.md) |
+| Scales, colors, preflight, or Tailwind translation | [Standard preset](references/standard.md) |
+| Unknown prefix or value | Exact page in the [property index](references/properties/index.md) |
+| Gradients, filters, shadows, transforms, animation, or SVG | [visual composition](references/composition.md) |
 | `cn`, `recipe`, variants, component types, or extension | [runtime classes](references/classes.md) |
-| Icons or long-form articles | [optional presets](references/presets.md) |
+| Components, `site` frames, code mockups, icons, or prose | [optional presets](references/presets.md) |
 | Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, or CLI | [build integrations](references/integrations.md) |
 | VS Code, missing CSS, diagnostics, or inspector | [tooling](references/tooling.md) |
 | A custom merger, reciper, or low-level integration | [integration authors](references/integration-authors.md) |
-| Translating an approved interface direction into TeaCSS | [design implementation](references/design.md), then the relevant [component pattern](references/patterns.md) |
+| Implement an approved design | [design implementation](references/design.md), then [component patterns](references/patterns.md) |
 
-Skip design references for syntax or build issues. Open one exact property page
-instead of browsing the whole catalog.
+Property pages describe syntax, not component shortcuts or browser compatibility.
