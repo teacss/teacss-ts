@@ -627,9 +627,12 @@ remain specific to atomic utility syntax.
 Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 
-Dropdown alignment targets directly owned content, and collapse icons react
-only to their owning root's state. Inline sheet motion, indicators, and toggles
-use the subject's resolved direction, including self and nested `dir` overrides.
+Dropdown, collapse, chat, swap, and side-card modifiers target directly owned
+parts. Steps follow `steps > step > step-row > part`; timelines follow
+`timeline > timeline-item > part` (including connecting `hr` elements).
+Outer modifiers do not change nested components' layout or state. Directional
+decorations and motion use the subject's resolved direction, including self
+and nested `dir` overrides.
 Toggle thumb travel follows the actual track width through an inline-size query
 container; width/height utilities may resize its definite dimensions while its
 zero padding and fixed thumb gaps remain intact. Forced colors restore native

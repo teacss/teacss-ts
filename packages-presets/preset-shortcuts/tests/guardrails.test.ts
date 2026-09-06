@@ -1141,7 +1141,7 @@ describe("catalogue correctness", () => {
     expect(body).toContain("p-e:10");
     expect(body).toContain("bg-image:[linear-gradient");
     expect(body).toContain("bg-repeat:no-repeat");
-    expect(body).toMatch(/bg-position:\[[^\]]+\]@rtl/u);
+    expect(body).toMatch(/bg-position:\[[^\]]+\]@\[:where\(:dir\(rtl\)\)\]/u);
     expect(body).toContain("appearance:auto@forced-colors");
     expect(body).toContain("bg-image:none@forced-colors");
     expect(body).toContain("appearance:auto@[[multiple]]");

@@ -32,6 +32,21 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("resolves directional decorations from the subject rather than a dir ancestor", async () => {
+    expect((await declarations("select", "background-position")).some((entry) => entry.startsWith(".select:where(:dir(rtl)){"))).toEqual(true);
+    expect((await declarations("badge--link", "--T-translate-x")).some((entry) => entry.startsWith(".badge--link:where(:dir(rtl))::before{"))).toEqual(true);
+    expect((await declarations("breadcrumb-item", "rotate")).some((entry) => entry.startsWith(".breadcrumb-item:where(:dir(rtl))::after{"))).toEqual(true);
+    expect((await declarations("tooltip-content--top", "--T-translate-x")).some((entry) => entry.startsWith(".tooltip-content--top:where(:dir(rtl)){"))).toEqual(true);
+  });
+
+  it("keeps nested component parts outside an outer modifier's ownership", async () => {
+    expect(await declarations("chat--end", "border-end-end-radius")).toEqual([":where(.chat--end)>.chat-bubble{border-end-end-radius:0}"]);
+    expect(await declarations("swap--active", "opacity")).toEqual([".swap--active>.swap-on{opacity:100%}", ".swap--active>.swap-off{opacity:0%}"]);
+    expect(await declarations("step-connector", "display")).toEqual([":where(.step:first-child>.step-row)>.step-connector{display:none}"]);
+    expect((await declarations("timeline-start", "grid-area")).some((entry) => entry.startsWith(":where(.timeline--vertical>.timeline-item)>.timeline-start{"))).toEqual(true);
+    expect(await declarations("card--side", "height")).toEqual([":where(.card--side)>.card-media img{height:100%}"]);
+  });
+
   it("restores native rating inputs in forced colors without fading focus", async () => {
     expect(await declarations("rating", "appearance")).toEqual([":where(.rating)>input{appearance:none}", "@media (forced-colors:active) :where(.rating)>input{appearance:auto}"]);
     expect((await declarations("rating", "opacity")).some((entry) => entry.includes(":where(.rating)>:focus-visible") && entry.endsWith("{opacity:100%}"))).toEqual(true);

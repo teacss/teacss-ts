@@ -22,13 +22,13 @@ Standard utilities.
 
 Singular bases name families; plural bases compose multiple instances.
 
-Utilities override equal-specificity declarations. Match a compound modifier's
-condition: `card card--side flex-direction:column@[.card&]`, not bare
-`flex-direction:column`. Keep `dropdown-content` directly inside `dropdown`,
-and use `collapse > collapse-title > collapse-icon` ownership for nested
-disclosures. Resize `toggle` with definite width/height utilities while retaining
-its query container and zero padding; supply a thumb fill such as
-`bg-color:current@::before` and accessible labels and interaction.
+Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
+Keep parts directly owned: `dropdown > dropdown-content`,
+`collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
+`timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
+and side-card media. Direction uses the subject's resolved `dir`.
+Resize `toggle` with definite dimensions, preserving its query container and
+zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 
 `focus-proxy` outlines wrappers of directly owned, keyboard-focused native
 fields; dropzone and swap include it. `overlay-bounds` caps surfaces to the

@@ -10,5 +10,5 @@ export const cardShortcuts: CustomShortcut[] = [
   ["card-action", ["grid-column-start:2", "grid-row-start:1", "grid-row-end:[span_2]", "align-self:start", "justify-self:end"]],
   ["card-media", ["pos:relative", "d:block", "m:0", "min-inline-size:0", "overflow:hidden", "flex-shrink:0", "d:block@[:where(&)_:is(img,video,picture,svg)]", "w:100%@[:where(&)_:is(img,video,picture,svg)]", "h:auto@[:where(&)_:is(img,video,picture,svg)]", "object-fit:cover@[:where(&)_:is(img,video,picture,svg)]"]],
   ["card-overlay", ["pos:absolute", "i:0", "vstack", "justify-content:end", "gap:1.5", "p:4"]],
-  ["card--side", ["flex-direction:row@[.card&]", "align-items:stretch", "w:100%@[:where(&)_.card-media_img]", "h:100%@[:where(&)_.card-media_img]"]],
+  ["card--side", ["flex-direction:row@[.card&]", "align-items:stretch", "w:100%@[:where(&)>_.card-media_img]", "h:100%@[:where(&)>_.card-media_img]"]],
 ];

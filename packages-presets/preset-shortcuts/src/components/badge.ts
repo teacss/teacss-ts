@@ -25,5 +25,8 @@ export const badgeShortcuts: CustomShortcut[] = [
       "h:3@[:where(&)_svg]@sm",
     ],
   ],
-  ["badge--link", ["pos:relative", "min-h:6", "content:empty@::before", "pos:absolute@::before", "i-s:50%@::before", "i-t:50%@::before", "translate-x:-50%@::before", "translate-y:-50%@::before", "translate-x:50%@::before@rtl", "w:100%@::before", "h:100%@::before", "min-w:6@::before", "min-h:6@::before"]],
+  [
+    "badge--link",
+    ["pos:relative", "min-h:6", "content:empty@::before", "pos:absolute@::before", "i-s:50%@::before", "i-t:50%@::before", "translate-x:-50%@::before", "translate-y:-50%@::before", "translate-x:50%@[:where(:dir(rtl))]@::before", "w:100%@::before", "h:100%@::before", "min-w:6@::before", "min-h:6@::before"],
+  ],
 ];

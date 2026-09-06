@@ -49,6 +49,11 @@ DevTools' forced-colors emulation enabled and reload; native checked marks and
 outlined non-native toggle thumbs must remain visible. This browser check is
 manual and complements, rather than runs inside, `bun run verify`.
 
+Also run `bun packages-presets/preset-shortcuts/tests/browser-boundaries.ts`
+and open its URL for self/nested direction and nested part-ownership checks.
+Its results cover select, badge, breadcrumb, tooltip, steps, timeline, chat,
+swap, and side-card media using actual computed CSS.
+
 For Standard's global reset, run
 `bun packages-presets/preset-standard/tests/preflight-browser.ts`. Its browser
 checks cover native elements, utility overrides, Articles/Shortcuts composition,

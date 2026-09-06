@@ -71,6 +71,13 @@ Keep `dropdown-content` directly inside its `dropdown` root. Likewise,
 directly inside that title. These ownership boundaries keep outer modifiers
 and open states from affecting nested components.
 
+The same direct ownership applies to `chat` media/bubbles, `swap` inputs/faces,
+and `card--side` media. Keep the paths `steps > step > step-row` and
+`timeline > timeline-item`; connectors, markers, and content belong directly
+inside their step row, while timeline parts and connecting `hr` elements
+belong directly inside their item. Nested components retain their own layout
+and state.
+
 `toggle` supports width and height utility overrides using an inline-size
 query container and a fixed `0.125rem` thumb gap. Keep a definite width and
 height, zero track padding, and the container type when resizing it. Applications
@@ -78,8 +85,8 @@ still supply the thumb fill, for example `bg-color:current@::before`. In forced
 colors, native inputs recover their native appearance; non-native switches keep
 an outlined thumb. Applications remain responsible for labels and interaction.
 
-Inline sheet motion, indicators, and toggles resolve RTL from the element's
-own direction, including a self `dir` attribute and nested direction overrides.
+Directional decorations and motion resolve RTL from the element's own
+direction, including a self `dir` attribute and nested direction overrides.
 
 `focus-proxy` gives a wrapper a native-style outline when a directly owned
 `input`, `textarea`, or `select` matches `:focus-visible`. Use it when the native

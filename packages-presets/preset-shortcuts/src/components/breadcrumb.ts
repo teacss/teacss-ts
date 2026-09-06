@@ -20,7 +20,7 @@ export const breadcrumbShortcuts: CustomShortcut[] = [
       "border-t-width:1.5@::after",
       "border-e-width:1.5@::after",
       "rotate:45@::after",
-      "rotate:-45@rtl@::after",
+      "rotate:-45@[:where(:dir(rtl))]@::after",
       "d:none@last-of-type@::after",
     ],
   ],
