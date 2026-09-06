@@ -46,8 +46,8 @@ const EXPLICIT_DIRECTION_MODIFIERS = [
   "toast--bottom",
   "tooltip-content--top",
   "tooltip-content--bottom",
-  "tooltip-content--inline-start",
-  "tooltip-content--inline-end",
+  "tooltip-content--start",
+  "tooltip-content--end",
 ].sort();
 
 const ABBREVIATED_DIRECTION_MODIFIERS = [
@@ -100,4 +100,6 @@ const ABBREVIATED_DIRECTION_MODIFIERS = [
 test("component direction modifiers use explicit words", () => {
   expect(shortcutNames.filter((name) => EXPLICIT_DIRECTION_MODIFIERS.includes(name)).sort()).toEqual(EXPLICIT_DIRECTION_MODIFIERS);
   expect(shortcutNames.filter((name) => ABBREVIATED_DIRECTION_MODIFIERS.includes(name))).toEqual([]);
+  expect(shortcutNames.includes("tooltip-content--inline-start")).toEqual(false);
+  expect(shortcutNames.includes("tooltip-content--inline-end")).toEqual(false);
 });

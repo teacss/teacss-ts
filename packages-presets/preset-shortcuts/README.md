@@ -47,6 +47,10 @@ Component modifiers use complete, descriptive words such as
 `popover-content--block-start-inline-end`. Standard's compact direction values
 belong to atomic utilities; they are not abbreviations for component names.
 
+Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
+`tooltip-content--start`, and `tooltip-content--end`. Start/end follow the
+logical inline axis and mirror in RTL.
+
 The preset owns structure: layout, sizing, geometry, type metrics, interaction
 mechanics, and color-independent motion. Applications own palette, tone,
 emphasis, and alternate sizes.
@@ -183,7 +187,7 @@ tabs          tabs tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
 toggle        toggle
-tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
+tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--start tooltip-content--end tooltip-content--motion
 ```
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.
