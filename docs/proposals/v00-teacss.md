@@ -632,6 +632,18 @@ ownership and the existing inline-shell defaults. No runtime, palette or new
 dependency is introduced. Astra can reuse its already published join, popover
 and list-media classes without depending on these unreleased additions.
 
+The next increment adds `tree`, `tree-item`, `tree-disclosure`, `tree-summary`,
+`tree-branch`, `tree-row`, `tree-chevron`, `tree-spacer`, `tree-icon` and
+`tree-label`. Native lists/details retain semantics and keyboard behavior;
+logical branch borders and indentation mirror in RTL. Summary focus remains
+native, chevrons read only their direct owner, and long labels wrap. No ARIA
+tree controller, palette or selected-state convention is implied.
+`select--customizable` is an opt-in modifier on `select`, capability-gated to
+`appearance:base-select`, excluded in forced colors and on multiple/size selects.
+It styles the native picker and direct options (including optgroup children),
+and truncates optional `button > selectedcontent`. Native focus, selection marks,
+validation and form behavior are retained; the default select remains unchanged.
+
 `@teacss/preset-shortcuts` is an optional catalogue of bare structural
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.

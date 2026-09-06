@@ -63,6 +63,38 @@ Grid modifiers use compound direct-owner selectors. For example, override root
 padding with `p:2@[.input-shell&]`; override an affix edge with a matching
 `.input-shell.input-shell--grid > .input-affix` condition.
 
+### Trees and native select enhancement
+
+`tree` is a plain nested list, not a JavaScript or ARIA tree widget. Compose
+`tree > tree-item > tree-disclosure > tree-summary + tree-branch` using
+`ul > li > details > summary + ul`. Use `role="list"` on the lists to preserve
+list semantics when markers are removed. `tree-summary` includes row geometry,
+marker reset and native focus. `tree-chevron` takes a right-pointing icon and
+reads only its direct `details > summary.tree-summary` owner; closed arrows
+mirror in RTL and motion runs only when motion-safe. `tree-spacer` aligns leaf
+rows with sibling directories, `tree-icon` sizes decorative icons, and
+`tree-label` allows long names to wrap. Supply branch border colors and emphasis;
+use links for navigation and do not add `role="tree"` without its keyboard model.
+
+`select select--customizable` opts a native single-row select into
+`appearance:base-select` for the control and `::picker(select)`. It only applies
+when supported, outside forced-colors mode, and without `multiple` or any
+`size` attribute. The original `select` and platform picker remain the fallback.
+The browser retains focus, selection marks, keyboard handling, validation and
+form submission/reset. Applications supply colors; picker geometry is bounded
+to the viewport and options wrap. No scripted combobox or form proxy is added.
+The optional first-child `button > selectedcontent` gets a shrinking,
+single-line label layout; keep that button inert and free of nested controls.
+Prefer ordinary options without that optional button when form reset is needed:
+the tested browser restored the native value but left `selectedcontent` text
+stale, also on a platform-only page without TeaCSS. Verify this optional markup
+in target browsers; the preset does not patch native DOM synchronization.
+Always label the select and give options explicit values. Customize gated
+rules with matching `select.select&:not([multiple]):not([size])` conditions.
+Supporting browsers use an in-page picker instead of the mobile OS picker;
+this is why the enhancement is opt-in. See the
+[platform design](https://developer.chrome.com/blog/a-customizable-select).
+
 ### Convention
 
 ```txt
@@ -329,7 +361,7 @@ progress      progress progress-indicator progress-indicator--indeterminate
 radio         radio
 range         range range--vertical
 rating        rating
-select        select
+select        select select--customizable
 sheet         sheet sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
 stat          stats stats--vertical stats--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
@@ -342,6 +374,7 @@ timeline      timeline timeline--vertical timeline-item timeline-start timeline-
 toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
 toggle        toggle
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
+tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
 ```
 
 The former `rail`, `rail-side`, `rail-main`, and `--rail-offset` names are now

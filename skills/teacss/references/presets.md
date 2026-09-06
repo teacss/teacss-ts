@@ -1,10 +1,6 @@
 # Optional Presets
 
-Select only the vocabularies used by the application. Shortcuts supplies CSS
-structure, not a JavaScript component library.
-
-Sections: [structure](#structural-shortcuts), [interaction](#interaction-boundaries),
-[site](#site-frame), [icons](#icons), [code](#code-mockups), [prose](#long-form-prose).
+Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
 
 ## Structural shortcuts
 
@@ -63,6 +59,15 @@ navigation. Prefer native controls. For custom tabs, menus and dialogs, supply
 the appropriate state and keyboard model; bounding an overlay does not provide
 collision avoidance or initial/return focus.
 
+`tree > tree-item > tree-disclosure > tree-summary + tree-branch` uses
+`ul > li > details > summary + ul`, with `role="list"`, not `tree`.
+Add `tree-chevron` (right-pointing icon), `tree-icon`, `tree-label`; leaf
+`tree-row` uses `tree-spacer`. Supply border colors; names wrap and RTL mirrors.
+`select select--customizable` enhances native picker geometry only when supported
+and outside forced colors; `multiple`/`size` opt out. Label it, keep native state
+and explicit option values. Optional `button > selectedcontent` truncates;
+verify reset synchronization in target browsers or omit this optional markup.
+
 Use native `disabled` for unavailable controls. Use `aria-disabled="true"`
 when retaining focus is intentional, then prevent activation/value changes in
 code without blocking Tab or Shift+Tab. A read-only text field still submits
@@ -70,11 +75,9 @@ its value; enforce submission policy separately. CSS alone cannot disable it.
 
 ### Programmatic installation
 
-Pair `presetShortcuts` from
-`@teacss/preset-shortcuts` or `teacss/preset-shortcuts` with
-`presetStandard()`. The direct package also exports `shortcuts` and
-`CustomShortcut`, the Standard-theme-aware union of Core's static and dynamic
-shortcut types. Unused shortcuts emit no CSS.
+Pair `presetShortcuts()` (`@teacss/preset-shortcuts` or
+`teacss/preset-shortcuts`) with `presetStandard()`. The direct package exports
+`shortcuts` and theme-aware `CustomShortcut`. Only used classes emit CSS.
 
 ### Site frame
 
@@ -91,13 +94,13 @@ a first grid omits its top rule; a last grid overlaps the section bottom by 1px.
 Standalone grids keep their top rule. Supply palette, typography and text wrapping.
 
 ```html
-<div class="site bg-color:gray-100 text-color:gray-950">
+<div class="site">
   <main class="site-main">
-    <section class="site-section border-color:gray-500 border-color:gray-500@::before border-color:gray-500@::after">
-      <div class="site-content border-color:gray-500@::before border-color:gray-500@::after">
+    <section class="site-section">
+      <div class="site-content">
         <div class="site-intro">
-          <h1 class="font-size:6x line-height:6x text-wrap:balance">Field notes</h1>
-          <p class="max-w:[40ch] overflow-wrap:anywhere">A shared page frame.</p>
+          <h1>Field notes</h1>
+          <p>A shared page frame.</p>
         </div>
       </div>
     </section>

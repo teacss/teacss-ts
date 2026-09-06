@@ -2,6 +2,45 @@ import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybo
 import preview from "#.storybook/preview";
 
 const rows = [
+  specimenRow("customizable native picker", [
+    {
+      caption: "select · select--customizable — Opt-in native picker geometry; selection, checkmarks and form reset stay browser-owned.",
+      node: (
+        <form className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="select-tea">
+            Preferred tea
+          </label>
+          <select className={`select select--customizable ${tone.input}`} id="select-tea" name="tea" defaultValue="sencha">
+            <optgroup label="Green teas">
+              <option value="sencha">Sencha</option>
+              <option value="matcha">Matcha</option>
+            </optgroup>
+            <option value="oolong">Oolong with a longer description that wraps inside the picker</option>
+            <option value="sold-out" disabled>
+              Seasonal blend — unavailable
+            </option>
+          </select>
+          <button type="reset" className={`btn ${tone.outline}`}>
+            Reset selection
+          </button>
+        </form>
+      ),
+    },
+    {
+      caption: "select--customizable · RTL — Native direction and keyboard selection are preserved.",
+      node: (
+        <div className="field w:[20rem] max-w:100%" dir="rtl">
+          <label className={`field-label ${tone.text}`} htmlFor="select-tea-rtl">
+            الشاي المفضل
+          </label>
+          <select className={`select select--customizable ${tone.input}`} id="select-tea-rtl" defaultValue="green">
+            <option value="green">الشاي الأخضر</option>
+            <option value="black">الشاي الأسود</option>
+          </select>
+        </div>
+      ),
+    },
+  ]),
   specimenRow("select", [
     {
       caption: "select — A labelled native control with a logical trailing indicator.",

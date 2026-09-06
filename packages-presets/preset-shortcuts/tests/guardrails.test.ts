@@ -381,7 +381,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(62);
+    expect(stories).toHaveLength(63);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -407,7 +407,7 @@ describe("catalogue documentation", () => {
 
     expect(preview).toMatch(/"shortcuts",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
     expect(titles.filter((title) => title === "shortcuts/commons")).toHaveLength(9);
-    expect(titles.filter((title) => title === "shortcuts/components")).toHaveLength(53);
+    expect(titles.filter((title) => title === "shortcuts/components")).toHaveLength(54);
     expect(titles.every((title) => title?.startsWith("shortcuts/"))).toBe(true);
   });
 
@@ -526,7 +526,7 @@ describe("catalogue correctness", () => {
   test("component modifiers use the global double-hyphen convention", async () => {
     const { createGenerator } = await import("teacss/core");
     const generator = await createGenerator(libraryConfig as never);
-    const modifiers = [...Object.values(COMPONENT_MODIFIER_RENAMES), "focus-ring--flat", "focus-ring--inset", "input-shell--grid", "input-affix--inline-start", "input-affix--inline-end", "input-affix--block-start", "input-affix--block-end"].sort();
+    const modifiers = [...Object.values(COMPONENT_MODIFIER_RENAMES), "focus-ring--flat", "focus-ring--inset", "input-shell--grid", "input-affix--inline-start", "input-affix--inline-end", "input-affix--block-start", "input-affix--block-end", "select--customizable"].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
     const componentSources = readdirSync(join(SRC, "components"))

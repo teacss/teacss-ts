@@ -52,6 +52,7 @@ import { timelineShortcuts } from "./timeline";
 import { toastShortcuts } from "./toast";
 import { toggleShortcuts } from "./toggle";
 import { tooltipShortcuts } from "./tooltip";
+import { treeShortcuts } from "./tree";
 
 export const componentsShortcuts: CustomShortcut[] = [
   ...alertShortcuts,
@@ -107,4 +108,5 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...toastShortcuts,
   ...toggleShortcuts,
   ...tooltipShortcuts,
+  ...treeShortcuts,
 ];
