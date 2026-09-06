@@ -26,7 +26,9 @@ Match specificity to override modifiers: `card card--side flex-direction:column@
 Keep parts directly owned: `dropdown > dropdown-content`,
 `collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
-and side-card media. Direction uses the subject's resolved `dir`.
+side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
+Filter selection/focus and menu checked state read only direct owners, not
+nested controls or unrelated ancestors. Direction uses the subject's resolved `dir`.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 
@@ -84,16 +86,14 @@ The only icon class grammar is:
 icon:<collection>-<icon-name>
 ```
 
-The value always includes the collection. Flag ids are lowercase ISO country
-codes such as `icon:flagpack-jp`; coin ids are tickers, some starting with a
-digit, such as `icon:crypto-0xbtc`. Optional `?mask`, `?bg`, or `?auto`
-suffixes override icon mode: Lucide and Carbon icons default to a mask and take
-the surrounding text color, while Flagpack flags and `crypto` coins keep their
-own colors and default to a background image. Do not generate `i-lucide-sun`,
+Always include the collection. Flags use lowercase ISO codes (`icon:flagpack-jp`);
+coins use tickers, including digit prefixes (`icon:crypto-0xbtc`). Optional
+`?mask`, `?bg`, or `?auto` suffixes override mode. Lucide and Carbon default
+to masks using text color; Flagpack and crypto default to colored backgrounds.
+Do not generate `i-lucide-sun`,
 `i-lucide:sun`, `icon:lucide:sun`, or custom prefixes.
 
-`<icon-name>` is the collection's own kebab-case id. Its camelCase spelling
-resolves to the same icon, including where digits absorb the separator, so
+`<icon-name>` accepts kebab-case or camelCase, including digit separators:
 `icon:carbon-add-alt` and `icon:carbon-addAlt` are one icon, as are
 `icon:lucide-bar-chart-3` and `icon:lucide-barChart3`. Prefer the kebab id.
 Both spellings are case-insensitive, so `icon:lucide-SUN` resolves too. Nothing
@@ -101,9 +101,8 @@ beyond those two resolves: a partial re-hyphenation such as
 `icon:lucide-bar-chart3`, or an arbitrary one such as `icon:carbon-add--alt`,
 emits no CSS.
 
-`lucide`, `carbon`, `flagpack`, and `crypto` are the only collections with
-bundled data. Another collection resolves only from Iconify-format data passed to
-`presetIcons({ collections })`; a collection with neither emits nothing.
+Only `lucide`, `carbon`, `flagpack`, and `crypto` have bundled data. Others
+require Iconify data in `presetIcons({ collections })` or emit nothing.
 
 The CSS helper receives the raw qualified value:
 

@@ -26,6 +26,31 @@ const markup = `
 <div class="chat chat--start"><div id="chat-reference" class="chat-bubble">Standalone start</div></div>
 <span class="swap swap--active"><span class="swap-on">Outer on<span class="swap"><span id="swap-inner-on" class="swap-on">Inner on</span><span id="swap-inner-off" class="swap-off">Inner off</span></span></span><span class="swap-off">Outer off</span></span>
 <div class="card card--side" style="width:400px"><div class="card-body"><div class="card" style="width:100px"><figure class="card-media" style="height:80px"><img id="card-inner-image" width="100" height="50" alt="Fixture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50'%3E%3C/svg%3E"></figure></div></div></div>
+<section class="filter" aria-label="Unselected outer filter">
+  <button id="filter-outer-option" class="btn" aria-pressed="false">Outer option</button>
+  <button id="filter-outer-reset" class="btn filter-reset" type="reset">Clear outer</button>
+  <div class="filter" aria-label="Selected inner filter">
+    <button class="btn" aria-pressed="true">Inner selected</button>
+    <button id="filter-inner-reset" class="btn filter-reset" type="reset">Clear inner</button>
+  </div>
+</section>
+<section class="filter" aria-label="Selected outer filter">
+  <button class="btn" aria-pressed="true">Outer selected</button>
+  <button id="filter-outer-alternative" class="btn" aria-pressed="false">Outer alternative</button>
+  <div class="filter" aria-label="Unselected inner filter">
+    <button id="filter-inner-option" class="btn" aria-pressed="false">Inner option</button>
+    <button id="filter-empty-reset" class="btn filter-reset" type="reset">Clear inner</button>
+  </div>
+</section>
+<section class="filter" aria-label="Wrapped native options">
+  <label><input type="radio" name="wrapped" checked>Wrapped selection</label>
+  <button id="filter-wrapped-option" class="btn" aria-pressed="false">Direct option</button>
+  <button id="filter-wrapped-reset" class="btn filter-reset" type="reset">Clear direct options</button>
+</section>
+<section role="menu" aria-label="Checkable menu">
+  <button role="menuitemcheckbox" aria-checked="true" class="menu-action"><span id="menu-checked" class="menu-indicator" aria-hidden="true">✓</span>Checked</button>
+  <button role="menuitemcheckbox" aria-checked="false" class="menu-action"><span id="menu-unchecked" class="menu-indicator" aria-hidden="true">✓</span>Unchecked<span aria-checked="true" aria-hidden="true"><span id="menu-unowned" class="menu-indicator">Decorative state</span></span></button>
+</section>
 <pre id="results"></pre>`;
 
 function checkBrowser() {
@@ -50,6 +75,17 @@ function checkBrowser() {
     swapInnerOn: s("swap-inner-on").opacity === "0",
     swapInnerOff: s("swap-inner-off").opacity === "1",
     cardInnerHeight: Number.parseFloat(s("card-inner-image").height) === Number.parseFloat(s("card-inner-image").width) / 2,
+    filterOuterOption: s("filter-outer-option").opacity === "1" && Number.parseFloat(s("filter-outer-option").width) > 0,
+    filterOuterReset: s("filter-outer-reset").visibility === "hidden",
+    filterInnerReset: s("filter-inner-reset").visibility === "visible",
+    filterInnerOption: s("filter-inner-option").opacity === "1",
+    filterOwnSelection: s("filter-outer-alternative").opacity === "0" && Number.parseFloat(s("filter-outer-alternative").width) === 0,
+    filterEmptyReset: s("filter-empty-reset").visibility === "hidden",
+    filterWrappedOption: s("filter-wrapped-option").opacity === "1",
+    filterWrappedReset: s("filter-wrapped-reset").visibility === "hidden",
+    menuChecked: s("menu-checked").opacity === "1",
+    menuUnchecked: s("menu-unchecked").opacity === "0",
+    menuUnowned: s("menu-unowned").opacity === "0",
   };
   document.getElementById("results")!.textContent = JSON.stringify({ passed: Object.values(checks).every(Boolean), checks }, null, 2);
 }
@@ -61,7 +97,7 @@ const server = Bun.serve({
   port: 0,
   fetch() {
     return new Response(
-      `<!doctype html><html lang="en"><style>${css}body{padding:40px}section{display:flex;gap:32px;margin:64px 0}select{width:180px!important}.step-row{width:180px}.timeline,.steps,.chat{margin:32px 0}</style>${markup}<script>window.addEventListener("load", ${checkBrowser.toString()});</script></html>`,
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{padding:40px}section{display:flex;gap:32px;margin:64px 0}select{width:180px!important}.step-row{width:180px}.timeline,.steps,.chat{margin:32px 0}</style>${markup}<script>window.addEventListener("load", ${checkBrowser.toString()});</script></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

@@ -32,7 +32,7 @@ export const menuShortcuts: CustomShortcut[] = [
       "text-indent:initial",
     ],
   ],
-  ["menu-indicator", ["inline-centered", "pos:absolute", "i-s:1.5", "w:4", "h:4", "opacity:0", "pointer-events:none", "transition-opacity", "transition:none@motion-reduce", "opacity:100@in-aria-checked", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]"]],
+  ["menu-indicator", ["inline-centered", "pos:absolute", "i-s:1.5", "w:4", "h:4", "opacity:0", "pointer-events:none", "transition-opacity", "transition:none@motion-reduce", "opacity:100@[:where(.menu-action[aria-checked=true])_>_&]", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]"]],
   ["menu-label", ["text-caption", "font-weight:5x", "p-x:2", "p-y:1.5"]],
   ["menu-submenu", ["plain-list", "vstack", "pos:relative", "white-space:nowrap", "m-s:4", "p-s:2", "border-s-width:1"]],
   ["menu-separator", ["list-style-type:none", "h:0", "m-c:1", "m-a:-1", "border-width:0", "border-t-width:1"]],

@@ -86,6 +86,13 @@ inside their step row, while timeline parts and connecting `hr` elements
 belong directly inside their item. Nested components retain their own layout
 and state.
 
+`filter` reads selection and keyboard focus only from its direct options.
+Place `filter-reset` directly inside that filter; wrapped inputs and nested
+filters do not drive its collapsing or reset visibility. Checkboxes (or
+`data-mode="multiple"`) keep multi-select choices visible. Keep
+`menu-indicator` directly inside its `menu-action`; only that action's
+`aria-checked="true"` reveals the marker, not another ancestor's state.
+
 `toggle` supports width and height utility overrides using an inline-size
 query container and a fixed `0.125rem` thumb gap. Keep a definite width and
 height, zero track padding, and the container type when resizing it. Applications

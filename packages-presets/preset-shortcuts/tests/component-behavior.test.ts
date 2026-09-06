@@ -32,6 +32,15 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("reads selection and keyboard focus only from a filter's own options", async () => {
+    expect(await declarations("filter", "opacity")).toEqual([".filter:not([data-mode=multiple]):not(:has(>:focus-visible)):has(>:is(:checked,[aria-pressed=true]):not(.filter-reset,[type=checkbox]))>:is(input,button):not(:checked,[aria-pressed=true],.filter-reset,[type=reset]){opacity:0%}"]);
+    expect(await declarations("filter-reset", "visibility")).toEqual([".filter:not(:has(>:is(:checked,[aria-pressed=true]):not(.filter-reset)))>.filter-reset:not(:focus-visible){visibility:hidden}"]);
+  });
+
+  it("reads a menu indicator's checked state from its owning action", async () => {
+    expect(await declarations("menu-indicator", "opacity")).toEqual([".menu-indicator{opacity:0%}", ":where(.menu-action[aria-checked=true])>.menu-indicator{opacity:100%}"]);
+  });
+
   it("preserves the frame layout and sticky side offset after renaming", async () => {
     expect(await declarations("frame", "display")).toEqual([".frame{display:flex}"]);
     expect(await declarations("frame", "width")).toEqual([".frame{width:100%}"]);

@@ -26,6 +26,7 @@ Release notes and focused migration guides. Current behavior belongs in the
 ## Focused interface reviews
 
 - [Code mockup review and refinement](mockup-code-interface-review.md)
+- [Shortcuts full interface review (in progress)](shortcuts-interface-review.md)
 
 ## Releases
 
