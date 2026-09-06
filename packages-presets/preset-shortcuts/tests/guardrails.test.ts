@@ -526,7 +526,7 @@ describe("catalogue correctness", () => {
   test("component modifiers use the global double-hyphen convention", async () => {
     const { createGenerator } = await import("teacss/core");
     const generator = await createGenerator(libraryConfig as never);
-    const modifiers = [...Object.values(COMPONENT_MODIFIER_RENAMES), "focus-ring--flat", "focus-ring--inset", "input-shell--grid", "input-affix--inline-start", "input-affix--inline-end", "input-affix--block-start", "input-affix--block-end", "select--customizable"].sort();
+    const modifiers = [...Object.values(COMPONENT_MODIFIER_RENAMES), "focus-ring--flat", "focus-ring--inset", "input-shell--grid", "input-affix--inline-start", "input-affix--inline-end", "input-affix--block-start", "input-affix--block-end", "select--customizable", "avatars--ring"].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
     const componentSources = readdirSync(join(SRC, "components"))
@@ -558,8 +558,9 @@ describe("catalogue correctness", () => {
     expect(shortcuts.avatars).toContain("inline-hstack");
     expect(shortcuts["avatar-group"]).toBeUndefined();
     expect(story).toMatch(/className="avatars"/u);
+    expect(story).toContain("shadow-outline-color:$color-background@[&_>_.avatar]");
     expect(story).not.toMatch(/avatar-group/u);
-    expect(readme).toMatch(/avatar avatar-fallback avatars/u);
+    expect(readme).toMatch(/avatar avatar-image avatar-fallback avatars avatars--ring/u);
     expect(readme).not.toMatch(/avatar-group/u);
   });
 

@@ -44,6 +44,11 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`avatar-image` fills/crops over `avatar-fallback`; consumers set `data-avatar-hidden`
+after load/error. `avatars avatars--ring` uses outer rings on direct avatars;
+supply `shadow-outline-color:$color-background@[&_>_.avatar]`. Default borders stay.
+Use `avatar` for a labelled count chip; no count alias.
+
 `focus-ring`: native 2px keyboard outline/offset; add `focus-ring--flat` (0px)
 or `focus-ring--inset` (-2px). Verify custom colors in forced colors too.
 `collapse-marker-reset` / `collapse-chevron` go on direct `summary` children;
@@ -92,22 +97,6 @@ from accessibility. `site-grid > site-cell`: one column; utilities choose column
 Keep cells gapless and unspanned for shared lines. In the section/content pair,
 a first grid omits its top rule; a last grid overlaps the section bottom by 1px.
 Standalone grids keep their top rule. Supply palette, typography and text wrapping.
-
-```html
-<div class="site">
-  <main class="site-main">
-    <section class="site-section">
-      <div class="site-content">
-        <div class="site-intro">
-          <h1>Field notes</h1>
-          <p>A shared page frame.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="p:4">Studio journal</footer>
-</div>
-```
 
 `frame` arranges a side region and main region; `site` aligns whole-page
 sections. Compose with existing `hero`, `navbar` or `footer` structures as needed.

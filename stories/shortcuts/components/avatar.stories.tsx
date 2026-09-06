@@ -12,6 +12,27 @@ function portraitDataUri(hue: number, height = 48): string {
 }
 
 const rows = [
+  specimenRow("explicit image part", [
+    {
+      caption: "avatar-image · avatar-fallback — Explicit image geometry; the consumer controls data-avatar-hidden after load or failure.",
+      node: (
+        <>
+          <span className="avatar" role="img" aria-label="Ada Lovelace">
+            <img className="avatar-image" alt="" src={portraitDataUri(210)} />
+            <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true" data-avatar-hidden>
+              AL
+            </span>
+          </span>
+          <span className="avatar" role="img" aria-label="Grace Hopper">
+            <img className="avatar-image" alt="" data-avatar-hidden src={portraitDataUri(150)} />
+            <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true">
+              GH
+            </span>
+          </span>
+        </>
+      ),
+    },
+  ]),
   specimenRow("avatar", [
     {
       caption: "avatar · avatar-fallback — the image is layered over a centred fallback; data-avatar-hidden can switch either part without collapsing the avatar",
@@ -60,10 +81,49 @@ const rows = [
           <span className={`avatar ${RING}`}>
             <img alt="Alan" src={portraitDataUri(20)} />
           </span>
-          <span aria-label="3 more people" className={`inline-centered flex-shrink:0 aspect-ratio:square w:8 w:7@sm rd:50% font-size:1x font-weight:5x ${INITIALS} ${RING}`} role="img">
+          <span aria-label="3 more people" className={`avatar ${INITIALS} ${RING}`} role="img">
             +3
           </span>
         </span>
+      ),
+    },
+  ]),
+  specimenRow("outer ring", [
+    {
+      caption: "avatars · avatars--ring — The decorative outer ring preserves image area. +3 reuses avatar; no count alias is needed.",
+      node: (
+        // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
+        <div className="avatars avatars--ring shadow-outline-color:$color-background@[&_>_.avatar]" role="group" aria-label="Project contributors">
+          <span className="avatar" hidden>
+            <img alt="Hidden contributor" className="avatar-image" src={portraitDataUri(20)} />
+          </span>
+          <span className="avatar">
+            <img alt="Ada" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className="avatar">
+            <img alt="Grace" className="avatar-image" src={portraitDataUri(150)} />
+          </span>
+          <span aria-label="3 more contributors" className={`avatar ${INITIALS}`} role="img">
+            +3
+          </span>
+        </div>
+      ),
+    },
+    {
+      caption: "avatars--ring · RTL — Overlap follows inline direction; direct avatar children own the ring.",
+      node: (
+        // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
+        <div className="avatars avatars--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" role="group" aria-label="المساهمون">
+          <span className="avatar">
+            <img alt="آدا" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className="avatar">
+            <img alt="غريس" className="avatar-image" src={portraitDataUri(150)} />
+          </span>
+          <span aria-label="ثلاثة مساهمين آخرين" className={`avatar ${INITIALS}`} role="img">
+            +3
+          </span>
+        </div>
       ),
     },
   ]),

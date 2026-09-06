@@ -95,6 +95,24 @@ Supporting browsers use an in-page picker instead of the mobile OS picker;
 this is why the enhancement is opt-in. See the
 [platform design](https://developer.chrome.com/blog/a-customizable-select).
 
+### Avatar parts and groups
+
+`avatar-image` explicitly supplies image fill, cover cropping, foreground layering,
+inherited radius and `data-avatar-hidden` presentation. Existing `avatar img`
+styling remains supported. Image loading/error detection and accessible names
+belong to the consumer; `avatar-fallback` uses the same hiding attribute. For
+one outer `role="img"` label, use empty image alt text and hide fallback text
+from assistive technology to avoid duplicate names.
+
+`avatars avatars--ring` replaces borders on direct `.avatar` children with a
+2px decorative outer shadow ring, preserving image area. Supply
+`shadow-outline-color:$color-background@[&_>_.avatar]` on the group. Hidden avatars
+are removed and skipped for overlap; inline overlap mirrors in RTL. The ring
+is decorative and may disappear in forced colors; it is not a focus indicator.
+Existing `avatars` retains its border geometry. A trailing `+3` reuses `avatar`
+with a meaningful accessible label; there is no separate count alias or size API.
+Match the `.avatars` condition when overriding the modifier's child rules.
+
 ### Convention
 
 ```txt
@@ -321,7 +339,7 @@ Components:
 
 ```txt
 alert         alert alert-title alert-description
-avatar        avatar avatar-fallback avatars
+avatar        avatar avatar-image avatar-fallback avatars avatars--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
 btn           btn

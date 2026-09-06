@@ -617,6 +617,13 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+Avatar exposes `avatar-image` for explicit fill/crop/layering and
+`data-avatar-hidden` presentation; existing descendant image styling is unchanged.
+`avatars--ring` opts direct avatar children into a 2px palette-free outer shadow
+ring without borders, hiding/skipping hidden children and mirroring overlap in
+RTL. Default `avatars` keeps its borders. Count chips reuse `avatar`; loading,
+accessible names, palette and size variants remain consumer-owned.
+
 The first Astra reuse increment adds palette-free `focus-ring` with a native
 2px keyboard-focus perimeter and 2px offset; `focus-ring--flat` and
 `focus-ring--inset` adjust the offset to 0 and -2px. Existing native focus is
