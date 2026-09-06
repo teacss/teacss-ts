@@ -120,6 +120,22 @@ versus filled glyphs) and verify contrast with the application's palette.
 property-specific helper over `transition-all`. `prose` restores unordered and
 ordered list markers and link underlines after Standard's preflight.
 
+## Code mockups
+
+Use `mockup-code > mockup-code-header + mockup-code-body` to keep metadata
+stationary while code scrolls. Titles wrap rather than truncate; the header
+follows the surrounding direction and the code body remains LTR. Put each
+`pre > code` directly inside the body. Rows share the longest line's width,
+including highlights, and reserve a 3ch prefix column even without `data-prefix`.
+
+Give a scrollable body `tabindex="0"`, `role="region"`, and an accessible name
+using `aria-labelledby` or `aria-label`. Preserve its visible focus outline.
+Applications supply colors, optional line highlights, and working actions.
+Allow long action labels to wrap with consumer sizing and whitespace utilities.
+Prefixes are presentation, not a substitute for meaningful code or status text.
+Legacy `mockup-code > pre` markup still scrolls at the root; adopt the body
+part for aligned gutters and a stationary header.
+
 ## Long-form prose
 
 `prose` covers headings h1–h6, paragraphs, links, quotations, rules, lists and
@@ -200,7 +216,7 @@ listbox       listbox listbox-option listbox-group listbox-empty
 loading       loading-shell loading
 menu          menu menu--horizontal menu-item menu-action menu-indicator menu-label menu-submenu menu-separator menu-shortcut
 meter         meter meter-header meter-value meter-track meter-indicator
-mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-phone mockup-phone-camera mockup-phone-display
+mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-code-body mockup-phone mockup-phone-camera mockup-phone-display
 modal         modal modal-header modal-title modal-body modal-footer modal--motion modal--backdrop-motion
 popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end

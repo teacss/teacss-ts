@@ -658,6 +658,13 @@ empty, filled, and disabled states, move without scaling the text, and hide
 placeholder text until focus. Palette and positioning policies remain
 application-owned.
 
+Code mockups support `mockup-code > mockup-code-header + mockup-code-body`.
+The header wraps and follows the surrounding direction; the LTR body scrolls
+independently. Direct `pre > code` rows share the longest line's width and a
+3ch prefix column, including rows without `data-prefix`. Legacy direct `pre`
+children retain root scrolling. Consumers label and focus-enable the body,
+preserve its focus outline, and supply colors and working actions.
+
 Rating choices use 80% unselected opacity and full focus opacity; native rating
 inputs restore their native appearance in forced colors. Consumers keep the
 control's focus perimeter unclipped and supply a non-color score cue. Common

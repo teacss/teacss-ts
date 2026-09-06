@@ -52,10 +52,8 @@ Add the icon preset:
 @teacss;
 ```
 
-The preset bundles the Lucide (UI icons), Carbon (IBM's design-system icons),
-Flagpack (country flags), and Cryptocurrency Color (coins and tokens, written
-`crypto`) sets, so there is nothing to install and
-generation never reaches the network:
+Bundled offline: Lucide (UI), Carbon (IBM), Flagpack (flags), and
+Cryptocurrency Color (`crypto`). No extra installation or network access:
 
 ```html
 <span class="icon:lucide-sun"></span>
@@ -99,6 +97,14 @@ The CSS helper receives the raw qualified value:
   background-image: icon("lucide-sun");
 }
 ```
+
+## Code mockups
+
+`mockup-code > mockup-code-header + mockup-code-body` separates wrapping
+metadata from LTR scrolling. Direct `pre > code` rows share width and a 3ch
+`data-prefix` gutter, even without a prefix. Label the body (`aria-label` or
+`aria-labelledby`), set `role="region" tabindex="0"`, and preserve focus.
+Supply colors and working, wrapping actions. Legacy direct `pre` still works.
 
 ## Long-form prose
 

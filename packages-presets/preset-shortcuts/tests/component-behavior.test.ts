@@ -32,6 +32,22 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("gives code mockups an independently scrollable shared-width body", async () => {
+    expect(await declarations("mockup-code-body", "overflow-x")).toEqual([".mockup-code-body{overflow-x:auto}"]);
+    expect(await declarations("mockup-code-body", "grid-template-columns")).toEqual([".mockup-code-body{grid-template-columns:minmax(max-content,1fr)}", ":where(.mockup-code-body)>pre{grid-template-columns:3ch 1fr}"]);
+    expect(await declarations("mockup-code-body", "direction")).toEqual([".mockup-code-body{direction:ltr}"]);
+    expect(await declarations("mockup-code-body", "line-height")).toEqual([".mockup-code-body{line-height:1.75}"]);
+    expect(await declarations("mockup-code-body", "column-gap")).toEqual([":where(.mockup-code-body)>pre{column-gap:2ch}"]);
+    expect(await declarations("mockup-code", "direction")).toEqual([".mockup-code{direction:ltr}", ".mockup-code:where(:has(>.mockup-code-body):dir(rtl)){direction:rtl}", ".mockup-code:where(:has(>.mockup-code-body):dir(ltr)){direction:inherit}"]);
+  });
+
+  it("wraps code mockup metadata instead of hiding long titles", async () => {
+    expect(await declarations("mockup-code-header", "flex-wrap")).toEqual([".mockup-code-header{flex-wrap:wrap}"]);
+    expect(await declarations("mockup-code-title", "overflow-wrap")).toEqual([".mockup-code-title{overflow-wrap:anywhere}"]);
+    expect(await declarations("mockup-code-title", "text-overflow")).toEqual([]);
+    expect(await declarations("mockup-code-language", "user-select")).toEqual([]);
+  });
+
   it("gives the checkbox mark more inset without resizing its frame", async () => {
     expect(await declarations("checkbox", "padding")).toEqual([".checkbox{padding:calc(var(--spacing)*0.5)}"]);
     expect((await declarations("checkbox", "width")).filter((entry) => !entry.includes("::"))).toEqual([".checkbox{width:calc(var(--spacing)*4.5)}", "@media (min-width:768px) .checkbox{width:calc(var(--spacing)*4)}"]);

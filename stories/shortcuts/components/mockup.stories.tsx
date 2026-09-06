@@ -1,8 +1,8 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const CODE = "border-color:$color-border bg-color:$color-foreground text-color:$color-background";
-const GUTTER = "text-color:$color-muted";
+const CODE = "border-color:$color-border bg-color:$color-card text-color:$color-card-foreground";
+const GUTTER = "text-color:$color-muted-foreground@::before";
 const BEZEL = "border-color:$color-foreground bg-color:$color-foreground";
 const SCREEN = "bg-color:$color-background text-color:$color-foreground";
 const CAMERA = "bg-color:$color-card";
@@ -10,27 +10,32 @@ const CAMERA = "bg-color:$color-card";
 const rows = [
   specimenRow("mockup-code", [
     {
-      caption: "The title truncates while the language and action keep their width.",
+      caption: "The header wraps on narrow screens. Focus the code region to scroll with arrow keys.",
       node: (
-        <div className={`mockup-code ${CODE} w:[30rem] max-w:100%`}>
+        <div className={`mockup-code ${CODE} w:[36rem] max-w:100%`}>
           <div className="mockup-code-header border-color:$color-border bg-color:$color-muted text-color:$color-foreground">
-            <span className="mockup-code-title">Install the shared structural catalogue</span>
-            <span className="mockup-code-language bg-color:$color-secondary">shell</span>
+            <span className="mockup-code-title" id="mockup-install-title">
+              Install shortcuts
+            </span>
+            <span className="mockup-code-language bg-color:$color-secondary">Shell</span>
             <span className="mockup-code-actions">
-              <a className="btn border-color:$color-border" href="#mockup-install-command">
-                View command
+              <a className="btn font-size:2x max-w:100% white-space:normal h:auto h:auto@sm min-h:8 p-y:1 border-color:$color-border" href="#mockup-install-command">
+                Jump to command
               </a>
             </span>
           </div>
-          <pre className={GUTTER} data-prefix="$" id="mockup-install-command">
-            <code className="text-color:$color-background">bun add @teacss/preset-shortcuts</code>
-          </pre>
-          <pre className={GUTTER} data-prefix=">">
-            <code className="text-color:$color-background">resolving dependencies</code>
-          </pre>
-          <pre>
-            <code>no prefix at all — still indented by 2ch, and the gutter stays empty</code>
-          </pre>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The named overflow region must support keyboard scrolling. */}
+          <section className="mockup-code-body" aria-labelledby="mockup-install-title" tabIndex={0}>
+            <pre className={GUTTER} data-prefix="$" id="mockup-install-command" tabIndex={-1}>
+              <code>bun add @teacss/preset-shortcuts</code>
+            </pre>
+            <pre className={GUTTER} data-prefix=">">
+              <code>Installed @teacss/preset-shortcuts</code>
+            </pre>
+            <pre>
+              <code>Ready to use in your CSS entry.</code>
+            </pre>
+          </section>
         </div>
       ),
     },
@@ -39,16 +44,25 @@ const rows = [
     {
       caption: "Long lines scroll horizontally while highlights remain full width.",
       node: (
-        <div className={`mockup-code ${CODE} w:[24rem] max-w:100%`}>
-          <pre className={GUTTER} data-prefix="1">
-            <code className="text-color:$color-background">const shortcuts = resolve(entry);</code>
-          </pre>
-          <pre className={GUTTER} data-prefix="2">
-            <code className="text-color:$color-background">const generated = await generator.generate(new Set(names), &#123; preflights: false &#125;);</code>
-          </pre>
-          <pre className={`${GUTTER} bg-color:$color-destructive-foreground`} data-prefix="3">
-            <code className="text-color:$color-primary-foreground">Error: one line highlighted right across the scrollable width</code>
-          </pre>
+        <div className={`mockup-code ${CODE} w:[36rem] max-w:100%`}>
+          <div className="mockup-code-header border-color:$color-border bg-color:$color-muted">
+            <span className="mockup-code-title" id="mockup-build-title">
+              Build output for the shared structural catalogue
+            </span>
+            <span className="mockup-code-language bg-color:$color-secondary">Text</span>
+          </div>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The named overflow region must support keyboard scrolling. */}
+          <section className="mockup-code-body" aria-labelledby="mockup-build-title" tabIndex={0}>
+            <pre className={GUTTER} data-prefix="1">
+              <code>Reading entry.css</code>
+            </pre>
+            <pre className={GUTTER} data-prefix="2">
+              <code>Generating utilities for the application, documentation, and component previews…</code>
+            </pre>
+            <pre className="bg-color:red-100 text-color:$color-destructive-foreground" data-prefix="3">
+              <code>Error: entry.css was not found.</code>
+            </pre>
+          </section>
         </div>
       ),
     },
