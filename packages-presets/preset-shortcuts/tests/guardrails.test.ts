@@ -649,6 +649,14 @@ describe("catalogue correctness", () => {
     expect(story).toContain('aria-label="More actions for Bo Nguyen"');
   });
 
+  test("list row separators flatten only the shared top edge", () => {
+    const story = readFileSync(join(STORIES, "components/list.stories.tsx"), "utf8");
+    const separator = story.match(/const RULE = "([^"]+)";/u)?.[1]?.split(" ");
+
+    expect(separator).toEqual(["border-t-width:1", "border-color:$color-border", "rd-t:0"]);
+    expect(shortcuts["list-row"]?.includes("rd:4x")).toEqual(true);
+  });
+
   test("navigation menus expose current pages and valid decorative separators", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
