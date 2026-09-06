@@ -661,7 +661,8 @@ application-owned.
 Code mockups support `mockup-code > mockup-code-header + mockup-code-body`.
 The header wraps and follows the surrounding direction; the LTR body scrolls
 independently. Direct `pre > code` rows share the longest line's width and a
-3ch prefix column, including rows without `data-prefix`. Legacy direct `pre`
+3ch prefix column, including rows without `data-prefix`. The compact header
+uses a minimum height and wrapping, including long language labels. Legacy direct `pre`
 children retain root scrolling. Consumers label and focus-enable the body,
 preserve its focus outline, and supply colors and working actions.
 

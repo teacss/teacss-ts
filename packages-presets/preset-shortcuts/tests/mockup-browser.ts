@@ -14,7 +14,7 @@ const markup = `<main>
 </section>
 <section id="legacy" class="mockup-code"><pre data-prefix="$"><code>Legacy direct children still work.</code></pre></section>
 <section id="empty" class="mockup-code"><div class="mockup-code-body" role="region" aria-label="Empty output" tabindex="0"></div></section>
-<section class="mockup-code"><div class="mockup-code-body"><div><pre id="nested">Nested unowned content</pre></div></div></section>
+<section id="numbered" class="mockup-code"><header class="mockup-code-header"><span class="mockup-code-title">install.sh</span><span class="mockup-code-language">typescript-with-an-unusually-long-language-label</span></header><div class="mockup-code-body" role="region" aria-label="Numbered code" tabindex="0"><pre data-prefix="1"><code>bun add @teacss/preset-shortcuts</code></pre><pre data-prefix="2"><code>bun add -d teacss</code></pre><div><pre id="nested" data-prefix="nested">Nested unowned content</pre></div></div></section>
 <section class="mockup-code"><div id="override" class="mockup-code-body p-y:2 font-size:20px"><pre><code>Consumer override</code></pre></div></section>
 <pre id="results" role="status">Checking…</pre>
 </main>`;
@@ -43,6 +43,10 @@ function checkBrowser() {
   check("legacy layout retains root scrolling and gutter", style("#legacy").overflowX === "auto" && Number.parseFloat(getComputedStyle(node("#legacy pre"), "::before").width) === Number.parseFloat(style("html").fontSize) * 2);
   check("empty body retains its block padding", node("#empty .mockup-code-body").getBoundingClientRect().height >= 32);
   check("nested pre is not owned by the outer mockup", style("#nested").display === "block" && getComputedStyle(node("#nested"), "::before").content === "none");
+  check("file code retains both visible line numbers", getComputedStyle(node('#numbered pre[data-prefix="1"]'), "::before").content === '"1"' && getComputedStyle(node('#numbered pre[data-prefix="2"]'), "::before").content === '"2"');
+  check("numbered code aligns across rows", node('#numbered pre[data-prefix="1"] code').getBoundingClientRect().left === node('#numbered pre[data-prefix="2"] code').getBoundingClientRect().left);
+  check("long language labels remain inside the header", node("#numbered .mockup-code-language").scrollWidth <= node("#numbered .mockup-code-language").clientWidth && node("#numbered .mockup-code-language").getBoundingClientRect().right <= node("#numbered header").getBoundingClientRect().right);
+  check("header padding uses the compact scale", Number.parseFloat(style("#sample header").paddingTop) === Number.parseFloat(style("html").fontSize) * 0.375);
   check("consumer utilities override body metrics", style("#override").fontSize === "20px" && Number.parseFloat(style("#override").paddingTop) === Number.parseFloat(style("#body").paddingTop) / 2);
   const headerX = header.getBoundingClientRect().x;
   body.scrollLeft = body.scrollWidth;

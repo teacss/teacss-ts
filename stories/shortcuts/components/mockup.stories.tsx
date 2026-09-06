@@ -2,6 +2,8 @@ import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const CODE = "border-color:$color-border bg-color:$color-card text-color:$color-card-foreground";
+const HEADER = "border-color:$color-border bg-color:gray-150 text-color:$color-foreground";
+const LANGUAGE = "bg-color:$color-muted text-color:$color-muted-foreground";
 const GUTTER = "text-color:$color-muted-foreground@::before";
 const BEZEL = "border-color:$color-foreground bg-color:$color-foreground";
 const SCREEN = "bg-color:$color-background text-color:$color-foreground";
@@ -10,23 +12,41 @@ const CAMERA = "bg-color:$color-card";
 const rows = [
   specimenRow("mockup-code", [
     {
-      caption: "The header wraps on narrow screens. Focus the code region to scroll with arrow keys.",
+      caption: "A compact file header with line numbers kept in a shared, aligned gutter.",
       node: (
-        <div className={`mockup-code ${CODE} w:[36rem] max-w:100%`}>
-          <div className="mockup-code-header border-color:$color-border bg-color:$color-muted text-color:$color-foreground">
+        <div className={`mockup-code ${CODE} w:[28rem] max-w:100%`}>
+          <div className={`mockup-code-header ${HEADER}`}>
             <span className="mockup-code-title" id="mockup-install-title">
-              Install shortcuts
+              install.sh
             </span>
-            <span className="mockup-code-language bg-color:$color-secondary">Shell</span>
+            <span className={`mockup-code-language ${LANGUAGE}`}>bash</span>
             <span className="mockup-code-actions">
-              <a className="btn font-size:2x max-w:100% white-space:normal h:auto h:auto@sm min-h:8 p-y:1 border-color:$color-border" href="#mockup-install-command">
+              <a className="btn font-size:1x max-w:100% white-space:normal h:auto h:auto@sm min-h:7 p-y:1 border-color:$color-border bg-color:$color-card border-color:$color-ring@hover" href="#mockup-install-command">
                 Jump to command
               </a>
             </span>
           </div>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The named overflow region must support keyboard scrolling. */}
           <section className="mockup-code-body" aria-labelledby="mockup-install-title" tabIndex={0}>
-            <pre className={GUTTER} data-prefix="$" id="mockup-install-command" tabIndex={-1}>
+            <pre className={GUTTER} data-prefix="1" id="mockup-install-command" tabIndex={-1}>
+              <code>bun add @teacss/preset-shortcuts</code>
+            </pre>
+            <pre className={GUTTER} data-prefix="2">
+              <code>bun add -d teacss</code>
+            </pre>
+          </section>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("prefix alignment", [
+    {
+      caption: "Prompts and plain output share one gutter. The header is optional; focus the region to scroll.",
+      node: (
+        <div className={`mockup-code ${CODE} w:[28rem] max-w:100%`}>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The named overflow region must support keyboard scrolling. */}
+          <section className="mockup-code-body" aria-label="Installation output" tabIndex={0}>
+            <pre className={GUTTER} data-prefix="$">
               <code>bun add @teacss/preset-shortcuts</code>
             </pre>
             <pre className={GUTTER} data-prefix=">">
@@ -45,11 +65,11 @@ const rows = [
       caption: "Long lines scroll horizontally while highlights remain full width.",
       node: (
         <div className={`mockup-code ${CODE} w:[36rem] max-w:100%`}>
-          <div className="mockup-code-header border-color:$color-border bg-color:$color-muted">
+          <div className={`mockup-code-header ${HEADER}`}>
             <span className="mockup-code-title" id="mockup-build-title">
               Build output for the shared structural catalogue
             </span>
-            <span className="mockup-code-language bg-color:$color-secondary">Text</span>
+            <span className={`mockup-code-language ${LANGUAGE}`}>text</span>
           </div>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The named overflow region must support keyboard scrolling. */}
           <section className="mockup-code-body" aria-labelledby="mockup-build-title" tabIndex={0}>

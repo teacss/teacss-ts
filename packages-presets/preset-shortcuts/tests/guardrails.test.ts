@@ -664,6 +664,8 @@ describe("catalogue correctness", () => {
 
     expect(story).toContain('href="#mockup-install-command"');
     expect(story).toContain('id="mockup-install-command"');
+    expect(story).toContain('data-prefix="1" id="mockup-install-command"');
+    expect(story).toMatch(/<pre[^>]*data-prefix="2"[^>]*>\s*<code>bun add -d teacss<\/code>/u);
     expect(story).not.toMatch(/<button[^>]*>\s*Copy\s*<\/button>/u);
   });
 

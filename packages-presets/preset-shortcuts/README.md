@@ -127,6 +127,7 @@ stationary while code scrolls. Titles wrap rather than truncate; the header
 follows the surrounding direction and the code body remains LTR. Put each
 `pre > code` directly inside the body. Rows share the longest line's width,
 including highlights, and reserve a 3ch prefix column even without `data-prefix`.
+The compact header has a 10-spacing-unit minimum height and grows with content.
 
 Give a scrollable body `tabindex="0"`, `role="region"`, and an accessible name
 using `aria-labelledby` or `aria-label`. Preserve its visible focus outline.

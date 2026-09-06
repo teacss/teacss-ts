@@ -46,6 +46,9 @@ describe("component selector behavior", () => {
     expect(await declarations("mockup-code-title", "overflow-wrap")).toEqual([".mockup-code-title{overflow-wrap:anywhere}"]);
     expect(await declarations("mockup-code-title", "text-overflow")).toEqual([]);
     expect(await declarations("mockup-code-language", "user-select")).toEqual([]);
+    expect(await declarations("mockup-code-header", "min-height")).toEqual([".mockup-code-header{min-height:calc(var(--spacing)*10)}"]);
+    expect(await declarations("mockup-code-header", "padding-top")).toEqual([".mockup-code-header{padding-top:calc(var(--spacing)*1.5)}"]);
+    expect(await declarations("mockup-code-language", "overflow-wrap")).toEqual([".mockup-code-language{overflow-wrap:anywhere}"]);
   });
 
   it("gives the checkbox mark more inset without resizing its frame", async () => {
