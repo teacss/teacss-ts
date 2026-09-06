@@ -32,6 +32,19 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("preserves the frame layout and sticky side offset after renaming", async () => {
+    expect(await declarations("frame", "display")).toEqual([".frame{display:flex}"]);
+    expect(await declarations("frame", "width")).toEqual([".frame{width:100%}"]);
+    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame,.frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("frame-side", "flex-shrink")).toEqual([".frame-side{flex-shrink:0}"]);
+    expect(await declarations("frame-side", "position")).toEqual([".frame-side{position:sticky}"]);
+    expect(await declarations("frame-side", "top")).toEqual([".frame-side{top:var(--frame-offset,0px)}"]);
+    expect(await declarations("frame-side", "height")).toEqual([".frame-side{height:calc(100dvh - var(--frame-offset,0px))}"]);
+    expect(await declarations("frame-side", "overflow-y")).toEqual([".frame-side{overflow-y:auto}"]);
+    expect(await declarations("frame-side", "overscroll-behavior")).toEqual([".frame-side{overscroll-behavior:contain}"]);
+    expect(await declarations("frame-main", "flex")).toEqual([".frame-main{flex:1 1 0%}"]);
+  });
+
   it("gives code mockups an independently scrollable shared-width body", async () => {
     expect(await declarations("mockup-code-body", "overflow-x")).toEqual([".mockup-code-body{overflow-x:auto}"]);
     expect(await declarations("mockup-code-body", "grid-template-columns")).toEqual([".mockup-code-body{grid-template-columns:minmax(max-content,1fr)}", ":where(.mockup-code-body)>pre{grid-template-columns:3ch 1fr}"]);

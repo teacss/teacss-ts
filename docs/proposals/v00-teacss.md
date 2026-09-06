@@ -627,6 +627,11 @@ remain specific to atomic utility syntax.
 Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 
+`frame`, `frame-side`, and `frame-main` replace the former `rail` family without
+layout changes or old-name aliases. The sticky side uses `--frame-offset`
+(formerly `--rail-offset`, still defaulting to `0px`). Storybook uses
+`shortcuts-components--frame`.
+
 Tooltip uses `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow
 the logical inline axis; the previous `--start`/`--end` tooltip

@@ -38,4 +38,11 @@ describe("presetShortcuts", () => {
     expect(generated.getLayer("shortcuts")).toEqual("");
     expect(generated.matched).toEqual(new Set());
   });
+
+  it("registers frame parts without retaining the replaced rail names", async () => {
+    const generator = await generatorPromise;
+    const generated = await generator.generate("frame frame-side frame-main rail rail-side rail-main", { preflights: false });
+
+    expect(generated.matched).toEqual(new Set(["frame", "frame-side", "frame-main"]));
+  });
 });

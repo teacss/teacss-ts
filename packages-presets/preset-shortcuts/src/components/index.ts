@@ -18,6 +18,7 @@ import { fieldShortcuts } from "./field";
 import { fileInputShortcuts } from "./file-input";
 import { filterShortcuts } from "./filter";
 import { footerShortcuts } from "./footer";
+import { frameShortcuts } from "./frame";
 import { heroShortcuts } from "./hero";
 import { indicatorShortcuts } from "./indicator";
 import { joinShortcuts } from "./join";
@@ -36,7 +37,6 @@ import { popoverShortcuts } from "./popover";
 import { progressShortcuts } from "./progress";
 import { proseShortcuts } from "./prose";
 import { radioShortcuts } from "./radio";
-import { railShortcuts } from "./rail";
 import { rangeShortcuts } from "./range";
 import { ratingShortcuts } from "./rating";
 import { selectShortcuts } from "./select";
@@ -72,6 +72,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...fileInputShortcuts,
   ...filterShortcuts,
   ...footerShortcuts,
+  ...frameShortcuts,
   ...heroShortcuts,
   ...indicatorShortcuts,
   ...joinShortcuts,
@@ -90,7 +91,6 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...progressShortcuts,
   ...proseShortcuts,
   ...radioShortcuts,
-  ...railShortcuts,
   ...rangeShortcuts,
   ...ratingShortcuts,
   ...selectShortcuts,

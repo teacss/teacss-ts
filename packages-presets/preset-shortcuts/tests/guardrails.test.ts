@@ -712,14 +712,14 @@ describe("catalogue correctness", () => {
     expect(story).not.toMatch(/>\s*(?:Back|Forward) 30\s*</u);
   });
 
-  test("rail specimens avoid duplicate page landmarks and expose disclosure state", () => {
-    const story = readFileSync(join(STORIES, "components/rail.stories.tsx"), "utf8");
+  test("frame specimens avoid duplicate page landmarks and expose disclosure state", () => {
+    const story = readFileSync(join(STORIES, "components/frame.stories.tsx"), "utf8");
 
     expect(story).not.toContain("<main");
-    expect(story).toContain('aria-controls="rail-sections"');
+    expect(story).toContain('aria-controls="frame-sections"');
     expect(story).toContain("aria-expanded={open}");
-    expect(story).toContain('id="rail-sections"');
-    expect(story).toMatch(/<a aria-current="page"[^>]*href="#rail-inbox"/u);
+    expect(story).toContain('id="frame-sections"');
+    expect(story).toMatch(/<a aria-current="page"[^>]*href="#frame-inbox"/u);
     expect(story).toContain('aria-label="Workspace sections"');
     expect(story).toContain('aria-label="Report sections"');
   });

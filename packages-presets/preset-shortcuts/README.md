@@ -208,6 +208,7 @@ field         field field-label field-hint input textarea field-group field-lege
 file-input    file-input
 filter        filter filter-reset
 footer        footer footer--center footer-title
+frame         frame frame-side frame-main
 hero          hero hero-content hero-actions hero-decoration
 indicator     indicator indicator-item indicator-item--start indicator-item--center indicator-item--end indicator-item--top indicator-item--middle indicator-item--bottom
 join          join join--block join-separator join-text
@@ -226,7 +227,6 @@ pagination    pagination pagination-list pagination-item pagination-link paginat
 prose         prose prose-hans prose-hant
 progress      progress progress-indicator progress-indicator--indeterminate
 radio         radio
-rail          rail rail-side rail-main
 range         range range--vertical
 rating        rating
 select        select
@@ -242,6 +242,11 @@ toast         toast toast-list toast-motion toast--top toast--middle toast--bott
 toggle        toggle
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
 ```
+
+The former `rail`, `rail-side`, `rail-main`, and `--rail-offset` names are now
+`frame`, `frame-side`, `frame-main`, and `--frame-offset`, respectively; there
+are no old-name aliases. Layout behavior is unchanged. The Storybook ID is
+`shortcuts-components--frame`.
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.
 Typography helpers are in `typography.ts`. Every class has a Storybook specimen

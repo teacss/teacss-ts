@@ -4,7 +4,8 @@ Select only the vocabularies used by the application.
 
 ## Structural shortcuts
 
-Structural classes include `hstack`, `card`, `card-header`, and `card--side`:
+`frame` with `frame-side` / `frame-main` replaces the `rail` family;
+`--frame-offset` defaults to `0px`.
 
 ```css
 @preset "standard";
