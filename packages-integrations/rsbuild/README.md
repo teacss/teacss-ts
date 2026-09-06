@@ -37,4 +37,10 @@ entries such as `.pcss` still reach TeaCSS.
 Advanced tooling may use the exported `generate`, `transformCss`, and
 `optimize` helpers.
 
+The optimizer preserves native `:dir()` selectors. The plugin also excludes
+their language-based rewrite in Rsbuild's CSS loader and inherited minimizer
+defaults, so explicit and nested `dir` values stay correct. Other browser
+targets and transformations are unchanged; directional styles require native
+`:dir()` support. Custom host CSS options must preserve this exclusion.
+
 Pre-1.0. No PostCSS plugin is required beside this adapter.

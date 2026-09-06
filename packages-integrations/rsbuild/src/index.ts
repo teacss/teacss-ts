@@ -243,7 +243,7 @@ async function generateEntryCssWithState(entryCss: string, options: GenerateEntr
  * skips any single malformed rule instead of failing the build.
  */
 export async function optimize(css: string, { minify = true, targets, browserslist }: { minify?: boolean; targets?: Targets; browserslist?: string[] } = {}): Promise<{ css: string; skipped: number }> {
-  const { transform, browserslistToTargets } = await import("lightningcss");
+  const { transform, browserslistToTargets, Features } = await import("lightningcss");
   const resolvedTargets = targets ?? (browserslist?.length ? browserslistToTargets(browserslist) : DEFAULT_TARGETS);
   const protectedAll = protectVariableAllDeclarations(css);
   const out = transform({
@@ -252,6 +252,9 @@ export async function optimize(css: string, { minify = true, targets, browsersli
     minify,
     errorRecovery: true,
     targets: resolvedTargets,
+    // Lightning CSS's :lang() approximation loses explicit and nested dir.
+    // https://lightningcss.dev/transpilation.html#dir-selector
+    exclude: Features.DirSelector,
   });
   return { css: protectedAll.restore(out.code.toString()), skipped: out.warnings?.length ?? 0 };
 }
@@ -346,6 +349,10 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
   return {
     name: "teacss",
     setup(api) {
+      // Rsbuild 2 also processes generated CSS with its own Lightning CSS
+      // loader; its CSS minimizer inherits these options. Keep both paths exact.
+      api.modifyRsbuildConfig((config, { mergeRsbuildConfig }) => mergeRsbuildConfig({ tools: { lightningcssLoader: { exclude: { dirSelector: true } } } }, config));
+
       // Each Rsbuild setup and environment owns its lazy @apply generator.
       let configLoader: Promise<ConfigLoader> | undefined;
       const getConfigLoader = () => (configLoader ??= import("@teacss/config").then(({ createRecoveryConfigLoader }) => createRecoveryConfigLoader<UserConfig>()));

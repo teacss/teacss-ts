@@ -60,12 +60,12 @@ Then import it so Rsbuild processes and replaces its `@teacss;` marker:
 import "./index.css";
 ```
 
-Positive `@source` globs participate in rebuild tracking.
-This includes `@source` declared in unconditional local CSS imports; its paths
-remain relative to the imported file. A preset-only entry uses default source
-discovery. For programmatic content, `pluginTeacss({ contents: [...] })`
-replaces scanning even with entry-owned configuration; `contents: []` scans
-no content. Imported configuration also supplies the entry's `@apply` rules.
+Rsbuild preserves native `:dir()`; custom CSS processing must not rewrite it to `:lang()`.
+
+Positive `@source` roots trigger rebuilds, including unconditional local CSS
+imports resolved relative to their file. Preset-only entries use default
+discovery. `pluginTeacss({ contents: [...] })` replaces scanning even with entry
+presets; `contents: []` scans nothing. Imported configuration also supplies `@apply`.
 
 ## Bun Build
 

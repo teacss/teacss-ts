@@ -771,6 +771,9 @@ Rsbuild scans and watches the resolved source graph, including rebased
 directives from unconditional local CSS imports. Import-only configuration
 also supplies its `@apply` generator. Its `contents` option replaces scanning
 on both programmatic and CSS-entry paths, including an explicit empty array.
+Its optimizer and default host CSS processing preserve native `:dir()` rather
+than approximating direction with language. Directional styles therefore require
+native `:dir()` support; custom host CSS options must preserve that exclusion.
 
 Vite, PostCSS, Rsbuild, Astro, Bun, and CLI integrations track source and
 configuration changes through their host systems. Generated CSS is finalized

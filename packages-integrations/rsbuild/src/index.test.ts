@@ -4,6 +4,8 @@ import { chmod, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { mergeRsbuildConfig, type RsbuildConfig } from "@rsbuild/core";
+import { presetShortcuts } from "@teacss/preset-shortcuts";
 import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
 import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
@@ -17,6 +19,7 @@ function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: 
   let transformTest: RegExp | RegExp[] | undefined;
   let beforeCompile: ((context: { environment: { name: string } }) => void | Promise<void>) | undefined;
   plugin.setup({
+    modifyRsbuildConfig() {},
     transform: (options: { test?: RegExp | RegExp[] }, fn: typeof handler) => {
       transformTest = options.test;
       handler = fn;
@@ -360,6 +363,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
         const resolvedPresetEntry = realpathSync(presetEntry);
 
         pluginTeacss().setup({
+          modifyRsbuildConfig() {},
           transform(_options, handler) {
             transform = handler;
           },
@@ -922,6 +926,15 @@ describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
 });
 
 describe("@teacss/rsbuild optimize", () => {
+  it("preserves toggle direction instead of approximating it with language", async () => {
+    const generated = await generate({ config: { presets: [presetStandard(), presetShortcuts()] }, contents: ["toggle"] });
+    const { css, skipped } = await optimize(generated.css);
+
+    expect(css.includes(":dir(rtl)")).toEqual(true);
+    expect(css.includes(":lang(")).toEqual(false);
+    expect(skipped).toEqual(0);
+  });
+
   it("minifies", async () => {
     const { css } = await optimize(".a {\n  color: red;\n}\n", { targets: { safari: 11 << 16 } });
     expect(css).not.toContain("\n");
@@ -950,6 +963,21 @@ describe("@teacss/rsbuild optimize", () => {
     expect(css).toContain("@position-try --shift");
     expect(css).toContain("right:12px");
     expect(skipped).toEqual(0);
+  });
+});
+
+describe("@teacss/rsbuild direction preservation", () => {
+  it("keeps native direction matching through the host CSS loader and minimizer", () => {
+    let configure: ((config: RsbuildConfig, utils: { mergeRsbuildConfig: typeof mergeRsbuildConfig }) => RsbuildConfig) | undefined;
+    pluginTeacss().setup({
+      modifyRsbuildConfig: (fn: typeof configure) => (configure = fn),
+      onBeforeEnvironmentCompile() {},
+      transform() {},
+    } as any);
+    const config = configure?.({ tools: { lightningcssLoader: { exclude: { vendorPrefixes: true } } } }, { mergeRsbuildConfig });
+
+    expect(config?.tools?.lightningcssLoader).toEqual({ exclude: { dirSelector: true, vendorPrefixes: true } });
+    expect(configure?.({ tools: { lightningcssLoader: false } }, { mergeRsbuildConfig }).tools?.lightningcssLoader).toEqual(false);
   });
 });
 
