@@ -16,7 +16,8 @@ Select Standard and Shortcuts explicitly:
 
 Shortcuts does not enable Standard. Unused classes emit no CSS.
 `tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
-and `pagination-ellipsis` do not suppress text selection. Native controls may
+and `pagination-ellipsis` do not suppress text selection. `dropzone-content`
+also permits selection while its native input retains pointer ownership. Native controls may
 still limit selection themselves. If an
 application adds dragging, scope any `user-select:none` to that interaction.
 Swap only excludes inactive faces from selection; the visible face remains

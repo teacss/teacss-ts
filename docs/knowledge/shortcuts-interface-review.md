@@ -67,6 +67,31 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+R47 Dropzone follow-up closes the earlier selection boundary. A source-generated
+fixture compares the default content with a consumer `user-select:auto`
+override under otherwise identical full-area native file inputs. Firefox's
+native ControlOrMeta+A omits the baseline instructions and filename but
+includes the override; WebKit includes both. Hit testing still resolves to
+the file input in both variants. Removing `user-select:none` from the public
+content class restores Firefox's baseline text selection without changing
+pointer transparency, geometry, or native picker ownership. After regenerating
+the fixture, both engines select both instruction/filename pairs; whitespace
+normalization remains browser-specific. The emitted-CSS assertion fails before
+the fix and passes afterward (38 tests, 121 assertions).
+
+After rebuilding the preset, actual Storybook Dropzones in Firefox and WebKit
+open their native chooser by click and accept the local `dropzone-probe.txt`
+test file. Native files and the visible filename match, content computes to
+`user-select:auto` / `pointer-events:none`, and the full-area input still wins
+hit testing. This does not add a custom drag handler or claim that dragging
+directly on the overlaid native input selects text. Remaining source-wide
+suppression is limited to concealed Skeleton text and inactive Swap faces,
+whose hidden-content behavior is recorded in R59/R47 below.
+Full `bun run verify` passes: 10,884 tests, zero failures and 14,973 assertions.
+The concurrent package rebuild temporarily reports missing built modules in
+Storybook; after completion, fresh Firefox/WebKit reloads emit no console
+errors and retain the new computed selection policy.
+
 Native Field typography checks in Firefox and WebKit at root16, 320 and
 1280px confirm the existing mobile-size strategy: visible inputs/textareas
 compute to 16px below sm and 14px on the wide viewport, inheriting the IBM

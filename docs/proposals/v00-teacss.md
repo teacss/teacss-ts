@@ -620,6 +620,8 @@ CSS properties, and `corner:*` remain unchanged.
 `tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
 and `pagination-ellipsis` leave text selection to the browser and
 consumer; these structural compositions do not impose a drag-only restriction.
+`dropzone-content` likewise permits selection; its pointer-transparent text
+still sits beneath the native full-area file input.
 Swap limits selection suppression to inactive faces, including its mixed and
 class-controlled states, so copied inline text retains the current state.
 Opacity does not hide content from assistive technology; consumers must still

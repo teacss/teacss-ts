@@ -9,7 +9,7 @@
 @teacss;
 ```
 
-Enable both. Swap excludes inactive text from selection.
+Enable both. Swap excludes inactive faces; dropzone text remains selectable.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.
