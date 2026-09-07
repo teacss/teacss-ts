@@ -884,6 +884,9 @@ describe("catalogue correctness", () => {
     expect(story).toContain("const SCORES = [1, 2, 3, 4, 5] as const;");
     expect(story).toContain('event.key === "Home"');
     expect(story).toContain('event.key === "End"');
+    expect(story.includes("container-type:inline-size")).toEqual(true);
+    expect(story.includes("clamp(24px,calc((100cqi_-_0.5rem)/5),1.5rem)")).toEqual(true);
+    expect(story.includes("clamp(32px,calc((100cqi_-_0.5rem)/5),2rem)")).toEqual(true);
   });
 
   test("stat specimens use description-list semantics", () => {

@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
 | R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
 | R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
 | R16 | HIGH | Layout | `stories/shortcuts/components/tooltip.stories.tsx` | Large-font trigger and static side bubbles extend outside narrow specimens | Wrap the live trigger; expose named keyboard-scrollable placement diagrams with viewport-relative bubble limits | Keep labels and positioning lessons reachable without changing public tooltip placement |
-| R15 | HIGH | Layout | `stories/shortcuts/components/dropdown.stories.tsx` | Unwrapped trigger labels stretch disclosure roots beyond the narrow specimen; floating text also slightly overflows | Bound example roots and triggers and allow long labels/text to wrap | Preserve usable disclosure controls without changing public dropdown placement |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R14; their implementation
+The 15-finding table omits the already-resolved R1–R15; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,23 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R30 at 320px/root32: native stars overflow their 190px group; custom/read-only
+groups measure 256px and the enlarged example 336px. Example frames now supply
+a definite query-container width. Items divide available inline space after
+the four gaps, clamped from 24px to 1.5rem (32px to 2rem for the enlarged
+read-only example), and retain square geometry. All six groups now fit with
+34.8px stars, without line wrapping or horizontal scrolling. Both themes at
+320/1280px and root16/root32 show equal client/scroll widths. Normal font
+targets retain 24px, enlarged targets 32px; wide root32 restores 48/64px.
+In both themes native ArrowRight selects 3→4→5; ARIA End selects 5 and Home
+selects 1, with visible `outline:auto` and contained focus. Forced-colors
+emulation retains `appearance:auto`, hides the decorative pseudo-element,
+and preserves the 34.8px native radio target. Screenshots confirm all five
+stars and focus visibility. The guardrail failed before the fix. Public
+rating geometry/state selectors remain unchanged. FAB candidates and the
+broader typography, contrast and actual browser-menu zoom review remain open.
+Full `bun run verify` passed: 10,847 tests, zero failures, 14,810 assertions.
 
 R28–R29: at 320px/root32 the native vertical hr had zero height despite a
 160px parent; the reset explicitly gives hr `height:0`, preventing stretch.
