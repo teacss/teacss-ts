@@ -29,12 +29,12 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 ### Findings
 
-Current renewed-scope verdict: **Block** — R38 remains open; broader coverage
-is also incomplete. The historical approval below does not apply to this scope.
+Current renewed-scope coverage remains incomplete. R38 is now fixed and
+verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx:61` | Vertical timeline cards extend beyond both sides of a 190px specimen | Pending: adapt the two-sided example to a readable narrow arrangement while retaining event order and connectors | Event text is clipped, unlike the intentionally scrollable horizontal timeline |
+| R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
 | R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
 | R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
@@ -64,7 +64,7 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
-R38 is confirmed and **not yet fixed**. At 320px with a 32px browser default
+R38 was reproduced before implementation. At 320px with a 32px browser default
 font, the first vertical timeline is 190px wide but has 298px scroll width;
 First commit extends from x=188 to x=362.94 outside the specimen ending at
 x=255. In the alternating boxed example, Ticket opened starts at x=-42.36
@@ -78,6 +78,23 @@ with a native focus outline. End did not scroll it horizontally. No horizontal
 timeline defect is inferred from the scan alone. Steps also has internal scroll
 widths 384/256 in 190px regions, while both vertical steps fit at 190px; its
 keyboard discovery and rendered sequence still need classification.
+
+The R38 fix keeps the public timeline untouched. Its vertical examples now
+establish an inline-size container, bound to 24rem, and move start/end content
+to one column below 18rem. DOM order remains unchanged. The marker and both
+first/last connector rules move to column 1; their selectors preserve the
+specificity required to override the public structural rule without importance.
+Narrow decorative icons use 24px and card inline padding uses one spacing step,
+avoiding the initial trial's broken `commit` word. A final screenshot shows
+Ticket opened and Assigned to on-call completely readable. At 320px/root32,
+both themes produce 190px client/scroll widths, with 24px/166px grid columns,
+all event parts internally contained and every connector in column 1. At
+1280px/root32, both themes restore three columns and connectors in column 2;
+both 768px examples fit. Root16 at 320/1280px likewise fits (254px/384px).
+Source regression assertions failed before the change and passed afterward.
+This checks browser default font resizing, not actual browser-menu zoom.
+Full `bun run verify` passed: 10,848 tests, zero failures, 14,833 assertions
+across 363 files. The final caption edits also pass the targeted formatter check.
 
 R37 follows up the calendar's intentional two-dimensional scrolling, not a
 request to collapse its seven-day grid. At 320px/root32 the September 3 button

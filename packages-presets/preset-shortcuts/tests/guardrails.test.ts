@@ -1001,6 +1001,9 @@ describe("catalogue correctness", () => {
     expect(story).toContain("<ol");
     expect(connectors.length).toBeGreaterThan(0);
     expect(presentationalConnectors).toHaveLength(connectors.length);
+    expect(story.includes("container-type:inline-size")).toEqual(true);
+    expect(story.includes("grid-columns:[auto_minmax(0,1fr)]@container-max-[18rem]")).toEqual(true);
+    expect(story.includes("overflow-wrap:anywhere")).toEqual(true);
   });
 
   test("toast dismissal restores focus to its trigger", () => {

@@ -4,6 +4,13 @@ import preview from "#.storybook/preview";
 
 const RULE = "bg-color:$color-border";
 const MUTED = "text-caption text-color:$color-muted-foreground";
+const VERTICAL = "timeline timeline--vertical w:100% max-w:[24rem] container-type:inline-size";
+const ITEM = "timeline-item grid-columns:[auto_minmax(0,1fr)]@container-max-[18rem] grid-rows:[auto_auto_auto]@container-max-[18rem] grid-column-start:1@container-max-[18rem]@[&>hr:first-child] grid-column-start:1@container-max-[18rem]@[&>hr:last-child]";
+const START = "timeline-start max-w:100% overflow-wrap:anywhere grid-area:[1/2/2/3]@container-max-[18rem] justify-self:start@container-max-[18rem]";
+const END = "timeline-end max-w:100% overflow-wrap:anywhere grid-area:[3/2/4/3]@container-max-[18rem] justify-self:start@container-max-[18rem]";
+const MIDDLE = "timeline-middle grid-column-start:1@container-max-[18rem]";
+const BOX = "timeline-box p-x:1@container-max-[18rem]";
+const ICON = "w:5 h:5 w:[24px]@container-max-[18rem] h:[24px]@container-max-[18rem]";
 const rows = [
   specimenRow("composition", [
     {
@@ -44,33 +51,33 @@ const rows = [
   ]),
   specimenRow("timeline--vertical", [
     {
-      caption: "timeline--vertical — The same ordered events in a vertical flow",
+      caption: "timeline--vertical — Two-sided events become a single content column in narrow containers",
       node: (
-        <ol className="timeline timeline--vertical max-w:100%">
-          <li className="timeline-item">
-            <div className={`timeline-start ${MUTED}`}>2021</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+        <ol className={VERTICAL}>
+          <li className={ITEM}>
+            <div className={`${START} ${MUTED}`}>2021</div>
+            <div className={`${MIDDLE} ${tone.accent}`}>
+              <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>First commit</div>
+            <div className={`${END} ${BOX} ${tone.card}`}>First commit</div>
             <hr className={RULE} role="presentation" />
           </li>
-          <li className="timeline-item">
+          <li className={ITEM}>
             <hr className={RULE} role="presentation" />
-            <div className={`timeline-start ${MUTED}`}>2023</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+            <div className={`${START} ${MUTED}`}>2023</div>
+            <div className={`${MIDDLE} ${tone.accent}`}>
+              <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>Public beta</div>
+            <div className={`${END} ${BOX} ${tone.card}`}>Public beta</div>
             <hr className={RULE} role="presentation" />
           </li>
-          <li className="timeline-item">
+          <li className={ITEM}>
             <hr className={RULE} role="presentation" />
-            <div className={`timeline-start ${MUTED}`}>2025</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+            <div className={`${START} ${MUTED}`}>2025</div>
+            <div className={`${MIDDLE} ${tone.accent}`}>
+              <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>1.0</div>
+            <div className={`${END} ${BOX} ${tone.card}`}>1.0</div>
           </li>
         </ol>
       ),
@@ -78,24 +85,24 @@ const rows = [
   ]),
   specimenRow("timeline-box", [
     {
-      caption: "timeline-box — A bordered event can appear on either side of the marker",
+      caption: "timeline-box — Bordered events can appear on either side; narrow containers retain their reading order in one column",
       node: (
-        <ol className="timeline timeline--vertical max-w:100%">
-          <li className="timeline-item">
-            <div className={`timeline-start timeline-box ${tone.card}`}>Ticket opened</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+        <ol className={VERTICAL}>
+          <li className={ITEM}>
+            <div className={`${START} ${BOX} ${tone.card}`}>Ticket opened</div>
+            <div className={`${MIDDLE} ${tone.accent}`}>
+              <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`timeline-end ${MUTED}`}>09:04</div>
+            <div className={`${END} ${MUTED}`}>09:04</div>
             <hr className={RULE} role="presentation" />
           </li>
-          <li className="timeline-item">
+          <li className={ITEM}>
             <hr className={RULE} role="presentation" />
-            <div className={`timeline-start ${MUTED}`}>11:20</div>
-            <div className={`timeline-middle ${tone.accent}`}>
-              <CircleCheckIcon aria-hidden="true" className="w:5 h:5" />
+            <div className={`${START} ${MUTED}`}>11:20</div>
+            <div className={`${MIDDLE} ${tone.accent}`}>
+              <CircleCheckIcon aria-hidden="true" className={ICON} />
             </div>
-            <div className={`timeline-end timeline-box ${tone.card}`}>Assigned to on-call</div>
+            <div className={`${END} ${BOX} ${tone.card}`}>Assigned to on-call</div>
           </li>
         </ol>
       ),
