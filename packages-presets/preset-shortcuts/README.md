@@ -439,6 +439,9 @@ typography    text-control text-label text-dense text-body text-description text
 
 Components:
 
+`divider--block` restores automatic height for vertical native `<hr>` elements.
+Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
+
 ```txt
 alert         alert alert-title alert-description
 avatar        avatar avatar-image avatar-fallback avatars avatars--ring

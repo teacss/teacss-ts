@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
 | R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
 | R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
 | R16 | HIGH | Layout | `stories/shortcuts/components/tooltip.stories.tsx` | Large-font trigger and static side bubbles extend outside narrow specimens | Wrap the live trigger; expose named keyboard-scrollable placement diagrams with viewport-relative bubble limits | Keep labels and positioning lessons reachable without changing public tooltip placement |
 | R15 | HIGH | Layout | `stories/shortcuts/components/dropdown.stories.tsx` | Unwrapped trigger labels stretch disclosure roots beyond the narrow specimen; floating text also slightly overflows | Bound example roots and triggers and allow long labels/text to wrap | Preserve usable disclosure controls without changing public dropdown placement |
-| R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
-| R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
+| R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R12; their implementation
+The 15-finding table omits the already-resolved R1–R14; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,25 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R28–R29: at 320px/root32 the native vertical hr had zero height despite a
+160px parent; the reset explicitly gives hr `height:0`, preventing stretch.
+`divider--block` now emits `height:auto`, restoring 160px height and two 80px
+pseudo-element segments. The labeled vertical rule retains its 160px height.
+The long muted-foreground label previously produced 297px scroll width in
+190px. Example labels now wrap; shrinking placeholder tiles also prevent row
+overflow. Long-label rules reserve `min-w:2` on each segment and use `gap:2`,
+so the label cannot consume both visible lines. Public label nowrap remains
+unchanged; consumers opt into wrapping with ordinary utilities.
+Both themes at 320/1280px and root16/root32 have no divider or parent horizontal
+overflow. Native vertical hr heights are 80/160px respectively. The narrow
+root32 long-label rule retains 16px segments on each side; screenshots confirm
+visible lines, complete labels and the restored vertical separator. Source
+and specimen regressions failed first, including a separate minimum-segment
+assertion after the initial wrapping fix let both lines collapse to zero.
+This is static layout evidence, not proof of the remaining zoom/contrast scope.
+Full `bun run verify` passed: 10,847 tests, zero failures, 14,807 assertions.
+Post-build reload reports no page errors and retains the 160px vertical rule.
 
 R27 at 320px/root32: Saving changes measured 328.22px, Decrease/Increase
 263.13/255.36px and Reset selection 274.48px before the fix. All now measure

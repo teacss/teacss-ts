@@ -1267,6 +1267,9 @@ describe("catalogue correctness", () => {
   test("divider specimens use native separators for structural rules", () => {
     const story = readFileSync(join(STORIES, "components/divider.stories.tsx"), "utf8");
     const divider = shortcuts.divider ?? "";
+    expect(story.includes("min-inline-size:0 overflow-wrap:anywhere text-align:center")).toEqual(true);
+    expect(story.match(/white-space:normal overflow-wrap:anywhere/gu)?.length).toEqual(3);
+    expect(story.includes("gap:2 min-w:2@::before min-w:2@::after")).toEqual(true);
 
     expect(divider).toContain("border-width:0");
     expect(story).toMatch(/<hr className=\{`divider[^`]*`\} \/>/u);

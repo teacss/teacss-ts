@@ -23,8 +23,8 @@ Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`
 Singular bases name families; plurals compose instances. Keep the `shortcuts`
 package/preset name.
 
-Reuse existing structure; apps own palette/content/interaction. Names alone
-never justify extraction. Separate motion/layout; differing defaults need opt-in.
+Apps own palette/content/interaction. Reuse structure, not names;
+separate motion/layout and opt into differing defaults.
 
 Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
 Keep parts directly owned: `dropdown > dropdown-content`,
@@ -54,8 +54,8 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 `dock` grows above its safe-area minimum for wrapped labels; reserve its actual
 height in page content.
 
-`calendar-*` supplies month geometry, not date logic or ARIA grid behavior.
-Use native table semantics; keep state, locale and colors consumer-owned.
+`calendar-*` owns month geometry, not logic/ARIA. Use native tables; apps own state/locale/colors.
+`divider--block` restores native `hr` auto height; long labels may opt into wrapping.
 
 `choice-marker` reserves an in-flow icon slot, visible only under a direct
 `aria-current="true"` parent. Supply the icon and `aria-hidden="true"`; state

@@ -617,6 +617,11 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`divider--block` uses `height:auto` so native `<hr>` elements can stretch
+vertically despite the reset's `height:0`. Divider labels remain single-line
+by default; consumers can wrap long labels with `white-space:normal` and
+`overflow-wrap:anywhere` on the label element.
+
 `dock` remains fixed at the bottom, with a minimum height of
 `calc(4rem + env(safe-area-inset-bottom))` rather than a fixed height. Items
 stretch and shrink inline with `gap:1`; icons align at the start and labels

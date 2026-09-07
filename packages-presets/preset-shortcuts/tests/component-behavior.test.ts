@@ -32,6 +32,10 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("lets native vertical separators stretch past the hr reset height", async () => {
+    expect(await declarations("divider--block", "height")).toEqual([".divider--block{height:auto}"]);
+  });
+
   it("lets dock labels reflow and the bar grow above its safe-area minimum", async () => {
     expect(await declarations("dock", "height")).toEqual([]);
     expect(await declarations("dock", "min-height")).toEqual([".dock{min-height:calc(4rem + env(safe-area-inset-bottom))}"]);

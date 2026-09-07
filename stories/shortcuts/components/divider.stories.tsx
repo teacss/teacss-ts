@@ -1,9 +1,10 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const TILE = "centered h:20 rd:6x border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
+const TILE = "centered min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:6x border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
 const RULE = "text-color:$color-border";
 const LABEL = "text-color:$color-muted-foreground text-caption";
+const LONG_LABEL_RULE = "divider gap:2 min-w:2@::before min-w:2@::after";
 
 const rows = [
   specimenRow("divider", [
@@ -27,14 +28,14 @@ const rows = [
       caption: "currentColor — rule tone follows the divider while labels keep their own readable text tone",
       node: (
         <div className="vstack gap:2 w:[22rem] max-w:100%">
-          <div className="divider text-color:$color-border">
-            <span className="text-color:$color-muted-foreground">border</span>
+          <div className={`${LONG_LABEL_RULE} text-color:$color-border`}>
+            <span className="text-color:$color-muted-foreground white-space:normal overflow-wrap:anywhere">border</span>
           </div>
-          <div className="divider text-color:$color-muted-foreground">
-            <span className="text-color:$color-muted-foreground">muted-foreground</span>
+          <div className={`${LONG_LABEL_RULE} text-color:$color-muted-foreground`}>
+            <span className="text-color:$color-muted-foreground white-space:normal overflow-wrap:anywhere">muted-foreground</span>
           </div>
-          <div className="divider text-color:$color-destructive">
-            <span className="text-color:$color-muted-foreground">destructive</span>
+          <div className={`${LONG_LABEL_RULE} text-color:$color-destructive`}>
+            <span className="text-color:$color-muted-foreground white-space:normal overflow-wrap:anywhere">destructive</span>
           </div>
         </div>
       ),
@@ -52,7 +53,7 @@ const rows = [
       ),
     },
     {
-      caption: "align-self:stretch does both jobs — full width in a column parent, full height in a row parent, with no per-variant size override",
+      caption: "align-self:stretch fills the cross axis; divider--block resets the native hr height so vertical rules can stretch",
       node: (
         <div className="hstack gap:2 w:[22rem] max-w:100%">
           <div className={`${TILE} flex:1`}>content</div>
