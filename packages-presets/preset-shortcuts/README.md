@@ -22,6 +22,12 @@ application adds dragging, scope any `user-select:none` to that interaction.
 Swap only excludes inactive faces from selection; the visible face remains
 selectable. Its decorative faces still need `aria-hidden` and a named control.
 
+For Skeleton, put sizing text inside a child and mark the decorative container
+`aria-hidden="true"`; transparent direct text can reappear in forced colors.
+Keep a visible loading explanation outside it. Supply a static background for
+reduced motion and an outline in forced colors; do not put focusable controls
+inside the placeholder or rely on CSS to hide sensitive content.
+
 Programmatic consumers import `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts`. The direct package
 also exports `shortcuts` and `CustomShortcut`:

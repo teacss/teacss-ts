@@ -438,6 +438,14 @@ describe("catalogue documentation", () => {
 });
 
 describe("catalogue correctness", () => {
+  test("skeleton examples separate decorative sizing content from loading text", () => {
+    const story = readFileSync(join(STORIES, "commons/skeleton.stories.tsx"), "utf8");
+    expect(story.includes('aria-hidden="true" className={BOX}')).toEqual(true);
+    expect(story.includes("outline-style:solid@forced-colors")).toEqual(true);
+    expect(story.includes("bg-color:$color-muted")).toEqual(true);
+    expect(story.includes("Loading preview…")).toEqual(true);
+  });
+
   test("control specimens reflow without relying on colour alone for checked state", () => {
     const story = readFileSync(join(STORIES, "commons/control.stories.tsx"), "utf8");
     expect(story.includes("max-w:100% white-space:normal overflow-wrap:anywhere h:auto")).toEqual(true);

@@ -29,7 +29,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R57–R58 are now fixed and
+Current renewed-scope coverage remains incomplete. R57–R59 are now fixed and
 verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
@@ -40,7 +40,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
-| R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
+| R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
@@ -51,7 +51,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R56 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:21` | Floating panel ignores Escape while focus remains on its trigger | Handle Escape on the shared trigger/panel owner, only when open | Cover dismissal immediately after keyboard opening, not only after entering the panel |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43; their implementation
+The 15-finding table omits the already-resolved R1–R43 and R45; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -64,6 +64,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R59: Chromium forced colors changed the original Skeleton's direct transparent
+text to black, visibly painting `Loading placeholder` instead of its shape
+(`/tmp/skeleton-forced-before.png`). With reduced motion, the original background
+was transparent after its animation stopped. The example now places sizing
+text in a hidden child, marks the decorative parent aria-hidden, provides a
+static muted background and a forced-color outline, and puts readable
+`Loading preview…` text outside it. The source guard failed before and passes
+after the fix. Inspected normal-dark and forced light/dark screenshots at
+320px; child visibility stays hidden, animation is none with reduced motion,
+and no document overflow occurs. The first multi-theme sample raced theme
+application; normal-dark was rechecked after html.dark was present, producing
+the correct dark background. The accessibility snapshot excludes the decorative
+preview and retains the loading explanation; it is not a screen-reader speech
+test. This static specimen does not claim to implement live loading announcements.
+Evidence: `/tmp/skeleton-forced-after.png`, `/tmp/skeleton-dark-normal-final.png`,
+`/tmp/skeleton-dark-active-after.png`. Full `bun run verify` passes 10,863 tests,
+zero failures and 14,899 assertions (`/tmp/skeleton-example-verify.log`).
 
 Swap continuation of R47: dragging across a source-generated inline sentence
 initially copied `Notifications are` and `for this workspace`, omitting the
