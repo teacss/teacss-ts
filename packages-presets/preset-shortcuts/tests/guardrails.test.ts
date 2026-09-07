@@ -738,6 +738,12 @@ describe("catalogue correctness", () => {
     expect(story.includes("max-inline-size:100% overflow-wrap:anywhere")).toEqual(true);
   });
 
+  test("empty specimen keeps its primary action readable at narrow widths", () => {
+    const story = readFileSync(join(STORIES, "components/empty.stories.tsx"), "utf8");
+    expect(story.includes("empty p-x:2@!sm")).toEqual(true);
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+  });
+
   test("tooltip diagrams expose keyboard scrolling while the live trigger reflows", () => {
     const story = readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8");
     expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);

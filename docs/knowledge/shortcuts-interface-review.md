@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
 | R16 | HIGH | Layout | `stories/shortcuts/components/tooltip.stories.tsx` | Large-font trigger and static side bubbles extend outside narrow specimens | Wrap the live trigger; expose named keyboard-scrollable placement diagrams with viewport-relative bubble limits | Keep labels and positioning lessons reachable without changing public tooltip placement |
 | R15 | HIGH | Layout | `stories/shortcuts/components/dropdown.stories.tsx` | Unwrapped trigger labels stretch disclosure roots beyond the narrow specimen; floating text also slightly overflows | Bound example roots and triggers and allow long labels/text to wrap | Preserve usable disclosure controls without changing public dropdown placement |
 | R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
@@ -44,12 +45,11 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 | R4 | MEDIUM | Accessibility | `src/components/field.ts:89` | Autosize disables manual resizing even without content-sizing support | Gate `resize:none` behind the feature query | Preserve a manual fallback without JavaScript or new public classes |
-| R3 | MEDIUM | Layout | `src/components/carousel.ts:6` | Vertical variant inherits only horizontal overscroll containment | Reuse `scroll-y` on the vertical variant | Keep scrolling constrained on the active axis using the existing common composition |
 | R2 | MEDIUM | Accessibility | `src/components/toggle.ts:29` | Any checked descendant activates the outer track | Read only a direct input, preserving native/self ARIA state | Nested controls must not misrepresent the outer switch state; aligns state with the documented focus ownership |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved LOW R1; its implementation and
-verification remain recorded below. No unresolved blocker is omitted.
+The 15-finding table omits the already-resolved R1 and R3; their implementation
+and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
 
@@ -60,6 +60,26 @@ verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R17 reproduced the empty-state action at 343.6px, extending from x=-11.8 to
+x=331.8 in a 320px viewport with a 32px default font. Its screenshot confirms
+clipped label ends. Smaller example-only narrow insets and multiline button
+composition give a 158px action with equal 156px client/scroll widths; the
+empty container has equal 190px client/scroll widths. Native Tab reaches the
+action with `outline:auto`; the after screenshot confirms the entire label.
+The new guardrail failed before the fix, then all 108 guardrail tests passed.
+Public empty geometry, typography, colors and semantics remain unchanged.
+Both themes at 320/1280px with a 32px root passed equal container and button
+client/scroll widths and native Tab focus. Normal 16px font at 320/768/1280px
+also has no container/button overflow and retains 36/32/32px action heights.
+Full `bun run verify` passed:
+10,838 tests, zero failures, 14,753 assertions.
+
+The same large-font inspection measured card composition at 188px client /
+197px scroll width and its side card at 188px / 405px. Stat cells also extend
+their columns inside an intentional horizontal scrolling group. These are
+next candidates for rendered clipping/overlap and keyboard classification,
+not evidence that those families have passed review.
 
 R16 reproduced a 315px live trigger inside a 190px specimen and static side
 bubbles extending beyond the viewport at 320px with a 32px default font.

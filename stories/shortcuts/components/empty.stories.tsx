@@ -7,7 +7,7 @@ const rows = [
     {
       caption: "empty · empty-header · empty-media · empty-title · empty-description · empty-content — a complete empty state with one next action",
       node: (
-        <section className="empty">
+        <section className="empty p-x:2@!sm">
           <div className="empty-header">
             <span className={`empty-media ${tone.input} w:10 h:10 rd:$radius-lg border-width:1`}>
               <InboxIcon aria-hidden="true" className="w:5 h:5" />
@@ -16,7 +16,7 @@ const rows = [
             <p className={`empty-description ${tone.muted}`}>Conversations you start will appear here.</p>
           </div>
           <div className="empty-content">
-            <button className={`btn ${tone.outline}`} type="button">
+            <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} type="button">
               Start a conversation
             </button>
           </div>
