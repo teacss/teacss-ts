@@ -1,3 +1,4 @@
 # Memory
 
-No memory entries are currently retained.
+- [Rename the structural preset to Official](official-preset-rename.md): accepted
+  public-name boundary and migration consequences.

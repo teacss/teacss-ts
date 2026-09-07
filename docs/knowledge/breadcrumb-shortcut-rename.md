@@ -1,6 +1,6 @@
 # Breadcrumb Shortcut Rename
 
-The Shortcuts preset now uses a singular base for the breadcrumb component
+The Official preset now uses a singular base for the breadcrumb component
 family. Replace every plural class with its singular equivalent:
 
 | Previous | Current |

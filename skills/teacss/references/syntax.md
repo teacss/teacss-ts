@@ -92,7 +92,7 @@ served markup styles nothing. `cn` and recipes expand at runtime,
 
 ```css
 @preset "standard";
-@preset "shortcuts";
+@preset "official";
 @source "./src/**/*.{ts,tsx,html}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom { --color-brand-500: #0f766e; }
@@ -164,7 +164,7 @@ while the class form is `icon:lucide-sun`.
 
 Standard owns no shortcuts; applications and integrations define them through
 Core's syntax-neutral custom shortcut mechanism. Projects that want TeaCSS's
-optional structural catalogue select `@preset "shortcuts"` separately; see
+optional structural catalogue select `@preset "official"` separately; see
 [presets](presets.md#structural-shortcuts). A condition on a shortcut applies
 to the shortcut selector itself—it does not distribute into the shortcut body.
 Use a local group when distribution is required.

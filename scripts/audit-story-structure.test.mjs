@@ -1,20 +1,20 @@
 import { describe, expect, it } from "bun:test";
-import { auditStoryStructure, inspectShortcutStory } from "./audit-story-structure.mjs";
+import { auditStoryStructure, inspectOfficialStory } from "./audit-story-structure.mjs";
 
 describe("Story structure audit", () => {
   it("covers the complete four-group Storybook source tree", () => {
     const audit = auditStoryStructure();
 
-    expect(audit.summary).toEqual({ groups: 4, stories: 114, shortcuts: 66, standard: 37, testFiles: 55 });
+    expect(audit.summary).toEqual({ groups: 4, stories: 114, official: 66, standard: 37, testFiles: 55 });
     expect(audit.issues).toEqual([]);
   });
 
-  it("reports shortcut metadata that drifts from the filename", () => {
-    const issues = inspectShortcutStory(
-      "stories/shortcuts/components/file-input.stories.tsx",
+  it("reports official preset story metadata that drifts from the filename", () => {
+    const issues = inspectOfficialStory(
+      "stories/official/components/file-input.stories.tsx",
       `
         const meta = preview.meta({
-          title: "shortcuts/file",
+          title: "official/file",
           component: VariantGrid,
           args: { rows },
         });
@@ -22,17 +22,17 @@ describe("Story structure audit", () => {
       `,
     );
 
-    expect(issues).toEqual(["stories/shortcuts/components/file-input.stories.tsx: title must be shortcuts/components", "stories/shortcuts/components/file-input.stories.tsx: export must be FileInput", "stories/shortcuts/components/file-input.stories.tsx: story name must be file-input"]);
+    expect(issues).toEqual(["stories/official/components/file-input.stories.tsx: title must be official/components", "stories/official/components/file-input.stories.tsx: export must be FileInput", "stories/official/components/file-input.stories.tsx: story name must be file-input"]);
   });
 
   it("groups commons stories under one shared sidebar title", () => {
-    const issues = inspectShortcutStory("stories/shortcuts/commons/accessibility.stories.tsx", ["const meta = preview.meta({", '  title: "shortcuts/commons",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const Accessibility = meta.story({ name: "accessibility" });'].join("\n"));
+    const issues = inspectOfficialStory("stories/official/commons/accessibility.stories.tsx", ["const meta = preview.meta({", '  title: "official/commons",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const Accessibility = meta.story({ name: "accessibility" });'].join("\n"));
 
     expect(issues).toEqual([]);
   });
 
   it("groups component stories under one shared sidebar title", () => {
-    const issues = inspectShortcutStory("stories/shortcuts/components/file-input.stories.tsx", ["const meta = preview.meta({", '  title: "shortcuts/components",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const FileInput = meta.story({ name: "file-input" });'].join("\n"));
+    const issues = inspectOfficialStory("stories/official/components/file-input.stories.tsx", ["const meta = preview.meta({", '  title: "official/components",', "  component: VariantGrid,", "  args: { rows },", "});", 'export const FileInput = meta.story({ name: "file-input" });'].join("\n"));
 
     expect(issues).toEqual([]);
   });

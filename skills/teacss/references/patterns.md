@@ -1,7 +1,7 @@
 # Component Patterns
 
 TeaCSS implementation blueprints applying [the design translation](design.md).
-These use Standard only, not the optional [Shortcuts catalogue](presets.md).
+These use Standard only, not the optional [Official catalogue](presets.md).
 Adapt tokens to the project and use unique IDs per instance. CSS does not supply
 event handlers or an ARIA widget's keyboard model.
 

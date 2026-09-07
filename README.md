@@ -65,17 +65,17 @@ language contract.
 | Preset      | Purpose                                                     |
 | ----------- | ----------------------------------------------------------- |
 | `standard`  | Core utility vocabulary, theme, conditions, and preflight.  |
-| `shortcuts` | Structural component shortcuts such as `card` and `hstack`. |
+| `official`  | Official structural components such as `card` and `hstack`. |
 | `icons`     | Icon utilities backed by bundled or configured collections. |
 
 Enable only what the project uses:
 
 ```css
 @preset "standard";
-@preset "shortcuts";
+@preset "official";
 ```
 
-Shortcuts does not enable Standard automatically. See
+Official does not enable Standard automatically. See
 [Presets](skills/teacss/references/presets.md) for package imports and options.
 It also provides native focus rings, standalone disclosure fragments and
 opt-in four-edge input shells, nested trees and customizable native selects;
@@ -131,7 +131,7 @@ multi-element components, extension, and custom mergers.
 | Directory                | Responsibility                                                    |
 | ------------------------ | ----------------------------------------------------------------- |
 | `packages-engine/`       | Parser, generator, configuration, runtime, and class composition. |
-| `packages-presets/`      | Standard, shortcuts, and icons vocabularies.                      |
+| `packages-presets/`      | Standard, Official, and Icons vocabularies.                        |
 | `packages-integrations/` | Build adapters, CLI, editor tooling, and the application package. |
 | `examples/`              | Runnable integration examples.                                    |
 | `stories/`               | Storybook learning and reference pages.                           |

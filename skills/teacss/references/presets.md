@@ -4,7 +4,7 @@
 
 ```css
 @preset "standard";
-@preset "shortcuts";
+@preset "official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -123,7 +123,7 @@ submission policy separately. CSS cannot disable controls.
 
 ### Programmatic installation
 
-Pair `presetShortcuts()` from `@teacss/preset-shortcuts` or `teacss/preset-shortcuts`
+Pair `presetOfficial()` from `@teacss/preset-official` or `teacss/preset-official`
 with `presetStandard()`. Direct exports: `shortcuts`, theme-aware `CustomShortcut`.
 Only used classes emit CSS.
 
@@ -193,7 +193,7 @@ descendant rules cannot reopen inside, but root font properties inherit.
 No `not-prose`, size, color or invert variants; supply colors with utilities.
 
 Replace retired `articles` and `article:base` / `article:hans` / `article:hant`
-with Shortcuts' `prose` / `prose-hans` / `prose-hant`, still enabling Standard.
+with Official's `prose` / `prose-hans` / `prose-hant`, still enabling Standard.
 Override root type, measure and centering if the old layout relied on inheritance;
-keep `data-teacss-article-exclude`. Install the complete `presetShortcuts()`:
+keep `data-teacss-article-exclude`. Install the complete `presetOfficial()`:
 copying only its `shortcuts` array loses prose's private descendant rule support.

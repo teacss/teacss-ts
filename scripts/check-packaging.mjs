@@ -59,8 +59,8 @@ const IO_CALLS = new Set(["Bun.file", "Bun.write", "Deno.readFile", "Deno.readTe
 const ENVIRONMENT_READS = new Set(["Bun.env", "Deno.env", "import.meta.env", "process.env"]);
 const HOST_GLOBALS = new Set(["Buffer", "Bun", "Deno", "__dirname", "__filename", "global", "process"]);
 const ROOT_LICENSE = readFileSync("LICENSE", "utf8");
-const REQUIRED_PACKED_PATHS = new Map([["teacss", ["dist/preset-shortcuts.js", "dist/preset-shortcuts.d.ts"]]]);
-const EXACT_PACKED_PATHS = new Map([["@teacss/preset-shortcuts", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
+const REQUIRED_PACKED_PATHS = new Map([["teacss", ["dist/preset-official.js", "dist/preset-official.d.ts"]]]);
+const EXACT_PACKED_PATHS = new Map([["@teacss/preset-official", ["LICENSE", "README.md", "dist/index.d.ts", "dist/index.js", "package.json"]]]);
 const REQUIRED_PACKED_BIN_MODES = new Map([
   ["@teacss/cli", ["bin/teacss.mjs"]],
   ["@teacss/language-server", ["bin/teacss-language-server.js"]],

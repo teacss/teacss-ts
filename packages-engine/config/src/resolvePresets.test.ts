@@ -318,22 +318,23 @@ describe("resolvePresets", () => {
     }
   });
 
-  test("resolves shortcuts through its package and the all-in-one package dependency", async () => {
-    const [direct] = await resolvePresets(["@teacss/preset-shortcuts"], here);
-    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-shortcuts-facade-"));
+  test("resolves the official preset through its package and the all-in-one package dependency", async () => {
+    const [direct] = await resolvePresets(["@teacss/preset-official"], here);
+    const directory = mkdtempSync(join(tmpdir(), "teacss-preset-official-facade-"));
     const facadeDirectory = join(directory, "node_modules/teacss");
-    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-shortcuts");
+    const presetDirectory = join(facadeDirectory, "node_modules/@teacss/preset-official");
 
     try {
       mkdirSync(presetDirectory, { recursive: true });
       writeFileSync(join(facadeDirectory, "package.json"), JSON.stringify({ name: "teacss", exports: { "./package.json": "./package.json" } }));
-      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-shortcuts", type: "module", exports: "./index.mjs" }));
-      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-shortcuts" };\n');
+      writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@teacss/preset-official", type: "module", exports: "./index.mjs" }));
+      writeFileSync(join(presetDirectory, "index.mjs"), 'export default { name: "nested-official" };\n');
 
-      const [facade] = await resolvePresets(["shortcuts"], directory);
+      const [facade] = await resolvePresets(["official"], directory);
 
-      expect(direct.name).toEqual("@teacss/preset-shortcuts");
-      expect(facade.name).toEqual("nested-shortcuts");
+      expect(direct.name).toEqual("@teacss/preset-official");
+      expect(facade.name).toEqual("nested-official");
+      expect(resolvePresets(["shortcuts"], directory)).rejects.toThrow();
       expect(resolvePresets(["shortcut"], directory)).rejects.toThrow();
     } finally {
       rmSync(directory, { recursive: true, force: true });

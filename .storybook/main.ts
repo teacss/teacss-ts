@@ -37,22 +37,22 @@ const legacyStoryRedirectScript = `
   <script>
     (() => {
       const legacyStoryIds = new Map([
-        ["articles-overview--articles", "shortcuts-components--prose"],
-        ["articles--articles", "shortcuts-components--prose"],
-        ["articles--article", "shortcuts-components--prose"],
-        ["articles-article--article", "shortcuts-components--prose"],
-        ["articles-base--base", "shortcuts-components--prose"],
-        ["articles-hans--hans", "shortcuts-components--prose"],
-        ["articles-hant--hant", "shortcuts-components--prose"],
-        ["shortcuts-accessibility--accessibility", "shortcuts-commons--accessibility"],
-        ["shortcuts-chevron--chevron", "shortcuts-commons--chevron"],
-        ["shortcuts-control--control", "shortcuts-commons--control"],
-        ["shortcuts-layout--layout", "shortcuts-commons--layout"],
-        ["shortcuts-reset--reset", "shortcuts-commons--reset"],
-        ["shortcuts-skeleton--skeleton", "shortcuts-commons--skeleton"],
-        ["shortcuts-transition--transition", "shortcuts-commons--transition"],
-        ["shortcuts-typography--typography", "shortcuts-commons--typography"],
-        ["shortcuts-components--breadcrumbs", "shortcuts-components--breadcrumb"],
+        ["articles-overview--articles", "official-components--prose"],
+        ["articles--articles", "official-components--prose"],
+        ["articles--article", "official-components--prose"],
+        ["articles-article--article", "official-components--prose"],
+        ["articles-base--base", "official-components--prose"],
+        ["articles-hans--hans", "official-components--prose"],
+        ["articles-hant--hant", "official-components--prose"],
+        ["shortcuts-accessibility--accessibility", "official-commons--accessibility"],
+        ["shortcuts-chevron--chevron", "official-commons--chevron"],
+        ["shortcuts-control--control", "official-commons--control"],
+        ["shortcuts-layout--layout", "official-commons--layout"],
+        ["shortcuts-reset--reset", "official-commons--reset"],
+        ["shortcuts-skeleton--skeleton", "official-commons--skeleton"],
+        ["shortcuts-transition--transition", "official-commons--transition"],
+        ["shortcuts-typography--typography", "official-commons--typography"],
+        ["shortcuts-components--breadcrumbs", "official-components--breadcrumb"],
         ["standard-gutters--column-gap", "standard-gutters--gap"],
         ["standard-gutters--row-gap", "standard-gutters--gap"],
         ["standard-gutters--column-rule", "standard-gutters--rule"],
@@ -76,8 +76,10 @@ const legacyStoryRedirectScript = `
         const redirected = legacyStoryIds.get(id);
         if (redirected != null) return redirected;
         if (id.startsWith("concept-")) return "concepts-" + id.slice("concept-".length);
+        if (id.startsWith("shortcuts-components--")) return "official-components--" + id.slice("shortcuts-components--".length);
+        if (id.startsWith("shortcuts-commons--")) return "official-commons--" + id.slice("shortcuts-commons--".length);
         const shortcutComponent = /^shortcuts-(.+)--(.+)$/u.exec(id);
-        return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "shortcuts-components--" + shortcutComponent[1];
+        return shortcutComponent == null || shortcutComponent[1] !== shortcutComponent[2] ? null : "official-components--" + shortcutComponent[1];
       }
       const url = new URL(window.location.href);
       const id = url.searchParams.get("id");

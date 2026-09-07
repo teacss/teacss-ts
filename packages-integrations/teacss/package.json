@@ -12,7 +12,7 @@
     ".": "./dist/index.js",
     "./core": "./dist/core.js",
     "./preset-icons": "./dist/preset-icons.js",
-    "./preset-shortcuts": "./dist/preset-shortcuts.js",
+    "./preset-official": "./dist/preset-official.js",
     "./preset-standard": "./dist/preset-standard.js",
     "./package.json": "./package.json"
   },
@@ -29,7 +29,7 @@
     "@teacss/classes": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
-    "@teacss/preset-shortcuts": "workspace:*",
+    "@teacss/preset-official": "workspace:*",
     "@teacss/preset-standard": "workspace:*"
   },
   "engines": {

@@ -1,16 +1,16 @@
 # Articles to Prose
 
-Articles has been consolidated into Shortcuts to remove duplicate long-form
+Articles has been consolidated into Official to remove duplicate long-form
 vocabularies. The replacement covers the semantic content and Chinese
-horizontal/vertical typography while keeping Shortcuts color-free.
+horizontal/vertical typography while keeping Official color-free.
 
 ## Entry points
 
-Replace `@preset "articles"` with `@preset "shortcuts"`; retain the explicit
-`@preset "standard"`. If Shortcuts is already enabled, remove only the Articles
+Replace `@preset "articles"` with `@preset "official"`; retain the explicit
+`@preset "standard"`. If Official is already enabled, remove only the Articles
 declaration. Programmatic callers replace `presetArticles()` with
-`presetShortcuts()` imported from `@teacss/preset-shortcuts` or
-`teacss/preset-shortcuts`.
+`presetOfficial()` imported from `@teacss/preset-official` or
+`teacss/preset-official`.
 
 | Previous class | Replacement |
 | --- | --- |
@@ -26,7 +26,7 @@ name is intentionally unchanged.
 The `articles` preset alias, `@teacss/preset-articles` workspace package,
 `teacss/preset-articles` export and `article:*` vocabulary are retired.
 Existing published npm versions are not unpublished. The Storybook examples
-now live on `shortcuts/components/prose`, and old article story links redirect
+now live on `official/components/prose`, and old article story links redirect
 there. The removal and its predecessor remain recoverable through Git history.
 
 ## Intentional presentation differences
@@ -63,9 +63,9 @@ Low-level consumers customizing the exported `shortcuts` array must preserve
 the complete factory result, including its private rule support:
 
 ```ts
-import { type CustomShortcut, presetShortcuts, shortcuts } from "@teacss/preset-shortcuts";
+import { type CustomShortcut, presetOfficial, shortcuts } from "@teacss/preset-official";
 
-const preset = presetShortcuts();
+const preset = presetOfficial();
 const reading: CustomShortcut = ["reading", "prose"];
 const customizedPreset = { ...preset, shortcuts: [...shortcuts, reading] };
 ```

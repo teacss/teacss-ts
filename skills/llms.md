@@ -58,7 +58,7 @@ container.
 
 Standard owns utilities and preflight, but no shortcuts. Use application
 `@shortcut` declarations for product vocabulary, or explicitly add
-`@preset "shortcuts"` for the optional structural catalogue. Shortcuts does
+`@preset "official"` for the optional structural catalogue. Official does
 not enable Standard.
 
 Choose colors by semantic role and keep one neutral family for surfaces,
@@ -73,7 +73,7 @@ dark mode; do not hand-author opposite `@dark` steps.
 | Parser and generator mechanisms       | `@teacss/core`                                                                                           |
 | Class merger and recipe mechanisms    | `@teacss/classes`                                                                                        |
 | Rule-author helpers                   | `@teacss/rule-helpers`                                                                                   |
-| Official vocabularies                 | `@teacss/preset-standard`, `@teacss/preset-shortcuts`, `@teacss/preset-icons` |
+| Official vocabularies                 | `@teacss/preset-standard`, `@teacss/preset-official`, `@teacss/preset-icons` |
 | Build and CLI adapters                | `@teacss/vite`, `@teacss/astro`, `@teacss/rsbuild`, `@teacss/bun`, `@teacss/postcss`, `@teacss/cli`      |
 
 Install `teacss` separately from the adapter and its host tool. There is no
@@ -85,7 +85,7 @@ can replace a valid earlier one. `recipe` creates runtime class recipes; string
 is not special. For variants, caller classes and extension, read
 [runtime classes](teacss/references/classes.md) before constructing the API.
 
-Shortcuts supplies structural components, `site` page frames, numbered code
+Official supplies structural components, `site` page frames, numbered code
 mockups and standalone `prose` / `prose-hans` / `prose-hant`. It supplies no
 JavaScript behavior or application palette. The Icons preset bundles `lucide`,
 `carbon`, `flagpack` and `crypto`. See [optional presets](teacss/references/presets.md)

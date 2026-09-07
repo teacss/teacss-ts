@@ -1,0 +1,574 @@
+# @teacss/preset-official
+
+An optional catalogue of structural component shortcuts. It lets applications
+reuse semantic class names without repeating long utility strings.
+
+## Usage
+
+Select Standard and Official explicitly:
+
+```css
+@preset "standard";
+@preset "official";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
+```
+
+Official does not enable Standard. Unused classes emit no CSS.
+`tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
+and `pagination-ellipsis` do not suppress text selection. `dropzone-content`
+also permits selection while its native input retains pointer ownership. Native controls may
+still limit selection themselves. If an
+application adds dragging, scope any `user-select:none` to that interaction.
+Swap only excludes inactive faces from selection; the visible face remains
+selectable. Its decorative faces still need `aria-hidden` and a named control.
+Swap fades for 150ms by default; explicit `swap--rotate` and `swap--scale`
+retain 300ms motion. Reduced motion disables all three transitions.
+
+Checkbox marks use an undelayed 100ms opacity transition, disabled under
+reduced motion. Checked and mixed shapes change without a drawing animation.
+Filter options use 150ms opacity/visibility feedback without scale animation; keyboard
+focus and reduced motion disable the transition.
+
+For Skeleton, put sizing text inside a child and mark the decorative container
+`aria-hidden="true"`; transparent direct text can reappear in forced colors.
+Keep a visible loading explanation outside it. Supply a static background for
+reduced motion and an outline in forced colors; do not put focusable controls
+inside the placeholder or rely on CSS to hide sensitive content.
+
+Programmatic consumers import `presetOfficial` from
+`@teacss/preset-official` or `teacss/preset-official`. The direct package
+also exports `shortcuts` and `CustomShortcut`:
+
+```ts
+import type { CustomShortcut } from "@teacss/preset-official";
+
+export const applicationShortcuts: CustomShortcut[] = [
+  ["surface", ["p:4", "rd:2x"]],
+];
+```
+
+Use the complete `presetOfficial()` when installing the catalogue. If replacing
+its `shortcuts` array programmatically, preserve the returned preset's other
+fields: prose uses a private rule to keep descendant scope and ordering intact.
+
+## Naming
+
+### Reusable focus, disclosure and field fragments
+
+`field-row` wraps long label words beside fixed controls (`overflow-wrap:anywhere`).
+Override the wrapping utility when a different label policy is needed.
+
+`calendar` supplies month geometry with `calendar-header`, `calendar-grid`,
+`calendar-weekday`, `calendar-cell` and `calendar-day`. At default spacing,
+days are 36px below `sm` and 32px above it. Use a native table with column
+headers; navigation can reuse `btn` and its heading `text-label`. Do not
+compose `calendar-grid` with `table`, whose cell spacing is for data tables.
+Date calculations, localization, selected/today colors, limits, form values
+and keyboard behavior belong to the consumer. The shortcuts add no ARIA or
+JavaScript; use `role="grid"` only with a complete grid keyboard model.
+Native disabled and focus remain available; `aria-disabled` requires handlers
+to block activation. Day borders and all other colors are consumer-owned.
+
+`choice-marker` reserves a 16px in-flow icon slot at default spacing, revealed
+only by its direct parent's `aria-current="true"`. It includes a reduced-motion
+safe opacity transition, not selection logic or a palette. Supply an icon and
+`aria-hidden="true"` on the decorative marker. Unlike `menu-indicator`, it is
+not absolutely positioned and does not read `aria-checked`.
+
+`color-input` styles native `input[type="color"]`: a 36px square below `sm`,
+32px above it at the default spacing, with 4px padding and rounded engine
+swatches. It retains native appearance, focus, picker and disabled behavior;
+applications supply labels, value handling, border/background colors and a text
+value when needed. Dimensions can be overridden, including the `sm` rules.
+It is not a JavaScript color picker or a replacement for `input`.
+
+`focus-ring` preserves a native keyboard-focus outline with a 2px width and
+offset. Use `focus-ring focus-ring--flat` for zero offset or
+`focus-ring focus-ring--inset` for -2px. No palette is supplied; custom outline
+colors/styles remain consumer-owned and must be checked against adjacent colors
+and forced-colors mode. These classes do not suppress native focus.
+
+`collapse-marker-reset` removes summary markers without adding spacing.
+`collapse-chevron` adds a CSS chevron to the summary, reading only its direct
+`details[open]` owner. `collapse-motion` belongs on native `details`: it animates
+`::details-content` only with height-interpolation support and no reduced-motion
+preference. Keep bodies in ordinary native flow. Do not combine it with the
+grid-based `collapse` or the immediate `collapse-folds` hiding contract.
+
+`input-shell input-shell--grid` holds exactly one direct native input or
+textarea in its centre. Direct `input-affix` children require one of
+`input-affix--inline-start`, `input-affix--inline-end`,
+`input-affix--block-start`, or `input-affix--block-end`. Inline edges follow RTL;
+block addons span the shell. Keep DOM order consistent with reading/tab order,
+provide an accessible name for the field, and retain native focus. Use a div
+wrapper when addons contain buttons, not a wrapping label. Supply colors and
+validation presentation. Addon controls are not disabled by CSS; implement
+their behavior in the application. Existing inline shells are unchanged.
+
+Grid modifiers use compound direct-owner selectors. For example, override root
+padding with `p:2@[.input-shell&]`; override an affix edge with a matching
+`.input-shell.input-shell--grid > .input-affix` condition.
+
+### Trees and native select enhancement
+
+`tree` is a plain nested list, not a JavaScript or ARIA tree widget. Compose
+`tree > tree-item > tree-disclosure > tree-summary + tree-branch` using
+`ul > li > details > summary + ul`. Use `role="list"` on the lists to preserve
+list semantics when markers are removed. `tree-summary` includes row geometry,
+marker reset and native focus. `tree-chevron` takes a right-pointing icon and
+reads only its direct `details > summary.tree-summary` owner; closed arrows
+mirror in RTL and motion runs only when motion-safe. `tree-spacer` aligns leaf
+rows with sibling directories, `tree-icon` sizes decorative icons, and
+`tree-label` allows long names to wrap. Supply branch border colors and emphasis;
+use links for navigation and do not add `role="tree"` without its keyboard model.
+
+`select select--customizable` opts a native single-row select into
+`appearance:base-select` for the control and `::picker(select)`. It only applies
+when supported, outside forced-colors mode, and without `multiple` or any
+`size` attribute. The original `select` and platform picker remain the fallback.
+The browser retains focus, selection marks, keyboard handling, validation and
+form submission/reset. Applications supply colors; picker height is capped at
+20rem and the available anchor-positioning area minus 1rem, so native placement
+can fit above or below the control. Options wrap. No scripted combobox or form
+proxy is added.
+The optional first-child `button > selectedcontent` gets a shrinking,
+single-line label layout; keep that button inert and free of nested controls.
+Prefer ordinary options without that optional button when form reset is needed:
+the tested browser restored the native value but left `selectedcontent` text
+stale, also on a platform-only page without TeaCSS. Verify this optional markup
+in target browsers; the preset does not patch native DOM synchronization.
+Always label the select and give options explicit values. Customize gated
+rules with matching `select.select&:not([multiple]):not([size])` conditions.
+Supporting browsers use an in-page picker instead of the mobile OS picker;
+this is why the enhancement is opt-in. See the
+[platform design](https://developer.chrome.com/blog/a-customizable-select).
+
+### Avatar parts and groups
+
+`avatar-image` explicitly supplies image fill, cover cropping, foreground layering,
+inherited radius and `data-avatar-hidden` presentation. Existing `avatar img`
+styling remains supported. Image loading/error detection and accessible names
+belong to the consumer; `avatar-fallback` uses the same hiding attribute. For
+one outer `role="img"` label, use empty image alt text and hide fallback text
+from assistive technology to avoid duplicate names.
+
+`avatar-group avatar-group--ring` replaces borders on direct `.avatar` children with a
+2px decorative outer shadow ring, preserving image area. Supply
+`shadow-outline-color:$color-background@[&_>_.avatar]` on the group. Hidden avatar-group
+are removed and skipped for overlap; inline overlap mirrors in RTL. The ring
+is decorative and may disappear in forced colors; it is not a focus indicator.
+Existing `avatar-group` retains its border geometry. A trailing `+3` reuses `avatar`
+with a meaningful accessible label; there is no separate count alias or size API.
+Match the `.avatar-group` condition when overriding the modifier's child rules.
+
+### Toolbar structure
+
+`toolbar` is a bordered, padded horizontal flex container with local horizontal
+scrolling. `toolbar-group` keeps related controls together without shrinking.
+Verify focus scrolling in target browsers: partially visible controls may need
+consumer-owned `scrollIntoView({ block: "nearest", inline: "nearest" })`, as the
+specimen demonstrates. Root scroll padding matches its padding to leave space
+for native focus outlines; keep both aligned when customizing spacing.
+Put `toolbar-separator` directly inside its owning toolbar and supply its border
+color. `toolbar toolbar--vertical` stacks groups and rotates only its direct
+separators to horizontal rules; nested toolbars keep their own orientation.
+Groups remain horizontal in either orientation. Vertical layout does not impose
+scrolling or height limits; consumers must accommodate wide groups on small screens.
+
+These classes do not create ARIA roles, roving focus, arrow-key navigation or
+selection state. Use a named fieldset for ordinary controls with native Tab order,
+as the specimen does. Only add `role="toolbar"` when the application implements
+the corresponding keyboard model and orientation semantics. Decorative separators
+use `aria-hidden="true"`; colors and control sizes remain consumer-owned.
+
+### Convention
+
+`reset-fieldset` removes margins, padding, border width and minimum inline size.
+Keep a native `fieldset` and `legend`: group naming, disabled inheritance and form
+behavior remain native. This is a visual reset, not a form-value reset; style the
+legend and spacing between controls separately.
+
+`icon-crossfade` supplies a non-shrinking, non-interactive icon layer with 300ms
+opacity/filter/scale transitions only under `motion-safe`. Consumers supply icon size,
+stacking and state values; gate scale poses with `@motion-safe` too. Put accessible
+names/state on the controlling button and hide decorative icon stacks from AT.
+It does not read copied/error/theme attributes or replace the existing `swap` API.
+
+`dropdown-panel dropdown-panel--popover` is a native `popover` surface: hidden
+until `:popover-open`, fixed position, zero margin and automatic insets. Supply
+placement/anchoring yourself, matching `.dropdown-panel` specificity for utility
+overrides. `dropdown-panel dropdown-panel--floating` uses `[hidden]` instead and
+does not impose position. Do not combine the modes or put them on
+`dropdown-content`. Neither supplies an ARIA menu or its keyboard model.
+Runtime-mode consumers own dismissal and focus return; native mode uses the
+Popover API. The base `dropdown-panel` remains independent of both modes.
+
+`sheet-motion` is a standalone `[open]` transition fragment, already included by
+`sheet`. It does not impose display, placement, slide direction, focus or backdrop.
+Use native dialog state; setting opacity does not make closed content inert.
+`sheet sheet--safe-area` opts into physical four-edge `max(2rem, env(...))`
+padding. It preserves logical placement and requires the base on the same element.
+Override its padding with matching `.sheet` specificity if needed.
+
+```txt
+block             card
+block-part        card-header
+block--modifier   card--side
+```
+
+Use `-` for an owned part and `--` for a structural variation on the same
+element. A modifier is always used with its base or part.
+
+Use a singular base for each component family and `-group` for collections:
+`avatar-group`, `stat-group`, `kbd-group`, `tab-group`, `step-group`.
+Existing part names such as `hero-actions` and `tab-list` remain unchanged.
+
+Component modifiers use complete, descriptive words such as
+`carousel--vertical`, `sheet--block-start`, and
+`popover-content--block-start-inline-end`. Standard's compact direction values
+belong to atomic utilities; they are not abbreviations for component names.
+
+Popover placement modifiers try the requested side, its axis flip, then
+`span-all` when neither side fits. The final fallback uses the full anchor grid
+while preserving viewport caps and scrolling; it may overlap the trigger.
+
+`modal` bounds its grid column and wraps long text. Padding is `p:4` below sm,
+`p:8` from sm; the sticky footer matches these insets. Supply its background
+and allow long action labels to wrap so scrolled text does not show through.
+
+`carousel` contains scrolling on the horizontal axis; `carousel--vertical`
+reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
+
+`textarea--autosize` disables manual resizing only when `field-sizing:content`
+is supported; otherwise the base textarea retains vertical manual resizing.
+
+`step-content` wraps long unbroken text within its column without widening
+the progress sequence. Consumers can override `overflow-wrap` when needed.
+
+Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
+`tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow the
+logical inline axis and mirror in RTL.
+
+The preset owns structure: layout, sizing, geometry, type metrics, interaction
+mechanics, and color-independent motion. Applications own palette, tone,
+emphasis, and alternate sizes.
+
+Ordinary utilities emit after shortcuts and override declarations with equal
+specificity. Repeat a shortcut's condition when overriding a conditional rule:
+
+```html
+<input class="input opacity:100@disabled" disabled />
+```
+
+Some modifiers use a compound selector to win over their base. For example,
+`card--side` sets direction through `.card.card--side`; an unconditional
+`flex-direction:column` cannot override it. Match the base condition instead:
+
+```html
+<div class="card card--side flex-direction:column@[.card&]">...</div>
+```
+
+Keep `dropdown-content` directly inside its `dropdown` root. Likewise,
+`collapse-title` belongs directly inside `collapse`, and `collapse-icon`
+directly inside that title. These ownership boundaries keep outer modifiers
+and open states from affecting nested components.
+
+The same direct ownership applies to `chat` media/bubbles, `swap` inputs/faces,
+and `card--side` media. Keep the paths `step-group > step > step-row` and
+`timeline > timeline-item`; connectors, markers, and content belong directly
+inside their step row, while timeline parts and connecting `hr` elements
+belong directly inside their item. Nested components retain their own layout
+and state.
+
+Vertical step connectors share the marker's grid center in LTR and RTL;
+only their block-axis translation connects them to the preceding marker.
+
+`list-content` grows from a `12ch` flex basis and permits word breaking, so
+narrow rows can move the content below adjacent media instead of clipping it.
+Override its `flex:` or `overflow-wrap:` utilities for consumer-specific layouts.
+
+`filter` reads selection and keyboard focus only from its direct options.
+Wrapped rows use spacing step 2, matching the inline option spacing; override
+the row spacing with `gap-row:` utilities when a different density is needed.
+The keyboard-focused option skips its entrance transition so its ring appears immediately.
+Place `filter-reset` directly inside that filter; wrapped inputs and nested
+filters do not drive its collapsing or reset visibility. Checkboxes (or
+`data-mode="multiple"`) keep multi-select choices visible. Keep
+`menu-indicator` directly inside its `menu-action`; only that action's
+`aria-checked="true"` reveals the marker, not another ancestor's state.
+
+Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
+`table-row` draws borders on its direct cells; nested tables keep their own
+pinning and row separators. Base table typography still flows into content.
+
+`toggle` supports width and height utility overrides using an inline-size
+query container and a fixed `0.125rem` thumb gap. Keep a definite width and
+height, zero track padding, and the container type when resizing it. Applications
+still supply the thumb fill, for example `bg-color:current@::before`. In forced
+colors, native inputs recover their native appearance; non-native switches keep
+an outlined thumb. Applications remain responsible for labels and interaction.
+
+Non-native `checkbox` / `radio` marks also need consumer-owned forced-color
+fills: pair `Canvas` on the control with `CanvasText` for its border and mark.
+For a custom Checkbox, add:
+
+```text
+bg-color:Canvas@forced-colors@[&:not(input)]
+border-color:CanvasText@forced-colors@[&:not(input)]
+bg-color:CanvasText@forced-colors@[&:not(input)]@::after
+```
+
+Use `::before` for Radio. Keep `forced-color-adjust:auto`; normal-theme colors
+remain application-owned, and native inputs retain their browser fallback.
+
+Directional decorations and motion resolve RTL from the element's own
+direction, including a self `dir` attribute and nested direction overrides.
+
+`focus-proxy` gives a wrapper a native-style outline when a directly owned
+`input`, `textarea`, or `select` matches `:focus-visible`. Use it when the native
+control is visually hidden; `dropzone`, `swap`, and `toggle` include it. It does not hide
+the input, provide a label, or forward focus from a nested component. A wrapping
+toggle label keeps its native input directly inside the track so keyboard
+focus outlines the visible control rather than the zero-sized input. Its checked
+appearance also reads only a direct input, never a nested component's selection.
+
+`overlay-bounds` shares viewport width/height limits and contained scrolling
+across dropdown, popover, and tooltip surfaces. Positioning, collision
+avoidance, focus management, and palette remain application-owned.
+
+`floating-label` keeps its label visible at rest, when filled, and when
+disabled. It moves without shrinking the label; the placeholder is hidden
+until focus to avoid overlapping the label. Supply an associated label and
+an opaque label background that matches the input surface.
+
+`rating` keeps unselected choices at 80% opacity and focused choices at full
+opacity. Native inputs restore native appearance in forced colors. Shape a
+decorative pseudo-element instead of clipping the input itself, and hide that
+decoration in forced colors. Supply an additional score cue (text or outlined
+versus filled glyphs) and verify contrast with the application's palette.
+
+`transition-*` helpers stop transitions under reduced motion. Prefer a
+property-specific helper over `transition-all`. `prose` restores unordered and
+ordered list markers and link underlines after Standard's preflight.
+
+## Site layout
+
+The `site` family shares a page frame across headers, sections and footers.
+`site` has a `100svh` minimum height; a direct `site-main` child grows to keep
+the footer at the bottom of short pages. Use semantic elements as appropriate.
+
+Keep `site-content` directly inside `site-section`. Five tracks provide an
+edge gutter, flexible side space, bounded content, flexible space, and an end
+gutter. Each section owns its full-width bottom rule. Non-interactive pseudo-
+elements draw the gutter and content edges without consuming content width.
+Keep the content wrapper unpadded; pad its children to preserve aligned edges.
+
+Consumers can set inherited CSS variables on a shared ancestor:
+
+| Variable | Default |
+| --- | --- |
+| `--site-content-width` | `80rem` |
+| `--site-gutter` | `clamp(1rem, calc(18.75vw - 6rem), 3rem)` |
+
+The gutter is capped at 25% of each section's width for narrow containers.
+Nested scopes can override either variable. For example,
+`$site-content-width:[60rem] $site-gutter:1rem` changes the frame locally.
+
+`site-intro` centres its content with gap 5, a 48-unit minimum height (192px
+at the default spacing), and padding 6 → 12 at `md` (24px → 48px). It grows
+with content. `site-rule` is an empty, full-width separator band: minimum
+height 3 (12px) and one bottom border. Use `aria-hidden="true"` for decoration
+or an `hr` for a thematic break; height utilities can override either minimum.
+
+`site-grid > site-cell` starts with one column; ordinary grid utilities choose
+columns and breakpoints. The grid owns top/start borders; cells own bottom/end
+borders. Keep it gapless with unspanned cells for continuous one-pixel seams.
+A first grid directly in `site-section > site-content` omits its top border;
+a last grid overlaps the section's bottom rule by one pixel. Standalone grids
+keep their top border and have no negative margin. Use one grid per content
+wrapper when it should meet section edges.
+
+```html
+<section class="site-section border-color:$color-border border-color:$color-border@::before border-color:$color-border@::after">
+  <div class="site-content border-color:$color-border@::before border-color:$color-border@::after">
+    <div class="site-intro">Content grows beyond the minimum height.</div>
+    <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md border-color:$color-border">
+      <div class="site-cell border-color:$color-border">First</div>
+      <div class="site-cell border-color:$color-border">Second</div>
+    </div>
+  </div>
+</section>
+```
+
+Colors, typography, word-breaking and column counts remain consumer-owned.
+Color pseudo-element borders explicitly; borders do not inherit color.
+Avoid clipping focus outlines. Existing `hero`, `navbar`, `footer`, and `frame`
+remain independent compositions. No decorative hatch, node or ruler is included.
+
+## Code mockups
+
+Use `mockup-code > mockup-code-header + mockup-code-body` to keep metadata
+stationary while code scrolls. Titles wrap rather than truncate; the header
+follows the surrounding direction and the code body remains LTR. Put each
+`pre > code` directly inside the body. Rows share the longest line's width,
+including highlights, and reserve a 3ch prefix column even without `data-prefix`.
+The compact header has a 10-spacing-unit minimum height and grows with content.
+
+Give a scrollable body `tabindex="0"`, `role="region"`, and an accessible name
+using `aria-labelledby` or `aria-label`. Preserve its visible focus outline.
+Applications supply colors, optional line highlights, and working actions.
+Allow long action labels to wrap with consumer sizing and whitespace utilities.
+Prefixes are presentation, not a substitute for meaningful code or status text.
+Legacy `mockup-code > pre` markup still scrolls at the root; adopt the body
+part for aligned gutters and a stationary header.
+
+## Long-form prose
+
+`prose` covers headings h1–h6, paragraphs, links, quotations, rules, lists and
+description lists, inline/block code, figures, media and tables. It supplies a
+16px root type at the default theme scale, a 65ch logical reading measure and
+inline centering. Ordinary utilities can change these defaults.
+Headings use unitless 1.4 line height across all three Prose variants.
+Only headings opt into balanced wrapping; body text does not impose `pretty`.
+Use `text-wrap:pretty` explicitly for short descriptions when desired.
+
+`prose-hans` and `prose-hant` are standalone script-specific compositions, not
+owned parts or `--` modifiers. Each includes the semantic baseline and adds a
+matching SC/TC font stack, simplified/traditional glyph selection, Han spacing,
+strict line breaking, justification, ruby placement and a 36em inline measure.
+Like the base, they use `overflow-wrap:anywhere` so mixed Latin tokens do not
+force narrow tables wider when text is enlarged.
+Set `lang` on the content; font preferences do not convert text between scripts.
+
+```html
+<article lang="zh-Hans" class="prose-hans">...</article>
+<article lang="zh-Hant" class="prose-hant writing-mode:vertical-rl">...</article>
+```
+
+Writing direction remains an ordinary utility. Code blocks stay horizontal
+with margins that separate them in either flow; wrap the vertical article in
+an application-owned scroll container. Digit combining requires explicit
+inline wrappers with `text-combine-upright:all`.
+
+Semantic descendant defaults have zero specificity. Conditions such as
+`prose@hover`, `prose@dark` and `prose@md` apply to the scope, and pseudo-element
+scopes emit no CSS. Targeted normal utilities override the defaults. Preserve
+`data-teacss-article-exclude` on embedded UI: the whole subtree is excluded from
+descendant rules, including nested prose scopes, but root typography inherits.
+
+Prose owns no colors. Supply code backgrounds, border colors, link colors and
+muted captions separately. No `not-prose`, size, color or invert variants exist.
+
+## Catalogue
+
+`dock` has a safe-area-aware minimum height, not a fixed height; long labels
+wrap and increase it. Reserve its actual rendered height in page content to
+keep the final content reachable. The preset supplies no measurement runtime.
+
+`hero` bounds its shared grid column; `hero-content` shrinks and wraps long
+text. Compose wrapping media rows and bounded multiline actions when needed;
+direction and palette remain consumer-owned.
+
+`stat-group` columns retain their content width to prevent adjacent metrics from
+overlapping. Constrain the group to enable scrolling; supply an accessible name,
+`tabindex="0"` and `focus-ring` for keyboard access. Colors and responsive text
+or direction changes remain consumer-owned.
+
+Commons:
+
+```txt
+accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset
+chevron       chevron-up chevron-down chevron-left chevron-right
+control       choice-marker control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
+layout        hstack inline-hstack vstack centered inline-centered scroll-x scroll-y
+overlay       overlay-bounds
+reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
+skeleton      skeleton
+transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
+typography    text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit truncate
+```
+
+Components:
+
+`range` retains native thumb, track and keyboard behavior, with a 2px solid
+keyboard-focus outline offset by 2px. The browser supplies its outline color
+(falling back to current text color); the preset sets no outline color, and
+consumers must keep the full perimeter visible and contrasting with adjacent
+surfaces. Keyboard focus restores full opacity, including focusable
+ARIA-disabled inputs. Native vertical Home/End behavior can differ between browsers.
+
+`divider--block` restores automatic height for vertical native `<hr>` elements.
+Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
+
+```txt
+alert         alert alert-title alert-description
+avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
+badge         badge badge--link
+breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
+btn           btn
+calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
+card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
+carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom
+chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble
+checkbox      checkbox checkbox-control checkbox-indicator checkbox-indicator-mixed
+collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion
+divider       divider divider--block
+dock          dock dock-item dock-label
+dropdown      dropdown dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content dropdown--end dropdown--top
+dropzone      dropzone dropzone-input dropzone-content dropzone-selection
+empty         empty empty-header empty-media empty-title empty-description empty-content
+fab           fab
+color-input   color-input
+field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
+file-input    file-input
+filter        filter filter-reset
+footer        footer footer--center footer-title
+frame         frame frame-side frame-main
+hero          hero hero-content hero-actions hero-decoration
+indicator     indicator indicator-item indicator-item--start indicator-item--center indicator-item--end indicator-item--top indicator-item--middle indicator-item--bottom
+join          join join--block join-separator join-text
+kbd           kbd kbd-group
+list          list list-row list-content list-media list-media--icon list-media--image list-title list-description list-col-wrap
+listbox       listbox listbox-option listbox-group listbox-empty
+loading       loading-shell loading
+menu          menu menu--horizontal menu-item menu-action menu-indicator menu-label menu-submenu menu-separator menu-shortcut
+meter         meter meter-header meter-value meter-track meter-indicator
+mockup        mockup-code mockup-code-header mockup-code-title mockup-code-language mockup-code-actions mockup-code-body mockup-phone mockup-phone-camera mockup-phone-display
+modal         modal modal-header modal-title modal-body modal-footer modal--motion modal--backdrop-motion
+popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
+navbar        navbar navbar-brand navbar-start navbar-center navbar-end
+otp           otp otp-slot otp-separator
+pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
+prose         prose prose-hans prose-hant
+progress      progress progress-indicator progress-indicator--indeterminate
+radio         radio
+range         range range--vertical
+rating        rating
+select        select select--customizable
+sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
+site          site site-main site-section site-content site-intro site-grid site-cell site-rule
+stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
+status        status
+steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector
+swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale
+table         table-scroll table table-row table-body table-footer table-numeric table-caption table--pin-rows table--pin-cols
+tabs          tab-group tab-list tab-list--vertical tab tab-content
+timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
+toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
+toggle        toggle
+toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
+tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
+tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
+```
+
+The former `rail`, `rail-side`, `rail-main`, and `--rail-offset` names are now
+`frame`, `frame-side`, `frame-main`, and `--frame-offset`, respectively; there
+are no old-name aliases. Layout behavior is unchanged. The Storybook ID is
+`official-components--frame`.
+
+The TypeScript authoring sources live in `src/commons` and `src/components`.
+Typography helpers are in `typography.ts`. Every class has a Storybook specimen
+under `official/commons/*` or `official/components/*`.
+
+Pre-1.0. The generated TypeScript preset is the supported runtime contract.

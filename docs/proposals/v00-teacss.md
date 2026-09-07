@@ -66,7 +66,7 @@ Bare names are allowed only for behavior that has no useful
 `property:value` form. Standard's bare rules are generated-mask activators,
 `divide-x` / `divide-y`, `space-*-reverse`, and declared
 `theme-<name>` variants. Standard owns no shortcuts. Application shortcuts
-and the separate Shortcuts preset may define other bare names.
+and the separate Official preset may define other bare names.
 
 ### Conditions
 
@@ -514,7 +514,7 @@ Applications configure TeaCSS in CSS:
 
 ```css
 @preset "standard";
-@preset "shortcuts";
+@preset "official";
 @source "./src/**/*.{ts,tsx}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom {
@@ -582,7 +582,7 @@ preflight, completion data, and merge footprints.
 
 Standard deliberately owns no shortcuts. Reusable product compositions belong
 in application `@shortcut` declarations, custom Core configuration, or the
-optional Shortcuts preset.
+optional Official preset.
 
 The default preflight emits a low-specificity reset and theme variables.
 File-selector buttons inherit input typography and color without suppressing
@@ -615,7 +615,7 @@ variable forms are available only where the property reference lists them.
 The current radius family is `rd:*`; `theme.radius`, `--radius-*`, native
 CSS properties, and `corner:*` remain unchanged.
 
-### Shortcuts
+### Official
 
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.
@@ -733,7 +733,7 @@ and truncates optional `button > selectedcontent`. Picker height is limited to
 viewport, retaining native placement fallbacks. Native focus, selection marks,
 validation and form behavior are retained; the default select remains unchanged.
 
-`@teacss/preset-shortcuts` is an optional catalogue of bare structural
+`@teacss/preset-official` is an optional catalogue of bare structural
 classes such as `hstack`, `card`, and `card-header`. It does not enable
 Standard. CSS entries select both explicitly when both vocabularies are used.
 Component modifiers use complete descriptive words after `--`, for example
@@ -765,7 +765,7 @@ compositions that group multiple instances of the singular component.
 `frame`, `frame-side`, and `frame-main` replace the former `rail` family without
 layout changes or old-name aliases. The sticky side uses `--frame-offset`
 (formerly `--rail-offset`, still defaulting to `0px`). Storybook uses
-`shortcuts-components--frame`.
+`official-components--frame`.
 
 `site` supplies a vertical shell with a `100svh` minimum height; `site-main`
 fills remaining space. Direct `site-section > site-content` pairs align five
@@ -785,7 +785,7 @@ section/content pair omits its top border; a last grid overlaps the section's
 bottom rule by one pixel. Standalone grids retain their top rule and margins.
 Palette (including pseudo-element borders), typography, text breaking and
 decorations remain consumer-owned. This adds no aliases or changes to hero,
-navbar, footer or frame. The story ID is `shortcuts-components--site`.
+navbar, footer or frame. The story ID is `official-components--site`.
 
 Tooltip uses `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow
@@ -885,7 +885,7 @@ private rule for the ordered descendant output; programmatic catalogue
 customization must preserve the complete preset, not only its shortcut array.
 
 The separate Articles preset, its factory/facade and `article:*` utilities are
-retired in favor of the prose family in Shortcuts. Existing published versions
+retired in favor of the prose family in Official. Existing published versions
 remain untouched; the current workspace publishes no Articles package.
 
 ### Icons

@@ -50,7 +50,7 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
 - Conditions are ordered AND operations: `bg-color:red-600@hover@md`.
 - Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
   `$name|fallback` for CSS variable values.
-- Standard (`divide-x`), Shortcuts (`card`, `hstack`) and application `@shortcut`
+- Standard (`divide-x`), Official (`card`, `hstack`) and application `@shortcut`
   names have different owners. Enable the owner; do not infer aliases or values.
 
 ## Preserve application contracts
@@ -60,7 +60,7 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
   dependency.
 - Configure through the CSS entry: no `teacss.config.*`, implicit preset or
   `@theme` directive. Register theme variables with `@custom`.
-- Standard owns atomic rules and preflight; Shortcuts owns reusable structure
+- Standard owns atomic rules and preflight; Official owns reusable structure
   and does not enable Standard. Applications supply colors and behavior.
 - `cn` merges TeaCSS conflicts but does not validate values; an unsupported
   winning token can still replace a valid earlier token.

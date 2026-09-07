@@ -1,0 +1,145 @@
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { CheckIcon, SettingsIcon } from "lucide-react";
+import { useState } from "react";
+import preview from "#.storybook/preview";
+
+/**
+ * The control tier is not button-specific: it is a shape, a hit target, an
+ * icon slot, and a disabled contract. `btn` is one composition of it. These
+ * specimens apply it to anchors, spans and selects to show that.
+ */
+const TAG = "text-color:$color-muted-foreground font-family:mono font-size:1x line-height:1x";
+const CONTROL = "control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm";
+function CheckableDemo() {
+  const [checked, setChecked] = useState(true);
+  return (
+    <label className="hstack flex-wrap:wrap max-w:100% overflow-wrap:anywhere gap:2 min-h:8">
+      <input checked={checked} className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:$color-primary@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
+      <span>
+        Shared checkable foundation
+        <span aria-hidden="true" className="d:block text-caption">
+          {checked ? "Checked" : "Unchecked"}
+        </span>
+      </span>
+    </label>
+  );
+}
+
+function ChoiceMarkerDemo() {
+  const [current, setCurrent] = useState("English");
+  return (
+    <fieldset aria-label="Language choice" className="reset-fieldset hstack flex-wrap:wrap max-w:100% gap:2">
+      <button aria-current={current === "English" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("English")} type="button">
+        English{" "}
+        <span aria-hidden="true" className="choice-marker">
+          <CheckIcon className="w:4 h:4" />
+        </span>
+      </button>
+      <button aria-current={current === "中文" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("中文")} type="button">
+        中文{" "}
+        <span aria-hidden="true" className="choice-marker">
+          <CheckIcon className="w:4 h:4" />
+        </span>
+      </button>
+    </fieldset>
+  );
+}
+const rows = [
+  specimenRow("choice-marker", [{ caption: "A reserved in-flow mark; only the direct parent's aria-current=true reveals it. Choice state and icon remain consumer-owned.", node: <ChoiceMarkerDemo /> }]),
+  specimenRow("control-base on any element", [
+    {
+      caption: "control-base — the same structure on an anchor and a span; utilities supply the box size",
+      node: (
+        <>
+          <a className={`${CONTROL} ${tone.outline}`} href="#control">
+            An anchor
+          </a>
+          <span className={`${CONTROL} ${tone.outline}`} role="presentation">
+            A span
+          </span>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("control-icon", [
+    {
+      caption: "the escape hatch — :where() keeps the base size at 0-0-0, so a w:/h: utility on the svg wins",
+      node: (
+        <div className="hstack flex-wrap:wrap max-w:100% gap:4">
+          <span className={`${CONTROL} ${tone.outline}`}>
+            <SettingsIcon />
+            <span className={TAG}>default</span>
+          </span>
+          <span className={`${CONTROL} ${tone.outline}`}>
+            <SettingsIcon className="w:6 h:6" />
+            <span className={TAG}>w:6 h:6</span>
+          </span>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("control-disabled", [
+    {
+      caption: "native disabled removes the pointer target; aria-disabled only dims, so consumers must block pointer and keyboard activation together in their event logic",
+      node: (
+        <>
+          <button className={`${CONTROL} ${tone.outline}`} disabled type="button">
+            disabled
+          </button>
+          <span aria-disabled="true" className={`${CONTROL} ${tone.outline}`}>
+            aria-disabled
+          </span>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("field-disabled", [
+    {
+      caption: "the form-control contract — the element keeps its pointer events, so the not-allowed cursor renders; control-disabled removes only a native disabled pointer target, and the two never compose",
+      node: (
+        <div className="vstack gap:2 w:[20rem] max-w:100%">
+          <input aria-label="Disabled input specimen" className={`field-base ${tone.input}`} defaultValue="disabled" disabled />
+          <input aria-disabled="true" aria-label="Aria-disabled input specimen" className={`field-base ${tone.input}`} defaultValue="aria-disabled" readOnly />
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("checkable-base", [
+    {
+      caption: "checkable-base — the shared native reset, disabled behavior and inline geometry beneath checkbox, radio and toggle",
+      node: <CheckableDemo />,
+    },
+  ]),
+  specimenRow("field-base", [
+    {
+      caption: "field-base + select — shared input metrics with the select-specific arrow geometry",
+      node: (
+        <div className="vstack gap:2 w:[20rem] max-w:100%">
+          <input aria-label="Text input specimen" className={`field-base ${tone.input}`} defaultValue="A text input" />
+          <select aria-label="Select specimen" className={`select ${tone.input}`} defaultValue="two">
+            <option value="one">Option one</option>
+            <option value="two">Option two</option>
+          </select>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("press-scale", [
+    {
+      caption: "press-scale — scale:96 while active, collapsed entirely under prefers-reduced-motion",
+      node: (
+        <button className={`${CONTROL} press-scale ${tone.outline}`} type="button">
+          Press and hold
+        </button>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "official/commons",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Control = meta.story({ name: "control" });

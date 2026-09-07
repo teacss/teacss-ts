@@ -7,7 +7,7 @@ Reviewed 2026-09-07 against Astra commit
 
 This is extraction evidence, not a second current-state specification. See
 [the current contract](../proposals/v00-teacss.md) and
-[the Shortcuts catalogue](../../packages-presets/preset-shortcuts/README.md).
+[the Official catalogue](../../packages-presets/preset-official/README.md).
 
 ## Scope and acceptance
 
@@ -43,7 +43,7 @@ existing composition does not warrant another public alias.
 These are structural migrations, not promises of pixel-identical replacement.
 In particular, focus defaults preserve native outlines instead of copying
 Astra's theme shadows; motion honors reduced motion; physical side names must
-be mapped deliberately to logical sides. Existing Shortcuts defaults were not
+be mapped deliberately to logical sides. Existing Official defaults were not
 renamed to match Astra.
 
 ## Complete recipe disposition
@@ -59,7 +59,7 @@ recipe with one class. All palette and variant-size decisions remain local.
 | `theme-toggle`, `copy-button`, `lang-toggle`, `currency-toggle` | Use control, icon-crossfade and choice-marker. Keep theme persistence, clipboard feedback, locale/currency navigation and icon poses local. |
 | `checkbox`, `radio-group`, `checkbox-group`, `switch` | Compose checkable controls, reset-fieldset and field classes. Do not force Astra's sibling-indicator DOM onto the native radio/toggle implementations. |
 | `input`, `textarea`, `input-group`, `field`, `fieldset`, `label` | Use field/input/textarea, field-group/legend, text-label and input-shell/affixes. Required/invalid/read-only colors remain consumer-owned. |
-| `color-picker`, `calendar` | New color-input and calendar structures cover the missing visual families; native picker and date runtime stay outside Shortcuts. |
+| `color-picker`, `calendar` | New color-input and calendar structures cover the missing visual families; native picker and date runtime stay outside Official. |
 | `number-field` | Compose input-shell/affixes, text-field, centered, focus and tabular-number utilities. Spinner suppression and step-button read-only states are tied to replacement stepping behavior; retain that recipe rather than ship a second input shell. |
 | `input-otp` | Use otp/slot/separator geometry. Projected hidden-input text, autofill masking, caret state and value synchronization remain local. |
 | `dropzone` | Existing dropzone/input/content/selection structure; drag state, files and themed borders remain local. |

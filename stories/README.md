@@ -8,7 +8,7 @@ same group name.
 | ------------ | -------------------------------------------------------------------------------- |
 | `concepts/`  | Concepts, setup guides, syntax, palette, and coverage.                           |
 | `standard/`  | One category file per Standard vocabulary group and its authored property demos. |
-| `shortcuts/` | Shortcut specimens under `commons` and `components`, including prose and Han typography. |
+| `official/`  | Official preset specimens under `commons` and `components`, including prose and Han typography. |
 | `icons/`     | One searchable catalogue per bundled icon collection.                            |
 
 ## Source boundaries
@@ -20,8 +20,8 @@ same group name.
 - In Standard category files, call `standardStories("<category>")` once and use
   the returned `story` factory for every property export. The category title,
   factory binding, and directory name must agree.
-- Shortcut files share the title for their source folder:
-  `shortcuts/commons` or `shortcuts/components`. Their PascalCase export and
+- Official preset files share the title for their source folder:
+  `official/commons` or `official/components`. Their PascalCase export and
   story `name` continue to match the filename. Render the `rows` through
   `VariantGrid`.
 - Use `@teacss/storybooks/testing`: `renderDemo` for a zero-prop component and
@@ -33,7 +33,7 @@ same group name.
 ## Verification
 
 - `bun run audit:story-structure` checks all four groups, static titles,
-  Standard bindings, Shortcut metadata, and the shared test-render boundary.
+  Standard bindings, Official metadata, and the shared test-render boundary.
 - `bun run audit:stories` checks all 453 Standard property pages against the
   vocabulary manifest and generated rows.
 - `bun run audit:learning` renders and checks every teaching page.

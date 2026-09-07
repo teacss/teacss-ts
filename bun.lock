@@ -19,7 +19,7 @@
         "@rsbuild/plugin-svgr": "^2.0.5",
         "@storybook/addon-themes": "^10.6.0",
         "@storybook/react": "^10.6.0",
-        "@teacss/preset-shortcuts": "workspace:*",
+        "@teacss/preset-official": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "@teacss/rsbuild": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",
@@ -368,7 +368,7 @@
       },
       "devDependencies": {
         "@rsbuild/core": "^2.2.3",
-        "@teacss/preset-shortcuts": "workspace:*",
+        "@teacss/preset-official": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "consola": "catalog:",
       },
@@ -391,7 +391,7 @@
         "@teacss/classes": "workspace:*",
         "@teacss/core": "workspace:*",
         "@teacss/preset-icons": "workspace:*",
-        "@teacss/preset-shortcuts": "workspace:*",
+        "@teacss/preset-official": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
       },
     },
@@ -438,8 +438,8 @@
         "@teacss/core": "workspace:*",
       },
     },
-    "packages-presets/preset-shortcuts": {
-      "name": "@teacss/preset-shortcuts",
+    "packages-presets/preset-official": {
+      "name": "@teacss/preset-official",
       "version": "0.5.1",
       "dependencies": {
         "@teacss/core": "workspace:*",
@@ -1359,7 +1359,7 @@
 
     "@teacss/preset-icons": ["@teacss/preset-icons@workspace:packages-presets/preset-icons"],
 
-    "@teacss/preset-shortcuts": ["@teacss/preset-shortcuts@workspace:packages-presets/preset-shortcuts"],
+    "@teacss/preset-official": ["@teacss/preset-official@workspace:packages-presets/preset-official"],
 
     "@teacss/preset-standard": ["@teacss/preset-standard@workspace:packages-presets/preset-standard"],
 

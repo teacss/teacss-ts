@@ -4,9 +4,9 @@ import languageServerConfig from "../packages-integrations/language-server/tsdow
 import languageServiceConfig from "../packages-integrations/language-service/tsdown.config.mts";
 import teacssConfig from "../packages-integrations/teacss/tsdown.config.mts";
 import vscodeConfigs from "../packages-integrations/vscode/tsdown.config.mts";
-import presetShortcutsConfig from "../packages-presets/preset-shortcuts/tsdown.config.mts";
+import presetOfficialConfig from "../packages-presets/preset-official/tsdown.config.mts";
 
-const presetShortcutsManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-shortcuts/package.json", import.meta.url), "utf8"));
+const presetOfficialManifest = JSON.parse(readFileSync(new URL("../packages-presets/preset-official/package.json", import.meta.url), "utf8"));
 const rootManifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const rootTsconfig = JSON.parse(readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"));
 const languageServerManifest = JSON.parse(readFileSync(new URL("../packages-integrations/language-server/package.json", import.meta.url), "utf8"));
@@ -28,23 +28,27 @@ describe("integration build configuration", () => {
     expect(rootTsconfig.compilerOptions.paths["@teacss/helpers"]).toEqual(undefined);
   });
 
-  it("keeps the structural shortcuts preset public and its Storybook helpers private", () => {
-    expect(rootManifest.devDependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
+  it("keeps the official structural preset public and its Storybook helpers private", () => {
+    expect(rootManifest.devDependencies["@teacss/preset-official"]).toEqual("workspace:*");
+    expect(rootManifest.devDependencies["@teacss/preset-shortcuts"]).toEqual(undefined);
     expect(rootManifest.devDependencies["@teacss/storybooks"]).toEqual("workspace:*");
-    expect(rootTsconfig.compilerOptions.paths["@teacss/preset-shortcuts"]).toEqual(["./packages-presets/preset-shortcuts/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/preset-official"]).toEqual(["./packages-presets/preset-official/src/index.ts"]);
+    expect(rootTsconfig.compilerOptions.paths["@teacss/preset-shortcuts"]).toEqual(undefined);
     expect(rootTsconfig.compilerOptions.paths["@teacss/storybooks"]).toEqual(["./packages-integrations/storybooks/src/index.ts"]);
-    expect(presetShortcutsConfig.entry).toEqual(["src/index.ts"]);
-    expect(presetShortcutsConfig.deps?.neverBundle).toEqual(["@teacss/core"]);
-    expect(presetShortcutsManifest.publishConfig).toEqual({ access: "public" });
-    expect(presetShortcutsManifest.dependencies).toEqual({ "@teacss/core": "workspace:*", "@teacss/preset-standard": "workspace:*" });
-    expect(presetShortcutsManifest.devDependencies).toEqual(undefined);
-    expect(presetShortcutsManifest.files).not.toContain("src/**/*.css");
-    expect(rsbuildManifest.devDependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
-    expect(rootTsconfig.compilerOptions.paths["teacss/preset-shortcuts"]).toEqual(["./packages-integrations/teacss/src/preset-shortcuts.ts"]);
-    expect(teacssConfig.entry["preset-shortcuts"]).toEqual("src/preset-shortcuts.ts");
-    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-shortcuts")).toEqual(true);
-    expect(teacssManifest.dependencies["@teacss/preset-shortcuts"]).toEqual("workspace:*");
-    expect(teacssManifest.exports["./preset-shortcuts"]).toEqual("./dist/preset-shortcuts.js");
+    expect(presetOfficialConfig.entry).toEqual(["src/index.ts"]);
+    expect(presetOfficialConfig.deps?.neverBundle).toEqual(["@teacss/core"]);
+    expect(presetOfficialManifest.publishConfig).toEqual({ access: "public" });
+    expect(presetOfficialManifest.dependencies).toEqual({ "@teacss/core": "workspace:*", "@teacss/preset-standard": "workspace:*" });
+    expect(presetOfficialManifest.devDependencies).toEqual(undefined);
+    expect(presetOfficialManifest.files).not.toContain("src/**/*.css");
+    expect(rsbuildManifest.devDependencies["@teacss/preset-official"]).toEqual("workspace:*");
+    expect(rootTsconfig.compilerOptions.paths["teacss/preset-official"]).toEqual(["./packages-integrations/teacss/src/preset-official.ts"]);
+    expect(teacssConfig.entry["preset-official"]).toEqual("src/preset-official.ts");
+    expect(teacssConfig.deps?.neverBundle.includes("@teacss/preset-official")).toEqual(true);
+    expect(teacssManifest.dependencies["@teacss/preset-official"]).toEqual("workspace:*");
+    expect(teacssManifest.exports["./preset-official"]).toEqual("./dist/preset-official.js");
+    expect(teacssManifest.exports["./preset-shortcuts"]).toEqual(undefined);
+    expect(existsSync("packages-presets/preset-shortcuts")).toEqual(false);
     expect(storybooksManifest.private).toEqual(true);
   });
 

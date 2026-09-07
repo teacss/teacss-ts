@@ -1,0 +1,151 @@
+import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import preview from "#.storybook/preview";
+
+const INITIALS = "bg-color:$color-secondary text-color:$color-foreground text-dense";
+/** The ring in a group is a border WIDTH; its colour is the page behind it. */
+const RING = "border-color:$color-background";
+
+/** A data URI rather than a network image, so a specimen renders offline. */
+function portraitDataUri(hue: number, height = 48): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 ${height}"><rect width="48" height="${height}" fill="hsl(${hue} 38% 62%)"/><circle cx="24" cy="${Math.round(height * 0.4)}" r="9" fill="hsl(${hue} 38% 91%)"/><circle cx="24" cy="${height}" r="15" fill="hsl(${hue} 38% 91%)"/></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+const rows = [
+  specimenRow("explicit image part", [
+    {
+      caption: "avatar-image · avatar-fallback — Explicit image geometry; the consumer controls data-avatar-hidden after load or failure.",
+      node: (
+        <>
+          <span className="avatar" role="img" aria-label="Ada Lovelace">
+            <img className="avatar-image" alt="" src={portraitDataUri(210)} />
+            <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true" data-avatar-hidden>
+              AL
+            </span>
+          </span>
+          <span className="avatar" role="img" aria-label="Grace Hopper">
+            <img className="avatar-image" alt="" data-avatar-hidden src={portraitDataUri(150)} />
+            <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true">
+              GH
+            </span>
+          </span>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("avatar", [
+    {
+      caption: "avatar · avatar-fallback — the image is layered over a centred fallback; data-avatar-hidden can switch either part without collapsing the avatar",
+      node: (
+        <>
+          <span className="avatar">
+            <img alt="Ada Lovelace" src={portraitDataUri(210)} />
+            <span aria-hidden="true" className={`avatar-fallback ${INITIALS}`}>
+              AL
+            </span>
+          </span>
+          <span className={`avatar ${INITIALS}`}>
+            <img alt="" data-avatar-hidden src={portraitDataUri(150)} />
+            <span aria-label="Grace Hopper" className="avatar-fallback" role="img">
+              GH
+            </span>
+          </span>
+        </>
+      ),
+    },
+  ]),
+  specimenRow("the crop", [
+    {
+      caption: "overflow:hidden rd:50% plus object-fit:cover on the img — a 48×64 source is cropped to the square rather than squashed into it; a square avatar is not reachable from here",
+      node: (
+        <>
+          <span className="avatar">
+            <img alt="A deliberately tall 48×64 source" src={portraitDataUri(280, 64)} />
+          </span>
+          <img alt="The same source, unclipped" className="w:12 h:16 rd:$radius-md" src={portraitDataUri(280, 64)} />
+        </>
+      ),
+    },
+  ]),
+  specimenRow("avatar-group", [
+    {
+      caption: "avatar-group — the overlap is built in (m-s:-2 on every .avatar after the first) instead of left to a spacing utility, and the 2px ring is a border width you colour yourself",
+      node: (
+        <span className="avatar-group">
+          <span className={`avatar ${RING}`}>
+            <img alt="Ada" src={portraitDataUri(210)} />
+          </span>
+          <span className={`avatar ${RING}`}>
+            <img alt="Grace" src={portraitDataUri(150)} />
+          </span>
+          <span className={`avatar ${RING}`}>
+            <img alt="Alan" src={portraitDataUri(20)} />
+          </span>
+          <span aria-label="3 more people" className={`avatar ${INITIALS} ${RING}`} role="img">
+            +3
+          </span>
+        </span>
+      ),
+    },
+  ]),
+  specimenRow("outer ring", [
+    {
+      caption: "avatar-group · avatar-group--ring — The decorative outer ring preserves image area. +3 reuses avatar; no count alias is needed.",
+      node: (
+        // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
+        <div className="avatar-group avatar-group--ring shadow-outline-color:$color-background@[&_>_.avatar]" role="group" aria-label="Project contributors">
+          <span className="avatar" hidden>
+            <img alt="Hidden contributor" className="avatar-image" src={portraitDataUri(20)} />
+          </span>
+          <span className="avatar">
+            <img alt="Ada" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className="avatar">
+            <img alt="Grace" className="avatar-image" src={portraitDataUri(150)} />
+          </span>
+          <span aria-label="3 more contributors" className={`avatar ${INITIALS}`} role="img">
+            +3
+          </span>
+        </div>
+      ),
+    },
+    {
+      caption: "avatar-group--ring · RTL — Overlap follows inline direction; direct avatar children own the ring.",
+      node: (
+        // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
+        <div className="avatar-group avatar-group--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
+          <span className="avatar">
+            <img alt="آدا" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className="avatar">
+            <img alt="غريس" className="avatar-image" src={portraitDataUri(150)} />
+          </span>
+          <span aria-label="ثلاثة مساهمين آخرين" className={`avatar ${INITIALS}`} role="img">
+            +3
+          </span>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("in context", [
+    {
+      caption: "flex-shrink:0 — The avatar keeps its circle; the complete identity wraps onto a new row when space is tight.",
+      node: (
+        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
+          <span className="avatar">
+            <img alt="" src={portraitDataUri(150)} />
+          </span>
+          <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com</span>
+        </div>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "official/components",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Avatar = meta.story({ name: "avatar" });

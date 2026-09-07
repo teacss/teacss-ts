@@ -3,7 +3,7 @@
 The standard TeaCSS utility vocabulary, theme, conditions, and preflight.
 
 Standard intentionally owns no shortcuts. Define product compositions with
-`@shortcut` or enable `@teacss/preset-shortcuts` separately.
+`@shortcut` or enable `@teacss/preset-official` separately.
 
 ## Usage
 

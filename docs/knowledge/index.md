@@ -6,13 +6,13 @@ Release notes and focused migration guides. Current behavior belongs in the
 ## Current migrations
 
 Component collections use singular `-group` names:
-[Shortcut collection naming](shortcut-group-naming.md).
+[Official collection naming](official-group-naming.md).
 
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Articles consolidated into the prose shortcut family      | [Articles to Prose](articles-to-prose-migration.md)                     |
 | Standard preflight now normalizes common HTML elements    | [Expanded Standard preflight](standard-preflight-expansion.md)          |
-| Shortcuts moved to an explicit preset                     | [Preset shortcuts](preset-shortcuts-migration.md)                       |
+| Structural catalogue renamed to Official                 | [Official preset](preset-official-migration.md)                        |
 | Breadcrumb shortcuts use singular component names         | [Breadcrumb naming](breadcrumb-shortcut-rename.md)                      |
 | Tooltip placements use explicit inline-start/inline-end names | [Tooltip placement naming](tooltip-placement-rename.md)              |
 | Standard no longer owns shortcuts                         | [Standard shortcut removal](preset-standard-shortcut-removal.md)        |
@@ -29,7 +29,7 @@ Component collections use singular `-group` names:
 ## Focused interface reviews
 
 - [Code mockup review and refinement](mockup-code-interface-review.md)
-- [Shortcuts full interface review (in progress)](shortcuts-interface-review.md)
+- [Official full interface review](official-interface-review.md)
 
 ## Workflow evidence
 

@@ -1,0 +1,256 @@
+import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { SearchIcon } from "lucide-react";
+import preview from "#.storybook/preview";
+
+const ERROR = "text-color:$color-destructive-foreground";
+const START_ADDON = "input-affix input-affix--block-start@!sm input-affix--inline-start@sm";
+const END_ADDON = "input-affix input-affix--block-end@!sm input-affix--inline-end@sm";
+const rows = [
+  specimenRow("four-edge input shell", [
+    {
+      caption: "input-shell · input-shell--grid — logical-edge addons stack above and below the input on narrow screens",
+      node: (
+        <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
+          <span className={`${START_ADDON} ${tone.muted}`}>https://</span>
+          <input aria-label="Site address" defaultValue="teasim" className="bg-color:transparent" />
+          <span className={`${END_ADDON} ${tone.muted}`}>.com</span>
+        </div>
+      ),
+    },
+    {
+      caption: "input-affix--block-start · input-affix--block-end — a textarea grows between full-width addon rows",
+      node: (
+        <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
+          <span className={`input-affix input-affix--block-start white-space:normal overflow-wrap:anywhere ${tone.muted}`}>Release notes</span>
+          <textarea aria-label="Release message" className="bg-color:transparent resize:vertical" rows={4} defaultValue="A native textarea keeps its own focus, editing and resize behavior." />
+          <span className={`input-affix input-affix--block-end white-space:normal overflow-wrap:anywhere ${tone.muted}`}>Markdown supported</span>
+        </div>
+      ),
+    },
+    {
+      caption: "input-shell--grid · dir=rtl — inline-start and inline-end follow the field direction",
+      node: (
+        <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`} dir="rtl">
+          <span className={`${START_ADDON} ${tone.muted}`} lang="ar">
+            ابدأ
+          </span>
+          <input aria-label="حقل النص" lang="ar" defaultValue="النص" className="bg-color:transparent" />
+          <span className={`${END_ADDON} ${tone.muted}`} lang="ar">
+            نهاية
+          </span>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("composition", [
+    {
+      caption: "field · field-label · input · field-hint",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-email">
+            Email
+          </label>
+          <input aria-describedby="field-email-hint" autoComplete="email" className={`input ${tone.input}`} id="field-email" name="email" placeholder="you@example.com" spellCheck={false} type="email" />
+          <p className={`field-hint ${tone.muted}`} id="field-email-hint">
+            We only use this to send receipts.
+          </p>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("textarea", [
+    {
+      caption: "textarea — multiline field with vertical resize",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-notes">
+            Notes
+          </label>
+          <textarea className={`textarea ${tone.input}`} id="field-notes" placeholder="Anything we should know?" rows={4} />
+        </div>
+      ),
+    },
+    {
+      caption: "textarea field-sizing:content — content-sized multiline field",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-grow">
+            Description
+          </label>
+          <textarea className={`textarea field-sizing:content ${tone.input}`} defaultValue={"Type more lines and the box follows.\nIt starts at the min-height\nand grows from there."} id="field-grow" />
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("state", [
+    {
+      caption: "disabled — unavailable field state",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-locked">
+            Workspace
+          </label>
+          <input className={`input ${tone.input}`} disabled id="field-locked" defaultValue="acme-inc" />
+        </div>
+      ),
+    },
+    {
+      caption: "invalid — described error with consumer-provided tone",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-bad">
+            Email
+          </label>
+          <input aria-describedby="field-bad-error" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:$color-destructive`} defaultValue="not-an-email" id="field-bad" name="email" spellCheck={false} type="email" />
+          <p className={`field-hint ${ERROR}`} id="field-bad-error">
+            Enter a valid email address.
+          </p>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("field-group", [
+    {
+      caption: "field-group \u00b7 field-legend \u2014 a real <fieldset> holding several fields",
+      node: (
+        <fieldset className="field-group w:[20rem] max-w:100%">
+          <legend className={`field-legend ${tone.text}`}>Notifications</legend>
+          <label className={`field-row ${tone.text}`}>
+            <input defaultChecked type="checkbox" />
+            Email me about releases
+          </label>
+          <label className={`field-row ${tone.text}`}>
+            <input type="checkbox" />
+            Email me about security advisories, which can run to two lines
+          </label>
+        </fieldset>
+      ),
+    },
+  ]),
+  specimenRow("field-error", [
+    {
+      caption: "field-error \u2014 reserved validation message space",
+      node: (
+        <div className="vstack gap:2 w:[20rem] max-w:100%">
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="field-ok">
+              Email
+            </label>
+            <input autoComplete="email" className={`input ${tone.input}`} defaultValue="you@example.com" id="field-ok" name="email" spellCheck={false} type="email" />
+            <p className={`field-error ${ERROR}`}>Enter a valid email address.</p>
+            <p className={`field-hint ${tone.muted}`}>This hint never moves.</p>
+          </div>
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="field-invalid">
+              Email
+            </label>
+            <input aria-describedby="field-invalid-error field-invalid-hint" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:$color-destructive`} defaultValue="not-an-email" id="field-invalid" name="email" spellCheck={false} type="email" />
+            <p className={`field-error ${ERROR}`} id="field-invalid-error">
+              Enter a valid email address.
+            </p>
+            <p className={`field-hint ${tone.muted}`} id="field-invalid-hint">
+              This hint never moves.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("input-shell", [
+    {
+      caption: "input-shell \u2014 a label wrapping an icon and a bare input; the shell owns the box",
+      node: (
+        <label className={`input-shell ${tone.input} w:[20rem] max-w:100%`}>
+          <SearchIcon className="w:4 h:4 flex-shrink:0 opacity:64" />
+          <input aria-label="Search the docs" placeholder="Search the docs" type="search" />
+        </label>
+      ),
+    },
+    {
+      caption: "input-affix · input-shell--grid — URL addons move to block edges on narrow screens, preserving room to edit",
+      node: (
+        <label className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
+          <span className={`${START_ADDON} ${tone.muted}`}>https://</span>
+          <input aria-label="URL slug" defaultValue="teasim" />
+          <span className={`${END_ADDON} ${tone.muted}`}>.com</span>
+        </label>
+      ),
+    },
+    {
+      caption: "disabled \u2014 the shell dims and shows not-allowed when it holds a disabled input",
+      node: (
+        <label className={`input-shell ${tone.input} w:[20rem] max-w:100%`}>
+          <SearchIcon className="w:4 h:4 flex-shrink:0 opacity:64" />
+          <input aria-label="Locked search" defaultValue="Locked" disabled />
+        </label>
+      ),
+    },
+    {
+      caption: "textarea \u2014 the same nested-control reset and disabled shell state apply to multiline input",
+      node: (
+        <label className={`input-shell ${tone.input} w:[20rem] max-w:100% h:auto h:auto@sm min-h:20 p-y:1.5`}>
+          <textarea aria-label="Locked notes" defaultValue="This textarea inherits the shell geometry." disabled rows={3} />
+        </label>
+      ),
+    },
+  ]),
+  specimenRow("floating-label", [
+    {
+      caption: "floating-label \u2014 label rises on focus or entered content",
+      node: (
+        <div className="vstack gap:2 w:[20rem] max-w:100%">
+          <label className="floating-label">
+            <span className={`field-label ${tone.text} bg-color:$color-background`}>Workspace</span>
+            <input className={`input ${tone.input}`} placeholder="acme-inc" />
+          </label>
+          <label className="floating-label">
+            <span className={`field-label ${tone.text} bg-color:$color-background`}>Already filled</span>
+            <input className={`input ${tone.input}`} defaultValue="teasim" placeholder="acme-inc" />
+          </label>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("textarea--autosize", [
+    {
+      caption: "textarea--autosize \u2014 content-sized with a viewport cap; manual resize fallback",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-auto">
+            Release notes
+          </label>
+          <textarea className={`textarea textarea--autosize ${tone.input}`} defaultValue={"It grows as you type.\nAdd a line and the box follows."} id="field-auto" />
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("row of fields", [
+    {
+      caption: "wrapped row — fields keep min-inline-size:0 so they shrink instead of overflowing",
+      node: (
+        <div className="hstack flex-wrap:wrap gap:2 min-inline-size:0 w:[26rem] max-w:100%">
+          <div className="field flex:1">
+            <label className={`field-label ${tone.text}`} htmlFor="field-first">
+              First name
+            </label>
+            <input autoComplete="given-name" className={`input ${tone.input}`} id="field-first" name="givenName" />
+          </div>
+          <div className="field flex:1">
+            <label className={`field-label ${tone.text}`} htmlFor="field-last">
+              Last name
+            </label>
+            <input autoComplete="family-name" className={`input ${tone.input}`} id="field-last" name="familyName" />
+          </div>
+        </div>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "official/components",
+  component: VariantGrid,
+  args: { rows },
+});
+
+export const Field = meta.story({ name: "field" });
