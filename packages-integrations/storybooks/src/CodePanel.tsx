@@ -86,7 +86,7 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
   useEffect(() => () => window.clearTimeout(settle.current), []);
 
   return (
-    <div className="min-w:0 bg-color:$color-muted">
+    <div className="min-w:0 bg-color:$color-muted bg-color:$color-background@dark">
       <div className="d:flex flex-wrap:wrap align-items:center justify-content:end gap:2 p-t:2 p-x:2">
         {copied === "failed" && <span className="font-size:1x line-height:[1.45] text-color:$color-muted-foreground">Select the code to copy it manually.</span>}
         <button

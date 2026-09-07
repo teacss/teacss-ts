@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R7 | MEDIUM | Colors | `packages-integrations/storybooks/src/CodePanel.tsx:89` | Three dark preview pairs fall just below APCA magnitude 60 | Use the existing background token for the dark panel only | Preserve syntax hues and line numbers; improve the shared documentation surface without modifying Standard palette values |
 | R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 | R4 | MEDIUM | Accessibility | `src/components/field.ts:89` | Autosize disables manual resizing even without content-sizing support | Gate `resize:none` behind the feature query | Preserve a manual fallback without JavaScript or new public classes |
@@ -131,6 +132,25 @@ colors on rgb(34,34,34) measure magnitudes 59.35, 58.62 and 59.23. They pass
 WCAG ratios but require review against the skill's APCA target and code-text
 role. Do not call the package color domain complete yet; body-role APCA
 classification and the excluded surfaces remain pending.
+
+R7 follow-through resolves the three source-preview candidates at their shared
+surface. `CodePanel` retains the light muted background and uses
+`bg-color:$color-background@dark` in dark appearance. The preview background
+computes to rgb(10,10,11), yielding magnitudes 61.63 (neutral/line numbers),
+60.90 (tags) and 61.50 (keywords), up from 59.35/58.62/59.23. This shared
+storybook-only component also serves Standard demonstrations; neither preset
+nor global theme palette changes. The markup assertion failed first and all
+eight CodePanel tests then passed. The expanded tree listing was visually
+inspected at 320px; its line numbers, hue distinctions and horizontal scroll
+region remain present. Body-role APCA and excluded/non-text surfaces are still
+not a completed domain-wide pass.
+The repeat scan completed all 132 visits; the source-preview candidates are
+resolved. Removing those first-occurrence representatives from deduplicated
+color pairs exposes remaining dark secondary-on-muted examples in layout,
+card, carousel, divider, frame, hero, indicator and mockup. These pre-existing
+pairs need role-specific review (readable text versus decorative placeholders),
+not a blind global palette change. Full `bun run verify` passed: 10,825 tests,
+zero failures.
 
 R5 was reproduced in the steps story: the long-token vertical specimen has a
 222px client width and 321px scroll width; a screenshot shows text extending

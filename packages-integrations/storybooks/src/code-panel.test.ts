@@ -40,6 +40,11 @@ describe("fitsTeaser", () => {
   });
 });
 
+test("uses a darker neutral surface for readable dark-theme code", () => {
+  const html = renderToStaticMarkup(createElement(CodePanel, { code: "const ready = true;" }));
+  expect(html.includes("bg-color:$color-muted bg-color:$color-background@dark")).toEqual(true);
+});
+
 test("the listing height transition stops under reduced motion", () => {
   const source = readFileSync(new URL("./CodePanel.tsx", import.meta.url), "utf8");
 
