@@ -84,6 +84,40 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+Enabled checkable/OTP boundaries and Rating's identifying ink were measured
+at `7a649e82`, Chromium root32/320px, both themes: 11 Checkbox, ten Radio
+(including the comparison Checkbox), seven Toggle, eight editable OTP and
+20 Rating observations per theme, 112 total. Native disabled and aria-disabled
+controls are excluded; static OTP digit spans are not editable controls.
+The runtime artifact is `/tmp/control-boundary-final.log`.
+
+Checkbox/Radio/OTP borders use the same opaque input role already measured
+for Field/Select: minimum absolute Lc 60.61 light / 31.80 dark against the
+outside surface. Toggle either retains that border or uses a contrasting
+filled track; its minimum identifying edge/surface contrast is the same.
+The dark border-to-inner-muted-track pair is Lc 29.52, but the outside edge
+is Lc 31.80 and the thumb-to-track pair Lc 93.74. Treating only the inner
+pair as the whole switch's contrast would ignore its visible outside edge
+and strongly separated thumb; no token replacement is justified here.
+
+Native Space switches both Notifications and the initially filled LTR
+example off in light/dark (four additional paths), followed by Tab to remove
+focus. Both return to the same input-border/muted-track pair. The four
+`/tmp/toggle-boundary-{theme}-{name}.png` screenshots were inspected: the
+complete track and left-positioned thumb remain distinguishable without a
+focus outline. This is a normal-color check, not new forced-color evidence.
+
+Rating has zero-width borders; its identifying shape is a currentColor
+before-pseudo star or SVG stroke/fill, as confirmed in the story source.
+After compositing each control's opacity, minimum identifying ink Lc is
+61.49 light / 48.34 dark, above the UI floor of 30. This measures ink colors,
+not every anti-aliased edge pixel, and does not infer mark visibility from
+a pseudo's background color alone. The earlier state/forced-color and native
+keyboard checks remain the evidence for actual selected/unselected behavior.
+No source change is needed for these measured candidates. Composite action
+boundaries still need reconciliation against their text/icon evidence before
+closing the whole color acceptance item.
+
 The earlier 24 computed auto-focus samples now have matching rendered checks
 at `e7a27967`: Button (Save changes), Field (Email), Calendar (first enabled
 date) and Dropzone, three engines and both themes. At 320×950px, native Tab
