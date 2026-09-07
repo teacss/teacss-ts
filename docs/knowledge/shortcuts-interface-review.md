@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
 | R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
 | R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
 | R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
@@ -45,10 +46,9 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
 | R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
 | R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
-| R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R4 and R6–R8; their implementation
+The 15-finding table omits the already-resolved R1–R8; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,21 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R23 reproduced a 352px side and 248px disclosure trigger in a 190px frame at
+320px/root32. All four examples now have equal 188px client/scroll widths.
+Eight links pass native Tab with full horizontal containment and `outline:auto`;
+the named wide-content section responds to ArrowRight. Its intentionally
+unbroken specimen line remains internally scrollable rather than being hidden.
+Both themes at 320/1280px pass Enter-to-hide/restore, retained button focus,
+aria-expanded updates and a persistent aria-controls target with display:none
+when closed. The trigger is multiline; its screenshot confirms visible focus
+and the full label. Public frame sizing/sticky rules remain unchanged.
+Source guardrails failed before the changes; semantic lint required a section
+for the named scrolling region, with an explained keyboard-scroll exception.
+Normal 16px root at 320/768/1280px passes frame overflow checks and retains
+the first side's 176px width and sticky positioning. Full `bun run verify`
+passed: 10,842 tests, zero failures, 14,783 assertions.
 
 R22 screenshots at 320px/root32 show only the first horizontal footer group,
 and cropped centered links/copyright. Horizontal and centered examples measured

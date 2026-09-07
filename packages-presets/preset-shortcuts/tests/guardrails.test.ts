@@ -828,6 +828,12 @@ describe("catalogue correctness", () => {
 
   test("frame specimens avoid duplicate page landmarks and expose disclosure state", () => {
     const story = readFileSync(join(STORIES, "components/frame.stories.tsx"), "utf8");
+    expect(story.includes("max-w:100% border-e-width:1")).toEqual(true);
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes('aria-label="Wide report content"')).toEqual(true);
+    expect(story.includes("tabIndex={0}")).toEqual(true);
+    expect(story.includes("hidden={!open}")).toEqual(true);
+    expect(story.match(/frame-main flex:\[1_1_14rem\] p:4 p:3@!sm/gu)?.length).toEqual(4);
 
     expect(story).not.toContain("<main");
     expect(story).toContain('aria-controls="frame-sections"');
