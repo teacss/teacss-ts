@@ -1187,6 +1187,12 @@ describe("catalogue correctness", () => {
     expect(story).toContain("onKeyDown={closeDropdownOnEscape}");
   });
 
+  test("floating panel Escape handling includes its trigger", () => {
+    const story = readFileSync(join(STORIES, "components/dropdown.stories.tsx"), "utf8");
+    expect(story.includes('className="vstack gap:2 max-w:100%"\n      onKeyDown=')).toEqual(true);
+    expect(story.includes('if (open && event.key === "Escape")')).toEqual(true);
+  });
+
   test("the live FAB exposes and restores its action group", () => {
     const story = readFileSync(join(STORIES, "components/fab.stories.tsx"), "utf8");
 

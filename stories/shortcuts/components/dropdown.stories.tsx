@@ -17,22 +17,20 @@ function FloatingPanel() {
     trigger.current?.focus();
   }
   return (
-    <div className="vstack gap:2 max-w:100%">
+    // biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the native trigger and panel controls without adding a focus stop.
+    <div
+      className="vstack gap:2 max-w:100%"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.preventDefault();
+          close();
+        }
+      }}
+    >
       <button aria-controls="dropdown-floating-example" aria-expanded={open} className={`${TRIGGER} ${tone.outline}`} onClick={() => setOpen(!open)} ref={trigger} type="button">
         Toggle floating panel
       </button>
-      <section
-        aria-label="Floating panel"
-        className={`dropdown-panel dropdown-panel--floating ${PANEL}`}
-        hidden={!open}
-        id="dropdown-floating-example"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            close();
-          }
-        }}
-      >
+      <section aria-label="Floating panel" className={`dropdown-panel dropdown-panel--floating ${PANEL}`} hidden={!open} id="dropdown-floating-example">
         <p className="m:0 p:2">The consumer owns visibility and position.</p>
         <button className={ITEM} onClick={close} type="button">
           Close floating panel
