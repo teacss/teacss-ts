@@ -23,7 +23,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
 | Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Tested scroll endpoints and Carousel labels are reachable; remaining clipping, long-text and open-state classification is incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
-| Typography | Public type-role source, 66-story root32 multiline-leading scan and contextual truncation follow-up | R72 preserves complete Avatar/Kbd labels; deliberate truncation demonstrations remain; input/selection/measure coverage remains pending |
+| Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up and native Field selection in Firefox/WebKit | R72 preserves complete Avatar/Kbd labels; Field font sizing and native selection pass; remaining rich-text selection/measure boundaries still need consolidation |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
 | UI | commons/transition and its Storybook example; Calendar selection and month navigation | Transition corrected; Calendar forced-color selection gains a persistent marker in R66; broader state review remains incomplete |
 
@@ -66,6 +66,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Native Field typography checks in Firefox and WebKit at root16, 320 and
+1280px confirm the existing mobile-size strategy: visible inputs/textareas
+compute to 16px below sm and 14px on the wide viewport, inheriting the IBM
+Plex Sans/system stack with `user-select:auto`. Input-shell leading is 24px
+and 20px respectively; standalone textareas use 26px and 24px. No scale
+transform or new font policy is needed. This verifies rendered desktop
+engines at those widths, not physical iOS zoom behavior.
+
+In each engine/width, Site address, Release message and Notes accept the
+known test value and ControlOrMeta+A selects it in full (12 selections).
+An additional wide-screen check in both engines collapses the selection
+with ArrowRight and types `!`, yielding `TeaCSS selection 123!` in all six
+cases. Clipboard contents were neither read nor replaced. The current source
+selection restrictions are confined to Skeleton concealed placeholders,
+Swap inactive faces, and the Dropzone content under its native full-area
+file input; prior R47/R59 evidence remains relevant. Dropzone's separate
+drag/selection boundary below is not closed merely by these Field checks.
 
 The complementary open-color check covers Project actions, Floating panel,
 native Dropdown popover, live Toast and live FAB in both themes at Chromium
