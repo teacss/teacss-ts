@@ -31,6 +31,8 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R21 | HIGH | Layout | `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Pending: bound the grid/content and adapt action/row composition | The primary reading and navigation path remains incomplete; not approved |
+| R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
 | R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
 | R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
 | R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
@@ -43,12 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
 | R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
 | R8 | MEDIUM | Colors | `stories/shortcuts/components/{frame,hero,indicator,mockup}.stories.tsx` | Readable labels and hero descriptions use secondary ink on muted surfaces, magnitude about 59.35 | Use existing foreground ink for these surfaces | Improve meaningful text without recoloring structural shortcuts or global tokens |
-| R7 | MEDIUM | Colors | `packages-integrations/storybooks/src/CodePanel.tsx:89` | Three dark preview pairs fall just below APCA magnitude 60 | Use the existing background token for the dark panel only | Preserve syntax hues and line numbers; improve the shared documentation surface without modifying Standard palette values |
-| R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R4; their implementation
+The 15-finding table omits the already-resolved R1–R4 and R6–R7; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,27 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R20 screenshot at 320px/root32 confirms overlapping brand/navigation text;
+the primary bar measured 188px client / 338px scroll width. All five examples
+now have equal client/scroll widths. In both themes at 320/1280px, all seven
+links passed native Tab, visible `outline:auto` and full horizontal containment.
+The two balanced-end demonstrations retain zero measured center displacement
+in the wide row layout. Narrow containers stack, and the after screenshot
+shows all four primary links separately. Public navbar sizing stays unchanged;
+the example owns its container-query composition. The new guardrail failed
+before implementation; its existing sign-in assertion was updated to follow
+the shared ACTION string, preserving the two-link requirement.
+Normal 16px root checks at 320/540/768/1280px also pass overflow checks, with
+column/column/row/row layouts. Full `bun run verify` passed: 10,840 tests,
+zero failures, 14,766 assertions. Browser-menu zoom remains separately unverified.
+
+The same six-family scan measured additional candidates at 320px/root32:
+footer 188/456px, frame 188/352px, dock 188/290px and menu groups up to 342px
+inside the narrow specimen. These need individual clipping/overlap and keyboard
+classification. Hero 188/401px is a confirmed screenshot failure (R21), not
+merely a scroll-width flag. Current verdict remains **Block** while R21 and
+other unverified scope remain; historical approval below does not apply.
 
 R19 screenshot confirms overlapping labels and values: at 320px with a 32px
 root font, two 96px tracks contain text extending beyond x=400px. With

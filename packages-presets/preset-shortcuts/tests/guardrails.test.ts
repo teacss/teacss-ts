@@ -765,13 +765,16 @@ describe("catalogue correctness", () => {
 
   test("navbar specimens use named navigation and explicit destinations", () => {
     const story = readFileSync(join(STORIES, "components/navbar.stories.tsx"), "utf8");
+    expect(story.includes("flex-direction:column flex-direction:row@container-min-[30rem]")).toEqual(true);
+    expect(story.includes("w:100% w:50%@container-min-[30rem]")).toEqual(true);
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
 
     expect(story).toContain('<nav aria-label="Primary"');
     expect(story).toContain('<nav aria-label="Account"');
     expect(story).not.toContain('<nav className="navbar-center">');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#navbar-docs"/u);
     expect(story).not.toContain('aria-label="Open menu"');
-    expect(story.match(/<a className=\{`btn[^`]*`\} href="#navbar-sign-in">/gu)?.length).toBe(2);
+    expect(story.match(/<a className=\{`\$\{ACTION\}[^`]*`\} href="#navbar-sign-in">/gu)?.length).toEqual(2);
   });
 
   test("otp inputs stay selectable and expose named groups", () => {
