@@ -410,6 +410,10 @@ muted captions separately. No `not-prose`, size, color or invert variants exist.
 
 ## Catalogue
 
+`dock` has a safe-area-aware minimum height, not a fixed height; long labels
+wrap and increase it. Reserve its actual rendered height in page content to
+keep the final content reachable. The preset supplies no measurement runtime.
+
 `hero` bounds its shared grid column; `hero-content` shrinks and wraps long
 text. Compose wrapping media rows and bounded multiline actions when needed;
 direction and palette remain consumer-owned.

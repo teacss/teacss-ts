@@ -31,7 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Pending: coordinate item sizing, label wrapping and bar/content height | A width-only correction risks replacing horizontal clipping with vertical clipping |
+| R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
 | R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
@@ -61,11 +61,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
-R24's availability screenshot at 320px/root32 shows Disabled and only part of
+R24's before screenshot at 320px/root32 shows Disabled and only part of
 Aria-disabled, with Enabled outside the frame. The bar has 188px client width
-and 290px scroll width; children measure 94/92/88px before margins. This is an
-open blocker, not approved. Its fixed-height/label interaction needs a complete
-bar/content solution rather than hiding labels or only clipping overflow.
+and 290px scroll width; children measure 94/92/88px before margins. The public
+bar now uses a safe-area-aware minimum height, shrinkable/stretching items,
+wrapped centered labels and `gap:1`; icons align at their items' start.
+The fixed specimen observes the actual dock height and reserves matching
+padding in its keyboard-scrollable content. Resize from 1280 to 320px updates
+that space from 130px to 170px without remounting. End-scroll reveals the final
+paragraph above the bar. Both themes at 320/1280px pass bar overflow and content
+clearance checks. Eight native Tab stops remain fully contained with visible
+focus; native disabled is skipped and aria-disabled remains discoverable.
+Final gap verification preserves these bounds and aligned icons. Normal root16
+at 320/1280px gives no bar overflow, 4px gaps and 65px client heights. Screenshots
+confirm all three availability labels, without hiding or truncating them.
+Source and specimen regressions failed first. Full `bun run verify` passed:
+10,844 tests, zero failures, 14,796 assertions. Safe-area expressions are
+preserved but no physical notch was emulated; default-font testing is not
+browser-menu zoom. This resolves R24, not the full remaining review scope.
 
 R25 measured seven menu panels at 199–342px inside a 190px specimen before the
 fix. All now have 188px client/scroll widths. In both themes at 320px/root32,
@@ -79,7 +92,8 @@ includes wrapping while still requiring its original surface, ink and weight.
 Public menu classes and roving-focus logic remain unchanged.
 At 1280px/root32 and at 320/768/1280px/root16, all seven panels also have no
 internal horizontal overflow. Full `bun run verify` passed: 10,843 tests,
-zero failures, 14,786 assertions. R24 and wider review coverage remain open.
+zero failures, 14,786 assertions. R24 is addressed above; wider review coverage
+remains open.
 
 R23 reproduced a 352px side and 248px disclosure trigger in a 190px frame at
 320px/root32. All four examples now have equal 188px client/scroll widths.

@@ -1103,6 +1103,9 @@ describe("catalogue correctness", () => {
     expect(story).not.toMatch(/<button aria-current="page"/u);
     expect(item).toContain("w:5@[:where(&)>svg]");
     expect(item).toContain("h:5@[:where(&)>svg]");
+    expect(story.includes("new ResizeObserver(reserveDockSpace)")).toEqual(true);
+    expect(story.includes("content.style.paddingBlockEnd")).toEqual(true);
+    expect(story.includes('aria-label="Dock page content"')).toEqual(true);
   });
 
   test("the live dropdown closes on Escape and restores trigger focus", () => {

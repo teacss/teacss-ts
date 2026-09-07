@@ -617,6 +617,13 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`dock` remains fixed at the bottom, with a minimum height of
+`calc(4rem + env(safe-area-inset-bottom))` rather than a fixed height. Items
+stretch and shrink inline with `gap:1`; icons align at the start and labels
+wrap within their items. Consumers reserve
+the actual rendered bar height in scrolling page content; palette and this
+measurement remain outside the preset.
+
 `hero` layers children in one `minmax(0,1fr)` column; `hero-content` can shrink
 and wrap unbroken text. Consumers still choose direction, wrapping media rows,
 action sizing and palette.

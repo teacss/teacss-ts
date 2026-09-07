@@ -32,6 +32,16 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("lets dock labels reflow and the bar grow above its safe-area minimum", async () => {
+    expect(await declarations("dock", "height")).toEqual([]);
+    expect(await declarations("dock", "min-height")).toEqual([".dock{min-height:calc(4rem + env(safe-area-inset-bottom))}"]);
+    expect(await declarations("dock-item", "height")).toEqual([":where(.dock-item)>svg{height:calc(var(--spacing)*5)}"]);
+    expect(await declarations("dock-item", "min-inline-size")).toEqual([".dock-item{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("dock-label", "overflow-wrap")).toEqual([".dock-label{overflow-wrap:anywhere}"]);
+    expect(await declarations("dock-item", "justify-content")).toEqual([".dock-item{justify-content:start}"]);
+    expect(await declarations("dock", "gap")).toEqual([".dock{gap:calc(var(--spacing)*1)}"]);
+  });
+
   it("bounds hero layering to one shrinkable column and wraps long content", async () => {
     expect(await declarations("hero", "grid-template-columns")).toEqual([".hero{grid-template-columns:minmax(0,1fr)}"]);
     expect(await declarations("hero-content", "min-inline-size")).toEqual([".hero-content{min-inline-size:calc(var(--spacing)*0)}"]);

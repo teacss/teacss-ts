@@ -23,9 +23,8 @@ Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`
 Singular bases name families; plurals compose instances. Keep the `shortcuts`
 package/preset name.
 
-Extract shared structure, not merely wrapper names; compare existing parts and
-state ownership. Apps own palette/content/interaction. Separate motion/layout;
-differing defaults need opt-in.
+Reuse existing structure; apps own palette/content/interaction. Names alone
+never justify extraction. Separate motion/layout; differing defaults need opt-in.
 
 Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
 Keep parts directly owned: `dropdown > dropdown-content`,
@@ -52,6 +51,8 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 `stats` preserves metric widths; bound groups scroll. Supply a name,
 `tabindex="0"` and `focus-ring` for keyboard scrolling.
 `hero` bounds its grid; content wraps long text. Apps bound actions and wrap media rows.
+`dock` grows above its safe-area minimum for wrapped labels; reserve its actual
+height in page content.
 
 `calendar-*` supplies month geometry, not date logic or ARIA grid behavior.
 Use native table semantics; keep state, locale and colors consumer-owned.
@@ -145,7 +146,7 @@ Standalone grids keep their top rule. Supply palette, typography and text wrappi
 
 Add `@preset "icons";` beside Standard in the entry above. Bundled offline:
 `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins), without installation
-or network requests. Example: `<span class="icon:lucide-moon@dark"></span>`.
+or network requests.
 
 Use `icon:<collection>-<icon-name>[?mask|?bg|?auto]`, never `i-lucide-sun`
 or `icon:lucide:sun`. Lucide/Carbon default to text-color masks; Flagpack/crypto
@@ -167,8 +168,7 @@ metadata from LTR scrolling. Direct `pre > code` rows share width and a 3ch
 Supply colors and working, wrapping actions. Legacy direct `pre` still works.
 Header parts: `mockup-code-title` and `mockup-code-language`.
 
-Use unique IDs. `data-prefix` is a supplied line number, not a counter.
-Copy buttons need handlers.
+Use unique IDs and working copy handlers. Supply line numbers via `data-prefix`.
 
 ## Long-form prose
 
