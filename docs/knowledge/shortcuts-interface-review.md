@@ -191,6 +191,28 @@ remaining large-type candidates are not yet a completed package-wide pass.
 Full `bun run verify` passed: 10,828 tests, zero failures. Temporary browser
 sessions and the prose fixture server were closed after validation.
 
+Large-type boundary clarification: 320px viewport plus a doubled default font
+is an additional combined stress case, not interchangeable with browser menu
+zoom. To separate the causes, all 66 stories were also loaded in both themes
+at 1280px with the verified 32px root font (132 visits). No document overflow
+or uncaught page errors occurred. Only commons/layout, carousel, vertical prose
+and table retained extending descendants, inside their intentional scrolling
+compositions. Other prior candidates, including alert, field, empty and toolbar,
+do not extend beyond the viewport in this desktop large-type condition.
+
+The shared Specimen source was inspected: its centered content and fixed-scale
+padding explain why the extra-small combined stress case offers little inline
+space. A global overflow wrapper or blanket padding reduction was considered
+and rejected: it would alter every demo and conceal intrinsic layout limits
+without proving a component defect. The separately confirmed calendar clipping
+remains fixed. Current evidence covers 320px normal-font reflow and 200% default
+font at desktop width, plus extra prose/calendar stress tests; it does not
+certify every combination of font preferences, viewport and open popup state.
+This desktop pass does not waive meaningful clipping in the combined narrow,
+large-type case; those candidates remain unresolved until individually checked.
+Open-state, narrow large-type reachability and native-control paint remain the
+next audit items. Full `bun run verify` passed after this evidence update.
+
 R5 was reproduced in the steps story: the long-token vertical specimen has a
 222px client width and 321px scroll width; a screenshot shows text extending
 under the marker. The emitted-CSS regression failed first, then passed among
