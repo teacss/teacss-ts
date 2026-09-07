@@ -207,6 +207,10 @@ Popover placement modifiers try the requested side, its axis flip, then
 `span-all` when neither side fits. The final fallback uses the full anchor grid
 while preserving viewport caps and scrolling; it may overlap the trigger.
 
+`modal` bounds its grid column and wraps long text. Padding is `p:4` below sm,
+`p:8` from sm; the sticky footer matches these insets. Supply its background
+and allow long action labels to wrap so scrolled text does not show through.
+
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
 

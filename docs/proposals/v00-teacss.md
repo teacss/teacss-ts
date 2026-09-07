@@ -696,6 +696,10 @@ remain specific to atomic utility syntax.
 Popover placements keep their requested side and axis-flip fallback, then try
 `span-all` if neither fits. This full anchor-grid fallback may overlap the
 trigger but keeps the existing viewport caps and scroll behavior.
+`modal` uses a shrinkable single grid column and `overflow-wrap:anywhere`.
+Its padding is `p:4` below sm and `p:8` from sm; modal-footer's sticky inset,
+negative margin and trailing padding match. Footer background and multiline
+action-button geometry remain consumer-owned.
 `carousel` contains horizontal scrolling; `carousel--vertical` reuses
 `scroll-y` for vertical containment and block-axis shrinking.
 `textarea--autosize` gates `resize:none` behind `supports(field-sizing:content)`

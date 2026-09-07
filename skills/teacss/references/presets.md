@@ -11,8 +11,7 @@ Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
 @teacss;
 ```
 
-Enable Standard explicitly; it alone lacks `card`, `btn`, `hstack`.
-Do not invent component names.
+Enable both presets: Standard alone lacks `card`, `btn`, `hstack`.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.
@@ -24,10 +23,9 @@ Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`
 Singular bases name families; plural bases compose multiple instances. This does
 not rename the `shortcuts` preset/package or shorten component direction words.
 
-Before extracting a shared fragment, compare its markup and states with existing
-parts. Reuse the covered structure; keep palette, content and interaction in the
-application. A source wrapper name is not evidence that a new shortcut is needed.
-Separate independent motion from layout; choose opt-in modes when defaults differ.
+Before extraction, compare markup/state ownership with existing parts. Reuse
+structure; keep palette, content and interaction app-owned. A wrapper name alone
+does not justify a shortcut. Separate motion/layout; differing defaults need opt-in.
 
 Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
 Keep parts directly owned: `dropdown > dropdown-content`,
@@ -45,6 +43,8 @@ fields; dropzone, swap and toggle include it. `overlay-bounds` caps surfaces to 
 viewport and contains scrolling. Popover placements try their side, its flip,
 then `span-all` (possibly overlapping the trigger). `floating-label` keeps text visible and
 unscaled; associate the label and match its background to the input.
+Modal padding is `p:4`, `p:8@sm`; its sticky footer matches. Supply footer
+background and wrapping actions to prevent scrolled-text overlap.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 
 ### Interaction boundaries

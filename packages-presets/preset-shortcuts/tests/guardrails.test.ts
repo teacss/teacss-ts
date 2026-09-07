@@ -721,6 +721,8 @@ describe("catalogue correctness", () => {
     expect(story.match(/required/gu)?.length).toBe(2);
     expect(story.match(/>\s*Delete workspace\s*</gu)?.length).toBeGreaterThanOrEqual(2);
     expect(story).not.toMatch(/>\s*Delete\s*</u);
+    expect(story.includes("white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.match(/modal-footer pos:static@!sm bg-color:\$color-popover/gu)?.length).toEqual(3);
   });
 
   test("navbar specimens use named navigation and explicit destinations", () => {

@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/modal.stories.tsx` | Large-font content stretches the modal grid; action labels clip and the sticky footer covers the input | Bound the grid column, wrap long text, pair smaller narrow padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing and explicit confirmation reachable without adding palette or runtime to the preset |
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
 | R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
@@ -56,6 +57,31 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R14 was reproduced in the live dialog at 320px with a 32px root: 254px client
+width versus 440px scroll width, with buttons extending to x=345px beyond the
+dialog's right edge at 288px. The corrected column is 190px, padding 32px,
+and client/scroll widths both 254px. Root padding and footer trailing offsets
+remain paired: one rem below sm, two rem from sm. The preset remains palette
+free; the example supplies the footer surface and multiline action geometry.
+Hit-testing exposed a second failure after adding an opaque footer: the tall
+sticky actions obscured the focused input. The example now uses
+`pos:static@!sm`, retaining desktop stickiness; hit-testing reaches the actual
+input at narrow width. Native validation still prevents empty confirmation.
+The emitted-CSS test failed first; focused behavior and guardrail tests cover
+the new geometry and sample composition. The external guide was condensed
+without increasing its existing byte budget to document the changed contract.
+The refreshed Storybook passed four live-dialog checks (320/1280px, both
+themes, 32px root): no horizontal overflow, input center hit-tests to the input,
+empty confirmation stays open, entering Teasim allows closing, and focus returns
+to Open dialog. Native Tab shows Cancel and Delete fully inside the dialog with
+`outline:auto`; Escape also returns focus. The final screenshot confirms no
+footer/text overlap. These deterministic checks used reduced-motion emulation.
+Normal 16px-root checks at 320/768/1280px also have matching client/scroll
+widths; padding changes from 16px to 32px at sm and the example footer from
+static to sticky. Full `bun run verify` passed: 10,834 tests, zero failures,
+14,740 assertions across 363 files. Other overlays and large-font candidates
+remain pending; this is not full-package approval.
 
 R13's live large-font popover measured y=721px and bottom=1375px in an 850px
 viewport, despite viewport-relative height caps. Escape returned focus, but
