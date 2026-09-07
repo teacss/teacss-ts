@@ -3,7 +3,7 @@ import { CheckIcon, MinusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const TICK = "text-color:$color-primary bg-color:currentColor@::after";
+const TICK = "text-color:$color-primary bg-color:currentColor@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after";
 
 /** `indeterminate` is an IDL property with no attribute; only script sets it. */
 function Indeterminate({ className }: { className: string }) {

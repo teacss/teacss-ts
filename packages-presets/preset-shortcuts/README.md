@@ -279,6 +279,19 @@ still supply the thumb fill, for example `bg-color:current@::before`. In forced
 colors, native inputs recover their native appearance; non-native switches keep
 an outlined thumb. Applications remain responsible for labels and interaction.
 
+Non-native `checkbox` / `radio` marks also need consumer-owned forced-color
+fills: pair `Canvas` on the control with `CanvasText` for its border and mark.
+For a custom Checkbox, add:
+
+```text
+bg-color:Canvas@forced-colors@[&:not(input)]
+border-color:CanvasText@forced-colors@[&:not(input)]
+bg-color:CanvasText@forced-colors@[&:not(input)]@::after
+```
+
+Use `::before` for Radio. Keep `forced-color-adjust:auto`; normal-theme colors
+remain application-owned, and native inputs retain their browser fallback.
+
 Directional decorations and motion resolve RTL from the element's own
 direction, including a self `dir` attribute and nested direction overrides.
 

@@ -10,7 +10,9 @@ const markup = `
   <label>Radio <input id="radio-dot" type="radio" checked class="radio bg-color:current@::before"></label>
   <label>RTL radio <input id="radio-rtl-dot" dir="rtl" type="radio" checked class="radio bg-color:current@::before"></label>
   <label>Resized radio <input id="radio-wide-dot" type="radio" checked class="radio w:8 h:8 border-width:2 bg-color:current@::before"></label>
-  <button id="radio-aria-dot" type="button" role="radio" aria-label="ARIA radio" aria-checked="true" class="radio bg-color:current@::before"></button>
+  <button id="radio-aria-dot" type="button" role="radio" aria-label="ARIA radio" aria-checked="true" class="radio bg-color:current@::before bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::before"></button>
+  <button id="checkbox-aria-mark" type="button" role="checkbox" aria-label="ARIA checkbox" aria-checked="true" class="checkbox bg-color:current@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after"></button>
+  <button id="checkbox-aria-mixed" type="button" role="checkbox" aria-label="ARIA mixed checkbox" aria-checked="mixed" class="checkbox bg-color:current@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after"></button>
 </section>
 <section>
   <label>Default <input id="default" type="checkbox" checked class="toggle bg-color:current@::before"></label>
@@ -113,6 +115,9 @@ function checkBrowser() {
   }
 
   if (forcedColors) {
+    check("ARIA radio mark contrasts with its surface", style("radio-aria-dot", "::before").backgroundColor !== style("radio-aria-dot").backgroundColor);
+    check("ARIA checkbox mark contrasts with its surface", style("checkbox-aria-mark", "::after").backgroundColor !== style("checkbox-aria-mark").backgroundColor);
+    check("ARIA mixed mark contrasts with its surface", style("checkbox-aria-mixed", "::after").backgroundColor !== style("checkbox-aria-mixed").backgroundColor);
     check("radio restores native forced-color appearance", style("radio-dot").appearance === "auto" && style("radio-dot", "::before").display === "none");
     check("native checked fallback", style("default").appearance === "auto" && style("default", "::before").display === "none");
     check("native unchecked fallback", style("off").appearance === "auto" && style("off", "::before").display === "none");

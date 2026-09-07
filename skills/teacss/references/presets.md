@@ -35,14 +35,15 @@ Table pinning: `table > section > tr > cell`; borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 
-`focus-proxy` outlines wrappers of directly owned, keyboard-focused native
-fields; dropzone, swap and toggle include it. `overlay-bounds` caps surfaces to the
-viewport and contains scrolling. Popover placements try their side, its flip,
-then `span-all` (possibly overlapping the trigger). `floating-label` keeps text visible and
-unscaled; associate the label and match its background to the input.
-Modal padding is `p:4`, `p:8@sm`; its sticky footer matches. Supply footer
-background and wrapping actions to prevent scrolled-text overlap.
+`focus-proxy` outlines direct native-input keyboard focus; dropzone/swap/toggle include it.
+`overlay-bounds` bounds viewport and scrolling. Popovers try side, flip, then
+`span-all` (may overlap triggers). `floating-label` stays visible/unscaled;
+associate it and match the input background.
+Modal uses `p:4 p:8@sm` with matching sticky-footer offsets. Supply its background
+and wrap actions to avoid overlap.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
+For custom Checkbox/Radio, pair `Canvas` backgrounds with `CanvasText` borders
+and mark backgrounds under `@forced-colors`; keep `forced-color-adjust:auto`.
 
 ### Interaction boundaries
 

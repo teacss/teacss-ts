@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const DOT = "text-color:$color-primary bg-color:currentColor@::before";
+const DOT = "text-color:$color-primary bg-color:currentColor@::before bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::before";
 const TICK = "text-color:$color-primary bg-color:currentColor@::after";
 const ARIA_OPTIONS = ["ARIA option one", "ARIA option two"] as const;
 

@@ -24,21 +24,21 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
-| Colors | 132 initial text scans plus 132 native-field states, select arrows/picker, layered hero, captions, source previews and label roles | R6–R8 and R48–R49 corrected; remaining non-text contrast and body-role checks pending |
+| Colors | 132 text scans, 132 native-field states, 102 checkable marks and targeted forced-color rendering | Normal checkable marks pass; R55 corrects invisible custom marks in forced colors; other non-text/body-role checks remain pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R54 is now fixed and
+Current renewed-scope coverage remains incomplete. R55 is now fixed and
 verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R55 | HIGH | Colors | `stories/shortcuts/components/checkbox.stories.tsx:6`, `radio.stories.tsx:5` | Forced colors turn custom Checkbox/Radio mark fills into their background color, hiding checked/mixed states | Pair consumer-owned Canvas surfaces with CanvasText borders and marks only in forced colors | Preserve visible state while retaining automatic color adaptation and the preset's no-palette boundary |
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
-| R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
@@ -51,7 +51,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R39; their implementation
+The 15-finding table omits the already-resolved R1–R40; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -64,6 +64,34 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R55 follows a rendered non-text check of Checkbox, Radio, Toggle and Rating:
+102 enabled visible marks across light/dark, including pseudo fills and SVG
+strokes. Flat-background alpha compositing gives a minimum WCAG ratio of 3.43
+and minimum APCA magnitude 48.34; none are below 3:1 or the recommended UI 30.
+Evidence: `/tmp/shortcuts-mark-contrast.ts` and its `.log`. This is a core-mark
+pass, not coverage of every non-text component or antialiased edge pixel.
+
+Forced-color inspection then found custom Checkbox and Radio marks painted
+white on white. The checked Checkbox screenshot showed only its empty border.
+The examples now explicitly use system Canvas/CanvasText pairs, following
+[CSS Color Adjustment](https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties).
+No forced-color-adjust opt-out is needed. A preliminary preset-level approach
+was rejected by the existing no-colour guardrail; the final implementation
+keeps all colors in consumer compositions and leaves public source unchanged.
+The new source guardrail fails before the example fix and passes after it.
+
+The existing browser fixture now checks custom Checkbox checked/mixed marks
+as well as Radio fill contrast, rather than geometry alone. It passes in normal
+mode and both emulated forced-color schemes. Storybook confirms contrasting
+marks in both schemes; Space hides the Checkbox mark and ArrowRight deselects
+the first Radio. Light/dark screenshots were inspected. Native input fallback
+and Toggle's outlined thumb remain intact. The external guide documents the
+system pair without increasing its size budget; all 20 skill-reference checks
+pass after condensing existing prose. Actual OS high-contrast themes and reader
+speech are not claimed by browser emulation.
+Full `bun run verify` passes 10,858 tests, zero failures and 14,873 assertions
+across 363 files (`/tmp/forced-mark-verify.log`).
 
 The next package-wide semantic pass inspected all 66 stories in light/dark at
 320px (132 states). No duplicate IDs, unresolved aria-labelledby/describedby/

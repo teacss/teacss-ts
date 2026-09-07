@@ -1118,6 +1118,10 @@ describe("catalogue correctness", () => {
   });
 
   test("native forced-colour fallbacks do not erase custom checked states", () => {
+    const checkboxStory = readFileSync(join(STORIES, "components/checkbox.stories.tsx"), "utf8");
+    const radioStory = readFileSync(join(STORIES, "components/radio.stories.tsx"), "utf8");
+    expect(checkboxStory.includes("bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after")).toEqual(true);
+    expect(radioStory.includes("bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::before")).toEqual(true);
     for (const name of ["checkbox", "radio"]) {
       const body = shortcuts[name] ?? "";
 
