@@ -86,5 +86,5 @@ export const fieldShortcuts: CustomShortcut[] = [
       "translate:[0_calc(-50%_-_0.125em)]@[&:is(:focus-within,:not(:has(>input:placeholder-shown)))_>_span]",
     ],
   ],
-  ["textarea--autosize", ["field-sizing:content", "resize:none", "max-h:50dvh", "overflow-y:auto"]],
+  ["textarea--autosize", ["field-sizing:content", "resize:none@supports(field-sizing:content)", "max-h:50dvh", "overflow-y:auto"]],
 ];

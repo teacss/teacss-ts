@@ -6,6 +6,9 @@ import { presetShortcuts } from "../src";
 
 const markup = `
 <h1>Owned shortcut boundaries</h1>
+<label>Manual textarea <textarea id="textarea-manual" class="textarea" rows="3">Manual resize</textarea></label>
+<label>Autosize textarea <textarea id="textarea-auto" class="textarea textarea--autosize" rows="3">Content resize</textarea></label>
+<label>Consumer resize override <textarea id="textarea-override" class="textarea textarea--autosize resize:vertical">Manual override</textarea></label>
 <div id="carousel-axis-horizontal" class="carousel" style="width:160px;height:80px"><div class="carousel-item" style="width:320px">Horizontal scroll</div></div>
 <div id="carousel-axis-vertical" class="carousel carousel--vertical" tabindex="0" role="region" aria-label="Vertical carousel fixture" style="width:160px;height:80px"><div class="carousel-item" style="height:160px">Vertical scroll</div></div>
 <section><select id="select-self" dir="rtl" class="select"><option>RTL</option></select>
@@ -74,6 +77,9 @@ const markup = `
 function checkBrowser() {
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
   const checks = {
+    textareaManualResize: s("textarea-manual").resize === "vertical",
+    textareaAutosizeResize: s("textarea-auto").resize === (CSS.supports("field-sizing", "content") ? "none" : "vertical"),
+    textareaResizeOverride: s("textarea-override").resize === "vertical",
     carouselHorizontalContainment: s("carousel-axis-horizontal").overscrollBehaviorX === "contain",
     carouselVerticalContainment: s("carousel-axis-vertical").overscrollBehaviorY === "contain",
     carouselVerticalShrink: s("carousel-axis-vertical").minBlockSize === "0px",

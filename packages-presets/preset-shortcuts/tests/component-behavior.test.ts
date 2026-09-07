@@ -19,7 +19,7 @@ async function declarations(input: string, property: string) {
     visit: "Rule",
     enter(rule) {
       const selector = generate(rule.prelude);
-      const scope = this.atrule?.name === "starting-style" ? "@starting-style " : this.atrule?.name === "media" && this.atrule.prelude ? `@media ${generate(this.atrule.prelude)} ` : "";
+      const scope = this.atrule?.name === "starting-style" ? "@starting-style " : (this.atrule?.name === "media" || this.atrule?.name === "supports") && this.atrule.prelude ? `@${this.atrule.name} ${generate(this.atrule.prelude)} ` : "";
       rule.block.children.forEach((declaration) => {
         if (declaration.type === "Declaration" && declaration.property === property) {
           entries.push(`${scope}${selector}{${property}:${generate(declaration.value)}}`);
@@ -32,6 +32,11 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("keeps manual textarea resizing unless content sizing is supported", async () => {
+    expect(await declarations("textarea", "resize")).toEqual([":where(.textarea){resize:vertical}"]);
+    expect(await declarations("textarea--autosize", "resize")).toEqual(["@supports (field-sizing:content) .textarea--autosize{resize:none}"]);
+  });
+
   it("contains carousel scrolling on the active vertical axis", async () => {
     expect(await declarations("carousel", "overscroll-behavior-x")).toEqual([".carousel{overscroll-behavior-x:contain}"]);
     expect(await declarations("carousel--vertical", "overscroll-behavior-y")).toEqual([".carousel.carousel--vertical{overscroll-behavior-y:contain}"]);

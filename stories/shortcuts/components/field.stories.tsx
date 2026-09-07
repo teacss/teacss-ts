@@ -207,7 +207,7 @@ const rows = [
   ]),
   specimenRow("textarea--autosize", [
     {
-      caption: "textarea--autosize \u2014 content-sized with a viewport cap",
+      caption: "textarea--autosize \u2014 content-sized with a viewport cap; manual resize fallback",
       node: (
         <div className="field w:[20rem] max-w:100%">
           <label className={`field-label ${tone.text}`} htmlFor="field-auto">

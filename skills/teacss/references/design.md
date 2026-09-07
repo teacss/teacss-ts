@@ -130,8 +130,8 @@ style, width and color:
   `@contrast-more`; keep structure visible with `border-width:1@forced-colors`.
 - Associate labels/hints. `@user-invalid` / `@peer-user-invalid` follow native
   validation; custom errors need `aria-invalid` and `aria-describedby`.
-- When application CSS clears native control styles, every state including
-  focus must be redrawn. `field-sizing:content` grows a textarea with content.
+- Restyle all states when clearing native styles, including focus.
+  `textarea textarea--autosize` falls back to manual resize without content sizing.
 - Use native `disabled` when appropriate. `aria-disabled` keeps existing
   focusability but requires code to suppress activation and value changes;
   allow Tab/Shift+Tab to leave. See [interaction boundaries](presets.md#interaction-boundaries).

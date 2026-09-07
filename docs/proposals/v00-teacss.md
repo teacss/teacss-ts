@@ -695,6 +695,8 @@ Component modifiers use complete descriptive words after `--`, for example
 remain specific to atomic utility syntax.
 `carousel` contains horizontal scrolling; `carousel--vertical` reuses
 `scroll-y` for vertical containment and block-axis shrinking.
+`textarea--autosize` gates `resize:none` behind `supports(field-sizing:content)`
+so unsupported browsers retain the base textarea's vertical manual resizing.
 Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 

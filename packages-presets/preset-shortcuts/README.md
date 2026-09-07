@@ -206,6 +206,9 @@ belong to atomic utilities; they are not abbreviations for component names.
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
 
+`textarea--autosize` disables manual resizing only when `field-sizing:content`
+is supported; otherwise the base textarea retains vertical manual resizing.
+
 Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow the
 logical inline axis and mirror in RTL.
