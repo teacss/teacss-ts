@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
-| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories | No document overflow in tested states; local-scroll, clipping and long-text classification remain incomplete |
+| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Tested scroll endpoints and Carousel labels are reachable; remaining clipping, long-text and open-state classification is incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
@@ -66,6 +66,42 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The local-clipping follow-up classifies scroll candidates in 13 families:
+commons Layout/Overlay and Calendar, Carousel, Dock, FAB, Frame, Indicator,
+Prose, Stat, Steps, Table and Timeline. At Chromium root32, 320×950px,
+light/dark and reduced motion, the 12 non-Carousel families yield 24 completed
+states, 58 named scroller observations and 60 scroll-axis endpoint checks.
+All measured endpoints are keyboard-reachable, focus-visible matches and
+document overflow is zero. The observations include an incidental Dock code
+listing, so 58 is not a count of distinct public component regions.
+The harness is `/tmp/shortcuts-scroll-reachability.ts`, with results in
+`/tmp/shortcuts-scroll-reachability.log`; these are local audit artifacts,
+not a committed regression suite.
+
+Carousel's two initial cases timed out: rapid repeated arrows interrupt native
+scrolling, and the final CSS snap point need not consume trailing padding.
+The follow-up `/tmp/carousel-settled-reachability.ts` sends individual ArrowRight
+keys and waits for stable scroll positions. Its final light/dark results in
+`/tmp/carousel-settled-reachability-final.log` confirm all 46 label observations
+across ten tracks become fully visible, with focus-visible retained. Oversized
+gesture slides require within-slide panning before the next snap; increasing
+the bounded key count from 12 to 24 reaches every label without changing the
+visibility criterion. Screenshots confirm the final label and focus perimeter.
+This rejects a custom keyboard handler or snap removal for these candidates;
+it does not verify every carousel state or input mode.
+
+The two nested Collapse candidates are closed native disclosure content, not
+inaccessible text. Reloading the root32/320px story reports both descendants
+invisible and `::details-content` hidden. Enter on the outer summary reveals
+the inner summary only; Tab reaches it with visible focus, and Space reveals
+its paragraph. Both texts then report visible, document overflow remains zero,
+and a full-viewport screenshot confirms readable text and the focus perimeter.
+No source change is warranted by this closed-state candidate. Other deliberate
+truncations, remaining local clips and broader open-state coverage stay pending.
+This evidence-only update passes `git diff --check` and `bun run verify`:
+10,880 tests, zero failures and 14,961 assertions across 364 files. The two
+follow-up-owned browser sessions were closed; the user's Storybook is retained.
 
 The new local-clipping screen visits all 66 stories at 320px in Chromium
 root16/root32 (132 states, 4,858 text-node observations). It compares text
