@@ -32,6 +32,13 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("falls back to the full anchor grid only after the requested side and flip fail", async () => {
+    expect(await declarations("popover-content--block-end", "position-try")).toEqual([".popover-content--block-end{position-try:flip-block,span-all}"]);
+    expect(await declarations("popover-content--block-start-inline-end", "position-try")).toEqual([".popover-content--block-start-inline-end{position-try:flip-block,span-all}"]);
+    expect(await declarations("popover-content--inline-start", "position-try")).toEqual([".popover-content--inline-start{position-try:flip-inline,span-all}"]);
+    expect(await declarations("popover-content--inline-end-block-start", "position-try")).toEqual([".popover-content--inline-end-block-start{position-try:flip-inline,span-all}"]);
+  });
+
   it("wraps unbroken step content inside its available column", async () => {
     expect(await declarations("step-content", "overflow-wrap")).toEqual([".step-content{overflow-wrap:anywhere}"]);
   });

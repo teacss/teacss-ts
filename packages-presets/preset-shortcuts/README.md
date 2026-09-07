@@ -203,6 +203,10 @@ Component modifiers use complete, descriptive words such as
 `popover-content--block-start-inline-end`. Standard's compact direction values
 belong to atomic utilities; they are not abbreviations for component names.
 
+Popover placement modifiers try the requested side, its axis flip, then
+`span-all` when neither side fits. The final fallback uses the full anchor grid
+while preserving viewport caps and scrolling; it may overlap the trigger.
+
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
 

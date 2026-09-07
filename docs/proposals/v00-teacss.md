@@ -693,6 +693,9 @@ Component modifiers use complete descriptive words after `--`, for example
 `carousel--vertical`, `sheet--block-start`, and
 `popover-content--block-start-inline-end`; Standard's compact direction values
 remain specific to atomic utility syntax.
+Popover placements keep their requested side and axis-flip fallback, then try
+`span-all` if neither fits. This full anchor-grid fallback may overlap the
+trigger but keeps the existing viewport caps and scroll behavior.
 `carousel` contains horizontal scrolling; `carousel--vertical` reuses
 `scroll-y` for vertical containment and block-axis shrinking.
 `textarea--autosize` gates `resize:none` behind `supports(field-sizing:content)`

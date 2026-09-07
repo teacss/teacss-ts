@@ -42,7 +42,8 @@ zero padding; supply thumb fill (`bg-color:current@::before`), labels, and inter
 
 `focus-proxy` outlines wrappers of directly owned, keyboard-focused native
 fields; dropzone, swap and toggle include it. `overlay-bounds` caps surfaces to the
-viewport and contains scrolling. `floating-label` keeps text visible and
+viewport and contains scrolling. Popover placements try their side, its flip,
+then `span-all` (possibly overlapping the trigger). `floating-label` keeps text visible and
 unscaled; associate the label and match its background to the input.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 

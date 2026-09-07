@@ -20,8 +20,8 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
-| Accessibility | Crossfade motion, toggle ownership, textarea enhancement, seven scroll surfaces | Native keyboard/focus paths checked; carousel/crossfade reduced-motion emulated; broader state review pending |
-| Layout | Shared slots/scroll axes, 132 normal-font and 132 large-font visits, prose and calendar | Calendar clipping fixed; remaining large-font candidates need classification |
+| Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
+| Layout | Shared slots/scroll axes, whole-story scans, prose/calendar, alert/toolbar/input shells and all popover placements | R9–R13 corrected; remaining large-font candidates and other open overlays need classification |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
 | R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
 | R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
@@ -55,6 +56,43 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R13's live large-font popover measured y=721px and bottom=1375px in an 850px
+viewport, despite viewport-relative height caps. Escape returned focus, but
+the focused Close button was outside the visible viewport. A temporary story
+override established that an additional `span-all` fallback contains the
+panel (y=180px, bottom=834px) and Close (bottom=801px); the override was then
+removed and the behavior implemented in all twelve public placement modifiers.
+The requested side and existing flip retain priority. The fallback can overlap
+the trigger, an intentional tradeoff only when both side placements fail.
+This uses the full anchor grid defined by the
+[CSS Anchor Positioning specification](https://www.w3.org/TR/css-anchor-position-1/),
+not JavaScript repositioning or a replacement for native Popover behavior.
+The emitted-CSS regression failed first, then all 25 component-behavior tests
+passed. The source-generated `tests/popover-browser.ts` fixture checks all
+12 placements at 320/1280px, LTR/RTL and a 32px root font: all 48 cases kept
+the popup and Close within bounds, closed with Escape and returned focus to
+Open. Twenty-four cases required internal scrolling. The published guide,
+package README and current contract record the extra collision fallback.
+Four compact-content checks at 1280px and 16px root font confirm the requested
+block-start, block-end, inline-start and inline-end sides still win when they
+fit, each with an 8px gap from its anchor.
+The first tall fixture let its minimum-height paragraph shrink and overlap
+Close; that fixture error was corrected by disabling direct-child shrinking.
+All 48 checks were repeated after waiting for the native toggle focus handler,
+now also checking paragraph/button non-overlap. All passed. This explicit
+readiness gate supersedes measurements taken before the toggle event settled.
+Full `bun run verify` passed with 10,833 tests and zero failures. Storybook was
+restarted after the package build to invalidate its cached preset output.
+The refreshed live story uses `flip-block, span-all` without a story override;
+both themes place its bottom at 834px and Close at 801px inside the 850px
+viewport, matching the source fixture's containment behavior.
+
+The post-R12 large-font initial-state scan repeated all 132 story/theme visits
+with no uncaught page errors. Its descendant candidates still include
+intentional scroll surfaces and unresolved examples; the scan does not prove
+open-state containment, as R13 demonstrates. Continue classifying those cases
+instead of treating a clean document width as full interface approval.
 
 R11 was reproduced and visually inspected in the vertical formatting example:
 Bold and Italic exceeded the available row, while Underline itself was wider
