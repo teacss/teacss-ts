@@ -1,12 +1,13 @@
 # Shortcuts interface review
 
-## 2026-09-07 renewed full-package optimization — in progress
+## 2026-09-07 renewed full-package optimization — awaiting platform verification
 
 The new request covers all current Shortcuts code, not only the previous
 review's 62 stories. Current inventory: 71 source files and 66 Storybook
 exports. The historical approval below is evidence for its recorded revision,
-not approval of the renewed scope. No public renames, palette defaults or new
-dependencies are implied by this optimization.
+not approval of the renewed scope. The later, explicitly requested collection
+renames are incorporated below; no other public renames, palette defaults or
+new dependencies are implied by this optimization.
 
 Work proceeds through commons and shared contracts; controls and stateful
 components; overlays/navigation; content/layout/prose; then package-wide
@@ -32,17 +33,42 @@ uninspected current surfaces remain pending, not implicitly clear.
 This ledger supersedes dated statements such as “open-state colors pending”
 inside the chronological evidence below. It does not supersede their measured
 limits or turn an earlier historical approval into current approval. Inventory
-was rechecked at `48f77e53`: 71 source files and 66 story files, with a clean
+was rechecked at `c5e1f861`: 71 source files and 66 story files, with a clean
 worktree before this evidence update.
 
 | Requirement | Current evidence | Remaining acceptance work |
 | --- | --- | --- |
-| TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; full gate at `48f77e53` passes 10,887 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
+| TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; rename-only source comparison and full gate at `c5e1f861` pass 10,889 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
 | Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
 | Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; current 132-state text scan and complete original-candidate classification below | Recorded initial clipping reconciliation is complete; preserve separate opened-state evidence and revalidate affected paths after further changes |
 | Color and state meaning | Initial/opened text, checkable marks, forced-color selection, identifying-edge/ink classification and 24 rendered native/ring/proxy focus samples | Recorded color follow-through is complete; revalidate affected colors/states after changes. This is not certification of arbitrary consumer palettes or every anti-aliased pixel |
 | Motion | Full reduced-motion screening plus the concrete reversal paths above, including the final 42 control/icon states and six live Tooltip/Toast paths | Listed motion follow-through is complete; revalidate affected paths only if their motion or state source changes |
-| Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
+| Final integration | Diff/coverage reconciliation incorporates `c5e1f861`; build, tests, packaging, examples and guide checks pass | Record platform verification outcomes; rerun affected checks if those reveal a source change. No full-package approval yet |
+
+### Platform acceptance — not verified
+
+The current environment returns `false` for System Events UI automation
+availability, and no VoiceOver process is running. Native app control also
+timed out; that timeout's cause is not established. Browser accessibility-tree
+output is available, but is not evidence of actual speech or OS popup behavior.
+Do not silently grant system permissions or substitute DOM-only results here.
+
+After the user enables the required access and authorizes temporary VoiceOver
+use, or supplies a manual test record, complete these paths in the current
+Storybook. Record OS/browser/screen-reader versions, observed speech, input
+steps and pass/fail; restore any temporary settings changed for testing.
+
+| Path | Required observation |
+| --- | --- |
+| Checkbox, Radio, Toggle and Rating | Name, role and current state/value are announced; native Space/arrows update the announced state, with disabled controls identified appropriately |
+| Field | Focusing Email reads its label and associated hint; the invalid-field example exposes its error and invalid state |
+| Modal and Sheet | Opening identifies the dialog and focused control; background content is unavailable during modal use; closing returns to the trigger |
+| Toast | Activate Show notification, dismiss, then activate again: Message sent successfully is announced on both appearances; opening does not steal focus |
+| Select | Open the ordinary Browser native picker, select a different option, reopen and cancel; inspect popup text and focus return. Repeat the available customizable/RTL paths, including disabled-option exclusion and form reset |
+| Color input and file input | Open the actual system dialog, cancel without changing the value, then confirm a selection; verify focus returns, the chosen color text/file name updates, and picker UI remains operable |
+
+Until these observations are recorded, the whole-package verdict remains
+unapproved. The table specifies missing evidence, not newly discovered defects.
 
 ### Findings
 
@@ -83,6 +109,27 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The collection rename at `c5e1f861` is incorporated into this review:
+`avatar-group`, `stat-group`, `kbd-group`, `tab-group` and `step-group`, with
+their renamed modifiers and no plural aliases. Source comparison verifies
+the five component files differ only by the requested class/selector tokens;
+declarations and interaction ownership are unchanged. The migration mapping
+is maintained in [Shortcut collection naming](shortcut-group-naming.md).
+Historical measurements below retain the names used at their recorded revision.
+
+The renamed paths pass 175 focused tests (1,319 assertions), plus WebKit
+light/dark checks for all five stories: 40 group observations across ten
+page states. Flex/grid layout, stat/step direction variants and Kbd's 4px
+gap remain intact; old collection classes are absent. Tab Home/End selection
+passes in both themes. The initial display assertion incorrectly assumed
+inline-flex could not compute to flex when blockified; the corrected check
+accepts the corresponding inline/blockified display forms. The full gate
+passes 10,889 tests, zero failures and 14,993 assertions across 364 files.
+Artifacts: `/tmp/group-naming-targeted.log`, `/tmp/group-naming-browser.log`
+and `/tmp/group-naming-verify-final.log`. The guide-size failure was fixed by
+compacting wording, not increasing its budget. No additional source change
+is indicated by this final reconciliation.
 
 Composite identifying-ink follow-through at `1df5837d` visits all 66 stories
 in light/dark Chromium root32 (132 initial states). The action-owner query
