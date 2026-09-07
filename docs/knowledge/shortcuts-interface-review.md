@@ -67,6 +67,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+The complementary open-color check covers Project actions, Floating panel,
+native Dropdown popover, live Toast and live FAB in both themes at Chromium
+root32/320×950 with reduced motion (ten opening paths). The Dropdown sample
+also includes its five already-open placement/branch companions; Toast's
+placement samples are included alongside its live notification. Visible
+`aria-hidden` notification text is measured rather than skipped as though
+hidden CSS. Text pairs measure APCA magnitude 104.53 in light and 96.02 in
+dark, exceeding the body floor of 75 and label floor of 60. FAB's three
+currentColor SVG icons per theme measure at least 70.23 APCA and 4.76:1 WCAG,
+above non-text floors of 30 and 3:1; their computed stroke equals color and
+fill is none. No unresolved compositing pairs were returned. These states
+need no palette changes. Repeating the ten paths with Chromium forced colors
+returns no uncertain pairs or failures: measured foreground/background pairs
+are system black/white (21:1; APCA magnitude at least 106.04). The forced FAB
+screenshot retains distinct plus, pencil and close glyphs with outlined
+buttons. This is emulation evidence, not OS high-contrast certification, and
+does not cover gradients, focus-border contrast or antialiased edge pixels.
+
 R63 open-state follow-up finds the same secondary/body-role mismatch in
 Modal, Popover and Sheet descriptions. At root32/320px the actual opened
 dark surfaces paint these explanatory paragraphs at APCA magnitude 61.63
