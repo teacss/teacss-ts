@@ -20,7 +20,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
-| Accessibility | Crossfade markup/motion, direct-input toggle ownership, textarea progressive enhancement | Toggle keyboard path verified; autosize fallback is feature-gated; reduced-motion emulation pending |
+| Accessibility | Crossfade motion, toggle ownership, textarea enhancement, seven scroll surfaces | Native keyboard/focus paths checked; carousel/crossfade reduced-motion emulated; broader state review pending |
 | Layout | Crossfade shared grid slot, carousel active axis, textarea content growth | 20px slot retained at 320px; vertical containment and textarea growth verified |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
@@ -80,6 +80,29 @@ Follow-through found that the existing Storybook process retains cached preset
 styles across source changes. The scan therefore describes the running preview,
 not proof that every current-source fix was loaded. Refresh the preview process
 before final current-revision runtime approval.
+
+After rebuilding and restarting Storybook at `36e15adb`, all 132 theme/320px
+visits were repeated with the same readiness gates: 66 stories, no theme
+mismatches, no document overflow and no uncaught page errors. The steps
+specimens now compute `overflow-wrap:anywhere`; the long-token specimen's
+client and scroll widths both equal 222px. Seven intentional scroll surfaces
+remain in the descendant-geometry list, with steps removed.
+
+Native Tab traversal reached indicator positions, release timeline, pinned
+column table, commons scroll-x, vertical Chinese prose and carousel's Next
+slide button, all with `outline:auto`. ArrowRight increased each region's
+scrollLeft; Enter advanced the carousel. Tabs' End key selected Settings,
+scrolled its tab list 36px and left the focused tab entirely within 320px
+(right edge 269.97px). This proves these paths in the tested Chromium, not
+every engine or assistive technology. No scroll-layout rewrite is warranted
+for these seven surfaces.
+
+Runtime reduced-motion emulation also verifies carousel tracks use
+`scroll-behavior:auto`, the vertical track retains y-axis containment, and
+both icon-crossfade layers have `transition-duration:0s`, `scale:none` and
+`filter:none` while retaining opposite opacity states. Full-package contrast,
+zoom and remaining state review are still pending. The two isolated browser
+sessions were closed; refreshed Storybook remains running for the user.
 
 R5 was reproduced in the steps story: the long-token vertical specimen has a
 222px client width and 321px scroll width; a screenshot shows text extending
