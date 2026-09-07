@@ -3,7 +3,7 @@ import { useState } from "react";
 import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const CONTROL = `btn ${SURFACE} bg-color:$color-secondary@aria-pressed`;
+const CONTROL = `btn ${SURFACE} bg-color:$color-secondary@aria-pressed p-x:1@max-sm`;
 
 function Formatting({ title, vertical = false, rtl = false, narrow = false }: { title: string; vertical?: boolean; rtl?: boolean; narrow?: boolean }) {
   const [bold, setBold] = useState(false);
@@ -14,7 +14,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
     <fieldset className={`m:0 p:0 border-width:0 min-inline-size:0 max-w:100% ${narrow ? "w:[14rem]" : "w:[24rem]"}`} dir={rtl ? "rtl" : "ltr"}>
       <legend className="sr-only">{title}</legend>
       <div className={`toolbar ${vertical ? "toolbar--vertical" : ""} ${SURFACE}`} onFocusCapture={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
-        <div className="toolbar-group">
+        <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>
           <button aria-pressed={bold} className={CONTROL} onClick={() => setBold(!bold)} type="button">
             {rtl ? "عريض" : "Bold"}
           </button>
@@ -23,7 +23,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
           </button>
         </div>
         <span aria-hidden="true" className="toolbar-separator border-color:$color-border" />
-        <div className="toolbar-group">
+        <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>
           <button aria-pressed={underline} className={CONTROL} onClick={() => setUnderline(!underline)} type="button">
             {rtl ? "تسطير" : "Underline"}
           </button>
@@ -43,7 +43,7 @@ const rows = [
   ]),
   specimenRow("vertical", [
     {
-      caption: "toolbar · toolbar--vertical — Groups stack; the direct separator becomes a horizontal rule.",
+      caption: "toolbar · toolbar--vertical — Groups stack; this example lets controls wrap within each group when space is limited.",
       node: <Formatting title="Vertical formatting" vertical />,
     },
   ]),

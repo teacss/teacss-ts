@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
 | R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
 | R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
 | R8 | MEDIUM | Colors | `stories/shortcuts/components/{frame,hero,indicator,mockup}.stories.tsx` | Readable labels and hero descriptions use secondary ink on muted surfaces, magnitude about 59.35 | Use existing foreground ink for these surfaces | Improve meaningful text without recoloring structural shortcuts or global tokens |
@@ -53,6 +54,27 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R11 was reproduced and visually inspected in the vertical formatting example:
+Bold and Italic exceeded the available row, while Underline itself was wider
+than the frame. The corrected vertical example measures matching 190px
+client/scroll widths in both themes at 320px with a 32px default font; at
+1280px those widths both measure 768px. Native Tab traversal through horizontal,
+vertical, Arabic RTL, narrow and nested examples recorded 22 button focus
+visits, all fully inside their nearest toolbar with `outline:auto`.
+The after screenshot confirms that vertical buttons wrap intact. Horizontal
+groups retain scrolling and the existing consumer-owned focus handler.
+The source regression failed first, then passed with the four story audits.
+Full `bun run verify` passed: 10,831 tests, zero failures, 14,726 assertions
+across 362 files.
+
+The next confirmed unresolved large-font finding is the URL-slug input-shell
+example in `stories/shortcuts/components/field.stories.tsx`: at 320px with a
+32px root, the shell has 188px client width and 353px scroll width, while its
+native input computes to zero width. The screenshot shows the prefix and
+divider but not the editable text or suffix. The block-affix textarea also
+has 330px scroll width inside its 188px shell and needs follow-through.
+Do not treat the field family as cleared by normal-font document widths.
 
 R10 follow-through reproduces the action alert at 320px with a 32px default
 font: its columns were `32px 0px 356.344px`, with the button beyond the viewport.
