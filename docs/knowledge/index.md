@@ -30,6 +30,9 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 ## Workflow evidence
 
+- [Astra shortcut extraction review](astra-shortcuts-extraction-review.md):
+  source coverage, landed extractions and consumer-owned differences.
+
 - [History-to-skills review](history-to-skills-review.md): repeated decisions,
   reuse boundaries, verification gaps, and the three prioritized practices.
 
