@@ -20,12 +20,29 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
-| Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
-| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Tested scroll endpoints and Carousel labels are reachable; remaining clipping, long-text and open-state classification is incomplete |
+| Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure/names and recorded overlay focus paths pass; screen-reader speech and OS-native picker coverage remain unverified |
+| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Recorded reflow repairs and tested scroll endpoints pass; reconcile residual clipping candidates against their individual follow-ups before approval |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
-| Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
-| UI | Shared motion source, 198 reduced-motion initial states, 30 opened overlay paths, Checkbox slow replay/rapid reversal and Calendar state checks | R75 removes delayed checkbox drawing; sampled reduced-motion styles pass; normal-motion interruption coverage for other components remains incomplete |
+| Colors | Initial text/native-field scans; checkable marks; forced-color state cues; 18 Modal/Popover/Tooltip/Sheet and ten Dropdown/Toast/FAB opening paths in both themes | Recorded text-role findings are fixed, including opened reading paragraphs. Remaining work is non-text boundary/focus classification, not a repeat of the completed open-text scan |
+| UI | 198 reduced-motion initial states, 30 opened paths, 21 Modal/Sheet reversals, nine Toggle/Collapse paths, 12 Filter page states and 36 Swap paths; Checkbox slow replay | R75 now covers Checkbox, Filter and default Swap feedback. Sampled reversal/reduced-motion behavior passes; the remaining normal-motion families are listed below |
+
+### Current acceptance ledger
+
+This ledger supersedes dated statements such as “open-state colors pending”
+inside the chronological evidence below. It does not supersede their measured
+limits or turn an earlier historical approval into current approval. Inventory
+was rechecked at `48f77e53`: 71 source files and 66 story files, with a clean
+worktree before this evidence update.
+
+| Requirement | Current evidence | Remaining acceptance work |
+| --- | --- | --- |
+| TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; full gate at `48f77e53` passes 10,887 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
+| Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
+| Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; vertical wheel boundary check below | Reconcile the recorded local-clipping candidates with their individual resolutions; preserve the distinction between initial scans and opened-state checks |
+| Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans recorded above | Finish enabled-control boundary and focus-perimeter classification outside the already-measured Range/FAB/checkable pairs; decorative separators are not automatically control boundaries |
+| Motion | Full reduced-motion screening plus the concrete reversal paths above | Normal-motion follow-through for live Tooltip/Toast, Radio/Rating, Tree and standalone icon-crossfade; native instantaneous disclosures need no invented animation |
+| Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
 
 ### Findings
 
@@ -66,6 +83,19 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Vertical `scroll-y` wheel containment is exercised in Chromium root32 and
+Firefox/WebKit root16 at 320×950. Browser mouse-wheel input moves the inner
+region from 0 to its maximum (434px / 218px / 218px), then back to 0. Three
+additional -600px wheel inputs over the top boundary leave outer scrollY
+unchanged at 2856 / 622 / 622. Moving the pointer outside and sending -600px
+changes outer scrollY to 2256 / 22 / 22, proving that the outer page could
+scroll in that direction. The initial bottom-boundary observation alone was
+inconclusive because the outer page was already at its bottom. All engines
+compute `overscroll-behavior-y:contain`; no source change is warranted.
+Evidence: `/tmp/layout-wheel-final-{field-label-wrap,status-bars-firefox,status-bars-webkit}.log`.
+This verifies browser wheel-event routing, not physical trackpad momentum,
+horizontal chaining against a scrollable outer fixture, or OS rubber-banding.
 
 Swap reversal checks cover six paths in Chromium, Firefox and WebKit, each in
 normal and reduced motion (36 path states). Native Space reverses subscription,
