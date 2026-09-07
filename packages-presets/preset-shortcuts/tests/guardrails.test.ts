@@ -930,6 +930,10 @@ describe("catalogue correctness", () => {
     expect(story).not.toContain("function Step");
     expect(story).not.toMatch(/<Step\b/u);
     expect(story).toContain('aria-current={current ? "step" : undefined}');
+    expect(story.includes('{current && <span className="text-caption font-weight:4x">({currentLabel})</span>}')).toEqual(true);
+    expect(story.includes('currentLabel = "Current"')).toEqual(true);
+    expect(story.includes('currentLabel: "الحالية"')).toEqual(true);
+    expect(story.includes('dir="rtl" lang="ar"')).toEqual(true);
     expect(story).toContain('<span aria-hidden="true" className={CONNECTOR} />');
   });
 

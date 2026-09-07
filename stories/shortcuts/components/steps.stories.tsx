@@ -4,14 +4,16 @@ import preview from "#.storybook/preview";
 const UPCOMING_MARKER = "bg-color:$color-background text-color:$color-muted-foreground border-color:$color-border";
 const CONNECTOR = `step-connector ${tone.line}`;
 
-function renderStepItem({ body, current, index, label }: { body: string; current?: boolean; index: number; label: string }) {
+function renderStepItem({ body, current, currentLabel = "Current", index, label }: { body: string; current?: boolean; currentLabel?: string; index: number; label: string }) {
   return (
     <li aria-current={current ? "step" : undefined} className="step" key={index}>
       <div className="step-row">
         <span aria-hidden="true" className={CONNECTOR} />
         <span className={`step-marker ${current ? tone.solid : UPCOMING_MARKER}`}>{index}</span>
         <div className="step-content">
-          <strong className="step-title text-color:$color-foreground">{label}</strong>
+          <strong className="step-title text-color:$color-foreground">
+            {label} {current && <span className="text-caption font-weight:4x">({currentLabel})</span>}
+          </strong>
           <p className="text-caption text-color:$color-muted-foreground">{body}</p>
         </div>
       </div>
@@ -59,8 +61,8 @@ const rows = [
     {
       caption: "dir=rtl — Logical alignment and connectors mirror with document direction",
       node: (
-        <ol className="steps steps--vertical" dir="rtl">
-          {renderStepItem({ body: "مسودة", current: true, index: 1, label: "البدء" })}
+        <ol className="steps steps--vertical" dir="rtl" lang="ar">
+          {renderStepItem({ body: "مسودة", current: true, currentLabel: "الحالية", index: 1, label: "البدء" })}
           {renderStepItem({ body: "مراجعة المحتوى", index: 2, label: "المراجعة" })}
         </ol>
       ),

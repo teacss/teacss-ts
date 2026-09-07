@@ -35,7 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5` | Forced colors erase the selected Join fill and current-page surface/shadow, leaving controls visually identical to siblings | Underline the pressed Join label in every appearance and the current page in forced colors | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
+| R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5`, `steps.stories.tsx:7` | Forced colors erase selected Join, Pagination and Steps color cues, leaving their markers visually identical to siblings | Underline pressed Join and forced-color current-page labels; add visible Current text to the current step, localized in the Arabic example | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
 | R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
 | R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
 | R57 | HIGH | Accessibility | `stories/shortcuts/components/status.stories.tsx:7` | Colored status dots expose names only to assistive technology | Add visible state labels; hide redundant decorative dots from assistive technology | Make meaning available without color perception, including replica and avatar examples |
@@ -66,6 +66,27 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Steps extends R67: its numbered markers become identical in forced colors.
+The consumer helper now renders Current beside the active title while retaining
+`aria-current="step"`; the Arabic specimen supplies its own label and `lang="ar"`.
+Public Steps classes, palette ownership and native scrolling are unchanged.
+The direct guardrail regression failed before implementation and now passes:
+`bun test packages-presets/preset-shortcuts/tests/guardrails.test.ts` reports
+123 passing tests and 1,127 assertions.
+
+The Dock/Navbar/Steps browser harness completed 96 family states: three families
+at 320/1280px, light/dark and normal/forced colors in Chromium, Firefox, WebKit
+and Chromium root32. All have zero document overflow and visible keyboard focus.
+Dock's reserved bottom padding matches its rendered height. Dock and Navbar
+retain current-item weight 500 versus ordinary-item weight 400, so no additional
+decoration was added. Steps exposes four current labels, none on other steps;
+overflowing horizontal sequences scroll with ArrowRight. Narrow forced-color
+and large-text screenshots were inspected. Root32 is not browser zoom and
+forced-color emulation is not an OS accessibility certification.
+Full `bun run verify` passes with 10,874 tests, zero failures and 14,934
+assertions across 364 files. Only this audit's four browser sessions were closed;
+the user's Storybook server and tabs were preserved.
 
 Navigation selection review inspects public Tabs, Pagination, Join and Listbox
 definitions and their consumer examples. Join's Week/Day/Month become identical
