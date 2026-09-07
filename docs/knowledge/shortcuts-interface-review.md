@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
-| Layout | Shared slots/scroll axes, whole-story scans, prose/calendar, alert/toolbar/input shells and all popover placements | R9–R13 corrected; remaining large-font candidates and other open overlays need classification |
+| Layout | Shared slots/scroll axes, whole-story scans through R25, prose/calendar, control shells, navigation and popover placements | R9–R25 implemented and individually checked; 21 large-font scan candidates still require classification, not all are defects |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
@@ -60,6 +60,33 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+Post-R25 scan checkpoint (revision `81ad8693`): the existing runtime scanner
+completed 132 observations at each of root16 and root32: all 66 stories in
+both light and dark themes, viewport 320×850. Both sets have zero captured
+`pageerror` events and zero document-level horizontal overflow. This does not
+prove descendant containment: the scanner reports only the first five
+right-edge candidates, excludes absolute/fixed elements and source previews,
+and does not detect left-edge clipping, overlap or hidden ancestor content.
+Root32 is a browser default-font preference, not browser-menu zoom.
+
+Root16 flags eight stories: layout, carousel, indicator, prose, stat, table,
+timeline and tooltip. Root32 flags 21: control, layout, calendar, carousel,
+divider, fab, indicator, join, loading, otp, progress, prose, rating, select,
+stat, steps, table, tabs, timeline, toolbar and tooltip. Control/layout are
+commons; the rest are components. These are investigation candidates rather
+than 21 new findings: deliberate scrolling diagrams and previously verified
+scroll surfaces remain in the list. Calendar's previous keyboard-scroll
+evidence is retained; its flag alone does not justify compressing its grid.
+
+A fresh light-theme root32 inspection of `.join` at this viewport measured
+the Day/Week/Month group at 378.59px, the USD/input group at 430.77px and the
+responsive action group at 450.86px, with the latter starting at −65.42px.
+The mixed Search group has 190px client width and 200px scroll width, and
+its input is only 50px wide. The next implementation step is to verify and
+repair these example compositions while preserving welded direct-child
+edges and consumer-owned direction. This checkpoint is evidence collection,
+not a claim that Join or the remaining package scope has been fixed.
 
 R24's before screenshot at 320px/root32 shows Disabled and only part of
 Aria-disabled, with Enabled outside the frame. The bar has 188px client width
