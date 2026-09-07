@@ -822,8 +822,9 @@ describe("catalogue correctness", () => {
 
   test("six-digit OTP specimens fit narrow content without changing default cell sizes", () => {
     const story = readFileSync(join(STORIES, "components/otp.stories.tsx"), "utf8");
-    expect(story.includes('className="otp gap:1 gap:2@sm"')).toEqual(true);
-    expect(story.includes("otp-slot w:7 h:7 w:8@sm h:8@sm")).toEqual(true);
+    expect(story.includes('className="otp gap:1px gap:2@sm"')).toEqual(true);
+    expect(story.includes('const CELL = "otp-slot min-w:[24px] flex-shrink:1"')).toEqual(true);
+    expect(story.includes("${CELL} w:7 h:7 w:8@sm h:8@sm")).toEqual(true);
     expect(shortcuts["otp-slot"]?.includes("w:9 h:9 w:8@sm h:8@sm")).toEqual(true);
   });
 

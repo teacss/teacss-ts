@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R33 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx` | Six input cells need 416px in 190px; four-cell examples also overflow | Let example cells shrink inline above a 24px floor, bound wrappers and compact the six-digit separator/gaps | Keep every digit visible without shrinking text or input height, changing sequence or adding application logic |
 | R32 | HIGH | Layout | `stories/shortcuts/components/indicator.stories.tsx` | RTL targets extend to −112/432px; hanging marks clip and cover action text | Reserve edge space, bound/wrap marks and targets, grow labels and wrap RTL rows | Preserve visible status association and logical anchoring without changing public placement rules |
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
 | R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
 | R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
-| R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R17; their implementation
+The 15-finding table omits the already-resolved R1–R18; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R33: the six-digit input row had 190px client width and 416px scroll width at
+320px/root32. Consumer examples now permit inline shrinking with a 24px floor,
+retain their font sizes/heights and bound wrapper widths. Narrow six-digit
+spacing is 1px and the decorative separator is 0.5rem. Its six cells measure
+28×56px with the original 36px type; all digits are visible in the screenshot.
+All six OTP groups have matching client/scroll widths in both themes at
+320/1280px and root16/root32. Normal first-row cells remain 28/32px squares;
+wide root32 restores 64px squares. The narrow adaptive cells intentionally
+become rectangular rather than clipping enlarged text; the caption states
+width adaptation rather than promising square cells at every size.
+All eight native inputs are reached by Tab in both themes with `outline:auto`
+and horizontal containment. Home then Shift+End selects the first digit;
+inserting `98` leaves `9` under native maxlength=1. The one-time-code attribute
+is preserved. This is text insertion, not an OS clipboard or autofill test;
+multi-cell paste distribution and automatic advancement remain app-owned and
+are not implemented by this specimen. Within RTL, OTP digit x positions still
+increase in DOM order while the comparison row runs in reverse. Public OTP
+defaults remain unchanged. The revised regression failed before the fix.
+Full `bun run verify` passed: 10,847 tests, zero failures, 14,821 assertions.
 
 R32 reserves inline margins around ordinary indicator examples and wraps the
 RTL row. Targets use available width and minimum heights; the Notifications
