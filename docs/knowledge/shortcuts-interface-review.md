@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R32 | HIGH | Layout | `stories/shortcuts/components/indicator.stories.tsx` | RTL targets extend to −112/432px; hanging marks clip and cover action text | Reserve edge space, bound/wrap marks and targets, grow labels and wrap RTL rows | Preserve visible status association and logical anchoring without changing public placement rules |
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
 | R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
 | R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
-| R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R16; their implementation
+The 15-finding table omits the already-resolved R1–R17; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R32 reserves inline margins around ordinary indicator examples and wraps the
+RTL row. Targets use available width and minimum heights; the Notifications
+button wraps with top clearance for its New mark. Marks use bounded max-content
+width, smaller inline padding, wrapping and minimum heights. Early iterations
+exposed fixed-height badge overflow and label overlap; both received failing
+guardrails before correction. At 320px/root32 all seven ordinary targets are
+142px wide. In both themes at 320/1280px and root16/root32, marks have no
+internal overflow, remain inside the viewport and do not intersect the target
+text range. RTL end marks remain centered on the target's left edge; centered
+marks remain at half its width. The responsive inline mark moves from start
+to end at md. Fixed-width surface dimensions are retained where space permits. The nine-position scroll
+diagram keeps its fixed geometry and placements. Public indicator classes,
+accessible names and hidden decorative status semantics remain unchanged.
+Native Tab reaches Inbox, Notifications and Indicator positions with visible
+focus; ArrowRight moves the diagram 40px. The final RTL screenshot retains
+complete single-line mark labels. Full `bun run verify` passed: 10,847 tests,
+zero failures, 14,820 assertions. Fresh post-build loading has no page errors.
 
 R31 at 320px/root32: the disclosure trigger measured 332.34px. Pointer-demo
 text needed 1264px in a 414px-high frame, and Edit draft began at −16.39px.

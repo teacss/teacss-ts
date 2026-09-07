@@ -1213,6 +1213,11 @@ describe("catalogue correctness", () => {
 
   test("indicator specimens associate visible status with their targets", () => {
     const story = readFileSync(join(STORIES, "components/indicator.stories.tsx"), "utf8");
+    expect(story.includes("max-w:[calc(100%_-_1.5rem)] m-x:3 m-y:2")).toEqual(true);
+    expect(story.includes("w:max max-w:[3.5rem] p-x:0.5 white-space:normal overflow-wrap:anywhere")).toEqual(true);
+    expect(story.includes("h:auto h:auto@sm min-h:5.5 min-h:4.5@sm")).toEqual(true);
+    expect(story.includes("p-x:2 p-t:4 p-b:2")).toEqual(true);
+    expect(story.includes('className="hstack flex-wrap:wrap max-w:100% gap:4" dir="rtl"')).toEqual(true);
 
     expect(story).toContain("const POSITIONS =");
     expect(story).not.toContain("CORNERS");
