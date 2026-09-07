@@ -1,6 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const controlShortcuts: CustomShortcut[] = [
+  ["choice-marker", ["inline-centered", "transition-opacity", "flex-shrink:0", "w:4", "h:4", "opacity:0", "pointer-events:none", "opacity:100@[:where([aria-current=true])_>_&]"]],
   ["control-icon", ["w:4.5@[:where(&)_:where(svg)]", "h:4.5@[:where(&)_:where(svg)]", "flex-shrink:0@[:where(&)_svg]", "pointer-events:none@[:where(&)_svg]", "w:4@[:where(&)_:where(svg)]@sm", "h:4@[:where(&)_:where(svg)]@sm"]],
   ["control-disabled", ["pointer-events:none@disabled", "opacity:64@disabled", "opacity:64@aria-disabled"]],
   ["field-disabled", ["opacity:64@disabled", "cursor:not-allowed@disabled", "opacity:64@aria-disabled", "cursor:not-allowed@aria-disabled"]],

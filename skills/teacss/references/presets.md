@@ -48,6 +48,10 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`choice-marker` reserves an in-flow icon slot, visible only under a direct
+`aria-current="true"` parent. Supply the icon and `aria-hidden="true"`; state
+and palette stay consumer-owned. It is not the positioned `menu-indicator`.
+
 `color-input` styles native `input[type="color"]` and its engine swatches;
 default size is 36px below `sm`, 32px above (default spacing). Supply a label,
 value handling and surface colors. Keep native focus/picker; override both

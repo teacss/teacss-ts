@@ -36,6 +36,12 @@ fields: prose uses a private rule to keep descendant scope and ordering intact.
 
 ### Reusable focus, disclosure and field fragments
 
+`choice-marker` reserves a 16px in-flow icon slot at default spacing, revealed
+only by its direct parent's `aria-current="true"`. It includes a reduced-motion
+safe opacity transition, not selection logic or a palette. Supply an icon and
+`aria-hidden="true"` on the decorative marker. Unlike `menu-indicator`, it is
+not absolutely positioned and does not read `aria-checked`.
+
 `color-input` styles native `input[type="color"]`: a 36px square below `sm`,
 32px above it at the default spacing, with 4px padding and rounded engine
 swatches. It retains native appearance, focus, picker and disabled behavior;
@@ -380,7 +386,7 @@ Commons:
 ```txt
 accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset
 chevron       chevron-up chevron-down chevron-left chevron-right
-control       control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
+control       choice-marker control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
 layout        hstack inline-hstack vstack centered inline-centered scroll-x scroll-y
 overlay       overlay-bounds
 reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio

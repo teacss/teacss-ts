@@ -756,6 +756,11 @@ empty, filled, and disabled states, move without scaling the text, and hide
 placeholder text until focus. Palette and positioning policies remain
 application-owned.
 
+`choice-marker` in commons/control reserves an in-flow 16px icon slot, revealed
+only by its direct parent's `aria-current="true"`, with a reduced-motion-safe
+opacity transition. State, icon and palette stay consumer-owned; it does not
+replace the absolutely positioned, `aria-checked`-driven `menu-indicator`.
+
 `color-input` provides the native color input shell (36px/32px at default
 spacing below/above `sm`) with separate WebKit and Gecko swatch styling.
 Native appearance, focus and picker semantics remain intact; consumers own

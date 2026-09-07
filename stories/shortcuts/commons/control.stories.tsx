@@ -1,5 +1,6 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
-import { SettingsIcon } from "lucide-react";
+import { CheckIcon, SettingsIcon } from "lucide-react";
+import { useState } from "react";
 import preview from "#.storybook/preview";
 
 /**
@@ -9,7 +10,27 @@ import preview from "#.storybook/preview";
  */
 const TAG = "text-color:$color-muted-foreground font-family:mono font-size:1x line-height:1x";
 const CONTROL = "control-base h:9 h:8@sm p-x:3";
+function ChoiceMarkerDemo() {
+  const [current, setCurrent] = useState("English");
+  return (
+    <fieldset aria-label="Language choice" className="reset-fieldset hstack gap:2">
+      <button aria-current={current === "English" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("English")} type="button">
+        English{" "}
+        <span aria-hidden="true" className="choice-marker">
+          <CheckIcon className="w:4 h:4" />
+        </span>
+      </button>
+      <button aria-current={current === "中文" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("中文")} type="button">
+        中文{" "}
+        <span aria-hidden="true" className="choice-marker">
+          <CheckIcon className="w:4 h:4" />
+        </span>
+      </button>
+    </fieldset>
+  );
+}
 const rows = [
+  specimenRow("choice-marker", [{ caption: "A reserved in-flow mark; only the direct parent's aria-current=true reveals it. Choice state and icon remain consumer-owned.", node: <ChoiceMarkerDemo /> }]),
   specimenRow("control-base on any element", [
     {
       caption: "control-base — the same structure on an anchor and a span; utilities supply the box size",
