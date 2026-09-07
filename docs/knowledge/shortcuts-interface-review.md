@@ -23,7 +23,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
-| Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
+| Typography | Public type-role source and 66-story root32 multiline-leading scan | Shared captions corrected in R42; typography, prose and site candidates need further review; input/selection/measure coverage remains pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
@@ -45,13 +45,13 @@ verified below; the historical approval does not apply to the renewed scope.
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
-| R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
+| R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R26; their implementation
+The 15-finding table omits the already-resolved R1–R27; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,22 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+The typography pass inspects role definitions, explicit component line heights,
+selection suppression and truncation uses, then scans all 66 stories at
+320px/root32 for direct text nodes spanning at least three lines with leading
+below 1.4. `/tmp/shortcuts-type-scan.log` records 164 shared caption-value
+candidates: 24px type with 32px line-height. This is one shared presentation
+cause, not 164 component defects. R42 sets Specimen's value to unitless 1.5;
+the focused rendered-markup test fails before and passes after. Live Control
+captions now compute to 24px/36px; short state labels elsewhere are unaffected.
+Remaining non-shared candidates occur in commons/typography, prose and site,
+including long metadata paragraphs and multi-line headings. They are not
+cleared by this fix. The scan excludes preformatted text and cannot certify
+inline-rich paragraph measure, text spacing, native values or every state.
+Dark-mode screenshot verification also shows complete 190px-wide caption
+content at 24px/36px. Full `bun run verify` passed: 10,851 tests, zero failures,
+14,845 assertions across 363 files. No public shortcut metrics were changed.
 
 R41 follows through the carousel candidate with fresh rendered evidence.
 At 320px/root32 the horizontal controls occupy x=73–145 and x=175–247 at
