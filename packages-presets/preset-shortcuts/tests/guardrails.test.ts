@@ -934,6 +934,15 @@ describe("catalogue correctness", () => {
     expect(story.match(/tabIndex=\{0\}/gu)?.length).toEqual(2);
   });
 
+  test("typography examples describe the current reset with readable notes", () => {
+    const story = readFileSync(join(STORIES, "commons/typography.stories.tsx"), "utf8");
+    expect(story.includes("font-size:1x line-height:1.5")).toEqual(true);
+    expect(story.includes('className="text-description"')).toEqual(true);
+    expect(story.includes("the user-agent 2em, bold")).toEqual(false);
+    expect(story.includes("measurably changes nothing")).toEqual(false);
+    expect(story.includes("Standard preflight also inherits heading metrics")).toEqual(true);
+  });
+
   test("swap faces stay out of the accessibility tree", () => {
     const story = readFileSync(join(STORIES, "components/swap.stories.tsx"), "utf8");
     const faces = story.match(/className="swap-(?:off|on|indeterminate)[^"]*"/gu) ?? [];

@@ -45,13 +45,13 @@ verified below; the historical approval does not apply to the renewed scope.
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
-| R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
+| R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R27; their implementation
+The 15-finding table omits the already-resolved R1–R28; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R43 addresses the typography story, not the public metric primitives. Its
+field note previously occupied 57 lines at 24px/32px; it mixed internal
+maintenance instructions with a fixed 14px/20px claim. The actual root32
+narrow field is 32px/48px. Before changes, both heading samples were already
+32px/52px at weight 400: the claim that one was user-agent 2em bold was false
+under current Standard preflight. The copy now describes responsive field
+metrics/inherited family and honestly identifies both heading inheritance
+paths. Sample headings use h3 instead of introducing extra h1s. Metadata uses
+unitless 1.5 leading; the shortened field explanation uses text-description,
+not a code label. A first trial still let the word preflight exceed the 124px
+text area, so example frames now use smaller narrow padding and safe wrapping.
+The final note has matching 156px client/scroll widths at root32, with
+32px/52px body metrics; dark-mode 320/1280px checks also fit. The screenshot
+shows the complete explanation. The focused source guard failed before implementation.
+Prose/Site and other typography review gaps remain open.
+Final `bun run verify` passed: 10,852 tests, zero failures, 14,850 assertions
+across 363 files, including generated/demo-class checks.
 
 The typography pass inspects role definitions, explicit component line heights,
 selection suppression and truncation uses, then scans all 66 stories at

@@ -5,10 +5,10 @@ import preview from "#.storybook/preview";
  * Type metrics: a font size paired with the leading that belongs to it, and
  * nothing else. No family, no colour, no emphasis. Most of them step down at
  * `@sm` because controls are touch-sized on small screens and denser once
- * there is room — resize the canvas below 768px and every row here changes.
+ * there is room. Caption metrics remain unchanged across the breakpoint.
  */
-const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:$color-border rd:$radius-md p:4 w:[26rem] max-w:100% text-color:$color-foreground";
-const TAG = "text-color:$color-muted-foreground font-family:mono font-size:1x line-height:1x";
+const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:$color-border rd:$radius-md p:4 p:2@!sm w:[26rem] max-w:100% overflow-wrap:anywhere text-color:$color-foreground";
+const TAG = "text-color:$color-muted-foreground font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
 const TRUNCATE_FRAME = "truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3 text-color:$color-foreground";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog.";
@@ -78,14 +78,11 @@ const rows = [
   ]),
   specimenRow("text-field", [
     {
-      caption: "text-field \u2014 text-control plus font-family:inherit; identical here, and deliberately so",
+      caption: "text-field — responsive control metrics with an inherited font family",
       node: (
         <div className={FRAME}>
           <input aria-label="Text field type sample" className="text-field border-width:1 border-color:$color-input rd:$radius-md p-x:3 h:9 h:8@sm bg-color:$color-background" defaultValue={SAMPLE} />
-          <p className={`${TAG} m:0`}>
-            This workspace&apos;s entry carries a form-control baseline that already sets `font: inherit` on every input, so `text-field` measurably changes nothing here \u2014 measured identical to `text-control`, 14px/20px in the same face. It exists for a consumer whose entry has no such preflight, where a control
-            would otherwise fall back to the user-agent face. Do not delete it on the evidence of this workspace alone.
-          </p>
+          <p className="text-description">Uses text-control sizing and line height. The font family follows the parent, including when form preflight is disabled.</p>
         </div>
       ),
     },
@@ -104,14 +101,14 @@ const rows = [
   ]),
   specimenRow("heading-inherit", [
     {
-      caption: "heading-inherit — a nested h1 drops from 28px/700 to the block's own 14px/400",
+      caption: "heading-inherit — nested headings inherit size, weight and line height; Standard preflight also inherits heading metrics",
       node: (
         <div className={FRAME}>
           <div className="heading-inherit text-body">
-            <h1>With heading-inherit: the block&apos;s own type</h1>
+            <h3>With heading-inherit: the surrounding text role</h3>
           </div>
           <div className="text-body text-color:$color-muted-foreground">
-            <h1>Without it: the user-agent 2em, bold</h1>
+            <h3>With preflight alone: the same inherited metrics</h3>
           </div>
         </div>
       ),
