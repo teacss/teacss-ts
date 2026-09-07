@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
-| Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
+| Colors | 132 initial text scans plus 132 native-field states, layered hero, captions, source previews and label roles | R6–R8 and R48 corrected; native select paint, non-text contrast and remaining body-role checks pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
@@ -34,6 +34,7 @@ verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
@@ -41,7 +42,6 @@ verified below; the historical approval does not apply to the renewed scope.
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
 | R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
 | R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
-| R33 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx` | Six input cells need 416px in 190px; four-cell examples also overflow | Let example cells shrink inline above a 24px floor, bound wrappers and compact the six-digit separator/gaps | Keep every digit visible without shrinking text or input height, changing sequence or adding application logic |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
@@ -51,7 +51,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R32; their implementation
+The 15-finding table omits the already-resolved R1–R33; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R48 follows a native-field scan of all 66 stories in light/dark at 320px.
+The 132 states contain 96 visible text-entry/select controls: 14 disabled,
+10 conservatively deferred because their select arrows use background images,
+and 72 flat-color candidates. No inspected control has text below 16px.
+Two candidates are intentionally invisible floating-label placeholders at
+opacity zero; focus reveals them while moving the visible label. The five
+remaining failing default-state placeholders are Field email/notes/search and
+Join search/name. Their dark pair is rgb(117,117,117) on rgb(10,10,11), WCAG
+4.295 and APCA |Lc| 29.500. The focused floating placeholder shares that pair.
+Shared `tone.input` now applies muted-foreground to its own placeholder and
+direct input/textarea descendants, preserving consumer palette ownership and
+floating-label opacity. After HMR and again after the build, Field/Join light
+placeholders measure 5.918:1 / |Lc| 79.622; dark 9.545:1 / |Lc| 61.629.
+Focused floating-label visibility was checked in both themes; dark before/after
+screenshots were inspected.
+The regression failed before the change. Full `bun run verify` passes 10,855
+tests, zero failures, 14,861 assertions across 363 files. This is not a claim
+about every native popup, file-picker value, browser zoom or OS paint mode.
+Evidence: `/tmp/shortcuts-native-scan.log` and `/tmp/shortcuts-native-after.log`.
 
 R47: the live listbox, tabs and FAB computed to `user-select:none`. Their
 examples use clicking and keyboard navigation, not dragging. After removing

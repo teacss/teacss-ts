@@ -17,8 +17,8 @@ export const tone = {
   solid: "bg-color:$color-primary text-color:$color-primary-foreground border-color:transparent",
   /** A raised surface: card, list, table, navbar. */
   card: "border-color:$color-border bg-color:$color-card text-color:$color-card-foreground",
-  /** A form control's box. */
-  input: "border-color:$color-input bg-color:$color-background text-color:$color-foreground",
+  /** A form control's box, including placeholders on itself or direct shell fields. */
+  input: "border-color:$color-input bg-color:$color-background text-color:$color-foreground text-color:$color-muted-foreground@::placeholder text-color:$color-muted-foreground@[&>:is(input,textarea)]@::placeholder",
   /** The same box where the control paints its own mark, as a checkbox and a radio do. */
   inputBare: "border-color:$color-input bg-color:$color-background",
 } as const;
