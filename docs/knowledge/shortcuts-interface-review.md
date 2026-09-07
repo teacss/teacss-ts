@@ -25,7 +25,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; inspected core and additional marks pass; other non-text/open-state and text-role classification remain incomplete |
-| UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
+| UI | commons/transition and its Storybook example; Calendar selection and month navigation | Transition corrected; Calendar forced-color selection gains a persistent marker in R66; broader state review remains incomplete |
 
 ### Findings
 
@@ -43,16 +43,16 @@ the renewed scope.
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
+| R66 | MEDIUM | Colors | `stories/shortcuts/components/calendar.stories.tsx:6` | Forced colors reveal every transparent date border, making selected and unselected cells look alike | Underline only the pressed date under forced colors, retaining automatic color adjustment | Keep the selected position recognizable inside the grid; the existing textual selected-date output already preserves the value |
 | R65 | MEDIUM | Layout | `stories/shortcuts/components/range.stories.tsx:51` | The tick row shrink-wraps to 56px, leaving all five labels clustered at the start of a 263px slider | Span the consumer tick row across the slider and remove its growing inline inset | Restore the demonstrated relationship between positions and values without repainting native controls |
 | R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
 | R62 | MEDIUM | Layout | `packages-integrations/storybooks/src/Specimen.tsx:24`, `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Bound inline gutters by 4% of their containing width, retaining original rem caps and block spacing | Restore usable reading width without reducing the user's font size or changing public Prose defaults |
-| R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R52 and R56; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53 and R56; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,9 +63,42 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
 | toolbar/menu examples | Add toolbar/menu roles to ordinary groups and navigation lists | Toolbar explicitly demonstrates native fieldset/buttons with Tab; only the Archive filters menu claims composite semantics. A styling class alone does not warrant a different keyboard model. |
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
-| Toggle/Rating/Range examples | Replace native forced-color fallbacks or repaint their marks | Inspected native fallbacks, custom thumb borders and SVG marks remain visible; 88 normal-theme mark/boundary pairs meet 3:1 and APCA 30. Native range paint is judged separately from unsupported vendor pseudo-element style readings. |
+| Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Calendar review keeps the public six-class family structural: native table
+geometry, zero-specificity button reset, tabular digits, native disabled state
+and focus-ring remain intact. The example owns full date labels, month state,
+the pressed date, theme and scrolling. R66 changes only its forced-color
+selected marker. The regression failed first; both Calendar test files now
+pass all three tests and 20 assertions. The marker inherits current/system
+ink and does not freeze colors or alter geometry. Normal-theme selection
+retains its existing border, and dates do not gain transition/press animation.
+
+The Calendar harness covers 64 LTR/RTL states: three engines at 320/1280px,
+light/dark and normal/forced colors, plus Chromium root32 at the same widths
+and appearances. Enter selects September 8, output becomes 2026-09-08,
+Previous opens August, and Next restores September with 8 still pressed.
+Underlines appear only in forced colors and persist after focus leaves the
+date. The first of the month remains natively disabled. No document overflow
+was observed; minimum date dimensions were 32×32 CSS pixels.
+
+All 256 focused-date checks (2, 6, 12, 30, covering both extreme weekday
+columns) expose focus-visible and keep the complete 4px outline extent
+inside the horizontal scroller. Use Shift+Tab then Tab from each target:
+the original Firefox final-page Tab-then-Shift+Tab attempt left the document,
+so that attempt was excluded and all states repeated with an in-document
+predecessor. Inspected screenshots cover ordinary/forced selected markers,
+RTL, small screens and large text. Forced-color emulation remains distinct
+from actual OS high contrast, and WebKit emulation does not remap the palette
+like Chromium/Firefox. Screen-reader speech and arbitrary app locales are not
+proven by these native table/button labels or this English RTL geometry demo.
+Final `bun run verify` passes: 10,872 tests, zero failures, 14,924 assertions
+across 363 files and all repository build/quality gates. A fresh post-build
+Chromium visit has no pageerror; four Next activations reach January 2027
+with 31 dates, four Previous activations restore September 2026 and its
+original selected date/forced-color underline.
 
 R65 follow-up corrects only the Range consumer example. Its `field` parent
 intentionally uses `align-items:start`; the tick row previously shrank to
