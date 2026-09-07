@@ -2,6 +2,14 @@
 
 An optional catalogue of structural component shortcuts. It lets applications
 reuse semantic class names without repeating long utility strings.
+It also installs Design token defaults: semantic colors, control sizes,
+focus metrics and motion durations. Enable Standard for the palette/scales and
+theme preflight. Use `bg-color:$color-neutral`, `h:$size-control-2x` or
+`transition-duration:$duration-1x` directly. Neutral defaults to gray; alternatives
+are mauve, slate, sage, olive and sand. Existing radius/spacing/shadow scales
+are reused. Colors can be customized through `@custom`/theme, metrics through
+CSS or `theme.preflightBase`; compact sizes follow Standard's `sm` breakpoint.
+Disabling preflights disables variable defaults; on-demand mode emits used dependencies.
 
 ## Usage
 

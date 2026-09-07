@@ -15,8 +15,9 @@ style writes were checked for ownership, not audited for application logic.
 The Design Story displays 22 base color roles and 31 additional entries.
 Standard-owned radius, spacing and shadow scales are referenced directly,
 without aliases. The shared data file drives
-both the new specimen variables and copyable CSS definitions. All additions
-are application-level conventions, not new Official preset defaults.
+the displayed definitions. These selected roles now ship as Official theme
+defaults; specimens consume them without local variable injection. Standard
+supplies the palette/scales and theme preflight. Applications can override them.
 
 | Repeated source evidence | Design treatment |
 | --- | --- |
@@ -52,7 +53,7 @@ are application-level conventions, not new Official preset defaults.
   the status roles where appropriate without creating duplicate code palettes.
 - Available space, anchor coordinates, active-tab measurements, progress/meter
   values, marquee timing and drag transforms remain runtime/component data.
-- This change does not edit Astra or replace existing Official declarations.
-  Applications explicitly apply the documented variable-valued utilities.
+- Astra is unchanged. Official now supplies defaults, while components consume
+  the documented variable-valued utilities explicitly; geometry is unchanged.
 
 The current-state contract remains [v00](../proposals/v00-teacss.md).

@@ -9,8 +9,7 @@
 @teacss;
 ```
 
-Enable both. Swap/Dropzone: text selectable. Swap: 150ms fade, 300ms rotate/scale;
-none under reduced motion.
+Enable both. Swap: 150ms fade, 300ms rotate/scale; none under reduced motion.
 
 `block-part` nests in `block`; `block--modifier` shares it (`card card--side`).
 Use singular `breadcrumb`.
@@ -21,9 +20,9 @@ Use singular `breadcrumb`.
 
 Groups: `avatar-group`, `stat-group`, `kbd-group`, `tab-group`, `step-group`.
 
-Apps own palette/content/interaction.
+Official installs overridable Design tokens via Standard preflight; use `$` utilities.
 Auxiliary roles: `--color-neutral`/`--color-neutral-foreground`, family 300/950.
-Only gray (default), mauve, slate, sage, olive or sand; application-owned.
+Only gray (default), mauve, slate, sage, olive or sand.
 Checkbox: undelayed 100ms fade; reduced motion: none.
 
 Match modifier specificity: `card card--side flex-direction:column@[.card&]`.

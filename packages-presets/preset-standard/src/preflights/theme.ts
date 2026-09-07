@@ -105,6 +105,8 @@ function createModeBlocks(theme: Theme, selectors?: ModeSelectors): ModeBlock[] 
     const modeSemanticColors = getOwn(def as Record<string, Theme["semanticColors"]>, "semanticColors");
     const entries = {
       ...(modeColors ? paletteToEntries(modeColors) : {}),
+      // Rebind aliases in the mode scope so palette references resolve locally.
+      ...semanticColorsToEntries(theme.semanticColors ?? {}),
       ...(modeSemanticColors ? semanticColorsToEntries(modeSemanticColors) : {}),
     };
     const pairs = Object.entries(entries);

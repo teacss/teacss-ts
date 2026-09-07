@@ -68,30 +68,12 @@ body,
   min-height: 100%;
 }
 
-/* Application-owned roles used by the structural shortcut specimens. Palette
-   variables already adapt to the active light/dark scope. */
+/* Storybook brand overrides; all remaining design roles come from Official. */
 :root,
 .light,
 .dark {
   --color-primary: var(--teacss-accent);
-  --color-primary-foreground: var(--color-background);
-  --color-card: var(--color-background);
-  --color-card-foreground: var(--color-foreground);
-  --color-popover: var(--color-background);
-  --color-popover-foreground: var(--color-foreground);
-  --color-muted: var(--color-gray-200);
-  --color-muted-foreground: var(--color-gray-900);
   --color-accent: var(--teacss-accent-soft);
-  --color-neutral: var(--color-gray-300);
-  --color-neutral-foreground: var(--color-gray-950);
-  --color-input: var(--color-gray-800);
-  --color-ring: var(--teacss-accent);
-  --color-destructive: var(--color-red-900);
-  --color-destructive-foreground: var(--color-red-950);
-  --color-success: var(--color-jade-900);
-  --color-warning: var(--color-amber-900);
-  --color-warning-foreground: var(--color-amber-950);
-  --color-info: var(--color-blue-900);
 }
 
 /* Input outlines are interaction boundaries, not decorative separators. */

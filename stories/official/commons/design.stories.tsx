@@ -28,28 +28,13 @@ const roles = [
   ["info", "Information indicator", "bg-color:$color-info"],
 ] as const;
 
-const definition = `/* Standard already defines background, foreground and border. */
-/* Application CSS, after @teacss. Palette variables follow the theme. */
+const definition = `@preset "standard";
+@preset "official";
+@teacss;
+
+/* Optional brand overrides; design tokens are already enabled. */
 :root, .light, .dark {
-  --color-card: var(--color-background);
-  --color-card-foreground: var(--color-foreground);
-  --color-popover: var(--color-background);
-  --color-popover-foreground: var(--color-foreground);
   --color-primary: var(--color-teal-900);
-  --color-primary-foreground: var(--color-background);
-  --color-neutral: var(--color-gray-300);
-  --color-neutral-foreground: var(--color-gray-950);
-  --color-muted: var(--color-gray-200);
-  --color-muted-foreground: var(--color-gray-900);
-  --color-accent: var(--color-teal-100);
-  --color-input: var(--color-gray-800);
-  --color-ring: var(--color-primary);
-  --color-destructive: var(--color-red-900);
-  --color-destructive-foreground: var(--color-red-950);
-  --color-success: var(--color-jade-900);
-  --color-warning: var(--color-amber-900);
-  --color-warning-foreground: var(--color-amber-950);
-  --color-info: var(--color-blue-900);
 }`;
 
 const rows = [
@@ -87,7 +72,7 @@ const rows = [
       {
         node: (
           <div className="vstack gap:4 w:100% min-w:0 text-color:$color-foreground">
-            <p className="m:0 max-w:[65ch]">Name colors by their role, then share them across components. These swatches use the active Storybook theme. Standard provides background, foreground and border; the application defines the additional roles.</p>
+            <p className="m:0 max-w:[65ch]">Name colors by their role, then share them across components. These swatches use the active Storybook theme. Standard provides background, foreground and border; Official enables the additional roles by default.</p>
             <dl className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap:3 m:0">
               {roles.map(([name, description, color]) => (
                 <div className="d:flex gap:3 align-items:start p:3 border-width:1 border-color:$color-border rd:$radius-4x min-w:0" key={name}>
@@ -112,7 +97,8 @@ const rows = [
         node: (
           <div className="vstack gap:3 w:100% min-w:0">
             <p className="m:0 max-w:[65ch]">
-              A starting palette for application CSS. Override these variables for your brand and verify text, input and focus contrast in both themes. Storybook uses its own surface and accent overrides. Status text roles belong on a neutral surface; they are not inverse text colors for solid status fills.
+              Official provides the default palette automatically. Override these variables for your brand and verify text, input and focus contrast in both themes. Storybook uses its own surface and accent overrides. Status text roles belong on a neutral surface; they are not inverse text colors for solid status
+              fills.
             </p>
             <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-4x font-size:1x">
               <code>{definition}</code>
@@ -132,7 +118,7 @@ const rows = [
         node: (
           <div className="vstack gap:3 w:100% min-w:0">
             <p className="m:0 max-w:[65ch]">
-              Add these application aliases after the base color roles above. They are derived from repeated Official and Astra component patterns. Status foregrounds are for soft surfaces, not solid status buttons. The preview applies these definitions locally; importing Official alone does not install them.
+              These tokens are installed by Official by default. They are derived from repeated Official and Astra component patterns. Status foregrounds are for soft surfaces, not solid status buttons. The preview uses the preset defaults without local token injection. Enable Standard explicitly for the base scales.
             </p>
             <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-4x font-size:1x">
               <code>{designDefinition}</code>

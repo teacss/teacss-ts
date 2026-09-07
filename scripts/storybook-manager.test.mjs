@@ -98,7 +98,9 @@ describe("Storybook preview config", () => {
 
   it("refines dark input boundaries without changing light borders or separator roles", () => {
     const source = readFileSync("index.css", "utf8");
-    expect(source.includes("--color-input: var(--color-gray-800);")).toEqual(true);
+    const design = readFileSync("packages-presets/preset-official/src/design.ts", "utf8");
+    expect(design.includes('input: "var(--color-gray-800)"')).toEqual(true);
+    expect(source.includes("--color-input: var(--color-gray-800);")).toEqual(false);
     expect(source.includes(":root.dark,\n.dark {\n  --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));\n}")).toEqual(true);
   });
 

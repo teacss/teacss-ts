@@ -1,8 +1,8 @@
-import { type DesignTokenGroup, designStyle } from "./tokens";
+import { type DesignTokenGroup } from "./tokens";
 
 export function DesignTokens({ group }: { group: DesignTokenGroup }) {
   return (
-    <dl className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap:3 m:0 w:100% text-color:$color-foreground" style={designStyle}>
+    <dl className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap:3 m:0 w:100% text-color:$color-foreground">
       {group.tokens.map(({ name, value, use }) => {
         return (
           <div className="vstack gap:2 p:4 border-width:1 border-color:$color-border rd:$radius-4x min-w:0" key={name}>
@@ -19,7 +19,7 @@ export function DesignTokens({ group }: { group: DesignTokenGroup }) {
 
 export function DesignExamples() {
   return (
-    <div className="vstack gap:6 w:100% min-w:0 text-color:$color-foreground" style={designStyle}>
+    <div className="vstack gap:6 w:100% min-w:0 text-color:$color-foreground">
       <div className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap:3">
         <div className="alert bg-color:$color-info-background text-color:$color-info-foreground border-color:$color-info-border">Information — Your changes are saved locally.</div>
         <div className="alert bg-color:$color-success-background text-color:$color-success-foreground border-color:$color-success-border">Success — All files have been uploaded.</div>
@@ -47,9 +47,7 @@ export function DesignExamples() {
           Unavailable
         </button>
       </div>
-      <p className="m:0 text-caption text-color:$color-muted-foreground">
-        The size samples show the comfortable density. The definition below includes compact viewport overrides. Alias values affect components only where the corresponding utility is applied; existing preset geometry does not automatically consume them.
-      </p>
+      <p className="m:0 text-caption text-color:$color-muted-foreground">The size samples follow the Standard sm breakpoint for compact density. Alias values affect components only where the corresponding utility is applied; existing preset geometry does not automatically consume them.</p>
     </div>
   );
 }

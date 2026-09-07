@@ -619,11 +619,10 @@ CSS properties, and `corner:*` remain unchanged.
 
 The `official/commons` Design Story documents application semantic color roles,
 live theme swatches, CSS variable definitions and component composition. Standard
-provides the base background, foreground and border roles; additional roles stay
-application-owned and are not installed by the Official preset.
+provides the base background, foreground and border roles; Official installs
+the additional Design roles and metrics by default through its theme.
 The Design catalogue also covers interaction and soft status colors, control
-density, focus and motion. Extracted aliases
-are applied locally to its specimens and supplied as copyable application CSS;
+density, focus and motion. Specimens consume the actual preset defaults;
 they do not automatically retheme existing component geometry. The catalogue
 keeps existing typography scales, layout-owned variables and runtime positioning
 data distinct from these application aliases. Standard-owned background,
@@ -635,7 +634,15 @@ The auxiliary color role is `neutral` (`--color-neutral` and
 `--color-neutral-foreground`), replacing `secondary`. Choose one of `gray`,
 `mauve`, `slate`, `sage`, `olive` or `sand`, defaulting to `gray`. The surface
 uses step 300 and its text step 950 from the same theme-aware family. These
-remain application roles, not an added Standard palette or preset option.
+are Official semantic roles, not an added Standard palette or preset option.
+Official contributes semantic colors and `preflightBase` metrics. Standard's
+theme preflight emits them and rebinds semantic aliases in mode scopes so
+palette references resolve against the active mode. Standard must still be
+enabled explicitly. On-demand preflight retains referenced role dependencies.
+Official's compact control sizes follow `theme.breakpoint.sm`; custom metric
+values are not overwritten by its responsive defaults. Applications override
+colors with the existing theme/`@custom` mechanism and metrics with CSS or
+`theme.preflightBase`. Suppressing preflights suppresses these defaults too.
 
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.

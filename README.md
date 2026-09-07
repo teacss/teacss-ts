@@ -75,8 +75,10 @@ Enable only what the project uses:
 @preset "official";
 ```
 
-Official does not enable Standard automatically. See
-[Presets](skills/teacss/references/presets.md) for package imports and options.
+Official does not enable Standard automatically.
+Design color, size, focus and motion tokens are enabled with Official; Standard
+supplies their base palette/scales. Applications can override the defaults.
+See [Presets](skills/teacss/references/presets.md) for package imports and options.
 It also provides native focus rings, standalone disclosure fragments and
 opt-in four-edge input shells, nested trees and customizable native selects;
 applications retain colors and interaction. Avatar has explicit image parts and
