@@ -74,7 +74,8 @@ export const selectShortcuts: CustomShortcut[] = [
       `border-width:1${customizable}@::picker(select)`,
       `rd:4x${customizable}@::picker(select)`,
       `p:1${customizable}@::picker(select)`,
-      `max-h:[min(20rem,calc(100dvh_-_2rem))]${customizable}@::picker(select)`,
+      // Percentages follow the native picker's chosen anchor-positioning area.
+      `max-h:[min(20rem,calc(100%_-_1rem))]${customizable}@::picker(select)`,
       `max-w:[calc(100vw_-_2rem)]${customizable}@::picker(select)`,
       `overflow:auto${customizable}@::picker(select)`,
       `overscroll-behavior:contain${customizable}@::picker(select)`,

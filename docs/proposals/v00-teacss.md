@@ -712,7 +712,9 @@ tree controller, palette or selected-state convention is implied.
 `select--customizable` is an opt-in modifier on `select`, capability-gated to
 `appearance:base-select`, excluded in forced colors and on multiple/size selects.
 It styles the native picker and direct options (including optgroup children),
-and truncates optional `button > selectedcontent`. Native focus, selection marks,
+and truncates optional `button > selectedcontent`. Picker height is limited to
+`min(20rem, calc(100% - 1rem))` of its anchor-positioning area, not the whole
+viewport, retaining native placement fallbacks. Native focus, selection marks,
 validation and form behavior are retained; the default select remains unchanged.
 
 `@teacss/preset-shortcuts` is an optional catalogue of bare structural

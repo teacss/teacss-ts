@@ -117,8 +117,10 @@ use links for navigation and do not add `role="tree"` without its keyboard model
 when supported, outside forced-colors mode, and without `multiple` or any
 `size` attribute. The original `select` and platform picker remain the fallback.
 The browser retains focus, selection marks, keyboard handling, validation and
-form submission/reset. Applications supply colors; picker geometry is bounded
-to the viewport and options wrap. No scripted combobox or form proxy is added.
+form submission/reset. Applications supply colors; picker height is capped at
+20rem and the available anchor-positioning area minus 1rem, so native placement
+can fit above or below the control. Options wrap. No scripted combobox or form
+proxy is added.
 The optional first-child `button > selectedcontent` gets a shrinking,
 single-line label layout; keep that button inert and free of nested controls.
 Prefer ordinary options without that optional button when form reset is needed:

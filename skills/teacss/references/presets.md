@@ -112,10 +112,10 @@ Overlay bounds supply neither collision avoidance nor focus management.
 `ul > li > details > summary + ul`, with `role="list"`, not `tree`.
 Add `tree-chevron` (right-pointing icon), `tree-icon`, `tree-label`; leaf
 `tree-row` uses `tree-spacer`. Supply border colors; names wrap and RTL mirrors.
-`select select--customizable` enhances native picker geometry only when supported
-and outside forced colors; `multiple`/`size` opt out. Label it, keep native state
-and explicit option values. Optional `button > selectedcontent` truncates;
-verify reset synchronization in target browsers or omit this optional markup.
+`select select--customizable` enhances supported single-row pickers outside forced
+colors. Height caps at 20rem and the available anchor area minus 1rem. Label it
+and give options values. Optional `button > selectedcontent` truncates; verify
+native reset or omit it. `multiple`/`size` stay native.
 
 Prefer native `disabled`. With `aria-disabled="true"`, block activation/value
 changes in code, not Tab/Shift+Tab. Read-only fields still submit; enforce

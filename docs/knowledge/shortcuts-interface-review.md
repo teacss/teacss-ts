@@ -36,6 +36,7 @@ the renewed scope.
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | R70 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/list.ts:6` | Zero-basis List content shrinks to 56–72px at root32/320px; names and descriptions paint outside the clipped example | Use a growing 12ch flex basis and anywhere wrapping so content moves to a readable row | Keep complete names and descriptions inside narrow lists while preserving wide-row growth and consumer overrides |
+| R73 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/select.ts:77` | Picker height is capped against the full viewport; an enlarged focused option ends at y=1096 in a 950px viewport | Cap height against the native anchor area minus 1rem, retaining the 20rem ceiling and native placement rules | Allow the picker to fit above or below its control and keep the focused option visible without adding a scripted combobox |
 | R72 | HIGH | Typography | `stories/shortcuts/components/avatar.stories.tsx:138`, `kbd.stories.tsx:75` | Context examples truncate an email and action description with no full-value view; at root32/320px only grace.h… and Du… remain | Wrap the row and its growing 12ch-basis label; keep key caps together with kbd-group | Preserve identity and action meaning while keeping media/key geometry and public shortcuts unchanged |
 | R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5`, `steps.stories.tsx:7`, `filter.stories.tsx:6`, `toolbar.stories.tsx:6` | Forced colors erase selected Join, Pagination, Steps, Filter and Toolbar color cues, leaving their markers visually identical to siblings | Underline pressed Join/Filter/Toolbar labels, checked native Filter labels and forced-color current-page labels; add localized visible Current text to the current step | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
 | R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
@@ -47,12 +48,11 @@ the renewed scope.
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R71 | HIGH | Layout | `stories/shortcuts/components/mockup.stories.tsx:97` | Enlarged centered phone text exceeds the fixed display, clipping its beginning and end with no scrolling | Use a named keyboard-scrollable screen, safe centering, inherited radius and the existing inset focus modifier | Preserve the phone geometry while making all screen text and keyboard position reachable |
-| R66 | MEDIUM | Colors | `stories/shortcuts/components/calendar.stories.tsx:6` | Forced colors reveal every transparent date border, making selected and unselected cells look alike | Underline only the pressed date under forced colors, retaining automatic color adjustment | Keep the selected position recognizable inside the grid; the existing textual selected-date output already preserves the value |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R68 | MEDIUM | Accessibility | `stories/shortcuts/components/breadcrumb.stories.tsx:55`, `avatar.stories.tsx:116`, `color-input.stories.tsx:43`, `field.stories.tsx:34`, `indicator.stories.tsx:101`, `select.stories.tsx:32`, `toolbar.stories.tsx:14`, `tree.stories.tsx:66`, `tooltip.stories.tsx:63` | Arabic specimens inherit the English document language even when direction is RTL | Declare Arabic on the relevant text/control or wholly Arabic subtree; keep English names and descriptions outside that language scope | Direction determines layout, not pronunciation; consumer markup must supply language rather than expecting CSS classes to do so |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62, R65 and R69; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62, R65–R66 and R69; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,36 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R73 follows the Select long-value/open-state classification. In the root32,
+320×950px story, Space opens the enhanced picker and two ArrowDown presses focus
+Oolong. Even after scrolling settles, its 400px option ends at y=1096.375,
+outside the viewport. The picker computes to 640px high because its authored
+maximum uses the whole viewport; none of its native positioning alternatives
+can fit that height in the available anchor area. The
+[CSS Anchor Positioning specification](https://www.w3.org/TR/css-anchor-position-1/#position-area)
+defines percentage maximum heights relative to the position-area. Changing the
+cap to `min(20rem, calc(100% - 1rem))` retains native placement but lets the picker
+use the available space. After rebuilding the preset, the same focused option
+spans y=217–617 and its complete text/focus perimeter is visible. No `position-area`
+or `position-try` override, palette, keyboard handler or new public name is added.
+
+The emitted-CSS test fails with the old height rule and passes with the new one;
+it also guards against replacing native positioning rules. README, v00 and the
+self-contained preset guide describe the area-relative cap. The guide's link,
+example and size checks pass (20 tests, 125 assertions).
+`/tmp/select-bounds-audit.ts` checks 32 states: Chromium root16/root32, WebKit and
+Firefox root16, 320/1280px, light/dark and normal/forced colors. All states have
+zero document overflow and visible focus after Tab re-entry. The 12 enhanced
+picker states keep the complete focused Oolong option inside the viewport,
+select it with End/Enter and reset to Sencha. The remaining 20 platform-picker
+states preserve their native appearance, but the automated key sequence leaves
+the value unchanged and the system popup open. A platform-only select without
+TeaCSS reproduces that limitation with Space/End/Enter. Native popup painting
+and keyboard selection are therefore **not verified by this run**, rather than
+classified as a shortcut regression. Results are in `/tmp/select-bounds-audit.log`.
+Full `bun run verify` passes: 10,882 tests, zero failures and 14,968 assertions
+across 364 files. All four Select audit sessions were closed.
 
 R72 separates meaningful context labels from deliberate truncation demonstrations.
 At root32/320px, Avatar's email needs 308px but receives 104px, and Kbd's action

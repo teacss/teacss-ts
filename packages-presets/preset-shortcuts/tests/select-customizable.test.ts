@@ -19,7 +19,9 @@ test("customizable select is opt-in, capability gated and single-row only", asyn
 
 test("custom picker keeps native focus and marks while supplying geometry only", async () => {
   const { css } = await generator.generate("select--customizable", { preflights: false });
-  expect(css.includes("max-height:min(20rem,calc(100dvh - 2rem))")).toEqual(true);
+  expect(css.includes("max-height:min(20rem,calc(100% - 1rem))")).toEqual(true);
+  expect(css.includes("position-area:")).toEqual(false);
+  expect(css.includes("position-try:")).toEqual(false);
   expect(css.includes("> button > selectedcontent")).toEqual(true);
   expect(css.includes("> optgroup > option")).toEqual(true);
   expect(css.includes("overflow-wrap:anywhere")).toEqual(true);
