@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
-| Layout | Shared slots/scroll axes, earlier root-font scans, and 264 actual-200%-zoom states across 66 stories | No document overflow in tested zoom states; local-scroll, clipping and long-text classification remain incomplete |
+| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 Firefox root16 states across 66 stories | No document overflow in tested states; local-scroll, clipping and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; inspected core and additional marks pass; other non-text/open-state and text-role classification remain incomplete |
@@ -66,6 +66,41 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Toggle/Rating/Range examples | Replace native forced-color fallbacks or repaint their marks | Inspected native fallbacks, custom thumb borders and SVG marks remain visible; 88 normal-theme mark/boundary pairs meet 3:1 and APCA 30. Native range paint is judged separately from unsupported vendor pseudo-element style readings. |
 
 ### Verification
+
+Firefox follow-up uses an isolated Playwright Firefox 155.0 runtime/profile;
+the missing browser was installed into the Playwright cache, not as a project
+dependency or into the user's browser profile. All 66 stories in light/dark
+at 320px/root16 (132 states) have zero document-level horizontal overflow.
+This is not Firefox 200% zoom or a complete local-clipping audit.
+
+Toggle, Rating and Range are separately checked in normal/forced colors and
+both themes (12 initial states). The same 88 normal-theme mark/boundary pairs
+meet WCAG 3:1 and APCA 30 (minima 3.319 and 31.798). Inspected screenshots show
+native/custom toggle thumbs and native/custom rating marks. Space toggles the
+custom switch, End selects rating 5, and Right increments the native slider
+40→41. Vertical Range additionally passes Up 65→66, Down 66→65, Home→0 and
+End→100 in all four combinations. Forced-color emulation is not actual OS
+high-contrast or screen-reader evidence.
+
+With normal motion, Modal and all six Sheet variants open and close through
+native Enter/Escape in both themes (14 cases); every panel fits 320×850 and
+focus returns to its own trigger. Modal's empty destructive submission keeps
+the dialog open and focuses its invalid name input. Five Tab steps per case
+remain inside the open dialog, but Firefox stops at the last control rather
+than wrapping forward. A separate native dialog without TeaCSS or Storybook
+reproduces that behavior; Shift+Tab returns through Cancel to the input. This
+is not evidence for adding a second JavaScript focus manager. Native focus
+containment and return are verified, not a cross-engine-identical Tab cycle.
+Evidence: `/tmp/shortcuts-firefox-layout.log`, `shortcuts-firefox-marks.log`,
+`shortcuts-firefox-overlays.log`, `shortcuts-firefox-vertical.log` and the
+unmodified-native comparison `/tmp/shortcuts-native-dialog.html`.
+A final fresh-session full-page Toggle screenshot confirms opposite checked
+thumb placement in LTR/RTL, complete labels and the native focus ring. An
+earlier element-only capture after media changes showed incomplete paint and
+is not used as defect or pass evidence; the fresh full-page rendering and
+18px thumb/computed logical translation agree. The cause of the earlier
+capture is not established. `bun run verify` passes for this evidence-only
+checkpoint: 10,870 tests and 14,916 assertions, zero failures.
 
 Additional non-text review: Toggle, Rating and Range are inspected at 320px
 in light/dark, normal/forced colors, with reduced motion (12 initial states).
