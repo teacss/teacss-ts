@@ -1151,6 +1151,9 @@ describe("catalogue correctness", () => {
 
   test("every footer navigation landmark has a name", () => {
     const story = readFileSync(join(STORIES, "components/footer.stories.tsx"), "utf8");
+    expect(story.includes("grid-auto-flow:column@container-min-[26rem]")).toEqual(true);
+    expect(story.includes("hstack flex-wrap:wrap justify-content:center max-w:100%")).toEqual(true);
+    expect(story.includes("p:3@!sm overflow-wrap:anywhere")).toEqual(true);
     const navigationTags = [...story.matchAll(/<nav\b[^>]*>/gu)].map(([tag]) => tag);
 
     expect(navigationTags.length).toBeGreaterThan(0);

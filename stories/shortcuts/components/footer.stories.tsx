@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Direct-child grid rules exclude non-rendered script, style, and template nodes. */
-const BAND = "border-width:1 border-color:$color-border rd:6x bg-color:$color-card text-color:$color-card-foreground p:6";
+const BAND = "border-width:1 border-color:$color-border rd:6x bg-color:$color-card text-color:$color-card-foreground p:6 p:3@!sm overflow-wrap:anywhere";
 const TITLE = "footer-title text-color:$color-muted-foreground";
 const LINK = "text-control text-color:$color-card-foreground";
 
@@ -43,43 +43,45 @@ const rows = [
   ]),
   specimenRow("switching axis", [
     {
-      caption: "grid-auto-flow:column — consumer-owned horizontal layout",
+      caption: "grid-auto-flow:column — consumer-owned horizontal layout from a 26rem container; narrower groups stack",
       node: (
-        <footer className={`footer grid-auto-flow:column ${BAND} w:[30rem] max-w:100%`}>
-          <nav aria-labelledby="footer-horizontal-services-title">
-            <h3 className={TITLE} id="footer-horizontal-services-title">
-              Services
-            </h3>
-            <a className={LINK} href="#footer-h-branding">
-              Branding
-            </a>
-            <a className={LINK} href="#footer-h-design">
-              Design
-            </a>
-          </nav>
-          <nav aria-labelledby="footer-horizontal-company-title">
-            <h3 className={TITLE} id="footer-horizontal-company-title">
-              Company
-            </h3>
-            <a className={LINK} href="#footer-h-about">
-              About us
-            </a>
-            <a className={LINK} href="#footer-h-contact">
-              Contact
-            </a>
-          </nav>
-          <nav aria-labelledby="footer-horizontal-legal-title">
-            <h3 className={TITLE} id="footer-horizontal-legal-title">
-              Legal
-            </h3>
-            <a className={LINK} href="#footer-h-terms">
-              Terms
-            </a>
-            <a className={LINK} href="#footer-h-privacy">
-              Privacy
-            </a>
-          </nav>
-        </footer>
+        <div className="w:[30rem] max-w:100% container-type:inline-size">
+          <footer className={`footer grid-auto-flow:column@container-min-[26rem] ${BAND}`}>
+            <nav aria-labelledby="footer-horizontal-services-title">
+              <h3 className={TITLE} id="footer-horizontal-services-title">
+                Services
+              </h3>
+              <a className={LINK} href="#footer-h-branding">
+                Branding
+              </a>
+              <a className={LINK} href="#footer-h-design">
+                Design
+              </a>
+            </nav>
+            <nav aria-labelledby="footer-horizontal-company-title">
+              <h3 className={TITLE} id="footer-horizontal-company-title">
+                Company
+              </h3>
+              <a className={LINK} href="#footer-h-about">
+                About us
+              </a>
+              <a className={LINK} href="#footer-h-contact">
+                Contact
+              </a>
+            </nav>
+            <nav aria-labelledby="footer-horizontal-legal-title">
+              <h3 className={TITLE} id="footer-horizontal-legal-title">
+                Legal
+              </h3>
+              <a className={LINK} href="#footer-h-terms">
+                Terms
+              </a>
+              <a className={LINK} href="#footer-h-privacy">
+                Privacy
+              </a>
+            </nav>
+          </footer>
+        </div>
       ),
     },
   ]),
@@ -88,7 +90,7 @@ const rows = [
       caption: "footer--center — centred band and child groups",
       node: (
         <footer className={`footer footer--center ${BAND} w:[30rem] max-w:100%`}>
-          <nav aria-label="Company" className="hstack gap:4">
+          <nav aria-label="Company" className="hstack flex-wrap:wrap justify-content:center max-w:100% gap:4">
             <a className={LINK} href="#footer-c-about">
               About
             </a>

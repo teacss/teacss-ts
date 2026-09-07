@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
 | R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
 | R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
 | R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
 | R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
 | R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
-| R8 | MEDIUM | Colors | `stories/shortcuts/components/{frame,hero,indicator,mockup}.stories.tsx` | Readable labels and hero descriptions use secondary ink on muted surfaces, magnitude about 59.35 | Use existing foreground ink for these surfaces | Improve meaningful text without recoloring structural shortcuts or global tokens |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R4 and R6–R7; their implementation
+The 15-finding table omits the already-resolved R1–R4 and R6–R8; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,20 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R22 screenshots at 320px/root32 show only the first horizontal footer group,
+and cropped centered links/copyright. Horizontal and centered examples measured
+188/456px and 188/346px client/scroll widths. All four examples now measure
+188/188px, with contained link/title/paragraph boxes. In both themes at
+320/1280px, all 15 links pass native Tab with full horizontal containment and
+`outline:auto`; the horizontal example changes row-to-column flow at its
+26rem container threshold. The inserted style node remains `display:none`.
+After screenshots confirm all three groups and centered copyright are readable.
+The new assertions failed before implementation, then 110 guardrail tests passed.
+Public footer rules remain unchanged; this is responsive example composition.
+Normal 16px root at 320/540/768/1280px also passes all four footer overflow
+checks. Full `bun run verify` passed: 10,842 tests, zero failures, 14,777
+assertions. Default-font checks do not substitute for browser-menu zoom.
 
 R21 now emits one `minmax(0,1fr)` hero column; hero-content has a zero logical
 minimum and unbroken-text wrapping. Example actions have bounded multiline
