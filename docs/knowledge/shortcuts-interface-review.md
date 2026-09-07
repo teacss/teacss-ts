@@ -1,6 +1,13 @@
 # Shortcuts interface review
 
-## 2026-09-07 renewed full-package optimization — awaiting platform verification
+## 2026-09-07 renewed full-package optimization — complete within agreed scope
+
+The user explicitly approved skipping the remaining VoiceOver speech and
+OS-native picker acceptance checks and marking this optimization complete.
+Those checks remain unverified, not passed, and are excluded from completion
+criteria for this round. No accessibility or picker functionality is removed.
+This disposition supersedes the earlier platform blocker recorded below;
+all other recorded verification results and limitations remain unchanged.
 
 The new request covers all current Shortcuts code, not only the previous
 review's 62 stories. Current inventory: 71 source files and 66 Storybook
@@ -43,9 +50,9 @@ worktree before this evidence update.
 | Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; current 132-state text scan and complete original-candidate classification below | Recorded initial clipping reconciliation is complete; preserve separate opened-state evidence and revalidate affected paths after further changes |
 | Color and state meaning | Initial/opened text, checkable marks, forced-color selection, identifying-edge/ink classification and 24 rendered native/ring/proxy focus samples | Recorded color follow-through is complete; revalidate affected colors/states after changes. This is not certification of arbitrary consumer palettes or every anti-aliased pixel |
 | Motion | Full reduced-motion screening plus the concrete reversal paths above, including the final 42 control/icon states and six live Tooltip/Toast paths | Listed motion follow-through is complete; revalidate affected paths only if their motion or state source changes |
-| Final integration | Diff/coverage reconciliation incorporates `c5e1f861`; build, tests, packaging, examples and guide checks pass | Record platform verification outcomes; rerun affected checks if those reveal a source change. No full-package approval yet |
+| Final integration | Diff/coverage reconciliation incorporates `c5e1f861`; build, tests, packaging, examples and guide checks pass | Complete within the user-approved scope; remaining platform checks explicitly waived, not passed |
 
-### Platform acceptance — not verified
+### Platform acceptance — explicitly skipped by user, not verified
 
 The current environment returns `false` for System Events UI automation
 availability, and no VoiceOver process is running. Native app control also
@@ -53,7 +60,7 @@ timed out; that timeout's cause is not established. Browser accessibility-tree
 output is available, but is not evidence of actual speech or OS popup behavior.
 Do not silently grant system permissions or substitute DOM-only results here.
 
-After the user enables the required access and authorizes temporary VoiceOver
+If these checks are resumed later, after the user enables the required access and authorizes temporary VoiceOver
 use, or supplies a manual test record, complete these paths in the current
 Storybook. Record OS/browser/screen-reader versions, observed speech, input
 steps and pass/fail; restore any temporary settings changed for testing.
@@ -67,14 +74,15 @@ steps and pass/fail; restore any temporary settings changed for testing.
 | Select | Open the ordinary Browser native picker, select a different option, reopen and cancel; inspect popup text and focus return. Repeat the available customizable/RTL paths, including disabled-option exclusion and form reset |
 | Color input and file input | Open the actual system dialog, cancel without changing the value, then confirm a selection; verify focus returns, the chosen color text/file name updates, and picker UI remains operable |
 
-Until these observations are recorded, the whole-package verdict remains
-unapproved. The table specifies missing evidence, not newly discovered defects.
+These observations are outside this round's user-approved completion scope.
+The table preserves missing evidence for future testing, not newly discovered
+defects or a claim of platform accessibility certification.
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R57–R61 are now fixed and
-verified below; R62's measured gutter issue is corrected below. The historical approval does not apply to
-the renewed scope.
+The renewed scope is complete with the explicit platform-check exclusion above.
+R57–R61 are fixed and verified below; R62's measured gutter issue is corrected
+below. The historical approval is separate from this round's completion.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
