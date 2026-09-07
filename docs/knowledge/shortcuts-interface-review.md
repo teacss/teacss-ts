@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure/names and recorded overlay focus paths pass; screen-reader speech and OS-native picker coverage remain unverified |
-| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Recorded reflow repairs and tested scroll endpoints pass; reconcile residual clipping candidates against their individual follow-ups before approval |
+| Layout | Shared slots/scroll axes, actual Chromium zoom and engine scans across 66 stories; named-scroller follow-ups; all 434 initial text-clipping candidates classified and 132 current states rescanned | Recorded reflow repairs and tested scroll endpoints pass; initial clipping candidates are reconciled with their individual resolutions, not treated as failures solely because scroll content exceeds a viewport |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
 | Colors | Initial text/native-field scans; checkable marks; forced-color state cues; opened-text paths, enabled Select boundaries and 24 rendered auto-focus samples in both themes | Recorded text-role findings are fixed. Listed focus perimeters are visible; remaining work is enabled-control boundary classification, not a repeat of the completed open-text scan |
@@ -39,7 +39,7 @@ worktree before this evidence update.
 | --- | --- | --- |
 | TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; full gate at `48f77e53` passes 10,887 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
 | Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
-| Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; vertical wheel boundary check below | Reconcile the recorded local-clipping candidates with their individual resolutions; preserve the distinction between initial scans and opened-state checks |
+| Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; current 132-state text scan and complete original-candidate classification below | Recorded initial clipping reconciliation is complete; preserve separate opened-state evidence and revalidate affected paths after further changes |
 | Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans; 24 rendered native/ring/proxy focus samples and enabled Select follow-up below | Finish remaining enabled-control boundary classification. The listed 24 auto-focus paths now have rendered evidence; computed `outline-color` alone remains unreliable. Range's explicit solid perimeter has separate measured evidence |
 | Motion | Full reduced-motion screening plus the concrete reversal paths above, including the final 42 control/icon states and six live Tooltip/Toast paths | Listed motion follow-through is complete; revalidate affected paths only if their motion or state source changes |
 | Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
@@ -83,6 +83,37 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The original 434 text/ancestor-clipping candidates are now exhaustively
+classified, not just the earlier 13 viewport-overhang families:
+
+| Candidate category | Count | Evidence/resolution |
+| --- | --- | --- |
+| Story headings hidden only visually | 132 | VariantGrid uses story-visually-hidden; the CSS entry explicitly clips it to 1px while preserving heading semantics |
+| Pagination ellipsis speech label | 2 | More pages uses pagination-ellipsis-label / sr-only, beside a visible ellipsis |
+| Explicit truncation demonstrations | 6 | Typography, Badge and Navbar captions explicitly demonstrate truncation; source preserves those schematic examples |
+| Closed nested disclosure | 2 | Recorded native Enter/Tab/Space follow-up reveals the summary and paragraph |
+| Confirmed content defects | 8 | Avatar email, Kbd action, three List texts, two Mockup texts and Toggle label; R70–R72/R74 source and rendered follow-ups |
+| Contents outside intentional scrollports | 284 | Layout/Overlay, Calendar, Carousel, Dock, FAB, Frame, Indicator, Prose, Stat, Steps, Table, Tabs, Timeline, Toolbar and Tooltip; recorded named-region endpoints, settled slide labels or focused-control containment |
+
+At `138e512c`, the unchanged text-range/hidden-ancestor heuristic was rerun
+over all 66 stories in Chromium root32 and Firefox root16, 320×950px,
+reduced motion: 132 completed states, 4,864 text-node observations, no harness
+errors and no document horizontal overflow. It reports 427 raw candidates
+(273 Chromium, 154 Firefox). Evidence is `/tmp/shortcuts-clip-current.ts`
+and `/tmp/shortcuts-clip-current.log`. This is not an equivalent-engine
+before/after benchmark: the original normal-font run used Chromium.
+
+The Avatar/Kbd/List/Toggle defect texts no longer appear. Mockup's first text
+also fits; its second paragraph remains outside the initial phone viewport,
+but now belongs to Phone display content, a named scroll-y region with safe
+centering and inset focus. The existing native End follow-up verifies its
+last text is reachable. Thus seven former defect candidates disappear and
+one is now an intentional, keyboard-reachable scrolling case. Current
+candidate families otherwise correspond to the categories above; none is
+left unassigned. This closes the recorded initial text-clipping ledger, not
+all possible opened overlays or every consumer's content. Existing opened
+widget/overlay checks retain their own stated coverage and limitations.
 
 Enabled checkable/OTP boundaries and Rating's identifying ink were measured
 at `7a649e82`, Chromium root32/320px, both themes: 11 Checkbox, ten Radio
