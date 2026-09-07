@@ -34,6 +34,7 @@ verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
@@ -44,14 +45,13 @@ verified below; the historical approval does not apply to the renewed scope.
 | R32 | HIGH | Layout | `stories/shortcuts/components/indicator.stories.tsx` | RTL targets extend to −112/432px; hanging marks clip and cover action text | Reserve edge space, bound/wrap marks and targets, grow labels and wrap RTL rows | Preserve visible status association and logical anchoring without changing public placement rules |
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
-| R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R28; their implementation
+The 15-finding table omits the already-resolved R1–R29; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,28 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R44 is a nested-composition defect missed by the document-overflow scan. At
+320px/root32, the 190px Site demo spends 64px on outer gutters and another
+96px on hero padding, leaving a 30px content column. The heading wrapped to
+23 lines. The example now establishes query containers, uses local
+`--site-gutter:min(1rem,4cqi)` where demonstrating default composition, and
+reduces inner inline padding below 18rem. The explicit RTL 1rem gutter
+demonstration retains its variable override. Example grids switch by container
+width rather than page viewport. Hero text gains approximately 159px of
+usable width, and its heading uses three ascending size steps at 10/18rem
+with unitless 1.5 leading. Narrow section headings retain a compatible weight
+and size hierarchy. Public Site classes, lines and minimum-height contracts
+remain unchanged. Initial trials exposed an orphan period and overlapping
+max-width font overrides; the final minimum-width progression avoids both.
+The source regression failed before implementation. Prose and other remaining
+typography coverage are not cleared by this Site correction.
+Final root32 browser measurement is 32px/48px in a 159px title box, four lines
+instead of 23. Root16 checks retain contained titles and one/two-column grid
+behavior at 320/1280px. Prior light/dark checks of all Site headings, paragraphs
+and block actions found no internal overflow after the inset correction.
+Full `bun run verify` passes with 10,853 tests, zero failures and 14,854
+assertions across 363 files. This remains default-font testing, not actual zoom.
 
 R43 addresses the typography story, not the public metric primitives. Its
 field note previously occupied 57 lines at 24px/32px; it mixed internal

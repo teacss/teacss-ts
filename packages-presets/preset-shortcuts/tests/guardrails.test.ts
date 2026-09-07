@@ -943,6 +943,14 @@ describe("catalogue correctness", () => {
     expect(story.includes("Standard preflight also inherits heading metrics")).toEqual(true);
   });
 
+  test("site examples adapt nested insets to their container", () => {
+    const story = readFileSync(join(STORIES, "components/site.stories.tsx"), "utf8");
+    expect(story.includes("container-type:inline-size")).toEqual(true);
+    expect(story.includes("$site-gutter:[min(1rem,4cqi)]")).toEqual(true);
+    expect(story.includes("p-x:1@container-max-[18rem]")).toEqual(true);
+    expect(story.includes("font-size:3x line-height:1.5 font-size:4x@container-min-[10rem] font-size:6x@container-min-[18rem]")).toEqual(true);
+  });
+
   test("swap faces stay out of the accessibility tree", () => {
     const story = readFileSync(join(STORIES, "components/swap.stories.tsx"), "utf8");
     const faces = story.match(/className="swap-(?:off|on|indeterminate)[^"]*"/gu) ?? [];
