@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
 | R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
 | R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
-| R16 | HIGH | Layout | `stories/shortcuts/components/tooltip.stories.tsx` | Large-font trigger and static side bubbles extend outside narrow specimens | Wrap the live trigger; expose named keyboard-scrollable placement diagrams with viewport-relative bubble limits | Keep labels and positioning lessons reachable without changing public tooltip placement |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R15; their implementation
+The 15-finding table omits the already-resolved R1–R16; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,30 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R31 at 320px/root32: the disclosure trigger measured 332.34px. Pointer-demo
+text needed 1264px in a 414px-high frame, and Edit draft began at −16.39px.
+The trigger now wraps within 190px. The pointer example retains its deliberate
+two-dimensional overlap as a 22rem canvas in a named focusable scroll region,
+with instructions for keyboard inspection, rather than clipping the diagram.
+Its action is limited by the query container. After native End then two Tabs,
+the browser initially left 33px of the focused action clipped; its local focus
+handler now scrolls it nearest, placing the entire 190px button inside the
+190px region. The hidden example uses minimum rather than fixed height.
+In both themes at 320/1280px/root32, Space opens, Tab reaches Create item,
+Escape restores trigger focus, and activating Close quick actions hides the
+group. Diagram text has equal 414px client/scroll heights and Edit draft has
+visible focus and full inline containment. Hit testing between its actions
+reaches the underlying frame, not the pointer-transparent stack. The screenshot
+confirms the complete focused action. The scroll diagram is a positioning
+lesson, not a claim that horizontal scrolling is suitable for ordinary body
+copy. Public fixed positioning, reverse ordering, pointer behavior and palette
+ownership remain unchanged. The regression and focus guardrails failed first.
+Normal-font checks at 320/1280px retain 36/32px trigger heights and contained
+focused actions; diagram content has equal 206px client/scroll heights.
+Five native ArrowRight presses scroll the narrow diagram from 0 to 200px.
+The post-build page reports no page errors. Full `bun run verify` passed:
+10,847 tests, zero failures, 14,815 assertions.
 
 R30 at 320px/root32: native stars overflow their 190px group; custom/read-only
 groups measure 256px and the enlarged example 336px. Example frames now supply

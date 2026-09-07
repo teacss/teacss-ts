@@ -1149,6 +1149,11 @@ describe("catalogue correctness", () => {
     expect(story).toContain("<fieldset");
     expect(story).toContain('<legend className="sr-only">Quick actions</legend>');
     expect(story).toContain("hidden={!shown}");
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes('aria-label="FAB pointer interaction diagram"')).toEqual(true);
+    expect(story.includes("scroll-x w:100% max-w:100% container-type:inline-size focus-ring")).toEqual(true);
+    expect(story.includes("max-w:100cqi")).toEqual(true);
+    expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
   });
 
   test("file upload specimens align visible labels and picker constraints", () => {
