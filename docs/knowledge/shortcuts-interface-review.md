@@ -29,17 +29,17 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R56 is now fixed and
+Current renewed-scope coverage remains incomplete. R57–R58 are now fixed and
 verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R57 | HIGH | Accessibility | `stories/shortcuts/components/status.stories.tsx:7` | Colored status dots expose names only to assistive technology | Add visible state labels; hide redundant decorative dots from assistive technology | Make meaning available without color perception, including replica and avatar examples |
+| R58 | HIGH | Colors | `stories/shortcuts/components/meter.stories.tsx:17`, `progress.stories.tsx:5` | Forced colors erase track/fill distinctions | Pair Canvas tracks and CanvasText outlines/fills in the consumer examples | Keep values visually discernible without adding a palette to public shortcuts |
 | R55 | HIGH | Colors | `stories/shortcuts/components/checkbox.stories.tsx:6`, `radio.stories.tsx:5` | Forced colors turn custom Checkbox/Radio mark fills into their background color, hiding checked/mixed states | Pair consumer-owned Canvas surfaces with CanvasText borders and marks only in forced colors | Preserve visible state while retaining automatic color adaptation and the preset's no-palette boundary |
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
-| R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
-| R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
@@ -51,7 +51,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R56 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:21` | Floating panel ignores Escape while focus remains on its trigger | Handle Escape on the shared trigger/panel owner, only when open | Cover dismissal immediately after keyboard opening, not only after entering the panel |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R41; their implementation
+The 15-finding table omits the already-resolved R1–R43; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -64,6 +64,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R57–R58 retain the public structural/palette boundary. Status now shows state
+text next to its decorative marks; replica identifiers wrap instead of being
+truncated. Inspected the full normal-light page at 320px, including replicas
+and the Online avatar, and the forced-dark status labels. Meter and Progress
+use consumer-owned system colors without disabling automatic forced colors.
+Chromium screenshots show distinct native 0/40/100 percent tracks and a 64%
+meter fill. Light/dark forced-color runs at 320px have no document overflow;
+the live progress button changes 20% to 50% in both modes. Reduced motion was
+enabled; the custom indeterminate bar retains its existing static full-width
+fallback, not a determinate completion value. The Mozilla vendor selector is
+source-covered, but Firefox painting was not verified. Three targeted tests
+failed before the fixes; all 120 guardrail tests now pass. Evidence includes
+`/tmp/status-bars-guardrails.log`, `/tmp/status-normal-full-after.png`, and
+`/tmp/{status,meter,progress}-forced-{light,dark}-after.png`.
+Full `bun run verify` passes 10,861 tests with zero failures and 14,886
+assertions (`/tmp/status-bars-verify.log`). This does not close the remaining
+package-wide coverage or actual browser-zoom gaps.
 
 The live Tooltip passes four theme/viewport combinations (light/dark,
 320/1280px): focus and hover open it; its visible ID supplies aria-describedby;

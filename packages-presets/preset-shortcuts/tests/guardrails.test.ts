@@ -1133,10 +1133,29 @@ describe("catalogue correctness", () => {
 
   test("the custom meter exposes its value and label", () => {
     const story = readFileSync(join(STORIES, "components/meter.stories.tsx"), "utf8");
+    expect(story.includes("bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors")).toEqual(true);
+    expect(story.includes("bg-color:CanvasText@forced-colors")).toEqual(true);
 
     expect(story).toContain("aria-labelledby={labelId}");
     expect(story).toContain("aria-valuenow={64}");
     expect(story).toContain('role="meter"');
+  });
+
+  test("progress examples retain system-colour tracks and values", () => {
+    const story = readFileSync(join(STORIES, "components/progress.stories.tsx"), "utf8");
+    expect(story.includes("bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors")).toEqual(true);
+    expect(story.includes("bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors")).toEqual(true);
+    expect(story.includes("bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors")).toEqual(true);
+    expect(story.includes("progress-indicator--indeterminate bg-color:$color-primary bg-color:CanvasText@forced-colors")).toEqual(true);
+  });
+
+  test("status examples pair coloured marks with visible state text", () => {
+    const story = readFileSync(join(STORIES, "components/status.stories.tsx"), "utf8");
+    expect(story.includes('<StatusLabel label="Operational"')).toEqual(true);
+    expect(story.includes('<StatusLabel label="Degraded"')).toEqual(true);
+    expect(story.includes('<StatusLabel label="Down"')).toEqual(true);
+    expect(story.includes('<StatusLabel label="Unknown"')).toEqual(true);
+    expect(story.includes('role="img"')).toEqual(false);
   });
 
   test("ARIA-disabled control specimens keep their native button semantics", () => {

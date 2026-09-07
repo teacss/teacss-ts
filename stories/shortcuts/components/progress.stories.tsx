@@ -2,8 +2,10 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 
-const PRIMARY = "bg-color:$color-muted@[&::-webkit-progress-bar] bg-color:$color-primary@[&::-webkit-progress-value] bg-color:$color-primary@[&::-moz-progress-bar]";
-const DANGER = "bg-color:$color-muted@[&::-webkit-progress-bar] bg-color:$color-destructive@[&::-webkit-progress-value] bg-color:$color-destructive@[&::-moz-progress-bar]";
+const FORCED_TRACK = "bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors";
+const FORCED_NATIVE = `${FORCED_TRACK} bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors`;
+const PRIMARY = `bg-color:$color-muted@[&::-webkit-progress-bar] bg-color:$color-primary@[&::-webkit-progress-value] bg-color:$color-primary@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
+const DANGER = `bg-color:$color-muted@[&::-webkit-progress-bar] bg-color:$color-destructive@[&::-webkit-progress-value] bg-color:$color-destructive@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
 
 function LiveProgress() {
   const [value, setValue] = useState(20);
@@ -43,8 +45,8 @@ const rows = [
     {
       caption: "A custom indeterminate progress bar omits aria-valuenow.",
       node: (
-        <div aria-label="Background task progress" aria-valuemax={100} aria-valuemin={0} className="progress bg-color:$color-muted" role="progressbar">
-          <span className="progress-indicator progress-indicator--indeterminate bg-color:$color-primary" />
+        <div aria-label="Background task progress" aria-valuemax={100} aria-valuemin={0} className={`progress bg-color:$color-muted ${FORCED_TRACK}`} role="progressbar">
+          <span className="progress-indicator progress-indicator--indeterminate bg-color:$color-primary bg-color:CanvasText@forced-colors" />
         </div>
       ),
     },

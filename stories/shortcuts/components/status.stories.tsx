@@ -2,17 +2,27 @@ import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const LABEL = "text-caption text-color:$color-muted-foreground";
+const DOT = "status bg-color:CanvasText@forced-colors";
+
+function StatusLabel({ label, className }: { label: string; className: string }) {
+  return (
+    <span className={`inline-hstack gap:2 ${LABEL}`}>
+      <span aria-hidden="true" className={`${DOT} ${className}`} />
+      {label}
+    </span>
+  );
+}
 
 const rows = [
   specimenRow("status", [
     {
-      caption: "status — A named status dot with a consumer-provided tone",
+      caption: "status — Pair each consumer-provided tone with a visible state label",
       node: (
         <>
-          <span aria-label="Operational" className="status bg-color:$color-success" role="img" />
-          <span aria-label="Degraded" className="status bg-color:$color-warning" role="img" />
-          <span aria-label="Down" className="status bg-color:$color-destructive" role="img" />
-          <span aria-label="Unknown" className="status bg-color:$color-muted-foreground" role="img" />
+          <StatusLabel label="Operational" className="bg-color:$color-success" />
+          <StatusLabel label="Degraded" className="bg-color:$color-warning" />
+          <StatusLabel label="Down" className="bg-color:$color-destructive" />
+          <StatusLabel label="Unknown" className="bg-color:$color-muted-foreground" />
         </>
       ),
     },
@@ -26,7 +36,7 @@ const rows = [
       caption: "status inline — Aligns with adjacent text",
       node: (
         <p className={`m:0 max-w:[26rem] ${LABEL}`}>
-          <span aria-hidden="true" className="status bg-color:$color-success" /> All six regions are operational.
+          <span aria-hidden="true" className={`${DOT} bg-color:$color-success`} /> All six regions are operational.
         </p>
       ),
     },
@@ -37,12 +47,16 @@ const rows = [
       node: (
         <div className="vstack gap:2 w:[15rem] max-w:100%">
           <div className="hstack gap:2 border-width:1 border-color:$color-border rd:$radius-md p:3">
-            <span aria-label="Operational" className="status bg-color:$color-success" role="img" />
-            <span className={`min-w:0 truncate ${LABEL}`}>eu-west-1 primary replica</span>
+            <div className="vstack gap:1 min-w:0">
+              <span className={`overflow-wrap:anywhere ${LABEL}`}>eu-west-1 primary replica</span>
+              <StatusLabel label="Operational" className="bg-color:$color-success" />
+            </div>
           </div>
           <div className="hstack gap:2 border-width:1 border-color:$color-border rd:$radius-md p:3">
-            <span aria-label="Down" className="status bg-color:$color-destructive" role="img" />
-            <span className={`min-w:0 truncate ${LABEL}`}>ap-southeast-2 read replica</span>
+            <div className="vstack gap:1 min-w:0">
+              <span className={`overflow-wrap:anywhere ${LABEL}`}>ap-southeast-2 read replica</span>
+              <StatusLabel label="Down" className="bg-color:$color-destructive" />
+            </div>
           </div>
         </div>
       ),
@@ -52,9 +66,12 @@ const rows = [
     {
       caption: "status overlay — Placement and surrounding ring remain consumer-owned",
       node: (
-        <span className="pos:relative d:inline-block">
-          <span className="avatar bg-color:$color-secondary text-color:$color-foreground text-dense">AL</span>
-          <span aria-label="Online" className="status w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:$color-background bg-color:$color-success" role="img" />
+        <span className="inline-hstack gap:2">
+          <span className="pos:relative d:inline-block">
+            <span className="avatar bg-color:$color-secondary text-color:$color-foreground text-dense">AL</span>
+            <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:$color-background bg-color:$color-success`} />
+          </span>
+          <span className={LABEL}>Online</span>
         </span>
       ),
     },
