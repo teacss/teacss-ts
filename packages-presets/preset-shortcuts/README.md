@@ -261,6 +261,7 @@ Vertical step connectors share the marker's grid center in LTR and RTL;
 only their block-axis translation connects them to the preceding marker.
 
 `filter` reads selection and keyboard focus only from its direct options.
+The keyboard-focused option skips its entrance transition so its ring appears immediately.
 Place `filter-reset` directly inside that filter; wrapped inputs and nested
 filters do not drive its collapsing or reset visibility. Checkboxes (or
 `data-mode="multiple"`) keep multi-select choices visible. Keep

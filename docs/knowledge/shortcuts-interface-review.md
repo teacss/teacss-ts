@@ -20,7 +20,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
-| Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
+| Accessibility | 132-state default Tab-path screening plus targeted motion, ownership, scroll and native-popup checks | Filter focus entrance corrected in R51; composite-widget/open-state and screen-reader coverage remain incomplete |
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
@@ -39,7 +39,6 @@ verified below; the historical approval does not apply to the renewed scope.
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
-| R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
@@ -49,9 +48,10 @@ verified below; the historical approval does not apply to the renewed scope.
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
 | R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
 | R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
+| R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R35; their implementation
+The 15-finding table omits the already-resolved R1–R36; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,28 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R51 was found by default Tab-path screening across all 66 stories in both
+themes at 320px: 132 states and 1,916 observed stops, including presentation
+controls. The four candidates were Svelte/React button-filter options in each
+theme. A targeted timing check confirms focus-visible at opacity/scale zero
+on entry, opacity 0.178 / scale 0.260 after approximately 50ms, and full
+visibility after the 300ms entrance. This is delayed feedback, not a claim
+that the ring stays absent. A direct-child focus-visible transition override
+now makes the first sample opacity 1 / scale none / transition none in both
+themes. A screenshot was inspected; Space selects Svelte and Enter on reset
+clears it. The emitted-CSS regression fails before the change and passes
+afterward. Full `bun run verify` passes 10,857 tests, zero failures and 14,865
+assertions across 363 files.
+Screening inspects active-element ancestry for an outline/shadow, hidden
+attributes and a heuristic name. It does not prove full accessible-name
+computation, ring contrast/clipping, APG navigation or unopened overlays.
+Evidence: `/tmp/shortcuts-focus-scan.log`; the follow-up uses full Tab cycles
+instead of stopping when focus first returns to the document body.
+The completed follow-up (`/tmp/shortcuts-focus-after.log`) covers 132 states
+and the same 1,916 stops with zero candidates in this detector. The two Meter
+states contain no Tab stops; source inspection confirms a noninteractive
+labelled meter, so their iteration limit is not a trapped-focus finding.
 
 R50 removes selection suppression from plain step-marker spans. Before the
 change, the live marker computed to `none` and selecting it yielded no text.

@@ -771,7 +771,8 @@ Outer modifiers do not change nested components' layout or state. Directional
 decorations and motion use the subject's resolved direction, including self
 and nested `dir` overrides.
 Filter collapse and reset visibility read only directly owned choices; its
-keyboard focus guard reads direct controls. Wrapped inputs and nested filters
+keyboard focus guard reads direct controls. A focused option skips its entrance
+transition so its native ring is immediately visible. Wrapped inputs and nested filters
 do not drive outer selection. Keep `filter-reset` directly inside `filter`
 and `menu-indicator` directly inside `menu-action`; an indicator reads only
 its owning action's `aria-checked="true"`, with zero-specificity owner matching.

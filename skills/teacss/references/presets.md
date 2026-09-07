@@ -29,9 +29,9 @@ Keep parts directly owned: `dropdown > dropdown-content`,
 `collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
-Filter/menu states read direct owners. Direction follows the subject's `dir`.
-Vertical step connectors share the marker's grid center in LTR/RTL.
-Table pinning follows `table > section > tr > cell`; row borders affect direct cells.
+Filter/menu states use direct owners; filter focus skips animation.
+Direction uses the subject's `dir`. Vertical step lines center in LTR/RTL.
+Table pinning: `table > section > tr > cell`; borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 

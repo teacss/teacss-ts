@@ -11,6 +11,7 @@ export const filterShortcuts: CustomShortcut[] = [
       "overflow:hidden@[:where(&)_>_*]",
       "transition:[opacity_300ms_ease-out,visibility_300ms_ease-out,scale_200ms_ease-out]@[:where(&)_>_*]",
       "transition:none@motion-reduce@[:where(&)_>_*]",
+      "transition:none@[:where(&)_>_*:focus-visible]",
       "pos:relative@[:where(&)_>_*:focus-visible]",
       "z-index:1@[:where(&)_>_*:focus-visible]",
       "opacity:0@[&:not([data-mode=multiple]):not(:has(>:focus-visible)):has(>:is(:checked,[aria-pressed=true]):not(.filter-reset,[type=checkbox]))_>_:is(input,button):not(:checked,[aria-pressed=true],.filter-reset,[type=reset])]",

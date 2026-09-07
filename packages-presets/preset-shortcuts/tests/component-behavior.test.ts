@@ -32,6 +32,10 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("reveals a keyboard-focused filter option without an entrance transition", async () => {
+    expect((await declarations("filter", "transition")).includes(":where(.filter)>*:focus-visible{transition:none}")).toEqual(true);
+  });
+
   it("does not suppress text selection on navigation and action compositions", async () => {
     expect(await declarations("listbox-option", "user-select")).toEqual([]);
     expect(await declarations("tab", "user-select")).toEqual([]);
