@@ -48,6 +48,9 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`calendar-*` supplies month geometry, not date logic or ARIA grid behavior.
+Use native table semantics; keep state, locale and colors consumer-owned.
+
 `choice-marker` reserves an in-flow icon slot, visible only under a direct
 `aria-current="true"` parent. Supply the icon and `aria-hidden="true"`; state
 and palette stay consumer-owned. It is not the positioned `menu-indicator`.

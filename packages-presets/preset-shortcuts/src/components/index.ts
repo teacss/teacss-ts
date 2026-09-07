@@ -4,6 +4,7 @@ import { avatarShortcuts } from "./avatar";
 import { badgeShortcuts } from "./badge";
 import { breadcrumbShortcuts } from "./breadcrumb";
 import { btnShortcuts } from "./btn";
+import { calendarShortcuts } from "./calendar";
 import { cardShortcuts } from "./card";
 import { carouselShortcuts } from "./carousel";
 import { chatShortcuts } from "./chat";
@@ -62,6 +63,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...badgeShortcuts,
   ...breadcrumbShortcuts,
   ...btnShortcuts,
+  ...calendarShortcuts,
   ...cardShortcuts,
   ...carouselShortcuts,
   ...chatShortcuts,

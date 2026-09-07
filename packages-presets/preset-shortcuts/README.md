@@ -36,6 +36,17 @@ fields: prose uses a private rule to keep descendant scope and ordering intact.
 
 ### Reusable focus, disclosure and field fragments
 
+`calendar` supplies month geometry with `calendar-header`, `calendar-grid`,
+`calendar-weekday`, `calendar-cell` and `calendar-day`. At default spacing,
+days are 36px below `sm` and 32px above it. Use a native table with column
+headers; navigation can reuse `btn` and its heading `text-label`. Do not
+compose `calendar-grid` with `table`, whose cell spacing is for data tables.
+Date calculations, localization, selected/today colors, limits, form values
+and keyboard behavior belong to the consumer. The shortcuts add no ARIA or
+JavaScript; use `role="grid"` only with a complete grid keyboard model.
+Native disabled and focus remain available; `aria-disabled` requires handlers
+to block activation. Day borders and all other colors are consumer-owned.
+
 `choice-marker` reserves a 16px in-flow icon slot at default spacing, revealed
 only by its direct parent's `aria-current="true"`. It includes a reduced-motion
 safe opacity transition, not selection logic or a palette. Supply an icon and
@@ -403,6 +414,7 @@ avatar        avatar avatar-image avatar-fallback avatars avatars--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
 btn           btn
+calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom
 chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble

@@ -756,6 +756,12 @@ empty, filled, and disabled states, move without scaling the text, and hide
 placeholder text until focus. Palette and positioning policies remain
 application-owned.
 
+`calendar` provides month shell/header, table geometry, weekday/cell spacing
+and native day-button geometry (36px below `sm`, 32px above at default spacing).
+It does not compose the data-table shortcut. Date math, locale, selection,
+today styling, limits, form values and any ARIA grid keyboard model remain
+consumer-owned; native focus and disabled states are preserved.
+
 `choice-marker` in commons/control reserves an in-flow 16px icon slot, revealed
 only by its direct parent's `aria-current="true"`, with a reduced-motion-safe
 opacity transition. State, icon and palette stay consumer-owned; it does not
