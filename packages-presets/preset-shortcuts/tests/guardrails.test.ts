@@ -18,6 +18,13 @@ const SRC = resolve(import.meta.dir, "../src");
 const ROOT = resolve(SRC, "../../..");
 const STORIES = resolve(ROOT, "stories/shortcuts");
 
+test("phone mockup content remains safely centered and keyboard scrollable", () => {
+  const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
+  expect(source.includes('aria-label="Phone display content"')).toEqual(true);
+  expect(source.includes("justify-content:safe-center")).toEqual(true);
+  expect(source.includes("scroll-y focus-ring focus-ring--inset rd:inherit")).toEqual(true);
+});
+
 test("Arabic specimens declare language independently of direction", () => {
   expect(readFileSync(join(STORIES, "components/breadcrumb.stories.tsx"), "utf8").includes('<ol className="breadcrumb-list" lang="ar">')).toEqual(true);
   expect(readFileSync(join(STORIES, "components/color-input.stories.tsx"), "utf8").includes('dir="rtl" lang="ar"')).toEqual(true);

@@ -270,6 +270,10 @@ and state.
 Vertical step connectors share the marker's grid center in LTR and RTL;
 only their block-axis translation connects them to the preceding marker.
 
+`list-content` grows from a `12ch` flex basis and permits word breaking, so
+narrow rows can move the content below adjacent media instead of clipping it.
+Override its `flex:` or `overflow-wrap:` utilities for consumer-specific layouts.
+
 `filter` reads selection and keyboard focus only from its direct options.
 Wrapped rows use spacing step 2, matching the inline option spacing; override
 the row spacing with `gap-row:` utilities when a different density is needed.

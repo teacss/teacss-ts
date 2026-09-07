@@ -35,6 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R70 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/list.ts:6` | Zero-basis List content shrinks to 56–72px at root32/320px; names and descriptions paint outside the clipped example | Use a growing 12ch flex basis and anywhere wrapping so content moves to a readable row | Keep complete names and descriptions inside narrow lists while preserving wide-row growth and consumer overrides |
 | R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5`, `steps.stories.tsx:7`, `filter.stories.tsx:6`, `toolbar.stories.tsx:6` | Forced colors erase selected Join, Pagination, Steps, Filter and Toolbar color cues, leaving their markers visually identical to siblings | Underline pressed Join/Filter/Toolbar labels, checked native Filter labels and forced-color current-page labels; add localized visible Current text to the current step | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
 | R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
 | R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
@@ -44,15 +45,14 @@ the renewed scope.
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
+| R71 | HIGH | Layout | `stories/shortcuts/components/mockup.stories.tsx:97` | Enlarged centered phone text exceeds the fixed display, clipping its beginning and end with no scrolling | Use a named keyboard-scrollable screen, safe centering, inherited radius and the existing inset focus modifier | Preserve the phone geometry while making all screen text and keyboard position reachable |
 | R66 | MEDIUM | Colors | `stories/shortcuts/components/calendar.stories.tsx:6` | Forced colors reveal every transparent date border, making selected and unselected cells look alike | Underline only the pressed date under forced colors, retaining automatic color adjustment | Keep the selected position recognizable inside the grid; the existing textual selected-date output already preserves the value |
-| R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
-| R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R68 | MEDIUM | Accessibility | `stories/shortcuts/components/breadcrumb.stories.tsx:55`, `avatar.stories.tsx:116`, `color-input.stories.tsx:43`, `field.stories.tsx:34`, `indicator.stories.tsx:101`, `select.stories.tsx:32`, `toolbar.stories.tsx:14`, `tree.stories.tsx:66`, `tooltip.stories.tsx:63` | Arabic specimens inherit the English document language even when direction is RTL | Declare Arabic on the relevant text/control or wholly Arabic subtree; keep English names and descriptions outside that language scope | Direction determines layout, not pronunciation; consumer markup must supply language rather than expecting CSS classes to do so |
 | R69 | LOW | Layout | `packages-presets/preset-shortcuts/src/components/filter.ts:8` | Wrapping Filter chips have no row gap; at root32 and 320px their 72px-high borders touch across rows | Add `gap-row:2`, using the existing inline spacing step; retain ordinary utility overrides | Keep individual wrapped choices visually distinct without changing single-line sizing, palette or selection behavior |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R61–R62 and R65; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62 and R65; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,39 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The new local-clipping screen visits all 66 stories at 320px in Chromium
+root16/root32 (132 states, 4,858 text-node observations). It compares text
+ranges against hidden/clip ancestors, excluding code displays and explicit
+hidden content. The 434 raw candidates include intentionally clipped screen-reader
+labels, closed native disclosure content, text outside inner scrollports and
+explicit truncation demonstrations; the raw count is not an issue count.
+Source and screenshot inspection confirms R70 and R71. Other candidate clusters
+still require reachability classification, so this is not a package-wide
+local-clipping clearance or a claim about all open states.
+
+R70 changes public List content to a 12ch growing basis with anywhere wrapping.
+At root32/320px, the two affected content columns grow from 71.6875/55.6875px
+to 167.6875px on separate flex rows; full names/descriptions stay inside.
+R71 keeps the public phone shape unchanged and makes only its example content
+scrollable with safe centering. An initial plain outline-offset override lost
+to focus-ring's conditioned specificity; the existing inset modifier and
+inherited screen radius produce a visible -2px, rounded internal perimeter.
+The two new regressions fail before implementation; the focused component and
+guardrail suites then pass 162 tests and 1,265 assertions.
+The final focused harness verifies 64 family states: List and Mockup in
+Chromium, Firefox, WebKit and Chromium root32, at 320/1280px in light/dark and
+normal/forced colors. All 160 List text measurements fit their content boxes.
+The phone starts with its first paragraph inside the screen; End reaches the
+last paragraph when content overflows. Focus remains visible with -2px inset
+and inherited 54px radius, verified in screenshots across the three engines.
+Document overflow is zero. The first scroll probe sampled as soon as native
+scrolling began; the final probe waits for the actual end position, not a fixed
+delay. Four enlarged/narrow cases were rechecked after adding visible keyboard
+instructions to the phone caption. Root32 is not actual browser zoom and
+forced-color emulation is not OS high-contrast certification.
+Full `bun run verify` passes: 10,880 tests, zero failures and 14,961 assertions
+across 364 files. All four audit-owned browser sessions were closed.
 
 R69 is grounded in root32/320px Filter geometry: Svelte ends at y=438.515625
 and Vue starts at that same coordinate; Vue ends exactly where React starts.

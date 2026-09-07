@@ -55,6 +55,11 @@ describe("component selector behavior", () => {
     expect(await declarations("filter", "row-gap")).toEqual([".filter{row-gap:calc(var(--spacing)*2)}"]);
   });
 
+  it("lets list content wrap onto a readable row before words escape", async () => {
+    expect(await declarations("list-content", "flex")).toEqual([".list-content{flex:1 1 12ch}"]);
+    expect(await declarations("list-content", "overflow-wrap")).toEqual([".list-content{overflow-wrap:anywhere}"]);
+  });
+
   it("does not suppress text selection on navigation and action compositions", async () => {
     expect(await declarations("listbox-option", "user-select")).toEqual([]);
     expect(await declarations("tab", "user-select")).toEqual([]);

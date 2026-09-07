@@ -17,21 +17,22 @@ Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 `frame`, `frame-side`, `frame-main` replace `rail`; `--frame-offset` defaults to `0px`.
 
-Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
-`tooltip-content--inline-end`. Inline placements mirror in RTL.
+`--` uses full words: `carousel--vertical`, `tooltip-content--inline-start` /
+`tooltip-content--inline-end` (RTL-aware).
 
 Singulars name families; plurals compose instances.
 
 Apps own palette/content/interaction. Separate motion/layout; opt into changed defaults.
 
-Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
-Keep parts directly owned: `dropdown > dropdown-content`,
+Override modifiers at matching specificity: `card card--side flex-direction:column@[.card&]`.
+Direct parts: `dropdown > dropdown-content`,
 `collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
 Filter/menu states use direct owners; filter focus skips animation.
 Filter: overridable `gap-row:2` between rows.
-Direction uses the subject's `dir`. Vertical step lines center in LTR/RTL.
+Direction follows local `dir`; step lines center in LTR/RTL.
+List content: `flex:[1_1_12ch]` and `overflow-wrap:anywhere`.
 Table pinning: `table > section > tr > cell`; borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.

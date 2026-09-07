@@ -89,15 +89,16 @@ const rows = [
   ]),
   specimenRow("mockup-phone", [
     {
-      caption: "The camera and display share one grid cell without absolute positioning.",
+      caption: "The camera and display share one grid cell. Focus the screen and use arrow keys if its content overflows.",
       node: (
         <div className={`mockup-phone ${BEZEL} max-w:[14rem]`}>
           <div className={`mockup-phone-camera ${CAMERA}`} />
           <div className={`mockup-phone-display ${SCREEN}`}>
-            <div className="vstack align-items:center justify-content:center w:100% h:100% gap:2 p:5">
+            {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named phone screen must keep enlarged content keyboard-scrollable. */}
+            <section aria-label="Phone display content" className="vstack align-items:center justify-content:safe-center w:100% h:100% gap:2 p:5 scroll-y focus-ring focus-ring--inset rd:inherit" tabIndex={0}>
               <p className="text-description font-weight:6x">Docked view</p>
               <p className="m:0 text-caption text-align:center text-color:$color-muted-foreground">The display clips to a 54px radius, concentric inside the 65px bezel.</p>
-            </div>
+            </section>
           </div>
         </div>
       ),
