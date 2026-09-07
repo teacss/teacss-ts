@@ -24,13 +24,14 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Crossfade shared grid slot, carousel active axis, textarea content growth | 20px slot retained at 320px; vertical containment and textarea growth verified |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
-| Colors | No palette declarations added to the shortcut | Rendered color review pending; not a contrast pass |
+| Colors | 132 initial story/theme text scans, layered hero, caption APCA | Caption token corrected; source-preview APCA and excluded surfaces pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 | R4 | MEDIUM | Accessibility | `src/components/field.ts:89` | Autosize disables manual resizing even without content-sizing support | Gate `resize:none` behind the feature query | Preserve a manual fallback without JavaScript or new public classes |
 | R3 | MEDIUM | Layout | `src/components/carousel.ts:6` | Vertical variant inherits only horizontal overscroll containment | Reuse `scroll-y` on the vertical variant | Keep scrolling constrained on the active axis using the existing common composition |
@@ -103,6 +104,33 @@ both icon-crossfade layers have `transition-duration:0s`, `scale:none` and
 `filter:none` while retaining opposite opacity states. Full-package contrast,
 zoom and remaining state review are still pending. The two isolated browser
 sessions were closed; refreshed Storybook remains running for the user.
+
+Color follow-through: 132 initial story/theme visits inspected 51,162 direct
+text-bearing elements (including documentation/source previews). Computed
+ancestor background colors were alpha-composited in sRGB; image/gradient,
+filter/blend and non-unit-opacity cases were not silently passed. Native input
+values, pseudo-elements and non-text contrast need separate checks. There were
+36 disabled-text exclusions and two opacity cases, both the deliberately
+disabled upload specimen. Skeleton's concealed placeholder is not readable
+content; its 1:1 pair is intentional. Hero's sibling layers required separate
+compositing: actual light/dark ratios are 9.73 and 12.62, not the scanner's
+false 1:1 ancestor-only result. No other WCAG AA text-ratio candidate remained.
+
+APCA used the upstream `apca-w3@0.1.9` implementation in an isolated temporary
+tool directory, with no repository dependency added. Prose's figure/table
+caption mixture missed the skill's non-body magnitude-60 target; R6 replaces
+both with `text-color:$color-muted-foreground`. Browser computed colors and
+the dark caption screenshot confirm the change; magnitudes are now about
+61.1 dark and 74.1 light. The markup regression failed first, then all three
+ProseDemo tests passed. APCA is a readability target here, not a WCAG 2 legal
+conformance claim. The upstream algorithm is documented at
+[Myndex APCA](https://github.com/Myndex/apca-w3).
+
+Outstanding color review: dark source-preview line numbers/tag/attribute
+colors on rgb(34,34,34) measure magnitudes 59.35, 58.62 and 59.23. They pass
+WCAG ratios but require review against the skill's APCA target and code-text
+role. Do not call the package color domain complete yet; body-role APCA
+classification and the excluded surfaces remain pending.
 
 R5 was reproduced in the steps story: the long-token vertical specimen has a
 222px client width and 321px scroll width; a screenshot shows text extending

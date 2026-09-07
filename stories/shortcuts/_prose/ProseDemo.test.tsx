@@ -3,6 +3,12 @@ import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ProseDemo } from "./ProseDemo";
 
 describe("ProseDemo", () => {
+  it("uses semantic secondary text for figure and table captions", () => {
+    const html = renderStoryNode(<ProseDemo />);
+    expect(html.includes('<figcaption class="text-color:$color-muted-foreground">')).toEqual(true);
+    expect(html.includes('<caption class="text-color:$color-muted-foreground">')).toEqual(true);
+  });
+
   it("keeps Core examples focused on one editorial article template", () => {
     const html = renderStoryNode(<ProseDemo />);
 
