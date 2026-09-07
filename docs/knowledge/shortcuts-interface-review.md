@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, actual Chromium zoom and engine scans across 66 stories; named-scroller follow-ups; all 434 initial text-clipping candidates classified and 132 current states rescanned | Recorded reflow repairs and tested scroll endpoints pass; initial clipping candidates are reconciled with their individual resolutions, not treated as failures solely because scroll content exceeds a viewport |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
-| Colors | Initial text/native-field scans; checkable marks; forced-color state cues; opened-text paths, enabled Select boundaries and 24 rendered auto-focus samples in both themes | Recorded text-role findings are fixed. Listed focus perimeters are visible; remaining work is enabled-control boundary classification, not a repeat of the completed open-text scan |
+| Colors | Initial/opened text, field/checkable/color-input boundaries, action and label SVG ink, forced-color state cues and 24 rendered auto-focus samples in both themes | Recorded findings are fixed; identifying boundary/ink categories and previously uncertain opacity samples are reconciled below. No remaining actionable color finding in the recorded coverage |
 | UI | Full reduced-motion screening; Modal/Sheet, Toggle/Collapse, Filter, Swap and Checkbox follow-ups; 42 Radio/Rating/Tree/icon paths and six live Tooltip/Toast reversals | Recorded motion findings are fixed; the listed normal/reduced-motion paths pass. This is state/retargeting evidence, not every animation frame's optical certification |
 
 ### Current acceptance ledger
@@ -40,7 +40,7 @@ worktree before this evidence update.
 | TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; full gate at `48f77e53` passes 10,887 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
 | Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
 | Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; current 132-state text scan and complete original-candidate classification below | Recorded initial clipping reconciliation is complete; preserve separate opened-state evidence and revalidate affected paths after further changes |
-| Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans; 24 rendered native/ring/proxy focus samples and enabled Select follow-up below | Finish remaining enabled-control boundary classification. The listed 24 auto-focus paths now have rendered evidence; computed `outline-color` alone remains unreliable. Range's explicit solid perimeter has separate measured evidence |
+| Color and state meaning | Initial/opened text, checkable marks, forced-color selection, identifying-edge/ink classification and 24 rendered native/ring/proxy focus samples | Recorded color follow-through is complete; revalidate affected colors/states after changes. This is not certification of arbitrary consumer palettes or every anti-aliased pixel |
 | Motion | Full reduced-motion screening plus the concrete reversal paths above, including the final 42 control/icon states and six live Tooltip/Toast paths | Listed motion follow-through is complete; revalidate affected paths only if their motion or state source changes |
 | Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
 
@@ -83,6 +83,49 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Composite identifying-ink follow-through at `1df5837d` visits all 66 stories
+in light/dark Chromium root32 (132 initial states). The action-owner query
+includes buttons, links, summaries and button/tab/radio/checkbox/switch roles.
+It measures 98 opaque SVG stroke/fill observations, minimum absolute Lc
+61.63, with no result below the UI floor of 30. These are painted-shape
+observations, not 98 distinct controls. The only excluded non-opaque paths
+are Rating's fourth/fifth stars in both themes; their opacity-composited ink
+was separately measured in the preceding checkable/Rating follow-up.
+
+A second pass covers the 17 source families containing labels or menu/option
+roles in both themes (34 additional states). Label/menuitem/option-owned
+shapes add 18 opaque observations, minimum Lc 96.02. Eight Field path
+observations require opacity handling: two search SVGs, each with two paths,
+in both themes. Runtime confirms opacity 0.64 and the existing foreground
+over the input background. Composited Lc is 76.42 light / 48.27 dark, so
+these are not unmeasured passes or reasons to replace the muted search icons.
+Artifacts: `/tmp/shortcut-action-ink-audit.ts` and `.log`, and
+`/tmp/shortcut-label-ink-audit.ts` and `.log`. Both passes complete without
+harness errors. Hidden/disabled shapes are excluded, while aria-hidden
+decorative SVGs inside visible controls are included. A separate runtime
+probe confirms horizontal Swap strokes remain included despite Chromium
+reporting zero geometric path height; no bounding-box-area exclusion is used.
+
+Color input contributes eight enabled observations in Firefox root16/320px,
+both themes. Default, resized and RTL controls retain an opaque 1px input-role
+border, background-role surface and 4px padding around the native swatch.
+The inspected `/tmp/color-input-boundary-light.png` and dark screenshot show
+the exterior boundary distinctly; swatch color does not replace that boundary.
+The live example also displays its value as text. OS picker behavior remains
+a separate verification limit.
+
+The boundary classification is therefore explicit: editable/checkable boxes
+use their measured input-role edge; filled switches use their edge or filled
+track; Rating uses its star ink; native Range retains its separately checked
+track/thumb and focus behavior; text-led actions use their measured labels,
+and icon-led actions use the SVG/CSS mark evidence. Decorative card, panel
+and secondary-button separators are not the sole identifying information and
+do not justify a blanket palette change. Current/pressed/selected meaning
+retains the separately checked underlines, weight, marks and labels, including
+forced colors. This closes the recorded enabled-boundary reconciliation;
+opened-state evidence is retained separately rather than inferred from these
+initial-state scans. No source change is warranted by this follow-through.
 
 The original 434 text/ancestor-clipping candidates are now exhaustively
 classified, not just the earlier 13 viewport-overhang families:
