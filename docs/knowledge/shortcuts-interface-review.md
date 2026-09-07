@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
-| Layout | Shared slots/scroll axes, whole-story scans through R25, prose/calendar, control shells, navigation and popover placements | R9–R25 implemented and individually checked; 21 large-font scan candidates still require classification, not all are defects |
+| Layout | Shared slots/scroll axes, whole-story scans through R25, targeted fixes through R40 | Confirmed fixes individually checked; fresh package scan and remaining intentional-scroll/long-text classification pending |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
@@ -34,6 +34,7 @@ verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
 | R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
@@ -45,13 +46,12 @@ verified below; the historical approval does not apply to the renewed scope.
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
 | R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
-| R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R24; their implementation
+The 15-finding table omits the already-resolved R1–R25; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,21 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R40 distinguishes foundations from explicit scrolling demonstrations. At
+320px/root32, the hstack/inline-hstack frames had 188px client and 232px scroll
+width. Allowing those example rows to wrap and bounding/wrapping tile labels
+brings all five foundation frames and their children within their widths.
+The after screenshot shows complete labels. The two intentional scrollers
+now use named sections with tabindex=0 and native focus rings; captions explain
+the relevant arrow keys. In both themes, 30 ArrowRight presses reach the full
+1012px horizontal range, and 30 ArrowDown presses reach the full 434px vertical
+range, each with outline:auto. This does not change public layout primitives
+or make all hstacks wrap; application composition still owns that choice.
+The focused source guard failed before implementation and passed afterward.
+At root16, all five foundation frames also fit at 320px and 1280px. Full
+`bun run verify` passed: 10,850 tests, zero failures, 14,841 assertions across
+363 files. Root32 tests enlarge the browser default font, not browser zoom.
 
 R39 was reproduced in source-backed Storybook: at 320px/root32 the LTR
 connector center was x=124 while the marker center was x=105; RTL centers

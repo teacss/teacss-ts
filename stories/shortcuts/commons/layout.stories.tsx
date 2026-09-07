@@ -6,7 +6,7 @@ import preview from "#.storybook/preview";
  * Layout primitives carry no colour at all, so every specimen here paints its
  * children with utilities just to make the geometry visible.
  */
-const TILE = "d:flex align-items:center justify-content:center min-w:12 min-h:8 rd:$radius-md border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
+const TILE = "d:flex align-items:center justify-content:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:$radius-md border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
 /**
  * No width here on purpose. Two conflicting `w:` utilities on one element
  * resolve by emission order, which the author does not control — so each
@@ -29,11 +29,11 @@ const rows = [
       caption: "hstack · inline-hstack · vstack · centered · inline-centered — direction and centering primitives",
       node: (
         <>
-          <div className={`hstack gap:2 ${FRAME} w:[22rem]`}>
+          <div className={`hstack flex-wrap:wrap gap:2 ${FRAME} w:[22rem]`}>
             <Tile>hstack</Tile>
             <Tile>cross-axis centred</Tile>
           </div>
-          <span className={`inline-hstack gap:2 ${FRAME}`}>
+          <span className={`inline-hstack flex-wrap:wrap gap:2 ${FRAME}`}>
             <Tile>inline-hstack</Tile>
             <Tile>inline flow</Tile>
           </span>
@@ -51,31 +51,33 @@ const rows = [
   ]),
   specimenRow("scroll-x", [
     {
-      caption: "scroll-x — a shrink-safe horizontal scroll region with contained overscroll",
+      caption: "scroll-x — focus the region and use Left/Right to scroll; overscroll stays contained",
       node: (
-        <div className={`scroll-x ${FRAME} w:[22rem]`}>
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region demonstrates keyboard scrolling.
+        <section aria-label="Horizontal layout example" className={`scroll-x focus-ring ${FRAME} w:[22rem]`} tabIndex={0}>
           <div className="hstack gap:2 min-w:[36rem]">
             <Tile>First</Tile>
             <Tile>Second</Tile>
             <Tile>Third</Tile>
             <Tile>Fourth</Tile>
           </div>
-        </div>
+        </section>
       ),
     },
   ]),
   specimenRow("scroll-y", [
     {
-      caption: "scroll-y — a shrink-safe vertical scroll region with contained overscroll",
+      caption: "scroll-y — focus the region and use Up/Down to scroll; overscroll stays contained",
       node: (
-        <div className={`scroll-y ${FRAME} w:[22rem] h:24`}>
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region demonstrates keyboard scrolling.
+        <section aria-label="Vertical layout example" className={`scroll-y focus-ring ${FRAME} w:[22rem] h:24`} tabIndex={0}>
           <div className="vstack gap:2 min-h:[18rem]">
             <Tile>First</Tile>
             <Tile>Second</Tile>
             <Tile>Third</Tile>
             <Tile>Fourth</Tile>
           </div>
-        </div>
+        </section>
       ),
     },
   ]),

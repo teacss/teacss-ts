@@ -924,6 +924,16 @@ describe("catalogue correctness", () => {
     expect(story).toContain('<span aria-hidden="true" className={CONNECTOR} />');
   });
 
+  test("layout specimens wrap foundations and name keyboard scroll regions", () => {
+    const story = readFileSync(join(STORIES, "commons/layout.stories.tsx"), "utf8");
+    expect(story.includes("hstack flex-wrap:wrap gap:2")).toEqual(true);
+    expect(story.includes("inline-hstack flex-wrap:wrap gap:2")).toEqual(true);
+    expect(story.includes("max-w:100% overflow-wrap:anywhere text-align:center")).toEqual(true);
+    expect(story.includes('aria-label="Horizontal layout example"')).toEqual(true);
+    expect(story.includes('aria-label="Vertical layout example"')).toEqual(true);
+    expect(story.match(/tabIndex=\{0\}/gu)?.length).toEqual(2);
+  });
+
   test("swap faces stay out of the accessibility tree", () => {
     const story = readFileSync(join(STORIES, "components/swap.stories.tsx"), "utf8");
     const faces = story.match(/className="swap-(?:off|on|indeterminate)[^"]*"/gu) ?? [];
