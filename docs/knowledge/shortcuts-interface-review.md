@@ -25,7 +25,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
-| UI | commons/transition and its Storybook example; Calendar selection and month navigation | Transition corrected; Calendar forced-color selection gains a persistent marker in R66; broader state review remains incomplete |
+| UI | Shared motion source, 198 reduced-motion initial states, 30 opened overlay paths, Checkbox slow replay/rapid reversal and Calendar state checks | R75 removes delayed checkbox drawing; sampled reduced-motion styles pass; normal-motion interruption coverage for other components remains incomplete |
 
 ### Findings
 
@@ -66,6 +66,28 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The renewed reduced-motion scan covers all 66 current stories in Chromium,
+Firefox and WebKit at 320px (198 initial states; Chromium root32, the other
+engines root16). It uses display/visibility checks on elements and applicable before/after,
+backdrop and details-content computed styles, excluding inert listings and
+SVG/code subtrees: 67,691 element/pseudo observations. No candidate has a
+nonzero keyframe animation. All nonzero transition candidates reduce to
+three shared CodePanel class combinations: Copy/View code border-color at
+150ms and the listing veil opacity at 200ms. Their source has no spatial
+transition; the listing's separate max-block-size transition is explicitly
+disabled under reduced motion. These functional fades are allowed by the
+owning accessibility motion guidance, so no global animation kill switch is
+introduced. This is computed-style screening, not a replay of every hidden
+interaction or an assertion that every element was on-screen simultaneously.
+
+An additional three-engine follow-up actually opens Modal, Popover, live
+Tooltip, live Toast and all six Sheet variants under reduced motion (30
+opening paths). Open roots, descendants and before/after/backdrop styles
+have no remaining nonzero animation or transition. Source also preserves
+Carousel's reduced-motion switch from smooth scrolling to auto. Other
+normal-motion interruption paths remain separate from these reduced-motion
+checks; Checkbox's slow replay and rapid reversals are recorded in R75.
 
 R75 starts from Chromium's animation inspector at 10% playback speed:
 Space changes the native input to checked while its mark remains opacity 0.
