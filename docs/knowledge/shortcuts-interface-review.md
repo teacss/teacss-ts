@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
 | R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
 | R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
@@ -45,10 +46,9 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R15 | HIGH | Layout | `stories/shortcuts/components/dropdown.stories.tsx` | Unwrapped trigger labels stretch disclosure roots beyond the narrow specimen; floating text also slightly overflows | Bound example roots and triggers and allow long labels/text to wrap | Preserve usable disclosure controls without changing public dropdown placement |
 | R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
-| R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R11; their implementation
+The 15-finding table omits the already-resolved R1–R12; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,21 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R27 at 320px/root32: Saving changes measured 328.22px, Decrease/Increase
+263.13/255.36px and Reset selection 274.48px before the fix. All now measure
+190×98px in both themes, with matching client/scroll dimensions on both axes.
+The screenshots show complete two-line labels, an uncompressed spinner and
+distinct progress actions. Keyboard Space increases native progress 20→50;
+Shift+Tab and Space decrease it to 20 with visible focus. Selecting Matcha,
+then Tab and Space on Reset selection, restores the native default Sencha.
+No event handler, disabled state, status semantics or public shortcut changed.
+At root16, 320/1280px controls retain 36/32px heights and have no internal
+overflow. Both themes at 1280px/root32 also retain single-line 64px controls
+without internal overflow. The new specimen guardrail failed first and passed
+after the changes. These checks address the action labels, not all native
+picker states, non-text contrast or actual browser-menu zoom.
+Full `bun run verify` passed: 10,846 tests, zero failures, 14,803 assertions.
 
 R26 uses existing `join--block` with a 14rem container condition; examples
 bound groups and permit multiline action labels. Public join structure,

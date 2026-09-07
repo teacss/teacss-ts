@@ -12,10 +12,10 @@ function LiveProgress() {
     <div className="vstack gap:2 w:[18rem] max-w:100%">
       <progress aria-label="Upload progress" className={`progress ${PRIMARY}`} id="upload-progress" max={100} value={value} />
       <div className="hstack flex-wrap:wrap gap:2">
-        <button aria-label="Decrease progress by 30%" className={`btn ${tone.outline}`} onClick={() => setValue((current) => Math.max(0, current - 30))} type="button">
+        <button aria-label="Decrease progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} onClick={() => setValue((current) => Math.max(0, current - 30))} type="button">
           Decrease 30%
         </button>
-        <button aria-label="Increase progress by 30%" className={`btn ${tone.outline}`} onClick={() => setValue((current) => Math.min(100, current + 30))} type="button">
+        <button aria-label="Increase progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} onClick={() => setValue((current) => Math.min(100, current + 30))} type="button">
           Increase 30%
         </button>
         <output aria-live="polite" className={`text-caption font-variant-numeric:tabular-nums ${tone.muted}`} htmlFor="upload-progress">

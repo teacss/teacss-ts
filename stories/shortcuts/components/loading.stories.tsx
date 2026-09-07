@@ -27,7 +27,7 @@ const rows = [
     {
       caption: "btn · loading — a decorative spinner beside the persistent action label",
       node: (
-        <button className={`btn ${tone.outline}`} disabled type="button">
+        <button className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} disabled type="button">
           <span aria-hidden="true" className="loading">
             <LoaderCircleIcon className="d:block w:100% h:100%" />
           </span>

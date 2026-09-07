@@ -763,6 +763,15 @@ describe("catalogue correctness", () => {
     expect(story.includes("aria-label={`Tooltip placement:")).toEqual(true);
   });
 
+  test("state action specimens keep persistent labels readable in narrow containers", () => {
+    const loading = readFileSync(join(STORIES, "components/loading.stories.tsx"), "utf8");
+    const progress = readFileSync(join(STORIES, "components/progress.stories.tsx"), "utf8");
+    const select = readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8");
+    expect(loading.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(progress.match(/max-w:100% white-space:normal h:auto h:auto@sm/gu)?.length).toEqual(2);
+    expect(select.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+  });
+
   test("join specimens preserve input space and welded edges in narrow containers", () => {
     const story = readFileSync(join(STORIES, "components/join.stories.tsx"), "utf8");
     expect(story.includes("join--block@container-max-[14rem]")).toEqual(true);
