@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
-| Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
+| Layout | Shared slots/scroll axes, earlier root-font scans, and 264 actual-200%-zoom states across 66 stories | No document overflow in tested zoom states; local-scroll, clipping and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
 | Colors | 132 text scans, 132 native-field states, 102 checkable marks and targeted forced-color rendering | Normal checkable marks pass; R55 corrects invisible custom marks in forced colors; other non-text/body-role checks remain pending |
@@ -64,6 +64,44 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+Actual browser 200% zoom now has direct evidence, superseding the earlier
+failed-access notes below. A temporary extension in an isolated Chromium
+profile applies [chrome.tabs.setZoom](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-setZoom)
+only to localhost:3000. Its `getZoom` returns 2 on every tested state. This uses
+Playwright's documented [persistent Chromium extension setup](https://playwright.dev/docs/chrome-extensions),
+not a user's existing browser profile. Browser.setContentsSize changes native
+window contents to 640 or 1280 DIP; the resulting CSS viewports are 320 or 640
+pixels, DPR is 2, visualViewport.scale is 1, and root font size remains 16px.
+No page CSS zoom, enlarged root font, pinch zoom, or device-metrics override is
+used as a substitute. The test extension has no external host access and no
+application content scripts.
+
+All 66 story exports in both themes at both window sizes (264 states) retain
+zoom=2 and have no document overflow or uncaught page errors. This screening
+covers initial states; it does not prove that every local scroller, clipped
+descendant, open panel or pointer path works. At the narrower 320 CSS-pixel
+viewport, keyboard selection of September 30 in Calendar succeeds in both
+themes with a visible focused date and updated output. Modal opens, fits inside
+the viewport, closes with Escape and restores trigger focus. All six Sheet
+variants in both themes open the expected titled panel and return focus after
+Escape once closing animations settle. An initial rapid sequence produced one
+false focus-return result; the corrected sequence validates trigger focus,
+panel identity and settled closing state before advancing. This is not evidence
+of a diagnosed product defect or a stress test of overlapping transitions.
+
+Playwright's default screenshot path crops the actual-zoom viewport, so its
+initial Calendar/Modal captures are not visual evidence of clipping. A raw
+Page.captureScreenshot capture, inspected after Modal settled, shows the entire
+dialog, text, input focus ring and both actions in the 640×1000 physical-pixel
+viewport. The screenshot follow-up also corrected a test that looked for
+`dialog[open]` after closing; the target was retained before Escape instead.
+Evidence: `/tmp/shortcuts-zoom.dtAygF/{config.json,extension/}`, `audit.ts`,
+`audit.log`, `interactions.ts`, `interactions.log`, `sheets-settled.ts` and
+`sheets-final.log`. The zoom access gap is closed for this Chromium path;
+package-wide interaction/reader coverage and other browser engines remain open.
+The evidence-only checkpoint also passes full `bun run verify`: 10,863 tests,
+zero failures, 14,899 assertions (`/tmp/zoom-evidence-verify.log`).
 
 R59: Chromium forced colors changed the original Skeleton's direct transparent
 text to black, visibly painting `Loading placeholder` instead of its shape
@@ -311,7 +349,7 @@ at 320/1280px in both themes; the highlighted result was inspected. Double-click
 word-boundary behavior is left native rather than forced. Full `bun run verify`
 passes 10,856 tests, zero failures and 14,864 assertions across 363 files.
 
-Actual browser zoom remains **Not verified**. An isolated Chrome extension tab
+At the R50 checkpoint, actual browser zoom was **Not verified**. An isolated Chrome extension tab
 was opened, but native app inspection timed out twice. A browser-content zoom
 shortcut left width and devicePixelRatio unchanged, so it was not counted as
 zoom. The local Chrome automation interface could not resolve that test URL;
