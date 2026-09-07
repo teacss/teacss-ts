@@ -3,15 +3,17 @@ import { SearchIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
 const ERROR = "text-color:$color-destructive-foreground";
+const START_ADDON = "input-affix input-affix--block-start@!sm input-affix--inline-start@sm";
+const END_ADDON = "input-affix input-affix--block-end@!sm input-affix--inline-end@sm";
 const rows = [
   specimenRow("four-edge input shell", [
     {
-      caption: "input-shell · input-shell--grid · input-affix--inline-start · input-affix--inline-end — one native input with logical-edge addons",
+      caption: "input-shell · input-shell--grid — logical-edge addons stack above and below the input on narrow screens",
       node: (
         <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
-          <span className={`input-affix input-affix--inline-start ${tone.muted}`}>https://</span>
+          <span className={`${START_ADDON} ${tone.muted}`}>https://</span>
           <input aria-label="Site address" defaultValue="teasim" className="bg-color:transparent" />
-          <span className={`input-affix input-affix--inline-end ${tone.muted}`}>.com</span>
+          <span className={`${END_ADDON} ${tone.muted}`}>.com</span>
         </div>
       ),
     },
@@ -19,9 +21,9 @@ const rows = [
       caption: "input-affix--block-start · input-affix--block-end — a textarea grows between full-width addon rows",
       node: (
         <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
-          <span className={`input-affix input-affix--block-start ${tone.muted}`}>Release notes</span>
+          <span className={`input-affix input-affix--block-start white-space:normal overflow-wrap:anywhere ${tone.muted}`}>Release notes</span>
           <textarea aria-label="Release message" className="bg-color:transparent resize:vertical" rows={4} defaultValue="A native textarea keeps its own focus, editing and resize behavior." />
-          <span className={`input-affix input-affix--block-end ${tone.muted}`}>Markdown supported</span>
+          <span className={`input-affix input-affix--block-end white-space:normal overflow-wrap:anywhere ${tone.muted}`}>Markdown supported</span>
         </div>
       ),
     },
@@ -29,9 +31,9 @@ const rows = [
       caption: "input-shell--grid · dir=rtl — inline-start and inline-end follow the field direction",
       node: (
         <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`} dir="rtl">
-          <span className={`input-affix input-affix--inline-start ${tone.muted}`}>ابدأ</span>
+          <span className={`${START_ADDON} ${tone.muted}`}>ابدأ</span>
           <input aria-label="RTL field" defaultValue="النص" className="bg-color:transparent" />
-          <span className={`input-affix input-affix--inline-end ${tone.muted}`}>نهاية</span>
+          <span className={`${END_ADDON} ${tone.muted}`}>نهاية</span>
         </div>
       ),
     },
@@ -161,12 +163,12 @@ const rows = [
       ),
     },
     {
-      caption: "input-affix \u2014 chips flush to the shell's edge, the divider inset from it",
+      caption: "input-affix · input-shell--grid — URL addons move to block edges on narrow screens, preserving room to edit",
       node: (
-        <label className={`input-shell ${tone.input} w:[20rem] max-w:100%`}>
-          <span className={`input-affix ${tone.muted}`}>https://</span>
+        <label className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`}>
+          <span className={`${START_ADDON} ${tone.muted}`}>https://</span>
           <input aria-label="URL slug" defaultValue="teasim" />
-          <span className={`input-affix ${tone.muted}`}>.com</span>
+          <span className={`${END_ADDON} ${tone.muted}`}>.com</span>
         </label>
       ),
     },

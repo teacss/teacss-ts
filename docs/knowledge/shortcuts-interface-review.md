@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
 | R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
 | R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
@@ -68,13 +69,26 @@ The source regression failed first, then passed with the four story audits.
 Full `bun run verify` passed: 10,831 tests, zero failures, 14,726 assertions
 across 362 files.
 
-The next confirmed unresolved large-font finding is the URL-slug input-shell
+R12 reproduced the URL-slug input-shell
 example in `stories/shortcuts/components/field.stories.tsx`: at 320px with a
 32px root, the shell has 188px client width and 353px scroll width, while its
 native input computes to zero width. The screenshot shows the prefix and
 divider but not the editable text or suffix. The block-affix textarea also
-has 330px scroll width inside its 188px shell and needs follow-through.
-Do not treat the field family as cleared by normal-font document widths.
+had 330px scroll width inside its 188px shell.
+After explicit responsive addon composition, all seven input shells have
+matching 188px client/scroll widths; the URL, site and RTL editable boxes are
+188px wide. Screenshots verify visible URL text and wrapped block descriptions.
+Native Tab reaches URL slug with `outline:auto`; keyboard typing updates its
+value in both themes. RTL retains `direction:rtl` and the same full input width.
+Boundary checks at 767/768/769px found overlapping inclusive max/min queries
+in the first attempt; complementary `@!sm` / `@sm` resolve this. At 768px,
+addons occupy columns 1 and 3, not a spanning column over the input. Desktop
+1280px retains inline addons. No preset defaults, native semantics or palette
+changed. The source regression failed before implementation and passed after.
+Normal-font checks at 320/768/1280px retain positive editable width and matching
+shell client/scroll widths (252px narrow, 318px desktop). Full
+`bun run verify` passed after this change.
+Other field states and package-wide large-font candidates remain under review.
 
 R10 follow-through reproduces the action alert at 320px with a 32px default
 font: its columns were `32px 0px 356.344px`, with the button beyond the viewport.
