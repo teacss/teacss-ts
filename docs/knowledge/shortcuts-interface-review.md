@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, earlier root-font scans, and 264 actual-200%-zoom states across 66 stories | No document overflow in tested zoom states; local-scroll, clipping and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
-| Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 checkable marks; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; tested core marks pass; other non-text/open-state and text-role classification remain incomplete |
+| Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; inspected core and additional marks pass; other non-text/open-state and text-role classification remain incomplete |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
@@ -63,8 +63,32 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
 | toolbar/menu examples | Add toolbar/menu roles to ordinary groups and navigation lists | Toolbar explicitly demonstrates native fieldset/buttons with Tab; only the Archive filters menu claims composite semantics. A styling class alone does not warrant a different keyboard model. |
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
+| Toggle/Rating/Range examples | Replace native forced-color fallbacks or repaint their marks | Inspected native fallbacks, custom thumb borders and SVG marks remain visible; 88 normal-theme mark/boundary pairs meet 3:1 and APCA 30. Native range paint is judged separately from unsupported vendor pseudo-element style readings. |
 
 ### Verification
+
+Additional non-text review: Toggle, Rating and Range are inspected at 320px
+in light/dark, normal/forced colors, with reduced motion (12 initial states).
+For enabled Toggle thumb/track and track/surface boundaries plus Rating star
+and SVG marks, compositing authored alpha/opacity over their actual flat
+surfaces yields 88 normal-theme pairs: minimum WCAG 3.319:1 and APCA 31.798.
+Disabled examples are not included in those minima. Evidence is recorded in
+`/tmp/shortcuts-extra-marks.log` and the corresponding score script/output.
+
+In all four appearance combinations, native Space turns the custom switch
+off with visible focus, End selects the fifth custom rating radio, and
+ArrowRight increments Volume from 40 to 41. Forced-dark screenshots show
+native Toggle/Rating inputs reverting to checkboxes/radios, the custom Toggle
+thumb retaining its contrasting perimeter, and Rating SVG marks retaining
+their shape. Native Range screenshots show its system thumb and outlined
+track, not an inferred vendor-pseudo paint result. A separate vertical Range
+check confirms Up 65→66, Down 66→65, Home→0, End→100 in all four combinations;
+the maximum thumb is at the top. ArrowRight and End leave the ARIA-disabled
+range at 30. No component changes are justified by these checks. Other
+engines, actual OS high-contrast themes and speech output are not established
+by Chromium media emulation.
+This evidence-only checkpoint passes `bun run verify`: 10,870 tests and
+14,916 assertions, zero failures.
 
 R63: the renewed 132-state text scan covers 4,824 direct-text samples across
 all 66 stories in both themes at 320px. It excludes inert code previews,
