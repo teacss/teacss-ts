@@ -21,7 +21,7 @@ function LiveModal() {
           <h2 className="modal-title" id="modal-demo-title">
             Delete workspace
           </h2>
-          <p className={`text-description ${tone.muted}`}>This cannot be undone. Everything in the workspace goes with it.</p>
+          <p className={`text-description ${tone.text}`}>This cannot be undone. Everything in the workspace goes with it.</p>
         </div>
         <form method="dialog" className="vstack gap:8">
           <div className="modal-body field">
@@ -61,7 +61,7 @@ const rows = [
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>
           <div className="modal-header">
             <h2 className="modal-title">Delete workspace</h2>
-            <p className={`text-description ${tone.muted}`}>This cannot be undone.</p>
+            <p className={`text-description ${tone.text}`}>This cannot be undone.</p>
           </div>
           <form method="dialog" className="vstack gap:8">
             <div className="modal-body field">

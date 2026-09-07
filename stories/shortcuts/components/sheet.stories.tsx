@@ -20,7 +20,7 @@ function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sh
           <h2 className="modal-title" id={titleId}>
             {label} sheet
           </h2>
-          <p className={`text-description ${tone.muted}`}>{safeArea ? "Logical inline end mirrors in RTL; device-safe padding follows physical screen edges." : `A native modal panel attached to the logical ${label} edge.`}</p>
+          <p className={`text-description ${tone.text}`}>{safeArea ? "Logical inline end mirrors in RTL; device-safe padding follows physical screen edges." : `A native modal panel attached to the logical ${label} edge.`}</p>
         </div>
         <div className="modal-body">
           <p className="text-pretty m:0">The sheet reuses modal parts while its base owns edge geometry, scrolling and reduced-motion behavior.</p>

@@ -41,7 +41,7 @@ function LivePopover() {
           <h2 className="popover-title" id="popover-demo-title">
             Workspace details
           </h2>
-          <p className={`popover-description ${tone.muted}`} id="popover-demo-description">
+          <p className={`popover-description ${tone.text}`} id="popover-demo-description">
             This native popover keeps light dismissal and Escape behavior in the browser.
           </p>
         </div>

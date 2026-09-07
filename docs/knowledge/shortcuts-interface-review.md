@@ -67,6 +67,27 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+R63 open-state follow-up finds the same secondary/body-role mismatch in
+Modal, Popover and Sheet descriptions. At root32/320px the actual opened
+dark surfaces paint these explanatory paragraphs at APCA magnitude 61.63
+(WCAG ratio 9.54:1): this passes ordinary WCAG contrast but misses the
+better-colors body-block floor of 75. Use existing `tone.text` for those
+paragraphs, including the flattened Modal companion. Keep the short workspace
+input hint secondary; it is a control instruction, not a prose block. Public
+shortcuts, palette values and runtime behavior remain unchanged.
+The direct story regression fails before the fix; all 128 guardrails pass
+afterward (1,154 assertions). The scan opens nine paths in both themes:
+Modal, Popover, live Tooltip and six Sheet variants, including RTL safe-area.
+It samples composited text/background colors after native opening and with
+reduced motion, independently of initial-page contrast checks. It does not
+cover gradients, backdrop contrast, icons, or other unopened overlay families.
+After the fix all 18 paths finish with no uncertain text pairs or WCAG text
+failures. The 26 reading-paragraph observations measure magnitude 104.53 in
+light and 96.02 in dark (ratios 17.72:1 and 16.91:1). The short hint remains
+at 61.63 in dark, above its non-body floor of 60. A dark opened Modal render
+confirms that the warning now reads at foreground strength while its input
+hint remains secondary.
+
 R74 reproduces in Toggle's native label example: at root32/320px the
 `notifications` text originally ends at x=320.73 while the label ends at
 x=276.84, and the specimen clips it. After rebuilding the preset, the inherited

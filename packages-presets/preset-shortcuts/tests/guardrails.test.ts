@@ -18,6 +18,12 @@ const SRC = resolve(import.meta.dir, "../src");
 const ROOT = resolve(SRC, "../../..");
 const STORIES = resolve(ROOT, "stories/shortcuts");
 
+test("overlay reading paragraphs use the foreground role", () => {
+  expect(readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8").includes("className={`text-description ${tone.text}`}")).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/popover.stories.tsx"), "utf8").includes("className={`popover-description ${tone.text}`}")).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8").includes("className={`text-description ${tone.text}`}")).toEqual(true);
+});
+
 test("avatar context keeps the complete identity readable beside fixed media", () => {
   const source = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
   expect(source.includes("hstack flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
