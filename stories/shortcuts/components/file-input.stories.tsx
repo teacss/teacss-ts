@@ -9,7 +9,7 @@ function DropzoneDemo() {
   const [fileName, setFileName] = useState<string | null>(null);
 
   return (
-    <label className={`dropzone border-color:$color-border bg-color:$color-card text-color:$color-card-foreground w:[24rem] max-w:100%`}>
+    <label className={`dropzone border-color:$color-input bg-color:$color-card text-color:$color-card-foreground w:[24rem] max-w:100%`}>
       <input className="dropzone-input" onChange={(event) => setFileName(event.currentTarget.files?.[0]?.name ?? null)} type="file" />
       <span className="dropzone-content">
         <CloudUploadIcon aria-hidden="true" className="w:6 h:6" />

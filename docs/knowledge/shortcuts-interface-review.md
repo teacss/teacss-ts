@@ -64,12 +64,12 @@ the renewed scope.
 | R55 | HIGH | Colors | `stories/shortcuts/components/checkbox.stories.tsx:6`, `radio.stories.tsx:5` | Forced colors turn custom Checkbox/Radio mark fills into their background color, hiding checked/mixed states | Pair consumer-owned Canvas surfaces with CanvasText borders and marks only in forced colors | Preserve visible state while retaining automatic color adaptation and the preset's no-palette boundary |
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
-| R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
+| R76 | HIGH | Colors | `stories/shortcuts/components/file-input.stories.tsx:12` | The enabled upload target uses a decorative border: 1.41:1 light and 1.74:1 dark, with no contrasting surface | Use the existing input border role for the enabled Dropzone | Make the whole upload boundary discernible without assigning palette ownership to the public shortcut |
 | R71 | HIGH | Layout | `stories/shortcuts/components/mockup.stories.tsx:97` | Enlarged centered phone text exceeds the fixed display, clipping its beginning and end with no scrolling | Use a named keyboard-scrollable screen, safe centering, inherited radius and the existing inset focus modifier | Preserve the phone geometry while making all screen text and keyboard position reachable |
 | R75 | MEDIUM | UI | `packages-presets/preset-shortcuts/src/components/checkbox.ts:31`, `filter.ts:13` | Checkbox delays its mark before shape morphing; Filter options scale in and fade for 300ms after reset | Use undelayed 100ms Checkbox opacity and 150ms non-spatial Filter feedback | Keep frequent changes prompt while retaining static state, keyboard and reduced-motion cues |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R47, R49–R53, R56, R59–R62, R65–R66 and R68–R69; their implementation
+The 15-finding table omits the already-resolved R1–R47, R49–R53, R56, R59–R62, R65–R66 and R68–R69; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -83,6 +83,30 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R76 comes from rendered form-boundary classification. The enabled Dropzone's
+card surface equals the surrounding surface, making its dashed border the
+target boundary rather than a decorative separator. `color-border` paints
+217 gray on white (1.412:1, APCA 19.88) and 58 gray on 10/10/11 dark
+(1.740:1, APCA 0). The ordinary Field/input-shell/file-input flat samples
+already use `color-input` and meet 3:1 / APCA 30; no global token change is
+needed. Select samples with background images are not certified by this
+flat-color calculation, and the initial selector also skips a Select that
+contains a disabled option, so this is not a complete Select boundary audit.
+
+The enabled Dropzone example now uses `border-color:$color-input`. Disabled
+presentation, palette values and the public preset are unchanged. The direct
+story regression fails first, then all 129 guardrails pass (1,154 assertions).
+Three-engine light/dark checks return border 141 gray on white (3.319:1,
+APCA 60.61) and 122 gray on 10/10/11 (4.610:1, APCA 31.80). All 12
+normal/forced-color-requested states retain a 1px dashed border and the native
+input as the center hit target. Chromium/Firefox forced mode maps to black
+on white; WebKit retains its theme colors, not proof of OS forced-color paint.
+Dark Chromium and WebKit screenshots were inspected. An earlier screenshot
+requested dark before theme application had settled and painted light; it
+is not dark evidence. Final captures wait for the matching theme class.
+Evidence: `/tmp/form-boundary-before.log`, `/tmp/form-boundary-pairs.log`,
+`/tmp/dropzone-border-{chromium,firefox,webkit}.log` and matching dark PNGs.
 
 Focus ownership follow-up samples Button, Calendar day, Dropzone's native input
 and Field's input in three engines and both themes (24 focused states).

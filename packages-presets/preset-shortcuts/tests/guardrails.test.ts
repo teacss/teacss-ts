@@ -1009,6 +1009,11 @@ describe("catalogue correctness", () => {
     expect(story.includes("font-size:3x line-height:1.5 font-size:4x@container-min-[10rem] font-size:6x@container-min-[18rem]")).toEqual(true);
   });
 
+  test("enabled dropzone uses a control boundary instead of a decorative line", () => {
+    const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
+    expect(story.includes("dropzone border-color:$color-input bg-color:$color-card")).toEqual(true);
+  });
+
   test("swap faces stay out of the accessibility tree", () => {
     const story = readFileSync(join(STORIES, "components/swap.stories.tsx"), "utf8");
     const faces = story.match(/className="swap-(?:off|on|indeterminate)[^"]*"/gu) ?? [];
