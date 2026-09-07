@@ -738,6 +738,15 @@ describe("catalogue correctness", () => {
     expect(story.includes("max-inline-size:100% overflow-wrap:anywhere")).toEqual(true);
   });
 
+  test("card specimens adapt actions and media to their container width", () => {
+    const story = readFileSync(join(STORIES, "components/card.stories.tsx"), "utf8");
+    expect(story.includes("container-type:inline-size")).toEqual(true);
+    expect(story.includes("card--side@container-min-[24rem]")).toEqual(true);
+    expect(story.includes("pos:static pos:absolute@container-min-[20rem]")).toEqual(true);
+    expect(story.includes("grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem]")).toEqual(true);
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+  });
+
   test("empty specimen keeps its primary action readable at narrow widths", () => {
     const story = readFileSync(join(STORIES, "components/empty.stories.tsx"), "utf8");
     expect(story.includes("empty p-x:2@!sm")).toEqual(true);
