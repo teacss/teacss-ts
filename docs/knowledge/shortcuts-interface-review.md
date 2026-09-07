@@ -40,7 +40,7 @@ worktree before this evidence update.
 | TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; full gate at `48f77e53` passes 10,887 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
 | Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
 | Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; vertical wheel boundary check below | Reconcile the recorded local-clipping candidates with their individual resolutions; preserve the distinction between initial scans and opened-state checks |
-| Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans recorded above | Finish enabled-control boundary and focus-perimeter classification outside the already-measured Range/FAB/checkable pairs; decorative separators are not automatically control boundaries |
+| Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans; 24 native/ring/proxy focus samples below | Finish enabled-control boundary classification and rendered auto-focus inspection; computed `outline-color` is not reliable paint evidence for `outline:auto`. Range's explicit solid perimeter has separate measured evidence |
 | Motion | Full reduced-motion screening plus the concrete reversal paths above | Normal-motion follow-through for live Tooltip/Toast, Radio/Rating, Tree and standalone icon-crossfade; native instantaneous disclosures need no invented animation |
 | Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
 
@@ -83,6 +83,30 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Focus ownership follow-up samples Button, Calendar day, Dropzone's native input
+and Field's input in three engines and both themes (24 focused states).
+Tab followed by Shift+Tab returns to every intended control. The earlier
+reverse order crossed Firefox's document boundary for the first Button/Field;
+those four unfocused samples were excluded and rerun, not reported as defects.
+Native Button/Field outlines are `auto`; Calendar applies the shared 2px/2px
+ring; Dropzone's visible label owns the proxy outline with 2px offset.
+Source inspection finds no preset-owned focus color: the only explicit solid
+focus style is Range, whose 84-state perimeter/contrast check is recorded below.
+
+Critically, WebKit and Firefox report white `outline-color` on the light solid
+Button (and dark text color on the dark Button). Treating those computed values
+as painted pixels produces a false 1:1 ratio. Fresh native-key screenshots in
+both engines instead visibly paint a blue system ring; Chromium likewise
+paints blue and reports blue. The three light screenshots were inspected.
+No palette or focus implementation is changed on the basis of this false
+positive. The 24 computed observations establish focus ownership, not exact
+auto-ring pixel contrast or visual approval of all 24 perimeters.
+Evidence: `/tmp/focus-palette-confirmed-{field-label-wrap,status-bars-firefox,status-bars-webkit}.log`
+and `/tmp/btn-focus-{light,firefox,webkit}.png`. The intermediate
+`/tmp/focus-palette-summary.log` ratios are not accepted as auto-ring contrast
+evidence. Future non-text checks must distinguish authored solid borders from
+user-agent `auto` painting before proposing a shared-token change.
 
 Vertical `scroll-y` wheel containment is exercised in Chromium root32 and
 Firefox/WebKit root16 at 320×950. Browser mouse-wheel input moves the inner
