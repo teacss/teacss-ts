@@ -725,6 +725,12 @@ describe("catalogue correctness", () => {
     expect(story.match(/modal-footer pos:static@!sm bg-color:\$color-popover/gu)?.length).toEqual(3);
   });
 
+  test("sheet specimens keep tall actions in flow and preserve sheet footer spacing", () => {
+    const story = readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8");
+    expect(story.includes("white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes("modal-footer pos:static@!sm bg-color:$color-popover i-n:-2rem m-n:-2rem p-n:8")).toEqual(true);
+  });
+
   test("navbar specimens use named navigation and explicit destinations", () => {
     const story = readFileSync(join(STORIES, "components/navbar.stories.tsx"), "utf8");
 

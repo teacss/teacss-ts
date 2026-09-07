@@ -3,6 +3,7 @@ import { useRef } from "react";
 import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-xl bg-color:black/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
+const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100% overflow-wrap:anywhere";
 
 function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start"; safeArea?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -11,7 +12,7 @@ function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sh
 
   return (
     <>
-      <button className={`btn ${tone.outline}`} onClick={() => dialog.current?.showModal()} ref={trigger} type="button">
+      <button className={`${ACTION} ${tone.outline}`} onClick={() => dialog.current?.showModal()} ref={trigger} type="button">
         Open {label} sheet
       </button>
       <dialog aria-labelledby={titleId} className={`sheet ${side} ${safeArea ? "sheet--safe-area" : ""} modal--backdrop-motion ${SURFACE}`} dir={safeArea ? "rtl" : undefined} onClose={() => trigger.current?.focus()} ref={dialog}>
@@ -24,8 +25,8 @@ function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sh
         <div className="modal-body">
           <p className="text-pretty m:0">The sheet reuses modal parts while its base owns edge geometry, scrolling and reduced-motion behavior.</p>
         </div>
-        <form className="modal-footer" method="dialog">
-          <button className={`btn ${tone.outline}`} type="submit">
+        <form className="modal-footer pos:static@!sm bg-color:$color-popover i-n:-2rem m-n:-2rem p-n:8" method="dialog">
+          <button className={`${ACTION} ${tone.outline}`} type="submit">
             Close
           </button>
         </form>
@@ -38,7 +39,7 @@ function MotionOnlyDemo() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button className={`btn ${tone.outline}`} onClick={() => dialog.current?.showModal()} type="button">
+      <button className={`${ACTION} ${tone.outline}`} onClick={() => dialog.current?.showModal()} type="button">
         Open motion-only panel
       </button>
       <dialog aria-labelledby="sheet-motion-title" className={`modal sheet-motion ${SURFACE}`} ref={dialog}>
@@ -47,7 +48,7 @@ function MotionOnlyDemo() {
         </h2>
         <p className="m:0">sheet-motion supplies open-state transitions. This panel uses modal geometry, without sheet or a slide direction.</p>
         <form method="dialog">
-          <button className={`btn ${tone.outline}`} type="submit">
+          <button className={`${ACTION} ${tone.outline}`} type="submit">
             Close motion-only panel
           </button>
         </form>

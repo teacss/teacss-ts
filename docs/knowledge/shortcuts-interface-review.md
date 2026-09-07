@@ -31,7 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/modal.stories.tsx` | Large-font content stretches the modal grid; action labels clip and the sticky footer covers the input | Bound the grid column, wrap long text, pair smaller narrow padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing and explicit confirmation reachable without adding palette or runtime to the preset |
+| R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
 | R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
@@ -57,6 +57,24 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R14 follow-through inspected all six sheet examples. The motion-only panel's
+close action was 406px wide in a 254px content viewport. In the inline-end
+sheet, the sticky Close button overlapped the paragraph's first line; the
+screenshot confirmed that this was not merely offscreen scrollable content.
+The shared example action composition now wraps, including trigger labels.
+Sheet footer composition supplies its own surface, stays in flow below sm and
+explicitly retains the sheet's 2rem trailing offsets/padding (independent of
+Modal's new narrow 1rem default). Public sheet edge/safe-area/motion rules are
+unchanged. The new guardrail failed first, then all 105 guardrail tests passed.
+All six examples passed at 320/1280px in both themes with a 32px root font
+and reduced motion (24 checks): contained panels, no horizontal overflow,
+no paragraph/action overlap, fully visible close actions and Escape focus
+return. This includes the RTL safe-area example; it does not emulate a device
+notch. After-build fresh navigation also verified Enter submits the native
+close form and returns focus without page errors. Screenshots confirm the
+reflowed motion-only action and the separated inline-sheet paragraph/action.
+Full `bun run verify` passed: 10,835 tests, zero failures, 14,742 assertions.
 
 R14 was reproduced in the live dialog at 320px with a 32px root: 254px client
 width versus 440px scroll width, with buttons extending to x=345px beyond the
