@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
 | R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
 | R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
 | R33 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx` | Six input cells need 416px in 190px; four-cell examples also overflow | Let example cells shrink inline above a 24px floor, bound wrappers and compact the six-digit separator/gaps | Keep every digit visible without shrinking text or input height, changing sequence or adding application logic |
@@ -44,11 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
 | R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
-| R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R20; their implementation
+The 15-finding table omits the already-resolved R1–R21; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,25 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R36 distinguishes intended tab-list scrolling from defects. Before the fix,
+End selected Settings and revealed its complete trigger, but its panel had
+188px client width and 204px scroll width. The Availability example's last
+label was 239.98px wide in a 190px scroll area; those disabled tabs cannot be
+reached by its existing keyboard navigation. Panels now wrap long text and
+use smaller narrow padding. Only the state-only list wraps its bounded labels;
+the live horizontal list retains its scroll/selection behavior. In both themes
+at 320px/root32, ArrowRight visits all three workspace panels and ArrowDown
+visits both profile panels. All have matching 188px client/scroll widths,
+visible focus and contained selected triggers. Home returns to the first tab.
+All Availability labels are fully visible and internally contained; native
+disabled stays disabled, and Space on the ARIA-disabled button leaves it
+unselected. The screenshot shows all three labels and the active panel.
+Root16 checks at 320/1280px and root32 at 1280px also retain panel/state-list
+containment. Public tab defaults and event handlers remain unchanged. The
+regression failed before the fix; the existing native-button semantics guard
+was preserved by keeping the literal tab class in the state JSX.
+Full `bun run verify` passed: 10,848 tests, zero failures, 14,829 assertions.
 
 R34–R35: at 320px/root32 the second language action reached 447.73px and
 the icon row extended from −64.81px to 384.81px. The shared example control

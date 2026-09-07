@@ -846,6 +846,9 @@ describe("catalogue correctness", () => {
   test("keyboard-selected tabs explicitly scroll into view", () => {
     const story = readFileSync(join(STORIES, "components/tabs.stories.tsx"), "utf8");
     expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
+    expect(story.includes("overflow-wrap:anywhere p:2@!sm")).toEqual(true);
+    expect(story.includes('const STATE_TAB = "max-w:100% white-space:normal overflow-wrap:anywhere"')).toEqual(true);
+    expect(story.includes('className="tab-list flex-wrap:wrap"')).toEqual(true);
   });
 
   test("live progress uses descriptive controls and announces its value", () => {

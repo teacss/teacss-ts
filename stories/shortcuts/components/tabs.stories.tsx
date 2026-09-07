@@ -3,8 +3,9 @@ import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef, useState } fro
 import preview from "#.storybook/preview";
 
 const ACTIVE = "text-color:$color-foreground border-b-width:2 border-color:$color-primary";
-const PANEL = "border-width:1 border-color:$color-border bg-color:$color-card text-color:$color-card-foreground m-t:3";
+const PANEL = "border-width:1 border-color:$color-border bg-color:$color-card text-color:$color-card-foreground m-t:3 overflow-wrap:anywhere p:2@!sm";
 const LIST = "tab-list border-width:1 border-color:$color-border";
+const STATE_TAB = "max-w:100% white-space:normal overflow-wrap:anywhere";
 
 interface TabPane {
   body: string;
@@ -95,14 +96,14 @@ const rows = [
       caption: "disabled · aria-disabled — Native and consumer-controlled disabled tabs",
       node: (
         <div className="tabs">
-          <div aria-label="Availability" className="tab-list" role="tablist">
-            <button aria-controls="tabs-state-active-panel" aria-selected="true" className={`tab ${ACTIVE}`} id="tabs-state-active-tab" role="tab" type="button">
+          <div aria-label="Availability" className="tab-list flex-wrap:wrap" role="tablist">
+            <button aria-controls="tabs-state-active-panel" aria-selected="true" className={`tab ${STATE_TAB} ${ACTIVE}`} id="tabs-state-active-tab" role="tab" type="button">
               Active
             </button>
-            <button aria-controls="tabs-state-native-panel" aria-selected="false" className={`tab ${tone.muted}`} disabled id="tabs-state-native-tab" role="tab" tabIndex={-1} type="button">
+            <button aria-controls="tabs-state-native-panel" aria-selected="false" className={`tab ${STATE_TAB} ${tone.muted}`} disabled id="tabs-state-native-tab" role="tab" tabIndex={-1} type="button">
               Disabled
             </button>
-            <button aria-controls="tabs-state-aria-panel" aria-disabled="true" aria-selected="false" className={`tab ${tone.muted}`} id="tabs-state-aria-tab" onClick={blockActivation} role="tab" tabIndex={-1} type="button">
+            <button aria-controls="tabs-state-aria-panel" aria-disabled="true" aria-selected="false" className={`tab ${STATE_TAB} ${tone.muted}`} id="tabs-state-aria-tab" onClick={blockActivation} role="tab" tabIndex={-1} type="button">
               Aria-disabled
             </button>
           </div>
