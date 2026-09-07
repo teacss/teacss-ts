@@ -617,7 +617,8 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
-`tab`, `listbox-option`, `fab` and `step-marker` leave text selection to the browser and
+`tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
+and `pagination-ellipsis` leave text selection to the browser and
 consumer; these structural compositions do not impose a drag-only restriction.
 
 `divider--block` uses `height:auto` so native `<hr>` elements can stretch

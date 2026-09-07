@@ -7,6 +7,9 @@ import { presetShortcuts } from "../src";
 const markup = `
 <h1>Owned shortcut boundaries</h1>
 <div class="fab pos:static"><p id="fab-copy">Draft reference</p></div>
+<div class="rating" role="img" aria-label="Rated three"><span id="rating-copy">3</span></div>
+<span id="pagination-copy" class="pagination-ellipsis">…</span>
+<label>Native file selection <input id="file-selection" type="file" class="file-input"></label>
 <ol id="steps-long-content" class="steps steps--vertical" style="width:222px"><li class="step"><div class="step-row"><span class="step-marker">1</span><div class="step-content"><strong class="step-title">Review</strong><p>OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep</p></div></div></li></ol>
 <label>Manual textarea <textarea id="textarea-manual" class="textarea" rows="3">Manual resize</textarea></label>
 <label>Autosize textarea <textarea id="textarea-auto" class="textarea textarea--autosize" rows="3">Content resize</textarea></label>
@@ -86,6 +89,10 @@ function checkBrowser() {
   };
   const checks = {
     fabTextSelection: s("fab-copy").userSelect === "auto" && s("fab-copy").pointerEvents === "auto",
+    ratingTextSelection: s("rating-copy").userSelect === "auto",
+    paginationTextSelection: s("pagination-copy").userSelect === "auto",
+    fileTextSelection: s("file-selection").userSelect === "auto",
+    toggleTextSelection: s("toggle-direct-owner").userSelect === "auto",
     stepMarkerSelection: getComputedStyle(document.querySelector("#steps-long-content .step-marker")!).userSelect === "auto",
     stepsLongContent: document.getElementById("steps-long-content")!.scrollWidth === document.getElementById("steps-long-content")!.clientWidth,
     textareaManualResize: s("textarea-manual").resize === "vertical",

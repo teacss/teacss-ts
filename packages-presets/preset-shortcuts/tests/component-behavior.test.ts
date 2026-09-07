@@ -41,6 +41,10 @@ describe("component selector behavior", () => {
     expect(await declarations("tab", "user-select")).toEqual([]);
     expect(await declarations("fab", "user-select")).toEqual([]);
     expect(await declarations("step-marker", "user-select")).toEqual([]);
+    expect(await declarations("file-input", "user-select")).toEqual([]);
+    expect(await declarations("rating", "user-select")).toEqual([]);
+    expect(await declarations("toggle", "user-select")).toEqual([]);
+    expect(await declarations("pagination-ellipsis", "user-select")).toEqual([]);
   });
 
   it("lets native vertical separators stretch past the hr reset height", async () => {

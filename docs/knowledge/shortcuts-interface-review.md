@@ -42,7 +42,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
-| R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
+| R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts` | Ordinary compositions receive user-select:none without providing a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
 | R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
 | R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
@@ -64,6 +64,29 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+The remaining selection audit extends R47 to File input (including its native
+file-selector button), Rating children, Toggle and Pagination ellipsis. These
+shortcuts supply no drag handler and should not preempt browser/consumer text
+selection. The generated-CSS regression failed before removal and all 33
+component-behavior tests pass afterward. This removes restrictions rather than
+forcing native controls to expose selectable text; native file-input behavior
+is still browser-owned. Four computed-style checks added to the existing
+browser-boundaries fixture pass alongside its earlier checks (52 total).
+Actual pointer dragging selects the fixture's rating text `3`; native Space
+still toggles the wrapped input, and selecting a local test file retains its
+filename. These checks use source-generated CSS, not stale Storybook output.
+Evidence: `/tmp/selection-controls-red.log`, `/tmp/selection-controls-green.log`
+and `packages-presets/preset-shortcuts/tests/browser-boundaries.ts`.
+Full `bun run verify` passes 10,861 tests with 14,890 assertions and zero
+failures (`/tmp/selection-controls-verify.log`).
+
+Three explicit restrictions remain classified for separate review: Swap has
+overlapping opacity-hidden faces; Skeleton conceals placeholder text; Dropzone
+content sits beneath a full-area native file input with pointer events disabled.
+Blindly restoring selection does not establish useful copying in these cases.
+Their contracts need hidden-text/selection verification before changing them;
+this is a pending boundary, not approval of every remaining restriction.
 
 R57–R58 retain the public structural/palette boundary. Status now shows state
 text next to its decorative marks; replica identifiers wrap instead of being

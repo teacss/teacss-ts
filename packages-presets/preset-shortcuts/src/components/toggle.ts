@@ -6,7 +6,6 @@ export const toggleShortcuts: CustomShortcut[] = [
     [
       "checkable-base",
       "focus-proxy",
-      "user-select:none",
       "w:10.5",
       "h:6",
       "p:0",

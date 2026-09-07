@@ -13,7 +13,6 @@ export const ratingShortcuts: CustomShortcut[] = [
       "w:6@[:where(&)_>_*]",
       "h:6@[:where(&)_>_*]",
       "flex-shrink:0@[:where(&)_>_*]",
-      "user-select:none@[:where(&)_>_*]",
       "opacity:80@[&_>_*]",
       "transition-property:opacity@[:where(&)_>_*]",
       "transition-duration:150@[:where(&)_>_*]",
