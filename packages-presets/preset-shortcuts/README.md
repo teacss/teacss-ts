@@ -203,6 +203,9 @@ Component modifiers use complete, descriptive words such as
 `popover-content--block-start-inline-end`. Standard's compact direction values
 belong to atomic utilities; they are not abbreviations for component names.
 
+`carousel` contains scrolling on the horizontal axis; `carousel--vertical`
+reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
+
 Tooltip placements are `tooltip-content--top`, `tooltip-content--bottom`,
 `tooltip-content--inline-start`, and `tooltip-content--inline-end`. These follow the
 logical inline axis and mirror in RTL.

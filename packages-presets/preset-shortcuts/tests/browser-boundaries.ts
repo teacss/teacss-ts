@@ -6,6 +6,8 @@ import { presetShortcuts } from "../src";
 
 const markup = `
 <h1>Owned shortcut boundaries</h1>
+<div id="carousel-axis-horizontal" class="carousel" style="width:160px;height:80px"><div class="carousel-item" style="width:320px">Horizontal scroll</div></div>
+<div id="carousel-axis-vertical" class="carousel carousel--vertical" tabindex="0" role="region" aria-label="Vertical carousel fixture" style="width:160px;height:80px"><div class="carousel-item" style="height:160px">Vertical scroll</div></div>
 <section><select id="select-self" dir="rtl" class="select"><option>RTL</option></select>
 <div dir="rtl"><select id="select-nested" dir="ltr" class="select"><option>LTR inside RTL</option></select></div>
 <a id="badge-self" dir="rtl" class="badge badge--link" href="#results">RTL</a>
@@ -72,6 +74,9 @@ const markup = `
 function checkBrowser() {
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
   const checks = {
+    carouselHorizontalContainment: s("carousel-axis-horizontal").overscrollBehaviorX === "contain",
+    carouselVerticalContainment: s("carousel-axis-vertical").overscrollBehaviorY === "contain",
+    carouselVerticalShrink: s("carousel-axis-vertical").minBlockSize === "0px",
     toggleNestedOwner: s("toggle-nested-owner", "::before").translate === "0px",
     toggleDirectOwner: s("toggle-direct-owner", "::before").translate === "calc(-100% + 36px)",
     toggleDirectRtl: s("toggle-direct-rtl", "::before").translate === "calc(100% - 36px)",

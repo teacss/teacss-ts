@@ -32,6 +32,12 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("contains carousel scrolling on the active vertical axis", async () => {
+    expect(await declarations("carousel", "overscroll-behavior-x")).toEqual([".carousel{overscroll-behavior-x:contain}"]);
+    expect(await declarations("carousel--vertical", "overscroll-behavior-y")).toEqual([".carousel.carousel--vertical{overscroll-behavior-y:contain}"]);
+    expect(await declarations("carousel--vertical", "min-block-size")).toEqual([".carousel.carousel--vertical{min-block-size:calc(var(--spacing)*0)}"]);
+  });
+
   it("reads wrapped toggle state only from a direct input", async () => {
     const translations = (await declarations("toggle", "translate")).join("\n");
     expect(translations.includes(":has(>input:checked)")).toEqual(true);

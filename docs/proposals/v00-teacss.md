@@ -693,6 +693,8 @@ Component modifiers use complete descriptive words after `--`, for example
 `carousel--vertical`, `sheet--block-start`, and
 `popover-content--block-start-inline-end`; Standard's compact direction values
 remain specific to atomic utility syntax.
+`carousel` contains horizontal scrolling; `carousel--vertical` reuses
+`scroll-y` for vertical containment and block-axis shrinking.
 Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 

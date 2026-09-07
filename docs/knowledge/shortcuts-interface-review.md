@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R3 | MEDIUM | Layout | `src/components/carousel.ts:6` | Vertical variant inherits only horizontal overscroll containment | Reuse `scroll-y` on the vertical variant | Keep scrolling constrained on the active axis using the existing common composition |
 | R2 | MEDIUM | Accessibility | `src/components/toggle.ts:29` | Any checked descendant activates the outer track | Read only a direct input, preserving native/self ARIA state | Nested controls must not misrepresent the outer switch state; aligns state with the documented focus ownership |
 | R1 | LOW | UI | `src/commons/transition.ts:4`, `stories/shortcuts/commons/transition.stories.tsx:16` | Icon transition omits filter; demo shrinks to 75% | Add filter to explicit transition properties; demo uses 25% scale and 4px blur for the hidden state | Matches better-ui's contextual icon pattern without owning consumer state or adding a motion dependency |
 
@@ -49,8 +50,20 @@ Commons source pass completed for all ten files including registration. This
 checked syntax, structure/palette separation, state selectors, resets and
 motion declarations; it is not a six-domain runtime approval of all commons.
 The control follow-through read avatar, badge, breadcrumb, btn, calendar,
-checkbox, radio, toggle and swap. Remaining component source/runtime review
-is pending.
+checkbox, radio, toggle and swap. The subsequent pass read the remaining
+component implementations and root registration/types. Private prose and
+component registration need current-round follow-through; package-wide
+runtime review remains pending.
+
+R3 failed its emitted-CSS regression first, and the before browser fixture
+confirmed missing vertical containment while horizontal containment passed.
+After reusing `scroll-y`, all 42 browser boundary checks and 22 focused tests
+pass. The new minimum-block-size assertion was adjusted to TeaCSS's emitted
+spacing expression, not treated as a product defect. The fixture already
+computed a zero minimum block size before the change; no shrink defect is
+claimed. Physical wheel scroll chaining has not been tested.
+Full `bun run verify` passed: 10,821 tests, zero failures. Temporary fixture
+servers were stopped after validation.
 
 R2 failed its emitted-CSS regression first. The before browser fixture showed
 an unchecked outer track with the same `calc(-100% + 36px)` translation as a
