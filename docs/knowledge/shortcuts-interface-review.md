@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
-| Layout | Shared slots/scroll axes, whole-story scans through R25, targeted fixes through R40 | Confirmed fixes individually checked; fresh package scan and remaining intentional-scroll/long-text classification pending |
+| Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
@@ -63,6 +63,32 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+After R40, a fresh scan visits all 66 current story exports in both themes
+at 320px with two real browser default-font configurations: root16 and root32.
+Each run produces 132 records, with the expected font and theme on every page,
+zero pageerror events and zero document-level horizontal overflow. Raw local
+evidence is `/tmp/shortcuts-r40-normal.log` and `/tmp/shortcuts-r40-large.log`.
+Root16 candidates are layout, carousel, FAB, indicator, prose, stat, table,
+timeline and tooltip. Root32 adds calendar, steps, tabs and toolbar (13 total).
+These are descendants beyond the viewport, not a defect count. The scanner
+does not detect left clipping, all ancestor clipping, text overlap, or all
+open states; it collects only the first five candidates per story and excludes
+fixed/absolute elements and preformatted descendants. The reduced count cannot
+certify the complete interface. Prior individual repairs remain the evidence
+for the issues they actually checked.
+
+Carousel follow-through at root32 distinguishes its negative inline margin
+from clipping: the vertical frame's 8px overhang is visible within the specimen
+and its two controls are contained. Native Space on Next advances both tracks.
+Under reduced motion computed scroll-behavior is auto, otherwise smooth. The
+vertical track reaches its full 690px range. The horizontal track settles at
+1252px of a possible 1268px after repeated activation; final snap-edge/slide
+visibility still needs inspection before treating that path as fully verified.
+No carousel source change is justified solely by its scan candidates.
+The evidence checkpoint passes `bun run verify`: 10,850 tests, zero failures,
+14,841 assertions across 363 files. This gate does not close the stated browser
+and domain coverage gaps.
 
 R40 distinguishes foundations from explicit scrolling demonstrations. At
 320px/root32, the hstack/inline-hstack frames had 188px client and 232px scroll
