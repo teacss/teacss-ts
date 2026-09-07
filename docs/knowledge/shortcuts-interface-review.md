@@ -42,16 +42,16 @@ verified below; the historical approval does not apply to the renewed scope.
 | R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
 | R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
 | R33 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx` | Six input cells need 416px in 190px; four-cell examples also overflow | Let example cells shrink inline above a 24px floor, bound wrappers and compact the six-digit separator/gaps | Keep every digit visible without shrinking text or input height, changing sequence or adding application logic |
-| R32 | HIGH | Layout | `stories/shortcuts/components/indicator.stories.tsx` | RTL targets extend to −112/432px; hanging marks clip and cover action text | Reserve edge space, bound/wrap marks and targets, grow labels and wrap RTL rows | Preserve visible status association and logical anchoring without changing public placement rules |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
+| R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R31; their implementation
+The 15-finding table omits the already-resolved R1–R32; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,22 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R47: the live listbox, tabs and FAB computed to `user-select:none`. Their
+examples use clicking and keyboard navigation, not dragging. After removing
+the declarations and restarting the built Storybook, all three compute to
+`auto`. Listbox ArrowDown/End selects Preview/Development; tab ArrowRight/End
+selects Activity/Settings; opening FAB and pressing Escape on its close action
+closes it and returns focus to the trigger. A source-backed FAB paragraph
+fixture permits double-click selection of “reference”, with all 47 boundary
+checks passing. Chromium's native option buttons still do not select text on
+double-click at `auto`; this change removes preset suppression, not native
+button behavior. Forcing `user-select:text` was rejected because it would
+replace rather than preserve that behavior. The emitted-CSS regression failed
+before the fix; 32 component behavior tests pass afterward. The first full gate
+failed only the existing skills byte budget; concise usage wording restores
+the budget without increasing it. Remaining selection restrictions still need
+individual interaction review.
 
 R46 was confirmed in the source-backed browser fixture: base, Hans and Hant
 paragraphs computed to `text-wrap:pretty`, while headings computed to `balance`.

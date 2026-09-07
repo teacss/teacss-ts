@@ -6,6 +6,7 @@ import { presetShortcuts } from "../src";
 
 const markup = `
 <h1>Owned shortcut boundaries</h1>
+<div class="fab pos:static"><p id="fab-copy">Draft reference</p></div>
 <ol id="steps-long-content" class="steps steps--vertical" style="width:222px"><li class="step"><div class="step-row"><span class="step-marker">1</span><div class="step-content"><strong class="step-title">Review</strong><p>OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep</p></div></div></li></ol>
 <label>Manual textarea <textarea id="textarea-manual" class="textarea" rows="3">Manual resize</textarea></label>
 <label>Autosize textarea <textarea id="textarea-auto" class="textarea textarea--autosize" rows="3">Content resize</textarea></label>
@@ -84,6 +85,7 @@ function checkBrowser() {
     return Math.abs(a.x + a.width / 2 - b.x - b.width / 2) < 0.5;
   };
   const checks = {
+    fabTextSelection: s("fab-copy").userSelect === "auto" && s("fab-copy").pointerEvents === "auto",
     stepsLongContent: document.getElementById("steps-long-content")!.scrollWidth === document.getElementById("steps-long-content")!.clientWidth,
     textareaManualResize: s("textarea-manual").resize === "vertical",
     textareaAutosizeResize: s("textarea-auto").resize === (CSS.supports("field-sizing", "content") ? "none" : "vertical"),

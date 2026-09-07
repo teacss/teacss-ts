@@ -617,6 +617,9 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`tab`, `listbox-option` and `fab` leave text selection to the browser and
+consumer; these structural compositions do not impose a drag-only restriction.
+
 `divider--block` uses `height:auto` so native `<hr>` elements can stretch
 vertically despite the reset's `height:0`. Divider labels remain single-line
 by default; consumers can wrap long labels with `white-space:normal` and

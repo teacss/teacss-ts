@@ -32,6 +32,12 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("does not suppress text selection on navigation and action compositions", async () => {
+    expect(await declarations("listbox-option", "user-select")).toEqual([]);
+    expect(await declarations("tab", "user-select")).toEqual([]);
+    expect(await declarations("fab", "user-select")).toEqual([]);
+  });
+
   it("lets native vertical separators stretch past the hr reset height", async () => {
     expect(await declarations("divider--block", "height")).toEqual([".divider--block{height:auto}"]);
   });

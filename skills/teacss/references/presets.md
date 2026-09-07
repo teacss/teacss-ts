@@ -11,7 +11,7 @@ Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
 @teacss;
 ```
 
-Enable both presets: Standard alone lacks `card`, `btn`, `hstack`.
+Enable both presets. `tab`, `listbox-option`, `fab` do not suppress text selection.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.
@@ -20,8 +20,7 @@ modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
 
-Singular bases name families; plurals compose instances. Keep the `shortcuts`
-package/preset name.
+Singulars name families; plurals compose instances. Keep the `shortcuts` name.
 
 Apps own palette/content/interaction. Separate motion/layout; opt into changed defaults.
 
