@@ -53,7 +53,7 @@ const rows = [
             </ol>
           </nav>
           <nav aria-label="Breadcrumb, right to left" className="breadcrumb" dir="rtl">
-            <ol className="breadcrumb-list">
+            <ol className="breadcrumb-list" lang="ar">
               <li className={ITEM}>
                 <a className="breadcrumb-link" href="#crumb-rtl">
                   الرئيسية

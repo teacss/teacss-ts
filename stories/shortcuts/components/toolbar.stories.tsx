@@ -11,7 +11,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
   const [underline, setUnderline] = useState(false);
 
   return (
-    <fieldset className={`m:0 p:0 border-width:0 min-inline-size:0 max-w:100% ${narrow ? "w:[14rem]" : "w:[24rem]"}`} dir={rtl ? "rtl" : "ltr"}>
+    <fieldset className={`m:0 p:0 border-width:0 min-inline-size:0 max-w:100% ${narrow ? "w:[14rem]" : "w:[24rem]"}`} dir={rtl ? "rtl" : "ltr"} lang={rtl ? "ar" : "en"}>
       <legend className="sr-only">{title}</legend>
       <div className={`toolbar ${vertical ? "toolbar--vertical" : ""} ${SURFACE}`} onFocusCapture={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}>
         <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>

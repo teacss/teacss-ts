@@ -18,6 +18,25 @@ const SRC = resolve(import.meta.dir, "../src");
 const ROOT = resolve(SRC, "../../..");
 const STORIES = resolve(ROOT, "stories/shortcuts");
 
+test("Arabic specimens declare language independently of direction", () => {
+  expect(readFileSync(join(STORIES, "components/breadcrumb.stories.tsx"), "utf8").includes('<ol className="breadcrumb-list" lang="ar">')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/color-input.stories.tsx"), "utf8").includes('dir="rtl" lang="ar"')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/toolbar.stories.tsx"), "utf8").includes('lang={rtl ? "ar" : "en"}')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/tree.stories.tsx"), "utf8").includes('dir="rtl" lang="ar"')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8").includes('dir="rtl" lang="ar"')).toEqual(true);
+  expect(/lang="ar">\s*افتراضي/u.test(readFileSync(join(STORIES, "components/indicator.stories.tsx"), "utf8"))).toEqual(true);
+  expect(/lang="ar">\s*وسط/u.test(readFileSync(join(STORIES, "components/indicator.stories.tsx"), "utf8"))).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8").includes('dir="rtl" lang="ar"')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8").includes('<option value="one" lang="ar">')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/select.stories.tsx"), "utf8").includes('<option value="two" lang="ar">')).toEqual(true);
+  expect(/lang="ar">\s*ابدأ/u.test(readFileSync(join(STORIES, "components/field.stories.tsx"), "utf8"))).toEqual(true);
+  expect(/lang="ar">\s*نهاية/u.test(readFileSync(join(STORIES, "components/field.stories.tsx"), "utf8"))).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/field.stories.tsx"), "utf8").includes('aria-label="حقل النص" lang="ar"')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8").includes("lang={labelLang}")).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8").includes('label: "فوق", labelLang: "ar"')).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8").includes('label: "قبل", labelLang: "ar"')).toEqual(true);
+});
+
 /** One rung under the engine's cap of 5, so a consumer can wrap any name once. */
 const MAX_NESTING = 4;
 

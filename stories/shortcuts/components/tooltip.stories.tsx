@@ -42,14 +42,14 @@ function HoverTooltip() {
   );
 }
 
-function renderStaticTooltip({ hidden = false, id, label, message, placement }: { hidden?: boolean; id: string; label: string; message: string; placement: string }) {
-  return <StaticTooltip hidden={hidden} id={id} label={label} message={message} placement={placement} />;
+function renderStaticTooltip({ hidden = false, id, label, labelLang, message, placement }: { hidden?: boolean; id: string; label: string; labelLang?: string; message: string; placement: string }) {
+  return <StaticTooltip hidden={hidden} id={id} label={label} labelLang={labelLang} message={message} placement={placement} />;
 }
 
-function StaticTooltip({ hidden, id, label, message, placement }: { hidden: boolean; id: string; label: string; message: string; placement: string }) {
+function StaticTooltip({ hidden, id, label, labelLang, message, placement }: { hidden: boolean; id: string; label: string; labelLang?: string; message: string; placement: string }) {
   return (
     <section
-      aria-label={`Tooltip placement: ${label}`}
+      aria-label={`Tooltip placement: ${placement}`}
       className="scroll-x w:100% max-w:100% container-type:inline-size"
       ref={(region) => {
         // Initially show the anchor; subsequent scrolling stays user-controlled.
@@ -60,7 +60,7 @@ function StaticTooltip({ hidden, id, label, message, placement }: { hidden: bool
     >
       <Canvas className={SLOT}>
         <span className="tooltip">
-          <span aria-describedby={hidden ? undefined : id} className={`text-label ${tone.text}`}>
+          <span aria-describedby={hidden ? undefined : id} className={`text-label ${tone.text}`} lang={labelLang}>
             {label}
           </span>
           <span className={`tooltip-content max-w:[min(16rem,calc(100cqi_-_2rem))] ${placement} ${BUBBLE}`} hidden={hidden || undefined} id={id} role="tooltip">
@@ -108,8 +108,8 @@ const rows = [
       caption: 'dir="rtl" — Logical placement mirrors with document direction',
       node: (
         <div className="w:100% max-w:100%" dir="rtl">
-          {renderStaticTooltip({ id: "tip-rtl-top", label: "فوق", message: "still centred", placement: "tooltip-content--top" })}
-          {renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", message: "now on the right", placement: "tooltip-content--inline-start" })}
+          {renderStaticTooltip({ id: "tip-rtl-top", label: "فوق", labelLang: "ar", message: "still centred", placement: "tooltip-content--top" })}
+          {renderStaticTooltip({ id: "tip-rtl-start", label: "قبل", labelLang: "ar", message: "now on the right", placement: "tooltip-content--inline-start" })}
         </div>
       ),
     },

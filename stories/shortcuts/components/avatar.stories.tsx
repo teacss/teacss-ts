@@ -113,7 +113,7 @@ const rows = [
       caption: "avatars--ring · RTL — Overlap follows inline direction; direct avatar children own the ring.",
       node: (
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
-        <div className="avatars avatars--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" role="group" aria-label="المساهمون">
+        <div className="avatars avatars--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
           <span className="avatar">
             <img alt="آدا" className="avatar-image" src={portraitDataUri(210)} />
           </span>

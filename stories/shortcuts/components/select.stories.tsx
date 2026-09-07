@@ -29,7 +29,7 @@ const rows = [
     {
       caption: "select--customizable · RTL — Native direction and keyboard selection are preserved.",
       node: (
-        <div className="field w:[20rem] max-w:100%" dir="rtl">
+        <div className="field w:[20rem] max-w:100%" dir="rtl" lang="ar">
           <label className={`field-label ${tone.text}`} htmlFor="select-tea-rtl">
             الشاي المفضل
           </label>
@@ -96,8 +96,12 @@ const rows = [
       node: (
         <div className="w:[13rem]" dir="rtl">
           <select className={`select ${tone.input}`} defaultValue="two" aria-label="Right to left select">
-            <option value="one">الخيار الأول</option>
-            <option value="two">الخيار الثاني</option>
+            <option value="one" lang="ar">
+              الخيار الأول
+            </option>
+            <option value="two" lang="ar">
+              الخيار الثاني
+            </option>
           </select>
         </div>
       ),

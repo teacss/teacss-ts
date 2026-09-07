@@ -49,10 +49,10 @@ the renewed scope.
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
-| R62 | MEDIUM | Layout | `packages-integrations/storybooks/src/Specimen.tsx:24`, `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Bound inline gutters by 4% of their containing width, retaining original rem caps and block spacing | Restore usable reading width without reducing the user's font size or changing public Prose defaults |
+| R68 | MEDIUM | Accessibility | `stories/shortcuts/components/breadcrumb.stories.tsx:55`, `avatar.stories.tsx:116`, `color-input.stories.tsx:43`, `field.stories.tsx:34`, `indicator.stories.tsx:101`, `select.stories.tsx:32`, `toolbar.stories.tsx:14`, `tree.stories.tsx:66`, `tooltip.stories.tsx:63` | Arabic specimens inherit the English document language even when direction is RTL | Declare Arabic on the relevant text/control or wholly Arabic subtree; keep English names and descriptions outside that language scope | Direction determines layout, not pronunciation; consumer markup must supply language rather than expecting CSS classes to do so |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56 and R65; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R62 and R65; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,31 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R68 audits all Arabic-script occurrences in the component stories. Nine families
+needed language annotations; Steps already declares Arabic after R67. Wholly
+Arabic collections inherit `lang="ar"`; mixed-language Indicator, Breadcrumb,
+Select and Tooltip examples annotate only the relevant text. Tooltip's named
+placement region now uses the demonstrated utility rather than mixing an English
+prefix with its Arabic anchor label. The Field's Arabic value and accessible
+name share Arabic language. No preset classes or runtime interactions changed.
+
+The direct guardrail fails before implementation and passes afterward:
+`bun test packages-presets/preset-shortcuts/tests/guardrails.test.ts` reports
+124 tests, zero failures and 1,143 assertions. Chromium visits the nine families
+at 320/1280px (18 states); all 56 Arabic text/name/value occurrences resolve to
+Arabic and all states have zero document overflow. Source-code displays are
+excluded from the language scan. This verifies DOM language metadata, not actual
+screen-reader pronunciation; that remains unverified.
+Native RTL Select opens with ArrowDown, moves to the second option with another
+ArrowDown and commits black with Enter, restoring visible focus. The initial
+ArrowDown focuses the open option rather than the select; its unchanged value
+is not a failed selection. The Arabic Toolbar's Bold button toggles pressed via
+Space with visible focus. The first full gate found formatter differences in
+the new language markup; only the affected files were formatted, and the text
+guards tolerate JSX whitespace without relaxing their language assertions.
+The final `bun run verify` passes: 10,875 tests, zero failures and 14,950
+assertions across 364 files. The audit-owned browser session was closed.
 
 Steps extends R67: its numbered markers become identical in forced colors.
 The consumer helper now renders Current beside the active title while retaining

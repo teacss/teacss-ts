@@ -31,9 +31,13 @@ const rows = [
       caption: "input-shell--grid · dir=rtl — inline-start and inline-end follow the field direction",
       node: (
         <div className={`input-shell input-shell--grid ${tone.input} w:[20rem] max-w:100%`} dir="rtl">
-          <span className={`${START_ADDON} ${tone.muted}`}>ابدأ</span>
-          <input aria-label="RTL field" defaultValue="النص" className="bg-color:transparent" />
-          <span className={`${END_ADDON} ${tone.muted}`}>نهاية</span>
+          <span className={`${START_ADDON} ${tone.muted}`} lang="ar">
+            ابدأ
+          </span>
+          <input aria-label="حقل النص" lang="ar" defaultValue="النص" className="bg-color:transparent" />
+          <span className={`${END_ADDON} ${tone.muted}`} lang="ar">
+            نهاية
+          </span>
         </div>
       ),
     },

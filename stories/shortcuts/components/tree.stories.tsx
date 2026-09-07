@@ -63,7 +63,7 @@ const rows = [
       caption: "tree-chevron · tree-icon · tree-label · tree-row · tree-spacer — Logical indentation and independent disclosure state in RTL.",
       node: (
         // biome-ignore lint/a11y/noRedundantRoles: Preserve Safari list semantics after removing list markers.
-        <ul className={`tree ${tone.text} w:[22rem] max-w:100%`} dir="rtl" aria-label="ملفات المشروع" role="list">
+        <ul className={`tree ${tone.text} w:[22rem] max-w:100%`} dir="rtl" lang="ar" aria-label="ملفات المشروع" role="list">
           <li className="tree-item">
             <details className="tree-disclosure">
               <summary className="tree-summary">

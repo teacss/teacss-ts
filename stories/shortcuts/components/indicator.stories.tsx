@@ -98,13 +98,17 @@ const rows = [
             <span aria-hidden="true" className={`indicator-item badge ${STATUS} ${tone.solid}`}>
               end
             </span>
-            <div className={`${SURFACE} w:[8rem] min-h:[5rem]`}>افتراضي</div>
+            <div className={`${SURFACE} w:[8rem] min-h:[5rem]`} lang="ar">
+              افتراضي
+            </div>
           </div>
           <div className={TARGET}>
             <span aria-hidden="true" className={`indicator-item indicator-item--center badge ${STATUS} ${tone.solid}`}>
               center
             </span>
-            <div className={`${SURFACE} w:[8rem] min-h:[5rem]`}>وسط</div>
+            <div className={`${SURFACE} w:[8rem] min-h:[5rem]`} lang="ar">
+              وسط
+            </div>
           </div>
         </div>
       ),

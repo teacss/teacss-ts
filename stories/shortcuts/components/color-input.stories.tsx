@@ -40,7 +40,7 @@ const rows = [
     {
       caption: "RTL — a labelled native color input without physical placement rules",
       node: (
-        <label className={`hstack gap:3 ${tone.text}`} dir="rtl">
+        <label className={`hstack gap:3 ${tone.text}`} dir="rtl" lang="ar">
           <span>لون التمييز</span>
           <input className={`color-input ${tone.input}`} defaultValue="#0f766e" type="color" />
         </label>
