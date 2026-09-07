@@ -3,6 +3,12 @@ import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ProseDemo } from "./ProseDemo";
 
 describe("ProseDemo", () => {
+  it("names the independently scrollable code example", () => {
+    const html = renderStoryNode(<ProseDemo />);
+    expect(html.includes('<pre aria-label="Article markup example"')).toEqual(true);
+    expect(html.includes('role="region" tabindex="0"')).toEqual(true);
+  });
+
   it("uses semantic secondary text for figure and table captions", () => {
     const html = renderStoryNode(<ProseDemo />);
     expect(html.includes('<figcaption class="text-color:$color-muted-foreground">')).toEqual(true);

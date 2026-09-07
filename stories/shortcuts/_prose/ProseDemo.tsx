@@ -47,7 +47,8 @@ export function ProseDemo(): ReactNode {
             <li>Use headings to reveal the argument.</li>
             <li>Keep media and code inside the reading measure.</li>
           </ul>
-          <pre className="bg-color:[color-mix(in_oklab,currentColor_8%,transparent)]">
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex lint/a11y/useSemanticElements: preserve preformatted code semantics while naming its keyboard-scrollable region. */}
+          <pre aria-label="Article markup example" className="bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] focus-ring" role="region" tabIndex={0}>
             <code>{`<article class="prose">
   <h1>Article title</h1>
   <p>Opening paragraph…</p>

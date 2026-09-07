@@ -30,7 +30,8 @@ uninspected current surfaces remain pending, not implicitly clear.
 ### Findings
 
 Current renewed-scope coverage remains incomplete. R57–R61 are now fixed and
-verified below; the historical approval does not apply to the renewed scope.
+verified below; R62 remains pending. The historical approval does not apply to
+the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,14 +45,14 @@ verified below; the historical approval does not apply to the renewed scope.
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
-| R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
+| R62 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Pending: adapt consumer example insets and verify the reading measure | Avoid two-to-four-letter wrapping; keyboard scrolling alone does not establish readable typography |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
 | R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
 | R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
 | R56 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:21` | Floating panel ignores Escape while focus remains on its trigger | Handle Escape on the shared trigger/panel owner, only when open | Cover dismissal immediately after keyboard opening, not only after entering the panel |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46 and R49; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46 and R49–R50; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -65,14 +66,36 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+R60 follow-up: native keyboard checks at root32/320px in both themes cover
+50 focused states across Dropdown, Toolbar and Tabs. Their inspected focus
+rings and controls stay inside clipping ancestors; no extra container tab
+stops are needed for those paths. This is not all open-state coverage.
+
+The root32 local-scroll log contains 526 code-region occurrences: 134 named
+focusable listings, 390 folded listings, and two unnamed Prose code blocks
+(one per theme). `CodePanel.tsx` deliberately marks folded previews `inert`
+until View code expands them; these are not missing keyboard entries.
+The independent `ProseDemo` preformatted block now has a name, region role,
+tab stop and existing focus-ring utility. Its regression assertion failed
+before the change; all four ProseDemo tests pass afterward. Native Shift+Tab
+then Tab returns to the code block, ArrowRight advances scrollLeft from zero,
+and the inspected screenshot shows a 2px focus outline. Public Prose CSS is
+unchanged. The same root32 screenshot exposes R62's narrow list measure;
+that separate layout issue is not resolved by making code scrollable.
+`bun run verify` passes with 10,866 tests and 14,908 assertions. Two earlier
+runs timed out in different infrastructure tests (buffered command execution
+and a Bun file-watch callback); each passed in isolation, then the unchanged
+full gate passed. Their root causes are not established by these retries.
+
 R60–R61 follow local-scroll screening of all 66 stories in light/dark at
 320px: 132 root16 states before this increment identify 592 overflowing
 containers, 66 outside code-listing regions; 132 root32 states after the
 Carousel/Prose changes identify 630, 104 outside code listings. These are
 occurrence counts, not distinct bugs. Named regions already cover tables,
 diagrams, code mockups and metric groups. The remaining unnamed Dropdown and
-Toolbar scroll layers contain native buttons; their complete large-text focus
-paths remain a separate check, not an automatic failure or approval.
+Toolbar scroll layers contain native buttons; the follow-up above verifies
+the inspected large-text focus paths rather than treating overflow itself
+as an automatic failure or approval.
 
 Four overflowing static Carousel examples and two vertical Chinese passages
 lacked names and explicit tab stops. Five static carousel tracks now share a
