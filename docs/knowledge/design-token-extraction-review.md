@@ -12,7 +12,7 @@ style writes were checked for ownership, not audited for application logic.
 
 ## Selected roles
 
-The Design Story displays 22 base color roles and 31 additional entries.
+The Design Story displays 22 base color roles and 20 additional color entries.
 Standard-owned radius, spacing and shadow scales are referenced directly,
 without aliases. The shared data file drives
 the displayed definitions. These selected roles now ship as Official theme
@@ -25,14 +25,16 @@ supplies the palette/scales and theme preflight. Applications can override them.
 | Astra invalid-field, input-group, number-field, dropzone, checkbox and radio-group | `color-invalid`, placeholder and read-only roles; retain separate control border contrast. |
 | Astra outline-face, button-group, pagination and toast controls | Strong decorative/action border distinct from base separators and input borders. |
 | Astra alert, badge, avatar, toast; Official alert/status/progress specimens | Information, success, warning and destructive soft background/border/text roles. Use existing TeaCSS blue/jade/amber/red choices rather than changing the brand to Astra's sky/green. |
-| Astra modal-backdrop, dialog, alert-dialog, sheet and drawer | Backdrop color and optional blur. |
-| Both control/field/button, calendar, OTP and color-picker families | Control size levels 1x/2x/3x and icon size. Copyable CSS includes compact overrides matching default Standard sm. Ordinary gaps and padding reuse Standard directly. |
+| Astra modal-backdrop, dialog, alert-dialog, sheet and drawer | Backdrop color; blur stays an explicit utility. |
+| Both control/field/button, calendar, OTP and color-picker families | Retain component geometry and reuse Standard sizing/spacing utilities; no global control or icon size aliases. |
 | Both checkbox/menu, field/popup, alert/code/toolbar, card/calendar/dialog | Reuse Standard radius 2x/4x/5x/6x and literal pill geometry, without new variables. |
 | Astra field-shell, outline-face, tooltip, popup-surface and modal-surface | Reuse Standard shadow 1x/3x/4x/5x without semantic aliases. |
-| Both focus/control-disabled, disclosure, overlay, icon and progress patterns | Focus width/offset, disabled opacity and duration levels 1x/2x/3x (150/200/300ms); use existing easing utilities. |
+| Both focus/control-disabled, disclosure, overlay, icon and progress patterns | Retain existing focus, disabled and motion styles; use Standard utilities, not new global aliases. |
 
 ## Boundaries
 
+- Official defines only semantic color defaults. Shared non-color tokens belong
+  to Standard when needed; this extraction adds none.
 - `sm`, `md`, `lg` and `xl` are reserved for breakpoints in the design
   vocabulary. Size levels use numeric `1x`, `2x`, `3x`. Standard's background,
   foreground and border are displayed for reference, not copied into definitions.

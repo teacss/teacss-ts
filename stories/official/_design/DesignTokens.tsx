@@ -6,7 +6,7 @@ export function DesignTokens({ group }: { group: DesignTokenGroup }) {
       {group.tokens.map(({ name, value, use }) => {
         return (
           <div className="vstack gap:2 p:4 border-width:1 border-color:$color-border rd:$radius-4x min-w:0" key={name}>
-            {group.kind === "color" && <span aria-hidden="true" className="d:block w:12 h:12 border-width:1 border-color:$color-border" style={{ backgroundColor: `var(--${name})` }} />}
+            <span aria-hidden="true" className="d:block w:12 h:12 border-width:1 border-color:$color-border" style={{ backgroundColor: `var(--${name})` }} />
             <dt className="font-family:mono font-size:2x overflow-wrap:anywhere">--{name}</dt>
             <dd className="m:0 text-caption text-color:$color-muted-foreground overflow-wrap:anywhere">{use}</dd>
             <dd className="m:0 font-family:mono font-size:1x overflow-wrap:anywhere">{value}</dd>
@@ -34,20 +34,17 @@ export function DesignExamples() {
         </span>
       </label>
       <div className="hstack flex-wrap:wrap gap:3">
-        <button className="btn h:$size-control-1x h:$size-control-1x@sm p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong focus-ring" type="button">
-          Small control
+        <button className="btn p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong focus-ring" type="button">
+          Neutral action
         </button>
-        <button
-          className="btn h:$size-control-2x h:$size-control-2x@sm p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong focus-ring bg-color:$color-hover@hover transition-property:colors transition-duration:$duration-1x transition-timing:ease-out transition:none@motion-reduce"
-          type="button"
-        >
+        <button className="btn p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong focus-ring bg-color:$color-hover@hover transition-property:colors transition-duration:150 transition-timing:ease-out transition:none@motion-reduce" type="button">
           Hover or focus
         </button>
-        <button className="btn h:$size-control-3x h:$size-control-3x@sm p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong opacity:$opacity-disabled@disabled" disabled type="button">
+        <button className="btn p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong" disabled type="button">
           Unavailable
         </button>
       </div>
-      <p className="m:0 text-caption text-color:$color-muted-foreground">The size samples follow the Standard sm breakpoint for compact density. Alias values affect components only where the corresponding utility is applied; existing preset geometry does not automatically consume them.</p>
+      <p className="m:0 text-caption text-color:$color-muted-foreground">Official defines semantic colors only. Sizes and motion use existing component styles and Standard utilities; no additional metric variables are installed.</p>
     </div>
   );
 }

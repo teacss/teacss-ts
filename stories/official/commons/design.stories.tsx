@@ -118,12 +118,13 @@ const rows = [
         node: (
           <div className="vstack gap:3 w:100% min-w:0">
             <p className="m:0 max-w:[65ch]">
-              These tokens are installed by Official by default. They are derived from repeated Official and Astra component patterns. Status foregrounds are for soft surfaces, not solid status buttons. The preview uses the preset defaults without local token injection. Enable Standard explicitly for the base scales.
+              These semantic colors are installed by Official by default. They are derived from repeated Official and Astra component patterns. Status foregrounds are for soft surfaces, not solid status buttons. Non-color scales belong to Standard; Official adds no size, focus or motion variables. Enable Standard
+              explicitly for the base palette and scales.
             </p>
             <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-4x font-size:1x">
               <code>{designDefinition}</code>
             </pre>
-            <p className="m:0 max-w:[65ch]">Use h:$size-control-2x, rd:$radius-4x, shadow:4x and transition-duration:$duration-1x explicitly. Override existing responsive utilities at the same breakpoint. Keep motion-reduce and forced-colors behavior.</p>
+            <p className="m:0 max-w:[65ch]">Use semantic colors with variable-valued utilities. Reuse Standard directly for non-color styling, such as rd:4x, shadow:4x and transition-duration:150. Keep motion-reduce and forced-colors behavior.</p>
           </div>
         ),
       },

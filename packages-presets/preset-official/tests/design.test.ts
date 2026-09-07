@@ -8,9 +8,13 @@ test("Official installs design defaults without requiring a component class", as
   const css = (await generator.generate("")).getLayers();
   expect(css.includes("--color-neutral:var(--color-gray-300)")).toEqual(true);
   expect(css.includes("--color-success-background:var(--color-jade-150)")).toEqual(true);
-  expect(css.includes("--duration-1x:150ms")).toEqual(true);
+  expect(css.includes("--duration-1x:")).toEqual(false);
+  expect(css.includes("--size-control-2x:")).toEqual(false);
+  expect(css.includes("--focus-width:")).toEqual(false);
+  expect(presetOfficial().theme?.preflightBase).toEqual(undefined);
+  expect(presetOfficial().preflights).toEqual(undefined);
   expect(css.includes("--radius-md:")).toEqual(false);
-  expect(css.includes("@media (min-width:768px)")).toEqual(true);
+  expect(css.includes("@media (min-width:768px)")).toEqual(false);
 });
 
 test("Standard alone does not install Official roles", async () => {
@@ -20,23 +24,19 @@ test("Standard alone does not install Official roles", async () => {
 
 test("on-demand preflight retains design palette dependencies and custom mode selectors", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night" } }) as never, presetOfficial()] });
-  const css = (await generator.generate("bg-color:$color-neutral h:$size-control-2x")).getLayers();
+  const css = (await generator.generate("bg-color:$color-neutral")).getLayers();
   expect(css.includes("--color-neutral:var(--color-gray-300)")).toEqual(true);
   expect(css.includes("--color-gray-300:")).toEqual(true);
-  expect(css.includes("--spacing:")).toEqual(true);
   expect(css.includes(".night")).toEqual(true);
   expect(css.includes("--color-success-background:")).toEqual(false);
 });
 
-test("custom roles and control sizes override defaults across modes and density", async () => {
+test("custom semantic colors override defaults across modes", async () => {
   const generator = await createGenerator<Theme>({
     presets: [presetStandard() as never, presetOfficial()],
-    theme: { semanticColors: { neutral: "var(--color-sage-300)" }, breakpoint: { sm: "900px" }, preflightBase: { "--size-control-2x": "44px" } },
+    theme: { semanticColors: { neutral: "var(--color-sage-300)" } },
   });
   const css = (await generator.generate("")).getLayers();
   expect(css.includes("--color-neutral:var(--color-gray-300)")).toEqual(false);
   expect(css.includes("--color-neutral:var(--color-sage-300)")).toEqual(true);
-  expect(css.includes("@media (min-width:900px)")).toEqual(true);
-  expect(css.includes("--size-control-2x:44px")).toEqual(true);
-  expect(css.includes("--size-control-2x:calc(var(--spacing) * 8)")).toEqual(false);
 });

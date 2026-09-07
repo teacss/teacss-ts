@@ -20,7 +20,7 @@ Use singular `breadcrumb`.
 
 Groups: `avatar-group`, `stat-group`, `kbd-group`, `tab-group`, `step-group`.
 
-Official installs overridable Design tokens via Standard preflight; use `$` utilities.
+Official adds semantic colors, not metrics, via Standard preflight; use `$` utilities.
 Auxiliary roles: `--color-neutral`/`--color-neutral-foreground`, family 300/950.
 Only gray (default), mauve, slate, sage, olive or sand.
 Checkbox: undelayed 100ms fade; reduced motion: none.

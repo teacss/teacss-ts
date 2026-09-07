@@ -76,8 +76,8 @@ Enable only what the project uses:
 ```
 
 Official does not enable Standard automatically.
-Design color, size, focus and motion tokens are enabled with Official; Standard
-supplies their base palette/scales. Applications can override the defaults.
+Design semantic colors are enabled with Official; Standard supplies their base
+palette. Non-color scales belong to Standard, not Official.
 See [Presets](skills/teacss/references/presets.md) for package imports and options.
 It also provides native focus rings, standalone disclosure fragments and
 opt-in four-edge input shells, nested trees and customizable native selects;

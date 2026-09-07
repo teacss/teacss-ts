@@ -2,7 +2,7 @@ import type { Preset } from "@teacss/core";
 import type { Theme } from "@teacss/preset-standard";
 import { commonsShortcuts } from "./commons";
 import { componentsShortcuts } from "./components";
-import { designColors, designDensity, designVariables } from "./design";
+import { designColors } from "./design";
 import { proseRule } from "./prose";
 import type { CustomShortcut } from "./types";
 
@@ -15,8 +15,7 @@ export function presetOfficial(): Preset<Theme> {
     name: "@teacss/preset-official",
     rules: [proseRule],
     shortcuts,
-    theme: { semanticColors: designColors, preflightBase: designVariables },
-    preflights: [designDensity],
+    theme: { semanticColors: designColors },
   };
 }
 

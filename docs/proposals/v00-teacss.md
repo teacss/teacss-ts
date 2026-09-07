@@ -620,29 +620,29 @@ CSS properties, and `corner:*` remain unchanged.
 The `official/commons` Design Story documents application semantic color roles,
 live theme swatches, CSS variable definitions and component composition. Standard
 provides the base background, foreground and border roles; Official installs
-the additional Design roles and metrics by default through its theme.
-The Design catalogue also covers interaction and soft status colors, control
-density, focus and motion. Specimens consume the actual preset defaults;
+the additional Design semantic colors by default through its theme.
+The Design catalogue also covers interaction and soft status colors.
+Specimens consume the actual preset defaults;
 they do not automatically retheme existing component geometry. The catalogue
 keeps existing typography scales, layout-owned variables and runtime positioning
 data distinct from these application aliases. Standard-owned background,
 foreground, border, radius, spacing and shadow definitions are reused rather
 than redeclared. `sm`/`md`/`lg`/`xl` denote breakpoints, not token sizes;
-the new control-size and duration levels use `1x`/`2x`/`3x`. Storybook references
+numeric scales use `1x`/`2x`/`3x`. Storybook references
 Standard's numeric radius variables directly and defines no radius aliases.
 The auxiliary color role is `neutral` (`--color-neutral` and
 `--color-neutral-foreground`), replacing `secondary`. Choose one of `gray`,
 `mauve`, `slate`, `sage`, `olive` or `sand`, defaulting to `gray`. The surface
 uses step 300 and its text step 950 from the same theme-aware family. These
 are Official semantic roles, not an added Standard palette or preset option.
-Official contributes semantic colors and `preflightBase` metrics. Standard's
+Official contributes only `semanticColors`, with no `designVariables`,
+`preflightBase` metrics or responsive density preflight. Shared non-color scales
+belong to Standard; current specimens need no new Standard variables. Standard's
 theme preflight emits them and rebinds semantic aliases in mode scopes so
 palette references resolve against the active mode. Standard must still be
 enabled explicitly. On-demand preflight retains referenced role dependencies.
-Official's compact control sizes follow `theme.breakpoint.sm`; custom metric
-values are not overwritten by its responsive defaults. Applications override
-colors with the existing theme/`@custom` mechanism and metrics with CSS or
-`theme.preflightBase`. Suppressing preflights suppresses these defaults too.
+Applications override colors with the existing theme/`@custom` mechanism.
+Suppressing preflights suppresses these defaults too.
 
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.

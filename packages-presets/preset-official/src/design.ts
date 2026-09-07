@@ -1,4 +1,3 @@
-import type { Preflight } from "@teacss/core";
 import type { Theme } from "@teacss/preset-standard";
 
 export const designColors = {
@@ -42,37 +41,3 @@ export const designColors = {
   "destructive-background": "var(--color-red-150)",
   "destructive-border": "var(--color-red-500)",
 } satisfies NonNullable<Theme["semanticColors"]>;
-
-export const designVariables = {
-  "--size-control-1x": "calc(var(--spacing) * 8)",
-  "--size-control-2x": "calc(var(--spacing) * 9)",
-  "--size-control-3x": "calc(var(--spacing) * 10)",
-  "--size-icon": "calc(var(--spacing) * 4.5)",
-  "--focus-width": "2px",
-  "--focus-offset": "2px",
-  "--opacity-disabled": "0.64",
-  "--duration-1x": "150ms",
-  "--duration-2x": "200ms",
-  "--duration-3x": "300ms",
-  "--backdrop-blur": "4px",
-};
-
-// Only switch the responsive size when its default was not customized.
-// Application CSS can override these zero-specificity preflight declarations.
-export const designDensity: Preflight<Theme> = {
-  getCSS({ theme }) {
-    const breakpoint = theme.breakpoint?.sm;
-    if (!breakpoint) return;
-    const compact = [
-      ["--size-control-1x", "calc(var(--spacing) * 7)"],
-      ["--size-control-2x", "calc(var(--spacing) * 8)"],
-      ["--size-control-3x", "calc(var(--spacing) * 9)"],
-      ["--size-icon", "calc(var(--spacing) * 4)"],
-    ];
-    const declarations = compact
-      .filter(([key]) => theme.preflightBase?.[key] === designVariables[key as keyof typeof designVariables])
-      .map(([key, value]) => `${key}:${value};`)
-      .join("");
-    return declarations ? `@media (min-width:${breakpoint}){:where(:root){${declarations}}}` : undefined;
-  },
-};

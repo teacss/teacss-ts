@@ -87,7 +87,7 @@ is not special. For variants, caller classes and extension, read
 
 Official supplies structural components, `site` page frames, numbered code
 mockups and standalone `prose` / `prose-hans` / `prose-hant`. It supplies no
-JavaScript behavior. Official installs overridable Design tokens over Standard;
+JavaScript behavior. Official adds semantic colors, not metric tokens, over Standard;
 use variable-valued utilities to apply them. The Icons preset bundles `lucide`,
 `carbon`, `flagpack` and `crypto`. See [optional presets](teacss/references/presets.md)
 for composition and interaction boundaries.
