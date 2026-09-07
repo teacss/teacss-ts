@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
 | R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
 | R8 | MEDIUM | Colors | `stories/shortcuts/components/{frame,hero,indicator,mockup}.stories.tsx` | Readable labels and hero descriptions use secondary ink on muted surfaces, magnitude about 59.35 | Use existing foreground ink for these surfaces | Improve meaningful text without recoloring structural shortcuts or global tokens |
 | R7 | MEDIUM | Colors | `packages-integrations/storybooks/src/CodePanel.tsx:89` | Three dark preview pairs fall just below APCA magnitude 60 | Use the existing background token for the dark panel only | Preserve syntax hues and line numbers; improve the shared documentation surface without modifying Standard palette values |
@@ -52,6 +53,26 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R10 follow-through reproduces the action alert at 320px with a 32px default
+font: its columns were `32px 0px 356.344px`, with the button beyond the viewport.
+The corrected example computes one 156px content column, a 188px client/scroll
+width, and a fully contained wrapping action. The screenshot confirms readable
+content rather than a zero-width text column. Native Tab reaches the action
+with `outline:auto`. At 1280px with the same font preference, three columns
+and the single-line action remain, with client/scroll width both 958px.
+This is font-preference evidence, not browser-menu zoom. The shared preview
+now uses `p:4 p:8@sm`: a targeted narrow inset reduction justified by the
+reproduced failure, not a blanket padding removal or overflow wrapper.
+The public alert shortcut, palette and live-region ownership are unchanged.
+The normal-font 320px scan completed all 132 story/theme visits with no
+document overflow, theme mismatch or uncaught page errors. Concurrent package
+rebuilding briefly produced missing-module development overlay messages;
+after the build, a fresh alert navigation had neither page errors nor an
+overlay. Its normal-font client/scroll widths both measure 252px.
+Full `bun run verify` passed: 10,830 tests, zero failures, 14,723 assertions
+across 361 files. These initial-state checks do not close the remaining
+large-font, open-state and non-text color review.
 
 Commons source pass completed for all ten files including registration. This
 checked syntax, structure/palette separation, state selectors, resets and

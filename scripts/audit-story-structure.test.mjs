@@ -5,7 +5,7 @@ describe("Story structure audit", () => {
   it("covers the complete four-group Storybook source tree", () => {
     const audit = auditStoryStructure();
 
-    expect(audit.summary).toEqual({ groups: 4, stories: 114, shortcuts: 66, standard: 37, testFiles: 51 });
+    expect(audit.summary).toEqual({ groups: 4, stories: 114, shortcuts: 66, standard: 37, testFiles: 52 });
     expect(audit.issues).toEqual([]);
   });
 

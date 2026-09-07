@@ -26,7 +26,7 @@ export function Specimen({ caption, children, code, framed = false }: SpecimenPr
             {description && <span className="text-color:$color-muted-foreground font-size:2x line-height:2x overflow-wrap:anywhere">{description}</span>}
           </p>
         )}
-        <div className={`d:flex flex-wrap:wrap align-items:center min-h:7 min-w:0 ${carded ? "gap:3 justify-content:center p:8" : "gap:2 align-self:stretch"}`}>{children}</div>
+        <div className={`d:flex flex-wrap:wrap align-items:center min-h:7 min-w:0 ${carded ? "gap:3 justify-content:center p:4 p:8@sm" : "gap:2 align-self:stretch"}`}>{children}</div>
         {code !== undefined && (
           <div className="border-t-width:1 border-color:$color-border min-w:0">
             <CodePanel code={code} />

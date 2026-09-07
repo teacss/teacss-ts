@@ -26,15 +26,15 @@ const rows = [
   ]),
   specimenRow("with an action", [
     {
-      caption: "alert — the message is the live status region while its trailing action stays outside",
+      caption: "alert — the action stays outside the live status region; narrow layouts stack it below the message",
       node: (
-        <div className={`alert ${SUCCESS} w:[30rem] max-w:100%`}>
+        <div className={`alert ${SUCCESS} w:[30rem] max-w:100% grid-columns:1@[&:has(>svg):has(>:is(button,a))]@max-sm p:2@max-sm overflow-wrap:anywhere`}>
           <CircleCheckIcon aria-hidden="true" focusable="false" />
           <div role="status">
             <p className="alert-title">Deployment complete</p>
             <p className={`alert-description ${tone.muted}`}>All 14 checks passed for commit 0553826.</p>
           </div>
-          <button className={`btn ${tone.outline}`} type="button">
+          <button className={`btn ${tone.outline} max-w:100% white-space:normal@max-sm h:auto@max-sm min-h:9@max-sm p-y:2@max-sm`} type="button">
             View deployment log
           </button>
         </div>
