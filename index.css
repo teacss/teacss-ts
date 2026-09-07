@@ -97,6 +97,12 @@ body,
   --radius-xl: var(--radius-6x);
 }
 
+/* Input outlines are interaction boundaries, not decorative separators. */
+:root.dark,
+.dark {
+  --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));
+}
+
 html,
 body {
   background: var(--color-background, #ffffff);

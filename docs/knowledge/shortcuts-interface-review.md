@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
-| Colors | 132 initial text scans plus 132 native-field states, layered hero, captions, source previews and label roles | R6–R8 and R48 corrected; native select paint, non-text contrast and remaining body-role checks pending |
+| Colors | 132 initial text scans plus 132 native-field states, select arrows/picker, layered hero, captions, source previews and label roles | R6–R8 and R48–R49 corrected; remaining non-text contrast and body-role checks pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
@@ -40,7 +40,6 @@ verified below; the historical approval does not apply to the renewed scope.
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
-| R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
 | R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
@@ -49,9 +48,10 @@ verified below; the historical approval does not apply to the renewed scope.
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
+| R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R33; their implementation
+The 15-finding table omits the already-resolved R1–R34; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R49 resolves the default native-select scan's gradient uncertainty: source and
+rendered CSS show two 4px currentColor arrows in the trailing 40px padding,
+not a gradient behind the selected text. Light text/arrow pairs retain 17.72:1;
+dark pairs retain 16.91:1. Both screenshots were inspected. Input outlines
+use the application-owned `--color-input` role: rgb(141,141,141) on white
+in light (3.319:1, |Lc| 60.614), and previously rgb(110,110,110) on
+rgb(10,10,11) in dark (3.881:1, |Lc| 26.363). The latter passes WCAG's
+non-text threshold but misses the color skill's recommended UI floor.
+The dark-only role refinement renders rgb(122,122,122), 4.610:1 / |Lc| 31.798.
+Light input borders, general separators and public Shortcuts remain unchanged.
+The customizable native picker opens with visible labels/checkmark/focus;
+its dark Canvas pair is white on rgb(18,18,18), 18.734:1 / |Lc| 107.307.
+ArrowDown/Enter selects Matcha; reset restores Sencha. Forced-colors emulation
+restores native appearance and removes the gradient arrow. This does not
+prove every OS-native popup or cross-browser paint implementation. The new
+source guard failed before the theme refinement and passes afterward.
+Post-build reloads of Select, Field, Checkbox, Radio and Toggle in both themes
+confirm the shared border role and report no page errors. Full `bun run verify`
+passes 10,856 tests, zero failures and 14,863 assertions across 363 files.
 
 R48 follows a native-field scan of all 66 stories in light/dark at 320px.
 The 132 states contain 96 visible text-entry/select controls: 14 disabled,
