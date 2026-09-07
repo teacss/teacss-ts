@@ -15,54 +15,65 @@ function CalendarDemo({ rtl = false }: { rtl?: boolean }) {
   const offset = first.getUTCDay();
   const weeks = Array.from({ length: Math.ceil((offset + count) / 7) }, (_, week) => week);
   return (
-    <div className="vstack gap:2" dir={rtl ? "rtl" : undefined}>
-      <div className={`calendar ${tone.outline}`}>
-        <div className="calendar-header">
-          <button aria-label="Previous month" className={`btn ${tone.outline}`} onClick={() => setMonth(month - 1)} type="button">
-            <span aria-hidden="true" className="rotate:180@rtl">
-              ‹
+    <div className="vstack gap:2 min-w:0 max-w:100%" dir={rtl ? "rtl" : undefined}>
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the two-dimensional date grid must remain keyboard-scrollable at large text sizes. */}
+      <section aria-label="Scrollable calendar" className="scroll-x max-w:100%" tabIndex={0}>
+        <div className={`calendar ${tone.outline}`}>
+          <div className="calendar-header">
+            <button aria-label="Previous month" className={`btn ${tone.outline}`} onClick={() => setMonth(month - 1)} type="button">
+              <span aria-hidden="true" className="rotate:180@rtl">
+                ‹
+              </span>
+            </button>
+            <span aria-live="polite" className="text-label" id={id}>
+              {heading}
             </span>
-          </button>
-          <span aria-live="polite" className="text-label" id={id}>
-            {heading}
-          </span>
-          <button aria-label="Next month" className={`btn ${tone.outline}`} onClick={() => setMonth(month + 1)} type="button">
-            <span aria-hidden="true" className="rotate:180@rtl">
-              ›
-            </span>
-          </button>
-        </div>
-        <table aria-labelledby={id} className="calendar-grid">
-          <thead>
-            <tr>
-              {WEEKDAYS.map((name) => (
-                <th abbr={name} className="calendar-weekday" key={name} scope="col">
-                  {name.slice(0, 2)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((week) => (
-              <tr key={week}>
-                {WEEKDAYS.map((name, weekday) => {
-                  const day = week * 7 + weekday - offset + 1;
-                  if (day < 1 || day > count) return <td className="calendar-cell" key={name} />;
-                  const date = new Date(Date.UTC(2026, month, day));
-                  const iso = date.toISOString().slice(0, 10);
-                  return (
-                    <td className="calendar-cell" key={name}>
-                      <button aria-label={date.toLocaleDateString("en-US", { dateStyle: "full", timeZone: "UTC" })} aria-pressed={selected === iso} className={DAY} disabled={day === 1} onClick={() => setSelected(iso)} type="button">
-                        {day}
-                      </button>
-                    </td>
-                  );
-                })}
+            <button aria-label="Next month" className={`btn ${tone.outline}`} onClick={() => setMonth(month + 1)} type="button">
+              <span aria-hidden="true" className="rotate:180@rtl">
+                ›
+              </span>
+            </button>
+          </div>
+          <table aria-labelledby={id} className="calendar-grid">
+            <thead>
+              <tr>
+                {WEEKDAYS.map((name) => (
+                  <th abbr={name} className="calendar-weekday" key={name} scope="col">
+                    {name.slice(0, 2)}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {weeks.map((week) => (
+                <tr key={week}>
+                  {WEEKDAYS.map((name, weekday) => {
+                    const day = week * 7 + weekday - offset + 1;
+                    if (day < 1 || day > count) return <td className="calendar-cell" key={name} />;
+                    const date = new Date(Date.UTC(2026, month, day));
+                    const iso = date.toISOString().slice(0, 10);
+                    return (
+                      <td className="calendar-cell" key={name}>
+                        <button
+                          aria-label={date.toLocaleDateString("en-US", { dateStyle: "full", timeZone: "UTC" })}
+                          aria-pressed={selected === iso}
+                          className={DAY}
+                          disabled={day === 1}
+                          onClick={() => setSelected(iso)}
+                          onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })}
+                          type="button"
+                        >
+                          {day}
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
       <output className="text-caption">Selected: {selected}</output>
       <p className="text-caption m:0">The first day is unavailable. Tab to dates; Enter or Space selects.</p>
     </div>

@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | Crossfade motion, toggle ownership, textarea enhancement, seven scroll surfaces | Native keyboard/focus paths checked; carousel/crossfade reduced-motion emulated; broader state review pending |
-| Layout | Crossfade shared grid slot, carousel active axis, textarea content growth | 20px slot retained at 320px; vertical containment and textarea growth verified |
+| Layout | Shared slots/scroll axes, 132 normal-font and 132 large-font visits, prose and calendar | Calendar clipping fixed; remaining large-font candidates need classification |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
 | R8 | MEDIUM | Colors | `stories/shortcuts/components/{frame,hero,indicator,mockup}.stories.tsx` | Readable labels and hero descriptions use secondary ink on muted surfaces, magnitude about 59.35 | Use existing foreground ink for these surfaces | Improve meaningful text without recoloring structural shortcuts or global tokens |
 | R7 | MEDIUM | Colors | `packages-integrations/storybooks/src/CodePanel.tsx:89` | Three dark preview pairs fall just below APCA magnitude 60 | Use the existing background token for the dark panel only | Preserve syntax hues and line numbers; improve the shared documentation surface without modifying Standard palette values |
 | R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
@@ -168,6 +169,27 @@ universal body-text approval from their separate role classification.
 The first full gate detected the new test file in the explicit story-audit
 inventory; its expected count was updated from 49 to 50. The final full gate
 passed: 10,827 tests, zero failures.
+
+Large-type follow-through uses a separate Chromium launch with default font
+32px (verified computed root 32px; field text 28px), not a claim of browser
+menu zoom emulation. All 66 stories were visited in both themes at 320px:
+132 visits, no document overflow or uncaught page errors. Thirty-six stories
+have extending descendants in this additional stress condition; their
+reachability still needs individual classification. A zero document overflow
+count alone does not prove zoom usability.
+
+The source prose fixture's `?large=1` mode passes all 19 checks at both 768px
+and 320px, covering Latin/Hans/Hant, vertical code/media/table geometry, RTL,
+exclusions and utility overrides. R9 was visually reproduced in the calendar
+story and fixed with a `scroll-x` region, not reduced type. At 32px root,
+Tab reaches the region with `outline:auto`; ArrowRight scrolls it. Tab through
+dates then Space selects September 30, with the focused day fully inside its
+scroll region in both LTR and RTL. The source contract failed before each
+scroll/focus addition and now passes. Normal-font 320px rendering retains
+the original grid size within the bounded region. Browser-menu zoom and the
+remaining large-type candidates are not yet a completed package-wide pass.
+Full `bun run verify` passed: 10,828 tests, zero failures. Temporary browser
+sessions and the prose fixture server were closed after validation.
 
 R5 was reproduced in the steps story: the long-token vertical specimen has a
 222px client width and 321px scroll width; a screenshot shows text extending
