@@ -763,6 +763,14 @@ describe("catalogue correctness", () => {
     expect(story.includes("aria-label={`Tooltip placement:")).toEqual(true);
   });
 
+  test("join specimens preserve input space and welded edges in narrow containers", () => {
+    const story = readFileSync(join(STORIES, "components/join.stories.tsx"), "utf8");
+    expect(story.includes("join--block@container-max-[14rem]")).toEqual(true);
+    expect(story.includes("container-type:inline-size")).toEqual(true);
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes("w:100%@container-max-[14rem]")).toEqual(true);
+  });
+
   test("menu specimens bound panels and allow action text to reflow", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
     expect(story.includes("max-w:100% overflow-wrap:anywhere")).toEqual(true);

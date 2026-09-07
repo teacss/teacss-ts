@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
 | R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
@@ -45,10 +46,9 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
 | R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
-| R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R10; their implementation
+The 15-finding table omits the already-resolved R1–R11; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,23 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R26 uses existing `join--block` with a 14rem container condition; examples
+bound groups and permit multiline action labels. Public join structure,
+visible-child edge selection and state ownership remain unchanged. At
+320px/root32 in both themes all seven groups have equal client/scroll widths:
+the choice group is 143px and the other groups are 190px. Search now provides
+a 190px input instead of 50px. All 15 controls are reached by native Tab in
+both themes with horizontal containment and `outline:auto`. Space selects
+Day, and native editing accepts Acme and 250.00 in Search and Amount.
+The screenshot confirms readable vertically welded choices with rounded
+outer corners and square internal edges. Both themes at 1280px/root32 and
+root16 at 320/768/1280px have no join-group overflow; wide groups retain their
+horizontal axis except the explicitly block-oriented examples. The specimen
+guardrail failed first and passed after implementation. Browser-menu zoom
+and the wider package review remain pending.
+Full `bun run verify` passed: 10,845 tests, zero failures and 14,800 assertions.
+A fresh post-build dark-theme load captures no `pageerror` events.
 
 Post-R25 scan checkpoint (revision `81ad8693`): the existing runtime scanner
 completed 132 observations at each of root16 and root32: all 66 stories in
@@ -82,11 +99,10 @@ evidence is retained; its flag alone does not justify compressing its grid.
 A fresh light-theme root32 inspection of `.join` at this viewport measured
 the Day/Week/Month group at 378.59px, the USD/input group at 430.77px and the
 responsive action group at 450.86px, with the latter starting at −65.42px.
-The mixed Search group has 190px client width and 200px scroll width, and
-its input is only 50px wide. The next implementation step is to verify and
-repair these example compositions while preserving welded direct-child
-edges and consumer-owned direction. This checkpoint is evidence collection,
-not a claim that Join or the remaining package scope has been fixed.
+The mixed Search group had 190px client width and 200px scroll width, and
+its input was only 50px wide. R26 above records the subsequent repair of
+these compositions; this earlier scan checkpoint alone did not prove a fix
+or completion of the remaining package scope.
 
 R24's before screenshot at 320px/root32 shows Disabled and only part of
 Aria-disabled, with Enabled outside the frame. The bar has 188px client width

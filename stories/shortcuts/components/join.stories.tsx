@@ -4,17 +4,20 @@ import preview from "#.storybook/preview";
 
 /** Join welds visible direct children; no child class is required. */
 const VIEW_OPTIONS = ["Day", "Week", "Month"] as const;
+const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm overflow-wrap:anywhere";
+const GROUP = "join max-w:100% join--block@container-max-[14rem]";
+const FIELD = "field w:[26rem] max-w:100% container-type:inline-size";
 
 function ViewSwitcher() {
   const [selected, setSelected] = useState<(typeof VIEW_OPTIONS)[number]>("Week");
 
   return (
-    <fieldset className="m:0 p:0 border-width:0 min-inline-size:0">
+    <fieldset className="m:0 p:0 border-width:0 min-inline-size:0 w:[16rem] max-w:100% container-type:inline-size">
       <legend className="sr-only">Time range</legend>
-      <div className="join">
+      <div className={GROUP}>
         <span hidden>Hidden prefix</span>
         {VIEW_OPTIONS.map((option) => (
-          <button aria-pressed={selected === option} className={`btn ${selected === option ? tone.solid : tone.card}`} key={option} onClick={() => setSelected(option)} type="button">
+          <button aria-pressed={selected === option} className={`${ACTION} ${selected === option ? tone.solid : tone.card}`} key={option} onClick={() => setSelected(option)} type="button">
             {option}
           </button>
         ))}
@@ -32,8 +35,8 @@ const rows = [
     {
       caption: "one visible child keeps its complete radius",
       node: (
-        <div className="join">
-          <button className={`btn ${tone.card}`} type="button">
+        <div className="join max-w:100%">
+          <button className={`${ACTION} ${tone.card}`} type="button">
             Open details
           </button>
         </div>
@@ -44,13 +47,13 @@ const rows = [
     {
       caption: "input and action share one labelled control group",
       node: (
-        <div className="field w:[26rem] max-w:100%">
+        <div className={FIELD}>
           <label className={`field-label ${tone.text}`} htmlFor="join-project-search">
             Search projects
           </label>
-          <div className="join w:100%">
-            <input className={`input ${tone.input} flex:1`} id="join-project-search" placeholder="Repository name" type="search" />
-            <button className={`btn ${tone.solid}`} type="button">
+          <div className={`${GROUP} w:100%`}>
+            <input className={`input ${tone.input} flex:1 w:100%@container-max-[14rem] flex:auto@container-max-[14rem]`} id="join-project-search" placeholder="Repository name" type="search" />
+            <button className={`${ACTION} ${tone.solid}`} type="button">
               Search
             </button>
           </div>
@@ -62,14 +65,14 @@ const rows = [
     {
       caption: "join-text · join-separator — labelled amount with a structural prefix",
       node: (
-        <div className="field">
+        <div className={FIELD}>
           <label className={`field-label ${tone.text}`} htmlFor="join-amount">
             Amount
           </label>
-          <div className="join">
+          <div className={GROUP}>
             <span className={`join-text ${tone.card}`}>USD</span>
             <span aria-hidden="true" className="join-separator bg-color:$color-border" />
-            <input className={`input ${tone.input} w:[10rem]`} defaultValue="125.00" id="join-amount" inputMode="decimal" />
+            <input className={`input ${tone.input} w:[10rem] max-w:100% w:100%@container-max-[14rem]`} defaultValue="125.00" id="join-amount" inputMode="decimal" />
           </div>
         </div>
       ),
@@ -79,32 +82,34 @@ const rows = [
     {
       caption: "join--block — vertically welded actions",
       node: (
-        <div className="join join--block w:[12rem]">
-          <button className={`btn ${tone.card}`} type="button">
+        <div className="join join--block w:[12rem] max-w:100%">
+          <button className={`${ACTION} ${tone.card}`} type="button">
             Duplicate
           </button>
-          <button className={`btn ${tone.card}`} type="button">
+          <button className={`${ACTION} ${tone.card}`} type="button">
             Move
           </button>
-          <button className={`btn ${tone.card}`} type="button">
+          <button className={`${ACTION} ${tone.card}`} type="button">
             Share
           </button>
         </div>
       ),
     },
     {
-      caption: "join--block@md — responsive axis modifier",
+      caption: "join--block@md — responsive axis modifier; narrow containers also stack",
       node: (
-        <div className="join join--block@md w:[12rem]@md">
-          <button className={`btn ${tone.card}`} type="button">
-            Duplicate
-          </button>
-          <button className={`btn ${tone.card}`} type="button">
-            Move
-          </button>
-          <button className={`btn ${tone.card}`} type="button">
-            Share
-          </button>
+        <div className="w:[26rem] max-w:100% container-type:inline-size">
+          <div className={`${GROUP} join--block@md w:[12rem]@md`}>
+            <button className={`${ACTION} ${tone.card}`} type="button">
+              Duplicate
+            </button>
+            <button className={`${ACTION} ${tone.card}`} type="button">
+              Move
+            </button>
+            <button className={`${ACTION} ${tone.card}`} type="button">
+              Share
+            </button>
+          </div>
         </div>
       ),
     },
@@ -113,15 +118,15 @@ const rows = [
     {
       caption: "direct-child styling applies to an input wrapper",
       node: (
-        <div className="field w:[26rem] max-w:100%">
+        <div className={FIELD}>
           <label className={`field-label ${tone.text}`} htmlFor="join-project-name">
             Project name
           </label>
-          <div className="join w:100%">
-            <span className="hstack flex:1">
+          <div className={`${GROUP} w:100%`}>
+            <span className="hstack flex:1 flex:auto@container-max-[14rem]">
               <input className={`input ${tone.input} w:100%`} id="join-project-name" placeholder="Acme" />
             </span>
-            <button className={`btn ${tone.solid}`} type="button">
+            <button className={`${ACTION} ${tone.solid}`} type="button">
               Save
             </button>
           </div>
