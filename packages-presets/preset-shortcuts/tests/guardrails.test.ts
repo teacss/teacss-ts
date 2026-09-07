@@ -1275,6 +1275,9 @@ describe("catalogue correctness", () => {
     expect(story).toContain("node.scrollBy");
     expect(story).toContain("onClick={() => scroll(-1)}");
     expect(story).toContain("onClick={() => scroll(1)}");
+    expect(story.includes("container-type:inline-size")).toEqual(true);
+    expect(story.includes("pos:static@container-max-[18rem]")).toEqual(true);
+    expect(story.includes("grid-row-start:2@container-max-[18rem]")).toEqual(true);
   });
 
   test("chat conversation specimens expose list semantics", () => {

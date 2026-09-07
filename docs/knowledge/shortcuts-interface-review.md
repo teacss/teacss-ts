@@ -34,6 +34,7 @@ verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
@@ -45,13 +46,12 @@ verified below; the historical approval does not apply to the renewed scope.
 | R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
-| R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R25; their implementation
+The 15-finding table omits the already-resolved R1–R26; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,25 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R41 follows through the carousel candidate with fresh rendered evidence.
+At 320px/root32 the horizontal controls occupy x=73–145 and x=175–247 at
+the track's text baseline. The first screenshot shows the Next glyph crowding
+`one`; at the last snap the `six` text bounds overlap the previous control.
+Both controls are hit-testable, so this is content/control overlap, not missing
+pointer access. The example now uses a query container and a two-column grid:
+below 18rem the two controls enter normal flow on row 2, and the track spans
+row 1. Wide positioning, vertical controls, public shortcuts and handlers are
+unchanged. After screenshots show separate content and controls, with 8px
+clearance at root32. Light/dark Space activation reaches the final snap with
+the complete `six` label contained, controls below the track and native focus.
+Repeated Previous activation reaches the initial 16px snap; the previously
+observed 1252px final snap excludes padding rather than proving an unreachable
+slide. Root32 at 1280px restores absolute controls and a 766px track in a 768px
+root. The focused source guard failed first and passed after implementation.
+Root16 checks also show static controls at 320px and absolute controls at
+1280px, with contained tracks. Full `bun run verify` passed: 10,850 tests,
+zero failures, 14,844 assertions across 363 files.
 
 After R40, a fresh scan visits all 66 current story exports in both themes
 at 320px with two real browser default-font configurations: root16 and root32.
