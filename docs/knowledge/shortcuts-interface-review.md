@@ -58,6 +58,23 @@ exclusion guard, zero-specificity descendant scope and pseudo-element handling
 retain their existing contracts. Current source coverage is complete;
 package-wide runtime review remains pending.
 
+Current-round runtime scan at `e2c26342`: an isolated Playwright CLI session
+loaded all 66 story files directly from localhost Storybook at 320×850, once
+per light/dark theme (132 visits). Each measurement waited for the specimen
+heading, the matching `html.light`/`html.dark` class, and loaded fonts.
+All 132 visits had a 320px document scroll width and no uncaught page errors.
+This is initial-state geometry evidence, not a contrast or interaction pass.
+The first exploratory scan measured before the theme decorator settled; its
+theme evidence was discarded and all visits repeated with the explicit gate.
+
+Eight stories have descendants extending past the viewport: commons/layout,
+carousel, indicator, prose, steps, table, tabs and timeline. Source confirms
+scrolling compositions in these families; keyboard reachability and actual
+clipping need follow-through before accepting every case. In particular,
+inspect horizontal steps rather than assuming that no document overflow
+means all content is reachable. No new product defect is claimed from this
+geometry scan alone. The isolated browser session was closed afterwards.
+
 R4's emitted-CSS regression failed before implementation and now passes with
 23 focused tests. All 45 browser boundary checks pass, including ordinary
 utility override of resize. In the supporting browser, ten entered lines grow
