@@ -22,9 +22,10 @@ function renderStepItem({ body, current, index, label }: { body: string; current
 const rows = [
   specimenRow("steps", [
     {
-      caption: "steps · step · step-row · step-marker · step-connector · step-title · step-content — An ordered progress sequence",
+      caption: "steps · step · step-row · step-marker · step-connector · step-title · step-content — Focus the sequence and use arrow keys if it overflows.",
       node: (
-        <ol className="steps">
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the ordered sequence can overflow at large text sizes and needs keyboard scrolling.
+        <ol aria-label="Checkout steps" className="steps focus-ring" tabIndex={0}>
           {renderStepItem({ body: "Create your account", current: true, index: 1, label: "Register" })}
           {renderStepItem({ body: "Select a workspace tier", index: 2, label: "Choose plan" })}
           {renderStepItem({ body: "Confirm the order", index: 3, label: "Purchase" })}
@@ -34,9 +35,10 @@ const rows = [
   ]),
   specimenRow("terminal connector", [
     {
-      caption: "step-connector — Hidden automatically on the first step",
+      caption: "step-connector — Hidden on the first step. Focus the sequence and use arrow keys if it overflows.",
       node: (
-        <ol className="steps">
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: the connector example can overflow at large text sizes and needs keyboard scrolling.
+        <ol aria-label="Step connector example" className="steps focus-ring" tabIndex={0}>
           {renderStepItem({ body: "No connector before the first step", current: true, index: 1, label: "First" })}
           {renderStepItem({ body: "Connected to the preceding step", index: 2, label: "Second" })}
         </ol>

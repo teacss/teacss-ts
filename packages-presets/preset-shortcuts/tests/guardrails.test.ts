@@ -1336,6 +1336,21 @@ describe("catalogue correctness", () => {
     expect(story.includes("container-type:inline-size")).toEqual(true);
     expect(story.includes("pos:static@container-max-[18rem]")).toEqual(true);
     expect(story.includes("grid-row-start:2@container-max-[18rem]")).toEqual(true);
+    expect(story.includes("aria-label={label} className={`carousel ${TRACK} ${className}`} tabIndex={0}")).toEqual(true);
+  });
+
+  test("vertical prose has an explicitly named keyboard scroll region", () => {
+    const story = readFileSync(join(STORIES, "_prose/ProseChineseDemo.tsx"), "utf8");
+    expect(story.includes("aria-label={`Vertical ${script} Chinese passage`}")).toEqual(true);
+    expect(story.includes("overflow-x:auto focus-ring`} tabIndex={0}")).toEqual(true);
+    expect(story.includes('<section dir="rtl" aria-label=')).toEqual(true);
+    expect(story.includes('<article dir="ltr" lang=')).toEqual(true);
+  });
+
+  test("horizontal step specimens expose keyboard scrolling at large text sizes", () => {
+    const story = readFileSync(join(STORIES, "components/steps.stories.tsx"), "utf8");
+    expect(story.includes('aria-label="Checkout steps" className="steps focus-ring" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Step connector example" className="steps focus-ring" tabIndex={0}')).toEqual(true);
   });
 
   test("chat conversation specimens expose list semantics", () => {

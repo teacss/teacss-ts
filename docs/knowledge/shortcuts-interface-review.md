@@ -29,7 +29,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R57–R59 are now fixed and
+Current renewed-scope coverage remains incomplete. R57–R61 are now fixed and
 verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
@@ -41,9 +41,9 @@ verified below; the historical approval does not apply to the renewed scope.
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
-| R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
+| R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
-| R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
+| R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
 | R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
 | R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
@@ -51,7 +51,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R56 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:21` | Floating panel ignores Escape while focus remains on its trigger | Handle Escape on the shared trigger/panel owner, only when open | Cover dismissal immediately after keyboard opening, not only after entering the panel |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43 and R45; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46 and R49; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -64,6 +64,44 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R60–R61 follow local-scroll screening of all 66 stories in light/dark at
+320px: 132 root16 states before this increment identify 592 overflowing
+containers, 66 outside code-listing regions; 132 root32 states after the
+Carousel/Prose changes identify 630, 104 outside code listings. These are
+occurrence counts, not distinct bugs. Named regions already cover tables,
+diagrams, code mockups and metric groups. The remaining unnamed Dropdown and
+Toolbar scroll layers contain native buttons; their complete large-text focus
+paths remain a separate check, not an automatic failure or approval.
+
+Four overflowing static Carousel examples and two vertical Chinese passages
+lacked names and explicit tab stops. Five static carousel tracks now share a
+small named section wrapper (the two-item track also overflows with large
+text); the passages use named focusable sections. Root32 then revealed two
+horizontal Steps lists with the same omission; their named native lists gain
+tabindex and the existing focus ring. All three source regressions failed
+before their corresponding fixes. Native Right Arrow moves the overflowing
+Carousel regions; Steps moves from scrollLeft=0 with a 2px auto outline.
+The initial carousel probe incorrectly accepted any positive offset, including
+the track's initial 8px snap offset; the follow-up requires movement relative
+to the prior offset. No public shortcut, automatic-scrolling runtime or custom
+keyboard handler was added.
+
+The vertical passage's title was initially at x=1105 inside a 254px scroller
+starting at x=33. With an RTL container and an explicitly LTR article, its title
+begins at x=226 within the viewport, with unchanged vertical glyph flow.
+Left Arrow produces negative scrollLeft and reveals later columns. Inspected
+`/tmp/prose-vertical-start-after.png` and `/tmp/steps-large-scroll-after.png`.
+Evidence: `/tmp/shortcuts-local-scroll-audit.ts`,
+`/tmp/shortcuts-local-scroll-normal.log`, `/tmp/shortcuts-local-scroll-large.log`.
+The large scan preceded the Steps fix, which was then checked directly.
+These scans do not cover hidden overflow, every scrolled endpoint, or every
+opened state. They are root-font tests, distinct from the actual zoom evidence.
+Native Shift+Tab/Tab round trips also enter representative Carousel, traditional
+Prose and Steps regions at root32; the browser shows auto outlines (1px on the
+native Carousel section and 2px on explicit focus-ring regions). After fixing
+test-file quote formatting, full `bun run verify` passes 10,865 tests with zero
+failures and 14,906 assertions (`/tmp/local-scroll-complete-verify.log`).
 
 Actual browser 200% zoom now has direct evidence, superseding the earlier
 failed-access notes below. A temporary extension in an isolated Chromium

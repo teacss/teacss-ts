@@ -62,11 +62,13 @@ export function ProseChineseDemo({ variant }: { variant: "hans" | "hant" }): Rea
           utility turns the flow into right-to-left columns. The logical properties throughout the shared table turn with it, and that same measure now caps column height. <code>pre</code> is the one element that stays horizontal — code would lose every alignment it has — which makes it an orthogonal box, so the
           variants give it a physical margin that clears the text either way. Upright two-digit runs (縦中横) stay manual, since no engine has shipped <code>text-combine-upright: digits</code> and <code>all</code> needs a wrapper per number.
         </p>
-        <div className={`${sampleFrameClassName} overflow-x:auto`}>
-          <article lang={traditional ? "zh-Hant" : "zh-Hans"} data-article-template="" data-article-chinese={variant} data-article-flow="vertical" className={verticalClasses[variant]}>
+        <p className={sampleNoteClassName}>The passage starts on the right. Focus it and use Left Arrow to read later columns, or Right Arrow to return.</p>
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named vertical-writing passage must be keyboard-scrollable. */}
+        <section dir="rtl" aria-label={`Vertical ${script} Chinese passage`} className={`${sampleFrameClassName} overflow-x:auto focus-ring`} tabIndex={0}>
+          <article dir="ltr" lang={traditional ? "zh-Hant" : "zh-Hans"} data-article-template="" data-article-chinese={variant} data-article-flow="vertical" className={verticalClasses[variant]}>
             {passage}
           </article>
-        </div>
+        </section>
       </div>
     </DemoCanvas>
   );

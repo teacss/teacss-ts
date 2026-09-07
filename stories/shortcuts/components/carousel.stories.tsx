@@ -1,5 +1,5 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
-import { useId, useRef } from "react";
+import { type ReactNode, useId, useRef } from "react";
 import preview from "#.storybook/preview";
 
 const SLIDE = "centered rd:$radius-md border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
@@ -7,6 +7,15 @@ const TRACK = "border-width:1 border-color:$color-border rd:$radius-lg p-x:2";
 const INLINE_CONTROL = "pos:static@container-max-[18rem] grid-row-start:2@container-max-[18rem] m:0@container-max-[18rem]";
 
 const SLIDES = ["one", "two", "three", "four", "five", "six"];
+
+function ScrollSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: this named scroll-snap sample needs a keyboard entry point without separate controls.
+    <section aria-label={label} className={`carousel ${TRACK} ${className}`} tabIndex={0}>
+      {children}
+    </section>
+  );
+}
 
 function CarouselDemo({ vertical = false }: { vertical?: boolean }) {
   const trackId = useId();
@@ -55,20 +64,20 @@ const rows = [
   ]),
   specimenRow("no reserved gutter", [
     {
-      caption: "scrollbar-width:none — hidden scrollbars reserve no layout space; only the lower track overflows",
+      caption: "scrollbar-width:none — No reserved scrollbar space. Focus a track and use arrow keys when it overflows.",
       node: (
         <div className="vstack gap:2 w:[24rem] max-w:100%">
-          <div className={`carousel ${TRACK} gap:2`}>
+          <ScrollSample label="Two-item carousel" className="gap:2">
             <div className={`carousel-item ${SLIDE} w:[7rem] h:[4rem]`}>fits</div>
             <div className={`carousel-item ${SLIDE} w:[7rem] h:[4rem]`}>exactly</div>
-          </div>
-          <div className={`carousel ${TRACK} gap:2`}>
+          </ScrollSample>
+          <ScrollSample label="Overflowing carousel" className="gap:2">
             {SLIDES.map((slide) => (
               <div className={`carousel-item ${SLIDE} w:[7rem] h:[4rem]`} key={slide}>
                 {slide}
               </div>
             ))}
-          </div>
+          </ScrollSample>
         </div>
       ),
     },
@@ -81,41 +90,41 @@ const rows = [
   ]),
   specimenRow("carousel-item", [
     {
-      caption: "flex:none min-w:0 — consumer widths stay fixed instead of shrinking to fit the track",
+      caption: "flex:none min-w:0 — Fixed-width slides. Focus the track and use arrow keys to see more.",
       node: (
-        <div className={`carousel ${TRACK} w:[24rem] max-w:100%`}>
+        <ScrollSample label="Full-width carousel items" className="w:[24rem] max-w:100%">
           {SLIDES.slice(0, 3).map((slide) => (
             <div className={`carousel-item ${SLIDE} w:100% h:[6rem]`} key={slide}>
               slide {slide}
             </div>
           ))}
-        </div>
+        </ScrollSample>
       ),
     },
     {
-      caption: "scroll-snap-align:center — alignment remains a utility on each item",
+      caption: "scroll-snap-align:center — Item alignment. Focus the track and use arrow keys to see more.",
       node: (
-        <div className={`carousel ${TRACK} gap:2 w:[24rem] max-w:100%`}>
+        <ScrollSample label="Centered carousel items" className="gap:2 w:[24rem] max-w:100%">
           {SLIDES.map((slide) => (
             <div className={`carousel-item ${SLIDE} scroll-snap-align:center w:[7rem] h:[5rem]`} key={slide}>
               {slide}
             </div>
           ))}
-        </div>
+        </ScrollSample>
       ),
     },
   ]),
   specimenRow("gestures", [
     {
-      caption: "overscroll-behavior-x:contain — boundary gestures stay within the track",
+      caption: "overscroll-behavior-x:contain — Boundary gestures stay within the track; focus it to scroll with arrow keys.",
       node: (
-        <div className={`carousel ${TRACK} gap:2 w:[20rem] max-w:100%`}>
+        <ScrollSample label="Carousel gesture boundary" className="gap:2 w:[20rem] max-w:100%">
           {SLIDES.map((slide) => (
             <div className={`carousel-item ${SLIDE} w:[9rem] h:[5rem]`} key={slide}>
               swipe past {slide}
             </div>
           ))}
-        </div>
+        </ScrollSample>
       ),
     },
   ]),
