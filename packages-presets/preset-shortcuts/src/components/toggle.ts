@@ -24,8 +24,8 @@ export const toggleShortcuts: CustomShortcut[] = [
       "rd:9999px@::before",
       // Container width minus the thumb and both fixed edge gaps; ordinary w/h
       // utilities can resize the track without changing its checked geometry.
-      "translate:[calc(100cqw_-_100%_-_0.25rem)_0]@[&:is(:checked,[aria-checked=true],:has(:checked))]@::before",
-      "translate:[calc(-100cqw_+_100%_+_0.25rem)_0]@[&:is(:checked,[aria-checked=true],:has(:checked)):dir(rtl)]@::before",
+      "translate:[calc(100cqw_-_100%_-_0.25rem)_0]@[&:is(:checked,[aria-checked=true],:has(>input:checked))]@::before",
+      "translate:[calc(-100cqw_+_100%_+_0.25rem)_0]@[&:is(:checked,[aria-checked=true],:has(>input:checked)):dir(rtl)]@::before",
       "transition:[translate_150ms_ease-out]@::before",
       "transition:none@motion-reduce@::before",
       "border-width:1@forced-colors@::before",

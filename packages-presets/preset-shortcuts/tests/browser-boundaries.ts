@@ -63,12 +63,18 @@ const markup = `
   </td></tr></tbody>
 </table>
 <button>Before wrapped toggle</button>
+<div id="toggle-nested-owner" class="toggle"><input aria-label="Outer unchecked fixture" type="checkbox"><span><input aria-label="Nested checked fixture" type="checkbox" checked></span></div>
+<label id="toggle-direct-owner" class="toggle"><input aria-label="Direct checked fixture" type="checkbox" checked></label>
+<label id="toggle-direct-rtl" dir="rtl" class="toggle"><input aria-label="Direct checked RTL fixture" type="checkbox" checked></label>
 <label id="toggle-wrapped-track" class="toggle bg-color:currentColor@::before"><input id="toggle-wrapped-input" aria-label="Wrapped toggle" type="checkbox" style="appearance:none;width:0;height:0;margin:0;padding:0;border:0"></label>
 <pre id="results"></pre>`;
 
 function checkBrowser() {
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
   const checks = {
+    toggleNestedOwner: s("toggle-nested-owner", "::before").translate === "0px",
+    toggleDirectOwner: s("toggle-direct-owner", "::before").translate === "calc(-100% + 36px)",
+    toggleDirectRtl: s("toggle-direct-rtl", "::before").translate === "calc(100% - 36px)",
     selectSelf: s("select-self").backgroundPosition === "18px 50%, 14px 50%",
     selectNested: s("select-nested").backgroundPosition === "calc(100% - 18px) 50%, calc(100% - 14px) 50%",
     badgeSelf: s("badge-self", "::before").translate === "50% -50%",

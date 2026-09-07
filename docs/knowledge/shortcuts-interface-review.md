@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R2 | MEDIUM | Accessibility | `src/components/toggle.ts:29` | Any checked descendant activates the outer track | Read only a direct input, preserving native/self ARIA state | Nested controls must not misrepresent the outer switch state; aligns state with the documented focus ownership |
 | R1 | LOW | UI | `src/commons/transition.ts:4`, `stories/shortcuts/commons/transition.stories.tsx:16` | Icon transition omits filter; demo shrinks to 75% | Add filter to explicit transition properties; demo uses 25% scale and 4px blur for the hidden state | Matches better-ui's contextual icon pattern without owning consumer state or adding a motion dependency |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
@@ -43,6 +44,25 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
 
 ### Verification
+
+Commons source pass completed for all ten files including registration. This
+checked syntax, structure/palette separation, state selectors, resets and
+motion declarations; it is not a six-domain runtime approval of all commons.
+The control follow-through read avatar, badge, breadcrumb, btn, calendar,
+checkbox, radio, toggle and swap. Remaining component source/runtime review
+is pending.
+
+R2 failed its emitted-CSS regression first. The before browser fixture showed
+an unchecked outer track with the same `calc(-100% + 36px)` translation as a
+direct checked input. After narrowing ownership, it reports `0px`; direct
+checked LTR/RTL tracks retain their opposite translations. All 39 boundary
+fixture checks pass, including the previous 36 checks. The focused behavior
+suite passes 21 tests. Initial direct-track fixture assertions incorrectly
+parsed computed `calc()` strings as numbers; those assertions were corrected,
+not counted as product failures.
+Clicking the directly owned input closes the track (`0px`); Space reopens it
+with `outline:auto` on the visible owner. The full repository gate then passed:
+10,820 tests, zero failures. Temporary fixture servers and tabs were closed.
 
 R1's emitted-CSS test failed before implementation. Afterwards the focused
 icon-crossfade and published-skill checks passed: 21 tests, zero failures.

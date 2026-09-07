@@ -264,7 +264,8 @@ direction, including a self `dir` attribute and nested direction overrides.
 control is visually hidden; `dropzone`, `swap`, and `toggle` include it. It does not hide
 the input, provide a label, or forward focus from a nested component. A wrapping
 toggle label keeps its native input directly inside the track so keyboard
-focus outlines the visible control rather than the zero-sized input.
+focus outlines the visible control rather than the zero-sized input. Its checked
+appearance also reads only a direct input, never a nested component's selection.
 
 `overlay-bounds` shares viewport width/height limits and contained scrolling
 across dropdown, popover, and tooltip surfaces. Positioning, collision

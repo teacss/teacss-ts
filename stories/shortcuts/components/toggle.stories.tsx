@@ -36,7 +36,7 @@ const rows = [
       ),
     },
     {
-      caption: ":has(:checked) — A wrapping label can own the visible track",
+      caption: ":has(> input:checked) — Only the track's direct input controls its checked appearance",
       node: (
         <label className={`toggle ${TRACK} ${KNOB}`}>
           <input aria-label="Wrapped input" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked type="checkbox" />

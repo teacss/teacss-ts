@@ -621,6 +621,10 @@ Commons exposes `reset-fieldset` for zero margins, padding, border width and
 logical minimum size. It leaves legend presentation, disabled inheritance,
 control state and form submission semantics to native HTML; it is not a value reset.
 
+Wrapped `toggle` state reads only a direct `input:checked`, matching its existing
+direct-input focus contract. Nested selected controls cannot activate the outer
+track; native self `:checked` and self `aria-checked=true` remain supported.
+
 Commons exposes `icon-crossfade`: non-shrinking, non-interactive flex presentation
 with 300ms opacity/filter/scale transitions only under `motion-safe`. It owns no icon
 size, stacking, opacity/filter/scale state, palette or runtime attributes. Existing Swap

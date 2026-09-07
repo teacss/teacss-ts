@@ -32,6 +32,13 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("reads wrapped toggle state only from a direct input", async () => {
+    const translations = (await declarations("toggle", "translate")).join("\n");
+    expect(translations.includes(":has(>input:checked)")).toEqual(true);
+    expect(translations.includes(":has(:checked)")).toEqual(false);
+    expect(translations.includes(":dir(rtl)")).toEqual(true);
+  });
+
   it("shows wrapped toggle keyboard focus on the visible track", async () => {
     expect(await declarations("toggle", "outline-style")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible){outline-style:auto}"]);
     expect(await declarations("toggle", "outline-offset")).toEqual([".toggle:has(>:is(input,textarea,select):focus-visible){outline-offset:2px}"]);
