@@ -30,7 +30,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 ### Findings
 
 Current renewed-scope coverage remains incomplete. R57–R61 are now fixed and
-verified below; R62 remains pending. The historical approval does not apply to
+verified below; R62's measured gutter issue is corrected below. The historical approval does not apply to
 the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
@@ -45,7 +45,7 @@ the renewed scope.
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
-| R62 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Pending: adapt consumer example insets and verify the reading measure | Avoid two-to-four-letter wrapping; keyboard scrolling alone does not establish readable typography |
+| R62 | MEDIUM | Layout | `packages-integrations/storybooks/src/Specimen.tsx:24`, `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Bound inline gutters by 4% of their containing width, retaining original rem caps and block spacing | Restore usable reading width without reducing the user's font size or changing public Prose defaults |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
 | R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
 | R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
@@ -65,6 +65,31 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R62: live ancestor inspection confirms both the framed Specimen and the
+editorial background spend 32px on each inline edge at root32/320px. The
+shared frame's caption/sample gutters now use `min(1rem,4%)`; large-viewport
+sample gutters retain their `2rem` cap. Block-axis padding is unchanged.
+The editorial background uses the same width-relative inline bound. New
+regression assertions fail before the implementation and pass afterward;
+the old fixed-all-axis padding assertion is updated to check the retained
+block spacing and adaptive inline bounds.
+
+The same live article now measures 215px (previously 126px), with 151px of
+list text (previously approximately 62px), while root/body text remains 32px.
+The inspected list screenshot reads whole short words instead of repeatedly
+breaking into two-to-four-letter lines. Large headings and long words can
+still wrap at this constrained measure; this is not a claim of desktop-like
+line lengths or completion of the broader typography review.
+After the gutter changes, all 66 stories in both themes at 320px and root16
+or root32 (264 states) have zero document-level horizontal overflow. This
+checks the shared frame's broad layout impact, not every local scroller or
+interaction. Prose screenshots at 320px/dark and 1280px/light confirm readable
+normal-size paragraphs and list text; its article measures 242px and 624px
+respectively. At 1280px its decorative padding remains 16px, preserving the
+wide-screen cap. Default-font enlargement here is separate from the actual
+200% zoom checks recorded for the earlier revision.
+Final `bun run verify` passes: 10,867 tests, 14,911 assertions, zero failures.
 
 R60 follow-up: native keyboard checks at root32/320px in both themes cover
 50 focused states across Dropdown, Toolbar and Tabs. Their inspected focus

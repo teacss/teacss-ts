@@ -7,7 +7,9 @@ test("allows multiline caption values comfortable scalable leading", () => {
   expect(html.includes("font-size:1x line-height:1.5 overflow-wrap:anywhere")).toEqual(true);
 });
 
-test("reserves generous specimen padding for larger viewports", () => {
+test("bounds inline specimen gutters while retaining generous block padding", () => {
   const html = renderToStaticMarkup(<Specimen framed>Example</Specimen>);
-  expect(html.includes("p:4 p:8@sm")).toEqual(true);
+  expect(html.includes("p-y:4 p-y:8@sm")).toEqual(true);
+  expect(html.includes("p-x:[min(1rem,4%)]")).toEqual(true);
+  expect(html.includes("p-x:[min(2rem,4%)]@sm")).toEqual(true);
 });

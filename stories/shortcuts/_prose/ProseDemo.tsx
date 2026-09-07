@@ -18,7 +18,7 @@ export function ProseDemo(): ReactNode {
       }
       examplesNote="A complete editorial specimen. Colors on code, borders and captions are consumer-owned utilities, not prose defaults."
     >
-      <div className="p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]">
+      <div className="p-y:4x p-x:[min(1rem,4%)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]">
         <article data-article-template="" className="prose">
           <p>
             <strong>Field notes</strong> · 7 min read

@@ -3,6 +3,11 @@ import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ProseDemo } from "./ProseDemo";
 
 describe("ProseDemo", () => {
+  it("bounds decorative inline padding by the available reading width", () => {
+    const html = renderStoryNode(<ProseDemo />);
+    expect(html.includes("p-y:4x p-x:[min(1rem,4%)]")).toEqual(true);
+  });
+
   it("names the independently scrollable code example", () => {
     const html = renderStoryNode(<ProseDemo />);
     expect(html.includes('<pre aria-label="Article markup example"')).toEqual(true);
