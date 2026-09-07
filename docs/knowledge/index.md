@@ -5,8 +5,8 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 ## Current migrations
 
-Repeated-instance shortcut collections now use explicit `-group` names:
-[Avatar and stat group naming](shortcut-group-naming.md).
+Keyboard chords use `kbds`; avatar/stat collection names are retained:
+[Shortcut collection naming](shortcut-group-naming.md).
 
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |

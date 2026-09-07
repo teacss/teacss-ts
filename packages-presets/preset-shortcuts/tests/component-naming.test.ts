@@ -3,17 +3,13 @@ import { shortcuts } from "../src/index";
 
 const shortcutNames = shortcuts.flatMap(([matcher]) => (typeof matcher === "string" ? [matcher] : []));
 
-test("repeated avatar and stat collections use explicit group names", () => {
-  expect(shortcutNames.includes("avatar-group")).toEqual(true);
-  expect(shortcutNames.includes("avatar-group--ring")).toEqual(true);
-  expect(shortcutNames.includes("stat-group")).toEqual(true);
-  expect(shortcutNames.includes("stat-group--vertical")).toEqual(true);
-  expect(shortcutNames.includes("stat-group--horizontal")).toEqual(true);
-  expect(shortcutNames.includes("avatars")).toEqual(false);
-  expect(shortcutNames.includes("avatars--ring")).toEqual(false);
-  expect(shortcutNames.includes("stats")).toEqual(false);
-  expect(shortcutNames.includes("stats--vertical")).toEqual(false);
-  expect(shortcutNames.includes("stats--horizontal")).toEqual(false);
+test("avatar, stat and keyboard collections use plural names", () => {
+  expect(shortcutNames.includes("avatars")).toEqual(true);
+  expect(shortcutNames.includes("stats")).toEqual(true);
+  expect(shortcutNames.includes("kbds")).toEqual(true);
+  expect(shortcutNames.includes("avatar-group")).toEqual(false);
+  expect(shortcutNames.includes("stat-group")).toEqual(false);
+  expect(shortcutNames.includes("kbd-group")).toEqual(false);
 });
 
 const EXPLICIT_DIRECTION_MODIFIERS = [
@@ -50,8 +46,8 @@ const EXPLICIT_DIRECTION_MODIFIERS = [
   "sheet--inline-end",
   "sheet--block-end",
   "sheet--inline-start",
-  "stat-group--vertical",
-  "stat-group--horizontal",
+  "stats--vertical",
+  "stats--horizontal",
   "steps--vertical",
   "tab-list--vertical",
   "timeline--vertical",
@@ -97,8 +93,8 @@ const ABBREVIATED_DIRECTION_MODIFIERS = [
   "sheet--e",
   "sheet--n",
   "sheet--s",
-  "stat-group--c",
-  "stat-group--a",
+  "stats--c",
+  "stats--a",
   "steps--c",
   "tab-list--c",
   "timeline--c",

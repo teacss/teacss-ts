@@ -6,10 +6,10 @@ const BAR = "d:block h:1 rd:$radius-sm bg-color:$color-border";
 const rows = [
   specimenRow("composition", [
     {
-      caption: "stat-group · stat · stat-title · stat-value · stat-desc — Labelled metrics; focus each group and use arrow keys to scroll when needed",
+      caption: "stats · stat · stat-title · stat-value · stat-desc — Labelled metrics; focus each group and use arrow keys to scroll when needed",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable.
-        <dl aria-label="Page views and new users" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+        <dl aria-label="Page views and new users" className={`stats focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Total page views</dt>
             <dd className="stat-value m:0">89,400</dd>
@@ -27,7 +27,7 @@ const rows = [
       caption: "stat-desc — Supporting context for a metric",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable.
-        <dl aria-label="Uptime" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+        <dl aria-label="Uptime" className={`stats focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Uptime</dt>
             <dd className="stat-value m:0">99.9%</dd>
@@ -42,7 +42,7 @@ const rows = [
       caption: "stat-figure — A decorative figure beside the metric",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable.
-        <dl aria-label="Total likes" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+        <dl aria-label="Total likes" className={`stats focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Total likes</dt>
             <dd className="stat-value m:0">25.6K</dd>
@@ -58,7 +58,7 @@ const rows = [
       caption: "stat-actions — Actions associated with one metric",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable.
-        <dl aria-label="Account balance" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+        <dl aria-label="Account balance" className={`stats focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Account balance</dt>
             <dd className="stat-value m:0">$89,400</dd>
@@ -77,11 +77,11 @@ const rows = [
   ]),
   specimenRow("direction", [
     {
-      caption: "stat-group · stat-group--vertical — Horizontal and vertical metric groups",
+      caption: "stats · stats--vertical — Horizontal and vertical metric groups",
       node: (
         <>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable. */}
-          <dl aria-label="Horizontal delivery metrics" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+          <dl aria-label="Horizontal delivery metrics" className={`stats focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Sent</dt>
               <dd className="stat-value m:0">31K</dd>
@@ -92,7 +92,7 @@ const rows = [
             </div>
           </dl>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable. */}
-          <dl aria-label="Vertical delivery metrics" className={`stat-group stat-group--vertical focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+          <dl aria-label="Vertical delivery metrics" className={`stats stats--vertical focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
             <div className="stat">
               <dt className={`stat-title m:0 ${tone.muted}`}>Sent</dt>
               <dd className="stat-value m:0">31K</dd>
@@ -106,10 +106,10 @@ const rows = [
       ),
     },
     {
-      caption: "stat-group--horizontal — Explicit horizontal direction for responsive composition",
+      caption: "stats--horizontal — Explicit horizontal direction for responsive composition",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable.
-        <dl aria-label="Downloads and stars" className={`stat-group stat-group--horizontal focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
+        <dl aria-label="Downloads and stars" className={`stats stats--horizontal focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Downloads</dt>
             <dd className="stat-value m:0">31K</dd>
@@ -127,7 +127,7 @@ const rows = [
       caption: "stat-figure — The optional figure column does not reserve empty space",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the metric group must be keyboard-scrollable.
-        <dl aria-label="Metrics with and without figures" className={`stat-group stat-group--vertical focus-ring ${tone.card} m:0 w:[19rem] max-w:100%`} tabIndex={0}>
+        <dl aria-label="Metrics with and without figures" className={`stats stats--vertical focus-ring ${tone.card} m:0 w:[19rem] max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>No figure</dt>
             <dd className="stat-value m:0">1,204</dd>

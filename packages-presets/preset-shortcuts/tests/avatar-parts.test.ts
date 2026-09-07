@@ -17,15 +17,15 @@ test("avatar-image exposes the image layer without owning tone or loading logic"
 });
 
 test("ring groups opt in without changing legacy border groups", async () => {
-  const { css, matched } = await generator.generate("avatar-group--ring", { preflights: false });
-  expect(matched.has("avatar-group--ring")).toEqual(true);
-  expect(css.includes(".avatar-group.avatar-group--ring > .avatar")).toEqual(true);
+  const { css, matched } = await generator.generate("avatars--ring", { preflights: false });
+  expect(matched.has("avatars--ring")).toEqual(true);
+  expect(css.includes(".avatars.avatars--ring > .avatar")).toEqual(true);
   expect(css.includes("border-width:0px")).toEqual(true);
   expect(css.includes("shadow-outline")).toEqual(true);
   expect(css.includes(".avatar:not([hidden]) ~ .avatar:not([hidden])")).toEqual(true);
-  expect(css.includes(".avatar-group.avatar-group--ring > .avatar[hidden]")).toEqual(true);
+  expect(css.includes(".avatars.avatars--ring > .avatar[hidden]")).toEqual(true);
   expect(css.includes("border-color:")).toEqual(false);
-  const legacy = await generator.generate("avatar-group avatar", { preflights: false });
+  const legacy = await generator.generate("avatars avatar", { preflights: false });
   expect(legacy.css.includes("border-width:2px")).toEqual(true);
   expect(legacy.css.includes("object-fit:cover")).toEqual(true);
   expect(legacy.css.includes("img[data-avatar-hidden]")).toEqual(true);

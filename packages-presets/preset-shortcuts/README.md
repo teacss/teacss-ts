@@ -153,14 +153,14 @@ belong to the consumer; `avatar-fallback` uses the same hiding attribute. For
 one outer `role="img"` label, use empty image alt text and hide fallback text
 from assistive technology to avoid duplicate names.
 
-`avatar-group avatar-group--ring` replaces borders on direct `.avatar` children with a
+`avatars avatars--ring` replaces borders on direct `.avatar` children with a
 2px decorative outer shadow ring, preserving image area. Supply
 `shadow-outline-color:$color-background@[&_>_.avatar]` on the group. Hidden avatars
 are removed and skipped for overlap; inline overlap mirrors in RTL. The ring
 is decorative and may disappear in forced colors; it is not a focus indicator.
-Existing `avatar-group` retains its border geometry. A trailing `+3` reuses `avatar`
+Existing `avatars` retains its border geometry. A trailing `+3` reuses `avatar`
 with a meaningful accessible label; there is no separate count alias or size API.
-Match the `.avatar-group` condition when overriding the modifier's child rules.
+Match the `.avatars` condition when overriding the modifier's child rules.
 
 ### Toolbar structure
 
@@ -220,9 +220,8 @@ block--modifier   card--side
 Use `-` for an owned part and `--` for a structural variation on the same
 element. A modifier is always used with its base or part.
 
-Use `component-group` for repeated-instance collections, such as `avatar-group`
-and `stat-group`. Component families such as `tabs` and `steps`, and owned
-content slots such as `hero-actions`, retain their names.
+Use a singular component base for one component family. Reserve plural bases
+for compositions that group multiple instances of the singular component.
 
 Component modifiers use complete, descriptive words such as
 `carousel--vertical`, `sheet--block-start`, and
@@ -470,7 +469,7 @@ keep the final content reachable. The preset supplies no measurement runtime.
 text. Compose wrapping media rows and bounded multiline actions when needed;
 direction and palette remain consumer-owned.
 
-`stat-group` columns retain their content width to prevent adjacent metrics from
+`stats` columns retain their content width to prevent adjacent metrics from
 overlapping. Constrain the group to enable scrolling; supply an accessible name,
 `tabindex="0"` and `focus-ring` for keyboard access. Colors and responsive text
 or direction changes remain consumer-owned.
@@ -503,7 +502,7 @@ Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
 
 ```txt
 alert         alert alert-title alert-description
-avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
+avatar        avatar avatar-image avatar-fallback avatars avatars--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
 btn           btn
@@ -528,7 +527,7 @@ frame         frame frame-side frame-main
 hero          hero hero-content hero-actions hero-decoration
 indicator     indicator indicator-item indicator-item--start indicator-item--center indicator-item--end indicator-item--top indicator-item--middle indicator-item--bottom
 join          join join--block join-separator join-text
-kbd           kbd kbd-group
+kbd           kbd kbds
 list          list list-row list-content list-media list-media--icon list-media--image list-title list-description list-col-wrap
 listbox       listbox listbox-option listbox-group listbox-empty
 loading       loading-shell loading
@@ -548,7 +547,7 @@ rating        rating
 select        select select--customizable
 sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
-stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
+stat          stats stats--vertical stats--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
 status        status
 steps         steps steps--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale

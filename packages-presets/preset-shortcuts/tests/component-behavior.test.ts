@@ -111,7 +111,7 @@ describe("component selector behavior", () => {
   });
 
   it("keeps metric tracks wide enough for their non-wrapping contents", async () => {
-    expect(await declarations("stat-group", "grid-auto-columns")).toEqual([".stat-group{grid-auto-columns:minmax(max-content,1fr)}"]);
+    expect(await declarations("stats", "grid-auto-columns")).toEqual([".stats{grid-auto-columns:minmax(max-content,1fr)}"]);
   });
 
   it("bounds modal columns and pairs narrow padding with its sticky footer", async () => {
