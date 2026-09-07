@@ -36,6 +36,13 @@ fields: prose uses a private rule to keep descendant scope and ordering intact.
 
 ### Reusable focus, disclosure and field fragments
 
+`color-input` styles native `input[type="color"]`: a 36px square below `sm`,
+32px above it at the default spacing, with 4px padding and rounded engine
+swatches. It retains native appearance, focus, picker and disabled behavior;
+applications supply labels, value handling, border/background colors and a text
+value when needed. Dimensions can be overridden, including the `sm` rules.
+It is not a JavaScript color picker or a replacement for `input`.
+
 `focus-ring` preserves a native keyboard-focus outline with a 2px width and
 offset. Use `focus-ring focus-ring--flat` for zero offset or
 `focus-ring focus-ring--inset` for -2px. No palette is supplied; custom outline
@@ -401,6 +408,7 @@ dropdown      dropdown dropdown-panel dropdown-panel--popover dropdown-panel--fl
 dropzone      dropzone dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
+color-input   color-input
 field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
 file-input    file-input
 filter        filter filter-reset

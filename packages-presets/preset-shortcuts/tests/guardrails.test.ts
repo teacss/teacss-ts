@@ -383,7 +383,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(64);
+    expect(stories).toHaveLength(65);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -409,7 +409,7 @@ describe("catalogue documentation", () => {
 
     expect(preview).toMatch(/"shortcuts",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
     expect(titles.filter((title) => title === "shortcuts/commons")).toHaveLength(9);
-    expect(titles.filter((title) => title === "shortcuts/components")).toHaveLength(55);
+    expect(titles.filter((title) => title === "shortcuts/components")).toHaveLength(56);
     expect(titles.every((title) => title?.startsWith("shortcuts/"))).toBe(true);
   });
 

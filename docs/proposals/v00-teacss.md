@@ -756,6 +756,11 @@ empty, filled, and disabled states, move without scaling the text, and hide
 placeholder text until focus. Palette and positioning policies remain
 application-owned.
 
+`color-input` provides the native color input shell (36px/32px at default
+spacing below/above `sm`) with separate WebKit and Gecko swatch styling.
+Native appearance, focus and picker semantics remain intact; consumers own
+labels, values and surface colors. Existing input defaults are unchanged.
+
 Code mockups support `mockup-code > mockup-code-header + mockup-code-body`.
 The header wraps and follows the surrounding direction; the LTR body scrolls
 independently. Direct `pre > code` rows share the longest line's width and a

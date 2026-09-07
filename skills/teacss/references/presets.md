@@ -48,6 +48,11 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 ### Interaction boundaries
 
+`color-input` styles native `input[type="color"]` and its engine swatches;
+default size is 36px below `sm`, 32px above (default spacing). Supply a label,
+value handling and surface colors. Keep native focus/picker; override both
+base and `@sm` dimensions when resizing. CSS cannot implement ARIA disabling.
+
 `reset-fieldset` resets group box spacing/borders, not values or semantics.
 Keep `fieldset`/`legend`; disabled inheritance stays native.
 

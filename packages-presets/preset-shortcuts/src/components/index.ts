@@ -9,6 +9,7 @@ import { carouselShortcuts } from "./carousel";
 import { chatShortcuts } from "./chat";
 import { checkboxShortcuts } from "./checkbox";
 import { collapseShortcuts } from "./collapse";
+import { colorInputShortcuts } from "./color-input";
 import { dividerShortcuts } from "./divider";
 import { dockShortcuts } from "./dock";
 import { dropdownShortcuts } from "./dropdown";
@@ -66,6 +67,7 @@ export const componentsShortcuts: CustomShortcut[] = [
   ...chatShortcuts,
   ...checkboxShortcuts,
   ...collapseShortcuts,
+  ...colorInputShortcuts,
   ...dividerShortcuts,
   ...dockShortcuts,
   ...dropdownShortcuts,
