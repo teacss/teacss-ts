@@ -731,6 +731,13 @@ describe("catalogue correctness", () => {
     expect(story.includes("modal-footer pos:static@!sm bg-color:$color-popover i-n:-2rem m-n:-2rem p-n:8")).toEqual(true);
   });
 
+  test("dropdown specimens constrain disclosure roots and allow long labels to wrap", () => {
+    const story = readFileSync(join(STORIES, "components/dropdown.stories.tsx"), "utf8");
+    expect(story.includes("btn max-w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes('const ROOT = "dropdown max-w:100% min-inline-size:0"')).toEqual(true);
+    expect(story.includes("max-inline-size:100% overflow-wrap:anywhere")).toEqual(true);
+  });
+
   test("navbar specimens use named navigation and explicit destinations", () => {
     const story = readFileSync(join(STORIES, "components/navbar.stories.tsx"), "utf8");
 

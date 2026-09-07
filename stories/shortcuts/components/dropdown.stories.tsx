@@ -2,7 +2,9 @@ import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { type KeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border max-inline-size:100%";
+const PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border max-inline-size:100% overflow-wrap:anywhere";
+const ROOT = "dropdown max-w:100% min-inline-size:0";
+const TRIGGER = "btn max-w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm overflow-wrap:anywhere";
 const POPOVER_PANEL = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border";
 const SLOT = "flex-direction:column w:[17rem] h:[14rem]";
 const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start justify-content:start border-color:transparent text-color:$color-popover-foreground";
@@ -16,7 +18,7 @@ function FloatingPanel() {
   }
   return (
     <div className="vstack gap:2 max-w:100%">
-      <button aria-controls="dropdown-floating-example" aria-expanded={open} className={`btn ${tone.outline}`} onClick={() => setOpen(!open)} ref={trigger} type="button">
+      <button aria-controls="dropdown-floating-example" aria-expanded={open} className={`${TRIGGER} ${tone.outline}`} onClick={() => setOpen(!open)} ref={trigger} type="button">
         Toggle floating panel
       </button>
       <section
@@ -54,8 +56,8 @@ function closeDropdownOnEscape(event: KeyboardEvent<HTMLDetailsElement>) {
 function LiveDropdown() {
   return (
     <Canvas className={`${SLOT} justify-content:start`}>
-      <details className="dropdown" onKeyDown={closeDropdownOnEscape}>
-        <summary className={`btn ${tone.outline}`}>Project actions</summary>
+      <details className={ROOT} onKeyDown={closeDropdownOnEscape}>
+        <summary className={`${TRIGGER} ${tone.outline}`}>Project actions</summary>
         <div className={`dropdown-content vstack gap:1 ${PANEL}`}>
           <button className={ITEM} type="button">
             Rename project
@@ -78,7 +80,7 @@ const rows = [
       caption: "dropdown-panel · dropdown-panel--popover — Native light-dismiss and Escape. Example utilities place it at the viewport's logical start; this class does not anchor to a trigger.",
       node: (
         <>
-          <button className={`btn ${tone.outline}`} popoverTarget="dropdown-popover-example" type="button">
+          <button className={`${TRIGGER} ${tone.outline}`} popoverTarget="dropdown-popover-example" type="button">
             Open popover panel
           </button>
           <section aria-label="Popover panel" className={`dropdown-panel dropdown-panel--popover i-u:4@[.dropdown-panel&] i-s:4@[.dropdown-panel&] ${POPOVER_PANEL}`} id="dropdown-popover-example" popover="auto">
@@ -104,8 +106,8 @@ const rows = [
       node: (
         <>
           <Canvas className={`${SLOT} justify-content:start`}>
-            <details className="dropdown" open>
-              <summary className={`btn ${tone.outline} w:100%`}>default</summary>
+            <details className={ROOT} open>
+              <summary className={`${TRIGGER} ${tone.outline} w:100%`}>default</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Anchored to the start edge
@@ -114,8 +116,8 @@ const rows = [
             </details>
           </Canvas>
           <Canvas className={`${SLOT} justify-content:start`}>
-            <details className="dropdown dropdown--end" open>
-              <summary className={`btn ${tone.outline} w:100%`}>dropdown--end</summary>
+            <details className={`${ROOT} dropdown--end`} open>
+              <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--end</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Anchored to the end edge
@@ -124,8 +126,8 @@ const rows = [
             </details>
           </Canvas>
           <Canvas className={`${SLOT} justify-content:end`}>
-            <details className="dropdown dropdown--top" open>
-              <summary className={`btn ${tone.outline} w:100%`}>dropdown--top</summary>
+            <details className={`${ROOT} dropdown--top`} open>
+              <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--top</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
                   Above, with the margin moved to the block end
@@ -142,8 +144,8 @@ const rows = [
       caption: "dropdown-content max-h:[8rem] — contained panel scrolling",
       node: (
         <Canvas className={`${SLOT} justify-content:start`}>
-          <details className="dropdown" open>
-            <summary className={`btn ${tone.outline}`}>Choose a branch</summary>
+          <details className={ROOT} open>
+            <summary className={`${TRIGGER} ${tone.outline}`}>Choose a branch</summary>
             <div className={`dropdown-content vstack gap:1 ${PANEL} max-h:[8rem]`}>
               {["master", "release/1.4", "feat/tooltip", "feat/toast", "fix/rtl-flip", "chore/deps"].map((branch) => (
                 <button className={ITEM} key={branch} type="button">
@@ -176,8 +178,8 @@ const rows = [
       caption: "dropdown-content defaults to start-aligned below the trigger",
       node: (
         <Canvas className={`${SLOT} justify-content:start`}>
-          <details className="dropdown" open>
-            <summary className={`btn ${tone.outline}`}>Bare</summary>
+          <details className={ROOT} open>
+            <summary className={`${TRIGGER} ${tone.outline}`}>Bare</summary>
             <div className={`dropdown-content ${PANEL}`}>
               <button className={ITEM} type="button">
                 Start-aligned, below, 0.25rem clear

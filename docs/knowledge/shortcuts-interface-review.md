@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R15 | HIGH | Layout | `stories/shortcuts/components/dropdown.stories.tsx` | Unwrapped trigger labels stretch disclosure roots beyond the narrow specimen; floating text also slightly overflows | Bound example roots and triggers and allow long labels/text to wrap | Preserve usable disclosure controls without changing public dropdown placement |
 | R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
 | R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
@@ -57,6 +58,21 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R15 reproduced six disclosure roots with some widths up to 293px inside a
+190px specimen, plus 191px scroll width in a 188px floating panel. The native
+popover itself already fit the viewport and did not need new positioning.
+After explicit example constraints, all six roots measure 190px and their
+panels have matching 188px client/scroll widths; the floating panel does too.
+The screenshot verifies wrapped text rather than a clipped final letter.
+The regression failed first, then all 106 guardrail tests passed.
+At 320px with a 32px root in both themes, native Popover, controlled floating
+panel and details each passed Tab-to-content, visible `outline:auto`, Escape
+close and focus return (six interaction paths). Native Tab through the branch
+list reached `chore/deps`, fully inside the panel with `outline:auto`, after
+364px internal scrolling. Full `bun run verify` passed: 10,836 tests, zero
+failures, 14,745 assertions. Other large-font and open-state candidates remain
+pending; this does not close the full-package review.
 
 R14 follow-through inspected all six sheet examples. The motion-only panel's
 close action was 406px wide in a 254px content viewport. In the inline-end
