@@ -16,7 +16,7 @@ const rows = [
             <h3 className="m:0 font-size:5x line-height:5x font-weight:7x" id="hero-title">
               Structural hero
             </h3>
-            <p className={`text-description max-w:[28rem] ${tone.muted}`}>The shortcuts own layout; consumer utilities provide the palette.</p>
+            <p className="text-description max-w:[28rem]">The shortcuts own layout; consumer utilities provide the palette.</p>
             <div className="hero-actions">
               <a className={CTA} href="#hero-layout">
                 Read layout details
@@ -55,13 +55,13 @@ const rows = [
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`} id="hero-directions">
             <div className="hero-content flex-direction:column text-align:center">
               <span className="centered w:16 h:16 rd:6x bg-color:$color-accent text-caption">art</span>
-              <p className={`text-description ${tone.muted}`}>flex-direction:column</p>
+              <p className="text-description">flex-direction:column</p>
             </div>
           </div>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`}>
             <div className="hero-content">
               <span className="centered flex-shrink:0 w:16 h:16 rd:6x bg-color:$color-accent text-caption">art</span>
-              <p className={`text-description ${tone.muted}`}>the default row</p>
+              <p className="text-description">the default row</p>
             </div>
           </div>
         </>

@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 
 const CODE = "border-color:$color-border bg-color:$color-card text-color:$color-card-foreground";
 const HEADER = "border-color:$color-border bg-color:gray-150 text-color:$color-foreground";
-const LANGUAGE = "bg-color:$color-muted text-color:$color-muted-foreground";
+const LANGUAGE = "bg-color:$color-muted text-color:$color-foreground";
 const GUTTER = "text-color:$color-muted-foreground@::before";
 const BEZEL = "border-color:$color-foreground bg-color:$color-foreground";
 const SCREEN = "bg-color:$color-background text-color:$color-foreground";

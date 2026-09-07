@@ -2,7 +2,7 @@ import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Indicator placement composes one logical inline axis with one block axis. */
-const SURFACE = "d:grid place-items:center rd:$radius-xl border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground";
+const SURFACE = "d:grid place-items:center rd:$radius-xl border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-foreground";
 const MARK = "bg-color:$color-secondary text-color:$color-foreground border-color:transparent";
 
 const POSITIONS = [

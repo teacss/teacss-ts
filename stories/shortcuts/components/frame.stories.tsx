@@ -3,7 +3,7 @@ import { useState } from "react";
 import preview from "#.storybook/preview";
 
 const SHELL = "flex-wrap:wrap border-width:1 border-color:$color-border rd:6x overflow:hidden bg-color:$color-card text-color:$color-card-foreground";
-const FRAME = "border-e-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground";
+const FRAME = "border-e-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-foreground";
 const NAV_LINK = "d:block p-y:2 p-x:3 rd:4x text-control text-color:$color-card-foreground";
 
 function ToggleableFrame() {

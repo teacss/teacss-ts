@@ -24,13 +24,14 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Crossfade shared grid slot, carousel active axis, textarea content growth | 20px slot retained at 320px; vertical containment and textarea growth verified |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
-| Colors | 132 initial story/theme text scans, layered hero, caption APCA | Caption token corrected; source-preview APCA and excluded surfaces pending |
+| Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R8 | MEDIUM | Colors | `stories/shortcuts/components/{frame,hero,indicator,mockup}.stories.tsx` | Readable labels and hero descriptions use secondary ink on muted surfaces, magnitude about 59.35 | Use existing foreground ink for these surfaces | Improve meaningful text without recoloring structural shortcuts or global tokens |
 | R7 | MEDIUM | Colors | `packages-integrations/storybooks/src/CodePanel.tsx:89` | Three dark preview pairs fall just below APCA magnitude 60 | Use the existing background token for the dark panel only | Preserve syntax hues and line numbers; improve the shared documentation surface without modifying Standard palette values |
 | R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
@@ -47,6 +48,7 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | --- | --- | --- |
 | commons/transition | Remove transition-all from the public API | It is an explicit consumer utility; removing it silently breaks callers. Audit component usages instead. |
 | icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
+| layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
 
@@ -151,6 +153,21 @@ card, carousel, divider, frame, hero, indicator and mockup. These pre-existing
 pairs need role-specific review (readable text versus decorative placeholders),
 not a blind global palette change. Full `bun run verify` passed: 10,825 tests,
 zero failures.
+
+R8 role review keeps the distinction between primary reading, concise UI labels
+and schematic placeholders. Indicator's Inbox link, mockup's language badge,
+frame's side label and hero's descriptions now use foreground ink. No package
+shortcut or theme-token definition changed. Two source contract tests failed
+before implementation and pass afterwards. Eight fresh story/theme visits
+confirm the affected neutral-surface pair has magnitude 95.02 in light and
+93.74 in dark. A 320px dark hero screenshot was inspected; its reading order,
+actions and layout remain intact. The layered-hero ancestor-only false positive
+remains excluded for the previously verified sibling-compositing reason.
+Other decorative sample labels remain intentionally quieter; do not infer a
+universal body-text approval from their separate role classification.
+The first full gate detected the new test file in the explicit story-audit
+inventory; its expected count was updated from 49 to 50. The final full gate
+passed: 10,827 tests, zero failures.
 
 R5 was reproduced in the steps story: the long-token vertical specimen has a
 222px client width and 321px scroll width; a screenshot shows text extending
