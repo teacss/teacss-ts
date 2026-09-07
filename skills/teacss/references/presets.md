@@ -23,16 +23,15 @@ Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`
 Singular bases name families; plurals compose instances. Keep the `shortcuts`
 package/preset name.
 
-Apps own palette/content/interaction. Reuse structure, not names;
-separate motion/layout and opt into differing defaults.
+Apps own palette/content/interaction. Separate motion/layout; opt into changed defaults.
 
 Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
 Keep parts directly owned: `dropdown > dropdown-content`,
 `collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
-Filter selection/focus and menu checked state read only direct owners, not
-nested controls or unrelated ancestors. Direction uses the subject's resolved `dir`.
+Filter/menu states read direct owners. Direction follows the subject's `dir`.
+Vertical step connectors share the marker's grid center in LTR/RTL.
 Table pinning follows `table > section > tr > cell`; row borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.

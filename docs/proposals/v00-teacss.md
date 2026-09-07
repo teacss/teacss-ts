@@ -763,6 +763,7 @@ names no longer generate CSS.
 Dropdown, collapse, chat, swap, and side-card modifiers target directly owned
 parts. Steps follow `steps > step > step-row > part`; timelines follow
 `timeline > timeline-item > part` (including connecting `hr` elements).
+Vertical step connectors use grid centering with no inline offset in either direction.
 Outer modifiers do not change nested components' layout or state. Directional
 decorations and motion use the subject's resolved direction, including self
 and nested `dir` overrides.

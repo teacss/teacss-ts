@@ -255,6 +255,9 @@ inside their step row, while timeline parts and connecting `hr` elements
 belong directly inside their item. Nested components retain their own layout
 and state.
 
+Vertical step connectors share the marker's grid center in LTR and RTL;
+only their block-axis translation connects them to the preceding marker.
+
 `filter` reads selection and keyboard focus only from its direct options.
 Place `filter-reset` directly inside that filter; wrapped inputs and nested
 filters do not drive its collapsing or reset visibility. Checkboxes (or

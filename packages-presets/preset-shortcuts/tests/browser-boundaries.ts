@@ -77,6 +77,12 @@ const markup = `
 
 function checkBrowser() {
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
+  const centeredConnector = (id: string) => {
+    const line = document.getElementById(id)!;
+    const a = line.getBoundingClientRect();
+    const b = line.parentElement!.querySelector(".step-marker")!.getBoundingClientRect();
+    return Math.abs(a.x + a.width / 2 - b.x - b.width / 2) < 0.5;
+  };
   const checks = {
     stepsLongContent: document.getElementById("steps-long-content")!.scrollWidth === document.getElementById("steps-long-content")!.clientWidth,
     textareaManualResize: s("textarea-manual").resize === "vertical",
@@ -96,8 +102,8 @@ function checkBrowser() {
     crumbNested: s("crumb-nested", "::after").rotate === "45deg",
     tooltipSelf: s("tooltip-self").translate === "50%",
     tooltipNested: s("tooltip-nested").translate === "-50%",
-    stepsSelf: s("connector-self").translate === "50% -50%",
-    stepsNested: s("connector-nested").translate === "-50% -50%",
+    stepsSelf: centeredConnector("connector-self"),
+    stepsNested: centeredConnector("connector-nested"),
     nestedStepsColumns: s("row-inner").gridTemplateColumns === "180px",
     nestedConnector: s("connector-inner").display !== "none" && s("connector-inner").borderTopWidth === "2px" && Number.parseFloat(s("connector-inner").width) > 0,
     timelineInnerStart: s("timeline-inner-start").gridArea === "1 / 1 / 2 / 4",

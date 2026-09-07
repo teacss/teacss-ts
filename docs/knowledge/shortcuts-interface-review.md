@@ -45,13 +45,13 @@ verified below; the historical approval does not apply to the renewed scope.
 | R29 | HIGH | Layout | `stories/shortcuts/components/divider.stories.tsx` | Long labels and fixed min-content placeholders exceed the specimen | Wrap labels/placeholders and preserve minimum line segments in long-label examples | Keep labels readable and separators recognizable at large text sizes |
 | R27 | HIGH | Layout | `stories/shortcuts/components/{loading,progress,select}.stories.tsx` | Four persistent action labels force 255–328px buttons into 190px specimens | Bound buttons, permit multiline text and use auto height with existing minimum control heights | Keep status, progress actions and native reset labels fully readable without changing preset defaults |
 | R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
-| R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
+| R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R23; their implementation
+The 15-finding table omits the already-resolved R1–R24; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R39 was reproduced in source-backed Storybook: at 320px/root32 the LTR
+connector center was x=124 while the marker center was x=105; RTL centers
+were x=196/215. The screenshot showed the line leaving the marker off-axis.
+The emitted-CSS regression failed before the fix. Vertical connectors now
+use `place-self:center`, zero inline margin and `translate:0px -50%`; removing
+the opposite RTL translation makes the same grid geometry work in both
+directions. Rebuilt Storybook measures exact centers 105/105 and 215/215.
+The existing browser fixture now compares line/marker geometry instead of
+merely asserting the old translations: all 46 checks pass at root16. At
+root32 the two new geometry checks and nested horizontal ownership pass;
+four unrelated fixed-pixel select/toggle expectations do not scale to this
+font preference, so that run is not claimed as a full fixture pass.
+Horizontal steps remain keyboard-scrollable in this Chromium build: native
+Tab reaches the overflowing list with outline:auto, and eight ArrowRight
+presses reach its complete 194px scroll range. Explicit cross-browser scroll
+focus and the awkward vertical long-word specimen remain pending review.
+Dark Storybook at 320/1280px also measures zero line/marker center offset.
+Full `bun run verify` passed: 10,849 tests, zero failures, 14,835 assertions
+across 363 files, including the published-guide budget and generated checks.
 
 R38 was reproduced before implementation. At 320px with a 32px browser default
 font, the first vertical timeline is 190px wide but has 298px scroll width;

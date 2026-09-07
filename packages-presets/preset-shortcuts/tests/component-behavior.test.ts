@@ -175,6 +175,11 @@ describe("component selector behavior", () => {
     expect(await declarations("card--side", "height")).toEqual([":where(.card--side)>.card-media img{height:100%}"]);
   });
 
+  it("centers vertical step connectors without directional offsets", async () => {
+    expect(await declarations("step-connector", "place-self")).toEqual([":where(.steps--vertical>.step>.step-row)>.step-connector{place-self:center}"]);
+    expect(await declarations("step-connector", "translate")).toEqual([":where(.steps--vertical>.step>.step-row)>.step-connector{translate:0px -50%}"]);
+  });
+
   it("restores native rating inputs in forced colors without fading focus", async () => {
     expect(await declarations("rating", "appearance")).toEqual([":where(.rating)>input{appearance:none}", "@media (forced-colors:active) :where(.rating)>input{appearance:auto}"]);
     expect((await declarations("rating", "opacity")).some((entry) => entry.includes(":where(.rating)>:focus-visible") && entry.endsWith("{opacity:100%}"))).toEqual(true);
