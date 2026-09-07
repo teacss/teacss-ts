@@ -44,11 +44,11 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
-| R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
+| R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R21; their implementation
+The 15-finding table omits the already-resolved R1–R22; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,21 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R37 follows up the calendar's intentional two-dimensional scrolling, not a
+request to collapse its seven-day grid. At 320px/root32 the September 3 button
+ended exactly at the region's 255px right edge, clipping the 2px native outline
+with its 2px offset; RTL mirrored the defect at the 65px left edge. A screenshot
+confirmed the missing side. The source regression failed before adding
+`scroll-m:1` and passed afterward. Real Tab navigation across both month actions
+and all 29 available September dates, in LTR/RTL and both themes, now leaves at
+least 4px inline clearance with `outline-style:auto`. Space on September 30
+updates the visible output in all four cases. The after screenshot shows the
+complete focus perimeter. This changes only the example scroll contract, not
+public calendar sizing, state ownership or palette. Root32 is a browser default
+font preference, not actual browser zoom; other environments remain pending.
+The full repository gate passed: 10,848 tests, zero failures and 14,830
+assertions across 363 files, including generated/demo-class validation.
 
 R36 distinguishes intended tab-list scrolling from defects. Before the fix,
 End selected Settings and revealed its complete trigger, but its panel had
