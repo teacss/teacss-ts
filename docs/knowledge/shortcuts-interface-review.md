@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
 | R4 | MEDIUM | Accessibility | `src/components/field.ts:89` | Autosize disables manual resizing even without content-sizing support | Gate `resize:none` behind the feature query | Preserve a manual fallback without JavaScript or new public classes |
 | R3 | MEDIUM | Layout | `src/components/carousel.ts:6` | Vertical variant inherits only horizontal overscroll containment | Reuse `scroll-y` on the vertical variant | Keep scrolling constrained on the active axis using the existing common composition |
 | R2 | MEDIUM | Accessibility | `src/components/toggle.ts:29` | Any checked descendant activates the outer track | Read only a direct input, preserving native/self ARIA state | Nested controls must not misrepresent the outer switch state; aligns state with the documented focus ownership |
@@ -58,7 +59,7 @@ exclusion guard, zero-specificity descendant scope and pseudo-element handling
 retain their existing contracts. Current source coverage is complete;
 package-wide runtime review remains pending.
 
-Current-round runtime scan at `e2c26342`: an isolated Playwright CLI session
+Current-round runtime scan while the checkout was at `e2c26342`: an isolated Playwright CLI session
 loaded all 66 story files directly from localhost Storybook at 320×850, once
 per light/dark theme (132 visits). Each measurement waited for the specimen
 heading, the matching `html.light`/`html.dark` class, and loaded fonts.
@@ -74,6 +75,20 @@ clipping need follow-through before accepting every case. In particular,
 inspect horizontal steps rather than assuming that no document overflow
 means all content is reachable. No new product defect is claimed from this
 geometry scan alone. The isolated browser session was closed afterwards.
+
+Follow-through found that the existing Storybook process retains cached preset
+styles across source changes. The scan therefore describes the running preview,
+not proof that every current-source fix was loaded. Refresh the preview process
+before final current-revision runtime approval.
+
+R5 was reproduced in the steps story: the long-token vertical specimen has a
+222px client width and 321px scroll width; a screenshot shows text extending
+under the marker. The emitted-CSS regression failed first, then passed among
+24 focused tests. A fresh source-generated browser fixture with the same token
+now has matching 222px client/scroll widths and visibly wraps the text beside
+the marker. All 46 boundary checks pass. Existing horizontal short-label
+specimens already fit; changing the whole steps layout was unnecessary.
+Full `bun run verify` passed: 10,823 tests, zero failures.
 
 R4's emitted-CSS regression failed before implementation and now passes with
 23 focused tests. All 45 browser boundary checks pass, including ordinary

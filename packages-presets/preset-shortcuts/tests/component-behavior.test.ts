@@ -32,6 +32,10 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("wraps unbroken step content inside its available column", async () => {
+    expect(await declarations("step-content", "overflow-wrap")).toEqual([".step-content{overflow-wrap:anywhere}"]);
+  });
+
   it("keeps manual textarea resizing unless content sizing is supported", async () => {
     expect(await declarations("textarea", "resize")).toEqual([":where(.textarea){resize:vertical}"]);
     expect(await declarations("textarea--autosize", "resize")).toEqual(["@supports (field-sizing:content) .textarea--autosize{resize:none}"]);

@@ -697,6 +697,8 @@ remain specific to atomic utility syntax.
 `scroll-y` for vertical containment and block-axis shrinking.
 `textarea--autosize` gates `resize:none` behind `supports(field-sizing:content)`
 so unsupported browsers retain the base textarea's vertical manual resizing.
+`step-content` uses `overflow-wrap:anywhere` to keep long tokens inside their
+allocated column instead of introducing horizontal scrolling.
 Component families use singular base names. Plural bases are reserved for
 compositions that group multiple instances of the singular component.
 
