@@ -617,6 +617,10 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`hero` layers children in one `minmax(0,1fr)` column; `hero-content` can shrink
+and wrap unbroken text. Consumers still choose direction, wrapping media rows,
+action sizing and palette.
+
 `stats` uses `minmax(max-content,1fr)` implicit columns so non-wrapping metrics
 cannot overlap neighboring tracks. Direction variants retain this sizing;
 bounded groups scroll. Consumers provide focusability, names and focus rings

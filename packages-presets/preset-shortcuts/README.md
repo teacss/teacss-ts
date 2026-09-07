@@ -410,6 +410,10 @@ muted captions separately. No `not-prose`, size, color or invert variants exist.
 
 ## Catalogue
 
+`hero` bounds its shared grid column; `hero-content` shrinks and wraps long
+text. Compose wrapping media rows and bounded multiline actions when needed;
+direction and palette remain consumer-owned.
+
 `stats` columns retain their content width to prevent adjacent metrics from
 overlapping. Constrain the group to enable scrolling; supply an accessible name,
 `tabindex="0"` and `focus-ring` for keyboard access. Colors and responsive text

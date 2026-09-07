@@ -31,7 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| R21 | HIGH | Layout | `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Pending: bound the grid/content and adapt action/row composition | The primary reading and navigation path remains incomplete; not approved |
+| R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
 | R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
 | R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
 | R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
@@ -61,6 +61,21 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+R21 now emits one `minmax(0,1fr)` hero column; hero-content has a zero logical
+minimum and unbroken-text wrapping. Example actions have bounded multiline
+geometry and smaller narrow inline padding; media rows wrap when needed.
+At 320px/root32, all four content regions fit the 188px hero width. The first
+hero still reports decorative overflow from its intentionally clipped circle;
+every meaningful content/action box is contained. Both links pass native Tab,
+visible focus and equal client/scroll widths at 320/1280px in both themes.
+The layered hero retains `grid-area:1/1` on all three layers, with background
+layers filling the band. Screenshots confirm the title, description and actions
+are readable rather than cropped. Normal 16px font checks at 320/768/1280px
+also pass meaningful-content and action overflow checks. Source and example
+regressions failed before implementation. This does not claim browser-menu
+zoom or completion of the other navigation/layout families.
+Full `bun run verify` passed: 10,842 tests, zero failures, 14,774 assertions.
+
 R20 screenshot at 320px/root32 confirms overlapping brand/navigation text;
 the primary bar measured 188px client / 338px scroll width. All five examples
 now have equal client/scroll widths. In both themes at 320/1280px, all seven
@@ -79,8 +94,9 @@ The same six-family scan measured additional candidates at 320px/root32:
 footer 188/456px, frame 188/352px, dock 188/290px and menu groups up to 342px
 inside the narrow specimen. These need individual clipping/overlap and keyboard
 classification. Hero 188/401px is a confirmed screenshot failure (R21), not
-merely a scroll-width flag. Current verdict remains **Block** while R21 and
-other unverified scope remain; historical approval below does not apply.
+merely a scroll-width flag; it is now addressed above. Other families remain
+unverified, so the full-package review is still in progress and historical
+approval below does not apply.
 
 R19 screenshot confirms overlapping labels and values: at 320px with a 32px
 root font, two 96px tracks contain text extending beyond x=400px. With

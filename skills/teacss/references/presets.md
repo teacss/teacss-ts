@@ -21,7 +21,7 @@ Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
 
 Singular bases name families; plurals compose instances. Keep the `shortcuts`
-package/preset name and full direction words.
+package/preset name.
 
 Extract shared structure, not merely wrapper names; compare existing parts and
 state ownership. Apps own palette/content/interaction. Separate motion/layout;
@@ -51,6 +51,7 @@ Keep rating controls unclipped; shape their `::before` and hide it in forced col
 
 `stats` preserves metric widths; bound groups scroll. Supply a name,
 `tabindex="0"` and `focus-ring` for keyboard scrolling.
+`hero` bounds its grid; content wraps long text. Apps bound actions and wrap media rows.
 
 `calendar-*` supplies month geometry, not date logic or ARIA grid behavior.
 Use native table semantics; keep state, locale and colors consumer-owned.
@@ -171,9 +172,9 @@ Copy buttons need handlers.
 
 ## Long-form prose
 
-`prose` supplies root type, a centred 65ch logical measure and zero-specificity
-defaults for headings, paragraphs, links, quotations, rules, lists, code,
-figures, media, captions and tables. Consumers own colors.
+`prose`: root type, centred 65ch logical measure, zero-specificity defaults for
+headings, paragraphs, links, quotations, rules, lists, code, figures, media,
+captions and tables. Apps own colors.
 
 Standalone `prose-hans` / `prose-hant` add SC/TC fonts, glyphs, Han spacing,
 punctuation, strict breaking, justification, ruby and 36em

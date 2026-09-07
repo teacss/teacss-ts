@@ -763,6 +763,15 @@ describe("catalogue correctness", () => {
     expect(story.includes("aria-label={`Tooltip placement:")).toEqual(true);
   });
 
+  test("hero specimens bound actions and let media rows wrap", () => {
+    const story = readFileSync(join(STORIES, "components/hero.stories.tsx"), "utf8");
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes("hero-actions max-w:100%")).toEqual(true);
+    expect(story.includes("hero-content flex-wrap:wrap")).toEqual(true);
+    expect(story.match(/p:2@!sm/gu)?.length).toEqual(4);
+    expect(story.includes("p-x:2@!sm")).toEqual(true);
+  });
+
   test("navbar specimens use named navigation and explicit destinations", () => {
     const story = readFileSync(join(STORIES, "components/navbar.stories.tsx"), "utf8");
     expect(story.includes("flex-direction:column flex-direction:row@container-min-[30rem]")).toEqual(true);

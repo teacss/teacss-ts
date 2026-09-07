@@ -32,6 +32,12 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("bounds hero layering to one shrinkable column and wraps long content", async () => {
+    expect(await declarations("hero", "grid-template-columns")).toEqual([".hero{grid-template-columns:minmax(0,1fr)}"]);
+    expect(await declarations("hero-content", "min-inline-size")).toEqual([".hero-content{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("hero-content", "overflow-wrap")).toEqual([".hero-content{overflow-wrap:anywhere}"]);
+  });
+
   it("keeps metric tracks wide enough for their non-wrapping contents", async () => {
     expect(await declarations("stats", "grid-auto-columns")).toEqual([".stats{grid-auto-columns:minmax(max-content,1fr)}"]);
   });
