@@ -86,6 +86,7 @@ function checkBrowser() {
   };
   const checks = {
     fabTextSelection: s("fab-copy").userSelect === "auto" && s("fab-copy").pointerEvents === "auto",
+    stepMarkerSelection: getComputedStyle(document.querySelector("#steps-long-content .step-marker")!).userSelect === "auto",
     stepsLongContent: document.getElementById("steps-long-content")!.scrollWidth === document.getElementById("steps-long-content")!.clientWidth,
     textareaManualResize: s("textarea-manual").resize === "vertical",
     textareaAutosizeResize: s("textarea-auto").resize === (CSS.supports("field-sizing", "content") ? "none" : "vertical"),

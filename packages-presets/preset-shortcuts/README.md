@@ -15,7 +15,7 @@ Select Standard and Shortcuts explicitly:
 ```
 
 Shortcuts does not enable Standard. Unused classes emit no CSS.
-`tab`, `listbox-option` and `fab` do not suppress text selection. If an
+`tab`, `listbox-option`, `fab` and `step-marker` do not suppress text selection. If an
 application adds dragging, scope any `user-select:none` to that interaction.
 
 Programmatic consumers import `presetShortcuts` from

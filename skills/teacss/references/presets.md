@@ -11,7 +11,7 @@ Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
 @teacss;
 ```
 
-Enable both presets. `tab`, `listbox-option`, `fab` do not suppress text selection.
+Enable both. `tab`, `listbox-option`, `fab`, `step-marker` keep native selection.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.

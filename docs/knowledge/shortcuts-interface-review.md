@@ -40,7 +40,6 @@ verified below; the historical approval does not apply to the renewed scope.
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
-| R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
@@ -49,9 +48,10 @@ verified below; the historical approval does not apply to the renewed scope.
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts` | Labels and arbitrary action-stack descendants receive user-select:none without a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
 | R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
+| R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R34; their implementation
+The 15-finding table omits the already-resolved R1–R35; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,23 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R50 removes selection suppression from plain step-marker spans. Before the
+change, the live marker computed to `none` and selecting it yielded no text.
+The emitted-CSS assertion fails before the change and passes afterward. The
+source fixture passes all 48 boundary checks, including connector geometry.
+After rebuilding/restarting Storybook, dragging across the glyph selects `1`
+at 320/1280px in both themes; the highlighted result was inspected. Double-click
+word-boundary behavior is left native rather than forced. Full `bun run verify`
+passes 10,856 tests, zero failures and 14,864 assertions across 363 files.
+
+Actual browser zoom remains **Not verified**. An isolated Chrome extension tab
+was opened, but native app inspection timed out twice. A browser-content zoom
+shortcut left width and devicePixelRatio unchanged, so it was not counted as
+zoom. The local Chrome automation interface could not resolve that test URL;
+no keystrokes were sent to an unrelated foreground window. The temporary tab
+was closed. This is an access-path limitation, not evidence of a UI defect or
+of successful 200% zoom coverage; default-font tests remain distinct.
 
 R49 resolves the default native-select scan's gradient uncertainty: source and
 rendered CSS show two 4px currentColor arrows in the trailing 40px padding,

@@ -20,7 +20,7 @@ export const stepsShortcuts: CustomShortcut[] = [
   ],
   ["step-title", ["font-size:2x", "line-height:3x", "font-weight:6x"]],
   ["step-content", ["min-inline-size:0", "overflow-wrap:anywhere", "m:0@[:where(&)_>_:first-child]", "m-b:0@[:where(&)_>_:last-child]"]],
-  ["step-marker", ["inline-centered", "pos:relative", "z-index:1", "grid-row:1", "grid-column:1", "place-self:center", "flex-shrink:0", "user-select:none", "w:8", "h:8", "rd:50%", "border-width:1", "font-variant-numeric:tabular-nums"]],
+  ["step-marker", ["inline-centered", "pos:relative", "z-index:1", "grid-row:1", "grid-column:1", "place-self:center", "flex-shrink:0", "w:8", "h:8", "rd:50%", "border-width:1", "font-variant-numeric:tabular-nums"]],
   [
     "step-connector",
     [
