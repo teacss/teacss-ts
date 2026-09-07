@@ -29,8 +29,12 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 ### Findings
 
+Current renewed-scope verdict: **Block** — R38 remains open; broader coverage
+is also incomplete. The historical approval below does not apply to this scope.
+
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx:61` | Vertical timeline cards extend beyond both sides of a 190px specimen | Pending: adapt the two-sided example to a readable narrow arrangement while retaining event order and connectors | Event text is clipped, unlike the intentionally scrollable horizontal timeline |
 | R36 | HIGH | Layout | `stories/shortcuts/components/tabs.stories.tsx` | Settings text overflows; the disabled-state label is wider than its scroll viewport | Wrap panel text with smaller narrow insets; bound and wrap the state-only tab examples | Keep every displayed state readable while preserving normal keyboard-scrolled tabs |
 | R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
 | R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
@@ -43,12 +47,11 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R26 | HIGH | Layout | `stories/shortcuts/components/join.stories.tsx` | Button/input groups exceed narrow specimens, leaving a 50px search input and offscreen actions | Bound groups/actions, wrap labels and compose block joins below a 14rem container width | Preserve readable choices and editable input space without changing public join defaults |
 | R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Use shrinkable items, wrapping labels, minimum bar height and measured example content clearance | Preserve complete labels, aligned icons and page-content access as the fixed bar grows |
 | R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
-| R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R22; their implementation
+The 15-finding table omits the already-resolved R1–R23; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +63,21 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R38 is confirmed and **not yet fixed**. At 320px with a 32px browser default
+font, the first vertical timeline is 190px wide but has 298px scroll width;
+First commit extends from x=188 to x=362.94 outside the specimen ending at
+x=255. In the alternating boxed example, Ticket opened starts at x=-42.36
+and Assigned to on-call ends at x=384.70. A rendered screenshot confirms the
+right-side text is clipped by the surrounding specimen. Preserve the wide
+two-sided layout, but investigate a narrow one-sided arrangement rather than
+compressing readable event text into character-wide columns or hiding overflow.
+The horizontal Release milestones example is a separate, intentional scroller:
+focus plus 16 ArrowRight presses reaches scrollLeft=453, its full scroll range,
+with a native focus outline. End did not scroll it horizontally. No horizontal
+timeline defect is inferred from the scan alone. Steps also has internal scroll
+widths 384/256 in 190px regions, while both vertical steps fit at 190px; its
+keyboard discovery and rendered sequence still need classification.
 
 R37 follows up the calendar's intentional two-dimensional scrolling, not a
 request to collapse its seven-day grid. At 320px/root32 the September 3 button
