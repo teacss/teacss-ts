@@ -20,7 +20,8 @@ modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 
 Singulars name families; plurals compose instances.
 
-Apps own palette/content/interaction. Separate motion/layout; opt into changed defaults.
+Apps own palette/content/interaction.
+Checkbox: 100ms opacity, no delay; none under reduced motion.
 
 Override modifiers at matching specificity: `card card--side flex-direction:column@[.card&]`.
 Direct parts: `dropdown > dropdown-content`,

@@ -23,6 +23,9 @@ application adds dragging, scope any `user-select:none` to that interaction.
 Swap only excludes inactive faces from selection; the visible face remains
 selectable. Its decorative faces still need `aria-hidden` and a named control.
 
+Checkbox marks use an undelayed 100ms opacity transition, disabled under
+reduced motion. Checked and mixed shapes change without a drawing animation.
+
 For Skeleton, put sizing text inside a child and mark the decorative container
 `aria-hidden="true"`; transparent direct text can reappear in forced colors.
 Keep a visible loading explanation outside it. Supply a static background for

@@ -32,6 +32,10 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("responds to checkbox changes with an undelayed opacity transition", async () => {
+    expect((await declarations("checkbox", "transition")).includes(".checkbox::after{transition:opacity 100ms ease-out}")).toEqual(true);
+  });
+
   it("lets field row labels wrap beside fixed controls", async () => {
     expect(await declarations("field-row", "overflow-wrap")).toEqual([".field-row{overflow-wrap:anywhere}"]);
   });

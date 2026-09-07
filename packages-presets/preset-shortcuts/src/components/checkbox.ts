@@ -28,7 +28,7 @@ export const checkboxShortcuts: CustomShortcut[] = [
       "rotate:0@[&:is(:indeterminate,[aria-checked=mixed])]@::after",
       "translate:[0_-35%]@[&:is(:indeterminate,[aria-checked=mixed])]@::after",
       "clip-path:[polygon(20%_100%,20%_80%,50%_80%,50%_80%,80%_80%,80%_100%)]@[&:is(:indeterminate,[aria-checked=mixed])]@::after",
-      "transition:[clip-path_300ms_ease-out_100ms,opacity_100ms_ease-out_100ms,rotate_300ms_ease-out_100ms,translate_300ms_ease-out_100ms]@::after",
+      "transition:[opacity_100ms_ease-out]@::after",
       "transition:none@motion-reduce@::after",
       "appearance:auto@forced-colors@[&:is(input)]",
       "d:none@forced-colors@[&:is(input)]@::after",

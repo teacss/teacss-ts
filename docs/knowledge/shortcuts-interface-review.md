@@ -49,10 +49,10 @@ the renewed scope.
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R71 | HIGH | Layout | `stories/shortcuts/components/mockup.stories.tsx:97` | Enlarged centered phone text exceeds the fixed display, clipping its beginning and end with no scrolling | Use a named keyboard-scrollable screen, safe centering, inherited radius and the existing inset focus modifier | Preserve the phone geometry while making all screen text and keyboard position reachable |
-| R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
+| R75 | MEDIUM | UI | `packages-presets/preset-shortcuts/src/components/checkbox.ts:31` | Checked state precedes the mark by 100ms, followed by up to 300ms of shape morphing | Use only undelayed 100ms opacity, retaining reduced-motion suppression | Give frequent checkbox interactions prompt feedback without delayed drawing or geometry animation |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62, R65–R66 and R68–R69; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R47, R49–R53, R56, R59–R62, R65–R66 and R68–R69; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,25 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R75 starts from Chromium's animation inspector at 10% playback speed:
+Space changes the native input to checked while its mark remains opacity 0.
+The before screenshot and animation timings confirm a 100ms delay followed
+by 100ms opacity and 300ms clip-path transitions (the source also transitions
+rotation/translation for mixed states). Playback speed is restored afterward.
+For this frequent interaction, the public mark now transitions opacity only,
+100ms ease-out with no delay; geometry, state selectors and palette ownership
+are unchanged. The direct regression fails before the change and passes
+afterward (39 component tests, 122 assertions).
+
+After rebuilding, Chromium, Firefox and WebKit each exercise native/ARIA
+checkboxes in light/dark with normal/reduced motion: 24 control paths, four
+rapid Space presses each. All settle checked with opacity 1 and 45-degree
+marks. Normal mode computes only opacity/0.1s/0s delay; reduced mode computes
+none/0s/0s. In all three engines a separate reduced-motion mixed → checked →
+unchecked path retains horizontal mixed marks, diagonal checked marks and
+zero unchecked opacity. These checks do not claim a completed motion audit
+of every other component.
 
 Prose measure/selection follow-up inspects five articles (base, horizontal
 Hans/Hant and vertical Hans/Hant) at 320 and 1280px in Firefox/WebKit root16
