@@ -617,6 +617,11 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Shortcuts
 
+`stats` uses `minmax(max-content,1fr)` implicit columns so non-wrapping metrics
+cannot overlap neighboring tracks. Direction variants retain this sizing;
+bounded groups scroll. Consumers provide focusability, names and focus rings
+for keyboard scrolling, and may compose wrapping text or responsive directions.
+
 Commons exposes `reset-fieldset` for zero margins, padding, border width and
 logical minimum size. It leaves legend presentation, disabled inheritance,
 control state and form submission semantics to native HTML; it is not a value reset.

@@ -32,6 +32,10 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("keeps metric tracks wide enough for their non-wrapping contents", async () => {
+    expect(await declarations("stats", "grid-auto-columns")).toEqual([".stats{grid-auto-columns:minmax(max-content,1fr)}"]);
+  });
+
   it("bounds modal columns and pairs narrow padding with its sticky footer", async () => {
     expect(await declarations("modal", "grid-template-columns")).toEqual([".modal{grid-template-columns:minmax(0,1fr)}"]);
     expect(await declarations("modal", "overflow-wrap")).toEqual([".modal{overflow-wrap:anywhere}"]);

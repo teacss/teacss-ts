@@ -851,6 +851,10 @@ describe("catalogue correctness", () => {
     expect(story).toContain("<dt");
     expect(story).toContain("<dd");
     expect(story).not.toMatch(/<p className=\{?`?stat-(?:title|value|desc)/u);
+    expect(story.match(/<dl aria-label=/gu)?.length).toEqual(8);
+    expect(story.match(/tabIndex=\{0\}/gu)?.length).toEqual(8);
+    expect(story.match(/btn p-x:2@!sm/gu)?.length).toEqual(2);
+    expect(story.match(/scrollIntoView\(\{ block: "nearest", inline: "nearest" \}\)/gu)?.length).toEqual(2);
   });
 
   test("step specimens expose consumer-ready markup", () => {

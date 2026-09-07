@@ -20,12 +20,12 @@ modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
 
-Singular bases name families; plural bases compose multiple instances. This does
-not rename the `shortcuts` preset/package or shorten component direction words.
+Singular bases name families; plurals compose instances. Keep the `shortcuts`
+package/preset name and full direction words.
 
-Before extraction, compare markup/state ownership with existing parts. Reuse
-structure; keep palette, content and interaction app-owned. A wrapper name alone
-does not justify a shortcut. Separate motion/layout; differing defaults need opt-in.
+Extract shared structure, not merely wrapper names; compare existing parts and
+state ownership. Apps own palette/content/interaction. Separate motion/layout;
+differing defaults need opt-in.
 
 Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
 Keep parts directly owned: `dropdown > dropdown-content`,
@@ -48,6 +48,9 @@ background and wrapping actions to prevent scrolled-text overlap.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
 
 ### Interaction boundaries
+
+`stats` preserves metric widths; bound groups scroll. Supply a name,
+`tabindex="0"` and `focus-ring` for keyboard scrolling.
 
 `calendar-*` supplies month geometry, not date logic or ARIA grid behavior.
 Use native table semantics; keep state, locale and colors consumer-owned.
@@ -98,9 +101,8 @@ only when supported and motion-safe; never combine with `collapse`/`collapse-fol
 `--block-end` appended. Inline edges mirror in RTL. Keep DOM/tab order and
 native focus; use a div for interactive addons. Override root via `p:2@[.input-shell&]`.
 
-Classes do not supply labels, ARIA, focus or keyboard logic. Prefer native controls;
-custom tabs, menus and dialogs need state and keyboard models. Overlay bounds
-do not provide collision avoidance or initial/return focus.
+Prefer native controls; apps own labels, ARIA and keyboard/state logic.
+Overlay bounds provide neither collision avoidance nor initial/return focus.
 
 `tree > tree-item > tree-disclosure > tree-summary + tree-branch` uses
 `ul > li > details > summary + ul`, with `role="list"`, not `tree`.

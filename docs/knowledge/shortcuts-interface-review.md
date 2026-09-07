@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
 | R18 | HIGH | Layout | `stories/shortcuts/components/card.stories.tsx` | Narrow action column reduces titles to individual letters; side media hides the body; fixed overlay height clips its title | Use container queries to stack actions/media and keep narrow captions in flow, with bounded multiline footer buttons | Retain content and actions at large text sizes while preserving wide layouts and public card structure |
 | R17 | HIGH | Layout | `stories/shortcuts/components/empty.stories.tsx` | A 344px single-line primary action exceeds a 190px specimen | Use smaller narrow example insets and a bounded multiline action | Keep the empty state's next action readable and keyboard reachable without changing public shortcuts |
 | R16 | HIGH | Layout | `stories/shortcuts/components/tooltip.stories.tsx` | Large-font trigger and static side bubbles extend outside narrow specimens | Wrap the live trigger; expose named keyboard-scrollable placement diagrams with viewport-relative bubble limits | Keep labels and positioning lessons reachable without changing public tooltip placement |
@@ -45,10 +46,9 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R7 | MEDIUM | Colors | `packages-integrations/storybooks/src/CodePanel.tsx:89` | Three dark preview pairs fall just below APCA magnitude 60 | Use the existing background token for the dark panel only | Preserve syntax hues and line numbers; improve the shared documentation surface without modifying Standard palette values |
 | R6 | MEDIUM | Colors | `stories/shortcuts/_prose/ProseDemo.tsx:37,83` | Dark caption alpha mixture measures APCA magnitude 56.6 | Use the existing secondary-text token, magnitude 61.1 | Meet the color skill's 60 non-body target while preserving the consumer-owned palette; this was not a WCAG-ratio failure |
 | R5 | HIGH | Layout | `src/components/steps.ts:22` | Long unbroken content extends beneath the marker and outside the column | Add `overflow-wrap:anywhere` to step-content | Keep narrow content readable without horizontal scrolling or marker overlap |
-| R2 | MEDIUM | Accessibility | `src/components/toggle.ts:29` | Any checked descendant activates the outer track | Read only a direct input, preserving native/self ARIA state | Nested controls must not misrepresent the outer switch state; aligns state with the documented focus ownership |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1, R3 and R4; their implementation
+The 15-finding table omits the already-resolved R1–R4; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,22 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R19 screenshot confirms overlapping labels and values: at 320px with a 32px
+root font, two 96px tracks contain text extending beyond x=400px. With
+`minmax(max-content,1fr)` implicit columns, those tracks measure 383.8px and
+290.3px and their contents stay within separate tracks. All stat descendants
+fit their own cells at 320/1280px in both themes; normal 16px root checks at
+both widths also pass, without document overflow. Horizontal group scrolling
+is retained, not presented as text reflow or a completed zoom audit.
+All eight named description lists are Tab-reachable, show `outline:auto` and
+respond to ArrowRight when overflowing. The example actions use smaller narrow
+padding and reveal themselves on focus: both pass native Tab-to-full-visibility
+in both themes. Before that focus handler, Add funds was only partly revealed.
+The emitted-column and example guardrails each failed before their fixes.
+The external guide was condensed without dropping its contracts to stay under
+its existing byte budget; the budget was not raised.
+Final `bun run verify` passed: 10,840 tests, zero failures, 14,763 assertions.
 
 R18 screenshots at 320px with a 32px default font confirm a letter-per-line
 header, a clipped Cancel action, side media hiding the entire body and an
@@ -94,9 +110,8 @@ Full `bun run verify` passed:
 
 The same large-font inspection measured card composition at 188px client /
 197px scroll width and its side card at 188px / 405px, now addressed in R18.
-Stat cells also extend their columns inside an intentional horizontal
-scrolling group. These remain candidates for rendered clipping/overlap and
-keyboard classification, not evidence that the family has passed review.
+Stat's overlapping tracks and keyboard access are now addressed in R19;
+remaining reflow and broader state coverage are not implicitly approved.
 
 R16 reproduced a 315px live trigger inside a 190px specimen and static side
 bubbles extending beyond the viewport at 320px with a 32px default font.

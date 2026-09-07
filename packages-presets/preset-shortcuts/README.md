@@ -410,6 +410,11 @@ muted captions separately. No `not-prose`, size, color or invert variants exist.
 
 ## Catalogue
 
+`stats` columns retain their content width to prevent adjacent metrics from
+overlapping. Constrain the group to enable scrolling; supply an accessible name,
+`tabindex="0"` and `focus-ring` for keyboard access. Colors and responsive text
+or direction changes remain consumer-owned.
+
 Commons:
 
 ```txt
