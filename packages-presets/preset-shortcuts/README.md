@@ -19,6 +19,8 @@ Shortcuts does not enable Standard. Unused classes emit no CSS.
 and `pagination-ellipsis` do not suppress text selection. Native controls may
 still limit selection themselves. If an
 application adds dragging, scope any `user-select:none` to that interaction.
+Swap only excludes inactive faces from selection; the visible face remains
+selectable. Its decorative faces still need `aria-hidden` and a named control.
 
 Programmatic consumers import `presetShortcuts` from
 `@teacss/preset-shortcuts` or `teacss/preset-shortcuts`. The direct package

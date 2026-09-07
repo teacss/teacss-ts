@@ -32,6 +32,14 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("does not suppress text selection across the entire swap", async () => {
+    expect(await declarations("swap", "user-select")).toEqual([]);
+    expect((await declarations("swap-on", "user-select")).includes(".swap-on{user-select:none}")).toEqual(true);
+    expect((await declarations("swap-on", "user-select")).includes(".swap>input:checked~.swap-on{user-select:auto}")).toEqual(true);
+    expect((await declarations("swap-indeterminate", "user-select")).includes(".swap>input:indeterminate~.swap-indeterminate{user-select:auto}")).toEqual(true);
+    expect((await declarations("swap--active", "user-select")).includes(".swap--active>.swap-on{user-select:auto}")).toEqual(true);
+  });
+
   it("reveals a keyboard-focused filter option without an entrance transition", async () => {
     expect((await declarations("filter", "transition")).includes(":where(.filter)>*:focus-visible{transition:none}")).toEqual(true);
   });

@@ -620,6 +620,10 @@ CSS properties, and `corner:*` remain unchanged.
 `tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
 and `pagination-ellipsis` leave text selection to the browser and
 consumer; these structural compositions do not impose a drag-only restriction.
+Swap limits selection suppression to inactive faces, including its mixed and
+class-controlled states, so copied inline text retains the current state.
+Opacity does not hide content from assistive technology; consumers must still
+hide decorative faces and name the controlling input.
 
 `divider--block` uses `height:auto` so native `<hr>` elements can stretch
 vertically despite the reset's `height:0`. Divider labels remain single-line

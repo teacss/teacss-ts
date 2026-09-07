@@ -11,7 +11,6 @@ export const swapShortcuts: CustomShortcut[] = [
       "vertical-align:middle",
       "flex-shrink:0",
       "cursor:pointer",
-      "user-select:none",
       "grid-column-start:1@[:where(&)_>_*]",
       "grid-row-start:1@[:where(&)_>_*]",
       "transition-property:[opacity,rotate,scale]@[:where(&)_>_*]",
@@ -26,10 +25,10 @@ export const swapShortcuts: CustomShortcut[] = [
       "border-width:0@[:where(&)_>_input]",
     ],
   ],
-  ["swap-on", ["opacity:0", "pointer-events:none", "opacity:100@[.swap>input:checked_~_&]", "opacity:0@[.swap>input:indeterminate_~_&]"]],
-  ["swap-off", ["opacity:100", "pointer-events:none", "opacity:0@[.swap>input:checked_~_&]", "opacity:0@[.swap>input:indeterminate_~_&]"]],
-  ["swap-indeterminate", ["opacity:0", "pointer-events:none", "opacity:100@[.swap>input:indeterminate_~_&]"]],
-  ["swap--active", ["opacity:100@[&>_.swap-on]", "opacity:0@[&>_.swap-off]"]],
+  ["swap-on", ["opacity:0", "user-select:none", "pointer-events:none", "opacity:100@[.swap>input:checked_~_&]", "user-select:auto@[.swap>input:checked_~_&]", "opacity:0@[.swap>input:indeterminate_~_&]", "user-select:none@[.swap>input:indeterminate_~_&]"]],
+  ["swap-off", ["opacity:100", "pointer-events:none", "opacity:0@[.swap>input:checked_~_&]", "user-select:none@[.swap>input:checked_~_&]", "opacity:0@[.swap>input:indeterminate_~_&]", "user-select:none@[.swap>input:indeterminate_~_&]"]],
+  ["swap-indeterminate", ["opacity:0", "user-select:none", "pointer-events:none", "opacity:100@[.swap>input:indeterminate_~_&]", "user-select:auto@[.swap>input:indeterminate_~_&]"]],
+  ["swap--active", ["opacity:100@[&>_.swap-on]", "user-select:auto@[&>_.swap-on]", "opacity:0@[&>_.swap-off]", "user-select:none@[&>_.swap-off]"]],
   [
     "swap--rotate",
     [

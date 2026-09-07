@@ -11,7 +11,7 @@ Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
 @teacss;
 ```
 
-Enable both. Ordinary controls leave text selection to browsers and consumers.
+Enable both. Swap excludes inactive faces from text selection, not visible ones.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.

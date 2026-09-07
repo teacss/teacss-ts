@@ -6,6 +6,9 @@ import { presetShortcuts } from "../src";
 
 const markup = `
 <h1>Owned shortcut boundaries</h1>
+<p id="swap-copy-line">Notifications are <label class="swap"><input id="swap-copy-input" aria-label="Notifications enabled" type="checkbox"><span id="swap-copy-off" class="swap-off" aria-hidden="true">off</span><span id="swap-copy-on" class="swap-on" aria-hidden="true">on</span></label> for this workspace.</p>
+<p id="swap-active-copy" class="swap swap--active"><span id="swap-active-on" class="swap-on">Active</span><span id="swap-active-off" class="swap-off">Inactive</span></p>
+<p id="swap-mixed-line">Current state: <label id="swap-mixed-copy" class="swap"><input id="swap-mixed-input" aria-label="Mixed fixture" type="checkbox"><span id="swap-mixed-off" class="swap-off" aria-hidden="true">Off</span><span id="swap-mixed-on" class="swap-on" aria-hidden="true">On</span><span id="swap-mixed-face" class="swap-indeterminate" aria-hidden="true">Mixed</span></label> selection.</p>
 <div class="fab pos:static"><p id="fab-copy">Draft reference</p></div>
 <div class="rating" role="img" aria-label="Rated three"><span id="rating-copy">3</span></div>
 <span id="pagination-copy" class="pagination-ellipsis">…</span>
@@ -80,6 +83,7 @@ const markup = `
 <pre id="results"></pre>`;
 
 function checkBrowser() {
+  (document.getElementById("swap-mixed-input") as HTMLInputElement).indeterminate = true;
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
   const centeredConnector = (id: string) => {
     const line = document.getElementById(id)!;
@@ -88,6 +92,9 @@ function checkBrowser() {
     return Math.abs(a.x + a.width / 2 - b.x - b.width / 2) < 0.5;
   };
   const checks = {
+    swapVisibleSelection: s("swap-copy-off").userSelect === "auto" && s("swap-copy-on").userSelect === "none",
+    swapActiveSelection: s("swap-active-on").userSelect === "auto" && s("swap-active-off").userSelect === "none",
+    swapMixedSelection: s("swap-mixed-face").userSelect === "auto" && s("swap-mixed-on").userSelect === "none" && s("swap-mixed-off").userSelect === "none",
     fabTextSelection: s("fab-copy").userSelect === "auto" && s("fab-copy").pointerEvents === "auto",
     ratingTextSelection: s("rating-copy").userSelect === "auto",
     paginationTextSelection: s("pagination-copy").userSelect === "auto",

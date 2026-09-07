@@ -42,7 +42,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
 | R46 | MEDIUM | Typography | `src/prose.ts` | Every body paragraph inherits pretty wrapping from the Prose root | Remove the root's pretty default; retain balanced headings and explicit consumer opt-in | Apply the owning typography skill's distinction between long-form body text and short descriptions |
-| R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts` | Ordinary compositions receive user-select:none without providing a drag interaction | Remove the imposed restriction; preserve browser and consumer selection behavior | Keep structural compositions from unnecessarily preventing selection of useful text |
+| R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
 | R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
@@ -65,6 +65,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+Swap continuation of R47: dragging across a source-generated inline sentence
+initially copied `Notifications are` and `for this workspace`, omitting the
+visible `off` state. The root no longer disables selection. Inactive faces
+retain suppression, with selection following the same direct checked, mixed
+and class-controlled selectors as opacity. Actual dragging now copies only
+the visible `off` or `on`; the active specimen copies `Active`, and a mixed
+sentence includes `Mixed` without `Off`/`On`. Chromium includes line breaks
+around inline-grid contents; this change does not normalize copied whitespace.
+Direct dragging inside the short mixed label produced an empty selection,
+whereas dragging across its surrounding sentence succeeds. The native label's
+direct drag behavior remains a browser interaction limit, not proof that every
+selection gesture works. Pointer-event routing and the native checkbox are
+unchanged. Its initial root-CSS test failed before the fix; all 34 component
+behavior tests and all 55 browser-boundary checks pass after it. Full
+`bun run verify` passes 10,862 tests, zero failures, 14,895 assertions
+(`/tmp/swap-copy-tests.log`, `/tmp/swap-copy-verify.log`). The mixed sentence
+fixture was then expanded and rechecked in the browser with all checks passing.
+
 The remaining selection audit extends R47 to File input (including its native
 file-selector button), Rating children, Toggle and Pagination ellipsis. These
 shortcuts supply no drag handler and should not preempt browser/consumer text
@@ -81,8 +99,8 @@ and `packages-presets/preset-shortcuts/tests/browser-boundaries.ts`.
 Full `bun run verify` passes 10,861 tests with 14,890 assertions and zero
 failures (`/tmp/selection-controls-verify.log`).
 
-Three explicit restrictions remain classified for separate review: Swap has
-overlapping opacity-hidden faces; Skeleton conceals placeholder text; Dropzone
+Two root/content restrictions remain classified for separate review:
+Skeleton conceals placeholder text; Dropzone
 content sits beneath a full-area native file input with pointer events disabled.
 Blindly restoring selection does not establish useful copying in these cases.
 Their contracts need hidden-text/selection verification before changing them;
