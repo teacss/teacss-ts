@@ -3,6 +3,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider, DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 
 describe("DemoCanvas", () => {
+  it("uses foreground ink for continuous introductory reading", () => {
+    const html = renderToStaticMarkup(<DemoCanvas title="Article" intro="An explanatory paragraph." />);
+    expect(html.includes('line-height:[1.6] text-color:$color-foreground">An explanatory paragraph.')).toEqual(true);
+  });
+
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
     const html = renderToStaticMarkup(
       <DemoCanvas title="padding" intro="Learn how padding changes the space inside a box.">

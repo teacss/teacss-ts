@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 
 const LINES = "border-color:$color-border border-color:$color-border@::before border-color:$color-border@::after";
 const SURFACE = "bg-color:$color-background text-color:$color-foreground";
-const COPY = "m:0 text-description text-color:$color-muted-foreground overflow-wrap:anywhere";
+const COPY = "m:0 text-description text-color:$color-foreground overflow-wrap:anywhere";
 const TITLE = "m:0 font-size:4x line-height:4x font-size:3x@container-max-[10rem] font-weight:6x overflow-wrap:anywhere";
 
 const rows = [

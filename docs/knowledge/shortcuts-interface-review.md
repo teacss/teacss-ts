@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, earlier root-font scans, and 264 actual-200%-zoom states across 66 stories | No document overflow in tested zoom states; local-scroll, clipping and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
-| Colors | 132 text scans, 132 native-field states, 102 checkable marks and targeted forced-color rendering | Normal checkable marks pass; R55 corrects invisible custom marks in forced colors; other non-text/body-role checks remain pending |
+| Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 checkable marks; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; tested core marks pass; other non-text/open-state and text-role classification remain incomplete |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
@@ -35,6 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
 | R57 | HIGH | Accessibility | `stories/shortcuts/components/status.stories.tsx:7` | Colored status dots expose names only to assistive technology | Add visible state labels; hide redundant decorative dots from assistive technology | Make meaning available without color perception, including replica and avatar examples |
 | R58 | HIGH | Colors | `stories/shortcuts/components/meter.stories.tsx:17`, `progress.stories.tsx:5` | Forced colors erase track/fill distinctions | Pair Canvas tracks and CanvasText outlines/fills in the consumer examples | Keep values visually discernible without adding a palette to public shortcuts |
 | R55 | HIGH | Colors | `stories/shortcuts/components/checkbox.stories.tsx:6`, `radio.stories.tsx:5` | Forced colors turn custom Checkbox/Radio mark fills into their background color, hiding checked/mixed states | Pair consumer-owned Canvas surfaces with CanvasText borders and marks only in forced colors | Preserve visible state while retaining automatic color adaptation and the preset's no-palette boundary |
@@ -46,13 +47,12 @@ the renewed scope.
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
 | R62 | MEDIUM | Layout | `packages-integrations/storybooks/src/Specimen.tsx:24`, `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Bound inline gutters by 4% of their containing width, retaining original rem caps and block spacing | Restore usable reading width without reducing the user's font size or changing public Prose defaults |
-| R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
 | R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
 | R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
 | R56 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:21` | Floating panel ignores Escape while focus remains on its trigger | Handle Escape on the shared trigger/panel owner, only when open | Cover dismissal immediately after keyboard opening, not only after entering the panel |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46 and R49–R50; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46 and R49–R51; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -65,6 +65,39 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R63: the renewed 132-state text scan covers 4,824 direct-text samples across
+all 66 stories in both themes at 320px. It excludes inert code previews,
+ARIA-hidden replicas and disabled controls, and flags two opacity-dependent
+samples as uncertain. Ancestor background compositing initially reports four
+WCAG failures in the layered Hero; these are false positives because its two
+backgrounds are sibling grid layers. Inspecting their actual colors and alpha
+composite gives APCA magnitudes 96.40/light and 77.51/dark; the dark screenshot
+confirms readable dark text on its pale blue surface. No Hero repaint is needed.
+
+The scan's role classification identifies real continuous-reading paragraphs
+in the Prose introduction/writing-mode explanation and Site sections using
+muted foreground. The dark pair is rgb(180 180 180) on rgb(10 10 11): WCAG
+9.54:1 passes, but APCA 61.63 misses the owning skill's body minimum of 75.
+Inline Prose references on light backgrounds similarly score 72.44. These are
+design-threshold findings, not claims that WCAG 2 fails. Existing foreground
+ink now serves those paragraphs and the three authored inline reference links;
+underlines retain a non-color link cue. Captions, short labels and status hints
+remain secondary rather than globally brightening the muted theme token.
+
+Regression tests fail before the changes and pass afterward. Browser sampling
+of 22 targeted paragraphs/links per theme finds minimum APCA 104.53/light and
+96.02/dark, with minimum WCAG ratios 17.72 and 16.91 respectively. The inspected
+320px dark Prose screenshot confirms the body/link treatment; its reference
+link remains focus-visible with an automatic outline and computed underline.
+Public preset CSS and theme color values are unchanged. Other text-role and
+open-state color classification remains pending; this does not establish all
+contrast coverage from one scan.
+Final `bun run verify` passes with 10,870 tests and 14,916 assertions. An
+earlier rerun aborted after a Bun worker SIGSEGV in the language-service suite;
+that suite and the updated Chinese-demo tests then passed in isolation (56
+tests), and the unchanged full gate passed on retry. The crash's root cause
+is not established; no tests or runtime limits were relaxed.
 
 R62: live ancestor inspection confirms both the framed Specimen and the
 editorial background spend 32px on each inline edge at root32/320px. The

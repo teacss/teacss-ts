@@ -10,7 +10,7 @@ export function ProseDemo(): ReactNode {
       intro={
         <>
           The Shortcuts preset supplies <code>prose</code> with zero-specificity descendant selectors. It sets a readable root scale and measure; ordinary utilities customize layout, colors and individual elements. Its selector model follows{" "}
-          <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:$teacss-accent">
+          <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:$color-foreground decoration-line:underline">
             W3C Selectors Level 4
           </a>
           .
