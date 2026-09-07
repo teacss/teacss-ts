@@ -23,7 +23,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
 | Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Tested scroll endpoints and Carousel labels are reachable; remaining clipping, long-text and open-state classification is incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
-| Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up and native Field selection in Firefox/WebKit | R72 preserves complete Avatar/Kbd labels; Field font sizing and native selection pass; remaining rich-text selection/measure boundaries still need consolidation |
+| Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
 | UI | commons/transition and its Storybook example; Calendar selection and month navigation | Transition corrected; Calendar forced-color selection gains a persistent marker in R66; broader state review remains incomplete |
 
@@ -66,6 +66,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Prose measure/selection follow-up inspects five articles (base, horizontal
+Hans/Hant and vertical Hans/Hant) at 320 and 1280px in Firefox/WebKit root16
+and Chromium root32: 30 article observations. Base `65ch` caps resolve to
+624px/1248px; Chinese `36em` caps resolve to 576px/1152px. Every computed
+inline size remains within its cap, including the physical height of vertical
+text. At root16/1280 the base article is 624px wide and horizontal Chinese
+articles are 576px; narrow horizontal articles shrink to their container.
+These distinct measures preserve script conventions rather than imposing
+Latin character counts on Han text.
+
+Native ControlOrMeta+A after clicking the article heading includes every
+sampled paragraph string (five base and six per Chinese article, 174 string
+checks across the six page states), ignoring browser-specific whitespace.
+This establishes presence in the page selection, not exact clipboard
+serialization or separate provenance for repeated Chinese passages.
+WebKit's first paragraph computes to 16px/28px for base and 16px/28.8px for
+all Chinese flows, with `user-select:auto`; Chinese paragraphs remain
+justified. Root leading alone is not the paragraph leading. No source change
+is warranted by these checks, and arbitrary fonts/languages are not certified.
 
 R47 Dropzone follow-up closes the earlier selection boundary. A source-generated
 fixture compares the default content with a consumer `user-select:auto`
