@@ -67,6 +67,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+Swap reversal checks cover six paths in Chromium, Firefox and WebKit, each in
+normal and reduced motion (36 path states). Native Space reverses subscription,
+inline notifications, rotate and scale while their transitions are running;
+all end unchecked, with focus retained and off/on opacity 1/0. Mixed → checked
+via the real sort buttons ends checked, not indeterminate, with opacity 0/1/0.
+The class-controlled button reverses to unpressed and off/on opacity 1/0.
+Reduced motion has no running transitions and no rotation/scale transforms.
+
+The baseline's 300ms default also applies to ordinary text feedback. Extending
+R75's high-frequency feedback correction, Swap now defaults to 150ms while
+explicit rotate/scale retain their 300ms motion under `motion-safe`. The same
+36 path states pass after rebuilding: default duration 0.15s, modifier duration
+0.3s, reduced duration 0s, unchanged final states. The emitted-CSS regression
+fails before and passes afterward (41 component tests, 126 assertions).
+An initial harness wait incorrectly required the intentionally zero-size native
+input to be visible; waiting for attachment then using native Space resolves it.
+These checks prove state reversal, not a new whole-package approval.
+
 R75 extends to Filter: at Chromium 10% playback, clearing the button filter
 starts 300ms opacity and 200ms scale transitions; an available Svelte chip
 initially paints at scale 0.014 and opacity 0.009. The inspector speed is

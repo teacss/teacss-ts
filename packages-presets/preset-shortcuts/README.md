@@ -22,6 +22,8 @@ still limit selection themselves. If an
 application adds dragging, scope any `user-select:none` to that interaction.
 Swap only excludes inactive faces from selection; the visible face remains
 selectable. Its decorative faces still need `aria-hidden` and a named control.
+Swap fades for 150ms by default; explicit `swap--rotate` and `swap--scale`
+retain 300ms motion. Reduced motion disables all three transitions.
 
 Checkbox marks use an undelayed 100ms opacity transition, disabled under
 reduced motion. Checked and mixed shapes change without a drawing animation.

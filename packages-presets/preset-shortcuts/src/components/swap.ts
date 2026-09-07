@@ -14,7 +14,7 @@ export const swapShortcuts: CustomShortcut[] = [
       "grid-column-start:1@[:where(&)_>_*]",
       "grid-row-start:1@[:where(&)_>_*]",
       "transition-property:[opacity,rotate,scale]@[:where(&)_>_*]",
-      "transition-duration:300@[:where(&)_>_*]",
+      "transition-duration:150@[:where(&)_>_*]",
       "transition-timing:[cubic-bezier(0.2,0,0,1)]@[:where(&)_>_*]",
       "transition:none@motion-reduce@[:where(&)_>_*]",
       "appearance:none@[:where(&)_>_input]",
@@ -32,6 +32,7 @@ export const swapShortcuts: CustomShortcut[] = [
   [
     "swap--rotate",
     [
+      "transition-duration:300@motion-safe@[&>_*]",
       "rotate:45@[&>_.swap-on]",
       "rotate:0@[&>input:is(:checked,:indeterminate)_~_.swap-on]",
       "rotate:-45@[&>input:is(:checked,:indeterminate)_~_.swap-off]",
@@ -45,6 +46,7 @@ export const swapShortcuts: CustomShortcut[] = [
   [
     "swap--scale",
     [
+      "transition-duration:300@motion-safe@[&>_*]",
       "scale:25@[&>_.swap-on]",
       "scale:100@[&>input:is(:checked,:indeterminate)_~_.swap-on]",
       "scale:25@[&>input:is(:checked,:indeterminate)_~_.swap-off]",

@@ -9,10 +9,11 @@
 @teacss;
 ```
 
-Enable both. Swap excludes inactive faces; dropzone text remains selectable.
+Enable both. Swap: active text selectable. Dropzone: selectable.
+Swap: 150ms fade; rotate/scale: 300ms; reduced motion: none.
 
-Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
-modifiers share their element (`card card--side`). Use singular `breadcrumb`.
+`block-part` nests in `block`; `block--modifier` shares it (`card card--side`).
+Use singular `breadcrumb`.
 `frame`, `frame-side`, `frame-main` replace `rail`; `--frame-offset` defaults to `0px`.
 
 `--` uses full words: `carousel--vertical`, `tooltip-content--inline-start` /
@@ -21,7 +22,7 @@ modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 Singulars name families; plurals compose instances.
 
 Apps own palette/content/interaction.
-Checkbox: 100ms opacity, no delay; none under reduced motion.
+Checkbox: undelayed 100ms fade; reduced motion: none.
 
 Override modifiers at matching specificity: `card card--side flex-direction:column@[.card&]`.
 Direct parts: `dropdown > dropdown-content`,

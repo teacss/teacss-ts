@@ -59,6 +59,12 @@ describe("component selector behavior", () => {
     expect((await declarations("filter", "transition")).includes(":where(.filter)>*:focus-visible{transition:none}")).toEqual(true);
   });
 
+  it("keeps default swap feedback brief and expressive variants opt-in", async () => {
+    expect(await declarations("swap", "transition-duration")).toEqual([":where(.swap)>*{transition-duration:150ms}"]);
+    expect(await declarations("swap--rotate", "transition-duration")).toEqual(["@media (prefers-reduced-motion:no-preference) .swap--rotate>*{transition-duration:300ms}"]);
+    expect(await declarations("swap--scale", "transition-duration")).toEqual(["@media (prefers-reduced-motion:no-preference) .swap--scale>*{transition-duration:300ms}"]);
+  });
+
   it("keeps filter pointer feedback brief and non-spatial", async () => {
     expect((await declarations("filter", "transition")).includes(":where(.filter)>*{transition:opacity 150ms ease-out,visibility 150ms ease-out}")).toEqual(true);
   });
