@@ -3,7 +3,7 @@ import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "reac
 import preview from "#.storybook/preview";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
-const PANEL = "border-width:1 border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground rd:$radius-lg w:[14rem] max-h:32";
+const PANEL = "border-width:1 border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground rd:$radius-5x w:[14rem] max-h:32";
 const SELECTED = "bg-color:$color-accent text-color:$color-foreground font-weight:5x";
 
 function ListboxDemo() {

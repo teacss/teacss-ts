@@ -8,7 +8,7 @@ export interface DesignToken {
 
 export interface DesignTokenGroup {
   title: string;
-  kind: "color" | "radius" | "shadow" | "metric";
+  kind: "color" | "metric";
   tokens: DesignToken[];
 }
 
@@ -48,38 +48,13 @@ export const designTokenGroups: DesignTokenGroup[] = [
     ],
   },
   {
-    title: "radius roles",
-    kind: "radius",
-    tokens: [
-      { name: "radius-sm", value: "var(--radius-2x)", use: "Checkbox marks, keyboard keys and menu options." },
-      { name: "radius-md", value: "var(--radius-4x)", use: "Buttons, fields and popup surfaces." },
-      { name: "radius-lg", value: "var(--radius-5x)", use: "Alerts, code blocks and toolbars." },
-      { name: "radius-xl", value: "var(--radius-6x)", use: "Cards, calendars and dialogs." },
-      { name: "radius-pill", value: "9999px", use: "Pill badges, avatar circles and progress tracks." },
-    ],
-  },
-  {
-    title: "control density and spacing",
+    title: "control density",
     kind: "metric",
     tokens: [
-      { name: "size-control-sm", value: "calc(var(--spacing) * 8)", use: "Small buttons and step controls; compact: spacing × 7." },
-      { name: "size-control", value: "calc(var(--spacing) * 9)", use: "Buttons, fields, calendar days and OTP slots; compact: spacing × 8." },
-      { name: "size-control-lg", value: "calc(var(--spacing) * 10)", use: "Large actions and fields; compact: spacing × 9." },
+      { name: "size-control-1x", value: "calc(var(--spacing) * 8)", use: "Small buttons and step controls; compact: spacing × 7." },
+      { name: "size-control-2x", value: "calc(var(--spacing) * 9)", use: "Buttons, fields, calendar days and OTP slots; compact: spacing × 8." },
+      { name: "size-control-3x", value: "calc(var(--spacing) * 10)", use: "Large actions and fields; compact: spacing × 9." },
       { name: "size-icon", value: "calc(var(--spacing) * 4.5)", use: "Control icons and spinners; compact: spacing × 4." },
-      { name: "space-control-gap", value: "calc(var(--spacing) * 2)", use: "Icon/label and control-part separation." },
-      { name: "space-control-inline", value: "calc(var(--spacing) * 3)", use: "Default button and field inline padding." },
-      { name: "space-panel", value: "calc(var(--spacing) * 4)", use: "Popover, code body and list-row padding." },
-      { name: "space-content", value: "calc(var(--spacing) * 6)", use: "Card and roomy content padding." },
-    ],
-  },
-  {
-    title: "elevation",
-    kind: "shadow",
-    tokens: [
-      { name: "shadow-control", value: "var(--shadow-1x)", use: "Outline actions, fields and selected tabs." },
-      { name: "shadow-tooltip", value: "var(--shadow-3x)", use: "Small explanatory surfaces." },
-      { name: "shadow-popover", value: "var(--shadow-4x)", use: "Menus, listboxes, popovers and toast cards." },
-      { name: "shadow-modal", value: "var(--shadow-5x)", use: "Dialogs, sheets and drawers." },
     ],
   },
   {
@@ -89,10 +64,9 @@ export const designTokenGroups: DesignTokenGroup[] = [
       { name: "focus-width", value: "2px", use: "Keyboard outline thickness; keep visible in forced colors." },
       { name: "focus-offset", value: "2px", use: "Outside outline offset; inset/flat treatments remain explicit." },
       { name: "opacity-disabled", value: "0.64", use: "Unavailable controls and field shells; CSS does not block activation." },
-      { name: "duration-fast", value: "150ms", use: "Control feedback, color changes and overlay exit." },
-      { name: "duration-normal", value: "200ms", use: "Disclosure, overlay entry and switch motion." },
-      { name: "duration-slow", value: "300ms", use: "Icon crossfades and progress changes." },
-      { name: "ease-standard", value: "ease-out", use: "Direct state feedback; retain motion-reduce overrides." },
+      { name: "duration-1x", value: "150ms", use: "Control feedback, color changes and overlay exit." },
+      { name: "duration-2x", value: "200ms", use: "Disclosure, overlay entry and switch motion." },
+      { name: "duration-3x", value: "300ms", use: "Icon crossfades and progress changes." },
       { name: "backdrop-blur", value: "4px", use: "Optional dialog/sheet backdrop blur." },
     ],
   },
@@ -108,9 +82,9 @@ ${designTokenGroups.map((group) => `  /* ${group.title} */\n${group.tokens.map((
 /* Matches Standard sm (768px) with its default breakpoint settings. */
 @media (min-width: 768px) {
   :root, .light, .dark {
-    --size-control-sm: calc(var(--spacing) * 7);
-    --size-control: calc(var(--spacing) * 8);
-    --size-control-lg: calc(var(--spacing) * 9);
+    --size-control-1x: calc(var(--spacing) * 7);
+    --size-control-2x: calc(var(--spacing) * 8);
+    --size-control-3x: calc(var(--spacing) * 9);
     --size-icon: calc(var(--spacing) * 4);
   }
 }`;

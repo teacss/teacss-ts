@@ -7,9 +7,9 @@ import preview from "#.storybook/preview";
  * `@sm` because controls are touch-sized on small screens and denser once
  * there is room. Caption metrics remain unchanged across the breakpoint.
  */
-const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:$color-border rd:$radius-md p:4 p:2@!sm w:[26rem] max-w:100% overflow-wrap:anywhere text-color:$color-foreground";
+const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:$color-border rd:$radius-4x p:4 p:2@!sm w:[26rem] max-w:100% overflow-wrap:anywhere text-color:$color-foreground";
 const TAG = "text-color:$color-muted-foreground font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
-const TRUNCATE_FRAME = "truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3 text-color:$color-foreground";
+const TRUNCATE_FRAME = "truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-4x p:3 text-color:$color-foreground";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog.";
 
@@ -81,7 +81,7 @@ const rows = [
       caption: "text-field — responsive control metrics with an inherited font family",
       node: (
         <div className={FRAME}>
-          <input aria-label="Text field type sample" className="text-field border-width:1 border-color:$color-input rd:$radius-md p-x:3 h:9 h:8@sm bg-color:$color-background" defaultValue={SAMPLE} />
+          <input aria-label="Text field type sample" className="text-field border-width:1 border-color:$color-input rd:$radius-4x p-x:3 h:9 h:8@sm bg-color:$color-background" defaultValue={SAMPLE} />
           <p className="text-description">Uses text-control sizing and line height. The font family follows the parent, including when form preflight is disabled.</p>
         </div>
       ),

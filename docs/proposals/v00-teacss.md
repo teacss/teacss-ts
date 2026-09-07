@@ -621,12 +621,16 @@ The `official/commons` Design Story documents application semantic color roles,
 live theme swatches, CSS variable definitions and component composition. Standard
 provides the base background, foreground and border roles; additional roles stay
 application-owned and are not installed by the Official preset.
-The Design catalogue also covers interaction and soft status colors, radius
-roles, control density/spacing, elevation, focus and motion. Extracted aliases
+The Design catalogue also covers interaction and soft status colors, control
+density, focus and motion. Extracted aliases
 are applied locally to its specimens and supplied as copyable application CSS;
 they do not automatically retheme existing component geometry. The catalogue
 keeps existing typography scales, layout-owned variables and runtime positioning
-data distinct from these application aliases.
+data distinct from these application aliases. Standard-owned background,
+foreground, border, radius, spacing and shadow definitions are reused rather
+than redeclared. `sm`/`md`/`lg`/`xl` denote breakpoints, not token sizes;
+the new control-size and duration levels use `1x`/`2x`/`3x`. Storybook references
+Standard's numeric radius variables directly and defines no radius aliases.
 
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.

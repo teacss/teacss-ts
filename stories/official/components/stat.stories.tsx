@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { TrendingUpIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const BAR = "d:block h:1 rd:$radius-sm bg-color:$color-border";
+const BAR = "d:block h:1 rd:$radius-2x bg-color:$color-border";
 const rows = [
   specimenRow("composition", [
     {

@@ -1,7 +1,7 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const BOX = `min-h:8 p-x:3 rd:$radius-md border-width:1 ${tone.outline}`;
+const BOX = `min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
 
 const rows = [
   specimenRow("reset-fieldset", [

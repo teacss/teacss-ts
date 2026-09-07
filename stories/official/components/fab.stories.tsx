@@ -3,7 +3,7 @@ import { PencilIcon, PlusIcon, XIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const FRAME = "pos:relative overflow:hidden rd:$radius-xl border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground p:4";
+const FRAME = "pos:relative overflow:hidden rd:$radius-6x border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground p:4";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm";
 
 function LiveFab() {

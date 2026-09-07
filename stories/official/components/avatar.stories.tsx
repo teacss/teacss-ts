@@ -62,7 +62,7 @@ const rows = [
           <span className="avatar">
             <img alt="A deliberately tall 48×64 source" src={portraitDataUri(280, 64)} />
           </span>
-          <img alt="The same source, unclipped" className="w:12 h:16 rd:$radius-md" src={portraitDataUri(280, 64)} />
+          <img alt="The same source, unclipped" className="w:12 h:16 rd:$radius-4x" src={portraitDataUri(280, 64)} />
         </>
       ),
     },
@@ -131,7 +131,7 @@ const rows = [
     {
       caption: "flex-shrink:0 — The avatar keeps its circle; the complete identity wraps onto a new row when space is tight.",
       node: (
-        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
+        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-4x p:3">
           <span className="avatar">
             <img alt="" src={portraitDataUri(150)} />
           </span>

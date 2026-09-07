@@ -1,14 +1,12 @@
-import type { CSSProperties } from "react";
 import { type DesignTokenGroup, designStyle } from "./tokens";
 
 export function DesignTokens({ group }: { group: DesignTokenGroup }) {
   return (
     <dl className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap:3 m:0 w:100% text-color:$color-foreground" style={designStyle}>
       {group.tokens.map(({ name, value, use }) => {
-        const preview: CSSProperties = group.kind === "color" ? { backgroundColor: `var(--${name})` } : group.kind === "radius" ? { borderRadius: `var(--${name})` } : { boxShadow: `var(--${name})` };
         return (
-          <div className="vstack gap:2 p:4 border-width:1 border-color:$color-border rd:$radius-md min-w:0" key={name}>
-            {group.kind !== "metric" && <span aria-hidden="true" className="d:block w:12 h:12 border-width:1 border-color:$color-border bg-color:$color-card" style={preview} />}
+          <div className="vstack gap:2 p:4 border-width:1 border-color:$color-border rd:$radius-4x min-w:0" key={name}>
+            {group.kind === "color" && <span aria-hidden="true" className="d:block w:12 h:12 border-width:1 border-color:$color-border" style={{ backgroundColor: `var(--${name})` }} />}
             <dt className="font-family:mono font-size:2x overflow-wrap:anywhere">--{name}</dt>
             <dd className="m:0 text-caption text-color:$color-muted-foreground overflow-wrap:anywhere">{use}</dd>
             <dd className="m:0 font-family:mono font-size:1x overflow-wrap:anywhere">{value}</dd>
@@ -36,16 +34,16 @@ export function DesignExamples() {
         </span>
       </label>
       <div className="hstack flex-wrap:wrap gap:3">
-        <button className="btn h:$size-control-sm h:$size-control-sm@sm p-x:$space-control-inline rd:$radius-md bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong focus-ring" type="button">
+        <button className="btn h:$size-control-1x h:$size-control-1x@sm p-x:3 rd:$radius-4x bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong focus-ring" type="button">
           Small control
         </button>
         <button
-          className="btn h:$size-control h:$size-control@sm p-x:$space-control-inline rd:$radius-md bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong focus-ring bg-color:$color-hover@hover transition-property:colors transition-duration:$duration-fast transition-timing:$ease-standard transition:none@motion-reduce"
+          className="btn h:$size-control-2x h:$size-control-2x@sm p-x:3 rd:$radius-4x bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong focus-ring bg-color:$color-hover@hover transition-property:colors transition-duration:$duration-1x transition-timing:ease-out transition:none@motion-reduce"
           type="button"
         >
           Hover or focus
         </button>
-        <button className="btn h:$size-control-lg h:$size-control-lg@sm p-x:$space-control-inline rd:$radius-md bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong opacity:$opacity-disabled@disabled" disabled type="button">
+        <button className="btn h:$size-control-3x h:$size-control-3x@sm p-x:3 rd:$radius-4x bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong opacity:$opacity-disabled@disabled" disabled type="button">
           Unavailable
         </button>
       </div>

@@ -69,11 +69,11 @@ describe("specimenCode", () => {
 
   test("keeps a decorated wrapper, which is part of the example", () => {
     const code = specimenCode(
-      <div className="rd:$radius-md border-width:1 p:3">
+      <div className="rd:$radius-4x border-width:1 p:3">
         <Button>Publish</Button>
       </div>,
     );
-    expect(code).toBe(['<div className="rd:$radius-md border-width:1 p:3">', "  <Button>Publish</Button>", "</div>"].join("\n"));
+    expect(code).toBe(['<div className="rd:$radius-4x border-width:1 p:3">', "  <Button>Publish</Button>", "</div>"].join("\n"));
   });
 
   test("keeps a nested layout wrapper, which the reader is meant to copy", () => {

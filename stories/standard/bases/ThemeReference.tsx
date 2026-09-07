@@ -26,7 +26,7 @@ function Section({ title, intro, code }: { title: string; intro: ReactNode; code
 
 const declareCode = `@custom { --color-brand-500: #0f766e; }
 @custom dark { --color-brand-500: #2dd4bf; }
-@custom theme ocean { --color-brand-500: #0e7490; --radius-md: 0.75rem; }
+@custom theme ocean { --color-brand-500: #0e7490; --radius-4x: 0.75rem; }
 @custom theme ocean dark { --color-brand-500: #22d3ee; }`;
 
 const activateCode = `<body class="dark">
@@ -37,7 +37,7 @@ const activateCode = `<body class="dark">
 
 const emittedCode = `:where(:root){--color-brand-500:#0f766e;/* … */}
 :where(.dark){--color-brand-500:#2dd4bf;}
-:where(.theme-ocean){--radius-md:0.75rem;--color-brand-500:#0e7490;}
+:where(.theme-ocean){--radius-4x:0.75rem;--color-brand-500:#0e7490;}
 :where(.dark .theme-ocean,.theme-ocean:is(.dark),.theme-ocean .dark){--color-brand-500:#22d3ee;}`;
 
 export function ThemeReference() {

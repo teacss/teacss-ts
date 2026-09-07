@@ -10,7 +10,7 @@ export interface CodePanelProps {
 
 // A border-only hover keeps the control distinct from the panel in both themes.
 const CONTROL =
-  "min-h:6 rd:$radius-md border-width:1 border-color:$color-input bg-color:$color-background p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:$color-foreground transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:$color-ring@hover";
+  "min-h:6 rd:$radius-4x border-width:1 border-color:$color-input bg-color:$color-background p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:$color-foreground transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:$color-ring@hover";
 
 const VEIL = "bg-color:[color-mix(in_oklab,var(--color-background)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-background)_30%,color-mix(in_oklab,var(--color-background)_60%,transparent))]";
 

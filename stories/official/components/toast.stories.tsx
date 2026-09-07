@@ -2,8 +2,8 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const VIEWPORT = "pos:relative overflow:hidden w:[13rem] h:[10rem] rd:$radius-md border-width:1 border-color:$color-border bg-color:$color-background";
-const CHIP = "rd:$radius-md border-width:1 border-color:$color-border bg-color:$color-card text-color:$color-card-foreground text-caption p-y:1 p-x:2";
+const VIEWPORT = "pos:relative overflow:hidden w:[13rem] h:[10rem] rd:$radius-4x border-width:1 border-color:$color-border bg-color:$color-background";
+const CHIP = "rd:$radius-4x border-width:1 border-color:$color-border bg-color:$color-card text-color:$color-card-foreground text-caption p-y:1 p-x:2";
 const TOAST_MESSAGE = "Message sent successfully.";
 
 function LiveToast() {

@@ -91,10 +91,6 @@ body,
   --color-warning: var(--color-amber-900);
   --color-warning-foreground: var(--color-amber-950);
   --color-info: var(--color-blue-900);
-  --radius-sm: var(--radius-2x);
-  --radius-md: var(--radius-4x);
-  --radius-lg: var(--radius-5x);
-  --radius-xl: var(--radius-6x);
 }
 
 /* Input outlines are interaction boundaries, not decorative separators. */

@@ -27,11 +27,9 @@ const roles = [
   ["info", "Information indicator", "bg-color:$color-info"],
 ] as const;
 
-const definition = `/* Application CSS, after @teacss. Palette variables follow the theme. */
+const definition = `/* Standard already defines background, foreground and border. */
+/* Application CSS, after @teacss. Palette variables follow the theme. */
 :root, .light, .dark {
-  --color-background: var(--color-gray-100);
-  --color-foreground: var(--color-gray-950);
-  --color-border: var(--color-gray-500);
   --color-card: var(--color-background);
   --color-card-foreground: var(--color-foreground);
   --color-popover: var(--color-background);
@@ -62,8 +60,8 @@ const rows = [
             <p className="m:0 max-w:[65ch]">Name colors by their role, then share them across components. These swatches use the active Storybook theme. Standard provides background, foreground and border; the application defines the additional roles.</p>
             <dl className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap:3 m:0">
               {roles.map(([name, description, color]) => (
-                <div className="d:flex gap:3 align-items:start p:3 border-width:1 border-color:$color-border rd:$radius-md min-w:0" key={name}>
-                  <span aria-hidden="true" className={`w:8 h:8 flex-shrink:0 border-width:1 border-color:$color-border rd:$radius-sm ${color}`} />
+                <div className="d:flex gap:3 align-items:start p:3 border-width:1 border-color:$color-border rd:$radius-4x min-w:0" key={name}>
+                  <span aria-hidden="true" className={`w:8 h:8 flex-shrink:0 border-width:1 border-color:$color-border rd:$radius-2x ${color}`} />
                   <div className="min-w:0">
                     <dt className="font-family:mono font-size:1x overflow-wrap:anywhere">--color-{name}</dt>
                     <dd className="m:0 text-caption text-color:$color-muted-foreground">{description}</dd>
@@ -86,7 +84,7 @@ const rows = [
             <p className="m:0 max-w:[65ch]">
               A starting palette for application CSS. Override these variables for your brand and verify text, input and focus contrast in both themes. Storybook uses its own surface and accent overrides. Status text roles belong on a neutral surface; they are not inverse text colors for solid status fills.
             </p>
-            <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-md font-size:1x">
+            <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-4x font-size:1x">
               <code>{definition}</code>
             </pre>
           </div>
@@ -106,10 +104,10 @@ const rows = [
             <p className="m:0 max-w:[65ch]">
               Add these application aliases after the base color roles above. They are derived from repeated Official and Astra component patterns. Status foregrounds are for soft surfaces, not solid status buttons. The preview applies these definitions locally; importing Official alone does not install them.
             </p>
-            <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-md font-size:1x">
+            <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-4x font-size:1x">
               <code>{designDefinition}</code>
             </pre>
-            <p className="m:0 max-w:[65ch]">Use h:$size-control, rd:$radius-md, shadow:$shadow-popover and transition-duration:$duration-fast explicitly. Override existing responsive utilities at the same breakpoint. Keep motion-reduce and forced-colors behavior.</p>
+            <p className="m:0 max-w:[65ch]">Use h:$size-control-2x, rd:$radius-4x, shadow:4x and transition-duration:$duration-1x explicitly. Override existing responsive utilities at the same breakpoint. Keep motion-reduce and forced-colors behavior.</p>
           </div>
         ),
       },
@@ -117,11 +115,20 @@ const rows = [
     { code: false, stacked: true },
   ),
   specimenRow(
-    "existing scales and component parameters",
+    "reuse Standard scales",
     [
       {
         node: (
           <div className="vstack gap:3 w:100% min-w:0">
+            <p className="m:0 max-w:[65ch]">
+              Standard already owns radius, spacing and shadow scales. Use rd:2x / rd:4x / rd:5x / rd:6x, gap:2, p:4 and shadow:1x / shadow:4x directly. No duplicate aliases or declarations are needed. sm, md, lg and xl are breakpoint names only; size and duration levels use 1x, 2x and 3x.
+            </p>
+            <div className="hstack flex-wrap:wrap gap:4">
+              <span className="p:4 rd:2x border-width:1 border-color:$color-border">rd:2x</span>
+              <span className="p:4 rd:4x border-width:1 border-color:$color-border">rd:4x</span>
+              <span className="p:4 rd:5x border-width:1 border-color:$color-border">rd:5x</span>
+              <span className="p:4 rd:6x border-width:1 border-color:$color-border">rd:6x</span>
+            </div>
             <p className="m:0 max-w:[65ch]">
               Typography already has text-control, text-body, text-caption and the Standard font-size / line-height scales. Reuse those coordinated roles. Site exposes --site-gutter and --site-content-width; Frame exposes --frame-offset. Keep these parameters local to their owning layout.
             </p>
