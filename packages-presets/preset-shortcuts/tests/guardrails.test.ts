@@ -1171,8 +1171,10 @@ describe("catalogue correctness", () => {
     expect(story.includes('aria-label="Dock page content"')).toEqual(true);
   });
 
-  test("the live dropdown closes on Escape and restores trigger focus", () => {
+  test("all interactive dropdown disclosures close on Escape and restore trigger focus", () => {
     const story = readFileSync(join(STORIES, "components/dropdown.stories.tsx"), "utf8");
+    expect(story.match(/<details\b/g)?.length).toEqual(6);
+    expect(story.match(/<details\b[^>]*onKeyDown=\{closeDropdownOnEscape\}/g)?.length).toEqual(6);
 
     expect(story).toContain("function closeDropdownOnEscape");
     expect(story).toContain('if (event.key !== "Escape") return;');

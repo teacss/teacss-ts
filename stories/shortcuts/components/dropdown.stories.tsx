@@ -106,7 +106,7 @@ const rows = [
       node: (
         <>
           <Canvas className={`${SLOT} justify-content:start`}>
-            <details className={ROOT} open>
+            <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
               <summary className={`${TRIGGER} ${tone.outline} w:100%`}>default</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
@@ -116,7 +116,7 @@ const rows = [
             </details>
           </Canvas>
           <Canvas className={`${SLOT} justify-content:start`}>
-            <details className={`${ROOT} dropdown--end`} open>
+            <details className={`${ROOT} dropdown--end`} onKeyDown={closeDropdownOnEscape} open>
               <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--end</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
@@ -126,7 +126,7 @@ const rows = [
             </details>
           </Canvas>
           <Canvas className={`${SLOT} justify-content:end`}>
-            <details className={`${ROOT} dropdown--top`} open>
+            <details className={`${ROOT} dropdown--top`} onKeyDown={closeDropdownOnEscape} open>
               <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--top</summary>
               <div className={`dropdown-content ${PANEL}`}>
                 <button className={ITEM} type="button">
@@ -144,7 +144,7 @@ const rows = [
       caption: "dropdown-content max-h:[8rem] — contained panel scrolling",
       node: (
         <Canvas className={`${SLOT} justify-content:start`}>
-          <details className={ROOT} open>
+          <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
             <summary className={`${TRIGGER} ${tone.outline}`}>Choose a branch</summary>
             <div className={`dropdown-content vstack gap:1 ${PANEL} max-h:[8rem]`}>
               {["master", "release/1.4", "feat/tooltip", "feat/toast", "fix/rtl-flip", "chore/deps"].map((branch) => (
@@ -178,7 +178,7 @@ const rows = [
       caption: "dropdown-content defaults to start-aligned below the trigger",
       node: (
         <Canvas className={`${SLOT} justify-content:start`}>
-          <details className={ROOT} open>
+          <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
             <summary className={`${TRIGGER} ${tone.outline}`}>Bare</summary>
             <div className={`dropdown-content ${PANEL}`}>
               <button className={ITEM} type="button">

@@ -29,7 +29,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R38 is now fixed and
+Current renewed-scope coverage remains incomplete. R53 is now fixed and
 verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
@@ -38,7 +38,6 @@ verified below; the historical approval does not apply to the renewed scope.
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
-| R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
@@ -49,9 +48,10 @@ verified below; the historical approval does not apply to the renewed scope.
 | R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
 | R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
+| R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R37; their implementation
+The 15-finding table omits the already-resolved R1–R38; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -64,6 +64,33 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R53 expands the open-state check from the primary Dropdown example to all six
+interactive details examples. At 320px in both themes, native Tab into default,
+end, top, branch and bare panels followed by Escape left each open; Project
+actions already closed and returned focus. All six now share the existing
+handler. The expanded guardrail failed with one handler and passes with six;
+all 117 guardrail tests pass. Repeating the 12 theme/example paths now closes
+each panel and focuses its own summary. Enter can reopen Bare, followed by
+Tab/Escape closing it again with outline:auto on the summary. Public shortcuts,
+native details semantics and initial open placement demonstrations are unchanged.
+
+The same pass rechecks native Modal and all six Sheet demonstrations in both
+themes: Enter opening focuses content, Escape closes and returns focus. Empty
+modal confirmation remains invalid and focuses the workspace input. Repeated
+Tab never reaches a background control in the sampled cycle; Chromium reports
+body once between the last action and returning to the input, so this is not
+claimed as a strict DOM-contained Tab loop. No custom focus trap was added.
+Evidence: `/tmp/shortcuts-overlay-audit.log` and `/tmp/shortcuts-overlay-after.log`.
+These are default-font Chromium checks, not browser zoom or reader verification.
+The first full verification stopped at Bun's watcher test waiting 20 seconds
+for an unsuccessful rebuild; 10,857 other tests passed. The isolated failing
+test passed in 73ms. Its source already documents dropped recursive-watch
+notifications under parallel load; this observation is consistent with that
+limitation, but does not prove the timeout's cause. No unrelated watcher code
+or time budget was changed, and the failing gate was not treated as a pass.
+The subsequent full `bun run verify` passes all 10,858 tests, zero failures
+and 14,869 assertions across 363 files (`/tmp/dropdown-escape-verify-retry.log`).
 
 R52 was reproduced in both themes at 320px: Space toggled Underline's
 `aria-pressed` to true while the preview computed to `text-decoration-line:none`.
