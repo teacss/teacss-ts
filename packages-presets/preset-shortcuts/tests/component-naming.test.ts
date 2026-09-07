@@ -3,13 +3,22 @@ import { shortcuts } from "../src/index";
 
 const shortcutNames = shortcuts.flatMap(([matcher]) => (typeof matcher === "string" ? [matcher] : []));
 
-test("avatar, stat and keyboard collections use plural names", () => {
-  expect(shortcutNames.includes("avatars")).toEqual(true);
-  expect(shortcutNames.includes("stats")).toEqual(true);
-  expect(shortcutNames.includes("kbds")).toEqual(true);
-  expect(shortcutNames.includes("avatar-group")).toEqual(false);
-  expect(shortcutNames.includes("stat-group")).toEqual(false);
-  expect(shortcutNames.includes("kbd-group")).toEqual(false);
+test("component collections use explicit group names", () => {
+  expect(shortcutNames.includes("avatar-group")).toEqual(true);
+  expect(shortcutNames.includes("stat-group")).toEqual(true);
+  expect(shortcutNames.includes("kbd-group")).toEqual(true);
+  expect(shortcutNames.includes("tab-group")).toEqual(true);
+  expect(shortcutNames.includes("step-group")).toEqual(true);
+  expect(shortcutNames.includes("avatars")).toEqual(false);
+  expect(shortcutNames.includes("stats")).toEqual(false);
+  expect(shortcutNames.includes("kbds")).toEqual(false);
+  expect(shortcutNames.includes("tabs")).toEqual(false);
+  expect(shortcutNames.includes("steps")).toEqual(false);
+  expect(shortcutNames.includes("avatar-group--ring")).toEqual(true);
+  expect(shortcutNames.includes("avatars--ring")).toEqual(false);
+  expect(shortcutNames.includes("stats--vertical")).toEqual(false);
+  expect(shortcutNames.includes("stats--horizontal")).toEqual(false);
+  expect(shortcutNames.includes("steps--vertical")).toEqual(false);
 });
 
 const EXPLICIT_DIRECTION_MODIFIERS = [
@@ -46,9 +55,9 @@ const EXPLICIT_DIRECTION_MODIFIERS = [
   "sheet--inline-end",
   "sheet--block-end",
   "sheet--inline-start",
-  "stats--vertical",
-  "stats--horizontal",
-  "steps--vertical",
+  "stat-group--vertical",
+  "stat-group--horizontal",
+  "step-group--vertical",
   "tab-list--vertical",
   "timeline--vertical",
   "toast--top",
@@ -93,9 +102,9 @@ const ABBREVIATED_DIRECTION_MODIFIERS = [
   "sheet--e",
   "sheet--n",
   "sheet--s",
-  "stats--c",
-  "stats--a",
-  "steps--c",
+  "stat-group--c",
+  "stat-group--a",
+  "step-group--c",
   "tab-list--c",
   "timeline--c",
   "toast--t",

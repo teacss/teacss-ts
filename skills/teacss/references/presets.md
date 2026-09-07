@@ -19,14 +19,14 @@ Use singular `breadcrumb`.
 `--` uses full words: `carousel--vertical`, `tooltip-content--inline-start` /
 `tooltip-content--inline-end` (RTL-aware).
 
-Groups: `avatars`, `stats`, `kbds`.
+Groups: `avatar-group`, `stat-group`, `kbd-group`, `tab-group`, `step-group`.
 
 Apps own palette/content/interaction.
 Checkbox: undelayed 100ms fade; reduced motion: none.
 
 Override modifiers at matching specificity: `card card--side flex-direction:column@[.card&]`.
 Direct parts: `dropdown > dropdown-content`,
-`collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
+`collapse > collapse-title > collapse-icon`, `step-group > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
 Filter/menu: direct states. Filter: 150ms fade; focus/reduced motion skip it.
@@ -34,8 +34,8 @@ Filter: overridable `gap-row:2` between rows.
 Direction follows local `dir`; step lines center in LTR/RTL.
 List content: `flex:[1_1_12ch]`; it and `field-row` use `overflow-wrap:anywhere`.
 Table pinning: `table > section > tr > cell`; borders affect direct cells.
-Resize `toggle` with definite dimensions, preserving its query container and
-zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
+Resize `toggle` with definite dimensions; keep its query container and zero
+padding. Apps supply thumb fill (`bg-color:current@::before`), labels and logic.
 
 `focus-proxy` outlines direct native-input keyboard focus; dropzone/swap/toggle include it.
 `range`: native behavior; focus restores opacity, solid 2px outline/offset.
@@ -46,13 +46,13 @@ associate it and match the input background.
 Modal uses `p:4 p:8@sm` with matching sticky-footer offsets. Supply its background
 and wrap actions to avoid overlap.
 Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
-For custom Checkbox/Radio, pair `Canvas` backgrounds with `CanvasText` borders
-and mark backgrounds under `@forced-colors`; keep `forced-color-adjust:auto`.
+Custom Checkbox/Radio: `Canvas` surfaces, `CanvasText` borders/marks under
+`@forced-colors`; keep `forced-color-adjust:auto`.
 
 ### Interaction boundaries
 
-`stats` preserves metric widths; bound groups scroll. Supply a name,
-`tabindex="0"` and `focus-ring` for keyboard scrolling.
+`stat-group` preserves metric widths; bounded groups scroll. Add a name,
+`tabindex="0"` and `focus-ring` for keyboard access.
 `hero` bounds its grid; content wraps long text. Apps bound actions and wrap media rows.
 `dock` grows above its safe-area minimum for wrapped labels; reserve its actual
 height in page content.
@@ -92,7 +92,7 @@ logic for `role="toolbar"`; otherwise use named native groups. Groups stay
 horizontal: accommodate wide content. Use `scrollIntoView` for clipped focus.
 
 `avatar-image` fills/crops over `avatar-fallback`; set `data-avatar-hidden` after
-load/error. `avatars avatars--ring` adds direct-avatar outer rings; color with
+load/error. `avatar-group avatar-group--ring` adds direct-avatar outer rings; color with
 `shadow-outline-color:$color-background@[&_>_.avatar]`. Default borders stay.
 Count chips reuse labelled `avatar`.
 

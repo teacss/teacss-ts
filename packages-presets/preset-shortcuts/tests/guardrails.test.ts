@@ -34,7 +34,7 @@ test("kbd context wraps its action label without splitting the chord", () => {
   const source = readFileSync(join(STORIES, "components/kbd.stories.tsx"), "utf8");
   expect(source.includes("hstack flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
   expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment')).toEqual(true);
-  expect(/<span className="kbds">\s*<kbd className=\{`kbd \$\{CAP\}`\}>⌘<\/kbd>\s*<kbd className=\{`kbd \$\{CAP\}`\}>D<\/kbd>\s*<\/span>/u.test(source)).toEqual(true);
+  expect(/<span className="kbd-group">\s*<kbd className=\{`kbd \$\{CAP\}`\}>⌘<\/kbd>\s*<kbd className=\{`kbd \$\{CAP\}`\}>D<\/kbd>\s*<\/span>/u.test(source)).toEqual(true);
 });
 
 test("phone mockup content remains safely centered and keyboard scrollable", () => {
@@ -140,9 +140,9 @@ const COMPONENT_MODIFIER_RENAMES = {
   "popover-content-inline-start-block-end": "popover-content--inline-start-block-end",
   "progress-indeterminate": "progress-indicator--indeterminate",
   "range-vertical": "range--vertical",
-  "stats-vertical": "stats--vertical",
-  "stats-horizontal": "stats--horizontal",
-  "steps-vertical": "steps--vertical",
+  "stats-vertical": "stat-group--vertical",
+  "stats-horizontal": "stat-group--horizontal",
+  "steps-vertical": "step-group--vertical",
   "sheet-block-start": "sheet--block-start",
   "sheet-inline-end": "sheet--inline-end",
   "sheet-block-end": "sheet--block-end",
@@ -600,7 +600,7 @@ describe("catalogue correctness", () => {
       "input-affix--block-start",
       "input-affix--block-end",
       "select--customizable",
-      "avatars--ring",
+      "avatar-group--ring",
       "toolbar--vertical",
       "sheet--safe-area",
       "dropdown-panel--popover",
@@ -630,17 +630,17 @@ describe("catalogue correctness", () => {
     }
   });
 
-  test("avatars replaces the old avatar-group name everywhere", () => {
+  test("avatar-group replaces the plural collection name in current examples", () => {
     const story = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-presets/preset-shortcuts/README.md"), "utf8");
 
-    expect(shortcuts.avatars).toContain("inline-hstack");
-    expect(shortcuts["avatar-group"]).toBeUndefined();
-    expect(story).toMatch(/className="avatars"/u);
+    expect(shortcuts["avatar-group"]).toContain("inline-hstack");
+    expect(shortcuts.avatars).toBeUndefined();
+    expect(story).toMatch(/className="avatar-group"/u);
     expect(story).toContain("shadow-outline-color:$color-background@[&_>_.avatar]");
-    expect(story).not.toMatch(/avatar-group/u);
-    expect(readme).toMatch(/avatar avatar-image avatar-fallback avatars avatars--ring/u);
-    expect(readme).not.toMatch(/avatar-group/u);
+    expect(story).not.toMatch(/\bavatars\b/u);
+    expect(readme).toMatch(/avatar avatar-image avatar-fallback avatar-group avatar-group--ring/u);
+    expect(readme).not.toMatch(/\bavatars\b/u);
   });
 
   test("loaded avatars hide covered fallback initials from assistive technology", () => {
@@ -1403,8 +1403,8 @@ describe("catalogue correctness", () => {
 
   test("horizontal step specimens expose keyboard scrolling at large text sizes", () => {
     const story = readFileSync(join(STORIES, "components/steps.stories.tsx"), "utf8");
-    expect(story.includes('aria-label="Checkout steps" className="steps focus-ring" tabIndex={0}')).toEqual(true);
-    expect(story.includes('aria-label="Step connector example" className="steps focus-ring" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Checkout steps" className="step-group focus-ring" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Step connector example" className="step-group focus-ring" tabIndex={0}')).toEqual(true);
   });
 
   test("chat conversation specimens expose list semantics", () => {
@@ -1634,10 +1634,10 @@ describe("catalogue correctness", () => {
   });
 
   test("a modifier that redeclares its base's property actually wins", async () => {
-    // The general form of the `stats--vertical` defect. `.stats--vertical` and
-    // `.stats` both sat at (0,1,0), and the emitted CSS groups rules by
+    // The general form of the `stat-group--vertical` defect. `.stat-group--vertical` and
+    // `.stat-group` both sat at (0,1,0), and the emitted CSS groups rules by
     // declaration rather than by class name, so "the modifier sorts after its
-    // base" is not a rule that can be relied on — `.stats--vertical` was
+    // base" is not a rule that can be relied on — `.stat-group--vertical` was
     // emitted first and the base won. This resolves the cascade the way a
     // browser does instead of reasoning about order.
     const { createGenerator } = await import("teacss/core");

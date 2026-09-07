@@ -18,11 +18,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("kbds", [
+  specimenRow("kbd-group", [
     {
-      caption: "kbds — inline keyboard chord with a sized icon",
+      caption: "kbd-group — inline keyboard chord with a sized icon",
       node: (
-        <span className="kbds">
+        <span className="kbd-group">
           <kbd className={`kbd ${CAP}`}>
             <ArrowUpIcon />
             Shift
@@ -73,7 +73,7 @@ const rows = [
       node: (
         <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
           <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment</span>
-          <span className="kbds">
+          <span className="kbd-group">
             <kbd className={`kbd ${CAP}`}>⌘</kbd>
             <kbd className={`kbd ${CAP}`}>D</kbd>
           </span>

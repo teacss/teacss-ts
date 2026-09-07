@@ -5,7 +5,7 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 ## Current migrations
 
-Keyboard chords use `kbds`; avatar/stat collection names are retained:
+Component collections use singular `-group` names:
 [Shortcut collection naming](shortcut-group-naming.md).
 
 | Change                                                    | Guide                                                                   |

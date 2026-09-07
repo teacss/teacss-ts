@@ -22,12 +22,12 @@ function renderStepItem({ body, current, currentLabel = "Current", index, label 
 }
 
 const rows = [
-  specimenRow("steps", [
+  specimenRow("step-group", [
     {
-      caption: "steps · step · step-row · step-marker · step-connector · step-title · step-content — Focus the sequence and use arrow keys if it overflows.",
+      caption: "step-group · step · step-row · step-marker · step-connector · step-title · step-content — Focus the sequence and use arrow keys if it overflows.",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the ordered sequence can overflow at large text sizes and needs keyboard scrolling.
-        <ol aria-label="Checkout steps" className="steps focus-ring" tabIndex={0}>
+        <ol aria-label="Checkout steps" className="step-group focus-ring" tabIndex={0}>
           {renderStepItem({ body: "Create your account", current: true, index: 1, label: "Register" })}
           {renderStepItem({ body: "Select a workspace tier", index: 2, label: "Choose plan" })}
           {renderStepItem({ body: "Confirm the order", index: 3, label: "Purchase" })}
@@ -40,18 +40,18 @@ const rows = [
       caption: "step-connector — Hidden on the first step. Focus the sequence and use arrow keys if it overflows.",
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: the connector example can overflow at large text sizes and needs keyboard scrolling.
-        <ol aria-label="Step connector example" className="steps focus-ring" tabIndex={0}>
+        <ol aria-label="Step connector example" className="step-group focus-ring" tabIndex={0}>
           {renderStepItem({ body: "No connector before the first step", current: true, index: 1, label: "First" })}
           {renderStepItem({ body: "Connected to the preceding step", index: 2, label: "Second" })}
         </ol>
       ),
     },
   ]),
-  specimenRow("steps--vertical", [
+  specimenRow("step-group--vertical", [
     {
-      caption: "steps--vertical — A vertical progress sequence with shrinkable content",
+      caption: "step-group--vertical — A vertical progress sequence with shrinkable content",
       node: (
-        <ol className="steps steps--vertical w:[20rem] max-w:100%">
+        <ol className="step-group step-group--vertical w:[20rem] max-w:100%">
           {renderStepItem({ body: "Prepare the first version", current: true, index: 1, label: "Draft" })}
           {renderStepItem({ body: "OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep", index: 2, label: "Review" })}
           {renderStepItem({ body: "Ready for publication", index: 3, label: "Publish" })}
@@ -61,7 +61,7 @@ const rows = [
     {
       caption: "dir=rtl — Logical alignment and connectors mirror with document direction",
       node: (
-        <ol className="steps steps--vertical" dir="rtl" lang="ar">
+        <ol className="step-group step-group--vertical" dir="rtl" lang="ar">
           {renderStepItem({ body: "مسودة", current: true, currentLabel: "الحالية", index: 1, label: "البدء" })}
           {renderStepItem({ body: "مراجعة المحتوى", index: 2, label: "المراجعة" })}
         </ol>

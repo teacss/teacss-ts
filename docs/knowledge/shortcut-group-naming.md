@@ -1,20 +1,32 @@
 # Shortcut collection naming
 
-Avatar and stat collections retain `avatars` and `stats`, including
-`avatars--ring`, `stats--vertical` and `stats--horizontal`. The proposed
-`avatar-group` / `stat-group` names were withdrawn and are not registered.
+Component collections now use explicit singular `-group` names. This
+supersedes the earlier decisions to retain plural collection names.
 
-Keyboard chords now use `kbds` instead of `kbd-group`. Replace that class in
-markup, application shortcuts, selector conditions and safelists. No legacy
-alias is provided. The individual `kbd` class, inline layout and gap are
-unchanged; the Storybook ID remains `shortcuts-components--kbd`.
+| Previous class | Replacement |
+| --- | --- |
+| `avatars` | `avatar-group` |
+| `avatars--ring` | `avatar-group--ring` |
+| `stats` | `stat-group` |
+| `stats--vertical` / `stats--horizontal` | `stat-group--vertical` / `stat-group--horizontal` |
+| `kbds` | `kbd-group` |
+| `tabs` | `tab-group` |
+| `steps` / `steps--vertical` | `step-group` / `step-group--vertical` |
+
+Replace these tokens in markup, application shortcuts, selector conditions
+and safelists. No legacy aliases are registered. Individual items, parts,
+layout declarations and interaction ownership are unchanged. The package
+name and existing Storybook IDs remain unchanged.
 
 ```html
-<span class="kbds">
+<span class="kbd-group">
   <kbd class="kbd">⌘</kbd>
   <kbd class="kbd">K</kbd>
 </span>
 ```
 
-Other component and part names are unchanged. Historical review records retain
-the names present at their recorded revisions.
+Names such as `hero-actions`, `stat-actions`, `mockup-code-actions`,
+`collapse-folds`, `overlay-bounds` and `table--pin-rows` describe parts or
+behavior, not pluralized item classes, and remain unchanged. Existing
+`field-group`, `toolbar-group` and `tab-list` also remain unchanged.
+Historical review records retain names from their recorded revisions.

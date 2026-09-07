@@ -13,7 +13,7 @@ const markup = `
 <div class="rating" role="img" aria-label="Rated three"><span id="rating-copy">3</span></div>
 <span id="pagination-copy" class="pagination-ellipsis">…</span>
 <label>Native file selection <input id="file-selection" type="file" class="file-input"></label>
-<ol id="steps-long-content" class="steps steps--vertical" style="width:222px"><li class="step"><div class="step-row"><span class="step-marker">1</span><div class="step-content"><strong class="step-title">Review</strong><p>OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep</p></div></div></li></ol>
+<ol id="steps-long-content" class="step-group step-group--vertical" style="width:222px"><li class="step"><div class="step-row"><span class="step-marker">1</span><div class="step-content"><strong class="step-title">Review</strong><p>OneVeryLongUnbrokenWordCanWrapWithoutWideningTheWholeStep</p></div></div></li></ol>
 <label>Manual textarea <textarea id="textarea-manual" class="textarea" rows="3">Manual resize</textarea></label>
 <label>Autosize textarea <textarea id="textarea-auto" class="textarea textarea--autosize" rows="3">Content resize</textarea></label>
 <label>Consumer resize override <textarea id="textarea-override" class="textarea textarea--autosize resize:vertical">Manual override</textarea></label>
@@ -27,10 +27,10 @@ const markup = `
 <ol class="breadcrumb-list" dir="rtl"><li id="crumb-nested" dir="ltr" class="breadcrumb-item">LTR</li><li>End</li></ol>
 <section><div class="tooltip">Anchor<span id="tooltip-self" dir="rtl" class="tooltip-content tooltip-content--top">RTL</span></div>
 <div class="tooltip" dir="rtl">Anchor<span id="tooltip-nested" dir="ltr" class="tooltip-content tooltip-content--top">LTR</span></div></section>
-<ol class="steps steps--vertical" dir="rtl"><li class="step"><div class="step-row"><span class="step-marker">1</span></div></li><li class="step"><div class="step-row"><span id="connector-self" class="step-connector"></span><span class="step-marker">2</span></div></li></ol>
-<div dir="rtl"><ol dir="ltr" class="steps steps--vertical"><li class="step"><div class="step-row"><span class="step-marker">1</span></div></li><li class="step"><div class="step-row"><span id="connector-nested" class="step-connector"></span><span class="step-marker">2</span></div></li></ol></div>
-<ol class="steps steps--vertical"><li class="step"><div class="step-row"><span class="step-marker">1</span><div class="step-content">
-  <ol class="steps"><li class="step"><div id="row-inner" class="step-row"><span class="step-marker">A</span></div></li><li class="step"><div class="step-row"><span id="connector-inner" class="step-connector"></span><span class="step-marker">B</span></div></li></ol>
+<ol class="step-group step-group--vertical" dir="rtl"><li class="step"><div class="step-row"><span class="step-marker">1</span></div></li><li class="step"><div class="step-row"><span id="connector-self" class="step-connector"></span><span class="step-marker">2</span></div></li></ol>
+<div dir="rtl"><ol dir="ltr" class="step-group step-group--vertical"><li class="step"><div class="step-row"><span class="step-marker">1</span></div></li><li class="step"><div class="step-row"><span id="connector-nested" class="step-connector"></span><span class="step-marker">2</span></div></li></ol></div>
+<ol class="step-group step-group--vertical"><li class="step"><div class="step-row"><span class="step-marker">1</span><div class="step-content">
+  <ol class="step-group"><li class="step"><div id="row-inner" class="step-row"><span class="step-marker">A</span></div></li><li class="step"><div class="step-row"><span id="connector-inner" class="step-connector"></span><span class="step-marker">B</span></div></li></ol>
 </div></div></li></ol>
 <ol class="timeline timeline--vertical"><li class="timeline-item"><span class="timeline-start">Outer start</span><div class="timeline-end">
   <ol class="timeline"><li class="timeline-item"><span id="timeline-inner-start" class="timeline-start">Inner start</span><span class="timeline-middle">O</span><span id="timeline-inner-end" class="timeline-end">Inner end</span><hr id="timeline-inner-rule"></li></ol>
@@ -158,7 +158,7 @@ const server = Bun.serve({
   port: 0,
   fetch() {
     return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{padding:40px}section{display:flex;gap:32px;margin:64px 0}select{width:180px!important}.step-row{width:180px}.timeline,.steps,.chat{margin:32px 0}</style>${markup}<script>window.addEventListener("load", ${checkBrowser.toString()});</script></html>`,
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{padding:40px}section{display:flex;gap:32px;margin:64px 0}select{width:180px!important}.step-row{width:180px}.timeline,.step-group,.chat{margin:32px 0}</style>${markup}<script>window.addEventListener("load", ${checkBrowser.toString()});</script></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

@@ -61,7 +61,7 @@ function TabsDemo({ label, panes, vertical = false }: TabsDemoProps) {
   };
 
   return (
-    <div className="tabs w:[28rem] max-w:100%">
+    <div className="tab-group w:[28rem] max-w:100%">
       <div aria-label={label} aria-orientation={vertical ? "vertical" : undefined} className={`${LIST} ${vertical ? "tab-list--vertical" : ""}`} onKeyDown={onKeyDown} ref={list} role="tablist">
         {panes.map((pane) => (
           <button aria-controls={`${base}-${pane.id}-panel`} aria-selected={active === pane.id} className={`tab ${active === pane.id ? ACTIVE : tone.muted}`} id={`${base}-${pane.id}-tab`} key={pane.id} onClick={() => setActive(pane.id)} role="tab" tabIndex={active === pane.id ? 0 : -1} type="button">
@@ -79,9 +79,9 @@ function TabsDemo({ label, panes, vertical = false }: TabsDemoProps) {
 }
 
 const rows = [
-  specimenRow("tabs", [
+  specimenRow("tab-group", [
     {
-      caption: "tabs · tab-list · tab · tab-content — Selection, focus and panels share one state",
+      caption: "tab-group · tab-list · tab · tab-content — Selection, focus and panels share one state",
       node: <TabsDemo label="Workspace sections" panes={WORKSPACE_PANES} />,
     },
   ]),
@@ -95,7 +95,7 @@ const rows = [
     {
       caption: "disabled · aria-disabled — Native and consumer-controlled disabled tabs",
       node: (
-        <div className="tabs">
+        <div className="tab-group">
           <div aria-label="Availability" className="tab-list flex-wrap:wrap" role="tablist">
             <button aria-controls="tabs-state-active-panel" aria-selected="true" className={`tab ${STATE_TAB} ${ACTIVE}`} id="tabs-state-active-tab" role="tab" type="button">
               Active

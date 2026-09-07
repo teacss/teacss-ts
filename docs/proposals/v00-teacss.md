@@ -650,11 +650,12 @@ measurement remain outside the preset.
 and wrap unbroken text. Consumers still choose direction, wrapping media rows,
 action sizing and palette.
 
-Repeated avatar, stat and keyboard collections use `avatars`, `stats` and
-`kbds`. `kbds` replaces `kbd-group` without an alias; its inline row and gap
-are unchanged. The proposed avatar/stat `-group` renames were withdrawn.
+Repeated-item collections use `avatar-group`, `stat-group`, `kbd-group`,
+`tab-group` and `step-group`. These replace the plural collection classes
+without aliases. Their layout, individual parts, interaction ownership and
+Storybook IDs are unchanged; modifiers use the new group prefix too.
 
-`stats` uses `minmax(max-content,1fr)` implicit columns so non-wrapping metrics
+`stat-group` uses `minmax(max-content,1fr)` implicit columns so non-wrapping metrics
 cannot overlap neighboring tracks. Direction variants retain this sizing;
 bounded groups scroll. Consumers provide focusability, names and focus rings
 for keyboard scrolling, and may compose wrapping text or responsive directions.
@@ -696,9 +697,9 @@ layouts; the preset does not imply an ARIA toolbar interaction model.
 
 Avatar exposes `avatar-image` for explicit fill/crop/layering and
 `data-avatar-hidden` presentation; existing descendant image styling is unchanged.
-`avatars--ring` opts direct avatar children into a 2px palette-free outer shadow
+`avatar-group--ring` opts direct avatar children into a 2px palette-free outer shadow
 ring without borders, hiding/skipping hidden children and mirroring overlap in
-RTL. Default `avatars` keeps its borders. Count chips reuse `avatar`; loading,
+RTL. Default `avatar-group` keeps its borders. Count chips reuse `avatar`; loading,
 accessible names, palette and size variants remain consumer-owned.
 
 The first Astra reuse increment adds palette-free `focus-ring` with a native
@@ -792,7 +793,7 @@ the logical inline axis; the previous `--start`/`--end` tooltip
 names no longer generate CSS.
 
 Dropdown, collapse, chat, swap, and side-card modifiers target directly owned
-parts. Steps follow `steps > step > step-row > part`; timelines follow
+parts. Steps follow `step-group > step > step-row > part`; timelines follow
 `timeline > timeline-item > part` (including connecting `hr` elements).
 Vertical step connectors use grid centering with no inline offset in either direction.
 List content uses `flex:[1_1_12ch]` and `overflow-wrap:anywhere`, retaining growth

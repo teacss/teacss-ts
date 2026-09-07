@@ -111,7 +111,7 @@ describe("component selector behavior", () => {
   });
 
   it("keeps metric tracks wide enough for their non-wrapping contents", async () => {
-    expect(await declarations("stats", "grid-auto-columns")).toEqual([".stats{grid-auto-columns:minmax(max-content,1fr)}"]);
+    expect(await declarations("stat-group", "grid-auto-columns")).toEqual([".stat-group{grid-auto-columns:minmax(max-content,1fr)}"]);
   });
 
   it("bounds modal columns and pairs narrow padding with its sticky footer", async () => {
@@ -234,8 +234,8 @@ describe("component selector behavior", () => {
   });
 
   it("centers vertical step connectors without directional offsets", async () => {
-    expect(await declarations("step-connector", "place-self")).toEqual([":where(.steps--vertical>.step>.step-row)>.step-connector{place-self:center}"]);
-    expect(await declarations("step-connector", "translate")).toEqual([":where(.steps--vertical>.step>.step-row)>.step-connector{translate:0px -50%}"]);
+    expect(await declarations("step-connector", "place-self")).toEqual([":where(.step-group--vertical>.step>.step-row)>.step-connector{place-self:center}"]);
+    expect(await declarations("step-connector", "translate")).toEqual([":where(.step-group--vertical>.step>.step-row)>.step-connector{translate:0px -50%}"]);
   });
 
   it("restores native rating inputs in forced colors without fading focus", async () => {
