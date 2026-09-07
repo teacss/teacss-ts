@@ -617,6 +617,11 @@ CSS properties, and `corner:*` remain unchanged.
 
 ### Official
 
+The `official/commons` Design Story documents application semantic color roles,
+live theme swatches, CSS variable definitions and component composition. Standard
+provides the base background, foreground and border roles; additional roles stay
+application-owned and are not installed by the Official preset.
+
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.
 Filter options use 150ms opacity/visibility transitions without scale animation;

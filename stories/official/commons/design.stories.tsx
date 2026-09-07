@@ -1,0 +1,132 @@
+import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import preview from "#.storybook/preview";
+
+const roles = [
+  ["background", "Page canvas", "bg-color:$color-background"],
+  ["foreground", "Default text and icons", "bg-color:$color-foreground"],
+  ["border", "Decorative boundaries and separators", "bg-color:$color-border"],
+  ["card", "Card surface", "bg-color:$color-card"],
+  ["card-foreground", "Text on cards", "bg-color:$color-card-foreground"],
+  ["popover", "Floating surface", "bg-color:$color-popover"],
+  ["popover-foreground", "Text on floating surfaces", "bg-color:$color-popover-foreground"],
+  ["primary", "Primary actions", "bg-color:$color-primary"],
+  ["primary-foreground", "Text on primary actions", "bg-color:$color-primary-foreground"],
+  ["secondary", "Secondary surfaces", "bg-color:$color-secondary"],
+  ["muted", "Subtle surfaces", "bg-color:$color-muted"],
+  ["muted-foreground", "Supporting text", "bg-color:$color-muted-foreground"],
+  ["accent", "Soft accent surface", "bg-color:$color-accent"],
+  ["input", "Form control boundaries", "bg-color:$color-input"],
+  ["ring", "Keyboard focus indicator", "bg-color:$color-ring"],
+  ["destructive", "Destructive state indicator", "bg-color:$color-destructive"],
+  ["destructive-foreground", "Destructive state text", "bg-color:$color-destructive-foreground"],
+  ["success", "Success indicator", "bg-color:$color-success"],
+  ["warning", "Warning indicator", "bg-color:$color-warning"],
+  ["warning-foreground", "Warning state text", "bg-color:$color-warning-foreground"],
+  ["info", "Information indicator", "bg-color:$color-info"],
+] as const;
+
+const definition = `/* Application CSS, after @teacss. Palette variables follow the theme. */
+:root, .light, .dark {
+  --color-background: var(--color-gray-100);
+  --color-foreground: var(--color-gray-950);
+  --color-border: var(--color-gray-500);
+  --color-card: var(--color-background);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: var(--color-background);
+  --color-popover-foreground: var(--color-foreground);
+  --color-primary: var(--color-teal-900);
+  --color-primary-foreground: var(--color-background);
+  --color-secondary: var(--color-gray-300);
+  --color-muted: var(--color-gray-200);
+  --color-muted-foreground: var(--color-gray-900);
+  --color-accent: var(--color-teal-100);
+  --color-input: var(--color-gray-800);
+  --color-ring: var(--color-primary);
+  --color-destructive: var(--color-red-900);
+  --color-destructive-foreground: var(--color-red-950);
+  --color-success: var(--color-jade-900);
+  --color-warning: var(--color-amber-900);
+  --color-warning-foreground: var(--color-amber-950);
+  --color-info: var(--color-blue-900);
+}`;
+
+const rows = [
+  specimenRow(
+    "semantic colors",
+    [
+      {
+        node: (
+          <div className="vstack gap:4 w:100% min-w:0 text-color:$color-foreground">
+            <p className="m:0 max-w:[65ch]">Name colors by their role, then share them across components. These swatches use the active Storybook theme. Standard provides background, foreground and border; the application defines the additional roles.</p>
+            <dl className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap:3 m:0">
+              {roles.map(([name, description, color]) => (
+                <div className="d:flex gap:3 align-items:start p:3 border-width:1 border-color:$color-border rd:$radius-md min-w:0" key={name}>
+                  <span aria-hidden="true" className={`w:8 h:8 flex-shrink:0 border-width:1 border-color:$color-border rd:$radius-sm ${color}`} />
+                  <div className="min-w:0">
+                    <dt className="font-family:mono font-size:1x overflow-wrap:anywhere">--color-{name}</dt>
+                    <dd className="m:0 text-caption text-color:$color-muted-foreground">{description}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ),
+      },
+    ],
+    { code: false, stacked: true },
+  ),
+  specimenRow(
+    "define the roles",
+    [
+      {
+        node: (
+          <div className="vstack gap:3 w:100% min-w:0">
+            <p className="m:0 max-w:[65ch]">
+              A starting palette for application CSS. Override these variables for your brand and verify text, input and focus contrast in both themes. Storybook uses its own surface and accent overrides. Status text roles belong on a neutral surface; they are not inverse text colors for solid status fills.
+            </p>
+            <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted text-color:$color-foreground rd:$radius-md font-size:1x">
+              <code>{definition}</code>
+            </pre>
+          </div>
+        ),
+      },
+    ],
+    { code: false, stacked: true },
+  ),
+  specimenRow("component composition", [
+    {
+      caption: "card · semantic surfaces, text, borders and actions",
+      node: (
+        <article className="card w:[24rem] max-w:100% bg-color:$color-card text-color:$color-card-foreground border-color:$color-border">
+          <div className="card-body">
+            <h3 className="card-title">Shared design roles</h3>
+            <p className="card-description text-color:$color-muted-foreground">Change the variables once to update every component using them.</p>
+            <div className="hstack gap:2">
+              <a className="btn bg-color:$color-primary text-color:$color-primary-foreground border-color:transparent focus-ring outline-color:$color-ring@focus-visible" href="#design-input">
+                Try the input
+              </a>
+            </div>
+          </div>
+        </article>
+      ),
+    },
+    {
+      caption: "input · control border and keyboard focus",
+      node: (
+        <label className="vstack gap:2 w:[24rem] max-w:100% text-color:$color-foreground" htmlFor="design-input">
+          Display name
+          <input className="input bg-color:$color-background text-color:$color-foreground border-color:$color-input focus-ring outline-color:$color-ring@focus-visible" defaultValue="TeaCSS" id="design-input" />
+          <span className="text-caption text-color:$color-muted-foreground">Use Tab to inspect the focus role.</span>
+        </label>
+      ),
+    },
+  ]),
+];
+
+const meta = preview.meta({
+  title: "official/commons",
+  component: VariantGrid,
+  args: { rows, title: "Design — semantic variables" },
+});
+
+export const Design = meta.story({ name: "design" });

@@ -428,7 +428,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(66);
+    expect(stories).toHaveLength(67);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -444,7 +444,7 @@ describe("catalogue documentation", () => {
 
     expect(rootFoundations).toEqual([]);
     expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "overlay.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
-    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "overlay.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
+    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "design.stories.tsx", "layout.stories.tsx", "overlay.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
     expect(commonTitles).toEqual(Array(commonStoryFiles.length).fill("official/commons"));
   });
 
@@ -453,7 +453,7 @@ describe("catalogue documentation", () => {
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
     expect(preview).toMatch(/"official",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
-    expect(titles.filter((title) => title === "official/commons")).toHaveLength(9);
+    expect(titles.filter((title) => title === "official/commons")).toHaveLength(10);
     expect(titles.filter((title) => title === "official/components")).toHaveLength(57);
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
