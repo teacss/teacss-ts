@@ -17,7 +17,7 @@ function ViewSwitcher() {
       <div className={GROUP}>
         <span hidden>Hidden prefix</span>
         {VIEW_OPTIONS.map((option) => (
-          <button aria-pressed={selected === option} className={`${ACTION} ${selected === option ? tone.solid : tone.card}`} key={option} onClick={() => setSelected(option)} type="button">
+          <button aria-pressed={selected === option} className={`${ACTION} decoration-line:underline@aria-pressed ${selected === option ? tone.solid : tone.card}`} key={option} onClick={() => setSelected(option)} type="button">
             {option}
           </button>
         ))}

@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 const LINK = `pagination-link ${tone.text} border-color:transparent bg-color:transparent`;
-const CURRENT = `${tone.input} shadow:$shadow-sm`;
+const CURRENT = `${tone.input} shadow:$shadow-sm decoration-line:underline@forced-colors`;
 
 const rows = [
   specimenRow("pagination", [

@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories | No document overflow in tested states; local-scroll, clipping and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
-| Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; inspected core and additional marks pass; other non-text/open-state and text-role classification remain incomplete |
+| Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
 | UI | commons/transition and its Storybook example; Calendar selection and month navigation | Transition corrected; Calendar forced-color selection gains a persistent marker in R66; broader state review remains incomplete |
 
 ### Findings
@@ -35,6 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5` | Forced colors erase the selected Join fill and current-page surface/shadow, leaving controls visually identical to siblings | Underline the pressed Join label in every appearance and the current page in forced colors | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
 | R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
 | R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
 | R57 | HIGH | Accessibility | `stories/shortcuts/components/status.stories.tsx:7` | Colored status dots expose names only to assistive technology | Add visible state labels; hide redundant decorative dots from assistive technology | Make meaning available without color perception, including replica and avatar examples |
@@ -44,7 +45,6 @@ the renewed scope.
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R66 | MEDIUM | Colors | `stories/shortcuts/components/calendar.stories.tsx:6` | Forced colors reveal every transparent date border, making selected and unselected cells look alike | Underline only the pressed date under forced colors, retaining automatic color adjustment | Keep the selected position recognizable inside the grid; the existing textual selected-date output already preserves the value |
-| R65 | MEDIUM | Layout | `stories/shortcuts/components/range.stories.tsx:51` | The tick row shrink-wraps to 56px, leaving all five labels clustered at the start of a 263px slider | Span the consumer tick row across the slider and remove its growing inline inset | Restore the demonstrated relationship between positions and values without repainting native controls |
 | R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
@@ -52,7 +52,7 @@ the renewed scope.
 | R62 | MEDIUM | Layout | `packages-integrations/storybooks/src/Specimen.tsx:24`, `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Bound inline gutters by 4% of their containing width, retaining original rem caps and block spacing | Restore usable reading width without reducing the user's font size or changing public Prose defaults |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53 and R56; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56 and R65; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,12 +60,50 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Location | Candidate | Rejected because |
 | --- | --- | --- |
 | commons/transition | Remove transition-all from the public API | It is an explicit consumer utility; removing it silently breaks callers. Audit component usages instead. |
-| icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
+| Tabs/Listbox | Add the same forced-color underline to every selectable widget | Tabs retain their 2px selected bottom edge versus 1px siblings; Listbox retains its 500 selected weight versus 400. Source, computed styles and screenshots show these cues surviving. The confirmed identical-state failure is in Join/Pagination, not every selected control. |
 | toolbar/menu examples | Add toolbar/menu roles to ordinary groups and navigation lists | Toolbar explicitly demonstrates native fieldset/buttons with Tab; only the Archive filters menu claims composite semantics. A styling class alone does not warrant a different keyboard model. |
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Navigation selection review inspects public Tabs, Pagination, Join and Listbox
+definitions and their consumer examples. Join's Week/Day/Month become identical
+black-on-white, 1px-bordered, weight-500 buttons under Chromium forced colors;
+Pagination's current page becomes indistinguishable from other page links when
+the shadow disappears and every transparent border is painted. R67 adds
+consumer-owned text decorations, not new preset classes, states or palettes.
+Both new regressions failed before the changes; the focused navigation tests
+and existing guardrails pass all 125 tests and 1,129 assertions.
+
+The navigation harness visits four families at 320/1280px in light/dark and
+normal/forced colors using Chromium, Firefox, WebKit and a separate Chromium
+root32 profile (128 family states). Join switches Week→Day via Space, retains
+Day's underline after focus moves to Month, and leaves unpressed siblings
+undecorated. Pagination retains current page 1 after focus leaves; only forced
+colors add its underline. Tabs End selects Settings and exposes its panel;
+vertical Down selects Security. Their selected 2px bottom borders persist.
+Listbox End selects Development, retaining exactly one tab stop and its 500
+weight versus unselected 400. All tested states have zero document overflow.
+Screenshots include stacked large-text Join choices and wrapped page links.
+
+WebKit ordinary Tab skips page links and reaches Copy. A bare two-link/button
+fixture reproduces that behavior; Option+Tab enters the second link. Eight
+Pagination rechecks with actual theme readiness, both widths and both color
+modes confirm Option+Tab focuses page 2 while page 1 retains its marker. No
+tabindex or keyboard override was added for this browser preference. Root32
+is not zoom; simulated forced colors are not an OS/screen-reader certification.
+The first full gate caught the new test file missing from the fixed Storybook
+inventory (54→55). The inventory was updated to match the actual tree; no
+behavior assertion or validator was removed.
+The next full gate timed out waiting for the Bun adapter's failed-attempt
+watch input notification. That untouched module's 27 tests pass in isolation
+(including the failed case in about 69ms). Its existing tests document native
+watch notification loss under parallel load; timeout and watcher behavior
+were not changed for this interface slice.
+The final full gate passes: 10,874 tests, zero failures, 14,930 assertions
+across 364 files, plus dependency audit, lint, typecheck, builds, packaging,
+examples, generated references and published-guide checks.
 
 Calendar review keeps the public six-class family structural: native table
 geometry, zero-specificity button reset, tabular digits, native disabled state
