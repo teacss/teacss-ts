@@ -84,6 +84,35 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+Select's previously excluded enabled boundaries are now checked at `d78f1bb9`:
+three engines, light/dark, 320×950px, seven enabled selects per page (42
+observations). The filter tests the select's own disabled/aria-disabled state,
+not whether any descendant option is disabled. Consequently Preferred tea,
+which contains one disabled option, is included. Every enabled control has
+an opaque 1px solid input-role border, with the same flat surface inside and
+outside the control. Chromium canvas conversion measures 141/141/141 against
+white (3.319:1) and 122/122/122 against 10/10/11 (4.610:1); the other engines
+resolve the same input role, with minor computed color serialization differences.
+
+Source inspection of `src/components/select.ts` resolves the background-image
+exclusion: ordinary single-row controls use two non-repeating 4px gradient
+tiles for the trailing arrow, not an image covering the perimeter. Chromium
+and WebKit use base-select for the opt-in controls, while Firefox retains the
+ordinary fallback. Multiple selection retains native appearance in all three.
+The enabled Select boundary candidate therefore needs no palette or shortcut
+change; this does not certify operating-system popup rendering.
+
+Native Tab then Shift+Tab returns to Preferred tea with focus-visible in all
+three engines. The three inspected dark screenshots
+(`/tmp/select-boundary-field-label-wrap.png`,
+`/tmp/select-boundary-status-bars-firefox.png`, and
+`/tmp/select-boundary-status-bars-webkit.png`) show a complete visible blue
+focus perimeter. Firefox/WebKit again serialize auto-outline color as text
+color rather than the painted blue. These are three rendered focus checks,
+not an exact pixel-contrast measurement or approval of every auto-focus path.
+Chromium uses root32 here; Firefox/WebKit use root16. The remaining acceptance
+ledger still applies to other boundaries, focus paths and clipping candidates.
+
 The original R40 scan's 13 viewport-overhang families are mapped below to
 their individual follow-ups. They are not the same set as the later
 13-family named-scroller run (which also includes Overlay, Dock and Frame).
