@@ -84,6 +84,38 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+The original R40 scan's 13 viewport-overhang families are mapped below to
+their individual follow-ups. They are not the same set as the later
+13-family named-scroller run (which also includes Overlay, Dock and Frame).
+The local logs and current named regions/focus handlers were inspected at
+`10645840`; this mapping does not convert the separate 434 text/ancestor
+candidates into a complete clipping clearance.
+
+| Original candidate family | Resolution evidence and boundary |
+| --- | --- |
+| Layout | R40 foundation wrapping; named horizontal/vertical regions reach their endpoints; later vertical wheel containment check |
+| Carousel | Settled native-arrow follow-up exposes all 46 labels across ten tracks; snap endpoints need not consume trailing padding |
+| FAB | Named positioning diagram intentionally scrolls; fresh root32/320px Chromium light check moves from 470 to 0 with ArrowLeft, then back to 470 with ArrowRight, retaining focus-visible |
+| Indicator | Indicator positions diagram reaches its 502px horizontal endpoint in both themes |
+| Prose | Named markup and vertical Chinese regions reach endpoints; separate gutter, measure and selection follow-ups cover reading content |
+| Stat | Seven overflowing metric groups reach horizontal endpoints per theme; R19 separately verifies that text stays within distinct cells |
+| Table | Three named table regions reach horizontal endpoints; pinned-row region also reaches its vertical endpoint |
+| Timeline | Release milestones region reaches its 409px endpoint in both themes |
+| Tooltip | Three static placement regions expose complete bubbles with native arrow scrolling in both themes; live Tooltip has separate focus/Escape evidence |
+| Calendar | LTR/RTL named calendar regions reach +320/-320px endpoints; date-button focus has separate containment evidence |
+| Steps | Checkout and connector diagrams reach 150px/20px endpoints in both themes; current-step state has separate localization/forced-color evidence |
+| Tabs | Recorded 50-state control follow-up includes both tab groups with unclipped focused controls; consumer focus scrolling remains present |
+| Toolbar | The same follow-up includes all five native formatting groups with unclipped focused controls; consumer focus capture scrolls each target into view |
+
+FAB's older endpoint log has zero ArrowRight presses because Tab had already
+scrolled a child into view. It proves an attained endpoint, not arrow-driven
+movement. The fresh bidirectional check above corrects that evidence gap;
+Home did not change its 470px position. No shortcut change is warranted by
+this result. These reconciled overhang candidates must not be repeatedly
+treated as new defects merely because their scroll contents exceed a viewport.
+Remaining acceptance still includes broader text/ancestor clipping
+classification, enabled-control boundaries and rendered auto-focus inspection.
+
 The remaining control/icon motion paths are now exercised in three engines,
 normal and reduced motion (42 path states): native/ARIA Radio, native/ARIA
 Rating, LTR/RTL Tree and standalone icon-crossfade. Normal intermediate
