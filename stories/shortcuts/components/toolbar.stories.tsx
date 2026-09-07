@@ -29,7 +29,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
           </button>
         </div>
       </div>
-      <p className={`m:0 p:3 overflow-wrap:anywhere ${bold ? "font-weight:700" : "font-weight:400"} ${italic ? "font-style:italic" : "font-style:normal"} ${underline ? "text-decoration-line:underline" : "text-decoration-line:none"}`}>{rtl ? "معاينة تنسيق النص" : "A preview of your formatting."}</p>
+      <p className={`m:0 p:3 overflow-wrap:anywhere ${bold ? "font-weight:700" : "font-weight:400"} ${italic ? "font-style:italic" : "font-style:normal"} ${underline ? "decoration-line:underline" : "decoration-line:none"}`}>{rtl ? "معاينة تنسيق النص" : "A preview of your formatting."}</p>
     </fieldset>
   );
 }

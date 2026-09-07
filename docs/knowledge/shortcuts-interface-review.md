@@ -20,7 +20,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
-| Accessibility | 132-state default Tab-path screening plus targeted motion, ownership, scroll and native-popup checks | Filter focus entrance corrected in R51; composite-widget/open-state and screen-reader coverage remain incomplete |
+| Accessibility | 132-state default Tab-path screening; six widget families in both themes with native keys; targeted motion, ownership, scroll and native-popup checks | Filter focus entrance corrected in R51; inspected composite paths pass; remaining open-state and screen-reader coverage is incomplete |
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
@@ -39,7 +39,6 @@ verified below; the historical approval does not apply to the renewed scope.
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
 | R38 | HIGH | Layout | `stories/shortcuts/components/timeline.stories.tsx` | Vertical timeline cards extend beyond both sides of a 190px specimen | Use a container-sized single content column below 18rem, preserving order and the marker/connector track | Keep event text readable without clipping or forcing a vertical sequence to scroll sideways |
-| R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
@@ -49,9 +48,10 @@ verified below; the historical approval does not apply to the renewed scope.
 | R49 | MEDIUM | Colors | `index.css` | Dark input outline reaches WCAG 3.88:1 but APCA only 26.4 | Mix 10% foreground into the dark input role; leave light input and separator roles unchanged | Reach the owning color skill's recommended UI floor of 30 without changing public preset colors |
 | R50 | MEDIUM | Typography | `src/components/steps.ts:23` | Ordinary step-marker text is explicitly unselectable despite having no gesture handler | Remove user-select:none and preserve native text selection | Allow progress references to be copied without changing marker geometry or state |
 | R51 | MEDIUM | Accessibility | `src/components/filter.ts` | A keyboard-focused option starts at opacity/scale zero and takes 300ms to fully reveal its ring | Skip the entrance transition on the directly focused option | Make keyboard focus feedback immediate while retaining other options' collapse transitions |
+| R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R36; their implementation
+The 15-finding table omits the already-resolved R1–R37; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,9 +60,31 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | --- | --- | --- |
 | commons/transition | Remove transition-all from the public API | It is an explicit consumer utility; removing it silently breaks callers. Audit component usages instead. |
 | icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
+| toolbar/menu examples | Add toolbar/menu roles to ordinary groups and navigation lists | Toolbar explicitly demonstrates native fieldset/buttons with Tab; only the Archive filters menu claims composite semantics. A styling class alone does not warrant a different keyboard model. |
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R52 was reproduced in both themes at 320px: Space toggled Underline's
+`aria-pressed` to true while the preview computed to `text-decoration-line:none`.
+Standard's rule test explicitly rejects the long prefix. The story now uses
+`decoration-line:`; its source regression failed before the fix and passes
+afterward. Native Space now produces underline in both themes. A dark screenshot
+was inspected; combining Bold/Italic yields weight 700, italic and underline,
+and toggling Underline off returns to none. Public shortcuts and Standard's
+vocabulary remain unchanged. Full `bun run verify` passes 10,858 tests,
+zero failures and 14,867 assertions across 363 files
+(`/tmp/toolbar-formatting-verify.log`).
+
+The companion native-key pass covers Menu checkbox arrows/Home/End/Space and
+Tab exit; Listbox arrows/Home/End and Tab exit; custom Radio/Rating selection
+and wrapping; horizontal/vertical Tabs and Tab entry into the active panel;
+and Toolbar's native Tab/Space path. All recorded checks pass in light/dark
+at 320px (`/tmp/shortcuts-composite-keys-after.log`). Each inspected composite
+retains one tab entry. The first Menu predicate incorrectly compared textContent
+including an aria-hidden checkmark; checking the named option's actual focus
+resolved that audit false positive without changing the component. This pass
+does not certify all RTL variants, all open overlays or screen-reader speech.
 
 R51 was found by default Tab-path screening across all 66 stories in both
 themes at 320px: 132 states and 1,916 observed stops, including presentation
