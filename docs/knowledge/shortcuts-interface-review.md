@@ -31,6 +31,8 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R24 | HIGH | Layout | `src/components/dock.ts`, `stories/shortcuts/components/dock.stories.tsx` | The third availability action is outside the 190px specimen; labels need more room than the fixed-height bar allows | Pending: coordinate item sizing, label wrapping and bar/content height | A width-only correction risks replacing horizontal clipping with vertical clipping |
+| R25 | HIGH | Layout | `stories/shortcuts/components/menu.stories.tsx` | Panels up to 342px exceed the 190px specimen and hide action content | Bound example panels and permit action/hint text to wrap | Keep navigation and stateful menu actions reachable while preserving public menu defaults |
 | R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
 | R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
 | R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
@@ -44,11 +46,9 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
 | R12 | HIGH | Layout | `stories/shortcuts/components/field.stories.tsx` | Large-font URL addons consume the editable column; block-addon labels overflow | Compose existing grid/block addons below sm and inline addons from sm; wrap long block labels | Preserve native editing and all addon content without changing public shortcuts |
 | R11 | HIGH | Layout | `stories/shortcuts/components/toolbar.stories.tsx` | At 320px with a 32px default font, the vertical example has 190px available but 261px scroll width; Italic is clipped | Compose wrapping groups for the vertical example and smaller narrow button inline padding | Keep every formatting action visible or fully reachable by native focus without changing toolbar defaults |
-| R10 | HIGH | Layout | `stories/shortcuts/components/alert.stories.tsx`, `packages-integrations/storybooks/src/Specimen.tsx` | Narrow large-font action alert computes a zero-width message column and clips its action | Explicitly stack this example and wrap its action below sm; reduce framed preview padding only below sm | Keep content and keyboard action reachable without changing public alert defaults or adding universal scrolling |
-| R9 | HIGH | Layout | `stories/shortcuts/components/calendar.stories.tsx` | At 32px default font, the 554px calendar is clipped by the narrow specimen; native focus can reveal only part of a day | Bound the demo with a named keyboard scroll region and scroll focused dates fully into view | Preserve the inherently two-dimensional date grid and user font size, without changing calendar shortcuts |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R8; their implementation
+The 15-finding table omits the already-resolved R1–R10; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R24's availability screenshot at 320px/root32 shows Disabled and only part of
+Aria-disabled, with Enabled outside the frame. The bar has 188px client width
+and 290px scroll width; children measure 94/92/88px before margins. This is an
+open blocker, not approved. Its fixed-height/label interaction needs a complete
+bar/content solution rather than hiding labels or only clipping overflow.
+
+R25 measured seven menu panels at 199–342px inside a 190px specimen before the
+fix. All now have 188px client/scroll widths. In both themes at 320px/root32,
+all 17 normal Tab stops are visited with full horizontal containment and
+`outline:auto`; the native-disabled action is skipped and aria-disabled remains
+discoverable. Space toggles Show archived off, ArrowDown then Space toggles
+Show drafts on, and Home/End reach the first/last checkbox actions. The after
+screenshot shows wrapped checked-action labels with their indicator retained.
+The new guardrail failed first; the existing selected-style assertion now
+includes wrapping while still requiring its original surface, ink and weight.
+Public menu classes and roving-focus logic remain unchanged.
+At 1280px/root32 and at 320/768/1280px/root16, all seven panels also have no
+internal horizontal overflow. Full `bun run verify` passed: 10,843 tests,
+zero failures, 14,786 assertions. R24 and wider review coverage remain open.
 
 R23 reproduced a 352px side and 248px disclosure trigger in a 190px frame at
 320px/root32. All four examples now have equal 188px client/scroll widths.

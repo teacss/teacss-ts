@@ -696,7 +696,7 @@ describe("catalogue correctness", () => {
   test("navigation menus expose current pages and valid decorative separators", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
-    expect(story).toContain('const SELECTED = "bg-color:$color-accent text-color:$color-foreground font-weight:5x";');
+    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:$color-accent text-color:$color-foreground font-weight:5x";');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-drafts"/u);
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-overview"/u);
     expect(story).not.toMatch(/<ul[^>]*>[\s\S]*?<hr className=\{`menu-separator/u);
@@ -761,6 +761,13 @@ describe("catalogue correctness", () => {
     expect(story.includes("max-w:[min(16rem,calc(100cqi_-_2rem))]")).toEqual(true);
     expect(story.includes("tabIndex={0}")).toEqual(true);
     expect(story.includes("aria-label={`Tooltip placement:")).toEqual(true);
+  });
+
+  test("menu specimens bound panels and allow action text to reflow", () => {
+    const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
+    expect(story.includes("max-w:100% overflow-wrap:anywhere")).toEqual(true);
+    expect(story.match(/white-space:normal/gu)?.length).toEqual(2);
+    expect(story.includes("flex-wrap:wrap@!sm")).toEqual(true);
   });
 
   test("hero specimens bound actions and let media rows wrap", () => {
