@@ -9,11 +9,26 @@ import preview from "#.storybook/preview";
  * specimens apply it to anchors, spans and selects to show that.
  */
 const TAG = "text-color:$color-muted-foreground font-family:mono font-size:1x line-height:1x";
-const CONTROL = "control-base h:9 h:8@sm p-x:3";
+const CONTROL = "control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm";
+function CheckableDemo() {
+  const [checked, setChecked] = useState(true);
+  return (
+    <label className="hstack flex-wrap:wrap max-w:100% overflow-wrap:anywhere gap:2 min-h:8">
+      <input checked={checked} className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:$color-primary@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
+      <span>
+        Shared checkable foundation
+        <span aria-hidden="true" className="d:block text-caption">
+          {checked ? "Checked" : "Unchecked"}
+        </span>
+      </span>
+    </label>
+  );
+}
+
 function ChoiceMarkerDemo() {
   const [current, setCurrent] = useState("English");
   return (
-    <fieldset aria-label="Language choice" className="reset-fieldset hstack gap:2">
+    <fieldset aria-label="Language choice" className="reset-fieldset hstack flex-wrap:wrap max-w:100% gap:2">
       <button aria-current={current === "English" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("English")} type="button">
         English{" "}
         <span aria-hidden="true" className="choice-marker">
@@ -50,7 +65,7 @@ const rows = [
     {
       caption: "the escape hatch — :where() keeps the base size at 0-0-0, so a w:/h: utility on the svg wins",
       node: (
-        <div className="hstack gap:4">
+        <div className="hstack flex-wrap:wrap max-w:100% gap:4">
           <span className={`${CONTROL} ${tone.outline}`}>
             <SettingsIcon />
             <span className={TAG}>default</span>
@@ -92,12 +107,7 @@ const rows = [
   specimenRow("checkable-base", [
     {
       caption: "checkable-base — the shared native reset, disabled behavior and inline geometry beneath checkbox, radio and toggle",
-      node: (
-        <label className="hstack gap:2 min-h:8">
-          <input className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:$color-primary@checked`} defaultChecked type="checkbox" />
-          Shared checkable foundation
-        </label>
-      ),
+      node: <CheckableDemo />,
     },
   ]),
   specimenRow("field-base", [

@@ -31,6 +31,8 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R34 | HIGH | Layout | `stories/shortcuts/commons/control.stories.tsx` | Choice buttons and icon rows overflow narrow specimens | Bound/wrap controls and groups, use minimum heights and smaller narrow insets | Keep labels and their reserved state/icon slots visible |
+| R35 | HIGH | Accessibility | `stories/shortcuts/commons/control.stories.tsx` | The checkable primitive example uses fill colour alone to show checked state | Add visible Checked/Unchecked text alongside the native checkbox state | Make the example understandable without colour discrimination while keeping state logic outside the preset |
 | R33 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx` | Six input cells need 416px in 190px; four-cell examples also overflow | Let example cells shrink inline above a 24px floor, bound wrappers and compact the six-digit separator/gaps | Keep every digit visible without shrinking text or input height, changing sequence or adding application logic |
 | R32 | HIGH | Layout | `stories/shortcuts/components/indicator.stories.tsx` | RTL targets extend to −112/432px; hanging marks clip and cover action text | Reserve edge space, bound/wrap marks and targets, grow labels and wrap RTL rows | Preserve visible status association and logical anchoring without changing public placement rules |
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
@@ -43,12 +45,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R23 | HIGH | Layout | `stories/shortcuts/components/frame.stories.tsx` | Fixed side widths exceed the narrow frame; the disclosure trigger is clipped | Cap example sides/actions, wrap text and expose keyboard scrolling; preserve the hidden controlled node | Keep navigation, disclosure and wide-content inspection usable without adding public breakpoints |
 | R22 | HIGH | Layout | `stories/shortcuts/components/footer.stories.tsx` | Horizontal groups and centered links/copyright extend outside narrow specimens | Switch horizontal groups by container width; wrap centered links/text with smaller narrow insets | Keep all named navigation groups and text available without changing public footer defaults |
 | R21 | HIGH | Layout | `src/components/hero.ts`, `stories/shortcuts/components/hero.stories.tsx` | At 320px/root32 the hero title, description and both actions are visibly clipped | Bound the shared grid column, permit content shrinking/wrapping; examples bound actions and wrap media rows | Preserve readable content and reachable actions without losing layered backgrounds or consumer-owned direction |
-| R20 | HIGH | Layout | `stories/shortcuts/components/navbar.stories.tsx` | Narrow primary navigation overlays the brand and links in a compressed row | Stack regions below a 30rem container; preserve balanced ends above it and bound actions | Make every link readable and keyboard reachable without changing public navbar defaults |
-| R19 | HIGH | Layout | `src/components/stat.ts`, `stories/shortcuts/components/stat.stories.tsx` | Metric tracks shrink below non-wrapping content and adjacent labels/values overlap | Give implicit columns a max-content floor; examples name/focus scroll groups and reveal focused actions | Preserve distinct readable metrics and keyboard access without adding palette or runtime to the preset |
 | R28 | MEDIUM | Layout | `src/components/divider.ts` | Native vertical hr remains height zero under the reset | `divider--block` explicitly restores `height:auto` | Allow align-self stretch to render the intended vertical rule |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R18; their implementation
+The 15-finding table omits the already-resolved R1–R20; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -60,6 +60,24 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R34–R35: at 320px/root32 the second language action reached 447.73px and
+the icon row extended from −64.81px to 384.81px. The shared example control
+composition now bounds width, wraps labels, uses minimum height and reduces
+narrow inline insets; groups wrap independently. This preserves one-line
+English with its mark instead of splitting off its last letter. All nine
+control examples have no internal overflow in both themes at 320/1280px and
+root16/root32. English retains 36/32px heights at root16, 72/64px at root32.
+The checkable example exposes visible Checked/Unchecked text, hidden only
+from accessibility naming because the native checkbox already exposes state.
+Its label can wrap onto a new row rather than squeezing long words beside
+the square. Both themes pass Tab→Space selection of Chinese, with marker
+opacities 0/1; Space unchecks the native checkbox and updates visible text,
+with `outline:auto`. The press example still computes scale 0.96 during
+keyboard activation and scale/transition none under reduced-motion emulation.
+The source guardrails failed before each corresponding fix. Public control
+defaults, disabled contracts and field editing behavior remain unchanged.
+Full `bun run verify` passed: 10,848 tests, zero failures, 14,826 assertions.
 
 R33: the six-digit input row had 190px client width and 416px scroll width at
 320px/root32. Consumer examples now permit inline shrinking with a 24px floor,
