@@ -10,7 +10,7 @@ export const filterShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "m-e:2@[:where(&)_>_*:not([hidden]):where(:has(~*:not([hidden])))]",
       "overflow:hidden@[:where(&)_>_*]",
-      "transition:[opacity_300ms_ease-out,visibility_300ms_ease-out,scale_200ms_ease-out]@[:where(&)_>_*]",
+      "transition:[opacity_150ms_ease-out,visibility_150ms_ease-out]@[:where(&)_>_*]",
       "transition:none@motion-reduce@[:where(&)_>_*]",
       "transition:none@[:where(&)_>_*:focus-visible]",
       "pos:relative@[:where(&)_>_*:focus-visible]",

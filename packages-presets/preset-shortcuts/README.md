@@ -25,6 +25,8 @@ selectable. Its decorative faces still need `aria-hidden` and a named control.
 
 Checkbox marks use an undelayed 100ms opacity transition, disabled under
 reduced motion. Checked and mixed shapes change without a drawing animation.
+Filter options use 150ms opacity/visibility feedback without scale animation; keyboard
+focus and reduced motion disable the transition.
 
 For Skeleton, put sizing text inside a child and mark the decorative container
 `aria-hidden="true"`; transparent direct text can reappear in forced colors.

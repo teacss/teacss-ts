@@ -59,6 +59,10 @@ describe("component selector behavior", () => {
     expect((await declarations("filter", "transition")).includes(":where(.filter)>*:focus-visible{transition:none}")).toEqual(true);
   });
 
+  it("keeps filter pointer feedback brief and non-spatial", async () => {
+    expect((await declarations("filter", "transition")).includes(":where(.filter)>*{transition:opacity 150ms ease-out,visibility 150ms ease-out}")).toEqual(true);
+  });
+
   it("separates wrapped filter rows using the existing spacing step", async () => {
     expect(await declarations("filter", "row-gap")).toEqual([".filter{row-gap:calc(var(--spacing)*2)}"]);
   });

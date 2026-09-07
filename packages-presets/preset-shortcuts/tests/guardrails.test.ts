@@ -1034,8 +1034,7 @@ describe("catalogue correctness", () => {
     const body = shortcuts.filter ?? "";
     const transition = /transition:\[([^\]]+)\]/u.exec(body)?.[1] ?? "";
 
-    expect(transition).toContain("opacity_300ms_ease-out");
-    expect(transition).toContain("scale_200ms_ease-out");
+    expect(transition).toEqual("opacity_150ms_ease-out,visibility_150ms_ease-out");
     expect(transition).not.toMatch(/(?:width|margin|padding|border-width)_/u);
   });
 

@@ -49,7 +49,7 @@ the renewed scope.
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R71 | HIGH | Layout | `stories/shortcuts/components/mockup.stories.tsx:97` | Enlarged centered phone text exceeds the fixed display, clipping its beginning and end with no scrolling | Use a named keyboard-scrollable screen, safe centering, inherited radius and the existing inset focus modifier | Preserve the phone geometry while making all screen text and keyboard position reachable |
-| R75 | MEDIUM | UI | `packages-presets/preset-shortcuts/src/components/checkbox.ts:31` | Checked state precedes the mark by 100ms, followed by up to 300ms of shape morphing | Use only undelayed 100ms opacity, retaining reduced-motion suppression | Give frequent checkbox interactions prompt feedback without delayed drawing or geometry animation |
+| R75 | MEDIUM | UI | `packages-presets/preset-shortcuts/src/components/checkbox.ts:31`, `filter.ts:13` | Checkbox delays its mark before shape morphing; Filter options scale in and fade for 300ms after reset | Use undelayed 100ms Checkbox opacity and 150ms non-spatial Filter feedback | Keep frequent changes prompt while retaining static state, keyboard and reduced-motion cues |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 The 15-finding table omits the already-resolved R1–R43, R45–R47, R49–R53, R56, R59–R62, R65–R66 and R68–R69; their implementation
@@ -66,6 +66,27 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R75 extends to Filter: at Chromium 10% playback, clearing the button filter
+starts 300ms opacity and 200ms scale transitions; an available Svelte chip
+initially paints at scale 0.014 and opacity 0.009. The inspector speed is
+restored afterward. Public Filter now transitions only opacity/visibility at
+150ms. Hidden-state scale/width, direct ownership, multiple-selection rules,
+keyboard focus guard and reduced-motion guard are unchanged. The emitted-CSS
+regression fails before the change; all 40 component tests pass afterward
+(123 assertions). The legacy transition guard is updated to the same exact
+150ms opacity/visibility contract, retaining its layout-property exclusion;
+the combined component/guardrail run passes 168 tests (1,276 assertions).
+
+Three-engine checks in both themes and normal/reduced motion cover 12 page
+states. Pointer clear → Svelte → clear → React leaves React pressed, full
+opacity and no scale transform. Normal timing is opacity/visibility 150ms;
+reduced motion has none. Native Tab from reset reaches Svelte immediately
+with no transition. Native radio select/reset/reselect ends on React; adding
+Svelte to the checkbox group preserves all three checked values. This verifies
+selection modes and transition scope, without changing public class names or
+adding runtime behavior. Swap's separate reversal review is not implied by
+this Filter fix.
 
 Normal-motion interruption checks cover Modal and six Sheet paths in all
 three engines (21 paths, 320×950; Chromium root32 at 10% inspector playback,

@@ -28,7 +28,7 @@ Direct parts: `dropdown > dropdown-content`,
 `collapse > collapse-title > collapse-icon`, `steps > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
-Filter/menu states use direct owners; filter focus skips animation.
+Filter/menu: direct states. Filter: 150ms fade; focus/reduced motion skip it.
 Filter: overridable `gap-row:2` between rows.
 Direction follows local `dir`; step lines center in LTR/RTL.
 List content: `flex:[1_1_12ch]`; it and `field-row` use `overflow-wrap:anywhere`.

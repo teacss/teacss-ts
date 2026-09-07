@@ -619,6 +619,8 @@ CSS properties, and `corner:*` remain unchanged.
 
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.
+Filter options use 150ms opacity/visibility transitions without scale animation;
+keyboard focus and reduced motion retain their immediate-state guards.
 
 `tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
 and `pagination-ellipsis` leave text selection to the browser and
