@@ -7,7 +7,7 @@ import { presetShortcuts } from "../src";
 
 const content = `<h1>A readable heading 可读标题</h1><p>中文与 TeaCSS 2026 混排。<ruby>字<rt>zì</rt></ruby></p>
 <h2 class="font-size:20px">Consumer override</h2><ul><li>First<ul><li>Nested</li></ul></li></ul>
-<dl><dt>Measure</dt><dd>A reading dimension</dd></dl><p><code>inline()</code></p>
+<dl><dt>Measure</dt><dd class="text-wrap:pretty">A reading dimension</dd></dl><p><code>inline()</code></p>
 <pre><code>const deliberatelyLongLine = "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789";</code></pre>
 <figure><img width="960" height="480" alt="Local proportional specimen" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 480'%3E%3Crect width='960' height='480' fill='silver'/%3E%3C/svg%3E"><figcaption>Figure caption</figcaption></figure>
 <table><caption>Table caption</caption><thead><tr><th>Stage</th><th>Owner</th></tr></thead><tbody><tr><td>Review</td><td>Editor</td></tr></tbody></table>
@@ -31,6 +31,8 @@ function checkBrowser() {
   const near = (value: string, expected: number) => Math.abs(Number.parseFloat(value) - expected) < 0.01;
   check("root typography follows the 16px / 26px scale", near(style("#base").fontSize, rem) && near(style("#base").lineHeight, rem * 1.625));
   check("headings share scalable 1.4 leading", near(style("#base h1").lineHeight, rem * 2 * 1.4) && near(style("#hans h1").lineHeight, rem * 2 * 1.4) && near(style("#hant h1").lineHeight, rem * 2 * 1.4));
+  check("body uses normal wrapping while headings balance", style("#base p").textWrap === "wrap" && style("#hans p").textWrap === "wrap" && style("#hant p").textWrap === "wrap" && style("#base h1").textWrap === "balance");
+  check("consumer can opt into pretty wrapping", style("#base dd").textWrap === "pretty" && style("#hans dd").textWrap === "pretty" && style("#hant dd").textWrap === "pretty");
   check("root stays inside its frame", node("#base").getBoundingClientRect().width <= node("#base").parentElement!.clientWidth);
   check("semantic descendant utility overrides win", style("#base h2").fontSize === "20px" && style("#hans h2").fontSize === "20px");
   check("nested lists retain markers", style("#base ul ul").listStyleType === "disc");

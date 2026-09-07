@@ -34,6 +34,7 @@ it("covers semantic prose descendants at zero specificity", async () => {
 
 it("preserves the root type and reading measure using logical axes", async () => {
   const { css } = await generate("prose");
+  expect(css.includes("text-wrap:pretty;")).toEqual(false);
   expect(css.includes("inline-size:100%;max-inline-size:65ch;margin-inline:auto;")).toEqual(true);
   expect(css.includes("font-size:var(--font-size-3x);line-height:var(--line-height-4x);")).toEqual(true);
   expect(css.includes(`:where(.prose > :first-child)${exclusion}{margin-block-start:0;}`)).toEqual(true);

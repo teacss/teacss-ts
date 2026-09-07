@@ -829,6 +829,8 @@ zero-specificity semantic descendants. The `prose` root retains its theme-based
 type scale, 65ch logical reading measure and inline centering.
 All Prose headings use unitless 1.4 leading for multiline reading; utility
 overrides retain their existing precedence.
+Headings retain balanced wrapping; the root does not impose `text-wrap:pretty`
+on long-form body content. Consumers can opt into that utility explicitly.
 Standalone `prose-hans` and `prose-hant` include that baseline plus SC/TC font
 stacks and glyph preferences, Han spacing, punctuation, line breaking,
 justification, ruby placement and a 36em inline measure. All three roots use

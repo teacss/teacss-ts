@@ -384,6 +384,8 @@ description lists, inline/block code, figures, media and tables. It supplies a
 16px root type at the default theme scale, a 65ch logical reading measure and
 inline centering. Ordinary utilities can change these defaults.
 Headings use unitless 1.4 line height across all three Prose variants.
+Only headings opt into balanced wrapping; body text does not impose `pretty`.
+Use `text-wrap:pretty` explicitly for short descriptions when desired.
 
 `prose-hans` and `prose-hant` are standalone script-specific compositions, not
 owned parts or `--` modifiers. Each includes the semantic baseline and adds a

@@ -173,7 +173,7 @@ Use unique IDs and working copy handlers. Supply line numbers via `data-prefix`.
 
 `prose`: root type, centred 65ch measure; zero-specificity headings (1.4 leading),
 paragraphs, links, quotes, rules, lists, code, figures, media, captions and tables.
-Apps own colors.
+Apps own colors and body wrapping.
 
 Standalone `prose-hans` / `prose-hant` add SC/TC fonts, glyphs, Han spacing,
 punctuation, strict breaking, justification, ruby and 36em

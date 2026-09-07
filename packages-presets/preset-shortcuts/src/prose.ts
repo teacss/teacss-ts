@@ -455,7 +455,6 @@ export const proseRule: Rule<Theme> = [
         order: Number.NEGATIVE_INFINITY,
         target: "",
         declarations: {
-          "text-wrap": "pretty",
           "overflow-wrap": "anywhere",
           "inline-size": "100%",
           "max-inline-size": "65ch",
