@@ -67,6 +67,33 @@ and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Verification
 
+Normal-motion interruption checks cover Modal and six Sheet paths in all
+three engines (21 paths, 320×950; Chromium root32 at 10% inspector playback,
+Firefox/WebKit root16 at normal speed). Enter opens the native dialog; two
+animation frames later every sample still has one or three running
+transitions and opacity strictly between 0 and 1. Escape interrupts that
+entry, returns focus to the trigger, then Enter reopens before waiting for
+settlement. All final states are open, opacity 1, zero/no translation and
+focus inside the dialog. A final Escape settles to closed/non-visible for
+all paths. Chromium playback speed is restored in the harness's finally
+block. The RTL safe-area variant enters from the negative inline direction,
+while ordinary inline-end enters from the positive direction. No additional
+state machine, longer delay or animation library is justified by these
+checks. They establish native retargeting and settled state, not every frame's
+optical smoothness; other control/disclosure reversals remain separate.
+
+The next nine control paths cover native Toggle, grid Collapse and standalone
+native collapse-motion in the same three engines. Space reverses the state
+while one/four transitions are still running, then Space returns it to the
+original state with focus retained. Toggle and grid Collapse restore their
+original height. The first Chromium native-height reading was premature:
+`getAnimations()` was momentarily empty before the next style update, yielding
+264.83px instead of the closed 210px. A two-frame synchronization before and
+after the animation wait confirms 210px and hidden details content; Firefox
+and WebKit likewise return to 58px. This is a harness timing correction, not
+a product fix. These checks preserve capability-gated native height animation
+rather than introducing a scripted height controller.
+
 The renewed reduced-motion scan covers all 66 current stories in Chromium,
 Firefox and WebKit at 320px (198 initial states; Chromium root32, the other
 engines root16). It uses display/visibility checks on elements and applicable before/after,
