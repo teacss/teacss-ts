@@ -1205,7 +1205,9 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
 
     expect(story).toContain('accept="image/png,image/jpeg"');
-    expect(story).toContain('<input className="dropzone-input" type="file" />');
+    expect(story.includes("onChange={(event) => setFileName(event.currentTarget.files?.[0]?.name ?? null)}")).toEqual(true);
+    expect(story.includes('{fileName ?? "No file selected"}')).toEqual(true);
+    expect(story.includes("release-notes.pdf")).toEqual(false);
     expect(story).toContain('<input className="dropzone-input" disabled type="file" />');
     expect(story).not.toMatch(/<input aria-label="(?:Upload release artifact|Disabled upload)" className="dropzone-input"/u);
   });

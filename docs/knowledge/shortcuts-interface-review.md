@@ -22,23 +22,23 @@ uninspected current surfaces remain pending, not implicitly clear.
 | --- | --- | --- |
 | Accessibility | 132-state default Tab-path screening; six widget families in both themes with native keys; targeted motion, ownership, scroll and native-popup checks | Filter focus entrance corrected in R51; inspected composite paths pass; remaining open-state and screen-reader coverage is incomplete |
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
-| Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
+| Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
 | Colors | 132 initial text scans plus 132 native-field states, select arrows/picker, layered hero, captions, source previews and label roles | R6–R8 and R48–R49 corrected; remaining non-text contrast and body-role checks pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
 ### Findings
 
-Current renewed-scope coverage remains incomplete. R53 is now fixed and
+Current renewed-scope coverage remains incomplete. R54 is now fixed and
 verified below; the historical approval does not apply to the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R41 | HIGH | Layout | `stories/shortcuts/components/carousel.stories.tsx` | Narrow horizontal controls occupy the same area as slide labels | Place controls below the track below an 18rem container width; retain wide edge placement | Preserve visible content and separate hit targets without altering public carousel positioning |
 | R40 | HIGH | Layout | `stories/shortcuts/commons/layout.stories.tsx` | Foundation rows need 232px inside 188px; scroll examples lack explicit names/focus entries | Wrap the foundation tiles, bound their text and expose named focusable scroll regions with instructions | Keep ordinary labels contained while preserving the intentional scrolling demonstrations |
-| R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
 | R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
@@ -51,7 +51,7 @@ verified below; the historical approval does not apply to the renewed scope.
 | R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R38; their implementation
+The 15-finding table omits the already-resolved R1–R39; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -64,6 +64,28 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R54 was found while classifying remaining selection restrictions. The native
+Dropzone input had zero files while its visible selection said release-notes.pdf;
+choosing `/tmp/shortcuts-audit-notes.txt` changed the native file list but not
+the label. A small story-owned state now tracks the first native file name and
+the empty state. The decorative upload icon is explicitly aria-hidden. The
+selection remains aria-hidden as a duplicate of the native file value, keeping
+the wrapping label's accessible name stable instead of appending the file name.
+No upload endpoint, custom file-picker behavior or public CSS changed.
+
+The expanded guardrail failed before the fix; all 117 guardrail tests now pass.
+At 320px in both themes, Playwright setInputFiles verifies empty → selected →
+cleared states. The accessibility snapshot retains the visible picker name
+“Drop a file here or choose one”; selected-state screenshots were inspected.
+This checks the native file list and rendered feedback, not OS-picker cancel,
+drag-and-drop event delivery or screen-reader announcement timing. Selection
+restrictions on native input overlays, stacked Swap faces and decorative marks
+remain separately classified work; no blanket removal was inferred from this fix.
+A long hyphenated file name wraps within the 204px selection column at 320px
+(client and scroll widths both 204px). Full `bun run verify` passes 10,858
+tests with zero failures after correcting the new test's quote formatting
+(`/tmp/dropzone-state-verify-final.log`).
 
 R53 expands the open-state check from the primary Dropdown example to all six
 interactive details examples. At 320px in both themes, native Tab into default,

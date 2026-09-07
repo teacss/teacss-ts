@@ -1,8 +1,26 @@
 import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { CloudUploadIcon } from "lucide-react";
+import { useState } from "react";
 import preview from "#.storybook/preview";
 
 const BUTTON = "bg-color:$color-muted@[&::file-selector-button] text-color:$color-foreground@[&::file-selector-button] border-color:$color-border@[&::file-selector-button]";
+
+function DropzoneDemo() {
+  const [fileName, setFileName] = useState<string | null>(null);
+
+  return (
+    <label className={`dropzone border-color:$color-border bg-color:$color-card text-color:$color-card-foreground w:[24rem] max-w:100%`}>
+      <input className="dropzone-input" onChange={(event) => setFileName(event.currentTarget.files?.[0]?.name ?? null)} type="file" />
+      <span className="dropzone-content">
+        <CloudUploadIcon aria-hidden="true" className="w:6 h:6" />
+        Drop a file here or choose one
+        <span aria-hidden="true" className={`dropzone-selection ${tone.muted}`} dir="auto">
+          {fileName ?? "No file selected"}
+        </span>
+      </span>
+    </label>
+  );
+}
 
 const rows = [
   specimenRow("file-input", [
@@ -24,18 +42,7 @@ const rows = [
   specimenRow("dropzone", [
     {
       caption: "dropzone · dropzone-input · dropzone-content — visible text labels the native picker",
-      node: (
-        <label className={`dropzone border-color:$color-border bg-color:$color-card text-color:$color-card-foreground w:[24rem] max-w:100%`}>
-          <input className="dropzone-input" type="file" />
-          <span className="dropzone-content">
-            <CloudUploadIcon className="w:6 h:6" />
-            Drop a file here or choose one
-            <span aria-hidden="true" className={`dropzone-selection ${tone.muted}`} dir="auto">
-              release-notes.pdf
-            </span>
-          </span>
-        </label>
-      ),
+      node: <DropzoneDemo />,
     },
     {
       caption: "disabled nested input — unavailable dropzone state",
