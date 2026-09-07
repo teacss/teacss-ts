@@ -51,6 +51,10 @@ describe("component selector behavior", () => {
     expect((await declarations("filter", "transition")).includes(":where(.filter)>*:focus-visible{transition:none}")).toEqual(true);
   });
 
+  it("separates wrapped filter rows using the existing spacing step", async () => {
+    expect(await declarations("filter", "row-gap")).toEqual([".filter{row-gap:calc(var(--spacing)*2)}"]);
+  });
+
   it("does not suppress text selection on navigation and action compositions", async () => {
     expect(await declarations("listbox-option", "user-select")).toEqual([]);
     expect(await declarations("tab", "user-select")).toEqual([]);

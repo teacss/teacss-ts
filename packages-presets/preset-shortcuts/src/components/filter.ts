@@ -6,6 +6,7 @@ export const filterShortcuts: CustomShortcut[] = [
     [
       "hstack",
       "flex-wrap:wrap",
+      "gap-row:2",
       "min-inline-size:0",
       "m-e:2@[:where(&)_>_*:not([hidden]):where(:has(~*:not([hidden])))]",
       "overflow:hidden@[:where(&)_>_*]",

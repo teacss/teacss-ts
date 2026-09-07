@@ -782,6 +782,8 @@ Outer modifiers do not change nested components' layout or state. Directional
 decorations and motion use the subject's resolved direction, including self
 and nested `dir` overrides.
 Filter collapse and reset visibility read only directly owned choices; its
+wrapped rows use `gap-row:2`, matching the existing inline spacing step. Ordinary
+`gap-row:` utilities override that row spacing without changing collapse behavior. Its
 keyboard focus guard reads direct controls. A focused option skips its entrance
 transition so its native ring is immediately visible. Wrapped inputs and nested filters
 do not drive outer selection. Keep `filter-reset` directly inside `filter`

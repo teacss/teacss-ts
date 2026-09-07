@@ -48,11 +48,11 @@ the renewed scope.
 | R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
-| R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
 | R68 | MEDIUM | Accessibility | `stories/shortcuts/components/breadcrumb.stories.tsx:55`, `avatar.stories.tsx:116`, `color-input.stories.tsx:43`, `field.stories.tsx:34`, `indicator.stories.tsx:101`, `select.stories.tsx:32`, `toolbar.stories.tsx:14`, `tree.stories.tsx:66`, `tooltip.stories.tsx:63` | Arabic specimens inherit the English document language even when direction is RTL | Declare Arabic on the relevant text/control or wholly Arabic subtree; keep English names and descriptions outside that language scope | Direction determines layout, not pronunciation; consumer markup must supply language rather than expecting CSS classes to do so |
+| R69 | LOW | Layout | `packages-presets/preset-shortcuts/src/components/filter.ts:8` | Wrapping Filter chips have no row gap; at root32 and 320px their 72px-high borders touch across rows | Add `gap-row:2`, using the existing inline spacing step; retain ordinary utility overrides | Keep individual wrapped choices visually distinct without changing single-line sizing, palette or selection behavior |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R62 and R65; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R61–R62 and R65; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,34 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R69 is grounded in root32/320px Filter geometry: Svelte ends at y=438.515625
+and Vue starts at that same coordinate; Vue ends exactly where React starts.
+The public `filter` now uses `gap-row:2`, matching its existing inline spacing.
+The emitted-CSS regression failed before implementation, then passes with the
+other component behavior tests (36 tests, 117 assertions). README, the current
+v00 contract and the external-user preset guide record the new default.
+The final browser harness covers 32 states: Chromium, Firefox, WebKit and
+Chromium root32, light/dark, normal/forced colors and 320/1280px. All 120
+measured inter-row gaps match the spacing step (8px at root16, 16px at root32).
+Tab entry reveals choices, native selection retains Vue plus reset after focus
+leaves, button reset clears pressed state, focus is visible after Tab return,
+and document overflow is zero. A separate fixture using the actual generated
+CSS measures default 8px and an ordinary `filter gap-row:0` override at 0px.
+
+An initial WebKit check measured expansion after ArrowRight rather than Tab
+entry. WebKit changes native radio focus without matching `:focus-visible`
+after ArrowRight; an unstyled three-radio fixture reproduces this after genuine
+Tab/Space entry. The final harness separates Tab reveal from selection and
+blur checks instead of changing the public focus guard or adding keyboard JS.
+This browser behavior remains documented, not claimed fixed by row spacing.
+Root32 is not browser zoom; forced-color emulation is not OS certification.
+The first full gate caught the external guide exceeding its existing aggregate
+size limit. Redundant wording on the same preset page was shortened; the limit
+and its assertions were retained. The primary guide total is 99,983 bytes,
+below 100,000, and its focused suite passes 20 tests and 125 assertions.
+Final `bun run verify` passes: 10,878 tests, zero failures and 14,956 assertions
+across 364 files. All five audit-owned browser sessions were closed.
 
 Filter and Toolbar extend R67. Chromium forced colors makes checked Vue/React
 and unchecked Svelte identical (black text, white background, 1px black border,

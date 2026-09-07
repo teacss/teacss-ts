@@ -11,7 +11,7 @@ Enable only needed presets.
 @teacss;
 ```
 
-Enable both. Swap excludes inactive faces from text selection, not visible ones.
+Enable both. Swap allows visible text selection, excluding inactive faces.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.
@@ -20,7 +20,7 @@ modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
 
-Singulars name families; plurals compose instances. Keep the `shortcuts` name.
+Singulars name families; plurals compose instances.
 
 Apps own palette/content/interaction. Separate motion/layout; opt into changed defaults.
 
@@ -30,6 +30,7 @@ Keep parts directly owned: `dropdown > dropdown-content`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
 Filter/menu states use direct owners; filter focus skips animation.
+Filter: overridable `gap-row:2` between rows.
 Direction uses the subject's `dir`. Vertical step lines center in LTR/RTL.
 Table pinning: `table > section > tr > cell`; borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
