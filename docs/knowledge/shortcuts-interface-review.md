@@ -86,8 +86,22 @@ value/fill; loading glyph animations are disabled while status names remain.
 All documents fit horizontally. Forced-color track and fill remain distinct;
 this is browser emulation evidence, not OS high-contrast certification.
 
-Remaining clipping classification includes scrollable Tabs/Toolbar labels and
-Tooltip's static placement diagrams. Dynamic open-state color and broader
+The remaining static Tooltip clipping candidates are keyboard-reachable:
+at Chromium root32/320×950 in both themes, Shift+Tab then Tab enters each
+named placement region with a visible native outline. Settled ArrowLeft
+scrolls `tip-start` from 267 to 147; ArrowRight scrolls `tip-end` from 267 to
+347 and RTL `tip-rtl-start` from -267 to -147. All three complete bubbles fit
+inside their scrollport afterward (six checked states). Light/dark screenshots
+confirm readable text and the focused region perimeter. The diagram preserves
+the spatial relation between trigger and bubble, so replacing it with a
+reflowing column or shrinking its text is unwarranted. This is static-diagram
+evidence, separate from the live hover/focus/Escape tests below.
+
+Tabs/Toolbar clipping candidates correspond to the 50-state keyboard
+follow-up below. Current Tabs still calls nearest-edge `scrollIntoView` after
+selection; subsequent Toolbar edits add language and selected underlines,
+not different scrolling ownership. No new source fix is indicated by those
+initial offscreen labels. Dynamic open-state color and broader
 typography/motion evidence still require consolidation before full approval.
 
 R73 follows the Select long-value/open-state classification. In the root32,
