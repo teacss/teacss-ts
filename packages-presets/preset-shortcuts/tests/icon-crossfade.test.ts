@@ -11,7 +11,8 @@ test("icon-crossfade offers motion-safe icon transitions without states, size or
   expect(css.includes("flex-shrink:0")).toEqual(true);
   expect(css.includes("pointer-events:none")).toEqual(true);
   expect(css.includes("@media (prefers-reduced-motion: no-preference)")).toEqual(true);
-  expect(css.includes("transition-property:opacity,scale")).toEqual(true);
+  expect(css.includes("transition-property:opacity,filter,scale")).toEqual(true);
+  expect(css.includes("filter:blur")).toEqual(false);
   expect(css.includes("transition-duration:300ms")).toEqual(true);
   expect(css.includes("opacity:0")).toEqual(false);
   expect(css.includes("scale:")).toEqual(false);

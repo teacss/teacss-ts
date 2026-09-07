@@ -11,8 +11,8 @@ function CrossfadeDemo() {
   return (
     <button aria-pressed={complete} className={`btn ${tone.outline}`} onClick={() => setComplete(!complete)} type="button">
       <span aria-hidden="true" className="d:inline-grid">
-        <CircleIcon className={`${ICON} ${complete ? "opacity:0 scale:75@motion-safe" : "opacity:100 scale:100@motion-safe"}`} />
-        <CheckIcon className={`${ICON} ${complete ? "opacity:100 scale:100@motion-safe" : "opacity:0 scale:75@motion-safe"}`} />
+        <CircleIcon className={`${ICON} ${complete ? "opacity:0 scale:25@motion-safe filter:[blur(4px)]@motion-safe" : "opacity:100 scale:100@motion-safe filter:[blur(0px)]@motion-safe"}`} />
+        <CheckIcon className={`${ICON} ${complete ? "opacity:100 scale:100@motion-safe filter:[blur(0px)]@motion-safe" : "opacity:0 scale:25@motion-safe filter:[blur(4px)]@motion-safe"}`} />
       </span>
       Completed
     </button>
@@ -20,7 +20,7 @@ function CrossfadeDemo() {
 }
 
 const rows = [
-  specimenRow("independent icon transition", [{ caption: "icon-crossfade — Consumer-owned stacking, size and state. Opacity/scale transition only when motion is allowed; reduced motion changes state instantly.", node: <CrossfadeDemo /> }]),
+  specimenRow("independent icon transition", [{ caption: "icon-crossfade — Consumer-owned stacking, size and state. Opacity, blur and scale transition only when motion is allowed; reduced motion changes state instantly.", node: <CrossfadeDemo /> }]),
   specimenRow("properties", [
     {
       caption: "transition-none · transition-all · transition-colors · transition-opacity · transition-shadow · transition-transform",

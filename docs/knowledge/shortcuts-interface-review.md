@@ -1,5 +1,61 @@
 # Shortcuts interface review
 
+## 2026-09-07 renewed full-package optimization — in progress
+
+The new request covers all current Shortcuts code, not only the previous
+review's 62 stories. Current inventory: 71 source files and 66 Storybook
+exports. The historical approval below is evidence for its recorded revision,
+not approval of the renewed scope. No public renames, palette defaults or new
+dependencies are implied by this optimization.
+
+Work proceeds through commons and shared contracts; controls and stateful
+components; overlays/navigation; content/layout/prose; then package-wide
+regressions and rendered verification. Every group must be checked against
+TeaCSS ownership, predictable syntax, utility overrides, nested scope, hidden
+states, keyboard use, narrow layout and the six better-interface domains.
+Previously recorded checks will be revalidated where current code differs;
+uninspected current surfaces remain pending, not implicitly clear.
+
+### Current coverage
+
+| Domain | Evidence inspected in this round | Result |
+| --- | --- | --- |
+| Accessibility | Crossfade native button, decorative SVGs, motion-safe selectors | Reduced-motion generation preserved; runtime emulation pending |
+| Layout | Crossfade shared grid slot and fixed icon dimensions | 20px slot retained; 320px viewport has no page overflow |
+| Writing | Transition specimen caption and API description | Caption updated to include blur |
+| Typography | Transition specimen's existing btn typography | No typography change; package-wide review pending |
+| Colors | No palette declarations added to the shortcut | Rendered color review pending; not a contrast pass |
+| UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
+
+### Findings
+
+| # | Severity | Domain | Location | Before | After | Why |
+| --- | --- | --- | --- | --- | --- | --- |
+| R1 | LOW | UI | `src/commons/transition.ts:4`, `stories/shortcuts/commons/transition.stories.tsx:16` | Icon transition omits filter; demo shrinks to 75% | Add filter to explicit transition properties; demo uses 25% scale and 4px blur for the hidden state | Matches better-ui's contextual icon pattern without owning consumer state or adding a motion dependency |
+
+Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
+
+### Considered but rejected
+
+| Location | Candidate | Rejected because |
+| --- | --- | --- |
+| commons/transition | Remove transition-all from the public API | It is an explicit consumer utility; removing it silently breaks callers. Audit component usages instead. |
+| icon-crossfade | Bake hidden/visible states and palette into the shortcut | It is an independent transition fragment, not a state machine; consumer ownership is part of TeaCSS's contract. |
+
+### Verification
+
+R1's emitted-CSS test failed before implementation. Afterwards the focused
+icon-crossfade and published-skill checks passed: 21 tests, zero failures.
+Browser Tab/Space toggled pressed state with native `outline:auto`; the hidden
+icon reports opacity 0, scale 0.25 and blur(4px), and the visible icon opacity 1,
+scale 1 and blur(0px). The 20px layout slot remains stable, 320px page width
+does not overflow, and the fresh page has no warning/error logs.
+Full `bun run verify` passed: 10,819 tests, zero failures. Reduced-motion OS
+emulation and a slow-motion replay have not been performed in this slice.
+Whole-package completion remains unproven until the current inventory and
+runtime states have been reviewed. The rest of this document is the historical
+2026-09-06 report.
+
 ## Scope and Coverage
 
 Full review requested on 2026-09-06. Scope: every file in `packages-presets/preset-shortcuts`,

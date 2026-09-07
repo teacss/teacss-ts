@@ -63,7 +63,7 @@ base and `@sm` dimensions when resizing. CSS cannot implement ARIA disabling.
 `reset-fieldset` resets group box spacing/borders, not values or semantics.
 Keep `fieldset`/`legend`; disabled inheritance stays native.
 
-`icon-crossfade`: motion-safe opacity/scale transitions. Supply size, stacking,
+`icon-crossfade`: motion-safe opacity/filter/scale transitions. Supply size, stacking,
 states and control labels; hide decorative icons. Gate scale poses with `@motion-safe`.
 
 `dropdown-panel` accepts either `dropdown-panel--popover` (native `popover`,

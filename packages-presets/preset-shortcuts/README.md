@@ -165,7 +165,7 @@ behavior remain native. This is a visual reset, not a form-value reset; style th
 legend and spacing between controls separately.
 
 `icon-crossfade` supplies a non-shrinking, non-interactive icon layer with 300ms
-opacity/scale transitions only under `motion-safe`. Consumers supply icon size,
+opacity/filter/scale transitions only under `motion-safe`. Consumers supply icon size,
 stacking and state values; gate scale poses with `@motion-safe` too. Put accessible
 names/state on the controlling button and hide decorative icon stacks from AT.
 It does not read copied/error/theme attributes or replace the existing `swap` API.

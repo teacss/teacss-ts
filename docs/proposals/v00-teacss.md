@@ -622,8 +622,8 @@ logical minimum size. It leaves legend presentation, disabled inheritance,
 control state and form submission semantics to native HTML; it is not a value reset.
 
 Commons exposes `icon-crossfade`: non-shrinking, non-interactive flex presentation
-with 300ms opacity/scale transitions only under `motion-safe`. It owns no icon
-size, stacking, opacity/scale state, palette or runtime attributes. Existing Swap
+with 300ms opacity/filter/scale transitions only under `motion-safe`. It owns no icon
+size, stacking, opacity/filter/scale state, palette or runtime attributes. Existing Swap
 behavior is unchanged; consuming controls own names and state semantics.
 
 `dropdown-panel--popover` requires `dropdown-panel` on the same element, resets
