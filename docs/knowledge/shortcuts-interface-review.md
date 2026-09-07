@@ -35,7 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
-| R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5`, `steps.stories.tsx:7` | Forced colors erase selected Join, Pagination and Steps color cues, leaving their markers visually identical to siblings | Underline pressed Join and forced-color current-page labels; add visible Current text to the current step, localized in the Arabic example | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
+| R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5`, `steps.stories.tsx:7`, `filter.stories.tsx:6`, `toolbar.stories.tsx:6` | Forced colors erase selected Join, Pagination, Steps, Filter and Toolbar color cues, leaving their markers visually identical to siblings | Underline pressed Join/Filter/Toolbar labels, checked native Filter labels and forced-color current-page labels; add localized visible Current text to the current step | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
 | R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
 | R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
 | R57 | HIGH | Accessibility | `stories/shortcuts/components/status.stories.tsx:7` | Colored status dots expose names only to assistive technology | Add visible state labels; hide redundant decorative dots from assistive technology | Make meaning available without color perception, including replica and avatar examples |
@@ -60,12 +60,40 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Location | Candidate | Rejected because |
 | --- | --- | --- |
 | commons/transition | Remove transition-all from the public API | It is an explicit consumer utility; removing it silently breaks callers. Audit component usages instead. |
-| Tabs/Listbox | Add the same forced-color underline to every selectable widget | Tabs retain their 2px selected bottom edge versus 1px siblings; Listbox retains its 500 selected weight versus 400. Source, computed styles and screenshots show these cues surviving. The confirmed identical-state failure is in Join/Pagination, not every selected control. |
+| Tabs/Listbox/Menu | Add the same forced-color underline to every selectable widget | Tabs retain their 2px selected bottom edge versus 1px siblings; Listbox and Menu retain selected weight 500 versus 400, and Menu checkbox actions retain a visible checkmark. Source, computed styles and screenshots support these cues; the identical-state failure is not universal. |
 | toolbar/menu examples | Add toolbar/menu roles to ordinary groups and navigation lists | Toolbar explicitly demonstrates native fieldset/buttons with Tab; only the Archive filters menu claims composite semantics. A styling class alone does not warrant a different keyboard model. |
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+Filter and Toolbar extend R67. Chromium forced colors makes checked Vue/React
+and unchecked Svelte identical (black text, white background, 1px black border,
+weight 500); pressed Toolbar buttons likewise lose their local state cue after
+focus moves. The consumer examples now underline checked native Filter labels
+through `decoration-line:underline@checked@::after`, and pressed button labels
+through `decoration-line:underline@aria-pressed`. This retains non-color cues
+in ordinary themes too. Reset geometry, focus-reveal behavior, native values
+and public Filter/Toolbar definitions are unchanged. Both new regression tests
+failed before implementation; `bun test stories/shortcuts/navigation-selection.test.ts
+packages-presets/preset-shortcuts/tests/guardrails.test.ts` then passes 128 tests
+and 1,154 assertions.
+
+The Filter/Toolbar/Menu harness completes 96 family states across Chromium,
+Firefox, WebKit and Chromium root32, each at 320/1280px in light/dark and
+normal/forced colors. Radio Space/ArrowRight selects Vue; button Tab/Space
+selects React. Multi-select Space removes and restores Vue's underline, which
+persists after focus moves to React; unchecked Svelte remains undecorated.
+All five Toolbar groups, including RTL, vertical, narrow and nested examples,
+retain only the pressed button's underline after Tab. Menu ArrowDown/Space and
+ArrowUp/Space move its checkmark with checked state, keep one tab stop, and
+retain current navigation weight 500 versus 400; no Menu change is needed.
+All sampled focus checks pass and document overflow is zero. Screenshots
+confirm forced-color chip cues, wrapped large-text chips and RTL Toolbar marks.
+Root32 is enlarged default text, not zoom; forced-color emulation does not
+establish actual OS high-contrast or screen-reader compatibility.
+Full `bun run verify` passes with 10,877 tests, zero failures and 14,955
+assertions across 364 files. All four audit-owned browser sessions were closed.
 
 R68 audits all Arabic-script occurrences in the component stories. Nine families
 needed language annotations; Steps already declares Arabic after R67. Wholly

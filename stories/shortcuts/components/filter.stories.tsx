@@ -3,11 +3,11 @@ import { useState } from "react";
 import preview from "#.storybook/preview";
 
 /** Radio chips use their accessible name as visible generated content. */
-const CHIP = "btn appearance:none content:[attr(aria-label)]@::after border-color:$color-border bg-color:$color-background text-color:$color-foreground bg-color:$color-primary@checked border-color:transparent@checked text-color:$color-primary-foreground@checked";
+const CHIP = "btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after border-color:$color-border bg-color:$color-background text-color:$color-foreground bg-color:$color-primary@checked border-color:transparent@checked text-color:$color-primary-foreground@checked";
 const RESET = "btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after border-color:$color-border bg-color:$color-background text-color:$color-foreground";
 const NATIVE_RESET = "btn aspect-ratio:square p-x:0 border-color:$color-border bg-color:$color-background text-color:$color-foreground";
 const WRAPPED = "btn border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const BUTTON_CHIP = "btn min-w:9 min-w:8@sm p-x:2 border-color:$color-border bg-color:$color-background text-color:$color-foreground bg-color:$color-primary@aria-pressed border-color:transparent@aria-pressed text-color:$color-primary-foreground@aria-pressed";
+const BUTTON_CHIP = "btn min-w:9 min-w:8@sm p-x:2 decoration-line:underline@aria-pressed border-color:$color-border bg-color:$color-background text-color:$color-foreground bg-color:$color-primary@aria-pressed border-color:transparent@aria-pressed text-color:$color-primary-foreground@aria-pressed";
 const GROUP = "m:0 p:0 border-width:0 min-inline-size:0";
 const FRAMEWORK_OPTIONS = ["Svelte", "Vue", "React"] as const;
 

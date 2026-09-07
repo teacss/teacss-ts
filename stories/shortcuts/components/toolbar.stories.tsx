@@ -3,7 +3,7 @@ import { useState } from "react";
 import preview from "#.storybook/preview";
 
 const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const CONTROL = `btn ${SURFACE} bg-color:$color-secondary@aria-pressed p-x:1@max-sm`;
+const CONTROL = `btn ${SURFACE} bg-color:$color-secondary@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
 
 function Formatting({ title, vertical = false, rtl = false, narrow = false }: { title: string; vertical?: boolean; rtl?: boolean; narrow?: boolean }) {
   const [bold, setBold] = useState(false);
