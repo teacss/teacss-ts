@@ -21,7 +21,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
-| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 Firefox root16 states across 66 stories | No document overflow in tested states; local-scroll, clipping and long-text classification remain incomplete |
+| Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories | No document overflow in tested states; local-scroll, clipping and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; targeted forced-color and layered-Hero rendering | R63 corrects continuous reading in Prose/Site; inspected core and additional marks pass; other non-text/open-state and text-role classification remain incomplete |
@@ -35,6 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
 | R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
 | R57 | HIGH | Accessibility | `stories/shortcuts/components/status.stories.tsx:7` | Colored status dots expose names only to assistive technology | Add visible state labels; hide redundant decorative dots from assistive technology | Make meaning available without color perception, including replica and avatar examples |
 | R58 | HIGH | Colors | `stories/shortcuts/components/meter.stories.tsx:17`, `progress.stories.tsx:5` | Forced colors erase track/fill distinctions | Pair Canvas tracks and CanvasText outlines/fills in the consumer examples | Keep values visually discernible without adding a palette to public shortcuts |
@@ -42,17 +43,16 @@ the renewed scope.
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
+| R65 | MEDIUM | Layout | `stories/shortcuts/components/range.stories.tsx:57` | The tick row shrink-wraps to 56px, leaving all five labels clustered at the start of a 264px slider | Pending: make the consumer tick row span the available slider width and verify value alignment | Restore the demonstrated relationship between positions and values; this is separate from the public focus fix |
 | R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R61 | MEDIUM | Layout | `stories/shortcuts/_prose/ProseChineseDemo.tsx:68` | Vertical-rl text starts scrolled to its left end, with the title outside the right edge | Start the scroll container at its RTL origin while keeping the article's inline direction LTR | Show the beginning of the passage first without reversing glyph flow or adding scroll-state JavaScript |
 | R62 | MEDIUM | Layout | `packages-integrations/storybooks/src/Specimen.tsx:24`, `stories/shortcuts/_prose/ProseDemo.tsx:21` | At root32 and 320px, nested example padding leaves a 126px article and approximately 62px of list text | Bound inline gutters by 4% of their containing width, retaining original rem caps and block spacing | Restore usable reading width without reducing the user's font size or changing public Prose defaults |
-| R52 | MEDIUM | UI | `stories/shortcuts/components/toolbar.stories.tsx:32` | Underline changes aria-pressed but the preview stays undecorated because text-decoration-line: is unsupported | Use the supported decoration-line:underline / decoration-line:none tokens | Make the formatting demonstration's visible result agree with its control state without adding a public alias |
 | R53 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:109` and four sibling disclosure examples | Only the primary live example closes on Escape; five interactive variants retain their panel and content focus | Attach the existing closeDropdownOnEscape handler to all six details examples | Make keyboard dismissal consistent across placement, scrolling and default demonstrations while keeping JavaScript consumer-owned |
-| R56 | MEDIUM | Accessibility | `stories/shortcuts/components/dropdown.stories.tsx:21` | Floating panel ignores Escape while focus remains on its trigger | Handle Escape on the shared trigger/panel owner, only when open | Cover dismissal immediately after keyboard opening, not only after entering the panel |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46 and R49–R51; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R52 and R56; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,50 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Toggle/Rating/Range examples | Replace native forced-color fallbacks or repaint their marks | Inspected native fallbacks, custom thumb borders and SVG marks remain visible; 88 normal-theme mark/boundary pairs meet 3:1 and APCA 30. Native range paint is judged separately from unsupported vendor pseudo-element style readings. |
 
 ### Verification
+
+WebKit 26.5 follow-up covers 66 stories in light/dark at 320px/root16:
+132 states without document-level horizontal overflow. Twelve initial
+Toggle/Rating/Range states and 88 normal-theme mark/boundary pairs pass the
+same checks described below. Forced-color emulation activates fallback CSS,
+but does not remap the author palette as Chromium/Firefox do; this is not
+actual Safari/iOS or OS high-contrast validation.
+
+All 14 normal-motion Modal/Sheet paths open with Enter, close with Escape,
+fit 320×850, and restore trigger focus. Invalid Modal submission retains the
+dialog and focuses the name input. A Tab stage reports BODY while the document
+loses focus; a bare native dialog reproduces it without focusing background
+controls. No custom focus manager was added for this engine behavior.
+
+WebKit vertical Range increases with Up and decreases with Down, but Home
+selects 100 and End selects 0. The bare vertical-lr/direction:rtl native input
+reproduces these endpoints and its dark track painting. Native keyboard and
+paint remain browser-owned; these differences are not silently normalized.
+The independent invisible-focus defect is fixed in R64: native Tab entry now
+paints a 2px solid perimeter with a 2px offset. The emitted-CSS regression
+failed before implementation and all 35 component-behavior tests now pass.
+Package build and all 20 published-guide checks pass. Browser/current outline
+color is preserved, including Chromium's native focus color; no palette or
+JavaScript was added to the preset.
+
+R64 follow-up covers all seven focusable ranges in three engines, two themes
+and normal/forced colors (84 focused states). Tab followed by Shift+Tab enters
+each target; Right changes enabled values and leaves ARIA-disabled at 30.
+All inspected computed outlines are solid 2px with 2px offset; centered
+perimeters fit 320×850. Screenshots confirm horizontal/vertical and disabled
+perimeters. The first Firefox Shift+Tab-then-Tab attempt left the document at
+its first control; it was not counted as a successful entry.
+
+The first color audit found the focused ARIA-disabled Chromium light outline
+at 2.982:1 after whole-control opacity. Range now restores full opacity under
+focus-visible. Recomputed outline/adjacent-surface pairs, including native
+alpha and forced-color remapping, have minima 5.985:1 and APCA 70.981 across
+all 84 states. This validates the supplied flat examples, not arbitrary app
+backgrounds. R65 remains a separate confirmed example-layout issue.
+Full repository verification after the focused-opacity change passes:
+10,871 tests, zero failures, 14,920 assertions across 363 files, plus build,
+lint, types, packaging, examples and guide checks. Storybook briefly displays
+module-reload errors while the gate rebuilds dist; visual checks are repeated
+after the build rather than counting error-overlay screenshots as passing.
 
 Firefox follow-up uses an isolated Playwright Firefox 155.0 runtime/profile;
 the missing browser was installed into the Playwright cache, not as a project

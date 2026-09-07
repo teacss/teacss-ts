@@ -1,6 +1,6 @@
 # Optional Presets
 
-Enable only needed presets. Shortcuts provides CSS structure, not JavaScript.
+Enable only needed presets.
 
 ## Structural shortcuts
 
@@ -36,6 +36,8 @@ Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.
 
 `focus-proxy` outlines direct native-input keyboard focus; dropzone/swap/toggle include it.
+`range`: native behavior; focus restores opacity, solid 2px outline/offset.
+Verify its browser/current color against the full unclipped perimeter.
 `overlay-bounds` bounds viewport and scrolling. Popovers try side, flip, then
 `span-all` (may overlap triggers). `floating-label` stays visible/unscaled;
 associate it and match the input background.
@@ -102,8 +104,7 @@ only when supported and motion-safe; never combine with `collapse`/`collapse-fol
 `--block-end` appended. Inline edges mirror in RTL. Keep DOM/tab order and
 native focus; use a div for interactive addons. Override root via `p:2@[.input-shell&]`.
 
-Prefer native controls; apps own labels, ARIA and keyboard/state logic.
-Overlay bounds provide neither collision avoidance nor initial/return focus.
+Overlay bounds supply neither collision avoidance nor focus management.
 
 `tree > tree-item > tree-disclosure > tree-summary + tree-branch` uses
 `ul > li > details > summary + ul`, with `role="list"`, not `tree`.

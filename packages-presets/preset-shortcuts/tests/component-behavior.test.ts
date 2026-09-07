@@ -32,6 +32,13 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("gives native ranges an explicit keyboard perimeter", async () => {
+    expect((await declarations("range", "outline-style")).includes(".range:focus-visible{outline-style:solid}")).toEqual(true);
+    expect((await declarations("range", "outline-width")).includes(".range:focus-visible{outline-width:2px}")).toEqual(true);
+    expect((await declarations("range", "outline-offset")).includes(".range:focus-visible{outline-offset:2px}")).toEqual(true);
+    expect((await declarations("range", "opacity")).includes(".range:focus-visible{opacity:100%}")).toEqual(true);
+  });
+
   it("does not suppress text selection across the entire swap", async () => {
     expect(await declarations("swap", "user-select")).toEqual([]);
     expect((await declarations("swap-on", "user-select")).includes(".swap-on{user-select:none}")).toEqual(true);

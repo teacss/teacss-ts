@@ -471,6 +471,13 @@ typography    text-control text-label text-dense text-body text-description text
 
 Components:
 
+`range` retains native thumb, track and keyboard behavior, with a 2px solid
+keyboard-focus outline offset by 2px. The browser supplies its outline color
+(falling back to current text color); the preset sets no outline color, and
+consumers must keep the full perimeter visible and contrasting with adjacent
+surfaces. Keyboard focus restores full opacity, including focusable
+ARIA-disabled inputs. Native vertical Home/End behavior can differ between browsers.
+
 `divider--block` restores automatic height for vertical native `<hr>` elements.
 Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
 

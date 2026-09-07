@@ -731,6 +731,12 @@ negative margin and trailing padding match. Footer background and multiline
 action-button geometry remain consumer-owned.
 `carousel` contains horizontal scrolling; `carousel--vertical` reuses
 `scroll-y` for vertical containment and block-axis shrinking.
+`range` keeps native appearance and behavior but supplies a 2px solid
+`:focus-visible` outline with 2px offset; WebKit's native auto outline was
+not visibly painted. Outline color is left to the browser/currentColor;
+consumers must provide contrasting, unclipped surroundings. Native vertical
+Home/End behavior is not normalized across browsers. Keyboard focus restores
+full opacity so focusable ARIA-disabled ranges do not dim the perimeter.
 `textarea--autosize` gates `resize:none` behind `supports(field-sizing:content)`
 so unsupported browsers retain the base textarea's vertical manual resizing.
 `step-content` uses `overflow-wrap:anywhere` to keep long tokens inside their
