@@ -20,7 +20,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | Domain | Evidence inspected in this round | Result |
 | --- | --- | --- |
-| Accessibility | 132-state default Tab-path screening; six widget families in both themes with native keys; targeted motion, ownership, scroll and native-popup checks | Filter focus entrance corrected in R51; inspected composite paths pass; remaining open-state and screen-reader coverage is incomplete |
+| Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
@@ -64,6 +64,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+The next package-wide semantic pass inspected all 66 stories in light/dark at
+320px (132 states). No duplicate IDs, unresolved aria-labelledby/describedby/
+controls/owns/activedescendant or label-for targets, images missing alt, or
+positive tabindex values were found. Hidden elements present in the DOM are
+included in this relationship check; dynamic elements absent until opened are
+not. Existence of an ID does not prove the associated text is appropriate.
+Evidence: `/tmp/shortcuts-semantics-audit.ts` and its `.log` output.
+
+A separate Playwright getByRole pass searched exact empty accessible names
+across 18 roles in all 66 light-theme stories: buttons, checkboxes, comboboxes,
+links, listboxes, three menu-item roles, options, radios, searchboxes, sliders,
+spinbuttons, switches, tabs, textboxes, treeitems and images. No candidates
+were found. This improves on the earlier DOM-text heuristic but only covers
+currently exposed roles, not every browser accessibility-tree implementation,
+opened/selected state or reader speech. Evidence: `/tmp/shortcuts-names-audit.ts`
+and its `.log` output. No source change was justified by these two screenings.
+The documentation checkpoint passes `git diff --check` and full `bun run verify`:
+10,858 tests, zero failures, 14,871 assertions across 363 files
+(`/tmp/semantics-audit-verify.log`).
 
 R54 was found while classifying remaining selection restrictions. The native
 Dropzone input had zero files while its visible selection said release-notes.pdf;
