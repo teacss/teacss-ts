@@ -7,8 +7,7 @@ description: "Implement and debug TeaCSS utilities, presets, CSS entries, runtim
 
 ## Route interface decisions
 
-TeaCSS owns syntax, not interface judgment. For design decisions, use only the
-relevant available owner; syntax and build tasks do not need design review.
+TeaCSS owns syntax. Route design decisions below; syntax/build tasks need no design review.
 
 | Decision needed | Owning skill |
 |---|---|
@@ -21,20 +20,21 @@ relevant available owner; syntax and build tasks do not need design review.
 | Visual polish, component feel, motion | `better-ui` |
 
 Reviews are read-only unless implementation is requested. If an owning skill
-is unavailable, say that its domain was not reviewed; TeaCSS implementation can
-still proceed from the user's direction and project conventions.
+is unavailable, say that its domain was not reviewed; follow the user's direction.
 
 ## Work from evidence
 
-1. Inspect the CSS entry, enabled presets, imports and application tokens.
-   Preserve existing configuration outside the requested change.
-2. Load the task's reference below. Look up unknown prefixes/values in their
-   property page; find component names in optional presets.
-3. Keep complete classes statically visible. For genuinely dynamic candidates,
-   use `@safelist "<tokens>"` in the entry or an `@source`-matched `.css` file.
-4. Verify generated CSS with `unmatched: "warn"` / `"error"` or CLI
-   `--unmatched error`. Unmatched tokens emit nothing by default. A match proves
-   generation, not browser support: check experimental gates and actual rendering.
+1. Inspect installed versions, CSS entry, enabled presets and the target markup.
+   Compare a resumed request with current behavior; implement only the missing
+   delta. Historical plans do not override a later explicit decision.
+2. Load the matching reference. Confirm names and values before translating
+   another library. For renames, state the old/new mapping and preserve behavior;
+   do not infer package naming from component singular/plural conventions.
+3. Keep complete tokens static; use `@safelist` for dynamic candidates.
+   Reuse existing structure before creating an application `@shortcut` or recipe.
+4. Use `unmatched: "error"` or CLI `--unmatched error`, then inspect emitted
+   selectors and declarations. A matched token can target the wrong element.
+   For visual changes, use the design reference's rendered verification.
 
 ## Keep syntax predictable
 
@@ -50,18 +50,16 @@ still proceed from the user's direction and project conventions.
 - Conditions are ordered AND operations: `bg-color:red-600@hover@md`.
 - Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
   `$name|fallback` for CSS variable values.
-- Bare Standard rules (`divide-x`), optional Shortcuts (`card`, `hstack`) and
-  application `@shortcut` names are different vocabularies. Confirm the owner
-  is enabled; do not invent aliases or assume every prefix accepts every value.
+- Standard (`divide-x`), Shortcuts (`card`, `hstack`) and application `@shortcut`
+  names have different owners. Enable the owner; do not infer aliases or values.
 
 ## Preserve application contracts
 
 - Install `teacss`, then separately install the scoped `@teacss/*` adapter and
   its host tool. Installing `teacss` alone does not install either build
   dependency.
-- The CSS entry is the application configuration. TeaCSS has no
-  `teacss.config.*`, no implicit preset, and no `@theme` directive. Use
-  `@custom` to register theme variables.
+- Configure through the CSS entry: no `teacss.config.*`, implicit preset or
+  `@theme` directive. Register theme variables with `@custom`.
 - Standard owns atomic rules and preflight; Shortcuts owns reusable structure
   and does not enable Standard. Applications supply colors and behavior.
 - `cn` merges TeaCSS conflicts but does not validate values; an unsupported
@@ -86,6 +84,6 @@ Read only the matching rows, not the whole reference tree:
 | Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, or CLI | [build integrations](references/integrations.md) |
 | VS Code, missing CSS, diagnostics, or inspector | [tooling](references/tooling.md) |
 | A custom merger, reciper, or low-level integration | [integration authors](references/integration-authors.md) |
-| Implement an approved design | [design implementation](references/design.md), then [component patterns](references/patterns.md) |
+| Implement or verify a design | [design implementation](references/design.md), then [component patterns](references/patterns.md) |
 
 Property pages describe syntax, not component shortcuts or browser compatibility.

@@ -21,7 +21,13 @@ modifiers share their element (`card card--side`). Use singular `breadcrumb`.
 Use full words after `--`: `carousel--vertical`, `tooltip-content--inline-start`,
 `tooltip-content--inline-end`. Inline placements mirror in RTL.
 
-Singular bases name families; plural bases compose multiple instances.
+Singular bases name families; plural bases compose multiple instances. This does
+not rename the `shortcuts` preset/package or shorten component direction words.
+
+Before extracting a shared fragment, compare its markup and states with existing
+parts. Reuse the covered structure; keep palette, content and interaction in the
+application. A source wrapper name is not evidence that a new shortcut is needed.
+Separate independent motion from layout; choose opt-in modes when defaults differ.
 
 Match specificity to override modifiers: `card card--side flex-direction:column@[.card&]`.
 Keep parts directly owned: `dropdown > dropdown-content`,

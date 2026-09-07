@@ -28,6 +28,11 @@ Release notes and focused migration guides. Current behavior belongs in the
 - [Code mockup review and refinement](mockup-code-interface-review.md)
 - [Shortcuts full interface review (in progress)](shortcuts-interface-review.md)
 
+## Workflow evidence
+
+- [History-to-skills review](history-to-skills-review.md): repeated decisions,
+  reuse boundaries, verification gaps, and the three prioritized practices.
+
 ## Releases
 
 - [TeaCSS 0.4.0](v04-release-and-migration.md)

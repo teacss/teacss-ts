@@ -27,6 +27,32 @@ bun run verify
 This release gate audits dependencies, lint, types, dependency-ordered builds,
 packages, examples, and tests.
 
+### History-informed change checks
+
+For resumed requests and migrations, compare current implementation with the
+latest explicit decision before editing. Record only the missing delta. For a
+rename, state its exact old/new mapping and whether packages, parts, variables
+or Storybook IDs change; do not bundle unrequested behavior changes.
+
+For upstream CSS extraction, compare call sites, DOM/state ownership and existing
+Shortcuts first. Keep application palette and JavaScript out of shared structure.
+Test unchanged defaults against the prior CSS, plus opt-in and nested behavior.
+For visual fixes, inspect emitted selectors, computed styles and painted/focus
+behavior separately; the browser checks below are not part of the full test gate.
+
+Reuse component naming/guardrail tests and existing browser fixtures instead of
+adding a second audit system. See the [evidence and acceptance criteria](../knowledge/history-to-skills-review.md).
+
+Before expanding `skills/`, run `bun test scripts/teacss-skill-references.test.mjs`.
+It checks runnable examples, self-contained links and budgets: primary references
+under 100,000 bytes, each under 18,000; entry under 5,000; property references under
+350,000 total and 45,000 each. Measure proposed additions and remove duplicate
+explanations with room for the change, not one word at a time after a full build.
+Preserve useful examples and contracts; moving text within primary references
+does not reduce their combined budget. Keep historical evidence and contributor
+procedures here, not in the published skill. Review realistic task scenarios too:
+the validator cannot prove sound agent decisions.
+
 Useful focused checks:
 
 | Change                        | Check                                                                        |
