@@ -171,9 +171,9 @@ Use unique IDs and working copy handlers. Supply line numbers via `data-prefix`.
 
 ## Long-form prose
 
-`prose`: root type, centred 65ch logical measure, zero-specificity defaults for
-headings, paragraphs, links, quotations, rules, lists, code, figures, media,
-captions and tables. Apps own colors.
+`prose`: root type, centred 65ch measure; zero-specificity headings (1.4 leading),
+paragraphs, links, quotes, rules, lists, code, figures, media, captions and tables.
+Apps own colors.
 
 Standalone `prose-hans` / `prose-hant` add SC/TC fonts, glyphs, Han spacing,
 punctuation, strict breaking, justification, ruby and 36em

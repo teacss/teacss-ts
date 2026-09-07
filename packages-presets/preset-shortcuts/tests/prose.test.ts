@@ -15,6 +15,7 @@ it("covers semantic prose descendants at zero specificity", async () => {
   const result = await generate("prose");
   const css = result.getLayer(LAYER_SHORTCUTS) ?? "";
   expect([...result.matched]).toEqual(["prose"]);
+  expect(css.includes(`:where(.prose :is(h1, h2, h3, h4, h5, h6))${exclusion}{margin-block:1.5em 0.5em;font-weight:700;line-height:1.4;text-wrap:balance;}`)).toEqual(true);
   expect(css.includes(`:where(.prose h4)${exclusion}{font-size:1.125em;}`)).toEqual(true);
   expect(css.includes(`:where(.prose h5)${exclusion}{font-size:1em;}`)).toEqual(true);
   expect(css.includes(`:where(.prose h6)${exclusion}{font-size:0.875em;}`)).toEqual(true);
@@ -53,7 +54,7 @@ it("provides standalone simplified and traditional prose including the full base
   expect(hans.css.includes("font-variant-east-asian:simplified;max-inline-size:36em;")).toEqual(true);
   expect(hant.css.includes("font-variant-east-asian:traditional;max-inline-size:36em;")).toEqual(true);
   expect(hans.css.indexOf("line-height:1.8;") > hans.css.lastIndexOf("line-height:1.75;")).toEqual(true);
-  expect(hant.css.indexOf("line-height:1.4;") > hant.css.lastIndexOf("line-height:1.25;")).toEqual(true);
+  expect(hant.css.includes("line-height:1.25;")).toEqual(false);
   expect(hans.css.includes("text-autospace:normal;text-spacing-trim:space-first;")).toEqual(true);
   expect(hans.css.includes("line-break:strict;word-break:normal;overflow-wrap:anywhere;")).toEqual(true);
   expect(hant.css.includes("line-break:strict;word-break:normal;overflow-wrap:anywhere;")).toEqual(true);

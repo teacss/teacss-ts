@@ -30,6 +30,7 @@ function checkBrowser() {
   const rem = Number.parseFloat(style("html").fontSize);
   const near = (value: string, expected: number) => Math.abs(Number.parseFloat(value) - expected) < 0.01;
   check("root typography follows the 16px / 26px scale", near(style("#base").fontSize, rem) && near(style("#base").lineHeight, rem * 1.625));
+  check("headings share scalable 1.4 leading", near(style("#base h1").lineHeight, rem * 2 * 1.4) && near(style("#hans h1").lineHeight, rem * 2 * 1.4) && near(style("#hant h1").lineHeight, rem * 2 * 1.4));
   check("root stays inside its frame", node("#base").getBoundingClientRect().width <= node("#base").parentElement!.clientWidth);
   check("semantic descendant utility overrides win", style("#base h2").fontSize === "20px" && style("#hans h2").fontSize === "20px");
   check("nested lists retain markers", style("#base ul ul").listStyleType === "disc");

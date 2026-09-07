@@ -23,7 +23,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Accessibility | Crossfade motion, toggle ownership, textarea enhancement, scroll surfaces and native popovers | Keyboard/focus and popup Escape return checked; carousel/crossfade reduced-motion emulated; broader state review pending |
 | Layout | Shared slots/scroll axes, whole-story scans through R40, targeted fixes through R40 | Fresh 264-state narrow scan has no document overflow; local-scroll and long-text classification remain incomplete |
 | Writing | Transition and textarea captions and API descriptions | Captions describe blur and manual resize fallback |
-| Typography | Public type-role source and 66-story root32 multiline-leading scan | Shared captions corrected in R42; typography, prose and site candidates need further review; input/selection/measure coverage remains pending |
+| Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose heading leading corrected in R42–R45; input/selection/measure coverage remains pending |
 | Colors | 132 initial theme/text scans, layered hero, captions, source previews and label roles | R6–R8 corrected; native values, non-text contrast and remaining body-role checks pending |
 | UI | commons/transition and its Storybook example | Corrected; browser confirms both endpoint poses and all three transition properties |
 
@@ -44,14 +44,14 @@ verified below; the historical approval does not apply to the renewed scope.
 | R33 | HIGH | Layout | `stories/shortcuts/components/otp.stories.tsx` | Six input cells need 416px in 190px; four-cell examples also overflow | Let example cells shrink inline above a 24px floor, bound wrappers and compact the six-digit separator/gaps | Keep every digit visible without shrinking text or input height, changing sequence or adding application logic |
 | R32 | HIGH | Layout | `stories/shortcuts/components/indicator.stories.tsx` | RTL targets extend to −112/432px; hanging marks clip and cover action text | Reserve edge space, bound/wrap marks and targets, grow labels and wrap RTL rows | Preserve visible status association and logical anchoring without changing public placement rules |
 | R31 | HIGH | Layout | `stories/shortcuts/components/fab.stories.tsx` | Trigger overflows; fixed pointer-demo frame clips text and an action | Wrap the trigger; expose a named keyboard-scrollable positioning diagram with bounded/revealed actions | Preserve disclosure, focus restoration and the spatial pointer-pass-through demonstration |
-| R30 | HIGH | Layout | `stories/shortcuts/components/rating.stories.tsx` | Five fixed-size stars need 256–336px in a 190px specimen | Bound example frames; size square items from the container with 24px/32px minimums | Keep all five scores visible without wrapping the sequence or reducing interactive targets below 24px |
 | R37 | MEDIUM | Accessibility | `stories/shortcuts/components/calendar.stories.tsx:6` | Focused date reaches the scroll edge and loses one side of its outline | Add `scroll-m:1` to the example date buttons | Preserve the whole native focus perimeter during keyboard-driven scrolling |
 | R39 | MEDIUM | Layout | `src/components/steps.ts` | Vertical connectors miss marker centers by 19px at root32, mirrored in RTL | Center in the marker grid track, clear inline margin and translate only on the block axis | Preserve a continuous, centered progress axis without direction-specific compensation |
 | R42 | MEDIUM | Typography | `packages-integrations/storybooks/src/Specimen.tsx:25` | Multiline caption values retain 1.33 leading | Use unitless 1.5 leading in the shared caption value | Keep wrapped instructions readable without changing Shortcuts type-role contracts |
 | R43 | MEDIUM | Typography/Writing | `stories/shortcuts/commons/typography.stories.tsx` | Long metadata uses cramped monospace leading; descriptions claim nonexistent preflight differences | Give tags 1.5 leading, use concise body copy for the field note, and describe inherited headings accurately | Make the typography reference readable and prevent copied misconceptions |
+| R45 | MEDIUM | Typography | `src/prose.ts:18` | Base multiline headings retain 1.25 leading while Han variants use 1.4 | Share unitless 1.4 leading in the baseline; remove the redundant Han declaration | Improve multiline title spacing while retaining size hierarchy, zero specificity and consumer overrides |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R29; their implementation
+The 15-finding table omits the already-resolved R1–R30; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -63,6 +63,18 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R45 changes public Prose heading leading from 1.25 to 1.4. The emitted-CSS
+regression fails with the old declaration and passes with the new baseline.
+The source-backed Prose browser fixture passes all 20 checks at 320px with
+both 16px and 32px roots, including Latin/Hans/Hant headings, utility overrides,
+exclusions, code scrolling, vertical text and RTL quotations. Computed h1
+leading is 44.8px and 89.6px respectively. The fixture explicitly sets the root
+size: the enlarged check uses `?large`, not browser launch preferences alone.
+Both screenshots were inspected; large titles still wrap within the narrow
+fixture, and this change does not claim to solve all typography or measure
+questions. These checks are not actual browser zoom. Full `bun run verify`
+passes 10,853 tests with zero failures and 14,855 assertions across 363 files.
 
 R44 is a nested-composition defect missed by the document-overflow scan. At
 320px/root32, the 190px Site demo spends 64px on outer gutters and another

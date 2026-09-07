@@ -15,7 +15,7 @@ const proseStyles: readonly ProseStyle[] = [
     declarations: {
       "margin-block": "1.5em 0.5em",
       "font-weight": "700",
-      "line-height": "1.25",
+      "line-height": "1.4",
       "text-wrap": "balance",
     },
   },
@@ -227,8 +227,6 @@ const chineseStyles: readonly ProseStyle[] = [
       "text-autospace": "normal",
       "text-spacing-trim": "space-first",
       "line-break": "strict",
-      // Han headings are dense; 1.25 crowds them.
-      "line-height": "1.4",
     },
   },
   {

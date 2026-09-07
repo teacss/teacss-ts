@@ -383,6 +383,7 @@ part for aligned gutters and a stationary header.
 description lists, inline/block code, figures, media and tables. It supplies a
 16px root type at the default theme scale, a 65ch logical reading measure and
 inline centering. Ordinary utilities can change these defaults.
+Headings use unitless 1.4 line height across all three Prose variants.
 
 `prose-hans` and `prose-hant` are standalone script-specific compositions, not
 owned parts or `--` modifiers. Each includes the semantic baseline and adds a
