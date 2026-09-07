@@ -28,6 +28,9 @@ Component collections use singular `-group` names:
 
 ## Focused interface reviews
 
+- [Design token extraction](design-token-extraction-review.md): shared Official
+  and Astra styling roles documented in the Design Story.
+
 - [Code mockup review and refinement](mockup-code-interface-review.md)
 - [Official full interface review](official-interface-review.md)
 
