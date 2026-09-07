@@ -24,7 +24,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Recorded reflow repairs and tested scroll endpoints pass; reconcile residual clipping candidates against their individual follow-ups before approval |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
-| Colors | Initial text/native-field scans; checkable marks; forced-color state cues; 18 Modal/Popover/Tooltip/Sheet and ten Dropdown/Toast/FAB opening paths in both themes | Recorded text-role findings are fixed, including opened reading paragraphs. Remaining work is non-text boundary/focus classification, not a repeat of the completed open-text scan |
+| Colors | Initial text/native-field scans; checkable marks; forced-color state cues; opened-text paths, enabled Select boundaries and 24 rendered auto-focus samples in both themes | Recorded text-role findings are fixed. Listed focus perimeters are visible; remaining work is enabled-control boundary classification, not a repeat of the completed open-text scan |
 | UI | Full reduced-motion screening; Modal/Sheet, Toggle/Collapse, Filter, Swap and Checkbox follow-ups; 42 Radio/Rating/Tree/icon paths and six live Tooltip/Toast reversals | Recorded motion findings are fixed; the listed normal/reduced-motion paths pass. This is state/retargeting evidence, not every animation frame's optical certification |
 
 ### Current acceptance ledger
@@ -40,7 +40,7 @@ worktree before this evidence update.
 | TeaCSS structure, ownership and syntax across the whole preset | All 71 source files inspected; direct-owner, override, hidden-state and emitted-CSS regressions; full gate at `48f77e53` passes 10,887 tests | Recheck affected contracts after any further source changes; do not restart unchanged source review |
 | Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
 | Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; vertical wheel boundary check below | Reconcile the recorded local-clipping candidates with their individual resolutions; preserve the distinction between initial scans and opened-state checks |
-| Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans; 24 native/ring/proxy focus samples below | Finish enabled-control boundary classification and rendered auto-focus inspection; computed `outline-color` is not reliable paint evidence for `outline:auto`. Range's explicit solid perimeter has separate measured evidence |
+| Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans; 24 rendered native/ring/proxy focus samples and enabled Select follow-up below | Finish remaining enabled-control boundary classification. The listed 24 auto-focus paths now have rendered evidence; computed `outline-color` alone remains unreliable. Range's explicit solid perimeter has separate measured evidence |
 | Motion | Full reduced-motion screening plus the concrete reversal paths above, including the final 42 control/icon states and six live Tooltip/Toast paths | Listed motion follow-through is complete; revalidate affected paths only if their motion or state source changes |
 | Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
 
@@ -83,6 +83,26 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The earlier 24 computed auto-focus samples now have matching rendered checks
+at `e7a27967`: Button (Save changes), Field (Email), Calendar (first enabled
+date) and Dropzone, three engines and both themes. At 320×950px, native Tab
+then Shift+Tab returns to each target with focus-visible. Each screenshot
+includes a 12px margin around the visible owner, bounded by the viewport;
+Dropzone captures the label proxy, not only its overlaid file input. All 24
+images were inspected and show a complete visible perimeter. Chromium's
+Calendar lies near the viewport bottom, but its entire ring remains visible.
+
+The screenshots are `/tmp/focus-final-{session}-{theme}-{story}.png`, with
+sessions `field-label-wrap`, `status-bars-firefox`, `status-bars-webkit`, themes
+light/dark and stories btn/field/calendar/file-input. Chromium uses root32,
+the others root16; reduced motion and normal colors are requested. Chromium
+paints the Dropzone proxy black/light and white/dark, while its other targets
+use blue; Firefox and WebKit paint blue rings, with WebKit's softer, wider
+native rendering. A uniform hard-coded ring color is not justified by these
+samples. This closes the ledger's outstanding rendered inspection of those
+24 paths, not exact per-pixel contrast certification or arbitrary consumer
+palettes. No preset or story change is needed for this result.
 
 Select's previously excluded enabled boundaries are now checked at `d78f1bb9`:
 three engines, light/dark, 320×950px, seven enabled selects per page (42
