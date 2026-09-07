@@ -25,7 +25,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
 | Typography | Public type-role source, 66-story root32 multiline-leading scan, contextual truncation follow-up, native Field selection and 30 Prose measure observations | Recorded truncation/selection findings are fixed; sampled font sizing, paragraph leading, reading measures and native selection pass. Arbitrary consumer fonts and clipboard serialization are outside these checks |
 | Colors | Initial text/native-field scans; checkable marks; forced-color state cues; 18 Modal/Popover/Tooltip/Sheet and ten Dropdown/Toast/FAB opening paths in both themes | Recorded text-role findings are fixed, including opened reading paragraphs. Remaining work is non-text boundary/focus classification, not a repeat of the completed open-text scan |
-| UI | 198 reduced-motion initial states, 30 opened paths, 21 Modal/Sheet reversals, nine Toggle/Collapse paths, 12 Filter page states and 36 Swap paths; Checkbox slow replay | R75 now covers Checkbox, Filter and default Swap feedback. Sampled reversal/reduced-motion behavior passes; the remaining normal-motion families are listed below |
+| UI | Full reduced-motion screening; Modal/Sheet, Toggle/Collapse, Filter, Swap and Checkbox follow-ups; 42 Radio/Rating/Tree/icon paths and six live Tooltip/Toast reversals | Recorded motion findings are fixed; the listed normal/reduced-motion paths pass. This is state/retargeting evidence, not every animation frame's optical certification |
 
 ### Current acceptance ledger
 
@@ -41,7 +41,7 @@ worktree before this evidence update.
 | Keyboard and accessible state | Package-wide name/relationship/Tab screening plus recorded widget and opened-overlay paths | Screen-reader speech and OS-native picker behavior remain unverified; DOM semantics alone do not prove either |
 | Reflow, readable content and scrolling | 66-story engine scans, actual Chromium zoom, named-scroller and long-text repairs; vertical wheel boundary check below | Reconcile the recorded local-clipping candidates with their individual resolutions; preserve the distinction between initial scans and opened-state checks |
 | Color and state meaning | Initial text, checkable marks, forced-color selection and opened-text scans; 24 native/ring/proxy focus samples below | Finish enabled-control boundary classification and rendered auto-focus inspection; computed `outline-color` is not reliable paint evidence for `outline:auto`. Range's explicit solid perimeter has separate measured evidence |
-| Motion | Full reduced-motion screening plus the concrete reversal paths above | Normal-motion follow-through for live Tooltip/Toast, Radio/Rating, Tree and standalone icon-crossfade; native instantaneous disclosures need no invented animation |
+| Motion | Full reduced-motion screening plus the concrete reversal paths above, including the final 42 control/icon states and six live Tooltip/Toast paths | Listed motion follow-through is complete; revalidate affected paths only if their motion or state source changes |
 | Final integration | Build, tests, packaging, examples and guide checks pass at the current source revision | Final diff/coverage audit and `bun run verify` after remaining changes; no full-package approval yet |
 
 ### Findings
@@ -83,6 +83,40 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+The remaining control/icon motion paths are now exercised in three engines,
+normal and reduced motion (42 path states): native/ARIA Radio, native/ARIA
+Rating, LTR/RTL Tree and standalone icon-crossfade. Normal intermediate
+samples show running transitions; Radio's before-pseudo also shows fractional
+dot scale. Native Rating returns to 3, ARIA Rating ends on 1 after End/Home,
+and ARIA Radio returns to option one. Checked dot scales settle to 1 and
+unchecked to 0. Tree returns to its original state (LTR open, RTL closed),
+with chevrons at 90 and 180 degrees and summary focus retained. Completed
+returns unpressed, with visible/hidden icon opacity 1/0, scale 1/0.25 and
+blur 0/4px. Reduced motion keeps the same semantic endpoints without running
+transitions; its icon scale/filter are none. No extra runtime state is needed.
+
+WebKit's native Radio does not wrap Right from the final item, unlike the
+other engines. The replacement test first selects the first item with Space,
+then Right/Left traverses inside the group. All three engines return to the
+first item with the correct dots, in both motion modes. WebKit's element-only
+`getAnimations()` does not report the pseudo transition in that follow-up;
+fractional dot scale, not a zero running-count assertion, proves interpolation.
+Evidence: `/tmp/control-reversals-{field-label-wrap,status-bars-firefox,status-bars-webkit}.log`
+and `/tmp/native-radio-reversal-{field-label-wrap,status-bars-firefox,status-bars-webkit}.log`.
+
+Six normal-motion live overlay paths add Tooltip and Toast in the same engines.
+Tooltip has two running transitions when Escape interrupts entry; Tab/Shift+Tab
+reopens it to opacity 1. Final Escape leaves opacity 0, visibility hidden and
+no `aria-describedby`. Toast likewise has two running entry transitions;
+native Enter on Dismiss returns focus, Enter reopens to opacity 1/no translation,
+and final dismissal hides the container and empties the stable live region.
+Toast's runtime `[hidden]` removal is immediate; this does not claim an exit
+animation. An initial locator depended on its visible Dismiss button and timed
+out after closing; the rerun uses the stable container and passes.
+Evidence: `/tmp/live-reversal-final-{field-label-wrap,status-bars-firefox,status-bars-webkit}.log`.
+These results close the ledger's listed motion follow-through, not the remaining
+color, local-clipping reconciliation or assistive-technology evidence limits.
 
 R76 comes from rendered form-boundary classification. The enabled Dropzone's
 card surface equals the surrounding surface, making its dashed border the
