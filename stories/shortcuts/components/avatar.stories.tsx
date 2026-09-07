@@ -67,11 +67,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("avatars", [
+  specimenRow("avatar-group", [
     {
-      caption: "avatars — the overlap is built in (m-s:-2 on every .avatar after the first) instead of left to a spacing utility, and the 2px ring is a border width you colour yourself",
+      caption: "avatar-group — the overlap is built in (m-s:-2 on every .avatar after the first) instead of left to a spacing utility, and the 2px ring is a border width you colour yourself",
       node: (
-        <span className="avatars">
+        <span className="avatar-group">
           <span className={`avatar ${RING}`}>
             <img alt="Ada" src={portraitDataUri(210)} />
           </span>
@@ -90,10 +90,10 @@ const rows = [
   ]),
   specimenRow("outer ring", [
     {
-      caption: "avatars · avatars--ring — The decorative outer ring preserves image area. +3 reuses avatar; no count alias is needed.",
+      caption: "avatar-group · avatar-group--ring — The decorative outer ring preserves image area. +3 reuses avatar; no count alias is needed.",
       node: (
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
-        <div className="avatars avatars--ring shadow-outline-color:$color-background@[&_>_.avatar]" role="group" aria-label="Project contributors">
+        <div className="avatar-group avatar-group--ring shadow-outline-color:$color-background@[&_>_.avatar]" role="group" aria-label="Project contributors">
           <span className="avatar" hidden>
             <img alt="Hidden contributor" className="avatar-image" src={portraitDataUri(20)} />
           </span>
@@ -110,10 +110,10 @@ const rows = [
       ),
     },
     {
-      caption: "avatars--ring · RTL — Overlap follows inline direction; direct avatar children own the ring.",
+      caption: "avatar-group--ring · RTL — Overlap follows inline direction; direct avatar children own the ring.",
       node: (
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
-        <div className="avatars avatars--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
+        <div className="avatar-group avatar-group--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
           <span className="avatar">
             <img alt="آدا" className="avatar-image" src={portraitDataUri(210)} />
           </span>

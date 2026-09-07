@@ -3,6 +3,19 @@ import { shortcuts } from "../src/index";
 
 const shortcutNames = shortcuts.flatMap(([matcher]) => (typeof matcher === "string" ? [matcher] : []));
 
+test("repeated avatar and stat collections use explicit group names", () => {
+  expect(shortcutNames.includes("avatar-group")).toEqual(true);
+  expect(shortcutNames.includes("avatar-group--ring")).toEqual(true);
+  expect(shortcutNames.includes("stat-group")).toEqual(true);
+  expect(shortcutNames.includes("stat-group--vertical")).toEqual(true);
+  expect(shortcutNames.includes("stat-group--horizontal")).toEqual(true);
+  expect(shortcutNames.includes("avatars")).toEqual(false);
+  expect(shortcutNames.includes("avatars--ring")).toEqual(false);
+  expect(shortcutNames.includes("stats")).toEqual(false);
+  expect(shortcutNames.includes("stats--vertical")).toEqual(false);
+  expect(shortcutNames.includes("stats--horizontal")).toEqual(false);
+});
+
 const EXPLICIT_DIRECTION_MODIFIERS = [
   "carousel--vertical",
   "carousel-control--start",
@@ -37,8 +50,8 @@ const EXPLICIT_DIRECTION_MODIFIERS = [
   "sheet--inline-end",
   "sheet--block-end",
   "sheet--inline-start",
-  "stats--vertical",
-  "stats--horizontal",
+  "stat-group--vertical",
+  "stat-group--horizontal",
   "steps--vertical",
   "tab-list--vertical",
   "timeline--vertical",
@@ -84,8 +97,8 @@ const ABBREVIATED_DIRECTION_MODIFIERS = [
   "sheet--e",
   "sheet--n",
   "sheet--s",
-  "stats--c",
-  "stats--a",
+  "stat-group--c",
+  "stat-group--a",
   "steps--c",
   "tab-list--c",
   "timeline--c",

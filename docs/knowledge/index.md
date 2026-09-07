@@ -5,6 +5,9 @@ Release notes and focused migration guides. Current behavior belongs in the
 
 ## Current migrations
 
+Repeated-instance shortcut collections now use explicit `-group` names:
+[Avatar and stat group naming](shortcut-group-naming.md).
+
 | Change                                                    | Guide                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Articles consolidated into the prose shortcut family      | [Articles to Prose](articles-to-prose-migration.md)                     |

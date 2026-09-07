@@ -650,7 +650,12 @@ measurement remain outside the preset.
 and wrap unbroken text. Consumers still choose direction, wrapping media rows,
 action sizing and palette.
 
-`stats` uses `minmax(max-content,1fr)` implicit columns so non-wrapping metrics
+Repeated-instance collections use `avatar-group` and `stat-group`, including
+their `--ring` and `--vertical` / `--horizontal` modifiers. The previous plural
+names are removed; component families `tabs` / `steps` and action slots keep
+their names. This is a naming change, not a layout or interaction change.
+
+`stat-group` uses `minmax(max-content,1fr)` implicit columns so non-wrapping metrics
 cannot overlap neighboring tracks. Direction variants retain this sizing;
 bounded groups scroll. Consumers provide focusability, names and focus rings
 for keyboard scrolling, and may compose wrapping text or responsive directions.
@@ -692,9 +697,9 @@ layouts; the preset does not imply an ARIA toolbar interaction model.
 
 Avatar exposes `avatar-image` for explicit fill/crop/layering and
 `data-avatar-hidden` presentation; existing descendant image styling is unchanged.
-`avatars--ring` opts direct avatar children into a 2px palette-free outer shadow
+`avatar-group--ring` opts direct avatar children into a 2px palette-free outer shadow
 ring without borders, hiding/skipping hidden children and mirroring overlap in
-RTL. Default `avatars` keeps its borders. Count chips reuse `avatar`; loading,
+RTL. Default `avatar-group` keeps its borders. Count chips reuse `avatar`; loading,
 accessible names, palette and size variants remain consumer-owned.
 
 The first Astra reuse increment adds palette-free `focus-ring` with a native

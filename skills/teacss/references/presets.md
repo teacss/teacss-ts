@@ -19,7 +19,7 @@ Use singular `breadcrumb`.
 `--` uses full words: `carousel--vertical`, `tooltip-content--inline-start` /
 `tooltip-content--inline-end` (RTL-aware).
 
-Singulars name families; plurals compose instances.
+Use `-group` for collections.
 
 Apps own palette/content/interaction.
 Checkbox: undelayed 100ms fade; reduced motion: none.
@@ -51,7 +51,7 @@ and mark backgrounds under `@forced-colors`; keep `forced-color-adjust:auto`.
 
 ### Interaction boundaries
 
-`stats` preserves metric widths; bound groups scroll. Supply a name,
+`stat-group` preserves metric widths; bound groups scroll. Supply a name,
 `tabindex="0"` and `focus-ring` for keyboard scrolling.
 `hero` bounds its grid; content wraps long text. Apps bound actions and wrap media rows.
 `dock` grows above its safe-area minimum for wrapped labels; reserve its actual
@@ -92,7 +92,7 @@ logic for `role="toolbar"`; otherwise use named native groups. Groups stay
 horizontal: accommodate wide content. Use `scrollIntoView` for clipped focus.
 
 `avatar-image` fills/crops over `avatar-fallback`; set `data-avatar-hidden` after
-load/error. `avatars avatars--ring` adds direct-avatar outer rings; color with
+load/error. `avatar-group avatar-group--ring` adds direct-avatar outer rings; color with
 `shadow-outline-color:$color-background@[&_>_.avatar]`. Default borders stay.
 Count chips reuse labelled `avatar`.
 

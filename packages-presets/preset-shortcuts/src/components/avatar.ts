@@ -26,6 +26,6 @@ export const avatarShortcuts: CustomShortcut[] = [
   ],
   ["avatar-image", ["pos:relative", "z-index:1", "d:block", "w:100%", "h:100%", "rd:inherit", "object-fit:cover", "d:none@data-avatar-hidden"]],
   ["avatar-fallback", ["centered", "pos:absolute", "i:0", "rd:50%", "font-weight:5x", "line-height:1", "d:none@data-avatar-hidden"]],
-  ["avatars", ["inline-hstack", "border-width:2@[&_>_*]", "m-s:-2@[&_>_*_+_*]"]],
-  ["avatars--ring", ["border-width:0@[.avatars&_>_.avatar]", "shadow-outline-width:2@[.avatars&_>_.avatar]", "d:none@[.avatars&_>_.avatar[hidden]]", "m-s:0@[.avatars&_>_.avatar]", "m-s:-2@[.avatars&_>_.avatar:not([hidden])_~_.avatar:not([hidden])]"]],
+  ["avatar-group", ["inline-hstack", "border-width:2@[&_>_*]", "m-s:-2@[&_>_*_+_*]"]],
+  ["avatar-group--ring", ["border-width:0@[.avatar-group&_>_.avatar]", "shadow-outline-width:2@[.avatar-group&_>_.avatar]", "d:none@[.avatar-group&_>_.avatar[hidden]]", "m-s:0@[.avatar-group&_>_.avatar]", "m-s:-2@[.avatar-group&_>_.avatar:not([hidden])_~_.avatar:not([hidden])]"]],
 ];
