@@ -48,6 +48,9 @@ fields: prose uses a private rule to keep descendant scope and ordering intact.
 
 ### Reusable focus, disclosure and field fragments
 
+`field-row` wraps long label words beside fixed controls (`overflow-wrap:anywhere`).
+Override the wrapping utility when a different label policy is needed.
+
 `calendar` supplies month geometry with `calendar-header`, `calendar-grid`,
 `calendar-weekday`, `calendar-cell` and `calendar-day`. At default spacing,
 days are 36px below `sm` and 32px above it. Use a native table with column

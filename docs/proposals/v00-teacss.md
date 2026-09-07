@@ -695,6 +695,8 @@ never suppressed. `collapse-marker-reset`, `collapse-chevron` and
 `collapse-motion` are standalone native-disclosure fragments, independent of
 the existing grid-based collapse. Chevron state reads only the direct details
 owner. Native height interpolation is capability-gated and motion-safe only.
+`field-row` allows long label words to wrap beside fixed controls with
+`overflow-wrap:anywhere`; consumers can override this wrapping policy.
 `input-shell--grid` extends `input-shell` with three rows and three columns;
 one direct input/textarea occupies the centre, while direct `input-affix`
 children use explicit `--inline-start`, `--inline-end`, `--block-start` and

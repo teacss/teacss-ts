@@ -35,6 +35,7 @@ the renewed scope.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R74 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/field.ts:11` | Anonymous label text next to a fixed Toggle paints beyond its row at root32/320px | Add overridable `overflow-wrap:anywhere` to field-row | Preserve complete labels without requiring a wrapper or changing native label activation |
 | R70 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/list.ts:6` | Zero-basis List content shrinks to 56–72px at root32/320px; names and descriptions paint outside the clipped example | Use a growing 12ch flex basis and anywhere wrapping so content moves to a readable row | Keep complete names and descriptions inside narrow lists while preserving wide-row growth and consumer overrides |
 | R73 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/select.ts:77` | Picker height is capped against the full viewport; an enlarged focused option ends at y=1096 in a 950px viewport | Cap height against the native anchor area minus 1rem, retaining the 20rem ceiling and native placement rules | Allow the picker to fit above or below its control and keep the focused option visible without adding a scripted combobox |
 | R72 | HIGH | Typography | `stories/shortcuts/components/avatar.stories.tsx:138`, `kbd.stories.tsx:75` | Context examples truncate an email and action description with no full-value view; at root32/320px only grace.h… and Du… remain | Wrap the row and its growing 12ch-basis label; keep key caps together with kbd-group | Preserve identity and action meaning while keeping media/key geometry and public shortcuts unchanged |
@@ -49,10 +50,9 @@ the renewed scope.
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
 | R71 | HIGH | Layout | `stories/shortcuts/components/mockup.stories.tsx:97` | Enlarged centered phone text exceeds the fixed display, clipping its beginning and end with no scrolling | Use a named keyboard-scrollable screen, safe centering, inherited radius and the existing inset focus modifier | Preserve the phone geometry while making all screen text and keyboard position reachable |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
-| R68 | MEDIUM | Accessibility | `stories/shortcuts/components/breadcrumb.stories.tsx:55`, `avatar.stories.tsx:116`, `color-input.stories.tsx:43`, `field.stories.tsx:34`, `indicator.stories.tsx:101`, `select.stories.tsx:32`, `toolbar.stories.tsx:14`, `tree.stories.tsx:66`, `tooltip.stories.tsx:63` | Arabic specimens inherit the English document language even when direction is RTL | Declare Arabic on the relevant text/control or wholly Arabic subtree; keep English names and descriptions outside that language scope | Direction determines layout, not pronunciation; consumer markup must supply language rather than expecting CSS classes to do so |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62, R65–R66 and R69; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62, R65–R66 and R68–R69; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,29 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R74 reproduces in Toggle's native label example: at root32/320px the
+`notifications` text originally ends at x=320.73 while the label ends at
+x=276.84, and the specimen clips it. After rebuilding the preset, the inherited
+anywhere wrapping keeps both anonymous label texts inside their row. Chromium
+root32 checks at 320 and 1280px in both theme URLs confirm eight contained
+labels and four successful native label clicks toggling the input. The narrow
+screenshot shows complete wrapped text without shrinking the control. The
+direct emitted-CSS regression fails before the change and passes afterward
+(38 tests, 120 assertions). These checks do not claim cross-engine coverage.
+Full `bun run verify` passes: 10,883 tests, zero failures, 14,969 assertions
+across 364 files; dependency, lint, types, builds and packaging gates pass.
+
+Additional Progress/Meter/Loading checks in Firefox and WebKit cover both
+themes, ordinary/forced colors and reduced motion at 320px (24 family states).
+Progress's native increase action changes 20 to 50; Meter retains its 64%
+value/fill; loading glyph animations are disabled while status names remain.
+All documents fit horizontally. Forced-color track and fill remain distinct;
+this is browser emulation evidence, not OS high-contrast certification.
+
+Remaining clipping classification includes scrollable Tabs/Toolbar labels and
+Tooltip's static placement diagrams. Dynamic open-state color and broader
+typography/motion evidence still require consolidation before full approval.
 
 R73 follows the Select long-value/open-state classification. In the root32,
 320×950px story, Space opens the enhanced picker and two ArrowDown presses focus

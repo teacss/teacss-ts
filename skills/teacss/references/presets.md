@@ -1,7 +1,5 @@
 # Optional Presets
 
-Enable only needed presets.
-
 ## Structural shortcuts
 
 ```css
@@ -11,7 +9,7 @@ Enable only needed presets.
 @teacss;
 ```
 
-Enable both. Swap allows visible text selection, excluding inactive faces.
+Enable both. Swap excludes inactive text from selection.
 
 Use `block`, `block-part`, `block--modifier`: parts nest inside bases;
 modifiers share their element (`card card--side`). Use singular `breadcrumb`.
@@ -32,7 +30,7 @@ side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
 Filter/menu states use direct owners; filter focus skips animation.
 Filter: overridable `gap-row:2` between rows.
 Direction follows local `dir`; step lines center in LTR/RTL.
-List content: `flex:[1_1_12ch]` and `overflow-wrap:anywhere`.
+List content: `flex:[1_1_12ch]`; it and `field-row` use `overflow-wrap:anywhere`.
 Table pinning: `table > section > tr > cell`; borders affect direct cells.
 Resize `toggle` with definite dimensions, preserving its query container and
 zero padding; supply thumb fill (`bg-color:current@::before`), labels, and interaction.

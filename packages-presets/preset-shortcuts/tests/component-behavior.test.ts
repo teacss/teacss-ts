@@ -32,6 +32,10 @@ async function declarations(input: string, property: string) {
 }
 
 describe("component selector behavior", () => {
+  it("lets field row labels wrap beside fixed controls", async () => {
+    expect(await declarations("field-row", "overflow-wrap")).toEqual([".field-row{overflow-wrap:anywhere}"]);
+  });
+
   it("gives native ranges an explicit keyboard perimeter", async () => {
     expect((await declarations("range", "outline-style")).includes(".range:focus-visible{outline-style:solid}")).toEqual(true);
     expect((await declarations("range", "outline-width")).includes(".range:focus-visible{outline-width:2px}")).toEqual(true);
