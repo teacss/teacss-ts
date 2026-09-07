@@ -18,7 +18,6 @@ export const designTokenGroups: DesignTokenGroup[] = [
     title: "interaction colors",
     kind: "color",
     tokens: [
-      { name: "color-secondary-foreground", value: "var(--color-foreground)", use: "Secondary buttons, avatar counts and keyboard keys." },
       { name: "color-accent-foreground", value: "var(--color-foreground)", use: "Text on soft accent surfaces." },
       { name: "color-hover", value: "var(--color-gray-200)", use: "Menu, listbox, navigation and ghost-button hover surfaces." },
       { name: "color-hover-foreground", value: "var(--color-foreground)", use: "Text and icons on hover surfaces." },

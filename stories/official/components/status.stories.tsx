@@ -68,7 +68,7 @@ const rows = [
       node: (
         <span className="inline-hstack gap:2">
           <span className="pos:relative d:inline-block">
-            <span className="avatar bg-color:$color-secondary text-color:$color-foreground text-dense">AL</span>
+            <span className="avatar bg-color:$color-neutral text-color:$color-foreground text-dense">AL</span>
             <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:$color-background bg-color:$color-success`} />
           </span>
           <span className={LABEL}>Online</span>

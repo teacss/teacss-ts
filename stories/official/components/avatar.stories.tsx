@@ -1,7 +1,7 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const INITIALS = "bg-color:$color-secondary text-color:$color-foreground text-dense";
+const INITIALS = "bg-color:$color-neutral text-color:$color-foreground text-dense";
 /** The ring in a group is a border WIDTH; its colour is the page behind it. */
 const RING = "border-color:$color-background";
 

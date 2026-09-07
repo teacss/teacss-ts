@@ -13,7 +13,8 @@ const roles = [
   ["popover-foreground", "Text on floating surfaces", "bg-color:$color-popover-foreground"],
   ["primary", "Primary actions", "bg-color:$color-primary"],
   ["primary-foreground", "Text on primary actions", "bg-color:$color-primary-foreground"],
-  ["secondary", "Secondary surfaces", "bg-color:$color-secondary"],
+  ["neutral", "Auxiliary surfaces · gray by default", "bg-color:$color-neutral"],
+  ["neutral-foreground", "Text on neutral surfaces · use the same family", "bg-color:$color-neutral-foreground"],
   ["muted", "Subtle surfaces", "bg-color:$color-muted"],
   ["muted-foreground", "Supporting text", "bg-color:$color-muted-foreground"],
   ["accent", "Soft accent surface", "bg-color:$color-accent"],
@@ -36,7 +37,8 @@ const definition = `/* Standard already defines background, foreground and borde
   --color-popover-foreground: var(--color-foreground);
   --color-primary: var(--color-teal-900);
   --color-primary-foreground: var(--color-background);
-  --color-secondary: var(--color-gray-300);
+  --color-neutral: var(--color-gray-300);
+  --color-neutral-foreground: var(--color-gray-950);
   --color-muted: var(--color-gray-200);
   --color-muted-foreground: var(--color-gray-900);
   --color-accent: var(--color-teal-100);
@@ -51,6 +53,34 @@ const definition = `/* Standard already defines background, foreground and borde
 }`;
 
 const rows = [
+  specimenRow(
+    "neutral palette",
+    [
+      {
+        node: (
+          <div className="vstack gap:3 w:100% min-w:0">
+            <p className="m:0 max-w:[65ch]">Neutral is the auxiliary color role. Choose exactly one family: gray (default), mauve, slate, sage, olive or sand. Use its 300 step for --color-neutral and its 950 step for --color-neutral-foreground. Both follow the active theme.</p>
+            <div className="hstack flex-wrap:wrap gap:3">
+              <span className="p:3 rd:4x bg-color:gray-300 text-color:gray-950">gray · default</span>
+              <span className="p:3 rd:4x bg-color:mauve-300 text-color:mauve-950">mauve</span>
+              <span className="p:3 rd:4x bg-color:slate-300 text-color:slate-950">slate</span>
+              <span className="p:3 rd:4x bg-color:sage-300 text-color:sage-950">sage</span>
+              <span className="p:3 rd:4x bg-color:olive-300 text-color:olive-950">olive</span>
+              <span className="p:3 rd:4x bg-color:sand-300 text-color:sand-950">sand</span>
+            </div>
+            <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted rd:4x font-size:1x">
+              <code>{`/* Example: choose sage instead of the default gray. */
+:root, .light, .dark {
+  --color-neutral: var(--color-sage-300);
+  --color-neutral-foreground: var(--color-sage-950);
+}`}</code>
+            </pre>
+          </div>
+        ),
+      },
+    ],
+    { code: false, stacked: true },
+  ),
   specimenRow(
     "semantic colors",
     [

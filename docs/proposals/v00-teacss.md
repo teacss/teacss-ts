@@ -631,6 +631,11 @@ foreground, border, radius, spacing and shadow definitions are reused rather
 than redeclared. `sm`/`md`/`lg`/`xl` denote breakpoints, not token sizes;
 the new control-size and duration levels use `1x`/`2x`/`3x`. Storybook references
 Standard's numeric radius variables directly and defines no radius aliases.
+The auxiliary color role is `neutral` (`--color-neutral` and
+`--color-neutral-foreground`), replacing `secondary`. Choose one of `gray`,
+`mauve`, `slate`, `sage`, `olive` or `sand`, defaulting to `gray`. The surface
+uses step 300 and its text step 950 from the same theme-aware family. These
+remain application roles, not an added Standard palette or preset option.
 
 Checkbox marks use an undelayed 100ms opacity transition rather than a delayed
 shape morph. Reduced motion disables it; checked/mixed geometry is unchanged.

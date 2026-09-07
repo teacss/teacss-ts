@@ -9,12 +9,12 @@
 @teacss;
 ```
 
-Enable both. Swap: active text selectable. Dropzone: selectable.
-Swap: 150ms fade; rotate/scale: 300ms; reduced motion: none.
+Enable both. Swap/Dropzone: text selectable. Swap: 150ms fade, 300ms rotate/scale;
+none under reduced motion.
 
 `block-part` nests in `block`; `block--modifier` shares it (`card card--side`).
 Use singular `breadcrumb`.
-`frame`, `frame-side`, `frame-main` replace `rail`; `--frame-offset` defaults to `0px`.
+`frame-side`/`frame-main` belong to `frame`; `--frame-offset` defaults to `0px`.
 
 `--` uses full words: `carousel--vertical`, `tooltip-content--inline-start` /
 `tooltip-content--inline-end` (RTL-aware).
@@ -22,30 +22,30 @@ Use singular `breadcrumb`.
 Groups: `avatar-group`, `stat-group`, `kbd-group`, `tab-group`, `step-group`.
 
 Apps own palette/content/interaction.
+Auxiliary roles: `--color-neutral`/`--color-neutral-foreground`, family 300/950.
+Only gray (default), mauve, slate, sage, olive or sand; application-owned.
 Checkbox: undelayed 100ms fade; reduced motion: none.
 
-Override modifiers at matching specificity: `card card--side flex-direction:column@[.card&]`.
+Match modifier specificity: `card card--side flex-direction:column@[.card&]`.
 Direct parts: `dropdown > dropdown-content`,
 `collapse > collapse-title > collapse-icon`, `step-group > step > step-row > part`,
 `timeline > timeline-item > part`; also chat media/bubbles, swap inputs/faces,
 side-card media, `filter > filter-reset`, and `menu-action > menu-indicator`.
 Filter/menu: direct states. Filter: 150ms fade; focus/reduced motion skip it.
 Filter: overridable `gap-row:2` between rows.
-Direction follows local `dir`; step lines center in LTR/RTL.
-List content: `flex:[1_1_12ch]`; it and `field-row` use `overflow-wrap:anywhere`.
+Direction follows local `dir`.
+List: `flex:[1_1_12ch]`; list/field-row: `overflow-wrap:anywhere`.
 Table pinning: `table > section > tr > cell`; borders affect direct cells.
-Resize `toggle` with definite dimensions; keep its query container and zero
-padding. Apps supply thumb fill (`bg-color:current@::before`), labels and logic.
+Resize `toggle` with definite dimensions; retain query container/zero padding.
+Supply thumb fill (`bg-color:current@::before`), labels and logic.
 
 `focus-proxy` outlines direct native-input keyboard focus; dropzone/swap/toggle include it.
 `range`: native behavior; focus restores opacity, solid 2px outline/offset.
-Verify its browser/current color against the full unclipped perimeter.
-`overlay-bounds` bounds viewport and scrolling. Popovers try side, flip, then
-`span-all` (may overlap triggers). `floating-label` stays visible/unscaled;
-associate it and match the input background.
-Modal uses `p:4 p:8@sm` with matching sticky-footer offsets. Supply its background
-and wrap actions to avoid overlap.
-Keep rating controls unclipped; shape their `::before` and hide it in forced colors.
+Verify outline color and clipping.
+`overlay-bounds`: viewport/scroll limits. Popovers try side, flip, `span-all`
+(may overlap trigger). Associate visible/unscaled `floating-label`; match input background.
+Modal: `p:4 p:8@sm`, matching sticky-footer offsets; supply background, wrap actions.
+Rating: no clipping; shape `::before`, hide it in forced colors.
 Custom Checkbox/Radio: `Canvas` surfaces, `CanvasText` borders/marks under
 `@forced-colors`; keep `forced-color-adjust:auto`.
 

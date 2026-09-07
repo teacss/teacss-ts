@@ -12,7 +12,7 @@ style writes were checked for ownership, not audited for application logic.
 
 ## Selected roles
 
-The Design Story displays 21 existing color roles and 32 additional entries.
+The Design Story displays 22 base color roles and 31 additional entries.
 Standard-owned radius, spacing and shadow scales are referenced directly,
 without aliases. The shared data file drives
 both the new specimen variables and copyable CSS definitions. All additions
@@ -20,7 +20,7 @@ are application-level conventions, not new Official preset defaults.
 
 | Repeated source evidence | Design treatment |
 | --- | --- |
-| Astra button, toggle, menu/listbox actions, navigation, calendar and select | Hover/selected surface and text roles; secondary/accent text partners. |
+| Astra button, toggle, menu/listbox actions, navigation, calendar and select | Hover/selected surface and text roles; neutral/accent text partners. Neutral replaces the former secondary role and uses gray by default, with mauve/slate/sage/olive/sand as the only other families. |
 | Astra invalid-field, input-group, number-field, dropzone, checkbox and radio-group | `color-invalid`, placeholder and read-only roles; retain separate control border contrast. |
 | Astra outline-face, button-group, pagination and toast controls | Strong decorative/action border distinct from base separators and input borders. |
 | Astra alert, badge, avatar, toast; Official alert/status/progress specimens | Information, success, warning and destructive soft background/border/text roles. Use existing TeaCSS blue/jade/amber/red choices rather than changing the brand to Astra's sky/green. |

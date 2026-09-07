@@ -34,16 +34,16 @@ export function DesignExamples() {
         </span>
       </label>
       <div className="hstack flex-wrap:wrap gap:3">
-        <button className="btn h:$size-control-1x h:$size-control-1x@sm p-x:3 rd:$radius-4x bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong focus-ring" type="button">
+        <button className="btn h:$size-control-1x h:$size-control-1x@sm p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong focus-ring" type="button">
           Small control
         </button>
         <button
-          className="btn h:$size-control-2x h:$size-control-2x@sm p-x:3 rd:$radius-4x bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong focus-ring bg-color:$color-hover@hover transition-property:colors transition-duration:$duration-1x transition-timing:ease-out transition:none@motion-reduce"
+          className="btn h:$size-control-2x h:$size-control-2x@sm p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong focus-ring bg-color:$color-hover@hover transition-property:colors transition-duration:$duration-1x transition-timing:ease-out transition:none@motion-reduce"
           type="button"
         >
           Hover or focus
         </button>
-        <button className="btn h:$size-control-3x h:$size-control-3x@sm p-x:3 rd:$radius-4x bg-color:$color-secondary text-color:$color-secondary-foreground border-color:$color-border-strong opacity:$opacity-disabled@disabled" disabled type="button">
+        <button className="btn h:$size-control-3x h:$size-control-3x@sm p-x:3 rd:$radius-4x bg-color:$color-neutral text-color:$color-neutral-foreground border-color:$color-border-strong opacity:$opacity-disabled@disabled" disabled type="button">
           Unavailable
         </button>
       </div>
