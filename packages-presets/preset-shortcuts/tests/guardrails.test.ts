@@ -738,6 +738,16 @@ describe("catalogue correctness", () => {
     expect(story.includes("max-inline-size:100% overflow-wrap:anywhere")).toEqual(true);
   });
 
+  test("tooltip diagrams expose keyboard scrolling while the live trigger reflows", () => {
+    const story = readFileSync(join(STORIES, "components/tooltip.stories.tsx"), "utf8");
+    expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
+    expect(story.includes("min-w:[24rem]")).toEqual(true);
+    expect(story.includes('className="scroll-x w:100% max-w:100% container-type:inline-size"')).toEqual(true);
+    expect(story.includes("max-w:[min(16rem,calc(100cqi_-_2rem))]")).toEqual(true);
+    expect(story.includes("tabIndex={0}")).toEqual(true);
+    expect(story.includes("aria-label={`Tooltip placement:")).toEqual(true);
+  });
+
   test("navbar specimens use named navigation and explicit destinations", () => {
     const story = readFileSync(join(STORIES, "components/navbar.stories.tsx"), "utf8");
 

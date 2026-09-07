@@ -31,6 +31,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
+| R16 | HIGH | Layout | `stories/shortcuts/components/tooltip.stories.tsx` | Large-font trigger and static side bubbles extend outside narrow specimens | Wrap the live trigger; expose named keyboard-scrollable placement diagrams with viewport-relative bubble limits | Keep labels and positioning lessons reachable without changing public tooltip placement |
 | R15 | HIGH | Layout | `stories/shortcuts/components/dropdown.stories.tsx` | Unwrapped trigger labels stretch disclosure roots beyond the narrow specimen; floating text also slightly overflows | Bound example roots and triggers and allow long labels/text to wrap | Preserve usable disclosure controls without changing public dropdown placement |
 | R14 | HIGH | Layout | `src/components/modal.ts`, `stories/shortcuts/components/{modal,sheet}.stories.tsx` | Large-font content stretches the modal grid; action labels clip and sticky footers cover content | Bound the grid column, wrap long text, pair padding/footer offsets; demo actions wrap and narrow footers stay in flow | Keep native editing, reading and confirmation reachable without adding palette or runtime to the preset |
 | R13 | HIGH | Layout | `src/components/popover.ts` | Requested side and axis flip can both overflow; live popup bottom measured 1375px in an 850px viewport | Try `span-all` only after both side placements fail | Preserve preferred placement when possible and keep tall popup controls reachable |
@@ -45,9 +46,10 @@ uninspected current surfaces remain pending, not implicitly clear.
 | R4 | MEDIUM | Accessibility | `src/components/field.ts:89` | Autosize disables manual resizing even without content-sizing support | Gate `resize:none` behind the feature query | Preserve a manual fallback without JavaScript or new public classes |
 | R3 | MEDIUM | Layout | `src/components/carousel.ts:6` | Vertical variant inherits only horizontal overscroll containment | Reuse `scroll-y` on the vertical variant | Keep scrolling constrained on the active axis using the existing common composition |
 | R2 | MEDIUM | Accessibility | `src/components/toggle.ts:29` | Any checked descendant activates the outer track | Read only a direct input, preserving native/self ARIA state | Nested controls must not misrepresent the outer switch state; aligns state with the documented focus ownership |
-| R1 | LOW | UI | `src/commons/transition.ts:4`, `stories/shortcuts/commons/transition.stories.tsx:16` | Icon transition omits filter; demo shrinks to 75% | Add filter to explicit transition properties; demo uses 25% scale and 4px blur for the hidden state | Matches better-ui's contextual icon pattern without owning consumer state or adding a motion dependency |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
+The 15-finding table omits the already-resolved LOW R1; its implementation and
+verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
 
@@ -58,6 +60,22 @@ Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
 | layout/card/carousel/divider sample placeholders | Brighten every secondary-on-muted pair to body-text contrast | Tile identifiers, image slots and dummy slide/content labels are supporting schematic placeholders, not continuous body reading. Their magnitude about 59 exceeds the color reference's non-fluent/placeholder floor of 30. Meaningful link/language/region labels are treated separately in R8. |
 
 ### Verification
+
+R16 reproduced a 315px live trigger inside a 190px specimen and static side
+bubbles extending beyond the viewport at 320px with a 32px default font.
+The trigger now measures 190px; focus opens its tooltip and Escape hides it,
+removes aria-describedby and preserves focus. Seven visible static diagrams
+passed Tab/arrow-key scrolling with visible focus, including both RTL cases;
+each bubble could be fully revealed on both axes. Bubble width reserves two
+rem of scroll viewport clearance, and the initial scroll shows the anchor.
+The RTL screenshot confirms readable wrapped text. The example-only component
+owns initial scrolling; public tooltip shortcuts and placement names are
+unchanged. Normal 16px font checks at 320/1280px show all eight anchors initially
+inside their regions and no document overflow. Fresh post-build navigation
+produced no new error entries (earlier rebuild errors were transient).
+Full `bun run verify` passed: 10,837 tests, zero failures, 14,751 assertions.
+This checks default-font preferences, not browser-menu zoom, and does not
+complete the remaining package-wide review.
 
 R15 reproduced six disclosure roots with some widths up to 293px inside a
 190px specimen, plus 191px scroll width in a 188px floating panel. The native
