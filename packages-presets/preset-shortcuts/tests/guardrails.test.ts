@@ -893,6 +893,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/range.stories.tsx"), "utf8");
 
     expect(story).toMatch(/defaultValue=\{3\}[^>]*id="range-rating"[^>]*max=\{5\}[^>]*min=\{1\}[^>]*step=\{1\}/u);
+    expect(story.includes("d:flex w:100% justify-content:space-between ${TICK}")).toEqual(true);
     expect(story).toContain('<div aria-hidden="true"');
     expect(story.includes("onPointerDown={blockActivation}")).toEqual(true);
   });

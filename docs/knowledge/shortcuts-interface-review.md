@@ -43,7 +43,7 @@ the renewed scope.
 | R54 | HIGH | Writing | `stories/shortcuts/components/file-input.stories.tsx:8` | The live Dropzone says release-notes.pdf with zero files and still says it after choosing a different file | Derive its visible selection from the native input's files; show No file selected when empty | Prevent misleading file identity in a working picker while keeping file handling consumer-owned |
 | R48 | HIGH | Colors | `packages-integrations/storybooks/src/tone.ts:21` | Dark Field/Join placeholders use UA gray: 4.30:1 and APCA 29.5 | Apply existing muted-foreground color to the field placeholder and direct input/textarea children of its shell | Make visible hints readable without putting palette ownership in the public preset |
 | R44 | HIGH | Layout | `stories/shortcuts/components/site.stories.tsx` | Stacked gutters/insets leave a 30px hero column at root32 | Scale example gutters/insets by container, adapt grid columns and use container-based heading sizes with 1.5 leading | Restore readable content width and avoid character-by-character headings without changing public Site defaults |
-| R65 | MEDIUM | Layout | `stories/shortcuts/components/range.stories.tsx:57` | The tick row shrink-wraps to 56px, leaving all five labels clustered at the start of a 264px slider | Pending: make the consumer tick row span the available slider width and verify value alignment | Restore the demonstrated relationship between positions and values; this is separate from the public focus fix |
+| R65 | MEDIUM | Layout | `stories/shortcuts/components/range.stories.tsx:51` | The tick row shrink-wraps to 56px, leaving all five labels clustered at the start of a 263px slider | Span the consumer tick row across the slider and remove its growing inline inset | Restore the demonstrated relationship between positions and values without repainting native controls |
 | R59 | MEDIUM | UI | `stories/shortcuts/commons/skeleton.stories.tsx:4` | Forced colors repaint transparent sizing text; reduced motion removes the example's only background | Hide decorative child content, keep a visible loading explanation, and supply static background plus forced-color outline | Demonstrate a recognizable placeholder without animation or hidden text becoming visible; public palette ownership stays unchanged |
 | R60 | MEDIUM | Accessibility | `stories/shortcuts/components/carousel.stories.tsx:11`, `steps.stories.tsx:27`, `_prose/ProseChineseDemo.tsx:68` | Read-only overflowing examples lack explicit names and keyboard entry points | Give static tracks, horizontal steps and vertical passages named focusable containers with instructions | Avoid relying on engine-specific automatic scroller focus; preserve native list/section semantics and public CSS |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
@@ -66,6 +66,30 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Toggle/Rating/Range examples | Replace native forced-color fallbacks or repaint their marks | Inspected native fallbacks, custom thumb borders and SVG marks remain visible; 88 normal-theme mark/boundary pairs meet 3:1 and APCA 30. Native range paint is judged separately from unsupported vendor pseudo-element style readings. |
 
 ### Verification
+
+R65 follow-up corrects only the Range consumer example. Its `field` parent
+intentionally uses `align-items:start`; the tick row previously shrank to
+56.016px beside a 263.125px slider. Adding `w:100%` matches their inline bounds.
+Removing the tick row's `p-x:2.5` avoids moving endpoint labels inward as text
+grows (the former inset alone grew from 10px to 20px at root32).
+
+The strengthened existing guard failed before the change; all 123 guardrail
+tests now pass. Sixteen browser states cover Chromium/WebKit/Firefox at
+320/1280px in light/dark plus Chromium root32 at both widths/themes. Every
+tick row shares its slider bounds, its middle label is centered within 0.1px,
+and the Home/Right/Right/Right/End sequence yields 1/2/3/4/5 with visible focus.
+No tested state introduces document overflow. Inspected root32 and native
+engine screenshots retain legible, distributed numbers; native thumb size
+and endpoint paint remain browser-owned, not pixel-normalized by the example.
+Root32 is a font preference check, not actual browser zoom.
+`bun run verify` passes after R65: 10,871 tests, zero failures, 14,921
+assertions across 363 files, plus the full repository build/quality gates.
+
+Field, Meter and Progress source composition was checked for the same
+shrink-wrap cause: Meter/Progress use stretching vertical containers, and
+Field controls declare their widths separately. No public base alignment was
+changed to repair one decorative consumer row. Remaining Calendar and broader
+open-state review is not implied complete by this fix.
 
 WebKit 26.5 follow-up covers 66 stories in light/dark at 320px/root16:
 132 states without document-level horizontal overflow. Twelve initial
@@ -104,7 +128,7 @@ at 2.982:1 after whole-control opacity. Range now restores full opacity under
 focus-visible. Recomputed outline/adjacent-surface pairs, including native
 alpha and forced-color remapping, have minima 5.985:1 and APCA 70.981 across
 all 84 states. This validates the supplied flat examples, not arbitrary app
-backgrounds. R65 remains a separate confirmed example-layout issue.
+backgrounds. R65 is corrected in the follow-up below.
 Full repository verification after the focused-opacity change passes:
 10,871 tests, zero failures, 14,920 assertions across 363 files, plus build,
 lint, types, packaging, examples and guide checks. Storybook briefly displays
