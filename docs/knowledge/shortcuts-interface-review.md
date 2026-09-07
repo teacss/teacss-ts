@@ -23,7 +23,7 @@ uninspected current surfaces remain pending, not implicitly clear.
 | Accessibility | 132-state Tab-path and relationship screening; 66-story role/name matching; six widget families with native keys; targeted motion, ownership, scroll and native-popup checks | Inspected structure and names have no candidates; R51/R53 corrected; remaining open-state and screen-reader coverage is incomplete |
 | Layout | Shared slots/scroll axes, root-font scans, 264 Chromium actual-200%-zoom states and 132 root16 states each in Firefox/WebKit across 66 stories; 13-family root32 keyboard-scroll follow-up | Tested scroll endpoints and Carousel labels are reachable; remaining clipping, long-text and open-state classification is incomplete |
 | Writing | Transition/textarea captions, API descriptions and file-picker state copy | Captions describe blur/manual resize fallback; Dropzone now displays actual selection in R54 |
-| Typography | Public type-role source and 66-story root32 multiline-leading scan | Captions, typography examples, Site and Prose defaults corrected in R42–R46; input/selection/measure coverage remains pending |
+| Typography | Public type-role source, 66-story root32 multiline-leading scan and contextual truncation follow-up | R72 preserves complete Avatar/Kbd labels; deliberate truncation demonstrations remain; input/selection/measure coverage remains pending |
 | Colors | Renewed 132-state direct-text scan; 132 native-field states; 102 core checkable and 88 additional Toggle/Rating pairs; Calendar and four navigation families in forced colors; layered-Hero rendering | R63 corrects continuous reading; R66/R67 preserve selected-state cues; other non-text/open-state and text-role classification remain incomplete |
 | UI | commons/transition and its Storybook example; Calendar selection and month navigation | Transition corrected; Calendar forced-color selection gains a persistent marker in R66; broader state review remains incomplete |
 
@@ -36,6 +36,7 @@ the renewed scope.
 | # | Severity | Domain | Location | Before | After | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | R70 | HIGH | Layout | `packages-presets/preset-shortcuts/src/components/list.ts:6` | Zero-basis List content shrinks to 56–72px at root32/320px; names and descriptions paint outside the clipped example | Use a growing 12ch flex basis and anywhere wrapping so content moves to a readable row | Keep complete names and descriptions inside narrow lists while preserving wide-row growth and consumer overrides |
+| R72 | HIGH | Typography | `stories/shortcuts/components/avatar.stories.tsx:138`, `kbd.stories.tsx:75` | Context examples truncate an email and action description with no full-value view; at root32/320px only grace.h… and Du… remain | Wrap the row and its growing 12ch-basis label; keep key caps together with kbd-group | Preserve identity and action meaning while keeping media/key geometry and public shortcuts unchanged |
 | R67 | HIGH | Colors | `stories/shortcuts/components/join.stories.tsx:20`, `pagination.stories.tsx:5`, `steps.stories.tsx:7`, `filter.stories.tsx:6`, `toolbar.stories.tsx:6` | Forced colors erase selected Join, Pagination, Steps, Filter and Toolbar color cues, leaving their markers visually identical to siblings | Underline pressed Join/Filter/Toolbar labels, checked native Filter labels and forced-color current-page labels; add localized visible Current text to the current step | Preserve a visible state cue after focus moves without freezing system colors or adding state ownership to public shortcuts |
 | R64 | HIGH | Accessibility | `packages-presets/preset-shortcuts/src/components/range.ts:4` | WebKit reports native auto focus after Tab but paints no observable perimeter | Compose focus-ring with a solid outline and full focused opacity; retain browser/current color and native behavior | Make keyboard position visible without taking over native track, thumb or value logic |
 | R63 | HIGH | Colors | `packages-integrations/storybooks/src/standard/DemoCanvas.tsx:17`, `stories/shortcuts/_prose/ProseChineseDemo.tsx:11`, `_prose/ProseDemo.tsx:13`, `components/site.stories.tsx:6` | Long introductory/explanatory paragraphs use muted ink (dark APCA 61.63); light inline references score 72.44 | Use the existing foreground role for continuous reading and underline inline references | Meet the skill's body-text floor of 75 without repainting the theme or adding palette ownership to public shortcuts |
@@ -49,10 +50,9 @@ the renewed scope.
 | R66 | MEDIUM | Colors | `stories/shortcuts/components/calendar.stories.tsx:6` | Forced colors reveal every transparent date border, making selected and unselected cells look alike | Underline only the pressed date under forced colors, retaining automatic color adjustment | Keep the selected position recognizable inside the grid; the existing textual selected-date output already preserves the value |
 | R47 | MEDIUM | Typography | `src/components/listbox.ts`, `tabs.ts`, `fab.ts`, `file-input.ts`, `rating.ts`, `toggle.ts`, `pagination.ts`, `swap.ts` | Ordinary compositions receive user-select:none without providing a drag interaction; copying inline Swap omits its visible state | Remove ordinary restrictions and limit Swap suppression to inactive faces | Preserve useful text and current state without copying opacity-hidden alternatives |
 | R68 | MEDIUM | Accessibility | `stories/shortcuts/components/breadcrumb.stories.tsx:55`, `avatar.stories.tsx:116`, `color-input.stories.tsx:43`, `field.stories.tsx:34`, `indicator.stories.tsx:101`, `select.stories.tsx:32`, `toolbar.stories.tsx:14`, `tree.stories.tsx:66`, `tooltip.stories.tsx:63` | Arabic specimens inherit the English document language even when direction is RTL | Declare Arabic on the relevant text/control or wholly Arabic subtree; keep English names and descriptions outside that language scope | Direction determines layout, not pronunciation; consumer markup must supply language rather than expecting CSS classes to do so |
-| R69 | LOW | Layout | `packages-presets/preset-shortcuts/src/components/filter.ts:8` | Wrapping Filter chips have no row gap; at root32 and 320px their 72px-high borders touch across rows | Add `gap-row:2`, using the existing inline spacing step; retain ordinary utility overrides | Keep individual wrapped choices visually distinct without changing single-line sizing, palette or selection behavior |
 
 Source paths beginning `src/` refer to `packages-presets/preset-shortcuts/`.
-The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62 and R65; their implementation
+The 15-finding table omits the already-resolved R1–R43, R45–R46, R49–R53, R56, R59–R62, R65 and R69; their implementation
 and verification remain recorded below. No unresolved blocker is omitted.
 
 ### Considered but rejected
@@ -66,6 +66,36 @@ and verification remain recorded below. No unresolved blocker is omitted.
 | Calendar | Shrink the month grid or add a custom ARIA-grid keyboard model | The named, focusable scroller preserves two-dimensional date relationships and enlarged text; ordinary buttons are explicitly documented. All tested dates remain reachable, so changing public geometry or adding a composite runtime is unwarranted. |
 
 ### Verification
+
+R72 separates meaningful context labels from deliberate truncation demonstrations.
+At root32/320px, Avatar's email needs 308px but receives 104px, and Kbd's action
+description needs 283px but receives 56px; both use hidden overflow and nowrap.
+Screenshots show only grace.h… and Du…, with no in-example full-value reveal.
+The examples now use wrapping flex rows, a growing 12ch label basis and anywhere
+wrapping. Kbd composes the existing `kbd-group` to keep its chord together.
+Both full labels occupy two readable lines in the enlarged/narrow screenshot;
+the avatar stays square and the two key caps stay on the same line. Captions
+describe the new behavior. Public component definitions, colors and APIs do not
+change, and no tooltip or JavaScript disclosure is added.
+
+The two direct story guardrails fail before the edit and pass afterward; the
+complete guardrail suite passes 127 tests and 1,151 assertions. The browser
+follow-up checks text-range containment, complete labels, avatar aspect ratio,
+key-cap alignment and document overflow at 320/1280px in light/dark. Chromium
+root16/root32 produces 16 passing family states; WebKit and Firefox root16 add
+16 passing states with the same checks. Screenshots in all three engines confirm
+readable labels and preserved shapes. Root32 tests enlarged default text, not
+actual browser zoom. Local results are in `/tmp/shortcuts-text-wrap-audit.log`
+and `/tmp/shortcuts-text-wrap-cross-browser.log`.
+Full `bun run verify` passes with 10,882 tests, zero failures and 14,966
+assertions across 364 files. All four wrap-audit browser sessions were closed.
+
+Typography's explicitly captioned ellipsis specimen, Badge's schematic squeezed
+deployment name and Navbar's schematic long-brand specimen remain demonstrations
+of truncation, not hidden actionable identities. Their captions and source were
+inspected; this decision does not excuse missing full-value access in real
+applications. Native Select value truncation and its popup behavior remain a
+separate classification task, not implicitly covered by these two fixes.
 
 The local-clipping follow-up classifies scroll candidates in 13 families:
 commons Layout/Overlay and Calendar, Carousel, Dock, FAB, Frame, Indicator,

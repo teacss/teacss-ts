@@ -129,13 +129,13 @@ const rows = [
   ]),
   specimenRow("in context", [
     {
-      caption: "flex-shrink:0 — an avatar in a tight row keeps its circle while the text beside it takes the squeeze",
+      caption: "flex-shrink:0 — The avatar keeps its circle; the complete identity wraps onto a new row when space is tight.",
       node: (
-        <div className="hstack gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
+        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
           <span className="avatar">
             <img alt="" src={portraitDataUri(150)} />
           </span>
-          <span className="text-caption min-w:0 truncate">grace.hopper@example.com</span>
+          <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com</span>
         </div>
       ),
     },

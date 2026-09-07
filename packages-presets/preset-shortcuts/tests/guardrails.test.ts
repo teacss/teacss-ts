@@ -18,6 +18,19 @@ const SRC = resolve(import.meta.dir, "../src");
 const ROOT = resolve(SRC, "../../..");
 const STORIES = resolve(ROOT, "stories/shortcuts");
 
+test("avatar context keeps the complete identity readable beside fixed media", () => {
+  const source = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
+  expect(source.includes("hstack flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
+  expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com')).toEqual(true);
+});
+
+test("kbd context wraps its action label without splitting the chord", () => {
+  const source = readFileSync(join(STORIES, "components/kbd.stories.tsx"), "utf8");
+  expect(source.includes("hstack flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
+  expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment')).toEqual(true);
+  expect(/<span className="kbd-group">\s*<kbd className=\{`kbd \$\{CAP\}`\}>⌘<\/kbd>\s*<kbd className=\{`kbd \$\{CAP\}`\}>D<\/kbd>\s*<\/span>/u.test(source)).toEqual(true);
+});
+
 test("phone mockup content remains safely centered and keyboard scrollable", () => {
   const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
   expect(source.includes('aria-label="Phone display content"')).toEqual(true);

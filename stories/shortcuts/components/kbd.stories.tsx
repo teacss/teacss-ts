@@ -69,12 +69,14 @@ const rows = [
   ]),
   specimenRow("in a row", [
     {
-      caption: "fixed key caps beside a truncating label",
+      caption: "Fixed key caps stay together; the complete action label wraps when space is tight.",
       node: (
-        <div className="hstack gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
-          <span className="text-caption flex:1 min-w:0 truncate">Duplicate this deployment</span>
-          <kbd className={`kbd ${CAP}`}>⌘</kbd>
-          <kbd className={`kbd ${CAP}`}>D</kbd>
+        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-md p:3">
+          <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment</span>
+          <span className="kbd-group">
+            <kbd className={`kbd ${CAP}`}>⌘</kbd>
+            <kbd className={`kbd ${CAP}`}>D</kbd>
+          </span>
         </div>
       ),
     },
