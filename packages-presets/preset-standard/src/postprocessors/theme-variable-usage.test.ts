@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../index";
 import { resetPreflightCSS } from "../preflights/reset";
-import { extractCssVariableReferences } from "./theme-variable-usage";
+import { extractCssVariableReferences, rewriteCssVariableReferences } from "./theme-variable-usage";
 
 const defaultSansDeclaration = "--font-family-sans:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
 const defaultMonoDeclaration = "--font-family-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
@@ -12,6 +12,11 @@ function themePreflightCSS(css: string | undefined): string {
 }
 
 describe("on-demand theme variable usage", () => {
+  it("remaps only real references and preserves unknown fallbacks and escaped names", () => {
+    const css = '"var(--color-primary)" /* var(--color-primary) */ url(var(--color-primary)) var(--color-\\70 rimary, var(--external))';
+    expect(rewriteCssVariableReferences(css, (name) => (name === "--color-primary" ? "--T-theme-dark-color-primary" : undefined))).toEqual('"var(--color-primary)" /* var(--color-primary) */ url(var(--color-primary)) var(--T-theme-dark-color-primary, var(--external))');
+  });
+
   it("extracts internal, Unicode, escaped, and nested custom-property references", () => {
     expect(extractCssVariableReferences("var(--T-phase,var(--色,var(--brand\\.tone,v\\61 r(--\\31 foo))))")).toEqual(["--T-phase", "--色", "--brand.tone", "--1foo"]);
   });

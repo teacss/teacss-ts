@@ -3,7 +3,7 @@ import { entriesToCss, escapeSelector, toArray } from "@teacss/core";
 import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { camelToKebab } from "@teacss/rule-helpers/value-resolvers";
 import { modeSelector } from "../conditions/media";
-import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
+import { extractCssVariableReferences, rewriteCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
 import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
 import { resetPreflightCSS } from "./reset";
 
@@ -12,6 +12,8 @@ type ThemeVariableValue = string | number;
 interface ModeBlock {
   selector: string;
   entries: [string, ThemeVariableValue][];
+  mode?: string;
+  themeScope?: string;
 }
 
 const resetPreflightVariableReferences = extractCssVariableReferences(resetPreflightCSS);
@@ -37,6 +39,23 @@ function semanticColorsToEntries(colors: NonNullable<Theme["semanticColors"]>): 
     out[`--color-${role}`] = value;
   }
   return out;
+}
+
+/** Re-declare only aliases affected by overrides; unrelated mode roles inherit. */
+function dependentAliases(semanticColors: Theme["semanticColors"], overrides: Record<string, ThemeVariableValue>, reboundKeys: string[] = []): Record<string, ThemeVariableValue> {
+  const entries = Object.entries(semanticColorsToEntries(semanticColors ?? {}));
+  const affected = new Set([...Object.keys(overrides), ...reboundKeys].map(decodeCssIdentifier));
+  let expanded = true;
+  while (expanded) {
+    expanded = false;
+    for (const [key, value] of entries) {
+      if (affected.has(decodeCssIdentifier(key))) continue;
+      if (!extractCssVariableReferences(String(value)).some((reference) => affected.has(decodeCssIdentifier(reference)))) continue;
+      affected.add(decodeCssIdentifier(key));
+      expanded = true;
+    }
+  }
+  return Object.fromEntries(entries.filter(([key]) => affected.has(decodeCssIdentifier(key)) && !Object.hasOwn(overrides, key)));
 }
 
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
@@ -111,7 +130,7 @@ function createModeBlocks(theme: Theme, selectors?: ModeSelectors): ModeBlock[] 
     };
     const pairs = Object.entries(entries);
     if (pairs.length === 0) continue;
-    blocks.push({ selector: modeSelector(mode, selectors), entries: pairs });
+    blocks.push({ selector: modeSelector(mode, selectors), entries: pairs, mode });
   }
   return blocks;
 }
@@ -128,30 +147,82 @@ function createThemeVariantBlocks(theme: Theme, selectors?: ModeSelectors): Mode
   const themes = getOwn(theme as unknown as Record<string, Theme["themes"]>, "themes");
   if (!themes) return [];
   const defaultMode = getOwn(theme as unknown as Record<string, Theme["defaultMode"]>, "defaultMode") ?? "light";
+  const semanticColors = getOwn(theme, "semanticColors");
+  const modes = getOwn(theme, "modes");
+  // A mode declared by another variant can occur below this variant too.
+  const modeNames = new Set([...Object.keys(modes ?? {}), ...Object.values(themes).flatMap((variant) => Object.keys(variant?.modes ?? {}))]);
 
   const blocks: ModeBlock[] = [];
   for (const [name, variant] of Object.entries(themes)) {
     if (!variant) continue;
     const scope = `.theme-${escapeSelector(name)}`;
-    const baseEntries = Object.entries(createPreflightBase(variant as Theme));
+    const base = createPreflightBase(variant as Theme);
+    const aliases = dependentAliases(semanticColors, base);
+    const baseEntries = Object.entries({ ...aliases, ...base });
     if (baseEntries.length > 0) blocks.push({ selector: scope, entries: baseEntries });
 
     const variantModes = getOwn(variant as unknown as Record<string, Theme["modes"]>, "modes");
-    if (!variantModes) continue;
-    for (const [mode, def] of Object.entries(variantModes)) {
-      if (mode === defaultMode || !def) continue;
-      const modeColors = getOwn(def as Record<string, Theme["colors"]>, "colors");
-      const modeSemanticColors = getOwn(def as Record<string, Theme["semanticColors"]>, "semanticColors");
-      const entries = Object.entries({
+    for (const mode of modeNames) {
+      if (mode === defaultMode) continue;
+      const def = getOwn(variantModes, mode);
+      const globalMode = getOwn(modes, mode);
+      const modeColors = getOwn(def, "colors");
+      const modeSemanticColors = getOwn(def, "semanticColors");
+      const overrides = {
+        ...paletteToEntries(getOwn(variant, "colors") ?? {}),
+        ...semanticColorsToEntries(getOwn(variant, "semanticColors") ?? {}),
         ...(modeColors ? paletteToEntries(modeColors) : {}),
         ...(modeSemanticColors ? semanticColorsToEntries(modeSemanticColors) : {}),
-      });
+      };
+      const effectiveSemantics = { ...semanticColors, ...getOwn(globalMode, "semanticColors"), ...getOwn(variant, "semanticColors"), ...modeSemanticColors };
+      const entries = Object.entries({ ...dependentAliases(effectiveSemantics, overrides, Object.keys(aliases)), ...overrides });
       if (entries.length === 0) continue;
       const modeScope = modeSelector(mode, selectors);
-      blocks.push({ selector: `${modeScope} ${scope},${scope}:is(${modeScope}),${scope} ${modeScope}`, entries });
+      blocks.push({ selector: `:is(${modeScope}) ${scope},${scope}:is(${modeScope}),${scope} :is(${modeScope})`, entries, mode, themeScope: scope });
     }
   }
   return blocks;
+}
+
+/**
+ * Store variant values for each mode on the variant root. Mode selectors read
+ * inherited values from the nearest variant instead of reapplying an outer
+ * variant's literals. Dependencies use the same mode's variables so an alias
+ * defined in a light subtree does not freeze its light palette for dark mode.
+ */
+function bindVariantModes(base: Record<string, ThemeVariableValue>, modeBlocks: ModeBlock[], variantBlocks: ModeBlock[]): ModeBlock[] {
+  const bindings: ModeBlock[] = [];
+  const modes = new Set(variantBlocks.flatMap((block) => (block.mode ? [block.mode] : [])));
+  for (const mode of modes) {
+    const globalBlock = modeBlocks.find((block) => block.mode === mode);
+    const variants = variantBlocks.filter((block) => block.mode === mode);
+    const defaults = { ...base, ...Object.fromEntries(globalBlock?.entries ?? []) };
+    const keys = referencedVariableClosure(
+      variants.flatMap((block) => block.entries.map(([key]) => key)),
+      Object.entries(defaults),
+      variants,
+      "T-",
+    );
+    // Frame the mode segment: `night` + `color-color-primary` must not collide
+    // with `night-color` + `color-primary` in the same inherited namespace.
+    const modeKey = `${mode.length}-${mode}`;
+    const name = (key: string) => escapeSelector(`--T-theme-${modeKey}-${decodeCssIdentifier(key).slice(2)}`);
+    const activeName = (key: string) => escapeSelector(`--T-theme-active-${modeKey}-${decodeCssIdentifier(key).slice(2)}`);
+    const bind = ([key, value]: [string, ThemeVariableValue]): [string, ThemeVariableValue] => [name(key), typeof value === "string" ? rewriteCssVariableReferences(value, (reference) => (keys.has(reference) ? name(reference) : undefined)) : value];
+    for (const entry of Object.entries(defaults)) {
+      if (!keys.has(decodeCssIdentifier(entry[0]))) continue;
+      const [key, value] = bind(entry);
+      base[key] = value;
+    }
+    // Without an active variant, retain local evaluation of the original mode
+    // expression (including application variables declared on the mode root).
+    if (globalBlock) globalBlock.entries = globalBlock.entries.map(([key, value]) => [key, keys.has(decodeCssIdentifier(key)) ? `var(${activeName(key)},${value})` : value]);
+    for (const variant of variants) {
+      bindings.push({ selector: variant.themeScope!, entries: [...variant.entries.map(bind), ...variant.entries.map(([key]): [string, string] => [activeName(key), `var(${name(key)})`])] });
+      variant.entries = variant.entries.map(([key]) => [key, `var(${activeName(key)})`]);
+    }
+  }
+  return bindings;
 }
 
 function prefixedEntries(entries: [string, ThemeVariableValue][], variablePrefix: string): [string, ThemeVariableValue][] {
@@ -211,9 +282,11 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
       const customBase = getOwn(theme as unknown as Record<string, Theme["preflightBase"]>, "preflightBase");
       const preflightBase = { ...createPreflightBase(theme), ...customBase };
       const modeBlocks = createModeBlocks(theme, options.modeSelectors);
+      const variantBlocks = createThemeVariantBlocks(theme, options.modeSelectors);
+      const variantBindings = bindVariantModes(preflightBase, modeBlocks, variantBlocks);
       // Variant blocks share the mode-block plumbing (closure, filtering,
       // `:where()` emission) and always land after the mode blocks.
-      const scopedBlocks = [...modeBlocks, ...createThemeVariantBlocks(theme, options.modeSelectors)];
+      const scopedBlocks = [...modeBlocks, ...variantBlocks, ...variantBindings];
       const variablePrefix = options.variablePrefix ?? "T-";
 
       let entries = Object.entries(preflightBase);

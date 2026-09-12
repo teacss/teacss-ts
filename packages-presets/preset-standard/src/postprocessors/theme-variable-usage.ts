@@ -101,9 +101,19 @@ export function rewriteInternalVariableName(value: string, variablePrefix: strin
 
 /** Rewrite actual internal custom-property tokens while preserving strings, comments, and URL payloads. */
 export function rewriteInternalVariableReferences(value: string, variablePrefix: string, includeDeclarations = false): string {
-  const replacements: CssVariableToken[] = [];
+  return rewriteVariableTokens(value, (name) => (name.startsWith("--T-") ? rewriteInternalVariableName(name, variablePrefix) : undefined), includeDeclarations);
+}
+
+/** Remap real var() references, preserving their surrounding CSS verbatim. */
+export function rewriteCssVariableReferences(value: string, replace: (name: string) => string | undefined): string {
+  return rewriteVariableTokens(value, replace, false);
+}
+
+function rewriteVariableTokens(value: string, replace: (name: string) => string | undefined, includeDeclarations: boolean): string {
+  const replacements: (CssVariableToken & { replacement: string })[] = [];
   scanCssVariableTokens(value, includeDeclarations, (token) => {
-    if (token.decoded.startsWith("--T-")) replacements.push(token);
+    const replacement = replace(token.decoded);
+    if (replacement !== undefined) replacements.push({ ...token, replacement });
   });
   if (replacements.length === 0) return value;
 
@@ -112,7 +122,7 @@ export function rewriteInternalVariableReferences(value: string, variablePrefix:
   for (const token of replacements) {
     if (token.start < cursor) continue;
     output += value.slice(cursor, token.start);
-    output += rewriteInternalVariableName(token.decoded, variablePrefix);
+    output += token.replacement;
     cursor = token.end;
   }
   return output + value.slice(cursor);
