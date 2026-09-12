@@ -19,9 +19,9 @@ const ROOT = resolve(SRC, "../../..");
 const STORIES = resolve(ROOT, "stories/official");
 
 test("overlay reading paragraphs use the foreground role", () => {
-  expect(readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8").includes("className={`text-description ${tone.text}`}")).toEqual(true);
-  expect(readFileSync(join(STORIES, "components/popover.stories.tsx"), "utf8").includes("className={`popover-description ${tone.text}`}")).toEqual(true);
-  expect(readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8").includes("className={`text-description ${tone.text}`}")).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/modal.stories.tsx"), "utf8").includes(`className={\`text-description \${tone.text}\`}`)).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/popover.stories.tsx"), "utf8").includes(`className={\`popover-description \${tone.text}\`}`)).toEqual(true);
+  expect(readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8").includes(`className={\`text-description \${tone.text}\`}`)).toEqual(true);
 });
 
 test("avatar context keeps the complete identity readable beside fixed media", () => {
@@ -886,7 +886,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/otp.stories.tsx"), "utf8");
     expect(story.includes('className="otp gap:1px gap:2@sm"')).toEqual(true);
     expect(story.includes('const CELL = "otp-slot min-w:[24px] flex-shrink:1"')).toEqual(true);
-    expect(story.includes("${CELL} w:7 h:7 w:8@sm h:8@sm")).toEqual(true);
+    expect(story.includes(`\${CELL} w:7 h:7 w:8@sm h:8@sm`)).toEqual(true);
     expect(shortcuts["otp-slot"]?.includes("w:9 h:9 w:8@sm h:8@sm")).toEqual(true);
   });
 
@@ -938,7 +938,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/range.stories.tsx"), "utf8");
 
     expect(story).toMatch(/defaultValue=\{3\}[^>]*id="range-rating"[^>]*max=\{5\}[^>]*min=\{1\}[^>]*step=\{1\}/u);
-    expect(story.includes("d:flex w:100% justify-content:space-between ${TICK}")).toEqual(true);
+    expect(story.includes(`d:flex w:100% justify-content:space-between \${TICK}`)).toEqual(true);
     expect(story).toContain('<div aria-hidden="true"');
     expect(story.includes("onPointerDown={blockActivation}")).toEqual(true);
   });
@@ -1390,12 +1390,12 @@ describe("catalogue correctness", () => {
     expect(story.includes("container-type:inline-size")).toEqual(true);
     expect(story.includes("pos:static@container-max-[18rem]")).toEqual(true);
     expect(story.includes("grid-row-start:2@container-max-[18rem]")).toEqual(true);
-    expect(story.includes("aria-label={label} className={`carousel ${TRACK} ${className}`} tabIndex={0}")).toEqual(true);
+    expect(story.includes(`aria-label={label} className={\`carousel \${TRACK} \${className}\`} tabIndex={0}`)).toEqual(true);
   });
 
   test("vertical prose has an explicitly named keyboard scroll region", () => {
     const story = readFileSync(join(STORIES, "_prose/ProseChineseDemo.tsx"), "utf8");
-    expect(story.includes("aria-label={`Vertical ${script} Chinese passage`}")).toEqual(true);
+    expect(story.includes(`aria-label={\`Vertical \${script} Chinese passage\`}`)).toEqual(true);
     expect(story.includes("overflow-x:auto focus-ring`} tabIndex={0}")).toEqual(true);
     expect(story.includes('<section dir="rtl" aria-label=')).toEqual(true);
     expect(story.includes('<article dir="ltr" lang=')).toEqual(true);

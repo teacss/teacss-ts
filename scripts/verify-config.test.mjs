@@ -8,6 +8,12 @@ describe("verification configuration", () => {
     expect(manifest.scripts.verify.startsWith("bun run audit:dependencies &&")).toEqual(true);
   });
 
+  it("fails the release gate when lint emits warnings", () => {
+    const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+
+    expect(manifest.scripts["lint:check"]).toContain("biome check --error-on-warnings .");
+  });
+
   it("routes dependency audit findings through the exact local policy", () => {
     const manifest = JSON.parse(readFileSync("package.json", "utf8"));
 
