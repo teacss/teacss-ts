@@ -1,6 +1,7 @@
 import { expect, it } from "bun:test";
 import { type ChildProcess, spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ensureFreshBuild } from "../../../scripts/test-build-cache";
@@ -58,7 +59,8 @@ it("keeps the production bundles lean without dropping the side-effect server en
   expect(languageServerManifest.sideEffects).toEqual(["./dist/server.js"]);
   expect(extensionBytes < 15_000).toEqual(true);
   expect(clientBytes < 500_000).toEqual(true);
-  expect(serverBytes < 1_110_000).toEqual(true);
+  // Includes the lazy-loaded Jiti/Babel transformer required by local presets.
+  expect(serverBytes < 2_600_000).toEqual(true);
 });
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */
@@ -171,3 +173,42 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
     rmSync(dir, { recursive: true, force: true });
   }
 }, 20000);
+
+it("loads local JavaScript and TypeScript presets from the built extension without installed dependencies", async () => {
+  const stage = mkdtempSync(join(tmpdir(), "teacss-extension-build-"));
+  cpSync(join(here, "..", "dist"), join(stage, "dist"), { recursive: true });
+  cpSync(join(here, "..", "package.json"), join(stage, "package.json"));
+  const project = mkdtempSync(join(tmpdir(), "teacss-extension-presets-"));
+  const rootUri = pathToFileURL(project).href;
+  const uri = pathToFileURL(join(project, "index.html")).href;
+  const code = '<div class="p:4 m:2"></div>\n';
+  writeFileSync(join(project, "index.css"), '@preset "./preset.ts";\n@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(join(project, "spacing.ts"), 'export const spacing: string = "1rem";\n');
+  writeFileSync(join(project, "preset.ts"), 'import { spacing } from "./spacing.ts";\nexport default () => ({ name: "local-typescript", rules: [["p:4", { padding: spacing }]] });\n');
+  writeFileSync(join(project, "preset.mjs"), 'const margin = await Promise.resolve("0.5rem");\nexport default () => ({ name: "local-javascript", rules: [["m:2", { margin }]] });\n');
+  writeFileSync(join(project, "index.html"), code);
+
+  const child = spawn("node", [join(stage, "dist", "server.mjs"), "--stdio"], { cwd: project, stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "local-presets" }], capabilities: {} });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } });
+        api.request(3, "teacss/projectStatus", { uri });
+      },
+      [1, 2, 3],
+    );
+    const status = responses.get(3).result;
+    expect(status?.presets).toEqual(["local-typescript", "local-javascript"]);
+    expect(status?.rules).toEqual(2);
+    expect(status?.matchedCount).toEqual(2);
+    expect(responses.get(2).result.data.length > 0).toEqual(true);
+  } finally {
+    child.kill();
+    rmSync(stage, { recursive: true, force: true });
+    rmSync(project, { recursive: true, force: true });
+  }
+}, 15000);

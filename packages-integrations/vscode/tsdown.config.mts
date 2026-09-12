@@ -27,6 +27,14 @@ export default defineConfig([
     deps: { neverBundle: ["vscode"], onlyBundle: false },
     plugins: [
       {
+        name: "bundle-jiti-transformer",
+        resolveId(source, importer) {
+          // Jiti's default entry requires babel.cjs relative to its installed
+          // package. The static entry includes that transformer in the VSIX.
+          if (source === "jiti") return this.resolve("jiti/static", importer, { skipSelf: true });
+        },
+      },
+      {
         name: "preserve-language-server-entry",
         async resolveId(source, importer) {
           if (source !== "@teacss/language-server/server") return;
