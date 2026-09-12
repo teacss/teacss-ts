@@ -47,11 +47,13 @@
   },
   "overrides": {
     "@storybook/react": "10.6.0",
+    "@vitest/mocker": "4.1.11",
     "axios": "1.20.0",
     "browserslist": "4.28.9",
     "esbuild": "0.28.2",
     "fast-uri": "4.1.4",
     "qs": "6.16.0",
+    "smol-toml": "1.7.1",
     "storybook": "10.6.0"
   },
   "devDependencies": {
