@@ -7,6 +7,54 @@ import { transformDirectives } from "./transform";
 
 const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
+it("carries on-demand preflight dependencies with applied CSS without extra utility selectors", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
+  const code = new MagicString(".panel{ @apply p:4 bg-color:red-500; }");
+  await transformDirectives(code, generator, {}, "panel.css");
+  const out = code.toString();
+  expect(out.includes("--spacing:0.25rem")).toEqual(true);
+  expect(out.includes("--color-red-500:")).toEqual(true);
+  expect(out.includes(".p\\:4")).toEqual(false);
+  expect(out.includes("box-sizing:border-box")).toEqual(false);
+
+  const updated = new MagicString(".panel{ @apply m:2; }");
+  await transformDirectives(updated, generator, {}, "panel.css");
+  expect(updated.toString().includes("--spacing:0.25rem")).toEqual(true);
+  expect(updated.toString().includes("--color-red-500:")).toEqual(false);
+
+  const removed = new MagicString(".panel{ color:inherit; }");
+  await transformDirectives(removed, generator, {}, "panel.css");
+  expect(removed.toString()).toEqual(".panel{ color:inherit; }");
+});
+
+it("collects nested and custom-property apply dependencies once per stylesheet", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
+  const code = new MagicString("@media (width > 20rem){.panel{ @apply {p:4;m:2}@hover; & .child{ --at-apply:bg-color:red-500; } }}");
+  await transformDirectives(code, generator, {}, "panel.css");
+  const out = code.toString();
+  expect(out.includes("--spacing:0.25rem")).toEqual(true);
+  expect(out.includes("--color-red-500:")).toEqual(true);
+  expect(out.match(/--spacing:0.25rem/g)?.length).toEqual(1);
+  expect(out.includes("@apply")).toEqual(false);
+  expect(out.includes("--at-apply")).toEqual(false);
+});
+
+it("does not duplicate static full preflights in applied stylesheets", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".panel{ @apply p:4; }");
+  await transformDirectives(code, generator, {}, "panel.css");
+  expect(code.toString().includes(":root")).toEqual(false);
+});
+
+it("keeps theme selectors global when applied from a CSS Module", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
+  const code = new MagicString(".panel{ @apply bg-color:red-500; }");
+  await transformDirectives(code, generator, {}, "panel.module.css?inline");
+  expect(code.toString().includes(":global(:where(.dark))")).toEqual(true);
+  expect(code.toString().startsWith(".panel{")).toEqual(true);
+  expect(code.toString().includes(":global(.panel)")).toEqual(false);
+});
+
 it("expands @apply into the utilities' declarations", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply p:4 bg-color:red-500; }");

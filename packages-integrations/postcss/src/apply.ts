@@ -1,7 +1,7 @@
-import type { TeacssGenerator } from "@teacss/core";
+import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { expandClassGroups, expandVariantGroup, splitClassTokens } from "@teacss/core";
 import type { ApplyHost } from "@teacss/directives/core";
-import { formatMissingApplyTokens, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "@teacss/directives/core";
+import { formatMissingApplyTokens, generateApplyPreflights, missingApplyTokens, prepareApplyUtilities, renderStandaloneApplyUtility, resolveApplyTokens } from "@teacss/directives/core";
 import type { Rule, SelectorList } from "css-tree";
 import { generate, parse } from "css-tree";
 import type { AtRule, ChildNode, Root } from "postcss";
@@ -42,10 +42,11 @@ function readGroupApply(rule: AtRule, directiveName: string): GroupApply | undef
   return body ? { body, consumed } : undefined;
 }
 
-export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string) {
+export async function parseApply(root: Root, generator: TeacssGenerator, directiveName: string, filename?: string) {
   const rules: AtRule[] = [];
   const lastParentAfterNode = new Map<object, ChildNode>();
   const applyHosts = new Map<object, ApplyHost>();
+  const generated: StringifiedUtil[] = [];
   root.walkAtRules(directiveName, (rule) => {
     rules.push(rule);
   });
@@ -66,6 +67,9 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
   for (const { parsed, rule, consumed } of resolvedRules) {
     const hostRule = rule.parent;
     if (!hostRule) continue;
+    for (const [, utilities] of parsed) {
+      if (utilities) generated.push(...utilities);
+    }
     for (const node of consumed) node.remove();
 
     const source = rule.source;
@@ -120,4 +124,7 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
     rule.remove();
     if (hostRule.type === "rule" && !hostRule.nodes?.length) hostRule.remove();
   }
+
+  const dependencies = await generateApplyPreflights(generator, generated, filename);
+  if (dependencies) root.append(postcss.parse(dependencies));
 }

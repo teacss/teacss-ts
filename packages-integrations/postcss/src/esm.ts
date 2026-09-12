@@ -336,7 +336,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     const { generator } = state;
     for (const file of getConfigSourceFiles(state.sources)) addDependency(file);
 
-    await parseApply(root, generator, directiveMap.apply);
+    await parseApply(root, generator, directiveMap.apply, from);
     await parseTheme(root, generator);
     await parseScreen(root, generator, directiveMap.screen);
     removeEntryDirectives(root);

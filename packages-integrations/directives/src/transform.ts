@@ -1,15 +1,27 @@
-import type { MagicStringLike, TeacssGenerator } from "@teacss/core";
+import type { MagicStringLike, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import type { Rule } from "css-tree";
 import { parse, walk } from "css-tree";
 import { handleApply } from "./apply";
+import { generateApplyPreflights } from "./apply-preflights";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
 import { hasStrayEntryDirectives, stripStrayEntryDirectives } from "./stripEntryDirectives";
 import type { TransformerDirectivesContext, TransformerDirectivesOptions } from "./types";
 
 export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
+  const applyUtilities = new Map<number, StringifiedUtil[]>();
+  await transformStylesheet(code, generator, options, applyUtilities, filename, originalCode, offset);
+  // Keep dependencies with the CSS module that consumes them. Bundlers may
+  // generate the entry before visiting this module, and removing/replacing it
+  // must not retain old dependencies in a generator-wide cache.
+  const generated = [...applyUtilities].sort(([a], [b]) => a - b).flatMap(([, utilities]) => utilities);
+  const preflights = await generateApplyPreflights(generator, generated, filename);
+  if (preflights) code.appendLeft(code.original.length, `\n${preflights}`);
+}
+
+async function transformStylesheet(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number) {
   let { applyVariable } = options;
   const varStyle = options.varStyle;
   if (applyVariable === undefined) {
@@ -53,9 +65,10 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
     code,
     filename,
     offset,
+    applyUtilities,
   };
 
-  const transformRaw = (value: string, nestedOffset: number) => transformDirectives(code, generator, options, filename, value, nestedOffset);
+  const transformRaw = (value: string, nestedOffset: number) => transformStylesheet(code, generator, options, applyUtilities, filename, value, nestedOffset);
 
   const transformRawChildren = async (rule: Rule) => {
     for (const child of rule.block.children) {

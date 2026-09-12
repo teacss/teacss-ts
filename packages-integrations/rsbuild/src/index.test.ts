@@ -48,6 +48,20 @@ function harness(plugin: ReturnType<typeof pluginTeacss>, addDependency: (file: 
 const text = (r: string | { code: string }) => (typeof r === "string" ? r : r.code);
 
 describe("@teacss/rsbuild plugin @apply transform", () => {
+  it("keeps on-demand apply dependencies in entry and later CSS modules", async () => {
+    const run = harness(pluginTeacss({ config: { presets: [presetStandard({ preflight: "on-demand" })] }, contents: ['<div class="panel" />'], optimize: false }));
+    const entry = text(await run("@teacss; .panel{ @apply p:4; }", "/proj/index.css"));
+    expect(entry.includes("--spacing:0.25rem")).toEqual(true);
+    expect(entry.includes(".p\\:4")).toEqual(false);
+
+    const module = text(await run(".panel{ @apply bg-color:red-500; }", "/proj/panel.css"));
+    expect(module.includes("--color-red-500:")).toEqual(true);
+    expect(module.includes(".bg-color\\:red-500")).toEqual(false);
+    const updated = text(await run(".panel{ @apply p:2; }", "/proj/panel.css"));
+    expect(updated.includes("--spacing:0.25rem")).toEqual(true);
+    expect(updated.includes("--color-red-500:")).toEqual(false);
+  });
+
   it("inlines @apply in a non-entry .css that merely mentions @teacss in a comment", async () => {
     const run = harness(pluginTeacss(CONFIG));
     // The substring `@teacss` in a comment must NOT mark this as the entry.

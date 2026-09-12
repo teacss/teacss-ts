@@ -51,7 +51,7 @@ interface ParsedApply {
   standaloneCss: string[];
 }
 
-async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode): Promise<ParsedApply | undefined> {
+async function parseApply({ code, generator, applyVariable, options, filename, applyUtilities }: TransformerDirectivesContext, node: Rule, childNode: CssNode): Promise<ParsedApply | undefined> {
   const original = code.original;
 
   let body: string | undefined;
@@ -93,6 +93,10 @@ async function parseApply({ code, generator, applyVariable, options, filename }:
   }
 
   const utils = prepareApplyUtilities(parsed, generator.parentOrders);
+  applyUtilities?.set(
+    childNode.loc!.start.offset,
+    parsed.flatMap(([, utilities]) => utilities ?? []),
+  );
 
   const semicolonOffset = original[directiveEnd] === ";" ? 1 : 0;
   const consumedRange: [number, number] = [childNode.loc!.start.offset, directiveEnd + semicolonOffset];

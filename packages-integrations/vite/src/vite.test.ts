@@ -1565,6 +1565,88 @@ it("hashes and optimizes the final generated CSS after collecting every module",
   expect(second.css.includes("/* layer:")).toEqual(false);
 });
 
+it("ships on-demand @apply dependencies in CSS modules and removes them after replacement", async () => {
+  const projectRoot = configTempDir("production-apply-dependencies-");
+  const outputDir = join(projectRoot, "dist");
+  const stylesheet = join(projectRoot, "component.css");
+  writeFileSync(join(projectRoot, "index.html"), '<div class="btn"></div><script type="module" src="/main.js"></script>');
+  writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import "./component.css";');
+  const plugins = pluginTeacss({ presets: [presetStandard({ preflight: "on-demand" })], content: { filesystem: [] } });
+  const runBuild = async (css: string) => {
+    writeFileSync(stylesheet, css);
+    await build({
+      configFile: false,
+      build: { emptyOutDir: true, outDir: outputDir, cssMinify: false },
+      logLevel: "silent",
+      plugins,
+      root: projectRoot,
+    });
+    return readdirSync(join(outputDir, "assets"))
+      .filter((file) => file.endsWith(".css"))
+      .map((file) => readFileSync(join(outputDir, "assets", file), "utf8"))
+      .join("\n");
+  };
+
+  const first = await runBuild(".btn { @apply p:4 bg-color:red-500; }");
+  expect(/--spacing\s*:/.test(first)).toEqual(true);
+  expect(/--color-red-500\s*:/.test(first)).toEqual(true);
+  expect(first.includes("var(--spacing)")).toEqual(true);
+  expect(first.includes("var(--color-red-500)")).toEqual(true);
+  expect(first.includes(".p\\:4")).toEqual(false);
+  expect(first.includes(".bg-color\\:red-500")).toEqual(false);
+  expect(first.includes("@apply")).toEqual(false);
+
+  const replaced = await runBuild(".btn { @apply d:flex; }");
+  expect(/display:\s*flex/.test(replaced)).toEqual(true);
+  expect(replaced.includes("--spacing")).toEqual(false);
+  expect(replaced.includes("--color-red-500")).toEqual(false);
+  expect(replaced.includes(".d\\:flex")).toEqual(false);
+});
+
+it("keeps on-demand @apply theme dependencies global inside CSS Modules", async () => {
+  const projectRoot = configTempDir("production-apply-css-modules-");
+  const outputDir = join(projectRoot, "dist");
+  writeFileSync(join(projectRoot, "index.html"), '<html class="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
+  writeFileSync(join(projectRoot, "styles.module.css"), ".panel { @apply bg-color:$color-ring; }");
+  await build({
+    configFile: false,
+    build: { outDir: outputDir, cssMinify: false, minify: false },
+    logLevel: "silent",
+    root: projectRoot,
+    plugins: pluginTeacss({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      content: { filesystem: [] },
+      theme: {
+        colors: { brand: { "500": "red" } },
+        semanticColors: { ring: "var(--color-brand-500)" },
+        modes: { dark: { colors: { brand: { "500": "blue" } } } },
+        themes: { ocean: { colors: { brand: { "500": "green" } } } },
+      },
+    }),
+  });
+  const assets = readdirSync(join(outputDir, "assets"));
+  const css = assets
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(outputDir, "assets", file), "utf8"))
+    .join("\n");
+  const js = assets
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => readFileSync(join(outputDir, "assets", file), "utf8"))
+    .join("\n");
+  const panel = js.match(/panel:\s*"([^"]+)"/)?.[1];
+
+  expect(typeof panel).toEqual("string");
+  expect(panel === "panel").toEqual(false);
+  expect(css.includes(`.${panel}`)).toEqual(true);
+  expect(css.includes("var(--color-ring)")).toEqual(true);
+  expect(/:where\(\.dark\)\s*\{[^}]*--color-brand-500:[^;}]*blue/.test(css)).toEqual(true);
+  expect(/:where\(\.theme-ocean\)\s*\{[^}]*--color-brand-500:\s*green/.test(css)).toEqual(true);
+  expect(/\bdark\s*:/.test(js)).toEqual(false);
+  expect(js.includes('"theme-ocean":')).toEqual(false);
+  expect(css.includes(":global(")).toEqual(false);
+});
+
 it("rehashes dynamic import chunks when late-generated CSS changes their references", async () => {
   const projectRoot = configTempDir("production-dynamic-css-hash-");
   const sourceDir = join(projectRoot, "src");

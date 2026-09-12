@@ -128,15 +128,16 @@ itself must live in the entry.
 }
 ```
 
-Conditioned tokens become host-scoped sibling rules. `@apply` takes the same
-class list every other composition surface does, so [group
-syntax](#grouping) works here too:
+Conditioned tokens become host-scoped sibling rules; [groups](#grouping) work too:
 
 ```css
 .button {
   @apply {p:4;m:2}@hover;
 }
 ```
+
+With on-demand preflight, `@apply` carries required theme variables in its
+stylesheet without extra utility selectors.
 
 Supported directive pipelines also resolve `@screen`, `theme("...")`, and
 `icon("...")`:
@@ -162,16 +163,11 @@ while the class form is `icon:lucide-sun`.
 
 ## Shortcuts
 
-Standard owns no shortcuts; applications and integrations define them through
-Core's syntax-neutral custom shortcut mechanism. Projects that want TeaCSS's
-optional structural catalogue select `@preset "official"` separately; see
-[presets](presets.md#structural-shortcuts). A condition on a shortcut applies
-to the shortcut selector itself—it does not distribute into the shortcut body.
-Use a local group when distribution is required.
+Standard owns no shortcuts. Select `@preset "official"` for the optional
+[structural catalogue](presets.md#structural-shortcuts). Shortcut conditions
+apply to the selector, not each body utility; use a local group for distribution.
 
-Applications declare their own with `@shortcut` — in the CSS entry, in a
-file it `@import`s, or in any `.css` file matched by `@source` — which is
-also how a repeated utility fragment stays consistent across components:
+Declare `@shortcut` in the CSS entry, its `@import`s, or `@source`-matched CSS:
 
 ```css
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";

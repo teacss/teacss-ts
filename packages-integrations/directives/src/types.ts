@@ -1,4 +1,4 @@
-import type { MagicStringLike, SourceCodeTransformer, TeacssGenerator } from "@teacss/core";
+import type { MagicStringLike, SourceCodeTransformer, StringifiedUtil, TeacssGenerator } from "@teacss/core";
 
 export interface TransformerDirectivesOptions {
   enforce?: SourceCodeTransformer["enforce"];
@@ -37,4 +37,6 @@ export interface TransformerDirectivesContext {
   applyVariable: string[];
   offset?: number;
   filename?: string;
+  /** Applied payloads owned by this stylesheet, keyed by source offset. */
+  applyUtilities?: Map<number, StringifiedUtil[]>;
 }

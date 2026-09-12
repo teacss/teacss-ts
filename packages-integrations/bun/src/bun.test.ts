@@ -165,6 +165,38 @@ describe("@teacss/bun plugin", () => {
     expect(css).not.toContain(".d\\:grid"); // storybook-static output ignored by the default scan
   });
 
+  it("ships on-demand @apply dependencies in CSS modules and removes them after replacement", async () => {
+    const projectRoot = mkdtempSync(join(tmpdir(), "teacss-bun-apply-dependencies-"));
+    const stylesheet = join(projectRoot, "component.css");
+    writeFileSync(join(projectRoot, "entry.ts"), 'import "virtual:teacss.css"; import "./component.css";');
+    const plugin = pluginTeacss({ presets: [presetStandard({ preflight: "on-demand" })], content: { filesystem: [] } });
+    const runBuild = async (css: string) => {
+      writeFileSync(stylesheet, css);
+      const result = await Bun.build({ entrypoints: [join(projectRoot, "entry.ts")], root: projectRoot, plugins: [plugin] });
+      expect(result.success).toEqual(true);
+      return await cssFrom(result);
+    };
+
+    try {
+      const first = await runBuild(".btn { @apply p:4 bg-color:red-500; }");
+      expect(/--spacing\s*:/.test(first)).toEqual(true);
+      expect(/--color-red-500\s*:/.test(first)).toEqual(true);
+      expect(first.includes("var(--spacing)")).toEqual(true);
+      expect(first.includes("var(--color-red-500)")).toEqual(true);
+      expect(first.includes(".p\\:4")).toEqual(false);
+      expect(first.includes(".bg-color\\:red-500")).toEqual(false);
+      expect(first.includes("@apply")).toEqual(false);
+
+      const replaced = await runBuild(".btn { @apply d:flex; }");
+      expect(/display:\s*flex/.test(replaced)).toEqual(true);
+      expect(replaced.includes("--spacing")).toEqual(false);
+      expect(replaced.includes("--color-red-500")).toEqual(false);
+      expect(replaced.includes(".d\\:flex")).toEqual(false);
+    } finally {
+      rmSync(projectRoot, { recursive: true, force: true });
+    }
+  });
+
   it("honors explicit @source globs inside default-ignored directories", async () => {
     const base = join(import.meta.dir, ".tmp");
     mkdirSync(base, { recursive: true });
