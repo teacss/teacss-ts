@@ -572,6 +572,14 @@ query/fragment impersonations. Query-aware matching includes line terminators;
 layer/query captures are preserved, while full matches include directory prefixes.
 `@teacss/directives` implements `@apply`, `@screen`, `theme()`, and
 `icon()`.
+Applied utility payloads also supply dependency-sensitive preflights in their
+own stylesheet, so on-demand theme variables survive CSS-excluded source scans
+and entry generation before module transforms. Static resets/full preflights
+are not repeated, no atomic selectors are added, and module removal retains no
+generator-wide dependency state. The shared helper preserves configured CSS
+layers; PostCSS uses the same dependency materialization.
+In conventional CSS Modules, dependency preflight selectors stay global while
+authored component selectors remain local.
 
 ## Official presets
 
@@ -611,6 +619,11 @@ both. No separate reset preset or additional directive is required.
 Theme variants emit zero-specificity variable scopes and are activated by their
 literal `theme-<name>` class. Only declared variants match. Arbitrary and
 variable forms are available only where the property reference lists them.
+Variant overrides rebind affected semantic aliases, including transitive
+dependencies. Internal per-mode variables preserve variant values when the
+mode is above, on, or below its root, including nested variants, without
+requiring CSS `@scope`. On-demand output retains only the referenced closure;
+pages without an active variant keep ordinary mode-expression evaluation.
 
 The current radius family is `rd:*`; `theme.radius`, `--radius-*`, native
 CSS properties, and `corner:*` remain unchanged.
@@ -1035,6 +1048,8 @@ tokens, color previews, references, class normalization, unmatched-token fixes,
 and project status. Features use the nearest active entry and its `@source`
 graph. The extension activates only in trusted workspaces because configuration
 may execute local code.
+The VSIX bundles Jiti's static transformer entry so local JavaScript and
+TypeScript presets work without a workspace-installed transformer asset.
 Reference aliases compare complete selector atoms: longer class names and
 class-shaped attribute text are not treated as occurrences of the subject token.
 

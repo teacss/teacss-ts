@@ -90,6 +90,11 @@ checks cover native elements, utility overrides, prose/Official composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
+For named-theme inheritance, run
+`bun packages-presets/preset-standard/tests/theme-browser.ts` and check both
+printed full/on-demand URLs. It covers semantic aliases, nested variants,
+mode placement, palette dependencies and custom mode selectors.
+
 For long-form typography, run
 `bun packages-presets/preset-official/tests/prose-browser.ts`. Check its results
 in Chromium and WebKit at desktop and narrow widths. It covers semantic utility
@@ -122,11 +127,17 @@ The updater intentionally ignores `typescript` and `typescript-7`. Update
 both aliases manually: TypeScript 7 runs the CLI typecheck, while TypeScript 6
 remains for tools that import the legacy compiler API.
 
-The dependency audit allows only reviewed `brace-expansion` versions and
-exact dependency paths for `GHSA-3jxr-9vmj-r5cp` and
-`GHSA-mh99-v99m-4gvg`. Do not replace this with a root override: Bun would
-force an incompatible major into legacy consumers. Remove an allowance when
-its upstream path can use a patched release.
+The dependency audit has no active advisory allowances. Prefer patched
+lockfile versions within each parent's semver range. Do not force a single
+root override across incompatible dependency majors. Any exceptional allowance
+must identify exact versions and dependency paths and be removed once patched
+releases are available.
+
+Two tooling overrides lift upstream exact pins to patched versions:
+`smol-toml@1.7.1` for Nx's TOML reader and `@vitest/mocker@4.1.11`
+for Storybook's `findMockRedirect` integration. The mocker override crosses a
+major version; keep its Storybook mock-resolution regression and docs build
+green. Remove these overrides when their parents accept patched versions.
 
 ## Releases
 
