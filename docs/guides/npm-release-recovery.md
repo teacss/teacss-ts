@@ -25,7 +25,7 @@ before continuing. Do not bump versions or rerun `bun run release`.
 Run from zsh or bash:
 
 ```sh
-release_version=0.5.1
+release_version=0.5.2
 release_registry=https://registry.npmjs.org/
 release_packages=(
   @teacss/astro
@@ -74,7 +74,7 @@ Repeat once to allow for propagation. Only an explicit `E404` means missing;
 stop on every other lookup error. For each published package, record:
 
 ```sh
-npm view "@teacss/core@0.5.1" name version dist.integrity dist.tarball --json \
+npm view "@teacss/core@0.5.2" name version dist.integrity dist.tarball --json \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -127,14 +127,14 @@ Run the inventory again; `missing_packages` must be empty. For all 20
 packages, verify the exact version and `latest` tag:
 
 ```sh
-npm view "@teacss/core@0.5.1" version --registry=https://registry.npmjs.org/
+npm view "@teacss/core@0.5.2" version --registry=https://registry.npmjs.org/
 npm view "@teacss/core" dist-tags.latest --registry=https://registry.npmjs.org/
 ```
 
 If a verified tarball only lacks the tag:
 
 ```sh
-npm dist-tag add "@teacss/core@0.5.1" latest \
+npm dist-tag add "@teacss/core@0.5.2" latest \
   --registry=https://registry.npmjs.org/
 ```
 
@@ -154,8 +154,8 @@ Create and push the annotated release tag only after npm, Marketplace, and the
 consumer smoke test pass:
 
 ```sh
-git tag -a v0.5.1 -m "TeaCSS 0.5.1"
-git push origin v0.5.1
+git tag -a v0.5.2 -m "TeaCSS 0.5.2"
+git push origin v0.5.2
 ```
 
 ## Wrong tarball
