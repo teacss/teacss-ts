@@ -79,7 +79,7 @@ not proof that a name belongs to a shortcut.
 
 Standard currently retains non-shortcut exceptions: generated-mask activators,
 `divide-x` / `divide-y`, `space-*-reverse`, and declared `theme-<name>` variants.
-They remain supported pending the [migration checklist](../specs/bare-names-shortcuts-only.md).
+They remain supported pending the [migration spec](../specs/bare-names-shortcuts-only.md).
 Standard owns no shortcuts. Application `@shortcut`, Core `shortcuts`, and
 Official's shortcut catalogue provide bare composition names.
 
