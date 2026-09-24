@@ -237,6 +237,9 @@ another bare token from a CSS keyword. One dynamic family exists:
 | `divide-x`, `divide-y` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
 | `space-x-reverse`, `space-y-reverse`, `space-a-reverse`, `space-c-reverse` | reverse the edge used by the matching sibling `space-*:<size>` utility; they do not create a gap alone |
 
+Subject conditions on `space-*` and `divide-*` apply to the container, not
+its children: `space-x:2@hover` spaces children while the container is hovered.
+
 ## Preflight
 
 Low-specificity reset: border-box, zero spacing, zero-width solid borders.

@@ -256,13 +256,12 @@ focus, disabled, form, and disclosure behavior where applicable; callers own
 accessible names, state, palette, and JavaScript behavior.
 
 `site` supplies a vertical page shell and bounded content tracks.
-`mockup-code` supports a wrapping metadata header and an independently
-scrollable code body; direct legacy `pre` children remain supported.
+`mockup-code` supports a wrapping metadata header, an independently scrollable
+code body, and direct `pre` children.
 `prose`, `prose-hans`, and `prose-hant` style semantic long-form content.
 The Chinese roots also apply script-specific typography and a narrower
 measure. Descendant styles use low specificity so ordinary utilities override
 them. `data-teacss-article-exclude` exempts embedded application subtrees.
-The former Articles preset and `article:*` vocabulary are retired.
 
 See the [Official package reference](../../packages-presets/preset-official/README.md)
 for the full class catalogue, markup contracts, and accessibility notes.

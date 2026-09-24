@@ -109,7 +109,6 @@ multi-element components, extension, and custom mergers.
 - [Current v0 contract](docs/proposals/v00-teacss.md): implemented architecture
   and behavior.
 - [Guides](docs/guides/index.md): repository and release workflows.
-- [Knowledge](docs/knowledge/index.md): release notes and migrations.
 - Package READMEs: package-specific APIs, exports, and examples.
 
 ## Workspace

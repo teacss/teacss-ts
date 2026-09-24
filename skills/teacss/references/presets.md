@@ -191,8 +191,5 @@ scopes emit nothing. `data-teacss-article-exclude` excludes embedded UI;
 descendant rules cannot reopen inside, but root font properties inherit.
 No `not-prose`, size, color or invert variants; supply colors with utilities.
 
-Replace retired `articles` and `article:base` / `article:hans` / `article:hant`
-with Official's `prose` / `prose-hans` / `prose-hant`, still enabling Standard.
-Override root type, measure and centering if the old layout relied on inheritance;
-keep `data-teacss-article-exclude`. Install the complete `presetOfficial()`:
-copying only its `shortcuts` array loses prose's private descendant rule support.
+Install the complete `presetOfficial()`; copying only its `shortcuts` array
+loses prose's private descendant rule support.

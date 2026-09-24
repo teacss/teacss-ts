@@ -8,8 +8,6 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
   [current contract](docs/proposals/v00-teacss.md) for behavior, the
   [TeaCSS Skill](skills/teacss/SKILL.md) for usage, package READMEs for APIs,
   and the [maintaining guide](docs/guides/maintaining.md) for procedures.
-- Consult [knowledge](docs/knowledge/index.md) for migrations and
-  [memory](docs/memory/index.md) for decisions only when relevant.
 
 ## Change rules
 

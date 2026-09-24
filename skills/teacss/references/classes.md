@@ -72,6 +72,9 @@ The important inline-axis override cannot erase the surviving block-axis
 padding. Official icon tokens merge as one icon family, while bare
 `theme-*` classes form another. Shortcuts are vocabulary outside the
 official merger and remain opaque unless an integration adds its own plugin.
+An important component of the filter, backdrop-filter, shadow, or scrollbar
+family also removes an ordinary whole-property token under the same conditions:
+`cn("blur:2!", "filter:none")` returns `"blur:2!"`.
 
 `cn` merges syntax; it does not generate CSS or validate values:
 
@@ -202,8 +205,7 @@ A multi-element compound uses exactly one output form:
 
 `classKeys` may contain declared or inherited class names and must be dense,
 unique, and valid. It is reserved as a variant name. Only nested
-`compoundVariants[].classKeys` is a broadcast selector; retired top-level
-`styles` and former nested `parts` are not aliases.
+`compoundVariants[].classKeys` is a broadcast selector.
 
 The name `className` is interpreted at its boundary. Top-level
 `definition.className` supplies base classes and selects string or object mode.

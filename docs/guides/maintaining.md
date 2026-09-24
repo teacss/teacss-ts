@@ -4,9 +4,8 @@ Operational guidance that does not belong in `AGENTS.md`.
 
 ## Documentation
 
-- Put background and migration notes in `docs/knowledge/`, durable rules in
-  `docs/memory/`, approved future contracts in `docs/specs/`, and
-  procedures in `docs/guides/`.
+- Put durable decisions in `docs/memory/`, approved future contracts in
+  `docs/specs/`, and procedures in `docs/guides/`.
 - `docs/proposals/v00-teacss.md` is the only current-state design record.
   Update it when behavior ships; rely on Git for its history.
 - Use lowercase ASCII kebab-case filenames. Each documentation folder has an

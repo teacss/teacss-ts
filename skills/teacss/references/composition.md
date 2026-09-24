@@ -116,7 +116,7 @@ native shorthands. Compose common transitions explicitly with
 transition-property:colors transition-duration:150 transition-timing:ease
 ```
 
-Property-shaped shorthand forms such as `transition:colors` and former bare
+Property-shaped shorthand forms such as `transition:colors` and bare
 transition shortcut names are unmatched.
 
 ## Directional marks
