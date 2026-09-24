@@ -123,32 +123,47 @@ nested themes must retain their current inheritance and dependent-alias behavior
 
 ## 3. Relationship markers use attributes
 
-Keep the complete condition vocabulary and relation direction. Change only the
-marker selectors:
+Keep the complete condition vocabulary and relation direction. Use these marker
+selectors; named peers also become eligible for unnamed peer conditions:
 
 | Old class | New markup | Selector used by conditions |
 | --- | --- | --- |
 | `group` | `data-teacss-group=""` | `[data-teacss-group]` |
 | `group/card` | `data-teacss-group-name="card"` | `[data-teacss-group-name~="card"]` |
-| `peer` | `data-teacss-peer=""` | `[data-teacss-peer]` |
-| `peer/field` | `data-teacss-peer-name="field"` | `[data-teacss-peer-name~="field"]` |
+| `peer` | `data-peer=""` | `[data-peer]` |
+| `peer/field` | `data-peer="field"` | `[data-peer~="field"]` |
 
 Unnamed markers use presence semantics. Use explicit empty strings in HTML and
 JSX examples, not JSX boolean shorthand. Named attributes hold a list separated
-by ASCII whitespace. Multiple names can be active on one element. Unnamed and
-named attributes are independent and may coexist:
+by ASCII whitespace. Multiple names can be active on one element.
+
+Group keeps separate unnamed and named attributes; they are independent and may
+coexist. A named-only group must not trigger an unnamed group condition.
+
+Peer uses one `data-peer` attribute. Presence matches unnamed `@peer-*`
+conditions regardless of the value; an empty value enables only unnamed
+conditions. Each name in a nonempty value additionally enables the corresponding
+`@peer-*/<name>` conditions. For example, `data-peer="field choice"` matches
+unnamed peer conditions and conditions for both `field` and `choice`.
 
 ```html
 <div data-teacss-group="" data-teacss-group-name="card panel">
   <span class="opacity:80@group-hover opacity:100@group-hover/card">Label</span>
 </div>
-<input type="checkbox" data-teacss-peer-name="field" />
+<input type="checkbox" data-peer="field" />
+<span class="d:none d:block@peer-checked">Any peer checked</span>
 <span class="d:none d:block@peer-checked/field">Selected</span>
 ```
 
-A named-only marker must not trigger an unnamed condition. Group conditions keep
-descendant matching; peer conditions keep the subsequent-sibling `~` relation.
-Do not introduce nearest-group ownership or change nesting behavior.
+Both peer spans above respond to the checkbox. This deliberately broadens the
+old named-only peer behavior: migrating `peer/field` to `data-peer="field"`
+also makes it visible to unnamed conditions. Migrate unnamed peer conditions
+that relied on isolation to explicit names. There is no separate anonymous-peer
+attribute or compatibility alias.
+
+Group conditions keep descendant matching; peer conditions keep the
+subsequent-sibling `~` relation. Do not introduce nearest-group ownership or
+change nesting behavior.
 
 Names remain case-sensitive, nonempty suffix-parser names without ASCII
 whitespace. Preserve supported punctuation and Unicode; do not impose a new
@@ -325,7 +340,7 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 | Utilities | For all 9 renamed tokens, equivalent declarations after selector normalization, layers, registrations, importance, condition order, and merge results. With built-in presets alone, retired names and unsupported activation values generate no utility CSS. |
 | Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. |
 | Mode | Default attributes and explicit custom selectors work. Old classes have no default effect. Preserve ancestor matching and existing default-mode behavior. |
-| Relationships | Unnamed/named isolation, coexistence, multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
+| Relationships | Group retains unnamed/named isolation and coexistence. Peer presence matches unnamed conditions, including when names are present; empty values match no named condition. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
 | Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts; old theme fragments do not falsely activate themes. |
 | Publication | Generated vocabulary, examples, class completion, diagnostics, source comments, README, and self-contained Skill references agree. No new bare utility allowlist or compatibility escape hatch. |
 
