@@ -30,15 +30,7 @@ same group name.
 - Treat `*.generated.*` and `standard/_vocab/tables.generated/` as generated
   output. Change their authored source and run the matching generator.
 
-## Verification
-
-- `bun run audit:story-structure` checks all four groups, static titles,
-  Standard bindings, Official metadata, and the shared test-render boundary.
-- `bun run audit:stories` checks all 453 Standard property pages against the
-  vocabulary manifest and generated rows.
-- `bun run audit:learning` renders and checks every teaching page.
-- `bun run check:generated` verifies vocabulary, syntax, navigation order, and
-  published Skill references are current.
-
-The detailed Standard authoring workflow lives in
+Run `bun run audit:story-structure`, `bun run audit:stories`,
+`bun run audit:learning`, and `bun run check:generated` after Storybook changes.
+For Standard authoring steps and verification commands, see
 [`docs/guides/storybook-gallery.md`](../docs/guides/storybook-gallery.md).

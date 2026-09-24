@@ -1,12 +1,9 @@
 # Build Integrations
 
-Install `teacss`, the matching `@teacss/*` adapter, and its host tool as
-separate dependencies. Then create the [CSS entry](setup.md#css-entry) and
-import the adapter directly from its scoped package. Installing `teacss`
-alone does not install the adapter or its host.
-
-Install the package names below as development dependencies with npm, pnpm,
-Yarn, or Bun. Bun Build itself requires the Bun runtime.
+Install `teacss` as an application dependency, then the adapter and host below
+as development dependencies with npm, pnpm, Yarn, or Bun. Create the
+[CSS entry](setup.md#css-entry) and import the adapter from its scoped package.
+Bun Build itself requires the Bun runtime.
 
 | Build system | Development packages | Adapter import |
 | --- | --- | --- |
@@ -180,7 +177,3 @@ An empty transformer result contributes no original utility tokens;
 The CLI does not select Standard implicitly. When running without a CSS entry,
 pass `--preset standard` explicitly. Use `--check` to print the resolved entry,
 presets, source globs, rule count, and shortcut count without generating CSS.
-
-Class sorting is an editor feature, not a CLI command. In VS Code, run
-**TeaCSS: Normalize Classes**; it orders confirmed utilities by generated CSS
-order without moving unrelated classes.

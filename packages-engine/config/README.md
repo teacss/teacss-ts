@@ -14,8 +14,8 @@ TeaCSS has no `teacss.config.*` file. Entry discovery checks
 @teacss;
 ```
 
-The built-in preset names are `standard`, `shortcuts`, and `icons`.
-Shortcuts does not enable Standard. Package and local-file preset
+The built-in preset names are `standard`, `official`, and `icons`.
+Official does not enable Standard. Package and local-file preset
 specifiers are also supported.
 
 ```ts

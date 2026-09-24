@@ -40,8 +40,8 @@ Test unchanged defaults against the prior CSS, plus opt-in and nested behavior.
 For visual fixes, inspect emitted selectors, computed styles and painted/focus
 behavior separately; the browser checks below are not part of the full test gate.
 
-Reuse component naming/guardrail tests and existing browser fixtures instead of
-adding a second audit system. See the [evidence and acceptance criteria](../knowledge/history-to-skills-review.md).
+Reuse component naming and guardrail tests and existing browser fixtures instead
+of adding a second audit system.
 
 Before expanding `skills/`, run `bun test scripts/teacss-skill-references.test.mjs`.
 It checks runnable examples, self-contained links and budgets: primary references
@@ -119,13 +119,13 @@ autocomplete metadata in the same change.
 
 ## Dependencies
 
-Dependabot checks Bun and GitHub Actions dependencies weekly. The repository
-has no GitHub CI workflow, so run `bun run verify` locally before merging or
-pushing `master`.
+The repository has no Dependabot configuration or GitHub CI workflow. Review
+dependency updates manually and run `bun run verify` locally before merging
+or pushing `master`.
 
-The updater intentionally ignores `typescript` and `typescript-7`. Update
-both aliases manually: TypeScript 7 runs the CLI typecheck, while TypeScript 6
-remains for tools that import the legacy compiler API.
+Update both `typescript` and `typescript-7` aliases deliberately:
+TypeScript 7 runs the CLI typecheck, while TypeScript 6 remains for tools
+that import the legacy compiler API.
 
 The dependency audit has no active advisory allowances. Prefer patched
 lockfile versions within each parent's semver range. Do not force a single

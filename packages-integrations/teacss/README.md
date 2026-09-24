@@ -49,14 +49,13 @@ Enable optional vocabularies explicitly:
 @preset "icons";
 ```
 
-Official includes `prose`, `prose-hans` and `prose-hant` for long-form content;
-the separate Articles preset is retired. Official does not enable Standard. All preset factories are available from
-subpaths:
+Official includes `prose`, `prose-hans` and `prose-hant` for long-form content
+and does not enable Standard. Preset factories are available from subpaths:
 
 | Import                    | Export              |
 | ------------------------- | ------------------- |
-| `teacss/preset-standard`  | `presetStandard`    |
-| `teacss/preset-official` | `presetOfficial`   |
+| `teacss/preset-standard` | `presetStandard`    |
+| `teacss/preset-official` | `presetOfficial`    |
 | `teacss/preset-icons`     | `presetIcons`       |
 | `teacss/core`             | Core engine exports |
 

@@ -76,25 +76,9 @@ Enable only what the project uses:
 ```
 
 Official does not enable Standard automatically.
-Design semantic colors are enabled with Official; Standard supplies their base
-palette. Non-color scales belong to Standard, not Official.
-See [Presets](skills/teacss/references/presets.md) for package imports and options.
-It also provides native focus rings, standalone disclosure fragments and
-opt-in four-edge input shells, nested trees and customizable native selects;
-applications retain colors and interaction. Avatar has explicit image parts and
-an optional outer-ring group mode without changing its default border groups.
-Repeated-component collections use `avatar-group`, `stat-group`, `kbd-group`,
-`tab-group` and `step-group`.
-Toolbar provides horizontal/vertical grouping and owned separators, without a
-JavaScript keyboard model.
-`sheet-motion` also works independently of Sheet layout; `sheet--safe-area`
-opts into four-edge device-safe padding.
-Dropdown panels support opt-in native Popover and runtime `[hidden]` modes.
-`icon-crossfade` supplies independent motion-safe icon transitions.
-`reset-fieldset` removes native group box spacing without changing form semantics.
-Its `prose`, `prose-hans`, and `prose-hant` classes cover long-form semantic
-content and Chinese typography. The separate Articles preset has been retired;
-see [Articles to Prose](docs/knowledge/articles-to-prose-migration.md).
+Official adds semantic colors and structural components; Standard supplies the
+base palette and non-color scales. See [Presets](skills/teacss/references/presets.md)
+for components, imports, and options.
 
 Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)

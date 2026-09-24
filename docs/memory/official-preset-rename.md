@@ -1,6 +1,6 @@
 # Rename the structural preset to Official
 
-Status: accepted
+Status: implemented
 
 ## Context
 

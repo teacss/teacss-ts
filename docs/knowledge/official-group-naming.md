@@ -15,9 +15,7 @@ supersedes the earlier decisions to retain plural collection names.
 
 Replace these tokens in markup, application shortcuts, selector conditions
 and safelists. No legacy aliases are registered. Individual items, parts,
-layout declarations and interaction ownership are unchanged. The package
-package name and Storybook group were later renamed from `shortcuts` to
-`official`; the component-class mapping in this guide remains unchanged.
+layout declarations and interaction ownership are unchanged.
 
 ```html
 <span class="kbd-group">
@@ -30,4 +28,3 @@ Names such as `hero-actions`, `stat-actions`, `mockup-code-actions`,
 `collapse-folds`, `overlay-bounds` and `table--pin-rows` describe parts or
 behavior, not pluralized item classes, and remain unchanged. Existing
 `field-group`, `toolbar-group` and `tab-list` also remain unchanged.
-Historical review records retain names from their recorded revisions.

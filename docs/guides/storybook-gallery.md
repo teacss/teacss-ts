@@ -35,9 +35,9 @@ references.
 
    ```ts
    sizing: [
-     { property: "width", prefixes: ["w", "min-w"], values: preferredSizes },
-     { property: "width", prefixes: ["max-w"], values: maximumSizes },
-   ];
+     { property: "width", prefixes: ["w", "min-w"], values: preferredSizingReferenceValues },
+     { property: "width", prefixes: ["max-w"], values: maximumSizingReferenceValues },
+   ],
    ```
 
    The first occurrence of a property sets page order. Use `bare: true` only
@@ -73,7 +73,11 @@ Related generators:
 - `bun run gen:syntax` updates
   `stories/concepts/syntax/segments.generated.json`.
 - `bun run gen:w3c-css` updates local W3C/CSSWG links.
-- `bun run check:generated` rejects stale generated files.
+- `bun run check:generated` checks vocabulary, syntax, and published Skill references.
+
+The W3C link map and `stories/concepts/w3cPropertyCoverage.data.ts` form a
+dated snapshot. When refreshing the map, reconcile new properties, URLs,
+statuses, and the snapshot date before running the coverage test.
 
 ## Authoring rules
 
@@ -104,7 +108,7 @@ bun run check:generated
 bun run audit:stories
 bun run audit:learning
 bun run scripts/check-demo-classes.mjs
-bunx tsc -p tsconfig.json --noEmit
+bun run typecheck
 ```
 
 Finally run `bun run docs:start` and inspect the affected page on port 3000.

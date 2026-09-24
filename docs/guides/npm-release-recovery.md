@@ -95,15 +95,15 @@ Stop if any command fails or the tracked worktree becomes dirty.
 Nx rejects a subset of a fixed release group. Publish missing workspaces
 individually with Bun, one tier at a time:
 
-| Tier | Packages                                                                                                                                                             |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0    | `@teacss/classes`, `@teacss/core`                                                                                                                                    |
-| 1    | `@teacss/autocomplete`, `@teacss/config`, `@teacss/inspector`, `@teacss/preset-icons`, `@teacss/preset-official`, `@teacss/rule-helpers` |
-| 2    | `@teacss/preset-standard`, `@teacss/runtime`                                                                                                                         |
-| 3    | `@teacss/directives`, `@teacss/language-service`                                                                                                                     |
-| 4    | `@teacss/bun`, `@teacss/cli`, `@teacss/language-server`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/vite`                                                        |
-| 5    | `@teacss/astro`                                                                                                                                                      |
-| 6    | `teacss`                                                                                                                                                             |
+| Tier | Packages |
+| --- | --- |
+| 0 | `@teacss/classes`, `@teacss/core` |
+| 1 | `@teacss/autocomplete`, `@teacss/config`, `@teacss/inspector`, `@teacss/preset-icons`, `@teacss/rule-helpers` |
+| 2 | `@teacss/preset-standard`, `@teacss/runtime` |
+| 3 | `@teacss/directives`, `@teacss/language-service`, `@teacss/preset-official` |
+| 4 | `@teacss/bun`, `@teacss/cli`, `@teacss/language-server`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/vite` |
+| 5 | `@teacss/astro` |
+| 6 | `teacss` |
 
 Use the package's workspace directory. For example:
 

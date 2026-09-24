@@ -6,15 +6,10 @@ state, selector, or responsive condition uses the same trailing `@` syntax.
 
 ## Quick Start
 
-Install the application package, then separately install the adapter package
-and host tool used by the build. For Vite:
-
-| Package manager | Install command                                                  |
-| --------------- | ---------------------------------------------------------------- |
-| npm             | `npm install teacss && npm install --save-dev @teacss/vite vite` |
-| pnpm            | `pnpm add teacss && pnpm add --save-dev @teacss/vite vite`       |
-| Yarn            | `yarn add teacss && yarn add --dev @teacss/vite vite`            |
-| Bun             | `bun add teacss && bun add --dev @teacss/vite vite`              |
+Install `teacss` separately from the adapter and its host tool. For Vite with
+npm, run `npm install teacss && npm install --save-dev @teacss/vite vite`.
+See [setup](teacss/references/setup.md) for other package managers and CSS entry
+details.
 
 For Vite, register the plugin:
 
@@ -74,29 +69,17 @@ instead of inventing values or aliases.
 
 ## Component Classes
 
-The application package exports `cn` and `recipe`:
+The application package exports `cn` for conflict merging and `recipe` for
+typed component variants:
 
 ```ts
-import { cn, recipe } from "teacss";
+import { cn } from "teacss";
 
 cn("p:2", "p:4"); // "p:4"
-
-const badge = recipe({
-  className: "d:inline-flex p:2",
-  variants: {
-    tone: {
-      info: "bg-color:blue-100 text-color:blue-900",
-    },
-  },
-});
-
-badge({ tone: "info", className: "p:4" });
 ```
 
-`cn` merges compatible TeaCSS conflicts but does not validate values.
-`recipe` creates typed runtime class composition. A string top-level
-`className` defines one element, while an object defines ordinary named
-classes.
+`cn` does not validate values. See
+[runtime classes](teacss/references/classes.md) for recipes and named elements.
 
 ## Bundled Documentation
 

@@ -8,7 +8,7 @@ Neutral defaults to gray; alternatives
 are mauve, slate, sage, olive and sand. Existing radius/spacing/shadow scales
 are reused. Colors can be customized through `@custom`/theme.
 Official adds no global size, focus or motion variables; shared non-color scales
-belong to Standard. Existing component geometry and behavior are unchanged.
+belong to Standard.
 Disabling preflights disables variable defaults; on-demand mode emits used dependencies.
 
 ## Usage
@@ -569,11 +569,6 @@ toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
 tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
 ```
-
-The former `rail`, `rail-side`, `rail-main`, and `--rail-offset` names are now
-`frame`, `frame-side`, `frame-main`, and `--frame-offset`, respectively; there
-are no old-name aliases. Layout behavior is unchanged. The Storybook ID is
-`official-components--frame`.
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.
 Typography helpers are in `typography.ts`. Every class has a Storybook specimen

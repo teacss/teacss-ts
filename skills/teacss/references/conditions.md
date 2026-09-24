@@ -43,7 +43,8 @@ short structural aliases map as noted.
 - Interaction: `@hover`, `@focus`, `@focus-visible`, `@focus-within`,
   `@active`, `@visited`, `@target`.
   `@hover` is bare CSS `:hover`, never media-wrapped (unlike Tailwind).
-  Touch latches it after a tap; gate where it matters: `p:2@hover@hover-hover`.
+  Some touch browsers keep it after a tap; gate where it matters:
+  `p:2@hover@hover-hover`.
 - Forms: `@checked`, `@disabled`, `@enabled`, `@required`, `@optional`,
   `@valid`, `@invalid`, `@user-valid`, `@user-invalid`, `@in-range`,
   `@out-of-range`, `@read-only`, `@read-write`, `@default`,
@@ -233,14 +234,6 @@ Target forms:
 | `@_p` / `@_*` | descendant |
 | `@+span` | next sibling |
 | `@~span` | subsequent siblings |
-
-Identifiers allow non-ASCII. Invalid: `@>-`, `@_-5`, `@_5`.
-Valid: `@>-webkit-any`, `@>--custom`, `@>_private`, `@>a.-b`.
-`./**/active`, `:/**/hover`, `:/**/:before` work; `#/**/id` does not.
-Attributes reject empty or CSS-whitespace/comment-only contents
-(`@.active[]`, `@_[]`, `@>li[/**/]`); `[title=""]` is valid.
-Quoted strings allow escaped newlines. Outside strings/comments,
-backslash-LF/CR/form-feed is invalid.
 
 Keep target-owned state inside the target segment:
 
