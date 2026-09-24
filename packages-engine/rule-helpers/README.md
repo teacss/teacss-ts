@@ -28,8 +28,10 @@ import {
 } from "@teacss/rule-helpers";
 ```
 
-Use `makeShorthandRules` for bare primitive-layer shorthands,
-`makeGlobalRules` for enumerations with CSS-wide keywords, and
+`makeShorthandRules` currently produces bare primitive-layer rules. These are
+included in the [pending naming migration](../../docs/specs/bare-names-shortcuts-only.md);
+new bare names belong in `shortcuts`. Use `makeGlobalRules` for enumerations
+with CSS-wide keywords, and
 `routeGlobalKeywordsToExactRules` before appending user rules so broad
 fallbacks cannot shadow exact keyword rules.
 

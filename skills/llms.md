@@ -20,6 +20,8 @@ bg-color:red-500!@hover@md
 Rules:
 
 - Use colon syntax, never framework spellings such as `p-4`.
+- Reserve bare names for shortcuts; existing Standard exceptions are listed in
+  [bare utilities](teacss/references/standard.md#bare-utilities) pending migration.
 - Put negatives after the colon and `!` before conditions.
 - Append every condition: `p:4@hover`, not `hover:p:4`. Multiple conditions
   are ordered AND operations.

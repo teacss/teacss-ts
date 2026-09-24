@@ -22,7 +22,11 @@ prefixes and values.
   `env()` also keep their underscores, such as `var(--my_var)`; use `\_` when
   an underscore could also separate CSS value components.
 - Put multi-value shorthands in brackets: `m:[1rem_2rem]`.
-- Treat bare keywords as a closed preset vocabulary.
+- Reserve bare names for shortcuts; atomic rules use `property:value`.
+
+`keyword` describes the current parser's no-colon form. Standard still accepts
+the [bare utilities](standard.md#bare-utilities) listed in its reference; these
+are pending migration, not a naming pattern for new rules.
 
 Value support is prefix-specific. Do not assume every rule accepts scales,
 units, percentages, fractions, negative values, variables, arbitrary values,

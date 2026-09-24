@@ -215,7 +215,8 @@ as `bg-color:$brand|#0f766e`.
 
 ## Bare utilities
 
-The complete Standard no-colon vocabulary is:
+Bare names are reserved for shortcuts. The following existing Standard rules
+are pending migration and remain supported until replacements ship:
 
 ```txt
 mask-g-linear mask-g-radial mask-g-conic
@@ -223,11 +224,11 @@ divide-x divide-y
 space-x-reverse space-y-reverse space-a-reverse space-c-reverse
 ```
 
-These are rule-owned utilities, not shortcuts. Standard registers no shortcuts;
-applications define reusable compositions with `@shortcut` as described in
+These rules do not meet the shortcut-only naming policy. Standard registers no
+shortcuts; applications define reusable compositions with `@shortcut` as described in
 [syntax](syntax.md#shortcuts), or explicitly select the optional structural
 catalogue described in [presets](presets.md#structural-shortcuts). Do not infer
-another bare token from a CSS keyword. One dynamic family exists:
+another bare token from a CSS keyword. One dynamic family also awaits migration:
 `theme-<name>` matches only variants declared via `@custom theme`
 ([setup](setup.md)); undeclared names emit nothing.
 

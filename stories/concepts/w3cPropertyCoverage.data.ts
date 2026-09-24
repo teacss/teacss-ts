@@ -2926,10 +2926,9 @@ export const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "rule",
           "rule:"
         ],
-        "note": "Supported because `rule` is the aggregate CSS Gap Decorations shorthand with an implemented TeaCSS rule. TeaCSS provides the bare `rule` primitive for the default gap decoration and `rule:` for complete value lists, while axis-specific declarations use `rule-column:` and `rule-row:`. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
+        "note": "Supported because `rule` is the aggregate CSS Gap Decorations shorthand with an implemented TeaCSS rule. TeaCSS provides `rule:` for explicit values, while axis-specific declarations use `rule-column:` and `rule-row:`. The indexed W3C status is WD; TeaCSS includes it because the emitted declaration is direct, tested, and documented in Storybook."
       },
       {
         "property": "rule-break",
@@ -4676,10 +4675,9 @@ export const rawW3cPropertyCoverageGroups = [
         "teacss": "supported",
         "w3cStatus": "WD",
         "syntax": [
-          "block-step",
           "block-step:"
         ],
-        "note": "Supported because `block-step` is a coherent CSS shorthand for one block-rhythm control, not an accidental bundle of unrelated declarations. TeaCSS exposes a bare `block-step` primitive with the `1lh` project default, plus bracket and CSS-variable forms for complete shorthand values; related longhands remain available when size, insertion, alignment, or rounding needs to cascade independently. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
+        "note": "Supported because `block-step` is a coherent CSS shorthand for one block-rhythm control. TeaCSS exposes `block-step:` with bracket and CSS-variable forms for complete shorthand values; related longhands remain available when size, insertion, alignment, or rounding needs to cascade independently. The indexed W3C status is WD; TeaCSS includes it because the rule is already implemented, the emitted declaration is clear, and Storybook can show the project contract directly."
       },
       {
         "property": "block-step-align",

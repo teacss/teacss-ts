@@ -50,8 +50,9 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
 - Conditions are ordered AND operations: `bg-color:red-600@hover@md`.
 - Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
   `$name|fallback` for CSS variable values.
-- Standard (`divide-x`), Official (`card`, `hstack`) and application `@shortcut`
-  names have different owners. Enable the owner; do not infer aliases or values.
+- Reserve bare names for shortcuts such as Official `card` / `hstack` or
+  application `@shortcut`. Standard's reference lists existing bare utilities
+  awaiting migration; use their documented forms until replacements ship.
 
 ## Preserve application contracts
 

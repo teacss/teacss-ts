@@ -48,11 +48,16 @@ bg-color:red-500@hover@md
 - Presets own accepted names and value grammars. An unsupported value emits
   no CSS; bracketed values remain raw where the property reference allows them.
 
-Bare names are reserved for behavior without a useful `property:value` form.
-Standard's bare rules are generated-mask activators, `divide-x` /
-`divide-y`, `space-*-reverse`, and declared `theme-<name>` variants.
-Standard owns no shortcuts. Application `@shortcut` declarations and Official
-may define other bare names.
+Bare names are reserved for shortcuts. An atomic rule requires a
+`property:value` form even when it activates or toggles behavior. `keyword`
+in the grammar is a lexical category, not proof of shortcut ownership.
+
+The current implementation still has non-shortcut exceptions in Standard:
+generated-mask activators, `divide-x` / `divide-y`, `space-*-reverse`, and
+declared `theme-<name>` variants. They remain supported pending the
+[migration checklist](../specs/bare-names-shortcuts-only.md).
+Standard owns no shortcuts. Application `@shortcut`, Core `shortcuts`, and
+Official's shortcut catalogue provide bare composition names.
 
 ### Conditions
 
