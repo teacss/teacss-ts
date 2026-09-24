@@ -6,6 +6,9 @@ Operational guidance that does not belong in `AGENTS.md`.
 
 - Put durable decisions in `docs/memory/`, approved future contracts in
   `docs/specs/`, and procedures in `docs/guides/`.
+- Put reusable implementation findings in `docs/knowledge/`; distinguish
+  observed behavior from proposed rules. Keep completed migration narratives
+  in Git history.
 - `docs/proposals/v00-teacss.md` is the only current-state design record.
   Update it when behavior ships; rely on Git for its history.
 - Use lowercase ASCII kebab-case filenames. Each documentation folder has an

@@ -68,10 +68,10 @@ cn("p:2", "p-x:4!");
 // "p:2 p-x:4!"
 ```
 
-The important inline-axis override cannot erase the surviving block-axis
+The important horizontal override cannot erase the remaining top and bottom
 padding. Official icon tokens merge as one icon family, while bare
-`theme-*` classes form another. Shortcuts are vocabulary outside the
-official merger and remain opaque unless an integration adds its own plugin.
+`theme-*` classes form another. Application shortcuts have no built-in semantic
+footprints; add a plugin when they need custom conflict rules.
 An important component of the filter, backdrop-filter, shadow, or scrollbar
 family also removes an ordinary whole-property token under the same conditions:
 `cn("blur:2!", "filter:none")` returns `"blur:2!"`.
@@ -85,6 +85,12 @@ cn("p:4", "p:invalid");
 
 A structurally recognized unsupported winner may therefore emit no CSS.
 Always choose values from the focused [property reference](properties/index.md).
+
+Pass original class fragments to one final `cn` call. Pre-merging can discard
+information needed by later composite overrides: merging `filter:none!` with
+`brightness:50` first, then adding `blur:2!`, loses the brightness component;
+merging all three together retains it. Recipes preserve their fragments until
+each element's final merge.
 
 ## Single-Element `recipe`
 

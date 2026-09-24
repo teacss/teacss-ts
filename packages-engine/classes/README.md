@@ -128,6 +128,11 @@ footprint. Merge never validates values:
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
+Keep original fragments until the final merge. Plugins may depend on the full
+sequence, so nested merges of intermediate strings need not equal one flat
+merge. Recipes retain their fragments through extension and merge once per
+resolved element.
+
 Plugins use uniquely named private atoms, `MERGE_OPAQUE` for terminal token
 classification, and `MergerProtocolError` for stable protocol failures. Hooks
 should be pure; use `cache: false` when they close over mutable state.
