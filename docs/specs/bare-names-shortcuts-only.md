@@ -305,9 +305,13 @@ custom properties outside the managed set and normal CSS inheritance remain
 intact: a `color` set on an outer ancestor can still inherit unless the inner
 element sets its own color. Emit no blanket CSS reset at region boundaries.
 
-`preflightRoot` keeps its existing role and authored selectors: it chooses where
-base preflight declarations are emitted. It does not redefine the HTML fallback
-root or create a region; explicit attributes and configured mode aliases do that.
+`preflightRoot` keeps its string/list API, selector matching, and authored
+specificity. Its matched elements are additional variable declaration points,
+not new regions or replacement HTML roots. At each point, re-evaluate the full
+mapping for its existing region, using that point's application-variable context.
+Include invalidation and alias rebinding; an unguarded global-base block must not
+override the effective pair. If the point also carries a region marker, use that
+new region's pair. Overlapping emission selectors must agree on the same mapping.
 
 Full and on-demand preflight must produce the same computed values for referenced
 variables. Include reset and rebinding dependencies across all configured pairs
@@ -643,6 +647,7 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 | Context regions | Under HTML ocean/dark and a local forest/light region, ordinary descendants use forest/light; a nested mode-only light region uses ocean/light; a nested theme-only desert region uses desert/dark. Cover region roots and descendants. Root changes update omitted settings. Intermediate changes cannot alter a nested region's selections while its own marker values and alias matches stay unchanged. Removal re-evaluates aliases; an omitted setting falls back to HTML if the region remains. Removing the last marker/alias rejoins the enclosing region. |
 | Theme selection | Empty/unknown theme values select no named theme while still starting a region. Test absent/empty/unknown root settings, repeated local themes, dynamic updates, reversed theme declaration order, and removal of old class completion/merge behavior. |
 | Theme variables | Partial/radius-only local themes use global/current-mode values, never values from another named theme on HTML or an intermediate region. Variables absent from the effective mapping become invalid; aliases and inactive bindings cannot retain or resurrect intermediate values after root/local changes. Compare equal pairs under different nesting with application variables held equal. Cover full/on-demand/disabled preflight, custom prefixes, preflightBase, existing preflightRoot emission selectors, and consumer fallbacks. |
+| Preflight declaration points | With preflightRoot=`:root`, HTML theme/mode must win over global base. With `.app` on an unmarked descendant, re-evaluate its enclosing region's mapping; adding a region marker switches to its own/HTML pair. Cover overlapping selector lists, root/local updates, last-marker removal, aliases, invalid variables, and full/on-demand equivalence. |
 | Context names | Preserve nonempty literal programmatic theme/mode names, including spaces, quotes, backslashes, and Unicode. Internal variable declarations and references keep identical logical names in full/on-demand output with default/custom prefixes. Empty configured theme/mode names, empty defaultMode, and non-round-tripping names fail across hooks, prepared commits, and live mutation consumption without collisions. |
 | Mode conditions | Test self-inclusive regions, inherited mode on ordinary descendants, repeated/contradictory conditions, and child/sibling/pseudo-element targets across all region boundaries, including theme-only ones. Dark/light identities work without palette overrides. Empty/unknown values select neither condition. Cover unmarked behavior, OS-query independence, unsupported negation, complex/list aliases on HTML and local elements, ambiguity, attribute priority/removal, last-alias removal, and fixed specificity. Conditions work with preflight disabled. |
 | Mode variables | Test default-mode restoration, sparse custom modes, invalidation of keys absent from the selected mapping, and alias chains. A mode-only region restores HTML's selected theme, including non-mode scales; a theme-only region uses HTML's mode. Cover default light/dark/custom names, modes defined only by inactive themes, root/local updates, full/on-demand equivalence, and ordinary CSS inheritance. |
@@ -661,6 +666,13 @@ bun test scripts/preset-autocomplete.test.mjs scripts/teacss-skill-references.te
 bun run check:generated
 bun run verify
 ```
+
+Implement region resolution in generated CSS, preserving the existing build-time
+architecture; applications own attribute updates, without a TeaCSS browser
+resolver. Start region work with a small rendered fixture covering HTML fallback,
+ordinary descendants, region roots, declaration points, aliases, and child/sibling
+targets before migrating consumers. This also checks the proposed CSS strategy
+against the condition pipeline without fixing that strategy as public API.
 
 Extend the existing theme browser fixture for attribute scopes and add focused
 rendered cases to the Standard preflight fixture for reverse spacing, additive
@@ -681,6 +693,13 @@ with HTML root fallback, complete region variable mappings, custom mode aliases,
 and named group/peer matching; these cases intentionally differ from old behavior.
 Test group and peer on separate elements, not just generated selector strings.
 Browser checks are additional to `bun run verify`.
+
+Run the region fixture in Chromium, Firefox, and WebKit; record tested versions
+and the browser requirements of the chosen CSS features. Exercise minified output
+and directive/PostCSS `@apply`, including CSS Modules. Measure generated CSS size,
+generation time, and style-update cost for root/local changes on a fixed fixture,
+comparing flat root/local cases with the current implementation. Record theme,
+mode, variable, and element counts; do not infer performance from selector shape.
 
 Implementation is complete when the above contracts pass, every generated bare public
 candidate has shortcut ownership, all default context markers use the specified
