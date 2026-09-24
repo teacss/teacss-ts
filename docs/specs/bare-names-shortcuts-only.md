@@ -25,10 +25,11 @@ Official shortcuts and the `css-*` shortcuts created by compile-class retain
 shortcut ownership. Official's implemented filter attribute reserves `data-mode`
 for Standard, as described in section 6.
 
-The scope is naming, ownership enforcement, nearest-mode resolution in section 2,
-the group/peer matching change in section 3, and the necessary consumer migration.
-It does not add utility deactivation values, conditional theme activation, a new Classes
-coverage algorithm, or automatic source rewriting for applications.
+The scope is naming, ownership enforcement, nearest-theme and nearest-mode
+resolution in section 2, the group/peer matching change in section 3, and the
+necessary consumer migration. It does not add utility deactivation values,
+conditional theme activation, a new Classes coverage algorithm, or automatic
+source rewriting for applications.
 
 ## 1. Utility migrations
 
@@ -92,18 +93,48 @@ Keep `@custom theme <name>` and `theme.themes`. CSS entry names still follow
 `[a-z][a-z0-9]*(?:-[a-z0-9]+)*`, with `dark` and `light` reserved. Programmatic
 `theme.themes` keys retain their literal names; do not apply the entry grammar
 or group/peer's whitespace restriction to them. A value containing spaces is
-one exact theme name, not a list.
+one exact theme name, not a list. Reserve the empty string for a neutral theme
+boundary: reject an empty programmatic theme key with `TypeError` at the
+validation points in section 3. Do not trim nonempty names.
 
-Preflight uses `[data-theme="ocean"]` wherever it previously used
-`.theme-ocean`, including nested variant bindings and combinations with modes.
-Preserve the existing zero-specificity wrapping, dependency rebinding, variable
-prefix handling, and on-demand closure. Attributes do not force all theme
-variables into on-demand output; referenced utilities still determine the closure.
-`preflight: false` still disables theme variables.
+Resolve theme from the styled element itself, then its ancestors, stopping at
+the nearest `[data-theme]`. A declared name selects exactly that theme for the
+element and descendants until another theme boundary. Inner themes replace the
+outer theme as a whole; missing values fall back to the global configuration
+under the current mode, not to any outer named theme.
+
+```html
+<div data-theme="ocean" data-mode="dark">
+  <section data-theme="forest">
+    <p>Forest theme, dark mode</p>
+    <aside data-mode="light">Forest theme, light mode</aside>
+  </section>
+</div>
+```
+
+Theme and mode resolve independently by their respective marker rules. A theme
+boundary does not itself reset mode, and a mode boundary does not reset theme.
+In this example, no ocean overrides remain active inside forest, even for keys
+forest does not define. Removing `data-theme="forest"` selects ocean again.
+
+An empty or undeclared `data-theme` value is also a boundary: select no named
+theme and restore global values under the current mode. Absence of the attribute
+instead inherits the nearest outer theme; with no theme marker anywhere, use
+global values under the current mode. Repeated themes such as ocean → forest →
+ocean select each local theme independently of configuration or CSS output order.
+These rules apply to Standard-managed theme variables; they add no `@theme-*`
+condition vocabulary and do not scope arbitrary application-authored selectors.
+
+Preflight activates themes through exact selectors such as `[data-theme="ocean"]`
+and implements the complete variable resets described below. Keep zero-specificity
+wrapping, dependency rebinding, variable prefix handling, and on-demand closure.
+Attributes do not force all variables into on-demand output; referenced utilities
+still determine the closure. `preflight: false` still disables theme variables.
 
 Remove the `theme-*` placeholder rule, its `--T-theme` indicator, the Classes
 theme conflict family, and configuration-generated theme class completion.
-Preserve the `--T-theme-*` and `--T-theme-active-*` internal binding variables.
+Keep the `--T-theme-*` and `--T-theme-active-*` internal binding machinery, updated
+to prevent bindings from a previous theme surviving a new theme boundary.
 Serialize their names as CSS identifiers, separately from DOM attribute strings.
 Prefix rewriting and on-demand dependency collection must preserve the same
 logical variable name in declarations and `var()` references. Decode serialized
@@ -115,11 +146,10 @@ unknown attribute values select no declared theme and receive no class-token
 matched/unmatched diagnostic.
 
 A theme attribute holds one name, not a list; old markup with multiple theme
-classes must choose one value. Omitting or removing it restores
-normal inheritance from the surrounding context; it does not force the root
-palette. Components choose the value through props or state. `cn`, recipe class
-fragments, safelists, shortcuts, `@apply`, and `:css:` cannot set DOM attributes.
-Migrate those uses to markup or component props. No `theme:<name>` utility is added.
+classes must choose one value. Components choose it through props or state.
+`cn`, recipe class fragments, safelists, shortcuts, `@apply`, and `:css:` cannot
+set DOM attributes. Migrate those uses to markup or component props.
+No `theme:<name>` utility is added.
 
 Only an undecorated marker such as `theme-ocean` maps directly to the attribute.
 `theme-ocean!` and `theme-ocean@hover` currently emit only the indicator; their
@@ -147,9 +177,10 @@ choose one value.
 `dark` and `light` are always recognized, even without palette overrides.
 Recognize `defaultMode` and the union of global and named-theme `modes` keys as
 well; a mode declared only by another theme still forms a valid boundary.
-Its available overrides come from the current theme chain. Reserve the empty
-string for a neutral boundary: reject empty global/theme-local mode keys and
-an empty `defaultMode` with `TypeError` at the validation points in section 3.
+Its available overrides come from global configuration and the selected theme.
+Reserve the empty string for a neutral boundary: reject empty global/theme-local
+mode keys and an empty `defaultMode` with `TypeError` at the validation points
+in section 3.
 Do not trim names; a nonempty whitespace-containing name retains its identity.
 
 Resolve mode from the styled element itself, then its ancestors, stopping at
@@ -178,7 +209,7 @@ mode condition around a target/media/state condition does not change which
 element supplies the effective mode.
 
 Every `[data-mode]` is a boundary, including an empty or unknown value. Such a
-value matches neither `@dark` nor `@light` and restores the active theme chain's
+value matches neither `@dark` nor `@light` and restores the selected theme's
 base palette. Removing the attribute re-evaluates any aliases on that element;
 inherit the nearest outer mode only when no boundary remains there. With no
 marker anywhere, retain the existing unmarked behavior: base variables apply,
@@ -204,45 +235,55 @@ independently of selector specificity or output order. Selector lists and comple
 selectors retain their element-matching meaning; for example, `.night *` marks
 every matched descendant as a new dark root.
 
-#### Rebuild variables at each mode boundary
+### Resolve variables from both contexts
 
-For the selected mode, compute each managed color variable in this order:
+Resolve the nearest theme and mode separately. For that pair, compute each
+Standard-managed theme variable in this order:
 
 ```text
 global base → global mode overrides
-→ outer theme base → outer theme's selected-mode overrides
-→ … → nearest theme base → nearest theme's selected-mode overrides
+→ selected theme base → selected theme's selected-mode overrides
 ```
 
-Later explicit definitions win. A partial inner theme inherits missing values
-from the outer theme evaluated in the newly selected mode. Switching mode does
-not discard the theme chain or reuse values already computed in the outer mode.
-Keep mode above, on, and below theme roots equivalent for the same effective
-theme chain and mode.
+Later explicit definitions win; outer named themes do not participate. Omit
+theme stages when none is selected and mode overrides when no non-default mode
+is selected. Partial themes remain valid configuration; complete their values
+from the global base/current mode. Keep theme above, on, and below mode roots
+equivalent when the effective pair and application-variable context are the same.
 
-Each boundary must restore the full effective mapping of mode-managed colors
-and their dependent aliases, not just apply a sparse override. Missing target-mode
-values fall back to base/theme values. A key defined only in other modes must be
-made invalid with `initial` so consumer `var()` fallbacks work; omitting it or
-using `unset` would incorrectly inherit the outer mode's value.
+At each theme boundary, establish the complete effective mapping of variables
+managed by Standard's theme preflight. This includes palette, semantic colors,
+spacing, radius, typography, and other emitted theme scales, global
+`preflightBase` entries, and internal bindings. A radius-only inner theme must
+restore global/current-mode colors instead of retaining an outer theme's palette.
+At each mode boundary, rebuild mode-dependent values and aliases for the selected
+theme; preserve its non-mode scales.
+
+Determine managed keys from the union of configured base, themes, and modes.
+A key defined only by another theme or mode must be made invalid with `initial`
+when absent from the effective mapping, so consumer `var()` fallbacks work.
+Omitting that key or using `unset` would incorrectly inherit its outer value.
+Clear or rebind inactive internal theme/mode slots as well: switching mode later
+must not reactivate a theme that was replaced at an earlier boundary.
 
 The configured `defaultMode` names the base palette. An explicit default-mode
-marker restores that palette, including active themes; emit its reset even when
+marker restores that palette with the selected theme; emit its reset even when
 there is no corresponding `modes` entry. As today, `modes[defaultMode]` does not
 override the base, at either global or named-theme level. Non-default modes use
-their declared overrides. Rebind alias chains in the new context, preserving
-local application-variable references.
+their declared overrides.
 
-Keep unrelated spacing, radius, and other non-mode state. Nearest-mode resolution
-controls mode matching and managed variables; ordinary CSS inheritance remains.
-For example, a `color` set on an outer ancestor can still inherit unless the inner
-element sets its own color. Do not emit a blanket CSS reset at mode boundaries.
+Re-evaluate dependent aliases against the selected pair, including aliases whose
+definitions are global, preserving local application-variable references.
+Do not carry forward computed values from a replaced theme or mode. Application
+custom properties outside the managed set and normal CSS inheritance remain
+intact: a `color` set on an outer ancestor can still inherit unless the inner
+element sets its own color. Emit no blanket CSS reset at either kind of boundary.
 
 Full and on-demand preflight must produce the same computed values for referenced
-variables. Include reset and rebinding dependencies in the on-demand closure,
-without requiring source extraction to discover every attribute value. With
-`preflight: false`, emit no theme variables; nearest-mode condition matching
-still applies. Any scoped-selector implementation must preserve layer/importance
+variables. Include reset and rebinding dependencies across all configured pairs
+in the on-demand closure, without requiring source extraction to discover every
+attribute value. With `preflight: false`, emit no theme variables; nearest-mode
+condition matching still applies. Any scoped-selector implementation must preserve layer/importance
 ordering and zero specificity for theme preflights. A mode guard contributes
 one attribute's specificity (`0,1,0`), including when custom aliases identify
 its roots; an alias's selector specificity does not increase utility weight.
@@ -509,7 +550,7 @@ No version bump or publication occurs as part of writing this spec.
 | --- | --- |
 | `packages-engine/core/` | Rule indexing/dispatch, original-input ownership, shortcut paths, and generator fixtures. |
 | `packages-engine/rule-helpers/` | Builders, public types/exports, JavaScript validation, tests, and README. |
-| `packages-presets/preset-standard/` | Rules, merge plugin, theme preflight with mode resets, nearest-mode condition scopes and aliases, relationship selectors, options/docs, and browser fixtures. |
+| `packages-presets/preset-standard/` | Rules, merge plugin, theme preflight with complete theme/mode resets, nearest-mode condition scopes and aliases, relationship selectors, options/docs, and browser fixtures. |
 | `packages-engine/config/` | Remove theme class completion; preserve theme declarations and diagnostics. |
 | Autocomplete, language service, directives, adapters | Exercise the shared naming boundary, alias paths, `@apply`, source rewriting, and configuration reloads. |
 | Official, examples, stories, `.storybook/`, tests | Translate utility bodies and markup, theme props, selectors, DOM queries, `classList` mutations, and the theme toolbar decorator. |
@@ -521,11 +562,14 @@ components that previously selected themes through recipe variants. Application
 CSS selecting retired classes needs the same migration; do not blindly replace
 unrelated external class names or CSS property names.
 
-Audit mode-dependent consumers for the deliberate behavior changes: self-inclusive
-nearest-mode matching, default/sparse-mode variable resets, target-element mode
-selection, and custom selectors becoming aliases with a fixed condition weight.
-Replace old ancestor-only and skipped-default-mode test expectations with these
-contracts.
+Audit theme/mode consumers for the deliberate behavior changes: self-inclusive
+nearest-theme selection and nearest-mode matching, complete theme/default-mode
+resets, target-element mode selection, and custom selectors becoming aliases
+with a fixed condition weight. Partial inner themes now fall back to global
+values under the current mode. Consumers that need outer theme values must
+declare them explicitly in the selected theme's configuration. Replace tests
+expecting outer-theme completion, ancestor-only mode matching, or skipped
+default-mode resets with the new contracts.
 
 ### Context consumers
 
@@ -563,9 +607,11 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 | --- | --- |
 | Ownership | Static bare registration fails; dynamic bare rule handlers are never called; valid static/dynamic/nested/inline shortcuts succeed. Use parser classification for colon edge cases without adding value validation. Preserve hooks/variants that resolve to registered shortcuts; reject bare rewrites that only reach ordinary rules. Preserve prefixed shortcut leaves and public expansion→stringification calls; reject bare leaves given forged metadata, external entries, or modified expansion arrays. Distinguish dynamic shortcut decline from selected unresolved bodies. Cover direct `parseUtil`, aliasing, caches, and reload recovery. |
 | Utilities | For all 9 renamed tokens, single-token declaration equivalence after selector normalization, layers, registrations, importance, condition order, and merge results. Test divider conflicts in raw markup, shortcuts, and both directive/PostCSS `@apply` paths against their ordering contracts. Retired names and unsupported activation values generate no built-in utility CSS. |
-| Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. Programmatic theme/mode names preserve spaces, quotes, backslashes, and Unicode. With literal backslashes and CSS-looking escapes in mode names, internal declarations and references retain identical logical names in full/on-demand output with default/custom variable prefixes. Non-round-tripping keys fail without collisions, including after hooks, prepared-config edits, and live mutations. |
+| Theme selection | Test self-inclusive ocean → forest → ocean and same-theme repetition. Missing attributes inherit the nearest theme; empty/unknown values block outer themes and select global values under the current mode. Removing/changing an attribute immediately selects the appropriate pair. Theme-only and mode-only boundaries preserve the other context. Cover all relative placements, reversed theme declaration order, and removal of old class completion/merge behavior. |
+| Theme variables | Partial/radius-only inner themes fall back to global/current-mode values, including colors and non-color scales. Variables present only in an outer theme become invalid; aliases and inactive internal mode bindings cannot retain or resurrect it after later mode changes. Compare an inner theme's managed values with the same theme/mode pair outside the outer theme, holding application-variable context equal. Cover full/on-demand/disabled preflight, custom prefixes, preflightBase, and consumer fallbacks. |
+| Context names | Preserve nonempty literal programmatic theme/mode names, including spaces, quotes, backslashes, and Unicode. Internal variable declarations and references keep identical logical names in full/on-demand output with default/custom prefixes. Empty configured theme/mode names, empty defaultMode, and non-round-tripping names fail across hooks, prepared commits, and live mutation consumption without collisions. |
 | Mode conditions | Test self-inclusive dark → light → dark, repeated same-mode markers/conditions, contradictory conditions, and child/sibling/pseudo-element targets across boundaries. Dark/light identities work without palette overrides. Empty/unknown values block outer modes; attribute removal re-evaluates same-element aliases before inheriting an outer mode. Cover unmarked behavior, OS-query independence, unsupported mode negation, aliases with complex/list selectors, same-element ambiguity and attribute priority, and fixed condition specificity. Conditions work with preflight disabled. |
-| Mode variables | Test default-mode restoration, sparse custom modes, variables present only in another mode becoming invalid, nested/partial themes under changing modes, and alias chains. Cover default light/dark/custom names, theme-only mode definitions, all mode/theme placements, dynamic attribute updates, and full/on-demand equivalence. Reject empty configured mode names/defaultMode across config lifecycle paths; preserve nonempty literal names. Preserve ordinary CSS inheritance and non-mode variables. |
+| Mode variables | Test default-mode restoration, sparse custom modes, variables present only in another mode becoming invalid, and alias chains for the selected theme. Cover default light/dark/custom names, modes defined only by inactive themes, interleaved theme/mode boundaries, dynamic attribute updates, and full/on-demand equivalence. Preserve ordinary CSS inheritance and the selected theme's non-mode variables. |
 | Relationships | Both group and peer presence match their unnamed conditions, including when names are present; empty values match no named condition. HTML omitted/empty values are equivalent; React empty strings remain anonymous, booleans remain literal named values, and undefined removes the attribute. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
 | Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts. Audit theme fragments and decorated theme markers without treating their old indicator as theme activation. `data-group="card"` is not highlighted or referenced as the `card` shortcut, while `class="card"` is. The Storybook toolbar sets `data-mode`; filter selection via `data-filter-mode` works independently of it. |
 | CSS Modules | In directive/PostCSS paths, `@apply` alone collects on-demand theme dependencies without a theme class token. Theme/mode preflights retain global attribute scopes while consumer selectors such as `.panel` remain local. |
@@ -596,13 +642,14 @@ bun packages-presets/preset-standard/tests/preflight-browser.ts
 
 Compare computed behavior with the current implementation under the documented
 name/attribute mapping, including RTL and vertical writing modes where relevant.
-Use the explicit new expectations for conflicting divider widths, nearest-mode
-conditions and variable resets, custom mode aliases, and named group/peer
-matching; these cases intentionally differ from the old behavior.
+Use the explicit new expectations for conflicting divider widths, nearest-theme
+selection, nearest-mode conditions, complete context variable resets, custom mode
+aliases, and named group/peer matching; these cases intentionally differ from
+the old behavior.
 Test group and peer on separate elements, not just generated selector strings.
 Browser checks are additional to `bun run verify`.
 
 Implementation is complete when the above contracts pass, every generated bare public
 candidate has shortcut ownership, all default context markers use the specified
-attributes, modes obey their nearest boundaries, and consumers no longer depend
-on retired built-in spellings.
+attributes, themes and modes obey their independent nearest boundaries, and
+consumers no longer depend on retired built-in spellings.
