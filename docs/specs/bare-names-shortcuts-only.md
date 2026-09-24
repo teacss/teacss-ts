@@ -104,6 +104,12 @@ variables into on-demand output; referenced utilities still determine the closur
 Remove the `theme-*` placeholder rule, its `--T-theme` indicator, the Classes
 theme conflict family, and configuration-generated theme class completion.
 Preserve the `--T-theme-*` and `--T-theme-active-*` internal binding variables.
+Serialize their names as CSS identifiers, separately from DOM attribute strings.
+Prefix rewriting and on-demand dependency collection must preserve the same
+logical variable name in declarations and `var()` references. Decode serialized
+identifiers once; never decode an already-decoded name again. Literal backslashes
+and text resembling CSS escapes must survive this entire path.
+
 Keep `@custom` diagnostics. Attribute completion is outside this change;
 unknown attribute values select no declared theme and receive no class-token
 matched/unmatched diagnostic.
@@ -114,6 +120,12 @@ normal inheritance from the surrounding context; it does not force the root
 palette. Components choose the value through props or state. `cn`, recipe class
 fragments, safelists, shortcuts, `@apply`, and `:css:` cannot set DOM attributes.
 Migrate those uses to markup or component props. No `theme:<name>` utility is added.
+
+Only an undecorated marker such as `theme-ocean` maps directly to the attribute.
+`theme-ocean!` and `theme-ocean@hover` currently emit only the indicator; their
+spellings do not match the plain theme preflight scope. Do not translate them
+into unconditional attributes or promise conditional activation. If switching
+was intended, express it explicitly through component state and attribute updates.
 
 ### Modes
 
@@ -200,9 +212,15 @@ theme and mode values. Reject NUL and unpaired surrogate code units in
 programmatic theme/mode keys at configuration resolution with `TypeError`
 identifying the key; unresolved relationship conditions emit no selector.
 Never replace those characters with U+FFFD and thereby collide with a different
-literal name. Preserve selector specificity: one class selector becomes one
-attribute selector, with existing
-`:where()` / `:is()` placement unchanged.
+literal name. Validate effective keys, including modes inside named themes,
+after all configuration hooks and when committing a prepared configuration.
+Check again before generating theme CSS so supported live mutations cannot
+bypass validation. Invalid reloads or commits retain the last valid configuration;
+an invalid direct mutation makes the next generation that consumes those names
+fail without returning CSS.
+
+Preserve selector specificity: one class selector becomes one attribute selector,
+with existing `:where()` / `:is()` placement unchanged.
 
 ## 4. Enforce ownership at rule resolution
 
@@ -211,6 +229,13 @@ attribute selector, with existing
 Keep the shared parser and its `keyword` flag vocabulary-neutral. Parsing a bare
 string is legal; resolving it as an ordinary rule is not. Arbitrary application
 CSS classes and output selectors are outside the utility naming contract.
+
+For ownership, a declaration means `parseClassToken(input).keyword === false`:
+a top-level colon in the declaration body. Colons inside literal regions or
+conditions do not count; `[x:y]` and `bare@x:y` remain keywords. This check adds
+no property/value validation: `:red`, `p:`, and `p:!` retain their existing
+declaration classification, while existing rules decide whether they generate.
+
 Programmatic shortcut names remain syntax-neutral: bare names require shortcut
 ownership, but shortcuts are not newly forbidden from containing a colon.
 The existing bare-name grammar for CSS `@shortcut` declarations stays unchanged.
@@ -220,10 +245,11 @@ The generator must distinguish shortcut expansion from ordinary rule dispatch:
 1. A bare public candidate must resolve through registered static or dynamic
    `shortcuts`. No ordinary rule handler may generate it.
 2. An ordinary rule's original utility input and effective matching token must
-   have a top-level `property:value` body, using the shared parser. For leaves
+   both have declaration shape under that classification. For leaves
    created by a registered shortcut expansion, complete the original leaf with
-   its inherited prefix before this check. Public source input is checked before
-   hooks. `!` and conditions do not supply a missing property/value delimiter.
+   its inherited prefix before this check. Record public input and its shape
+   before hooks; enforce the check at ordinary-rule dispatch, not before
+   shortcut lookup. `!` and conditions do not supply a missing delimiter.
 3. Preprocessors or custom variants cannot turn an unregistered bare public
    candidate into a declaration and bypass ownership. Preserve original input
    identity across those hooks, aliasing, and asynchronous work.
@@ -234,6 +260,13 @@ The generator must distinguish shortcut expansion from ordinary rule dispatch:
    The outer bare shortcut name must not invalidate its leaves.
 5. `internal: true`, layer metadata, raw CSS results, and asynchronous handlers
    provide no bare-rule exemption. Nested shortcuts retain recursion limits.
+
+Preserve hook/variant rewrites that resolve to registered shortcuts. For example,
+preprocessing `alias` to a registered `chip` or `chip:base` shortcut may generate
+its declaration leaves; rewriting it only to an ordinary `tone:red` rule must
+not. Conditional shortcuts such as `chip@hover` still resolve after condition
+processing. An original keyword prevents ordinary dispatch, not this shortcut
+resolution path.
 
 For example, preserve this prefixed rule and shortcut configuration:
 
@@ -410,12 +443,12 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 
 | Area | Required evidence |
 | --- | --- |
-| Ownership | Static bare registration fails; dynamic bare rule handlers are never called; valid static/dynamic/nested/inline shortcuts succeed. Preserve prefixed shortcut leaves and public expansion→stringification calls; reject bare leaves given forged metadata, external entries, or modified expansion arrays. Distinguish dynamic shortcut decline from selected unresolved bodies. Cover hooks, direct `parseUtil`, aliasing, caches, and reload recovery. |
+| Ownership | Static bare registration fails; dynamic bare rule handlers are never called; valid static/dynamic/nested/inline shortcuts succeed. Use parser classification for colon edge cases without adding value validation. Preserve hooks/variants that resolve to registered shortcuts; reject bare rewrites that only reach ordinary rules. Preserve prefixed shortcut leaves and public expansion→stringification calls; reject bare leaves given forged metadata, external entries, or modified expansion arrays. Distinguish dynamic shortcut decline from selected unresolved bodies. Cover direct `parseUtil`, aliasing, caches, and reload recovery. |
 | Utilities | For all 9 renamed tokens, single-token declaration equivalence after selector normalization, layers, registrations, importance, condition order, and merge results. Test divider conflicts in raw markup, shortcuts, and both directive/PostCSS `@apply` paths against their ordering contracts. Retired names and unsupported activation values generate no built-in utility CSS. |
-| Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. Programmatic theme/mode names preserve spaces, quotes, backslashes, and Unicode; non-round-tripping keys fail without collisions. |
+| Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. Programmatic theme/mode names preserve spaces, quotes, backslashes, and Unicode. With literal backslashes and CSS-looking escapes in mode names, internal declarations and references retain identical logical names in full/on-demand output with default/custom variable prefixes. Non-round-tripping keys fail without collisions, including after hooks, prepared-config edits, and live mutations. |
 | Mode | Default attributes and explicit custom selectors work. Old classes have no default effect. Preserve ancestor-only conditions, same-element preflight variables, and configured default-mode behavior. With `defaultMode: "light"`, inner light does not reset an outer dark palette; with default dark and a declared light override, light still overrides variables. |
 | Relationships | Both group and peer presence match their unnamed conditions, including when names are present; empty values match no named condition. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
-| Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts; old theme fragments do not falsely activate themes. `data-group="card"` is not highlighted or referenced as the `card` shortcut, while `class="card"` is. The Storybook toolbar sets `data-mode`; filter selection via `data-filter-mode` works independently of it. |
+| Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts. Audit theme fragments and decorated theme markers without treating their old indicator as theme activation. `data-group="card"` is not highlighted or referenced as the `card` shortcut, while `class="card"` is. The Storybook toolbar sets `data-mode`; filter selection via `data-filter-mode` works independently of it. |
 | CSS Modules | In directive/PostCSS paths, `@apply` alone collects on-demand theme dependencies without a theme class token. Theme/mode preflights retain global attribute scopes while consumer selectors such as `.panel` remain local. |
 | Publication | Generated vocabulary, examples, class completion, diagnostics, source comments, README, and self-contained Skill references agree. No new bare utility allowlist or compatibility escape hatch. |
 
