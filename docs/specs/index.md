@@ -8,4 +8,5 @@ Completed specs are folded into the
 [current v0 contract](../proposals/v00-teacss.md) and remain in Git history.
 
 - [Bare names belong to shortcuts](bare-names-shortcuts-only.md): draft migration
-  spec for declaration syntax, DOM context attributes, and shortcut ownership.
+  spec for declaration syntax, DOM context attributes, nearest-mode resolution,
+  and shortcut ownership.

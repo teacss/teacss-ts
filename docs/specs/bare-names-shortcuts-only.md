@@ -25,9 +25,9 @@ Official shortcuts and the `css-*` shortcuts created by compile-class retain
 shortcut ownership. Official's implemented filter attribute reserves `data-mode`
 for Standard, as described in section 6.
 
-The scope is naming, ownership enforcement, the group/peer matching change in
-section 3, and the necessary consumer migration.
-It does not add deactivation states, conditional theme activation, a new Classes
+The scope is naming, ownership enforcement, nearest-mode resolution in section 2,
+the group/peer matching change in section 3, and the necessary consumer migration.
+It does not add utility deactivation values, conditional theme activation, a new Classes
 coverage algorithm, or automatic source rewriting for applications.
 
 ## 1. Utility migrations
@@ -129,7 +129,7 @@ was intended, express it explicitly through component state and attribute update
 
 ### Modes
 
-Default mode selectors become exact attribute selectors:
+Mode attributes become the canonical markers:
 
 | Current default | New default |
 | --- | --- |
@@ -137,24 +137,115 @@ Default mode selectors become exact attribute selectors:
 | `.light` | `[data-mode="light"]` |
 | `.<configured-mode>` | `[data-mode="<configured-mode>"]` |
 
-Keep `@dark`, `@light`, `@os-dark`, and `@os-light` unchanged. A custom mode still
-does not create an `@<mode>` condition automatically. `modeSelectors.dark/light`
-continues to override the default with the caller's exact selector, including
-application-owned class selectors. There is no implicit old-class fallback.
+#### Select the nearest mode
 
-A mode attribute holds one exact configured name. For old elements carrying
-multiple mode classes, the application must select one value during migration.
-Programmatic mode keys such as `high:contrast` and `space mode` remain exact
-values; they do not acquire the entry theme-name grammar or list semantics.
-Preserve existing ancestor matching: an inner light marker does not necessarily
-cancel an outer dark condition. Preserve the default-mode preflight behavior;
-this change does not introduce nearest-mode resolution or new reset rules.
-`@dark` and `@light` remain ancestor-only: putting the attribute on the utility's
-own element does not newly satisfy its condition. Emitted mode preflight
-variables apply on the mode scope itself and inherit to descendants.
+A mode attribute holds one exact name. Programmatic names such as `high:contrast`
+and `space mode` retain their literal identity, without list semantics or the
+entry theme-name grammar. Old elements carrying multiple mode classes must
+choose one value.
 
-Keep all existing arrangements: mode above a theme, on its element, and below it;
-nested themes must retain their current inheritance and dependent-alias behavior.
+`dark` and `light` are always recognized, even without palette overrides.
+Recognize `defaultMode` and the union of global and named-theme `modes` keys as
+well; a mode declared only by another theme still forms a valid boundary.
+Its available overrides come from the current theme chain. Reserve the empty
+string for a neutral boundary: reject empty global/theme-local mode keys and
+an empty `defaultMode` with `TypeError` at the validation points in section 3.
+Do not trim names; a nonempty whitespace-containing name retains its identity.
+
+Resolve mode from the styled element itself, then its ancestors, stopping at
+the nearest marker. That marker governs the element and its descendants until
+another marker starts a new scope. The same decision controls `@dark` / `@light`
+and Standard's mode-dependent theme variables. An inner mode blocks outer mode
+matching even when it has no competing utility declaration.
+
+```html
+<div data-mode="dark">
+  <section data-mode="light" class="opacity:80@dark opacity:100@light">
+    <span data-mode="dark" class="opacity:80@dark">Dark again</span>
+  </section>
+</div>
+```
+
+The section matches only `@light`; the span matches only `@dark`. This includes
+the marker element itself. For child/sibling-targeting utilities, evaluate mode
+on the final styled element, even when the utility class is on an outer element.
+Pseudo-elements use their originating element's mode. Outer-mode selectors must
+not cross a nearer boundary; CSS source order or `!important` cannot reactivate
+an ineligible mode rule. Preserve ordered non-mode conditions; `@dark@light`
+cannot match a single target. Repeating the same mode condition is idempotent;
+normalize its scope requirement instead of nesting relative scopes. Moving a
+mode condition around a target/media/state condition does not change which
+element supplies the effective mode.
+
+Every `[data-mode]` is a boundary, including an empty or unknown value. Such a
+value matches neither `@dark` nor `@light` and restores the active theme chain's
+base palette. Removing the attribute re-evaluates any aliases on that element;
+inherit the nearest outer mode only when no boundary remains there. With no
+marker anywhere, retain the existing unmarked behavior: base variables apply,
+and neither explicit mode condition is active.
+
+Keep the condition spellings. A custom mode still does not create an `@<mode>`
+condition. `@os-dark` / `@os-light` remain independent OS media queries, including
+inside an explicit DOM mode. Negated `@!dark` / `@!light` remain unsupported;
+do not accidentally generate an invalid negated scope at-rule.
+
+#### Custom selectors identify additional mode roots
+
+`modeSelectors.dark/light` become optional aliases for mode markers, rather than
+replacing canonical attributes. Every element matched by a configured selector
+is a mode root and follows the same nearest-boundary rule. There is no implicit
+`.dark` / `.light` fallback; application class selectors work when configured.
+
+On an element with `data-mode`, its literal value takes precedence over aliases.
+Without the attribute, exactly one matching alias selects its mode. If both dark
+and light aliases match, the element forms a boundary with no selected mode:
+neither condition matches and base theme variables apply. Resolve this ambiguity
+independently of selector specificity or output order. Selector lists and complex
+selectors retain their element-matching meaning; for example, `.night *` marks
+every matched descendant as a new dark root.
+
+#### Rebuild variables at each mode boundary
+
+For the selected mode, compute each managed color variable in this order:
+
+```text
+global base → global mode overrides
+→ outer theme base → outer theme's selected-mode overrides
+→ … → nearest theme base → nearest theme's selected-mode overrides
+```
+
+Later explicit definitions win. A partial inner theme inherits missing values
+from the outer theme evaluated in the newly selected mode. Switching mode does
+not discard the theme chain or reuse values already computed in the outer mode.
+Keep mode above, on, and below theme roots equivalent for the same effective
+theme chain and mode.
+
+Each boundary must restore the full effective mapping of mode-managed colors
+and their dependent aliases, not just apply a sparse override. Missing target-mode
+values fall back to base/theme values. A key defined only in other modes must be
+made invalid with `initial` so consumer `var()` fallbacks work; omitting it or
+using `unset` would incorrectly inherit the outer mode's value.
+
+The configured `defaultMode` names the base palette. An explicit default-mode
+marker restores that palette, including active themes; emit its reset even when
+there is no corresponding `modes` entry. As today, `modes[defaultMode]` does not
+override the base, at either global or named-theme level. Non-default modes use
+their declared overrides. Rebind alias chains in the new context, preserving
+local application-variable references.
+
+Keep unrelated spacing, radius, and other non-mode state. Nearest-mode resolution
+controls mode matching and managed variables; ordinary CSS inheritance remains.
+For example, a `color` set on an outer ancestor can still inherit unless the inner
+element sets its own color. Do not emit a blanket CSS reset at mode boundaries.
+
+Full and on-demand preflight must produce the same computed values for referenced
+variables. Include reset and rebinding dependencies in the on-demand closure,
+without requiring source extraction to discover every attribute value. With
+`preflight: false`, emit no theme variables; nearest-mode condition matching
+still applies. Any scoped-selector implementation must preserve layer/importance
+ordering and zero specificity for theme preflights. A mode guard contributes
+one attribute's specificity (`0,1,0`), including when custom aliases identify
+its roots; an alias's selector specificity does not increase utility weight.
 
 ## 3. Relationship markers use attributes
 
@@ -163,14 +254,33 @@ selectors; named groups and peers also match their respective unnamed conditions
 
 | Old class | New markup | Selector used by conditions |
 | --- | --- | --- |
-| `group` | `data-group=""` | `[data-group]` |
+| `group` | `data-group` | `[data-group]` |
 | `group/card` | `data-group="card"` | `[data-group~="card"]` |
-| `peer` | `data-peer=""` | `[data-peer]` |
+| `peer` | `data-peer` | `[data-peer]` |
 | `peer/field` | `data-peer="field"` | `[data-peer~="field"]` |
 
-Unnamed markers use presence semantics. Use explicit empty strings in HTML and
-JSX examples, not JSX boolean shorthand. Named attributes hold a list separated
-by ASCII whitespace. Multiple names can be active on one element.
+Unnamed markers use presence semantics. In HTML, prefer the concise `data-group`
+and `data-peer` forms: an omitted value is the empty string, so they are equivalent
+to `data-group=""` and `data-peer=""` ([HTML syntax](https://html.spec.whatwg.org/multipage/syntax.html#attributes-2)).
+These remain string-valued data attributes, not HTML boolean attributes.
+
+In React JSX/TSX, write explicit empty strings. JSX shorthand supplies `true`,
+which React serializes as `"true"` for data attributes; that would also enable
+the named `/true` condition. Use `enabled ? "" : undefined` to toggle an anonymous
+marker; `false` serializes as `"false"` and does not remove its presence.
+
+```html
+<div data-group>Anonymous group</div>
+<input type="checkbox" data-peer />
+```
+
+```tsx
+<div data-group="">Anonymous group</div>
+<input type="checkbox" data-peer="" />
+```
+
+Named attributes hold a list separated by ASCII whitespace. Multiple names can
+be active on one element.
 
 Group and peer each use one attribute: `data-group` and `data-peer`. Presence
 matches their unnamed `@group-*` or `@peer-*` conditions regardless of the value;
@@ -209,8 +319,9 @@ Serialize literal attribute values as quoted CSS strings. Escape quotes,
 backslashes, and control characters; never interpolate them as selectors or
 trust an input that already looks quoted. Apply the same serialization rule to
 theme and mode values. Reject NUL and unpaired surrogate code units in
-programmatic theme/mode keys at configuration resolution with `TypeError`
-identifying the key; unresolved relationship conditions emit no selector.
+programmatic theme/mode keys and `defaultMode` at configuration resolution with
+`TypeError` identifying the invalid name; unresolved relationship conditions
+emit no selector.
 Never replace those characters with U+FFFD and thereby collide with a different
 literal name. Validate effective keys, including modes inside named themes,
 after all configuration hooks and when committing a prepared configuration.
@@ -219,8 +330,9 @@ bypass validation. Invalid reloads or commits retain the last valid configuratio
 an invalid direct mutation makes the next generation that consumes those names
 fail without returning CSS.
 
-Preserve selector specificity: one class selector becomes one attribute selector,
-with existing `:where()` / `:is()` placement unchanged.
+For relationship markers, preserve selector specificity: one class selector
+becomes one attribute selector, with existing `:where()` / `:is()` placement
+unchanged. Mode scoping follows section 2.
 
 ## 4. Enforce ownership at rule resolution
 
@@ -397,7 +509,7 @@ No version bump or publication occurs as part of writing this spec.
 | --- | --- |
 | `packages-engine/core/` | Rule indexing/dispatch, original-input ownership, shortcut paths, and generator fixtures. |
 | `packages-engine/rule-helpers/` | Builders, public types/exports, JavaScript validation, tests, and README. |
-| `packages-presets/preset-standard/` | Rules, merge plugin, theme preflight, mode/relationship selectors, options/docs, and browser fixtures. |
+| `packages-presets/preset-standard/` | Rules, merge plugin, theme preflight with mode resets, nearest-mode condition scopes and aliases, relationship selectors, options/docs, and browser fixtures. |
 | `packages-engine/config/` | Remove theme class completion; preserve theme declarations and diagnostics. |
 | Autocomplete, language service, directives, adapters | Exercise the shared naming boundary, alias paths, `@apply`, source rewriting, and configuration reloads. |
 | Official, examples, stories, `.storybook/`, tests | Translate utility bodies and markup, theme props, selectors, DOM queries, `classList` mutations, and the theme toolbar decorator. |
@@ -408,6 +520,12 @@ markup. Replace class-based theme switching with attribute updates, and migrate
 components that previously selected themes through recipe variants. Application
 CSS selecting retired classes needs the same migration; do not blindly replace
 unrelated external class names or CSS property names.
+
+Audit mode-dependent consumers for the deliberate behavior changes: self-inclusive
+nearest-mode matching, default/sparse-mode variable resets, target-element mode
+selection, and custom selectors becoming aliases with a fixed condition weight.
+Replace old ancestor-only and skipped-default-mode test expectations with these
+contracts.
 
 ### Context consumers
 
@@ -446,8 +564,9 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 | Ownership | Static bare registration fails; dynamic bare rule handlers are never called; valid static/dynamic/nested/inline shortcuts succeed. Use parser classification for colon edge cases without adding value validation. Preserve hooks/variants that resolve to registered shortcuts; reject bare rewrites that only reach ordinary rules. Preserve prefixed shortcut leaves and public expansion→stringification calls; reject bare leaves given forged metadata, external entries, or modified expansion arrays. Distinguish dynamic shortcut decline from selected unresolved bodies. Cover direct `parseUtil`, aliasing, caches, and reload recovery. |
 | Utilities | For all 9 renamed tokens, single-token declaration equivalence after selector normalization, layers, registrations, importance, condition order, and merge results. Test divider conflicts in raw markup, shortcuts, and both directive/PostCSS `@apply` paths against their ordering contracts. Retired names and unsupported activation values generate no built-in utility CSS. |
 | Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. Programmatic theme/mode names preserve spaces, quotes, backslashes, and Unicode. With literal backslashes and CSS-looking escapes in mode names, internal declarations and references retain identical logical names in full/on-demand output with default/custom variable prefixes. Non-round-tripping keys fail without collisions, including after hooks, prepared-config edits, and live mutations. |
-| Mode | Default attributes and explicit custom selectors work. Old classes have no default effect. Preserve ancestor-only conditions, same-element preflight variables, and configured default-mode behavior. With `defaultMode: "light"`, inner light does not reset an outer dark palette; with default dark and a declared light override, light still overrides variables. |
-| Relationships | Both group and peer presence match their unnamed conditions, including when names are present; empty values match no named condition. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
+| Mode conditions | Test self-inclusive dark → light → dark, repeated same-mode markers/conditions, contradictory conditions, and child/sibling/pseudo-element targets across boundaries. Dark/light identities work without palette overrides. Empty/unknown values block outer modes; attribute removal re-evaluates same-element aliases before inheriting an outer mode. Cover unmarked behavior, OS-query independence, unsupported mode negation, aliases with complex/list selectors, same-element ambiguity and attribute priority, and fixed condition specificity. Conditions work with preflight disabled. |
+| Mode variables | Test default-mode restoration, sparse custom modes, variables present only in another mode becoming invalid, nested/partial themes under changing modes, and alias chains. Cover default light/dark/custom names, theme-only mode definitions, all mode/theme placements, dynamic attribute updates, and full/on-demand equivalence. Reject empty configured mode names/defaultMode across config lifecycle paths; preserve nonempty literal names. Preserve ordinary CSS inheritance and non-mode variables. |
+| Relationships | Both group and peer presence match their unnamed conditions, including when names are present; empty values match no named condition. HTML omitted/empty values are equivalent; React empty strings remain anonymous, booleans remain literal named values, and undefined removes the attribute. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
 | Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts. Audit theme fragments and decorated theme markers without treating their old indicator as theme activation. `data-group="card"` is not highlighted or referenced as the `card` shortcut, while `class="card"` is. The Storybook toolbar sets `data-mode`; filter selection via `data-filter-mode` works independently of it. |
 | CSS Modules | In directive/PostCSS paths, `@apply` alone collects on-demand theme dependencies without a theme class token. Theme/mode preflights retain global attribute scopes while consumer selectors such as `.panel` remain local. |
 | Publication | Generated vocabulary, examples, class completion, diagnostics, source comments, README, and self-contained Skill references agree. No new bare utility allowlist or compatibility escape hatch. |
@@ -466,9 +585,9 @@ bun run verify
 Extend the existing theme browser fixture for attribute scopes and add focused
 rendered cases to the Standard preflight fixture for reverse spacing, additive
 masks, and relationship selectors. Test default mode selectors separately from
-explicit `modeSelectors` overrides; the current theme fixture overrides both
-generators and cannot alone verify the new default. Run each fixture and inspect
-its printed URL:
+explicit `modeSelectors` aliases; the current theme fixture configures selectors
+on both generators and cannot alone verify the new default. Run each fixture
+and inspect its printed URL:
 
 ```sh
 bun packages-presets/preset-standard/tests/theme-browser.ts
@@ -477,11 +596,13 @@ bun packages-presets/preset-standard/tests/preflight-browser.ts
 
 Compare computed behavior with the current implementation under the documented
 name/attribute mapping, including RTL and vertical writing modes where relevant.
-Use the explicit new expectations for conflicting divider widths and named
-group/peer matching; these cases intentionally differ from the old behavior.
+Use the explicit new expectations for conflicting divider widths, nearest-mode
+conditions and variable resets, custom mode aliases, and named group/peer
+matching; these cases intentionally differ from the old behavior.
 Test group and peer on separate elements, not just generated selector strings.
 Browser checks are additional to `bun run verify`.
 
 Implementation is complete when the above contracts pass, every generated bare public
 candidate has shortcut ownership, all default context markers use the specified
-attributes, and consumers no longer depend on retired built-in spellings.
+attributes, modes obey their nearest boundaries, and consumers no longer depend
+on retired built-in spellings.
