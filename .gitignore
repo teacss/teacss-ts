@@ -32,6 +32,16 @@ storybook-static/
 .cache/
 .nx/
 
+# Local generated and temporary work
+output/
+tmp/
+temp/
+.temp/
+**/.tmp/
+**/.tmp-*/
+*.tmp
+*.temp
+
 # Package manager state
 package-lock.json
 .npm/
@@ -48,10 +58,6 @@ uploads/
 .idea/
 *.swp
 webstorm.config.js
-
-
-# test scratch workspaces (repo-internal so workspace package resolution works)
-**/.tmp/
 
 # VS Code extension package
 *.vsix
