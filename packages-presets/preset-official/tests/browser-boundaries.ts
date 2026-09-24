@@ -60,6 +60,14 @@ const markup = `
   <button id="filter-wrapped-option" class="btn" aria-pressed="false">Direct option</button>
   <button id="filter-wrapped-reset" class="btn filter-reset" type="reset">Clear direct options</button>
 </section>
+<section class="filter" data-filter-mode="multiple" data-mode="dark" aria-label="Multiple filter with independent color mode">
+  <button class="btn" aria-pressed="true">Selected</button>
+  <button id="filter-multiple-option" class="btn" aria-pressed="false">Keep visible</button>
+</section>
+<section class="filter" data-filter-mode="single" data-mode="multiple" aria-label="Single filter ignores color mode value">
+  <button class="btn" aria-pressed="true">Selected</button>
+  <button id="filter-single-option" class="btn" aria-pressed="false">Collapse alternative</button>
+</section>
 <section role="menu" aria-label="Checkable menu">
   <button role="menuitemcheckbox" aria-checked="true" class="menu-action"><span id="menu-checked" class="menu-indicator" aria-hidden="true">✓</span>Checked</button>
   <button role="menuitemcheckbox" aria-checked="false" class="menu-action"><span id="menu-unchecked" class="menu-indicator" aria-hidden="true">✓</span>Unchecked<span aria-checked="true" aria-hidden="true"><span id="menu-unowned" class="menu-indicator">Decorative state</span></span></button>
@@ -138,6 +146,8 @@ function checkBrowser() {
     filterEmptyReset: s("filter-empty-reset").visibility === "hidden",
     filterWrappedOption: s("filter-wrapped-option").opacity === "1",
     filterWrappedReset: s("filter-wrapped-reset").visibility === "hidden",
+    filterMultipleMode: s("filter-multiple-option").opacity === "1" && Number.parseFloat(s("filter-multiple-option").width) > 0,
+    filterSingleMode: s("filter-single-option").opacity === "0" && Number.parseFloat(s("filter-single-option").width) === 0,
     menuChecked: s("menu-checked").opacity === "1",
     menuUnchecked: s("menu-unchecked").opacity === "0",
     menuUnowned: s("menu-unowned").opacity === "0",

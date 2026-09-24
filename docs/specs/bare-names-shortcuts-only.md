@@ -5,10 +5,11 @@ status: draft
 
 # Spec: Bare names belong to shortcuts
 
-The naming policy is approved. This document proposes the complete migration;
-its new spellings and API changes are not implemented. It replaces the audit
-checklist in this file. The [current contract](../proposals/v00-teacss.md) remains
-the authority for shipped behavior.
+The naming policy is approved. Official's filter state already uses
+`data-filter-mode`. The remaining utility spellings, Standard context attributes,
+and Core/API changes proposed here are not implemented. The
+[current contract](../proposals/v00-teacss.md) remains the authority for shipped
+behavior.
 
 ## Objective and decisions
 
@@ -18,10 +19,11 @@ Make a class token's shape explain its role:
 - A bare generated token is owned by a registered shortcut.
 - DOM context such as theme, mode, group, and peer uses attributes.
 
-Use one pre-1.0 breaking migration, without built-in aliases or a compatibility
-flag. Standard continues to register no shortcuts. Official shortcuts and the
-`css-*` shortcuts created by compile-class retain shortcut ownership. Official's
-filter state attribute also migrates as specified in section 6.
+Use one pre-1.0 breaking migration for the remaining changes, without built-in
+aliases or a compatibility flag. Standard continues to register no shortcuts.
+Official shortcuts and the `css-*` shortcuts created by compile-class retain
+shortcut ownership. Official's implemented filter attribute reserves `data-mode`
+for Standard, as described in section 6.
 
 The scope is naming, ownership enforcement, the group/peer matching change in
 section 3, and the necessary consumer migration.
@@ -353,8 +355,9 @@ cn("theme-ocean", "theme-forest"); // "theme-ocean theme-forest"
 
 ## 6. Migration scope and release boundary
 
-Ship the changes together in the next explicitly breaking pre-1.0 release;
-do not split the new documentation and old runtime across published packages.
+Ship the remaining changes together in the next explicitly breaking pre-1.0
+release; keep their documentation and runtime aligned across published packages.
+Official's filter attribute rename is already implemented independently.
 No version bump or publication occurs as part of writing this spec.
 
 | Owner | Implementation and consumer changes |
@@ -375,11 +378,11 @@ unrelated external class names or CSS property names.
 
 ### Context consumers
 
-- **Official filter:** `data-mode` already controls its selection behavior.
-  Move this state to `data-filter-mode`, preserving `single`, `multiple`, and
-  the current default behavior. Update the shortcut selectors, README, stories,
-  and tests together. A filter can then carry both `data-mode="dark"` and
-  `data-filter-mode="multiple"`; neither changes the other's meaning.
+- **Official filter — implemented:** selection behavior uses `data-filter-mode`,
+  preserving `single`, `multiple`, and the default behavior. Shortcut selectors,
+  README, stories, and tests use this attribute. `data-mode` is reserved for
+  Standard's pending migration. Once that migration ships, a filter can carry
+  both `data-mode="dark"` and `data-filter-mode="multiple"` independently.
 - **Storybook:** replace `.storybook/preview.tsx`'s class-based theme decorator
   with an attribute-based decorator that writes `data-mode`. Toolbar changes
   must update the preview's mode attribute, rendered palette, and conditional
@@ -396,8 +399,9 @@ colon tokens, or register actual shortcuts when shortcut behavior is being teste
 Keep negative generation tests for retired names. Never relabel a bare ordinary
 rule as a shortcut solely because it emits multiple declarations or uses a layer.
 
-Until implementation ships, v00 and published usage examples describe the current
-runtime. On completion, update them together and fold this spec into v00.
+Keep v00 and published usage examples aligned with the current runtime, including
+the implemented Official filter attribute. When the remaining migration ships,
+update them together and fold this spec into v00.
 
 ## 7. Verification and acceptance
 

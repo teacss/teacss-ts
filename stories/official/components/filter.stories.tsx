@@ -17,7 +17,7 @@ function ButtonFilter() {
   return (
     <fieldset className={GROUP}>
       <legend className="sr-only">Framework button filter</legend>
-      <div className="filter" data-mode="single">
+      <div className="filter" data-filter-mode="single">
         <button aria-label="Clear the framework filter" className={`filter-reset ${NATIVE_RESET}`} onClick={() => setSelected(null)} type="button">
           ×
         </button>

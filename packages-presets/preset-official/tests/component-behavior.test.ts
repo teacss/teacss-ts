@@ -163,7 +163,7 @@ describe("component selector behavior", () => {
   });
 
   it("reads selection and keyboard focus only from a filter's own options", async () => {
-    expect(await declarations("filter", "opacity")).toEqual([".filter:not([data-mode=multiple]):not(:has(>:focus-visible)):has(>:is(:checked,[aria-pressed=true]):not(.filter-reset,[type=checkbox]))>:is(input,button):not(:checked,[aria-pressed=true],.filter-reset,[type=reset]){opacity:0%}"]);
+    expect(await declarations("filter", "opacity")).toEqual([".filter:not([data-filter-mode=multiple]):not(:has(>:focus-visible)):has(>:is(:checked,[aria-pressed=true]):not(.filter-reset,[type=checkbox]))>:is(input,button):not(:checked,[aria-pressed=true],.filter-reset,[type=reset]){opacity:0%}"]);
     expect(await declarations("filter-reset", "visibility")).toEqual([".filter:not(:has(>:is(:checked,[aria-pressed=true]):not(.filter-reset)))>.filter-reset:not(:focus-visible){visibility:hidden}"]);
   });
 

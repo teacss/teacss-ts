@@ -302,7 +302,7 @@ the row spacing with `gap-row:` utilities when a different density is needed.
 The keyboard-focused option skips its entrance transition so its ring appears immediately.
 Place `filter-reset` directly inside that filter; wrapped inputs and nested
 filters do not drive its collapsing or reset visibility. Checkboxes (or
-`data-mode="multiple"`) keep multi-select choices visible. Keep
+`data-filter-mode="multiple"`) keep multi-select choices visible. Keep
 `menu-indicator` directly inside its `menu-action`; only that action's
 `aria-checked="true"` reveals the marker, not another ancestor's state.
 

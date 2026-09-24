@@ -254,6 +254,10 @@ accepted names and values.
 provide reusable CSS structure; applications own content, palette, accessible
 names, state, and JavaScript behavior.
 
+Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-mode`
+is reserved for Standard; Standard's default mode selectors currently remain
+`.dark` / `.light`.
+
 Official adds semantic color defaults over Standard's palette, theme preflight,
 and metric scales. It adds no global metric scale or responsive density preflight.
 Colors are configurable through theme / `@custom`; `neutral` defaults to gray,
