@@ -33,7 +33,7 @@ coverage algorithm, or automatic source rewriting for applications.
 | `divide-x`, `divide-y` | `divide-x-width:1`, `divide-y-width:1` | Existing width grammar, unchanged. |
 | `space-x-reverse`, `space-y-reverse`, `space-a-reverse`, `space-c-reverse` | `space-x-reverse:on`, `space-y-reverse:on`, `space-a-reverse:on`, `space-c-reverse:on` | Exactly `on`. |
 | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | `mask-g-linear:on`, `mask-g-radial:on`, `mask-g-conic:on` | Exactly `on`. |
-| `theme-<name>` | `data-teacss-theme="<name>"` on the element | A declared theme name; see section 2. |
+| `theme-<name>` | `data-theme="<name>"` on the element | A declared theme name; see section 2. |
 
 For the first three rows, preserve `!` and the ordered suffix condition sequence
 when translating a token. For example:
@@ -68,7 +68,7 @@ semantics. Unlisted values remain unmatched by generation.
 Replace theme classes with one exact-value attribute:
 
 ```html
-<section data-teacss-theme="ocean" class="p:4">
+<section data-theme="ocean" class="p:4">
   <p class="text-color:$color-foreground">Content</p>
 </section>
 ```
@@ -77,7 +77,7 @@ Keep `@custom theme <name>`, `theme.themes`, existing name validation, and entry
 validation. Entry names still follow `[a-z][a-z0-9]*(?:-[a-z0-9]+)*`, with
 `dark` and `light` reserved. This migration does not widen accepted theme names.
 
-Preflight uses `[data-teacss-theme="ocean"]` wherever it previously used
+Preflight uses `[data-theme="ocean"]` wherever it previously used
 `.theme-ocean`, including nested variant bindings and combinations with modes.
 Preserve the existing zero-specificity wrapping, dependency rebinding, variable
 prefix handling, and on-demand closure. Attributes do not force all theme
@@ -103,9 +103,9 @@ Default mode selectors become exact attribute selectors:
 
 | Current default | New default |
 | --- | --- |
-| `.dark` | `[data-teacss-mode="dark"]` |
-| `.light` | `[data-teacss-mode="light"]` |
-| `.<configured-mode>` | `[data-teacss-mode="<configured-mode>"]` |
+| `.dark` | `[data-mode="dark"]` |
+| `.light` | `[data-mode="light"]` |
+| `.<configured-mode>` | `[data-mode="<configured-mode>"]` |
 
 Keep `@dark`, `@light`, `@os-dark`, and `@os-light` unchanged. A custom mode still
 does not create an `@<mode>` condition automatically. `modeSelectors.dark/light`
@@ -124,12 +124,12 @@ nested themes must retain their current inheritance and dependent-alias behavior
 ## 3. Relationship markers use attributes
 
 Keep the complete condition vocabulary and relation direction. Use these marker
-selectors; named peers also become eligible for unnamed peer conditions:
+selectors; named groups and peers also match their respective unnamed conditions:
 
 | Old class | New markup | Selector used by conditions |
 | --- | --- | --- |
-| `group` | `data-teacss-group=""` | `[data-teacss-group]` |
-| `group/card` | `data-teacss-group-name="card"` | `[data-teacss-group-name~="card"]` |
+| `group` | `data-group=""` | `[data-group]` |
+| `group/card` | `data-group="card"` | `[data-group~="card"]` |
 | `peer` | `data-peer=""` | `[data-peer]` |
 | `peer/field` | `data-peer="field"` | `[data-peer~="field"]` |
 
@@ -137,17 +137,16 @@ Unnamed markers use presence semantics. Use explicit empty strings in HTML and
 JSX examples, not JSX boolean shorthand. Named attributes hold a list separated
 by ASCII whitespace. Multiple names can be active on one element.
 
-Group keeps separate unnamed and named attributes; they are independent and may
-coexist. A named-only group must not trigger an unnamed group condition.
-
-Peer uses one `data-peer` attribute. Presence matches unnamed `@peer-*`
-conditions regardless of the value; an empty value enables only unnamed
-conditions. Each name in a nonempty value additionally enables the corresponding
-`@peer-*/<name>` conditions. For example, `data-peer="field choice"` matches
-unnamed peer conditions and conditions for both `field` and `choice`.
+Group and peer each use one attribute: `data-group` and `data-peer`. Presence
+matches their unnamed `@group-*` or `@peer-*` conditions regardless of the value;
+an empty value enables only unnamed conditions. Each name in a nonempty value
+additionally enables the corresponding `@group-*/<name>` or `@peer-*/<name>`
+conditions. For example, `data-group="card panel"` matches unnamed group
+conditions and conditions for both `card` and `panel`; `data-peer="field choice"`
+does the same for peer conditions and the names `field` and `choice`.
 
 ```html
-<div data-teacss-group="" data-teacss-group-name="card panel">
+<div data-group="card panel">
   <span class="opacity:80@group-hover opacity:100@group-hover/card">Label</span>
 </div>
 <input type="checkbox" data-peer="field" />
@@ -155,11 +154,12 @@ unnamed peer conditions and conditions for both `field` and `choice`.
 <span class="d:none d:block@peer-checked/field">Selected</span>
 ```
 
-Both peer spans above respond to the checkbox. This deliberately broadens the
-old named-only peer behavior: migrating `peer/field` to `data-peer="field"`
-also makes it visible to unnamed conditions. Migrate unnamed peer conditions
-that relied on isolation to explicit names. There is no separate anonymous-peer
-attribute or compatibility alias.
+Both group conditions above respond to the ancestor's hover state, and both peer
+spans respond to the checkbox. This deliberately broadens the old named-only
+behavior: migrating `group/card` to `data-group="card"` or `peer/field` to
+`data-peer="field"` also makes it visible to its unnamed conditions. Migrate
+unnamed conditions that relied on isolation to explicit names. There are no
+separate anonymous-marker attributes or compatibility aliases.
 
 Group conditions keep descendant matching; peer conditions keep the
 subsequent-sibling `~` relation. Do not introduce nearest-group ownership or
@@ -340,7 +340,7 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 | Utilities | For all 9 renamed tokens, equivalent declarations after selector normalization, layers, registrations, importance, condition order, and merge results. With built-in presets alone, retired names and unsupported activation values generate no utility CSS. |
 | Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. |
 | Mode | Default attributes and explicit custom selectors work. Old classes have no default effect. Preserve ancestor matching and existing default-mode behavior. |
-| Relationships | Group retains unnamed/named isolation and coexistence. Peer presence matches unnamed conditions, including when names are present; empty values match no named condition. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
+| Relationships | Both group and peer presence match their unnamed conditions, including when names are present; empty values match no named condition. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
 | Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts; old theme fragments do not falsely activate themes. |
 | Publication | Generated vocabulary, examples, class completion, diagnostics, source comments, README, and self-contained Skill references agree. No new bare utility allowlist or compatibility escape hatch. |
 
