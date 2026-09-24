@@ -18,7 +18,8 @@ Operational guidance that does not belong in `AGENTS.md`.
 
 ## Verification
 
-Start with the smallest relevant check and finish code changes with:
+Start with the smallest relevant check and run the full gate before submitting
+any change, including documentation-only changes:
 
 ```sh
 bun run verify
