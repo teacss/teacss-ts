@@ -20,9 +20,11 @@ Make a class token's shape explain its role:
 
 Use one pre-1.0 breaking migration, without built-in aliases or a compatibility
 flag. Standard continues to register no shortcuts. Official shortcuts and the
-`css-*` shortcuts created by compile-class retain their ownership and behavior.
+`css-*` shortcuts created by compile-class retain shortcut ownership. Official's
+filter state attribute also migrates as specified in section 6.
 
-The scope is naming, ownership enforcement, and the necessary consumer migration.
+The scope is naming, ownership enforcement, the group/peer matching change in
+section 3, and the necessary consumer migration.
 It does not add deactivation states, conditional theme activation, a new Classes
 coverage algorithm, or automatic source rewriting for applications.
 
@@ -51,7 +53,8 @@ semantics. Unlisted values remain unmatched by generation.
 ### Preserve the existing effects
 
 - **Divide:** reuse the existing width rules. Declarations, variable registrations,
-  non-last-child targeting, layer placement, and importance stay equivalent.
+  non-last-child targeting, layer placement, and importance stay equivalent for
+  each translated token. CSS ordering follows the canonical width rules.
 - **Reverse spacing:** retain each axis's reverse variable and its non-inheriting
   registration. Conditions attach to the container. The reverse token and its
   size token remain separate merge contributions; preserve their CSS sort order.
@@ -60,6 +63,16 @@ semantics. Unlisted values remain unmatched by generation.
   layers, default `mask-composite:intersect`, and family-specific inputs. Multiple
   activators coexist. `mask-g:linear` and its peers still select a single source;
   they are not aliases for the additive forms.
+
+Divider aliases cannot preserve every conflicting class list's cascade. Today,
+`divide-x divide-x-width:2` emits the bare rule last and produces 1px; after
+translation, `divide-x-width:1 divide-x-width:2` produces 2px. Class-string order
+does not fix this in raw markup. Shortcut and `@apply` bodies instead keep
+authored order among declarations from the same canonical width rule:
+`divide-x-width:1 divide-x-width:2` ends in 2px, while the reverse ends in 1px.
+Select the intended width explicitly in each consumer; preserving this
+example's old appearance means keeping only `divide-x-width:1`. Class merging
+and CSS cascade are separate contracts; section 5 covers `cn`.
 
 ## 2. Theme and mode are DOM context
 
@@ -73,9 +86,11 @@ Replace theme classes with one exact-value attribute:
 </section>
 ```
 
-Keep `@custom theme <name>`, `theme.themes`, existing name validation, and entry
-validation. Entry names still follow `[a-z][a-z0-9]*(?:-[a-z0-9]+)*`, with
-`dark` and `light` reserved. This migration does not widen accepted theme names.
+Keep `@custom theme <name>` and `theme.themes`. CSS entry names still follow
+`[a-z][a-z0-9]*(?:-[a-z0-9]+)*`, with `dark` and `light` reserved. Programmatic
+`theme.themes` keys retain their literal names; do not apply the entry grammar
+or group/peer's whitespace restriction to them. A value containing spaces is
+one exact theme name, not a list.
 
 Preflight uses `[data-theme="ocean"]` wherever it previously used
 `.theme-ocean`, including nested variant bindings and combinations with modes.
@@ -86,6 +101,7 @@ variables into on-demand output; referenced utilities still determine the closur
 
 Remove the `theme-*` placeholder rule, its `--T-theme` indicator, the Classes
 theme conflict family, and configuration-generated theme class completion.
+Preserve the `--T-theme-*` and `--T-theme-active-*` internal binding variables.
 Keep `@custom` diagnostics. Attribute completion is outside this change;
 unknown attribute values select no declared theme and receive no class-token
 matched/unmatched diagnostic.
@@ -114,9 +130,14 @@ application-owned class selectors. There is no implicit old-class fallback.
 
 A mode attribute holds one exact configured name. For old elements carrying
 multiple mode classes, the application must select one value during migration.
+Programmatic mode keys such as `high:contrast` and `space mode` remain exact
+values; they do not acquire the entry theme-name grammar or list semantics.
 Preserve existing ancestor matching: an inner light marker does not necessarily
 cancel an outer dark condition. Preserve the default-mode preflight behavior;
 this change does not introduce nearest-mode resolution or new reset rules.
+`@dark` and `@light` remain ancestor-only: putting the attribute on the utility's
+own element does not newly satisfy its condition. Emitted mode preflight
+variables apply on the mode scope itself and inherit to descendants.
 
 Keep all existing arrangements: mode above a theme, on its element, and below it;
 nested themes must retain their current inheritance and dependent-alias behavior.
@@ -173,8 +194,13 @@ that cannot round-trip through a CSS attribute selector remain unresolved.
 Serialize literal attribute values as quoted CSS strings. Escape quotes,
 backslashes, and control characters; never interpolate them as selectors or
 trust an input that already looks quoted. Apply the same serialization rule to
-theme and mode values. Preserve selector specificity: one class selector becomes
-one attribute selector, with existing `:where()` / `:is()` placement unchanged.
+theme and mode values. Reject NUL and unpaired surrogate code units in
+programmatic theme/mode keys at configuration resolution with `TypeError`
+identifying the key; unresolved relationship conditions emit no selector.
+Never replace those characters with U+FFFD and thereby collide with a different
+literal name. Preserve selector specificity: one class selector becomes one
+attribute selector, with existing
+`:where()` / `:is()` placement unchanged.
 
 ## 4. Enforce ownership at rule resolution
 
@@ -222,6 +248,14 @@ completes its leaf `red` to `color:red`; its rule handler may receive the stripp
 `parseUtil("red", ctx, true, "color:")` independently must not dispatch the rule;
 those arguments alone do not prove shortcut expansion.
 
+Apply the same boundary to public `expandConfiguredExpansions` and
+`stringifyShortcuts` calls. Expansion provenance must bind the context's
+registered configuration, each unchanged leaf, and its matched prefix; entering
+a helper or supplying prefix metadata is insufficient. External expansion lists,
+handmade arrays, and inserted or replaced leaves cannot grant prefix completion
+to bare ordinary inputs. Preserve legitimate `expandShortcut` followed by
+`stringifyShortcuts`, and public helper calls with fully qualified declarations.
+
 Validate effective static rule names when building or refreshing rule indexes,
 including after configuration hooks and supported mutation paths. A bare effective
 name fails with `TypeError`; its message identifies the token and instructs the
@@ -232,8 +266,15 @@ Do not attempt to prove every regex language safe. Dynamic rules may remain
 registered, but bare ordinary inputs are rejected before their handlers run;
 their declaration inputs continue to work. Unregistered bare source strings stay
 unmatched under existing diagnostic filtering, avoiding warnings for arbitrary
-application class names. A registered shortcut whose body cannot resolve follows
-the existing unresolved-shortcut behavior, not an ordinary-rule fallback.
+application class names. Preserve dynamic shortcut decline semantics: returning
+`undefined` allows subsequent shortcuts and, for declaration inputs, ordinary
+rules to match. An empty string also declines. A selected result that yields
+no string or inline leaves (such as `[]`, `[""]`, or whitespace-only text) stops
+shortcut lookup but still permits ordinary declaration-rule dispatch. Once a
+body produces leaves, unresolved leaves follow existing unresolved-shortcut
+behavior without ordinary-rule fallback.
+For example, a declining dynamic shortcut for `tone:red` must still allow its
+ordinary `tone:red` rule; a selected body containing only `missing` must not.
 
 `parseToken(input, alias)` validates the input, not the output alias. The `"-"`
 alias used by autocomplete and `@apply` must keep working. An alias changes where
@@ -272,8 +313,9 @@ its layer deliberately and verify the resulting cascade.
 
 Move the three utility families' metadata from bare-keyword classification to the
 new declaration prefixes. Preserve atoms, pair precedence, composite image rules,
-importance, and ordered conditions. Remove Standard's retired keyword entries and
-its theme-name matcher. Attributes are owned by component props, not Classes.
+importance, and ordered conditions. Remove retired names from both the keyword
+table and secondary classifiers such as `imageInfo`; remove the theme-name
+matcher as well. Attributes are owned by component props, not Classes.
 
 `cn` remains shape-based and does not validate generation values. The `on`-only
 restriction is enforced by the generator; an unsupported value may still win a
@@ -295,9 +337,19 @@ cn("mask-g-linear:on", "mask-g:radial"); // "mask-g:radial"
 
 For the three utility renames, translating a valid old sequence and then merging
 must equal translating its previous merged result. Include permutations with
-`!`, distinct condition sequences, broad/narrow divider widths, raw mask sources,
-and independent mask inputs. Theme selection moves out of this equivalence test
-because it is now an attribute, not a class-string operation.
+`!`, distinct condition sequences, same-axis divider alias/width conflicts,
+independent x/y divider axes, raw mask sources, and independent mask inputs.
+Theme selection moves out of this equivalence test because it is now an
+attribute, not a class-string operation.
+
+Verify retired inputs are ordinary unknown names with built-in presets alone:
+
+```ts
+cn("divide-x", "divide-x-width:2"); // "divide-x divide-x-width:2"
+cn("space-x-reverse", "space-x:4"); // "space-x-reverse space-x:4"
+cn("mask-g-linear", "mask-image:none"); // "mask-g-linear mask-image:none"
+cn("theme-ocean", "theme-forest"); // "theme-ocean theme-forest"
+```
 
 ## 6. Migration scope and release boundary
 
@@ -312,7 +364,7 @@ No version bump or publication occurs as part of writing this spec.
 | `packages-presets/preset-standard/` | Rules, merge plugin, theme preflight, mode/relationship selectors, options/docs, and browser fixtures. |
 | `packages-engine/config/` | Remove theme class completion; preserve theme declarations and diagnostics. |
 | Autocomplete, language service, directives, adapters | Exercise the shared naming boundary, alias paths, `@apply`, source rewriting, and configuration reloads. |
-| Official, examples, stories, tests | Translate utility bodies and markup, theme props, selectors, DOM queries, and `classList` mutations. |
+| Official, examples, stories, `.storybook/`, tests | Translate utility bodies and markup, theme props, selectors, DOM queries, `classList` mutations, and the theme toolbar decorator. |
 | Vocabulary and published `skills/` | Update authored vocabulary and examples, then regenerate derived tables/property references. |
 
 Inventory `theme-*`, mode classes, and relation markers in JavaScript as well as
@@ -320,6 +372,24 @@ markup. Replace class-based theme switching with attribute updates, and migrate
 components that previously selected themes through recipe variants. Application
 CSS selecting retired classes needs the same migration; do not blindly replace
 unrelated external class names or CSS property names.
+
+### Context consumers
+
+- **Official filter:** `data-mode` already controls its selection behavior.
+  Move this state to `data-filter-mode`, preserving `single`, `multiple`, and
+  the current default behavior. Update the shortcut selectors, README, stories,
+  and tests together. A filter can then carry both `data-mode="dark"` and
+  `data-filter-mode="multiple"`; neither changes the other's meaning.
+- **Storybook:** replace `.storybook/preview.tsx`'s class-based theme decorator
+  with an attribute-based decorator that writes `data-mode`. Toolbar changes
+  must update the preview's mode attribute, rendered palette, and conditional
+  utilities; remove the decorator's old mode classes.
+- **Editor:** values of the four context attributes are not class usages.
+  Exclude their literal value ranges from utility highlighting, hover, and class
+  references, even when a name equals a registered shortcut such as `card`.
+  Keep class diagnostics/completion out of those values; do not add attribute
+  completion in this migration. General source extraction may conservatively
+  collect matching strings; that does not make an attribute value a class usage.
 
 Keep lexer-only tests that parse bare strings. Migrate ordinary-rule fixtures to
 colon tokens, or register actual shortcuts when shortcut behavior is being tested.
@@ -336,20 +406,21 @@ for Standard rules. Extend the existing suites rather than duplicating the audit
 
 | Area | Required evidence |
 | --- | --- |
-| Ownership | Static bare registration fails; dynamic bare handlers are never called; valid static/dynamic/nested/inline shortcuts succeed. Preserve prefixed shortcut leaves while rejecting caller-forged expansion arguments. Cover hooks, internal rules, direct `parseUtil`, aliasing, cache hits, and reload failure recovery. |
-| Utilities | For all 9 renamed tokens, equivalent declarations after selector normalization, layers, registrations, importance, condition order, and merge results. With built-in presets alone, retired names and unsupported activation values generate no utility CSS. |
-| Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. |
-| Mode | Default attributes and explicit custom selectors work. Old classes have no default effect. Preserve ancestor matching and existing default-mode behavior. |
+| Ownership | Static bare registration fails; dynamic bare rule handlers are never called; valid static/dynamic/nested/inline shortcuts succeed. Preserve prefixed shortcut leaves and public expansion→stringification calls; reject bare leaves given forged metadata, external entries, or modified expansion arrays. Distinguish dynamic shortcut decline from selected unresolved bodies. Cover hooks, direct `parseUtil`, aliasing, caches, and reload recovery. |
+| Utilities | For all 9 renamed tokens, single-token declaration equivalence after selector normalization, layers, registrations, importance, condition order, and merge results. Test divider conflicts in raw markup, shortcuts, and both directive/PostCSS `@apply` paths against their ordering contracts. Retired names and unsupported activation values generate no built-in utility CSS. |
+| Theme | Direct attributes activate declared themes; unknown/missing values follow inheritance. Test nested variants, all three mode placements, custom variable prefixes, full/on-demand/disabled preflight, and removal of old completion/merge behavior. Programmatic theme/mode names preserve spaces, quotes, backslashes, and Unicode; non-round-tripping keys fail without collisions. |
+| Mode | Default attributes and explicit custom selectors work. Old classes have no default effect. Preserve ancestor-only conditions, same-element preflight variables, and configured default-mode behavior. With `defaultMode: "light"`, inner light does not reset an outer dark palette; with default dark and a declared light override, light still overrides variables. |
 | Relationships | Both group and peer presence match their unnamed conditions, including when names are present; empty values match no named condition. Cover multiple names, nested descendants, following siblings, and case-sensitive names. Quotes, backslashes, brackets, Unicode, empty names, and invalid characters cannot inject selectors or collide. |
-| Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts; old theme fragments do not falsely activate themes. |
+| Integrations | `@apply` and autocomplete placeholder aliases work; compile-class still owns generated shortcuts; old theme fragments do not falsely activate themes. `data-group="card"` is not highlighted or referenced as the `card` shortcut, while `class="card"` is. The Storybook toolbar sets `data-mode`; filter selection via `data-filter-mode` works independently of it. |
+| CSS Modules | In directive/PostCSS paths, `@apply` alone collects on-demand theme dependencies without a theme class token. Theme/mode preflights retain global attribute scopes while consumer selectors such as `.panel` remain local. |
 | Publication | Generated vocabulary, examples, class completion, diagnostics, source comments, README, and self-contained Skill references agree. No new bare utility allowlist or compatibility escape hatch. |
 
 Focused commands, followed by the full gate:
 
 ```sh
-bun test packages-engine/core packages-engine/rule-helpers packages-engine/config
+bun test packages-engine/core packages-engine/rule-helpers packages-engine/config packages-engine/classes
 bun test packages-presets/preset-standard packages-presets/preset-official
-bun test packages-engine/autocomplete packages-integrations/directives packages-integrations/language-service
+bun test packages-engine/autocomplete packages-integrations/directives packages-integrations/postcss packages-integrations/language-service
 bun test scripts/preset-autocomplete.test.mjs scripts/teacss-skill-references.test.mjs
 bun run check:generated
 bun run verify
@@ -357,7 +428,10 @@ bun run verify
 
 Extend the existing theme browser fixture for attribute scopes and add focused
 rendered cases to the Standard preflight fixture for reverse spacing, additive
-masks, and relationship selectors. Run each fixture and inspect its printed URL:
+masks, and relationship selectors. Test default mode selectors separately from
+explicit `modeSelectors` overrides; the current theme fixture overrides both
+generators and cannot alone verify the new default. Run each fixture and inspect
+its printed URL:
 
 ```sh
 bun packages-presets/preset-standard/tests/theme-browser.ts
@@ -366,6 +440,8 @@ bun packages-presets/preset-standard/tests/preflight-browser.ts
 
 Compare computed behavior with the current implementation under the documented
 name/attribute mapping, including RTL and vertical writing modes where relevant.
+Use the explicit new expectations for conflicting divider widths and named
+group/peer matching; these cases intentionally differ from the old behavior.
 Test group and peer on separate elements, not just generated selector strings.
 Browser checks are additional to `bun run verify`.
 
