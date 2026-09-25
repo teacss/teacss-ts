@@ -1,16 +1,16 @@
 # Setup
 
-Install `teacss`, the build system's scoped adapter, and its host tool.
-`teacss` does not install build dependencies.
+Install `teacss` as an application dependency, plus the build adapter and host
+tool as development dependencies. `teacss` does not install them for you.
 
 ## Vite
 
-| Package manager | Install command |
-| --- | --- |
-| npm | `npm install teacss && npm install --save-dev @teacss/vite vite` |
-| pnpm | `pnpm add teacss && pnpm add --save-dev @teacss/vite vite` |
-| Yarn | `yarn add teacss && yarn add --dev @teacss/vite vite` |
-| Bun | `bun add teacss && bun add --dev @teacss/vite vite` |
+Use the project's package manager; for npm:
+
+```sh
+npm install teacss
+npm install --save-dev @teacss/vite vite
+```
 
 ```ts
 // vite.config.ts
@@ -30,13 +30,12 @@ Create `index.css` at the project root:
 @teacss;
 ```
 
-Import the generated stylesheet once from the application entry:
+Import the generated stylesheet once from the application entry, then use
+complete static classes:
 
 ```ts
 import "virtual:teacss.css";
 ```
-
-Use complete static classes:
 
 ```html
 <button class="p:4 bg-color:red-500 text-color:white bg-color:red-600@hover">
@@ -44,9 +43,12 @@ Use complete static classes:
 </button>
 ```
 
+For Astro, Rsbuild, Bun Build, PostCSS, Next.js, or CLI, see
+[build integrations](integrations.md).
+
 ## CSS entry
 
-Configure TeaCSS through this entry:
+The entry selects presets, source files, and theme values:
 
 ```css
 @preset "standard";
@@ -62,16 +64,13 @@ Configure TeaCSS through this entry:
 @teacss;
 ```
 
-- `@preset` selects every vocabulary explicitly. There is no default preset.
+- `@preset` selects vocabulary explicitly; there is no default preset.
 - `@source` globs are relative to the CSS entry. If the entry is
   `src/index.css`, use `@source "./**/*.{ts,tsx,html}"`, not `./src/**/*`.
-- Include every source extension: `js`, `jsx`, `ts`, `tsx`, `html`, `astro`,
-  `vue`, or `svelte` as needed.
-- A leading `!` excludes matching sources.
+- Include the project's source extensions. A leading `!` excludes files.
 - `@safelist "<tokens>"` generates classes absent from scanned source, including
   runtime constructions. Lists are whitespace-separated, accept groups, and accumulate.
-- `@custom` registers theme variables, mode overrides, and theme variants
-  (details below).
+- `@custom` registers [theme values](#theme-values), modes, and theme variants.
 - `@teacss;` inserts generated CSS and must live in the entry itself.
 - Unconditional local `@import "./file.css";` resolves directives at its position.
   Conditional imports, URLs, and missing files remain native CSS.
@@ -81,8 +80,25 @@ Configure TeaCSS through this entry:
 
 TeaCSS has no `teacss.config.*` and no `@theme` directive.
 
+### Entry discovery
+
+Discovery checks these paths from the project root, in order:
+
+1. `package.json#teacss.entry` (must point to an existing file).
+2. `./index.css`.
+3. `./src/index.css`.
+
+A conventional entry counts only if it contains a top-level empty `@teacss;`.
+For a custom path:
+
+```json
+{ "teacss": { "entry": "./src/styles/tea.css" } }
+```
+
+### Theme values
+
 `@custom` is not a general CSS-variable container. It accepts namespaces
-provided by the active presets. Standard's scalar theme namespaces are:
+provided by active presets. Standard accepts these scalar namespaces:
 
 ```txt
 --color-<family>-<step>  --color-<semantic-role>
@@ -99,13 +115,12 @@ Palette steps: `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`,
 Define application variables in native CSS or with
 [`$name:value`](properties/variable.md).
 
-`@custom` accepts scalar values, excluding structured theme records such as
-Standard's `animation`. `--animation-*` reports unknown and registers nothing.
-Declare keyframes in ordinary CSS.
+Structured records such as `animation` are unsupported: `--animation-*`
+registers nothing and reports an unknown namespace. Declare keyframes in CSS.
 
-Mode blocks are color-only. Non-color declarations silently emit nothing; author
-them in ordinary CSS. Set `data-css-mode="dark"` to select dark variables and `@dark`
-conditions. `@os-dark` follows the operating-system preference independently.
+Mode blocks are color-only; non-color declarations silently emit nothing.
+`data-css-mode="dark"` selects dark variables and `@dark` conditions.
+`@os-dark` follows the operating-system preference independently.
 
 `@custom theme <name> {}` declares a named theme variant;
 `@custom theme <name> dark {}` adds its color-only dark overrides:
@@ -115,15 +130,14 @@ conditions. `@os-dark` follows the operating-system preference independently.
 @custom theme ocean dark { --color-brand-500: #22d3ee; }
 ```
 
-Base blocks take every scalar namespace. CSS-entry names are kebab-case
-(`dark`/`light` reserved), and a variant may only override a declared base
-value; other declarations are dropped and reported.
+Named themes accept every scalar namespace but may only override declared base
+values; other declarations are dropped and reported. CSS-entry names are
+kebab-case, with `dark` and `light` reserved.
 
 ### Theme and mode regions
 
-The `data-css-` prefix separates TeaCSS context from component state. Unprefixed
-attributes are not automatic markers. Use `dataset.cssTheme` / `dataset.cssMode`
-in JavaScript; relation markers use `dataset.cssGroup` / `dataset.cssPeer`.
+Use `data-css-theme` and `data-css-mode` (`dataset.cssTheme` / `dataset.cssMode`
+in JavaScript). Unprefixed attributes do not control TeaCSS.
 
 ```html
 <html data-css-theme="ocean" data-css-mode="dark">
@@ -136,10 +150,10 @@ in JavaScript; relation markers use `dataset.cssGroup` / `dataset.cssPeer`.
 </html>
 ```
 
-Each theme/mode marker starts a region: own values win;
-omitted values come directly from `<html>`. Descendants inherit the pair until
-another region. Attribute changes need no regeneration; removing the last marker
-rejoins the enclosing region.
+Each marker starts a region. Its own values win; omitted values come directly
+from `<html>`. Descendants inherit this pair until the next region. Changing
+attributes needs no regeneration; removing both markers rejoins the enclosing
+region.
 
 A theme uses its own values and global fallback under the selected mode, never
 an outer named theme. Empty/unknown values select neutral theme/base mode and
@@ -150,26 +164,14 @@ Programmatic names preserve case, spaces, and punctuation. `defaultMode` names
 the base palette; `dark` and `light` are always recognized. Empty keys, NUL, and
 unpaired surrogates throw `TypeError` when resolved or consumed by generation.
 
-Theme attributes have no class completion, `cn` family, `@apply`, or compile-class
-equivalent. See [mode conditions](conditions.md#modes-direction-and-environment)
-for aliases and target matching.
+These attributes are DOM context, not class tokens. See
+[mode conditions](conditions.md#modes-direction-and-environment) for aliases and
+target matching, and [relations](conditions.md#group-peer-and-ancestor-relations)
+for `data-css-group` / `data-css-peer`.
 
 ### Root language
 
-Set `<html lang="zh">` and use `p:10@lang-zh`. Use 2–3 lowercase ASCII letters.
-Matching is exact, ignoring ASCII case: root `zh-HK` does not match. Local `lang`
-and theme/mode cannot override it. Set initial language in SSR; root updates need
-no CSS regeneration. Applications own translation and `dir`.
-See [language conditions](conditions.md#root-language) for negation and merging.
-Rename custom `--breakpoint-lang-*` / `theme.breakpoint` keys: `lang-` is reserved.
-
-Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
-`./src/index.css`. A conventional entry is discovered only when it contains a
-top-level empty `@teacss;`. An explicit `package.json#teacss.entry` must point
-to an existing file.
-
-Value support remains prefix-specific; the
-[property reference](properties/index.md) lists the accepted forms.
-
-For another build system, continue with
-[build integrations](integrations.md).
+Set `<html lang="zh">` and use `p:10@lang-zh`. Language conditions use 2–3
+lowercase ASCII letters and read only `<html>`. Set the initial language in SSR;
+root updates need no regeneration. See [language conditions](conditions.md#root-language)
+for exact matching, negation, and reserved names.

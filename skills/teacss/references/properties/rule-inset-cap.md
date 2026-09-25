@@ -1,6 +1,6 @@
 # `rule-inset-cap`
 
-Controls CSS rule-inset-cap, column-rule-inset-cap, and row-rule-inset-cap. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule-inset-cap, column-rule-inset-cap, and row-rule-inset-cap.
 
 ## Accepted forms
 

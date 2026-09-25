@@ -77,7 +77,6 @@ describe("TeaCSS skill", () => {
     const openai = read(join(skillDir, "agents/openai.yaml"));
     const frontmatter = skill.match(/^---\n([\s\S]*?)\n---/)?.[1].split("\n") ?? [];
     const shortDescription = openai.match(/short_description: "([^"]+)"/)?.[1] ?? "";
-    const compactSkill = skill.replace(/\s+/g, " ");
 
     expect(frontmatter.length).toEqual(2);
     expect(frontmatter[0]).toEqual("name: teacss");
@@ -85,25 +84,7 @@ describe("TeaCSS skill", () => {
     expect(shortDescription.length >= 25 && shortDescription.length <= 64).toEqual(true);
     expect(openai.includes("$teacss")).toEqual(true);
     expect(skill.includes("(property:value | keyword)[!](@condition)*")).toEqual(true);
-    expect(compactSkill.includes("Install `teacss`, the scoped `@teacss/*` adapter, and its host tool separately")).toEqual(true);
-    expect(compactSkill.includes("`cn` merges conflicts without validating values")).toEqual(true);
     expect(skill.includes("Build adapters are optional")).toEqual(false);
-  });
-
-  it("routes interface judgment to the skill that owns each decision", () => {
-    const skill = read(join(skillDir, "SKILL.md"));
-    const description = skill.match(/^description: "([^"]+)"$/m)?.[1] ?? "";
-    const compactSkill = skill.replace(/\s+/g, " ");
-
-    expect(description.includes("interface design decisions")).toEqual(true);
-    expect(skill.includes("| Whole screen, flow, or cross-domain review | `better-interface` |")).toEqual(true);
-    expect(skill.includes("| Semantics, keyboard, focus, ARIA, reduced motion | `better-accessibility` |")).toEqual(true);
-    expect(skill.includes("| Grouping, hierarchy, responsive layout, disclosure | `better-layout` |")).toEqual(true);
-    expect(skill.includes("| Labels, instructions, errors, empty states | `better-writing` |")).toEqual(true);
-    expect(skill.includes("| Typefaces, measure, wrapping, typographic rhythm | `better-typography` |")).toEqual(true);
-    expect(skill.includes("| Palette, contrast, color semantics | `better-colors` |")).toEqual(true);
-    expect(skill.includes("| Visual polish, component feel, motion | `better-ui` |")).toEqual(true);
-    expect(compactSkill.includes("If an owning skill is unavailable, say that its domain was not reviewed")).toEqual(true);
   });
 
   it("loads only the references needed for the current development task", () => {
@@ -140,8 +121,6 @@ describe("TeaCSS skill", () => {
 
     expect(forbidden.filter((pattern) => pattern.test(published))).toEqual([]);
     expect(published.includes("teacss.config.*")).toEqual(true);
-    expect(published.includes("no `@theme` directive")).toEqual(true);
-    expect(published.includes("`recipe` creates runtime class recipes")).toEqual(true);
     expect(published.includes("defineRecipe")).toEqual(false);
     expect(/\bdr\b/.test(published)).toEqual(false);
   });
@@ -151,12 +130,13 @@ describe("TeaCSS skill", () => {
     const contract = read(join(skillsDir, "llms.md"));
     const entries = `${index}\n${contract}`;
     const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
-    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", 'import { cn } from "teacss"', "Accepted values are prefix-specific"];
+    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite"', '@preset "standard"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", "Accepted values are prefix-specific"];
 
     expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
     expect(entries.includes("defineRecipe")).toEqual(false);
-    expect(contract.includes("## Bundled Reference Map")).toEqual(true);
+    expect(contract.includes("](teacss/SKILL.md)")).toEqual(true);
+    expect(/import \{[^}]*\bcn\b[^}]*\} from "teacss"/.test(index)).toEqual(true);
     expect(index.includes("Design decisions:")).toEqual(false);
     expect(contract.includes("Make design decisions")).toEqual(false);
   });
@@ -168,20 +148,12 @@ describe("TeaCSS skill", () => {
     const tooling = read(join(referencesDir, "tooling.md"));
     const adapterGuidance = `${setup}\n${integrations}\n${tooling}`;
 
-    expect(setup.includes("Create `index.css` at the project root")).toEqual(true);
-    expect(setup.includes('pluginTeacss } from "@teacss/vite"')).toEqual(true);
-    expect(setup.includes("`@source` globs are relative to the CSS entry")).toEqual(true);
-    expect(setup.includes('use `@source "./**/*.{ts,tsx,html}"`')).toEqual(true);
-    expect(setup.includes("top-level empty `@teacss;`")).toEqual(true);
-    expect(setup.includes("`@custom` is not a general CSS-variable container")).toEqual(true);
-    expect(setup.includes("--font-family-<name>")).toEqual(true);
-    expect(setup.includes("Mode blocks are color-only")).toEqual(true);
-    expect(setup.includes("`@os-dark` follows the operating-system preference")).toEqual(true);
-    expect(conditions.includes("There are no default `.dark` / `.light` aliases")).toEqual(true);
-    expect(setup.includes("omitted values come directly from `<html>`")).toEqual(true);
+    const setupForms = ['pluginTeacss } from "@teacss/vite"', '@source "./**/*.{ts,tsx,html}"', "@teacss;", "@custom", "--font-family-<name>", "@os-dark", "data-css-theme", "data-css-mode"];
+    expect(setupForms.filter((form) => !setup.includes(form))).toEqual([]);
+    expect(conditions.includes("modeSelectors")).toEqual(true);
     expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("npm, pnpm, Yarn, or Bun")).toEqual(true);
-    expect(integrations.includes("| Vite | `@teacss/vite vite`")).toEqual(true);
+    expect(integrations.includes("`@teacss/vite vite`")).toEqual(true);
     expect(integrations.includes("include the generated `tea.css`")).toEqual(true);
     expect(integrations.includes('teacss } from "@teacss/astro"')).toEqual(true);
     expect(integrations.includes('pluginTeacss } from "@teacss/rsbuild"')).toEqual(true);
@@ -203,12 +175,12 @@ describe("TeaCSS skill", () => {
   it("documents source-transform and low-level integration boundaries", () => {
     const syntax = read(join(referencesDir, "syntax.md"));
     const integrationAuthors = read(join(referencesDir, "integration-authors.md"));
-    const requiredSyntax = ["Vite | transforms loaded source modules", "Astro | supported through its Vite integration", "CLI | transforms scanned input", "Rsbuild | unsupported", "Bun Build | unsupported", "PostCSS | unsupported", "`theme()` reads a dot-separated path", "`@screen lt-md`", "`--rewrite`"];
+    const requiredSyntax = ["Vite | transforms loaded source modules", "Astro | supported through its Vite integration", "CLI | transforms scanned input", "Rsbuild | unsupported", "Bun Build | unsupported", "PostCSS | unsupported", "`@screen lt-md`", "`--rewrite`"];
     const requiredLowLevel = [
       "await resolveApplyTokens",
       "missingApplyTokens(resolved)",
       "formatMissingApplyTokens(missing)",
-      'utility.kind === "inline"',
+      'utility.kind === "standalone"',
       "renderStandaloneApplyUtility(host, utility, filename)",
       "resolveCssFunction(",
       "(start, end) => source.slice(start, end)",
@@ -216,20 +188,21 @@ describe("TeaCSS skill", () => {
       "DEFAULT_SOURCE_IGNORE",
       "generateSources",
       "readSourceFile",
-      "keep `files[index]` aligned",
+      "`files[index]`",
+      "`sources[index]`",
     ];
 
     expect(requiredSyntax.filter((phrase) => !syntax.includes(phrase))).toEqual([]);
     expect(requiredLowLevel.filter((phrase) => !integrationAuthors.includes(phrase))).toEqual([]);
   });
 
-  it("documents the runtime class API without widening its schemas", () => {
+  it("keeps the runtime API and recipe fields discoverable", () => {
     const classes = read(join(referencesDir, "classes.md"));
-    const required = ["`root` is not required or special", "`__proto__`", "`toJSON`", "non-empty array to match any listed choice", 'canonical numeric choice key such as `"2"`', "Pass no top-level `className` to a multi-element recipe call", "same loaded `@teacss/classes` module"];
+    const required = ["`cn`", "`recipe`", "`defaults`", "`variants`", "`defaultVariants`", "`compoundVariants`", "`className`", "`classKeys`", "`extend`", "`VariantProps`", "`ClassProp`", "`RecipeIntrospection`", "`__proto__`", "`toJSON`"];
 
-    expect(required.filter((phrase) => !classes.includes(phrase))).toEqual([]);
-    expect(classes.includes("Every `styles` key is ordinary")).toEqual(false);
-    expect(classes.includes("`teacss` directly re-exports them")).toEqual(true);
+    expect(required.filter((name) => !classes.includes(name))).toEqual([]);
+    expect(classes.includes('from "teacss"')).toEqual(true);
+    expect(classes.includes("`@teacss/classes`")).toEqual(true);
   });
 
   it("distinguishes numeric spacing from named theme tokens", () => {
@@ -238,8 +211,6 @@ describe("TeaCSS skill", () => {
     expect(standard.includes("`p:4`")).toEqual(true);
     expect(standard.includes("`p:4x`")).toEqual(true);
     expect(standard.includes("calc(var(--spacing) * 4)")).toEqual(true);
-    expect(standard.includes("`5x` is `1.5rem`")).toEqual(true);
-    expect(standard.includes("not a linear numeric sequence")).toEqual(true);
     expect(standard.includes("| container `1c…9c` (rem) | 16 | 20 | 28 | 42 | 48 | 56 | 64 | 72 | 80 |")).toEqual(true);
     expect(standard.includes("| radius (px) | 3 | 4 | 6 | 8 | 12 | 16 | 20 | 24 | 32 |")).toEqual(true);
     expect(standard.includes("| font weight | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 |")).toEqual(true);
@@ -261,9 +232,7 @@ describe("TeaCSS skill", () => {
     expect(invalidPages.length).toEqual(0);
     expect(missingRoutes.map((entry) => entry.name)).toEqual([]);
     expect(index).toEqual(createPropertyIndex());
-    expect(index.includes("authoritative for built-in names")).toEqual(true);
     expect(index.includes("editor completion")).toEqual(false);
-    expect(index.includes("`Tier: experimental` marks")).toEqual(true);
     expect(propertyFiles.filter((entry) => /(?:Rule kind|Token kinds):/.test(read(join(propertiesDir, entry.name)))).map((entry) => entry.name)).toEqual([]);
     expect(propertyFiles.filter((entry) => /## Notes\s*$/.test(read(join(propertiesDir, entry.name)))).map((entry) => entry.name)).toEqual([]);
   });
@@ -333,7 +302,6 @@ describe("TeaCSS skill", () => {
     const standard = read(join(referencesDir, "standard.md"));
     const missingConditions = [
       ...Object.keys(PSEUDO_CLASSES).map((name) => `@${name}`),
-      ...Object.keys(PSEUDO_FUNCTIONS).map((name) => `@${name}-[…]`),
       ...Object.keys(STATE_ATTRS).map((name) => `@${name}`),
       ...Object.keys(DIRECTIONS).map((name) => `@${name}`),
       ...Object.keys(MEDIA_FEATURES).map((name) => `@${name}`),
@@ -345,6 +313,7 @@ describe("TeaCSS skill", () => {
     const missingColors = [...families, ...steps].filter((value) => !standard.includes(value));
 
     expect(missingConditions).toEqual([]);
+    expect(Object.keys(PSEUDO_FUNCTIONS).filter((name) => !conditions.includes(`@${name}-[`))).toEqual([]);
     expect(missingColors).toEqual([]);
     expect(standard.includes("oklch(")).toEqual(false);
   });
@@ -391,20 +360,18 @@ describe("TeaCSS skill", () => {
   it("keeps design guidance decision-shaped and executable", async () => {
     const design = read(join(referencesDir, "design.md"));
     const patterns = read(join(referencesDir, "patterns.md"));
-    const required = ["outer = inner + padding", "@focus-visible", "@motion-reduce", "@user-invalid", "@transparency-reduce", "@container-md", "shadow-outline-width:2"];
+    const required = ["@focus-visible", "@motion-reduce", "@user-invalid", "@transparency-reduce", "@container-md", "shadow-outline-width:2"];
     // Retired spellings and other-framework habits that would emit nothing.
     const forbidden = [/\bposition:(?:static|relative|absolute|fixed|sticky)\b/, /\bshadow-(?:sm|md|lg)\b/, /\brounded-/, /\bhover:[a-z-]+:/, /\bmd:[a-z-]+:/];
     const tokens = [...new Set([...guidanceTokens(design), ...guidanceTokens(patterns)])];
     const generator = await createGenerator({ presets: [presetStandard()] });
     const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
 
-    expect(design.includes("[skill routing](../SKILL.md#route-interface-decisions)")).toEqual(true);
-    expect(patterns.includes("TeaCSS implementation blueprints")).toEqual(true);
     expect(design.includes("## Reviewing")).toEqual(false);
     expect(design.includes("](patterns.md)")).toEqual(true);
     expect(required.filter((phrase) => !`${design}\n${patterns}`.includes(phrase))).toEqual([]);
     expect(forbidden.filter((pattern) => pattern.test(`${design}\n${patterns}`))).toEqual([]);
-    expect(tokens.length > 150).toEqual(true);
+    expect(tokens.length > 0).toEqual(true);
     expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
   });
 

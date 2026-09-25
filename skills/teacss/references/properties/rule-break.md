@@ -1,6 +1,6 @@
 # `rule-break`
 
-Controls CSS rule-break, column-rule-break, and row-rule-break. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule-break, column-rule-break, and row-rule-break.
 
 ## Accepted forms
 

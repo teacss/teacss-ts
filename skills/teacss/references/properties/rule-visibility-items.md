@@ -1,6 +1,6 @@
 # `rule-visibility-items`
 
-Controls CSS rule-visibility-items, column-rule-visibility-items, and row-rule-visibility-items. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule-visibility-items, column-rule-visibility-items, and row-rule-visibility-items.
 
 ## Accepted forms
 

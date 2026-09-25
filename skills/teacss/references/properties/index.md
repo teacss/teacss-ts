@@ -1,8 +1,8 @@
 # Standard Property Reference
 
-Each file documents one CSS property or Standard composite with its TeaCSS prefixes, verified value forms, safe examples, and non-default behavior. Prefixes that write the same CSS property may still accept different values. These files are authoritative for built-in names and open value forms: do not infer an unlisted named value, and use arbitrary or variable forms only when the table lists them.
+Find the property, then check its accepted prefixes, values, and examples. Prefixes for the same CSS property can accept different values. Use only listed names and supported arbitrary or variable forms.
 
-A `Tier: advanced` note marks an uncommon or easy-to-misuse CSS feature. `Tier: experimental` marks a feature whose browser support may be incomplete; confirm support for the application's target browsers before using it.
+The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental` features, check support in the target browsers.
 
 | CSS property or feature | TeaCSS forms |
 | --- | --- |

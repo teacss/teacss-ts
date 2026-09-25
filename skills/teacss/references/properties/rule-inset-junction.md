@@ -1,6 +1,6 @@
 # `rule-inset-junction`
 
-Controls CSS rule-inset-junction, column-rule-inset-junction, and row-rule-inset-junction. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule-inset-junction, column-rule-inset-junction, and row-rule-inset-junction.
 
 ## Accepted forms
 

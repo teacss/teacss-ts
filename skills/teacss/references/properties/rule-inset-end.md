@@ -1,6 +1,6 @@
 # `rule-inset-end`
 
-Controls CSS rule-inset-end, column-rule-inset-end, and row-rule-inset-end. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule-inset-end, column-rule-inset-end, and row-rule-inset-end.
 
 ## Accepted forms
 

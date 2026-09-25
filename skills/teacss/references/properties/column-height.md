@@ -1,6 +1,6 @@
 # `column-height`
 
-Controls CSS column-height. Use these classes when that property needs to be set directly from markup.
+Controls CSS column-height.
 
 ## Accepted forms
 

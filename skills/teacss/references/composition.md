@@ -1,12 +1,14 @@
 # Composing Standard Utilities
 
-Some Standard utilities coordinate through shared CSS variables or generated
-resources; their output is not isolated declarations.
+Use this page when utilities share CSS state or need supporting declarations.
+The [property index](properties/index.md) lists accepted values;
+[runtime classes](classes.md) explains `cn` conflict resolution. Replacement
+examples below assume identical condition sequences and equal importance.
 
 ## Gradients
 
-A gradient activator selects output; component and stop utilities configure
-it. Shared state can feed background, border, and mask gradients:
+A gradient activator selects output; components and stops configure it.
+More specific state overrides shared state:
 
 ```txt
 g-* -> {bg|border|mask}-g-* -> mask-g-{linear|radial|conic}-*
@@ -18,21 +20,18 @@ g-* -> {bg|border|mask}-g-* -> mask-g-{linear|radial|conic}-*
 </div>
 ```
 
-Stops use indexes `1` through `9`; there is no `0`. Linear and radial stops
-take positions, conic stops may take angles. `N:none` disables one stop in its
-current scope.
+- Stops are numbered `1` through `9`. Linear/radial stops take positions;
+  conic stops may take angles. `g-5:none` disables shared stop 5; use the
+  corresponding surface prefix to disable it locally.
+- `g-to:` sets linear direction (`g-to:right`); `g-from:` sets the conic start
+  angle (`g-from:45deg`). Colors use numbered stops such as `g-1-color:red-500`.
 
 `bg-g:*` and `border-g:*` accept linear, radial, conic, and repeating forms.
 A border gradient also needs visible border width and style.
 
-Gradient internal properties are registered only when written or referenced.
-Shared stop fallbacks and neutral additive-mask layers are retained; unrelated
-surfaces and gradient families do not add registrations.
-
-`mask-g:<type>` selects one mask layer. The `mask-g-linear:on`,
-`mask-g-radial:on`, and `mask-g-conic:on` are additive activators, always output in
-that order. Complete `mask-image:*` values replace generated mask sources under
-normal merge rules.
+`mask-g:<type>` selects one mask layer. To combine layers, use `mask-g-linear:on`,
+`mask-g-radial:on`, and `mask-g-conic:on`; they output in that order. In `cn`,
+a later complete `mask-image:*` value replaces earlier generated mask sources.
 
 ## Filters
 
@@ -43,23 +42,20 @@ blur -> brightness -> contrast -> grayscale -> hue-rotate -> invert ->
 opacity -> saturate -> sepia -> drop-shadow
 ```
 
-Backdrop components use the same order without drop-shadow. Class order does
-not change this function order. Use `filter:[…]` or `backdrop-filter:[…]` when
-the authored order matters.
+Backdrop components use the same order without drop-shadow. Class order cannot
+change the pipeline; use `filter:[…]` or `backdrop-filter:[…]` for custom order.
 
-`filter:none`, `filter:[…]`, and `filter:$value` are complete foreground
-pipelines. A later complete value replaces earlier components; a later
-component starts the composed pipeline again. Backdrop filters merge
-independently. There are no bare `filter` or `backdrop-filter` tokens.
+`filter:none`, `filter:[…]`, and `filter:$value` supply complete pipelines.
+In `cn`, a later complete value replaces earlier components; a later component
+restores composition. Backdrop filters merge independently.
 
-`filter-opacity:` and `backdrop-opacity:` insert CSS `opacity()` into their
-pipelines; they do not set the element-level `opacity` property.
+`filter-opacity:` / `backdrop-opacity:` control the pipeline's `opacity()`
+function. Use `opacity:` for element opacity.
 
 ## Shadows
 
-`shadow:`, `inset-shadow:`, the outer shadow outline, and the inset shadow
-outline occupy independent slots in one composed `box-shadow`. `text-shadow:`
-is separate.
+`shadow:`, `inset-shadow:`, and their shadow outlines occupy independent slots
+in one `box-shadow`. `text-shadow:` is separate.
 
 ```txt
 shadow:4x shadow-color:teal-700
@@ -67,17 +63,16 @@ inset-shadow:2x inset-shadow-color:teal-500
 text-shadow:4x text-shadow-color:pink-500
 ```
 
-`shadow:none` and `inset-shadow:none` clear only their slots. Use
-`shadow:[…]`, `inset-shadow:[…]`, or `text-shadow:[…]` for complete custom
-layers. `box-shadow:` is not a Standard utility.
+`shadow:none` / `inset-shadow:none` clear only their slot. Bracketed values
+such as `shadow:[…]` supply custom layers. There is no `box-shadow:` utility.
 
 ## Transforms
 
-CSS individual transforms `translate:`, `rotate:`, and `scale:` coexist with
-`transform:[…]`. CSS applies them in translate, rotate, scale order before the
-authored transform-function list. `transform:none` clears only that list.
+CSS applies individual `translate:`, `rotate:`, and `scale:` properties in that
+order, then the `transform:[…]` function list. `transform:none` clears only
+the function list.
 
-Axis utilities compose into Standard's fixed declarations or function chain:
+Axis utilities compose into fixed declarations or a fixed function chain:
 
 ```txt
 translate-x:4 translate-y:-2 rotate:12 scale:110
@@ -92,65 +87,52 @@ For visible 3D depth, put `perspective:` on an ancestor, use
 
 ## Animation
 
-`animation:<name>` is a theme-resource shorthand. It reads the named animation
-theme resource, emits its element declaration, and materializes the matching
-top-level `@keyframes` only when used. Conditions and `!` affect the element
-declaration, not the generated keyframes.
+| Form | Keyframes |
+| --- | --- |
+| `animation:<name>` | loads the theme animation and emits its top-level `@keyframes` when used |
+| `animation:[…]`, `animation:$value` | literal shorthand; define keyframes separately |
+| `animation-name:<name>` | references existing keyframes |
 
-`animation:[…]` and `animation:$value` are literal shorthands and do not
-generate keyframes. `animation-name:<name>` only references existing
-keyframes. Define raw keyframes at stylesheet top level or use the themed
-`animation:<name>` resource. There is no public `keyframes:<name>` utility.
-
-The element declaration always contains only `animation`. Theme animation
-data cannot inject `transform-origin`, `backface-visibility`, or another
-property; compose those explicitly when an effect needs them.
+Conditions and `!` affect only the element's `animation` declaration.
+Compose supporting properties such as `transform-origin` explicitly; theme
+animation data cannot add them. Author raw keyframes at stylesheet top level;
+there is no `keyframes:<name>` utility.
 
 ## Transitions
 
-`transition:none`, `transition:[…]`, and `transition:$value` are complete
-native shorthands. Compose common transitions explicitly with
-`transition-property:`, `transition-duration:`, and `transition-timing:`:
+`transition:none`, `transition:[…]`, and `transition:$value` are complete native
+shorthands. Compose common transitions with explicit components:
 
 ```txt
 transition-property:colors transition-duration:150 transition-timing:ease
 ```
 
-Property-shaped shorthand forms such as `transition:colors` and bare
-transition shortcut names are unmatched.
+`transition:colors` and bare transition names are unmatched.
 
 ## Directional marks
 
-Standard does not bundle directional-mark shortcuts. Use an icon preset,
-inline SVG, or an application-owned `@shortcut` whose pseudo-element behavior
-is part of that application's contract.
+Use an icon preset, inline SVG, or an application `@shortcut`. Standard has no
+directional-mark shortcuts.
 
 ## Truncation and overflow
 
-`text-overflow:clip` and `text-overflow:ellipsis` choose only the marker.
-Visible one-line truncation also needs constrained inline space, hidden
-overflow, and no wrapping.
-
-Compose those declarations explicitly or declare an application shortcut:
+`text-overflow:clip` / `text-overflow:ellipsis` choose the marker. One-line
+truncation also needs constrained width, hidden overflow, and no wrapping:
 
 ```txt
 overflow:hidden text-overflow:ellipsis white-space:nowrap w:100% max-w:[260px]
 ```
 
-`text-overflow:truncate` is unmatched so every `text-overflow:*` utility
-continues to represent only the native `text-overflow` property.
-
-`line-clamp:N` is the multi-line compatibility composite.
+Use these utilities or an application shortcut; `text-overflow:truncate` is
+unmatched. Use `line-clamp:N` for multi-line truncation.
 
 ## Scrollbars
 
-Put scrollbar classes on the element that scrolls. Standard writes
-element-level `scrollbar-*` properties and does not generate
-`::-webkit-scrollbar*` selectors.
+Put scrollbar utilities on the scrolling element. They write native
+`scrollbar-*` properties without `::-webkit-scrollbar*` selectors.
 
-`scrollbar-color:` accepts a complete value such as `auto`, a bracketed
-thumb/track pair, a variable, or a CSS-wide keyword. It does not accept one
-palette color. For independent colors, combine:
+`scrollbar-color:` takes `auto`, a bracketed thumb/track pair, a variable, or a
+CSS-wide keyword. To set palette colors independently:
 
 ```txt
 overflow-y:auto scrollbar-width:thin
@@ -161,9 +143,8 @@ scrollbar-thumb:teal-500 scrollbar-track:teal-100
 
 ## SVG paint
 
-`fill-color:*` and `stroke-color:*` accept one color. They do not accept
-`none`, `url(#paint-server)`, or paint lists; use an SVG attribute or authored
-CSS for those values.
+`fill-color:*` / `stroke-color:*` accept one color. Use SVG attributes or
+authored CSS for `none`, `url(#paint-server)`, or paint lists.
 
 Stroke geometry needs visible paint:
 
@@ -171,5 +152,5 @@ Stroke geometry needs visible paint:
 fill-color:transparent stroke-color:current stroke-width:2
 ```
 
-`marker-start:`, `marker-mid:`, and `marker-end:` reference existing
-`<marker id>` resources. They do not create `<defs>` or markers.
+`marker-start:`, `marker-mid:`, and `marker-end:` reference existing `<marker id>`
+resources; they do not create `<defs>` or markers.

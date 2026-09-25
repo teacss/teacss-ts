@@ -1,6 +1,6 @@
 # `rule`
 
-Controls CSS rule, column-rule, and row-rule. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule, column-rule, and row-rule.
 
 ## Accepted forms
 

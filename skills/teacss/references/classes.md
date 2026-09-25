@@ -1,50 +1,29 @@
 # Runtime Classes
 
-Normal applications import the fixed Standard and Icons runtime:
-
-```ts
-import {
-  cn,
-  omitAttributes,
-  recipe,
-  type ClassProp,
-  type RecipeIntrospection,
-  type VariantProps,
-} from "teacss";
-```
-
-`recipe` creates runtime class recipes.
-`@teacss/classes` owns these functions; `teacss` directly re-exports them.
-See [integration authors](integration-authors.md) for recipe library packaging.
+Import `cn` and `recipe` from `teacss` or `@teacss/classes`. Both entry points
+share the same fixed Standard + Icons runtime. For reusable package setup, see
+[integration authors](integration-authors.md).
 
 ## `cn`
 
-Pass class values in source order:
+Pass classes in source order, with caller overrides last:
 
 ```ts
-cn("d:flex p:2", "p:4");
-// "d:flex p:4"
-```
+import { cn } from "teacss";
 
-`cn` accepts strings, nested arrays/tuples, truthy object keys, falsy branches,
-numbers, bigints, and tagged-template calls. Prefer complete static strings:
+cn("d:flex p:2", "p:4"); // "d:flex p:4"
 
-```ts
 const className = cn(
   "d:inline-flex gap:2x p-x:3x",
   compact && "gap:1x p-x:2x",
-  {
-    "bg-color:teal-700": active,
-    "text-color:white": active,
-  },
+  { "bg-color:teal-700 text-color:white": active },
   callerClassName,
 );
 ```
 
-Put caller `className` last when it should have the final override opportunity.
-Tagged templates concatenate exactly. Interpolate only strings whose complete
-tokens remain statically visible at their definitions, and include token
-boundaries:
+Inputs may be strings, nested arrays/tuples, truthy object keys, falsy branches,
+numbers, bigints, or tagged templates. Keep complete tokens statically visible
+for CSS extraction. Tagged templates concatenate exactly, so include spaces:
 
 ```ts
 const spacing = "p:4";
@@ -53,60 +32,56 @@ cn`${spacing} ${callerClassName}`;
 
 ### Merge model
 
-A later token replaces an earlier token only when their semantic declaration
-footprints conflict under the same ordered condition sequence:
+Built-in coverage rules resolve conflicts within the same ordered condition
+sequence. A broader declaration stays when a later one overrides only part of it:
 
 ```ts
-cn("p:2@hover", "p:4");
-// "p:2@hover p:4"
-
-cn("p:2@hover", "p:4@hover");
-// "p:4@hover"
-
-cn("p:2", "p-x:4!");
-// "p:2 p-x:4!"
+cn("p:2@hover", "p:4");       // "p:2@hover p:4"
+cn("p:2@hover", "p:4@hover"); // "p:4@hover"
+cn("p:2", "p-x:4!");         // "p:2 p-x:4!" — vertical padding survives
+cn("blur:2!", "filter:none"); // "blur:2!"
 ```
 
-Only `lang-` / `!lang-` language-code payloads ignore ASCII case. Other condition
-case, order, and repetitions stay significant. `cn("p:1@lang-ZH", "p:2@lang-zh")`
-returns `"p:2@lang-zh"`. Winners keep their spelling; conditions are not validated.
+- Importance takes precedence over source order. An important component in the
+  filter, backdrop-filter, shadow, or scrollbar family also removes an ordinary
+  whole-property token under the same conditions.
+- Only `lang-` / `!lang-` language-code payloads ignore ASCII case.
+  `cn("p:1@lang-ZH", "p:2@lang-zh")` returns `"p:2@lang-zh"`. Other condition
+  case, order, and repetition stay significant; the winner keeps its spelling.
+- All `icon:value` tokens share the `icon` identity, including unsupported
+  values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`. Bare `icon`
+  has a separate keyword identity.
+- Unknown declarations merge by their own prefix. Application shortcuts have
+  no built-in cross-prefix coverage. Merger plugins and recipe merger injection
+  are unsupported. DOM theme/mode attributes do not participate in `cn`.
 
-The important horizontal override cannot erase the remaining top and bottom
-padding. All `icon:value` declarations merge by the `icon` prefix, including
-unsupported values, with the same ordered-condition and importance rules. Bare
-`icon` has a separate keyword identity. Theme and mode live in DOM attributes
-and do not participate in `cn`. Application shortcuts have
-no built-in cross-prefix footprints. Unknown declarations merge only by their
-own prefix; custom merger plugins and external recipe merger injection are
-not supported.
-An important component of the filter, backdrop-filter, shadow, or scrollbar
-family also removes an ordinary whole-property token under the same conditions:
-`cn("blur:2!", "filter:none")` returns `"blur:2!"`.
+`cn` validates neither values nor conditions and generates no CSS.
+`cn("p:4", "p:invalid")` returns `"p:invalid"`, which emits no CSS. Choose
+supported values from the [property reference](properties/index.md).
 
-`cn` merges syntax; it does not generate CSS or validate values:
+Pass original fragments to one final `cn` call. Pre-merging can lose information:
+merging `filter:none!` with `brightness:50` first, then adding `blur:2!`, loses
+brightness; merging all three together retains it. Recipes already preserve
+fragments until each element's final merge.
 
-```ts
-cn("p:4", "p:invalid");
-// "p:invalid"
+## `recipe` fields
 
-cn("icon:bad icon:other icon:bad");
-// "icon:bad"
-```
+| Field | Meaning |
+| --- | --- |
+| `defaults` | Base styles: a string for one element, or a map of named slots. Required unless extending. |
+| `variants` | Styles added by each selected condition. |
+| `defaultVariants` | Initial selections used when a selection is omitted. |
+| `compoundVariants` | `className` styles applied when its selections match. |
+| `extend` | Parent recipe whose mode, slots, styles, and variants are inherited. |
 
-A structurally recognized unsupported winner may therefore emit no CSS.
-Always choose values from the focused [property reference](properties/index.md).
+Each element merges in this order: base styles → selected variants → matching
+compounds in declaration order → caller `className`.
 
-Pass original class fragments to one final `cn` call. Pre-merging can discard
-information needed by later composite overrides: merging `filter:none!` with
-`brightness:50` first, then adding `blur:2!`, loses the brightness component;
-merging all three together retains it. Recipes preserve their fragments until
-each element's final merge.
-
-## Single-Element `recipe`
-
-A string top-level `defaults` value defines one element:
+## Single-element recipe
 
 ```ts
+import { recipe } from "teacss";
+
 const badge = recipe({
   defaults: "d:inline-flex gap:1x p-y:1x p-x:2x rd:9999px",
   variants: {
@@ -115,31 +90,18 @@ const badge = recipe({
       queued: "bg-color:gray-100 text-color:gray-700",
     },
   },
-  defaultVariants: {
-    tone: "ready",
-  },
+  defaultVariants: { tone: "ready" },
   compoundVariants: [
-    {
-      tone: "ready",
-      className: "font-weight:7x",
-    },
+    { tone: "ready", className: "font-weight:7x" },
   ],
 });
 
-badge({
-  tone: "ready",
-  className: "p-x:3x",
-});
+badge({ tone: "ready", className: "p-x:3x" }); // one merged string
 ```
 
-In string mode, variant choices and compound `className` values are strings.
-The call returns one merged string. Order is `defaults`, selected variants,
-matching compounds in declaration order, then caller `className`.
-Every recipe without `extend` must declare top-level `defaults`.
+String-mode variant choices and compound outputs must also be strings.
 
-## Multi-Element `recipe`
-
-An object top-level `defaults` value defines named elements:
+## Multi-element recipe
 
 ```ts
 const notice = recipe({
@@ -151,164 +113,100 @@ const notice = recipe({
   },
   variants: {
     tone: {
-      neutral: {
-        frame: "border-color:gray-300",
-      },
-      success: {
-        frame: "border-color:green-500",
-        title: "text-color:green-800",
-      },
+      neutral: { frame: "border-color:gray-300" },
+      success: { frame: "border-color:green-500", title: "text-color:green-800" },
     },
-    compact: {
-      true: {
-        frame: "p:2",
-      },
-    },
+    compact: { true: { frame: "p:2" } },
   },
-  defaultVariants: {
-    tone: "neutral",
-    compact: false,
-  },
+  defaultVariants: { tone: "neutral", compact: false },
   compoundVariants: [
-    {
-      tone: "success",
-      compact: true,
-      className: {
-        frame: "bg-color:green-100",
-      },
-    },
-    {
-      tone: "success",
-      classKeys: ["title", "message"],
-      className: "letter-spacing:[0]",
-    },
+    { tone: "success", compact: true, className: { frame: "bg-color:green-100" } },
+    { tone: "success", classKeys: ["title", "message"], className: "letter-spacing:[0]" },
   ],
 });
-```
 
-`root` is not required or special, and an object with one key is still
-multi-element mode. Named class keys cannot be empty or whitespace-only, `class`,
-`className`, `then`, `toJSON`, `toString`, or `valueOf`. Avoid `__proto__`:
-an object literal does not create it as an own key.
-
-Multi-element choices are class-target maps. Calling the recipe captures shared
-selections and returns one resolver per effective named class:
-
-```ts
-const classes = notice({
-  tone: "success",
-  compact: false,
-});
-
-classes.frame({
-  compact: true,
-  className: "p:3",
-});
+const classes = notice({ tone: "success", compact: false });
+classes.frame({ compact: true, className: "p:3" });
 classes.icon();
 classes.title();
 ```
 
-A resolver may replace its selections and append caller `className` without
-mutating captured selections or siblings.
-Pass no top-level `className` to a multi-element recipe call.
+An object with even one slot uses multi-element mode. `root` has no special
+meaning. Each resolver can replace selections and append caller `className`
+without changing shared selections or sibling slots. Pass `className` to a
+resolver, not to the top-level multi-element call.
 
-### Compound `classKeys`
+Variant choices use slot maps. Each compound uses exactly one output form:
 
-A multi-element compound uses exactly one output form:
+- A non-empty `className` slot map.
+- A string `className` broadcast to a non-empty `classKeys` array of distinct,
+  declared or inherited slots. Sparse arrays are invalid.
 
-- a non-empty `className` target map; or
-- one string `className` plus a non-empty `classKeys` array that broadcasts it.
+Only `compoundVariants[].classKeys` broadcasts styles.
 
-`classKeys` may contain declared or inherited class names and must be dense,
-unique, and valid. It is reserved as a variant name. Only nested
-`compoundVariants[].classKeys` is a broadcast selector.
+## Selections and names
 
-`defaults` supplies base styles, `variants` adds conditional styles, and
-`defaultVariants` sets initial selections. Compounds use `className` for output;
-callers use `className` on a single-element call or named resolver.
-
-## Selection Semantics
-
-- `defaultVariants` fills omitted selections; `defaults` supplies base styles.
-- Passing `null` disables a selection.
-- A compound condition may use a non-empty array to match any listed choice:
+- Omitted selections use `defaultVariants`; `null` disables a selection.
+- A compound may match any choice in a non-empty array:
   `{ tone: ["ready", "queued"], className: "shadow:2x" }`.
-- A canonical numeric choice key such as `"2"` accepts the number `2` as a
-  selection as well as the string `"2"`.
-- Declaring either `"true"` or `"false"` makes both booleans valid. The
-  undeclared side is branchless but may still select compounds.
-- The opposite string is not an alias for the opposite boolean.
-- `class`, `className`, and `classKeys` are reserved variant names; `parts`,
-  `styles`, and `styleKeys` are available as ordinary variant names.
-- Keep responsive and state behavior in static class values such as
-  `p:2 p:4@md`; do not invent responsive recipe props.
+- A canonical numeric choice key such as `"2"` accepts both `2` and `"2"`.
+- Declaring `"true"` or `"false"` permits both boolean selections. An undeclared
+  boolean side adds no variant styles but can match compounds. Its string form
+  is valid only if declared.
+- Slot names cannot be empty/whitespace-only or `class`, `className`, `then`,
+  `toJSON`, `toString`, `valueOf`. Avoid object-literal `__proto__`, which does
+  not create an own key.
+- Variant names reserve `class`, `className`, `classKeys`; `defaults`, `parts`,
+  `styles`, and `styleKeys` remain available. `defaults` is also a valid slot.
+- Put responsive/state conditions in static classes such as `p:2 p:4@md`;
+  recipes have no responsive-prop syntax.
 
-## Component Types
+## Component props
 
 ```ts
+import { omitAttributes, type ClassProp, type VariantProps } from "teacss";
+
 type NoticeProps = VariantProps<typeof notice> & ClassProp;
 
 function noticeClassName({ className, ...variants }: NoticeProps) {
   return notice(variants).frame({ className });
 }
+
+const rest = omitAttributes(props, ["tone", "compact", "className"]);
+// Spread rest onto the DOM element; the listed props stay component-owned.
 ```
 
-`VariantProps` extracts effective selections. `ClassProp` adds optional
-`className`; `class` is never an alias. Pass `className` directly to a
-single-element recipe or to one multi-element resolver.
+`VariantProps` extracts effective selections; `ClassProp` adds optional
+`className`. `class` is not an alias.
 
-## Introspection
+`omitAttributes` compares names case-insensitively, copies own enumerable
+entries without mutating the input, and preserves symbol-keyed entries.
 
-Every recipe function carries a read-only, deep-frozen `config` snapshot
-typed as `RecipeIntrospection`, so tooling can enumerate the variant space
-without parsing source:
-
-```ts
-const introspection: RecipeIntrospection = notice.config;
-
-introspection.anatomy; // declared defaults object keys; [] for single-element
-introspection.variants; // axis -> choice names
-introspection.defaultVariants; // initial selections; booleans as "true"/"false"
-introspection.compoundVariantCount; // declared compound entry count
-```
-
-Extension reflects the merged variant space in the child's snapshot.
-
-## Pass-through attributes
-
-When a component accepts recipe props plus arbitrary DOM attributes, strip
-the component-owned names before spreading with `omitAttributes`:
-
-```ts
-import { omitAttributes } from "teacss";
-
-const rest = omitAttributes(props, ["tone", "size", "className"]);
-// spread `rest` onto the element; tone/size/className stay component-owned
-```
-
-Names compare case-insensitively (`onClick` and `onclick` collide on the
-same HTML attribute). The input object is not mutated; only own enumerable
-entries are copied, and symbol-keyed entries are preserved.
-
-## Extension
+## Extension and introspection
 
 ```ts
 const featuredNotice = recipe({
   extend: notice,
-  variants: {
-    emphasis: {
-      strong: {
-        title: "font-size:[16px]",
-      },
-    },
-  },
+  variants: { emphasis: { strong: { title: "font-size:[16px]" } } },
 });
 ```
 
-A child may omit `defaults` to inherit its parent's mode, base fragments, and
-names. Explicit `defaults` must keep that mode; an object child may add names.
+A child may omit `defaults` to inherit the parent's mode and base styles.
+Explicit `defaults` must retain that mode; a map may add slots. Keep schemas
+finite and concrete, without open index signatures or ambiguous union-shaped
+slot/variant keys.
 
-Extension requires the same loaded `@teacss/classes` module as the parent.
-Both public entry points share identity; duplicate classes copies do not.
-Keep recipe schemas finite and concrete; avoid open index signatures or
-ambiguous union-shaped class and variant keys.
+Parent and child must use the same loaded `@teacss/classes` module. The two
+public entry points share identity; duplicate installed copies do not.
+
+Every recipe exposes a read-only, deeply frozen `config` snapshot typed as
+`RecipeIntrospection` (exported by both entry points):
+
+| Property | Contents |
+| --- | --- |
+| `anatomy` | Effective slot names; `[]` for single-element recipes. |
+| `variants` | Variant names mapped to choice names. |
+| `defaultVariants` | Initial selections; booleans normalized to `"true"` / `"false"`. |
+| `compoundVariantCount` | Number of compound entries. |
+
+A child's snapshot includes its inherited configuration.

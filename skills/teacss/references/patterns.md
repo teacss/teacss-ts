@@ -1,9 +1,9 @@
 # Component Patterns
 
-TeaCSS implementation blueprints applying [the design translation](design.md).
-These use Standard only, not the optional [Official catalogue](presets.md).
-Adapt tokens to the project and use unique IDs per instance. CSS does not supply
-event handlers or an ARIA widget's keyboard model.
+Copyable Standard-only examples; adapt tokens and give each instance unique IDs.
+Supply native semantics, handlers, and any widget keyboard behavior. For styling
+choices, see [design decisions](design.md); for ready-made structures, see
+[Official shortcuts](presets.md).
 
 ## Button
 
@@ -37,10 +37,9 @@ export const button = recipe({
 export type ButtonProps = VariantProps<typeof button> & ClassProp;
 ```
 
-Icon-only: same recipe with `w:9 h:9 p:0`,
-`min-w:11@pointer-coarse min-h:11@pointer-coarse`, and a name in markup.
-Render an action as `<button type="button">`; use `type="submit"` for form
-submission. The recipe supplies classes, not the native element or its handler.
+For an icon-only button, add `w:9 h:9 p:0`,
+`min-w:11@pointer-coarse min-h:11@pointer-coarse`, and an accessible name.
+Use `<button type="button">` for actions or `type="submit"` for form submission.
 
 ## Field
 
@@ -69,8 +68,8 @@ submission. The recipe supplies classes, not the native element or its handler.
 </div>
 ```
 
-Preserve the native outline; the shadow is additional emphasis. Invalid colors
-do not explain an error: provide validation text and associate it with the field.
+Keep the native outline alongside the shadow. Add explanatory validation text
+and associate it with the field when invalid.
 
 ## Card
 
@@ -86,9 +85,8 @@ do not explain an error: provide validation text and associate it with the field
 </article>
 ```
 
-At default theme values, an `rd:4x` (8px) control inside `p:4` (16px) matches
-`rd:8x` (24px). Use a real link for a navigable card; never nest the Cancel
-button or other interactive controls inside that link.
+The radii account for the inset; see [surfaces](design.md#surfaces). For a
+navigable card, use a link that excludes buttons and other interactive controls.
 
 ## Dialog
 
@@ -109,11 +107,9 @@ button or other interactive controls inside that link.
 </dialog>
 ```
 
-Open this native dialog with `showModal()` from the application's trigger
-handler, not by styling it visible. Keep layout classes on the inner wrapper
-so they do not override the closed dialog's display. Verify Escape, Tab
-containment and return focus. Wire the destructive action separately; this
-example only demonstrates cancellation and initial focus on the safer action.
+Open with `showModal()`. Keep layout classes on the inner wrapper to preserve
+the closed dialog's display behavior. Verify Escape, focus containment, and
+focus return. This example focuses Cancel; wire the destructive action separately.
 
 ## Menu
 
@@ -129,11 +125,9 @@ example only demonstrates cancellation and initial focus on the safer action.
 </div>
 ```
 
-The row's `rd:4x` (8px) plus the container's `p:1` (4px) matches its `rd:5x`
-(12px). The negative outline offset keeps the ring inside the clipped menu.
-This is a visual action-list specimen. Add `role="menu"` only when implementing
-the corresponding menu items, arrow navigation, dismissal and focus return.
-Display a keyboard shortcut only if the application implements it.
+The inset outline keeps focus inside the row. Add `role="menu"` only with
+menu-item semantics, arrow navigation, dismissal, and focus return. Display
+`⌘R` only if the application implements that shortcut.
 
 ## Table
 
@@ -154,8 +148,8 @@ Display a keyboard shortcut only if the application implements it.
 </table>
 ```
 
-Numeric columns align right and use tabular figures; text columns truncate at
-a measure. Dense tables shrink spacing before type.
+Align numbers with tabular figures and end alignment. In dense tables, reduce
+spacing before type size.
 
 ## Status and empty states
 
@@ -166,8 +160,8 @@ a measure. Dense tables shrink spacing before type.
 </span>
 ```
 
-The word carries the meaning; the color reinforces it. An empty state
-(`d:flex flex-direction:column align-items:center justify-content:center gap:4 p:8x text-align:center`, explanation capped at
-`max-w:[42ch] text-wrap:pretty`) names what is missing, says what it is for,
-and offers the action. Loading is not empty — use application-owned
-placeholders shaped like the real content.
+Keep the status word visible. For an empty state, use
+`d:flex flex-direction:column align-items:center justify-content:center gap:4 p:8x text-align:center`
+and constrain explanatory text with `max-w:[42ch] text-wrap:pretty`. Name what
+is missing and offer an action. Loading placeholders should resemble the content
+being loaded.

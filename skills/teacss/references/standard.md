@@ -1,24 +1,15 @@
 # Standard Preset
 
 Standard supplies atomic utilities, theme/colors, conditions, and preflight.
-
-The root `teacss` entry re-exports Standard constant tables such as
-`breakpointKeywords` and `primaryColors`:
-
-```ts
-import { breakpointKeywords, primaryColors } from "teacss";
-```
-
-Also available at `@teacss/preset-standard/constants`; no `teacss/constants`.
+Find exact accepted values in the [property index](properties/index.md).
 
 ## Values
 
-Values are prefix-specific: names (`d:flex`), numeric scales, lengths,
-fractions (`w:1/2`), arbitrary CSS (`w:[calc(100%_-_1rem)]`), variables
-(`w:$size`, `w:$size|10rem`), and CSS-wide keywords (`w:inherit`).
+Each prefix accepts its own combination of names, numbers, lengths, fractions,
+arbitrary CSS, variables, and CSS-wide keywords; see [value syntax](syntax.md#tokens-and-values).
 
-Numeric spacing uses `calc(var(--spacing) * 4)` for `p:4`;
-`p:4x` selects the named token `var(--spacing-4x)`.
+Numeric spacing scales `--spacing`: `p:4` emits `calc(var(--spacing) * 4)`.
+Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
 
 The default named scales are:
 
@@ -33,24 +24,22 @@ The default named scales are:
 | letter spacing (em) | .0025 | 0 | 0 | -.0025 | -.005 | -.00625 | -.0075 | -.01 | -.025 |
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
-The spacing scale is not a linear numeric sequence after `4x`; `5x` is `1.5rem`.
-Radius values are multiplied by `--T-radius-factor` (default `1`). The `1c…9c`
-scale sizes elements; it is not the breakpoint scale.
+Spacing stops being linear after `4x`: `5x` is `1.5rem`. Radius values multiply
+`--T-radius-factor` (default `1`). The `1c…9c` scale sizes elements, independently
+of [breakpoints](conditions.md#responsive-conditions).
 
 Numeric values are prefix-specific:
 
 | Property family | Example meaning |
 | --- | --- |
-| spacing | `p:4` → `calc(var(--spacing) * 4)` |
-| size | `w:4` → `calc(var(--spacing) * 4)`; sizing also accepts `4x`, `4c`, and fractions where listed |
+| spacing / size | `p:4`, `w:4` → `calc(var(--spacing) * 4)` |
 | time | `transition-duration:75` → `75ms` |
 | angle | `rotate:45` → `45deg` |
 | pixel width | `border-width:2` → `2px` |
 | percentage-like filter | `brightness:50` → `50%` |
 
-CSS-wide keywords: `inherit`, `initial`, `revert`, `revert-layer`, `unset`.
-The [property reference](properties/index.md) lists each prefix's exact values
-and supported arbitrary, variable, numeric, negative, percentage, and global forms.
+Where supported, CSS-wide keywords are `inherit`, `initial`, `revert`,
+`revert-layer`, and `unset`.
 
 ## Directions
 
@@ -81,8 +70,8 @@ text-color:teal-950
 border-color:blue-600/50
 ```
 
-The opacity suffix works only on color-aware prefixes that document it. Dark
-mode changes the underlying variables; the class name stays the same.
+Color-aware prefixes may accept an opacity suffix such as `/50`. It takes a
+plain percentage number, not brackets or a fraction.
 
 ### Choosing a family
 
@@ -94,9 +83,8 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
 ```
 
 Use one neutral family for surfaces, borders, and body text. `gray` is pure;
-`mauve`, `slate`, `sage`, `olive`, `sand` lean purple, blue, green, lime, yellow.
-Accents serve interaction and brand: red/tomato danger, green/grass success,
-amber/yellow warnings, blue/indigo information.
+`mauve`, `slate`, `sage`, `olive`, and `sand` lean purple, blue, green, lime, and
+yellow. Choose accents for interaction and brand.
 
 ### Choosing a step
 
@@ -110,40 +98,35 @@ Families share semantic steps:
 | `800`, `850` | solid and hovered solid backgrounds |
 | `900`, `950` | low- and high-contrast text |
 
-Move within role bands for states: background `200 -> 300 -> 400`, border
-`500 -> 600 -> 700`, solid `800 -> 850`:
+Move within a role band for interaction states:
 
 ```txt
 bg-color:gray-100 text-color:gray-950
 bg-color:iris-800 bg-color:iris-850@hover text-color:white
 ```
 
-Solid `800`/`850` backgrounds pair with `white` text in most families; the
-bright families `sky`, `mint`, `lime`, `yellow`, and `amber` need a dark
-foreground instead.
+Solid `800`/`850` backgrounds usually pair with `white` text. The bright
+families `sky`, `mint`, `lime`, `yellow`, and `amber` need a dark foreground.
 
 ### Dark mode
 
-Palette variables adapt to mode: `100` remains the page surface and `950`
-the highest-contrast text. Keep semantic steps; swapping them with `@dark`
-would invert their roles.
-
-Literal colors (`white`, `black`, CSS names, hex, functions) never flip.
-Use palette steps for adaptive surfaces; literals for fixed colors.
+Palette variables adapt to mode while preserving semantic roles: `100` stays
+the page surface and `950` the highest-contrast text. Keep those steps rather
+than swapping them with `@dark`. Literal colors (`white`, `black`, CSS names,
+hex, functions) stay fixed.
 
 ### Semantic roles and custom palettes
 
-Standard defines the role variables `--color-background`, `--color-foreground`,
-`--color-border`, and `--color-emphasis` (neutral-backed). Consume them
-through the variable form:
+Standard's neutral-backed semantic roles are variables: `--color-background`,
+`--color-foreground`, `--color-border`, and `--color-emphasis`.
 
 ```txt
 bg-color:$color-background
 text-color:$color-foreground
 ```
 
-Register a custom family in the CSS entry before using it; registered steps
-resolve to theme variables, and `@custom dark` overrides them per mode:
+Register custom palette steps in the CSS entry; `@custom dark` supplies mode
+overrides:
 
 ```css
 @custom { --color-brand-500: #0f766e; }
@@ -155,30 +138,28 @@ bg-color:brand-500      -> background-color: var(--color-brand-500)
 bg-color:brand-500/50   -> 50% opacity via color-mix
 ```
 
-Color prefixes accept colors only: a registered palette family-step, a CSS
-named or system color, `current`, a hex value, a color function, an arbitrary
-`[…]` value, a variable, or a CSS-wide keyword. Everything else emits nothing
-— an unregistered family (`bg-color:brand-500` before `@custom`), a missing
-step of a registered family (`brand-700` when only `500` and `600` exist), a
-bare semantic role name (`bg-color:background`, which needs the
-`$color-<role>` variable form), and a non-color value such as `bg-color:10px`.
+Unregistered families, missing steps, bare semantic roles such as
+`bg-color:background`, and non-color values such as `bg-color:10px` emit
+nothing. Use `$color-background` for the semantic role.
 
-Variable fallbacks are raw CSS, not palette references: `bg-color:$brand|red-500`
-emits `var(--brand, red-500)`, which is invalid. Write a real CSS color such
-as `bg-color:$brand|#0f766e`.
+Variable fallbacks are literal CSS: use `bg-color:$brand|#0f766e`.
+`bg-color:$brand|red-500` emits the invalid `var(--brand, red-500)`.
 
 ## Explicit activators
 
-Standard uses `property:value`; applications and Official supply bare shortcuts.
+These switches activate composed behavior:
 
 | Token | Behavior |
 | --- | --- |
 | `mask-g-linear:on`, `mask-g-radial:on`, `mask-g-conic:on` | activate additive mask-gradient layers; configure each with its `mask-g-*:` components |
-| `divide-x-width:1`, `divide-y-width:1` | add a solid, current-color, `1px` right or bottom divider to every non-last child |
 | `space-x-reverse:on`, `space-y-reverse:on`, `space-a-reverse:on`, `space-c-reverse:on` | reverse the edge used by matching sibling `space-*:<size>`; do not create a gap alone |
 
-Activators accept only `on`, with `!` and suffix conditions. No-colon spellings,
-`off`, `true`, arbitrary values, variables, and globals are unsupported.
+These activators accept only `on`, with optional `!` and suffix conditions.
+Bare names, `off`, `true`, arbitrary values, variables, and globals are unmatched.
+
+Divider widths activate their own border: `divide-x-width:1` /
+`divide-y-width:1` adds a solid, current-color, `1px` right/bottom border to
+every non-last child.
 
 Subject conditions on `space-*` and `divide-*` apply to the container:
 `space-x:2@hover` spaces children while the container is hovered.
@@ -186,19 +167,18 @@ Mode conditions use each final styled child's region.
 
 ## Preflight
 
-Low-specificity reset: border-box, zero spacing, zero-width solid borders.
-Headings inherit size/weight; links inherit color/decoration; lists lose markers;
-media is block; images/videos fit. Root/mono/control type, tables and rules are
-normalized. Small: 80%; sub/sup: 75%, zero line-height; titled abbr:
-dotted underline; progress: baseline; dialog/popover: auto margins. File buttons
-inherit type/color; fieldsets shrink (size children separately).
-Grouped options in multiple/size selects indent 20px inline-start.
-Native appearance, focus, disabled/disclosure behavior remain. Audio without
-controls and `hidden` stay hidden; `until-found` (case-insensitive) keeps discovery.
-Utilities override the reset.
+The low-specificity reset gives elements border-box sizing, zero spacing, and
+zero-width solid borders. Utilities override it.
 
-Use Official's `prose` family. Marker-free lists need `role="list"` for Safari/VoiceOver.
-Brand/motion stay local; `reset-*` belongs to Official.
+- Headings inherit size/weight, links inherit color/decoration, and lists lose
+  markers. Use Official's `prose` for long-form content. Marker-free lists need
+  `role="list"` for Safari/VoiceOver.
+- Media is block; images/videos fit. Typography, tables, rules, and form-control
+  text are normalized. Fieldsets can shrink; size their children separately.
+- Native appearance, focus, disabled state, and disclosure behavior remain.
+  `hidden` and audio without controls stay hidden; `until-found` keeps discovery.
+
+Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
 `presetStandard()` options:
 
@@ -208,10 +188,7 @@ Brand/motion stay local; `reset-*` belongs to Official.
 
 ## Translating Tailwind intent
 
-Use `p:4`, `m-t:-2`, `w:[50%]`, `bg-color:red-500@hover`. Preserve breakpoint
-widths: `@md` starts at `1024px`; use `@min-[768px]` for 768px.
-
-Common translations:
+Preserve CSS intent and breakpoint widths; names and scales differ.
 
 | Tailwind habit | TeaCSS form |
 | --- | --- |
@@ -221,12 +198,12 @@ Common translations:
 | `font-semibold`, `font-bold` | `font-weight:600`, `font-weight:700` (no `semibold` name) |
 | `text-center` | `text-align:center` |
 | `italic`, `underline` | `font-style:italic`, `decoration-line:underline` |
-| `leading-6` | `line-height:1.5rem` (see false friends below) |
+| `leading-6` | `line-height:1.5rem` |
 | `tracking-tight`, `tracking-wide` | `letter-spacing:tight`, `letter-spacing:wide` |
 | `rounded-lg`, `rounded-full` | `rd:4x` (8px); `rd:100%` for a circle or `rd:9999px` for a pill (there is no `full` value) |
 | `border`, `border-gray-200` | `border-width:1`, `border-color:gray-200` (preflight supplies the solid style) |
 | `border-none`, `outline-none` | `border-width:0`, `outline-style:none` (`border:none` and `outline:none` do not match) |
-| `shadow-md`, `shadow-none` | `shadow:1x…6x` by size, `shadow:none` (no `sm`/`md`/`lg` names) |
+| `shadow-md`, `shadow-none` | choose `shadow:1x` through `shadow:6x`; `shadow:none` |
 | `ring-2 ring-blue-500` | `shadow-outline-width:2 shadow-outline-color:blue-500` |
 | `z-10` | `z-index:10` (`z:` is not a prefix) |
 | `top-0`, `inset-0` | `i-t:0`, `i:0` (`top:`, `right:`, `bottom:`, `left:` are not prefixes) |
@@ -239,12 +216,10 @@ Common translations:
 | `select-none` | `user-select:none` |
 | `sr-only` | define an application accessibility shortcut or explicit visually-hidden CSS |
 | `duration-150`, `delay-75` | `transition-duration:150`, `transition-delay:75` (bare numbers mean `ms`) |
-| `scale-105` | `scale:105` (see false friends below) |
+| `scale-105` | `scale:105` |
 | `bg-gradient-to-r from-red-500 to-blue-500` | `bg-g:linear g-to:right g-1-color:red-500 g-9-color:blue-500` |
 
-In the gradient engine `g-to:` is the linear direction (`g-to:right`) and
-`g-from:` is the conic start angle (`g-from:45deg`). Neither ever takes a
-color; stop colors always use numbered components such as `g-1-color:red-500`.
+See [composition](composition.md) for gradients, shadows, filters, and transforms.
 
 ### False friends
 
@@ -255,17 +230,23 @@ These valid tokens can differ from familiar conventions:
 - `line-height:6` is the unitless CSS multiplier `6`, not a spacing step.
   Write `line-height:1.5`, `line-height:4x`, or a length such as
   `line-height:1.5rem`.
-- `@sm` means `768px` and wider, not small screens, and TeaCSS breakpoint
-  widths differ from Tailwind's throughout.
+- `@sm` starts at `768px`; `@md` starts at `1024px`. Use `@min-[768px]` when
+  translating an exact viewport threshold.
 - Color steps are the closed set `100 150 200 300 400 500 600 700 800 850
   900 950`; `gray-50`, `red-250`, and other Tailwind steps do not match.
-- An unregistered palette family and a bare semantic role name emit nothing
-  ([semantic roles and custom palettes](#semantic-roles-and-custom-palettes)).
-- The opacity suffix takes a plain percentage number: `red-500/50` works,
-  `red-500/[0.35]` does not match.
 - `full` is not a TeaCSS value; `w:full`, `rd:full`, and `transition:full`
   match nothing. Write `w:100%`, `rd:100%`, or
   `transition-property:all transition-timing:ease transition-duration:150`.
 - A fraction is always a containing-block percentage, never a spacing
   multiplier — `m:1/2` and `w:1/2` are both `50%`. Length-only properties
   such as `scroll-m:` reject fractions.
+
+## Constant tables
+
+Import Standard constants from `teacss` or `@teacss/preset-standard/constants`:
+
+```ts
+import { breakpointKeywords, primaryColors } from "teacss";
+```
+
+There is no `teacss/constants` entry.

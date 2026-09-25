@@ -1,6 +1,7 @@
 # Syntax
 
-For accepted prefixes and values, read the [property index](properties/index.md).
+Use this page for token grammar, scanning, and CSS directives. Look up accepted
+prefixes and values in the [property index](properties/index.md).
 
 ## Tokens and Values
 
@@ -8,23 +9,20 @@ For accepted prefixes and values, read the [property index](properties/index.md)
 (property:value | keyword)[!](@condition)*
 ```
 
-- Split `property:value` on the first top-level `:`.
-- Keep `()` and `[]` as literal regions.
+- The first top-level `:` separates property and value; `()` and `[]` protect
+  their contents from splitting.
 - Put negatives on the value side: `m:-4`.
 - Put declaration importance after the value: `p:4!@hover`.
-- Use `$name` and `$name|fallback` for value-side CSS variables. A fallback
-  that is itself `$name` nests recursively: `$a|$b|2px` emits
-  `var(--a, var(--b, 2px))`.
+- CSS variables use `$name` or `$name|fallback`; nested fallbacks work:
+  `$a|$b|2px` emits `var(--a, var(--b, 2px))`.
 - Use `[CSS_value]` for arbitrary values. `_` decodes to a space and `\_`
-  preserves an underscore. Unambiguous identifiers in `var()`, `attr()`, and
-  `env()` also keep their underscores, such as `var(--my_var)`; use `\_` when
-  an underscore could also separate CSS value components.
+  preserves an underscore. Unambiguous `var()`, `attr()`, and `env()` identifiers
+  also keep underscores, as in `var(--my_var)`; escape ambiguous underscores.
 - Put multi-value shorthands in brackets: `m:[1rem_2rem]`.
-- Reserve bare names for shortcuts; atomic rules use `property:value`.
+- `keyword` means a bare name: only registered shortcuts generate CSS from it.
 
-`keyword` means no colon; only registered shortcuts generate CSS from it.
-Standard owns no shortcuts. Use [DOM attributes](setup.md#theme-and-mode-regions)
-for context.
+Standard registers only `property:value` rules. Theme and mode use
+[DOM attributes](setup.md#theme-and-mode-regions).
 
 Each prefix defines its own accepted scales, units, fractions, negatives,
 variables, arbitrary values, and CSS-wide keywords.
@@ -39,52 +37,43 @@ p:4@md
 content:empty@::before
 ```
 
-Multiple suffixes are ordered AND conditions. Read
-[conditions](conditions.md) for selector, media, viewport, and container
-composition.
+Suffix chains are ordered AND conditions. See [conditions](conditions.md) for
+states, selectors, media, and responsive queries.
 
 ## Grouping
 
-Share conditions across `;`-separated utilities:
+Separate group members with `;` to share conditions:
 
 ```txt
 {bg-color:red-500;text-color:white;p:4}@hover
-```
-
-Result:
-
-```txt
-bg-color:red-500@hover text-color:white@hover p:4@hover
+→ bg-color:red-500@hover text-color:white@hover p:4@hover
 ```
 
 Nested groups append outer conditions after inner ones:
 
 ```txt
 {p:4;{m:2}@hover}@md
+→ p:4@md m:2@hover@md
 ```
 
-Result:
-
-```txt
-p:4@md m:2@hover@md
-```
-
-Groups emit no CSS. Separate members with `;`, not spaces; escapes such as `\;`
-are preserved. Nesting stops at five levels: scanning silently drops the
-outermost conditions, while `@apply` reports the leftover group as unmatched.
+Groups expand to utility names; they are not selectors. Escapes such as `\;`
+are preserved. Keep nesting within five levels: beyond that, scanning drops
+outer conditions and `@apply` reports the leftover group as unmatched.
 
 ## Source Scanning
 
-Write complete static tokens, not runtime-built property/value fragments.
+Write complete static tokens. Runtime-built property/value fragments cannot
+be discovered.
 
-Quoted classes and unquoted HTML `class=p:4` / `class={p:4;m:2}@hover` work;
-JSX/TSX braces stay host expressions. Attached brackets, functions and
-structural attributes (`p:4@_li[title="x"]`) preserve quoted spaces.
-Structural conditions preserve NBSP-like Unicode spaces, not line breaks.
+- Quoted classes and unquoted HTML `class=p:4` / `class={p:4;m:2}@hover` work.
+  JSX/TSX braces remain host expressions.
+- Attached brackets, functions, and structural attributes such as
+  `p:4@_li[title="x"]` preserve quoted spaces. Structural conditions preserve
+  NBSP-like Unicode spaces, but not line breaks.
 
-Generated selectors are the expanded names, so a group left literal in
-served markup styles nothing. `cn` and recipes expand at runtime,
-`@apply`/`@safelist` in the entry, `:css:` rewrites the source.
+Expand groups before serving markup: `cn` and recipes expand at runtime,
+`@apply`/`@safelist` during CSS processing, and `:css:` during source rewriting.
+A literal group in served markup styles nothing.
 
 ## CSS Entry Directives
 
@@ -98,25 +87,19 @@ served markup styles nothing. `cn` and recipes expand at runtime,
 @teacss;
 ```
 
-- `@preset` selects each vocabulary explicitly.
-- `@source` controls scanning.
-- `@safelist` declares tokens to always generate. The quoted list is
-  whitespace-separated, accepts group syntax, and multiple directives
-  accumulate; declared tokens must still match the active vocabulary.
-- `@custom` registers theme variables, mode overrides, and `theme <name>`
-  variants ([setup](setup.md)).
-- `@teacss` is the generated-CSS insertion point.
-- TeaCSS has no `@theme` directive.
+- `@preset`: select each vocabulary explicitly.
+- `@source`: choose files to scan.
+- `@safelist`: always generate these tokens. Quoted, whitespace-separated lists
+  accept groups and accumulate across directives; tokens must still match.
+- `@custom`: register theme variables, mode overrides, and named themes;
+  see [setup](setup.md). There is no `@theme` directive.
+- `@teacss`: insert generated CSS. Keep it in the entry file.
 
-Entry directives may be split across files: an unconditional local
-`@import "./file.css";` in the entry is followed during config resolution,
-and the imported file's top-level entry directives take effect at the
-import's position (relative `@preset`/`@source` paths resolve from the
-imported file's own directory). Conditional imports (media, `layer(…)`,
-`supports(…)`), URLs, and missing files stay native CSS and contribute no
-configuration. `@shortcut` and `@safelist` (those two only) also register
-from `.css` files matched by `@source`. The `@teacss` insertion point
-itself must live in the entry.
+Unconditional local imports such as `@import "./file.css";` contribute their
+top-level directives at the import position. Relative `@preset`/`@source`
+paths resolve from each imported file. Conditional imports (media, `layer(…)`,
+`supports(…)`), URLs, and missing files remain native CSS without contributing
+configuration. Source-matched CSS contributes only `@shortcut` and `@safelist`.
 
 ## `@apply` and CSS Helpers
 
@@ -126,7 +109,7 @@ itself must live in the entry.
 }
 ```
 
-Conditioned tokens become host-scoped sibling rules; [groups](#grouping) work too:
+Conditions produce sibling rules scoped to the host selector. Groups also work:
 
 ```css
 .button {
@@ -134,11 +117,11 @@ Conditioned tokens become host-scoped sibling rules; [groups](#grouping) work to
 }
 ```
 
-With on-demand preflight, `@apply` carries required theme variables in its
-stylesheet without extra utility selectors.
+With on-demand preflight, `@apply` includes required theme variables without
+extra utility selectors.
 
-Supported directive pipelines also resolve `@screen`, `theme("...")`, and
-`icon("...")`:
+Directive-capable [integrations](integrations.md) also resolve `@screen`,
+`theme()`, and `icon()`:
 
 ```css
 .card {
@@ -153,17 +136,17 @@ Supported directive pipelines also resolve `@screen`, `theme("...")`, and
 }
 ```
 
-`theme()` reads a dot-separated path from the active theme and accepts an
-optional CSS fallback after the comma. `@screen md`, `@screen lt-md`, and
-`@screen at-md` mean the minimum, below, and bounded named breakpoint ranges.
-`icon()` requires the icons preset; its argument is the raw qualified name,
-while the class form is `icon:lucide-sun`.
+- `theme()` reads a dot-separated active-theme path with an optional CSS fallback.
+- `@screen md`, `@screen lt-md`, and `@screen at-md` select the minimum, below,
+  and bounded named breakpoint ranges.
+- `icon()` requires the icons preset and a qualified name; the utility form
+  is `icon:lucide-sun`.
 
 ## Shortcuts
 
-Standard owns no shortcuts. Select `@preset "official"` for the optional
-[structural catalogue](presets.md#structural-shortcuts). Shortcut conditions
-apply to the selector, not each body utility; use a local group for distribution.
+Use the optional [Official catalogue](presets.md#structural-shortcuts) or define
+application shortcuts. Shortcut conditions scope the shortcut selector;
+use a group to distribute conditions to individual utilities.
 
 Declare `@shortcut` in the CSS entry, its `@import`s, or `@source`-matched CSS:
 
@@ -171,36 +154,31 @@ Declare `@shortcut` in the CSS entry, its `@import`s, or `@source`-matched CSS:
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
 ```
 
-Later declarations of the same name win, and the entry with its `@import`s
-wins over `@source`-matched declarations. Integrations that construct Core
-presets may also use the lower-level custom shortcut API (`shortcuts` in a
-programmatic `UserConfig`).
+Later declarations of the same name win; entry/import declarations take
+precedence over source-matched CSS. Programmatic Core configuration can use
+`UserConfig.shortcuts`.
 
 ### Shared scoped fragments
 
-Reuse under different scopes writes `fragment@condition` as one literal token:
+Write conditioned reuse as one literal `shortcut@condition` token:
 
 ```ts
 const nativePicker = "popup-surface@supports(appearance:base-select)@::picker(select)";
 ```
 
-The engine composes the fragment's own inner conditions under the outer scope
-(`bg-color:gray-200@hover` becomes `:hover::picker(select)`, not a mechanical
-suffix). Runtime concatenation such as
-`fragment.split(" ").map((t) => t + scope)` can never work: the scanner reads
-source text, and composed names never appear there. Use plain string constants
-for unconditioned inline composition, shortcuts for conditioned reuse.
+The engine composes inner conditions under the outer scope: the shortcut's
+`bg-color:gray-200@hover` becomes `:hover::picker(select)`. Appending suffixes
+at runtime hides the resulting names from the scanner. Use string constants
+for unconditioned composition and shortcuts for conditioned reuse.
 
 ## Compile-Class Transformer
 
-The Standard preset enables compile-class by default. It can replace a
-`:css:` trigger with one generated `css-*` shortcut:
+Standard enables compile-class by default: `:css:` becomes one generated
+`css-*` shortcut in supported integrations.
 
 ```html
 <div class=":css: d:flex p:4 bg-color:red-500"></div>
 ```
-
-Support is integration-specific:
 
 | Integration | `:css:` behavior |
 | --- | --- |
@@ -222,8 +200,6 @@ imports(-200) properties(-150) preflights(-100)
 shortcuts(-50) primitives(-10) utilities(0)
 ```
 
-Application shortcuts use the `shortcuts` layer, so ordinary utilities can
-override their non-important declarations.
-
-Later normal layers win. Important declarations beat normal declarations;
-native CSS layers reverse layer priority among important declarations.
+Application shortcuts use the `shortcuts` layer. Later normal layers win, so
+utilities override non-important shortcut declarations. Important declarations
+beat normal ones; native CSS reverses layer priority among important declarations.

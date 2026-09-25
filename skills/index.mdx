@@ -1,20 +1,20 @@
 # TeaCSS
 
-TeaCSS is an atomic CSS toolkit designed for predictable generation by
-developers and language models. Utilities resemble CSS declarations, and every
-state, selector, or responsive condition uses the same trailing `@` syntax.
+TeaCSS is an atomic CSS toolkit. Utilities use `property:value`; states,
+selectors, and responsive conditions follow the utility with `@`.
 
-## Quick Start
+## Quick start
 
-Install `teacss` separately from the adapter and its host tool. For Vite with
-npm, run `npm install teacss && npm install --save-dev @teacss/vite vite`.
-See [setup](teacss/references/setup.md) for other package managers and CSS entry
-details.
+For Vite, install the application package, adapter, and host tool:
 
-For Vite, register the plugin:
+```sh
+npm install teacss
+npm install --save-dev @teacss/vite vite
+```
+
+Register the plugin in `vite.config.ts`:
 
 ```ts
-// vite.config.ts
 import { defineConfig } from "vite";
 import { pluginTeacss } from "@teacss/vite";
 
@@ -37,11 +37,11 @@ Import the generated stylesheet once from the application entry:
 import "virtual:teacss.css";
 ```
 
-TeaCSS has no implicit preset, `teacss.config.*`, or `@theme` directive. The
-CSS entry selects vocabularies, source files, custom theme values, and the
-generated-CSS insertion point.
+The CSS entry selects presets, source files, and custom theme values. See
+[setup](teacss/references/setup.md) for configuration and
+[integrations](teacss/references/integrations.md) for other build tools.
 
-## Utility Syntax
+## Utility syntax
 
 ```txt
 (property:value | keyword)[!](@condition)*
@@ -53,51 +53,32 @@ generated-CSS insertion point.
 </button>
 ```
 
-- Use `p:4`, never `p-4`.
-- Reserve bare names for registered shortcuts; Standard utilities use
-  `property:value`. See [syntax](teacss/references/syntax.md).
-- Put negatives on the value: `m-t:-2`.
-- Put conditions after the complete utility: `p:4@md`.
-- Put importance before conditions: `p:4!@hover`.
-- Combine conditions as ordered AND conditions:
-  `bg-color:red-600@hover@md`.
-- Use `[CSS_value]` for arbitrary CSS and `_` for spaces:
-  `w:[calc(100%_-_1rem)]`.
-- Use `$name` or `$name|fallback` for CSS variable values.
-- Keep complete candidate tokens statically visible to source scanning.
+- Use `p:4`; put negatives on the value: `m-t:-2`.
+- Put `!` before suffix conditions: `p:4!@hover@md`.
+- Reserve bare names for registered shortcuts.
+- Use `[CSS_value]` for arbitrary values and `$name` for variables.
+- Keep complete tokens visible to source scanning.
 
-Accepted values are prefix-specific. Use the bundled property reference
-instead of inventing values or aliases.
+Accepted values are prefix-specific. Check the [property index](teacss/references/properties/index.md)
+for unfamiliar forms and [syntax](teacss/references/syntax.md) for grammar details.
 
-## Component Classes
-
-The application package exports `cn` for conflict merging and `recipe` for
-typed component variants:
+## Runtime classes
 
 ```ts
-import { cn } from "teacss";
+import { cn, recipe } from "teacss";
 
 cn("p:2", "p:4"); // "p:4"
+
+const badge = recipe({
+  defaults: "d:inline-flex p:2",
+  variants: { tone: { accent: "bg-color:blue-500 text-color:white" } },
+});
 ```
 
-`cn` does not validate values. See
-[runtime classes](teacss/references/classes.md) for recipes and named elements.
+`cn` merges conflicts without validating values. See [classes](teacss/references/classes.md)
+for recipe choices, named elements, and extension.
 
-## Bundled Documentation
+## Documentation
 
-All links below are part of the same independently published Skill:
-
-- [Agent entry point](teacss/SKILL.md)
-- [Detailed LLM usage contract](llms.md)
-- [Application setup and CSS entry](teacss/references/setup.md)
-- [Language syntax and scanning](teacss/references/syntax.md)
-- [Conditions and responsive behavior](teacss/references/conditions.md)
-- [Standard values, colors, bare utilities, and preflight](teacss/references/standard.md)
-- [Verified property and value reference](teacss/references/properties/index.md)
-- [Class composition with `cn` and `recipe`](teacss/references/classes.md)
-- [Gradients, filters, shadows, transforms, and animation](teacss/references/composition.md)
-- [Components, site frames, icons and prose](teacss/references/presets.md)
-- [Build integrations](teacss/references/integrations.md)
-- [Editor tooling and troubleshooting](teacss/references/tooling.md)
-- [Implement approved design choices with TeaCSS](teacss/references/design.md)
-- [Component blueprints](teacss/references/patterns.md)
+- [TeaCSS skill](teacss/SKILL.md): core rules and guidance by task.
+- [Reference map](llms.md): all bundled documentation.

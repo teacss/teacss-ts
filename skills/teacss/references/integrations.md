@@ -1,18 +1,17 @@
 # Build Integrations
 
-Install `teacss` as an application dependency, then the adapter and host below
-as development dependencies with npm, pnpm, Yarn, or Bun. Create the
-[CSS entry](setup.md#css-entry) and import the adapter from its scoped package.
-Bun Build itself requires the Bun runtime.
+Install `teacss` as an application dependency and the packages below as
+development dependencies, using npm, pnpm, Yarn, or Bun. All adapters use the
+same [CSS entry and discovery rules](setup.md#css-entry).
 
-| Build system | Development packages | Adapter import |
+| Build system | Development packages | Load generated CSS |
 | --- | --- | --- |
-| Vite | `@teacss/vite vite` | `@teacss/vite` |
-| Astro | `@teacss/astro astro vite` | `@teacss/astro` |
-| Rsbuild | `@teacss/rsbuild @rsbuild/core` | `@teacss/rsbuild` |
-| Bun Build | `@teacss/bun` | `@teacss/bun` |
-| PostCSS | `@teacss/postcss postcss` | `@teacss/postcss` |
-| Next.js | `@teacss/postcss postcss` | `@teacss/postcss` (string form) |
+| [Vite](setup.md#vite) | `@teacss/vite vite` | Import `virtual:teacss.css` |
+| Astro | `@teacss/astro astro vite` | Injected by default |
+| Rsbuild | `@teacss/rsbuild @rsbuild/core` | Import the CSS entry |
+| Bun Build | `@teacss/bun` (requires Bun runtime) | Import `virtual:teacss.css` |
+| PostCSS | `@teacss/postcss postcss` | Include the processed CSS entry |
+| Next.js | `@teacss/postcss postcss` | Import the CSS entry in the root layout |
 
 ## Astro
 
@@ -25,10 +24,9 @@ export default defineConfig({
 });
 ```
 
-Astro injects the generated stylesheet by default. Use `injectEntry: false`
-only when importing `virtual:teacss.css` manually. A string `injectEntry`
-replaces the default module statement; `injectExtra` adds modules while
-keeping it.
+`injectEntry: false` disables automatic injection; import `virtual:teacss.css`
+manually if needed. A string `injectEntry` replaces the default module statement,
+so it must include that import. `injectExtra` adds modules without replacing it.
 
 ## Rsbuild
 
@@ -41,28 +39,19 @@ export default defineConfig({
 });
 ```
 
-For example, place the CSS entry beside `src/index.tsx`:
-
-```css
-/* src/index.css */
-@preset "standard";
-@source "./**/*.{ts,tsx,html}";
-@teacss;
-```
-
-Then import it so Rsbuild processes and replaces its `@teacss;` marker:
+For an entry at `src/index.css`, import it from `src/index.tsx` so Rsbuild
+replaces its `@teacss;` marker:
 
 ```ts
-// src/index.tsx
 import "./index.css";
 ```
 
 Rsbuild preserves native `:dir()`; custom CSS processing must not rewrite it to `:lang()`.
 
-Positive `@source` roots trigger rebuilds, including unconditional local CSS
-imports resolved relative to their file. Preset-only entries use default
-discovery. `pluginTeacss({ contents: [...] })` replaces scanning even with entry
-presets; `contents: []` scans nothing. Imported configuration also supplies `@apply`.
+Positive `@source` roots trigger rebuilds, including those from local CSS imports.
+Entries without sources use default discovery. `pluginTeacss({ contents: [...] })`
+replaces scanning; `contents: []` scans nothing. Imported configuration also
+supplies `@apply`.
 
 ## Bun Build
 
@@ -77,10 +66,9 @@ await Bun.build({
 ```
 
 Import `virtual:teacss.css` from the application entry. Bun Build does not run
-source transformers such as the `:css:` compile-class transformer.
+source transformers such as [`:css:`](syntax.md#compile-class-transformer).
 
-Use `watchTeacssBuild()` when a programmatic build must watch the CSS entry and
-source graph:
+To watch both the CSS entry and source graph:
 
 ```ts
 import { watchTeacssBuild } from "@teacss/bun";
@@ -97,14 +85,13 @@ const session = await watchTeacssBuild(
   },
 );
 
-// Keep the session for the lifetime of the watcher.
-// During application shutdown:
+// Call during application shutdown:
 await session.dispose();
 ```
 
 The session exposes the latest successful `result`, background `error`, and
-successful-build `version`. `dispose()` stops only that session and waits for
-active work to finish.
+successful-build `version`. Keep it while watching; `dispose()` stops that
+session and waits for active work.
 
 ## PostCSS
 
@@ -116,24 +103,20 @@ export default {
 };
 ```
 
-Process and include the CSS entry in the application stylesheet pipeline. The
-plugin resolves TeaCSS directives and injects utilities at `@teacss;`.
-Positive `@source` globs resolve from the CSS entry directory and produce
-dependency messages when the runner supports them.
+Include the processed CSS entry in the application stylesheet pipeline.
+Utilities replace `@teacss;`; positive `@source` globs produce dependency
+messages for runners that support them.
 
-Non-entry stylesheets that use `@apply`, `theme()`, or `@screen` resolve their
-configuration from the same discovered entry, and discovery runs once per plugin
-instance from the plugin's `cwd` — not from the stylesheet's own directory, and
-never walking upward. That directory's `package.json` may name the entry with
-`"teacss": { "entry": "./styles/app.css" }`; otherwise `index.css` and then
-`src/index.css` are tried, and only a file containing a bare `@teacss;` counts.
-Pass `configOrPath` to point elsewhere. Anywhere the PostCSS runner starts
-outside the project root, set `cwd` or `configOrPath` explicitly.
+All stylesheets, including those using only `@apply`, `theme()`, or `@screen`,
+share one discovered entry per plugin instance. [Discovery](setup.md#entry-discovery)
+starts at the plugin's `cwd`, never at each stylesheet or an ancestor directory.
+Set `cwd` or `configOrPath` explicitly when the runner starts outside the project
+root.
 
 ## Next.js
 
-Next.js runs PostCSS in build workers and serializes the configuration, so
-reference the plugin by package name instead of importing it:
+Next.js serializes PostCSS configuration for build workers. Reference the plugin
+by package name:
 
 ```js
 // postcss.config.mjs
@@ -144,10 +127,9 @@ export default {
 };
 ```
 
-Put the CSS entry at `src/index.css`, import it once from the root layout,
-and import `virtual:teacss.css` nowhere — the processed entry itself carries
-the generated utilities. The string form calls the package's default export;
-both the default and the named `pluginTeacss` are the same plugin.
+Import the CSS entry once from the root layout. It carries the generated
+utilities; `virtual:teacss.css` is not used in this pipeline. The package default
+export and named `pluginTeacss` export are the same plugin.
 
 ## CLI
 
@@ -161,19 +143,14 @@ binary runner:
 | Yarn | `yarn teacss` |
 | Bun | `bun run teacss` |
 
-Append a source glob and flags, for example
-`npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`. Use `--rewrite`
-only when source transformers should update files, and use `--check` to inspect
-the resolved project without generating CSS.
+```sh
+npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+```
 
-The CLI resolves the same CSS entry as the build integrations. Import, link,
-or otherwise include the generated `tea.css` in the application; writing the
-file does not load it automatically. `--rewrite` updates source files after
-source transformers such as `:css:` run; use it intentionally because it
-modifies those files.
-An empty transformer result contributes no original utility tokens;
-`--rewrite` can write the empty result to the source file.
+Import, link, or otherwise include the generated `tea.css` in the application.
 
-The CLI does not select Standard implicitly. When running without a CSS entry,
-pass `--preset standard` explicitly. Use `--check` to print the resolved entry,
-presets, source globs, rule count, and shortcut count without generating CSS.
+- Without a CSS entry, select presets explicitly, such as `--preset standard`.
+- `--check` prints the resolved entry, presets, sources, rule count, and shortcut
+  count without generating CSS.
+- `--rewrite` writes source-transformer results (such as `:css:`) back to files.
+  An empty result contributes no original utility tokens and can empty that file.

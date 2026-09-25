@@ -1,6 +1,6 @@
 # `column-wrap`
 
-Controls CSS column-wrap. Use these classes when that property needs to be set directly from markup.
+Controls CSS column-wrap.
 
 ## Accepted forms
 

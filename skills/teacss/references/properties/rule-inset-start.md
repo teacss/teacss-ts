@@ -1,6 +1,6 @@
 # `rule-inset-start`
 
-Controls CSS rule-inset-start, column-rule-inset-start, and row-rule-inset-start. Use these classes when that property needs to be set directly from markup.
+Controls CSS rule-inset-start, column-rule-inset-start, and row-rule-inset-start.
 
 ## Accepted forms
 
