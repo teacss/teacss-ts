@@ -34,12 +34,12 @@ it("does not turn escaped identifier data into width syntax", () => {
 it("preserves the negated-query cascade regardless of input order", async () => {
   const generator = await createGenerator({
     rules: [
-      ["negative", { color: "red" }],
-      ["positive", { color: "blue" }],
+      ["negative:test", { color: "red" }],
+      ["positive:test", { color: "blue" }],
     ],
-    variants: [(matcher) => ({ matcher, parent: matcher === "negative" ? "@media n\\6ft (min-width: 9999px)" : "@media (min-width: 400px)" })],
+    variants: [(matcher) => ({ matcher, parent: matcher === "negative:test" ? "@media n\\6ft (min-width: 9999px)" : "@media (min-width: 400px)" })],
   });
-  const expected = "@media n\\6ft (min-width: 9999px){.negative{color:red;}}@media (min-width: 400px){.positive{color:blue;}}";
-  expect((await generator.generate(["negative", "positive"], { preflights: false, minify: true })).css).toEqual(expected);
-  expect((await generator.generate(["positive", "negative"], { preflights: false, minify: true })).css).toEqual(expected);
+  const expected = "@media n\\6ft (min-width: 9999px){.negative\\:test{color:red;}}@media (min-width: 400px){.positive\\:test{color:blue;}}";
+  expect((await generator.generate(["negative:test", "positive:test"], { preflights: false, minify: true })).css).toEqual(expected);
+  expect((await generator.generate(["positive:test", "negative:test"], { preflights: false, minify: true })).css).toEqual(expected);
 });

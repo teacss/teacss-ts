@@ -22,10 +22,10 @@ it("keeps valid named pseudo-elements independent of preset vocabulary", () => {
 it("does not merge malformed pseudo-element names with valid generated rules", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const result = await generator.generate(["probe", "probe@::5", "probe@>li::-5", "probe@.active::-"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test", "probe:test@::5", "probe:test@>li::-5", "probe:test@.active::-"], { minify: true, preflights: false });
 
-  expect([...result.matched]).toEqual(["probe"]);
-  expect(result.css).toEqual(".probe{color:red;}");
+  expect([...result.matched]).toEqual(["probe:test"]);
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
 });

@@ -2,7 +2,7 @@ import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 
 it("keeps primitive rule results off the thenable path", async () => {
-  const generator = await createGenerator({ rules: [[/^probe$/, () => ".probe{color:red;}"]] });
+  const generator = await createGenerator({ rules: [[/^probe:test$/, () => ".probe\\:test{color:red;}"]] });
   const previous = Object.getOwnPropertyDescriptor(String.prototype, "then");
   let css: string;
   try {
@@ -12,12 +12,12 @@ it("keeps primitive rule results off the thenable path", async () => {
         throw new Error("primitive then must not be read");
       },
     });
-    css = (await generator.generate(["probe"], { minify: true })).css;
+    css = (await generator.generate(["probe:test"], { minify: true })).css;
   } finally {
     if (previous) Object.defineProperty(String.prototype, "then", previous);
     else Reflect.deleteProperty(String.prototype, "then");
   }
-  expect(css).toEqual(".probe{color:red;}");
+  expect(css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("reads an asynchronous rule result's then accessor once", async () => {
@@ -30,15 +30,15 @@ it("reads an asynchronous rule result's then accessor once", async () => {
       return Promise.prototype.then;
     },
   });
-  const generator = await createGenerator({ rules: [[/^probe$/, () => result]] });
+  const generator = await createGenerator({ rules: [[/^probe:test$/, () => result]] });
 
-  expect((await generator.generate(["probe"], { minify: true })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true })).css).toEqual(".probe\\:test{color:red;}");
   expect(reads).toEqual(1);
 });
 
 it("reads an asynchronous variant result's then accessor once", async () => {
   class VariantResult extends Promise<string> {}
-  const result = new VariantResult((resolve) => resolve("probe"));
+  const result = new VariantResult((resolve) => resolve("probe:test"));
   let reads = 0;
   Object.defineProperty(result, "then", {
     get() {
@@ -47,11 +47,11 @@ it("reads an asynchronous variant result's then accessor once", async () => {
     },
   });
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
-    variants: [(token) => (token === "variant" ? result : undefined)],
+    rules: [["probe:test", { color: "red" }]],
+    variants: [(token) => (token === "variant:test" ? result : undefined)],
   });
 
-  expect((await generator.generate(["variant"], { minify: true })).css).toEqual(".variant{color:red;}");
+  expect((await generator.generate(["variant:test"], { minify: true })).css).toEqual(".variant\\:test{color:red;}");
   expect(reads).toEqual(1);
 });
 
@@ -60,7 +60,7 @@ it("rule-first", async () => {
   const uno = await createGenerator({
     rules: [
       [
-        /^rule$/,
+        /^rule:test$/,
         () =>
           new Promise((resolve) =>
             setTimeout(() => {
@@ -82,7 +82,7 @@ it("rule-first", async () => {
       },
     ],
   });
-  await uno.generate("rule");
+  await uno.generate("rule:test");
   expect(order).toEqual([1, 2]);
 });
 
@@ -91,7 +91,7 @@ it("preflight at the end", async () => {
   const uno = await createGenerator({
     rules: [
       [
-        /^rule$/,
+        /^rule:test$/,
         () =>
           new Promise((resolve) =>
             setTimeout(() => {
@@ -111,6 +111,6 @@ it("preflight at the end", async () => {
       },
     ],
   });
-  await uno.generate("rule");
+  await uno.generate("rule:test");
   expect(order).toEqual([1, 2]);
 });

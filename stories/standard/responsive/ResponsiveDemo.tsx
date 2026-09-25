@@ -129,7 +129,7 @@ function ContainerConditionSample() {
 const responsiveExampleGroups = [
   {
     title: "Viewport breakpoints",
-    note: "Named breakpoints are min-width conditions. A bare utility applies first; the @breakpoint suffix layers changes from that width up.",
+    note: "Named breakpoints are min-width conditions. An unconditioned utility applies first; the @breakpoint suffix layers changes from that width up.",
     samples: [
       <>
         <ResponsiveLabeledSample label="@xs / @sm / @md / @lg / @xl">
@@ -158,7 +158,7 @@ const responsiveExampleGroups = [
   },
   {
     title: "@sm is not small screens",
-    note: "A breakpoint means at this width and up. To style mobile, use the bare utility and override upward.",
+    note: "A breakpoint means at this width and up. To style mobile, use the unconditioned utility and override upward.",
     samples: [
       <ResponsiveLabeledSample key="small-screen-copy" label="text-align:center text-align:left@sm">
         <div className={responsiveSurfaceClassName}>
@@ -292,8 +292,8 @@ export function ResponsiveDemo(): ReactNode {
       title="responsive"
       intro={
         <>
-          TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@xs</Chip> <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code className={introCodeClassName}>@</code>{" "}
-          condition axis: <Chip>w:16 h:16 w:32@md h:32@md</Chip>. Resize the window to watch the demos change. Breakpoint conditions follow the width-query model in{" "}
+          TeaCSS is <strong>mobile-first</strong>. An unconditioned utility applies at every size; append a breakpoint condition — <Chip>@xs</Chip> <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the{" "}
+          <code className={introCodeClassName}>@</code> condition axis: <Chip>w:16 h:16 w:32@md h:32@md</Chip>. Resize the window to watch the demos change. Breakpoint conditions follow the width-query model in{" "}
           <a href="https://www.w3.org/TR/mediaqueries-5/" target="_blank" rel="noreferrer" className={introLinkClassName}>
             W3C Media Queries Level 5
           </a>

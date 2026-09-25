@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { createTester } from "../../tests/tester";
-import { presetStandard } from "../index";
+import { presetStandard } from "../src/index";
+import { createTester } from "./tester";
 
 const testerPromise = createTester({
   config: {
@@ -10,11 +10,11 @@ const testerPromise = createTester({
   generate: { minify: true },
 });
 
-describe("theme variant activator", () => {
-  it("marks a declared theme class matched, emitting only the internal indicator", async () => {
+describe("retired theme class activator", () => {
+  it("leaves declared theme classes unmatched without an indicator", async () => {
     const result = await (await testerPromise).generate(["theme-ocean"]);
-    expect(result.matched.has("theme-ocean")).toEqual(true);
-    expect(result.getLayer("utilities")).toEqual(".theme-ocean{--T-theme:ocean;}");
+    expect(result.matched.has("theme-ocean")).toEqual(false);
+    expect(result.getLayer("utilities")).toEqual("");
   });
 
   it("leaves an undeclared theme class unmatched", async () => {

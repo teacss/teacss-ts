@@ -5,27 +5,27 @@ it("filters blocked variant branches before rule matching and shortcut expansion
   const handled: string[] = [];
   const generator = await createGenerator({
     blocklist: ["blocked:before", /^blocked:after$/g],
-    variants: [(matcher) => (matcher === "combo" ? [{ matcher: "blocked:before" }, { matcher: "allowed" }, { matcher: "blocked:after" }] : undefined)],
+    variants: [(matcher) => (matcher === "combo:test" ? [{ matcher: "blocked:before" }, { matcher: "allowed:test" }, { matcher: "blocked:after" }] : undefined)],
     rules: [
       [
-        /^(blocked:before|allowed)$/,
+        /^(blocked:before|allowed:test)$/,
         ([name]) => {
           handled.push(name);
-          return { color: name === "allowed" ? "green" : "red" };
+          return { color: name === "allowed:test" ? "green" : "red" };
         },
       ],
-      ["leaf", { background: "blue" }],
+      ["leaf:test", { background: "blue" }],
     ],
-    shortcuts: [["blocked:after", "leaf"]],
+    shortcuts: [["blocked:after", "leaf:test"]],
   });
 
-  const result = await generator.generate(["combo"], { minify: true });
-  expect(result.css).toEqual(".combo{color:green;}");
-  expect([...result.matched]).toEqual(["combo"]);
-  expect(handled).toEqual(["allowed"]);
-  expect(generator.blocked.has("combo")).toEqual(false);
-  expect((await generator.generate(["combo"], { minify: true })).css).toEqual(result.css);
-  expect(handled).toEqual(["allowed"]);
+  const result = await generator.generate(["combo:test"], { minify: true });
+  expect(result.css).toEqual(".combo\\:test{color:green;}");
+  expect([...result.matched]).toEqual(["combo:test"]);
+  expect(handled).toEqual(["allowed:test"]);
+  expect(generator.blocked.has("combo:test")).toEqual(false);
+  expect((await generator.generate(["combo:test"], { minify: true })).css).toEqual(result.css);
+  expect(handled).toEqual(["allowed:test"]);
 });
 
 it("keeps wholly blocked variant results out of unmatched diagnostics", async () => {
@@ -46,8 +46,8 @@ it("keeps wholly blocked variant results out of unmatched diagnostics", async ()
 it("basic variants", async () => {
   const uno = await createGenerator({
     rules: [
-      ["text-red", { color: "red" }],
-      ["text-green", { color: "green" }],
+      ["text-red:test", { color: "red" }],
+      ["text-green:test", { color: "green" }],
     ],
     variants: [
       {
@@ -64,18 +64,18 @@ it("basic variants", async () => {
     ],
   });
 
-  const { css } = await uno.generate("v-text-red", { preflights: false });
+  const { css } = await uno.generate("v-text-red:test", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .v-text-red{color:red;}"
+    .v-text-red\\:test{color:red;}"
   `);
 });
 
 it("variants with multiple returns", async () => {
   const uno = await createGenerator({
     rules: [
-      ["text-red", { color: "red" }],
-      ["text-green", { color: "green" }],
+      ["text-red:test", { color: "red" }],
+      ["text-green:test", { color: "green" }],
     ],
     variants: [
       {
@@ -97,19 +97,19 @@ it("variants with multiple returns", async () => {
     ],
   });
 
-  const { css } = await uno.generate("v-text-red", { preflights: false });
+  const { css } = await uno.generate("v-text-red:test", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .v-text-red{color:red;}
-    .v-text-red{color:green;}"
+    .v-text-red\\:test{color:red;}
+    .v-text-red\\:test{color:green;}"
   `);
 });
 
 it("variants with multiple returns with selector modifier", async () => {
   const uno = await createGenerator({
     rules: [
-      ["text-red", { color: "red" }],
-      ["text-green", { color: "green" }],
+      ["text-red:test", { color: "red" }],
+      ["text-green:test", { color: "green" }],
     ],
     variants: [
       {
@@ -143,19 +143,19 @@ it("variants with multiple returns with selector modifier", async () => {
     ],
   });
 
-  const { css } = await uno.generate("hover:v-text-red", { preflights: false });
+  const { css } = await uno.generate("hover:v-text-red:test", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .hover\\:v-text-red:hover{color:red;}
-    .hover\\:v-text-red:foo:hover{color:green;}"
+    .hover\\:v-text-red\\:test:hover{color:red;}
+    .hover\\:v-text-red\\:test:foo:hover{color:green;}"
   `);
 });
 
 it("variants with multiple returns with partial match", async () => {
   const uno = await createGenerator({
     rules: [
-      ["text-red", { color: "red" }],
-      ["text-green", { color: "green" }],
+      ["text-red:test", { color: "red" }],
+      ["text-green:test", { color: "green" }],
     ],
     variants: [
       {
@@ -194,10 +194,10 @@ it("variants with multiple returns with partial match", async () => {
     ],
   });
 
-  const { css } = await uno.generate("v-text-red", { preflights: false });
+  const { css } = await uno.generate("v-text-red:test", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .v-text-red:hover{color:red;}
-    .v-text-red:hover:foo{color:green;}"
+    .v-text-red\\:test:hover{color:red;}
+    .v-text-red\\:test:hover:foo{color:green;}"
   `);
 });

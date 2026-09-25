@@ -74,9 +74,52 @@ for Safari/VoiceOver. The reset adds no brand palette or global motion policy.
 Element-local `reset-*` shortcuts belong to the optional Official preset;
 Standard does not register those classes.
 
-CSS entries declare named variants with `@custom theme <name> {}`. Each emits
-zero-specificity variable overrides and a dynamic `theme-<name>` class.
-Preset-aware merging treats those classes as one opaque family.
+### DOM context
+
+CSS entries declare named variants with `@custom theme <name> {}` and color
+mode overrides with `@custom dark {}` or `@custom theme <name> dark {}`.
+Select them with DOM attributes:
+
+```html
+<html data-theme="ocean" data-mode="dark">
+  <body>
+    <section data-mode="light">
+      <!-- ocean + light -->
+      <aside data-theme="forest"><!-- forest + dark, if declared --></aside>
+    </section>
+  </body>
+</html>
+```
+
+An element carrying either attribute starts a region for both dimensions.
+Its own values win; omitted values come directly from `<html>`, skipping
+intermediate regions. Other descendants inherit that pair until a new region.
+Theme values fall back to global configuration under the selected mode;
+outer named themes never contribute missing values. Empty or unknown values
+select neutral context and still start a region. DOM changes need no regeneration.
+
+`@dark` / `@light` match the final styled element's region, including a marker
+itself. Child/sibling targets use their own region; pseudo-elements use their
+originating element. Without explicit mode, neither condition activates and
+variables use the base. `defaultMode` names that base; `@os-dark` / `@os-light` remain
+independent media queries.
+
+`modeSelectors: { dark: ".night", light: ".day" }` adds region-marker aliases.
+Canonical `data-mode` wins; absent it, matching both aliases selects neutral
+mode. No `.dark` / `.light` aliases exist by default. Programmatic theme and mode
+names are literal and case-sensitive; empty names, NUL, or unpaired surrogates
+throw `TypeError` at configuration resolution and consuming generation.
+
+Theme context has no generated class, autocomplete family, or merge rule.
+
+### Relationship markers
+
+`data-group` enables anonymous ancestor conditions such as `@group-hover`;
+`data-peer` enables preceding-sibling conditions such as `@peer-checked`.
+Named values are ASCII-whitespace-separated lists: `data-group="card panel"`
+also enables `@group-hover/card` and `@group-hover/panel`. Presence always
+matches anonymous conditions; an empty value enables only anonymous ones.
+Names are case-sensitive. Group remains descendant matching, peer uses `~`.
 
 ## Class merging
 
@@ -113,18 +156,19 @@ produces a 4px top border. Reversing those arguments leaves only the shorthand.
 - Gradient properties are registered on demand, retaining shared fallbacks
   and neutral additive-mask layers without registering unrelated families.
 
-## Bare utilities
+## Explicit activators
 
-The closed built-in bare-token inventory is:
+Standard utilities all use `property:value`. The following activators accept
+exactly `on`, with ordinary importance and suffix conditions:
 
 ```txt
-mask-g-linear mask-g-radial mask-g-conic
-divide-x divide-y
-space-x-reverse space-y-reverse space-a-reverse space-c-reverse
+mask-g-linear:on mask-g-radial:on mask-g-conic:on
+space-x-reverse:on space-y-reverse:on space-a-reverse:on space-c-reverse:on
 ```
 
-All other Standard utilities use `property:value`. Values are prefix-specific
-and may support theme references, arbitrary values, CSS-wide keywords, `!`, and
-trailing conditions.
+Use `divide-x-width:1` / `divide-y-width:1` for 1px child dividers. The former
+nine bare spellings emit nothing; bare names are reserved for registered
+application or Official shortcuts. Removing an activator restores its default;
+`off`, `true`, variable, arbitrary, and CSS-wide values are unsupported.
 
 Pre-1.0. Keep tests and documentation aligned when changing vocabulary.

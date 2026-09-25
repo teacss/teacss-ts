@@ -24,9 +24,9 @@ prefixes and values.
 - Put multi-value shorthands in brackets: `m:[1rem_2rem]`.
 - Reserve bare names for shortcuts; atomic rules use `property:value`.
 
-`keyword` describes the current parser's no-colon form. Standard still accepts
-the [bare utilities](standard.md#bare-utilities) listed in its reference; these
-are pending migration, not a naming pattern for new rules.
+`keyword` is the parser's no-colon form; only registered shortcuts may generate
+CSS from it. Standard owns no shortcuts. DOM context uses `data-theme`,
+`data-mode`, `data-group`, and `data-peer`, never marker classes.
 
 Value support is prefix-specific. Do not assume every rule accepts scales,
 units, percentages, fractions, negative values, variables, arbitrary values,

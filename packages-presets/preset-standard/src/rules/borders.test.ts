@@ -363,18 +363,18 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
 
 const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);";
 
-describe("bare divide-axis utilities use 1px and reject value overloads", () => {
-  assertRule("divide-x", `:where(.divide-x>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-y", `:where(.divide-y>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
+describe("explicit 1px divide widths replace retired bare activators", () => {
+  assertRule("divide-x-width:1", `:where(.divide-x-width\\:1>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-y-width:1", `:where(.divide-y-width\\:1>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
   assertRule("divide-x:2", "");
 
-  assertMerge(["divide-x", "divide-x-width:2"], "divide-x-width:2");
-  assertMerge(["divide-x-width:2", "divide-x"], "divide-x");
-  assertMerge(["divide-y", "divide-y-width:2"], "divide-y-width:2");
-  assertMerge(["divide-y-width:2", "divide-y"], "divide-y");
-  assertMerge(["divide-x!", "divide-x-width:2"], "divide-x!");
-  assertMerge(["divide-x@hover", "divide-x-width:2"], "divide-x@hover divide-x-width:2");
-  assertMerge(["divide-x-width:2@hover", "divide-x@hover"], "divide-x@hover");
+  assertMerge(["divide-x-width:1", "divide-x-width:2"], "divide-x-width:2");
+  assertMerge(["divide-x-width:2", "divide-x-width:1"], "divide-x-width:1");
+  assertMerge(["divide-y-width:1", "divide-y-width:2"], "divide-y-width:2");
+  assertMerge(["divide-y-width:2", "divide-y-width:1"], "divide-y-width:1");
+  assertMerge(["divide-x-width:1!", "divide-x-width:2"], "divide-x-width:1!");
+  assertMerge(["divide-x-width:1@hover", "divide-x-width:2"], "divide-x-width:1@hover divide-x-width:2");
+  assertMerge(["divide-x-width:2@hover", "divide-x-width:1@hover"], "divide-x-width:1@hover");
 });
 
 describe("divide escapes: composable axis width + shared color / style", () => {

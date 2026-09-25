@@ -8,12 +8,12 @@ it("respects empty transformed sources and writes them only with rewrite enabled
   const root = mkdtempSync(join(tmpdir(), "teacss-cli-empty-transform-"));
   const source = join(root, "page.html");
   const output = join(root, "tea.css");
-  writeFileSync(source, "removed");
+  writeFileSync(source, "test:removed");
   writeFileSync(join(root, "index.css"), '@preset "./preset.mjs"; @teacss;');
-  writeFileSync(join(root, "preset.mjs"), 'export default { name: "empty-transform", rules: [["removed", { color: "red" }]], transformers: [{ name: "remove-source", transform(code) { code.remove(0, code.original.length); } }] };');
+  writeFileSync(join(root, "preset.mjs"), 'export default { name: "empty-transform", rules: [["test:removed", { color: "red" }]], transformers: [{ name: "remove-source", transform(code) { code.remove(0, code.original.length); } }] };');
   try {
     await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false });
-    expect(readFileSync(source, "utf8")).toEqual("removed");
+    expect(readFileSync(source, "utf8")).toEqual("test:removed");
     expect(readFileSync(output, "utf8").includes(".removed")).toEqual(false);
 
     await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false, rewrite: true });

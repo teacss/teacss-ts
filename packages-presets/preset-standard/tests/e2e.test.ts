@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
+import { themeRegion } from "./theme-css";
 
 /**
  * End-to-end coverage of the current contract through the real preset.
@@ -67,7 +68,7 @@ describe("v0 — @ condition axis", () => {
     expect(await css("p:4@md")).toBe("@media (min-width: 1024px){.p\\:4\\@md{padding:calc(var(--spacing) * 4);}}");
   });
   test("relational: text-color:red-500@group-hover", async () => {
-    expect(await css("text-color:red-500@group-hover")).toBe(".group:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
+    expect(await css("text-color:red-500@group-hover")).toBe("[data-group]:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
   });
   test("NOT: text-color:red-500@!disabled", async () => {
     expect(await css("text-color:red-500@!disabled")).toBe(".text-color\\:red-500\\@\\!disabled:not(:disabled){color:var(--color-red-500);}");
@@ -129,12 +130,11 @@ describe("shortcut generation", () => {
 });
 
 describe("color mode preflights", () => {
-  test("default palette in :root + .dark override (class trigger)", async () => {
+  test("default and dark palettes use bounded data-mode regions", async () => {
     const gen = await createGenerator({ presets: [presetStandard()] });
     const pf = (await gen.generate("bg-color:slate-950", { preflights: true, minify: true })).getLayer("preflights") ?? "";
-    expect(pf).toContain(":where(:root)");
-    expect(pf).toContain(":where(.dark)");
-    expect(pf).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
+    expect(themeRegion(pf, 'html[data-mode="light"]').body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
+    expect(themeRegion(pf, 'html[data-mode="dark"]').body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
   });
 });
 

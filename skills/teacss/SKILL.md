@@ -24,17 +24,14 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
 
 ## Work from evidence
 
-1. Inspect installed versions, CSS entry, enabled presets and the target markup.
-   Compare a resumed request with current behavior; implement only the missing
-   delta. Historical plans do not override a later explicit decision.
+1. Inspect installed versions, CSS entry, presets, and target markup; implement
+   the missing delta from current behavior.
 2. Load the matching reference. Confirm names and values before translating
-   another library. For renames, state the old/new mapping and preserve behavior;
-   do not infer package naming from component singular/plural conventions.
-3. Keep complete tokens static; use `@safelist` for dynamic candidates.
-   Reuse existing structure before creating an application `@shortcut` or recipe.
+   another library; state old/new mappings for renames.
+3. Keep complete tokens static; use `@safelist` for dynamic candidates. Reuse
+   existing structure before creating an application shortcut or recipe.
 4. Use `unmatched: "error"` or CLI `--unmatched error`, then inspect emitted
-   selectors and declarations. A matched token can target the wrong element.
-   For visual changes, use the design reference's rendered verification.
+   selectors and declarations. Follow the design reference for rendered checks.
 
 ## Keep syntax predictable
 
@@ -51,8 +48,9 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
 - Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
   `$name|fallback` for CSS variable values.
 - Reserve bare names for shortcuts such as Official `card` / `hstack` or
-  application `@shortcut`. Standard's reference lists existing bare utilities
-  awaiting migration; use their documented forms until replacements ship.
+  application `@shortcut`. Standard registers only `property:value` utilities.
+- Set theme, mode, group, and peer context with `data-theme`, `data-mode`,
+  `data-group`, and `data-peer`; these values are not utility classes.
 
 ## Preserve application contracts
 

@@ -14,7 +14,7 @@ describe("preset important option (force-all)", () => {
   });
 
   test("important: true → multi-declaration rule marks each declaration", async () => {
-    const out = await css("divide-x", true);
+    const out = await css("divide-x-width:1", true);
     expect(out).toContain("--T-divide-x-width:1px !important");
     expect(out).toContain("border-right-width:var(--T-divide-x-width) !important");
   });

@@ -1,4 +1,5 @@
 import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
+import { validateResolvedConfig } from "./config-validation";
 import { DEFAULT_LAYERS } from "./constants";
 import { extensionValue } from "./extension-internal";
 import { extractorSplit } from "./extractors";
@@ -234,7 +235,9 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const sortedExtractors = sortByExtensionOrder(extractors);
 
   const rules = cloneRuleEntries(getMerged("rules"));
-  const { rulesSize, rulesStaticMap, rulesDynamic } = indexRules(rules);
+  // Hooks receive usable indexes and may finish names or prefixes before the
+  // final ownership check below.
+  const { rulesSize, rulesStaticMap, rulesDynamic } = indexRules(rules, false);
 
   const autocompletes = sources.map((source) => ownValue<NonNullable<UserConfig<Theme>["autocomplete"]>>(source, "autocomplete"));
   const autocompleteValues = <T>(key: "templates" | "extractors"): T[] => autocompletes.flatMap((value) => toOwnArray<T>(ownValue<T | T[]>(value, key)));
@@ -288,21 +291,18 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const extendThemes = getMerged("extendTheme");
   for (const extendTheme of extendThemes) resolved.theme = extendTheme(resolved.theme, resolved) || resolved.theme;
 
-  let hasConfigResolvedHooks = false;
   for (const source of sources) {
     const hook = ownValue<UserConfig<Theme>["configResolved"]>(source, "configResolved");
     if (hook == null) continue;
-    hasConfigResolvedHooks = true;
     await hook(resolved);
   }
 
   // `configResolved` is explicitly allowed to modify the resolved config. Rules
   // have derived lookup tables, so refresh them after all hooks have run and clone
   // the final entries to keep hook-owned tuples/meta isolated from internal indexes.
-  if (hasConfigResolvedHooks) {
-    refreshRuleIndex(resolved);
-  }
+  refreshRuleIndex(resolved);
 
+  validateResolvedConfig(resolved);
   return resolved;
 }
 

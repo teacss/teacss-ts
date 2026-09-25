@@ -46,10 +46,10 @@ it("places an escaped legacy pseudo-element after later target conditions", () =
 it("preserves escaped pseudo-element spelling through token generation", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const token = String.raw`probe@.active:bef\ore@>span`;
+  const token = String.raw`probe:test@.active:bef\ore@>span`;
   const result = await generator.generate([token], { minify: true, preflights: false });
   expect([...result.matched]).toEqual([token]);
-  expect(result.css).toEqual(String.raw`.probe\@\.active\:bef\\ore\@\>span.active > span:bef\ore{color:red;}`);
+  expect(result.css).toEqual(String.raw`.probe\:test\@\.active\:bef\\ore\@\>span.active > span:bef\ore{color:red;}`);
 });

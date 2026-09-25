@@ -12,9 +12,9 @@ it("excludes inherited handlers exposed while copying a symbol callback result",
       return first;
     },
   });
-  const generator = await createGenerator({ rules: [[/^probe$/, () => ({ color: "red", [symbols.variants]: () => handlers })]] });
+  const generator = await createGenerator({ rules: [[/^probe:test$/, () => ({ color: "red", [symbols.variants]: () => handlers })]] });
 
-  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate("probe:test", { minify: true })).css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("excludes inherited handlers exposed while copying a symbol array", async () => {
@@ -27,16 +27,16 @@ it("excludes inherited handlers exposed while copying a symbol array", async () 
       return first;
     },
   });
-  const generator = await createGenerator({ rules: [[/^probe$/, () => ({ color: "red", [symbols.variants]: handlers })]] });
+  const generator = await createGenerator({ rules: [[/^probe:test$/, () => ({ color: "red", [symbols.variants]: handlers })]] });
 
-  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate("probe:test", { minify: true })).css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("passes only own handlers to a symbol callback when an earlier getter deletes a later slot", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^probe$/,
+        /^probe:test$/,
         (_match, context) => {
           const first: VariantHandler = {};
           const handlers = context.variantHandlers;
@@ -54,23 +54,23 @@ it("passes only own handlers to a symbol callback when an earlier getter deletes
     ],
   });
 
-  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate("probe:test", { minify: true })).css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("keeps the exported control-symbol table immutable", async () => {
   expect(Object.isFrozen(symbols)).toEqual(true);
   expect(Reflect.set(symbols, "body", "color")).toEqual(false);
 
-  const generator = await createGenerator({ rules: [["plain", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["plain:test", { color: "red" }]] });
 
-  expect((await generator.generate("plain", { minify: true, preflights: false })).css).toEqual(".plain{color:red;}");
+  expect((await generator.generate("plain:test", { minify: true, preflights: false })).css).toEqual(".plain\\:test{color:red;}");
 });
 
 it("preserves an explicitly empty selector from a control symbol", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        "hidden",
+        "hidden:test",
         [
           [symbols.selector, () => ""],
           ["color", "red"],
@@ -79,14 +79,14 @@ it("preserves an explicitly empty selector from a control symbol", async () => {
     ],
   });
 
-  expect((await generator.generate("hidden", { minify: true, preflights: false })).css).toEqual("");
+  expect((await generator.generate("hidden:test", { minify: true, preflights: false })).css).toEqual("");
 });
 
 it("shortcuts-no-merge", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color]) {
           yield {
             color,
@@ -97,7 +97,7 @@ it("shortcuts-no-merge", async () => {
         },
       ],
       [
-        /^bg-(.*)$/,
+        /^bg-(.*):test$/,
         function ([, color]) {
           return {
             "background-color": color,
@@ -105,7 +105,7 @@ it("shortcuts-no-merge", async () => {
         },
       ],
     ],
-    shortcuts: [["shortcut", "color-red bg-red"]],
+    shortcuts: [["shortcut", "color-red:test bg-red:test"]],
   });
   expect((await uno1.generate("shortcut")).css).toMatchInlineSnapshot(`
       "/* layer: shortcuts */
@@ -115,7 +115,7 @@ it("shortcuts-no-merge", async () => {
   const uno2 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color], ctx) {
           yield {
             color,
@@ -127,7 +127,7 @@ it("shortcuts-no-merge", async () => {
         },
       ],
       [
-        /^bg-(.*)$/,
+        /^bg-(.*):test$/,
         function ([, color]) {
           return {
             "background-color": color,
@@ -135,7 +135,7 @@ it("shortcuts-no-merge", async () => {
         },
       ],
     ],
-    shortcuts: [["shortcut", "color-red bg-red"]],
+    shortcuts: [["shortcut", "color-red:test bg-red:test"]],
   });
   expect((await uno2.generate("shortcut")).css).toMatchInlineSnapshot(`
       "/* layer: shortcuts */
@@ -148,7 +148,7 @@ it("variants", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color], ctx) {
           yield {
             color,
@@ -168,14 +168,14 @@ it("variants", async () => {
       ],
     ],
 
-    shortcuts: [["shortcut1", "color-red color-blue"]],
+    shortcuts: [["shortcut1", "color-red:test color-blue:test"]],
   });
 
-  expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
+  expect((await uno1.generate("color-red:test")).css).toMatchInlineSnapshot(`
       "/* layer: utilities */
-      .color-red{color:red;}
+      .color-red\\:test{color:red;}
       @supports (display: grid){
-      .color-red:hover{color:red;}
+      .color-red\\:test:hover{color:red;}
       }"
     `);
 
@@ -192,7 +192,7 @@ it("keeps sibling rule outputs conditioned when a symbol callback clears its han
   const generator = await createGenerator({
     rules: [
       [
-        "tone",
+        "tone:test",
         [
           { color: "red" },
           {
@@ -209,14 +209,14 @@ it("keeps sibling rule outputs conditioned when a symbol callback clears its han
     variants: [(matcher) => (matcher.endsWith("@hover") ? { matcher: matcher.slice(0, -6), selector: (selector) => `${selector}:hover` } : undefined)],
   });
 
-  expect((await generator.generate("tone@hover", { minify: true, preflights: false })).css).toEqual(".tone\\@hover:hover{color:red;}.tone\\@hover{color:green;}.tone\\@hover:hover{color:blue;}");
+  expect((await generator.generate("tone:test@hover", { minify: true, preflights: false })).css).toEqual(".tone\\:test\\@hover:hover{color:red;}.tone\\:test\\@hover{color:green;}.tone\\:test\\@hover:hover{color:blue;}");
 });
 
 it("keeps appended symbol handlers local to one dynamic output and its shortcut expansion", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^tone$/,
+        /^tone:test$/,
         function* () {
           yield {
             color: "red",
@@ -229,10 +229,10 @@ it("keeps appended symbol handlers local to one dynamic output and its shortcut 
         },
       ],
     ],
-    shortcuts: [["paint", "tone"]],
+    shortcuts: [["paint", "tone:test"]],
   });
 
-  expect((await generator.generate("tone", { minify: true, preflights: false })).css).toEqual(".tone:hover{color:red;}.tone{color:blue;}");
+  expect((await generator.generate("tone:test", { minify: true, preflights: false })).css).toEqual(".tone\\:test:hover{color:red;}.tone\\:test{color:blue;}");
   expect((await generator.generate("paint", { minify: true, preflights: false })).css).toEqual(".paint:hover{color:red;}.paint{color:blue;}");
 });
 
@@ -240,7 +240,7 @@ it("parent", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color], ctx) {
           yield {
             color,
@@ -258,14 +258,14 @@ it("parent", async () => {
       ],
     ],
   });
-  expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
+  expect((await uno1.generate("color-red:test")).css).toMatchInlineSnapshot(`
       "/* layer: utilities */
-      .color-red{color:red;}
+      .color-red\\:test{color:red;}
       @supports (display: flex){
-      .color-red{color:red;}
+      .color-red\\:test{color:red;}
       }
       @supports (display: grid){
-      .color-red{color:red;}
+      .color-red\\:test{color:red;}
       }"
     `);
 });
@@ -274,7 +274,7 @@ it("selector", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color], ctx) {
           yield {
             color,
@@ -287,10 +287,10 @@ it("selector", async () => {
       ],
     ],
   });
-  expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
+  expect((await uno1.generate("color-red:test")).css).toMatchInlineSnapshot(`
       "/* layer: utilities */
-      .color-red{color:red;}
-      .color-red:hover{color:lighten(red, 10%);}"
+      .color-red\\:test{color:red;}
+      .color-red\\:test:hover{color:lighten(red, 10%);}"
     `);
 });
 
@@ -298,7 +298,7 @@ it("layer", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color], ctx) {
           yield {
             color,
@@ -308,9 +308,9 @@ it("layer", async () => {
       ],
     ],
   });
-  expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
+  expect((await uno1.generate("color-red:test")).css).toMatchInlineSnapshot(`
       "/* layer: red */
-      .color-red{color:red;}"
+      .color-red\\:test{color:red;}"
     `);
 });
 
@@ -318,7 +318,7 @@ it("layer string", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* ([, color], ctx) {
           yield {
             color,
@@ -328,9 +328,9 @@ it("layer string", async () => {
       ],
     ],
   });
-  expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
+  expect((await uno1.generate("color-red:test")).css).toMatchInlineSnapshot(`
       "/* layer: custom-layer */
-      .color-red{color:red;}"
+      .color-red\\:test{color:red;}"
     `);
 });
 
@@ -338,7 +338,7 @@ it("sort", async () => {
   const uno1 = await createGenerator({
     rules: [
       [
-        /^color-(.*)$/,
+        /^color-(.*):test$/,
         function* (_, ctx) {
           yield {
             color: "green",
@@ -354,7 +354,7 @@ it("sort", async () => {
       ],
     ],
   });
-  expect((await uno1.generate("color-red")).css).toMatchInlineSnapshot(`
+  expect((await uno1.generate("color-red:test")).css).toMatchInlineSnapshot(`
       "/* layer: utilities */
       .b{color:red;}
       .a{color:green;}"
@@ -365,7 +365,7 @@ it("hoist static rule", async () => {
   const uno = await createGenerator({
     rules: [
       [
-        "foo",
+        "foo:test",
         [
           { color: "red" },
           {
@@ -377,12 +377,12 @@ it("hoist static rule", async () => {
       ],
     ],
   });
-  const { css } = await uno.generate("foo", { preflights: false });
+  const { css } = await uno.generate("foo:test", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .foo{color:red;}
+    .foo\\:test{color:red;}
     @media (min-width: 640px){
-    .foo:hover{color:blue;}
+    .foo\\:test:hover{color:blue;}
     }"
   `);
 });
@@ -397,7 +397,7 @@ it("custom css body with apply variants", async () => {
   const uno = await createGenerator({
     rules: [
       [
-        "foo",
+        "foo:test",
         [
           { color: "red" },
           {
@@ -421,10 +421,10 @@ it("custom css body with apply variants", async () => {
     ],
   });
 
-  expect((await uno.generate("hover:foo")).css).toMatchInlineSnapshot(`
+  expect((await uno.generate("hover:foo:test")).css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .hover\\:foo:hover{color:red;}
-    .hover\\:foo:hover{
+    .hover\\:foo\\:test:hover{color:red;}
+    .hover\\:foo\\:test:hover{
         color: blue;
         .bar {
           font-size: 1rem;

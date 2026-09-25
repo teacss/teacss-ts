@@ -203,9 +203,9 @@ describe("resolveConfig presets", () => {
   it("deduplicates preset names before enforce ordering", async () => {
     const config = await resolveConfig({
       presets: [
-        { name: "shared", enforce: "post", rules: [["first", { color: "red" }]] },
-        { name: "shared", enforce: "pre", rules: [["duplicate", { color: "blue" }]] },
-        { name: "__proto__", enforce: "pre", rules: [["prototype", { color: "green" }]] },
+        { name: "shared", enforce: "post", rules: [["first:test", { color: "red" }]] },
+        { name: "shared", enforce: "pre", rules: [["duplicate:test", { color: "blue" }]] },
+        { name: "__proto__", enforce: "pre", rules: [["prototype:test", { color: "green" }]] },
       ],
     });
 
@@ -213,7 +213,7 @@ describe("resolveConfig presets", () => {
       { name: "__proto__", enforce: "pre" },
       { name: "shared", enforce: "post" },
     ]);
-    expect(config.rules.map(([matcher]) => matcher)).toEqual(["prototype", "first"]);
+    expect(config.rules.map(([matcher]) => matcher)).toEqual(["prototype:test", "first:test"]);
   });
 
   it("uses singleton options from presets while keeping user config precedence", async () => {
@@ -247,14 +247,14 @@ describe("resolveConfig presets", () => {
     try {
       Object.defineProperty(Array.prototype, "0", {
         configurable: true,
-        value: { name: "inherited-preset", rules: [["inherited-preset-rule", { color: "red" }]] },
+        value: { name: "inherited-preset", rules: [["inherited-preset-rule:test", { color: "red" }]] },
         writable: true,
       });
       presetConfig = await resolveConfig({ presets: sparsePresets });
 
       Object.defineProperty(Array.prototype, "0", {
         configurable: true,
-        value: ["inherited-rule", { color: "blue" }],
+        value: ["inherited-rule:test", { color: "blue" }],
         writable: true,
       });
       ruleConfig = await resolveConfig({ rules: sparseRules });
@@ -277,7 +277,7 @@ describe("resolveConfig presets", () => {
     try {
       Object.defineProperty(Array.prototype, "0", {
         configurable: true,
-        value: "injected",
+        value: "injected:test",
         writable: true,
       });
       Object.defineProperty(Array.prototype, "1", {
@@ -364,7 +364,7 @@ describe("mergeConfigs", () => {
   });
 
   it("treats explicit undefined top-level values as omitted", async () => {
-    const rule: Rule = ["kept", { color: "red" }];
+    const rule: Rule = ["kept:test", { color: "red" }];
     const config = await resolveConfig(
       mergeConfigs([
         { rules: [rule], details: true },
@@ -372,7 +372,7 @@ describe("mergeConfigs", () => {
       ]),
     );
 
-    expect(config.rules.map(([matcher]) => matcher)).toEqual(["kept"]);
+    expect(config.rules.map(([matcher]) => matcher)).toEqual(["kept:test"]);
     expect(config.details).toEqual(true);
   });
 
@@ -390,7 +390,7 @@ describe("mergeConfigs", () => {
       });
       Object.defineProperty(Object.prototype, "content", {
         configurable: true,
-        value: { inline: ["injected"] },
+        value: { inline: ["injected:test"] },
         writable: true,
       });
       Object.defineProperty(Object.prototype, "theme", {
@@ -493,12 +493,12 @@ describe("mergeConfigs", () => {
 
 describe("resolveConfig input isolation", () => {
   it("does not write indexes or preset metadata into caller-owned rules", async () => {
-    const rule: Rule = ["token", { color: "red" }];
+    const rule: Rule = ["token:test", { color: "red" }];
     const preset: Preset = { name: "isolated", prefix: "x-", layer: "components", rules: [rule] };
 
     const config = await resolveConfig({ presets: [preset] });
 
-    expect(rule).toEqual(["token", { color: "red" }]);
+    expect(rule).toEqual(["token:test", { color: "red" }]);
     expect(config.rules[0][2]).toEqual({ prefix: ["x-"], layer: "components", __index: 0 });
   });
 
@@ -508,15 +508,15 @@ describe("resolveConfig input isolation", () => {
     const presetPrefix = ["preset-"];
     const generator = await createGenerator({
       rules: [
-        ["direct", { color: "red" }, { prefix: rulePrefix }],
-        ["base", { color: "blue" }],
+        ["direct:test", { color: "red" }, { prefix: rulePrefix }],
+        ["base:test", { color: "blue" }],
       ],
-      shortcuts: [["combo", "base", { prefix: shortcutPrefix }]],
+      shortcuts: [["combo", "base:test", { prefix: shortcutPrefix }]],
       presets: [
         {
           name: "prefixed",
           prefix: presetPrefix,
-          rules: [["owned", { color: "green" }]],
+          rules: [["owned:test", { color: "green" }]],
         },
       ],
     });
@@ -525,16 +525,16 @@ describe("resolveConfig input isolation", () => {
     shortcutPrefix[0] = "changed-shortcut-";
     presetPrefix[0] = "changed-preset-";
 
-    expect(generator.config.rules.find(([matcher]) => matcher === "direct")?.[2]?.prefix).toEqual(["rule-"]);
+    expect(generator.config.rules.find(([matcher]) => matcher === "direct:test")?.[2]?.prefix).toEqual(["rule-"]);
     expect(generator.config.shortcuts.find(([matcher]) => matcher === "combo")?.[2]?.prefix).toEqual(["shortcut-"]);
     expect(generator.config.presets.find(({ name }) => name === "prefixed")?.prefix).toEqual(["preset-"]);
 
-    const result = await generator.generate(["rule-direct", "changed-rule-direct", "shortcut-combo", "changed-shortcut-combo", "preset-owned", "changed-preset-owned"], {
+    const result = await generator.generate(["rule-direct:test", "changed-rule-direct:test", "shortcut-combo", "changed-shortcut-combo", "preset-owned:test", "changed-preset-owned:test"], {
       minify: true,
       preflights: false,
     });
 
-    expect(result.matched).toEqual(new Set(["rule-direct", "shortcut-combo", "preset-owned"]));
+    expect(result.matched).toEqual(new Set(["rule-direct:test", "shortcut-combo", "preset-owned:test"]));
     expect(result.css).toContain(".rule-direct");
     expect(result.css).toContain(".shortcut-combo");
     expect(result.css).toContain(".preset-owned");
@@ -543,7 +543,7 @@ describe("resolveConfig input isolation", () => {
   it("does not resolve config fields inherited through an own __proto__ key", async () => {
     const input = Object.create(null);
     Reflect.set(input, "__proto__", {
-      presets: [{ name: "inherited", rules: [["inherited", { color: "red" }]] }],
+      presets: [{ name: "inherited", rules: [["inherited:test", { color: "red" }]] }],
     });
 
     const config = await resolveConfig(input);
@@ -556,7 +556,7 @@ describe("resolveConfig input isolation", () => {
   it("does not resolve fields inherited from Object.prototype", async () => {
     const previous = Object.getOwnPropertyDescriptor(Object.prototype, "rules");
     Object.defineProperty(Object.prototype, "rules", {
-      value: [["injected", { color: "red" }]],
+      value: [["injected:test", { color: "red" }]],
       configurable: true,
       writable: true,
     });
@@ -652,7 +652,7 @@ describe("resolveConfig input isolation", () => {
     try {
       await resolveConfig<Theme & { user: string }>({
         presets: [{ name: "class-theme", theme: new Theme() as Theme & { user: string } }],
-        theme: { user: "user" } as Theme & { user: string },
+        theme: { user: "user:test" } as Theme & { user: string },
       });
     } catch (error) {
       message = error instanceof Error ? error.message : String(error);
@@ -672,10 +672,10 @@ describe("resolveConfig input isolation", () => {
 
     const config = await resolveConfig<{ user: string }>({
       presets: [{ name: "class-theme", theme: new Theme() as unknown as { user: string } }],
-      theme: { $reset: true, user: "user" } as unknown as { user: string },
+      theme: { $reset: true, user: "user:test" } as unknown as { user: string },
     });
 
-    expect(config.theme).toEqual({ user: "user" });
+    expect(config.theme).toEqual({ user: "user:test" });
     expect(config.theme instanceof Theme).toEqual(false);
   });
 });
@@ -692,7 +692,7 @@ describe("resolveConfig hooks", () => {
       release = resolve;
     });
     const pending = resolveConfig({
-      rules: [["before", { color: "red" }]],
+      rules: [["before:test", { color: "red" }]],
       presets: [
         {
           name: "first",
@@ -701,7 +701,7 @@ describe("resolveConfig hooks", () => {
             enter();
             await gate;
             config.rules = [
-              ["after", { color: "blue" }],
+              ["after:test", { color: "blue" }],
               [/^tone:(.+)$/, ([, color]) => ({ color })],
             ];
             events.push("first:end");
@@ -717,7 +717,7 @@ describe("resolveConfig hooks", () => {
       async configResolved(config) {
         await Promise.resolve();
         events.push(`user:${config.rules[0][0]}`);
-        config.rules = [...config.rules, ["user", { display: "block" }]];
+        config.rules = [...config.rules, ["user:test", { display: "block" }]];
       },
     });
     await started;
@@ -726,8 +726,8 @@ describe("resolveConfig hooks", () => {
     const config = await pending;
 
     expect(beforeRelease).toEqual(["first:start"]);
-    expect(events).toEqual(["first:start", "first:end", "second:after", "user:after"]);
-    expect(Object.keys(config.rulesStaticMap)).toEqual(["after", "user"]);
+    expect(events).toEqual(["first:start", "first:end", "second:after:test", "user:after:test"]);
+    expect(Object.keys(config.rulesStaticMap)).toEqual(["after:test", "user:test"]);
     expect(config.rulesDynamic[0][0].source).toEqual("^tone:(.+)$");
     expect(config.rulesSize).toEqual(3);
   });
@@ -740,7 +740,7 @@ describe("resolveConfig hooks", () => {
     const outcome = await resolveConfig({
       presets: [{ name: "failed", configResolved: () => rejected }],
       configResolved() {
-        events.push("user");
+        events.push("user:test");
       },
     }).then(
       () => undefined,
@@ -754,31 +754,31 @@ describe("resolveConfig hooks", () => {
   it("keeps synchronous hooks with ignored return values compatible", async () => {
     const counts: number[] = [];
     const config = await resolveConfig({
-      rules: [["added", { color: "red" }]],
+      rules: [["added:test", { color: "red" }]],
       configResolved: (config) => counts.push(config.rules.length),
     });
 
     expect(counts).toEqual([1]);
-    expect(config.rulesStaticMap.added?.[1]).toEqual({ color: "red" });
+    expect(config.rulesStaticMap["added:test"]?.[1]).toEqual({ color: "red" });
   });
 
   it("rebuilds rule lookups after configResolved replaces rules", async () => {
     const replacementRules: Rule[] = [
-      ["after", { color: "blue" }],
-      [/^after:(.+)$/, ([, color]) => ({ color })],
+      ["after:test", { color: "blue" }],
+      [/^after-color:(.+)$/, ([, color]) => ({ color })],
     ];
     const generator = await createGenerator({
-      rules: [["before", { color: "red" }]],
+      rules: [["before:test", { color: "red" }]],
       configResolved(config) {
         config.rules = replacementRules;
       },
     });
 
-    expect(await generator.parseToken("before")).toEqual(undefined);
-    expect((await generator.parseToken("after"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
-    expect((await generator.parseToken("after:green"))?.map((utility) => utility[2])).toEqual(["color:green;"]);
+    expect(await generator.parseToken("before:test")).toEqual(undefined);
+    expect((await generator.parseToken("after:test"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+    expect((await generator.parseToken("after-color:green"))?.map((utility) => utility[2])).toEqual(["color:green;"]);
     expect(generator.config.rulesSize).toEqual(2);
-    expect(replacementRules[0]).toEqual(["after", { color: "blue" }]);
+    expect(replacementRules[0]).toEqual(["after:test", { color: "blue" }]);
   });
 });
 

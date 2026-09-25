@@ -41,11 +41,11 @@ test("offers nothing when a variant consumed the whole token", async () => {
 test("locates processed utilities with regular-expression metacharacters literally", async () => {
   const autocomplete = createAutocomplete(
     await createGenerator({
-      rules: [["literal.[value", { value: "matched" }]],
+      rules: [["literal:.[value", { value: "matched" }]],
     }),
   );
 
-  expect(await autocomplete.suggest("literal.[")).toEqual(["literal.[value"]);
+  expect(await autocomplete.suggest("literal:.[")).toEqual(["literal:.[value"]);
 });
 
 test("completes an unquoted class attribute value", async () => {
@@ -83,7 +83,7 @@ test("filters a conditioned suggestion when the complete token is blocked", asyn
   expect(await autocomplete.suggest("p:@hover")).toEqual([]);
 });
 
-test("filters a conditioned suggestion when its bare utility is blocked", async () => {
+test("filters a conditioned suggestion when its unconditioned utility is blocked", async () => {
   const generator = await createGenerator({
     blocklist: ["p:4"],
     rules: [["p:4", { padding: "1rem" }]],
@@ -601,14 +601,14 @@ test("caps and deduplicates prefix suggestions across variant branches", async (
 test("keeps source order for an allowed empty fuzzy query", async () => {
   const generator = await createGenerator({
     rules: [
-      ["longer", { value: "longer" }],
-      ["x", { value: "x" }],
-      ["mid", { value: "mid" }],
+      ["value:longer", { value: "value:longer" }],
+      ["value:x", { value: "value:x" }],
+      ["value:mid", { value: "value:mid" }],
     ],
   });
   const autocomplete = createAutocomplete(generator, { matchType: "fuzzy" });
 
-  expect(await autocomplete.suggest("", true)).toEqual(["longer", "x", "mid"]);
+  expect(await autocomplete.suggest("", true)).toEqual(["value:longer", "value:x", "value:mid"]);
 });
 
 test("keeps single-character fuzzy parsed suggestions prefix-only", async () => {
@@ -840,7 +840,7 @@ test("recovers late function candidates without sending the full source to fuzzy
 }, 10_000);
 
 test("bounds long-query work for function candidates", async () => {
-  const values = Array.from({ length: 400 }, (_, index) => `x${"a".repeat(3_995)}${index.toString().padStart(4, "0")}`);
+  const values = Array.from({ length: 400 }, (_, index) => `x:${"a".repeat(3_994)}${index.toString().padStart(4, "0")}`);
   const generator = await createGenerator({
     autocomplete: {
       templates: [() => values],
@@ -871,13 +871,13 @@ test("keeps static fuzzy semantics independent of index position", async () => {
   const noise = Array.from({ length: 15_001 }, (_, index): Rule => [`other:${index}`, { value: `${index}` }]);
   const early = createAutocomplete(
     await createGenerator({
-      rules: [["ab", { value: "early" }], ...noise],
+      rules: [["a:b", { value: "early" }], ...noise],
     }),
     { matchType: "fuzzy" },
   );
   const late = createAutocomplete(
     await createGenerator({
-      rules: [...noise, ["ab", { value: "late" }]],
+      rules: [...noise, ["a:b", { value: "late" }]],
     }),
     { matchType: "fuzzy" },
   );
@@ -887,7 +887,7 @@ test("keeps static fuzzy semantics independent of index position", async () => {
 }, 10_000);
 
 test("bounds long-query work in the stable static index", async () => {
-  const rules = Array.from({ length: 150 }, (_, index): Rule => [`x${"a".repeat(3_995)}${index.toString().padStart(4, "0")}`, { value: `${index}` }]);
+  const rules = Array.from({ length: 150 }, (_, index): Rule => [`x:${"a".repeat(3_994)}${index.toString().padStart(4, "0")}`, { value: `${index}` }]);
   const autocomplete = createAutocomplete(await createGenerator({ rules }), { matchType: "fuzzy" });
   const startedAt = performance.now();
 

@@ -1,6 +1,7 @@
 import type { ExtractorContext, HighlightAnnotation, TeacssGenerator } from "@teacss/core";
 import { escapeRegExp, isAttributifySelector } from "@teacss/core";
 import MagicString from "magic-string";
+import { getContextAttributeRanges } from "./context-attributes";
 
 const splitWithVariantGroupMatcher = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
 const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{0,64}?['"]\]\]?[\w:@-]{0,64}/g;
@@ -274,6 +275,8 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
   const literalFallbacks = new Set<string>();
 
   const includeRanges: [number, number][] = [];
+  const contextRanges = getContextAttributeRanges(code);
+  code = maskRanges(code, contextRanges);
 
   if (options.excludeRanges) code = maskRanges(code, options.excludeRanges);
 
@@ -374,6 +377,7 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   const seen = new Set<string>();
   return result
+    .filter(([start, end]) => !contextRanges.some(([excludedStart, excludedEnd]) => start < excludedEnd && end > excludedStart))
     .filter(([start, end]) => containsRange(includeRangeIndex, start, end))
     .filter(([start, end, text]) => {
       const key = `${start}:${end}:${text}`;

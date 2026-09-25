@@ -37,8 +37,8 @@ it("does not overwrite authored placeholders while protecting Unicode characters
 });
 
 it("generates the same Unicode part from quoted and unquoted HTML as explicit tokens", async () => {
-  const generator = await createGenerator({ variants: [createConditionVariant([])], rules: [["probe", { color: "red" }]] });
-  const token = "probe@::part(\u00a0)::before";
+  const generator = await createGenerator({ variants: [createConditionVariant([])], rules: [["probe:test", { color: "red" }]] });
+  const token = "probe:test@::part( )::before";
   const explicit = await generator.generate([token], { minify: true, preflights: false });
   const quoted = await generator.generate(`<div class="${token}"></div>`, { minify: true, preflights: false });
   const unquoted = await generator.generate(`<div class=${token}></div>`, { minify: true, preflights: false });
@@ -46,5 +46,5 @@ it("generates the same Unicode part from quoted and unquoted HTML as explicit to
   expect(quoted.css).toEqual(explicit.css);
   expect([...unquoted.matched]).toEqual([token]);
   expect(unquoted.css).toEqual(explicit.css);
-  await expect(generator.generate('<div class="probe@::part(tab)\u00a0::before"></div>', { minify: true, preflights: false })).rejects.toThrow(/at most one pseudo-element/);
+  await expect(generator.generate('<div class="probe:test@::part(tab) ::before"></div>', { minify: true, preflights: false })).rejects.toThrow(/at most one pseudo-element/);
 });

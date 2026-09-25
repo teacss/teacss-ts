@@ -69,7 +69,7 @@ const targetCompareClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] gr
 const targetCompareCardClassName = "min-w:0 d:grid align-content:start gap:[6px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const targetCompareTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
 const guardrailListClassName = "m:0 p-l:[18px] d:grid gap:[4px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const relationDemoClassName = "group d:grid gap:3x min-w:0 p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_2%,transparent)]";
+const relationDemoClassName = "d:grid gap:3x min-w:0 p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_2%,transparent)]";
 const relationIntroClassName = "d:grid gap:[3px] min-w:0";
 const relationHeadingClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
 const relationDescriptionClassName = "m:0 max-w:[68ch] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -125,8 +125,8 @@ const directionRows = entriesToRows(
   "prefix",
 );
 const modeRows: Row[] = [
-  { token: "@dark", out: ".dark &", effect: "prefix", note: "class-triggered; OS preference via @os-dark" },
-  { token: "@light", out: ".light &", effect: "prefix" },
+  { token: "@dark", out: "dark region", effect: "target", note: "final styled element; OS preference via @os-dark" },
+  { token: "@light", out: "light region", effect: "target" },
 ];
 const mediaRows = entriesToRows(
   MEDIA_FEATURES,
@@ -149,13 +149,13 @@ const containerRows: Row[] = [
 
 // ── pattern-based rows (representative) ─────────────────────────────────────
 const relationRows: Row[] = [
-  { token: "@group-hover", out: ".group:hover &", effect: "prefix", note: "any ancestor .group state" },
-  { token: "@group-hover/card", out: ".group\\/card:hover &", effect: "prefix", note: "named group" },
-  { token: "@group-has-[a]", out: ".group:has(a) &", effect: "prefix" },
-  { token: "@group-aria-checked", out: '.group[aria-checked="true"] &', effect: "prefix" },
-  { token: "@group-data-active", out: ".group[data-active] &", effect: "prefix" },
-  { token: "@peer-checked", out: ".peer:checked ~ &", effect: "prefix", note: "preceding sibling .peer" },
-  { token: "@peer-aria-[expanded=true]", out: '.peer[aria-expanded="true"] ~ &', effect: "prefix" },
+  { token: "@group-hover", out: "[data-group]:hover &", effect: "prefix", note: "any ancestor [data-group] state" },
+  { token: "@group-hover/card", out: '[data-group~="card"]:hover &', effect: "prefix", note: "named group" },
+  { token: "@group-has-[a]", out: "[data-group]:has(a) &", effect: "prefix" },
+  { token: "@group-aria-checked", out: '[data-group][aria-checked="true"] &', effect: "prefix" },
+  { token: "@group-data-active", out: "[data-group][data-active] &", effect: "prefix" },
+  { token: "@peer-checked", out: "[data-peer]:checked ~ &", effect: "prefix", note: "preceding sibling [data-peer]" },
+  { token: "@peer-aria-[expanded=true]", out: '[data-peer][aria-expanded="true"] ~ &', effect: "prefix" },
   { token: "@in-focus", out: ":where(:focus) &", effect: "prefix", note: "marker-less ancestor" },
   { token: "@in-aria-checked", out: ':where([aria-checked="true"]) &', effect: "prefix" },
 ];
@@ -247,12 +247,12 @@ const COMBINING_REFERENCE: ReferenceSection = {
 };
 
 const WALKTHROUGH_TOKEN = "bg-color:red-500@group-hover@hover@md";
-const WALKTHROUGH_CSS = "@media (min-width: 1024px){.group:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
-const WALKTHROUGH_DISPLAY_CSS = ["@media (min-width: 1024px) {", "  .group:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover {", "    background-color: var(--color-red-500);", "  }", "}"].join("\n");
+const WALKTHROUGH_CSS = "@media (min-width: 1024px){[data-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
+const WALKTHROUGH_DISPLAY_CSS = ["@media (min-width: 1024px) {", "  [data-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover {", "    background-color: var(--color-red-500);", "  }", "}"].join("\n");
 
 const anatomyLegend = [
   { label: "declaration", value: "bg-color:red-500", copy: "The rule matcher receives this body." },
-  { label: "selector condition", value: "@group-hover", copy: "A relation to an ancestor .group." },
+  { label: "selector condition", value: "@group-hover", copy: "A relation to an ancestor [data-group]." },
   { label: "pseudo-class", value: "@hover", copy: "The :hover state on the subject." },
   { label: "query condition", value: "@md", copy: "A viewport query around the rule." },
 ] as const;
@@ -260,7 +260,7 @@ const anatomyLegend = [
 const conditionFamilies = [
   { id: "pseudo-class", title: "Pseudo-classes", token: "@hover", output: "&:hover", copy: "Named and functional states on the classed subject, such as @disabled and @nth-[2n+1]." },
   { id: "pseudo-element", title: "Pseudo-elements", token: "@::before", output: "&::before", copy: "A ::pseudo-element on the final styled element. A token may contain at most one." },
-  { id: "selector", title: "Selector conditions", token: "@group-hover", output: ".group:hover &", copy: "Subject attributes, relations, modes, directions, targets, and arbitrary selectors." },
+  { id: "selector", title: "Selector conditions", token: "@group-hover", output: "[data-group]:hover &", copy: "Subject attributes, relations, modes, directions, targets, and arbitrary selectors." },
   { id: "query", title: "Query & at-rule conditions", token: "@md", output: "@media (…) { & }", copy: "Media, viewport, and container queries plus explicit at-rule wrappers around the rule." },
 ] as const;
 
@@ -355,7 +355,7 @@ function ConditionResolution() {
         </div>
         <div className={resolutionCardClassName} data-condition-resolution-role="prefix">
           <span className={resolutionLabelClassName}>prefix</span>
-          <code className={resolutionCodeClassName}>.group:hover </code>
+          <code className={resolutionCodeClassName}>[data-group]:hover </code>
         </div>
         <div className={resolutionCardClassName} data-condition-resolution-role="suffix">
           <span className={resolutionLabelClassName}>suffix</span>
@@ -365,8 +365,8 @@ function ConditionResolution() {
       <p className={teachingCopyClassName}>
         The escaped full token remains the classed subject. Prefix, suffix, target, pseudo-element, and parent are generated CSS roles—not condition categories. They assemble as context prefix → subject → subject suffix → target → pseudo-element, then parent at-rules wrap the result.
       </p>
-      <p className={normalizedSelectorClassName} data-condition-normalized-selector=".group:hover &:hover">
-        normalized selector · <code>.group:hover &amp;:hover</code>
+      <p className={normalizedSelectorClassName} data-condition-normalized-selector="[data-group]:hover &:hover">
+        normalized selector · <code>[data-group]:hover &amp;:hover</code>
       </p>
       <pre className={generatedCssClassName} data-condition-generated-css={WALKTHROUGH_CSS}>
         <code>
@@ -471,7 +471,7 @@ function RelationConditionDemo() {
   const [active, setActive] = useState(false);
 
   return (
-    <section className={relationDemoClassName} data-active={active ? "" : undefined} data-condition-relation-state={active ? "active" : "inactive"} aria-labelledby="condition-relation-heading" aria-describedby="condition-relation-description">
+    <section className={relationDemoClassName} data-group="" data-active={active ? "" : undefined} data-condition-relation-state={active ? "active" : "inactive"} aria-labelledby="condition-relation-heading" aria-describedby="condition-relation-description">
       <div className={relationIntroClassName}>
         <h5 id="condition-relation-heading" className={relationHeadingClassName}>
           Ancestor state controls a descendant
@@ -487,7 +487,7 @@ function RelationConditionDemo() {
         </div>
         <div className={relationSyntaxItemClassName}>
           <span className={familyMappingLabelClassName}>CSS context</span>
-          <code className={familyCardCodeClassName}>.group[data-active] &amp;</code>
+          <code className={familyCardCodeClassName}>[data-group][data-active] &amp;</code>
         </div>
       </div>
       <div className={relationControlsClassName}>
@@ -495,7 +495,7 @@ function RelationConditionDemo() {
           {active ? "Remove data-active" : "Add data-active"}
         </button>
         <span id="condition-relation-status" className={relationStatusClassName} aria-live="polite">
-          {active ? "Context matches: .group[data-active]" : "Context does not match yet"}
+          {active ? "Context matches: [data-group][data-active]" : "Context does not match yet"}
         </span>
       </div>
       <section id="condition-relation-result" className={relationResultClassName} aria-labelledby="condition-relation-result-title">

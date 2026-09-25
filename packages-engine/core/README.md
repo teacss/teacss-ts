@@ -37,6 +37,21 @@ the property and value; the optional third slot is available to custom
 processors. The default extractor supports quoted and valid unquoted HTML class
 attributes, along with JavaScript, TypeScript, JSX, TSX, and MDX source.
 
+## Rule and shortcut names
+
+Ordinary rules require declaration-shaped inputs (`property:value`). Static rule
+names, including their configured prefix, are validated when indexes are built;
+bare names throw `TypeError`. Dynamic rules receive only declaration inputs.
+Preprocessors, variants, `internal` metadata, and output aliases do not bypass
+this boundary.
+
+Register bare compositions through `shortcuts`. Shortcut leaves may be other
+shortcuts, declarations, or inline CSS objects. A registered prefixed shortcut
+can complete its own stripped leaves with its matched prefix; public helper
+arguments or edited expansion lists cannot grant that ownership. The parser
+itself remains vocabulary-neutral, and arbitrary application class names remain
+unmatched without warnings.
+
 ## Generation
 
 `generate()` accepts tokens and configured safelist entries. Safelists support

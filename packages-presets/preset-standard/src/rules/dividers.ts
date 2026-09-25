@@ -84,12 +84,4 @@ export const dividers: Rule<Theme>[] = [
     },
     { autocomplete: ["divide-(x|y)-width:<num>"] },
   ],
-  [
-    /^divide-([xy])$/,
-    ([, axis]: RegExpMatchArray, { symbols }: RuleContext<Theme>) => {
-      if (axis !== "x" && axis !== "y") return;
-      return divideWidth(axis, "1px", symbols.selector);
-    },
-    { autocomplete: ["divide-(x|y)"] },
-  ],
 ];

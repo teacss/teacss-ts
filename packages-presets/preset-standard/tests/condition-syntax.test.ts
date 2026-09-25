@@ -53,8 +53,8 @@ describe("trailing condition syntax", () => {
   assertRule("content:normal@::before", ".content\\:normal\\@\\:\\:before::before{content:normal;}");
   assertRule("cursor:pointer@nth-[2n+1]", ".cursor\\:pointer\\@nth-\\[2n\\+1\\]:nth-child(2n+1){cursor:pointer;}");
   assertRule("cursor:pointer@!hover", ".cursor\\:pointer\\@\\!hover:not(:hover){cursor:pointer;}");
-  assertRule("cursor:pointer@group-hover", ".group:hover .cursor\\:pointer\\@group-hover{cursor:pointer;}");
-  assertRule("cursor:pointer@peer-checked", ".peer:checked ~ .cursor\\:pointer\\@peer-checked{cursor:pointer;}");
+  assertRule("cursor:pointer@group-hover", "[data-group]:hover .cursor\\:pointer\\@group-hover{cursor:pointer;}");
+  assertRule("cursor:pointer@peer-checked", "[data-peer]:checked ~ .cursor\\:pointer\\@peer-checked{cursor:pointer;}");
   assertRule("cursor:pointer@::part(header)", ".cursor\\:pointer\\@\\:\\:part\\(header\\)::part(header){cursor:pointer;}");
   assertRule("cursor:pointer@!group-hover", "");
   assertRule("cursor:pointer@!rtl", "");

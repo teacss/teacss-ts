@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Status: implemented, workspace version 0.5.2, pre-1.0.
+Status: implemented, workspace version 0.6.0, pre-1.0.
 
 TeaCSS turns class tokens and a CSS entry into generated CSS. Its declaration-like
 syntax makes output predictable for developers and language models. Runtime
@@ -58,7 +58,7 @@ Standard vocabulary is not hard-coded into Core.
 ### Token shape and values
 
 ```text
-(property:value | keyword)[!](@condition)*
+(property:value | shortcut)[!](@condition)*
 ```
 
 - Use colon syntax: `p:4`, not `p-4`. Negative values follow the colon: `m:-2`.
@@ -77,11 +77,21 @@ Bare names are reserved for shortcuts. Atomic rules require `property:value`,
 including activation and toggle behavior. Parser `keyword` is a lexical category,
 not proof that a name belongs to a shortcut.
 
-Standard currently retains non-shortcut exceptions: generated-mask activators,
-`divide-x` / `divide-y`, `space-*-reverse`, and declared `theme-<name>` variants.
-They remain supported pending the [migration spec](../specs/bare-names-shortcuts-only.md).
-Standard owns no shortcuts. Application `@shortcut`, Core `shortcuts`, and
-Official's shortcut catalogue provide bare composition names.
+Standard owns no shortcuts. Application `@shortcut`, Core `shortcuts`, Official's
+catalogue, and generated `css-*` shortcuts supply registered compositions.
+Ordinary rule input and its effective matcher must both contain a top-level
+colon (`keyword === false`). Static bare effective names throw `TypeError` after
+configuration hooks and on live index rebuilds; dynamic bare names never reach
+the rule handler. Hooks cannot turn an unregistered bare input into an ordinary
+utility. Only an unchanged, registered shortcut expansion carries internal prefix
+access; caller-created expansion arrays and contexts cannot grant that access.
+
+Activators use explicit values: `space-{x,y,a,c}-reverse:on` and
+`mask-g-{linear,radial,conic}:on` accept only `on`. Dividers use
+`divide-x-width:1` / `divide-y-width:1`. Theme, mode, group, and peer markers live
+in DOM attributes. Retired tokens emit no CSS and receive no built-in aliases.
+Rule helpers reject bare names, `false` prefixes/names, `bareExclude`, and empty
+enum values; `makeShorthandRules` is not exported.
 
 ### Conditions
 
@@ -156,7 +166,8 @@ records. Named variants override values already declared by a preset or base
 colors.
 
 Configuration resolution awaits `configResolved` hooks in preset order, then
-the user hook, before rebuilding rule indexes.
+the user hook, before final validation and rebuilding rule indexes. Invalid prepared commits or
+reloads retain the active configuration.
 
 ### 2. Collect configuration and source tokens
 
@@ -199,7 +210,8 @@ an error, and rule metadata `noScope` bypasses it.
 `@teacss/directives` implements `@apply`, `@screen`, `theme()`, and `icon()`.
 Applied utilities carry their on-demand theme dependencies into the consuming
 stylesheet. In CSS Modules, those preflights remain global while authored
-component selectors stay local.
+component selectors stay local. Generated `@scope` roots and limits, including
+configured mode aliases, remain global in CSS Modules.
 
 ### 4. Publish current results and diagnostics
 
@@ -234,9 +246,9 @@ preflight, completion data, and merge footprints.
   for Safari/VoiceOver. Palette and global motion remain application concerns.
 - **Preflight options:** `"on-demand"` keeps the reset and emits referenced
   variable dependencies; `false` disables both reset and variables.
-- **Named themes:** declared `theme-<name>` classes select zero-specificity
-  variable scopes. Nested variants and modes rebind dependent semantic aliases;
-  on-demand output retains the referenced closure. Undeclared variants do not match.
+- **Theme and mode:** `data-theme` and `data-mode` select a shared local region;
+  see [DOM context](#dom-context) below. Preflight emits complete variable maps
+  and rebinds aliases at every region and configured declaration point.
 - **Child-targeting utilities:** `space-*` and `divide-*` apply subject conditions
   to the container and declarations to its children. `space-x:2@hover` responds
   to hovering the container.
@@ -247,6 +259,85 @@ See the [Standard reference](../../packages-presets/preset-standard/README.md)
 and [property index](../../skills/teacss/references/properties/index.md) for
 accepted names and values.
 
+### DOM context
+
+Any `data-theme`, `data-mode`, or configured mode alias starts a region for both
+theme and mode. Resolve that root's own selections, filling each omitted dimension
+from the document's `<html>`. Plain descendants inherit the pair until the next
+region. A new region ignores intermediate regions when completing its pair.
+
+```html
+<html data-theme="ocean" data-mode="dark">
+  <body>
+    <section data-theme="forest" data-mode="light">
+      <p>Forest / light</p>
+      <article data-mode="light">Ocean / light</article>
+      <aside data-theme="desert">Desert / dark</aside>
+    </section>
+  </body>
+</html>
+```
+
+Empty or unknown attribute values explicitly select no named theme or mode.
+They create boundaries and are not omissions. Missing values on `<html>` have
+the same neutral identity. Root updates refresh omitted dimensions. Removing one
+marker recomputes a remaining region; removing the last marker or alias rejoins
+the enclosing region. Applications update attributes; TeaCSS adds no DOM resolver.
+
+**Modes.** `@dark` / `@light` use the final styled target's region; pseudo-elements
+use their originating element. A local region blocks ineligible outer mode rules,
+including important ones. Repeated mode conditions are idempotent; contradictory
+modes cannot match; negated modes are unsupported. `@os-dark` / `@os-light` are
+independent media queries. Custom modes affect variables without adding conditions.
+
+`modeSelectors.dark/light` are optional additional region markers. There are no
+implicit `.dark` / `.light` aliases. An explicit `data-mode` wins; without it,
+exactly one alias selects its mode and both aliases select neutral. Complex
+selectors and lists keep their element-matching meaning. Mode guard specificity
+is always `0,1,0`, independent of alias specificity.
+
+**Variables.** Each region gets the following complete mapping:
+
+```text
+global base → global selected-mode values
+→ selected theme base → selected theme selected-mode values
+```
+
+A partial local theme falls back to global configuration under the selected mode,
+without inheriting values from other named themes. `defaultMode` identifies the
+base palette; `modes[defaultMode]` overrides are ignored. Missing keys from the
+union of configured themes and modes are assigned `initial`, enabling consumer
+`var()` fallbacks. Dependent aliases are redeclared, preserving references to
+application variables. Managed keys include colors, scales, and `preflightBase`.
+Other application properties and ordinary CSS inheritance remain intact.
+
+Generated CSS uses `@scope` with explicit region limits and direct variable maps;
+identical maps share one block. Theme scopes have zero specificity.
+Ordinary selector dependency rules with invalid internal custom properties keep
+scope matching current across browser style caches. Each marker/value/alias has
+separate root and descendant dependencies so optimization preserves invalidation.
+These helpers remain available for mode utilities when preflight is disabled;
+they do not supply theme values. `preflightRoot`
+keeps its string/list selectors and authored specificity as additional declaration
+points: each point evaluates its existing region's mapping in its local variable
+context. It creates no region and does not replace `<html>`. On-demand mode keeps
+the closure of referenced variables across all pairs, including resets; disabling
+preflight leaves mode conditions available.
+
+**Names.** Programmatic theme/mode names are exact literal strings, including
+spaces, punctuation, and escapes. Empty names, NUL, and unpaired surrogates throw
+`TypeError` during resolution, prepared commit, or generation that consumes live
+theme mutations. CSS-entry theme names retain their kebab-case grammar and
+reserved `dark` / `light` names. Known modes include dark/light, defaultMode, and
+the union of all global and named-theme mode keys.
+
+**Relations.** `data-group` identifies an ancestor and `data-peer` identifies a
+preceding sibling. Presence matches anonymous conditions; whitespace-separated
+names match named conditions such as `@group-hover/card` or `@peer-checked/field`.
+A named marker also matches anonymous conditions. HTML permits `data-group` and
+`data-peer`; JSX should use `data-group=""` / `data-peer=""`. Relation names reject
+ASCII whitespace, empty names, NUL, and unpaired surrogates.
+
 ### Official
 
 `@teacss/preset-official` supplies optional structural shortcuts such as `hstack`,
@@ -255,8 +346,7 @@ provide reusable CSS structure; applications own content, palette, accessible
 names, state, and JavaScript behavior.
 
 Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-mode`
-is reserved for Standard; Standard's default mode selectors currently remain
-`.dark` / `.light`.
+is reserved for Standard's context selection.
 
 Official adds semantic color defaults over Standard's palette, theme preflight,
 and metric scales. It adds no global metric scale or responsive density preflight.
@@ -347,8 +437,9 @@ important whole-property barrier, the finalizer removes family occurrences throu
 the latest superseded barrier and retains components after it. Other composite
 families have their own pair rules; there is no universal sequence finalizer.
 
-Theme variants share an isolated family regardless of declaration. Canonical
-icon shapes share one footprint without checking icon existence. Noncanonical
+Theme selection has no class merge family. Retired bare utility names have no
+Standard footprints; unknown raw tokens retain generic identity. Canonical icon
+shapes share one footprint without checking icon existence. Noncanonical
 icon shapes use `MERGE_OPAQUE`, deduplicating only identical raw occurrences.
 Other unknown tokens fall back to generic prefix/keyword identity. Invalid
 winning values are not replaced by earlier valid ones.
@@ -441,7 +532,10 @@ is written back only when rewriting is enabled.
 Completion flows through autocomplete, the language service, the stdio language
 server, and VS Code. Features include hover, semantic tokens, color previews,
 references, class normalization, unmatched-token fixes, and project status.
-They use the nearest active entry and its source graph.
+They use the nearest active entry and its source graph. Values in `data-theme`,
+`data-mode`, `data-group`, and `data-peer` are excluded from utility completion,
+hover, highlighting, and references, including literal JSX values. Attribute
+completion is not provided. Theme declarations do not add class completions.
 
 The extension activates only in trusted workspaces because configuration may run
 local code. Its VSIX bundles Jiti's static transformer entry so local JavaScript

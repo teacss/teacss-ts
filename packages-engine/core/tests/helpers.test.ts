@@ -132,10 +132,10 @@ describe("normalizeVariant", () => {
     const generator = await createGenerator({
       theme: { state: "hover" },
       variants: [variant],
-      rules: [["a", { color: "red" }]],
+      rules: [["a:test", { color: "red" }]],
     });
 
-    expect((await generator.generate(["a@state"], { minify: true })).css).toEqual(".a\\@state:hover{color:red;}");
+    expect((await generator.generate(["a:test@state"], { minify: true })).css).toEqual(".a\\:test\\@state:hover{color:red;}");
     expect(variant.match).toEqual(fn);
   });
 

@@ -30,13 +30,13 @@ it("source generation matches explicit grouped tokens instead of styling a trunc
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
     rules: [
-      ["probe", { color: "red" }],
-      ["other", { color: "blue" }],
+      ["probe:test", { color: "red" }],
+      ["other:test", { color: "blue" }],
     ],
   });
-  const source = await generator.generate('<div class="{probe;other}@.foo\\;bar"></div>', { minify: true, preflights: false });
-  const explicit = await generator.generate(["probe@.foo\\;bar", "other@.foo\\;bar"], { minify: true, preflights: false });
+  const source = await generator.generate('<div class="{probe:test;other:test}@.foo\\;bar"></div>', { minify: true, preflights: false });
+  const explicit = await generator.generate(["probe:test@.foo\\;bar", "other:test@.foo\\;bar"], { minify: true, preflights: false });
 
-  expect([...source.matched]).toEqual(["probe@.foo\\;bar", "other@.foo\\;bar"]);
+  expect([...source.matched]).toEqual(["probe:test@.foo\\;bar", "other:test@.foo\\;bar"]);
   expect(source.css).toEqual(explicit.css);
 });

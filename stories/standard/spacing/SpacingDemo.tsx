@@ -30,7 +30,7 @@ const fourColumnSamplesClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))
 const containedSamplesClassName = "min-w:0 max-w:100%";
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
 const spaceThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const spaceSupportedFormValues = ["$value", "[2px]", "space-x-reverse", "space-y-reverse", "space-a-reverse", "space-c-reverse"] as const;
+const spaceSupportedFormValues = ["$value", "[2px]", "space-x-reverse:on", "space-y-reverse:on", "space-a-reverse:on", "space-c-reverse:on"] as const;
 const paddingThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const marginThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const marginNumericScaleValues = ["0", "0.5", "1/2", "10"] as const;
@@ -146,28 +146,48 @@ const allSidesMarginGroups: RuleTokenGroup[] = [
 const spaceXGroups: RuleTokenGroup[] = [
   {
     title: "space-x",
-    rows: [...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })), { className: "space-x:$value", css: spaceCss("x", "$value") }, { className: "space-x:[2px]", css: spaceCss("x", "[2px]") }, { className: "space-x-reverse", css: "--T-space-x-reverse:1;" }],
+    rows: [
+      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })),
+      { className: "space-x:$value", css: spaceCss("x", "$value") },
+      { className: "space-x:[2px]", css: spaceCss("x", "[2px]") },
+      { className: "space-x-reverse:on", css: "--T-space-x-reverse:1;" },
+    ],
   },
 ];
 
 const spaceYGroups: RuleTokenGroup[] = [
   {
     title: "space-y",
-    rows: [...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })), { className: "space-y:$value", css: spaceCss("y", "$value") }, { className: "space-y:[2px]", css: spaceCss("y", "[2px]") }, { className: "space-y-reverse", css: "--T-space-y-reverse:1;" }],
+    rows: [
+      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })),
+      { className: "space-y:$value", css: spaceCss("y", "$value") },
+      { className: "space-y:[2px]", css: spaceCss("y", "[2px]") },
+      { className: "space-y-reverse:on", css: "--T-space-y-reverse:1;" },
+    ],
   },
 ];
 
 const spaceAGroups: RuleTokenGroup[] = [
   {
     title: "space-a",
-    rows: [...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-a:${value}`, css: spaceCss("a", value) })), { className: "space-a:$value", css: spaceCss("a", "$value") }, { className: "space-a:[2px]", css: spaceCss("a", "[2px]") }, { className: "space-a-reverse", css: "--T-space-a-reverse:1;" }],
+    rows: [
+      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-a:${value}`, css: spaceCss("a", value) })),
+      { className: "space-a:$value", css: spaceCss("a", "$value") },
+      { className: "space-a:[2px]", css: spaceCss("a", "[2px]") },
+      { className: "space-a-reverse:on", css: "--T-space-a-reverse:1;" },
+    ],
   },
 ];
 
 const spaceCGroups: RuleTokenGroup[] = [
   {
     title: "space-c",
-    rows: [...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-c:${value}`, css: spaceCss("c", value) })), { className: "space-c:$value", css: spaceCss("c", "$value") }, { className: "space-c:[2px]", css: spaceCss("c", "[2px]") }, { className: "space-c-reverse", css: "--T-space-c-reverse:1;" }],
+    rows: [
+      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-c:${value}`, css: spaceCss("c", value) })),
+      { className: "space-c:$value", css: spaceCss("c", "$value") },
+      { className: "space-c:[2px]", css: spaceCss("c", "[2px]") },
+      { className: "space-c-reverse:on", css: "--T-space-c-reverse:1;" },
+    ],
   },
 ];
 function marginClassGroups(groups: readonly { title: string; prefix: string; property: string }[]): RuleTokenGroup[] {
@@ -971,7 +991,7 @@ export function SpaceDemo() {
             <div className={childSpacingSamplesClassName}>
               <ChildSpacingSample className="space-y:2x" />
               <ChildSpacingSample className="space-y:6x" />
-              <ChildSpacingSample className="space-y:4x space-y-reverse" layoutClassName="d:flex flex-direction:column-reverse" />
+              <ChildSpacingSample className="space-y:4x space-y-reverse:on" layoutClassName="d:flex flex-direction:column-reverse" />
             </div>,
           ),
           spacingExample(
@@ -980,7 +1000,7 @@ export function SpaceDemo() {
             <div className={childSpacingSamplesClassName}>
               <ChildSpacingSample className="space-x:2x" layoutClassName="d:flex" />
               <ChildSpacingSample className="space-x:6x" layoutClassName="d:flex" />
-              <ChildSpacingSample className="space-x:4x space-x-reverse" layoutClassName="d:flex flex-direction:row-reverse" />
+              <ChildSpacingSample className="space-x:4x space-x-reverse:on" layoutClassName="d:flex flex-direction:row-reverse" />
             </div>,
           ),
           spacingExample(
@@ -988,7 +1008,7 @@ export function SpaceDemo() {
             "Logical inline-axis spacing follows writing mode. The vertical-rl reverse sample turns the inline axis vertical, rather than repeating the physical x-axis example.",
             <div className={childSpacingSamplesClassName}>
               <ChildSpacingSample className="space-a:2x" layoutClassName="d:flex" />
-              <ChildSpacingSample className="space-a:4x space-a-reverse" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:row-reverse min-h:[150px]" />
+              <ChildSpacingSample className="space-a:4x space-a-reverse:on" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:row-reverse min-h:[150px]" />
             </div>,
           ),
           spacingExample(
@@ -996,7 +1016,7 @@ export function SpaceDemo() {
             "Logical block-axis spacing follows writing mode. The vertical-rl reverse sample moves the block axis horizontally and keeps spacing between reversed siblings.",
             <div className={childSpacingSamplesClassName}>
               <ChildSpacingSample className="space-c:2x" />
-              <ChildSpacingSample className="space-c:4x space-c-reverse" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:column-reverse min-h:[112px]" />
+              <ChildSpacingSample className="space-c:4x space-c-reverse:on" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:column-reverse min-h:[112px]" />
             </div>,
           ),
         ]}

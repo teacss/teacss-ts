@@ -42,10 +42,10 @@ describe("spacing demos", () => {
     const html = renderStoryNode(<SpaceDemo />);
 
     expect(html.includes('data-space-sample="space-y:2x"')).toEqual(true);
-    expect(html.includes('data-space-sample="space-x:4x space-x-reverse"')).toEqual(true);
-    expect(html.includes('data-space-sample="space-y:4x space-y-reverse"')).toEqual(true);
-    expect(html.includes('data-space-sample="space-a:4x space-a-reverse"')).toEqual(true);
-    expect(html.includes('data-space-sample="space-c:4x space-c-reverse"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-x:4x space-x-reverse:on"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-y:4x space-y-reverse:on"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-a:4x space-a-reverse:on"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-c:4x space-c-reverse:on"')).toEqual(true);
     expect(html.includes("writing-mode:vertical-rl d:flex flex-direction:row-reverse")).toEqual(true);
     expect(html.includes(' style="')).toEqual(false);
   });

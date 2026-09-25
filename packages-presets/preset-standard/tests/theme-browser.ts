@@ -1,99 +1,173 @@
-// Run with Bun and open the printed URLs to check computed theme inheritance.
+// Run with Bun; each URL reports computed-style assertions in #results.
 import { createGenerator } from "@teacss/core";
-import { presetOfficial } from "@teacss/preset-official";
+import { transform } from "lightningcss";
 import { presetStandard, type Theme } from "../src";
+import { literalNamePages } from "./theme-browser-names";
 
-const markup = `
-<main>
-  <h1>Theme scope regressions</h1>
-  <div class="theme-warm"><span id="light" class="bg-color:$color-ring">Light alias</span></div>
-  <div class="dark"><div class="theme-warm"><span id="above" class="bg-color:$color-ring">Mode above</span></div></div>
-  <div class="dark theme-warm"><span id="same" class="bg-color:$color-ring">Mode on variant</span></div>
-  <div class="theme-warm"><div class="dark"><span id="below" class="bg-color:$color-ring text-color:$color-foreground">Mode below</span></div></div>
-  <div class="theme-ocean"><div class="dark"><span id="variant-dark-below" class="bg-color:$color-ring">Variant dark below</span></div></div>
-  <div class="dark"><div class="theme-ocean"><span id="variant-dark-above" class="bg-color:$color-ring">Variant dark above</span></div></div>
-  <div class="theme-ocean dark"><span id="variant-dark-same" class="bg-color:$color-ring">Variant dark same element</span></div>
-  <div class="theme-warm"><div data-theme="dark"><span id="custom" class="bg-color:$color-ring">Custom selector</span></div></div>
-  <div class="theme-warm"><div class="theme-forest"><div class="dark"><span id="nested-earlier" class="bg-color:$color-ring">Inner variant declared earlier</span></div></div></div>
-  <div class="theme-forest"><div class="theme-warm"><div class="dark"><span id="nested-later" class="bg-color:$color-ring">Inner variant declared later</span></div></div></div>
-  <div class="theme-warm"><div class="theme-metric"><div class="dark"><span id="nested-partial" class="bg-color:$color-ring">Partial variant inherits outer color</span></div></div></div>
-  <div class="theme-warm"><div class="theme-forest"><div class="theme-warm"><div class="dark"><span id="nested-repeat" class="bg-color:$color-ring">Repeated variant</span></div></div></div></div>
-  <div class="theme-warm"><div class="theme-forest dark"><span id="nested-mode-root" class="bg-color:$color-ring">Mode on nested root</span></div></div>
-  <div class="theme-palette"><span id="palette-light" class="bg-color:$color-palette">Palette dependency</span><div class="dark"><span id="palette-dark" class="bg-color:$color-palette">Explicit mode alias</span></div></div>
-  <div class="dark"><div class="theme-palette"><span id="palette-dark-above" class="bg-color:$color-palette">Explicit mode alias above</span></div></div>
-  <div class="theme-ocean"><div class="solar"><span id="custom-mode" class="bg-color:$color-ring">Variant-only mode</span></div></div>
-  <div class="theme-ocean"><div class="theme-forest solar"><span id="custom-mode-nested" class="bg-color:$color-ring">Nested variant in another variant's mode</span></div></div>
-  <div class="theme-brand"><span id="brand-light" class="bg-color:$color-ring">Light palette alias</span><div class="dark"><span id="brand-dark" class="bg-color:$color-ring">Dark palette alias</span></div></div>
-  <div class="dark"><div class="theme-brand"><span id="brand-dark-above" class="bg-color:$color-ring">Dark palette alias above</span></div></div>
-  <div class="dark"><span id="unscoped-native" class="bg-color:$color-linked">Mode-local application variable without an active variant</span></div>
-  <div class="theme-cleared"><div class="dark"><span id="cleared-below" class="bg-color:$color-primary">Initial value in nested dark</span><span id="cleared-fallback" class="bg-color:$color-primary|red">Initial value keeps consumer fallback</span></div></div>
-  <div class="theme-cleared dark"><span id="cleared-same" class="bg-color:$color-primary">Initial value on mode root</span></div>
-  <div class="dark"><div class="theme-cleared"><span id="cleared-above" class="bg-color:$color-primary">Initial value below mode root</span></div></div>
-  <pre id="results" role="status">Checking…</pre>
+const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
+const markup = `<main>
+  <p id="root" class="${probe}">HTML context</p>
+  <section id="outer" data-theme="forest" data-mode="light" class="${probe}">
+    <p id="plain" class="${probe}">Ordinary descendant</p>
+    <p id="point" class="app ${probe}">Declaration point</p>
+    <article id="theme" data-theme="desert" class="${probe}"><p id="theme-child" class="${probe}">Theme region</p></article>
+    <article id="mode" data-mode="light" class="app ${probe}">Mode region</article>
+    <article id="both" data-theme="desert" data-mode="light" class="${probe}"><p id="both-child" class="${probe}">Both</p></article>
+    <p id="neutral-theme" data-theme="" class="${probe}">Neutral theme</p>
+    <p id="neutral-mode" data-mode="" class="${probe}">Neutral mode</p>
+    <p id="unknown-theme" data-theme="missing" class="${probe}">Unknown theme</p>
+    <p id="unknown-mode" data-mode="missing" class="${probe}">Unknown mode</p>
+    <p id="alias" class="night ${probe}">Alias</p>
+    <p id="ambiguous" class="night day ${probe}">Ambiguous alias</p>
+    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-mode="dark">Target root</span></div>
+    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-mode="dark">Sibling root</span>
+    <p id="pseudo" data-mode="dark" class="opacity:20@dark@::before">Pseudo host</p>
+    <p id="repeat" data-mode="dark" class="opacity:20@dark@dark">Repeated mode</p>
+    <p id="contradictory" data-mode="dark" class="opacity:10@dark@light">Contradictory modes</p>
+  </section>
+  <div data-group="card panel" data-active><p id="group" class="opacity:20@group-data-active opacity:40@group-data-active/card">Group</p></div>
+  <input type="checkbox" checked data-peer="field choice"><p id="peer" class="opacity:20@peer-checked">Anonymous peer</p><p id="named-peer" class="opacity:40@peer-checked/field">Named peer</p>
+  <pre id="results">Checking…</pre>
 </main>`;
 
-function checkBrowser() {
-  const style = (id: string) => getComputedStyle(document.getElementById(id)!);
-  const results: { name: string; passed: boolean }[] = [];
-  const check = (name: string, passed: boolean) => results.push({ name, passed });
-  check("alias follows light variant", style("light").backgroundColor === "rgb(255, 0, 0)");
-  check("mode above preserves variant", style("above").backgroundColor === "rgb(255, 0, 0)");
-  check("mode on variant preserves variant", style("same").backgroundColor === "rgb(255, 0, 0)");
-  check("mode below preserves variant", style("below").backgroundColor === "rgb(255, 0, 0)");
-  check("unrelated dark role stays dark", style("below").color === "rgb(255, 255, 255)");
-  check("variant dark below overrides base", style("variant-dark-below").backgroundColor === "rgb(255, 255, 0)");
-  check("variant dark above overrides base", style("variant-dark-above").backgroundColor === "rgb(255, 255, 0)");
-  check("variant dark on same element overrides base", style("variant-dark-same").backgroundColor === "rgb(255, 255, 0)");
-  check("selector list includes custom mode selector", style("custom").backgroundColor === "rgb(255, 0, 0)");
-  check("nearer variant wins despite earlier declaration", style("nested-earlier").backgroundColor === "rgb(0, 128, 0)");
-  check("nearer variant wins with later declaration", style("nested-later").backgroundColor === "rgb(255, 0, 0)");
-  check("partial nested variant inherits outer override", style("nested-partial").backgroundColor === "rgb(255, 0, 0)");
-  check("repeated variant keeps nearest values", style("nested-repeat").backgroundColor === "rgb(255, 0, 0)");
-  check("mode on nested variant keeps nearest values", style("nested-mode-root").backgroundColor === "rgb(0, 128, 0)");
-  check("palette override rebinds alias", style("palette-light").backgroundColor === "rgb(255, 165, 0)");
-  check("palette override preserves explicit global dark alias", style("palette-dark").backgroundColor === "rgb(102, 51, 153)");
-  check("global dark alias survives mode above variant", style("palette-dark-above").backgroundColor === "rgb(102, 51, 153)");
-  check("variant-only mode rebinds aliases", style("custom-mode").backgroundColor === "rgb(255, 192, 203)");
-  check("variant-only mode respects nested overrides", style("custom-mode-nested").backgroundColor === "rgb(0, 128, 0)");
-  check("variant alias uses light palette", style("brand-light").backgroundColor === "rgb(0, 0, 0)");
-  check("variant alias does not freeze light palette in nested dark", style("brand-dark").backgroundColor === "rgb(0, 0, 255)");
-  check("variant alias uses dark palette from ancestor", style("brand-dark-above").backgroundColor === "rgb(0, 0, 255)");
-  check("inactive variants preserve mode-local application references", style("unscoped-native").backgroundColor === "rgb(0, 0, 255)");
-  check("initial variant stays invalid below mode", style("cleared-below").backgroundColor === "rgba(0, 0, 0, 0)");
-  check("initial variant preserves consumer fallback", style("cleared-fallback").backgroundColor === "rgb(255, 0, 0)");
-  check("initial variant stays invalid on mode root", style("cleared-same").backgroundColor === "rgba(0, 0, 0, 0)");
-  check("initial variant stays invalid under mode ancestor", style("cleared-above").backgroundColor === "rgba(0, 0, 0, 0)");
-  document.getElementById("results")!.textContent = JSON.stringify({ passed: results.every((result) => result.passed), results }, null, 2);
+function checkBrowser(aliases: boolean, variables: boolean) {
+  const element = (id: string) => document.getElementById(id)!;
+  const style = (id: string, pseudo?: string) => getComputedStyle(element(id), pseudo);
+  const results: { name: string; passed: boolean; actual: unknown; expected: unknown }[] = [];
+  const check = (name: string, actual: unknown, expected: unknown) => results.push({ name, passed: actual === expected, actual, expected });
+  const pair = (id: string, color: string, opacity: string) => {
+    if (variables) check(`${id}: theme`, style(id).color, color);
+    check(`${id}: mode`, style(id).opacity, opacity);
+  };
+  pair("root", "rgb(0, 255, 255)", "0.2");
+  for (const id of ["outer", "plain", "point"]) pair(id, "rgb(0, 128, 0)", "0.8");
+  for (const id of ["theme", "theme-child", "neutral-theme", "unknown-theme"]) pair(id, "rgb(255, 255, 255)", "0.2");
+  for (const id of ["mode"]) pair(id, "rgb(0, 0, 255)", "0.8");
+  for (const id of ["both", "both-child"]) pair(id, "rgb(0, 0, 0)", "0.8");
+  for (const id of ["neutral-mode", "unknown-mode"]) pair(id, "rgb(0, 0, 255)", "1");
+  if (variables) {
+    check("missing outer-only variable uses consumer fallback", style("theme").outlineColor, "rgb(255, 0, 0)");
+    check("declaration point keeps outer-only variable", style("point").outlineColor, "rgb(255, 165, 0)");
+    check("mode-only region resets non-color scale", style("mode").getPropertyValue("--radius-md").trim(), "4px");
+  }
+  check("child target can be its own region", style("target").backgroundColor, "rgb(7, 8, 9)");
+  check("sibling target can be its own region", style("sibling").backgroundColor, "rgb(9, 8, 7)");
+  check("pseudo uses host region", style("pseudo", "::before").opacity, "0.2");
+  check("repeated mode is idempotent", style("repeat").opacity, "0.2");
+  check("contradictory modes never match", style("contradictory").opacity, "1");
+  check("named group matches anonymous condition", style("group").opacity, "0.4");
+  check("named peer matches anonymous condition", style("peer").opacity, "0.2");
+  check("named peer condition", style("named-peer").opacity, "0.4");
+  if (aliases) {
+    pair("alias", "rgb(0, 255, 255)", "0.2");
+    pair("ambiguous", "rgb(0, 0, 255)", "1");
+    element("alias").setAttribute("data-mode", "light");
+    pair("alias", "rgb(0, 0, 255)", "0.8");
+    element("alias").removeAttribute("data-mode");
+    pair("alias", "rgb(0, 255, 255)", "0.2");
+    element("alias").classList.remove("night");
+    pair("alias", "rgb(0, 128, 0)", "0.8");
+  }
+  document.documentElement.setAttribute("data-mode", "light");
+  pair("theme-child", "rgb(0, 0, 0)", "0.8");
+  document.documentElement.setAttribute("data-theme", "forest");
+  pair("mode", "rgb(0, 128, 0)", "0.8");
+  document.documentElement.setAttribute("data-theme", "ocean");
+  document.documentElement.setAttribute("data-mode", "dark");
+  element("both").removeAttribute("data-mode");
+  pair("both-child", "rgb(255, 255, 255)", "0.2");
+  element("both").removeAttribute("data-theme");
+  pair("both-child", "rgb(0, 128, 0)", "0.8");
+  element("outer").setAttribute("data-mode", "dark");
+  pair("point", "rgb(255, 192, 203)", "0.2");
+  pair("theme-child", "rgb(255, 255, 255)", "0.2");
+
+  // Value changes must refresh both ordinary descendants and declaration points.
+  element("outer").setAttribute("data-theme", "ocean");
+  pair("point", "rgb(0, 255, 255)", "0.2");
+  pair("plain", "rgb(0, 255, 255)", "0.2");
+  pair("theme-child", "rgb(255, 255, 255)", "0.2");
+  element("outer").setAttribute("data-theme", "forest");
+  element("theme").setAttribute("data-theme", "forest");
+  pair("theme-child", "rgb(255, 192, 203)", "0.2");
+  element("theme").setAttribute("data-theme", "missing");
+  pair("theme-child", "rgb(255, 255, 255)", "0.2");
+  element("theme").setAttribute("data-theme", "desert");
+
+  if (aliases) {
+    element("outer").removeAttribute("data-mode");
+    pair("point", "rgb(255, 192, 203)", "0.2");
+    element("outer").classList.add("day");
+    pair("point", "rgb(0, 128, 0)", "0.8");
+    element("outer").classList.add("night");
+    pair("point", "rgb(0, 128, 0)", "1");
+    element("outer").classList.remove("day");
+    pair("point", "rgb(255, 192, 203)", "0.2");
+    element("outer").classList.remove("night");
+    pair("point", "rgb(255, 192, 203)", "0.2");
+    element("outer").setAttribute("data-mode", "dark");
+
+    document.documentElement.removeAttribute("data-mode");
+    document.documentElement.classList.add("day");
+    pair("theme-child", "rgb(0, 0, 0)", "0.8");
+    document.documentElement.classList.add("night");
+    pair("theme-child", "rgb(0, 0, 0)", "1");
+    document.documentElement.classList.remove("day");
+    pair("theme-child", "rgb(255, 255, 255)", "0.2");
+    document.documentElement.classList.remove("night");
+    document.documentElement.setAttribute("data-mode", "dark");
+  }
+
+  element("theme").append(element("point"));
+  pair("point", "rgb(255, 255, 255)", "0.2");
+  element("outer").append(element("point"));
+  pair("point", "rgb(255, 192, 203)", "0.2");
+  const report = { passed: results.every((result) => result.passed), count: results.length, results };
+  element("results").textContent = JSON.stringify(report, null, 2);
+  return report;
 }
 
 const theme: Theme = {
-  colors: { brand: { "500": "black" } },
-  semanticColors: { foreground: "black", palette: "var(--color-brand-500)", linked: "var(--app-tone)" },
-  modes: { dark: { colors: { brand: { "500": "blue" } }, semanticColors: { foreground: "white", palette: "rebeccapurple" } } },
+  semanticColors: { primary: "black" },
+  radius: { md: "1px" },
+  modes: { dark: { semanticColors: { primary: "white" } } },
   themes: {
-    forest: { semanticColors: { primary: "green" } },
-    warm: { semanticColors: { primary: "red" } },
-    ocean: { semanticColors: { primary: "blue" }, modes: { dark: { semanticColors: { primary: "yellow" } }, solar: { semanticColors: { primary: "pink" } } } },
-    metric: { radius: { "1x": "1rem" } },
-    palette: { colors: { brand: { "500": "orange" } } },
-    brand: { semanticColors: { primary: "var(--color-brand-500)" } },
-    linked: { semanticColors: { linked: "orange" } },
-    cleared: { semanticColors: { primary: "initial" } },
+    ocean: { semanticColors: { primary: "blue" }, radius: { md: "4px" }, modes: { dark: { semanticColors: { primary: "cyan" } } } },
+    forest: { semanticColors: { primary: "green", only: "orange" }, radius: { md: "8px" }, modes: { dark: { semanticColors: { primary: "pink" } } } },
+    desert: { radius: { md: "9px" } },
   },
+  preflightRoot: [":root", ".app"],
 };
-const full = await createGenerator({ presets: [presetStandard({ variablePrefix: "qa-", modeSelectors: { dark: ".dark,[data-theme=dark]" } }), presetOfficial()], theme } as never);
-const demand = await createGenerator({ presets: [presetStandard({ variablePrefix: "qa-", preflight: "on-demand", modeSelectors: { dark: ".dark,[data-theme=dark]" } }), presetOfficial()], theme } as never);
-const fullCSS = (await full.generate(markup)).getLayers();
-const demandCSS = (await demand.generate(markup)).getLayers();
+const pages = await literalNamePages();
+for (const [path, preflight, aliases, minify] of [
+  ["/", true, true, false],
+  ["/on-demand", "on-demand", true, false],
+  ["/minified", true, true, true],
+  ["/optimized", true, true, false],
+  ["/default", true, false, false],
+  ["/no-preflight", false, true, false],
+  ["/optimized-no-preflight", false, true, false],
+  ["/generation-no-preflight", true, true, true],
+] as const) {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight, modeSelectors: aliases ? { dark: ".night", light: ".day" } : undefined })],
+    configResolved(config) {
+      config.theme = theme;
+    },
+  });
+  let css = (await generator.generate(`${markup} rd:md`, { minify, preflights: path !== "/generation-no-preflight" })).css;
+  if (path.startsWith("/optimized")) css = transform({ filename: "theme-regions.css", code: Buffer.from(css), minify: true }).code.toString();
+  const variables = !!preflight && path !== "/generation-no-preflight";
+  pages.set(
+    path,
+    `<!doctype html><html data-theme="ocean" data-mode="dark"><meta charset="utf-8"><title>TeaCSS region assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
+  );
+}
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port: 0,
   fetch(request) {
-    const css = new URL(request.url).pathname === "/on-demand" ? demandCSS : fullCSS;
-    return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><title>Theme scope regressions</title><style>${css}:root{--app-tone:red}.dark{--app-tone:blue}main{padding:24px}span{display:block;padding:4px}#results{font-size:12px}</style>${markup}<script>addEventListener('load', ${checkBrowser.toString()});</script></html>`,
-      { headers: { "content-type": "text/html" } },
-    );
+    return new Response(pages.get(new URL(request.url).pathname) ?? "Not found", { headers: { "content-type": "text/html" } });
   },
 });
-console.log(`Theme scope regressions: ${server.url} and ${server.url}on-demand`);
+console.log(`Theme region assertions: ${server.url} (routes: ${[...pages.keys()].join(", ")})`);

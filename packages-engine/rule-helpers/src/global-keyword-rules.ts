@@ -32,10 +32,9 @@ function literalRulePrefix(matcher: RegExp): string | undefined {
  * into the static rule map.
  */
 export function makeGlobalRules(names: StaticRuleNames, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): Rule[] {
-  const nameList = typeof names === "string" || names === false ? [names] : names;
-  const ruleNames = normalizeStaticRuleNames(nameList.filter((name): name is string => typeof name === "string"));
   const staticValues = values.filter((value) => !globalKeywordSet.has(String(value)));
   const rules: Rule[] = makeStaticRules(names, staticValues, options);
+  const ruleNames = normalizeStaticRuleNames(typeof names === "string" ? [names] : names);
   if (ruleNames.length === 0) return rules;
 
   const bodyFor = createStaticRuleBodyResolver(options.property ?? ruleNames[0], options.valueMap);

@@ -43,22 +43,22 @@ export interface Theme {
   /**
    * Non-default mode color overrides. `theme.colors` and
    * `theme.semanticColors` are the default mode; each entry here (e.g. `dark`)
-   * overrides color variables under the mode's class ancestor (`.<mode>`, or the
-   * configured `dark`/`light` selector). Only declare values that differ. OS
+   * contributes to the complete mapping for its `data-mode` region (or a
+   * configured `dark`/`light` alias). Only declare values that differ. OS
    * preference uses `@os-dark` / `@os-light`.
    */
   modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
   /**
-   * Named theme variants (`@custom theme <name>`): subtree-scoped variable
-   * overrides emitted under `:where(.theme-<name>)` after the base and mode
-   * blocks. The bare `theme-<name>` class activates one. A variant may only
+   * Named theme variants (`@custom theme <name>`), selected by `data-theme`.
+   * Every theme/mode marker starts a region; missing components come from HTML.
+   * Complete mappings prevent values leaking across regions. A variant may only
    * override values the base theme declares — `@teacss/config` enforces that
    * contract for entry-declared variants.
    */
   themes?: Record<string, ThemeVariant>;
-  /** Root selector(s) used when emitting preflight CSS custom properties */
+  /** Additional declaration points inside every theme/mode region; region roots always receive the complete mapping. */
   preflightRoot?: Arrayable<string>;
   /** Additional CSS custom properties merged after the default theme-derived preflight variables */
   preflightBase?: Record<string, string | number>;
@@ -75,14 +75,14 @@ export interface ThemeVariant extends Omit<Theme, "animation" | "modes" | "defau
 
 export type CustomRule = Rule<Theme>;
 
-/** Ancestor selectors for the class-triggered `dark` / `light` modes. @default `.dark` / `.light` */
+/** Optional region-marker aliases for `dark` / `light`; canonical `data-mode` takes precedence. */
 export interface ModeSelectors {
   dark?: string;
   light?: string;
 }
 
 export interface PresetStandardOptions extends PresetOptions {
-  /** Override the `dark` / `light` ancestor selectors, e.g. `{ dark: "[data-theme=dark]" }`. */
+  /** Add `dark` / `light` region aliases, e.g. `{ dark: ".night" }`; no aliases are enabled by default. */
   modeSelectors?: ModeSelectors;
   /**
    * Container sizes for the `@container-*` conditions, merged over the default

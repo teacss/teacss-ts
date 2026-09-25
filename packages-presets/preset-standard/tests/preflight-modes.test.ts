@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
+import { themeBodies, themeRegion, themeRegions } from "./theme-css";
 
 /** Generate just the preflights layer for a token. */
 async function preflightCss(themeOverride?: object, options?: object) {
@@ -13,33 +14,36 @@ async function preflightCss(themeOverride?: object, options?: object) {
 }
 
 describe("color mode preflights", () => {
-  test("default mode palette is emitted into :root", async () => {
+  test("default mode palette is emitted at each light region root", async () => {
     const css = await preflightCss();
-    expect(css).toContain(":where(:root)");
-    expect(css).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)"); // light default
+    const light = themeRegion(css, 'html[data-mode="light"]');
+    expect(light.points).toEqual([":where(:scope)"]);
+    expect(light.body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
-  test("class trigger (default): .dark overrides palette variables", async () => {
+  test("data-mode dark selects the dark palette mapping", async () => {
     const css = await preflightCss();
-    expect(css).toContain(":where(.dark)");
-    const darkBlock = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
-    expect(darkBlock).toContain("--color-slate-100:oklch(0.179 0.004 285.992)");
-    expect(darkBlock).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
+    const dark = themeRegion(css, 'html[data-mode="dark"]');
+    expect(dark.limit).toBe(":scope :where(:is([data-theme],[data-mode]))");
+    expect(dark.body).toContain("--color-slate-100:oklch(0.179 0.004 285.992)");
+    expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
+    expect(dark.body).not.toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
-  test("custom dark selector retargets the mode override", async () => {
-    const css = await preflightCss(undefined, { modeSelectors: { dark: "[data-theme=dark]" } });
-    expect(css).toContain(":where([data-theme=dark])");
-    expect(css).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
-    expect(css).not.toContain(":where(.dark)");
+  test("a custom dark alias supplements canonical data-mode markers", async () => {
+    const css = await preflightCss(undefined, { modeSelectors: { dark: ".night" } });
+    const dark = themeRegion(css, 'html:is([data-mode="dark"],:not([data-mode]):is(.night))');
+    expect(dark.limit).toBe(":scope :where(:is([data-theme],[data-mode],.night))");
+    expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
+    expect(css).not.toContain(".dark");
   });
 
-  test("a non-dark/light mode uses .<mode> (only dark/light selectors are configurable)", async () => {
+  test("a non-dark/light mode uses its literal data-mode value", async () => {
     const css = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } });
-    expect(css).toContain(":where(.spring){--color-slate-500:#0f0");
+    expect(themeRegion(css, 'html[data-mode="spring"]').body).toContain("--color-slate-500:#0f0;");
   });
 
-  test("automatic non-dark/light mode class names escape CSS identifier characters", async () => {
+  test("mode attribute values preserve punctuation, spaces, and escaped backslashes", async () => {
     const css = await preflightCss({
       modes: {
         "high:contrast": { colors: { slate: { "500": "#f00" } } },
@@ -47,12 +51,12 @@ describe("color mode preflights", () => {
         "back\\slash": { colors: { slate: { "500": "#00f" } } },
       },
     });
-    expect(css).toContain(":where(.high\\:contrast){--color-slate-500:#f00");
-    expect(css).toContain(":where(.space\\ mode){--color-slate-500:#0f0");
-    expect(css).toContain(":where(.back\\\\slash){--color-slate-500:#00f");
+    expect(themeRegion(css, 'html[data-mode="high:contrast"]').body).toContain("--color-slate-500:#f00;");
+    expect(themeRegion(css, 'html[data-mode="space mode"]').body).toContain("--color-slate-500:#0f0;");
+    expect(themeRegion(css, String.raw`html[data-mode="back\\slash"]`).body).toContain("--color-slate-500:#00f;");
   });
 
-  test("mode semanticColors are emitted as --color-<role> overrides", async () => {
+  test("mode semanticColors are included in the complete mode mapping", async () => {
     const css = await preflightCss({
       semanticColors: {
         background: "var(--color-gray-100)",
@@ -67,20 +71,23 @@ describe("color mode preflights", () => {
         },
       },
     });
-    const darkBlock = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
-    expect(darkBlock).toContain("--color-background:var(--color-gray-950)");
-    expect(darkBlock).toContain("--color-border:var(--color-gray-700)");
+    const dark = themeRegion(css, 'html[data-mode="dark"]').body;
+    expect(dark).toContain("--color-background:var(--color-gray-950)");
+    expect(dark).toContain("--color-border:var(--color-gray-700)");
   });
 
-  test("default mode is not duplicated as a mode override", async () => {
+  test("default and neutral modes share one complete base mapping", async () => {
     const css = await preflightCss();
-    // there is no `.light` override block — light is the base :root
-    expect(css).not.toContain(":where(.light)");
+    const light = themeRegion(css, 'html[data-mode="light"]');
+    expect(themeRegions(css)).toHaveLength(2);
+    expect(light.roots).toContain('html:is([data-mode]:not([data-mode="dark"],[data-mode="light"]),:not([data-mode]))');
+    expect(light.body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
-  test("user can disable modes via $reset", async () => {
+  test("user can disable mode palettes via $reset", async () => {
     const css = await preflightCss({ modes: { $reset: true } });
-    expect(css).not.toContain(":where(.dark)");
+    expect(themeBodies(css)).toHaveLength(1);
+    expect(themeRegion(css, 'html[data-mode="dark"]').body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
     expect(css).not.toContain("@media (prefers-color-scheme");
   });
 });

@@ -7,13 +7,13 @@ it("normal presets", async () => {
       {
         name: "foo",
         rules: [
-          ["foo", { name: "bar1" }],
-          ["foo", { name: "bar2" }],
+          ["foo:test", { name: "bar1" }],
+          ["foo:test", { name: "bar2" }],
         ],
       },
     ],
   });
-  const { css } = await uno.generate("foo", { preflights: false });
+  const { css } = await uno.generate("foo:test", { preflights: false });
   expect(css).toContain("bar2");
 });
 
@@ -23,13 +23,13 @@ it("promise presets", async () => {
       Promise.resolve({
         name: "foo",
         rules: [
-          ["foo", { name: "bar1" }],
-          ["foo", { name: "bar2" }],
+          ["foo:test", { name: "bar1" }],
+          ["foo:test", { name: "bar2" }],
         ],
       }),
     ],
   });
-  const { css } = await uno.generate("foo", { preflights: false });
+  const { css } = await uno.generate("foo:test", { preflights: false });
   expect(css).toContain("bar2");
 });
 
@@ -41,14 +41,14 @@ it("async function presets", async () => {
         return {
           name: "foo",
           rules: [
-            ["foo", { name: "bar1" }],
-            ["foo", { name: "bar2" }],
+            ["foo:test", { name: "bar1" }],
+            ["foo:test", { name: "bar2" }],
           ],
         };
       },
     ],
   });
-  const { css } = await uno.generate("foo", { preflights: false });
+  const { css } = await uno.generate("foo:test", { preflights: false });
   expect(css).toContain("bar2");
 });
 
@@ -60,32 +60,32 @@ it("async function presets with async nested presets", async () => {
         return {
           name: "foo",
           rules: [
-            ["foo", { name: "bar1" }],
-            ["foo", { name: "bar2" }],
+            ["foo:test", { name: "bar1" }],
+            ["foo:test", { name: "bar2" }],
           ],
           presets: [
             async () => {
               await Promise.resolve();
               return {
                 name: "bar",
-                rules: [["bar", { name: "bar3" }]],
+                rules: [["bar:test", { name: "bar3" }]],
               };
             },
             {
               name: "baz",
-              rules: [["baz", { name: "bar4" }]],
+              rules: [["baz:test", { name: "bar4" }]],
             },
           ],
         };
       },
     ],
   });
-  const { css } = await uno.generate("foo bar baz", { preflights: false });
+  const { css } = await uno.generate("foo:test bar:test baz:test", { preflights: false });
   expect(css).toMatchInlineSnapshot(`
     "/* layer: utilities */
-    .foo{name:bar2;}
-    .bar{name:bar3;}
-    .baz{name:bar4;}"
+    .foo\\:test{name:bar2;}
+    .bar\\:test{name:bar3;}
+    .baz\\:test{name:bar4;}"
   `);
 });
 
@@ -98,7 +98,7 @@ it("resolves a grouped nested preset entry", async () => {
           [
             {
               name: "child",
-              rules: [["child", { color: "red" }]],
+              rules: [["child:test", { color: "red" }]],
             },
           ],
         ],
@@ -106,17 +106,17 @@ it("resolves a grouped nested preset entry", async () => {
     ],
   });
 
-  expect((await generator.generate("child", { minify: true, preflights: false })).css).toEqual(".child{color:red;}");
+  expect((await generator.generate("child:test", { minify: true, preflights: false })).css).toEqual(".child\\:test{color:red;}");
 });
 
 it("ignores holes in grouped nested presets while preserving own child order", async () => {
   const children = new Array<Preset>(3);
-  children[1] = { name: "first", rules: [["child", { color: "red" }]] };
-  children[2] = { name: "last", rules: [["child", { color: "blue" }]] };
+  children[1] = { name: "first", rules: [["child:test", { color: "red" }]] };
+  children[2] = { name: "last", rules: [["child:test", { color: "blue" }]] };
   const generator = await createGenerator({ presets: [{ name: "root", presets: [children] }] });
 
   expect(generator.config.presets.map((preset) => preset.name)).toEqual(["root", "first", "last"]);
-  expect((await generator.generate("child", { minify: true, preflights: false })).css).toEqual(".child{color:blue;}");
+  expect((await generator.generate("child:test", { minify: true, preflights: false })).css).toEqual(".child\\:test{color:blue;}");
   expect(Object.hasOwn(children, 0)).toEqual(false);
 });
 
@@ -151,7 +151,7 @@ it("reports a stable error when a preset factory resolves to a non-object", asyn
 it("reports a stable error when a preset has no name", async () => {
   let message: string | undefined;
   try {
-    await createGenerator({ presets: [{ rules: [["orphan", { color: "red" }]] } as never] });
+    await createGenerator({ presets: [{ rules: [["orphan:test", { color: "red" }]] } as never] });
   } catch (error) {
     message = error instanceof Error ? error.message : String(error);
   }
@@ -161,7 +161,7 @@ it("reports a stable error when a preset has no name", async () => {
 
 it("rejects an inherited preset name instead of accepting and then dropping it", async () => {
   const preset = Object.assign(Object.create({ name: "inherited" }), {
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
   let message: string | undefined;
 
@@ -181,7 +181,7 @@ it("snapshots an own preset name exactly once", async () => {
       nameReads++;
       return nameReads === 1 ? "stable-name" : "";
     },
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   };
 
   const generator = await createGenerator({ presets: [preset] });
@@ -265,12 +265,12 @@ it("does not trust inherited internal preset markers", async () => {
   const preset = Object.assign(Object.create({ _tea_resolved: true }), {
     name: "inherited-marker",
     prefix: "x-",
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
   const generator = await createGenerator({ presets: [preset] });
 
-  expect((await generator.parseToken("x-probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
-  expect(await generator.parseToken("probe")).toEqual(undefined);
+  expect((await generator.parseToken("x-probe:test"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(await generator.parseToken("probe:test")).toEqual(undefined);
 });
 
 it("does not trust own internal preset markers", async () => {
@@ -279,20 +279,20 @@ it("does not trust own internal preset markers", async () => {
       {
         name: "own-marker",
         prefix: "x-",
-        rules: [["probe", { color: "red" }]],
+        rules: [["probe:test", { color: "red" }]],
         _tea_resolved: true,
       } as any,
     ],
   });
 
-  expect((await generator.parseToken("x-probe"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
-  expect(await generator.parseToken("probe")).toEqual(undefined);
+  expect((await generator.parseToken("x-probe:test"))?.map((utility) => utility[2])).toEqual(["color:red;"]);
+  expect(await generator.parseToken("probe:test")).toEqual(undefined);
 });
 
 it("generate does not mutate a Set input when safelist entries are added", async () => {
   const uno = await createGenerator({
-    safelist: ["foo"],
-    rules: [["foo", { color: "red" }]],
+    safelist: ["foo:test"],
+    rules: [["foo:test", { color: "red" }]],
   });
   const tokens = new Set(["bar"]);
 

@@ -43,10 +43,10 @@ it("does not join hash tokens, identifiers, or function tokens across comments",
 it("preserves selector comments through generation", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const token = "probe@.active:/**/first-child";
+  const token = "probe:test@.active:/**/first-child";
   const result = await generator.generate([token], { minify: true, preflights: false });
   expect([...result.matched]).toEqual([token]);
-  expect(result.css).toEqual(String.raw`.probe\@\.active\:\/\*\*\/first-child.active:/**/first-child{color:red;}`);
+  expect(result.css).toEqual(String.raw`.probe\:test\@\.active\:\/\*\*\/first-child.active:/**/first-child{color:red;}`);
 });

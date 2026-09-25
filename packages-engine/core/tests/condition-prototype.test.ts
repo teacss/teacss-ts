@@ -32,14 +32,14 @@ it("retains invalid and unknown conditions in the unresolved list through inheri
 
 it("generates a supported pseudo-element chain through inherited numeric setters", async () => {
   const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
-  const generator = await createGenerator({ variants: [createConditionVariant([])], rules: [["test", { color: "red" }]] });
+  const generator = await createGenerator({ variants: [createConditionVariant([])], rules: [["test:test", { color: "red" }]] });
   let css = "";
   try {
     Object.defineProperty(Array.prototype, "0", { configurable: true, set() {} });
-    css = (await generator.generate(["test@::part(tab)::before"], { minify: true, preflights: false })).css;
+    css = (await generator.generate(["test:test@::part(tab)::before"], { minify: true, preflights: false })).css;
   } finally {
     if (previous) Object.defineProperty(Array.prototype, "0", previous);
     else Reflect.deleteProperty(Array.prototype, "0");
   }
-  expect(css).toEqual(".test\\@\\:\\:part\\(tab\\)\\:\\:before::part(tab)::before{color:red;}");
+  expect(css).toEqual(".test\\:test\\@\\:\\:part\\(tab\\)\\:\\:before::part(tab)::before{color:red;}");
 });

@@ -27,12 +27,8 @@ export { getOwn } from "./object-access";
 export { h, handler, valueHandlers } from "./standard-value-handler";
 export {
   hyphenToSpace,
-  makeShorthandRules,
   makeStaticRules,
   propsToValueMap,
-  type ShorthandRuleNames,
-  type ShorthandRuleOptions,
-  type ShorthandRuleValue,
   type StaticRuleBody,
   type StaticRuleName,
   type StaticRuleNames,

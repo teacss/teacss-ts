@@ -70,13 +70,13 @@ it("awaits a decorated variant matcher with its receiver intact", async () => {
     async match() {
       expect(this === variant).toEqual(true);
       await Promise.resolve();
-      return "probe";
+      return "probe:test";
     },
   };
   guardCall(variant.match);
-  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [variant] });
+  const generator = await createGenerator({ rules: [["probe:test", { color: "red" }]], variants: [variant] });
 
-  expect((await generator.generate(["input"], { minify: true, preflights: false })).css).toEqual(".input{color:red;}");
+  expect((await generator.generate(["input:test"], { minify: true, preflights: false })).css).toEqual(".input\\:test{color:red;}");
 });
 
 it("calls a decorated variant body with its original handler receiver", async () => {
@@ -87,9 +87,9 @@ it("calls a decorated variant body with its original handler receiver", async ()
     },
   };
   guardCall(handler.body!);
-  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [() => handler] });
+  const generator = await createGenerator({ rules: [["probe:test", { color: "red" }]], variants: [() => handler] });
 
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;display:block;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test{color:red;display:block;}");
 });
 
 it("calls a decorated variant selector with its original handler receiver", async () => {
@@ -101,9 +101,9 @@ it("calls a decorated variant selector with its original handler receiver", asyn
     },
   };
   guardCall(handler.selector!);
-  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [() => handler] });
+  const generator = await createGenerator({ rules: [["probe:test", { color: "red" }]], variants: [() => handler] });
 
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe:hover{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test:hover{color:red;}");
 });
 
 it("calls a decorated variant handle with its original receiver and continuation", async () => {
@@ -114,9 +114,9 @@ it("calls a decorated variant handle with its original receiver and continuation
     },
   };
   guardCall(handler.handle!);
-  const generator = await createGenerator({ rules: [["probe", { color: "red" }]], variants: [() => handler] });
+  const generator = await createGenerator({ rules: [["probe:test", { color: "red" }]], variants: [() => handler] });
 
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe:focus{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test:focus{color:red;}");
 });
 
 it("propagates a decorated variant match rejection", async () => {
@@ -142,15 +142,15 @@ it("calls a decorated layer sorter with the resolved configuration as receiver",
   const generator = await createGenerator({
     sortLayers,
     rules: [
-      ["a", { color: "red" }, { layer: "first" }],
-      ["b", { color: "blue" }, { layer: "last" }],
+      ["a:test", { color: "red" }, { layer: "first" }],
+      ["b:test", { color: "blue" }, { layer: "last" }],
     ],
   });
 
-  const result = await generator.generate(["a", "b"], { minify: true, preflights: false });
+  const result = await generator.generate(["a:test", "b:test"], { minify: true, preflights: false });
 
   expect(result.layers).toEqual(["utilities", "last", "first"]);
-  expect(result.css).toEqual(".b{color:blue;}.a{color:red;}");
+  expect(result.css).toEqual(".b\\:test{color:blue;}.a\\:test{color:red;}");
   expect(receiver === generator.config).toEqual(true);
 });
 
@@ -163,11 +163,11 @@ it("calls a decorated CSS layer alias hook with its configuration receiver", asy
     },
   };
   guardCall(outputToCssLayers.cssLayerName);
-  const generator = await createGenerator({ outputToCssLayers, rules: [["probe", { color: "red" }, { layer: "components" }]] });
+  const generator = await createGenerator({ outputToCssLayers, rules: [["probe:test", { color: "red" }, { layer: "components" }]] });
 
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@layer named-components, named-utilities;@layer named-components{.probe{color:red;}}");
+  expect(result.css).toEqual("@layer named-components, named-utilities;@layer named-components{.probe\\:test{color:red;}}");
   expect(receiver === generator.config.outputToCssLayers).toEqual(true);
 });
 
@@ -181,9 +181,9 @@ it("consumes a rule generator whose iterator method has its own call property", 
   };
   guardCall(iterator);
   Object.defineProperty(values, Symbol.iterator, { value: iterator });
-  const generator = await createGenerator({ rules: [[/^probe$/, () => values]] });
+  const generator = await createGenerator({ rules: [[/^probe:test$/, () => values]] });
 
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("consumes an async rule generator whose iterator method has its own call property", async () => {
@@ -196,7 +196,7 @@ it("consumes an async rule generator whose iterator method has its own call prop
   };
   guardCall(iterator);
   Object.defineProperty(values, Symbol.asyncIterator, { value: iterator });
-  const generator = await createGenerator({ rules: [[/^probe$/, () => values]] });
+  const generator = await createGenerator({ rules: [[/^probe:test$/, () => values]] });
 
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test{color:red;}");
 });

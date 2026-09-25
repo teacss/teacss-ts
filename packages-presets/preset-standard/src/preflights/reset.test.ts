@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { generate, parse, walk } from "css-tree";
+import { themeBodies } from "../../tests/theme-css";
 import { presetStandard } from "../index";
 import { preflightReset, resetPreflightCSS } from "./reset";
 
@@ -159,7 +160,7 @@ describe("preflightReset", () => {
     });
     const onDemand = await onDemandGenerator.generate("", { preflights: true, minify: true, safelist: false });
 
-    expect(declarations(":where(:root)", onDemand.getLayer("preflights"))).toEqual({ "--font-family-sans": "AuditSans", "--font-family-mono": "AuditMono" });
+    expect(themeBodies(onDemand.getLayer("preflights"))).toEqual(["--font-family-sans:AuditSans;--font-family-mono:AuditMono;"]);
     expect(declarations(":where(code,kbd,samp,pre)", onDemand.getLayer("preflights"))["font-size"]).toEqual("1em");
   });
 

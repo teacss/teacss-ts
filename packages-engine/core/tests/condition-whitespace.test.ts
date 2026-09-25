@@ -35,15 +35,15 @@ it("still rejects CSS whitespace and top-level structural separators", () => {
 it("generates self and target rules with non-ASCII identifier characters", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const token = "probe@.a\u00a0b";
+  const token = "probe:test@.a b";
   const self = await generator.generate([token], { minify: true, preflights: false });
-  const target = await generator.generate(["probe@_.a\u00a0b"], { minify: true, preflights: false });
+  const target = await generator.generate(["probe:test@_.a b"], { minify: true, preflights: false });
 
   expect([...self.matched]).toEqual([token]);
-  expect(self.css).toEqual(".probe\\@\\.a\u00a0b.a\u00a0b{color:red;}");
-  expect(target.css).toEqual(".probe\\@_\\.a\u00a0b .a\u00a0b{color:red;}");
+  expect(self.css).toEqual(".probe\\:test\\@\\.a b.a b{color:red;}");
+  expect(target.css).toEqual(".probe\\:test\\@_\\.a b .a b{color:red;}");
 });
 
 it("rejects raw CSS newlines inside structural strings", () => {
@@ -69,12 +69,12 @@ it("preserves string continuations, escapes, tabs, and non-ASCII line separators
 it("keeps malformed strings out of merged valid rules", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const result = await generator.generate(["probe", 'probe@_li[title="a\nb"]'], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test", 'probe:test@_li[title="a\nb"]'], { minify: true, preflights: false });
 
-  expect([...result.matched]).toEqual(["probe"]);
-  expect(result.css).toEqual(".probe{color:red;}");
+  expect([...result.matched]).toEqual(["probe:test"]);
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("handles long escaped strings without whole-string backtracking", () => {

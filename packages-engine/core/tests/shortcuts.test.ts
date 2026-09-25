@@ -12,18 +12,18 @@ async function gen(config: Parameters<typeof createGenerator>[0]) {
 
 describe("shortcut generation", () => {
   it("does not expand inherited shortcut members exposed by an earlier result getter", async () => {
-    const values = ["own", "removed"];
-    Object.setPrototypeOf(values, Object.assign([], { 1: "inherited" }));
+    const values = ["own:test", "removed"];
+    Object.setPrototypeOf(values, Object.assign([], { 1: "inherited:test" }));
     Object.defineProperty(values, "0", {
       get() {
         Reflect.deleteProperty(values, "1");
-        return "own";
+        return "own:test";
       },
     });
     const generator = await gen({
       rules: [
-        ["own", { color: "red" }],
-        ["inherited", { color: "blue" }],
+        ["own:test", { color: "red" }],
+        ["inherited:test", { color: "blue" }],
       ],
       shortcuts: [[/^probe$/, () => values]],
     });
@@ -33,13 +33,13 @@ describe("shortcut generation", () => {
 
   it("reads each shortcut result slot once before separating tokens and inline declarations", async () => {
     let reads = 0;
-    const values: ExpansionValue[] = ["own"];
+    const values: ExpansionValue[] = ["own:test"];
     Object.defineProperty(values, "0", {
       get() {
-        return ++reads === 1 ? "own" : { color: "blue" };
+        return ++reads === 1 ? "own:test" : { color: "blue" };
       },
     });
-    const generator = await gen({ rules: [["own", { color: "red" }]], shortcuts: [[/^probe$/, () => values]] });
+    const generator = await gen({ rules: [["own:test", { color: "red" }]], shortcuts: [[/^probe$/, () => values]] });
 
     expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
     expect(reads).toEqual(1);
@@ -49,14 +49,14 @@ describe("shortcut generation", () => {
     let savedContext!: RuleContext;
     const owner = await gen({});
     const prepared = await owner.prepareConfig({
-      rules: [["paint", { color: "red" }]],
+      rules: [["paint:test", { color: "red" }]],
       shortcuts: [
-        ["old", "paint"],
+        ["old", "paint:test"],
         [
           /^capture$/,
           (_match, context) => {
             savedContext = context;
-            return "paint";
+            return "paint:test";
           },
         ],
       ],
@@ -67,7 +67,7 @@ describe("shortcut generation", () => {
     prepared.config.shortcuts.find(([name]) => name === "old")![0] = "new";
 
     expect(await g.expandShortcut("old", savedContext)).toEqual(undefined);
-    expect((await g.expandShortcut("new", savedContext))?.[0]).toEqual(["paint"]);
+    expect((await g.expandShortcut("new", savedContext))?.[0]).toEqual(["paint:test"]);
   });
 
   it("refreshes direct expansion when a failed generation context is reused", async () => {
@@ -105,13 +105,13 @@ describe("shortcut generation", () => {
     let savedContext!: RuleContext;
     const owner = await gen({});
     const prepared = await owner.prepareConfig({
-      rules: [["paint", { color: "red" }]],
+      rules: [["paint:test", { color: "red" }]],
       shortcuts: [
         [
           /^capture$/,
           (_match, context) => {
             savedContext = context;
-            return "paint";
+            return "paint:test";
           },
         ],
       ],
@@ -119,10 +119,10 @@ describe("shortcut generation", () => {
     const g = prepared.generator;
     expect((await g.generate("capture", { minify: true, preflights: false })).css).toEqual(".capture{color:red;}");
 
-    prepared.config.rules[0][0] = "new-paint";
+    prepared.config.rules[0][0] = "new-paint:test";
 
-    expect(await g.parseUtil("paint", savedContext)).toEqual(undefined);
-    expect((await g.parseUtil("new-paint", savedContext))?.length).toEqual(1);
+    expect(await g.parseUtil("paint:test", savedContext)).toEqual(undefined);
+    expect((await g.parseUtil("new-paint:test", savedContext))?.length).toEqual(1);
   });
 
   it("uses renamed entries from an external expansion list without a config reload", async () => {
@@ -208,10 +208,10 @@ describe("shortcut generation", () => {
 
   it("ignores shortcut prefixes inherited from Object.prototype", async () => {
     const g = await gen({
-      rules: [["paint", { color: "red" }]],
+      rules: [["paint:test", { color: "red" }]],
       shortcuts: [
-        ["static", "paint", {}],
-        [/^dynamic$/, () => "paint", {}],
+        ["static", "paint:test", {}],
+        [/^dynamic$/, () => "paint:test", {}],
       ],
     });
     const previous = Object.getOwnPropertyDescriptor(Object.prototype, "prefix");
@@ -237,8 +237,8 @@ describe("shortcut generation", () => {
       }
     }
     const g = await gen({});
-    const prepared = await g.prepareConfig({ rules: [["paint", { color: "red" }]] });
-    prepared.config.shortcuts.push(["static", "paint", new Prefix()], [/^dynamic$/, () => "paint", new Prefix()]);
+    const prepared = await g.prepareConfig({ rules: [["paint:test", { color: "red" }]] });
+    prepared.config.shortcuts.push(["static", "paint:test", new Prefix()], [/^dynamic$/, () => "paint:test", new Prefix()]);
     g.commitConfig(prepared);
 
     expect((await g.generate("x-static", { preflights: false, minify: true })).css).toEqual(".x-static{color:red;}");
@@ -352,8 +352,8 @@ describe("shortcut generation", () => {
 
   it("does not expand shortcuts when the depth limit is non-positive", async () => {
     const g = await gen({
-      rules: [["base", { color: "red" }]],
-      shortcuts: { combo: "base" },
+      rules: [["base:test", { color: "red" }]],
+      shortcuts: { combo: "base:test" },
     });
     const parent = (await g.matchVariants("combo"))[0];
     const context = g.makeContext("combo", parent);
@@ -370,10 +370,10 @@ describe("shortcut generation", () => {
           name: "prefixed",
           prefix: "x-",
           rules: [
-            ["base", { color: "red" }],
+            ["base:test", { color: "red" }],
             [/^space:(.+)$/, ([, value]) => ({ padding: value })],
           ],
-          shortcuts: { combo: "base space:4px" },
+          shortcuts: { combo: "base:test space:4px" },
         },
       ],
     });
@@ -392,8 +392,8 @@ describe("shortcut generation", () => {
         {
           name: "prefixed",
           prefix: "x-",
-          rules: [["base", { color: "red" }]],
-          shortcuts: { inner: "base", outer: "inner" },
+          rules: [["base:test", { color: "red" }]],
+          shortcuts: { inner: "base:test", outer: "inner" },
         },
       ],
     });
@@ -405,10 +405,10 @@ describe("shortcut generation", () => {
 
   it("tries every overlapping prefix for static and dynamic shortcuts", async () => {
     const g = await gen({
-      rules: [["base", { color: "red" }]],
+      rules: [["base:test", { color: "red" }]],
       shortcuts: [
-        ["static", "base", { prefix: ["x", "xy"] }],
-        [/^dynamic$/, () => "base", { prefix: ["x", "xy"] }],
+        ["static", "base:test", { prefix: ["x", "xy"] }],
+        [/^dynamic$/, () => "base:test", { prefix: ["x", "xy"] }],
       ],
     });
 
@@ -422,10 +422,10 @@ describe("shortcut generation", () => {
   it("uses the prefix that matched an overlapping prefixed shortcut", async () => {
     const g = await gen({
       rules: [
-        ["base", { color: "red" }, { prefix: "x" }],
-        ["base", { color: "blue" }, { prefix: "xy" }],
+        ["base:test", { color: "red" }, { prefix: "x" }],
+        ["base:test", { color: "blue" }, { prefix: "xy" }],
       ],
-      shortcuts: [["combo", "base", { prefix: ["x", "xy"] }]],
+      shortcuts: [["combo", "base:test", { prefix: ["x", "xy"] }]],
     });
 
     const result = await g.generate(["xcombo", "xycombo"], { minify: true, preflights: false });
@@ -443,8 +443,8 @@ describe("shortcut generation", () => {
   it("hides shortcut contexts when details are disabled", async () => {
     const g = await gen({
       details: false,
-      rules: [["base", { color: "red" }]],
-      shortcuts: { combo: "base" },
+      rules: [["base:test", { color: "red" }]],
+      shortcuts: { combo: "base:test" },
     });
 
     const parsed = await g.parseToken("combo");
@@ -454,8 +454,8 @@ describe("shortcut generation", () => {
 
   it("preserves mixed structured and raw output order inside a shortcut", async () => {
     const g = await gen({
-      rules: [[/^multi$/, () => [{ color: "red" }, ".combo{color:blue;}"]]],
-      shortcuts: [["combo", "multi", { layer: "utilities" }]],
+      rules: [[/^multi:test$/, () => [{ color: "red" }, ".combo{color:blue;}"]]],
+      shortcuts: [["combo", "multi:test", { layer: "utilities" }]],
     });
 
     const result = await g.generate(["combo"], { minify: true, preflights: false });
@@ -519,9 +519,9 @@ describe("shortcut generation", () => {
 
   it("composes an outer subject condition before an inner target condition", async () => {
     const g = await gen({
-      rules: [["hide", { visibility: "hidden" }]],
+      rules: [["hide:test", { visibility: "hidden" }]],
       variants: [createConditionVariant(conditionResolvers)],
-      shortcuts: { stack: "hide@>*" },
+      shortcuts: { stack: "hide:test@>*" },
     });
 
     const css = (await g.generate("stack@hover", { preflights: false, minify: true })).getLayer("shortcuts");
@@ -531,9 +531,9 @@ describe("shortcut generation", () => {
 
   it("composes condition roles across separate condition variant vocabularies", async () => {
     const g = await gen({
-      rules: [["hide", { visibility: "hidden" }]],
+      rules: [["hide:test", { visibility: "hidden" }]],
       variants: [createConditionVariant([]), createConditionVariant(conditionResolvers)],
-      shortcuts: { stack: "hide@>*" },
+      shortcuts: { stack: "hide:test@>*" },
     });
 
     const css = (await g.generate("stack@hover", { preflights: false, minify: true })).getLayer("shortcuts");
@@ -543,9 +543,9 @@ describe("shortcut generation", () => {
 
   it("composes outer and inner target conditions from the shortcut outward", async () => {
     const g = await gen({
-      rules: [["hide", { visibility: "hidden" }]],
+      rules: [["hide:test", { visibility: "hidden" }]],
       variants: [createConditionVariant(conditionResolvers)],
-      shortcuts: { stack: "hide@>span" },
+      shortcuts: { stack: "hide:test@>span" },
     });
 
     const css = (await g.generate("stack@>button", { preflights: false, minify: true })).getLayer("shortcuts");
@@ -570,9 +570,9 @@ describe("shortcut generation", () => {
 
   it("keeps an outer relation outside an inner relation", async () => {
     const g = await gen({
-      rules: [["hide", { visibility: "hidden" }]],
+      rules: [["hide:test", { visibility: "hidden" }]],
       variants: [createConditionVariant(conditionResolvers)],
-      shortcuts: { stack: "hide@in-focus" },
+      shortcuts: { stack: "hide:test@in-focus" },
     });
 
     const css = (await g.generate("stack@group-hover", { preflights: false, minify: true })).getLayer("shortcuts");
@@ -582,9 +582,9 @@ describe("shortcut generation", () => {
 
   it("keeps an outer at-rule outside an inner at-rule", async () => {
     const g = await gen({
-      rules: [["hide", { visibility: "hidden" }]],
+      rules: [["hide:test", { visibility: "hidden" }]],
       variants: [createConditionVariant(conditionResolvers)],
-      shortcuts: { stack: "hide@supports-grid" },
+      shortcuts: { stack: "hide:test@supports-grid" },
     });
 
     const css = (await g.generate("stack@md", { preflights: false, minify: true })).getLayer("shortcuts");

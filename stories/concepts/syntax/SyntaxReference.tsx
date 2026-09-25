@@ -16,7 +16,7 @@ type Section = { label: string; tokens: Token[] };
 const LEGEND: { role: Role; label: string; example: string }[] = [
   { role: "property", label: "property", example: "bg-color" },
   { role: "value", label: "value", example: "red-500" },
-  { role: "bare", label: "bare utility", example: "mask-g-linear" },
+  { role: "bare", label: "shortcut", example: "card" },
   { role: "condition", label: "condition", example: "hover" },
   { role: "separator", label: "separator", example: ":  @" },
   { role: "combinator", label: "selector mark / combinator", example: ".  #  >  _  +  ~" },

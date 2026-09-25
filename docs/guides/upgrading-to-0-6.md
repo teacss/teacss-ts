@@ -1,0 +1,151 @@
+# Upgrade to TeaCSS 0.6.0
+
+Upgrade all TeaCSS packages together, then rebuild generated CSS and application
+bundles. 0.6.0 introduces breaking syntax and DOM context changes without built-in
+compatibility aliases.
+
+## Utility tokens
+
+| Before | After |
+| --- | --- |
+| `divide-x`, `divide-y` | `divide-x-width:1`, `divide-y-width:1` |
+| `space-x-reverse` | `space-x-reverse:on` |
+| `space-y-reverse` | `space-y-reverse:on` |
+| `space-a-reverse` | `space-a-reverse:on` |
+| `space-c-reverse` | `space-c-reverse:on` |
+| `mask-g-linear` | `mask-g-linear:on` |
+| `mask-g-radial` | `mask-g-radial:on` |
+| `mask-g-conic` | `mask-g-conic:on` |
+
+Preserve importance and ordered suffix conditions:
+`space-x-reverse!@hover` becomes `space-x-reverse:on!@hover`.
+Activation accepts exactly `on`. `mask-g:linear` remains a separate single-source
+utility. Audit class strings, recipes, shortcuts, safelists, `@apply`,
+compile-class inputs, examples, fixtures, and programmatic token construction.
+Retired tokens generate no CSS; `cn` preserves them as unknown tokens.
+
+Check conflicting divider widths explicitly. `divide-x divide-x-width:2`
+produced 1px; translating the pair produces 2px under canonical width ordering.
+Keep only the intended width. Shortcuts and `@apply` preserve authored order
+between values of the same canonical width rule.
+
+## DOM attributes
+
+| Before | After |
+| --- | --- |
+| `class="theme-ocean"` | `data-theme="ocean"` |
+| `class="dark"` / `class="light"` | `data-mode="dark"` / `data-mode="light"` |
+| A custom mode class | `data-mode="the-mode"` |
+| `class="group"` / `class="group/card"` | `data-group` / `data-group="card"` |
+| `class="peer"` / `class="peer/field"` | `data-peer` / `data-peer="field"` |
+| Official filter `data-mode="single"` | `data-filter-mode="single"` |
+
+The filter rename also applies to `multiple`. Update JavaScript class toggles,
+persisted preferences, and framework props. Theme selection must move from class
+fragments, recipes, shortcuts, safelists, `@apply`, and `:css:` into markup or
+component state. Choose one theme/mode when old markup carried several.
+
+Only plain theme markers translate directly. `theme-ocean@hover` never activated
+the plain theme scope; express intended conditional switching through state.
+
+Named groups/peers also match anonymous conditions. Review newly activated
+anonymous conditions near named markers. Multiple names use whitespace-separated
+attribute values. HTML permits omitted values; JSX should use `data-group=""`
+and `data-peer=""`. Boolean `true` is the literal name `true`; `undefined` removes
+the attribute.
+
+## Region boundaries
+
+A theme marker, mode marker, or configured mode alias starts a region for both
+settings. Its own selections win; each omitted setting comes directly from
+`<html>`. Ordinary descendants inherit this pair until the next region.
+
+```html
+<html data-theme="ocean" data-mode="dark">
+  <body>
+    <section data-theme="forest" data-mode="light">
+      <p>Forest / light</p>
+      <article data-mode="light">Ocean / light</article>
+      <aside data-theme="desert">Desert / dark</aside>
+    </section>
+  </body>
+</html>
+```
+
+Declare both attributes to retain both local settings at a nested boundary.
+Empty/unknown values create neutral boundaries. Remove the final marker/alias to
+rejoin the enclosing region. An HTML root without a mode uses base values and
+activates neither `@dark` nor `@light`; set `data-mode="light"` for explicit light
+behavior.
+
+A partial local theme uses global configuration under its selected mode for
+missing fields. Other named themes do not supply values. Missing managed keys
+become `initial`. Check palettes, scales, aliases, and consumer `var()` fallbacks.
+`preflightRoot` remains an additional declaration point within its existing
+region, with authored specificity; it does not replace the document root.
+
+`modeSelectors.dark/light` are optional aliases. Canonical attributes always work
+and take precedence. Both aliases matching one element select neutral mode.
+Retain old class selectors only as intentional configured aliases. A selector
+such as `.night *` creates a region on every matching descendant.
+
+Programmatic theme/mode names are literal strings. Empty names, NUL, and unpaired
+surrogates fail validation, including after hooks and before prepared commits.
+
+## Custom presets and rule helpers
+
+- Ordinary static/dynamic rule inputs and effective matchers require top-level
+  `property:value` syntax. Rewrite bare rules or register real compositions as
+  shortcuts.
+- Hooks cannot convert unregistered bare public input into an ordinary utility.
+- Replace `makeShorthandRules` and its related types with explicit declaration
+  builders or actual shortcuts.
+- Remove `false` prefixes/names, `bareExclude`, and empty enum values. These forms
+  are rejected; live rule registrations are validated on reuse.
+- Registered shortcuts retain prefix access through internal expansion
+  provenance. Caller-created expansion arrays and contexts cannot grant it.
+- Standard owns no shortcuts. CSS layer placement does not establish ownership.
+
+## Verification and release
+
+Reinstall aligned 0.6.0 packages and update the VS Code extension. Context
+attribute values are excluded from utility completion, hover, highlighting,
+and references.
+
+Check full/on-demand/minified output, CSS Modules and `@apply`, root updates,
+local boundaries, relation states, reverse spacing, masks, and divider widths.
+Region CSS requires native `@scope`, `:scope`, `:is()`, and `:where()` support.
+Preserve these semantics in CSS optimizers. Reproducible browser fixtures are in
+the [maintaining guide](maintaining.md#verification).
+
+Run `bun run verify` before following the
+[release procedure](maintaining.md#releases). A version commit and push do not
+publish npm packages or a VSIX.
+
+## Measured migration cost
+
+Reproduce with `bun packages-presets/preset-standard/bench/regions.bench.ts --serve`.
+The fixed fixture has four named themes, three modes, 24 variables, and 1,000
+styled elements in 20 flat local regions. Measurements below use Apple M2 Max,
+Bun 1.4.2, 30 samples after five warmups, and baseline commit `3ae0fe2c`.
+
+| Build metric | 0.5.2 | 0.6.0 |
+| --- | ---: | ---: |
+| CSS bytes | 52,812 | 28,887 |
+| Gzip bytes | 6,356 | 5,288 |
+| Warm generation median | 6.625 ms | 4.144 ms |
+
+| Browser | Flat root mode change | Root mode with local regions | One local theme change |
+| --- | ---: | ---: | ---: |
+| Chromium 153.0.8010.54 | 3.75 → 8.30 ms | 3.55 → 8.35 ms | 1.60 → 2.40 ms |
+| Firefox 156.0 | 5 → 8 ms | 6 → 8 ms | 1 → 2 ms |
+| WebKit 26.6 | 8 → 24 ms | 8.5 → 26 ms | 1.5 → 2 ms |
+
+Each browser sample changes one marker and reads four computed-style fields on
+all 1,000 elements, checking the resulting colors and opacity. It excludes paint.
+Firefox/WebKit timers have coarser precision. Output and warm generation improve
+for this fixture; root changes cost more because the new regions require explicit
+resolution and invalidation. WebKit's 24–26 ms full-tree updates exceed a 16.7 ms
+frame budget. Treat theme/mode switching as state changes and measure the actual
+application before driving them continuously. These figures do not predict FPS
+or arbitrary DOM/theme configurations.

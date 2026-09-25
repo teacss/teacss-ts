@@ -5,8 +5,8 @@ import { variantAtCondition } from "./at-condition";
 import { importantVariant } from "./important";
 
 export function variants(options: PresetStandardOptions): Variant<Theme>[] {
-  // `@dark` / `@light` are always class-triggered; pass through any custom mode
-  // selectors. User `containers` merge over the default `@container-*` scale.
+  // Pass optional aliases into the canonical data-mode region conditions.
+  // User `containers` merge over the default `@container-*` scale.
   const conditionOptions: ConditionResolverOptions = {
     modeSelectors: options.modeSelectors,
     containers: { ...DEFAULT_CONTAINERS, ...options.containers },

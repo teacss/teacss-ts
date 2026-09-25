@@ -1,6 +1,6 @@
 /// <reference path="./global.d.ts" />
 
-import { withThemeByClassName } from "@storybook/addon-themes";
+import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { definePreview } from "storybook-react-rsbuild";
 import "../index.css";
 
@@ -8,7 +8,9 @@ const preview = definePreview({
   addons: [],
   initialGlobals: { theme: "light" },
   decorators: [
-    withThemeByClassName({
+    withThemeByDataAttribute({
+      attributeName: "data-mode",
+      parentSelector: "html",
       themes: {
         light: "light",
         dark: "dark",
@@ -41,7 +43,6 @@ const preview = definePreview({
           [
             // gen:vocab standard categories:start
             "bases",
-            "themes",
             "spacing",
             "sizing",
             "layouts",

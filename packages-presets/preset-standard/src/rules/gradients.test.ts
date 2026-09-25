@@ -146,9 +146,9 @@ describe("generated gradient surface tokens", () => {
   assertUtilities("border-g:repeating-radial", `.border-g\\:repeating-radial{${borderImage("repeating-radial", borderRadialHead)}}`);
   assertUtilities("border-g:repeating-conic", `.border-g\\:repeating-conic{${borderImage("repeating-conic", borderConicHead, borderConicStop1, borderConicStop9)}}`);
 
-  assertUtilities("mask-g-linear", `.mask-g-linear{${generatedMaskImage("linear", "var(--T-g-mask-linear-linear,var(--T-g-mask-linear-direction,var(--T-g-linear,))) var(--T-g-mask-linear-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
-  assertUtilities("mask-g-radial", `.mask-g-radial{${generatedMaskImage("radial", "var(--T-g-mask-radial-shape,var(--T-g-mask-shape,var(--T-g-shape,))) var(--T-g-mask-radial-at,var(--T-g-mask-at,var(--T-g-at,))) var(--T-g-mask-radial-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
-  assertUtilities("mask-g-conic", `.mask-g-conic{${generatedMaskImage("conic", "var(--T-g-mask-conic-conic,var(--T-g-mask-conic-start,var(--T-g-conic,))) var(--T-g-mask-conic-pivot,var(--T-g-mask-pivot,var(--T-g-pivot,))) var(--T-g-mask-conic-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g-linear:on", `.mask-g-linear\\:on{${generatedMaskImage("linear", "var(--T-g-mask-linear-linear,var(--T-g-mask-linear-direction,var(--T-g-linear,))) var(--T-g-mask-linear-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g-radial:on", `.mask-g-radial\\:on{${generatedMaskImage("radial", "var(--T-g-mask-radial-shape,var(--T-g-mask-shape,var(--T-g-shape,))) var(--T-g-mask-radial-at,var(--T-g-mask-at,var(--T-g-at,))) var(--T-g-mask-radial-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
+  assertUtilities("mask-g-conic:on", `.mask-g-conic\\:on{${generatedMaskImage("conic", "var(--T-g-mask-conic-conic,var(--T-g-mask-conic-start,var(--T-g-conic,))) var(--T-g-mask-conic-pivot,var(--T-g-mask-pivot,var(--T-g-pivot,))) var(--T-g-mask-conic-in,var(--T-g-mask-in,var(--T-g-in,in oklab)))")}}`);
   assertUtilities("mask-g:linear", `.mask-g\\:linear{${maskImage("linear", maskLinearHead)}}`);
   assertUtilities("mask-g:radial", `.mask-g\\:radial{${maskImage("radial", maskRadialHead)}}`);
   assertUtilities("mask-g:conic", `.mask-g\\:conic{${maskImage("conic", maskConicHead, maskConicStop1, maskConicStop9)}}`);
@@ -161,7 +161,7 @@ describe("generated gradient surface tokens", () => {
 
 describe("generated mask gradient fixed family layers", () => {
   it("uses one fixed linear-radial-conic source for every mask activator", async () => {
-    const css = (await (await testerPromise).rule(new Set(["mask-g-linear"]))) ?? "";
+    const css = (await (await testerPromise).rule(new Set(["mask-g-linear:on"]))) ?? "";
 
     expect(css.includes("mask-image:var(--T-g-mask-linear,linear-gradient(#fff, #fff)), var(--T-g-mask-radial,linear-gradient(#fff, #fff)), var(--T-g-mask-conic,linear-gradient(#fff, #fff));mask-composite:intersect;")).toEqual(true);
     expect(css.includes("--T-g-mask-linear:linear-gradient(")).toEqual(true);
@@ -170,7 +170,7 @@ describe("generated mask gradient fixed family layers", () => {
   });
 
   it("keeps different generated mask families in the same fixed source", async () => {
-    const css = (await (await testerPromise).rule(new Set(["mask-g-conic", "mask-g-linear", "mask-g-radial"]))) ?? "";
+    const css = (await (await testerPromise).rule(new Set(["mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on"]))) ?? "";
 
     expect(css.includes("mask-image:var(--T-g-mask-linear,linear-gradient(#fff, #fff)), var(--T-g-mask-radial,linear-gradient(#fff, #fff)), var(--T-g-mask-conic,linear-gradient(#fff, #fff));mask-composite:intersect;")).toEqual(true);
     expect(css.includes("--T-g-mask-linear:linear-gradient(")).toEqual(true);
@@ -207,7 +207,7 @@ describe("generated mask gradient fixed family layers", () => {
   assertMatched("mask-g-radial-shape:-24px", []);
 
   it("keeps family, mask-surface, and shared fallback state in order", async () => {
-    const css = await (await testerPromise).css("mask-g-linear mask-g-radial g-1-color:gray-900 mask-g-1-color:black mask-g-radial-1-color:white");
+    const css = await (await testerPromise).css("mask-g-linear:on mask-g-radial:on g-1-color:gray-900 mask-g-1-color:black mask-g-radial-1-color:white");
 
     expect(css.includes("var(--T-g-mask-linear-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
     expect(css.includes("var(--T-g-mask-radial-1-color,var(--T-g-mask-1-color,var(--T-g-1-color,transparent)))")).toEqual(true);
@@ -289,7 +289,7 @@ describe("generated gradient shared components", () => {
 
 describe("gradient custom property registrations", () => {
   it("registers each used mask surface component exactly once", async () => {
-    const css = (await (await testerPromise).properties("mask-g-linear mask-g-conic mask-g-to:right")) ?? "";
+    const css = (await (await testerPromise).properties("mask-g-linear:on mask-g-conic:on mask-g-to:right")) ?? "";
 
     expect(css.match(/@property --T-g-mask-linear\{/g)?.length).toEqual(1);
     expect(css.match(/@property --T-g-mask-conic\{/g)?.length).toEqual(1);
@@ -420,27 +420,27 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["bg-image:none", "bg-g-0-color:red"], "bg-image:none bg-g-0-color:red");
   assertMerge(["bg-g-5:none", "bg-g-5-color:red-500"], "bg-g-5-color:red-500");
   assertMerge(["bg-g-5-color:red-500", "bg-g-5:none"], "bg-g-5:none");
-  assertMerge(["mask-g-linear", "mask-g-radial"], "mask-g-linear mask-g-radial");
-  assertMerge(["mask-g-conic", "mask-g-linear", "mask-g-radial"], "mask-g-conic mask-g-linear mask-g-radial");
-  assertMerge(["mask-g-linear", "mask-g-linear"], "mask-g-linear");
-  assertMerge(["mask-g-linear", "mask-g-linear-to:right"], "mask-g-linear mask-g-linear-to:right");
+  assertMerge(["mask-g-linear:on", "mask-g-radial:on"], "mask-g-linear:on mask-g-radial:on");
+  assertMerge(["mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on"], "mask-g-conic:on mask-g-linear:on mask-g-radial:on");
+  assertMerge(["mask-g-linear:on", "mask-g-linear:on"], "mask-g-linear:on");
+  assertMerge(["mask-g-linear:on", "mask-g-linear-to:right"], "mask-g-linear:on mask-g-linear-to:right");
   assertMerge(["mask-g:linear", "mask-g:radial"], "mask-g:radial");
   assertMerge(["mask-g:conic", "mask-g:linear", "mask-g:radial"], "mask-g:radial");
-  assertMerge(["mask-g:linear", "mask-g-radial"], "mask-g-radial");
-  assertMerge(["mask-g-radial", "mask-g:linear"], "mask-g:linear");
-  assertMerge(["mask-g-linear", "bg-g:radial"], "mask-g-linear bg-g:radial");
-  assertMerge(["mask-g-linear", "mask-image:none"], "mask-image:none");
-  assertMerge(["mask-image:none", "mask-g-linear"], "mask-g-linear");
-  assertMerge(["mask-g-linear", "mask-g-radial", "mask-image:none"], "mask-image:none");
-  assertMerge(["mask-image:none", "mask-g-linear", "mask-g-radial"], "mask-g-linear mask-g-radial");
-  assertMerge(["mask-g-linear", "mask-radial"], "mask-g-linear mask-radial");
-  assertMerge(["mask-radial", "mask-g-linear"], "mask-radial mask-g-linear");
-  assertMerge(["mask-g-linear", "mask-t-1-position:20%"], "mask-t-1-position:20%");
-  assertMerge(["mask-t-1-position:20%", "mask-g-linear"], "mask-g-linear");
-  assertMerge(["mask-g-linear", "mask-g-radial", "mask-t-1-position:20%"], "mask-t-1-position:20%");
-  assertMerge(["mask-t-1-position:20%", "mask-g-linear", "mask-g-radial"], "mask-g-linear mask-g-radial");
-  assertMerge(["mask-g-linear", "mask-composite:exclude"], "mask-g-linear mask-composite:exclude");
-  assertMerge(["mask-composite:exclude", "mask-g-linear"], "mask-g-linear");
+  assertMerge(["mask-g:linear", "mask-g-radial:on"], "mask-g-radial:on");
+  assertMerge(["mask-g-radial:on", "mask-g:linear"], "mask-g:linear");
+  assertMerge(["mask-g-linear:on", "bg-g:radial"], "mask-g-linear:on bg-g:radial");
+  assertMerge(["mask-g-linear:on", "mask-image:none"], "mask-image:none");
+  assertMerge(["mask-image:none", "mask-g-linear:on"], "mask-g-linear:on");
+  assertMerge(["mask-g-linear:on", "mask-g-radial:on", "mask-image:none"], "mask-image:none");
+  assertMerge(["mask-image:none", "mask-g-linear:on", "mask-g-radial:on"], "mask-g-linear:on mask-g-radial:on");
+  assertMerge(["mask-g-linear:on", "mask-radial"], "mask-g-linear:on mask-radial");
+  assertMerge(["mask-radial", "mask-g-linear:on"], "mask-radial mask-g-linear:on");
+  assertMerge(["mask-g-linear:on", "mask-t-1-position:20%"], "mask-t-1-position:20%");
+  assertMerge(["mask-t-1-position:20%", "mask-g-linear:on"], "mask-g-linear:on");
+  assertMerge(["mask-g-linear:on", "mask-g-radial:on", "mask-t-1-position:20%"], "mask-t-1-position:20%");
+  assertMerge(["mask-t-1-position:20%", "mask-g-linear:on", "mask-g-radial:on"], "mask-g-linear:on mask-g-radial:on");
+  assertMerge(["mask-g-linear:on", "mask-composite:exclude"], "mask-g-linear:on mask-composite:exclude");
+  assertMerge(["mask-composite:exclude", "mask-g-linear:on"], "mask-g-linear:on");
   assertMerge(["g-to:right", "mask-g-to:left"], "g-to:right mask-g-to:left");
   assertMerge(["mask-g-to:right", "mask-g-angle:45deg"], "mask-g-angle:45deg");
   assertMerge(["mask-g-linear-to:right", "mask-g-linear-angle:45deg"], "mask-g-linear-angle:45deg");
@@ -453,8 +453,8 @@ describe("generated gradient merge behavior", () => {
   assertMerge(["mask-g-linear-5-color:black!", "mask-g-linear-5-color:white"], "mask-g-linear-5-color:black!");
   assertMerge(["mask-g-linear-5-color:black@hover", "mask-g-linear-5-color:white@hover"], "mask-g-linear-5-color:white@hover");
   assertMerge(["mask-g-1-color:black", "mask-g-linear-1-color:white"], "mask-g-1-color:black mask-g-linear-1-color:white");
-  assertMerge(["mask-g-linear!", "mask-g-radial"], "mask-g-linear! mask-g-radial");
-  assertMerge(["mask-g-linear@hover", "mask-g-radial@hover"], "mask-g-linear@hover mask-g-radial@hover");
+  assertMerge(["mask-g-linear:on!", "mask-g-radial:on"], "mask-g-linear:on! mask-g-radial:on");
+  assertMerge(["mask-g-linear:on@hover", "mask-g-radial:on@hover"], "mask-g-linear:on@hover mask-g-radial:on@hover");
   assertMerge(["g-0-color:teal-500", "g-0:none"], "g-0-color:teal-500 g-0:none");
 });
 
@@ -528,7 +528,7 @@ describe("generated gradient component properties", () => {
   });
 
   it("keeps additive mask layers neutral while registering only active family parameters", async () => {
-    const css = await (await testerPromise).css("mask-g-linear mask-g-conic g-1-color:red-500 mask-g-conic-1-angle:45deg");
+    const css = await (await testerPromise).css("mask-g-linear:on mask-g-conic:on g-1-color:red-500 mask-g-conic-1-angle:45deg");
 
     expect(css.includes('@property --T-g-mask-linear{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff);}')).toEqual(true);
     expect(css.includes('@property --T-g-mask-radial{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff);}')).toEqual(true);
@@ -595,7 +595,7 @@ describe("generated gradient component properties", () => {
   });
 
   it("keeps shared stop defaults consistent when mask only changes a position", async () => {
-    const css = await (await testerPromise).css("mask-g-linear g-1-position:20%");
+    const css = await (await testerPromise).css("mask-g-linear:on g-1-position:20%");
 
     expect(css).toContain("var(--T-g-mask-1-color,var(--T-g-1-color,transparent))");
     expect(css).not.toContain("black");
@@ -608,4 +608,21 @@ describe("generated gradient component properties", () => {
     expect(css).toContain("--T-g-1-position: ;");
     expect(css).toContain("--T-g-5-position:, var(--T-g-5-color,transparent) var(--T-g-5-at-position,50%);");
   });
+});
+
+describe("additive mask activation", () => {
+  assertMatched("mask-g-linear!@hover mask-g-radial mask-g-conic", []);
+  assertMatched("mask-g-linear:off mask-g-linear:0 mask-g-linear:1 mask-g-linear:true mask-g-linear:false mask-g-linear:inherit mask-g-linear:$mask mask-g-linear:[on] mask-g-linear:ON", []);
+  assertMatched("mask-g-radial:off mask-g-radial:0 mask-g-radial:1 mask-g-radial:true mask-g-radial:false mask-g-radial:initial mask-g-radial:$mask mask-g-radial:[on]", []);
+  assertMatched("mask-g-conic:off mask-g-conic:0 mask-g-conic:1 mask-g-conic:true mask-g-conic:false mask-g-conic:unset mask-g-conic:$mask mask-g-conic:[on]", []);
+  assertMatched("mask-g-linear:on!@hover mask-g-radial:on@focus mask-g-conic:on!", ["mask-g-linear:on!@hover", "mask-g-radial:on@focus", "mask-g-conic:on!"]);
+  assertMerge(["mask-g-linear", "mask-image:none"], "mask-g-linear mask-image:none");
+  assertMerge(["mask-image:none", "mask-g-radial", "mask-g-conic"], "mask-image:none mask-g-radial mask-g-conic");
+  assertMerge(["mask-g-linear:on", "mask-g-linear:off"], "mask-g-linear:off");
+  assertMerge(["mask-g-linear:on!", "mask-image:none"], "mask-g-linear:on!");
+  // The activators still contribute independent family inputs and mask-composite.
+  assertMerge(["mask-image:none!", "mask-g-linear:on", "mask-g-radial:on"], "mask-image:none! mask-g-linear:on mask-g-radial:on");
+  assertMerge(["mask-g-linear:on!", "mask-g-radial:on!"], "mask-g-linear:on! mask-g-radial:on!");
+  assertMerge(["mask-g-linear:on@hover@focus", "mask-image:none@focus@hover"], "mask-g-linear:on@hover@focus mask-image:none@focus@hover");
+  assertMerge(["mask-g-linear:on!@hover", "mask-g:radial!@hover"], "mask-g:radial!@hover");
 });

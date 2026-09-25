@@ -243,8 +243,8 @@ describe("shape-driven standard merge", () => {
     expect(cn("space-x:1", "space-x:2")).toEqual("space-x:2");
     expect(cn("space-x:1", "space-x:auto")).toEqual("space-x:auto");
     expect(cn("space-x:1", "space-x:")).toEqual("space-x:");
-    expect(cn("space-x:1", "space-x-reverse")).toEqual("space-x:1 space-x-reverse");
-    expect(cn("space-x-reverse", "space-x-reverse")).toEqual("space-x-reverse");
+    expect(cn("space-x:1", "space-x-reverse:on")).toEqual("space-x:1 space-x-reverse:on");
+    expect(cn("space-x-reverse:on", "space-x-reverse:on")).toEqual("space-x-reverse:on");
     expect(cn("space-x:1", "space-x:reverse")).toEqual("space-x:reverse");
     expect(cn("space-x:reverse", "space-x:1")).toEqual("space-x:1");
   });
@@ -316,10 +316,10 @@ describe("gradient and image footprints", () => {
   });
 
   it("keeps different generated mask families and replaces equal families", () => {
-    expect(cn("mask-g-linear", "mask-g-radial", "mask-g-conic")).toEqual("mask-g-linear mask-g-radial mask-g-conic");
-    expect(cn("mask-g-linear", "mask-g-linear")).toEqual("mask-g-linear");
-    expect(cn("mask-image:none", "mask-g-linear")).toEqual("mask-g-linear");
-    expect(cn("mask-g-linear", "mask-image:none")).toEqual("mask-image:none");
+    expect(cn("mask-g-linear:on", "mask-g-radial:on", "mask-g-conic:on")).toEqual("mask-g-linear:on mask-g-radial:on mask-g-conic:on");
+    expect(cn("mask-g-linear:on", "mask-g-linear:on")).toEqual("mask-g-linear:on");
+    expect(cn("mask-image:none", "mask-g-linear:on")).toEqual("mask-g-linear:on");
+    expect(cn("mask-g-linear:on", "mask-image:none")).toEqual("mask-image:none");
   });
 
   it("claims supported gradient components for every value", () => {
@@ -514,12 +514,12 @@ describe("standard sequence finalizer", () => {
   });
 });
 
-describe("theme variant family", () => {
-  it("keeps one theme class per element under normal importance and condition rules", () => {
-    expect(cn("theme-ocean", "theme-forest")).toEqual("theme-forest");
-    expect(cn("theme-ocean!", "theme-forest")).toEqual("theme-ocean!");
+describe("retired theme names", () => {
+  it("retains each unknown theme name, including decorated spellings", () => {
+    expect(cn("theme-ocean", "theme-forest")).toEqual("theme-ocean theme-forest");
+    expect(cn("theme-ocean!", "theme-forest")).toEqual("theme-ocean! theme-forest");
     expect(cn("theme-ocean@md", "theme-forest")).toEqual("theme-ocean@md theme-forest");
-    expect(cn("theme-ocean@md", "theme-forest@md")).toEqual("theme-forest@md");
+    expect(cn("theme-ocean@md", "theme-forest@md")).toEqual("theme-ocean@md theme-forest@md");
   });
 
   it("never removes or is removed by another prefix", () => {

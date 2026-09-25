@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { LAYER_PRIMITIVES } from "@teacss/core";
-import { hyphenToSpace, makeShorthandRules, makeStaticRules, propsToValueMap } from "./static-rule-builders";
+import * as publicHelpers from "./index";
+import { hyphenToSpace, makeStaticRules, propsToValueMap } from "./static-rule-builders";
 
 describe("propsToValueMap", () => {
   it("builds an identity record by default", () => {
@@ -41,23 +41,8 @@ describe("hyphenToSpace", () => {
   });
 });
 
-describe("makeShorthandRules", () => {
-  it("builds bare shorthand rules in the primitives layer", () => {
-    expect(makeShorthandRules("outline", "1px solid currentColor")).toEqual([["outline", { outline: "1px solid currentColor" }, { layer: LAYER_PRIMITIVES }]]);
-  });
-
-  it("uses a property override", () => {
-    expect(makeShorthandRules("rule-column", "1px solid currentColor", { property: "column-rule" })).toEqual([["rule-column", { "column-rule": "1px solid currentColor" }, { layer: LAYER_PRIMITIVES }]]);
-  });
-
-  it("merges extra metadata while keeping the primitives layer", () => {
-    expect(makeShorthandRules("rule", "1px solid currentColor", { autocomplete: "rule" })).toEqual([["rule", { rule: "1px solid currentColor" }, { autocomplete: "rule", layer: LAYER_PRIMITIVES }]]);
-  });
-
-  it("creates separate metadata objects for each rule", () => {
-    const rules = makeShorthandRules(["rule", "rule-default"], "1px solid currentColor");
-    expect(rules[0][2]).not.toBe(rules[1][2]);
-  });
+it("does not export a bare-rule builder", () => {
+  expect("makeShorthandRules" in publicHelpers).toEqual(false);
 });
 
 describe("makeStaticRules", () => {
@@ -74,14 +59,11 @@ describe("makeStaticRules", () => {
     expect(rules[1][1]).toEqual({ display: "flex" }); // property defaults to the first prefix
   });
 
-  it("emits bare classes for `false`, skipping global keywords and bareExclude", () => {
-    const rules = makeStaticRules(["display", false], ["flex", "none", "inherit"], { bareExclude: ["none"] });
-    const sels = rules.map((r) => r[0]);
-    expect(sels).toContain("display:flex");
-    expect(sels).toContain("flex"); // bare
-    expect(sels).not.toContain("none"); // bareExclude
-    expect(sels).not.toContain("inherit"); // global keyword always skipped (bare)
-    expect(sels).toContain("display:inherit"); // still emitted in prefixed form
+  it("rejects removed bare forms from JavaScript callers", () => {
+    expect(() => makeStaticRules(false as never, ["flex"], { property: "display" })).toThrow(TypeError);
+    expect(() => makeStaticRules(["display", false] as never, ["flex"])).toThrow(TypeError);
+    expect(() => makeStaticRules("display", ["flex"], { bareExclude: [] } as never)).toThrow(TypeError);
+    expect(() => makeStaticRules("display", [], { bareExclude: undefined } as never)).toThrow(TypeError);
   });
 
   it("maps values via a record and uses an object body as-is", () => {
@@ -97,8 +79,9 @@ describe("makeStaticRules", () => {
     expect(makeStaticRules("display", ["hidden"], { valueMap: (value) => (value === "hidden" ? "none" : value) })).toEqual([["display:hidden", { display: "none" }]]);
   });
 
-  it("emits a bare-name rule for an empty value with a fixed body", () => {
-    expect(makeStaticRules("clearfix", [""], { valueMap: { "": { clear: "both" } } })).toEqual([["clearfix", { clear: "both" }]]);
+  it("rejects empty enum values, including mapped bodies", () => {
+    expect(() => makeStaticRules("clearfix", [""], { valueMap: { "": { clear: "both" } } })).toThrow(TypeError);
+    expect(() => makeStaticRules("display", ["flex", ""])).toThrow(TypeError);
   });
 
   it("passes meta through and honors a property override", () => {
@@ -109,10 +92,5 @@ describe("makeStaticRules", () => {
   it("returns [] for empty values or empty names without bare", () => {
     expect(makeStaticRules("x", [])).toEqual([]);
     expect(makeStaticRules([], ["v"])).toEqual([]);
-  });
-
-  it("throws when a scalar value has no property to attach to", () => {
-    expect(() => makeStaticRules(false, ["flex"])).toThrow();
-    expect(makeStaticRules(false, ["flex"], { property: "display" })).toEqual([["flex", { display: "flex" }]]);
   });
 });

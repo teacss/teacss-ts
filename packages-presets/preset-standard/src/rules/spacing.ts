@@ -112,5 +112,5 @@ export const spacing: Rule<Theme>[] = [
   createSpacingRule(/^i(?:-(s|e|u|n|x|y|a|c|t|r|b|l))?:(.+)$/, "inset", ["i:<multiplier>", "i-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "i:<num>", "i-(x|y|a|c|s|e|u|n|t|r|b|l):<num>", "i:auto", "i-(x|y|a|c|s|e|u|n|t|r|b|l):auto"]),
 
   [/^space-(x|y|a|c):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y|a|c):$spacing"] }],
-  [/^space-(x|y|a|c)-reverse$/, handlerSpaceReverse, { autocomplete: ["space-(x|y|a|c)-reverse"] }],
+  [/^space-(x|y|a|c)-reverse:on$/, handlerSpaceReverse, { autocomplete: ["space-(x|y|a|c)-reverse:on"] }],
 ];

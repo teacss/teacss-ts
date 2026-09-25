@@ -45,17 +45,17 @@ it("expands explicit grouped tokens through numeric setters", async () => {
   const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
   const generator = await createGenerator({
     rules: [
-      ["a", { color: "red" }],
-      ["b", { color: "blue" }],
+      ["a:test", { color: "red" }],
+      ["b:test", { color: "blue" }],
     ],
   });
   let css = "";
   try {
     Object.defineProperty(Array.prototype, "0", { configurable: true, set() {} });
-    css = (await generator.generate(["{a;b}"], { minify: true, preflights: false })).css;
+    css = (await generator.generate(["{a:test;b:test}"], { minify: true, preflights: false })).css;
   } finally {
     if (previous) Object.defineProperty(Array.prototype, "0", previous);
     else Reflect.deleteProperty(Array.prototype, "0");
   }
-  expect(css).toEqual(".a{color:red;}.b{color:blue;}");
+  expect(css).toEqual(".a\\:test{color:red;}.b\\:test{color:blue;}");
 });

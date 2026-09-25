@@ -7,7 +7,7 @@ describe("rule tester", () => {
     const preset = definePreset({
       name: "test-preset",
       prefix: "tea-",
-      rules: [["btn", { color: "red" }]],
+      rules: [["btn:test", { color: "red" }]],
     });
 
     const tester = await createTester(preset, {
@@ -16,19 +16,19 @@ describe("rule tester", () => {
       },
     });
 
-    await tester.assertRule("tea-btn", ".tea-btn{color:red;}");
-    await tester.assertMatched("tea-btn btn", ["tea-btn"]);
+    await tester.assertRule("tea-btn:test", ".tea-btn\\:test{color:red;}");
+    await tester.assertMatched("tea-btn:test btn:test", ["tea-btn:test"]);
   });
 
   it("can combine a preset with custom rules", async () => {
     const preset = definePreset({
       name: "preset-rules",
-      rules: [["preset-rule", { color: "blue" }]],
+      rules: [["preset-rule:test", { color: "blue" }]],
     });
 
     const tester = await createTester(
       {
-        rules: [["custom-rule", { color: "red" }]],
+        rules: [["custom-rule:test", { color: "red" }]],
       },
       {
         preset,
@@ -38,7 +38,7 @@ describe("rule tester", () => {
       },
     );
 
-    await tester.assertRule("preset-rule custom-rule", ".preset-rule{color:blue;}.custom-rule{color:red;}");
+    await tester.assertRule("preset-rule:test custom-rule:test", ".preset-rule\\:test{color:blue;}.custom-rule\\:test{color:red;}");
   });
 
   it("generates css for static and dynamic rules", async () => {
@@ -46,7 +46,7 @@ describe("rule tester", () => {
       {
         rules: [
           ["sr:only", { position: "absolute", width: "1px" }],
-          [/^m-(\d+)$/, ([, size]) => ({ margin: `${size}px` })],
+          [/^m:(\d+)$/, ([, size]) => ({ margin: `${size}px` })],
         ],
       },
       {
@@ -56,7 +56,7 @@ describe("rule tester", () => {
       },
     );
 
-    await tester.assertRule("sr:only m-4", ".sr\\:only{position:absolute;width:1px;}.m-4{margin:4px;}");
+    await tester.assertRule("sr:only m:4", ".sr\\:only{position:absolute;width:1px;}.m\\:4{margin:4px;}");
     await tester.assertMatched("sr:only unknown", ["sr:only"]);
   });
 
@@ -64,8 +64,8 @@ describe("rule tester", () => {
     const tester = await createTester({
       config: {
         rules: [
-          ["base", { color: "red" }],
-          ["btn", { color: "blue" }, { layer: "components" }],
+          ["base:test", { color: "red" }],
+          ["btn:test", { color: "blue" }, { layer: "components" }],
         ],
       },
       generate: {
@@ -73,20 +73,20 @@ describe("rule tester", () => {
       },
     });
 
-    await tester.assertCss("base btn", ".btn{color:blue;}.base{color:red;}");
+    await tester.assertCss("base:test btn:test", ".btn\\:test{color:blue;}.base\\:test{color:red;}");
   });
 
   it("can assert a single layer", async () => {
     const tester = await createTester({
       config: {
-        rules: [["btn", { color: "red" }, { layer: "components" }]],
+        rules: [["btn:test", { color: "red" }, { layer: "components" }]],
       },
       generate: {
         minify: true,
       },
     });
 
-    await tester.assertLayer("btn", "components", ".btn{color:red;}");
+    await tester.assertLayer("btn:test", "components", ".btn\\:test{color:red;}");
   });
 
   it("can assert shortcuts in the configured shortcuts layer", async () => {
@@ -111,10 +111,10 @@ describe("rule tester", () => {
     const tester = await createTester({
       config: {
         rules: [
-          ["imported", { color: "red" }, { layer: LAYER_IMPORTS }],
-          ["property", { color: "blue" }, { layer: LAYER_PROPERTIES }],
-          ["primitives-layer", { color: "green" }, { layer: LAYER_PRIMITIVES }],
-          ["utilities-layer", { color: "black" }],
+          ["imported:test", { color: "red" }, { layer: LAYER_IMPORTS }],
+          ["property:test", { color: "blue" }, { layer: LAYER_PROPERTIES }],
+          ["primitives-layer:test", { color: "green" }, { layer: LAYER_PRIMITIVES }],
+          ["utilities-layer:test", { color: "black" }],
           ["text:red", { color: "red" }],
         ],
         shortcuts: {
@@ -131,19 +131,19 @@ describe("rule tester", () => {
       },
     });
 
-    expect(await tester.imports("imported")).toBe(".imported{color:red;}");
-    expect(await tester.properties("property")).toBe(".property{color:blue;}");
+    expect(await tester.imports("imported:test")).toBe(".imported\\:test{color:red;}");
+    expect(await tester.properties("property:test")).toBe(".property\\:test{color:blue;}");
     expect(await tester.preflights("", { preflights: true })).toBe(".preflight{color:red;}");
     expect(await tester.shortcuts("btn")).toBe(".btn{color:red;}");
-    expect(await tester.primitives("primitives-layer")).toBe(".primitives-layer{color:green;}");
-    expect(await tester.utilities("utilities-layer")).toBe(".utilities-layer{color:black;}");
+    expect(await tester.primitives("primitives-layer:test")).toBe(".primitives-layer\\:test{color:green;}");
+    expect(await tester.utilities("utilities-layer:test")).toBe(".utilities-layer\\:test{color:black;}");
 
-    await tester.assertImports("imported", ".imported{color:red;}");
-    await tester.assertProperties("property", ".property{color:blue;}");
+    await tester.assertImports("imported:test", ".imported\\:test{color:red;}");
+    await tester.assertProperties("property:test", ".property\\:test{color:blue;}");
     await tester.assertPreflights("", ".preflight{color:red;}", { generate: { preflights: true } });
     await tester.assertShortcuts("btn", ".btn{color:red;}");
-    await tester.assertPrimitives("primitives-layer", ".primitives-layer{color:green;}");
-    await tester.assertUtilities("utilities-layer", ".utilities-layer{color:black;}");
+    await tester.assertPrimitives("primitives-layer:test", ".primitives-layer\\:test{color:green;}");
+    await tester.assertUtilities("utilities-layer:test", ".utilities-layer\\:test{color:black;}");
   });
 
   it("reports css assertion failures", () => {

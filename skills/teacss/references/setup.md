@@ -118,9 +118,8 @@ Declare keyframes as ordinary CSS.
 
 Mode blocks are color-only. A non-color declaration in a mode block is not
 reported and never reaches the output, so author non-color mode overrides as
-ordinary CSS. The ancestor `.dark` activates both those variables and `@dark`
-utilities. `@os-dark` follows the operating-system preference and does not
-activate the dark theme variables by itself.
+ordinary CSS. Set `data-mode="dark"` to select dark variables and `@dark`
+conditions. `@os-dark` follows the operating-system preference independently.
 
 `@custom theme <name> {}` declares a named theme variant;
 `@custom theme <name> dark {}` adds its color-only dark overrides:
@@ -130,12 +129,41 @@ activate the dark theme variables by itself.
 @custom theme ocean dark { --color-brand-500: #22d3ee; }
 ```
 
-The bare `theme-ocean` class re-skins its subtree; dark composes wherever
-`.dark` sits. Base blocks take every scalar namespace, names are kebab-case
+Base blocks take every scalar namespace. CSS-entry names are kebab-case
 (`dark`/`light` reserved), and a variant may only override a declared base
-value — others are dropped and reported. Names autocomplete; in `cn` a later
-theme class replaces an earlier one. Activate themes with the literal
-class — `@apply`/`:css:` inline just the `--T-theme` indicator.
+value; other declarations are dropped and reported.
+
+### Theme and mode regions
+
+```html
+<html data-theme="ocean" data-mode="dark">
+  <body>
+    <section data-mode="light">
+      <!-- ocean + light -->
+      <aside data-theme="forest"><!-- forest + dark, if declared --></aside>
+    </section>
+  </body>
+</html>
+```
+
+Each `data-theme` or `data-mode` starts a region for both values: own values
+win; omitted values come directly from `<html>`, bypassing intermediate regions.
+Descendants inherit that pair until a new region. Attribute changes require no
+regeneration; removing the last marker returns to the enclosing region.
+
+A theme uses its own values and global fallback under the selected mode, never
+an outer named theme. Empty/unknown values select neutral theme/base mode and
+still start regions. No explicit mode means base variables and neither `@dark`
+nor `@light`.
+
+Programmatic theme/mode keys are exact, case-sensitive names, including spaces
+and punctuation. `defaultMode` names the base palette, not a DOM selection.
+`dark` and `light` are always recognized. Empty keys, NUL, and unpaired surrogates
+throw `TypeError` during resolution or a generation consuming those names.
+
+Theme attributes have no class completion, `cn` family, `@apply`, or compile-class
+equivalent. See [mode conditions](conditions.md#modes-direction-and-environment)
+for aliases and target matching.
 
 Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
 `./src/index.css`. A conventional entry is discovered only when it contains a

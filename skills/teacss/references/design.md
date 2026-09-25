@@ -60,7 +60,7 @@ theme/root values; spacing and radius do not share the same unit system.
   shadow-outline-color:iris-800/40` with `shadow:1x` through `shadow:6x`;
   `inset-shadow:1x` can mark pressed state.
 - Change border color, not width, to avoid layout shifts.
-  Row separators: `divide-y divide-color:gray-500`.
+  Row separators: `divide-y-width:1 divide-color:gray-500`.
 
 ## Layout
 

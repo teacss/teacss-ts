@@ -121,7 +121,7 @@ describe("gen-vocab script", () => {
     expect(mismatchedGlobals).toEqual([]);
     expect(generatedClasses.length).toEqual(20_328);
     expect(new Set(generatedClasses).size).toEqual(19_764);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("db7dfc1d57a9bab10fdc0d7f9d091cfb41e3943ec8520d4176e005115a94cad5");
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("2271485aee721819d25e2f7c778ff23a4c516d3274fa0a662adbcad9c03d424a");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {

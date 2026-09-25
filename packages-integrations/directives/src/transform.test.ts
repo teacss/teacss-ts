@@ -34,7 +34,8 @@ it("collects nested and custom-property apply dependencies once per stylesheet",
   const out = code.toString();
   expect(out.includes("--spacing:0.25rem")).toEqual(true);
   expect(out.includes("--color-red-500:")).toEqual(true);
-  expect(out.match(/--spacing:0.25rem/g)?.length).toEqual(1);
+  // The base and dark palette mappings each carry the shared spacing value.
+  expect(out.match(/--spacing:0.25rem/g)?.length).toEqual(2);
   expect(out.includes("@apply")).toEqual(false);
   expect(out.includes("--at-apply")).toEqual(false);
 });
@@ -50,7 +51,9 @@ it("keeps theme selectors global when applied from a CSS Module", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
   const code = new MagicString(".panel{ @apply bg-color:red-500; }");
   await transformDirectives(code, generator, {}, "panel.module.css?inline");
-  expect(code.toString().includes(":global(:where(.dark))")).toEqual(true);
+  expect(code.toString().includes("@scope (:global(:where(")).toEqual(true);
+  expect(code.toString().includes('[data-mode="dark"]')).toEqual(true);
+  expect(code.toString().includes(":global(:where(:scope))")).toEqual(true);
   expect(code.toString().startsWith(".panel{")).toEqual(true);
   expect(code.toString().includes(":global(.panel)")).toEqual(false);
 });
@@ -234,9 +237,9 @@ it("preserves the declared order of multiple @apply parent conditions", async ()
 
 it("inlines a selector-less raw @apply rule even when noMerge is set", async () => {
   const generator = await createGenerator({
-    rules: [[/^raw-declaration$/, () => "color:red;", { noMerge: true }]],
+    rules: [[/^raw:declaration$/, () => "color:red;", { noMerge: true }]],
   });
-  const code = new MagicString(".btn{@apply raw-declaration;}");
+  const code = new MagicString(".btn{@apply raw:declaration;}");
 
   await transformDirectives(code, generator, {}, "test.css");
 
@@ -245,9 +248,9 @@ it("inlines a selector-less raw @apply rule even when noMerge is set", async () 
 
 it("emits a selector-less raw top-level at-rule outside the @apply host", async () => {
   const generator = await createGenerator({
-    rules: [[/^raw-keyframes$/, () => "@keyframes pulse{from{opacity:0}to{opacity:1}}"]],
+    rules: [[/^raw:keyframes$/, () => "@keyframes pulse{from{opacity:0}to{opacity:1}}"]],
   });
-  const code = new MagicString(".btn{@apply raw-keyframes;}");
+  const code = new MagicString(".btn{@apply raw:keyframes;}");
 
   await transformDirectives(code, generator, {}, "test.css");
 
@@ -257,11 +260,11 @@ it("emits a selector-less raw top-level at-rule outside the @apply host", async 
 it("keeps inline declarations inside the host when mixed with a raw top-level at-rule", async () => {
   const generator = await createGenerator({
     rules: [
-      [/^raw-declaration$/, () => "color:red;"],
-      [/^raw-keyframes$/, () => "@keyframes pulse{from{opacity:0}to{opacity:1}}"],
+      [/^raw:declaration$/, () => "color:red;"],
+      [/^raw:keyframes$/, () => "@keyframes pulse{from{opacity:0}to{opacity:1}}"],
     ],
   });
-  const code = new MagicString(".btn{@apply raw-declaration raw-keyframes;}");
+  const code = new MagicString(".btn{@apply raw:declaration raw:keyframes;}");
 
   await transformDirectives(code, generator, {}, "test.css");
 
@@ -307,7 +310,7 @@ it("preserves functional commas in the host selector for no-merge utilities", as
   const generator = await createGenerator({
     rules: [
       [
-        "article-probe",
+        "article:probe",
         {
           [symbols.selector]: () => ":where(.\\- :is(h1,h2))",
           color: "red",
@@ -316,7 +319,7 @@ it("preserves functional commas in the host selector for no-merge utilities", as
       ],
     ],
   });
-  const code = new MagicString(".host:is(.a,.b){@apply article-probe;}");
+  const code = new MagicString(".host:is(.a,.b){@apply article:probe;}");
 
   await transformDirectives(code, generator, {}, "test.css");
 
@@ -694,4 +697,30 @@ it("does not strip directive-shaped text inside strings or nested rules", async 
   await transformDirectives(code, generator, {}, "plain.css");
 
   expect(code.toString()).toEqual(source);
+});
+
+it("keeps mode aliases global while applying a condition to a local CSS Module class", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })] });
+  const code = new MagicString(".panel{@apply p:4@dark;}");
+  await transformDirectives(code, generator, {}, "panel.module.css");
+  expect(code.toString()).toContain("@scope (:global(:where(");
+  expect(code.toString()).toContain(".night");
+  expect(code.toString()).toContain(".panel:is(:scope,*){padding:");
+  expect(code.toString()).not.toContain(":global(.panel)");
+  expect(code.toString()).toContain(':global(:where([data-mode="dark"])){--T-context-mode-dark-root:initial}');
+  expect(code.toString()).toContain(":global(:where(:is(.night))){--T-context-alias-dark-root:initial}");
+  expect(code.toString()).toContain(":global(:where(:is(.night)) *){--T-context-alias-dark-descendants:initial}");
+  expect(code.toString()).toContain(":global(:where(:is(.day))){--T-context-alias-light-root:initial}");
+});
+
+it("keeps a generated fixed dependency global beside its local apply host", async () => {
+  const generator = await createGenerator({
+    rules: [
+      ["fixture:dependency", { [symbols.selector]: () => ":where(.night,.night *)", "--context": "initial" } as CSSObjectInput],
+      ["fixture:local", { color: "red" }],
+    ],
+  });
+  const code = new MagicString(".panel{@apply fixture:local fixture:dependency;}");
+  await transformDirectives(code, generator, {}, "panel.module.css");
+  expect(code.toString()).toEqual(".panel{color:red;}:global(:where(.night,.night *)){--context:initial}");
 });

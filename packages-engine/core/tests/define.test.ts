@@ -8,7 +8,7 @@ describe("definePreset", () => {
         name: "custom-preset-functional-1",
         rules: [
           [
-            "text-fn1",
+            "text-fn1:test",
             {
               color: "red",
             },
@@ -22,7 +22,7 @@ describe("definePreset", () => {
         name: "custom-preset-functional-2",
         rules: [
           [
-            "text-fn2",
+            "text-fn2:test",
             {
               color: "green",
             },
@@ -35,7 +35,7 @@ describe("definePreset", () => {
       name: "custom-preset-static",
       rules: [
         [
-          "text-static",
+          "text-static:test",
           {
             color: "blue",
           },
@@ -49,7 +49,7 @@ describe("definePreset", () => {
         name: "custom-preset",
         rules: [
           [
-            "text-option",
+            "text-option:test",
             {
               color,
             },
@@ -69,13 +69,13 @@ describe("definePreset", () => {
       ],
     });
 
-    const { css } = await uno.generate("text-fn1 text-fn2 text-static text-option");
+    const { css } = await uno.generate("text-fn1:test text-fn2:test text-static:test text-option:test");
     expect(css).toMatchInlineSnapshot(`
         "/* layer: utilities */
-        .text-fn1{color:red;}
-        .text-fn2{color:green;}
-        .text-static{color:blue;}
-        .text-option{color:dark;}"
+        .text-fn1\\:test{color:red;}
+        .text-fn2\\:test{color:green;}
+        .text-static\\:test{color:blue;}
+        .text-option\\:test{color:dark;}"
       `);
   });
 });

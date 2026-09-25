@@ -2,12 +2,12 @@
 
 exports[`extended-info 1`] = `
 Map {
-  "a" => {
+  "a:test" => {
     "count": 1,
     "data": [
       [
         0,
-        ".a",
+        ".a\\:test",
         "name:bar1;",
         undefined,
         {
@@ -15,11 +15,11 @@ Map {
           "layer": "a",
         },
         {
-          "currentSelector": "a",
-          "rawSelector": "a",
+          "currentSelector": "a:test",
+          "rawSelector": "a:test",
           "rules": [
             [
-              "a",
+              "a:test",
               {
                 "name": "bar1",
               },
@@ -43,8 +43,8 @@ Map {
           "theme": {},
           "variantHandlers": [],
           "variantMatch": [
-            "a",
-            "a",
+            "a:test",
+            "a:test",
             [],
                         Set {},
           ],
@@ -54,12 +54,12 @@ Map {
       ],
     ],
   },
-  "b" => {
+  "b:test" => {
     "count": 2,
     "data": [
       [
         1,
-        ".b",
+        ".b\\:test",
         "name:bar2;",
         undefined,
         {
@@ -67,11 +67,11 @@ Map {
           "layer": "b",
         },
         {
-          "currentSelector": "b",
-          "rawSelector": "b",
+          "currentSelector": "b:test",
+          "rawSelector": "b:test",
           "rules": [
             [
-              "b",
+              "b:test",
               {
                 "name": "bar2",
               },
@@ -95,8 +95,8 @@ Map {
           "theme": {},
           "variantHandlers": [],
           "variantMatch": [
-            "b",
-            "b",
+            "b:test",
+            "b:test",
             [],
                         Set {},
           ],
@@ -106,12 +106,12 @@ Map {
       ],
     ],
   },
-  "c1" => {
+  "c1:test" => {
     "count": 1,
     "data": [
       [
         2,
-        ".c1",
+        ".c1\\:test",
         "name:1;",
         undefined,
         {
@@ -119,11 +119,11 @@ Map {
           "layer": "c",
         },
         {
-          "currentSelector": "c1",
-          "rawSelector": "c1",
+          "currentSelector": "c1:test",
+          "rawSelector": "c1:test",
           "rules": [
             [
-              /^c(\\d+)$/,
+              /^c(\\d+):test$/,
               [Function],
               {
                 "__index": 2,
@@ -145,8 +145,8 @@ Map {
           "theme": {},
           "variantHandlers": [],
           "variantMatch": [
-            "c1",
-            "c1",
+            "c1:test",
+            "c1:test",
             [],
                         Set {},
           ],

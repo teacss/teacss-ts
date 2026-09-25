@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, parseClassToken } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../packages-presets/preset-standard/src/conditions/vocabulary.ts";
 import { colors } from "../packages-presets/preset-standard/src/themes/colors.ts";
@@ -32,8 +32,8 @@ function includesExactCondition(source, token) {
   return new RegExp(`${escaped}(?![\\w\\-/\\[])`).test(source);
 }
 
-// Bare Standard tokens carry no colon, so the token shape below cannot spot them.
-const BARE_TOKENS = new Set(["mask-g-linear", "mask-g-radial", "mask-g-conic", "divide-x", "divide-y", "space-x-reverse", "space-y-reverse", "space-a-reverse", "space-c-reverse"]);
+// Retired names stay detectable so copied legacy examples fail generation.
+const RETIRED_BARE_TOKENS = new Set(["mask-g-linear", "mask-g-radial", "mask-g-conic", "divide-x", "divide-y", "space-x-reverse", "space-y-reverse", "space-a-reverse", "space-c-reverse"]);
 // `<name>`, `…`, and a capitalized stand-in such as `line-clamp:N` mark a
 // placeholder the reader fills in; `$` and `&` are not generatable alone.
 const PLACEHOLDER = /[<>…&$A-Z]/;
@@ -55,7 +55,7 @@ function guidanceTokens(source) {
     for (const raw of span.split(/\s+/)) {
       const token = raw.replaceAll("\\|", "|").replace(/[.,;]+$/, "");
       if (!token || PLACEHOLDER.test(token)) continue;
-      if (TOKEN.test(token) || BARE_TOKENS.has(token)) tokens.add(token);
+      if (TOKEN.test(token) || RETIRED_BARE_TOKENS.has(token)) tokens.add(token);
     }
   }
   return tokens;
@@ -178,8 +178,8 @@ describe("TeaCSS skill", () => {
     expect(setup.includes("--font-family-<name>")).toEqual(true);
     expect(setup.includes("Mode blocks are color-only")).toEqual(true);
     expect(setup.includes("`@os-dark` follows the operating-system preference")).toEqual(true);
-    expect(conditions.includes("Standard defaults them to `.dark`")).toEqual(true);
-    expect(conditions.includes("and `.light`; only programmatic")).toEqual(true);
+    expect(conditions.includes("There are no default `.dark` / `.light` aliases")).toEqual(true);
+    expect(setup.includes("omitted values come directly from `<html>`")).toEqual(true);
     expect(integrations.includes('import "./index.css";')).toEqual(true);
     expect(integrations.includes("npm, pnpm, Yarn, or Bun")).toEqual(true);
     expect(integrations.includes("| Vite | `@teacss/vite vite`")).toEqual(true);
@@ -210,7 +210,7 @@ describe("TeaCSS skill", () => {
       "missingApplyTokens(resolved)",
       "formatMissingApplyTokens(missing)",
       'utility.kind === "inline"',
-      "renderStandaloneApplyUtility(host, utility)",
+      "renderStandaloneApplyUtility(host, utility, filename)",
       "resolveCssFunction(",
       "(start, end) => source.slice(start, end)",
       "resolveScreenQuery",
@@ -352,13 +352,23 @@ describe("TeaCSS skill", () => {
 
   it("keeps representative Skill examples executable by Standard", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
-    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "content:empty@::before", "divide-x", "mask-g-linear", "container-type:inline-size", "grid-columns:2@container-sm"];
+    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "content:empty@::before", "divide-x-width:1", "mask-g-linear:on", "container-type:inline-size", "grid-columns:2@container-sm"];
     const { matched } = await generator.generate(tokens, {
       minify: true,
       preflights: false,
     });
 
     expect(tokens.filter((token) => !matched.has(token))).toEqual([]);
+  });
+
+  it("classifies the nine migrated forms as declarations and rejects retired bare rules", async () => {
+    const tokens = ["divide-x-width:1", "divide-y-width:1", "mask-g-linear:on", "mask-g-radial:on", "mask-g-conic:on", "space-x-reverse:on", "space-y-reverse:on", "space-a-reverse:on", "space-c-reverse:on"];
+    const source = tokens.map((token) => `\`${token}\``).join(" ");
+    expect([...guidanceTokens(source)]).toEqual(tokens);
+    expect(tokens.every((token) => parseClassToken(token)?.keyword === false)).toEqual(true);
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const { matched } = await generator.generate([...tokens, ...RETIRED_BARE_TOKENS], { preflights: false, safelist: false });
+    expect([...matched]).toEqual(tokens);
   });
 
   it("keeps every property example executable by Standard", async () => {

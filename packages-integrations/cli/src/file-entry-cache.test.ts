@@ -7,13 +7,13 @@ import type { FileEntryItem } from "./types";
 it("reuses transformed input and matched tokens until the source is invalidated", async () => {
   let transformCalls = 0;
   const ctx = createContext({
-    rules: [["plain", { color: "red" }]],
+    rules: [["test:plain", { color: "red" }]],
     transformers: [
       {
         name: "count-transform",
         transform(code) {
           transformCalls++;
-          code.appendLeft(code.original.length, " plain");
+          code.appendLeft(code.original.length, " test:plain");
         },
       },
     ],
@@ -31,16 +31,16 @@ it("reuses transformed input and matched tokens until the source is invalidated"
 
   expect(transformCalls).toEqual(1);
   expect(generate.mock.calls.length).toEqual(1);
-  expect(first.input).toEqual("source plain");
+  expect(first.input).toEqual("source test:plain");
   expect(second.input).toEqual(first.input);
-  expect([...second.tokens]).toEqual(["plain"]);
+  expect([...second.tokens]).toEqual(["test:plain"]);
 
   source.code = "changed";
   const changed = await prepareFileEntry(ctx, source);
 
   expect(transformCalls).toEqual(2);
   expect(generate.mock.calls.length).toEqual(2);
-  expect(changed.input).toEqual("changed plain");
+  expect(changed.input).toEqual("changed test:plain");
 
   invalidateFileEntry(source);
   await prepareFileEntry(ctx, source);
@@ -84,7 +84,7 @@ it("does not run utility generation for cached CSS inputs", async () => {
 
 it("keeps empty transformer output empty and permits rewriting it once", async () => {
   const ctx = createContext({
-    rules: [["removed", { color: "red" }]],
+    rules: [["test:removed", { color: "red" }]],
     transformers: [
       {
         name: "remove-source",
@@ -95,7 +95,7 @@ it("keeps empty transformer output empty and permits rewriting it once", async (
     ],
   });
   await ctx.ready;
-  const source: FileEntryItem = { id: "/repo/index.html", code: "removed", rewrite: true };
+  const source: FileEntryItem = { id: "/repo/index.html", code: "test:removed", rewrite: true };
 
   const first = await prepareFileEntry(ctx, source);
   expect(first.input).toEqual("");
@@ -111,12 +111,12 @@ it("keeps empty transformer output empty and permits rewriting it once", async (
 });
 
 it("reuses the generator matched-token set without copying it", async () => {
-  const ctx = createContext({ rules: [["plain", { color: "red" }]] });
+  const ctx = createContext({ rules: [["test:plain", { color: "red" }]] });
   await ctx.ready;
   const generate = spyOn(ctx.generator, "generate");
   const source: FileEntryItem = {
     id: "/repo/index.html",
-    code: "plain",
+    code: "test:plain",
     rewrite: false,
   };
 
@@ -129,11 +129,11 @@ it("reuses the generator matched-token set without copying it", async () => {
 });
 
 it("deduplicates repeated file entries in first-seen order", async () => {
-  const ctx = createContext({ rules: [["plain", { color: "red" }]] });
+  const ctx = createContext({ rules: [["test:plain", { color: "red" }]] });
   await ctx.ready;
   const generate = spyOn(ctx.generator, "generate");
-  const first: FileEntryItem = { id: "/repo/first.html", code: "plain", rewrite: false };
-  const second: FileEntryItem = { id: "/repo/second.html", code: "plain", rewrite: false };
+  const first: FileEntryItem = { id: "/repo/first.html", code: "test:plain", rewrite: false };
+  const second: FileEntryItem = { id: "/repo/second.html", code: "test:plain", rewrite: false };
 
   const prepared = await prepareFileEntries(ctx, [first, first, second, first], createFileEntryCacheState());
 
@@ -381,12 +381,12 @@ it("reprocesses only the changed input when transformer state stays local", asyn
 });
 
 it("reprocesses cached inputs after context invalidation between builds", async () => {
-  let suffix = "one";
+  let suffix = "test:one";
   let transformCalls = 0;
   const ctx = createContext({
     rules: [
-      ["one", { color: "red" }],
-      ["two", { color: "blue" }],
+      ["test:one", { color: "red" }],
+      ["test:two", { color: "blue" }],
     ],
     transformers: [
       {
@@ -407,26 +407,26 @@ it("reprocesses cached inputs after context invalidation between builds", async 
   const state = createFileEntryCacheState();
 
   const first = await prepareFileEntries(ctx, [source], state);
-  expect(first.get(source)?.input).toEqual("base one");
+  expect(first.get(source)?.input).toEqual("base test:one");
 
-  suffix = "two";
+  suffix = "test:two";
   ctx.invalidate();
   const second = await prepareFileEntries(ctx, [source], state);
 
   expect(transformCalls).toEqual(2);
-  expect(second.get(source)?.input).toEqual("base two");
-  expect([...second.get(source)!.tokens]).toEqual(["two"]);
+  expect(second.get(source)?.input).toEqual("base test:two");
+  expect([...second.get(source)!.tokens]).toEqual(["test:two"]);
 });
 
 it("rolls back a partially completed transform wave after failure", async () => {
-  let sharedState = "before";
+  let sharedState = "test:before";
   let fail = true;
   let firstTransformCalls = 0;
   let ctx!: ReturnType<typeof createContext>;
   ctx = createContext({
     rules: [
-      ["before", { color: "red" }],
-      ["after", { color: "blue" }],
+      ["test:before", { color: "red" }],
+      ["test:after", { color: "blue" }],
     ],
     transformers: [
       {
@@ -436,8 +436,8 @@ it("rolls back a partially completed transform wave after failure", async () => 
             firstTransformCalls++;
             code.appendLeft(code.original.length, ` ${sharedState}`);
           }
-          if (id.endsWith("owner.html") && sharedState === "before") {
-            sharedState = "after";
+          if (id.endsWith("owner.html") && sharedState === "test:before") {
+            sharedState = "test:after";
             ctx.invalidate();
           }
           if (id.endsWith("failure.html") && fail) {
@@ -458,8 +458,8 @@ it("rolls back a partially completed transform wave after failure", async () => 
   const retried = await prepareFileEntries(ctx, [first, owner, failure], state);
 
   expect(firstTransformCalls).toEqual(2);
-  expect(retried.get(first)?.input).toEqual("first after");
-  expect([...retried.get(first)!.tokens]).toEqual(["after"]);
+  expect(retried.get(first)?.input).toEqual("first test:after");
+  expect([...retried.get(first)!.tokens]).toEqual(["test:after"]);
 });
 
 it("matches repeated first-build tokens sequentially so generator caches are shared", async () => {
@@ -467,7 +467,7 @@ it("matches repeated first-build tokens sequentially so generator caches are sha
   const ctx = createContext({
     rules: [
       [
-        /^shared$/,
+        /^test:shared$/,
         async () => {
           ruleCalls++;
           await Bun.sleep(0);
@@ -477,9 +477,9 @@ it("matches repeated first-build tokens sequentially so generator caches are sha
     ],
   });
   await ctx.ready;
-  const first: FileEntryItem = { id: "/repo/first.html", code: "shared", rewrite: false };
-  const second: FileEntryItem = { id: "/repo/second.html", code: "shared", rewrite: false };
-  const third: FileEntryItem = { id: "/repo/third.html", code: "shared", rewrite: false };
+  const first: FileEntryItem = { id: "/repo/first.html", code: "test:shared", rewrite: false };
+  const second: FileEntryItem = { id: "/repo/second.html", code: "test:shared", rewrite: false };
+  const third: FileEntryItem = { id: "/repo/third.html", code: "test:shared", rewrite: false };
 
   await prepareFileEntries(ctx, [first, second, third], createFileEntryCacheState());
 

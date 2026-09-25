@@ -384,8 +384,8 @@ it("serves the resolved virtual stylesheet as a self-accepted ready-reporting mo
 it("refreshes generated CSS after public context state changes", async () => {
   const plugins = pluginTeacss({
     rules: [
-      ["brand", { color: "red" }],
-      ["other", { color: "green" }],
+      ["test:brand", { color: "red" }],
+      ["test:other", { color: "green" }],
     ],
   });
   const main = plugins[0] as any;
@@ -395,17 +395,17 @@ it("refreshes generated CSS after public context state changes", async () => {
   const resolved = await main.resolveId("virtual:teacss.css");
   expect(await main.load(resolved)).toEqual("");
 
-  ctx.tokens.add("brand");
+  ctx.tokens.add("test:brand");
   const added = await main.load(resolved);
   expect(added.includes("color:red")).toEqual(true);
 
-  ctx.tokens.delete("brand");
-  ctx.tokens.add("other");
+  ctx.tokens.delete("test:brand");
+  ctx.tokens.add("test:other");
   const replaced = await main.load(resolved);
   expect(replaced.includes("color:green")).toEqual(true);
   expect(replaced.includes("color:red")).toEqual(false);
 
-  await ctx.generator.setConfig({ rules: [["other", { color: "blue" }]] });
+  await ctx.generator.setConfig({ rules: [["test:other", { color: "blue" }]] });
   const reconfigured = await main.load(resolved);
   expect(reconfigured.includes("color:blue")).toEqual(true);
   expect(reconfigured.includes("color:green")).toEqual(false);
@@ -564,7 +564,7 @@ it("watches and reloads a local preset dependency graph", async () => {
   const preset = join(configRoot, "preset.mjs");
   const dependency = join(configRoot, "dependency.mjs");
   writeFileSync(dependency, 'export const color = "red";\n');
-  writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+  writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const watched: string[] = [];
@@ -576,7 +576,7 @@ it("watches and reloads a local preset dependency graph", async () => {
       watched.push(file);
     },
   });
-  await main.transform('<div class="brand-rule"></div>', id);
+  await main.transform('<div class="brand:rule"></div>', id);
   const resolved = await main.resolveId("virtual:teacss.css");
 
   expect(watched.includes(preset)).toEqual(true);
@@ -605,17 +605,17 @@ it("replaces stale preset graph sources while keeping the current graph and miss
   (globalThis as Record<string, unknown>)[controlKey] = control;
   writeFileSync(dependencyA, 'export const color = "red";\n');
   writeFileSync(dependencyB, 'export const color = "blue";\n');
-  writeFileSync(preset, `import { color } from "./dependency-a.mjs";\nconst control = globalThis[${JSON.stringify(controlKey)}];\ncontrol.executions += 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n`);
+  writeFileSync(preset, `import { color } from "./dependency-a.mjs";\nconst control = globalThis[${JSON.stringify(controlKey)}];\ncontrol.executions += 1;\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n`);
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
 
   try {
     await main.configResolved({ command: "serve", root: configRoot });
-    await main.transform('<div class="brand-rule"></div>', id);
+    await main.transform('<div class="brand:rule"></div>', id);
     const resolved = await main.resolveId("virtual:teacss.css");
     expect((await main.load(resolved)).includes("color:red")).toEqual(true);
 
-    writeFileSync(preset, `import { color } from "./dependency-b.mjs";\nconst control = globalThis[${JSON.stringify(controlKey)}];\ncontrol.executions += 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n`);
+    writeFileSync(preset, `import { color } from "./dependency-b.mjs";\nconst control = globalThis[${JSON.stringify(controlKey)}];\ncontrol.executions += 1;\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n`);
     const watchedAfterSwitch: string[] = [];
     await main.watchChange.call(
       {
@@ -679,16 +679,16 @@ it("keeps the last CSS snapshot while a configuration reload is pending", async 
     release = resolve;
   });
   (globalThis as Record<string, unknown>)[controlKey] = { markStarted, pending };
-  writeFileSync(preset, 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(preset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
 
   await main.configResolved({ command: "serve", root: configRoot });
-  await main.transform('<div class="brand-rule"></div>', id);
+  await main.transform('<div class="brand:rule"></div>', id);
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
 
-  writeFileSync(preset, `const control = globalThis[${JSON.stringify(controlKey)}];\nexport default { name: "pending", presets: [async () => { control.markStarted(); await control.pending; return { name: "ready" }; }], rules: [["brand-rule", { color: "blue" }]] };\n`);
+  writeFileSync(preset, `const control = globalThis[${JSON.stringify(controlKey)}];\nexport default { name: "pending", presets: [async () => { control.markStarted(); await control.pending; return { name: "ready" }; }], rules: [["brand:rule", { color: "blue" }]] };\n`);
   const reload = main.watchChange.call({ addWatchFile() {} }, preset, { event: "update" });
   await started;
 
@@ -750,7 +750,7 @@ it("watches recovery sources after staging fails and replays when a missing pres
   const watched: string[] = [];
   let failReplay = false;
   let revision = "initial";
-  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
   const main = pluginTeacss(undefined, {
     transformers: [
@@ -777,7 +777,7 @@ it("watches recovery sources after staging fails and replays when a missing pres
     },
     ws: { send() {} },
   });
-  expect((await main.transform('<div class="brand-rule"></div>', id)).code.endsWith("-initial")).toEqual(true);
+  expect((await main.transform('<div class="brand:rule"></div>', id)).code.endsWith("-initial")).toEqual(true);
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
 
@@ -803,7 +803,7 @@ it("watches recovery sources after staging fails and replays when a missing pres
   expect(failedCss.includes("color:blue")).toEqual(false);
 
   failReplay = false;
-  writeFileSync(missingPreset, 'export default { name: "recovered", rules: [["brand-rule", { color: "blue" }]] };\n');
+  writeFileSync(missingPreset, 'export default { name: "recovered", rules: [["brand:rule", { color: "blue" }]] };\n');
   await main.watchChange.call({ addWatchFile() {} }, missingPreset, { event: "create" });
 
   const recoveredCss = await main.load(resolved);
@@ -821,19 +821,19 @@ it("recovers when a previously missing local preset is created", async () => {
   const entry = join(configRoot, "index.css");
   const initialPreset = join(configRoot, "initial.mjs");
   const missingPreset = join(configRoot, "missing.mjs");
-  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
   await main.configResolved({ command: "serve", root: configRoot });
-  await main.transform('<div class="brand-rule"></div>', id);
+  await main.transform('<div class="brand:rule"></div>', id);
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
 
   writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
-  writeFileSync(missingPreset, 'export default { name: "created", rules: [["brand-rule", { color: "blue" }]] };\n');
+  writeFileSync(missingPreset, 'export default { name: "created", rules: [["brand:rule", { color: "blue" }]] };\n');
   await main.watchChange.call({ addWatchFile() {} }, missingPreset, { event: "create" });
 
   const recovered = await main.load(resolved);
@@ -925,8 +925,8 @@ it("restores an unchanged module after the pipeline excludes and then includes i
   const entry = join(configRoot, "index.css");
   const preset = join(configRoot, "preset.mjs");
   const id = join(configRoot, "included.tsx");
-  const source = '<div class="brand-rule"></div>';
-  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/included[.]tsx$/] } }, rules: [["brand-rule", { color: "red" }]] };\n');
+  const source = '<div class="brand:rule"></div>';
+  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/included[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const plugins = pluginTeacss(undefined, {
     transformers: [
@@ -945,19 +945,19 @@ it("restores an unchanged module after the pipeline excludes and then includes i
   const resolved = await main.resolveId("virtual:teacss.css");
   const initial = await main.transform(source, id);
   expect(initial.code.includes("pipeline-active")).toEqual(true);
-  expect(ctx.tokens.has("brand-rule")).toEqual(true);
+  expect(ctx.tokens.has("brand:rule")).toEqual(true);
 
-  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/other[.]tsx$/] } }, rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/other[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
   await main.watchChange.call({ addWatchFile() {} }, preset, { event: "update" });
   expect(ctx.modules.has(id)).toEqual(false);
-  expect(ctx.tokens.has("brand-rule")).toEqual(false);
+  expect(ctx.tokens.has("brand:rule")).toEqual(false);
   expect((await main.load(resolved)).includes("color:red")).toEqual(false);
 
-  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/included[.]tsx$/] } }, rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/included[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
   await main.watchChange.call({ addWatchFile() {} }, preset, { event: "update" });
 
   expect(ctx.modules.get(id)?.includes("pipeline-active")).toEqual(true);
-  expect(ctx.tokens.has("brand-rule")).toEqual(true);
+  expect(ctx.tokens.has("brand:rule")).toEqual(true);
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
 });
 
@@ -966,8 +966,8 @@ it("activates an unchanged module that the initial pipeline excluded", async () 
   const entry = join(configRoot, "index.css");
   const preset = join(configRoot, "preset.mjs");
   const id = join(configRoot, "app.tsx");
-  const source = '<div class="brand-rule"></div>';
-  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/other[.]tsx$/] } }, rules: [["brand-rule", { color: "red" }]] };\n');
+  const source = '<div class="brand:rule"></div>';
+  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/other[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const plugins = pluginTeacss(undefined, {
     transformers: [
@@ -1003,13 +1003,13 @@ it("activates an unchanged module that the initial pipeline excluded", async () 
   });
   expect(await main.transform(source, id)).toEqual(null);
   expect(ctx.modules.has(id)).toEqual(false);
-  expect(ctx.tokens.has("brand-rule")).toEqual(false);
+  expect(ctx.tokens.has("brand:rule")).toEqual(false);
 
-  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/app[.]tsx$/] } }, rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/app[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
   await main.watchChange.call({ addWatchFile() {} }, preset, { event: "update" });
 
   expect(ctx.modules.get(id)?.includes("pipeline-active")).toEqual(true);
-  expect(ctx.tokens.has("brand-rule")).toEqual(true);
+  expect(ctx.tokens.has("brand:rule")).toEqual(true);
   expect((await main.load(await main.resolveId("virtual:teacss.css"))).includes("color:red")).toEqual(true);
   expect(invalidated).toEqual([moduleNode]);
   expect(messages.some((message) => message.type === "full-reload")).toEqual(true);
@@ -1606,16 +1606,16 @@ it("ships on-demand @apply dependencies in CSS modules and removes them after re
 it("keeps on-demand @apply theme dependencies global inside CSS Modules", async () => {
   const projectRoot = configTempDir("production-apply-css-modules-");
   const outputDir = join(projectRoot, "dist");
-  writeFileSync(join(projectRoot, "index.html"), '<html class="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "index.html"), '<html data-mode="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
   writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
-  writeFileSync(join(projectRoot, "styles.module.css"), ".panel { @apply bg-color:$color-ring; }");
+  writeFileSync(join(projectRoot, "styles.module.css"), ".panel { @apply bg-color:$color-ring; }.conditioned { @apply opacity:50@dark; }");
   await build({
     configFile: false,
     build: { outDir: outputDir, cssMinify: false, minify: false },
     logLevel: "silent",
     root: projectRoot,
     plugins: pluginTeacss({
-      presets: [presetStandard({ preflight: "on-demand" })],
+      presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night", light: ".day" } })],
       content: { filesystem: [] },
       theme: {
         colors: { brand: { "500": "red" } },
@@ -1636,13 +1636,22 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
     .join("\n");
   const panel = js.match(/panel:\s*"([^"]+)"/)?.[1];
 
+  const conditioned = js.match(/conditioned:\s*"([^"]+)"/)?.[1];
+
+  expect(typeof conditioned).toEqual("string");
+  expect(conditioned === "conditioned").toEqual(false);
+  expect(css.includes(`.${conditioned}`)).toEqual(true);
   expect(typeof panel).toEqual("string");
   expect(panel === "panel").toEqual(false);
   expect(css.includes(`.${panel}`)).toEqual(true);
   expect(css.includes("var(--color-ring)")).toEqual(true);
-  expect(/:where\(\.dark\)\s*\{[^}]*--color-brand-500:[^;}]*blue/.test(css)).toEqual(true);
-  expect(/:where\(\.theme-ocean\)\s*\{[^}]*--color-brand-500:\s*green/.test(css)).toEqual(true);
-  expect(/\bdark\s*:/.test(js)).toEqual(false);
+  expect(css.includes('[data-mode="dark"]')).toEqual(true);
+  expect(css.includes(".night")).toEqual(true);
+  expect(css.includes(".day")).toEqual(true);
+  expect(/--color-brand-500:\s*blue/.test(css)).toEqual(true);
+  expect(css.includes('[data-theme="ocean"]')).toEqual(true);
+  expect(/--color-brand-500:\s*green/.test(css)).toEqual(true);
+  expect(/\b(?:night|day)\s*:/.test(js)).toEqual(false);
   expect(js.includes('"theme-ocean":')).toEqual(false);
   expect(css.includes(":global(")).toEqual(false);
 });
@@ -1880,13 +1889,13 @@ it("uses build.cssTarget when Lightning CSS finalizes generated utilities", asyn
   const outputDir = join(projectRoot, "dist");
   mkdirSync(sourceDir, { recursive: true });
   writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
-  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "legacy-color";');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "legacy:color";');
 
   await build({
     build: { cssTarget: "chrome80", outDir: outputDir },
     logLevel: "silent",
     plugins: pluginTeacss({
-      rules: [["legacy-color", { color: "oklab(50% .1 .1)" }]],
+      rules: [["legacy:color", { color: "oklab(50% .1 .1)" }]],
     }),
     root: projectRoot,
   });
@@ -1904,7 +1913,7 @@ it("runs generated CSS through an explicitly configured Vite CSS pipeline", asyn
   const outputDir = join(projectRoot, "dist");
   mkdirSync(sourceDir, { recursive: true });
   writeFileSync(join(projectRoot, "index.html"), '<script type="module" src="/src/main.jsx"></script>');
-  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "brand";');
+  writeFileSync(join(sourceDir, "main.jsx"), 'import "virtual:teacss.css"; document.body.className = "test:brand";');
 
   await build({
     build: { cssMinify: false, outDir: outputDir },
@@ -1924,7 +1933,7 @@ it("runs generated CSS through an explicitly configured Vite CSS pipeline", asyn
     logLevel: "silent",
     plugins: pluginTeacss({
       lightningcss: false,
-      rules: [["brand", { color: "red" }]],
+      rules: [["test:brand", { color: "red" }]],
     }),
     root: projectRoot,
   });
@@ -1932,7 +1941,7 @@ it("runs generated CSS through an explicitly configured Vite CSS pipeline", asyn
   const cssFile = readdirSync(join(outputDir, "assets")).find((file) => file.endsWith(".css"));
   expect(cssFile === undefined).toEqual(false);
   const css = readFileSync(join(outputDir, "assets", cssFile!), "utf8");
-  expect(css.includes(".brand")).toEqual(true);
+  expect(css.includes(".test\\:brand")).toEqual(true);
   expect(css.includes("color: blue") || css.includes("color:blue")).toEqual(true);
   expect(css.includes("color: red") || css.includes("color:red")).toEqual(false);
 });

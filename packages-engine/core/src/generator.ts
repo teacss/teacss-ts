@@ -3,6 +3,7 @@ import { ownArrayValues } from "./array-internal";
 import { addBoundedSetValue, BoundedMap, BoundedSet, MAX_RUNTIME_CACHE_ENTRIES, setBoundedMapValue } from "./bounded-cache";
 import { isConditionVariantHandler, mergeConditionVariantHandlers, registerVariantContextConfig } from "./condition-variant-metadata";
 import { resolveConfig } from "./config";
+import { validateResolvedConfig } from "./config-validation";
 import { LAYER_PREFLIGHTS, LAYER_UTILITIES } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
 import { extensionValue } from "./extension-internal";
@@ -12,6 +13,8 @@ import { appendOwnArrayValue as appendOwn } from "./literal-internal";
 import { defineOwnValue } from "./property-internal";
 import { intrinsicRegExpFlags, intrinsicRegExpSource, matchRegex, nativeRegExpExec } from "./regexp";
 import { refreshRuleIndex } from "./rule-index";
+import { observeRuleCollections } from "./rule-observation";
+import { parseClassToken } from "./token";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -71,6 +74,11 @@ type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
 type ExpansionResult = [(string | ExpansionInlineValue)[], RuleMeta | undefined];
 type ExpansionPrefixes = readonly (string | undefined)[];
 type InternalExpansionResult = [...ExpansionResult, matchedPrefixes: ExpansionPrefixes];
+interface ExpansionAuthority<Theme extends object> {
+  config: ResolvedConfig<Theme>;
+  /** Captured only when a shortcut selects a body, avoiding work for ordinary tokens. */
+  shortcuts?: IndexedRuleSnapshot<Theme>[];
+}
 
 interface StaticExpansionHit<Theme extends object> {
   entry: ExpansionEntry<Theme>;
@@ -1512,6 +1520,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _expansionIndex?: ExpansionIndex<Theme>;
   private _contextConfigs = new WeakMap<RuleContext<Theme>, ResolvedConfig<Theme>>();
   private _expansionPrefixes = new WeakMap<object, ExpansionPrefixes>();
+  /** Only engine-produced, unchanged leaves may complete a stripped declaration prefix. */
+  private _expansionOwnership = new WeakMap<
+    object,
+    {
+      authority: ExpansionAuthority<Theme>;
+      leaves: readonly (string | ExpansionInlineValue)[];
+      prefixes: ExpansionPrefixes;
+    }
+  >();
   private _generationContexts = new WeakSet<RuleContext<Theme>>();
   private _matchedStaticContexts = new WeakSet<RuleContext<Theme>>();
   /** Tagged empty cache payloads retain match evidence without retaining contexts or raw token keys. */
@@ -1521,6 +1538,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _preparedConfigs = new WeakSet<PreparedGeneratorConfig<Theme>>();
   private _indexedRules?: readonly Rule<Theme>[];
   private _indexedRuleSnapshot?: IndexedRuleSnapshot<Theme>[];
+  private _ruleObservation?: ReturnType<typeof observeRuleCollections<Theme>>;
+  private _indexedShortcuts?: readonly Shortcut<Theme>[];
+  private _indexedShortcutSnapshot?: IndexedRuleSnapshot<Theme>[];
   private _preparedCacheSnapshot?: PreparedCacheSnapshot<Theme>;
   private _preparedConfigMutable = false;
   private _preparedCacheReliable = true;
@@ -1586,6 +1606,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private ensureRuleIndexesCurrent(force = false) {
+    const observedRulesCurrent = !this._preparedConfigMutable && this._ruleObservation?.isCurrent();
     let cacheReset = false;
     let invalidateInFlight = false;
     let preparedSnapshotComplete = true;
@@ -1603,13 +1624,23 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       preparedSnapshotComplete = isPreparedCacheSnapshotComplete(this._preparedCacheSnapshot);
     }
 
+    if (force && (this._indexedShortcuts !== this.config.shortcuts || !this._indexedShortcutSnapshot || !isRuleSnapshotCurrent(this.config.shortcuts as unknown as Rule<Theme>[], this._indexedShortcutSnapshot))) {
+      invalidateInFlight ||= !!this._indexedShortcuts;
+      this._indexedShortcuts = this.config.shortcuts;
+      this._indexedShortcutSnapshot = captureRuleSnapshot(this.config.shortcuts as unknown as Rule<Theme>[]);
+      cacheReset = true;
+    }
+
     const sameRules = this._indexedRules === this.config.rules;
     if (!force && sameRules) return;
-    const ruleSnapshotCurrent = sameRules && !!this._indexedRuleSnapshot && isRuleSnapshotCurrent(this.config.rules, this._indexedRuleSnapshot);
+    // Observed writes must refresh even when their current values compare equal:
+    // a new getter can change later without going through another proxy trap.
+    const ruleSnapshotCurrent = sameRules && (this._ruleObservation && !this._preparedConfigMutable ? observedRulesCurrent : !!this._indexedRuleSnapshot && isRuleSnapshotCurrent(this.config.rules, this._indexedRuleSnapshot));
     const refresh = !sameRules || !ruleSnapshotCurrent;
     if (refresh) {
       invalidateInFlight ||= !!this._indexedRules;
       refreshRuleIndex(this.config);
+      this._ruleObservation?.refresh();
       this._indexedRules = this.config.rules;
       this._indexedRuleSnapshot = captureRuleSnapshot(this.config.rules);
       this._dynamicIndex = undefined;
@@ -1621,6 +1652,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       this._preparedCacheReliable = preparedSnapshotComplete;
     }
     if (cacheReset) this.clearRuntimeCaches(invalidateInFlight);
+    this._ruleObservation?.refresh();
   }
 
   private collectValidatedParentOrders(payload: readonly StringifiedUtil<Theme>[], target: Map<string, number>) {
@@ -1834,13 +1866,19 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       this._initialization = resolveConfig(this.userConfig, this.defaults)
         .then((config) => {
           if (this.config) return;
+          const observation = observeRuleCollections(config);
           const rules = config.rules;
           const snapshot = captureRuleSnapshot(rules);
+          const shortcuts = config.shortcuts;
+          const shortcutSnapshot = captureRuleSnapshot(shortcuts as unknown as Rule<Theme>[]);
           // Snapshot reads may fail or commit a replacement through user code.
           if (this.config) return;
           this.config = config;
+          this._ruleObservation = observation;
           this._indexedRules = rules;
           this._indexedRuleSnapshot = snapshot;
+          this._indexedShortcuts = shortcuts;
+          this._indexedShortcutSnapshot = shortcutSnapshot;
           this.dispatchConfig(config);
         })
         .finally(() => (this._initialization = undefined));
@@ -1875,6 +1913,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     candidate.config = config;
     candidate._indexedRules = config.rules;
     candidate._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
+    candidate._indexedShortcuts = config.shortcuts;
+    candidate._indexedShortcutSnapshot = captureRuleSnapshot(config.shortcuts as unknown as Rule<Theme>[]);
     candidate._preparedCacheSnapshot = capturePreparedCacheSnapshot(config);
     candidate._preparedConfigMutable = true;
     candidate._preparedCacheReliable = isPreparedCacheSnapshotComplete(candidate._preparedCacheSnapshot) && isRuleSnapshotComplete(candidate._indexedRuleSnapshot);
@@ -1897,14 +1937,18 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const config = prepared.config;
     if (candidate.config !== config) return false;
     candidate.ensureRuleIndexesCurrent(true);
+    validateResolvedConfig(config);
     // Validation can invoke getters that reconfigure the candidate itself.
     if (candidate.config !== config) return false;
     this.defaults = prepared.defaults;
     this.userConfig = prepared.userConfig;
     this.clearRuntimeCaches(true);
     this.config = config;
+    this._ruleObservation = candidate._ruleObservation;
     this._indexedRules = candidate._indexedRules;
     this._indexedRuleSnapshot = candidate._indexedRuleSnapshot;
+    this._indexedShortcuts = candidate._indexedShortcuts;
+    this._indexedShortcutSnapshot = candidate._indexedShortcutSnapshot;
     this._preparedCacheSnapshot = candidate._preparedCacheSnapshot;
     this._preparedConfigMutable = candidate._preparedConfigMutable;
     this._preparedCacheReliable = candidate._preparedCacheReliable;
@@ -2003,7 +2047,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, checkInput?: () => void): Promise<StringifiedUtil<Theme>[] | undefined | null> {
     await this.ensureInitialized();
     checkInput?.();
-    this.ensureRuleIndexesCurrent(this._preparedConfigMutable && !generationCall);
+    this.ensureRuleIndexesCurrent(!generationCall);
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
     const cacheReliable = !this._preparedConfigMutable || this._preparedCacheReliable;
@@ -2115,7 +2159,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         if (config.details) context.variants = [...matched[3]];
 
         const expandedShortcut = await this.expandMatchedShortcut(context);
-        const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
+        const utils = expandedShortcut
+          ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1], expandedShortcut[2])
+          : (await this.parseUtilWithOwnership(context.variantMatch, context, false, undefined, source))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
 
         return { direct: !expandedShortcut, utils, staticMatched: (config.unmatched === "warn" || config.unmatched === "error") && this._matchedStaticContexts.has(context) };
       } finally {
@@ -2227,7 +2273,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, collectionGeneration: number | undefined, checkInput?: () => void): Promise<GenerateResult<unknown>> {
     await this.ensureInitialized();
     checkInput?.();
-    this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
+    this.ensureRuleIndexesCurrent(true);
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
     const cacheReliable = !this._preparedConfigMutable || this._preparedCacheReliable;
@@ -2745,18 +2791,25 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async parseUtil(input: string | VariantMatchedResult<Theme>, context: RuleContext<Theme>, internal = false, shortcutPrefix?: string | string[] | undefined): Promise<(ParsedUtil | RawUtil)[] | undefined> {
+    return this.parseUtilWithOwnership(input, context, internal, shortcutPrefix);
+  }
+
+  private async parseUtilWithOwnership(input: string | VariantMatchedResult<Theme>, context: RuleContext<Theme>, internal = false, shortcutPrefix?: string | string[], originalInput = isString(input) ? input : input[0], ownedPrefix?: string): Promise<(ParsedUtil | RawUtil)[] | undefined> {
+    // Capture before callbacks or asynchronous variant matching can rewrite the input.
+    const originalDeclaration = !parseClassToken((ownedPrefix ?? "") + originalInput).keyword;
     await this.ensureInitialized();
     const hadOwnContextRules = Object.hasOwn(context, "rules");
     const initialContextRules = context.rules;
     const initialContextRulesLength = initialContextRules?.length;
     const contextConfig = this.getContextConfig(context);
-    if (contextConfig === this.config && this._preparedConfigMutable && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
+    if (contextConfig === this.config && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
     const config = this.getContextConfig(context);
     const tracksCurrentPreparedConfig = config === this.config && this._preparedConfigMutable && !this._generationContexts.has(context);
     const runtimeRevision = this._runtimeRevision;
 
     const parse = async (matched: VariantMatchedResult<Theme>): Promise<(ParsedUtil | RawUtil)[] | undefined> => {
       const [raw, processed, variantHandlers] = matched;
+      if (!originalDeclaration || parseClassToken((ownedPrefix ?? "") + processed).keyword) return;
       if (config.details) context.rules = context.rules ?? [];
 
       // Avoid context pollution in loop with await
@@ -2918,7 +2971,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         } else {
           delete context.rules;
         }
-        return this.parseUtil(input, context, internal, shortcutPrefix);
+        return this.parseUtilWithOwnership(input, context, internal, shortcutPrefix, originalInput, ownedPrefix);
       }
     }
     if (failure) throw failure[0];
@@ -3085,7 +3138,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private async expandMatchedShortcut(context: RuleContext<Theme>, depth = 5): Promise<InternalExpansionResult | undefined> {
-    return this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
+    const config = this.getContextConfig(context);
+    const authority: ExpansionAuthority<Theme> = { config };
+    return this.expandConfiguredExpansionsForInput(context.variantMatch, context, depth, config.shortcuts, "shortcut", undefined, undefined, authority);
   }
 
   async expandConfiguredExpansions(
@@ -3099,8 +3154,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   ): Promise<ExpansionResult | undefined> {
     await this.ensureInitialized();
     const config = this.getContextConfig(context);
-    if (config === this.config && this._preparedConfigMutable && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
-    const expanded = await this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback, inheritedPrefix);
+    if (config === this.config && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
+    const authority: ExpansionAuthority<Theme> | undefined = entries === config.shortcuts && inheritedPrefix === undefined ? { config } : undefined;
+    const expanded = await this.expandConfiguredExpansionsForInput(input, context, depth, entries, label, fallback, inheritedPrefix, authority);
     if (!expanded) return;
     const result: ExpansionResult = [expanded[0], expanded[1]];
     this._expansionPrefixes.set(result, expanded[2]);
@@ -3116,6 +3172,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     label: "shortcut",
     fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<ExpansionResult | undefined>,
     inheritedPrefix?: string,
+    authority?: ExpansionAuthority<Theme>,
   ): Promise<InternalExpansionResult | undefined> {
     const configuredEntries = toArray(entries);
     if (depth <= 0 || !configuredEntries.length) return;
@@ -3141,6 +3198,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (staticHits) {
       for (const hit of staticHits) {
         if (hit.requiresPrefixes && !(inheritedPrefix && hit.requiresPrefixes.includes(inheritedPrefix))) continue;
+        if (authority && !authority.shortcuts) authority.shortcuts = captureRuleSnapshot(config.shortcuts as unknown as Rule<Theme>[]);
         if (!hit.entry[1]) continue;
         staticHit = hit;
         break;
@@ -3165,6 +3223,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
 
       for (const candidate of unprefixedCandidates) {
+        if (authority && !authority.shortcuts) authority.shortcuts = captureRuleSnapshot(config.shortcuts as unknown as Rule<Theme>[]);
         if (isString(entry[0])) {
           // The matcher mutated into a name after indexing; the next cache
           // reset re-buckets it. Until then, match it as the string it now is.
@@ -3206,7 +3265,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       for (const match of matched) {
         const [raw, inputWithoutVariant, handles] = match;
         if (raw !== inputWithoutVariant) {
-          const expanded = await this.expandConfiguredExpansions(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix);
+          const expanded = await this.expandConfiguredExpansionsForInput(inputWithoutVariant, context, depth - 1, entries, label, fallback, inheritedPrefix, authority);
           if (expanded) {
             const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
             stringResult = stringResult ?? [];
@@ -3248,29 +3307,42 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     const resolvedStrings = (
       await Promise.all(
         uniqueStrings.map(async ({ prefix, value }) => {
-          const nested = await this.expandConfiguredExpansions(value, context, depth - 1, entries, label, fallback, prefix);
+          const nested = await this.expandConfiguredExpansionsForInput(value, context, depth - 1, entries, label, fallback, prefix, authority);
           const fallbackResult = nested ? undefined : await fallback?.(value, context, depth - 1);
           const expanded = nested ?? fallbackResult;
           if (!expanded) return [{ prefix, value }];
           const expandedPrefixes = this._expansionPrefixes.get(expanded) ?? [];
+          const fallbackOwnership = fallbackResult && this._expansionOwnership.get(fallbackResult[0]);
+          const ownsFallback = fallbackOwnership?.authority.config === config && !!fallbackOwnership.authority.shortcuts && isRuleSnapshotCurrent(config.shortcuts as unknown as Rule<Theme>[], fallbackOwnership.authority.shortcuts);
           return expanded[0].map((expandedValue, index) => ({
-            prefix: expandedPrefixes[index] ?? prefix,
+            // A caller fallback can return declarations, but cannot donate the
+            // enclosing shortcut's prefix to a handmade bare leaf.
+            prefix: nested ? (expandedPrefixes[index] ?? prefix) : ownsFallback && fallbackOwnership.leaves[index] === expandedValue ? fallbackOwnership.prefixes[index] : undefined,
             value: expandedValue,
           }));
         }),
       )
     ).flat();
     const resolved = [...resolvedStrings, ...(inlineResult ?? []).map((value) => ({ prefix: matchedPrefix, value }))].filter(({ value }) => !!value);
-    return [resolved.map(({ value }) => value), meta, resolved.map(({ prefix }) => prefix)];
+    const leaves = resolved.map(({ value }) => value);
+    const prefixes = resolved.map(({ prefix }) => prefix);
+    this._expansionPrefixes.set(leaves, prefixes);
+    const expanded: InternalExpansionResult = [leaves, meta, prefixes];
+    this._expansionPrefixes.set(expanded, prefixes);
+    if (authority) this._expansionOwnership.set(leaves, { authority, leaves: [...leaves], prefixes: [...prefixes] });
+    return expanded;
   }
 
-  async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta, matchedPrefixes?: ExpansionPrefixes): Promise<StringifiedUtil<Theme>[] | undefined> {
+  async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta, _matchedPrefixes?: ExpansionPrefixes): Promise<StringifiedUtil<Theme>[] | undefined> {
     await this.ensureInitialized();
     const config = this.getContextConfig(context);
     const runtimeRevision = this._runtimeRevision;
     const pendingWarnings: Array<[number, string]> = [];
     meta = { ...meta, layer: ruleMetaValue(meta, "layer") ?? config.shortcutsLayer };
-    const shortcutPrefixes = matchedPrefixes ?? this._expansionPrefixes.get(expanded) ?? [];
+    const ownership = this._expansionOwnership.get(expanded);
+    const ownsExpansion = this._contextConfigs.get(context) === config && ownership?.authority.config === config && !!ownership.authority.shortcuts && isRuleSnapshotCurrent(config.shortcuts as unknown as Rule<Theme>[], ownership.authority.shortcuts);
+    // Public metadata is descriptive only. An external or edited list cannot
+    // claim the prefix of a registered shortcut's original expansion.
     type SegmentEntry = [entries: CSSEntriesInput, noMerge: boolean, sort: number, ruleIndex: number];
     interface SelectorSegment {
       entries: SegmentEntry[];
@@ -3290,7 +3362,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         expanded.map(async (i, index) => {
           const result = isString(i)
             ? // rule
-              ((await this.parseUtil(i, context, true, shortcutPrefixes[index] ?? ruleMetaValue(meta, "prefix"))) as (ParsedUtil | RawUtil)[])
+              ((await this.parseUtilWithOwnership(i, context, true, ownsExpansion && ownership.leaves[index] === i ? ownership.prefixes[index] : undefined, i, ownsExpansion && ownership.leaves[index] === i ? ownership.prefixes[index] : undefined)) as (ParsedUtil | RawUtil)[])
             : // inline CSS value from an expansion
               [[Number.POSITIVE_INFINITY, "{inline}", normalizeCSSEntries(i.value), undefined, i.handles] as ParsedUtil];
 

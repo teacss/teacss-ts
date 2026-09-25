@@ -52,7 +52,7 @@ describe("merge behavior", () => {
   assertMerge(["mask-image:none", "mask-image:[url(x.png)]"], "mask-image:[url(x.png)]");
   assertMerge(["mask-composite:add", "mask-composite:subtract"], "mask-composite:subtract");
   assertMerge(["mask-linear", "mask-linear-to:right"], "mask-linear mask-linear-to:right");
-  assertMerge(["mask-g-linear", "mask-conic:[black,transparent]"], "mask-g-linear mask-conic:[black,transparent]");
+  assertMerge(["mask-g-linear:on", "mask-conic:[black,transparent]"], "mask-g-linear:on mask-conic:[black,transparent]");
 });
 
 describe("removed mask-border vocabulary", () => {

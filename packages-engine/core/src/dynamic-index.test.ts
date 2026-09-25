@@ -118,12 +118,12 @@ test("top-level regex alternatives with independent prefixes remain reachable", 
   expect(body(await gen.parseToken("bar:blue"))).toEqual("color:blue;");
 });
 
-test("an optional colon keeps colon-less matches reachable", async () => {
+test("an optional-colon matcher accepts declarations but cannot generate bare inputs", async () => {
   const gen = await createGenerator({
     rules: [[/^tone:?(.+)$/, ([, value]) => ({ color: value })]],
   });
 
-  expect(body(await gen.parseToken("tonered"))).toEqual("color:red;");
+  expect(body(await gen.parseToken("tonered"))).toEqual("");
   expect(body(await gen.parseToken("tone:blue"))).toEqual("color:blue;");
 });
 

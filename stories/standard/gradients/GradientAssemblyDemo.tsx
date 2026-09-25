@@ -148,7 +148,7 @@ function baseSamples(page: GradientPage): GradientSample[] {
 function sharedComponentSamples(): GradientSample[] {
   return [
     { className: "bg-g:linear border-g:linear g-to:right g-1-color:teal-500 g-9-color:pink-500", children: "shared linear" },
-    { className: "bg-g:linear border-g:linear mask-g-linear g-to:right g-1-color:white g-9-color:transparent", children: "shared across three surfaces" },
+    { className: "bg-g:linear border-g:linear mask-g-linear:on g-to:right g-1-color:white g-9-color:transparent", children: "shared across three surfaces" },
     { className: "bg-g:radial border-g:radial g-shape:[40px_60%] g-at:[50%_75%] g-1-color:white g-9-color:teal-900", children: "shared radial" },
     { className: "bg-g:conic border-g:conic g-from:0.5turn g-pivot:top-right g-1-color:cyan-500 g-1-angle:0deg g-9-color:pink-600 g-9-angle:360deg", children: "shared conic" },
     { className: "bg-g:linear border-g:conic g-angle:45deg g-from:90deg g-pivot:center g-1-color:teal-500 g-1-position:0% g-1-angle:0deg g-9-color:pink-500 g-9-position:100% g-9-angle:360deg", children: "different surface types" },
@@ -192,9 +192,9 @@ function surfaceStopOverrideSamples(page: GradientPage): GradientSample[] {
 
 function maskSingleFamilySamples(): GradientSample[] {
   return [
-    { className: "mask-g-linear mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent", children: "linear" },
-    { className: "mask-g-radial mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-9-color:transparent", children: "radial" },
-    { className: "mask-g-conic mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:black mask-g-conic-9-color:transparent", children: "conic" },
+    { className: "mask-g-linear:on mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent", children: "linear" },
+    { className: "mask-g-radial:on mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-9-color:transparent", children: "radial" },
+    { className: "mask-g-conic:on mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:black mask-g-conic-9-color:transparent", children: "conic" },
   ];
 }
 
@@ -209,14 +209,14 @@ function maskSingleLayerSamples(): GradientSample[] {
 function maskFamilyCombinationSamples(): GradientSample[] {
   return [
     {
-      className: "mask-g-linear mask-g-radial mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-7-color:transparent mask-g-radial-7-position:70% mask-g-radial-9:none",
+      className: "mask-g-linear:on mask-g-radial:on mask-g-linear-to:right mask-g-linear-1-color:black mask-g-linear-9-color:transparent mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-1-color:black mask-g-radial-7-color:transparent mask-g-radial-7-position:70% mask-g-radial-9:none",
       children: "linear × radial",
     },
-    { className: "mask-g-linear mask-g-conic mask-g-linear-angle:45deg mask-g-conic-from:90deg mask-g-conic-pivot:center mask-g-1-color:black mask-g-9-color:transparent", children: "linear × conic" },
-    { className: "mask-g-radial mask-g-conic mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-1-color:black mask-g-9-color:transparent", children: "radial × conic" },
+    { className: "mask-g-linear:on mask-g-conic:on mask-g-linear-angle:45deg mask-g-conic-from:90deg mask-g-conic-pivot:center mask-g-1-color:black mask-g-9-color:transparent", children: "linear × conic" },
+    { className: "mask-g-radial:on mask-g-conic:on mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-1-color:black mask-g-9-color:transparent", children: "radial × conic" },
     {
       className:
-        "mask-g-linear mask-g-radial mask-g-conic mask-g-1-color:black mask-g-9-color:transparent mask-g-linear-angle:45deg mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:transparent mask-g-conic-5-color:black mask-g-conic-5-angle:50% mask-g-conic-9-color:transparent",
+        "mask-g-linear:on mask-g-radial:on mask-g-conic:on mask-g-1-color:black mask-g-9-color:transparent mask-g-linear-angle:45deg mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-1-color:transparent mask-g-conic-5-color:black mask-g-conic-5-angle:50% mask-g-conic-9-color:transparent",
       children: "three active families",
     },
   ];
@@ -224,32 +224,32 @@ function maskFamilyCombinationSamples(): GradientSample[] {
 
 function maskSharedFallbackSamples(): GradientSample[] {
   return [
-    { className: "mask-g-linear g-to:$to|[to_right] g-1-color:black g-9-color:transparent", children: "shared variable direction" },
-    { className: "mask-g-linear g-angle:$angle|45deg g-in:$in|[in_oklch_longer_hue] g-1-color:black g-9-color:transparent", children: "shared angle / interpolation" },
-    { className: "mask-g-radial g-shape:$shape|[circle_closest-side] g-at:$at|[at_center] g-1-color:black g-9-color:transparent", children: "shared radial geometry" },
-    { className: "mask-g-conic g-from:$from|[from_45deg] g-pivot:$pivot|[at_center] g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "shared conic geometry" },
-    { className: "mask-g-linear g-1-color:black g-3-color:transparent g-3-position:30% g-6-color:black g-6-position:60% g-9-color:transparent", children: "shared 1–9 stops" },
+    { className: "mask-g-linear:on g-to:$to|[to_right] g-1-color:black g-9-color:transparent", children: "shared variable direction" },
+    { className: "mask-g-linear:on g-angle:$angle|45deg g-in:$in|[in_oklch_longer_hue] g-1-color:black g-9-color:transparent", children: "shared angle / interpolation" },
+    { className: "mask-g-radial:on g-shape:$shape|[circle_closest-side] g-at:$at|[at_center] g-1-color:black g-9-color:transparent", children: "shared radial geometry" },
+    { className: "mask-g-conic:on g-from:$from|[from_45deg] g-pivot:$pivot|[at_center] g-1-color:black g-1-angle:0deg g-9-color:transparent g-9-angle:360deg", children: "shared conic geometry" },
+    { className: "mask-g-linear:on g-1-color:black g-3-color:transparent g-3-position:30% g-6-color:black g-6-position:60% g-9-color:transparent", children: "shared 1–9 stops" },
   ];
 }
 
 function maskSurfaceOverrideSamples(): GradientSample[] {
   return [
-    { className: "mask-g-linear g-to:right mask-g-to:left g-1-color:black mask-g-9-color:transparent", children: "mask linear direction" },
-    { className: "mask-g-linear g-angle:0deg mask-g-angle:$angle|45deg g-1-color:black mask-g-9-color:transparent", children: "mask linear angle" },
-    { className: "mask-g-radial g-shape:ellipse mask-g-shape:[circle_farthest-side] g-at:center mask-g-at:top-right g-1-color:black mask-g-9-color:transparent", children: "mask radial geometry" },
-    { className: "mask-g-conic g-from:0deg mask-g-from:45deg g-pivot:center mask-g-pivot:top-right g-1-color:black g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "mask conic geometry" },
-    { className: "mask-g-linear g-in:oklab mask-g-in:oklch-longer g-1-color:transparent mask-g-1-color:black g-9-color:black mask-g-9-color:transparent", children: "mask interpolation / colors" },
-    { className: "mask-g-conic g-5-color:black g-5-angle:90deg mask-g-5-angle:180deg mask-g-5:none g-1-color:black g-9-color:transparent", children: "mask stop disable" },
+    { className: "mask-g-linear:on g-to:right mask-g-to:left g-1-color:black mask-g-9-color:transparent", children: "mask linear direction" },
+    { className: "mask-g-linear:on g-angle:0deg mask-g-angle:$angle|45deg g-1-color:black mask-g-9-color:transparent", children: "mask linear angle" },
+    { className: "mask-g-radial:on g-shape:ellipse mask-g-shape:[circle_farthest-side] g-at:center mask-g-at:top-right g-1-color:black mask-g-9-color:transparent", children: "mask radial geometry" },
+    { className: "mask-g-conic:on g-from:0deg mask-g-from:45deg g-pivot:center mask-g-pivot:top-right g-1-color:black g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "mask conic geometry" },
+    { className: "mask-g-linear:on g-in:oklab mask-g-in:oklch-longer g-1-color:transparent mask-g-1-color:black g-9-color:black mask-g-9-color:transparent", children: "mask interpolation / colors" },
+    { className: "mask-g-conic:on g-5-color:black g-5-angle:90deg mask-g-5-angle:180deg mask-g-5:none g-1-color:black g-9-color:transparent", children: "mask stop disable" },
   ];
 }
 
 function maskFamilyComponentSamples(): GradientSample[] {
   return [
-    { className: "mask-g-linear g-to:right mask-g-to:left mask-g-linear-angle:45deg mask-g-linear-in:oklab mask-g-1-color:black mask-g-9-color:transparent", children: "linear family wins" },
-    { className: "mask-g-radial g-shape:ellipse mask-g-shape:closest-side mask-g-radial-shape:$shape|[circle_farthest-side] g-at:center mask-g-radial-at:$at|[at_top_right] mask-g-radial-in:oklch-longer mask-g-1-color:black mask-g-9-color:transparent", children: "radial family wins" },
-    { className: "mask-g-conic g-from:0deg mask-g-from:30deg mask-g-conic-from:$from|[from_45deg] g-pivot:center mask-g-conic-pivot:$pivot|[at_top_right] mask-g-conic-in:srgb mask-g-1-color:black mask-g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "conic family wins" },
+    { className: "mask-g-linear:on g-to:right mask-g-to:left mask-g-linear-angle:45deg mask-g-linear-in:oklab mask-g-1-color:black mask-g-9-color:transparent", children: "linear family wins" },
+    { className: "mask-g-radial:on g-shape:ellipse mask-g-shape:closest-side mask-g-radial-shape:$shape|[circle_farthest-side] g-at:center mask-g-radial-at:$at|[at_top_right] mask-g-radial-in:oklch-longer mask-g-1-color:black mask-g-9-color:transparent", children: "radial family wins" },
+    { className: "mask-g-conic:on g-from:0deg mask-g-from:30deg mask-g-conic-from:$from|[from_45deg] g-pivot:center mask-g-conic-pivot:$pivot|[at_top_right] mask-g-conic-in:srgb mask-g-1-color:black mask-g-1-angle:0deg mask-g-9-color:transparent mask-g-9-angle:360deg", children: "conic family wins" },
     {
-      className: "mask-g-linear mask-g-radial mask-g-conic mask-g-linear-angle:30deg mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:60deg mask-g-conic-pivot:center mask-g-linear-in:oklab mask-g-radial-in:oklch-longer mask-g-conic-in:srgb mask-g-1-color:black mask-g-9-color:transparent",
+      className: "mask-g-linear:on mask-g-radial:on mask-g-conic:on mask-g-linear-angle:30deg mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:60deg mask-g-conic-pivot:center mask-g-linear-in:oklab mask-g-radial-in:oklch-longer mask-g-conic-in:srgb mask-g-1-color:black mask-g-9-color:transparent",
       children: "independent family components",
     },
   ];
@@ -257,31 +257,31 @@ function maskFamilyComponentSamples(): GradientSample[] {
 
 function maskFamilyStopSamples(): GradientSample[] {
   return [
-    { className: "mask-g-linear mask-g-radial g-1-color:black mask-g-1-color:transparent mask-g-linear-1-color:black mask-g-radial-1-color:white g-9-color:transparent", children: "shared → mask → family colors" },
+    { className: "mask-g-linear:on mask-g-radial:on g-1-color:black mask-g-1-color:transparent mask-g-linear-1-color:black mask-g-radial-1-color:white g-9-color:transparent", children: "shared → mask → family colors" },
     {
       className:
-        "mask-g-linear mask-g-linear-1-color:black mask-g-linear-1-position:0% mask-g-linear-2-color:transparent mask-g-linear-2-position:12.5% mask-g-linear-3-color:black mask-g-linear-3-position:25% mask-g-linear-4-color:transparent mask-g-linear-4-position:37.5% mask-g-linear-5-color:black mask-g-linear-5-position:50% mask-g-linear-6-color:transparent mask-g-linear-6-position:62.5% mask-g-linear-7-color:black mask-g-linear-7-position:75% mask-g-linear-8-color:transparent mask-g-linear-8-position:87.5% mask-g-linear-9-color:black mask-g-linear-9-position:100%",
+        "mask-g-linear:on mask-g-linear-1-color:black mask-g-linear-1-position:0% mask-g-linear-2-color:transparent mask-g-linear-2-position:12.5% mask-g-linear-3-color:black mask-g-linear-3-position:25% mask-g-linear-4-color:transparent mask-g-linear-4-position:37.5% mask-g-linear-5-color:black mask-g-linear-5-position:50% mask-g-linear-6-color:transparent mask-g-linear-6-position:62.5% mask-g-linear-7-color:black mask-g-linear-7-position:75% mask-g-linear-8-color:transparent mask-g-linear-8-position:87.5% mask-g-linear-9-color:black mask-g-linear-9-position:100%",
       children: "all linear positions · 1–9",
     },
     {
       className:
-        "mask-g-conic mask-g-conic-1-color:black mask-g-conic-1-angle:0deg mask-g-conic-2-color:transparent mask-g-conic-2-angle:45deg mask-g-conic-3-color:black mask-g-conic-3-angle:90deg mask-g-conic-4-color:transparent mask-g-conic-4-angle:135deg mask-g-conic-5-color:black mask-g-conic-5-angle:180deg mask-g-conic-6-color:transparent mask-g-conic-6-angle:225deg mask-g-conic-7-color:black mask-g-conic-7-angle:270deg mask-g-conic-8-color:transparent mask-g-conic-8-angle:315deg mask-g-conic-9-color:black mask-g-conic-9-angle:360deg",
+        "mask-g-conic:on mask-g-conic-1-color:black mask-g-conic-1-angle:0deg mask-g-conic-2-color:transparent mask-g-conic-2-angle:45deg mask-g-conic-3-color:black mask-g-conic-3-angle:90deg mask-g-conic-4-color:transparent mask-g-conic-4-angle:135deg mask-g-conic-5-color:black mask-g-conic-5-angle:180deg mask-g-conic-6-color:transparent mask-g-conic-6-angle:225deg mask-g-conic-7-color:black mask-g-conic-7-angle:270deg mask-g-conic-8-color:transparent mask-g-conic-8-angle:315deg mask-g-conic-9-color:black mask-g-conic-9-angle:360deg",
       children: "all conic angles · 1–9",
     },
-    { className: "mask-g-linear mask-g-linear-1-color:black mask-g-linear-3-color:black mask-g-linear-3-position:30% mask-g-linear-6-color:transparent mask-g-linear-6-position:60% mask-g-linear-9-color:transparent", children: "linear intermediate stops" },
-    { className: "mask-g-radial mask-g-radial-1-color:black mask-g-radial-4-color:black mask-g-radial-4-position:40% mask-g-radial-6-color:transparent mask-g-radial-6-position:60% mask-g-radial-9-color:transparent", children: "radial intermediate stops" },
-    { className: "mask-g-conic mask-g-conic-1-color:transparent mask-g-conic-1-angle:0deg mask-g-conic-5-color:black mask-g-conic-5-angle:180deg mask-g-conic-8-color:transparent mask-g-conic-8-angle:315deg mask-g-conic-9:none", children: "conic angles / none" },
-    { className: "mask-g-linear mask-g-radial mask-g-conic mask-g-linear-5-color:black mask-g-linear-5-position:50% mask-g-radial-5:none mask-g-conic-5-color:black mask-g-conic-5-angle:180deg mask-g-1-color:black mask-g-9-color:transparent", children: "independent family stops" },
+    { className: "mask-g-linear:on mask-g-linear-1-color:black mask-g-linear-3-color:black mask-g-linear-3-position:30% mask-g-linear-6-color:transparent mask-g-linear-6-position:60% mask-g-linear-9-color:transparent", children: "linear intermediate stops" },
+    { className: "mask-g-radial:on mask-g-radial-1-color:black mask-g-radial-4-color:black mask-g-radial-4-position:40% mask-g-radial-6-color:transparent mask-g-radial-6-position:60% mask-g-radial-9-color:transparent", children: "radial intermediate stops" },
+    { className: "mask-g-conic:on mask-g-conic-1-color:transparent mask-g-conic-1-angle:0deg mask-g-conic-5-color:black mask-g-conic-5-angle:180deg mask-g-conic-8-color:transparent mask-g-conic-8-angle:315deg mask-g-conic-9:none", children: "conic angles / none" },
+    { className: "mask-g-linear:on mask-g-radial:on mask-g-conic:on mask-g-linear-5-color:black mask-g-linear-5-position:50% mask-g-radial-5:none mask-g-conic-5-color:black mask-g-conic-5-angle:180deg mask-g-1-color:black mask-g-9-color:transparent", children: "independent family stops" },
   ];
 }
 
 function maskBoundarySamples(): GradientSample[] {
   return [
     { className: "mask-g-linear-angle:45deg mask-g-linear-1-color:black mask-g-linear-9-color:transparent", children: "state only · no activator" },
-    { className: "mask-g-linear mask-g-linear-angle:45deg mask-g-linear-1-color:black mask-g-linear-9-color:transparent", children: "state + activator" },
+    { className: "mask-g-linear:on mask-g-linear-angle:45deg mask-g-linear-1-color:black mask-g-linear-9-color:transparent", children: "state + activator" },
     { className: "mask-image:[radial-gradient(circle,black,transparent)]", children: "custom complete source" },
-    { className: "mask-g-linear mask-image:[radial-gradient(circle,black,transparent)]", children: "custom source replaces generated" },
-    { className: "mask-g-linear mask-g-radial mask-composite:exclude mask-g-1-color:black mask-g-9-color:transparent", children: "explicit composite override" },
+    { className: "mask-g-linear:on mask-image:[radial-gradient(circle,black,transparent)]", children: "custom source replaces generated" },
+    { className: "mask-g-linear:on mask-g-radial:on mask-composite:exclude mask-g-1-color:black mask-g-9-color:transparent", children: "explicit composite override" },
   ];
 }
 
@@ -329,7 +329,7 @@ function maskExampleGroups(): readonly CoreExampleGroup<GradientSample>[] {
     },
     {
       title: "Single family activators",
-      note: "Each mask-g-<family> activator enables exactly one slot. Inactive slots stay opaque and neutral.",
+      note: "Each mask-g-<family>:on activator enables exactly one slot. Inactive slots stay opaque and neutral.",
       samples: maskSingleFamilySamples(),
     },
     {
@@ -483,7 +483,7 @@ function surfaceTokenReference(page: GradientPage) {
 function maskTokenReference() {
   const rows = rowsForGeneratedGuidance(gradientsTable, "mask-gradient", gradientGuidance);
   const singleLayerTypeRows = rows.filter((row) => row.className.startsWith("mask-g:"));
-  const familyActivatorRows = rows.filter((row) => /^mask-g-(?:linear|radial|conic)$/.test(row.className));
+  const familyActivatorRows = rows.filter((row) => /^mask-g-(?:linear|radial|conic):on$/.test(row.className));
   const componentRows = rows.filter((row) => rowStarts(row, ["mask-g-to", "mask-g-angle", "mask-g-from", "mask-g-at", "mask-g-pivot", "mask-g-shape", "mask-g-in"]));
   const stopRows = rows.filter((row) => /^mask-g-\d(?:-(?:color|position|angle))?:/.test(row.className));
   const familyComponentRows = rows.filter((row) => /^mask-g-(?:linear|radial|conic)-(?:to|angle|shape|at|from|pivot|in):/.test(row.className));
@@ -588,7 +588,7 @@ export function MaskGradientDemo() {
   return (
     <DemoCanvasWithReference
       title="mask-gradient"
-      intro="Generated mask gradients support single-layer mask-g:<type> selectors and additive mask-g-<family> activators in a fixed linear → radial → conic source. Shared g-* and mask-g-* state provide fallbacks; mask-g-linear-*, mask-g-radial-*, and mask-g-conic-* provide family overrides."
+      intro="Generated mask gradients support single-layer mask-g:<type> selectors and additive mask-g-<family>:on activators in a fixed linear → radial → conic source. Shared g-* and mask-g-* state provide fallbacks; mask-g-linear-*, mask-g-radial-*, and mask-g-conic-* provide family overrides."
       examplesNote="Eight groups cover every supported scenario boundary: single-layer selectors, single and combined family activators, shared/mask/family fallback scopes, components, variables and arbitrary fragments, independent 1 ... 9 stops, none, activation, custom sources, and composite ownership. The token reference below enumerates every supported form and value family."
       reference={
         <>
@@ -603,7 +603,7 @@ export function MaskGradientDemo() {
         listAttribute="data-mask-gradient-example-list"
         renderSamples={(group) => <MaskGradientSamples samples={group.samples} />}
         rowAttribute="data-mask-gradient-example-row"
-        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-linear mask-g-radial mask-g-conic mask-g-to:left mask-g-angle:45deg mask-g-from:45deg mask-g-shape:circle mask-g-at:top-right mask-g-pivot:top-right mask-g-in:oklch-longer mask-g-1-color:transparent mask-g-5-position:100% mask-g-5-angle:180deg mask-g-5:none mask-g-9-color:black mask-g-linear-to:right mask-g-linear-angle:45deg mask-g-linear-in:oklab mask-g-linear-1-color:black mask-g-linear-5-position:50% mask-g-linear-9:none mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-in:oklch-longer mask-g-radial-1-color:black mask-g-radial-7-position:70% mask-g-radial-9:none mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-in:srgb mask-g-conic-1-color:transparent mask-g-conic-5-angle:180deg mask-g-conic-9:none"
+        sourceHint="mask-g:linear mask-g:radial mask-g:conic mask-g-linear:on mask-g-radial:on mask-g-conic:on mask-g-to:left mask-g-angle:45deg mask-g-from:45deg mask-g-shape:circle mask-g-at:top-right mask-g-pivot:top-right mask-g-in:oklch-longer mask-g-1-color:transparent mask-g-5-position:100% mask-g-5-angle:180deg mask-g-5:none mask-g-9-color:black mask-g-linear-to:right mask-g-linear-angle:45deg mask-g-linear-in:oklab mask-g-linear-1-color:black mask-g-linear-5-position:50% mask-g-linear-9:none mask-g-radial-shape:circle mask-g-radial-at:center mask-g-radial-in:oklch-longer mask-g-radial-1-color:black mask-g-radial-7-position:70% mask-g-radial-9:none mask-g-conic-from:45deg mask-g-conic-pivot:center mask-g-conic-in:srgb mask-g-conic-1-color:transparent mask-g-conic-5-angle:180deg mask-g-conic-9:none"
       />
     </DemoCanvasWithReference>
   );

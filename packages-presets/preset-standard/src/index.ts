@@ -1,5 +1,6 @@
 import type { Preset, UserConfig } from "@teacss/core";
 import { definePreset } from "@teacss/core";
+import { validateContextNames } from "./context";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
 import { rules } from "./rules";
@@ -67,6 +68,12 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     preflights: preflights(resolvedOptions),
     postprocess: postprocessors(resolvedOptions),
     autocomplete: { shorthands },
+    configResolved(config) {
+      const key = Symbol.for("@teacss/core/config-validators");
+      const target = config as unknown as Record<symbol, ((config: { theme: Theme }) => void)[]>;
+      const validate = (resolved: { theme: Theme }) => validateContextNames(resolved.theme);
+      Object.defineProperty(target, key, { value: [...(target[key] ?? []), validate], configurable: true });
+    },
     ...(compileClass ? { transformers: [transformerCompileClass(typeof compileClass === "object" ? compileClass : {})] } : {}),
   };
   return preset;

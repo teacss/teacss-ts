@@ -23,10 +23,10 @@ it("skips an overflowing bound before reading a finite bound", async () => {
   expect(compareParentAtRules(new Map(), lower, higher) < 0).toEqual(true);
   expect(compareParentAtRules(new Map(), higher, lower) > 0).toEqual(true);
   const generator = await createGenerator({
-    rules: [["x", { color: "red" }]],
-    variants: [(matcher) => ({ matcher: "x", parent: matcher === "lower" ? lower : higher })],
+    rules: [["x:test", { color: "red" }]],
+    variants: [(matcher) => ({ matcher: "x:test", parent: matcher === "lower:test" ? lower : higher })],
   });
-  const expected = `${lower}{.lower{color:red;}}${higher}{.higher{color:red;}}`;
-  expect((await generator.generate(["higher", "lower"], { minify: true, preflights: false })).css).toEqual(expected);
-  expect((await generator.generate(["lower", "higher"], { minify: true, preflights: false })).css).toEqual(expected);
+  const expected = `${lower}{.lower\\:test{color:red;}}${higher}{.higher\\:test{color:red;}}`;
+  expect((await generator.generate(["higher:test", "lower:test"], { minify: true, preflights: false })).css).toEqual(expected);
+  expect((await generator.generate(["lower:test", "higher:test"], { minify: true, preflights: false })).css).toEqual(expected);
 });

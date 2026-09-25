@@ -2,11 +2,11 @@ import { expect, it } from "bun:test";
 import { createGenerator } from "./generator";
 import { matchRegex } from "./regexp";
 
-function customMatcher(flags = "") {
-  const matcher = new RegExp("^probe$", flags);
+function customMatcher(flags = "", suffix = "") {
+  const matcher = new RegExp(`^probe${suffix}$`, flags);
   const exec = function (this: RegExp, input: string) {
     expect(this === matcher).toEqual(true);
-    return /^probe$/.exec(input);
+    return new RegExp(`^probe${suffix}$`).exec(input);
   };
   Object.defineProperty(exec, "call", {
     get() {
@@ -42,9 +42,9 @@ it("invokes a frozen sticky custom exec without attempting to reset lastIndex", 
 });
 
 it("generates dynamic rules with a decorated exec callback", async () => {
-  const generator = await createGenerator({ rules: [[customMatcher(), () => ({ color: "red" })]] });
+  const generator = await createGenerator({ rules: [[customMatcher("", ":test"), () => ({ color: "red" })]] });
 
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test{color:red;}");
 });
 
 it("propagates custom exec errors while clearing mutable lastIndex", () => {

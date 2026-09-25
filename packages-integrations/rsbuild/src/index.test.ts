@@ -221,10 +221,10 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const contexts: string[] = [];
     try {
       await mkdir(content, { recursive: true });
-      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["included", { color: "red" }], ["excluded", { color: "blue" }]] };');
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["test:included", { color: "red" }], ["test:excluded", { color: "blue" }]] };');
       await writeFile(join(styles, "sources.css"), '@source "./content/**/*.html";\n@source "!./content/**/*.draft.html";');
-      await writeFile(join(content, "page.html"), '<div class="included"></div>');
-      await writeFile(join(content, "page.draft.html"), '<div class="excluded"></div>');
+      await writeFile(join(content, "page.html"), '<div class="test:included"></div>');
+      await writeFile(join(content, "page.draft.html"), '<div class="test:excluded"></div>');
       const run = harness(
         pluginTeacss(),
         (file) => dependencies.push(file),
@@ -233,8 +233,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       );
       const output = text(await run('@preset "./preset.mjs";\n@import "./styles/sources.css";\n@teacss;', join(root, "index.css")));
 
-      expect(output.includes(".included{")).toEqual(true);
-      expect(output.includes(".excluded{")).toEqual(false);
+      expect(output.includes(".test\\:included{")).toEqual(true);
+      expect(output.includes(".test\\:excluded{")).toEqual(false);
       expect(dependencies.includes(join(content, "page.html"))).toEqual(true);
       expect(contexts.includes(content)).toEqual(true);
     } finally {
@@ -245,15 +245,15 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   it("uses inline contents for an entry that declares its own preset", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-contents-"));
     try {
-      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["inline-token", { color: "red" }], ["disk-token", { color: "blue" }]] };');
-      await writeFile(join(root, "page.html"), '<div class="disk-token"></div>');
-      const run = harness(pluginTeacss({ contents: ['<div class="inline-token"></div>'] }));
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["inline:token", { color: "red" }], ["disk:token", { color: "blue" }]] };');
+      await writeFile(join(root, "page.html"), '<div class="disk:token"></div>');
+      const run = harness(pluginTeacss({ contents: ['<div class="inline:token"></div>'] }));
       const output = text(await run('@preset "./preset.mjs";\n@source "./*.html";\n@teacss;', join(root, "index.css")));
 
-      expect(output.includes(".inline-token{")).toEqual(true);
-      expect(output.includes(".disk-token{")).toEqual(false);
+      expect(output.includes(".inline\\:token{")).toEqual(true);
+      expect(output.includes(".disk\\:token{")).toEqual(false);
       const empty = harness(pluginTeacss({ contents: [] }));
-      expect(text(await empty('@preset "./preset.mjs";\n@source "./*.html";\n@teacss;', join(root, "index.css"))).includes(".disk-token{")).toEqual(false);
+      expect(text(await empty('@preset "./preset.mjs";\n@source "./*.html";\n@teacss;', join(root, "index.css"))).includes(".disk\\:token{")).toEqual(false);
     } finally {
       await rm(root, { recursive: true, force: true });
     }
@@ -264,9 +264,9 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const contexts: string[] = [];
     try {
       await mkdir(join(root, "dist"));
-      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["page-token", { color: "red" }], ["output-token", { color: "blue" }]] };');
-      await writeFile(join(root, "page.html"), '<div class="page-token"></div>');
-      await writeFile(join(root, "dist", "output.html"), '<div class="output-token"></div>');
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["page:token", { color: "red" }], ["output:token", { color: "blue" }]] };');
+      await writeFile(join(root, "page.html"), '<div class="page:token"></div>');
+      await writeFile(join(root, "dist", "output.html"), '<div class="output:token"></div>');
       const run = harness(
         pluginTeacss(),
         () => {},
@@ -275,8 +275,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       );
       const output = text(await run('@preset "./preset.mjs";\n@teacss;', join(root, "index.css")));
 
-      expect(output.includes(".page-token{")).toEqual(true);
-      expect(output.includes(".output-token{")).toEqual(false);
+      expect(output.includes(".page\\:token{")).toEqual(true);
+      expect(output.includes(".output\\:token{")).toEqual(false);
       expect(contexts.includes(root)).toEqual(true);
     } finally {
       await rm(root, { recursive: true, force: true });
@@ -286,15 +286,15 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   it("resolves an import-only entry from transform input and shares it with apply", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-import-only-entry-"));
     try {
-      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["imported-token", { color: "red" }]] };');
+      await writeFile(join(root, "preset.mjs"), 'export default { name: "fixture", rules: [["imported:token", { color: "red" }]] };');
       await writeFile(join(root, "config.css"), '@preset "./preset.mjs";\n@source "./*.html";');
-      await writeFile(join(root, "page.html"), '<div class="imported-token"></div>');
+      await writeFile(join(root, "page.html"), '<div class="imported:token"></div>');
       const run = harness(pluginTeacss({ ...CONFIG, cwd: root }));
-      const output = text(await run('@import "./config.css";\n.example { @apply imported-token; }\n@teacss;', join(root, "index.css")));
+      const output = text(await run('@import "./config.css";\n.example { @apply imported:token; }\n@teacss;', join(root, "index.css")));
 
-      expect(output.includes(".imported-token{")).toEqual(true);
+      expect(output.includes(".imported\\:token{")).toEqual(true);
       expect(output.includes(".example { color:red; }")).toEqual(true);
-      expect(text(await run(".other { @apply imported-token; }", join(root, "other.css")))).toEqual(".other { color:red; }");
+      expect(text(await run(".other { @apply imported:token; }", join(root, "other.css")))).toEqual(".other { color:red; }");
     } finally {
       await rm(root, { recursive: true, force: true });
     }
@@ -323,8 +323,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const preset = join(root, "preset.mjs");
     const dependency = join(root, "dependency.mjs");
     await writeFile(dependency, 'export const color = "red";\n');
-    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
-    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand-rule; }\n@teacss;';
+    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
+    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand:rule; }\n@teacss;';
     await writeFile(entry, entryCss);
     const dependencies: string[] = [];
     const run = harness(pluginTeacss(), (file) => dependencies.push(file));
@@ -359,8 +359,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       const presetDist = join(presetDirectory, "dist");
       const presetEntry = join(presetDist, "index.mjs");
       const changedPresetDirectory = join(root, "node_modules", "@fixture", "changed");
-      const entryCss = '@preset "@fixture/preset";\\n.brand { @apply brand-rule; }\\n@teacss;';
-      const changedEntryCss = '@preset "@fixture/changed";\\n.brand { @apply brand-rule; }\\n@teacss;';
+      const entryCss = '@preset "@fixture/preset";\\n.brand { @apply brand:rule; }\\n@teacss;';
+      const changedEntryCss = '@preset "@fixture/changed";\\n.brand { @apply brand:rule; }\\n@teacss;';
       const dependencies = [];
       const missingDependencies = [];
       let transform;
@@ -369,7 +369,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       try {
         mkdirSync(presetDist, { recursive: true });
         writeFileSync(join(presetDirectory, "package.json"), JSON.stringify({ name: "@fixture/preset", type: "module", exports: "./dist/index.mjs" }));
-        writeFileSync(presetEntry, 'export default { name: "brand", rules: [["brand-rule", { color: "red" }]] };\\n');
+        writeFileSync(presetEntry, 'export default { name: "brand", rules: [["brand:rule", { color: "red" }]] };\\n');
         mkdirSync(changedPresetDirectory, { recursive: true });
         writeFileSync(join(changedPresetDirectory, "package.json"), JSON.stringify({ name: "@fixture/changed", type: "module", exports: "./dist/index.mjs" }));
         writeFileSync(entry, entryCss);
@@ -408,7 +408,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
         await beforeCompile({ environment: { name: "web" } });
         const recovered = css(await run());
         mkdirSync(presetDist, { recursive: true });
-        writeFileSync(presetEntry, 'export default { name: "brand-rebuilt", rules: [["brand-rule", { color: "blue" }]] };\\n');
+        writeFileSync(presetEntry, 'export default { name: "brand-rebuilt", rules: [["brand:rule", { color: "blue" }]] };\\n');
         await beforeCompile({ environment: { name: "web" } });
         const rebuilt = css(await run());
 
@@ -447,9 +447,9 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const preset = join(root, "preset.mjs");
     const dependency = join(root, "dependency.mjs");
     const missing = join(await realpath(root), "missing.mjs");
-    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand-rule; }\n@teacss;';
+    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand:rule; }\n@teacss;';
     await writeFile(dependency, 'export const color = "red";\n');
-    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
     await writeFile(entry, entryCss);
     const dependencies: string[] = [];
     const missingDependencies: string[] = [];
@@ -486,7 +486,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const preset = join(root, "preset.mjs");
     const missing = join(await realpath(root), "missing.mjs");
     const entryCss = '@preset "./preset.mjs";\n@teacss;';
-    await writeFile(preset, 'import { color } from "./missing.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(preset, 'import { color } from "./missing.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
     await writeFile(entry, entryCss);
     const dependencies: string[] = [];
     const missingDependencies: string[] = [];
@@ -518,7 +518,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const entryCss = '@preset "./preset.mjs";\n@teacss;';
     await mkdir(dependencyDirectory);
     const resolvedDependencyDirectory = await realpath(dependencyDirectory);
-    await writeFile(preset, 'import { color } from "./dependency";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(preset, 'import { color } from "./dependency";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
     await writeFile(entry, entryCss);
     const dependencies: string[] = [];
     const missingDependencies: string[] = [];
@@ -549,8 +549,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-preset-once-"));
     const entry = join(root, "index.css");
     const preset = join(root, "preset.mjs");
-    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand-rule; }\n@teacss;';
-    await writeFile(preset, 'globalThis.__teacssRsbuildPresetLoads = (globalThis.__teacssRsbuildPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color: "red" }]] };\n');
+    const entryCss = '@preset "./preset.mjs";\n.brand { @apply brand:rule; }\n@teacss;';
+    await writeFile(preset, 'globalThis.__teacssRsbuildPresetLoads = (globalThis.__teacssRsbuildPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand:rule", { color: "red" }]] };\n');
     await writeFile(entry, entryCss);
     (globalThis as any).__teacssRsbuildPresetLoads = 0;
 
@@ -571,13 +571,13 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const entry = join(root, "index.css");
     const dependency = join(root, "dependency.mjs");
     await writeFile(dependency, 'export const color = "red";\n');
-    await writeFile(join(root, "preset.mjs"), 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(join(root, "preset.mjs"), 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
     await writeFile(entry, '@preset "./preset.mjs";\n@teacss;\n');
     const dependencies: string[] = [];
     const run = harness(pluginTeacss({ cwd: root, configPath: entry }), (file) => dependencies.push(file));
 
     try {
-      const output = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const output = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
 
       expect(output.includes("color:red")).toEqual(true);
       expect(dependencies.includes(entry)).toEqual(true);
@@ -604,7 +604,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
 
     try {
       try {
-        await run(".brand { @apply brand-rule; }", join(root, "brand.css"));
+        await run(".brand { @apply brand:rule; }", join(root, "brand.css"));
       } catch {
         rejected = true;
       }
@@ -613,9 +613,9 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       expect(dependencies.includes(entry)).toEqual(true);
       expect(missingDependencies.includes(missing)).toEqual(true);
 
-      await writeFile(missing, 'export default { name: "created", rules: [["brand-rule", { color: "blue" }]] };\n');
+      await writeFile(missing, 'export default { name: "created", rules: [["brand:rule", { color: "blue" }]] };\n');
       await run.beforeCompile();
-      const created = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const created = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
 
       expect(created.includes("color:blue")).toEqual(true);
     } finally {
@@ -626,18 +626,18 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   it("reloads file-backed @apply config when an environment recompiles", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-apply-reload-"));
     const entry = join(root, "index.css");
-    await writeFile(join(root, "red.mjs"), 'export default { name: "red", rules: [["brand-rule", { color: "red" }]] };\n');
-    await writeFile(join(root, "blue.mjs"), 'export default { name: "blue", rules: [["brand-rule", { color: "blue" }]] };\n');
+    await writeFile(join(root, "red.mjs"), 'export default { name: "red", rules: [["brand:rule", { color: "red" }]] };\n');
+    await writeFile(join(root, "blue.mjs"), 'export default { name: "blue", rules: [["brand:rule", { color: "blue" }]] };\n');
     await writeFile(entry, '@preset "./red.mjs";\n@teacss;\n');
     const run = harness(pluginTeacss({ cwd: root, configPath: entry }));
 
     try {
-      const first = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const first = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
       expect(first.includes("color:red")).toEqual(true);
 
       await writeFile(entry, '@preset "./blue.mjs";\n@teacss;\n');
       await run.beforeCompile();
-      const second = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const second = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
 
       expect(second.includes("color:blue")).toEqual(true);
       expect(second.includes("color:red")).toEqual(false);
@@ -654,7 +654,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const dependency = join(root, "dependency.mjs");
     const missing = join(await realpath(root), "missing.mjs");
     await writeFile(dependency, 'export const color = "red";\n');
-    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+    await writeFile(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
     await writeFile(entry, '@preset "./preset.mjs";\n@teacss;\n');
     const dependencies: string[] = [];
     const missingDependencies: string[] = [];
@@ -665,19 +665,19 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     );
 
     try {
-      const first = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const first = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
       expect(first.includes("color:red")).toEqual(true);
 
       await writeFile(dependency, 'export { color } from "./missing.mjs";\n');
       await run.beforeCompile();
-      const recovered = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const recovered = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
       expect(recovered.includes("color:red")).toEqual(true);
       expect(missingDependencies.includes(missing)).toEqual(true);
       expect(dependencies.includes(missing)).toEqual(false);
 
       await writeFile(missing, 'export const color = "blue";\n');
       await run.beforeCompile();
-      const created = text(await run(".brand { @apply brand-rule; }", join(root, "brand.css")));
+      const created = text(await run(".brand { @apply brand:rule; }", join(root, "brand.css")));
       expect(created.includes("color:blue")).toEqual(true);
       expect(created.includes("color:red")).toEqual(false);
       expect(reportError.mock.calls.length).toEqual(1);
@@ -692,13 +692,13 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   it("resolves entry @apply against the current in-memory entry config", async () => {
     const root = await mkdtemp(join(tmpdir(), "teacss-rsbuild-entry-"));
     const entry = join(root, "index.css");
-    await writeFile(join(root, "old.mjs"), 'export default { name: "old", rules: [["old-rule", { color: "red" }]] };\n');
-    await writeFile(join(root, "fresh.mjs"), 'export default { name: "fresh", rules: [["fresh-rule", { color: "lime" }]] };\n');
+    await writeFile(join(root, "old.mjs"), 'export default { name: "old", rules: [["old:rule", { color: "red" }]] };\n');
+    await writeFile(join(root, "fresh.mjs"), 'export default { name: "fresh", rules: [["fresh:rule", { color: "lime" }]] };\n');
     await writeFile(entry, '@preset "./old.mjs";\n@teacss;\n');
 
     try {
       const run = harness(pluginTeacss({ cwd: root, configPath: entry }));
-      const out = text(await run('@preset "./fresh.mjs";\n.fixture { @apply fresh-rule; }\n@teacss;', entry));
+      const out = text(await run('@preset "./fresh.mjs";\n.fixture { @apply fresh:rule; }\n@teacss;', entry));
       expect(out).toContain("color:lime");
       expect(out).not.toContain("@apply");
     } finally {
@@ -712,16 +712,16 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const nodeRoot = join(root, "node");
     await mkdir(webRoot);
     await mkdir(nodeRoot);
-    await writeFile(join(webRoot, "preset.mjs"), 'export default { name: "web", rules: [["brand-rule", { color: "red" }]] };\n');
-    await writeFile(join(nodeRoot, "preset.mjs"), 'export default { name: "node", rules: [["brand-rule", { color: "blue" }]] };\n');
+    await writeFile(join(webRoot, "preset.mjs"), 'export default { name: "web", rules: [["brand:rule", { color: "red" }]] };\n');
+    await writeFile(join(nodeRoot, "preset.mjs"), 'export default { name: "node", rules: [["brand:rule", { color: "blue" }]] };\n');
     const run = harness(pluginTeacss());
 
     try {
       await run('@preset "./preset.mjs";\n@teacss;', join(webRoot, "index.css"), "web");
       await run('@preset "./preset.mjs";\n@teacss;', join(nodeRoot, "index.css"), "node");
 
-      const web = text(await run(".web { @apply brand-rule; }", join(webRoot, "style.css"), "web"));
-      const node = text(await run(".node { @apply brand-rule; }", join(nodeRoot, "style.css"), "node"));
+      const web = text(await run(".web { @apply brand:rule; }", join(webRoot, "style.css"), "web"));
+      const node = text(await run(".node { @apply brand:rule; }", join(nodeRoot, "style.css"), "node"));
 
       expect(web.includes("color:red")).toEqual(true);
       expect(web.includes("color:blue")).toEqual(false);
@@ -738,8 +738,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const secondRoot = join(root, "second");
     await mkdir(firstRoot);
     await mkdir(secondRoot);
-    await writeFile(join(firstRoot, "preset.mjs"), 'export default { name: "first", rules: [["brand-rule", { color: "red" }]] };\n');
-    await writeFile(join(secondRoot, "preset.mjs"), 'export default { name: "second", rules: [["brand-rule", { color: "blue" }]] };\n');
+    await writeFile(join(firstRoot, "preset.mjs"), 'export default { name: "first", rules: [["brand:rule", { color: "red" }]] };\n');
+    await writeFile(join(secondRoot, "preset.mjs"), 'export default { name: "second", rules: [["brand:rule", { color: "blue" }]] };\n');
     const plugin = pluginTeacss();
     const runFirst = harness(plugin);
     const runSecond = harness(plugin);
@@ -748,8 +748,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
       await runFirst('@preset "./preset.mjs";\n@teacss;', join(firstRoot, "index.css"));
       await runSecond('@preset "./preset.mjs";\n@teacss;', join(secondRoot, "index.css"));
 
-      const first = text(await runFirst(".first { @apply brand-rule; }", join(firstRoot, "style.css")));
-      const second = text(await runSecond(".second { @apply brand-rule; }", join(secondRoot, "style.css")));
+      const first = text(await runFirst(".first { @apply brand:rule; }", join(firstRoot, "style.css")));
+      const second = text(await runSecond(".second { @apply brand:rule; }", join(secondRoot, "style.css")));
 
       expect(first.includes("color:red")).toEqual(true);
       expect(first.includes("color:blue")).toEqual(false);

@@ -144,7 +144,7 @@ Display a keyboard shortcut only if the application implements it.
       <th class="p-y:2 p-x:3 font-weight:5x text-align:end">Amount</th>
     </tr>
   </thead>
-  <tbody class="divide-y divide-color:gray-500">
+  <tbody class="divide-y-width:1 divide-color:gray-500">
     <tr class="bg-color:gray-200@hover transition-property:colors transition-duration:75">
       <td class="p-y:2 p-x:3 overflow:hidden text-overflow:ellipsis white-space:nowrap max-w:[32ch]">Invoice</td>
       <td class="p-y:2 p-x:3 text-align:end font-variant-numeric:tabular-nums">1,240.00</td>

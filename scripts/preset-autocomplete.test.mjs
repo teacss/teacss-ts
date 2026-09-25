@@ -69,26 +69,24 @@ describe("preset-standard autocomplete", () => {
     expect(sepiaValues.includes("sepia")).toEqual(false);
     expect(sepiaValues.includes("sepia:100")).toEqual(true);
     expect((await autocomplete.suggest("line-height:1")).includes("line-height:1")).toEqual(true);
-    expect(await autocomplete.suggest("space-x-r")).toEqual(["space-x-reverse"]);
-    expect(await autocomplete.suggest("space-y-r")).toEqual(["space-y-reverse"]);
-    expect(await autocomplete.suggest("space-a-r")).toEqual(["space-a-reverse"]);
-    expect(await autocomplete.suggest("space-c-r")).toEqual(["space-c-reverse"]);
+    expect(await autocomplete.suggest("space-x-r")).toEqual(["space-x-reverse:on"]);
+    expect(await autocomplete.suggest("space-y-r")).toEqual(["space-y-reverse:on"]);
+    expect(await autocomplete.suggest("space-a-r")).toEqual(["space-a-reverse:on"]);
+    expect(await autocomplete.suggest("space-c-r")).toEqual(["space-c-reverse:on"]);
     expect(await autocomplete.suggest("space-x:rev")).toEqual([]);
     expect(await autocomplete.suggest("line-height:none")).toEqual([]);
     expect(await autocomplete.suggest("all:")).toEqual([]);
     expect(await autocomplete.suggest("hover:")).toEqual([]);
   });
 
-  it("documents the complete built-in bare token inventory", async () => {
-    const bareUtilities = (await enumeratedTokensPromise).filter((token) => !token.includes(":")).sort();
-
-    expect(bareUtilities).toEqual(["divide-x", "divide-y", "mask-g-conic", "mask-g-linear", "mask-g-radial", "space-a-reverse", "space-c-reverse", "space-x-reverse", "space-y-reverse"]);
-    const documentedBareTokens = `mask-g-linear mask-g-radial mask-g-conic
-divide-x divide-y
-space-x-reverse space-y-reverse space-a-reverse space-c-reverse`;
-
-    expect(standardPresetReadme).toContain(documentedBareTokens);
-    expect(standardReference).toContain(documentedBareTokens);
+  it("Standard completion contains only explicit declarations", async () => {
+    const tokens = await enumeratedTokensPromise;
+    expect(tokens.filter((token) => !token.includes(":"))).toEqual([]);
+    for (const token of ["divide-x-width:1", "divide-y-width:1", "mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on", "space-a-reverse:on", "space-c-reverse:on", "space-x-reverse:on", "space-y-reverse:on"]) {
+      expect(tokens).toContain(token);
+      expect(standardPresetReadme).toContain(token);
+      expect(standardReference).toContain(token);
+    }
   });
 
   it("documents every emitted completion prefix in the property reference", async () => {

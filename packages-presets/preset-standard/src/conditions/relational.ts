@@ -8,9 +8,9 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { escapeSelector } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter, splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
+import { cssContextString, isContextName } from "../context";
 import { resolveAttrSuffix } from "./attribute";
 import { decodeConditionBracket } from "./bracket-value";
 import { PSEUDO_CLASSES } from "./pseudo";
@@ -50,10 +50,10 @@ function resolveStateSegment(state: string): string | undefined {
 
 /**
  * Relations resolver. Matches:
- *   group-<state>          -> `.group<state> ` (descendant)
- *   group-<state>/<name>   -> `.group\/<name><state> ` (named group)
- *   peer-<state>           -> `.peer<state> ~ ` (subsequent sibling)
- *   peer-<state>/<name>    -> `.peer\/<name><state> ~ `
+ *   group-<state>          -> `[data-group]<state> ` (descendant)
+ *   group-<state>/<name>   -> `[data-group~="<name>"]<state> ` (named group)
+ *   peer-<state>           -> `[data-peer]<state> ~ ` (subsequent sibling)
+ *   peer-<state>/<name>    -> `[data-peer~="<name>"]<state> ~ `
  *   in-<state>             -> `:where(<state>) ` (any ancestor, marker-less)
  */
 export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
@@ -72,11 +72,11 @@ export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondi
       if (slash !== -1) {
         name = rest.slice(slash + 1);
         rest = rest.slice(0, slash);
-        if (!name) return undefined;
+        if (!name || /[\t\n\f\r ]/.test(name) || !isContextName(name)) return undefined;
       }
       const state = resolveStateSegment(rest);
       if (state == null) return undefined;
-      const marker = `.${tag}${name ? escapeSelector(`/${name}`) : ""}`;
+      const marker = name ? `[data-${tag}~=${cssContextString(name)}]` : `[data-${tag}]`;
       return { prefix: `${marker}${state}${combinator}` };
     }
   }

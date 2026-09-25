@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import { resetPreflightCSS } from "../src/preflights/reset";
+import { themeBodies, themeRegion, themeRegions } from "./theme-css";
 
 const defaultSansDeclaration = "--font-family-sans:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
 const defaultMonoDeclaration = "--font-family-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
@@ -25,20 +26,20 @@ describe("on-demand theme preflight", () => {
       fontFamily: { sans: "AuditSans", classic: "AuditClassic", mono: "AuditMono" },
     });
 
-    expect(css).toEqual(":where(:root){--font-family-sans:AuditSans;--font-family-mono:AuditMono;}");
+    expect(themeBodies(css)).toEqual(["--font-family-sans:AuditSans;--font-family-mono:AuditMono;"]);
   });
 
   it("pulls emphasis color variables only through the explicit text-emphasis-color utility", async () => {
     // `text-emphasis:<style>` emits the native shorthand value only; it no
     // longer injects a semantic color, so no color variable is referenced.
     const styleOnly = await generateOnDemandPreflight("text-emphasis:filled");
-    const styleRoot = styleOnly.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+    const styleRoot = themeRegions(styleOnly)[0]!.body;
 
     expect(styleRoot.includes("--color-emphasis:")).toEqual(false);
     expect(styleRoot.includes("--color-gray-500:")).toEqual(false);
 
     const explicit = await generateOnDemandPreflight("text-emphasis:filled text-emphasis-color:gray-500");
-    const root = explicit.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+    const root = themeRegion(explicit, 'html[data-mode="light"]').body;
 
     expect(root.includes("--color-gray-500:oklch(88.4% 0 0)")).toEqual(true);
     expect(root.includes("--color-emphasis:")).toEqual(false);
@@ -47,7 +48,7 @@ describe("on-demand theme preflight", () => {
 
   it("emits only the theme variables referenced by filter and shadow utilities", async () => {
     const css = await generateOnDemandPreflight("blur:2x drop-shadow:2x shadow-color:red-800");
-    const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
+    const root = themeRegion(css, 'html[data-mode="light"]').body;
 
     expect(root.includes("--blur-2x:0.5rem")).toEqual(true);
     expect(root.includes("--drop-shadow-2x:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15))")).toEqual(true);
@@ -65,7 +66,7 @@ describe("on-demand theme preflight", () => {
       },
     });
 
-    expect(css).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}}`);
+    expect(themeBodies(css)).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}`]);
   });
 
   it("includes transitive dependencies from base and mode variable values", async () => {
@@ -80,8 +81,8 @@ describe("on-demand theme preflight", () => {
         },
       },
     });
-    const root = css.match(/:where\(:root\)\{([^}]*)\}/)?.[1] ?? "";
-    const dark = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
+    const root = themeRegion(css, 'html[data-mode="light"]').body;
+    const dark = themeRegion(css, 'html[data-mode="dark"]').body;
 
     expect(root.includes("--color-audit-100:#eee")).toEqual(true);
     expect(root.includes("--color-audit-900:#111")).toEqual(true);
@@ -102,12 +103,12 @@ describe("on-demand theme preflight", () => {
     const empty = await generator.generate("", { preflights: true, minify: true, safelist: false });
     const [parallelA, parallelB] = await Promise.all([generator.generate("text-color:$audit-a", { preflights: true, minify: true, safelist: false }), generator.generate("text-color:$audit-b", { preflights: true, minify: true, safelist: false })]);
 
-    expect(themePreflightCSS(first.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;}`);
-    expect(themePreflightCSS(second.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-b:blue;}`);
-    expect(themePreflightCSS(cached.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;}`);
-    expect(themePreflightCSS(empty.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}}`);
-    expect(themePreflightCSS(parallelA.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;}`);
-    expect(themePreflightCSS(parallelB.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--audit-b:blue;}`);
+    expect(themeBodies(themePreflightCSS(first.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;`]);
+    expect(themeBodies(themePreflightCSS(second.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--audit-b:blue;`]);
+    expect(themeBodies(themePreflightCSS(cached.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;`]);
+    expect(themeBodies(themePreflightCSS(empty.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}`]);
+    expect(themeBodies(themePreflightCSS(parallelA.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--audit-a:red;`]);
+    expect(themeBodies(themePreflightCSS(parallelB.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--audit-b:blue;`]);
   });
 
   it("maps the configured output prefix back to canonical theme variables", async () => {
@@ -117,6 +118,6 @@ describe("on-demand theme preflight", () => {
     });
     const result = await generator.generate("text-color:[var(--my-brand)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand:red;}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand:red;`]);
   });
 });

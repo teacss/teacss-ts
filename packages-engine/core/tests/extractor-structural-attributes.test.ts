@@ -32,9 +32,9 @@ it("still extracts class strings from host arrays and decorator indexes", () => 
 it("source generation matches explicit tokens with quoted structural attributes", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const tokens = ['probe@_li[title="x"]', 'probe@.active[title=""]'];
+  const tokens = ['probe:test@_li[title="x"]', 'probe:test@.active[title=""]'];
   const source = await generator.generate(`<div class='${tokens.join(" ")}'></div>`, { minify: true, preflights: false });
   const explicit = await generator.generate(tokens, { minify: true, preflights: false });
 

@@ -123,7 +123,7 @@ async function parseApply({ code, generator, applyVariable, options, filename, a
           replacementSelector: code.slice(node.prelude.loc!.start.offset, node.prelude.loc!.end.offset),
         };
       }
-      const css = renderStandaloneApplyUtility(applyHost, utility);
+      const css = renderStandaloneApplyUtility(applyHost, utility, filename);
       standaloneCss.push(css);
     } else {
       hasInlineUtility = true;

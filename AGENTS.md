@@ -13,8 +13,8 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
 
 - Use colon syntax and suffix conditions (`p:4@hover`), never `p-4` or
   `hover:p:4`. Verify names and values before using them.
-- Reserve bare names for shortcuts. Add no bare utility rules; existing
-  exceptions await migration in [this spec](docs/specs/bare-names-shortcuts-only.md).
+- Reserve bare names for registered shortcuts; ordinary rules require a
+  top-level `property:value` declaration.
 - Standard owns no shortcuts. Define compositions via application `@shortcut`
   or Core configuration; Official owns its structural classes. A CSS layer does
   not determine shortcut ownership.

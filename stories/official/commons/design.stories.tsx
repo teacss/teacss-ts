@@ -33,7 +33,7 @@ const definition = `@preset "standard";
 @teacss;
 
 /* Optional brand overrides; design tokens are already enabled. */
-:root, .light, .dark {
+:root, [data-theme], [data-mode] {
   --color-primary: var(--color-teal-900);
 }`;
 
@@ -55,7 +55,7 @@ const rows = [
             </div>
             <pre className="m:0 p:4 white-space:pre-wrap overflow-wrap:anywhere bg-color:$color-muted rd:4x font-size:1x">
               <code>{`/* Example: choose sage instead of the default gray. */
-:root, .light, .dark {
+:root, [data-theme], [data-mode] {
   --color-neutral: var(--color-sage-300);
   --color-neutral-foreground: var(--color-sage-950);
 }`}</code>

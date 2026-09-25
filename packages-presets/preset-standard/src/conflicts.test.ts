@@ -7,7 +7,7 @@ const S = "@teacss/preset-standard:";
 describe("standard conflict metadata", () => {
   it("keeps the public conflict surface size and array shape", () => {
     expect(Object.keys(conflicts.overlaps).length).toEqual(506);
-    expect(Object.keys(conflicts.keywords).length).toEqual(2);
+    expect(conflicts.keywords).toEqual({});
     expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
   });
 
@@ -45,8 +45,7 @@ describe("standard conflict metadata", () => {
     ]);
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration", "transition-delay", "transition-behavior"]);
     expect(conflicts.overlaps["text-overflow"]).toEqual(["text-overflow"]);
-    // Reset profiles are bare class names, so they carry no declaration
-    // prefix — their merge group is resolved by the keyword group() hook.
+    // Reset has no Standard declaration footprint.
     expect(Object.hasOwn(conflicts.overlaps, "reset")).toEqual(false);
     expect(conflicts.overlaps["scrollbar-color"]).toEqual([S + "scrollbar-color:thumb", S + "scrollbar-color:track"]);
     expect(conflicts.overlaps["scrollbar-thumb"]).toEqual([S + "scrollbar-color:thumb"]);

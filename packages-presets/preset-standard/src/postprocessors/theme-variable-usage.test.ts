@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
+import { themeBodies } from "../../tests/theme-css";
 import { presetStandard } from "../index";
 import { resetPreflightCSS } from "../preflights/reset";
 import { extractCssVariableReferences, rewriteCssVariableReferences } from "./theme-variable-usage";
@@ -14,7 +15,7 @@ function themePreflightCSS(css: string | undefined): string {
 describe("on-demand theme variable usage", () => {
   it("remaps only real references and preserves unknown fallbacks and escaped names", () => {
     const css = '"var(--color-primary)" /* var(--color-primary) */ url(var(--color-primary)) var(--color-\\70 rimary, var(--external))';
-    expect(rewriteCssVariableReferences(css, (name) => (name === "--color-primary" ? "--T-theme-dark-color-primary" : undefined))).toEqual('"var(--color-primary)" /* var(--color-primary) */ url(var(--color-primary)) var(--T-theme-dark-color-primary, var(--external))');
+    expect(rewriteCssVariableReferences(css, (name) => (name === "--color-primary" ? "--mapped-primary" : undefined))).toEqual('"var(--color-primary)" /* var(--color-primary) */ url(var(--color-primary)) var(--mapped-primary, var(--external))');
   });
 
   it("extracts internal, Unicode, escaped, and nested custom-property references", () => {
@@ -42,7 +43,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("animation:probe", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--color-probe:blue;}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--color-probe:blue;`]);
   });
 
   it("keeps referenced internal preflightBase variables", async () => {
@@ -52,7 +53,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("text-color:[var(--T-brand)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand:red;}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand:red;`]);
     expect(result.getLayer("utilities")).toEqual(".text-color\\:\\[var\\(--T-brand\\)\\]{color:var(--my-brand);}");
   });
 
@@ -63,7 +64,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("text-color:[var(--T-brand\\.tone)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand\\.tone:red;}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--my-brand\\.tone:red;`]);
     expect(result.getLayer("utilities")).toEqual(".text-color\\:\\[var\\(--T-brand\\\\\\.tone\\)\\]{color:var(--my-brand\\.tone);}");
   });
 
@@ -77,7 +78,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate(["text-color:$色", "bg-color:$brand.tone", "border-color:[var(--\\31 foo)]"], { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--色:red;--brand\\.tone:blue;--\\31 foo:green;}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--色:red;--brand\\.tone:blue;--\\31 foo:green;`]);
   });
 
   it("matches equivalent escaped references to canonical preflight keys", async () => {
@@ -87,7 +88,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate(["text-color:[var(--\\63 olor-probe)]"], { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}--color-probe:red;}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}--color-probe:red;`]);
   });
 
   it("does not emit variables mentioned only as generated-content text", async () => {
@@ -97,7 +98,7 @@ describe("on-demand theme variable usage", () => {
     });
     const result = await generator.generate("content:[quoted:var(--literal)]", { preflights: true, minify: true, safelist: false });
 
-    expect(themePreflightCSS(result.getLayer("preflights"))).toEqual(`:where(:root){${defaultSansDeclaration}${defaultMonoDeclaration}}`);
+    expect(themeBodies(themePreflightCSS(result.getLayer("preflights")))).toEqual([`${defaultSansDeclaration}${defaultMonoDeclaration}`]);
     expect(result.getLayer("utilities")).toEqual('.content\\:\\[quoted\\:var\\(--literal\\)\\]{content:"var(--literal)";}');
   });
 });

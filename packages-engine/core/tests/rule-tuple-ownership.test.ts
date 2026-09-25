@@ -2,7 +2,7 @@ import { expect, it } from "bun:test";
 import { createGenerator, type Rule, resolveConfig, type StaticShortcut } from "@teacss/core";
 
 it("rejects a rule whose matcher getter removes its own body before the body is read", async () => {
-  const rule: Rule = ["probe", { color: "red" }];
+  const rule: Rule = ["probe:test", { color: "red" }];
   let inheritedReads = 0;
   const prototype: unknown[] = [];
   Object.defineProperty(prototype, "1", {
@@ -15,7 +15,7 @@ it("rejects a rule whose matcher getter removes its own body before the body is 
   Object.defineProperty(rule, "0", {
     get() {
       Reflect.deleteProperty(rule, "1");
-      return "probe";
+      return "probe:test";
     },
   });
 
@@ -54,18 +54,18 @@ it("rejects a shortcut whose matcher getter removes its own expansion before it 
 });
 
 it("retains a matcher read from an own getter even when that getter deletes itself", async () => {
-  const rule: Rule = ["probe", { color: "red" }];
+  const rule: Rule = ["probe:test", { color: "red" }];
   let reads = 0;
   Object.defineProperty(rule, "0", {
     configurable: true,
     get() {
       reads++;
       Reflect.deleteProperty(rule, "0");
-      return "probe";
+      return "probe:test";
     },
   });
   const generator = await createGenerator({ rules: [rule] });
 
-  expect((await generator.generate("probe", { minify: true })).css).toEqual(".probe{color:red;}");
+  expect((await generator.generate("probe:test", { minify: true })).css).toEqual(".probe\\:test{color:red;}");
   expect(reads).toEqual(1);
 });

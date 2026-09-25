@@ -8,7 +8,7 @@ export interface CustomToThemeResult {
    * `theme.modes.<mode>.<ns>...`; theme variant blocks at
    * `theme.themes.<name>.<ns>...` (dark sub-blocks under
    * `theme.themes.<name>.modes.dark.<ns>...`). The theme preflight emits the
-   * `:root` / `.<mode>` / `.theme-<name>` CSS from this, so no separate
+   * root / `data-mode` / `data-theme` region CSS from this, so no separate
    * emission is needed.
    */
   theme: Record<string, any>;

@@ -15,7 +15,7 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("text-color:red-500@!disabled", ".text-color\\:red-500\\@\\!disabled:not(:disabled){color:var(--color-red-500);}");
 
   // Relational condition.
-  assertRule("text-color:red-500@group-hover", ".group:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@group-hover", "[data-group]:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
 
   // Attribute condition.
   assertRule("text-color:red-500@data-[state=open]", '.text-color\\:red-500\\@data-\\[state\\=open\\][data-state="open"]{color:var(--color-red-500);}');
@@ -109,10 +109,10 @@ describe("@ condition axis — live generator integration", () => {
     expect([...result.matched]).toEqual([]);
   }, 1_000);
 
-  // Dark mode condition with the default class trigger.
-  assertRule("text-color:red-500@dark", ".dark .text-color\\:red-500\\@dark{color:var(--color-red-500);}");
+  // Dark mode condition with bounded canonical attribute regions.
+  assertRule("text-color:red-500@dark", '@scope (:where([data-mode="dark"],html[data-mode="dark"] :not(html):is([data-theme],[data-mode]):not([data-mode]))) to (:scope :where(:is([data-theme],[data-mode]))){.text-color\\:red-500\\@dark:is(:scope,*){color:var(--color-red-500);}}');
 
   // Stacked selector-first normalization: write order does not change output.
-  assertRule("text-color:red-500@hover@group-hover", ".group:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");
-  assertRule("text-color:red-500@group-hover@hover", ".group:hover .text-color\\:red-500\\@group-hover\\@hover:hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@hover@group-hover", "[data-group]:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@group-hover@hover", "[data-group]:hover .text-color\\:red-500\\@group-hover\\@hover:hover{color:var(--color-red-500);}");
 });

@@ -27,14 +27,14 @@ it("generates both grouped members under the complete escaped selector", async (
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
     rules: [
-      ["probe", { color: "red" }],
-      ["other", { color: "blue" }],
+      ["probe:test", { color: "red" }],
+      ["other:test", { color: "blue" }],
     ],
   });
-  const grouped = await generator.generate(["{probe;other}@.foo\\;bar"], { minify: true, preflights: false });
-  const explicit = await generator.generate(["probe@.foo\\;bar", "other@.foo\\;bar"], { minify: true, preflights: false });
+  const grouped = await generator.generate(["{probe:test;other:test}@.foo\\;bar"], { minify: true, preflights: false });
+  const explicit = await generator.generate(["probe:test@.foo\\;bar", "other:test@.foo\\;bar"], { minify: true, preflights: false });
 
-  expect([...explicit.matched]).toEqual(["probe@.foo\\;bar", "other@.foo\\;bar"]);
+  expect([...explicit.matched]).toEqual(["probe:test@.foo\\;bar", "other:test@.foo\\;bar"]);
   expect([...grouped.matched]).toEqual([...explicit.matched]);
   expect(grouped.css).toEqual(explicit.css);
 });

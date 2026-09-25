@@ -6,9 +6,9 @@ describe("rule-raw", () => {
     const uno = await createGenerator({
       presets: [],
       rules: [
-        ["before", { content: "before" }],
+        ["before:test", { content: "before" }],
         [
-          /^m-(.+)$/,
+          /^m-(.+):test$/,
           ([, d], { rawSelector }) => {
             if (d.includes("hi")) {
               return `
@@ -30,10 +30,10 @@ describe("rule-raw", () => {
           },
         ],
         // the other two rules are making sure the sorting is correct
-        [/^m-(\d+)$/, ([, d]) => ({ margin: `${d}px` })],
+        [/^m-(\d+):test$/, ([, d]) => ({ margin: `${d}px` })],
       ],
     });
-    const { css } = await uno.generate("m-1 m-hi-anthony m-hi-hi before", { preflights: false });
+    const { css } = await uno.generate("m-1:test m-hi-anthony:test m-hi-hi:test before:test", { preflights: false });
     expect(css).toMatchSnapshot("");
   });
 });

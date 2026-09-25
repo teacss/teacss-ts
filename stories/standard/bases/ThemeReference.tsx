@@ -1,10 +1,7 @@
 import { DemoCanvas } from "@teacss/storybooks/standard/DemoCanvas";
 import type { ReactNode } from "react";
 
-// A reference for named theme variants. The class family is dynamic — every
-// name comes from the application's CSS entry — so this page documents the
-// declaration grammar, the emitted CSS shape, and the activator contract
-// instead of enumerating tokens.
+// Named themes are configured in the CSS entry and selected by DOM context.
 
 const sectionClassName = "d:grid gap:2x";
 const titleClassName = "m:0 font-size:[14px] font-weight:6x";
@@ -29,16 +26,22 @@ const declareCode = `@custom { --color-brand-500: #0f766e; }
 @custom theme ocean { --color-brand-500: #0e7490; --radius-4x: 0.75rem; }
 @custom theme ocean dark { --color-brand-500: #22d3ee; }`;
 
-const activateCode = `<body class="dark">
-  <section class="theme-ocean">
-    <button class="bg-color:brand-500 rd:md">Ocean dark brand</button>
-  </section>
-</body>`;
+const activateCode = `<html data-mode="dark">
+  <body>
+    <section data-theme="ocean">
+      <button class="bg-color:brand-500 rd:4x">Ocean dark brand</button>
+    </section>
+  </body>
+</html>`;
 
-const emittedCode = `:where(:root){--color-brand-500:#0f766e;/* … */}
-:where(.dark){--color-brand-500:#2dd4bf;}
-:where(.theme-ocean){--radius-4x:0.75rem;--color-brand-500:#0e7490;}
-:where(.dark .theme-ocean,.theme-ocean:is(.dark),.theme-ocean .dark){--color-brand-500:#22d3ee;}`;
+const regionsCode = `<html data-theme="ocean" data-mode="dark">
+  <section data-mode="light">
+    <!-- ocean + light: theme falls back to html -->
+    <aside data-theme="forest">
+      <!-- forest + dark: mode falls back to html -->
+    </aside>
+  </section>
+</html>`;
 
 export function ThemeReference() {
   return (
@@ -46,13 +49,13 @@ export function ThemeReference() {
       title="theme"
       intro={
         <>
-          Named theme variants are subtree-scoped overrides of the theme's CSS custom properties, declared in the CSS entry and activated by one <code>theme-&lt;name&gt;</code> class — no regeneration and zero JavaScript.{" "}
+          Named themes select the CSS custom properties for a region. Declare them in the CSS entry, then select them with <code>data-theme</code> and select a mode with <code>data-mode</code>.{" "}
           <a href="https://drafts.csswg.org/css-variables/" target="_blank" rel="noreferrer" className={referenceLinkClassName}>
             CSSWG: CSS custom properties
           </a>
         </>
       }
-      examplesNote="The declaration grammar, the activating markup, and the CSS the theme preflight emits for the example entry."
+      examplesNote="Declare named themes, select a region, and understand how omitted context falls back to the page."
     >
       <Section
         title="Declare variants in the CSS entry"
@@ -65,15 +68,19 @@ export function ThemeReference() {
         code={declareCode}
       />
       <Section
-        title="Activate with one class"
+        title="Select the theme and mode"
         intro={
           <>
-            The bare <code>theme-&lt;name&gt;</code> class re-skins its subtree; dark composes wherever the <code>.dark</code> scope sits. Only declared names match — the activator emits the internal <code>--T-theme</code> indicator, and in <code>cn</code> a later theme class replaces an earlier one.
+            Set the page context on <code>&lt;html&gt;</code>. A local <code>data-theme</code> or <code>data-mode</code> starts a region for both values: the element supplies its own values and reads any omitted value directly from <code>&lt;html&gt;</code>. Descendants use that pair until another region starts.
           </>
         }
         code={activateCode}
       />
-      <Section title="Emitted shape" intro="Variant blocks emit zero-specificity, after the base and mode variables, so source order settles same-element collisions and custom-property inheritance settles nesting." code={emittedCode} />
+      <Section
+        title="Each region resolves its own pair"
+        intro="A nested region skips intermediate regions when filling an omitted value. A selected theme falls back to global tokens for missing values; it does not merge with an outer named theme. Empty or unknown attribute values select neutral context while still starting a region."
+        code={regionsCode}
+      />
     </DemoCanvas>
   );
 }

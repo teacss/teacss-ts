@@ -616,7 +616,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
     const entry = join(watchRoot, "index.css");
     const missingPreset = join(watchRoot, "missing.mjs");
     writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
-    writeFileSync(join(watchRoot, "content.html"), '<div class="brand-rule"></div>\n');
+    writeFileSync(join(watchRoot, "content.html"), '<div class="brand:rule"></div>\n');
     writeFileSync(entry, '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
 
     const successful = fakeBuildOutput(true);
@@ -1233,10 +1233,10 @@ describe("@teacss/bun watchTeacssBuild", () => {
     const buildEntry = join(watchRoot, "entry.ts");
     const missingPreset = join(watchRoot, "missing.mjs");
     const failedEntryContents = '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n';
-    const recoveredPresetContents = 'export default { name: "recovered", rules: [["brand-rule", { color: "blue" }]] };\n';
+    const recoveredPresetContents = 'export default { name: "recovered", rules: [["brand:rule", { color: "blue" }]] };\n';
     writeFileSync(buildEntry, 'import "virtual:teacss.css";\n');
-    writeFileSync(join(watchRoot, "content.html"), '<div class="brand-rule"></div>\n');
-    writeFileSync(join(watchRoot, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+    writeFileSync(join(watchRoot, "content.html"), '<div class="brand:rule"></div>\n');
+    writeFileSync(join(watchRoot, "initial.mjs"), 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
     writeFileSync(entry, '@preset "./initial.mjs";\n@source "./content.html";\n@teacss;\n');
 
     const session = await watchTeacssBuild(

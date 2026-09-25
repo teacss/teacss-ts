@@ -14,7 +14,7 @@ describe("layers", () => {
       },
     ];
     const generator = await createGenerator({
-      rules: [["plain", { color: "red" }]],
+      rules: [["plain:test", { color: "red" }]],
       configResolved(config) {
         Object.defineProperty(config, "preflights", {
           get() {
@@ -27,13 +27,13 @@ describe("layers", () => {
       },
     });
 
-    const disabled = await generator.generate(["plain"], { preflights: false, minify: true });
-    expect(disabled.css).toEqual(".plain{color:red;}");
+    const disabled = await generator.generate(["plain:test"], { preflights: false, minify: true });
+    expect(disabled.css).toEqual(".plain\\:test{color:red;}");
     expect(reads).toEqual(0);
     expect(calls).toEqual(0);
 
-    const enabled = await generator.generate(["plain"], { minify: true });
-    expect(enabled.css).toEqual("body{margin:0;}.plain{color:red;}");
+    const enabled = await generator.generate(["plain:test"], { minify: true });
+    expect(enabled.css).toEqual("body{margin:0;}.plain\\:test{color:red;}");
     expect(reads).toEqual(1);
     expect(calls).toEqual(1);
   });
@@ -42,13 +42,13 @@ describe("layers", () => {
     const gen = await createGenerator({
       outputToCssLayers: { allLayers: true },
       rules: [
-        ["base", { color: "red" }, { layer: "components" }],
-        ["top", { color: "blue" }],
+        ["base:test", { color: "red" }, { layer: "components" }],
+        ["top:test", { color: "blue" }],
       ],
     });
-    const result = await gen.generate(["base", "top"], { minify: true, preflights: false });
-    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, components, utilities;@layer components{.base{color:red;}}@layer utilities{.top{color:blue;}}");
-    expect(result.getLayers(["components"])).toEqual("@layer imports, properties, preflights, shortcuts, primitives, components, utilities;@layer components{.base{color:red;}}");
+    const result = await gen.generate(["base:test", "top:test"], { minify: true, preflights: false });
+    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, components, utilities;@layer components{.base\\:test{color:red;}}@layer utilities{.top\\:test{color:blue;}}");
+    expect(result.getLayers(["components"])).toEqual("@layer imports, properties, preflights, shortcuts, primitives, components, utilities;@layer components{.base\\:test{color:red;}}");
   });
 
   it("allLayers includes custom preflight layers while retaining unused configured layers", async () => {
@@ -68,12 +68,12 @@ describe("layers", () => {
         cssLayerName: (layer) => (layer === "components" ? "kit" : layer === "omitted" ? null : layer),
       },
       rules: [
-        ["base", { color: "red" }, { layer: "components" }],
-        ["plain", { display: "block" }, { layer: "omitted" }],
+        ["base:test", { color: "red" }, { layer: "components" }],
+        ["plain:test", { display: "block" }, { layer: "omitted" }],
       ],
     });
-    const result = await gen.generate(["base", "plain"], { minify: true, preflights: false });
-    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, kit, utilities;@layer kit{.base{color:red;}}.plain{display:block;}");
+    const result = await gen.generate(["base:test", "plain:test"], { minify: true, preflights: false });
+    expect(result.css).toEqual("@layer imports, properties, preflights, shortcuts, primitives, kit, utilities;@layer kit{.base\\:test{color:red;}}.plain\\:test{display:block;}");
   });
   it("DEFAULT_LAYERS matches the proposal order", () => {
     expect(DEFAULT_LAYERS).toEqual({
@@ -97,46 +97,46 @@ describe("layers", () => {
 
     const gen = await createGenerator({
       rules: [
-        ["shortcut", { color: "red" }, { layer: LAYER_SHORTCUTS }],
-        ["utility", { color: "blue" }],
+        ["shortcut:test", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["utility:test", { color: "blue" }],
       ],
     });
-    const { css } = await gen.generate(["shortcut", "utility"], { preflights: false, minify: true });
+    const { css } = await gen.generate(["shortcut:test", "utility:test"], { preflights: false, minify: true });
 
-    expect(css.indexOf(".shortcut")).toBeLessThan(css.indexOf(".utility"));
+    expect(css.indexOf(".shortcut\\:test")).toBeLessThan(css.indexOf(".utility\\:test"));
   });
 
   it("emits layers in ascending order; a later layer wins by source position", async () => {
     const gen = await createGenerator({
       rules: [
-        ["base", { color: "red" }, { layer: LAYER_SHORTCUTS }],
-        ["top", { color: "blue" }],
+        ["base:test", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["top:test", { color: "blue" }],
       ],
     });
-    const { css } = await gen.generate("base top", { preflights: false, minify: true });
+    const { css } = await gen.generate("base:test top:test", { preflights: false, minify: true });
     // shortcuts (-50) come before utilities (0)
-    expect(css.indexOf(".base")).toBeLessThan(css.indexOf(".top"));
+    expect(css.indexOf(".base\\:test")).toBeLessThan(css.indexOf(".top\\:test"));
   });
 
   it("a utilities-layer utility is emitted after a lower layer (can override it)", async () => {
     const gen = await createGenerator({
       rules: [
-        ["prim", { color: "red" }, { layer: LAYER_PRIMITIVES }],
-        ["util", { color: "blue" }],
+        ["prim:test", { color: "red" }, { layer: LAYER_PRIMITIVES }],
+        ["util:test", { color: "blue" }],
       ],
     });
-    const { css } = await gen.generate("prim util", { preflights: false, minify: true });
-    expect(css.indexOf(".prim")).toBeLessThan(css.indexOf(".util"));
+    const { css } = await gen.generate("prim:test util:test", { preflights: false, minify: true });
+    expect(css.indexOf(".prim\\:test")).toBeLessThan(css.indexOf(".util\\:test"));
   });
 
   it("within a layer, the later-defined rule wins (source order)", async () => {
     const gen = await createGenerator({
       rules: [
-        ["a", { color: "red" }],
-        ["a", { color: "blue" }],
+        ["a:test", { color: "red" }],
+        ["a:test", { color: "blue" }],
       ],
     });
-    const { css } = await gen.generate("a", { preflights: false, minify: true });
+    const { css } = await gen.generate("a:test", { preflights: false, minify: true });
     // later rule with the same selector takes precedence
     expect(css).toContain("color:blue");
   });
@@ -144,19 +144,19 @@ describe("layers", () => {
   it("getLayer returns a single layer's CSS", async () => {
     const gen = await createGenerator({
       rules: [
-        ["sc", { color: "red" }, { layer: LAYER_SHORTCUTS }],
-        ["df", { color: "blue" }],
+        ["sc:test", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["df:test", { color: "blue" }],
       ],
     });
-    const res = await gen.generate("sc df", { preflights: false, minify: true });
-    expect(res.getLayer(LAYER_SHORTCUTS)).toContain(".sc");
-    expect(res.getLayer(LAYER_SHORTCUTS)).not.toContain(".df");
-    expect(res.getLayer(LAYER_UTILITIES)).toContain(".df");
+    const res = await gen.generate("sc:test df:test", { preflights: false, minify: true });
+    expect(res.getLayer(LAYER_SHORTCUTS)).toContain(".sc\\:test");
+    expect(res.getLayer(LAYER_SHORTCUTS)).not.toContain(".df\\:test");
+    expect(res.getLayer(LAYER_UTILITIES)).toContain(".df\\:test");
   });
 
   it("getLayers ignores inherited values in sparse include and exclude arrays", async () => {
-    const gen = await createGenerator({ rules: [["plain", { color: "red" }]] });
-    const result = await gen.generate("plain", { preflights: false, minify: true });
+    const gen = await createGenerator({ rules: [["plain:test", { color: "red" }]] });
+    const result = await gen.generate("plain:test", { preflights: false, minify: true });
     const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
     let included = "";
     let excluded = "";
@@ -175,12 +175,12 @@ describe("layers", () => {
     }
 
     expect(included).toEqual("");
-    expect(excluded).toEqual(".plain{color:red;}");
+    expect(excluded).toEqual(".plain\\:test{color:red;}");
   });
 
   it("setLayer can replace a populated layer with empty content", async () => {
-    const gen = await createGenerator({ rules: [["plain", { color: "red" }]] });
-    const result = await gen.generate("plain", { preflights: false, minify: true });
+    const gen = await createGenerator({ rules: [["plain:test", { color: "red" }]] });
+    const result = await gen.generate("plain:test", { preflights: false, minify: true });
 
     await result.setLayer(LAYER_UTILITIES, async () => "");
 
@@ -233,12 +233,12 @@ describe("layers", () => {
   it("outputToCssLayers wraps each layer in a native @layer block, in cascade order", async () => {
     const gen = await createGenerator({
       rules: [
-        ["sc", { color: "red" }, { layer: LAYER_SHORTCUTS }],
-        ["df", { color: "blue" }],
+        ["sc:test", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["df:test", { color: "blue" }],
       ],
       outputToCssLayers: true,
     });
-    const { css } = await gen.generate("sc df", { preflights: false, minify: true });
+    const { css } = await gen.generate("sc:test df:test", { preflights: false, minify: true });
     // each used layer is wrapped in its own native @layer block
     expect(css).toMatch(/@layer\s+shortcuts\s*\{/);
     expect(css).toMatch(/@layer\s+utilities\s*\{/);
@@ -249,13 +249,13 @@ describe("layers", () => {
 
   it("omits the native layer prelude when every internal layer opts out", async () => {
     const gen = await createGenerator({
-      rules: [["plain", { color: "red" }]],
+      rules: [["plain:test", { color: "red" }]],
       outputToCssLayers: { cssLayerName: () => null },
     });
 
-    const { css } = await gen.generate("plain", { preflights: false, minify: true });
+    const { css } = await gen.generate("plain:test", { preflights: false, minify: true });
 
-    expect(css).toEqual(".plain{color:red;}");
+    expect(css).toEqual(".plain\\:test{color:red;}");
   });
 
   it("ignores inherited outputToCssLayers options", async () => {
@@ -264,25 +264,25 @@ describe("layers", () => {
       cssLayerName: () => null,
     });
     const gen = await createGenerator({
-      rules: [["plain", { color: "red" }]],
+      rules: [["plain:test", { color: "red" }]],
       outputToCssLayers,
     });
 
-    const { css } = await gen.generate("plain", { preflights: false, minify: true });
+    const { css } = await gen.generate("plain:test", { preflights: false, minify: true });
 
-    expect(css).toEqual("@layer utilities;@layer utilities{.plain{color:red;}}");
+    expect(css).toEqual("@layer utilities;@layer utilities{.plain\\:test{color:red;}}");
   });
 
   it("deduplicates native layer names shared by multiple internal layers", async () => {
     const gen = await createGenerator({
       rules: [
-        ["shortcut", { color: "red" }, { layer: LAYER_SHORTCUTS }],
-        ["utility", { color: "blue" }],
+        ["shortcut:test", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["utility:test", { color: "blue" }],
       ],
       outputToCssLayers: { cssLayerName: () => "shared" },
     });
 
-    const { css } = await gen.generate("shortcut utility", { preflights: false, minify: true });
+    const { css } = await gen.generate("shortcut:test utility:test", { preflights: false, minify: true });
 
     expect(css.startsWith("@layer shared;")).toEqual(true);
     expect(css.includes("@layer shared, shared;")).toEqual(false);
@@ -291,44 +291,44 @@ describe("layers", () => {
   it("without outputToCssLayers, no native @layer blocks are emitted", async () => {
     const gen = await createGenerator({
       rules: [
-        ["sc", { color: "red" }, { layer: LAYER_SHORTCUTS }],
-        ["df", { color: "blue" }],
+        ["sc:test", { color: "red" }, { layer: LAYER_SHORTCUTS }],
+        ["df:test", { color: "blue" }],
       ],
     });
-    const { css } = await gen.generate("sc df", { preflights: false, minify: true });
+    const { css } = await gen.generate("sc:test df:test", { preflights: false, minify: true });
     expect(css).not.toContain("@layer");
     // ordering is still cascade-correct via emission order
-    expect(css.indexOf(".sc")).toBeLessThan(css.indexOf(".df"));
+    expect(css.indexOf(".sc\\:test")).toBeLessThan(css.indexOf(".df\\:test"));
   });
 
   it("custom layers map overrides default ordering", async () => {
     const gen = await createGenerator({
       layers: { late: 50, early: -50, [LAYER_UTILITIES]: 0 },
       rules: [
-        ["e", { color: "red" }, { layer: "early" }],
-        ["l", { color: "blue" }, { layer: "late" }],
+        ["e:test", { color: "red" }, { layer: "early" }],
+        ["l:test", { color: "blue" }, { layer: "late" }],
       ],
     });
-    const { css } = await gen.generate("e l", { preflights: false, minify: true });
-    expect(css.indexOf(".e")).toBeLessThan(css.indexOf(".l"));
+    const { css } = await gen.generate("e:test l:test", { preflights: false, minify: true });
+    expect(css.indexOf(".e\\:test")).toBeLessThan(css.indexOf(".l\\:test"));
   });
 
   it("supports a custom layer whose name overlaps an Object prototype key", async () => {
     const gen = await createGenerator({
-      rules: [["special", { color: "red" }, { layer: "toString" }]],
+      rules: [["special:test", { color: "red" }, { layer: "toString" }]],
     });
 
-    const result = await gen.generate(new Set(["special"]), { preflights: false, minify: true });
+    const result = await gen.generate(new Set(["special:test"]), { preflights: false, minify: true });
 
-    expect(result.getLayer("toString")).toContain(".special{color:red;}");
-    expect(result.css).toContain(".special{color:red;}");
+    expect(result.getLayer("toString")).toContain(".special\\:test{color:red;}");
+    expect(result.css).toContain(".special\\:test{color:red;}");
   });
 
   it("!important is preserved in output (preset-independent sanity)", async () => {
     const gen = await createGenerator({
-      rules: [["imp", { color: "red !important" }]],
+      rules: [["imp:test", { color: "red !important" }]],
     });
-    const { css } = await gen.generate("imp", { preflights: false, minify: true });
+    const { css } = await gen.generate("imp:test", { preflights: false, minify: true });
     expect(css).toContain("color:red !important");
   });
 });

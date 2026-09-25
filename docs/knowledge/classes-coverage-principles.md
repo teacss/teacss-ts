@@ -1,6 +1,6 @@
 # Coverage and composition in Classes
 
-Status: design research grounded in TeaCSS 0.5.2. The observations below describe
+Status: design research grounded in TeaCSS 0.6.0. The observations below describe
 shipped code; the proposed model and acceptance criteria are inputs to a future
 specification, not implemented behavior or an approved public API.
 
@@ -58,7 +58,7 @@ finalizer. All these policies currently live in one preset merge module.
 | Independent composer inputs | `cn("blur:2", "brightness:50")` keeps both | Both emit `filter`, but supply different inputs to its composed value. |
 | Whole-property switch | `filter:none` versus `blur:2` | A direct property value and a composer compete for an output surface. |
 | Activation/reset | `g-5:none` versus gradient stop fields | Enabling a stop and writing its color/position are different effects. |
-| Multiple active sources | `mask-g-linear` plus `mask-g-radial` | Both generated layers can survive; raw `mask-image` switches the source. |
+| Multiple active sources | `mask-g-linear:on` plus `mask-g-radial:on` | Both generated layers can survive; raw `mask-image` switches the source. |
 | Semantic exclusivity | theme variants and canonical icon shapes | A shared family can represent user intent beyond a CSS property name. |
 | Opaque input | `icon:carbon-sun` plus noncanonical `icon:carbon` | An opaque token survives except for an identical raw duplicate. |
 

@@ -26,12 +26,12 @@ it("preserves asynchronous preflight receivers without changing the original gen
       return generated?.length ? `:root{--used:${this.value}}` : undefined;
     },
   };
-  const generator = await createGenerator({ rules: [["used", { color: "var(--used)" }]], safelist: ["used"], preflights: [preflight] });
+  const generator = await createGenerator({ rules: [["test:used", { color: "var(--used)" }]], safelist: ["test:used"], preflights: [preflight] });
   const config = generator.config;
-  const generated = await generator.parseToken("used", "-");
+  const generated = await generator.parseToken("test:used", "-");
   const css = await generateApplyPreflights(generator, generated!);
   expect(css.includes(":root{--used:red}")).toEqual(true);
-  expect(css.includes(".used{")).toEqual(false);
+  expect(css.includes(".test\\:used{")).toEqual(false);
   expect(generator.config).toEqual(config);
   expect(generator.config === config).toEqual(true);
   expect((await generator.generate([], { safelist: false })).css).toEqual("");
@@ -39,7 +39,7 @@ it("preserves asynchronous preflight receivers without changing the original gen
 
 it("keeps output layer aliases, disabled layer wrapping and custom ordering", async () => {
   const generator = await createGenerator({
-    rules: [["used", { color: "var(--used)" }]],
+    rules: [["test:used", { color: "var(--used)" }]],
     outputToCssLayers: { cssLayerName: (layer) => (layer === "first" ? null : `tea-${layer}`) },
     sortLayers: (layers) => layers.reverse(),
     preflights: [
@@ -47,7 +47,7 @@ it("keeps output layer aliases, disabled layer wrapping and custom ordering", as
       { layer: "second", getCSS: ({ generated }) => (generated?.length ? ":root{--second:2}" : undefined) },
     ],
   });
-  const generated = await generator.parseToken("used", "-");
+  const generated = await generator.parseToken("test:used", "-");
   const css = await generateApplyPreflights(generator, generated!);
   expect(css.indexOf(":root{--second:2}") < css.indexOf(":root{--first:1}")).toEqual(true);
   expect(css.includes("@layer tea-second{")).toEqual(true);
@@ -65,7 +65,7 @@ it("rejects dependencies resolved across an asynchronous config replacement", as
     started = resolve;
   });
   const generator = await createGenerator({
-    rules: [["used", { color: "var(--used)" }]],
+    rules: [["test:used", { color: "var(--used)" }]],
     preflights: [
       {
         async getCSS({ generated }) {
@@ -76,18 +76,18 @@ it("rejects dependencies resolved across an asynchronous config replacement", as
       },
     ],
   });
-  const generated = await generator.parseToken("used", "-");
+  const generated = await generator.parseToken("test:used", "-");
   const pending = generateApplyPreflights(generator, generated!);
   await entered;
-  await generator.setConfig({ rules: [["used", { color: "blue" }]] });
+  await generator.setConfig({ rules: [["test:used", { color: "blue" }]] });
   release();
   await expect(pending).rejects.toThrow("Configuration changed while generating @apply dependencies");
 });
 
 it("skips absent preflight hooks instead of rejecting a configuration Core accepts", async () => {
-  const generator = await createGenerator({ rules: [["used", { color: "red" }]], preflights: [{}] as never });
-  expect((await generator.generate(["used"])).css.includes("color:red")).toEqual(true);
-  expect(await generateApplyPreflights(generator, (await generator.parseToken("used", "-"))!)).toEqual("");
+  const generator = await createGenerator({ rules: [["test:used", { color: "red" }]], preflights: [{}] as never });
+  expect((await generator.generate(["test:used"])).css.includes("color:red")).toEqual(true);
+  expect(await generateApplyPreflights(generator, (await generator.parseToken("test:used", "-"))!)).toEqual("");
 });
 
 it("ignores ambient preflight fields while preserving class prototype hooks", async () => {
@@ -97,11 +97,11 @@ it("ignores ambient preflight fields while preserving class prototype hooks", as
     }
   }
   const generator = await createGenerator({
-    rules: [["used", { color: "var(--used)" }]],
+    rules: [["test:used", { color: "var(--used)" }]],
     preflights: [{} as never, new DependencyPreflight()],
     outputToCssLayers: true,
   });
-  const generated = (await generator.parseToken("used", "-"))!;
+  const generated = (await generator.parseToken("test:used", "-"))!;
   const hookDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "getCSS");
   const layerDescriptor = Object.getOwnPropertyDescriptor(Object.prototype, "layer");
   Object.defineProperty(Object.prototype, "getCSS", {
@@ -144,10 +144,10 @@ it("isolates hook mutations from the applied tuples and nested dependency metada
 
 it("only globalizes dependency selectors for conventional CSS Modules filenames", async () => {
   const generator = await createGenerator({
-    rules: [["used", { color: "var(--used)" }]],
+    rules: [["test:used", { color: "var(--used)" }]],
     preflights: [{ getCSS: ({ generated }) => (generated?.length ? ".dark{--used:red}" : undefined) }],
   });
-  const generated = (await generator.parseToken("used", "-"))!;
+  const generated = (await generator.parseToken("test:used", "-"))!;
   expect((await generateApplyPreflights(generator, generated, "styles.module.css?direct#id")).includes(":global(.dark)")).toEqual(true);
   expect((await generateApplyPreflights(generator, generated, "styles.module.postcss")).includes(":global(.dark)")).toEqual(true);
   expect((await generateApplyPreflights(generator, generated, "styles.module.scss")).includes(":global(.dark)")).toEqual(true);
@@ -163,7 +163,7 @@ it("only globalizes dependency selectors for conventional CSS Modules filenames"
 
 it("globalizes complete selectors inside layers and media without changing keyframe offsets", async () => {
   const generator = await createGenerator({
-    rules: [["used", { color: "var(--used)" }]],
+    rules: [["test:used", { color: "var(--used)" }]],
     outputToCssLayers: true,
     preflights: [
       {
@@ -172,10 +172,22 @@ it("globalizes complete selectors inside layers and media without changing keyfr
       },
     ],
   });
-  const css = await generateApplyPreflights(generator, (await generator.parseToken("used", "-"))!, "styles.module.css");
+  const css = await generateApplyPreflights(generator, (await generator.parseToken("test:used", "-"))!, "styles.module.css");
   expect(css.includes("@layer theme{")).toEqual(true);
   expect(css.includes("@media (prefers-color-scheme:dark){:global(:where(.dark)),:global(.theme-ocean>.child){--used:red}")).toEqual(true);
   expect(css.includes("@keyframes pulse{from{opacity:0}50%,to{opacity:1}}")).toEqual(true);
   expect(css.includes("@-webkit-keyframes pulse{0%{opacity:0}100%{opacity:1}}")).toEqual(true);
   expect(css.includes("@font-face{font-family:example;src:url(example.woff2)}")).toEqual(true);
+});
+
+it("globalizes scope roots and limits together with dependency declarations", async () => {
+  const generator = await createGenerator({
+    rules: [["test:used", { color: "var(--used)" }]],
+    preflights: [{ getCSS: ({ generated }) => (generated?.length ? '@scope (:where(html.night,[data-mode="dark"])) to (:scope :where([data-theme],.day)){:where(:scope){--used:red}}' : undefined) }],
+  });
+  const generated = (await generator.parseToken("test:used", "-"))!;
+  const css = await generateApplyPreflights(generator, generated, "styles.module.css");
+  expect(css).toContain('@scope (:global(:where(html.night,[data-mode="dark"]))) to (:global(:scope :where([data-theme],.day)))');
+  expect(css).toContain(":global(:where(:scope)){--used:red}");
+  expect(await generateApplyPreflights(generator, generated, "styles.css")).not.toContain(":global(");
 });

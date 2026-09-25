@@ -6,7 +6,7 @@ import { renderStoryNode } from "@teacss/storybooks/testing";
 import { ConditionsReference } from "./ConditionsReference";
 
 const walkthroughToken = "bg-color:red-500@group-hover@hover@md";
-const walkthroughCss = "@media (min-width: 1024px){.group:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
+const walkthroughCss = "@media (min-width: 1024px){[data-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
 
 describe("ConditionsReference", () => {
   it("parses one complete utility from token parts through normalized output", () => {
@@ -21,7 +21,7 @@ describe("ConditionsReference", () => {
     expect(html.includes('data-condition-resolution-role="prefix"')).toEqual(true);
     expect(html.includes('data-condition-resolution-role="suffix"')).toEqual(true);
     expect(html.includes('data-condition-resolution-role="parent"')).toEqual(true);
-    expect(html.includes('data-condition-normalized-selector=".group:hover &amp;:hover"')).toEqual(true);
+    expect(html.includes('data-condition-normalized-selector="[data-group]:hover &amp;:hover"')).toEqual(true);
     expect(html.includes(`data-condition-generated-css="${walkthroughCss}"`)).toEqual(true);
     expect(html.includes("classed subject")).toEqual(true);
     expect(html.includes("as the styled element")).toEqual(false);
@@ -94,7 +94,7 @@ describe("ConditionsReference", () => {
     expect(html.includes('aria-describedby="condition-relation-description"')).toEqual(true);
     expect(html.includes('id="condition-relation-heading"')).toEqual(true);
     expect(html.includes('id="condition-relation-description"')).toEqual(true);
-    expect(html.includes(".group[data-active] &amp;")).toEqual(true);
+    expect(html.includes("[data-group][data-active] &amp;")).toEqual(true);
     expect(/<button(?=[^>]*data-condition-toggle="")(?=[^>]*aria-controls="condition-relation-result")(?=[^>]*aria-describedby="condition-relation-status")[^>]*>/.test(html)).toEqual(true);
     expect(/<span(?=[^>]*id="condition-relation-status")(?=[^>]*aria-live="polite")[^>]*>/.test(html)).toEqual(true);
     expect(/<section(?=[^>]*id="condition-relation-result")(?=[^>]*aria-labelledby="condition-relation-result-title")[^>]*>/.test(html)).toEqual(true);

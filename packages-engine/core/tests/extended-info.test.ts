@@ -16,38 +16,38 @@ async function assertGenerationReturnTypes(generator: TeacssGenerator, flag: boo
 void assertGenerationReturnTypes;
 
 it("accepts runtime boolean flags without promising extended information when disabled", async () => {
-  const generator = await createGenerator({ rules: [["a", { color: "red" }]] });
-  const generate = (extendedInfo: boolean) => generator.generate("a a", { extendedInfo });
+  const generator = await createGenerator({ rules: [["a:test", { color: "red" }]] });
+  const generate = (extendedInfo: boolean) => generator.generate("a:test a:test", { extendedInfo });
 
   const normal = await generate(false);
   const detailed = await generate(true);
   const options: GenerateOptions<true> = {};
-  const omitted = await generator.generate("a", options);
+  const omitted = await generator.generate("a:test", options);
 
   expect(normal.matched instanceof Set).toEqual(true);
   expect(detailed.matched instanceof Map).toEqual(true);
-  expect(detailed.matched instanceof Map ? detailed.matched.get("a")?.count : undefined).toEqual(2);
+  expect(detailed.matched instanceof Map ? detailed.matched.get("a:test")?.count : undefined).toEqual(2);
   expect(omitted.matched instanceof Set).toEqual(true);
 });
 
 it("extended-info", async () => {
   const uno = await createGenerator({
     rules: [
-      ["a", { name: "bar1" }, { layer: "a" }],
-      ["b", { name: "bar2" }, { layer: "b" }],
-      [/^c(\d+)$/, ([, d]) => ({ name: d }), { layer: "c" }],
-      [/^d(\d+)$/, ([, d]) => `/* RAW ${d} */`, { layer: "d" }],
+      ["a:test", { name: "bar1" }, { layer: "a" }],
+      ["b:test", { name: "bar2" }, { layer: "b" }],
+      [/^c(\d+):test$/, ([, d]) => ({ name: d }), { layer: "c" }],
+      [/^d(\d+):test$/, ([, d]) => `/* RAW ${d} */`, { layer: "d" }],
     ],
     envMode: "dev",
   });
-  const { matched: notExtended } = await uno.generate("a b b c1", { preflights: false });
-  const { matched: extended } = await uno.generate("a b b c1", { preflights: false, extendedInfo: true });
+  const { matched: notExtended } = await uno.generate("a:test b:test b:test c1:test", { preflights: false });
+  const { matched: extended } = await uno.generate("a:test b:test b:test c1:test", { preflights: false, extendedInfo: true });
 
   expect(notExtended).toBeInstanceOf(Set);
   expect(extended).toBeInstanceOf(Map);
 
-  expect(extended.get("a")?.count).toBe(1);
-  expect(extended.get("b")?.count).toBe(2);
+  expect(extended.get("a:test")?.count).toBe(1);
+  expect(extended.get("b:test")?.count).toBe(2);
 
   // clean up `context` to make clear snapshot
   Array.from(extended.values()).forEach((i) => {

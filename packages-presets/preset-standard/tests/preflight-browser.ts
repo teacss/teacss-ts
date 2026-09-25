@@ -1,8 +1,25 @@
 // Run with Bun and open the printed URL. Repeat with forced-colors emulation;
-// native controls and keyboard focus must remain usable after the global reset.
+// native controls, keyboard focus and utility/raw CSS parity must survive.
 import { createGenerator } from "@teacss/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard } from "../src";
+
+const maskLayers = {
+  linear: "linear-gradient(to right in srgb, black 0%, transparent 100%)",
+  radial: "radial-gradient(circle at center in srgb, black 0%, transparent 100%)",
+  conic: "conic-gradient(from 0deg at center in srgb, black 0%, transparent 100%)",
+};
+const neutralMask = "linear-gradient(white, white)";
+const maskInputs = "g-in:srgb g-1-color:black g-9-color:transparent mask-g-linear-to:right mask-g-radial-shape:circle mask-g-radial-at:center mask-g-conic-from:0deg mask-g-conic-pivot:center";
+const maskMarkup = ["linear", "radial", "conic", "all"]
+  .map((family) => {
+    const utilities = family === "all" ? "mask-g-conic:on mask-g-linear:on mask-g-radial:on" : `mask-g-${family}:on`;
+    const rawImage = Object.entries(maskLayers)
+      .map(([name, image]) => (family === "all" || family === name ? image : neutralMask))
+      .join(", ");
+    return `<div id="mask-${family}" class="${utilities} ${maskInputs}">Utility ${family}</div><div id="raw-mask-${family}" style="mask-image:${rawImage};mask-composite:intersect">Raw ${family}</div>`;
+  })
+  .join("");
 
 const markup = `
 <main>
@@ -51,6 +68,24 @@ const markup = `
   <span id="pseudo" class="content:empty@::before border-width:1@::before">Pseudo border baseline</span>
   <article class="prose"><h2 id="article-heading">Article typography</h2><ul id="article-list"><li>Article list marker</li></ul></article>
   <h2 id="reset-heading" class="reset-heading">Local reset remains compatible</h2>
+  <section id="utility-parity" aria-label="Migrated utilities and equivalent native CSS">
+    <div id="space-x" class="space-x:[12px] space-x-reverse:on"><div>First</div><div>Last</div></div>
+    <div id="raw-space-x"><div style="margin-left:12px">First</div><div>Last</div></div>
+    <div id="space-y" class="space-y:[12px] space-y-reverse:on!@data-active"><div>First</div><div>Last</div></div>
+    <div id="raw-space-y"><div style="margin-bottom:12px">First</div><div>Last</div></div>
+    <div id="space-a" dir="rtl" class="space-a:[12px] space-a-reverse:on"><div>First</div><div>Last</div></div>
+    <div id="raw-space-a" dir="rtl"><div style="margin-inline-start:12px">First</div><div>Last</div></div>
+    <div id="space-c" style="writing-mode:vertical-rl" class="space-c:[12px] space-c-reverse:on"><div>First</div><div>Last</div></div>
+    <div id="raw-space-c" style="writing-mode:vertical-rl"><div style="margin-block-start:12px">First</div><div>Last</div></div>
+    <div id="divide-x" class="divide-x-width:1"><div>First</div><div>Last</div></div>
+    <div id="raw-divide-x"><div style="border-right:1px solid currentColor">First</div><div>Last</div></div>
+    <div id="divide-y" class="divide-y-width:1"><div>First</div><div>Last</div></div>
+    <div id="raw-divide-y"><div style="border-bottom:1px solid currentColor">First</div><div>Last</div></div>
+    <div id="divide-shortcut-thin" class="divider-thin"><div>First</div><div>Last</div></div>
+    <div id="divide-shortcut-wide" class="divider-wide"><div>First</div><div>Last</div></div>
+    <div id="raw-divide-wide"><div style="border-right:4px solid currentColor">First</div><div>Last</div></div>
+    ${maskMarkup}
+  </section>
   <pre id="results" role="status">Checking…</pre>
 </main>`;
 
@@ -115,12 +150,32 @@ function checkBrowser() {
   check("article headings override reset", Number.parseFloat(style("article-heading").fontSize) > 20);
   check("article lists override reset", style("article-list").listStyleType === "disc");
   check("local reset-heading stays usable", style("reset-heading").fontSize === "20px");
+  const childProperties = (id: string, properties: string[]) => Array.from(element(id).children, (child) => properties.map((property) => getComputedStyle(child).getPropertyValue(property)).join("|")).join(";");
+  const margins = ["margin-left", "margin-right", "margin-top", "margin-bottom"];
+  const borders = ["border-left-width", "border-right-width", "border-top-width", "border-bottom-width", "border-right-style", "border-bottom-style", "border-right-color", "border-bottom-color"];
+  check("physical x reverse matches raw CSS", childProperties("space-x", margins) === childProperties("raw-space-x", margins));
+  check("conditional y reverse is inactive before its state", childProperties("space-y", margins) === childProperties("raw-space-y", margins));
+  element("space-y").setAttribute("data-active", "");
+  (element("raw-space-y").firstElementChild as HTMLElement).style.cssText = "margin-top:12px;margin-bottom:0";
+  check("important conditional y reverse matches raw CSS", childProperties("space-y", margins) === childProperties("raw-space-y", margins));
+  check("logical inline reverse follows RTL like raw CSS", childProperties("space-a", margins) === childProperties("raw-space-a", margins));
+  check("logical block reverse follows writing mode like raw CSS", childProperties("space-c", margins) === childProperties("raw-space-c", margins));
+  check("canonical x divider matches raw CSS", childProperties("divide-x", borders) === childProperties("raw-divide-x", borders));
+  check("canonical y divider matches raw CSS", childProperties("divide-y", borders) === childProperties("raw-divide-y", borders));
+  check("shortcut last canonical divider width wins", childProperties("divide-shortcut-thin", borders) === childProperties("raw-divide-x", borders));
+  check("reversed shortcut declaration order selects the wider divider", childProperties("divide-shortcut-wide", borders) === childProperties("raw-divide-wide", borders));
+  for (const family of ["linear", "radial", "conic", "all"]) {
+    const actual = style(`mask-${family}`);
+    const expected = style(`raw-mask-${family}`);
+    check(`${family} additive mask matches raw CSS layers and composition`, actual.maskImage !== "none" && actual.maskImage === expected.maskImage && actual.maskComposite === expected.maskComposite);
+  }
   element("results").textContent = JSON.stringify({ forcedColors: matchMedia("(forced-colors: active)").matches, passed: results.every((result) => result.passed), results }, null, 2);
 }
 
 const generator = await createGenerator({
   presets: [presetStandard(), presetOfficial()],
   theme: { fontFamily: { sans: "Arial", mono: "monospace" } },
+  shortcuts: { "divider-thin": "divide-x-width:4 divide-x-width:1", "divider-wide": "divide-x-width:1 divide-x-width:4" },
 } as never);
 const { css } = await generator.generate(markup);
 const server = Bun.serve({

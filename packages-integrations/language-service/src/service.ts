@@ -12,6 +12,7 @@ import { createFilter } from "unplugin-utils";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import type { CodeAction, Color, ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, Range, SemanticTokens, SemanticTokensLegend, TextEdit } from "vscode-languageserver-types";
 import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
+import { isContextAttributeValue } from "./context-attributes";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
@@ -773,6 +774,10 @@ export class TeacssLanguageService {
       // have changed during the awaits above.
       const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
       const offset = snapshot.offsetAt(position);
+      if (isContextAttributeValue(code, offset)) {
+        this.clearFeatureFailure(feature, doc.uri);
+        return null;
+      }
       if (settings.autocompleteStrict && !shouldProvideAutocomplete(code, id, offset)) {
         this.clearFeatureFailure(feature, doc.uri);
         return null;

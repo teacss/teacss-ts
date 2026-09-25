@@ -28,12 +28,12 @@ it("orders minimums ascending and maximums descending without mixing scales", ()
 it("generates the numeric cascade regardless of token insertion order", async () => {
   const generator = await createGenerator({
     rules: [
-      ["small", { color: "red" }],
-      ["large", { color: "blue" }],
+      ["small:test", { color: "red" }],
+      ["large:test", { color: "blue" }],
     ],
-    variants: [(matcher) => ({ matcher, parent: matcher === "small" ? "@media (min-width: 9svi)" : "@media (min-width: 10svi)" })],
+    variants: [(matcher) => ({ matcher, parent: matcher === "small:test" ? "@media (min-width: 9svi)" : "@media (min-width: 10svi)" })],
   });
-  const expected = "@media (min-width: 9svi){.small{color:red;}}@media (min-width: 10svi){.large{color:blue;}}";
-  expect((await generator.generate(["small", "large"], { minify: true, preflights: false })).css).toEqual(expected);
-  expect((await generator.generate(["large", "small"], { minify: true, preflights: false })).css).toEqual(expected);
+  const expected = "@media (min-width: 9svi){.small\\:test{color:red;}}@media (min-width: 10svi){.large\\:test{color:blue;}}";
+  expect((await generator.generate(["small:test", "large:test"], { minify: true, preflights: false })).css).toEqual(expected);
+  expect((await generator.generate(["large:test", "small:test"], { minify: true, preflights: false })).css).toEqual(expected);
 });

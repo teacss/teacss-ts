@@ -7,24 +7,37 @@ it("does not evaluate the global safelist while locating source tokens", async (
   let safelistCalls = 0;
   const generator = await createGenerator({
     rules: [
-      ["used", { color: "red" }],
-      ["safe", { color: "blue" }],
+      ["test:used", { color: "red" }],
+      ["test:safe", { color: "blue" }],
     ],
     safelist: [
       () => {
         safelistCalls++;
-        return ["safe"];
+        return ["test:safe"];
       },
     ],
   });
 
-  const positions = await getMatchedPositionsFromCode(generator, '<div class="used"></div>');
+  const positions = await getMatchedPositionsFromCode(generator, '<div class="test:used"></div>');
 
-  expect(positions).toEqual([[12, 16, "used"]]);
+  expect(positions).toEqual([[12, 21, "test:used"]]);
   expect(safelistCalls).toEqual(0);
 });
 
 describe("getMatchedPositions", () => {
+  it("excludes context attribute values while retaining real classes and selector literals", () => {
+    const code = `<div data-theme="card" data-mode='card' data-group="card panel" data-peer=card class="card p:4@[data-theme=card]" />`;
+    const positions = getMatchedPositions(code, ["card", "panel", "p:4@[data-theme=card]"]);
+    expect(positions.map(([, , token]) => token)).toEqual(["card", "p:4@[data-theme=card]"]);
+    expect(positions[0][0]).toEqual(code.indexOf('class="card') + 7);
+  });
+
+  it("excludes JSX context expressions and annotations without masking later props", () => {
+    const code = `<Card data-group={active ? "card" : "panel"} data-peer={"card"} className={"card"} />`;
+    const annotation = { offset: code.indexOf('"panel"') + 1, length: 5, className: "panel" };
+    expect(getMatchedPositions(code, ["card", "panel"], [annotation])).toEqual([[code.lastIndexOf('"card"') + 1, code.lastIndexOf('"card"') + 5, "card"]]);
+  });
+
   it("locates plain class names in markup", () => {
     const code = `<div class="p:4 m:2"></div>`;
     expect(getMatchedPositions(code, ["p:4", "m:2"])).toEqual([

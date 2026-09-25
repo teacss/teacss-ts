@@ -102,7 +102,7 @@ const timingValues = [...c.easingKeywords, ...Object.keys(timing), "[cubic-bezie
 const animationRangeNames = ["normal", "cover", "contain", "entry", "exit", "entry-crossing", "exit-crossing", "scroll"] as const;
 const gradientTypeValues = ["linear", "radial", "conic", "repeating-linear", "repeating-radial", "repeating-conic"] as const;
 const maskGradientTypeValues = ["linear", "radial", "conic"] as const;
-const maskGradientActivatorValues = ["mask-g-linear", "mask-g-radial", "mask-g-conic"] as const;
+const maskGradientActivatorValues = ["mask-g-linear:on", "mask-g-radial:on", "mask-g-conic:on"] as const;
 const gradientToValues = ["top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
 const gradientPlacementValues = ["center", "top", "right", "bottom", "left", "top-left", "top-right", "bottom-left", "bottom-right", "[50%_75%]"] as const;
 const gradientAtValues = [...gradientPlacementValues, "$at"] as const;
@@ -123,11 +123,6 @@ const gradientStopAngleValues = ["0%", "10%", "50%", "100%", "0deg", "180deg", "
 
 export const categories: Record<string, VocabGroup[]> = {
   bases: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
-
-  // `theme-<name>` activators have no fixed vocabulary to enumerate: the
-  // names are application-declared (`@custom theme <name>`), so the category
-  // exists only to stay aligned with the standard rule groups.
-  themes: [],
 
   spacing: [
     { property: "padding", prefixes: ["p"], values: paddingReferenceValues, globals: true },

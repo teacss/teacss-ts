@@ -5,7 +5,7 @@ async function generateScope(selector: string, scope?: string): Promise<string> 
   const generator = await createGenerator({
     rules: [
       [
-        /^probe$/,
+        /^probe:test$/,
         () =>
           [
             [symbols.selector, () => selector],
@@ -14,7 +14,7 @@ async function generateScope(selector: string, scope?: string): Promise<string> 
       ],
     ],
   });
-  return (await generator.generate(["probe"], { scope, preflights: false, minify: true })).css;
+  return (await generator.generate(["probe:test"], { scope, preflights: false, minify: true })).css;
 }
 
 it("keeps descendant whitespace after escaped punctuation before a scope placeholder", async () => {

@@ -34,7 +34,6 @@ import { spacing } from "./spacing";
 import { speech } from "./speech";
 import { svgs } from "./svgs";
 import { tables } from "./tables";
-import { themes } from "./themes";
 import { transforms } from "./transforms";
 import { transitions } from "./transitions";
 import { typography } from "./typography";
@@ -42,7 +41,6 @@ import { wrapping } from "./wrapping";
 
 export const ruleGroups = [
   ["bases", bases],
-  ["themes", themes],
   ["spacing", spacing],
   ["sizing", sizing],
   ["layouts", layouts],

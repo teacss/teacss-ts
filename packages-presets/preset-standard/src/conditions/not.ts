@@ -24,6 +24,7 @@ import type { ConditionResolver } from "@teacss/core";
  * (`@starting-style`) leave the condition unresolved.
  */
 function negateAtRule(parent: string): string | undefined {
+  if (!/^@(media|supports|container)\b/.test(parent)) return undefined;
   const open = parent.indexOf("(");
   if (open === -1) {
     const mediaType = parent.match(/^@media\s+(\S+)$/);
@@ -79,6 +80,7 @@ export function withNot(resolver: ConditionResolver): ConditionResolver {
 
     const positive = resolver({ ...cond, negate: false }, ctx);
     if (!positive) return undefined;
+    if (positive.parent?.startsWith("@scope ")) return undefined;
     if (positive.prefix != null || positive.combinator != null || positive.pseudoElement != null) return undefined;
     // A plain suffix negates with :not(); an at-rule parent negates with `not`.
     if (positive.suffix != null) return canNegateSuffix(positive.suffix) ? { ...positive, suffix: `:not(${positive.suffix})` } : undefined;

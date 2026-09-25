@@ -36,10 +36,10 @@ it("uses Core UTF-16 code-unit ordering without locale collation", async () => {
     parentOrders: new Map<string, number>(),
     async parseToken() {
       return [
-        [0, ".ä", "color:red;", "", { layer: "a", sort: 0 }, { currentSelector: ".ä" }],
-        [0, ".z", "color:red;", "", { layer: "a", sort: 0 }, { currentSelector: ".z" }],
-        [0, ".parent-z", "color:blue;", "@supports (z)", { layer: "a" }],
-        [0, ".parent-ä", "color:green;", "@supports (ä)", { layer: "a" }],
+        [0, ".ä", "color:red;", "", { layer: "test:a", sort: 0 }, { currentSelector: ".ä" }],
+        [0, ".z", "color:red;", "", { layer: "test:a", sort: 0 }, { currentSelector: ".z" }],
+        [0, ".parent-z", "color:blue;", "@supports (z)", { layer: "test:a" }],
+        [0, ".parent-ä", "color:green;", "@supports (ä)", { layer: "test:a" }],
         [0, ".layer-z", "color:purple;", "", { layer: "z" }],
         [0, ".layer-ä", "color:orange;", "", { layer: "ä" }],
       ];
@@ -51,7 +51,7 @@ it("uses Core UTF-16 code-unit ordering without locale collation", async () => {
   };
 
   try {
-    expect((await getUtilityColor(generator as never, "ordered")).colorString).toEqual("red");
+    expect((await getUtilityColor(generator as never, "test:ordered")).colorString).toEqual("red");
   } finally {
     String.prototype.localeCompare = localeCompare;
   }
@@ -75,32 +75,32 @@ it("keeps raw and selector color ordering independent of parsed input order", as
     },
   };
 
-  expect((await getUtilityColor(rawFirst as never, "ordered")).colorString).toEqual("blue");
-  expect((await getUtilityColor(selectorFirst as never, "ordered")).colorString).toEqual("blue");
+  expect((await getUtilityColor(rawFirst as never, "test:ordered")).colorString).toEqual("blue");
+  expect((await getUtilityColor(selectorFirst as never, "test:ordered")).colorString).toEqual("blue");
 });
 
 it("preserves generated rule ordering when one utility emits multiple colors", async () => {
   const generator = await createGenerator({
-    rules: [["multi", [{ color: "red" }, { color: "blue" }]]],
+    rules: [["test:multi", [{ color: "red" }, { color: "blue" }]]],
   });
 
-  expect((await getUtilityColor(generator, "multi")).colorString).toEqual("blue");
+  expect((await getUtilityColor(generator, "test:multi")).colorString).toEqual("blue");
 });
 
 it("preserves generated custom-property ordering when resolving a color", async () => {
   const generator = await createGenerator({
-    rules: [["variables", [{ "--brand": "red" }, { "--brand": "blue" }, { color: "var(--brand)" }]]],
+    rules: [["test:variables", [{ "--brand": "red" }, { "--brand": "blue" }, { color: "var(--brand)" }]]],
   });
 
-  expect((await getUtilityColor(generator, "variables")).colorString).toEqual("red");
+  expect((await getUtilityColor(generator, "test:variables")).colorString).toEqual("red");
 });
 
 it("does not classify a named color emitted as raw CSS", async () => {
   const generator = await createGenerator({
-    rules: [[/^raw-color$/, () => "rebeccapurple"]],
+    rules: [[/^raw:color$/, () => "rebeccapurple"]],
   });
 
-  expect((await getUtilityColor(generator, "raw-color")).colorString).toEqual(undefined);
+  expect((await getUtilityColor(generator, "raw:color")).colorString).toEqual(undefined);
 });
 
 it("preserves custom generated layer ordering", async () => {
@@ -109,7 +109,7 @@ it("preserves custom generated layer ordering", async () => {
     sortLayers: (layers) => [...layers].reverse(),
     rules: [
       [
-        "ordered",
+        "test:ordered",
         [
           { color: "red", [symbols.layer]: "late" },
           { color: "blue", [symbols.layer]: "early" },
@@ -118,14 +118,14 @@ it("preserves custom generated layer ordering", async () => {
     ],
   });
 
-  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("red");
+  expect((await getUtilityColor(generator, "test:ordered")).colorString).toEqual("red");
 });
 
 it("preserves generated media-parent ordering", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        "ordered",
+        "test:ordered",
         [
           { color: "red", [symbols.parent]: "@media (min-width:64rem)" },
           { color: "blue", [symbols.parent]: "@media (min-width:32rem)" },
@@ -134,14 +134,14 @@ it("preserves generated media-parent ordering", async () => {
     ],
   });
 
-  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
+  expect((await getUtilityColor(generator, "test:ordered")).colorString).toEqual("blue");
 });
 
 it("orders a @container parent the way Core does, not as a width query", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        "ordered",
+        "test:ordered",
         [
           { color: "red", [symbols.parent]: "@media (min-width: 100px)" },
           { color: "blue", [symbols.parent]: "@container (min-width: 36rem)" },
@@ -150,16 +150,16 @@ it("orders a @container parent the way Core does, not as a width query", async (
     ],
   });
 
-  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  const generated = (await generator.generate(new Set(["test:ordered"]), { preflights: false, safelist: false })).css;
   expect(getColorString(generated)).toEqual("blue");
-  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
+  expect((await getUtilityColor(generator, "test:ordered")).colorString).toEqual("blue");
 });
 
 it("orders a negated media parent the way Core does, not by the width it excludes", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        "ordered",
+        "test:ordered",
         [
           { color: "red", [symbols.parent]: "@media (min-width: 100px)" },
           { color: "blue", [symbols.parent]: "@media not (min-width: 1024px)" },
@@ -168,16 +168,16 @@ it("orders a negated media parent the way Core does, not by the width it exclude
     ],
   });
 
-  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  const generated = (await generator.generate(new Set(["test:ordered"]), { preflights: false, safelist: false })).css;
   expect(getColorString(generated)).toEqual("blue");
-  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("blue");
+  expect((await getUtilityColor(generator, "test:ordered")).colorString).toEqual("blue");
 });
 
 it("reads a media width case-insensitively the way Core does", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        "ordered",
+        "test:ordered",
         [
           { color: "blue", [symbols.parent]: "@MEDIA (MIN-WIDTH: 100REM)" },
           { color: "red", [symbols.parent]: "@media (min-width: 900px)" },
@@ -186,16 +186,16 @@ it("reads a media width case-insensitively the way Core does", async () => {
     ],
   });
 
-  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  const generated = (await generator.generate(new Set(["test:ordered"]), { preflights: false, safelist: false })).css;
   expect(getColorString(generated)).toEqual("red");
-  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("red");
+  expect((await getUtilityColor(generator, "test:ordered")).colorString).toEqual("red");
 });
 
 it("tolerates whitespace inside a media width the way Core does", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        "ordered",
+        "test:ordered",
         [
           { color: "blue", [symbols.parent]: "@media ( min-width : 1000px )" },
           { color: "red", [symbols.parent]: "@media (min-width: 900px)" },
@@ -204,19 +204,19 @@ it("tolerates whitespace inside a media width the way Core does", async () => {
     ],
   });
 
-  const generated = (await generator.generate(new Set(["ordered"]), { preflights: false, safelist: false })).css;
+  const generated = (await generator.generate(new Set(["test:ordered"]), { preflights: false, safelist: false })).css;
   expect(getColorString(generated)).toEqual("red");
-  expect((await getUtilityColor(generator, "ordered")).colorString).toEqual("red");
+  expect((await getUtilityColor(generator, "test:ordered")).colorString).toEqual("red");
 });
 
 it("preserves selector merging before extracting selector colors", async () => {
   const fixedSelector = (selector: string) => ({ [symbols.selector]: () => selector, padding: "1px" });
   const generator = await createGenerator({
     rules: [
-      ["one", fixedSelector("#fff")],
-      ["two", fixedSelector("#000")],
+      ["test:one", fixedSelector("#fff")],
+      ["test:two", fixedSelector("#000")],
     ],
-    shortcuts: { stack: "one two" },
+    shortcuts: { stack: "test:one test:two" },
   });
 
   const generated = (await generator.generate(new Set(["stack"]), { preflights: false, safelist: false })).css;
@@ -228,11 +228,11 @@ it("preserves last-occurrence deduplication when selector merging is disabled", 
   const generator = await createGenerator({
     mergeSelectors: false,
     rules: [
-      [/^a$/, () => ".x{color:red;}"],
-      [/^b$/, () => ".x{color:blue;}"],
-      [/^c$/, () => ".x{color:red;}"],
+      [/^test:a$/, () => ".x{color:red;}"],
+      [/^test:b$/, () => ".x{color:blue;}"],
+      [/^test:c$/, () => ".x{color:red;}"],
     ],
-    shortcuts: { stack: "a b c" },
+    shortcuts: { stack: "test:a test:b test:c" },
   });
 
   const generated = (await generator.generate(new Set(["stack"]), { preflights: false, safelist: false })).css;
@@ -242,29 +242,29 @@ it("preserves last-occurrence deduplication when selector merging is disabled", 
 
 it("retains property-like color text emitted in a custom selector", async () => {
   const generator = await createGenerator({
-    rules: [[/^selector-color$/, () => ({ [symbols.selector]: () => "color:red", padding: "1px" })]],
+    rules: [[/^selector:color$/, () => ({ [symbols.selector]: () => "color:red", padding: "1px" })]],
   });
 
-  const generated = (await generator.generate(new Set(["selector-color"]), { preflights: false, safelist: false })).css;
-  expect((await getUtilityColor(generator, "selector-color")).colorString).toEqual(getColorString(generated));
+  const generated = (await generator.generate(new Set(["selector:color"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "selector:color")).colorString).toEqual(getColorString(generated));
 });
 
 it("preserves quoted scope-like text while normalizing a real selector scope placeholder", async () => {
   const generator = await createGenerator({
-    rules: [[/^selector-scope$/, () => ({ [symbols.selector]: () => '[data-color="rgb(1 $$ 2 3)"] $$ .child', padding: "1px" })]],
+    rules: [[/^selector:scope$/, () => ({ [symbols.selector]: () => '[data-color="rgb(1 $$ 2 3)"] $$ .child', padding: "1px" })]],
   });
 
-  const generated = (await generator.generate(new Set(["selector-scope"]), { preflights: false, safelist: false })).css;
-  expect((await getUtilityColor(generator, "selector-scope")).colorString).toEqual(getColorString(generated));
+  const generated = (await generator.generate(new Set(["selector:scope"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "selector:scope")).colorString).toEqual(getColorString(generated));
 });
 
 it("preserves commented scope-like text while normalizing a real selector scope placeholder", async () => {
   const generator = await createGenerator({
-    rules: [[/^selector-comment$/, () => ({ [symbols.selector]: () => ".parent/* rgb(1 $$ 2 3) */ $$ .child", padding: "1px" })]],
+    rules: [[/^selector:comment$/, () => ({ [symbols.selector]: () => ".parent/* rgb(1 $$ 2 3) */ $$ .child", padding: "1px" })]],
   });
 
-  const generated = (await generator.generate(new Set(["selector-comment"]), { preflights: false, safelist: false })).css;
-  expect((await getUtilityColor(generator, "selector-comment")).colorString).toEqual(getColorString(generated));
+  const generated = (await generator.generate(new Set(["selector:comment"]), { preflights: false, safelist: false })).css;
+  expect((await getUtilityColor(generator, "selector:comment")).colorString).toEqual(getColorString(generated));
 });
 
 it("splits composed parents only at top-level scope delimiters", async () => {

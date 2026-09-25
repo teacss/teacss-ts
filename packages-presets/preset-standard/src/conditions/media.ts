@@ -3,7 +3,7 @@
  *
  * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
  * attribute selector (`prefix`):
- *   dark / light       -> .dark / .light ancestor (class)   [OS preference: @os-dark / @os-light]
+ *   dark / light       -> bounded data-mode @scope regions [OS preference: @os-dark / @os-light]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)
  *   forced-colors      -> @media (forced-colors: active)
@@ -13,8 +13,9 @@
  *   rtl / ltr          -> [dir="rtl"] … / [dir="ltr"] …
  */
 
-import { type ConditionResolver, escapeSelector, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
+import { type ConditionResolver, type ParsedCondition, type ResolvedCondition } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
+import { cssContextString, modeRegionSelector, regionScope } from "../context";
 import type { ModeSelectors } from "../types";
 import { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 
@@ -22,27 +23,34 @@ export { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 
 export interface MediaConditionOptions {
   /**
-   * Per-mode ancestor selectors for the class-triggered `@dark` / `@light` (and the
-   * matching mode color overrides). OS preference uses `@os-dark` / `@os-light` instead.
-   * Any mode defaults to `.<mode>`.
+   * Optional region aliases for `@dark` / `@light` and their color mappings.
+   * Canonical `data-mode` markers always take precedence. OS preference uses
+   * `@os-dark` / `@os-light`.
    */
   modeSelectors?: ModeSelectors;
 }
 
-/** Resolve a mode's ancestor selector. `dark`/`light` honor the configured selector; any other mode uses `.<mode>`. */
+/** Resolve data-mode region roots, including configured aliases for dark/light. */
 export function modeSelector(mode: string, selectors?: ModeSelectors): string {
-  if (mode === "dark") return getOwn(selectors, "dark") ?? ".dark";
-  if (mode === "light") return getOwn(selectors, "light") ?? ".light";
-  return `.${escapeSelector(mode)}`;
+  if (mode === "dark" || mode === "light") return modeRegionSelector(mode, selectors);
+  return `[data-mode=${cssContextString(mode)}]`;
 }
 
-/** Create the media-feature + direction resolver. `@dark`/`@light` are always class-triggered. */
+/** Create the media-feature and direction resolver, with bounded theme/mode regions. */
 export function createMediaConditionResolver(options: MediaConditionOptions = {}): ConditionResolver {
-  return (cond: ParsedCondition): ResolvedCondition | undefined => {
+  return (cond: ParsedCondition, context): ResolvedCondition | undefined => {
     if (cond.kind !== "named") return undefined;
     const value = cond.value;
 
-    if (value === "dark" || value === "light") return { prefix: `${modeSelector(value, options.modeSelectors)} ` };
+    if (value === "dark" || value === "light") {
+      const modes = context.conditions.filter((condition) => condition.kind === "named" && (condition.value === "dark" || condition.value === "light"));
+      // Core probes a cloned positive condition to reserve unsupported negations.
+      if (modes.includes(cond) && modes[0] !== cond) return {};
+      if (modes.some((condition) => condition.value !== value)) return { suffix: ":not(*)" };
+      // Mention :scope to allow the other selector parts to match outside the
+      // region, while @scope limits the final styled target. Fixed weight: 0,1,0.
+      return { parent: regionScope(modeSelector(value, options.modeSelectors), options.modeSelectors), suffix: ":is(:scope,*)" };
+    }
 
     const feature = getOwn(MEDIA_FEATURES, value);
     if (feature) return { parent: feature };
@@ -54,5 +62,5 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
   };
 }
 
-/** Default media resolver (`@dark`/`@light` → `.dark`/`.light`). */
+/** Default media resolver, using canonical data-mode region markers. */
 export const mediaConditionResolver: ConditionResolver = createMediaConditionResolver();

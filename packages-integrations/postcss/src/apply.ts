@@ -101,7 +101,7 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
           }
         }
 
-        const css = renderStandaloneApplyUtility(applyHost, utility);
+        const css = renderStandaloneApplyUtility(applyHost, utility, filename);
         const parsedCss = postcss.parse(css);
         parsedCss.walkDecls((declaration) => {
           declaration.source = source;

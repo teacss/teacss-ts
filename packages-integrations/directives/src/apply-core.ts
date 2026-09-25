@@ -1,7 +1,8 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { notNull } from "@teacss/core";
 import type { DeclarationList, Rule, Selector, SelectorList } from "css-tree";
-import { clone, generate, parse, walk } from "css-tree";
+import { clone, generate, ident, parse, walk } from "css-tree";
+import { globalizeModuleContext } from "./css-modules";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 interface MergedApplyUtility {
@@ -203,14 +204,19 @@ function addApplyGroup(index: ApplyGroupIndex, group: MergedApplyUtility): void 
   classifications.set(group.topLevel, group);
 }
 
-export function renderStandaloneApplyUtility(host: ApplyHost, utility: StandaloneApplyUtility): string {
+export function renderStandaloneApplyUtility(host: ApplyHost, utility: StandaloneApplyUtility, filename?: string): string {
   let newSelector = host.selector;
+  let fixedSelector = false;
 
   if (utility.selector && utility.selector !== ".\\-") {
-    newSelector = renderScopedSelector(host.prelude, utility.selector);
+    const rendered = renderScopedSelector(host.prelude, utility.selector);
+    newSelector = rendered.selector;
+    fixedSelector = !rendered.hasHost;
   }
 
-  let css = `${newSelector}{${utility.body}}`;
+  // Dependencies without a host placeholder address the surrounding document.
+  // Globalize them before wrapping parents, which may themselves be local hosts.
+  let css = globalizeModuleContext(`${newSelector}{${utility.body}}`, filename, fixedSelector);
 
   if (utility.parent) {
     const parents = splitParentChain(utility.parent);
@@ -223,13 +229,20 @@ export function renderStandaloneApplyUtility(host: ApplyHost, utility: Standalon
     }
   }
 
-  return css;
+  return globalizeModuleContext(css, filename, false);
 }
 
-function renderScopedSelector(hostPrelude: SelectorList, selector: string): string {
+function renderScopedSelector(hostPrelude: SelectorList, selector: string): { selector: string; hasHost: boolean } {
   const rule = parse(`${selector}{}`, { context: "rule" }) as Rule;
   const templatePrelude = rule.prelude as SelectorList;
-  if (!selector.includes(".\\-")) return generate(templatePrelude);
+  let hasHost = false;
+  walk(templatePrelude, {
+    visit: "ClassSelector",
+    enter(node) {
+      if (ident.decode(node.name) === "-") hasHost = true;
+    },
+  });
+  if (!hasHost) return { selector: generate(templatePrelude), hasHost };
 
   const expandedPrelude = clone(templatePrelude) as SelectorList;
   expandedPrelude.children.clear();
@@ -240,12 +253,12 @@ function renderScopedSelector(hostPrelude: SelectorList, selector: string): stri
       walk(expandedSelector, {
         visit: "ClassSelector",
         enter(node, item, list) {
-          if (node.name === "\\-") list.replace(item, (clone(hostSelector) as Selector).children);
+          if (ident.decode(node.name) === "-") list.replace(item, (clone(hostSelector) as Selector).children);
         },
       });
       expandedPrelude.children.appendData(expandedSelector);
     });
   });
 
-  return generate(expandedPrelude);
+  return { selector: generate(expandedPrelude), hasHost };
 }

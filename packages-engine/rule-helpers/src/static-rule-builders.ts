@@ -1,9 +1,5 @@
-import { LAYER_PRIMITIVES, type RuleMeta, type StaticRule } from "@teacss/core";
-import { globalKeywords } from "./constants";
+import type { RuleMeta, StaticRule } from "@teacss/core";
 import { getOwn } from "./object-access";
-
-/** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
-const bareGlobalKeywords = new Set<string>(globalKeywords);
 
 function setOwn(target: Record<string, unknown>, key: string, value: unknown): void {
   Object.defineProperty(target, key, {
@@ -22,15 +18,11 @@ export type StaticRuleValueMapEntry = StaticRuleValue | StaticRuleBody;
 export type StaticRuleValueMapStore = Readonly<Record<string, StaticRuleValueMapEntry>> | ReadonlyMap<string, StaticRuleValueMapEntry>;
 export type StaticRuleValueMapResolver = (value: string) => StaticRuleValueMapEntry | undefined;
 export type StaticRuleValueMap = StaticRuleValueMapStore | StaticRuleValueMapResolver;
-export type ShorthandRuleNames = string | readonly string[];
-export type ShorthandRuleValue = string | number | undefined;
 
 export interface StaticRuleOptions {
   property?: StaticRuleProperty;
   valueMap?: StaticRuleValueMap;
   meta?: RuleMeta;
-  /** Extra values to skip in `false` bare mode (global keywords are always skipped). E.g. `["none"]` for display. */
-  bareExclude?: readonly StaticRuleValue[];
   /**
    * Append one `name:[…]` / `name:$var` fallback rule per prefix. The escape
    * hatch is validated syntactically only — never against the enum — so a
@@ -40,27 +32,10 @@ export interface StaticRuleOptions {
   escapeHatch?: boolean;
 }
 
-/** A class prefix, or `false` to also emit each value as a bare class (`flex` → `display:flex`). */
-export type StaticRulePrefix = string | false;
-/** One prefix, or several. The first string prefix is primary and supplies the default CSS property. */
+/** A declaration prefix. */
+export type StaticRulePrefix = string;
+/** One prefix, or several. The first prefix supplies the default CSS property. */
 export type StaticRuleNames = StaticRulePrefix | readonly StaticRulePrefix[];
-
-export interface ShorthandRuleOptions extends Omit<RuleMeta, "layer"> {
-  /** CSS property to emit. Defaults to the first shorthand name. */
-  property?: StaticRuleProperty;
-}
-
-/** Create bare shorthand rules that belong in the primitives layer by default. */
-export function makeShorthandRules(names: ShorthandRuleNames, value: ShorthandRuleValue, options: ShorthandRuleOptions = {}): StaticRule[] {
-  const ruleNames = normalizeStaticRuleNames(typeof names === "string" ? [names] : names);
-  if (ruleNames.length === 0) return [];
-
-  const { property: propertyOption, ...meta } = options;
-  const property = (propertyOption ?? ruleNames[0] ?? "").trim();
-  if (!property) throw new Error("makeShorthandRules requires a non-empty property");
-
-  return ruleNames.map((name): StaticRule => [name, { [property]: value }, { ...meta, layer: LAYER_PRIMITIVES }]);
-}
 
 export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (key: string) => StaticRuleValueMapEntry, options: { as?: "record" | "map"; dedupe?: boolean; ignores?: readonly StaticRuleValue[] } = {}): StaticRuleValueMapStore {
   const { as = "record", dedupe = true, ignores = [] } = options;
@@ -116,6 +91,7 @@ function normalizeValues(values: readonly StaticRuleValue[]): string[] {
   const out: string[] = [];
   for (const item of values) {
     const value = String(item);
+    if (!value) throw new TypeError("makeStaticRules requires non-empty enum values; use shortcuts for bare names");
     if (seen.has(value)) continue;
     seen.add(value);
     out.push(value);
@@ -145,46 +121,27 @@ export function createStaticRuleBodyResolver(property: string | undefined, value
 }
 
 /**
- * Create static enum rules.
- *
- * @param names one prefix (`"cursor"`) or several (`["display", "d"]`); the first
- *   string prefix is primary and supplies the default CSS property. Include `false`
- *   (e.g. `["display", "d", false]`) to also emit each value as a bare, prefix-less
- *   class (`flex` → `display:flex`); global keywords are always skipped, plus any
- *   `options.bareExclude` values.
- * @param values enum values
- * @param options `property` (defaults to the first prefix), `valueMap`, `meta`, `bareExclude`
+ * Create `name:value` enum rules. The first prefix supplies the default CSS
+ * property; `property`, `valueMap`, and `meta` customize the emitted rules.
  */
 export function makeStaticRules(names: StaticRuleNames, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): StaticRule[] {
+  if ("bareExclude" in options) throw new TypeError("makeStaticRules no longer accepts bareExclude; use shortcuts for bare names");
+  const nameList = typeof names === "string" ? [names] : names;
+  if (!Array.isArray(nameList) || nameList.some((name) => typeof name !== "string")) {
+    throw new TypeError("makeStaticRules requires declaration prefixes; false is no longer supported, use shortcuts for bare names");
+  }
   const { valueMap, meta } = options;
-
-  const nameList = typeof names === "string" || names === false ? [names] : names;
-  const bare = nameList.includes(false);
-  const ruleNames = normalizeStaticRuleNames(nameList.filter((n): n is string => typeof n === "string"));
-  if (ruleNames.length === 0 && !bare) return [];
-
+  const ruleNames = normalizeStaticRuleNames(nameList);
   const ruleValues = normalizeValues(values);
-  if (ruleValues.length === 0) return [];
+  if (ruleNames.length === 0 || ruleValues.length === 0) return [];
 
   const bodyFor = createStaticRuleBodyResolver(options.property ?? ruleNames[0], valueMap);
   const rules: StaticRule[] = [];
-
-  const push = (sel: string, v: string) => rules.push(meta ? [sel, bodyFor(v), meta] : [sel, bodyFor(v)]);
-
-  // Prefixed rules: `name:value` (or bare `name` when the value is empty).
-  for (const n of ruleNames) {
-    for (const v of ruleValues) push(v ? `${n}:${v}` : n, v);
-  }
-
-  // Bare single-value rules: the value itself is the class. Global keywords are
-  // always skipped; `options.bareExclude` skips further property-specific values.
-  if (bare) {
-    const skip = new Set<string>([...bareGlobalKeywords, ...(options.bareExclude ?? []).map(String)]);
-    for (const v of ruleValues) {
-      if (!v || skip.has(v)) continue;
-      push(v, v);
+  for (const name of ruleNames) {
+    for (const value of ruleValues) {
+      const token = `${name}:${value}`;
+      rules.push(meta ? [token, bodyFor(value), meta] : [token, bodyFor(value)]);
     }
   }
-
   return rules;
 }

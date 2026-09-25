@@ -139,6 +139,13 @@ const scaleXYZFootprint = atomGroup(scaleXAtom, scaleYAtom, scaleZAtom);
 const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "source");
 
 const declarationGroups = nullRecord<readonly string[] | null>({
+  "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
+  "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
+  "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),
+  "space-c-reverse": atomGroup(standardAtom("space", "c", "reverse")),
+  "mask-g-linear": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "linear")),
+  "mask-g-radial": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "radial")),
+  "mask-g-conic": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "conic")),
   "space-x": atomGroup(standardAtom("space", "x", "value")),
   "space-y": atomGroup(standardAtom("space", "y", "value")),
   "space-a": atomGroup(standardAtom("space", "a", "value")),
@@ -165,23 +172,6 @@ const declarationGroups = nullRecord<readonly string[] | null>({
   "shadow-outline-width": atomGroup(shadowOutlineLayerAtom),
   "inset-shadow-outline-width": atomGroup(insetShadowOutlineLayerAtom),
   "box-shadow": fullShadowFootprint,
-});
-
-// One theme variant per element: a later `theme-<name>` replaces an earlier
-// one, while direct utilities stay untouched.
-// Shape-driven like all merging: any bare kebab `theme-*` name joins, whether
-// or not the entry declares it.
-const themeVariantGroup = atomGroup(standardAtom("theme-variant"));
-const themeVariantRE = /^theme-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-
-const exactKeywordGroups = nullRecord({
-  "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
-  "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
-  "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),
-  "space-c-reverse": atomGroup(standardAtom("space", "c", "reverse")),
-  "mask-g-linear": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "linear")),
-  "mask-g-radial": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "radial")),
-  "mask-g-conic": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "conic")),
 });
 
 function replacementVerdictByImportance(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict {
@@ -677,10 +667,7 @@ const overlaps = defineOverlaps({
   "contain-intrinsic-block-size": sameAtom,
 });
 
-const keywords: Record<string, ConflictAtoms> = {
-  "divide-x": "divide-x-width",
-  "divide-y": "divide-y-width",
-};
+const keywords: Record<string, ConflictAtoms> = {};
 
 const conflicts: ConflictMeta = { keywords, overlaps };
 
@@ -752,7 +739,7 @@ function maskEdgeGroup(token: MergerTokenView): readonly string[] | null {
 }
 
 function groupStandardToken(token: MergerTokenView): readonly string[] | null {
-  if (token.keyword) return exactKeywordGroups[token.prefix] ?? (themeVariantRE.test(token.prefix) ? themeVariantGroup : null);
+  if (token.keyword) return null;
 
   const declaration = declarationGroups[token.prefix];
   if (declaration !== undefined && declaration !== null) return declaration;
@@ -764,18 +751,17 @@ function groupStandardToken(token: MergerTokenView): readonly string[] | null {
 // Pair resolution
 
 function imageInfo(token: MergerTokenView): string | null {
-  if (!token.keyword) {
-    if (token.prefix === "bg-image") return "bi";
-    if (token.prefix === "bg-g") return "bg";
-    if (token.prefix === "border-image" || token.prefix === "border-image-source") return "ri";
-    if (token.prefix === "border-g") return "rg";
-    if (token.prefix === "mask-image") return "mi";
-    if (token.prefix === "mask-g") return "mg";
-    return maskEdgeStopPattern.test(token.prefix) ? "me" : null;
-  }
+  if (token.keyword) return null;
+  if (token.prefix === "bg-image") return "bi";
+  if (token.prefix === "bg-g") return "bg";
+  if (token.prefix === "border-image" || token.prefix === "border-image-source") return "ri";
+  if (token.prefix === "border-g") return "rg";
+  if (token.prefix === "mask-image") return "mi";
+  if (token.prefix === "mask-g") return "mg";
   if (token.prefix === "mask-g-linear") return "mfl";
   if (token.prefix === "mask-g-radial") return "mfr";
-  return token.prefix === "mask-g-conic" ? "mfc" : null;
+  if (token.prefix === "mask-g-conic") return "mfc";
+  return maskEdgeStopPattern.test(token.prefix) ? "me" : null;
 }
 
 function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {

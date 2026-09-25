@@ -246,15 +246,15 @@ it("does not inherit preset prefixes exposed while cloning a preset", async () =
     },
   });
 
-  const preset = await resolvePreset({ name: "prefix", prefix, rules: [["probe", { color: "red" }]] });
+  const preset = await resolvePreset({ name: "prefix", prefix, rules: [["probe:test", { color: "red" }]] });
   expect(preset.prefix).toEqual(["own-"]);
   expect(preset.rules?.[0][2]?.prefix).toEqual(["own-"]);
 });
 
 it("does not clone inherited preset rules exposed by an earlier rule body getter", async () => {
-  const first: Rule = ["own", { color: "red" }];
-  const rules: Rule[] = [first, ["removed", { color: "blue" }]];
-  Object.setPrototypeOf(rules, Object.assign([], { 1: ["inherited", { color: "blue" }] }));
+  const first: Rule = ["own:test", { color: "red" }];
+  const rules: Rule[] = [first, ["removed:test", { color: "blue" }]];
+  Object.setPrototypeOf(rules, Object.assign([], { 1: ["inherited:test", { color: "blue" }] }));
   Object.defineProperty(first, "1", {
     get() {
       Reflect.deleteProperty(rules, "1");
@@ -263,7 +263,7 @@ it("does not clone inherited preset rules exposed by an earlier rule body getter
   });
 
   const preset = await resolvePreset({ name: "rules", rules });
-  expect(preset.rules).toEqual([["own", { color: "red" }, undefined]]);
+  expect(preset.rules).toEqual([["own:test", { color: "red" }, undefined]]);
 });
 
 it("does not register inherited rule prefixes exposed by an earlier prefix getter", async () => {
@@ -275,15 +275,15 @@ it("does not register inherited rule prefixes exposed by an earlier prefix gette
       return "own-";
     },
   });
-  const generator = await createGenerator({ rules: [["probe", { color: "red" }, { prefix }]] });
+  const generator = await createGenerator({ rules: [["probe:test", { color: "red" }, { prefix }]] });
 
-  expect((await generator.generate(["own-probe", "inherited-probe"], { minify: true })).css).toEqual(".own-probe{color:red;}");
+  expect((await generator.generate(["own-probe:test", "inherited-probe:test"], { minify: true })).css).toEqual(".own-probe\\:test{color:red;}");
 });
 
 it("does not rebuild inherited rules exposed while cloning an earlier hook-owned rule", async () => {
-  const first: Rule = ["own", { color: "red" }];
-  const rules: Rule[] = [first, ["removed", { color: "blue" }]];
-  Object.setPrototypeOf(rules, Object.assign([], { 1: ["inherited", { color: "blue" }] }));
+  const first: Rule = ["own:test", { color: "red" }];
+  const rules: Rule[] = [first, ["removed:test", { color: "blue" }]];
+  Object.setPrototypeOf(rules, Object.assign([], { 1: ["inherited:test", { color: "blue" }] }));
   Object.defineProperty(first, "1", {
     get() {
       Reflect.deleteProperty(rules, "1");
@@ -297,5 +297,5 @@ it("does not rebuild inherited rules exposed while cloning an earlier hook-owned
     },
   });
   expect(config.rules.length).toEqual(1);
-  expect(config.rules[0][0]).toEqual("own");
+  expect(config.rules[0][0]).toEqual("own:test");
 });

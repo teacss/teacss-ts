@@ -390,7 +390,7 @@ export const gradients: Rule<Theme>[] = [
   ...GRADIENT_TYPES.map((type) => [`bg-g:${type}`, surfaceGradient("bg", type)] as Rule<Theme>),
   ...GRADIENT_TYPES.map((type) => [`border-g:${type}`, surfaceGradient("border", type)] as Rule<Theme>),
   ...MASK_GRADIENT_TYPES.map((type) => [`mask-g:${type}`, surfaceGradient("mask", type)] as Rule<Theme>),
-  ...MASK_GRADIENT_TYPES.map((type) => [`mask-g-${type}`, generatedMaskSource(type)] as Rule<Theme>),
+  ...MASK_GRADIENT_TYPES.map((type) => [`mask-g-${type}:on`, generatedMaskSource(type)] as Rule<Theme>),
 
   [/^mask-g-linear-to:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientSideComponent), { autocomplete: ["mask-g-linear-to:(top|right|bottom|left|top-left|top-right|bottom-left|bottom-right)", "mask-g-linear-to:<cssvar>"] }],
   [/^mask-g-linear-angle:(.+)$/, maskFamilyComponentMatcher("linear", "linear", resolveGradientAngleValue), { autocomplete: ["mask-g-linear-angle:<angle>", "mask-g-linear-angle:<cssvar>"] }],

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
-import { assertMerge, assertProperties, assertRule } from "../../tests/testers";
+import { assertMatched, assertMerge, assertProperties, assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 describe("padding spacing rules", () => {
@@ -417,14 +417,14 @@ describe("space rules", () => {
   assertRule("space-x:[auto]", "");
   assertRule("space-x:[inherit]", "");
   assertRule("space-x:[2px_4px]", "");
-  assertRule("space-x-reverse", ":where(.space-x-reverse>:not(:last-child)){--T-space-x-reverse:1;}");
-  assertProperties("space-x-reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
-  assertRule("space-y-reverse", ":where(.space-y-reverse>:not(:last-child)){--T-space-y-reverse:1;}");
-  assertRule("space-a-reverse", ":where(.space-a-reverse>:not(:last-child)){--T-space-a-reverse:1;}");
-  assertRule("space-c-reverse", ":where(.space-c-reverse>:not(:last-child)){--T-space-c-reverse:1;}");
+  assertRule("space-x-reverse:on", ":where(.space-x-reverse\\:on>:not(:last-child)){--T-space-x-reverse:1;}");
+  assertProperties("space-x-reverse:on", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
+  assertRule("space-y-reverse:on", ":where(.space-y-reverse\\:on>:not(:last-child)){--T-space-y-reverse:1;}");
+  assertRule("space-a-reverse:on", ":where(.space-a-reverse\\:on>:not(:last-child)){--T-space-a-reverse:1;}");
+  assertRule("space-c-reverse:on", ":where(.space-c-reverse\\:on>:not(:last-child)){--T-space-c-reverse:1;}");
   assertRule(
-    ["space-x-reverse", "space-x:4"],
-    ":where(.space-x\\:4>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse)));}:where(.space-x-reverse>:not(:last-child)){--T-space-x-reverse:1;}",
+    ["space-x-reverse:on", "space-x:4"],
+    ":where(.space-x\\:4>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse)));}:where(.space-x-reverse\\:on>:not(:last-child)){--T-space-x-reverse:1;}",
   );
   assertRule("space-x:reverse", "");
   assertRule("space-y:reverse", "");
@@ -437,8 +437,21 @@ describe("space rules", () => {
   assertRule("space-x:1/0", "");
   assertRule("space-s:1x", "");
 
-  assertMerge(["space-x:4", "space-x-reverse"], "space-x:4 space-x-reverse");
-  assertMerge(["space-x-reverse", "space-x:4"], "space-x-reverse space-x:4");
-  assertMerge(["space-a:4@hover", "space-a-reverse@hover"], "space-a:4@hover space-a-reverse@hover");
+  assertMerge(["space-x:4", "space-x-reverse:on"], "space-x:4 space-x-reverse:on");
+  assertMerge(["space-x-reverse:on", "space-x:4"], "space-x-reverse:on space-x:4");
+  assertMerge(["space-a:4@hover", "space-a-reverse:on@hover"], "space-a:4@hover space-a-reverse:on@hover");
   assertMerge(["space-x:4", "space-x:[2px]"], "space-x:[2px]");
+});
+
+describe("reverse spacing activation", () => {
+  assertRule("space-x-reverse:on!@hover", ":where(.space-x-reverse\\:on\\!\\@hover:hover>:not(:last-child)){--T-space-x-reverse:1 !important;}");
+  assertMatched("space-x-reverse space-y-reverse space-a-reverse space-c-reverse space-x-reverse!@hover", []);
+  assertMatched("space-x-reverse:off space-x-reverse:0 space-x-reverse:1 space-x-reverse:true space-x-reverse:false space-x-reverse:inherit space-x-reverse:$reverse space-x-reverse:[on] space-x-reverse:ON", []);
+  assertMatched("space-y-reverse:off space-y-reverse:0 space-y-reverse:1 space-y-reverse:true space-y-reverse:false space-y-reverse:initial space-y-reverse:$reverse space-y-reverse:[on]", []);
+  assertMatched("space-a-reverse:off space-a-reverse:0 space-a-reverse:1 space-a-reverse:true space-a-reverse:false space-a-reverse:unset space-a-reverse:$reverse space-a-reverse:[on]", []);
+  assertMatched("space-c-reverse:off space-c-reverse:0 space-c-reverse:1 space-c-reverse:true space-c-reverse:false space-c-reverse:revert space-c-reverse:$reverse space-c-reverse:[on]", []);
+  assertMerge(["space-x-reverse", "space-x:4"], "space-x-reverse space-x:4");
+  assertMerge(["space-x-reverse:on", "space-x-reverse:off"], "space-x-reverse:off");
+  assertMerge(["space-x-reverse:on!@hover", "space-x:4!@hover"], "space-x-reverse:on!@hover space-x:4!@hover");
+  assertMerge(["space-x-reverse:on@hover@focus", "space-x-reverse:on@focus@hover"], "space-x-reverse:on@hover@focus space-x-reverse:on@focus@hover");
 });

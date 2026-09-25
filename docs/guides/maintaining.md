@@ -93,10 +93,34 @@ checks cover native elements, utility overrides, prose/Official composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
-For named-theme inheritance, run
-`bun packages-presets/preset-standard/tests/theme-browser.ts` and check both
-printed full/on-demand URLs. It covers semantic aliases, nested variants,
-mode placement, palette dependencies and custom mode selectors.
+For theme/mode regions, run
+`bun packages-presets/preset-standard/tests/theme-browser.ts`. Check full,
+on-demand, default aliases, both ways of disabling preflight, literal names, and
+the optimized routes printed by the server. These cover root fallback, region
+creation/removal, parent moves, partial palettes, aliases, custom/default modes,
+variable prefixes, and declaration points. The optimized routes use the same
+LightningCSS version as the build adapters.
+
+Region output uses native `@scope`. Its syntax requires Chromium 118+, Firefox
+146+, and Safari 17.4+; Safari 26.0–26.3 has an input/textarea regression, so use
+Safari 26.4+ for current deployments. See
+[MDN's browser compatibility data](https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/scope.json).
+The tested engine versions establish this fixture's behavior, not every older
+browser version.
+
+The 0.6.0 region fixture passes 582 assertions per engine in Chromium
+153.0.8010.54, Firefox 156.0, and WebKit 26.6, including LightningCSS 1.33.0
+optimized output. The reset/migration fixture passes 58 assertions in Chromium
+and WebKit, both normally and with forced colors enabled.
+
+Keep the ordinary context dependency rules when optimizing CSS. Firefox can
+otherwise reuse stale scope matching after attribute or alias changes.
+Each root/descendant selector writes a distinct invalid internal custom property,
+so optimizers retain independent dependencies. These do not change visual
+properties or theme values. Browser checks must cover preflight disabled as well
+as full/on-demand output; see
+[Firefox scope invalidation](https://bugzilla.mozilla.org/show_bug.cgi?id=1914188)
+and [scope style sharing](https://bugzilla.mozilla.org/show_bug.cgi?id=1889109).
 
 For long-form typography, run
 `bun packages-presets/preset-official/tests/prose-browser.ts`. Check its results

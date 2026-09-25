@@ -101,7 +101,7 @@ export function rewriteInternalVariableName(value: string, variablePrefix: strin
 
 /** Rewrite actual internal custom-property tokens while preserving strings, comments, and URL payloads. */
 export function rewriteInternalVariableReferences(value: string, variablePrefix: string, includeDeclarations = false): string {
-  return rewriteVariableTokens(value, (name) => (name.startsWith("--T-") ? rewriteInternalVariableName(name, variablePrefix) : undefined), includeDeclarations);
+  return rewriteVariableTokens(value, (name) => (name.startsWith("--T-") ? escapeSelector(`--${variablePrefix}${name.slice(4)}`) : undefined), includeDeclarations);
 }
 
 /** Remap real var() references, preserving their surrounding CSS verbatim. */

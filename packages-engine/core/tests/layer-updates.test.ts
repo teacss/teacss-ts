@@ -4,11 +4,11 @@ import { createGenerator } from "../src/index";
 it("keeps the previous layer readable until an asynchronous replacement completes", async () => {
   const generator = await createGenerator({
     rules: [
-      ["base", { color: "red" }, { layer: "base" }],
-      ["top", { color: "blue" }],
+      ["base:test", { color: "red" }, { layer: "base" }],
+      ["top:test", { color: "blue" }],
     ],
   });
-  const result = await generator.generate(["base", "top"], { minify: true, preflights: false });
+  const result = await generator.generate(["base:test", "top:test"], { minify: true, preflights: false });
   const replacement = Promise.withResolvers<string>();
   let input = "";
   const pending = result.setLayer("utilities", (content) => {
@@ -16,18 +16,18 @@ it("keeps the previous layer readable until an asynchronous replacement complete
     return replacement.promise;
   });
   const whilePending = result.css;
-  replacement.resolve(".top{color:green;}");
+  replacement.resolve(".top\\:test{color:green;}");
 
-  expect(await pending).toEqual(".top{color:green;}");
-  expect(input).toEqual(".top{color:blue;}");
-  expect(whilePending).toEqual(".base{color:red;}.top{color:blue;}");
-  expect(result.getLayer("base")).toEqual(".base{color:red;}");
-  expect(result.css).toEqual(".base{color:red;}.top{color:green;}");
+  expect(await pending).toEqual(".top\\:test{color:green;}");
+  expect(input).toEqual(".top\\:test{color:blue;}");
+  expect(whilePending).toEqual(".base\\:test{color:red;}.top\\:test{color:blue;}");
+  expect(result.getLayer("base")).toEqual(".base\\:test{color:red;}");
+  expect(result.css).toEqual(".base\\:test{color:red;}.top\\:test{color:green;}");
 });
 
 it("keeps a layer intact after a rejected replacement and allows a later update", async () => {
-  const generator = await createGenerator({ rules: [["test", { color: "red" }]] });
-  const result = await generator.generate(["test"], { minify: true, preflights: false });
+  const generator = await createGenerator({ rules: [["test:test", { color: "red" }]] });
+  const result = await generator.generate(["test:test"], { minify: true, preflights: false });
   const failure = new Error("layer rewrite failed");
 
   await expect(
@@ -35,7 +35,7 @@ it("keeps a layer intact after a rejected replacement and allows a later update"
       throw failure;
     }),
   ).rejects.toThrow(failure);
-  expect(result.css).toEqual(".test{color:red;}");
-  expect(await result.setLayer("utilities", (content) => content.replace("red", "green"))).toEqual(".test{color:green;}");
-  expect(result.css).toEqual(".test{color:green;}");
+  expect(result.css).toEqual(".test\\:test{color:red;}");
+  expect(await result.setLayer("utilities", (content) => content.replace("red", "green"))).toEqual(".test\\:test{color:green;}");
+  expect(result.css).toEqual(".test\\:test{color:green;}");
 });

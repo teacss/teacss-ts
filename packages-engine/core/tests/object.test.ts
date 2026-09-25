@@ -468,12 +468,12 @@ describe("clone", () => {
 
 describe("isStaticRule / isStaticShortcut", () => {
   it("detects static rules by string matcher", () => {
-    expect(isStaticRule(["p-4", { padding: "1rem" }])).toBe(true);
-    expect(isStaticRule([/^p-(\d+)$/, () => ({})])).toBe(false);
+    expect(isStaticRule(["p:4", { padding: "1rem" }])).toBe(true);
+    expect(isStaticRule([/^p:(\d+)$/, () => ({})])).toBe(false);
   });
 
   it("detects static shortcuts by string matcher", () => {
-    expect(isStaticShortcut(["btn", "p-4"])).toBe(true);
+    expect(isStaticShortcut(["btn", "p:4"])).toBe(true);
     expect(isStaticShortcut([/^btn-(.*)$/, () => ""])).toBe(false);
   });
 

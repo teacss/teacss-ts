@@ -103,3 +103,25 @@ test("renderStandaloneApplyUtility splits composed parents only at top-level del
     ),
   ).toEqual('@supports "quoted $$ value" /* $$ */ [bracket $$ value] (group $$ value){@media (min-width:1px){.host{color:red;}}}');
 });
+
+test("CSS Modules keep fixed generated selectors global without mistaking text for the host", () => {
+  const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
+  const selectors = [':where([data-mode="dark"],.night,.night *)', String.raw`[data-label=".\-"] .night`, String.raw`.\-suffix`];
+  for (const selector of selectors) {
+    const utility = { kind: "standalone" as const, selector, body: "--context:initial;", parent: undefined, noMerge: true };
+    const plain = renderStandaloneApplyUtility(host, utility, "panel.css");
+    expect(renderStandaloneApplyUtility(host, utility, "panel.module.css")).toEqual(`:global(${plain.slice(0, plain.indexOf("{"))}){--context:initial}`);
+  }
+});
+
+test("CSS Modules retain real host placeholders as local even with equivalent CSS escapes", () => {
+  const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
+  for (const selector of [String.raw`:where(.\- .child)`, String.raw`:where(.\2d  .child)`]) {
+    expect(renderStandaloneApplyUtility(host, { kind: "standalone", selector, body: "color:red;", parent: undefined, noMerge: true }, "panel.module.css")).toEqual(":where(.panel .child){color:red;}");
+  }
+});
+
+test("globalizing a fixed dependency does not globalize a surrounding apply host", () => {
+  const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
+  expect(renderStandaloneApplyUtility(host, { kind: "standalone", selector: ".night", body: "--context:initial;", parent: ".\\-", noMerge: true }, "panel.module.css")).toEqual(".panel{:global(.night){--context:initial}}");
+});

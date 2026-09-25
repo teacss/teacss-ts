@@ -30,7 +30,7 @@ describe("resolveEntryConfig", () => {
     expect(hasTeacss).toBe(true);
   });
 
-  test("theme variants land in the config with contract diagnostics and an autocomplete template", async () => {
+  test("theme variants retain contract diagnostics without adding class completion", async () => {
     const entry = `
 @preset "@teacss/preset-standard";
 @custom { --color-brand-500: #0f766e; }
@@ -42,7 +42,7 @@ describe("resolveEntryConfig", () => {
     expect((config.theme as any).themes.ocean.colors.brand["500"]).toBe("#0e7490");
     expect((config.theme as any).themes["forest-mist"].modes.dark.colors.brand["500"]).toBe("#14b8a6");
     expect(undeclared).toEqual(["--color-accent-500"]);
-    expect(config.autocomplete?.templates).toEqual(["theme-(ocean|forest-mist)"]);
+    expect(config.autocomplete).toBeUndefined();
   });
 
   test("no theme variants → no autocomplete templates entry", async () => {

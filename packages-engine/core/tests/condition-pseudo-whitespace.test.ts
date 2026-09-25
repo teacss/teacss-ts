@@ -34,11 +34,11 @@ it("still rejects empty arguments and permits comments without extra tokens betw
 it("generates a Unicode-named part chain without changing the authored selector", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const token = "probe@::part(\u00a0)::before";
+  const token = "probe:test@::part( )::before";
   const result = await generator.generate([token], { minify: true, preflights: false });
   expect([...result.matched]).toEqual([token]);
   expect(result.css.endsWith("::part(\u00a0)::before{color:red;}")).toEqual(true);
-  await expect(generator.generate(["probe", "probe@::part(tab)\u00a0::before"], { minify: true, preflights: false })).rejects.toThrow(/at most one pseudo-element/);
+  await expect(generator.generate(["probe:test", "probe:test@::part(tab) ::before"], { minify: true, preflights: false })).rejects.toThrow(/at most one pseudo-element/);
 });

@@ -22,17 +22,17 @@ import {
   h,
   makeArbitraryValueRule,
   makeGlobalRules,
-  makeShorthandRules,
   makeStaticRules,
   routeGlobalKeywordsToExactRules,
 } from "@teacss/rule-helpers";
 ```
 
-`makeShorthandRules` currently produces bare primitive-layer rules. These are
-included in the [pending naming migration](../../docs/specs/bare-names-shortcuts-only.md);
-new bare names belong in `shortcuts`. Use `makeGlobalRules` for enumerations
-with CSS-wide keywords, and
-`routeGlobalKeywordsToExactRules` before appending user rules so broad
+`makeStaticRules` produces `property:value` enum rules. `makeGlobalRules`
+also accepts CSS-wide keywords. Both reject empty enum values, `false` prefixes,
+and the removed `bareExclude` option. Bare names belong in Core `shortcuts`;
+`makeShorthandRules` is no longer exported.
+
+Use `routeGlobalKeywordsToExactRules` before appending user rules so broad
 fallbacks cannot shadow exact keyword rules.
 
 `h` is a first-match handler chain for bracket values, variables, global

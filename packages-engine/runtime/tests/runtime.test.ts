@@ -138,7 +138,7 @@ describe("defaults", () => {
     };
     const ctx = createContext({ content: { pipeline: { include: [include] } } });
     await ctx.ready;
-    await ctx.extract("first-token", "first.tsx");
+    await ctx.extract("first:token", "first.tsx");
     await ctx.extract("second-token", "second.tsx");
     await ctx.extract("third-token", "third.tsx");
     filterChecks = 0;
@@ -147,15 +147,15 @@ describe("defaults", () => {
 
     expect(filterChecks).toEqual(3);
     expect(Array.from(ctx.modules.keys())).toEqual(["first.tsx", "second.tsx", "third.tsx"]);
-    expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token", "third-token"]);
+    expect(Array.from(ctx.tokens)).toEqual(["first:token", "second-token", "third-token"]);
   });
 
   it("reuses unchanged default extraction while staging a config reload", async () => {
     let extractionCalls = 0;
-    const config: UserConfig = { rules: [["first-token", { color: "red" }]] };
+    const config: UserConfig = { rules: [["first:token", { color: "red" }]] };
     const ctx = createContext(config);
     await ctx.ready;
-    await ctx.extract("first-token second-token", "app.tsx");
+    await ctx.extract("first:token second-token", "app.tsx");
     const prepareConfig = ctx.generator.prepareConfig.bind(ctx.generator);
     ctx.generator.prepareConfig = async (...args) => {
       const prepared = await prepareConfig(...args);
@@ -166,12 +166,12 @@ describe("defaults", () => {
       }) as typeof prepared.generator.applyExtractors;
       return prepared;
     };
-    config.rules = [["first-token", { color: "blue" }]];
+    config.rules = [["first:token", { color: "blue" }]];
 
     await ctx.reloadConfig();
 
     expect(extractionCalls).toEqual(0);
-    expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token"]);
+    expect(Array.from(ctx.tokens)).toEqual(["first:token", "second-token"]);
   });
 
   it("reextracts tracked modules when replay changes the candidate extractors", async () => {
@@ -294,7 +294,7 @@ describe("defaults", () => {
   });
 
   it("keeps the generator identity and config subscriptions across reload", async () => {
-    const config: UserConfig = { rules: [["initial", { color: "blue" }]] };
+    const config: UserConfig = { rules: [["tone:initial", { color: "blue" }]] };
     const ctx = createContext(config);
     await ctx.ready;
     const generator = ctx.generator;
@@ -311,7 +311,7 @@ describe("defaults", () => {
       transformerContext.invalidate();
     });
 
-    config.rules = [["next", { color: "green" }]];
+    config.rules = [["tone:next", { color: "green" }]];
     await ctx.reloadConfig();
 
     expect(Object.is(ctx.generator, generator)).toEqual(true);
@@ -1002,7 +1002,7 @@ describe("defaults", () => {
       extractors: [{ name: "words", extract: ({ code }) => code.split(/\s+/).filter(Boolean) }],
     });
     await ctx.ready;
-    await ctx.extract("first-token", "first.tsx");
+    await ctx.extract("first:token", "first.tsx");
     const clearTokens = ctx.tokens.clear.bind(ctx.tokens);
     let clearCalls = 0;
     ctx.tokens.clear = () => {
@@ -1013,7 +1013,7 @@ describe("defaults", () => {
     await ctx.extract("second-token", "second.tsx");
 
     expect(clearCalls).toEqual(0);
-    expect(Array.from(ctx.tokens)).toEqual(["first-token", "second-token"]);
+    expect(Array.from(ctx.tokens)).toEqual(["first:token", "second-token"]);
   });
 
   it("keeps anonymous-extraction tokens across later module extractions and reloads", async () => {
@@ -1128,7 +1128,7 @@ describe("defaults", () => {
         {
           name: "delayed",
           async extract({ code }) {
-            if (code === "stale-token") {
+            if (code === "stale:token") {
               markStarted();
               await pending;
             }
@@ -1139,7 +1139,7 @@ describe("defaults", () => {
     });
     await ctx.ready;
 
-    const stale = ctx.extract("stale-token", "app.tsx");
+    const stale = ctx.extract("stale:token", "app.tsx");
     await started;
     await ctx.extract("", "app.tsx");
     await ctx.extract("current-token", "app.tsx");
@@ -1234,16 +1234,16 @@ describe("defaults", () => {
     const ctx = createContext(config);
     await ctx.ready;
 
-    const extraction = ctx.extract("first-token", "first.tsx");
+    const extraction = ctx.extract("first:token", "first.tsx");
     await extractionStarted;
     config.extractors = [{ name: "current", extract: ({ code }) => [`current:${code}`] }];
     await ctx.reloadConfig();
     releaseExtraction();
     await extraction;
 
-    expect(ctx.modules.get("first.tsx")).toEqual("first-token");
-    expect(Array.from(ctx.tokens).sort()).toEqual(["current:first-token", "first-token"]);
-    expect(ctx.tokens.has("old:first-token")).toEqual(false);
+    expect(ctx.modules.get("first.tsx")).toEqual("first:token");
+    expect(Array.from(ctx.tokens).sort()).toEqual(["current:first:token", "first:token"]);
+    expect(ctx.tokens.has("old:first:token")).toEqual(false);
   });
 
   it("does not add anonymous tokens from an extraction that finishes after reload", async () => {
@@ -1823,9 +1823,9 @@ describe("defaults", () => {
             const setConfig = generator.setConfig;
             markTransformStarted();
             await transformRelease;
-            await setConfig({ rules: [["stale-rule", { color: "red" }]] });
+            await setConfig({ rules: [["stale:rule", { color: "red" }]] });
             generator.config.shortcuts.push(["stale-shortcut", "d:block"]);
-            tokens.add("stale-token");
+            tokens.add("stale:token");
           },
         },
       ],
@@ -1843,8 +1843,8 @@ describe("defaults", () => {
 
     expect(ctx.generator.config.shortcuts.some(([name]) => name === "stale-shortcut")).toEqual(false);
     expect(ctx.generator.config.transformers?.[0]?.name).toEqual("replacement");
-    expect((await ctx.generator.generate(["stale-rule"], { preflights: false })).matched.has("stale-rule")).toEqual(false);
-    expect(ctx.tokens.has("stale-token")).toEqual(false);
+    expect((await ctx.generator.generate(["stale:rule"], { preflights: false })).matched.has("stale:rule")).toEqual(false);
+    expect(ctx.tokens.has("stale:token")).toEqual(false);
   });
 
   it("isolates generator collections captured by an old transform", async () => {
@@ -1858,35 +1858,35 @@ describe("defaults", () => {
       releaseTransform = resolve;
     });
     const config: UserConfig = {
-      rules: [["shared", { color: "blue" }]],
+      rules: [["tone:shared", { color: "blue" }]],
       transformers: [
         {
           name: "old-cache-owner",
           async transform(_code, _id, { generator }) {
             if (!delay) return;
             const cache = generator.cache;
-            const cached = cache.get("shared");
+            const cached = cache.get("tone:shared");
             markTransformStarted();
             await transformRelease;
-            if (cached) cache.set("shared", cached);
+            if (cached) cache.set("tone:shared", cached);
           },
         },
       ],
     };
     const ctx = createContext(config);
     await ctx.ready;
-    await ctx.generator.generate(["shared"], { preflights: false });
+    await ctx.generator.generate(["tone:shared"], { preflights: false });
 
     delay = true;
     const staleTransform = applyTransformerPipeline(ctx, "source", "app.tsx");
     await transformStarted;
-    config.rules = [["shared", { color: "green" }]];
+    config.rules = [["tone:shared", { color: "green" }]];
     config.transformers = [{ name: "replacement", transform() {} }];
     await ctx.reloadConfig();
     releaseTransform();
     await staleTransform;
 
-    const generated = await ctx.generator.generate(["shared"], { preflights: false });
+    const generated = await ctx.generator.generate(["tone:shared"], { preflights: false });
     expect(generated.css.includes("color:green")).toEqual(true);
     expect(generated.css.includes("color:blue")).toEqual(false);
   });
@@ -2290,20 +2290,20 @@ describe("defaults", () => {
         name: "ordered-intersection",
         async transform(_code, id, transformerContext) {
           if (id !== "app.tsx") return;
-          transformerContext.tokens.add("first-token");
+          transformerContext.tokens.add("first:token");
           transformerContext.tokens.add("second-token");
           await transformerContext.extract("", "virtual.tsx");
         },
         onModuleRemoved(id, transformerContext) {
           if (id !== "virtual.tsx") return;
-          intersection = Array.from((transformerContext.tokens as any).intersection(new Set(["second-token", "first-token"]))) as string[];
+          intersection = Array.from((transformerContext.tokens as any).intersection(new Set(["second-token", "first:token"]))) as string[];
         },
       },
     ];
 
     await ctx.reloadConfig();
 
-    expect(intersection).toEqual(["second-token", "first-token"]);
+    expect(intersection).toEqual(["second-token", "first:token"]);
   });
 
   it("drops staged direct tokens when a later module extraction publishes their replacement", async () => {
@@ -2955,13 +2955,13 @@ describe("defaults", () => {
           async transform(_code, _id, { generator, tokens }) {
             markTransformStarted();
             await transformRelease;
-            generator.config.shortcuts.push(["stale-shortcut", "stale-token"]);
-            tokens.add("stale-token");
+            generator.config.shortcuts.push(["stale-shortcut", "stale:token"]);
+            tokens.add("stale:token");
           },
           onModuleRemoved(_id, { generator, tokens }) {
             const index = generator.config.shortcuts.findIndex(([name]) => name === "stale-shortcut");
             if (index >= 0) generator.config.shortcuts.splice(index, 1);
-            tokens.delete("stale-token");
+            tokens.delete("stale:token");
           },
         },
       ],
@@ -2975,7 +2975,7 @@ describe("defaults", () => {
     await staleTransform;
 
     expect(ctx.generator.config.shortcuts.some(([name]) => name === "stale-shortcut")).toEqual(false);
-    expect(ctx.tokens.has("stale-token")).toEqual(false);
+    expect(ctx.tokens.has("stale:token")).toEqual(false);
     expect(getModuleContent(ctx, "app.tsx")).toEqual(undefined);
     expect(getModuleSource(ctx, "app.tsx")).toEqual(undefined);
     expect(getModulePipelineVersion(ctx, "app.tsx")).toEqual(0);
@@ -2990,7 +2990,7 @@ describe("defaults", () => {
         {
           name: "failure-cleanup",
           transform(code, id) {
-            if (fail && code.original === "next") {
+            if (fail && code.original === "tone:next") {
               failedOwners.add(id);
               throw new Error("current transform failed");
             }
@@ -3009,7 +3009,7 @@ describe("defaults", () => {
     expect(getModuleOutput(ctx, "app.tsx")).toEqual("source-ok");
 
     fail = true;
-    await expect(applyTransformerPipeline(ctx, "next", "app.tsx")).rejects.toThrow("current transform failed");
+    await expect(applyTransformerPipeline(ctx, "tone:next", "app.tsx")).rejects.toThrow("current transform failed");
 
     expect(failedOwners.has("app.tsx")).toEqual(false);
     expect(getModuleOutput(ctx, "app.tsx")).toEqual("source-ok");

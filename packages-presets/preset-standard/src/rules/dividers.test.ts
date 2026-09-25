@@ -1,5 +1,7 @@
-import { describe } from "bun:test";
-import { assertProperties, assertRule } from "../../tests/testers";
+import { describe, it } from "bun:test";
+import { createTester } from "../../tests/tester";
+import { assertMatched, assertMerge, assertProperties, assertRule } from "../../tests/testers";
+import { presetStandard } from "../index";
 
 const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);";
 // --T-divide-color registers with universal syntax and no initial-value: a
@@ -9,6 +11,10 @@ const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bo
 const DIVIDE_PROPERTIES = '@property --T-divide-x-width{syntax:"<length>";inherits:false;initial-value:0px;}@property --T-divide-y-width{syntax:"<length>";inherits:false;initial-value:0px;}@property --T-divide-style{syntax:"*";inherits:false;initial-value:solid;}@property --T-divide-color{syntax:"*";inherits:false;}';
 
 describe("dividers", () => {
+  assertMatched("divide-x divide-y divide-x!@hover divide-y@focus", []);
+  assertMerge(["divide-x", "divide-x-width:2"], "divide-x divide-x-width:2");
+  assertMerge(["divide-y-width:2", "divide-y"], "divide-y-width:2 divide-y");
+  assertMerge(["divide-x-width:1!@hover@focus", "divide-x-width:2!@focus@hover"], "divide-x-width:1!@hover@focus divide-x-width:2!@focus@hover");
   assertRule("divide-y-width:2", `:where(.divide-y-width\\:2>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_COMPOSITION}}`);
   // The subject carries the condition; the children carry the border.
   assertRule("divide-y-width:2@hover", `:where(.divide-y-width\\:2\\@hover:hover>:not(:last-child)){--T-divide-y-width:2px;${DIVIDE_COMPOSITION}}`);
@@ -27,9 +33,28 @@ describe("dividers", () => {
   assertRule("divide-color:teal-500", `:where(.divide-color\\:teal-500>:not(:last-child)){--T-divide-color:var(--color-teal-500);${DIVIDE_COMPOSITION}}`);
   assertRule("divide-color:inherit/50", "");
   assertRule("divide-color:inherit", "");
-  assertProperties("divide-x", DIVIDE_PROPERTIES);
-  assertProperties("divide-y", DIVIDE_PROPERTIES);
+  assertProperties("divide-x-width:1", DIVIDE_PROPERTIES);
+  assertProperties("divide-y-width:1", DIVIDE_PROPERTIES);
   assertProperties("divide-x-width:2", DIVIDE_PROPERTIES);
   assertProperties("divide-style:dashed", DIVIDE_PROPERTIES);
   assertProperties("divide-color:red", DIVIDE_PROPERTIES);
+});
+
+describe("canonical divide width order", () => {
+  assertRule(["divide-x-width:2", "divide-x-width:1"], `:where(.divide-x-width\\:1>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}:where(.divide-x-width\\:2>:not(:last-child)){--T-divide-x-width:2px;${DIVIDE_COMPOSITION}}`);
+
+  it("preserves authored width order inside shortcut bodies", async () => {
+    const tester = await createTester({
+      config: {
+        presets: [presetStandard()],
+        shortcuts: {
+          "thin-to-thick": "divide-x-width:1 divide-x-width:2",
+          "thick-to-thin": "divide-x-width:2 divide-x-width:1",
+        },
+      },
+      generate: { minify: true },
+    });
+    await tester.assertShortcut("thin-to-thick", `:where(.thin-to-thick>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}--T-divide-x-width:2px;${DIVIDE_COMPOSITION}}`);
+    await tester.assertShortcut("thick-to-thin", `:where(.thick-to-thin>:not(:last-child)){--T-divide-x-width:2px;${DIVIDE_COMPOSITION}--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);
+  });
 });

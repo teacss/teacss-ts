@@ -66,15 +66,15 @@ it("accumulates emitted layers across multiple @teacss at-rules", async () => {
     pluginTeacss({
       configOrPath: {
         rules: [
-          ["alpha-token", { color: "red" }, { layer: "alpha" }],
-          ["beta-token", { color: "blue" }, { layer: "beta" }],
+          ["alpha:token", { color: "red" }, { layer: "alpha" }],
+          ["beta:token", { color: "blue" }, { layer: "beta" }],
         ],
-        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+        content: { inline: ["alpha:token beta:token"], filesystem: [] },
       } as any,
     }),
   ]).process("@teacss alpha;\n@teacss beta;\n@teacss;", { from: "input.css" });
 
-  expect(result.css).toEqual("/* layer: alpha */\n.alpha-token{color:red;}\n/* layer: beta */\n.beta-token{color:blue;}");
+  expect(result.css).toEqual("/* layer: alpha */\n.alpha\\:token{color:red;}\n/* layer: beta */\n.beta\\:token{color:blue;}");
 });
 
 it("does not repeat layers across bare @teacss at-rules", async () => {
@@ -82,16 +82,16 @@ it("does not repeat layers across bare @teacss at-rules", async () => {
     pluginTeacss({
       configOrPath: {
         rules: [
-          ["alpha-token", { color: "red" }, { layer: "alpha" }],
-          ["beta-token", { color: "blue" }, { layer: "beta" }],
+          ["alpha:token", { color: "red" }, { layer: "alpha" }],
+          ["beta:token", { color: "blue" }, { layer: "beta" }],
         ],
-        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+        content: { inline: ["alpha:token beta:token"], filesystem: [] },
       } as any,
     }),
   ]).process("@teacss;\n@teacss;", { from: "input.css" });
 
-  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
-  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.alpha\\:token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta\\:token\{/g)?.length).toEqual(1);
 });
 
 it("does not repeat layers after @teacss all", async () => {
@@ -99,16 +99,16 @@ it("does not repeat layers after @teacss all", async () => {
     pluginTeacss({
       configOrPath: {
         rules: [
-          ["alpha-token", { color: "red" }, { layer: "alpha" }],
-          ["beta-token", { color: "blue" }, { layer: "beta" }],
+          ["alpha:token", { color: "red" }, { layer: "alpha" }],
+          ["beta:token", { color: "blue" }, { layer: "beta" }],
         ],
-        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+        content: { inline: ["alpha:token beta:token"], filesystem: [] },
       } as any,
     }),
   ]).process("@teacss all;\n@teacss;", { from: "input.css" });
 
-  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
-  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.alpha\\:token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta\\:token\{/g)?.length).toEqual(1);
 });
 
 it("emits only the remaining layer after a negated @teacss rule", async () => {
@@ -116,16 +116,16 @@ it("emits only the remaining layer after a negated @teacss rule", async () => {
     pluginTeacss({
       configOrPath: {
         rules: [
-          ["alpha-token", { color: "red" }, { layer: "alpha" }],
-          ["beta-token", { color: "blue" }, { layer: "beta" }],
+          ["alpha:token", { color: "red" }, { layer: "alpha" }],
+          ["beta:token", { color: "blue" }, { layer: "beta" }],
         ],
-        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+        content: { inline: ["alpha:token beta:token"], filesystem: [] },
       } as any,
     }),
   ]).process("@teacss !alpha;\n@teacss;", { from: "input.css" });
 
-  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
-  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.alpha\\:token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta\\:token\{/g)?.length).toEqual(1);
 });
 
 it("does not repeat an explicitly emitted layer", async () => {
@@ -133,16 +133,16 @@ it("does not repeat an explicitly emitted layer", async () => {
     pluginTeacss({
       configOrPath: {
         rules: [
-          ["alpha-token", { color: "red" }, { layer: "alpha" }],
-          ["beta-token", { color: "blue" }, { layer: "beta" }],
+          ["alpha:token", { color: "red" }, { layer: "alpha" }],
+          ["beta:token", { color: "blue" }, { layer: "beta" }],
         ],
-        content: { inline: ["alpha-token beta-token"], filesystem: [] },
+        content: { inline: ["alpha:token beta:token"], filesystem: [] },
       } as any,
     }),
   ]).process("@teacss alpha;\n@teacss alpha;\n@teacss;", { from: "input.css" });
 
-  expect(result.css.match(/\.alpha-token\{/g)?.length).toEqual(1);
-  expect(result.css.match(/\.beta-token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.alpha\\:token\{/g)?.length).toEqual(1);
+  expect(result.css.match(/\.beta\\:token\{/g)?.length).toEqual(1);
 });
 
 it("strips consumed entry directives from the output stylesheet", async () => {
@@ -213,19 +213,19 @@ it("runs preflights once with inline tokens in source order", async () => {
     ],
     rules: [
       [
-        /^slow$/,
+        /^test:slow$/,
         async () => {
           await new Promise((resolve) => setTimeout(resolve, 20));
           return { color: "red" };
         },
       ],
-      [/^fast$/, () => ({ color: "blue" })],
+      [/^test:fast$/, () => ({ color: "blue" })],
     ],
   };
 
   await postcss([
     pluginTeacss({
-      configOrPath: { presets: [orderedPreset], content: { inline: ["slow", "fast"], filesystem: [] } } as any,
+      configOrPath: { presets: [orderedPreset], content: { inline: ["test:slow", "test:fast"], filesystem: [] } } as any,
     }),
   ]).process("@teacss;", { from: "input.css" });
 
@@ -255,9 +255,9 @@ it("preserves source order when conditioned @apply tokens resolve out of order",
   const delayedPreset = {
     name: "delayed-apply-test",
     rules: [
-      [/^fast$/, () => ({ color: "red" })],
+      [/^test:fast$/, () => ({ color: "red" })],
       [
-        /^slow$/,
+        /^test:slow$/,
         async () => {
           await new Promise((resolve) => setTimeout(resolve, 20));
           return { color: "blue" };
@@ -269,7 +269,7 @@ it("preserves source order when conditioned @apply tokens resolve out of order",
     pluginTeacss({
       configOrPath: { presets: [presetStandard(), delayedPreset], content: { filesystem: [] } } as any,
     }),
-  ]).process(".btn{@apply fast@hover;@apply slow@hover;}", { from: "input.css" });
+  ]).process(".btn{@apply test:fast@hover;@apply test:slow@hover;}", { from: "input.css" });
 
   expect(result.css.indexOf("color:red")).toBeLessThan(result.css.indexOf("color:blue"));
 });
@@ -504,8 +504,8 @@ it("does not let a concurrent non-entry transform pollute entry utility scans", 
   const entry = join(dir, "entry.css");
   const source = join(dir, "content.html");
   const nonEntry = join(dir, "component.css");
-  const nonEntryCss = '.component{color:theme("colors.brand");@apply leaked-token;@screen md{display:block}}';
-  writeFileSync(source, '<div class="source-token"></div>\n');
+  const nonEntryCss = '.component{color:theme("colors.brand");@apply leaked:token;@screen md{display:block}}';
+  writeFileSync(source, '<div class="source:token"></div>\n');
   writeFileSync(nonEntry, nonEntryCss);
 
   let signalEntryScan!: () => void;
@@ -528,16 +528,16 @@ it("does not let a concurrent non-entry transform pollute entry utility scans", 
               if (id === source) {
                 signalEntryScan();
                 await entryScanReleased;
-                return ["source-token"];
+                return ["source:token"];
               }
-              if (id === nonEntry) return ["leaked-token"];
+              if (id === nonEntry) return ["leaked:token"];
               return [];
             },
           },
         ],
         rules: [
-          ["source-token", { margin: "1rem" }],
-          ["leaked-token", { padding: "1rem" }],
+          ["source:token", { margin: "1rem" }],
+          ["leaked:token", { padding: "1rem" }],
         ],
         theme: {
           colors: { brand: "#abcdef" },
@@ -560,15 +560,15 @@ it("does not let a concurrent non-entry transform pollute entry utility scans", 
   expect(nonEntryResult.css.includes("theme(")).toEqual(false);
   expect(nonEntryResult.css.includes("@screen")).toEqual(false);
   expect(nonEntryResult.messages.some((message) => message.type === "dir-dependency")).toEqual(false);
-  expect(entryResult.css.includes(".source-token")).toEqual(true);
-  expect(entryResult.css.includes(".leaked-token")).toEqual(false);
+  expect(entryResult.css.includes(".source\\:token")).toEqual(true);
+  expect(entryResult.css.includes(".leaked\\:token")).toEqual(false);
 });
 
 it("does not let an older entry scan restore a source pruned by a newer scan", async () => {
   const dir = repoTempDir("postcss-entry-scan-race-");
   const entry = join(dir, "entry.css");
   const source = join(dir, "content.html");
-  writeFileSync(source, '<div class="stale-token"></div>\n');
+  writeFileSync(source, '<div class="stale:token"></div>\n');
 
   let signalOlderScan!: () => void;
   let releaseOlderScan!: () => void;
@@ -599,11 +599,11 @@ it("does not let an older entry scan restore a source pruned by a newer scan", a
               if (id !== source) return [];
               signalOlderScan();
               await olderScanReleased;
-              return ["stale-token"];
+              return ["stale:token"];
             },
           },
         ],
-        rules: [["stale-token", { color: "red" }]],
+        rules: [["stale:token", { color: "red" }]],
         content: {
           filesystem: ["*.html"],
           inline: [
@@ -633,7 +633,7 @@ it("does not let an older entry scan restore a source pruned by a newer scan", a
     releaseNewerPrune();
 
     const newerResult = await newerResultPromise;
-    expect(newerResult.css.includes(".stale-token")).toEqual(false);
+    expect(newerResult.css.includes(".stale\\:token")).toEqual(false);
   } finally {
     releaseOlderScan();
     releaseNewerPrune();
@@ -812,18 +812,18 @@ it("reports and reloads a local preset dependency graph", async () => {
   const dependency = join(dir, "dependency.mjs");
   const from = join(dir, "input.css");
   writeFileSync(dependency, 'export const color = "red";\n');
-  writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+  writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
 
-  const first = await processor.process(".brand { @apply brand-rule; }", { from });
+  const first = await processor.process(".brand { @apply brand:rule; }", { from });
   expect(first.css.includes("color:red")).toEqual(true);
   expect(first.messages.some((message: any) => message.type === "dependency" && message.file === entry)).toEqual(true);
   expect(first.messages.some((message: any) => message.type === "dependency" && message.file === preset)).toEqual(true);
   expect(first.messages.some((message: any) => message.type === "dependency" && message.file === dependency)).toEqual(true);
 
   writeFileSync(dependency, 'export const color = "blue";\n');
-  const second = await processor.process(".brand { @apply brand-rule; }", { from });
+  const second = await processor.process(".brand { @apply brand:rule; }", { from });
   expect(second.css.includes("color:blue")).toEqual(true);
   expect(second.css.includes("color:red")).toEqual(false);
 });
@@ -835,23 +835,23 @@ it("publishes a changed preset graph with its new signature", async () => {
   const from = join(dir, "input.css");
   writeFileSync(join(dir, "red.mjs"), 'export const color = "red";\n');
   writeFileSync(join(dir, "blue.mjs"), 'export const color = "blue";\n');
-  writeFileSync(preset, 'import { color } from "./red.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
+  writeFileSync(preset, 'import { color } from "./red.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   (globalThis as any).__teacssPostcssPresetLoads = 0;
 
   try {
-    const first = await processor.process(".brand { @apply brand-rule; }", { from });
+    const first = await processor.process(".brand { @apply brand:rule; }", { from });
     expect(first.css.includes("color:red")).toEqual(true);
     // A newly discovered graph is loaded once, then confirmed against its full source signature.
     expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(2);
 
-    writeFileSync(preset, 'import { color } from "./blue.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand-rule", { color }]] };\n');
-    const second = await processor.process(".brand { @apply brand-rule; }", { from });
+    writeFileSync(preset, 'import { color } from "./blue.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
+    const second = await processor.process(".brand { @apply brand:rule; }", { from });
     expect(second.css.includes("color:blue")).toEqual(true);
     expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(4);
 
-    const stable = await processor.process(".brand { @apply brand-rule; }", { from });
+    const stable = await processor.process(".brand { @apply brand:rule; }", { from });
     expect(stable.css.includes("color:blue")).toEqual(true);
     expect((globalThis as any).__teacssPostcssPresetLoads).toEqual(4);
   } finally {
@@ -866,18 +866,18 @@ it("recovers after a missing local preset is created", async () => {
   const initialPreset = join(dir, "initial.mjs");
   const missingPreset = join(dir, "missing.mjs");
   const from = join(dir, "input.css");
-  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
-  expect((await processor.process(".brand { @apply brand-rule; }", { from })).css.includes("color:red")).toEqual(true);
+  expect((await processor.process(".brand { @apply brand:rule; }", { from })).css.includes("color:red")).toEqual(true);
 
   writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
-  const recovered = await processor.process(".brand { @apply brand-rule; }", { from });
+  const recovered = await processor.process(".brand { @apply brand:rule; }", { from });
   expect(recovered.css.includes("color:red")).toEqual(true);
   expect(recovered.messages.some((message: any) => message.type === "dependency" && message.file === missingPreset)).toEqual(true);
 
-  writeFileSync(missingPreset, 'export default { name: "created", rules: [["brand-rule", { color: "blue" }]] };\n');
-  const created = await processor.process(".brand { @apply brand-rule; }", { from });
+  writeFileSync(missingPreset, 'export default { name: "created", rules: [["brand:rule", { color: "blue" }]] };\n');
+  const created = await processor.process(".brand { @apply brand:rule; }", { from });
   expect(created.css.includes("color:blue")).toEqual(true);
   expect(created.css.includes("color:red")).toEqual(false);
   expect(reportError.mock.calls.length).toEqual(1);
@@ -972,9 +972,9 @@ it("retries when a config source changes while the config is loading", async () 
   const entry = join(dir, "index.css");
   const slowPreset = join(dir, "slow.mjs");
   const from = join(dir, "input.css");
-  const input = ".brand { @apply brand-rule; }";
-  writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
-  writeFileSync(slowPreset, 'globalThis.__teacssPostcssStableStarted();\nawait globalThis.__teacssPostcssStableRelease;\nexport default { name: "slow", rules: [["brand-rule", { color: "blue" }]] };\n');
+  const input = ".brand { @apply brand:rule; }";
+  writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
+  writeFileSync(slowPreset, 'globalThis.__teacssPostcssStableStarted();\nawait globalThis.__teacssPostcssStableRelease;\nexport default { name: "slow", rules: [["brand:rule", { color: "blue" }]] };\n');
   writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
@@ -996,7 +996,7 @@ it("retries when a config source changes while the config is loading", async () 
     reloading = processor.process(input, { from }).async();
     await started;
 
-    writeFileSync(slowPreset, 'export default { name: "stable", rules: [["brand-rule", { color: "lime" }]] };\n');
+    writeFileSync(slowPreset, 'export default { name: "stable", rules: [["brand:rule", { color: "lime" }]] };\n');
     releaseSlow();
 
     const reloaded = await reloading;
@@ -1019,11 +1019,11 @@ it("retries when the same transitive config source changes between load and stat
   const entry = join(dir, "index.css");
   const dependency = join(dir, "dependency.mjs");
   const from = join(dir, "input.css");
-  const input = ".brand { @apply brand-rule; }";
+  const input = ".brand { @apply brand:rule; }";
   writeFileSync(dependency, 'export const color = "red";\n');
   writeFileSync(
     join(dir, "preset.mjs"),
-    'import { color } from "./dependency.mjs";\nif (globalThis.__teacssPostcssTransitiveStableEnabled) {\n  globalThis.__teacssPostcssTransitiveStableStarted();\n  await globalThis.__teacssPostcssTransitiveStableRelease;\n}\nexport default { name: "stable", rules: [["brand-rule", { color }]] };\n',
+    'import { color } from "./dependency.mjs";\nif (globalThis.__teacssPostcssTransitiveStableEnabled) {\n  globalThis.__teacssPostcssTransitiveStableStarted();\n  await globalThis.__teacssPostcssTransitiveStableRelease;\n}\nexport default { name: "stable", rules: [["brand:rule", { color }]] };\n',
   );
   writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
   (globalThis as any).__teacssPostcssTransitiveStableEnabled = false;
@@ -1071,10 +1071,10 @@ it("keeps the latest config when concurrent reloads finish out of order", async 
   const dir = repoTempDir("postcss-config-race-");
   const entry = join(dir, "index.css");
   const from = join(dir, "input.css");
-  const input = ".brand { @apply brand-rule; }";
-  writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand-rule", { color: "red" }]] };\n');
-  writeFileSync(join(dir, "slow.mjs"), 'globalThis.__teacssPostcssSlowStarted();\nawait globalThis.__teacssPostcssSlowRelease;\nexport default { name: "slow", rules: [["brand-rule", { color: "blue" }]] };\n');
-  writeFileSync(join(dir, "latest.mjs"), 'export default { name: "latest", rules: [["brand-rule", { color: "lime" }]] };\n');
+  const input = ".brand { @apply brand:rule; }";
+  writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
+  writeFileSync(join(dir, "slow.mjs"), 'globalThis.__teacssPostcssSlowStarted();\nawait globalThis.__teacssPostcssSlowRelease;\nexport default { name: "slow", rules: [["brand:rule", { color: "blue" }]] };\n');
+  writeFileSync(join(dir, "latest.mjs"), 'export default { name: "latest", rules: [["brand:rule", { color: "lime" }]] };\n');
   writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
@@ -1131,7 +1131,7 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
       .process(css, { from: "input.css" })
       .then((r) => r.css);
 
-  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover rd:2x; }", ".btn{ @apply space-x:2x; }", ".btn{ @apply space-x-reverse; }", ".btn{ @apply bg-image:[url(https://example.com/a.png)]; }"]) {
+  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover rd:2x; }", ".btn{ @apply space-x:2x; }", ".btn{ @apply space-x-reverse:on; }", ".btn{ @apply bg-image:[url(https://example.com/a.png)]; }"]) {
     it(`agrees on: ${input}`, async () => {
       const [a, b] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
       expect(stripEmpty(norm(b))).toBe(stripEmpty(norm(a)));
@@ -1167,9 +1167,9 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
   });
 
   it("inlines selector-less raw rules marked noMerge", async () => {
-    const input = ".btn{@apply raw-declaration;}";
+    const input = ".btn{@apply raw:declaration;}";
     const config = {
-      rules: [[/^raw-declaration$/, () => "color:red;", { noMerge: true }]],
+      rules: [[/^raw:declaration$/, () => "color:red;", { noMerge: true }]],
     } satisfies Parameters<typeof createGenerator>[0];
     const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
 

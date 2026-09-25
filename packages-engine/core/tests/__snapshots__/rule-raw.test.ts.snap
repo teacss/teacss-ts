@@ -2,32 +2,32 @@
 
 exports[`rule-raw basic 1`] = `
 "/* layer: utilities */
-.before{content:before;}
+.before\\:test{content:before;}
 /* return a string to take full control of the generated CSS */
 /* this also means you have to take care of all the things yourself */
 /* for example, escaping, applying variants, etc. */
-.m-hi-anthony {
+.m-hi-anthony\\:test {
   border-bottom: 1px solid green;
 }
-.m-hi-anthony::after {
+.m-hi-anthony\\:test::after {
   content: "hi-anthony";
   color: skyblue;
 }
-.hi m-hi-anthony::before {
+.hi m-hi-anthony\\:test::before {
   content: 'hi';
 }
 /* return a string to take full control of the generated CSS */
 /* this also means you have to take care of all the things yourself */
 /* for example, escaping, applying variants, etc. */
-.m-hi-hi {
+.m-hi-hi\\:test {
   border-bottom: 1px solid green;
 }
-.m-hi-hi::after {
+.m-hi-hi\\:test::after {
   content: "hi-hi";
   color: skyblue;
 }
-.hi m-hi-hi::before {
+.hi m-hi-hi\\:test::before {
   content: 'hi';
 }
-.m-1{margin:1px;}"
+.m-1\\:test{margin:1px;}"
 `;

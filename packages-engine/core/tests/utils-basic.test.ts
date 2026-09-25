@@ -209,7 +209,7 @@ describe("isString", () => {
 
 describe("withLayer", () => {
   it("creates own metadata when its getter deletes the slot above an inherited setter", () => {
-    const rule: Rule = ["safe", { color: "red" }];
+    const rule: Rule = ["safe:test", { color: "red" }];
     const prototype: unknown[] = [];
     let inheritedWrites = 0;
     Object.defineProperty(prototype, "2", {
@@ -234,7 +234,7 @@ describe("withLayer", () => {
   });
 
   it("creates own metadata after a getter exposes an inherited readonly slot", () => {
-    const rule: Rule = ["safe", { color: "red" }];
+    const rule: Rule = ["safe:test", { color: "red" }];
     const prototype: unknown[] = [];
     const inherited = { layer: "inherited" };
     Object.defineProperty(prototype, "2", { value: inherited });
@@ -255,7 +255,7 @@ describe("withLayer", () => {
   });
 
   it("still rejects an existing readonly metadata slot", () => {
-    const rule: Rule = ["safe", { color: "red" }];
+    const rule: Rule = ["safe:test", { color: "red" }];
     Object.defineProperty(rule, "2", { get: () => undefined });
 
     expect(() => withLayer("components", [rule])).toThrow("Cannot assign rule metadata");
@@ -265,7 +265,7 @@ describe("withLayer", () => {
   it("creates own metadata instead of mutating an inherited tuple slot", () => {
     const previous = Object.getOwnPropertyDescriptor(Array.prototype, "2");
     const inherited: Record<string, unknown> = {};
-    const rules: Rule[] = [["safe", { color: "red" }]];
+    const rules: Rule[] = [["safe:test", { color: "red" }]];
 
     try {
       Object.defineProperty(Array.prototype, "2", {

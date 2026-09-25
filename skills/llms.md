@@ -20,8 +20,8 @@ bg-color:red-500!@hover@md
 Rules:
 
 - Use colon syntax, never framework spellings such as `p-4`.
-- Reserve bare names for shortcuts; existing Standard exceptions are listed in
-  [bare utilities](teacss/references/standard.md#bare-utilities) pending migration.
+- Reserve bare names for registered shortcuts; Standard utilities all use
+  `property:value`.
 - Put negatives after the colon and `!` before conditions.
 - Append every condition: `p:4@hover`, not `hover:p:4`. Multiple conditions
   are ordered AND operations.
@@ -62,6 +62,12 @@ Standard owns utilities and preflight, but no shortcuts. Use application
 `@shortcut` declarations for product vocabulary, or explicitly add
 `@preset "official"` for the optional structural catalogue. Official does
 not enable Standard.
+
+Set page context on `<html data-theme="ocean" data-mode="dark">`. A local
+`data-theme` or `data-mode` starts a region: own values win, omitted values
+come directly from `<html>`. Relationship markers use `data-group` and
+`data-peer`; their values are whitespace-separated names, and presence also
+enables anonymous relations. See [conditions](teacss/references/conditions.md).
 
 Choose colors by semantic role and keep one neutral family for surfaces,
 borders, and text. Standard palette steps reverse through theme variables in

@@ -1,5 +1,5 @@
 import { clone, createGenerator, type Preflight, type StringifiedUtil, type TeacssGenerator, toArray } from "@teacss/core";
-import { generate, parse, walk } from "css-tree";
+import { globalizeModuleContext } from "./css-modules";
 
 // Match Core's extension boundary: custom prototypes are supported, ambient
 // Object/Array/Function prototype fields are not configuration.
@@ -9,20 +9,6 @@ function preflightValue<Value>(source: object, key: PropertyKey): Value | undefi
     if (Object.hasOwn(owner, key)) return Reflect.get(source, key) as Value;
     owner = Object.getPrototypeOf(owner);
   }
-}
-
-function globalizeModuleSelectors(css: string): string {
-  const ast = parse(css);
-  walk(ast, {
-    visit: "Rule",
-    enter(node) {
-      // css-tree also represents `from`, `to` and percentages as selectors.
-      if (this.atrule && /(?:^|-)keyframes$/i.test(this.atrule.name)) return;
-      if (node.prelude.type !== "SelectorList") return;
-      node.prelude.children = node.prelude.children.map((selector) => parse(`:global(${generate(selector)})`, { context: "selector" }));
-    },
-  });
-  return generate(ast);
 }
 
 /** Carry dependency-sensitive preflights with the stylesheet that inlined the utilities. */
@@ -59,5 +45,5 @@ export async function generateApplyPreflights<Theme extends object>(generator: T
   assertCurrent();
   // Dependencies describe document-wide themes, not classes exported by this
   // CSS Module. Do not introduce module syntax into ordinary stylesheets.
-  return /\.module\.(?:css|postcss|scss|sass|less|styl|stylus)$/i.test(filename?.split(/[?#]/, 1)[0] ?? "") ? globalizeModuleSelectors(result.css) : result.css;
+  return globalizeModuleContext(result.css, filename, true);
 }

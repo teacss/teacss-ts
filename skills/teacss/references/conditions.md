@@ -1,6 +1,6 @@
 # Conditions
 
-Append each condition to a complete utility or bare token:
+Append each condition to a complete utility or registered shortcut:
 
 ```txt
 bg-color:red-500@hover
@@ -26,11 +26,11 @@ Parent queries wrap the complete rule.
 
 | Role | Representative forms |
 | --- | --- |
-| context | `@group-hover`, `@peer-checked`, `@in-focus`, `@dark`, `@rtl` |
+| context | `@group-hover`, `@peer-checked`, `@in-focus`, `@rtl` |
 | subject | `@hover`, `@data-active`, `@.is-active`, `@#main` |
 | target | `@>li`, `@_p`, `@+span`, `@~span` |
 | pseudo-element | `@::before`, `@::marker` |
-| parent | `@md`, `@print`, `@supports(display:grid)` |
+| parent | `@md`, `@print`, `@supports(display:grid)`, `@dark`, `@light` |
 
 Different roles normalize to this order; items within the same role keep
 authored order.
@@ -98,10 +98,15 @@ safely.
 @in-<state>
 ```
 
-- `@group-*` requires ancestor marker class `group`; a named relation such as
-  `@group-hover/card` requires `group/card`.
-- `@peer-*` requires preceding-sibling marker class `peer`; a named relation
-  such as `@peer-checked/field` requires `peer/field`.
+- `@group-*` requires an ancestor with `data-group`; `@group-hover/card`
+  requires that attribute to include the name `card`.
+- `@peer-*` requires a preceding sibling with `data-peer`;
+  `@peer-checked/field` requires the name `field`.
+- Presence enables unnamed conditions, even on named markers. Values are
+  ASCII-whitespace-separated names: `data-group="card panel"` enables the
+  unnamed relation and both named relations. Empty values enable only unnamed
+  conditions. Names are case-sensitive; supported punctuation and Unicode keep
+  their identity. No nearest-marker ownership is applied.
 - `in` matches any ancestor and needs no marker.
 - `<state>` may be a named pseudo-class, `has-[selector]`, or a named/arbitrary
   ARIA or data condition.
@@ -109,16 +114,16 @@ safely.
   `has-[img,>a]`); `_` decodes to a space. An invalid selector body leaves the
   complete token unmatched.
 - `open` and `inert` are subject attribute aliases, not relation states.
-- Marker classes identify selector relationships and emit no CSS themselves.
+- Markers are DOM attributes, not generated utility classes.
 
 Examples:
 
 ```html
-<article class="group/card">
+<article data-group="card">
   <a class="text-color:blue-700@group-hover/card">...</a>
 </article>
 
-<input class="peer" type="checkbox">
+<input data-peer type="checkbox">
 <span class="text-color:green-700@peer-checked">...</span>
 
 <button class="outline-width:2@in-focus">...</button>
@@ -126,17 +131,26 @@ Examples:
 
 ## Modes, Direction, and Environment
 
-Class-triggered modes and direction:
+Region modes and direction:
 
 ```txt
 @dark @light @rtl @ltr
 ```
 
-`@dark` and `@light` use ancestor selectors. Standard defaults them to `.dark`
-and `.light`; only programmatic `presetStandard({ modeSelectors })`
-integrations can replace those selectors. They are not OS media queries; use
-`@os-dark` and `@os-light` for color-scheme preference. `@rtl` and `@ltr`
-match ancestors with the corresponding `dir` attribute.
+`@dark` and `@light` inspect the final styled element's region, including the
+marker element itself. A target utility such as `text-color:red@>p@dark` uses
+that child's region; a pseudo-element uses its originating element's region.
+The two conditions cannot both match. With no explicit mode, neither matches.
+`@os-dark` / `@os-light` remain independent operating-system media queries.
+`@rtl` / `@ltr` match ancestors with the corresponding `dir` attribute.
+
+[Theme regions](setup.md#theme-and-mode-regions) apply to modes: each marker
+uses its own theme/mode values, then `<html>` for omissions.
+
+`presetStandard({ modeSelectors: { dark: ".night", light: ".day" } })` adds
+region aliases. `data-mode` wins; without it, both aliases matching selects
+neutral mode. There are no default `.dark` / `.light` aliases. Every element
+matching a complex alias starts a region; `.night *` marks every descendant.
 
 Closed environment/media names:
 
@@ -161,7 +175,7 @@ transition:none@motion-reduce
 
 ## Responsive Conditions
 
-Put the default layout on the bare utility, then add suffix overrides:
+Put the default layout on the unconditioned utility, then add suffix overrides:
 
 ```txt
 flex-direction:column flex-direction:row@md

@@ -30,10 +30,10 @@ it("leaves empty attribute conditions unresolved on self and target paths", () =
 it("does not emit invalid rules for empty attribute selectors", async () => {
   const generator = await createGenerator({
     variants: [createConditionVariant([])],
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const result = await generator.generate(["probe@_[]", "probe@.active[]", "probe@_li[/**/]", "probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test@_[]", "probe:test@.active[]", "probe:test@_li[/**/]", "probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".probe{color:red;}");
-  expect([...result.matched]).toEqual(["probe"]);
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
+  expect([...result.matched]).toEqual(["probe:test"]);
 });

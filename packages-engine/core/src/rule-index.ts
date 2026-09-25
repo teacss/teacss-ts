@@ -1,5 +1,6 @@
 import { defineArrayAppend as appendOwn, ownArrayValues } from "./array-internal";
 import { defineOwnValue } from "./property-internal";
+import { parseClassToken } from "./token";
 import type { DynamicRule, ResolvedConfig, Rule, Shortcut } from "./types";
 import { isStaticRule, toArray } from "./utils";
 
@@ -44,7 +45,7 @@ export function cloneRuleEntries<T extends Rule<any> | Shortcut<any>>(entries: r
   return Array.from(ownArrayValues(entries), cloneRuleEntry);
 }
 
-export function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
+export function indexRules<Theme extends object>(rules: Rule<Theme>[], validateOwnership = true) {
   const rulesStaticMap: ResolvedConfig<Theme>["rulesStaticMap"] = Object.create(null);
   const rulesDynamic: DynamicRule<Theme>[] = [];
 
@@ -62,7 +63,11 @@ export function indexRules<Theme extends object>(rules: Rule<Theme>[]) {
 
     if (isStaticRule(rule)) {
       const prefixes = toArray(ruleMetaValue<string | string[]>(meta, "prefix") ?? "");
-      for (const prefix of prefixes) rulesStaticMap[prefix + rule[0]] = rule;
+      for (const prefix of prefixes) {
+        const name = prefix + rule[0];
+        if (validateOwnership && parseClassToken(name).keyword) throw new TypeError(`[Teacss] ordinary rule "${name}" is a bare name; use shortcuts or a declaration name (property:value).`);
+        rulesStaticMap[name] = rule;
+      }
     } else {
       appendOwn(rulesDynamic, rule);
     }

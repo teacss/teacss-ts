@@ -246,7 +246,7 @@ test("extractor arrays ignore inherited sparse values", async () => {
   const generator = await createGenerator({
     extractorDefault: false,
     extractors: [{ name: "sparse", extract: () => tokens }],
-    rules: [["injected", { color: "red" }]],
+    rules: [["injected:test", { color: "red" }]],
   });
 
   const result = await generator.generate("source", { minify: true, preflights: false });
@@ -258,14 +258,14 @@ test("extractors ignore optional hooks inherited from Object.prototype", async (
   const previous = Object.getOwnPropertyDescriptor(Object.prototype, "extract");
   Object.defineProperty(Object.prototype, "extract", {
     configurable: true,
-    value: () => ["injected"],
+    value: () => ["injected:test"],
   });
 
   try {
     const generator = await createGenerator({
       extractorDefault: false,
       extractors: [{ name: "noop" }],
-      rules: [["injected", { color: "red" }]],
+      rules: [["injected:test", { color: "red" }]],
     });
 
     const result = await generator.generate("source", { minify: true, preflights: false });
@@ -282,19 +282,19 @@ test("extractors retain class prototype hooks", async () => {
     name = "class-extractor";
 
     extract() {
-      return ["class-token"];
+      return ["class-token:test"];
     }
   }
 
   const generator = await createGenerator({
     extractorDefault: false,
     extractors: [new ClassExtractor()],
-    rules: [["class-token", { color: "red" }]],
+    rules: [["class-token:test", { color: "red" }]],
   });
 
   const result = await generator.generate("source", { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".class-token{color:red;}");
+  expect(result.css).toEqual(".class-token\\:test{color:red;}");
 });
 
 test("CSS ordering is independent of String locale collation", async () => {
@@ -359,12 +359,12 @@ test("CSS ordering is independent of raw and selector input order", async () => 
 test("scope metadata cannot make CSS ordering depend on token input order", async () => {
   const generator = await createGenerator({
     mergeSelectors: false,
-    rules: [[/^base$/, (_match, context) => [[symbols.selector, () => ".target"], ...(context.rawSelector === "raw-a" ? [[symbols.noScope, true] as CSSEntriesInput[number]] : []), ["color", "red"]] as CSSEntriesInput]],
-    variants: [(matcher) => (matcher === "raw-a" || matcher === "raw-b" ? { matcher: "base" } : undefined)],
+    rules: [[/^base:test$/, (_match, context) => [[symbols.selector, () => ".target"], ...(context.rawSelector === "raw-a:test" ? [[symbols.noScope, true] as CSSEntriesInput[number]] : []), ["color", "red"]] as CSSEntriesInput]],
+    variants: [(matcher) => (matcher === "raw-a:test" || matcher === "raw-b:test" ? { matcher: "base:test" } : undefined)],
   });
 
-  const aFirst = (await generator.generate(["raw-a", "raw-b"], { minify: true, preflights: false, scope: "#app" })).css;
-  const bFirst = (await generator.generate(["raw-b", "raw-a"], { minify: true, preflights: false, scope: "#app" })).css;
+  const aFirst = (await generator.generate(["raw-a:test", "raw-b:test"], { minify: true, preflights: false, scope: "#app" })).css;
+  const bFirst = (await generator.generate(["raw-b:test", "raw-a:test"], { minify: true, preflights: false, scope: "#app" })).css;
 
   expect(aFirst).toEqual(".target{color:red;}#app .target{color:red;}");
   expect(bFirst).toEqual(aFirst);
@@ -373,12 +373,12 @@ test("scope metadata cannot make CSS ordering depend on token input order", asyn
 test("merge metadata cannot make CSS ordering depend on token input order", async () => {
   const generator = await createGenerator({
     mergeSelectors: true,
-    rules: [[/^base$/, (_match, context) => [[symbols.selector, () => (context.rawSelector === "raw-c" ? ".z" : ".a")], ...(context.rawSelector === "raw-a" ? [[symbols.noMerge, true] as CSSEntriesInput[number]] : []), ["color", "red"]] as CSSEntriesInput]],
-    variants: [(matcher) => (/^raw-[abc]$/.test(matcher) ? { matcher: "base" } : undefined)],
+    rules: [[/^base:test$/, (_match, context) => [[symbols.selector, () => (context.rawSelector === "raw-c:test" ? ".z" : ".a")], ...(context.rawSelector === "raw-a:test" ? [[symbols.noMerge, true] as CSSEntriesInput[number]] : []), ["color", "red"]] as CSSEntriesInput]],
+    variants: [(matcher) => (/^raw-[abc]:test$/.test(matcher) ? { matcher: "base:test" } : undefined)],
   });
 
-  const aFirst = (await generator.generate(["raw-a", "raw-b", "raw-c"], { minify: true, preflights: false })).css;
-  const cFirst = (await generator.generate(["raw-c", "raw-b", "raw-a"], { minify: true, preflights: false })).css;
+  const aFirst = (await generator.generate(["raw-a:test", "raw-b:test", "raw-c:test"], { minify: true, preflights: false })).css;
+  const cFirst = (await generator.generate(["raw-c:test", "raw-b:test", "raw-a:test"], { minify: true, preflights: false })).css;
 
   expect(aFirst).toEqual(".a{color:red;}.a,.z{color:red;}");
   expect(cFirst).toEqual(aFirst);
@@ -386,27 +386,27 @@ test("merge metadata cannot make CSS ordering depend on token input order", asyn
 
 test("raw multi-output rules preserve authored order", async () => {
   const generator = await createGenerator({
-    rules: [["raw", [".x{color:red;}", ".x{color:blue;}"]]],
+    rules: [["raw:test", [".x{color:red;}", ".x{color:blue;}"]]],
   });
 
-  const result = await generator.generate(["raw"], { minify: true, preflights: false });
+  const result = await generator.generate(["raw:test"], { minify: true, preflights: false });
 
   expect(result.css).toEqual(".x{color:red;}.x{color:blue;}");
 });
 
 test("structured multi-output rules preserve authored order", async () => {
   const generator = await createGenerator({
-    rules: [["structured", [{ color: "red" }, { color: "blue" }]]],
+    rules: [["structured:test", [{ color: "red" }, { color: "blue" }]]],
   });
 
-  const result = await generator.generate(["structured"], { minify: true, preflights: false });
+  const result = await generator.generate(["structured:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".structured{color:red;}.structured{color:blue;}");
+  expect(result.css).toEqual(".structured\\:test{color:red;}.structured\\:test{color:blue;}");
 });
 
 test("postprocess multi-output preserves authored order", async () => {
   const generator = await createGenerator({
-    rules: [["processed", { color: "initial" }]],
+    rules: [["processed:test", { color: "initial" }]],
     postprocess: [
       (utility) => [
         { ...utility, entries: [["color", "red"]] },
@@ -415,14 +415,14 @@ test("postprocess multi-output preserves authored order", async () => {
     ],
   });
 
-  const result = await generator.generate(["processed"], { minify: true, preflights: false });
+  const result = await generator.generate(["processed:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".processed{color:red;}.processed{color:blue;}");
+  expect(result.css).toEqual(".processed\\:test{color:red;}.processed\\:test{color:blue;}");
 });
 
 test("postprocess arrays ignore inherited sparse entries", async () => {
   const generator = await createGenerator({
-    rules: [["processed", { color: "initial" }]],
+    rules: [["processed:test", { color: "initial" }]],
     postprocess: [
       (utility) => {
         const processed = new Array<typeof utility>(1);
@@ -432,7 +432,7 @@ test("postprocess arrays ignore inherited sparse entries", async () => {
     ],
   });
 
-  const result = await generator.generate(["processed"], { minify: true, preflights: false });
+  const result = await generator.generate(["processed:test"], { minify: true, preflights: false });
 
   expect(result.css).toEqual("");
 });
@@ -440,12 +440,12 @@ test("postprocess arrays ignore inherited sparse entries", async () => {
 test("array-return variant branches preserve authored order for one rule", async () => {
   const generator = await createGenerator({
     rules: [[/^tone:(red|blue)$/, ([, color]) => ({ color })]],
-    variants: [(matcher) => (matcher === "both" ? [{ matcher: "tone:red" }, { matcher: "tone:blue" }] : undefined)],
+    variants: [(matcher) => (matcher === "both:test" ? [{ matcher: "tone:red" }, { matcher: "tone:blue" }] : undefined)],
   });
 
-  const result = await generator.generate(["both"], { minify: true, preflights: false });
+  const result = await generator.generate(["both:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".both{color:red;}.both{color:blue;}");
+  expect(result.css).toEqual(".both\\:test{color:red;}.both\\:test{color:blue;}");
 });
 
 test("array-return variants ignore inherited sparse handlers", async () => {
@@ -466,44 +466,44 @@ test("symbol variant callbacks ignore inherited sparse handlers", async () => {
   Object.setPrototypeOf(handlers, Object.assign([], { 0: { selector: (selector: string) => `${selector}:hover` } }));
   const entries: CSSEntries = [[symbols.variants, () => handlers] as unknown as CSSEntries[number], ["color", "red"]];
   const generator = await createGenerator({
-    rules: [["probe", entries]],
+    rules: [["probe:test", entries]],
   });
 
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".probe{color:red;}");
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
 });
 
 test("variant parent tuples ignore inherited sparse slots", async () => {
   const parent = new Array<string | number>(2);
   Object.setPrototypeOf(parent, Object.assign([], { 0: "@media injected", 1: 99 }));
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     variants: [
       (matcher) =>
-        matcher === "v:probe"
+        matcher === "v:probe:test"
           ? {
-              matcher: "probe",
+              matcher: "probe:test",
               parent: parent as [string, number],
             }
           : undefined,
     ],
   });
 
-  const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["v:probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".v\\:probe{color:red;}");
+  expect(result.css).toEqual(".v\\:probe\\:test{color:red;}");
 });
 
 test("variant parent tuples are captured before body callbacks run", async () => {
   const parent: [string, number] = ["@media original", 0];
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     variants: [
       (matcher) =>
-        matcher === "v:probe"
+        matcher === "v:probe:test"
           ? {
-              matcher: "probe",
+              matcher: "probe:test",
               parent,
               body(entries) {
                 parent[0] = "@media changed";
@@ -515,22 +515,22 @@ test("variant parent tuples are captured before body callbacks run", async () =>
     ],
   });
 
-  const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["v:probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@media original{.v\\:probe{color:red;}}");
+  expect(result.css).toEqual("@media original{.v\\:probe\\:test{color:red;}}");
   expect(generator.parentOrders.get("@media original")).toEqual(0);
 });
 
 test("earlier variant callbacks cannot rewrite a later handler's captured parent tuple", async () => {
   const parent: [string, number] = ["@media original", 5];
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     variants: [
-      (matcher) => (matcher === "v:probe" ? { matcher: "inner:probe", parent, order: 1 } : undefined),
+      (matcher) => (matcher === "v:probe:test" ? { matcher: "inner:probe:test", parent, order: 1 } : undefined),
       (matcher) =>
-        matcher === "inner:probe"
+        matcher === "inner:probe:test"
           ? {
-              matcher: "probe",
+              matcher: "probe:test",
               order: 0,
               selector(selector) {
                 parent[0] = "@media changed";
@@ -542,9 +542,9 @@ test("earlier variant callbacks cannot rewrite a later handler's captured parent
     ],
   });
 
-  const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["v:probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@media original{.v\\:probe:hover{color:red;}}");
+  expect(result.css).toEqual("@media original{.v\\:probe\\:test:hover{color:red;}}");
   expect(generator.parentOrders.get("@media original")).toEqual(5);
 });
 
@@ -557,13 +557,13 @@ test("variant handlers ignore optional fields inherited from Object.prototype", 
 
   try {
     const generator = await createGenerator({
-      rules: [["probe", { color: "red" }]],
-      variants: [(matcher) => (matcher === "v:probe" ? { matcher: "probe" } : undefined)],
+      rules: [["probe:test", { color: "red" }]],
+      variants: [(matcher) => (matcher === "v:probe:test" ? { matcher: "probe:test" } : undefined)],
     });
 
-    const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+    const result = await generator.generate(["v:probe:test"], { minify: true, preflights: false });
 
-    expect(result.css).toEqual(".v\\:probe{color:red;}");
+    expect(result.css).toEqual(".v\\:probe\\:test{color:red;}");
   } finally {
     if (previous) Object.defineProperty(Object.prototype, "selector", previous);
     else delete (Object.prototype as { selector?: unknown }).selector;
@@ -572,7 +572,7 @@ test("variant handlers ignore optional fields inherited from Object.prototype", 
 
 test("variant handlers retain class prototype hooks", async () => {
   class ClassHandler {
-    matcher = "probe";
+    matcher = "probe:test";
 
     selector(selector: string) {
       return `${selector}:hover`;
@@ -580,13 +580,13 @@ test("variant handlers retain class prototype hooks", async () => {
   }
 
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
-    variants: [(matcher) => (matcher === "v:probe" ? new ClassHandler() : undefined)],
+    rules: [["probe:test", { color: "red" }]],
+    variants: [(matcher) => (matcher === "v:probe:test" ? new ClassHandler() : undefined)],
   });
 
-  const result = await generator.generate(["v:probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["v:probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".v\\:probe:hover{color:red;}");
+  expect(result.css).toEqual(".v\\:probe\\:test:hover{color:red;}");
 });
 
 test("variant objects ignore multiPass inherited from Object.prototype", async () => {
@@ -598,7 +598,7 @@ test("variant objects ignore multiPass inherited from Object.prototype", async (
 
   try {
     const generator = await createGenerator({
-      rules: [["probe", { color: "red" }]],
+      rules: [["probe:test", { color: "red" }]],
       variants: [
         {
           match: (matcher) => (matcher.startsWith("v:") ? { matcher: matcher.slice(2) } : undefined),
@@ -606,7 +606,7 @@ test("variant objects ignore multiPass inherited from Object.prototype", async (
       ],
     });
 
-    const result = await generator.generate(["v:v:probe"], { minify: true, preflights: false });
+    const result = await generator.generate(["v:v:probe:test"], { minify: true, preflights: false });
 
     expect(result.css).toEqual("");
   } finally {
@@ -627,20 +627,20 @@ test("variant objects retain class prototype fields", async () => {
   }
 
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     variants: [new ClassVariant()],
   });
 
-  const result = await generator.generate(["v:v:probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["v:v:probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".v\\:v\\:probe{color:red;}");
+  expect(result.css).toEqual(".v\\:v\\:probe\\:test{color:red;}");
 });
 
 test("mutating result layer metadata cannot change default CSS rendering", async () => {
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
   const expected = result.getLayer("utilities")!;
 
   result.layers.length = 0;
@@ -653,15 +653,15 @@ test("mutating result layer metadata cannot change default CSS rendering", async
 test("mutating a sortLayers return value cannot change default CSS rendering", async () => {
   const sharedLayers = ["utilities"];
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     sortLayers: () => sharedLayers,
   });
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
   sharedLayers.length = 0;
 
   expect(result.layers).toEqual(["utilities"]);
-  expect(result.css).toEqual(".probe{color:red;}");
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
 });
 
 test("authored output groups keep a total order across tokens", async () => {
@@ -688,7 +688,7 @@ test("default extraction generates valid unquoted HTML class attributes", async 
 });
 
 test("collection generation ignores inherited values in a sparse token array", async () => {
-  const generator = await createGenerator({ rules: [["injected", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["injected:test", { color: "red" }]] });
   const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
   let css = "";
 
@@ -709,7 +709,7 @@ test("collection generation ignores inherited values in a sparse token array", a
 
 test("safelist callbacks cannot return inherited sparse values", async () => {
   const generator = await createGenerator({
-    rules: [["injected", { color: "red" }]],
+    rules: [["injected:test", { color: "red" }]],
     safelist: [() => new Array<string>(1)],
   });
   const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
@@ -758,7 +758,7 @@ test("an undefined preprocessor result excludes the token", async () => {
     preprocess: () => undefined,
     rules: [
       [
-        /^probe$/,
+        /^probe:test$/,
         () => {
           ruleCalls++;
           return { color: "red" };
@@ -767,16 +767,16 @@ test("an undefined preprocessor result excludes the token", async () => {
     ],
   });
 
-  expect(await generator.parseToken("probe")).toEqual(undefined);
+  expect(await generator.parseToken("probe:test")).toEqual(undefined);
   expect(ruleCalls).toEqual(0);
 });
 
 test("reports cached equivalent tokens without exposing parse cache tuples", async () => {
   const generator = await createGenerator({
     rules: [
-      ["alias-a", { color: "red" }],
-      ["alias-b", { color: "red" }],
-      ["other", { color: "blue" }],
+      ["alias-a:test", { color: "red" }],
+      ["alias-b:test", { color: "red" }],
+      ["other:test", { color: "blue" }],
     ],
     variants: [
       (matcher) =>
@@ -789,93 +789,93 @@ test("reports cached equivalent tokens without exposing parse cache tuples", asy
     ],
   });
 
-  await generator.generate(["alias-a", "alias-b", "other", "hover:alias-a"], { preflights: false });
-  await generator.parseToken("alias-a", "-");
+  await generator.generate(["alias-a:test", "alias-b:test", "other:test", "hover:alias-a:test"], { preflights: false });
+  await generator.parseToken("alias-a:test", "-");
 
-  expect(generator.getCachedEquivalentTokens("alias-a").sort()).toEqual(["alias-a", "alias-b"]);
-  expect(generator.getCachedEquivalentTokens("other")).toEqual(["other"]);
+  expect(generator.getCachedEquivalentTokens("alias-a:test").sort()).toEqual(["alias-a:test", "alias-b:test"]);
+  expect(generator.getCachedEquivalentTokens("other:test")).toEqual(["other:test"]);
   expect(generator.getCachedEquivalentTokens("missing")).toEqual(["missing"]);
 });
 
 test("parseToken results cannot mutate cached utility tuples", async () => {
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }, { layer: "original" }]],
+    rules: [["probe:test", { color: "red" }, { layer: "original" }]],
   });
-  const parsed = await generator.parseToken("probe");
+  const parsed = await generator.parseToken("probe:test");
 
   parsed![0][4]!.layer = "injected";
   parsed!.splice(0);
 
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
   expect(result.layers).toEqual(["original", "utilities"]);
-  expect(result.getLayer("original")).toEqual(".probe{color:red;}");
+  expect(result.getLayer("original")).toEqual(".probe\\:test{color:red;}");
   expect(result.getLayer("injected")).toEqual("");
 });
 
 test("parseToken context copies retain their original rule configuration after reload", async () => {
-  const generator = await createGenerator({ details: true, rules: [["probe", { color: "red" }]] });
-  const context = (await generator.parseToken("probe"))![0][5]!;
-  await generator.setConfig({ details: true, rules: [["probe", { color: "blue" }]] });
+  const generator = await createGenerator({ details: true, rules: [["probe:test", { color: "red" }]] });
+  const context = (await generator.parseToken("probe:test"))![0][5]!;
+  await generator.setConfig({ details: true, rules: [["probe:test", { color: "blue" }]] });
 
-  const parsed = await generator.parseUtil("probe", context);
+  const parsed = await generator.parseUtil("probe:test", context);
 
   expect(generator.stringifyUtil(parsed?.[0], context)?.[0][2]).toEqual("color:red;");
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).css).toEqual(".probe{color:blue;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).css).toEqual(".probe\\:test{color:blue;}");
 });
 
 test("extended-info context copies use the same postprocessors as their constructCSS callback", async () => {
   const generator = await createGenerator({
     details: true,
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     postprocess: (util) => {
       util.entries.push(["--config", "old"]);
     },
   });
-  const result = await generator.generate(["probe"], { extendedInfo: true, preflights: false });
-  const context = result.matched.get("probe")!.data[0][5]!;
+  const result = await generator.generate(["probe:test"], { extendedInfo: true, preflights: false });
+  const context = result.matched.get("probe:test")!.data[0][5]!;
   await generator.setConfig({
     postprocess: (util) => {
       util.entries.push(["--config", "new"]);
     },
   });
 
-  expect(context.constructCSS({ color: "red" })).toEqual(".probe{color:red;--config:old;}");
-  expect(generator.constructCustomCSS(context, { color: "red" })).toEqual(".probe{color:red;--config:old;}");
+  expect(context.constructCSS({ color: "red" })).toEqual(".probe\\:test{color:red;--config:old;}");
+  expect(generator.constructCustomCSS(context, { color: "red" })).toEqual(".probe\\:test{color:red;--config:old;}");
 });
 
 test("extended-info data cannot mutate the generated sheet or parse cache", async () => {
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }, { layer: "original" }]],
+    rules: [["probe:test", { color: "red" }, { layer: "original" }]],
   });
-  const result = await generator.generate(["probe"], { extendedInfo: true, minify: true, preflights: false });
-  const data = result.matched.get("probe")!.data;
+  const result = await generator.generate(["probe:test"], { extendedInfo: true, minify: true, preflights: false });
+  const data = result.matched.get("probe:test")!.data;
 
   data[0][4]!.layer = "injected";
   data.splice(0);
 
-  expect(result.getLayer("original")).toEqual(".probe{color:red;}");
+  expect(result.getLayer("original")).toEqual(".probe\\:test{color:red;}");
   expect(result.getLayer("injected")).toEqual("");
-  expect((await generator.generate(["probe"], { minify: true, preflights: false })).getLayer("original")).toEqual(".probe{color:red;}");
+  expect((await generator.generate(["probe:test"], { minify: true, preflights: false })).getLayer("original")).toEqual(".probe\\:test{color:red;}");
 });
 
 test("cache tuple mutations cannot rewrite an existing generated result", async () => {
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }, { layer: "original" }]],
+    rules: [["probe:test", { color: "red" }, { layer: "original" }]],
   });
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
-  const cached = generator.cache.get("probe")!;
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
+  const cached = generator.cache.get("probe:test")!;
 
   (cached[0] as unknown as { 2: string })[2] = "color:blue;";
   cached[0][4]!.layer = "injected";
 
-  expect(result.getLayer("original")).toEqual(".probe{color:red;}");
+  expect(result.getLayer("original")).toEqual(".probe\\:test{color:red;}");
   expect(result.getLayer("injected")).toEqual("");
 });
 
 test("preflight generated metadata cannot mutate the generated sheet or parse cache", async () => {
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     preflights: [
       {
         getCSS(context) {
@@ -886,18 +886,18 @@ test("preflight generated metadata cannot mutate the generated sheet or parse ca
     ],
   });
 
-  const first = await generator.generate(["probe"], { minify: true });
-  const second = await generator.generate(["probe"], { minify: true, preflights: false });
+  const first = await generator.generate(["probe:test"], { minify: true });
+  const second = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-  expect(first.css).toEqual(".probe{color:red;}");
-  expect(second.css).toEqual(".probe{color:red;}");
+  expect(first.css).toEqual(".probe\\:test{color:red;}");
+  expect(second.css).toEqual(".probe\\:test{color:red;}");
 });
 
 test("preflight context copies retain their rule configuration after reload", async () => {
   let context: RuleContext | undefined;
   const generator = await createGenerator({
     details: true,
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     preflights: [
       {
         getCSS(preflight) {
@@ -907,10 +907,10 @@ test("preflight context copies retain their rule configuration after reload", as
       },
     ],
   });
-  await generator.generate(["probe"]);
-  await generator.setConfig({ details: true, rules: [["probe", { color: "blue" }]] });
+  await generator.generate(["probe:test"]);
+  await generator.setConfig({ details: true, rules: [["probe:test", { color: "blue" }]] });
 
-  const parsed = await generator.parseUtil("probe", context!);
+  const parsed = await generator.parseUtil("probe:test", context!);
 
   expect(generator.stringifyUtil(parsed?.[0], context)?.[0][2]).toEqual("color:red;");
 });
@@ -953,31 +953,31 @@ test("generation validates each public cache tuple once before materialization",
 });
 
 test("public cache tuples cannot inherit their required output slots", async () => {
-  const generator = await createGenerator({ rules: [["probe", { color: "safe" }]] });
+  const generator = await createGenerator({ rules: [["probe:test", { color: "safe" }]] });
   const tuple = new Array(7) as unknown as StringifiedUtil;
   Object.setPrototypeOf(tuple, Object.assign([], { 0: 0, 1: ".probe", 2: "color:evil;" }));
-  generator.cache.set("probe", [tuple]);
+  generator.cache.set("probe:test", [tuple]);
 
-  const result = await generator.generate(["probe"], { minify: true, preflights: false, safelist: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false, safelist: false });
 
-  expect(result.css).toEqual(".probe{color:safe;}");
+  expect(result.css).toEqual(".probe\\:test{color:safe;}");
 });
 
 test("aliased token parsing cannot collide with a whitespace-bearing raw token", async () => {
   const config = {
     rules: [
-      ["x y", { color: "red" }],
-      ["x", { color: "blue" }],
+      ["x y:test", { color: "red" }],
+      ["x:test", { color: "blue" }],
     ] satisfies Rule[],
   };
   const rawFirst = await createGenerator(config);
   const aliasFirst = await createGenerator(config);
 
-  expect((await rawFirst.parseToken("x y"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".x\\ y", "color:red;"]]);
-  expect((await rawFirst.parseToken("x", "y"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".y", "color:blue;"]]);
+  expect((await rawFirst.parseToken("x y:test"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".x\\ y\\:test", "color:red;"]]);
+  expect((await rawFirst.parseToken("x:test", "y"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".y", "color:blue;"]]);
 
-  expect((await aliasFirst.parseToken("x", "y"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".y", "color:blue;"]]);
-  expect((await aliasFirst.parseToken("x y"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".x\\ y", "color:red;"]]);
+  expect((await aliasFirst.parseToken("x:test", "y"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".y", "color:blue;"]]);
+  expect((await aliasFirst.parseToken("x y:test"))?.map((utility) => [utility[1], utility[2]])).toEqual([[".x\\ y\\:test", "color:red;"]]);
 });
 
 test("generator runtime caches keep Map and Set behavior while bounding storage", async () => {
@@ -1281,7 +1281,7 @@ test("generation does not mutate rule result entries", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^raw-body$/,
+        /^raw-body:test$/,
         (_match, context) => {
           bodyKey = context.symbols.body as unknown as string;
           entries = [[bodyKey, "color:red;"]];
@@ -1291,16 +1291,16 @@ test("generation does not mutate rule result entries", async () => {
     ],
   });
 
-  const result = await generator.generate("raw-body", { preflights: false, minify: true });
+  const result = await generator.generate("raw-body:test", { preflights: false, minify: true });
 
-  expect(result.css).toEqual(".raw-body{color:red;}");
+  expect(result.css).toEqual(".raw-body\\:test{color:red;}");
   expect(entries).toEqual([[bodyKey, "color:red;"]]);
 });
 
 test("custom variant bodies can read third-slot data without mutating the source tuple", async () => {
   const declarations: CSSEntries = [["color", "red", ["custom-data"]]];
   const generator = await createGenerator({
-    rules: [["x", declarations]],
+    rules: [["x:test", declarations]],
     variants: [
       (matcher) => ({
         matcher,
@@ -1313,14 +1313,14 @@ test("custom variant bodies can read third-slot data without mutating the source
     ],
   });
 
-  expect((await generator.generate(["x"], { minify: true, preflights: false })).css).toEqual(".x{color:blue;}");
+  expect((await generator.generate(["x:test"], { minify: true, preflights: false })).css).toEqual(".x\\:test{color:blue;}");
   expect(declarations).toEqual([["color", "red", ["custom-data"]]]);
 });
 
 test("mutating variant bodies cannot rewrite a static rule's declaration tuples", async () => {
   const entries: CSSEntriesInput = [["color", "red"]];
   const generator = await createGenerator({
-    rules: [["paint", entries]],
+    rules: [["paint:test", entries]],
     variants: [
       (matcher) =>
         matcher.endsWith("@blue")
@@ -1335,8 +1335,8 @@ test("mutating variant bodies cannot rewrite a static rule's declaration tuples"
     ],
   });
 
-  expect((await generator.generate(["paint@blue"], { minify: true, preflights: false })).css).toEqual(".paint\\@blue{color:blue;}");
-  expect((await generator.generate(["paint"], { minify: true, preflights: false })).css).toEqual(".paint{color:red;}");
+  expect((await generator.generate(["paint:test@blue"], { minify: true, preflights: false })).css).toEqual(".paint\\:test\\@blue{color:blue;}");
+  expect((await generator.generate(["paint:test"], { minify: true, preflights: false })).css).toEqual(".paint\\:test{color:red;}");
   expect(entries).toEqual([["color", "red"]]);
 });
 
@@ -1357,13 +1357,13 @@ test("postprocessors cannot accumulate changes in a reused dynamic rule result",
 test("constructCSS postprocessing cannot mutate the supplied declaration tuples", async () => {
   const entries: CSSEntriesInput = [["color", "red"]];
   const generator = await createGenerator({
-    rules: [[/^paint$/, (_match, context) => context.constructCSS(entries)]],
+    rules: [[/^paint:test$/, (_match, context) => context.constructCSS(entries)]],
     postprocess(util) {
       util.entries[0][1] = "blue";
     },
   });
 
-  expect((await generator.generate(["paint"], { minify: true, preflights: false })).css).toEqual(".paint{color:blue;}");
+  expect((await generator.generate(["paint:test"], { minify: true, preflights: false })).css).toEqual(".paint\\:test{color:blue;}");
   expect(entries).toEqual([["color", "red"]]);
 });
 
@@ -1395,12 +1395,12 @@ test("rule results ignore iterators inherited from Object.prototype", async () =
 
   try {
     const generator = await createGenerator({
-      rules: [[/^probe$/, () => ({ color: "red" })]],
+      rules: [[/^probe:test$/, () => ({ color: "red" })]],
     });
 
-    const result = await generator.generate(["probe"], { minify: true, preflights: false });
+    const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-    expect(result.css).toEqual(".probe{color:red;}");
+    expect(result.css).toEqual(".probe\\:test{color:red;}");
   } finally {
     if (previous) Object.defineProperty(Object.prototype, Symbol.iterator, previous);
     else delete (Object.prototype as { [Symbol.iterator]?: unknown })[Symbol.iterator];
@@ -1418,12 +1418,12 @@ test("rule results ignore async iterators inherited from Object.prototype", asyn
 
   try {
     const generator = await createGenerator({
-      rules: [[/^probe$/, () => ({ color: "red" })]],
+      rules: [[/^probe:test$/, () => ({ color: "red" })]],
     });
 
-    const result = await generator.generate(["probe"], { minify: true, preflights: false });
+    const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-    expect(result.css).toEqual(".probe{color:red;}");
+    expect(result.css).toEqual(".probe\\:test{color:red;}");
   } finally {
     if (previous) Object.defineProperty(Object.prototype, Symbol.asyncIterator, previous);
     else delete (Object.prototype as { [Symbol.asyncIterator]?: unknown })[Symbol.asyncIterator];
@@ -1438,12 +1438,12 @@ test("rule results retain iterators declared on a class prototype", async () => 
   }
 
   const generator = await createGenerator({
-    rules: [[/^probe$/, () => new ClassResult() as never]],
+    rules: [[/^probe:test$/, () => new ClassResult() as never]],
   });
 
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".probe{color:red;}");
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
 });
 
 test("rule result entries do not inherit control symbols from Array.prototype", async () => {
@@ -1459,9 +1459,9 @@ test("rule result entries do not inherit control symbols from Array.prototype", 
       writable: true,
     });
     const generator = await createGenerator({
-      rules: [["safe", [entry]]],
+      rules: [["safe:test", [entry]]],
     });
-    css = (await generator.generate("safe", { minify: true, preflights: false })).css;
+    css = (await generator.generate("safe:test", { minify: true, preflights: false })).css;
   } finally {
     if (previous) Object.defineProperty(Array.prototype, "0", previous);
     else delete (Array.prototype as unknown as Record<number, unknown>)[0];
@@ -1479,21 +1479,21 @@ test("shortcut details keep rule order stable across async completion", async ()
     envMode: "dev",
     rules: [
       [
-        /^slow$/,
+        /^slow:test$/,
         async () => {
           await slowReady;
           return { color: "red" };
         },
       ],
       [
-        /^fast$/,
+        /^fast:test$/,
         () => {
           resumeSlow();
           return { display: "block" };
         },
       ],
     ],
-    shortcuts: { combined: "slow fast" },
+    shortcuts: { combined: "slow:test fast:test" },
   });
 
   const result = await generator.generate("combined", { extendedInfo: true, preflights: false });
@@ -1525,11 +1525,11 @@ test("details cannot change shortcut CSS ordering", async () => {
 test("shortcuts preserve structured and raw expansion order", async () => {
   const generator = await createGenerator({
     rules: [
-      ["red", { color: "red" }],
-      ["raw", [".combo{color:blue;}"]],
-      ["green", { color: "green" }],
+      ["red:test", { color: "red" }],
+      ["raw:test", [".combo{color:blue;}"]],
+      ["green:test", { color: "green" }],
     ],
-    shortcuts: [["combo", "red raw green", { layer: "utilities" }]],
+    shortcuts: [["combo", "red:test raw:test green:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1544,15 +1544,15 @@ test("shortcut authored groups do not override rule priority", async () => {
   ];
   const generator = await createGenerator({
     rules: [
-      [/^low$/, () => target("red")],
-      [/^middle$/, () => target("green")],
-      ["highraw", [".target{color:blue;}"]],
+      [/^low:test$/, () => target("red")],
+      [/^middle:test$/, () => target("green")],
+      ["highraw:test", [".target{color:blue;}"]],
     ],
-    shortcuts: [["combo", "low highraw", { layer: "utilities" }]],
+    shortcuts: [["combo", "low:test highraw:test", { layer: "utilities" }]],
   });
 
-  const comboFirst = (await generator.generate(["combo", "middle"], { minify: true, preflights: false })).css;
-  const middleFirst = (await generator.generate(["middle", "combo"], { minify: true, preflights: false })).css;
+  const comboFirst = (await generator.generate(["combo", "middle:test"], { minify: true, preflights: false })).css;
+  const middleFirst = (await generator.generate(["middle:test", "combo"], { minify: true, preflights: false })).css;
 
   expect(comboFirst).toEqual(".target{color:red;}.target{color:green;}.target{color:blue;}");
   expect(middleFirst).toEqual(comboFirst);
@@ -1565,14 +1565,14 @@ test("shortcut declaration merging does not jump over an intermediate rule", asy
   ];
   const generator = await createGenerator({
     rules: [
-      [/^low$/, () => target("color", "red")],
-      [/^middle$/, () => target("color", "green")],
-      [/^high$/, () => target("background", "blue")],
+      [/^low:test$/, () => target("color", "red")],
+      [/^middle:test$/, () => target("color", "green")],
+      [/^high:test$/, () => target("background", "blue")],
     ],
-    shortcuts: [["combo", "low high", { layer: "utilities" }]],
+    shortcuts: [["combo", "low:test high:test", { layer: "utilities" }]],
   });
 
-  const result = await generator.generate(["combo", "middle"], { minify: true, preflights: false });
+  const result = await generator.generate(["combo", "middle:test"], { minify: true, preflights: false });
 
   expect(result.css).toEqual(".target{color:red;}.target{color:green;}.target{background:blue;}");
 });
@@ -1581,32 +1581,32 @@ test("shortcut declaration merging does not jump over an intermediate sort prior
   const generator = await createGenerator({
     rules: [
       [
-        /^(low|middle|high)$/,
+        /^(low|middle|high):test$/,
         ([value]) => [
           [symbols.selector, () => ".target"],
-          [symbols.sort, value === "low" ? 0 : value === "middle" ? 1 : 2],
-          [value === "high" ? "background" : "color", value === "low" ? "red" : value === "middle" ? "green" : "blue"],
+          [symbols.sort, value === "low:test" ? 0 : value === "middle:test" ? 1 : 2],
+          [value === "high:test" ? "background" : "color", value === "low:test" ? "red" : value === "middle:test" ? "green" : "blue"],
         ],
       ],
     ],
-    shortcuts: [["combo", "low high", { layer: "utilities" }]],
+    shortcuts: [["combo", "low:test high:test", { layer: "utilities" }]],
   });
 
-  const result = await generator.generate(["combo", "middle"], { minify: true, preflights: false });
+  const result = await generator.generate(["combo", "middle:test"], { minify: true, preflights: false });
 
   expect(result.css).toEqual(".target{color:red;}.target{color:green;}.target{background:blue;}");
 });
 
 test("shortcuts preserve postprocess output order", async () => {
   const generator = await createGenerator({
-    rules: [["base", { color: "initial" }]],
+    rules: [["base:test", { color: "initial" }]],
     postprocess: [
       (utility) => [
         { ...utility, selector: ".b.a", entries: [["color", "red"]] },
         { ...utility, selector: ".a.b", entries: [["color", "blue"]] },
       ],
     ],
-    shortcuts: [["combo", "base", { layer: "utilities" }]],
+    shortcuts: [["combo", "base:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1616,7 +1616,7 @@ test("shortcuts preserve postprocess output order", async () => {
 
 test("shortcuts do not merge a selector across an intervening overlapping selector", async () => {
   const generator = await createGenerator({
-    rules: [["base", { color: "initial" }]],
+    rules: [["base:test", { color: "initial" }]],
     postprocess: [
       (utility) => [
         { ...utility, selector: ".a.b", entries: [["color", "red"]] },
@@ -1624,7 +1624,7 @@ test("shortcuts do not merge a selector across an intervening overlapping select
         { ...utility, selector: ".a.b", entries: [["color", "green"]] },
       ],
     ],
-    shortcuts: [["combo", "base", { layer: "utilities" }]],
+    shortcuts: [["combo", "base:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1637,14 +1637,14 @@ test("shortcuts preserve inner array-return variant branch order", async () => {
     rules: [[/^tone:(red|blue)$/, ([, color]) => ({ color })]],
     variants: [
       (matcher) =>
-        matcher === "both"
+        matcher === "both:test"
           ? [
               { matcher: "tone:red", selector: () => ".b.a" },
               { matcher: "tone:blue", selector: () => ".a.b" },
             ]
           : undefined,
     ],
-    shortcuts: [["combo", "both", { layer: "utilities" }]],
+    shortcuts: [["combo", "both:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1654,8 +1654,8 @@ test("shortcuts preserve inner array-return variant branch order", async () => {
 
 test("every shortcut output uses the shortcut layer by default", async () => {
   const generator = await createGenerator({
-    rules: [[/^multi$/, () => [".combo{color:red;}", { color: "blue" }]]],
-    shortcuts: { combo: "multi" },
+    rules: [[/^multi:test$/, () => [".combo{color:red;}", { color: "blue" }]]],
+    shortcuts: { combo: "multi:test" },
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1666,10 +1666,10 @@ test("every shortcut output uses the shortcut layer by default", async () => {
 
 test("structured shortcut outputs retain shortcut sort metadata", async () => {
   const generator = await createGenerator({
-    rules: [[/^base$/, (_match, context) => ({ color: context.rawSelector })]],
+    rules: [[/^base:test$/, (_match, context) => ({ color: context.rawSelector })]],
     shortcuts: [
-      ["a", "base", { layer: "utilities", sort: 100 }],
-      ["b", "base", { layer: "utilities", sort: -100 }],
+      ["a", "base:test", { layer: "utilities", sort: 100 }],
+      ["b", "base:test", { layer: "utilities", sort: -100 }],
     ],
   });
 
@@ -1681,10 +1681,10 @@ test("structured shortcut outputs retain shortcut sort metadata", async () => {
 test("structured shortcut outputs retain shortcut noMerge metadata", async () => {
   const generator = await createGenerator({
     mergeSelectors: true,
-    rules: [["base", { color: "red" }, { noMerge: false }]],
+    rules: [["base:test", { color: "red" }, { noMerge: false }]],
     shortcuts: [
-      ["a", "base", { layer: "utilities", noMerge: true }],
-      ["b", "base", { layer: "utilities" }],
+      ["a", "base:test", { layer: "utilities", noMerge: true }],
+      ["b", "base:test", { layer: "utilities" }],
     ],
   });
 
@@ -1696,10 +1696,10 @@ test("structured shortcut outputs retain shortcut noMerge metadata", async () =>
 test("structured shortcut outputs retain rule noScope metadata", async () => {
   const generator = await createGenerator({
     rules: [
-      ["unscoped", { color: "red" }, { noScope: true }],
-      ["scoped", { background: "blue" }],
+      ["unscoped:test", { color: "red" }, { noScope: true }],
+      ["scoped:test", { background: "blue" }],
     ],
-    shortcuts: [["combo", "unscoped scoped", { layer: "utilities" }]],
+    shortcuts: [["combo", "unscoped:test scoped:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false, scope: "#app" });
@@ -1710,10 +1710,10 @@ test("structured shortcut outputs retain rule noScope metadata", async () => {
 test("shortcut buckets retain contributing rule priority", async () => {
   const generator = await createGenerator({
     rules: [
-      ["no", { color: "red" }, { noMerge: true }],
-      ["yes", { color: "blue" }],
+      ["no:test", { color: "red" }, { noMerge: true }],
+      ["yes:test", { color: "blue" }],
     ],
-    shortcuts: [["combo", "no yes", { layer: "utilities" }]],
+    shortcuts: [["combo", "no:test yes:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1724,8 +1724,8 @@ test("shortcut buckets retain contributing rule priority", async () => {
 test("top-level shortcut misses do not rematch an already normalized token", async () => {
   let variantCalls = 0;
   const generator = await createGenerator({
-    rules: [["plain", { color: "red" }]],
-    shortcuts: { alias: "plain" },
+    rules: [["plain:test", { color: "red" }]],
+    shortcuts: { alias: "plain:test" },
     variants: [
       {
         match() {
@@ -1736,7 +1736,7 @@ test("top-level shortcut misses do not rematch an already normalized token", asy
     ],
   });
 
-  const parsed = await generator.parseToken("plain");
+  const parsed = await generator.parseToken("plain:test");
 
   expect(parsed?.map((item) => item[2])).toEqual(["color:red;"]);
   expect(variantCalls).toEqual(1);
@@ -1744,8 +1744,8 @@ test("top-level shortcut misses do not rematch an already normalized token", asy
 
 test("recursive shortcuts still match variants inside an expansion", async () => {
   const generator = await createGenerator({
-    rules: [["plain", { color: "red" }]],
-    shortcuts: { inner: "plain", outer: "hover:inner" },
+    rules: [["plain:test", { color: "red" }]],
+    shortcuts: { inner: "plain:test", outer: "hover:inner" },
     variants: [
       (matcher) =>
         matcher.startsWith("hover:")
@@ -1792,8 +1792,9 @@ test("nested shortcuts retain every branch from array-return variants", async ()
 });
 
 test("nested shortcuts deduplicate equivalent string recursion before resolving branches", async () => {
+  let branchExpansions = 0;
   const generator = await createGenerator({
-    rules: [["plain", { color: "red" }]],
+    rules: [["plain:test", { color: "red" }]],
     variants: [
       {
         name: "branch",
@@ -1809,17 +1810,17 @@ test("nested shortcuts deduplicate equivalent string recursion before resolving 
       },
     ],
     shortcuts: [
-      ["leaf", "plain"],
+      ["leaf", "plain:test"],
+      [
+        /^plain:test@branch$/,
+        () => {
+          branchExpansions++;
+          return undefined;
+        },
+      ],
       ["outer", "leaf@branch"],
     ],
   });
-  let branchExpansions = 0;
-  const expandConfiguredExpansions = generator.expandConfiguredExpansions.bind(generator);
-  generator.expandConfiguredExpansions = async (...args) => {
-    if (args[0] === "plain@branch") branchExpansions++;
-    return expandConfiguredExpansions(...args);
-  };
-
   const result = await generator.generate("outer", { minify: true, preflights: false });
 
   expect(result.css).toEqual(".outer:focus,.outer:hover{color:red;}");
@@ -1833,15 +1834,15 @@ test("shortcut no-merge markers keep last-value and false-marker behavior", asyn
   const markedFalse: CSSEntries = [["color", "green"], shortcutNoMerge(false)];
   const generator = await createGenerator({
     rules: [
-      ["last-false", lastFalse],
-      ["last-true", lastTrue],
-      ["marked-false", markedFalse],
-      ["normal", { "background-color": "black" }],
+      ["last-false:test", lastFalse],
+      ["last-true:test", lastTrue],
+      ["marked-false:test", markedFalse],
+      ["normal:test", { "background-color": "black" }],
     ],
     shortcuts: {
-      falseLast: "last-false",
-      trueLast: "last-true",
-      falsePresent: "marked-false normal",
+      falseLast: "last-false:test",
+      trueLast: "last-true:test",
+      falsePresent: "marked-false:test normal:test",
     },
     variants: [
       (matcher) =>
@@ -1870,14 +1871,14 @@ test("shortcut declarations keep four-bucket order and maximum sort", async () =
     return entries;
   };
   const rules: Rule[] = [
-    ["merge-separate-1", utility("ms1", 1, true)],
-    ["no-merge-flatten-1", utility("nf1", 2, false), { noMerge: true }],
-    ["merge-flatten-1", utility("mf1", 3, false)],
-    ["no-merge-separate-1", utility("ns1", 4, true), { noMerge: true }],
-    ["merge-separate-2", utility("ms2", 5, true)],
-    ["no-merge-flatten-2", utility("nf2", 6, false), { noMerge: true }],
-    ["merge-flatten-2", utility("mf2", 7, false)],
-    ["no-merge-separate-2", utility("ns2", 8, true), { noMerge: true }],
+    ["merge-separate-1:test", utility("ms1", 1, true)],
+    ["no-merge-flatten-1:test", utility("nf1", 2, false), { noMerge: true }],
+    ["merge-flatten-1:test", utility("mf1", 3, false)],
+    ["no-merge-separate-1:test", utility("ns1", 4, true), { noMerge: true }],
+    ["merge-separate-2:test", utility("ms2", 5, true)],
+    ["no-merge-flatten-2:test", utility("nf2", 6, false), { noMerge: true }],
+    ["merge-flatten-2:test", utility("mf2", 7, false)],
+    ["no-merge-separate-2:test", utility("ns2", 8, true), { noMerge: true }],
   ];
   const generator = await createGenerator({ rules });
   const parent: VariantMatchedResult = ["combined", "combined", [], new Set()];
@@ -1912,8 +1913,8 @@ test("shortcut marker lookup does not materialize every declaration", async () =
     return entry;
   });
   const generator = await createGenerator({
-    rules: [["probe", entries]],
-    shortcuts: { shortcut: "probe" },
+    rules: [["probe:test", entries]],
+    shortcuts: { shortcut: "probe:test" },
   });
 
   await generator.generate("shortcut", { preflights: false, minify: true });
@@ -1942,10 +1943,10 @@ test("shortcut priority decomposition does not rematerialize declaration getters
   });
   const generator = await createGenerator({
     rules: [
-      ["color", [colorEntry]],
-      ["background", [backgroundEntry]],
+      ["color:test", [colorEntry]],
+      ["background:test", [backgroundEntry]],
     ],
-    shortcuts: [["combo", "color background", { layer: "utilities" }]],
+    shortcuts: [["combo", "color:test background:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate(["combo"], { minify: true, preflights: false });
@@ -1972,14 +1973,14 @@ test("generation keeps input order across async token completion", async () => {
     ],
     rules: [
       [
-        /^slow$/,
+        /^slow:test$/,
         async () => {
           await slowReady;
           return { color: "red" };
         },
       ],
       [
-        /^fast$/,
+        /^fast:test$/,
         () => {
           resumeSlow();
           return { color: "blue" };
@@ -1988,9 +1989,9 @@ test("generation keeps input order across async token completion", async () => {
     ],
   });
 
-  const result = await generator.generate(["slow", "fast"], { extendedInfo: true });
+  const result = await generator.generate(["slow:test", "fast:test"], { extendedInfo: true });
 
-  expect([...result.matched.keys()]).toEqual(["slow", "fast"]);
+  expect([...result.matched.keys()]).toEqual(["slow:test", "fast:test"]);
   expect(generatedBodies).toEqual(["color:red;", "color:blue;"]);
 });
 
@@ -2005,7 +2006,7 @@ test("preflight generated utilities keep input order across interleaved parents"
         },
       },
     ],
-    rules: [["value", { color: "red" }]],
+    rules: [["value:test", { color: "red" }]],
     variants: [
       (matcher) => {
         if (matcher.startsWith("first:")) return { matcher: matcher.slice("first:".length), parent: "@media one" };
@@ -2015,9 +2016,9 @@ test("preflight generated utilities keep input order across interleaved parents"
     ],
   });
 
-  await generator.generate(["first:value", "second:value", "third:value"]);
+  await generator.generate(["first:value:test", "second:value:test", "third:value:test"]);
 
-  expect(generatedSelectors).toEqual([".first\\:value", ".second\\:value", ".third\\:value"]);
+  expect(generatedSelectors).toEqual([".first\\:value\\:test", ".second\\:value\\:test", ".third\\:value\\:test"]);
 });
 
 test("preflights group by first-seen effective layer and route an empty layer to the default", async () => {
@@ -2142,9 +2143,9 @@ test("preflight grouping reads each configured layer once", async () => {
 test("token concurrency can be bounded without changing matched order", async () => {
   const generator = await createGenerator({
     rules: [
-      ["first", { color: "red" }],
-      ["second", { color: "green" }],
-      ["third", { color: "blue" }],
+      ["first:test", { color: "red" }],
+      ["second:test", { color: "green" }],
+      ["third:test", { color: "blue" }],
     ],
   });
   const parseToken = generator.parseToken.bind(generator);
@@ -2167,7 +2168,7 @@ test("token concurrency can be bounded without changing matched order", async ()
     return await parseToken(raw, alias);
   };
 
-  const pending = generator.generate(["first", "second", "third"], {
+  const pending = generator.generate(["first:test", "second:test", "third:test"], {
     extendedInfo: true,
     preflights: false,
     tokenConcurrency: 2,
@@ -2175,14 +2176,14 @@ test("token concurrency can be bounded without changing matched order", async ()
   await secondStarted;
   const initialWave = [...started];
 
-  releases.get("first")?.();
+  releases.get("first:test")?.();
   if (initialWave.length === 2) await thirdStarted;
-  releases.get("second")?.();
-  releases.get("third")?.();
+  releases.get("second:test")?.();
+  releases.get("third:test")?.();
 
   const result = await pending;
-  expect(initialWave).toEqual(["first", "second"]);
-  expect([...result.matched.keys()]).toEqual(["first", "second", "third"]);
+  expect(initialWave).toEqual(["first:test", "second:test"]);
+  expect([...result.matched.keys()]).toEqual(["first:test", "second:test", "third:test"]);
 });
 
 test("token concurrency cannot change parent ordering", async () => {
@@ -2190,30 +2191,30 @@ test("token concurrency cannot change parent ordering", async () => {
     createGenerator({
       rules: [
         [
-          /^slow$/,
+          /^slow:test$/,
           async () => {
             await Bun.sleep(5);
             return { color: "red" };
           },
         ],
-        ["fast", { color: "blue" }],
-        ["other", { color: "green" }],
+        ["fast:test", { color: "blue" }],
+        ["other:test", { color: "green" }],
       ],
       variants: [
         (matcher) => (matcher.startsWith("high:") ? { matcher: matcher.slice("high:".length), parent: ["@media same", 100] } : undefined),
         (matcher) => (matcher.startsWith("low:") ? { matcher: matcher.slice("low:".length), parent: ["@media same", -100] } : undefined),
-        (matcher) => (matcher.startsWith("neutral:") ? { matcher: matcher.slice("neutral:".length), parent: ["@media other", 0] } : undefined),
+        (matcher) => (matcher.startsWith("neutral:") ? { matcher: matcher.slice("neutral:".length), parent: ["@media other:test", 0] } : undefined),
       ],
     });
   const unbounded = await create();
   const bounded = await create();
-  const tokens = ["high:slow", "low:fast", "neutral:other"];
+  const tokens = ["high:slow", "low:fast:test", "neutral:other:test"];
 
   const unboundedCss = (await unbounded.generate(tokens, { minify: true, preflights: false })).css;
   const boundedCss = (await bounded.generate(tokens, { minify: true, preflights: false, tokenConcurrency: 1 })).css;
 
   expect(unboundedCss).toEqual(boundedCss);
-  expect(unboundedCss.indexOf("@media same")).toBeLessThan(unboundedCss.indexOf("@media other"));
+  expect(unboundedCss.indexOf("@media same")).toBeLessThan(unboundedCss.indexOf("@media other:test"));
 });
 
 test("token concurrency rejects non-positive and fractional limits", async () => {
@@ -2238,9 +2239,9 @@ test("token concurrency rejects non-positive and fractional limits", async () =>
 test("bounded token concurrency stops scheduling after a parse failure", async () => {
   const generator = await createGenerator({
     rules: [
-      ["failed", { color: "red" }],
-      ["slow", { color: "green" }],
-      ["after", { color: "blue" }],
+      ["failed:test", { color: "red" }],
+      ["slow:test", { color: "green" }],
+      ["after:test", { color: "blue" }],
     ],
   });
   const parseToken = generator.parseToken.bind(generator);
@@ -2252,17 +2253,17 @@ test("bounded token concurrency stops scheduling after a parse failure", async (
 
   generator.parseToken = async (raw, alias) => {
     started.push(raw);
-    if (raw === "failed") throw new Error("parse failed");
-    if (raw === "slow") await slow;
+    if (raw === "failed:test") throw new Error("parse failed:test");
+    if (raw === "slow:test") await slow;
     return await parseToken(raw, alias);
   };
 
-  await expect(generator.generate(["failed", "slow", "after"], { tokenConcurrency: 2 })).rejects.toThrow("parse failed");
-  expect(started).toEqual(["failed", "slow"]);
+  await expect(generator.generate(["failed:test", "slow:test", "after:test"], { tokenConcurrency: 2 })).rejects.toThrow("parse failed:test");
+  expect(started).toEqual(["failed:test", "slow:test"]);
 
   releaseSlow();
   await Bun.sleep(0);
-  expect(started).toEqual(["failed", "slow"]);
+  expect(started).toEqual(["failed:test", "slow:test"]);
 });
 
 test("scope placeholder detection is stable across repeated calls", () => {
@@ -2290,7 +2291,7 @@ test("scope applies to every top-level selector arm", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^foo$/,
+        /^foo:test$/,
         () =>
           [
             [symbols.selector, (selector: string) => `${selector},.global`],
@@ -2300,24 +2301,24 @@ test("scope applies to every top-level selector arm", async () => {
     ],
   });
 
-  const result = await generator.generate(["foo"], { minify: true, preflights: false, scope: "#app" });
+  const result = await generator.generate(["foo:test"], { minify: true, preflights: false, scope: "#app" });
 
-  expect(result.css).toEqual("#app .foo,#app .global{color:red;}");
+  expect(result.css).toEqual("#app .foo\\:test,#app .global{color:red;}");
 });
 
 test("scope lists target descendants in every scope without styling the scope roots", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
-  const result = await generator.generate(["foo"], { minify: true, preflights: false, scope: ".app-a, .app-b" });
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
+  const result = await generator.generate(["foo:test"], { minify: true, preflights: false, scope: ".app-a, .app-b" });
 
-  expect(result.css).toEqual(".app-a .foo,.app-b .foo{color:red;}");
+  expect(result.css).toEqual(".app-a .foo\\:test,.app-b .foo\\:test{color:red;}");
 });
 
 test("scope lists reject empty arms instead of emitting unscoped selectors", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
 
-  await expect(generator.generate(["foo"], { scope: ", .app" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
-  await expect(generator.generate(["foo"], { scope: ".app," })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
-  await expect(generator.generate(["foo"], { scope: ".app-a, , .app-b" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+  await expect(generator.generate(["foo:test"], { scope: ", .app" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+  await expect(generator.generate(["foo:test"], { scope: ".app," })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
+  await expect(generator.generate(["foo:test"], { scope: ".app-a, , .app-b" })).rejects.toThrow("[Teacss] scope selector list must not contain empty selectors");
 });
 
 test("scope lists reject whitespace-only and comment-only arms before lazy rendering", async () => {
@@ -2328,17 +2329,17 @@ test("scope lists reject whitespace-only and comment-only arms before lazy rende
 });
 
 test("an empty scope still disables scoping and comments on a real scope remain valid", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
 
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "" })).css).toEqual(".foo{color:red;}");
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "/* scope */ .app" })).css).toEqual("/* scope */ .app .foo{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: "" })).css).toEqual(".foo\\:test{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: "/* scope */ .app" })).css).toEqual("/* scope */ .app .foo\\:test{color:red;}");
 });
 
 test("scope lists compose with every selector arm and explicit scope placeholder", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^foo$/,
+        /^foo:test$/,
         () =>
           [
             [symbols.selector, () => ".global, .parent $$ .nested"],
@@ -2347,48 +2348,48 @@ test("scope lists compose with every selector arm and explicit scope placeholder
       ],
     ],
   });
-  const result = await generator.generate(["foo"], { minify: true, preflights: false, scope: ".app-a, #app-b" });
+  const result = await generator.generate(["foo:test"], { minify: true, preflights: false, scope: ".app-a, #app-b" });
 
   expect(result.css).toEqual(".app-a .global,#app-b .global,.parent .app-a .nested,.parent #app-b .nested{color:red;}");
 });
 
 test("scope lists keep functional, quoted, escaped, and commented commas intact", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
-  const result = await generator.generate(["foo"], {
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
+  const result = await generator.generate(["foo:test"], {
     minify: true,
     preflights: false,
     scope: ':is(.one,.two), [data-app="a,b"], .escaped\\,comma/* , */',
   });
 
-  expect(result.css).toEqual(':is(.one,.two) .foo,[data-app="a,b"] .foo,.escaped\\,comma/* , */ .foo{color:red;}');
+  expect(result.css).toEqual(':is(.one,.two) .foo\\:test,[data-app="a,b"] .foo\\:test,.escaped\\,comma/* , */ .foo\\:test{color:red;}');
 });
 
 test("scope lists preserve hexadecimal escape terminators before descendant selectors", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
 
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".\\31 , .other" })).css).toEqual(".\\31  .foo,.other .foo{color:red;}");
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".\\000031\r\n, .other" })).css).toEqual(".\\000031\r\n .foo,.other .foo{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: ".\\31 , .other" })).css).toEqual(".\\31  .foo\\:test,.other .foo\\:test{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: ".\\000031\r\n, .other" })).css).toEqual(".\\000031\r\n .foo\\:test,.other .foo\\:test{color:red;}");
 });
 
 test("scope lists distinguish escaped trailing whitespace from ordinary padding", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
 
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "#app\\ , .other" })).css).toEqual("#app\\  .foo,.other .foo{color:red;}");
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".path\\\\ , .other" })).css).toEqual(".path\\\\ .foo,.other .foo{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: "#app\\ , .other" })).css).toEqual("#app\\  .foo\\:test,.other .foo\\:test{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: ".path\\\\ , .other" })).css).toEqual(".path\\\\ .foo\\:test,.other .foo\\:test{color:red;}");
 });
 
 test("selector arms preserve non-ASCII identifier characters that JavaScript trims", async () => {
-  const generator = await createGenerator({ rules: [["foo", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["foo:test", { color: "red" }]] });
 
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: ".app\u00a0, .other" })).css).toEqual(".app\u00a0 .foo,.other .foo{color:red;}");
-  expect((await generator.generate(["foo"], { minify: true, preflights: false, scope: "\u00a0" })).css).toEqual("\u00a0 .foo{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: ".app\u00a0, .other" })).css).toEqual(".app  .foo\\:test,.other .foo\\:test{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false, scope: "\u00a0" })).css).toEqual("  .foo\\:test{color:red;}");
 });
 
 test("generated selector lists preserve escaped whitespace and non-ASCII endings", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^foo$/,
+        /^foo:test$/,
         () =>
           [
             [symbols.selector, () => "#target\\ , .other\u00a0"],
@@ -2398,14 +2399,14 @@ test("generated selector lists preserve escaped whitespace and non-ASCII endings
     ],
   });
 
-  expect((await generator.generate(["foo"], { minify: true, preflights: false })).css).toEqual("#target\\ ,.other\u00a0{color:red;}");
+  expect((await generator.generate(["foo:test"], { minify: true, preflights: false })).css).toEqual("#target\\ ,.other\u00a0{color:red;}");
 });
 
 test("scope resolves a placeholder at the start of each selector arm", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^foo$/,
+        /^foo:test$/,
         () =>
           [
             [symbols.selector, () => ".global, $$ .nested"],
@@ -2415,7 +2416,7 @@ test("scope resolves a placeholder at the start of each selector arm", async () 
     ],
   });
 
-  const result = await generator.generate(["foo"], { minify: true, preflights: false, scope: "#app" });
+  const result = await generator.generate(["foo:test"], { minify: true, preflights: false, scope: "#app" });
 
   expect(result.css).toEqual("#app .global,#app .nested{color:red;}");
 });
@@ -2424,7 +2425,7 @@ test("scope placeholders ignore quoted and commented selector contents", async (
   const generator = await createGenerator({
     rules: [
       [
-        /^quoted$/,
+        /^quoted:test$/,
         () =>
           [
             [symbols.selector, () => '[data-value=" $$ "]/* $$ */'],
@@ -2434,8 +2435,8 @@ test("scope placeholders ignore quoted and commented selector contents", async (
     ],
   });
 
-  const unscoped = await generator.generate(["quoted"], { minify: true, preflights: false });
-  const scoped = await generator.generate(["quoted"], { minify: true, preflights: false, scope: "#app" });
+  const unscoped = await generator.generate(["quoted:test"], { minify: true, preflights: false });
+  const scoped = await generator.generate(["quoted:test"], { minify: true, preflights: false, scope: "#app" });
 
   expect(unscoped.css).toEqual('[data-value=" $$ "]/* $$ */{color:red;}');
   expect(scoped.css).toEqual('#app [data-value=" $$ "]/* $$ */{color:red;}');
@@ -2443,7 +2444,7 @@ test("scope placeholders ignore quoted and commented selector contents", async (
 
 test("constructCSS nests composed parents without emitting the internal delimiter", async () => {
   const generator = await createGenerator({
-    rules: [[/^custom$/, (_match, context) => context.constructCSS({ color: "red" })]],
+    rules: [[/^custom:test$/, (_match, context) => context.constructCSS({ color: "red" })]],
     variants: [
       (matcher) =>
         matcher.endsWith("@nested")
@@ -2455,21 +2456,21 @@ test("constructCSS nests composed parents without emitting the internal delimite
     ],
   });
 
-  const result = await generator.generate(["custom@nested"], { minify: true, preflights: false });
+  const result = await generator.generate(["custom:test@nested"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@media (min-width:1px){@supports (display:grid){.custom\\@nested{color:red;}}}");
+  expect(result.css).toEqual("@media (min-width:1px){@supports (display:grid){.custom\\:test\\@nested{color:red;}}}");
 });
 
 test("constructCSS ignores structured results without declarations", async () => {
   const generator = await createGenerator({
     rules: [
-      [/^empty-object$/, (_match, context) => context.constructCSS({})],
-      [/^undefined-entry$/, (_match, context) => context.constructCSS([["color", undefined]])],
+      [/^empty-object:test$/, (_match, context) => context.constructCSS({})],
+      [/^undefined-entry:test$/, (_match, context) => context.constructCSS([["color", undefined]])],
     ],
   });
 
-  const emptyObject = await generator.generate(["empty-object"], { minify: true, preflights: false });
-  const undefinedEntry = await generator.generate(["undefined-entry"], { minify: true, preflights: false });
+  const emptyObject = await generator.generate(["empty-object:test"], { minify: true, preflights: false });
+  const undefinedEntry = await generator.generate(["undefined-entry:test"], { minify: true, preflights: false });
 
   expect(emptyObject.css).toEqual("");
   expect(emptyObject.matched).toEqual(new Set());
@@ -2479,8 +2480,8 @@ test("constructCSS ignores structured results without declarations", async () =>
 
 test("constructCSS uses the utility condition inside a shortcut", async () => {
   const generator = await createGenerator({
-    rules: [[/^custom$/, (_match, context) => context.constructCSS({ color: "red" })]],
-    shortcuts: { combo: "custom@hover" },
+    rules: [[/^custom:test$/, (_match, context) => context.constructCSS({ color: "red" })]],
+    shortcuts: { combo: "custom:test@hover" },
     variants: [
       (matcher) =>
         matcher.endsWith("@hover")
@@ -2499,18 +2500,18 @@ test("constructCSS uses the utility condition inside a shortcut", async () => {
 
 test("constructCSS retains parent metadata for deterministic block ordering", async () => {
   const generator = await createGenerator({
-    rules: [[/^custom$/, (_match, context) => context.constructCSS({ color: "red" })]],
+    rules: [[/^custom:test$/, (_match, context) => context.constructCSS({ color: "red" })]],
     variants: [(matcher) => (matcher.endsWith("@small") ? { matcher: matcher.slice(0, -"@small".length), parent: "@media (min-width: 900px)" } : undefined), (matcher) => (matcher.endsWith("@large") ? { matcher: matcher.slice(0, -"@large".length), parent: "@media (min-width: 1000px)" } : undefined)],
   });
 
-  const result = await generator.generate(["custom@large", "custom@small"], { minify: true, preflights: false });
+  const result = await generator.generate(["custom:test@large", "custom:test@small"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@media (min-width: 900px){.custom\\@small{color:red;}}@media (min-width: 1000px){.custom\\@large{color:red;}}");
+  expect(result.css).toEqual("@media (min-width: 900px){.custom\\:test\\@small{color:red;}}@media (min-width: 1000px){.custom\\:test\\@large{color:red;}}");
 });
 
 test("constructCSS retains variant layer and sort metadata", async () => {
   const generator = await createGenerator({
-    rules: [[/^custom$/, (_match, context) => context.constructCSS({ color: "red" })]],
+    rules: [[/^custom:test$/, (_match, context) => context.constructCSS({ color: "red" })]],
     variants: [
       (matcher) =>
         matcher.endsWith("@special")
@@ -2523,7 +2524,7 @@ test("constructCSS retains variant layer and sort metadata", async () => {
     ],
   });
 
-  const parsed = await generator.parseToken("custom@special");
+  const parsed = await generator.parseToken("custom:test@special");
 
   expect(parsed?.map((utility) => [utility[4]?.layer, utility[4]?.sort])).toEqual([["special", 99]]);
 });
@@ -2532,7 +2533,7 @@ test("constructCSS keeps metadata for identical rendered results in call order",
   const generator = await createGenerator({
     rules: [
       [
-        /^custom$/,
+        /^custom:test$/,
         (_match, context) => [
           context.constructCSS([["color", "red"]]),
           context.constructCSS([
@@ -2545,7 +2546,7 @@ test("constructCSS keeps metadata for identical rendered results in call order",
     postprocess: [(utility) => ({ ...utility, layer: utility.entries.length === 1 ? "first" : "second" })],
   });
 
-  const parsed = await generator.parseToken("custom");
+  const parsed = await generator.parseToken("custom:test");
 
   expect(parsed?.map((utility) => utility[4]?.layer)).toEqual(["first", "second"]);
 });
@@ -2554,7 +2555,7 @@ test("a discarded constructCSS result cannot donate metadata to a returned dupli
   const generator = await createGenerator({
     rules: [
       [
-        /^custom$/,
+        /^custom:test$/,
         (_match, context) => {
           context.constructCSS([["color", "red"]]);
           return context.constructCSS([
@@ -2567,7 +2568,7 @@ test("a discarded constructCSS result cannot donate metadata to a returned dupli
     postprocess: [(utility) => ({ ...utility, layer: utility.entries.length === 1 ? "discarded" : "returned" })],
   });
 
-  const parsed = await generator.parseToken("custom");
+  const parsed = await generator.parseToken("custom:test");
 
   expect(parsed?.map((utility) => utility[4]?.layer)).toEqual(["returned"]);
 });
@@ -2576,7 +2577,7 @@ test("constructCSS duplicate metadata survives a shortcut outer variant", async 
   const generator = await createGenerator({
     rules: [
       [
-        /^custom$/,
+        /^custom:test$/,
         (_match, context) => [
           context.constructCSS([["color", "red"]]),
           context.constructCSS([
@@ -2586,7 +2587,7 @@ test("constructCSS duplicate metadata survives a shortcut outer variant", async 
         ],
       ],
     ],
-    shortcuts: { combo: "custom" },
+    shortcuts: { combo: "custom:test" },
     variants: [
       (matcher) =>
         matcher.endsWith("@hover")
@@ -2607,17 +2608,17 @@ test("constructCSS duplicate metadata survives a shortcut outer variant", async 
 
 test("constructCSS honors the generation scope", async () => {
   const generator = await createGenerator({
-    rules: [[/^custom$/, (_match, context) => context.constructCSS({ color: "red" })]],
+    rules: [[/^custom:test$/, (_match, context) => context.constructCSS({ color: "red" })]],
   });
 
-  const result = await generator.generate(["custom"], { minify: true, preflights: false, scope: "#app" });
+  const result = await generator.generate(["custom:test"], { minify: true, preflights: false, scope: "#app" });
 
-  expect(result.css).toEqual("#app .custom{color:red;}");
+  expect(result.css).toEqual("#app .custom\\:test{color:red;}");
 });
 
 test("constructCSS scopes every top-level selector arm", async () => {
   const generator = await createGenerator({
-    rules: [[/^custom$/, (_match, context) => context.constructCSS({ color: "red" })]],
+    rules: [[/^custom:test$/, (_match, context) => context.constructCSS({ color: "red" })]],
     variants: [
       (matcher) =>
         matcher.endsWith("@multi")
@@ -2629,9 +2630,9 @@ test("constructCSS scopes every top-level selector arm", async () => {
     ],
   });
 
-  const result = await generator.generate(["custom@multi"], { minify: true, preflights: false, scope: "#app" });
+  const result = await generator.generate(["custom:test@multi"], { minify: true, preflights: false, scope: "#app" });
 
-  expect(result.css).toEqual("#app .custom\\@multi,#app .global{color:red;}");
+  expect(result.css).toEqual("#app .custom\\:test\\@multi,#app .global{color:red;}");
 });
 
 test("global blocklist regexes match every token independently", async () => {
@@ -2690,7 +2691,7 @@ test("a read-only stateful RegExp keeps its custom exec semantics", async () => 
   const matcher = /^never$/g;
   Object.defineProperty(matcher, "exec", {
     configurable: true,
-    value: (input: string) => /^probe$/.exec(input),
+    value: (input: string) => /^probe:test$/.exec(input),
     writable: true,
   });
   Object.defineProperty(matcher, "lastIndex", { writable: false });
@@ -2698,9 +2699,9 @@ test("a read-only stateful RegExp keeps its custom exec semantics", async () => 
     rules: [[matcher, () => ({ color: "red" })]],
   });
 
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".probe{color:red;}");
+  expect(result.css).toEqual(".probe\\:test{color:red;}");
 });
 
 test("a read-only stateful RegExp ignores shadow source and flags properties", async () => {
@@ -2753,7 +2754,7 @@ test("global dynamic shortcut regexes retain capture groups", async () => {
 
 test("zero sort and parent order values override earlier variant handlers", async () => {
   const generator = await createGenerator({
-    rules: [["value", { color: "red" }]],
+    rules: [["value:test", { color: "red" }]],
     variants: [
       (matcher) =>
         matcher.startsWith("first:")
@@ -2776,7 +2777,7 @@ test("zero sort and parent order values override earlier variant handlers", asyn
     ],
   });
 
-  const parsed = await generator.parseToken("first:second:value");
+  const parsed = await generator.parseToken("first:second:value:test");
 
   expect(parsed?.[0][4]?.sort).toEqual(0);
   expect(generator.parentOrders.get("@media second")).toEqual(0);
@@ -2828,11 +2829,11 @@ test("in-flight token parsing cannot restore results from an older config", asyn
 });
 
 test("generated results retain the config used to create them", async () => {
-  const firstRule: Rule = ["stable-a", { color: "red" }];
-  const secondRule: Rule = ["stable-b", { color: "red" }];
+  const firstRule: Rule = ["stable-a:test", { color: "red" }];
+  const secondRule: Rule = ["stable-b:test", { color: "red" }];
   const generator = await createGenerator({ rules: [firstRule, secondRule] });
-  const expected = (await generator.generate(["stable-a", "stable-b"], { preflights: false })).css;
-  const delayed = await generator.generate(["stable-a", "stable-b"], { preflights: false });
+  const expected = (await generator.generate(["stable-a:test", "stable-b:test"], { preflights: false })).css;
+  const delayed = await generator.generate(["stable-a:test", "stable-b:test"], { preflights: false });
 
   await generator.setConfig({
     mergeSelectors: false,
@@ -2846,68 +2847,68 @@ test("selector merging keeps the earliest rule position and excludes no-merge ru
   const noMergeBody: CSSObjectInput = { color: "red", [symbols.noMerge]: true };
   const generator = await createGenerator({
     rules: [
-      ["first", { color: "red" }],
-      ["no-merge", noMergeBody],
-      ["second", { color: "red" }],
-      ["third", { color: "red" }],
+      ["first:test", { color: "red" }],
+      ["no-merge:test", noMergeBody],
+      ["second:test", { color: "red" }],
+      ["third:test", { color: "red" }],
     ],
   });
 
-  const result = await generator.generate(["third", "no-merge", "first", "second"], { preflights: false });
+  const result = await generator.generate(["third:test", "no-merge:test", "first:test", "second:test"], { preflights: false });
 
-  expect(result.css).toEqual("/* layer: utilities */\n.first,\n.second,\n.third{color:red;}\n.no-merge{color:red;}");
+  expect(result.css).toEqual("/* layer: utilities */\n.first\\:test,\n.second\\:test,\n.third\\:test{color:red;}\n.no-merge\\:test{color:red;}");
 });
 
 test("selector merging does not cross a conflicting rule body", async () => {
   const generator = await createGenerator({
     rules: [
-      ["red-first", { color: "red" }],
-      ["blue", { color: "blue" }],
-      ["red-last", { color: "red" }],
+      ["red-first:test", { color: "red" }],
+      ["blue:test", { color: "blue" }],
+      ["red-last:test", { color: "red" }],
     ],
   });
 
-  const result = await generator.generate(["red-first", "blue", "red-last"], { minify: true, preflights: false });
+  const result = await generator.generate(["red-first:test", "blue:test", "red-last:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".red-first{color:red;}.blue{color:blue;}.red-last{color:red;}");
+  expect(result.css).toEqual(".red-first\\:test{color:red;}.blue\\:test{color:blue;}.red-last\\:test{color:red;}");
 });
 
 test("selector merging does not consume raw CSS with an identical body", async () => {
   const generator = await createGenerator({
     rules: [
-      ["normal", { color: "red" }],
-      [/^raw$/, () => "color:red;"],
+      ["normal:test", { color: "red" }],
+      [/^raw:test$/, () => "color:red;"],
     ],
   });
 
-  const result = await generator.generate(["normal", "raw"], { preflights: false, minify: true });
+  const result = await generator.generate(["normal:test", "raw:test"], { preflights: false, minify: true });
 
-  expect(result.css).toEqual(".normal{color:red;}color:red;");
+  expect(result.css).toEqual(".normal\\:test{color:red;}color:red;");
 });
 
 test("duplicate rendered lines retain their last source position", async () => {
   const generator = await createGenerator({
     rules: [
-      ["normal", { color: "red" }],
-      ["middle", { color: "blue" }],
-      [/^raw-selector$/, () => ".normal{color:red;}"],
+      ["normal:test", { color: "red" }],
+      ["middle:test", { color: "blue" }],
+      [/^raw-selector:test$/, () => ".normal\\:test{color:red;}"],
     ],
   });
 
-  const result = await generator.generate(["normal", "middle", "raw-selector"], { minify: true, preflights: false });
+  const result = await generator.generate(["normal:test", "middle:test", "raw-selector:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".middle{color:blue;}.normal{color:red;}");
+  expect(result.css).toEqual(".middle\\:test{color:blue;}.normal\\:test{color:red;}");
 });
 
 test("selector merging deduplicates lines with different selector-body boundaries", async () => {
   const generator = await createGenerator({
     rules: [
-      ["first", [{ [symbols.selector]: () => ".a", [symbols.body]: "color:red}.b{color:blue;" }]],
-      ["second", [{ [symbols.selector]: () => ".a{color:red}.b", [symbols.body]: "color:blue;" }]],
+      ["first:test", [{ [symbols.selector]: () => ".a", [symbols.body]: "color:red}.b{color:blue;" }]],
+      ["second:test", [{ [symbols.selector]: () => ".a{color:red}.b", [symbols.body]: "color:blue;" }]],
     ],
   });
 
-  const result = await generator.generate(["first", "second"], { minify: true, preflights: false });
+  const result = await generator.generate(["first:test", "second:test"], { minify: true, preflights: false });
 
   expect(result.css).toEqual(".a{color:red}.b{color:blue;}");
 });
@@ -2924,19 +2925,19 @@ test("selector merging omits empty selectors", async () => {
 
 test("an empty selector never falls through as raw top-level declarations", async () => {
   const cachedGenerator = await createGenerator();
-  cachedGenerator.cache.set("empty-selector", [[0, "", "color:red;", undefined, undefined, undefined, undefined]]);
+  cachedGenerator.cache.set("empty-selector:test", [[0, "", "color:red;", undefined, undefined, undefined, undefined]]);
   const processedGenerator = await createGenerator({
-    rules: [["empty-selector", { color: "red" }]],
+    rules: [["empty-selector:test", { color: "red" }]],
     postprocess: [(utility) => ({ ...utility, selector: "" })],
   });
 
-  const cached = await cachedGenerator.generate(["empty-selector"], { minify: true, preflights: false });
-  const processed = await processedGenerator.generate(["empty-selector"], { minify: true, preflights: false });
+  const cached = await cachedGenerator.generate(["empty-selector:test"], { minify: true, preflights: false });
+  const processed = await processedGenerator.generate(["empty-selector:test"], { minify: true, preflights: false });
 
   expect(cached.css).toEqual("");
-  expect(cached.matched).toEqual(new Set(["empty-selector"]));
+  expect(cached.matched).toEqual(new Set(["empty-selector:test"]));
   expect(processed.css).toEqual("");
-  expect(processed.matched).toEqual(new Set(["empty-selector"]));
+  expect(processed.matched).toEqual(new Set(["empty-selector:test"]));
 });
 
 test("CSS materialization partitions cached utilities by layer once", async () => {
@@ -3085,7 +3086,7 @@ test("CSS materialization snapshots each metadata descriptor once", async () => 
 });
 
 test("generated results retain their resolved parent ordering", async () => {
-  const rule: Rule = ["stable", { color: "red" }];
+  const rule: Rule = ["stable:test", { color: "red" }];
   const generator = await createGenerator({
     rules: [rule],
     variants: [
@@ -3105,8 +3106,8 @@ test("generated results retain their resolved parent ordering", async () => {
           : undefined,
     ],
   });
-  const expected = (await generator.generate(["first:stable", "second:stable"], { preflights: false })).css;
-  const delayed = await generator.generate(["first:stable", "second:stable"], { preflights: false });
+  const expected = (await generator.generate(["first:stable:test", "second:stable:test"], { preflights: false })).css;
+  const delayed = await generator.generate(["first:stable:test", "second:stable:test"], { preflights: false });
 
   await generator.setConfig({ rules: [rule] });
 
@@ -3124,7 +3125,7 @@ test("parent blocks keep explicit, numeric media-width, and lexical ordering", a
     "ordered-last": ["@media (min-width: 1px)", 100],
   };
   const generator = await createGenerator({
-    rules: [["stable", { color: "red" }]],
+    rules: [["stable:test", { color: "red" }]],
     variants: [
       (matcher) => {
         const separator = matcher.indexOf(":");
@@ -3134,7 +3135,7 @@ test("parent blocks keep explicit, numeric media-width, and lexical ordering", a
     ],
   });
 
-  const result = await generator.generate(["supports-b:stable", "min-rem:stable", "max-narrow:stable", "ordered-last:stable", "min-px:stable", "max-wide:stable", "supports-a:stable"], {
+  const result = await generator.generate(["supports-b:stable:test", "min-rem:stable:test", "max-narrow:stable:test", "ordered-last:stable:test", "min-px:stable:test", "max-wide:stable:test", "supports-a:stable:test"], {
     preflights: false,
     minify: true,
   });
@@ -3157,7 +3158,7 @@ test("parent block order does not depend on the order tokens arrive in", async (
   };
   const build = async () =>
     createGenerator({
-      rules: [["stable", { color: "red" }]],
+      rules: [["stable:test", { color: "red" }]],
       variants: [
         (matcher) => {
           const separator = matcher.indexOf(":");
@@ -3167,7 +3168,7 @@ test("parent block order does not depend on the order tokens arrive in", async (
       ],
     });
 
-  const tokens = Object.keys(parents).map((name) => `${name}:stable`);
+  const tokens = Object.keys(parents).map((name) => `${name}:stable:test`);
   const emit = async (list: string[]) => (await (await build()).generate(new Set(list), { preflights: false, minify: true })).css;
 
   // A width query cannot be compared to a non-width parent numerically, so it
@@ -3193,7 +3194,7 @@ test("a malformed media width keeps parent order independent of token order", as
   };
   const build = async () =>
     createGenerator({
-      rules: [["stable", { color: "red" }]],
+      rules: [["stable:test", { color: "red" }]],
       variants: [
         (matcher) => {
           const separator = matcher.indexOf(":");
@@ -3203,7 +3204,7 @@ test("a malformed media width keeps parent order independent of token order", as
       ],
     });
 
-  const tokens = Object.keys(parents).map((name) => `${name}:stable`);
+  const tokens = Object.keys(parents).map((name) => `${name}:stable:test`);
   const emit = async (list: string[]) => (await (await build()).generate(new Set(list), { preflights: false, minify: true })).css;
 
   // `([\d.]+)` also matches `..`, so the key used to come back `NaN`. `ka - kb` is
@@ -3329,14 +3330,14 @@ test("media width ordering does not read bounds or negation from quoted feature 
 test("commented media queries preserve the generated mobile-first cascade in either input order", async () => {
   const generator = await createGenerator({
     rules: [
-      ["small", { color: "red" }],
-      ["large", { color: "blue" }],
+      ["small:test", { color: "red" }],
+      ["large:test", { color: "blue" }],
     ],
-    variants: [(matcher) => ({ matcher, parent: matcher === "small" ? "@media /* (min-width: 9999px) */ (min-width: 100px)" : "@media (min-width: 900px)" })],
+    variants: [(matcher) => ({ matcher, parent: matcher === "small:test" ? "@media /* (min-width: 9999px) */ (min-width: 100px)" : "@media (min-width: 900px)" })],
   });
-  const expected = "@media /* (min-width: 9999px) */ (min-width: 100px){.small{color:red;}}@media (min-width: 900px){.large{color:blue;}}";
-  expect((await generator.generate(["small", "large"], { preflights: false, minify: true })).css).toEqual(expected);
-  expect((await generator.generate(["large", "small"], { preflights: false, minify: true })).css).toEqual(expected);
+  const expected = "@media /* (min-width: 9999px) */ (min-width: 100px){.small\\:test{color:red;}}@media (min-width: 900px){.large\\:test{color:blue;}}";
+  expect((await generator.generate(["small:test", "large:test"], { preflights: false, minify: true })).css).toEqual(expected);
+  expect((await generator.generate(["large:test", "small:test"], { preflights: false, minify: true })).css).toEqual(expected);
 });
 
 test("comparableWidth refuses a value that is not a length", () => {
@@ -3353,11 +3354,11 @@ test("comparableWidth refuses a value that is not a length", () => {
 
 test("media parent ordering is ASCII case-insensitive", async () => {
   const generator = await createGenerator({
-    rules: [["stable", { color: "red" }]],
+    rules: [["stable:test", { color: "red" }]],
     variants: [(matcher) => (matcher.startsWith("small:") ? { matcher: matcher.slice("small:".length), parent: "@MEDIA (MIN-WIDTH: 900PX)" } : undefined), (matcher) => (matcher.startsWith("large:") ? { matcher: matcher.slice("large:".length), parent: "@MEDIA (MIN-WIDTH: 1000PX)" } : undefined)],
   });
 
-  const result = await generator.generate(["large:stable", "small:stable"], { preflights: false, minify: true });
+  const result = await generator.generate(["large:stable:test", "small:stable:test"], { preflights: false, minify: true });
 
   expect(result.css.indexOf("@MEDIA (MIN-WIDTH: 900PX)") < result.css.indexOf("@MEDIA (MIN-WIDTH: 1000PX)")).toEqual(true);
 });
@@ -3366,24 +3367,24 @@ test("conflicting explicit orders for one parent do not depend on token order", 
   const create = () =>
     createGenerator({
       rules: [
-        ["first", { color: "red" }],
-        ["second", { color: "blue" }],
-        ["other", { color: "green" }],
+        ["first:test", { color: "red" }],
+        ["second:test", { color: "blue" }],
+        ["other:test", { color: "green" }],
       ],
       variants: [
         (matcher) => (matcher.startsWith("high:") ? { matcher: matcher.slice("high:".length), parent: ["@media same", 100] } : undefined),
         (matcher) => (matcher.startsWith("low:") ? { matcher: matcher.slice("low:".length), parent: ["@media same", -100] } : undefined),
-        (matcher) => (matcher.startsWith("neutral:") ? { matcher: matcher.slice("neutral:".length), parent: ["@media other", 0] } : undefined),
+        (matcher) => (matcher.startsWith("neutral:") ? { matcher: matcher.slice("neutral:".length), parent: ["@media other:test", 0] } : undefined),
       ],
     });
   const highFirst = await create();
   const lowFirst = await create();
 
-  const highFirstCss = (await highFirst.generate(["high:first", "low:second", "neutral:other"], { minify: true, preflights: false })).css;
-  const lowFirstCss = (await lowFirst.generate(["low:second", "high:first", "neutral:other"], { minify: true, preflights: false })).css;
+  const highFirstCss = (await highFirst.generate(["high:first:test", "low:second:test", "neutral:other:test"], { minify: true, preflights: false })).css;
+  const lowFirstCss = (await lowFirst.generate(["low:second:test", "high:first:test", "neutral:other:test"], { minify: true, preflights: false })).css;
 
-  expect(highFirstCss.indexOf("@media same") < highFirstCss.indexOf("@media other")).toEqual(true);
-  expect(lowFirstCss.indexOf("@media same") < lowFirstCss.indexOf("@media other")).toEqual(true);
+  expect(highFirstCss.indexOf("@media same") < highFirstCss.indexOf("@media other:test")).toEqual(true);
+  expect(lowFirstCss.indexOf("@media same") < lowFirstCss.indexOf("@media other:test")).toEqual(true);
 });
 
 test("generation retries when the config changes during an async phase", async () => {
@@ -3405,12 +3406,12 @@ test("generation retries when the config changes during an async phase", async (
         },
       },
     ],
-    rules: [["changing", { color: "red" }]],
+    rules: [["changing:test", { color: "red" }]],
   });
 
-  const pending = generator.generate(["changing"]);
+  const pending = generator.generate(["changing:test"]);
   await started;
-  await generator.setConfig({ rules: [["changing", { color: "blue" }]] });
+  await generator.setConfig({ rules: [["changing:test", { color: "blue" }]] });
   resume();
 
   const result = await pending;
@@ -3431,7 +3432,7 @@ test("generation retries when an old async rule fails after a config change", as
   const generator = await createGenerator({
     rules: [
       [
-        /^changing$/,
+        /^changing:test$/,
         async () => {
           markStarted();
           await paused;
@@ -3441,12 +3442,12 @@ test("generation retries when an old async rule fails after a config change", as
     ],
   });
 
-  const pending = generator.generate(["changing"], { minify: true, preflights: false });
+  const pending = generator.generate(["changing:test"], { minify: true, preflights: false });
   await started;
-  await generator.setConfig({ rules: [["changing", { color: "blue" }]] });
+  await generator.setConfig({ rules: [["changing:test", { color: "blue" }]] });
   resume();
 
-  expect((await pending).css).toEqual(".changing{color:blue;}");
+  expect((await pending).css).toEqual(".changing\\:test{color:blue;}");
 });
 
 test("direct token parsing retries when an old async rule fails after a config change", async () => {
@@ -3461,7 +3462,7 @@ test("direct token parsing retries when an old async rule fails after a config c
   const generator = await createGenerator({
     rules: [
       [
-        /^changing$/,
+        /^changing:test$/,
         async () => {
           markStarted();
           await paused;
@@ -3471,9 +3472,9 @@ test("direct token parsing retries when an old async rule fails after a config c
     ],
   });
 
-  const pending = generator.parseToken("changing");
+  const pending = generator.parseToken("changing:test");
   await started;
-  await generator.setConfig({ rules: [["changing", { color: "blue" }]] });
+  await generator.setConfig({ rules: [["changing:test", { color: "blue" }]] });
   resume();
 
   expect((await pending)?.map((utility) => utility[2])).toEqual(["color:blue;"]);
@@ -3506,12 +3507,12 @@ test("generation retries when an old async extractor fails after a config change
   await started;
   await generator.setConfig({
     extractorDefault: false,
-    extractors: [{ name: "current", extract: () => ["changing"] }],
-    rules: [["changing", { color: "blue" }]],
+    extractors: [{ name: "current", extract: () => ["changing:test"] }],
+    rules: [["changing:test", { color: "blue" }]],
   });
   resume();
 
-  expect((await pending).css).toEqual(".changing{color:blue;}");
+  expect((await pending).css).toEqual(".changing\\:test{color:blue;}");
 });
 
 test("generation retries when an old async preflight fails after a config change", async () => {
@@ -3533,15 +3534,15 @@ test("generation retries when an old async preflight fails after a config change
         },
       },
     ],
-    rules: [["changing", { color: "red" }]],
+    rules: [["changing:test", { color: "red" }]],
   });
 
-  const pending = generator.generate(["changing"], { minify: true });
+  const pending = generator.generate(["changing:test"], { minify: true });
   await started;
-  await generator.setConfig({ rules: [["changing", { color: "blue" }]] });
+  await generator.setConfig({ rules: [["changing:test", { color: "blue" }]] });
   resume();
 
-  expect((await pending).css).toEqual(".changing{color:blue;}");
+  expect((await pending).css).toEqual(".changing\\:test{color:blue;}");
 });
 
 test("a stale synchronous preprocessor cannot poison the new config cache", async () => {
@@ -3552,16 +3553,16 @@ test("a stale synchronous preprocessor cannot poison the new config cache", asyn
       generator.commitConfig(prepared);
       return undefined;
     },
-    rules: [["changing", { color: "red" }]],
+    rules: [["changing:test", { color: "red" }]],
   });
   prepared = await generator.prepareConfig({
-    rules: [["changing", { color: "blue" }]],
+    rules: [["changing:test", { color: "blue" }]],
   });
 
-  const result = await generator.generate(["changing"], { minify: true, preflights: false });
+  const result = await generator.generate(["changing:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".changing{color:blue;}");
-  expect(generator.blocked.has("changing")).toEqual(false);
+  expect(result.css).toEqual(".changing\\:test{color:blue;}");
+  expect(generator.blocked.has("changing:test")).toEqual(false);
 });
 
 test("direct token parsing retries when a stale preprocessor commits and throws", async () => {
@@ -3572,13 +3573,13 @@ test("direct token parsing retries when a stale preprocessor commits and throws"
       generator.commitConfig(prepared);
       throw new Error("stale preprocessor failure");
     },
-    rules: [["changing", { color: "red" }]],
+    rules: [["changing:test", { color: "red" }]],
   });
   prepared = await generator.prepareConfig({
-    rules: [["changing", { color: "blue" }]],
+    rules: [["changing:test", { color: "blue" }]],
   });
 
-  expect((await generator.parseToken("changing"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect((await generator.parseToken("changing:test"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
 });
 
 test("direct token parsing retries when a stale blocklist commits and throws", async () => {
@@ -3591,20 +3592,20 @@ test("direct token parsing retries when a stale blocklist commits and throws", a
         throw new Error("stale blocklist failure");
       },
     ],
-    rules: [["changing", { color: "red" }]],
+    rules: [["changing:test", { color: "red" }]],
   });
   prepared = await generator.prepareConfig({
-    rules: [["changing", { color: "blue" }]],
+    rules: [["changing:test", { color: "blue" }]],
   });
 
-  expect((await generator.parseToken("changing"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
+  expect((await generator.parseToken("changing:test"))?.map((utility) => utility[2])).toEqual(["color:blue;"]);
 });
 
 test("generation retries when a stale safelist commits and throws", async () => {
   let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
   let generator!: TeacssGenerator;
   generator = await createGenerator({
-    rules: [["changing", { color: "red" }]],
+    rules: [["changing:test", { color: "red" }]],
     safelist: [
       () => {
         generator.commitConfig(prepared);
@@ -3613,12 +3614,12 @@ test("generation retries when a stale safelist commits and throws", async () => 
     ],
   });
   prepared = await generator.prepareConfig({
-    rules: [["changing", { color: "blue" }]],
+    rules: [["changing:test", { color: "blue" }]],
   });
 
-  const result = await generator.generate(["changing"], { minify: true, preflights: false });
+  const result = await generator.generate(["changing:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".changing{color:blue;}");
+  expect(result.css).toEqual(".changing\\:test{color:blue;}");
 });
 
 test("generation discards unmatched errors when a diagnostic matcher commits a new config", async () => {
@@ -3699,8 +3700,8 @@ test("shortcut warnings wait for successful stringification without consuming de
   const failure = new Error("shortcut postprocess failed");
   let fail = true;
   const generator = await createGenerator({
-    shortcuts: [["failed-warning", "missing:failed-warning paint"]],
-    rules: [["paint", { color: "red" }]],
+    shortcuts: [["failed-warning", "missing:failed-warning paint:test"]],
+    rules: [["paint:test", { color: "red" }]],
     postprocess: [
       () => {
         if (fail) throw failure;
@@ -3728,14 +3729,14 @@ test("shortcut warnings wait for successful stringification without consuming de
 
 test("shortcut warnings discard an expansion whose asynchronous rule reloads the config", async () => {
   const generator = await createGenerator({
-    shortcuts: [["reload-warning", "missing:reload-warning reload"]],
+    shortcuts: [["reload-warning", "missing:reload-warning reload:test"]],
     rules: [
       [
-        /^reload$/,
+        /^reload:test$/,
         async () => {
           await generator.setConfig({
-            shortcuts: [["reload-warning", "paint"]],
-            rules: [["paint", { color: "blue" }]],
+            shortcuts: [["reload-warning", "paint:test"]],
+            rules: [["paint:test", { color: "blue" }]],
           });
           return { color: "red" };
         },
@@ -3754,8 +3755,8 @@ test("shortcut warnings discard an expansion whose asynchronous rule reloads the
 test("shortcut warnings observe config commits queued by postprocessing", async () => {
   let prepared!: Awaited<ReturnType<TeacssGenerator["prepareConfig"]>>;
   const generator = await createGenerator({
-    shortcuts: [["queued-warning", "missing:queued-warning paint"]],
-    rules: [["paint", { color: "red" }]],
+    shortcuts: [["queued-warning", "missing:queued-warning paint:test"]],
+    rules: [["paint:test", { color: "red" }]],
     postprocess: [
       () => {
         queueMicrotask(() => generator.commitConfig(prepared));
@@ -3763,8 +3764,8 @@ test("shortcut warnings observe config commits queued by postprocessing", async 
     ],
   });
   prepared = await generator.prepareConfig({
-    shortcuts: [["queued-warning", "paint"]],
-    rules: [["paint", { color: "blue" }]],
+    shortcuts: [["queued-warning", "paint:test"]],
+    rules: [["paint:test", { color: "blue" }]],
   });
   const warning = spyOn(console, "warn").mockImplementation(() => {});
   try {
@@ -3943,11 +3944,11 @@ test("failed result materialization does not publish unmatched warnings", async 
 test("generation retries when stale token materialization commits and throws", async () => {
   const generator = await createGenerator();
   const prepared = await generator.prepareConfig({
-    rules: [["changing", { color: "blue" }]],
+    rules: [["changing:test", { color: "blue" }]],
   });
   const cached: StringifiedUtil = [
     0,
-    ".changing",
+    ".changing\\:test",
     "color:red;",
     undefined,
     {
@@ -3959,21 +3960,21 @@ test("generation retries when stale token materialization commits and throws", a
     undefined,
     undefined,
   ];
-  generator.cache.set("changing", [cached]);
+  generator.cache.set("changing:test", [cached]);
 
-  const result = await generator.generate(["changing"], { minify: true, preflights: false, safelist: false });
+  const result = await generator.generate(["changing:test"], { minify: true, preflights: false, safelist: false });
 
-  expect(result.css).toEqual(".changing{color:blue;}");
+  expect(result.css).toEqual(".changing\\:test{color:blue;}");
 });
 
 test("generation retries when the config changes during synchronous materialization", async () => {
-  const generator = await createGenerator({ rules: [["changing", { color: "red" }]] });
-  const prepared = await generator.prepareConfig({ rules: [["changing", { color: "blue" }]] });
+  const generator = await createGenerator({ rules: [["changing:test", { color: "red" }]] });
+  const prepared = await generator.prepareConfig({ rules: [["changing:test", { color: "blue" }]] });
   let commitScheduled = false;
   let committed = false;
   const cached: StringifiedUtil = [
     0,
-    ".changing",
+    ".changing\\:test",
     "color:red;",
     undefined,
     {
@@ -3990,13 +3991,13 @@ test("generation retries when the config changes during synchronous materializat
     undefined,
     undefined,
   ];
-  generator.cache.set("changing", [cached]);
+  generator.cache.set("changing:test", [cached]);
 
-  const result = await generator.generate(["changing"], { minify: true, preflights: false, safelist: false });
+  const result = await generator.generate(["changing:test"], { minify: true, preflights: false, safelist: false });
 
   expect(committed).toEqual(true);
   expect(Object.is(generator.config, prepared.config)).toEqual(true);
-  expect(result.css).toEqual(".changing{color:blue;}");
+  expect(result.css).toEqual(".changing\\:test{color:blue;}");
 });
 
 test("lazy initialization does not publish config when capturing rule state fails", async () => {
@@ -4011,7 +4012,7 @@ test("lazy initialization does not publish config when capturing rule state fail
     },
   });
   const generator = new TeacssGenerator({
-    rules: [[/^ready$/, body]],
+    rules: [[/^ready:test$/, body]],
     configResolved() {
       attempts++;
     },
@@ -4020,12 +4021,12 @@ test("lazy initialization does not publish config when capturing rule state fail
     events++;
   });
 
-  await expect(generator.generate(["ready"], { preflights: false })).rejects.toThrow(failure);
+  await expect(generator.generate(["ready:test"], { preflights: false })).rejects.toThrow(failure);
 
   expect(generator.config === undefined).toEqual(true);
   expect(events).toEqual(0);
   fail = false;
-  expect((await generator.generate(["ready"], { minify: true, preflights: false })).css).toEqual(".ready{color:blue;}");
+  expect((await generator.generate(["ready:test"], { minify: true, preflights: false })).css).toEqual(".ready\\:test{color:blue;}");
   expect(attempts).toEqual(2);
   expect(events).toEqual(1);
 });
@@ -4039,8 +4040,8 @@ test("lazy initialization preserves a replacement committed while capturing rule
       return Reflect.ownKeys(target);
     },
   });
-  const generator = new TeacssGenerator({ rules: [[/^old$/, body]] });
-  const replacement = await generator.prepareConfig({ rules: [["new", { color: "blue" }]] });
+  const generator = new TeacssGenerator({ rules: [[/^old:test$/, body]] });
+  const replacement = await generator.prepareConfig({ rules: [["new:test", { color: "blue" }]] });
   commitReplacement = () => {
     generator.commitConfig(replacement);
   };
@@ -4048,9 +4049,9 @@ test("lazy initialization preserves a replacement committed while capturing rule
     events++;
   });
 
-  const result = await generator.generate(["old", "new"], { minify: true, preflights: false });
+  const result = await generator.generate(["old:test", "new:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual(".new{color:blue;}");
+  expect(result.css).toEqual(".new\\:test{color:blue;}");
   expect(generator.config === replacement.config).toEqual(true);
   expect(events).toEqual(1);
 });
@@ -4059,24 +4060,24 @@ test("lazy initialization can retry after an asynchronous configuration hook fai
   let attempts = 0;
   const failure = new Error("temporary hook failure");
   const generator = new TeacssGenerator({
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     async configResolved() {
       await Promise.resolve();
       if (++attempts === 1) throw failure;
     },
   });
 
-  const first = await generator.generate(["probe"]).then(
+  const first = await generator.generate(["probe:test"]).then(
     () => undefined,
     (error) => error,
   );
   expect(first).toEqual(failure);
-  const second = await generator.generate(["probe"], { minify: true, preflights: false }).then(
+  const second = await generator.generate(["probe:test"], { minify: true, preflights: false }).then(
     (result) => result.css,
     (error) => error,
   );
 
-  expect(second).toEqual(".probe{color:red;}");
+  expect(second).toEqual(".probe\\:test{color:red;}");
   expect(attempts).toEqual(2);
 });
 
@@ -4099,15 +4100,15 @@ test("concurrent lazy initialization failures share one attempt and allow a late
           await gate;
           throw failure;
         }
-        return { name: "ready", rules: [["probe", { color: "blue" }]] };
+        return { name: "ready", rules: [["probe:test", { color: "blue" }]] };
       },
     ],
   });
-  const first = generator.parseToken("probe").then(
+  const first = generator.parseToken("probe:test").then(
     () => undefined,
     (error) => error,
   );
-  const second = generator.generate(["probe"]).then(
+  const second = generator.generate(["probe:test"]).then(
     () => undefined,
     (error) => error,
   );
@@ -4116,12 +4117,12 @@ test("concurrent lazy initialization failures share one attempt and allow a late
 
   expect(await Promise.all([first, second])).toEqual([failure, failure]);
   expect(attempts).toEqual(1);
-  const retried = await generator.generate(["probe"], { minify: true, preflights: false }).then(
+  const retried = await generator.generate(["probe:test"], { minify: true, preflights: false }).then(
     (result) => result.css,
     (error) => error,
   );
 
-  expect(retried).toEqual(".probe{color:blue;}");
+  expect(retried).toEqual(".probe\\:test{color:blue;}");
   expect(attempts).toEqual(2);
 });
 
@@ -4141,14 +4142,14 @@ test("a valid replacement config can recover a failed lazy generator", async () 
     ),
   ).toEqual(failure);
 
-  const outcome = await generator.setConfig({ rules: [["fixed", { color: "green" }]] }).then(
+  const outcome = await generator.setConfig({ rules: [["fixed:test", { color: "green" }]] }).then(
     () => "committed",
     (error) => error,
   );
 
   expect(outcome).toEqual("committed");
   expect(attempts).toEqual(1);
-  expect((await generator.generate(["fixed"], { minify: true, preflights: false })).css).toEqual(".fixed{color:green;}");
+  expect((await generator.generate(["fixed:test"], { minify: true, preflights: false })).css).toEqual(".fixed\\:test{color:green;}");
 });
 
 test("preparing a config does not initialize an unrelated lazy live configuration", async () => {
@@ -4158,12 +4159,12 @@ test("preparing a config does not initialize an unrelated lazy live configuratio
       attempts++;
     },
   });
-  const prepared = await generator.prepareConfig({ rules: [["candidate", { color: "blue" }]] });
+  const prepared = await generator.prepareConfig({ rules: [["candidate:test", { color: "blue" }]] });
 
   expect(attempts).toEqual(0);
   expect(generator.config === undefined).toEqual(true);
   expect(generator.commitConfig(prepared)).toEqual(true);
-  expect((await generator.generate(["candidate"], { minify: true, preflights: false })).css).toEqual(".candidate{color:blue;}");
+  expect((await generator.generate(["candidate:test"], { minify: true, preflights: false })).css).toEqual(".candidate\\:test{color:blue;}");
 });
 
 test("setConfig without a replacement remains a no-op before lazy initialization", async () => {
@@ -4181,20 +4182,20 @@ test("setConfig without a replacement remains a no-op before lazy initialization
 });
 
 test("factory returns an initialized public generator", async () => {
-  const generator = await createGenerator({ rules: [["factory", { color: "red" }]] });
+  const generator = await createGenerator({ rules: [["factory:test", { color: "red" }]] });
 
   expect(generator instanceof TeacssGenerator).toEqual(true);
-  expect((await generator.generate("factory", { minify: true, preflights: false })).css).toEqual(".factory{color:red;}");
+  expect((await generator.generate("factory:test", { minify: true, preflights: false })).css).toEqual(".factory\\:test{color:red;}");
 });
 
 test("factory-created generator supports direct async parsing entrypoints", async () => {
-  const generator = await createGenerator({ rules: [["x", { color: "red" }]] });
-  const applied: VariantMatchedResult = ["x", "x", [], new Set()];
+  const generator = await createGenerator({ rules: [["x:test", { color: "red" }]] });
+  const applied: VariantMatchedResult = ["x:test", "x:test", [], new Set()];
   const context = {
     constructCSS: () => "",
-    currentSelector: "x",
+    currentSelector: "x:test",
     generator,
-    rawSelector: "x",
+    rawSelector: "x:test",
     symbols,
     theme: {},
     variantHandlers: [],
@@ -4209,36 +4210,36 @@ test("factory-created generator supports direct async parsing entrypoints", asyn
 test("raw CSS and constructCSS declaration values preserve the scope delimiter text", async () => {
   const generator = await createGenerator({
     rules: [
-      [/^raw$/, () => '.raw::after{content:" $$ ";--money:"a $$ b";}'],
-      [/^constructed$/, (_match, context) => context.constructCSS({ content: '" $$ "', "--money": "a $$ b" }).trim()],
+      [/^raw:test$/, () => '.raw\\:test::after{content:" $$ ";--money:"a $$ b";}'],
+      [/^constructed:test$/, (_match, context) => context.constructCSS({ content: '" $$ "', "--money": "a $$ b" }).trim()],
     ],
   });
 
-  const parsed = await generator.parseToken("constructed");
-  const result = await generator.generate(["raw", "constructed"], { minify: true, preflights: false, scope: "#app" });
+  const parsed = await generator.parseToken("constructed:test");
+  const result = await generator.generate(["raw:test", "constructed:test"], { minify: true, preflights: false, scope: "#app" });
 
-  expect(parsed?.map((utility) => [utility[1], utility[2]])).toEqual([[".constructed", 'content:" $$ ";--money:a $$ b;']]);
-  expect(result.css).toEqual('.raw::after{content:" $$ ";--money:"a $$ b";}#app .constructed{content:" $$ ";--money:a $$ b;}');
+  expect(parsed?.map((utility) => [utility[1], utility[2]])).toEqual([[".constructed\\:test", 'content:" $$ ";--money:a $$ b;']]);
+  expect(result.css).toEqual('.raw\\:test::after{content:" $$ ";--money:"a $$ b";}#app .constructed\\:test{content:" $$ ";--money:a $$ b;}');
 });
 
 test("quoted parent content is not mistaken for the internal parent separator", async () => {
   const generator = await createGenerator({
-    rules: [["base", { color: "red" }]],
-    variants: [(matcher) => (matcher === "quoted" ? { matcher: "base", parent: '@supports selector([data-x=" $$ "])' } : undefined)],
+    rules: [["base:test", { color: "red" }]],
+    variants: [(matcher) => (matcher === "quoted:test" ? { matcher: "base:test", parent: '@supports selector([data-x=" $$ "])' } : undefined)],
   });
 
-  const result = await generator.generate("quoted", { minify: true, preflights: false });
+  const result = await generator.generate("quoted:test", { minify: true, preflights: false });
 
-  expect(result.css).toEqual('@supports selector([data-x=" $$ "]){.quoted{color:red;}}');
+  expect(result.css).toEqual('@supports selector([data-x=" $$ "]){.quoted\\:test{color:red;}}');
 });
 
 test("changing a parent clears its previous explicit parent order", async () => {
   const generator = await createGenerator({
     rules: [
-      ["x", { color: "red" }],
-      ["y", { color: "blue" }],
+      ["x:test", { color: "red" }],
+      ["y:test", { color: "blue" }],
     ],
-    variants: [(matcher) => (matcher === "ordered" ? { matcher: "x", parent: ["@media old", -100] } : undefined), (matcher) => (matcher === "plain" ? { matcher: "y", parent: "@media a" } : undefined)],
+    variants: [(matcher) => (matcher === "ordered:test" ? { matcher: "x:test", parent: ["@media old", -100] } : undefined), (matcher) => (matcher === "plain:test" ? { matcher: "y:test", parent: "@media a" } : undefined)],
     postprocess: [
       (utility) => {
         if (utility.selector.includes("ordered")) utility.parent = "@media z";
@@ -4246,36 +4247,36 @@ test("changing a parent clears its previous explicit parent order", async () => 
     ],
   });
 
-  const result = await generator.generate(["ordered", "plain"], { minify: true, preflights: false });
+  const result = await generator.generate(["ordered:test", "plain:test"], { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@media a{.plain{color:blue;}}@media z{.ordered{color:red;}}");
+  expect(result.css).toEqual("@media a{.plain\\:test{color:blue;}}@media z{.ordered\\:test{color:red;}}");
 });
 
 test("cached equivalent tokens compare scope and effective merge metadata", async () => {
   const generator = await createGenerator({
     rules: [
-      ["scoped", { color: "red" }],
-      ["unscoped", { color: "red" }, { noScope: true }],
-      ["merged", { color: "blue" }],
-      ["separate", { color: "blue" }, { noMerge: true }],
+      ["scoped:test", { color: "red" }],
+      ["unscoped:test", { color: "red" }, { noScope: true }],
+      ["merged:test", { color: "blue" }],
+      ["separate:test", { color: "blue" }, { noMerge: true }],
     ],
   });
 
-  await generator.generate(["scoped", "unscoped", "merged", "separate"], { preflights: false });
+  await generator.generate(["scoped:test", "unscoped:test", "merged:test", "separate:test"], { preflights: false });
 
-  expect(generator.getCachedEquivalentTokens("scoped")).toEqual(["scoped"]);
-  expect(generator.getCachedEquivalentTokens("merged")).toEqual(["merged"]);
+  expect(generator.getCachedEquivalentTokens("scoped:test")).toEqual(["scoped:test"]);
+  expect(generator.getCachedEquivalentTokens("merged:test")).toEqual(["merged:test"]);
 });
 
 test("recursive shortcuts use the prefix of each expanded leaf", async () => {
   const generator = await createGenerator({
     rules: [
-      ["base", { color: "red" }, { prefix: "x-" }],
-      ["base", { color: "blue" }, { prefix: "y-" }],
+      ["base:test", { color: "red" }, { prefix: "x-" }],
+      ["base:test", { color: "blue" }, { prefix: "y-" }],
     ],
     shortcuts: [
       ["outer", "y-inner", { prefix: "x-" }],
-      ["inner", "base", { prefix: "y-" }],
+      ["inner", "base:test", { prefix: "y-" }],
     ],
   });
 
@@ -4286,8 +4287,8 @@ test("recursive shortcuts use the prefix of each expanded leaf", async () => {
 
 test("constructCSS honors shortcutsNoMerge under an outer shortcut variant", async () => {
   const generator = await createGenerator({
-    rules: [[/^inner$/, (_match, context) => context.constructCSS([[symbols.shortcutsNoMerge, true] as unknown as CSSEntries[number], ["color", "red"]])]],
-    shortcuts: { combo: "inner" },
+    rules: [[/^inner:test$/, (_match, context) => context.constructCSS([[symbols.shortcutsNoMerge, true] as unknown as CSSEntries[number], ["color", "red"]])]],
+    shortcuts: { combo: "inner:test" },
     variants: [(matcher) => (matcher.startsWith("hover:") ? { matcher: matcher.slice(6), selector: (selector) => `${selector}:hover` } : undefined)],
   });
 
@@ -4300,14 +4301,14 @@ test("shortcut grouping never crosses an intervening selector", async () => {
   const generator = await createGenerator({
     rules: [
       [
-        /^(low|middle|high)$/,
+        /^(low|middle|high):test$/,
         ([value]) => [
-          [symbols.selector, () => (value === "middle" ? ".b" : ".a")],
-          [value === "low" ? "background" : "color", value === "low" ? "blue" : value === "middle" ? "green" : "red"],
+          [symbols.selector, () => (value === "middle:test" ? ".b" : ".a")],
+          [value === "low:test" ? "background" : "color", value === "low:test" ? "blue" : value === "middle:test" ? "green" : "red"],
         ],
       ],
     ],
-    shortcuts: [["combo", "low middle high", { layer: "utilities" }]],
+    shortcuts: [["combo", "low:test middle:test high:test", { layer: "utilities" }]],
   });
 
   const result = await generator.generate("combo", { minify: true, preflights: false });
@@ -4323,10 +4324,10 @@ test("authored @property registrations keep last-wins order", async () => {
     [symbols.body, `syntax:"*";inherits:false;initial-value:${value};`],
   ];
   const generator = await createGenerator({
-    rules: [[/^register$/, () => [registration("red"), registration("blue")]]],
+    rules: [[/^register:test$/, () => [registration("red"), registration("blue")]]],
   });
 
-  const result = await generator.generate("register", { minify: true, preflights: false });
+  const result = await generator.generate("register:test", { minify: true, preflights: false });
 
   expect(result.css).toEqual('@property --x{syntax:"*";inherits:false;initial-value:red;}@property --x{syntax:"*";inherits:false;initial-value:blue;}');
 });
@@ -4340,19 +4341,19 @@ test("CSS layer aliases are resolved once per result", async () => {
         return `${layer}-${calls}`;
       },
     },
-    rules: [["x", { color: "red" }]],
+    rules: [["x:test", { color: "red" }]],
   });
 
-  const result = await generator.generate("x", { minify: true, preflights: false });
+  const result = await generator.generate("x:test", { minify: true, preflights: false });
 
-  expect(result.css).toEqual("@layer utilities-1;@layer utilities-1{.x{color:red;}}");
+  expect(result.css).toEqual("@layer utilities-1;@layer utilities-1{.x\\:test{color:red;}}");
   expect(calls).toEqual(1);
 });
 
 test("vendor-prefixed pseudo selectors never join a merged selector list", async () => {
   const generator = await createGenerator({
     mergeSelectors: true,
-    rules: [["a", { color: "red" }]],
+    rules: [["a:test", { color: "red" }]],
     variants: [
       (matcher) => (matcher.endsWith("@moz") ? { matcher: matcher.slice(0, -4), selector: (s) => `${s}::-moz-color-swatch` } : undefined),
       (matcher) => (matcher.endsWith("@wk") ? { matcher: matcher.slice(0, -3), selector: (s) => `${s}::-webkit-color-swatch` } : undefined),
@@ -4363,27 +4364,27 @@ test("vendor-prefixed pseudo selectors never join a merged selector list", async
 
   // A vendor pseudo merged with a plain selector would drop the whole list in
   // engines that reject the foreign pseudo — each stands as its own rule.
-  const vendor = (await generator.generate(["a", "a@moz", "a@wk", "a@focusring"], { minify: true, preflights: false })).css;
-  expect(vendor).toEqual(".a{color:red;}.a\\@focusring:-moz-focusring{color:red;}.a\\@moz::-moz-color-swatch{color:red;}.a\\@wk::-webkit-color-swatch{color:red;}");
+  const vendor = (await generator.generate(["a:test", "a:test@moz", "a:test@wk", "a:test@focusring"], { minify: true, preflights: false })).css;
+  expect(vendor).toEqual(".a\\:test{color:red;}.a\\:test\\@focusring:-moz-focusring{color:red;}.a\\:test\\@moz::-moz-color-swatch{color:red;}.a\\:test\\@wk::-webkit-color-swatch{color:red;}");
 
   // Non-vendor pseudos keep merging, and escaped class-name text alone
   // (`\:\:-moz-…` inside the class) does not disable merging.
-  const plain = (await generator.generate(["a", "a@before"], { minify: true, preflights: false })).css;
-  expect(plain).toEqual(".a,.a\\@before::before{color:red;}");
+  const plain = (await generator.generate(["a:test", "a:test@before"], { minify: true, preflights: false })).css;
+  expect(plain).toEqual(".a\\:test,.a\\:test\\@before::before{color:red;}");
 });
 
 test("vendor pseudo-classes after escaped backslashes stay separate", async () => {
   const generator = await createGenerator({
     mergeSelectors: true,
     rules: [
-      ["a", { color: "red" }],
-      ["b", { color: "red" }],
+      ["a:test", { color: "red" }],
+      ["b:test", { color: "red" }],
     ],
-    variants: [(matcher) => (matcher === "a" ? { matcher, selector: () => String.raw`.a\\:-moz-focusring` } : undefined)],
+    variants: [(matcher) => (matcher === "a:test" ? { matcher, selector: () => String.raw`.a\\:-moz-focusring` } : undefined)],
   });
 
-  const css = (await generator.generate(["a", "b"], { minify: true, preflights: false })).css;
-  expect(css).toEqual(String.raw`.a\\:-moz-focusring{color:red;}.b{color:red;}`);
+  const css = (await generator.generate(["a:test", "b:test"], { minify: true, preflights: false })).css;
+  expect(css).toEqual(String.raw`.a\\:-moz-focusring{color:red;}.b\:test{color:red;}`);
 });
 
 test("escaped vendor-pseudo text after a literal backslash still merges", async () => {
@@ -4391,12 +4392,12 @@ test("escaped vendor-pseudo text after a literal backslash still merges", async 
     mergeSelectors: true,
     rules: [
       [String.raw`a\:-moz-focusring`, { color: "red" }],
-      ["b", { color: "red" }],
+      ["b:test", { color: "red" }],
     ],
   });
 
-  const css = (await generator.generate([String.raw`a\:-moz-focusring`, "b"], { minify: true, preflights: false })).css;
-  expect(css).toEqual(String.raw`.a\\\:-moz-focusring,.b{color:red;}`);
+  const css = (await generator.generate([String.raw`a\:-moz-focusring`, "b:test"], { minify: true, preflights: false })).css;
+  expect(css).toEqual(String.raw`.a\\\:-moz-focusring,.b\:test{color:red;}`);
 });
 
 test("escaped vendor-pseudo text inside a class name alone still merges", async () => {
@@ -4404,27 +4405,27 @@ test("escaped vendor-pseudo text inside a class name alone still merges", async 
     mergeSelectors: true,
     rules: [
       ["x::-moz-thing", { color: "red" }],
-      ["y", { color: "red" }],
+      ["y:test", { color: "red" }],
     ],
   });
 
-  const css = (await generator.generate(["x::-moz-thing", "y"], { minify: true, preflights: false })).css;
-  expect(css).toEqual(".x\\:\\:-moz-thing,.y{color:red;}");
+  const css = (await generator.generate(["x::-moz-thing", "y:test"], { minify: true, preflights: false })).css;
+  expect(css).toEqual(".x\\:\\:-moz-thing,.y\\:test{color:red;}");
 });
 
 test("generated results snapshot mergeSelectors before lazy CSS rendering", async () => {
   const generator = await createGenerator();
   const prepared = await generator.prepareConfig({
     rules: [
-      ["a", { color: "red" }],
-      ["b", { color: "red" }],
+      ["a:test", { color: "red" }],
+      ["b:test", { color: "red" }],
     ],
   });
-  const result = await prepared.generator.generate(["a", "b"], { minify: true, preflights: false });
+  const result = await prepared.generator.generate(["a:test", "b:test"], { minify: true, preflights: false });
 
   prepared.config.mergeSelectors = false;
 
-  expect(result.css).toEqual(".a,.b{color:red;}");
+  expect(result.css).toEqual(".a\\:test,.b\\:test{color:red;}");
 });
 
 test("all-layer declarations are stable for a stateful sortLayers callback", async () => {
@@ -4432,13 +4433,13 @@ test("all-layer declarations are stable for a stateful sortLayers callback", asy
   const generator = await createGenerator({
     layers: { alpha: -1, beta: 1 },
     outputToCssLayers: { allLayers: true },
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
     sortLayers(layers) {
       calls++;
       return calls % 2 === 0 ? [...layers].reverse() : layers;
     },
   });
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
   const first = result.css;
   const second = result.css;
@@ -4455,31 +4456,31 @@ test("CSS layer aliases are snapshotted when a result is generated", async () =>
   };
   const generator = await createGenerator({
     outputToCssLayers,
-    rules: [["probe", { color: "red" }]],
+    rules: [["probe:test", { color: "red" }]],
   });
-  const result = await generator.generate(["probe"], { minify: true, preflights: false });
+  const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
 
   outputToCssLayers.prefix = "new";
 
-  expect(result.css).toEqual("@layer old-utilities;@layer old-utilities{.probe{color:red;}}");
+  expect(result.css).toEqual("@layer old-utilities;@layer old-utilities{.probe\\:test{color:red;}}");
 });
 
 test("prototype-named layers never read inherited preflight values", async () => {
   const generator = await createGenerator({
-    rules: [["probe", { color: "red" }, { layer: "toString" }]],
+    rules: [["probe:test", { color: "red" }, { layer: "toString" }]],
   });
 
-  const result = await generator.generate("probe", { minify: true });
+  const result = await generator.generate("probe:test", { minify: true });
 
-  expect(result.getLayer("toString")).toEqual(".probe{color:red;}");
+  expect(result.getLayer("toString")).toEqual(".probe\\:test{color:red;}");
 });
 
 test("numeric Array prototype setters cannot drop bounded-concurrency tokens", async () => {
   const previous = Object.getOwnPropertyDescriptor(Array.prototype, "0");
   const generator = await createGenerator({
     rules: [
-      ["a", { color: "red" }],
-      ["b", { color: "blue" }],
+      ["a:test", { color: "red" }],
+      ["b:test", { color: "blue" }],
     ],
   });
   let css = "";
@@ -4487,7 +4488,7 @@ test("numeric Array prototype setters cannot drop bounded-concurrency tokens", a
 
   try {
     Object.defineProperty(Array.prototype, "0", { configurable: true, set() {} });
-    const result = await generator.generate(["a", "b"], { minify: true, preflights: false, tokenConcurrency: 1 });
+    const result = await generator.generate(["a:test", "b:test"], { minify: true, preflights: false, tokenConcurrency: 1 });
     css = result.css;
     matched = result.matched;
   } finally {
@@ -4495,7 +4496,7 @@ test("numeric Array prototype setters cannot drop bounded-concurrency tokens", a
     else delete (Array.prototype as unknown as Record<number, unknown>)[0];
   }
 
-  expect(matched).toEqual(new Set(["a", "b"]));
+  expect(matched).toEqual(new Set(["a:test", "b:test"]));
   expect(css).toContain("color:red;");
   expect(css).toContain("color:blue;");
 });
@@ -4507,8 +4508,8 @@ test("Object prototype metadata cannot reroute a plain rule", async () => {
 
   try {
     Object.defineProperty(Object.prototype, "layer", { configurable: true, value: "injected", writable: true });
-    const generator = await createGenerator({ rules: [["probe", { color: "red" }, {}]] });
-    const result = await generator.generate(["probe"], { minify: true, preflights: false });
+    const generator = await createGenerator({ rules: [["probe:test", { color: "red" }, {}]] });
+    const result = await generator.generate(["probe:test"], { minify: true, preflights: false });
     utilities = result.getLayer("utilities") ?? "";
     injected = result.getLayer("injected") ?? "";
   } finally {
@@ -4516,6 +4517,6 @@ test("Object prototype metadata cannot reroute a plain rule", async () => {
     else delete (Object.prototype as Record<string, unknown>).layer;
   }
 
-  expect(utilities).toEqual(".probe{color:red;}");
+  expect(utilities).toEqual(".probe\\:test{color:red;}");
   expect(injected).toEqual("");
 });

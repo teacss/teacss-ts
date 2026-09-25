@@ -529,9 +529,9 @@ it("stops watching config dependencies removed from a reloaded graph", async () 
   const firstPreset = join(root, "first.mjs");
   const secondPreset = join(root, "second.mjs");
   const output = join(root, "tea.css");
-  writeFileSync(source, '<div class="brand-rule"></div>\n');
-  writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand-rule", { color: "red" }]] };\n');
-  writeFileSync(secondPreset, 'export default { name: "second", rules: [["brand-rule", { color: "blue" }]] };\n');
+  writeFileSync(source, '<div class="brand:rule"></div>\n');
+  writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand:rule", { color: "red" }]] };\n');
+  writeFileSync(secondPreset, 'export default { name: "second", rules: [["brand:rule", { color: "blue" }]] };\n');
   writeFileSync(entry, '@preset "./first.mjs";\n@teacss;\n');
 
   const session = await build({ cwd: root, config: entry, patterns: ["index.html"], outFile: output, watch: true });
@@ -567,8 +567,8 @@ it("watches a config source published by a failed runtime staging attempt", asyn
   const previousExitCode = process.exitCode;
   const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
-  writeFileSync(source, '<div class="brand-rule"></div>\n');
-  writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand-rule", { color: "red" }]] };\n');
+  writeFileSync(source, '<div class="brand:rule"></div>\n');
+  writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(nextPreset, 'export default { name: "broken", transformers: [{ name: "broken", transform() { throw new Error("staging failed"); } }] };\n');
   writeFileSync(entry, '@preset "./first.mjs";\n@teacss;\n');
 
@@ -578,7 +578,7 @@ it("watches a config source published by a failed runtime staging attempt", asyn
     await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"), "the output to contain color:red");
     await writeUntilObserved(entry, '@preset "./next.mjs";\n@teacss;\n', () => reportError.mock.calls.some((call) => String(call[0]).includes("staging failed")), "the staging failure to be reported");
 
-    await writeUntilObserved(nextPreset, 'export default { name: "next", rules: [["brand-rule", { color: "blue" }]] };\n', () => readFileSync(output, "utf8").includes("color:blue"), "the published config source to rebuild");
+    await writeUntilObserved(nextPreset, 'export default { name: "next", rules: [["brand:rule", { color: "blue" }]] };\n', () => readFileSync(output, "utf8").includes("color:blue"), "the published config source to rebuild");
 
     expect(readFileSync(output, "utf8").includes("color:red")).toEqual(false);
   } finally {

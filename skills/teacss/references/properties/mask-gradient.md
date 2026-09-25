@@ -1,6 +1,6 @@
 # `mask-gradient`
 
-Builds one mask-image layer from a `mask-g:<type>` selector, or fixed linear, radial, and conic layers from additive `mask-g-<family>` activators, shared `g-*` state, and mask/family overrides.
+Builds one mask-image layer from a `mask-g:<type>` selector, or fixed linear, radial, and conic layers from additive `mask-g-<family>:on` activators, shared `g-*` state, and mask/family overrides.
 
 See [gradient composition](../composition.md#gradients) before combining this form with related utilities.
 
@@ -9,7 +9,7 @@ See [gradient composition](../composition.md#gradients) before combining this fo
 | Form | Accepted values | Examples |
 | --- | --- | --- |
 | `mask-g:` | named forms `linear`, `radial`, `conic` | `mask-g:linear`, `mask-g:radial`, `mask-g:conic` |
-| bare token | exact tokens `mask-g-linear`, `mask-g-radial`, `mask-g-conic` | `mask-g-linear`, `mask-g-radial`, `mask-g-conic` |
+| `mask-g-linear:`, `mask-g-radial:`, `mask-g-conic:` | exact value `on` | `mask-g-linear:on`, `mask-g-radial:on`, `mask-g-conic:on` |
 | `g-to:`, `mask-g-to:`, `mask-g-linear-to:` | named forms `top`, `right`, `bottom`, `left`, `top-left`, `top-right`, `bottom-left`, `bottom-right`; variable `$name` / `$name\|fallback` | `g-to:top`, `g-to:$to`, `g-to:right` |
 | `g-angle:`, `mask-g-angle:`, `mask-g-linear-angle:` | angles such as `0deg`, `45deg`, `-45deg`; arbitrary `[value]`; variable `$name` / `$name\|fallback` | `g-angle:0deg`, `g-angle:$angle`, `g-angle:-45deg` |
 | `g-from:`, `mask-g-from:`, `mask-g-conic-from:` | angles such as `0deg`, `45deg`, `-45deg`; variable `$name` / `$name\|fallback` | `g-from:0deg`, `g-from:$from`, `g-from:-45deg` |

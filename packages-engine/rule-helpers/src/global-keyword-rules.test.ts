@@ -9,6 +9,13 @@ function dynamicRule(rules: readonly Rule[], token: string): DynamicRule {
 }
 
 describe("makeGlobalRules", () => {
+  it("rejects removed bare forms even for global-only enums", () => {
+    expect(() => makeGlobalRules(false as never, ["inherit"], { property: "display" })).toThrow(TypeError);
+    expect(() => makeGlobalRules(["display", false] as never, ["inherit"])).toThrow(TypeError);
+    expect(() => makeGlobalRules("display", ["inherit"], { bareExclude: [] } as never)).toThrow(TypeError);
+    expect(() => makeGlobalRules("display", ["", "inherit"])).toThrow(TypeError);
+  });
+
   it("keeps enum values static and resolves CSS-wide keywords dynamically", () => {
     const rules = makeGlobalRules(["display", "d"], ["block", "inherit"]);
 

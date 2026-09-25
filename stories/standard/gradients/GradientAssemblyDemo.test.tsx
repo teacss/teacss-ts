@@ -15,7 +15,7 @@ describe("Gradient assembly demos", () => {
     expect(html.includes(">common-gradient</h1>")).toEqual(true);
     expect(html.includes("g-1 ... g-9 shared stops")).toEqual(true);
     expect(html.includes("g-0 ... g-9 shared stops")).toEqual(false);
-    expect(html.includes("bg-g:linear border-g:linear mask-g-linear")).toEqual(true);
+    expect(html.includes("bg-g:linear border-g:linear mask-g-linear:on")).toEqual(true);
     expect(html.includes("bg-g:linear border-g:linear g-1:none g-3-color:cyan-400")).toEqual(true);
   });
 
@@ -44,7 +44,7 @@ describe("Gradient assembly demos", () => {
 
     expect(countOccurrences(html, 'data-mask-gradient-example-row=""')).toEqual(8);
     expect(html.includes(">mask-gradient</h1>")).toEqual(true);
-    expect(html.includes("mask-g-linear mask-g-radial mask-g-conic")).toEqual(true);
+    expect(html.includes("mask-g-linear:on mask-g-radial:on mask-g-conic:on")).toEqual(true);
     expect(html.includes("mask-g-linear-angle:45deg")).toEqual(true);
     expect(html.includes("mask-g-radial-at:center")).toEqual(true);
     expect(html.includes("mask-g-conic-pivot:center")).toEqual(true);
@@ -68,5 +68,14 @@ describe("Gradient assembly demos", () => {
     expect(borderHtml.includes('data-token="g-1-position:0%"')).toEqual(true);
     expect(maskHtml.includes('data-token="g-to:top"')).toEqual(true);
     expect(maskHtml.includes('data-token="g-1-position:0%"')).toEqual(true);
+  });
+
+  it("publishes all three additive mask activators in the token reference", () => {
+    const html = renderStoryNode(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <MaskGradientDemo />
+      </DemoAuditModeProvider>,
+    );
+    for (const family of ["linear", "radial", "conic"]) expect(html).toContain(`data-token="mask-g-${family}:on"`);
   });
 });
