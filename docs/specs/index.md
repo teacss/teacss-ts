@@ -3,9 +3,9 @@
 This directory holds specifications for future behavior. Each spec includes
 requirements, examples, verification, and acceptance criteria.
 
-- [Standard semantic colors](v00.73-standard-semantic-colors.md): move semantic
-  colors into Standard, introduce gold/sage role palettes, and migrate Official
-  tokens and their consumers.
+- [Role palettes and Official tokens](v00.73-role-palettes-and-official-tokens.md):
+  define six role palettes in Standard and semantic tokens in Official, with
+  theme overrides and consumer migration.
 
 Implemented behavior belongs in the [current v0 contract](../proposals/v00-teacss.md);
 completed specs remain in Git history.
