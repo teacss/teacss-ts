@@ -1,25 +1,14 @@
 import { expect, it } from "bun:test";
-import { createMerger, MERGE_OPAQUE, type MergerTokenView } from "@teacss/classes";
-import { cn, pluginIcon } from "./merge";
+import { cn, createRuntime } from "../../../packages-engine/classes/src/merge";
+import { isCanonicalIconValue } from "./syntax";
 
-const explicitCn = createMerger({ plugins: [pluginIcon] });
-const uncachedCn = createMerger({ plugins: [pluginIcon], cache: false });
+const uncachedCn = createRuntime({ tupleCache: false, resultCache: false, descriptorCache: false }).cn;
 
-function view(raw: string, prefix: string, value: string | undefined, keyword: boolean): MergerTokenView {
-  return { raw, prefix, body: raw, value, keyword, conditions: [], important: false };
-}
-
-it("publishes the icon declaration footprint and classifies only icon declarations", () => {
-  expect(pluginIcon.name).toEqual("@teacss/preset-icons/merge");
-  expect(pluginIcon.conflicts).toEqual({
-    keywords: {},
-    overlaps: { icon: "@teacss/preset-icons:icon" },
-  });
-  expect(pluginIcon.group?.(view("icon:carbon-sun", "icon", "carbon-sun", false))).toEqual(null);
-  expect(pluginIcon.group?.(view("icon:test:tea", "icon", "test:tea", false))).toEqual(MERGE_OPAQUE);
-  expect(pluginIcon.group?.(view("icon:", "icon", "", false))).toEqual(MERGE_OPAQUE);
-  expect(pluginIcon.group?.(view("icon", "icon", undefined, true))).toEqual(MERGE_OPAQUE);
-  expect(pluginIcon.group?.(view("p:1", "p", "1", false))).toEqual(null);
+it("classifies only the canonical icon value shape", () => {
+  expect(isCanonicalIconValue("carbon-sun")).toEqual(true);
+  expect(isCanonicalIconValue("test:tea")).toEqual(false);
+  expect(isCanonicalIconValue("")).toEqual(false);
+  expect(isCanonicalIconValue(undefined)).toEqual(false);
 });
 
 it("merges canonical nonexistent icons and all three canonical modes", () => {
@@ -52,15 +41,14 @@ it("applies conditions and importance to canonical icon conflicts", () => {
   expect(cn("icon:carbon-sun", "icon:carbon-moon!")).toEqual("icon:carbon-moon!");
 });
 
-it("keeps local, explicit, cached, and uncached icon mergers equivalent", () => {
+it("keeps cached and uncached unified icon merging equivalent", () => {
   const input = "icon:carbon-sun icon:test:tea icon:carbon-moon";
   expect(cn(input)).toEqual("icon:test:tea icon:carbon-moon");
-  expect(cn(input)).toEqual(explicitCn(input));
   expect(cn(input)).toEqual(uncachedCn(input));
-  expect(explicitCn(input)).toEqual(explicitCn(input));
+  expect(cn("p-x:1 icon:carbon-sun", "p:2 icon:carbon-moon")).toEqual("p:2 icon:carbon-moon");
 });
 
-it("supports tagged templates and group expansion through the local merger", () => {
+it("supports tagged templates and group expansion through the unified merger", () => {
   const moon = "icon:carbon-moon";
   expect(cn`icon:carbon-sun ${moon}`).toEqual("icon:carbon-moon");
   expect(cn("{icon:carbon-sun;icon:carbon-moon}@dark")).toEqual("icon:carbon-moon@dark");

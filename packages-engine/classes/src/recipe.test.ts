@@ -1,11 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import * as classes from "./index";
-import { createReciper } from "./index";
-import { toClassString } from "./merge";
-
-const testReciper = createReciper({
-  merge: (...inputs) => toClassString(inputs),
-});
+import { cn, mergePrepared, prepareFragment } from "./merge";
+import { createRecipeRuntime, recipe as testReciper } from "./recipe";
 
 function captureError(run: () => unknown): unknown {
   try {
@@ -94,7 +90,7 @@ describe("recipe composition", () => {
       ],
     });
 
-    expect(button({ tone: "accent", className: "p:4" })).toEqual("d:inline-flex p:2 bg-color:blue-500 text-color:white p:4");
+    expect(button({ tone: "accent", className: "p:4" })).toEqual("d:inline-flex bg-color:blue-500 text-color:white p:4");
   });
 
   it("uses an object className field for multi-element recipes", () => {
@@ -274,12 +270,7 @@ describe("recipe composition", () => {
     const parent = testReciper({
       className: "parent-base",
     });
-    const foreignReciper = createReciper({
-      merge: (...inputs) => toClassString(inputs),
-    });
-    const foreignParent = foreignReciper({
-      className: "foreign-base",
-    });
+    const foreignParent = Object.assign(() => "foreign-base", { config: parent.config });
     const extendFailure = new Error("extend getter failed");
     const getterDefinition = Object.create(null, {
       extend: {
@@ -334,14 +325,8 @@ describe("recipe composition", () => {
     expect(classError instanceof Error ? classError.message : undefined).toEqual("[TeaCSS recipe] recipe props.class: reserved field");
   });
 
-  it("passes single-element fragments to its merger once in documented order", () => {
-    const calls: unknown[][] = [];
-    const defineOrderedRecipe = createReciper({
-      merge: (...inputs) => {
-        calls.push(inputs);
-        return inputs.join("|");
-      },
-    });
+  it("merges single-element fragments together in documented order", () => {
+    const defineOrderedRecipe = testReciper;
     const badge = defineOrderedRecipe({
       className: "base",
       variants: {
@@ -358,9 +343,7 @@ describe("recipe composition", () => {
     });
     const callerClassName = ["caller", { active: true }];
 
-    expect(calls).toEqual([]);
-    expect(badge({ tone: "accent", className: callerClassName })).toEqual("base|variant|compound|caller,[object Object]");
-    expect(calls).toEqual([["base", "variant", "compound", callerClassName]]);
+    expect(badge({ tone: "accent", className: callerClassName })).toEqual("base variant compound caller active");
   });
 
   it("keeps object mode for one or many named classes", () => {
@@ -387,128 +370,20 @@ describe("recipe composition", () => {
     expect(cardResult.header()).toEqual("font-weight:700");
   });
 
-  it("binds a custom merger once and calls it once per resolved style", () => {
-    const calls: unknown[][] = [];
-    const receivers: unknown[] = [];
-    const merge = function (this: unknown, ...inputs: unknown[]) {
-      receivers.push(this);
-      calls.push(inputs);
-      return inputs.join("|");
-    };
-    const defineCustomRecipe = createReciper({ merge });
-    const button = defineCustomRecipe({
-      className: {
-        root: ["p:2", { "d:flex": true }],
-        icon: "",
-      },
-    });
-
+  it("uses the fixed merger for each style and normalizes caller arrays", () => {
+    const button = testReciper({ className: { root: ["p:2", { "d:flex": true }], icon: "" } });
     const result = button();
-
-    expect(calls).toEqual([]);
-    expect(result.root({ className: ["p:4", { caller: true }] })).toEqual("p:2 d:flex|p:4,[object Object]");
+    expect(result.root({ className: ["p:4", { caller: true }] })).toEqual("d:flex p:4 caller");
     expect(result.icon()).toEqual("");
-    expect(calls).toEqual([["p:2 d:flex", ["p:4", { caller: true }]], []]);
-    expect(receivers).toEqual([undefined, undefined]);
   });
 
-  it("validates createReciper options before reading merge", () => {
-    let mergeReads = 0;
-    const options = {
-      unknown: undefined,
-      get merge() {
-        mergeReads++;
-        return () => "";
-      },
-    };
-
-    const error = captureError(() => createReciper(options as never));
-
-    expect(error instanceof TypeError).toEqual(true);
-    expect(error instanceof Error ? error.message.startsWith("[TeaCSS recipe] createReciper options:") : false).toEqual(true);
-    expect(mergeReads).toEqual(0);
-  });
-
-  it("rejects the superseded merger option", () => {
-    let mergerReads = 0;
-    const options = {
-      get merger() {
-        mergerReads++;
-        return () => "";
-      },
-    };
-
-    const error = captureError(() => createReciper(options as never));
-
-    expect(error instanceof TypeError).toEqual(true);
-    expect(error instanceof Error ? error.message.startsWith("[TeaCSS recipe] createReciper options:") : false).toEqual(true);
-    expect(mergerReads).toEqual(0);
-  });
-
-  it("exposes the recipe factory without an integration-owned reciper", () => {
+  it("exposes a fixed recipe and removes the injection factory", () => {
     expect("defineRecipe" in classes).toEqual(false);
     expect("defineVariants" in classes).toEqual(false);
-    expect("recipe" in classes).toEqual(false);
+    expect(classes.recipe).toBe(testReciper);
+    expect("createReciper" in classes).toEqual(false);
     expect("dr" in classes).toEqual(false);
     expect("createRecipeDefiner" in classes).toEqual(false);
-  });
-
-  it("validates createReciper records and callable merger results", () => {
-    const missing = captureError(() => createReciper({} as never));
-    const nonCallable = captureError(() => createReciper({ merge: "no" } as never));
-    const array = captureError(() => createReciper([] as never));
-    const customPrototype = captureError(() => createReciper(Object.create({ merge: () => "" }) as never));
-    const nonStringReciper = createReciper({ merge: () => 42 as never });
-    const nonString = captureError(() => nonStringReciper({ className: { root: "" } })().root());
-
-    expect(missing instanceof Error ? missing.message : undefined).toEqual("[TeaCSS recipe] createReciper options.merge: required own enumerable field");
-    expect(nonCallable instanceof Error ? nonCallable.message : undefined).toEqual("[TeaCSS recipe] createReciper options.merge: expected a callable merger");
-    expect(array instanceof TypeError).toEqual(true);
-    expect(customPrototype instanceof TypeError).toEqual(true);
-    expect(nonString instanceof Error ? nonString.message : undefined).toEqual("[TeaCSS recipe] style result.root: merger must return a primitive string");
-  });
-
-  it("ignores inherited, non-enumerable, and symbol createReciper options", () => {
-    const symbol = Symbol("ignored");
-    const options = Object.create(null) as Record<PropertyKey, unknown>;
-    Object.defineProperty(options, "ignored", {
-      get() {
-        throw new Error("non-enumerable option was read");
-      },
-    });
-    Object.defineProperty(options, symbol, {
-      enumerable: true,
-      get() {
-        throw new Error("symbol option was read");
-      },
-    });
-    options.merge = (...inputs: unknown[]) => inputs.join(" ");
-
-    const defineCustomRecipe = createReciper(options as never);
-
-    expect(defineCustomRecipe({ className: { root: "p:2" } })().root()).toEqual("p:2");
-  });
-
-  it("propagates merger and participating accessor exceptions unchanged", () => {
-    const mergeFailure = new Error("merge failed");
-    const getterFailure = new Error("getter failed");
-    const defineFailingRecipe = createReciper({
-      merge() {
-        throw mergeFailure;
-      },
-    });
-    const result = defineFailingRecipe({ className: { root: "" } })();
-    const options = Object.create(null, {
-      merge: {
-        enumerable: true,
-        get() {
-          throw getterFailure;
-        },
-      },
-    });
-
-    expect(captureError(() => result.root())).toEqual(mergeFailure);
-    expect(captureError(() => createReciper(options))).toEqual(getterFailure);
   });
 
   it("requires className for standalone definitions and non-empty named-class maps", () => {
@@ -1381,13 +1256,7 @@ describe("recipe composition", () => {
   });
 
   it("broadcasts a compound className to selected classes and preserves merge order", () => {
-    const calls: unknown[][] = [];
-    const defineBroadcastRecipe = createReciper({
-      merge(...inputs) {
-        calls.push(inputs);
-        return inputs.join("|");
-      },
-    });
+    const defineBroadcastRecipe = testReciper;
     const recipe = defineBroadcastRecipe({
       className: {
         base: "base",
@@ -1425,14 +1294,9 @@ describe("recipe composition", () => {
     const result = recipe({ tone: "neutral" });
     const callerClassName = ["caller", { active: true }];
 
-    expect(result.base({ tone: "accent", className: callerClassName })).toEqual("base|base-accent|shared-compound|base-compound|caller,[object Object]");
-    expect(result.icon({ tone: "accent" })).toEqual("icon|icon-accent|shared-compound");
-    expect(result.label({ tone: "accent" })).toEqual("label|label-accent");
-    expect(calls).toEqual([
-      ["base", "base-accent", "shared-compound", "base-compound", callerClassName],
-      ["icon", "icon-accent", "shared-compound"],
-      ["label", "label-accent"],
-    ]);
+    expect(result.base({ tone: "accent", className: callerClassName })).toEqual("base base-accent shared-compound base-compound caller active");
+    expect(result.icon({ tone: "accent" })).toEqual("icon icon-accent shared-compound");
+    expect(result.label({ tone: "accent" })).toEqual("label label-accent");
   });
 
   it("broadcasts child compounds to inherited classes", () => {
@@ -1623,13 +1487,7 @@ describe("recipe composition", () => {
   });
 
   it("orders base, variants, compounds, and caller className per target", () => {
-    const calls: unknown[][] = [];
-    const defineCustomRecipe = createReciper({
-      merge(...inputs) {
-        calls.push(inputs);
-        return inputs.join(" ");
-      },
-    });
+    const defineCustomRecipe = testReciper;
     const recipe = defineCustomRecipe({
       className: {
         root: "root-base",
@@ -1655,12 +1513,8 @@ describe("recipe composition", () => {
     });
     const result = recipe({ tone: "primary" });
 
-    expect(result.root({ className: ["root-caller", { active: true }] })).toEqual("root-base root-variant root-compound root-caller,[object Object]");
+    expect(result.root({ className: ["root-caller", { active: true }] })).toEqual("root-base root-variant root-compound root-caller active");
     expect(result.icon()).toEqual("icon-base icon-variant icon-compound");
-    expect(calls).toEqual([
-      ["root-base", "root-variant", "root-compound", ["root-caller", { active: true }]],
-      ["icon-base", "icon-variant", "icon-compound"],
-    ]);
   });
 
   it("applies sparse slot selections locally and re-evaluates target compounds", () => {
@@ -1869,13 +1723,7 @@ describe("recipe composition", () => {
   it("rejects class and invalid selections before reading values or merging", () => {
     let selectionReads = 0;
     let classNameReads = 0;
-    let mergeCalls = 0;
-    const defineCustomRecipe = createReciper({
-      merge() {
-        mergeCalls++;
-        return "";
-      },
-    });
+    const defineCustomRecipe = testReciper;
     const recipe = defineCustomRecipe({
       className: { root: "" },
       variants: {
@@ -1908,7 +1756,6 @@ describe("recipe composition", () => {
     expect(captureError(() => recipe().root(invalidProps as never)) instanceof TypeError).toEqual(true);
     expect(selectionReads).toEqual(1);
     expect(classNameReads).toEqual(0);
-    expect(mergeCalls).toEqual(0);
   });
 
   it("rejects recipe class fields before reading declared selections", () => {
@@ -1975,24 +1822,11 @@ describe("recipe composition", () => {
     expect(Object.getOwnPropertySymbols(recipe)).toEqual([]);
   });
 
-  it("calls the merger exactly once for successful empty and non-empty styles", () => {
-    const calls: unknown[][] = [];
-    const defineCustomRecipe = createReciper({
-      merge(...inputs) {
-        calls.push(inputs);
-        return "";
-      },
-    });
-    const result = defineCustomRecipe({
-      className: {
-        root: "",
-      },
-    })();
-
+  it("returns empty styles for omitted, undefined and empty caller classes", () => {
+    const result = testReciper({ className: { root: "" } })();
     expect(result.root()).toEqual("");
     expect(result.root({ className: undefined })).toEqual("");
     expect(result.root({ className: "" })).toEqual("");
-    expect(calls).toEqual([[], [], [""]]);
   });
 
   it("extends one parent with parent-first unions, defaults, and compounds", () => {
@@ -2067,10 +1901,10 @@ describe("recipe composition", () => {
       },
     });
 
-    expect(child().root()).toEqual("parent-root p:1 child-root p:3 parent-accent p:2 child-accent parent-compound child-compound");
+    expect(child().root()).toEqual("parent-root child-root parent-accent p:2 child-accent parent-compound child-compound");
     expect(child().icon()).toEqual("parent-icon child-inactive");
     expect(child().label()).toEqual("child-label child-label-accent");
-    expect(nested().root()).toEqual("parent-root p:1 child-root p:3 nested-root parent-accent p:2 child-accent parent-compound child-compound");
+    expect(nested().root()).toEqual("parent-root child-root nested-root parent-accent p:2 child-accent parent-compound child-compound");
     expect(parent().root()).toEqual("parent-root p:1 parent-neutral");
     expect(parent().icon()).toEqual("parent-icon");
   });
@@ -2115,19 +1949,154 @@ describe("recipe composition", () => {
     expect(disabled().root()).toEqual("");
   });
 
-  it("rejects extension across exact reciper identities", () => {
-    const merge = (...inputs: unknown[]) => inputs.join(" ");
-    const first = createReciper({ merge });
-    const second = createReciper({ merge });
-    const localParent = testReciper({ className: { root: "" } });
-    const customParent = first({ className: { root: "" } });
+  it("rejects wrapped or copied-config parents without a registry identity", () => {
+    const parent = testReciper({ className: { root: "p:1" } });
+    const wrapped = ((props?: unknown) => parent(props as never)) as typeof parent;
+    const copied = Object.assign(wrapped, { config: parent.config });
+    const error = "[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper";
+    expect(captureError(() => testReciper({ extend: wrapped }))?.toString()).toEqual(`TypeError: ${error}`);
+    expect(captureError(() => testReciper({ extend: copied }))?.toString()).toEqual(`TypeError: ${error}`);
+    expect(testReciper({ extend: parent })().root()).toEqual("p:1");
+  });
+});
 
-    const localError = captureError(() => first({ extend: localParent, className: { root: "" } }));
-    const customError = captureError(() => second({ extend: customParent, className: { root: "" } }));
-    const wrappedError = captureError(() => first({ extend: ((props?: unknown) => customParent(props as never)) as typeof customParent, className: { root: "" } }));
+describe("recipe fixed-engine fragments", () => {
+  it("prepares definition fragments once and keeps introspection free of internal metadata", () => {
+    const prepared: string[] = [];
+    const define = createRecipeRuntime({
+      cn,
+      mergePrepared,
+      prepareFragment(raw) {
+        prepared.push(raw);
+        return prepareFragment(raw);
+      },
+    });
+    const value = define({ className: "p:1", variants: { size: { large: "p:2" } }, compoundVariants: [{ className: "d:flex" }] });
+    expect(prepared).toEqual(["p:1", "p:2", "d:flex"]);
+    expect(value({ size: "large" })).toEqual("p:2 d:flex");
+    expect(value({ size: "large", className: "p:4" })).toEqual("d:flex p:4");
+    expect(prepared).toEqual(["p:1", "p:2", "d:flex"]);
+    expect(Object.keys(value.config)).toEqual(["anatomy", "variants", "defaultVariants", "compoundVariantCount"]);
+  });
 
-    expect(localError instanceof Error ? localError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
-    expect(customError instanceof Error ? customError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
-    expect(wrappedError instanceof Error ? wrappedError.message : undefined).toEqual("[TeaCSS recipe] definition.extend: expected a recipe from this exact reciper");
+  it("isolates source-only runtime adapters without a global registry", () => {
+    const first = createRecipeRuntime({ cn, mergePrepared, prepareFragment });
+    const second = createRecipeRuntime({ cn, mergePrepared, prepareFragment });
+    const parent = first({ className: "p:1" });
+    expect(first({ extend: parent, className: "p:2" })()).toEqual("p:2");
+    expect(captureError(() => second({ extend: parent })) instanceof TypeError).toEqual(true);
+    expect(captureError(() => testReciper({ extend: parent })) instanceof TypeError).toEqual(true);
+  });
+
+  it("merges original fragments once without deleting pair contributors early", () => {
+    const transform = testReciper({
+      className: "transform:none! rotate-x:30",
+      variants: { active: { true: "skew-x:4!" } },
+    });
+    const filter = testReciper({
+      className: "filter:none! brightness:50",
+      compoundVariants: [{ className: "blur:2!" }],
+    });
+    expect(transform({ active: true })).toEqual("skew-x:4!");
+    expect(filter()).toEqual("brightness:50 blur:2!");
+  });
+
+  it("falls back for groups that cross static fragments and caller input", () => {
+    const state = testReciper({
+      className: "{p:1;",
+      variants: { size: { large: "p:2}@hover" } },
+    });
+    const callerClosed = testReciper({ className: "{p:1;" });
+    expect(state({ size: "large" })).toEqual("p:2@hover");
+    expect(callerClosed({ className: "p:3}@focus" })).toEqual("p:3@focus");
+  });
+
+  it("preserves the shared parser for split literals, quotes and escapes", () => {
+    for (const [base, selected, caller] of [
+      ["content:['hello", "world']", "p:2"],
+      ['content:"hello', 'world"', "p:2"],
+      ["p:1\\", "@hover", "p:2"],
+      ["content:`hello", "world`", "p:2"],
+      ["p:1/*", "comment*/", "p:2"],
+    ]) {
+      const recipe = testReciper({ className: base, variants: { state: { on: selected } } });
+      expect(recipe({ state: "on", className: caller })).toEqual(cn(base, selected, caller));
+    }
+  });
+
+  it("uses the template dispatcher once when a caller array becomes the first argument", () => {
+    let rawReads = 0;
+    const caller = Object.defineProperty(["p:1", "p:2"], "raw", {
+      get() {
+        rawReads++;
+        return ["p:1", "p:2"];
+      },
+    });
+    const empty = testReciper({ className: "", variants: { state: { on: "" } } });
+    expect(empty({ state: "on", className: caller })).toEqual("p:1p:2");
+    expect(rawReads).toEqual(1);
+    expect(empty({ state: "on", className: caller })).toEqual("p:1p:2");
+    expect(rawReads).toEqual(2);
+  });
+
+  it("keeps first-array dispatch independent for each slot", () => {
+    let rawReads = 0;
+    const caller = Object.defineProperty(["p:1", "p:2"], "raw", {
+      get() {
+        rawReads++;
+        return ["p:1", "p:2"];
+      },
+    });
+    const styles = testReciper({ className: { root: "", icon: "d:block" } })();
+    expect(styles.root({ className: caller })).toEqual("p:1p:2");
+    expect(styles.icon({ className: caller })).toEqual("d:block p:2");
+    expect(rawReads).toEqual(1);
+  });
+
+  it("retains whitespace-only static arguments before a caller array", () => {
+    const caller = Object.defineProperty(["p:1", "p:2"], "raw", {
+      get() {
+        throw new Error("raw must not be read when the first argument is a string");
+      },
+    });
+    expect(testReciper({ className: " " })({ className: caller })).toEqual("p:2");
+  });
+
+  it("preserves caller raw descriptor errors and normalizes mutable callers on every call", () => {
+    const failure = new Error("raw descriptor failed");
+    const caller = new Proxy([], {
+      getOwnPropertyDescriptor(target, key) {
+        if (key === "raw") throw failure;
+        return Reflect.getOwnPropertyDescriptor(target, key);
+      },
+    });
+    const recipe = testReciper({ className: "" });
+    expect(captureError(() => recipe({ className: caller }))).toBe(failure);
+    let reads = 0;
+    const dynamic = {
+      get "p:2"() {
+        reads++;
+        return reads === 1;
+      },
+      "p:4": true,
+    };
+    expect(recipe({ className: dynamic })).toEqual("p:4");
+    expect(recipe({ className: dynamic })).toEqual("p:4");
+    expect(reads).toEqual(2);
+  });
+
+  it("allows caller getters to resolve another recipe without corrupting outer fragments", () => {
+    const inner = testReciper({ className: "m:1", variants: { size: { large: "m:4" } } });
+    const outer = testReciper({ className: "p:1", variants: { size: { large: "p:4" } } });
+    let reads = 0;
+    const caller = {
+      get "p:8"() {
+        reads++;
+        expect(inner({ size: "large", className: "d:block" })).toEqual("m:4 d:block");
+        return true;
+      },
+    };
+    expect(outer({ size: "large", className: caller })).toEqual("p:8");
+    expect(reads).toEqual(1);
   });
 });

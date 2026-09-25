@@ -247,18 +247,17 @@ export function auditVocabularyMergeCorpus(corpus, mergers) {
 }
 
 async function loadOfficialMergers() {
-  const [{ createMerger }, standard, icons, unified] = await Promise.all([import("../packages-engine/classes/src/index.ts"), import("../packages-presets/preset-standard/src/merge.ts"), import("../packages-presets/preset-icons/src/merge.ts"), import("../packages-integrations/teacss/src/index.ts")]);
-  const plugins = [standard.pluginStandard, icons.pluginIcon];
+  const [classes, { createRuntime }, unified] = await Promise.all([import("../packages-engine/classes/src/index.ts"), import("../packages-engine/classes/src/merge.ts"), import("../packages-integrations/teacss/src/index.ts")]);
   return {
-    standardLocal: standard.cn,
-    iconLocal: icons.cn,
+    standardLocal: classes.cn,
+    iconLocal: classes.cn,
     variants: [
-      { name: "explicit-composition", merge: createMerger({ plugins }) },
+      { name: "classes", merge: classes.cn },
       { name: "unified", merge: unified.cn },
-      { name: "official-standard-icon-order", merge: createMerger({ plugins, cache: false }) },
-      { name: "official-icon-standard-order", merge: createMerger({ plugins: [...plugins].reverse(), cache: false }) },
-      { name: "cache-enabled", merge: createMerger({ plugins }) },
-      { name: "cache-disabled", merge: createMerger({ plugins, cache: false }) },
+      { name: "tuple-disabled", merge: createRuntime({ tupleCache: false }).cn },
+      { name: "result-disabled", merge: createRuntime({ resultCache: false }).cn },
+      { name: "descriptor-disabled", merge: createRuntime({ descriptorCache: false }).cn },
+      { name: "all-caches-disabled", merge: createRuntime({ tupleCache: false, resultCache: false, descriptorCache: false }).cn },
     ],
   };
 }

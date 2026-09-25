@@ -108,9 +108,9 @@ describe("Storybook preview config", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
     expect(source).toContain('teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts"');
+    expect(source).not.toContain("@teacss/preset-icons/merge");
+    expect(source).not.toContain("@teacss/preset-standard/merge");
     expect(source).toContain('"@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js"');
-    expect(source).toContain('"@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js"');
-    expect(source).toContain('"@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js"');
   });
 
   it("resolves story constants from source across workspace package rebuilds", () => {

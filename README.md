@@ -101,7 +101,8 @@ const badge = recipe({
 ```
 
 See [Runtime classes](skills/teacss/references/classes.md) for recipes,
-multi-element components, extension, and custom mergers.
+multi-element components, extension, and conflict boundaries. Both `teacss` and
+`@teacss/classes` expose the same fixed Standard + Icons runtime.
 
 ## Documentation
 

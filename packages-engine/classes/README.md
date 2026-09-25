@@ -2,9 +2,10 @@
 
 Typed class composition and vocabulary-aware conflict resolution.
 
-Applications using the official vocabulary should import `cn` and `recipe`
-from `teacss`. Use this low-level package to build a custom merger or
-integration. It does not generate CSS or validate utility values.
+This package owns the fixed Standard + Icons `cn` and `recipe` runtime.
+`teacss` directly re-exports the same functions. Neither entry generates CSS
+or validates utility values; merger plugins and custom conflict configuration
+are not supported.
 
 ## Recipes
 
@@ -70,23 +71,28 @@ A one-sided boolean variant supports the undeclared opposite boolean as a
 branchless state. The corresponding string is not an alias. Keep responsive
 behavior in class conditions such as `p:4@md`, not variant objects.
 
-Recipes may `extend` one parent created by the exact same reciper. A child may
+Recipes may `extend` one parent created by the same loaded classes module. A child may
 inherit `className`, but an explicit value must preserve the parent's string or
 object mode.
 
-## Custom reciper
+## Shared recipe identity
+
+Both entry points share extension identity:
 
 ```ts
-import { createMerger, createReciper } from "@teacss/classes";
+import { recipe } from "teacss";
+import { recipe as sharedRecipe } from "@teacss/classes";
 
-export const merge = createMerger({ conflicts, plugins });
-export const recipe = createReciper({ merge });
+const base = recipe({ className: "p:2" });
+const extended = sharedRecipe({ extend: base, className: "p:4" });
+extended(); // "p:4"
 ```
 
-A custom integration must export and deduplicate the exact reciper that created
-its extendable recipes. Recreating it breaks extension identity even when the
-merger is equivalent. `VariantProps` is type-only and has no runtime identity
-requirement.
+Recipe libraries should peer-depend on and externalize `@teacss/classes`.
+Two facade copies sharing that package can extend each other's recipes. Two
+physical classes copies have separate private registries and reject cross-copy
+extension. Copying a recipe's frozen `.config` cannot forge its identity.
+`VariantProps` is type-only and can infer types across package copies.
 
 ## Class merging
 
@@ -95,46 +101,43 @@ bun add @teacss/classes
 ```
 
 ```ts
-import { createMerger } from "@teacss/classes";
+import { cn, type ClassValue } from "@teacss/classes";
 
-const cn = createMerger({
-  conflicts: {
-    keywords: { hidden: "display" },
-    overlaps: {
-      p: ["padding-top", "padding-right", "padding-bottom", "padding-left"],
-      "p-x": ["padding-left", "padding-right"],
-    },
-  },
-});
-
-cn("p:4", "p-x:8!"); // "p:4 p-x:8!"
-```
-
-`createMerger` accepts nested class values, conditional dictionaries, tagged
-templates, and falsy values. It preserves surviving-token order.
-
-| Option      | Purpose                                                          |
-| ----------- | ---------------------------------------------------------------- |
-| `conflicts` | Defines keyword and declaration footprints.                      |
-| `overlap`   | Uses precise coverage by default or symmetric intersection.      |
-| `plugins`   | Adds transforms, dynamic groups, finalizers, and pair resolvers. |
-| `cache`     | Configures the shared input LRU; `false` disables it.            |
-
-Only tokens with the same ordered conditions can conflict. With different
-importance, the important token removes the other only when it covers the full
-footprint. Merge never validates values:
-
-```ts
+const caller: ClassValue = ["p-x:8!", { "d:flex": true }];
+cn("p:4", caller); // "p:4 p-x:8! d:flex"
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
-Keep original fragments until the final merge. Plugins may depend on the full
-sequence, so nested merges of intermediate strings need not equal one flat
-merge. Recipes retain their fragments through extension and merge once per
-resolved element.
+`cn` accepts nested class values, own enumerable truthy dictionary keys, tagged
+templates, numbers, bigints, and falsy branches. Ordinary `0` and `0n` are
+ignored; template interpolation preserves them. Getters run on each call and
+user exceptions propagate unchanged. Invalid array lengths throw `TypeError`.
 
-Plugins use uniquely named private atoms, `MERGE_OPAQUE` for terminal token
-classification, and `MergerProtocolError` for stable protocol failures. Hooks
-should be pure; use `cache: false` when they close over mutable state.
+Only tokens with identical ordered conditions can conflict. A later token can
+remove a fully covered earlier token; an important token wins only over effects
+it covers. Fixed composite-property exceptions preserve filter, shadow,
+scrollbar, transform, image, and gradient behavior. Several narrow tokens do
+not jointly delete a broader one. Surviving raw tokens retain their order.
+
+Unknown declarations merge by prefix, bare names use a separate identity, and
+noncanonical icons only deduplicate exact raw duplicates. Custom CSS rules and
+shortcuts remain available to the generator; their cross-prefix conflicts are
+not inferred by classes.
+
+Keep original fragments until one final merge. A survivor string loses sequence
+information, so nested merges need not equal one flat call. Recipes retain
+fragments through extension and merge once per resolved element; safe static
+fragments reuse parsed tokens without pre-merging them.
+
+Caches are bounded private implementation details. They preserve object getter
+reads, ordered conditions, and success/error behavior; no cache options are
+part of the public API.
+
+The exports are `cn`, `recipe`, `omitAttributes`, and the types `ClassDict`,
+`ClassValue`, `Merger`, `ClassProp`, `RecipeIntrospection`, `Reciper`, `VariantProps`.
+`Merger` and `Reciper` describe callable interfaces, not configurable factories.
+
+For applications using earlier factories or preset-only entries, see the
+[fixed-engine migration](../../docs/guides/upgrading-classes-fixed-engine.md).
 
 Pre-1.0. Public recipe and merge APIs may change before the stable release.

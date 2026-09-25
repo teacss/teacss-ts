@@ -157,7 +157,7 @@ is unsupported. Applications own translation, `dir`, and SSR's initial language.
 ## Class merging
 
 ```ts
-import { cn, pluginStandard } from "@teacss/preset-standard/merge";
+import { cn } from "@teacss/classes";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
@@ -165,18 +165,11 @@ cn("p:2@lang-en", "p:4@lang-en"); // "p:4@lang-en"
 cn("p:2@lang-zh-HK", "p:4@lang-zh-hk"); // both survive
 ```
 
-The `/merge` entry also exports `createStandardMerger()`. Merge uses token
-shape and raw ordered condition strings; it does not validate values or normalize
-language tag case. Keep one tag spelling to avoid equivalent CSS conditions in
-separate merge buckets. Combine preset plugins for a wider merger:
-
-```ts
-import { createMerger } from "@teacss/classes";
-import { pluginIcon } from "@teacss/preset-icons/merge";
-import { pluginStandard } from "@teacss/preset-standard/merge";
-
-const cn = createMerger({ plugins: [pluginStandard, pluginIcon] });
-```
+`cn` uses fixed Standard and canonical Icons rules. `teacss` re-exports the
+same function. Merge uses prefix shape and raw ordered conditions; it does not
+validate values or normalize language tag case. Keep one tag spelling to avoid
+equivalent CSS conditions in separate merge buckets. Unknown declarations merge
+only by their own prefix; application shortcuts have no cross-prefix footprint.
 
 Native shorthands are emitted before their component overrides. For example,
 `cn("border:[1px_solid_red]", "border-t-width:4")` retains both classes and

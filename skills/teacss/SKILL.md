@@ -81,7 +81,7 @@ Read only the matching rows, not the whole reference tree:
 | Components, `site` frames, code mockups, icons, or prose | [optional presets](references/presets.md) |
 | Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, or CLI | [build integrations](references/integrations.md) |
 | VS Code, missing CSS, diagnostics, or inspector | [tooling](references/tooling.md) |
-| A custom merger, reciper, or low-level integration | [integration authors](references/integration-authors.md) |
+| A recipe library or low-level integration | [integration authors](references/integration-authors.md) |
 | Implement or verify a design | [design implementation](references/design.md), then [component patterns](references/patterns.md) |
 
 Property pages describe syntax, not component shortcuts or browser compatibility.

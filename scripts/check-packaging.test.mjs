@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
+import { deprecatedAliasDeclarationError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires every public workspace package to have a built dist directory", () => {
@@ -35,6 +35,22 @@ describe("packaging policy", () => {
         throw new TypeError("expected a recipe created by this reciper");
       }),
     ).toEqual('provider copy: expected extension to throw a contextual [TeaCSS recipe] TypeError, received TypeError: "expected a recipe created by this reciper"');
+  });
+
+  it("accepts shared runtime extensions only with the expected output", () => {
+    expect(recipeIdentityResultError("shared facade", { threw: false, value: "p:2" }, "p:2")).toEqual(undefined);
+    expect(recipeIdentityResultError("shared facade", { threw: false, value: "p:1" }, "p:2")).toContain('expected shared runtime extension to return "p:2"');
+    expect(recipeIdentityResultError("shared facade", { threw: true, isTypeError: true, message: "[TeaCSS recipe] definition.extend: wrong instance" }, "p:2")).toContain('expected shared runtime extension to return "p:2"');
+  });
+
+  it("rejects retired merger subpaths and preset runtime dependencies", () => {
+    expect(retiredMergeExportErrors({ name: "@teacss/preset-standard", exports: { "./merge": "./dist/merge.js" }, dependencies: { "@teacss/classes": "workspace:*" } })).toEqual([
+      "@teacss/preset-standard: retired ./merge export remains published",
+      "@teacss/preset-standard: dependencies must not depend on the classes runtime",
+    ]);
+    expect(retiredMergeExportErrors({ name: "@teacss/preset-icons", peerDependencies: { "@teacss/classes": "*" } })).toEqual(["@teacss/preset-icons: peerDependencies must not depend on the classes runtime"]);
+    expect(retiredMergeExportErrors({ name: "@teacss/preset-standard", devDependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
+    expect(retiredMergeExportErrors({ name: "teacss", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
   });
 
   it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {
@@ -93,6 +109,14 @@ describe("packaging policy", () => {
       { label: "@teacss/unbudgeted", reachableRawBytes: 999_999, reachableGzipBytes: 999_999 },
     ];
 
-    expect(runtimeGraphBudgetErrors(results)).toEqual(["@teacss/classes: deduplicated runtime graph is 32001 raw bytes (baseline budget: 32000)", "teacss: deduplicated runtime graph is 37792 gzip bytes (baseline budget: 37791)"]);
+    expect(
+      runtimeGraphBudgetErrors(
+        results,
+        new Map([
+          ["@teacss/classes", { raw: 32_000, gzip: 10_500 }],
+          ["teacss", { raw: 125_713, gzip: 37_791 }],
+        ]),
+      ),
+    ).toEqual(["@teacss/classes: deduplicated runtime graph is 32001 raw bytes (baseline budget: 32000)", "teacss: deduplicated runtime graph is 37792 gzip bytes (baseline budget: 37791)"]);
   });
 });

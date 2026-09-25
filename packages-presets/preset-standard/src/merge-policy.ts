@@ -1,6 +1,23 @@
-import { type ConflictAtoms, type ConflictMeta, createMerger, type Merger, type MergerPlugin, MergerProtocolError, type MergerTokenOccurrence, type MergerTokenView, type ResolveVerdict } from "@teacss/classes";
-import { getOwn } from "@teacss/rule-helpers";
 import { type DirectionConflictSide, type DirectionKey, directionConflictMap, directionKeys, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
+
+/** Private, build-only source of Standard class conflict semantics. */
+export type PairVerdict = "none" | "earlier" | "later";
+
+interface PolicyToken {
+  readonly prefix: string;
+  readonly keyword: boolean;
+  readonly important: boolean;
+}
+
+export interface MergeDescriptor {
+  readonly prefix: string;
+  readonly keyword: boolean;
+  readonly grouped: boolean;
+  readonly atoms: readonly string[];
+  readonly resolverKind: string | null;
+  /** 0 = absent; 2/3 filter, 4/5 backdrop, 6/7 scrollbar, 8/9 shadow (component/whole). */
+  readonly finalizerFlag: number;
+}
 
 // Shared merge vocabulary
 
@@ -67,7 +84,6 @@ const scrollbarColorHalfPrefixes = new Set(Object.keys(scrollbarColorAtoms));
 const shadowComposerPrefixes = new Set(["shadow", "inset-shadow", "shadow-outline-width", "inset-shadow-outline-width"]);
 const shadowFamilyPrefixes = new Set(["box-shadow", ...shadowComposerPrefixes]);
 const borderSpacingFamilyPrefixes = new Set(["border-spacing", "border-spacing-x", "border-spacing-y"]);
-const sequenceFinalizerPrefixes = new Set(["filter", ...filterComponentPrefixes, "backdrop-filter", ...backdropFilterComponentPrefixes, "scrollbar-color", ...scrollbarColorHalfPrefixes, ...shadowFamilyPrefixes]);
 
 type ResolverFamily = "shadow" | "filter" | "scrollbar" | "border-spacing" | "individual-transform" | "raw-transform" | "gradient-stop" | "image";
 
@@ -107,7 +123,7 @@ function resolverFamily(prefix: string): ResolverFamily | null {
   return isGradientDetailCandidate(prefix) ? "gradient-stop" : null;
 }
 
-const standardResolverFamily = (token: MergerTokenView): ResolverFamily | null => resolverFamily(token.prefix);
+const standardResolverFamily = (token: PolicyToken): ResolverFamily | null => resolverFamily(token.prefix);
 
 const maskEdgeSides: Readonly<Record<string, readonly string[]>> = {
   x: ["left", "right"],
@@ -174,7 +190,7 @@ const declarationGroups = nullRecord<readonly string[] | null>({
   "box-shadow": fullShadowFootprint,
 });
 
-function replacementVerdictByImportance(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict {
+function replacementVerdictByImportance(earlier: PolicyToken, later: PolicyToken): PairVerdict {
   return earlier.important && !later.important ? "later" : "earlier";
 }
 
@@ -667,10 +683,6 @@ const overlaps = defineOverlaps({
   "contain-intrinsic-block-size": sameAtom,
 });
 
-const keywords: Record<string, ConflictAtoms> = {};
-
-const conflicts: ConflictMeta = { keywords, overlaps };
-
 // Dynamic conflict groups
 
 interface MaskEdgeStopInfo {
@@ -679,7 +691,7 @@ interface MaskEdgeStopInfo {
   field: "color" | "position";
 }
 
-function directIndividualRoot(token: MergerTokenView): boolean {
+function directIndividualRoot(token: PolicyToken): boolean {
   return !token.keyword && (token.prefix === "translate" || token.prefix === "scale");
 }
 
@@ -693,7 +705,7 @@ function ownsGradientStopField(family: string | undefined, field: string | undef
   return field == null || field === "color" || family == null || field === (family === "conic" ? "angle" : "position");
 }
 
-function matchGradientStop(token: MergerTokenView): RegExpMatchArray | null {
+function matchGradientStop(token: PolicyToken): RegExpMatchArray | null {
   if (token.keyword) return null;
   const match = token.prefix.match(gradientStopPattern);
   return match != null && ownsGradientStopField(match[1], match[4]) ? match : null;
@@ -705,7 +717,7 @@ function gradientStopAtoms(stop: RegExpMatchArray): readonly string[] {
   return [`${base}:active`, `${base}:${stop[4] ?? "reset"}`];
 }
 
-function gradientComponentGroup(token: MergerTokenView): readonly string[] | null {
+function gradientComponentGroup(token: PolicyToken): readonly string[] | null {
   const familyComponent = token.prefix.match(/^mask-g-(linear|radial|conic)-(to|angle|shape|at|from|pivot|in)$/);
   if (familyComponent) {
     const [, family, rawName] = familyComponent;
@@ -725,20 +737,20 @@ function gradientComponentGroup(token: MergerTokenView): readonly string[] | nul
   return null;
 }
 
-function maskEdgeStopInfo(token: MergerTokenView): MaskEdgeStopInfo | null {
+function maskEdgeStopInfo(token: PolicyToken): MaskEdgeStopInfo | null {
   if (token.keyword) return null;
   const match = token.prefix.match(maskEdgeStopPattern);
   if (!match) return null;
   return { sides: maskEdgeSides[match[1]], index: match[2], field: match[3] as "color" | "position" };
 }
 
-function maskEdgeGroup(token: MergerTokenView): readonly string[] | null {
+function maskEdgeGroup(token: PolicyToken): readonly string[] | null {
   const stop = maskEdgeStopInfo(token);
   if (stop == null) return null;
   return ["mask-image", "mask-composite", ...stop.sides.map((side) => standardAtom("gradient", "mask", "edge", side, stop.index, stop.field))];
 }
 
-function groupStandardToken(token: MergerTokenView): readonly string[] | null {
+function groupStandardToken(token: PolicyToken): readonly string[] | null {
   if (token.keyword) return null;
 
   const declaration = declarationGroups[token.prefix];
@@ -750,7 +762,7 @@ function groupStandardToken(token: MergerTokenView): readonly string[] | null {
 
 // Pair resolution
 
-function imageInfo(token: MergerTokenView): string | null {
+function imageInfo(token: PolicyToken): string | null {
   if (token.keyword) return null;
   if (token.prefix === "bg-image") return "bi";
   if (token.prefix === "bg-g") return "bg";
@@ -764,7 +776,7 @@ function imageInfo(token: MergerTokenView): string | null {
   return maskEdgeStopPattern.test(token.prefix) ? "me" : null;
 }
 
-function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
+function resolveImage(earlier: PolicyToken, later: PolicyToken, fallback: PairVerdict): PairVerdict | null {
   const a = imageInfo(earlier);
   const b = imageInfo(later);
   if (a == null || b == null || a[0] !== b[0]) return null;
@@ -776,7 +788,7 @@ function resolveImage(earlier: MergerTokenView, later: MergerTokenView, fallback
   return fallback === "none" ? "none" : null;
 }
 
-function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveGradientStop(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   if (earlier.keyword || later.keyword) return null;
   const root = earlier.prefix.length <= later.prefix.length ? earlier.prefix : later.prefix;
   const extended = root === earlier.prefix ? later.prefix : earlier.prefix;
@@ -788,7 +800,7 @@ function resolveGradientStop(earlier: MergerTokenView, later: MergerTokenView): 
   return replacementVerdictByImportance(earlier, later);
 }
 
-function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveRawTransform(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   if (earlier.keyword || later.keyword) return null;
   const earlierIsRaw = earlier.prefix === "transform";
   const laterIsRaw = later.prefix === "transform";
@@ -796,7 +808,7 @@ function resolveRawTransform(earlier: MergerTokenView, later: MergerTokenView): 
   return replacementVerdictByImportance(earlier, later);
 }
 
-function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveShadowComposition(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   if (earlier.keyword || later.keyword || !shadowFamilyPrefixes.has(earlier.prefix) || !shadowFamilyPrefixes.has(later.prefix)) return null;
   const earlierWhole = earlier.prefix === "box-shadow";
   const laterWhole = later.prefix === "box-shadow";
@@ -805,19 +817,19 @@ function resolveShadowComposition(earlier: MergerTokenView, later: MergerTokenVi
   return null;
 }
 
-function filterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | null {
+function filterSurface(token: PolicyToken): "filter" | "backdrop-filter" | null {
   if (token.prefix === "filter" || filterComponentPrefixes.has(token.prefix)) return "filter";
   if (token.prefix === "backdrop-filter" || backdropFilterComponentPrefixes.has(token.prefix)) return "backdrop-filter";
   return null;
 }
 
-function ownedFilterSurface(token: MergerTokenView): "filter" | "backdrop-filter" | null {
+function ownedFilterSurface(token: PolicyToken): "filter" | "backdrop-filter" | null {
   const surface = filterSurface(token);
-  if (surface == null || (token.keyword && getOwn(conflicts.keywords, token.prefix) === undefined)) return null;
+  if (surface == null || token.keyword) return null;
   return surface;
 }
 
-function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveRawFilter(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   const earlierSurface = ownedFilterSurface(earlier);
   const laterSurface = ownedFilterSurface(later);
   if (earlierSurface == null || earlierSurface !== laterSurface) return null;
@@ -827,11 +839,11 @@ function resolveRawFilter(earlier: MergerTokenView, later: MergerTokenView): Res
   return replacementVerdictByImportance(earlier, later);
 }
 
-function isScrollbarColorHalf(token: MergerTokenView): boolean {
+function isScrollbarColorHalf(token: PolicyToken): boolean {
   return !token.keyword && scrollbarColorHalfPrefixes.has(token.prefix);
 }
 
-function resolveScrollbarColorComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveScrollbarColorComposition(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   if (earlier.keyword || later.keyword) return null;
   const earlierIsComplete = earlier.prefix === "scrollbar-color";
   const laterIsComplete = later.prefix === "scrollbar-color";
@@ -841,7 +853,7 @@ function resolveScrollbarColorComposition(earlier: MergerTokenView, later: Merge
   return replacementVerdictByImportance(earlier, later);
 }
 
-function resolveDirectIndividualTransform(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveDirectIndividualTransform(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   if (earlier.keyword || later.keyword) return null;
   const earlierFamily = earlier.prefix[0] === "t" ? "translate" : "scale";
   const laterFamily = later.prefix[0] === "t" ? "translate" : "scale";
@@ -852,7 +864,7 @@ function resolveDirectIndividualTransform(earlier: MergerTokenView, later: Merge
   return replacementVerdictByImportance(earlier, later);
 }
 
-function resolveBorderSpacingComposition(earlier: MergerTokenView, later: MergerTokenView): ResolveVerdict | null {
+function resolveBorderSpacingComposition(earlier: PolicyToken, later: PolicyToken): PairVerdict | null {
   if (earlier.keyword || later.keyword) return null;
   const earlierRoot = earlier.prefix === "border-spacing";
   const laterRoot = later.prefix === "border-spacing";
@@ -860,7 +872,7 @@ function resolveBorderSpacingComposition(earlier: MergerTokenView, later: Merger
   return replacementVerdictByImportance(earlier, later);
 }
 
-function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView, fallback: ResolveVerdict): ResolveVerdict | null {
+function resolveStandardTokens(earlier: PolicyToken, later: PolicyToken, fallback: PairVerdict): PairVerdict | null {
   const family = standardResolverFamily(earlier);
   if (family == null || family !== standardResolverFamily(later)) return null;
   if (family === "shadow") return resolveShadowComposition(earlier, later);
@@ -873,7 +885,7 @@ function resolveStandardTokens(earlier: MergerTokenView, later: MergerTokenView,
   return resolveImage(earlier, later, fallback);
 }
 
-function preservePartialImportantOverlap(earlier: MergerTokenView, later: MergerTokenView, context: { readonly covers: boolean; readonly earlierCoversLater: boolean }, verdict: ResolveVerdict | null): ResolveVerdict | null {
+function preservePartialImportantOverlap(earlier: PolicyToken, later: PolicyToken, context: { readonly covers: boolean; readonly earlierCoversLater: boolean }, verdict: PairVerdict | null): PairVerdict | null {
   if (verdict === null || earlier.important === later.important) return verdict;
   const family = standardResolverFamily(earlier);
   // These root/component pairs both emit the same native property. Their
@@ -888,229 +900,44 @@ function preservePartialImportantOverlap(earlier: MergerTokenView, later: Merger
   return verdict;
 }
 
-// Sequence finalization
-
-function isShadowComposer(token: MergerTokenView): boolean {
-  return !token.keyword && shadowComposerPrefixes.has(token.prefix);
-}
-
-function isShadowBarrier(token: MergerTokenView): boolean {
-  return !token.keyword && token.prefix === "box-shadow";
-}
-
-function isSequenceFinalizerCandidate(token: MergerTokenView): boolean {
-  if (!sequenceFinalizerPrefixes.has(token.prefix)) return false;
-  return !token.keyword || ownedFilterSurface(token) != null;
-}
-
-/**
- * A family whose components each write one native property, so a whole-surface
- * token and its components compete for the same declaration.
- *
- * `owns` claims a token for exactly one family — the scan stops at the first
- * claim, so a token never contributes to two families. `wholeSurface` and
- * `component` classify what a claimed token is; a claimed token may be neither
- * (a keyword spelling of the surface), in which case it only stops the scan.
- * `member` is the sweep predicate: everything the cutoff removes.
- */
-interface CompositeFamily {
-  component: (token: MergerTokenView) => boolean;
-  member: (token: MergerTokenView) => boolean;
-  owns: (token: MergerTokenView) => boolean;
-  wholeSurface: (token: MergerTokenView) => boolean;
-}
-
-const compositeFamilies: readonly CompositeFamily[] = [
-  {
-    owns: (token) => ownedFilterSurface(token) === "filter",
-    wholeSurface: (token) => !token.keyword && token.prefix === "filter",
-    component: (token) => token.prefix !== "filter",
-    member: (token) => ownedFilterSurface(token) === "filter",
-  },
-  {
-    owns: (token) => ownedFilterSurface(token) === "backdrop-filter",
-    wholeSurface: (token) => !token.keyword && token.prefix === "backdrop-filter",
-    component: (token) => token.prefix !== "backdrop-filter",
-    member: (token) => ownedFilterSurface(token) === "backdrop-filter",
-  },
-  {
-    owns: (token) => (!token.keyword && token.prefix === "scrollbar-color") || isScrollbarColorHalf(token),
-    wholeSurface: (token) => !token.keyword && token.prefix === "scrollbar-color",
-    component: isScrollbarColorHalf,
-    member: (token) => !token.keyword && (token.prefix === "scrollbar-color" || isScrollbarColorHalf(token)),
-  },
-  {
-    owns: (token) => isShadowBarrier(token) || isShadowComposer(token),
-    wholeSurface: isShadowBarrier,
-    component: isShadowComposer,
-    member: (token) => !token.keyword && shadowFamilyPrefixes.has(token.prefix),
-  },
-];
-
-function finalizeConditionGroup(tokens: readonly MergerTokenOccurrence[], rejectConditions: boolean, dropped?: number[]): number[] | null | undefined {
-  // Per family, in `compositeFamilies` order: an important component was seen,
-  // an ordinary whole-surface token was seen, and the index of the latest
-  // important whole-surface token that a component already superseded.
-  const seenComponent = [false, false, false, false];
-  const seenOrdinarySurface = [false, false, false, false];
-  const cutoff = [-1, -1, -1, -1];
-
-  for (let index = tokens.length - 1; index >= 0; index--) {
-    const token = tokens[index].view;
-    if (rejectConditions && token.conditions.length !== 0 && isSequenceFinalizerCandidate(token)) return;
-    if (!token.important) {
-      for (let family = 0; family < compositeFamilies.length; family++) {
-        const candidate = compositeFamilies[family];
-        if (!candidate.owns(token) || !candidate.wholeSurface(token)) continue;
-        seenOrdinarySurface[family] = true;
-        break;
+/** Enumerates only spellings the group classifier actually accepts. */
+export function standardMergeDescriptors(): readonly MergeDescriptor[] {
+  const prefixes = new Set([...Object.keys(overlaps), ...Object.keys(declarationGroups)]);
+  for (const scope of ["g", "bg-g", "border-g", "mask-g", "mask-g-linear", "mask-g-radial", "mask-g-conic"]) {
+    for (let stop = 1; stop <= 9; stop++) {
+      for (const field of ["", "-color", "-position", "-angle"]) {
+        const prefix = `${scope}-${stop}${field}`;
+        if (groupStandardToken({ prefix, keyword: false, important: false }) !== null) prefixes.add(prefix);
       }
-      continue;
     }
-    if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
-
-    for (let family = 0; family < compositeFamilies.length; family++) {
-      const candidate = compositeFamilies[family];
-      if (!candidate.owns(token)) continue;
-      if (candidate.wholeSurface(token)) {
-        if (seenComponent[family] && cutoff[family] < 0) cutoff[family] = index;
-      } else if (candidate.component(token)) {
-        seenComponent[family] = true;
-      }
-      break;
+    for (const component of ["to", "angle", "shape", "at", "from", "pivot", "in"]) {
+      const prefix = `${scope}-${component}`;
+      if (groupStandardToken({ prefix, keyword: false, important: false }) !== null) prefixes.add(prefix);
     }
   }
-
-  // An ordinary whole-surface token is dropped only where a component of the
-  // same family claimed the property with `!important`.
-  const dropOrdinarySurface = seenOrdinarySurface;
-  let dropsOrdinary = false;
-  for (let family = 0; family < compositeFamilies.length; family++) {
-    dropOrdinarySurface[family] &&= seenComponent[family];
-    dropsOrdinary ||= dropOrdinarySurface[family];
-  }
-  if (!dropsOrdinary && cutoff.every((value) => value < 0)) return null;
-
-  for (let index = 0; index < tokens.length; index++) {
-    const occurrence = tokens[index];
-    const token = occurrence.view;
-    if (rejectConditions && !sequenceFinalizerPrefixes.has(token.prefix)) continue;
-    let shouldDrop = false;
-    for (let family = 0; family < compositeFamilies.length && !shouldDrop; family++) {
-      const candidate = compositeFamilies[family];
-      shouldDrop =
-        (dropOrdinarySurface[family] && !token.important && candidate.owns(token) && candidate.wholeSurface(token)) || //
-        (index <= cutoff[family] && candidate.member(token));
-    }
-    if (shouldDrop) {
-      dropped ??= [];
-      appendOwnArrayValue(dropped, occurrence.id);
+  for (const side of Object.keys(maskEdgeSides)) {
+    for (const stop of [1, 9]) {
+      for (const field of ["color", "position"]) prefixes.add(`mask-${side}-${stop}-${field}`);
     }
   }
-
-  return dropped ?? null;
+  return [...prefixes].sort().map((prefix) => {
+    const token = { prefix, keyword: false, important: false };
+    const group = groupStandardToken(token);
+    const filter = filterSurface(token);
+    const finalizerFlag = filter === "filter" ? (prefix === "filter" ? 3 : 2) : filter === "backdrop-filter" ? (prefix === "backdrop-filter" ? 5 : 4) : prefix === "scrollbar-color" ? 7 : scrollbarColorHalfPrefixes.has(prefix) ? 6 : prefix === "box-shadow" ? 9 : shadowComposerPrefixes.has(prefix) ? 8 : 0;
+    return Object.freeze({ prefix, keyword: false, grouped: group !== null, atoms: Object.freeze([...(group ?? overlaps[prefix] ?? [prefix])]), resolverKind: resolverFamily(prefix), finalizerFlag });
+  });
 }
 
-function finalizeStandardOccurrences(tokens: readonly MergerTokenOccurrence[]): readonly number[] | null {
-  const direct = finalizeConditionGroup(tokens, true);
-  if (direct !== undefined) return direct;
-
-  const groups = new Map<string, MergerTokenOccurrence[]>();
-  for (const occurrence of tokens) {
-    if (!isSequenceFinalizerCandidate(occurrence.view)) continue;
-    const { conditions } = occurrence.view;
-    const key = conditions.length === 0 ? "" : JSON.stringify(conditions);
-    const group = groups.get(key);
-    if (group) appendOwnArrayValue(group, occurrence);
-    else groups.set(key, [occurrence]);
-  }
-
-  const dropped: number[] = [];
-  for (const group of groups.values()) finalizeConditionGroup(group, false, dropped);
-  return dropped.length === 0 ? null : dropped.sort((left, right) => left - right);
+/** Normative pair oracle. This pure compiler input is never imported by classes. */
+export function standardPairVerdict(earlier: MergeDescriptor, importantA: boolean, later: MergeDescriptor, importantB: boolean): PairVerdict {
+  const sameStatic = !earlier.grouped && !later.grouped && earlier.keyword === later.keyword && earlier.prefix === later.prefix;
+  if (!sameStatic && !earlier.atoms.some((atom) => later.atoms.includes(atom))) return "none";
+  const covers = sameStatic || (later.atoms.length >= earlier.atoms.length && earlier.atoms.every((atom) => later.atoms.includes(atom)));
+  const earlierCoversLater = sameStatic || (earlier.atoms.length >= later.atoms.length && later.atoms.every((atom) => earlier.atoms.includes(atom)));
+  const fallback: PairVerdict = importantA && !importantB ? (earlierCoversLater ? "later" : "none") : covers ? "earlier" : "none";
+  if (earlier.resolverKind === null || earlier.resolverKind !== later.resolverKind) return fallback;
+  const a = { prefix: earlier.prefix, keyword: earlier.keyword, important: importantA };
+  const b = { prefix: later.prefix, keyword: later.keyword, important: importantB };
+  return preservePartialImportantOverlap(a, b, { covers, earlierCoversLater }, resolveStandardTokens(a, b, fallback)) ?? fallback;
 }
-
-// Public merger
-
-export const pluginStandard: MergerPlugin = {
-  name: "@teacss/preset-standard/merge",
-  conflicts,
-  group: groupStandardToken,
-  finalize: finalizeStandardOccurrences,
-  resolveFamily: standardResolverFamily,
-  resolve: (earlier, later, context) => preservePartialImportantOverlap(earlier, later, context, resolveStandardTokens(earlier, later, context.defaultDrop)),
-};
-
-/**
- * Pre-bound class merger for the standard vocabulary — zero-config, engine-free.
- *
- * Preset-specific plugins can be composed with `createStandardMerger`; fully
- * custom mergers use `createMerger()` from `@teacss/classes`.
- */
-export interface StandardMergerOptions {
-  readonly plugins?: readonly MergerPlugin[];
-}
-
-const missingOwnValue: unique symbol = Symbol("missing-own-value");
-
-function snapshotOwnValue(receiver: object, property: PropertyKey): unknown | typeof missingOwnValue {
-  const descriptor = Reflect.getOwnPropertyDescriptor(receiver, property);
-  if (descriptor === undefined) return missingOwnValue;
-  if ("value" in descriptor) return descriptor.value;
-  return descriptor.get === undefined ? undefined : Reflect.apply(descriptor.get, receiver, []);
-}
-
-function appendOwnArrayValue<Value>(target: Value[], value: Value): void {
-  const index = target.length;
-  if (index in target) {
-    Object.defineProperty(target, index, {
-      configurable: true,
-      enumerable: true,
-      value,
-      writable: true,
-    });
-  } else {
-    target[index] = value;
-  }
-}
-
-export function createStandardMerger(options: StandardMergerOptions = {}): Merger {
-  const optionInput = options as unknown;
-  if (typeof optionInput !== "object" || optionInput === null || Array.isArray(optionInput)) {
-    return createMerger(optionInput as Parameters<typeof createMerger>[0]);
-  }
-  const prototype = Object.getPrototypeOf(optionInput);
-  if (prototype !== null && prototype !== Object.prototype) {
-    return createMerger(optionInput as Parameters<typeof createMerger>[0]);
-  }
-
-  const optionRecord = optionInput as Record<string, unknown>;
-  const ownOptionPlugins = snapshotOwnValue(optionRecord, "plugins");
-  const optionPlugins = ownOptionPlugins === missingOwnValue ? undefined : ownOptionPlugins;
-  if (optionPlugins !== undefined && !Array.isArray(optionPlugins)) {
-    return createMerger({ plugins: optionPlugins as unknown as readonly MergerPlugin[] });
-  }
-
-  const extraPlugins = optionPlugins ?? [];
-  const length = snapshotOwnValue(extraPlugins, "length");
-  if (typeof length !== "number" || !Number.isInteger(length) || length < 0 || length >= 0xffff_ffff) {
-    throw new MergerProtocolError("INVALID_OPTIONS", "options.plugins must have a valid array length below 4294967295");
-  }
-  const plugins: MergerPlugin[] = [pluginStandard];
-  for (let index = 0; index < length; index++) {
-    const plugin = snapshotOwnValue(extraPlugins, index);
-    if (plugin === missingOwnValue) {
-      plugins.length++;
-      return createMerger({ plugins });
-    }
-    appendOwnArrayValue(plugins, plugin as MergerPlugin);
-  }
-  return createMerger({ plugins });
-}
-
-let standardMerger: Merger | undefined;
-
-export const cn = ((...inputs: unknown[]) => {
-  const merge = (standardMerger ??= createStandardMerger());
-  return merge(...(inputs as Parameters<Merger>));
-}) as Merger;

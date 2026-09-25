@@ -8,8 +8,6 @@ import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/stan
 const storybookAliases = {
   "#.storybook/preview$": fileURLToPath(new URL("./preview.tsx", import.meta.url)),
   "@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)),
-  "@teacss/preset-icons/merge$": fileURLToPath(new URL("../packages-presets/preset-icons/dist/merge.js", import.meta.url)),
-  "@teacss/preset-standard/merge$": fileURLToPath(new URL("../packages-presets/preset-standard/dist/merge.js", import.meta.url)),
   "@teacss/rule-helpers/constants$": fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts", import.meta.url)),
   teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts", import.meta.url)),
 };

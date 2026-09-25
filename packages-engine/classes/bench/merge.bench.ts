@@ -1,5 +1,4 @@
-import { pluginStandard } from "../../../packages-presets/preset-standard/src/merge";
-import { createMerger } from "../src";
+import { createRuntime } from "../src/merge";
 
 interface BenchmarkCase {
   readonly name: string;
@@ -9,7 +8,7 @@ interface BenchmarkCase {
 const WARMUP_ITERATIONS = 20;
 const SAMPLE_ITERATIONS = 100;
 
-const merge = createMerger({ cache: false, plugins: [pluginStandard] });
+const merge = createRuntime({ tupleCache: false, resultCache: false, descriptorCache: false }).cn;
 
 function repeatedPadding(count: number): string {
   const tokens: string[] = [];

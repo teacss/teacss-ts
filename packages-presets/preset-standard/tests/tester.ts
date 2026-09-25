@@ -1,6 +1,6 @@
 import type { ClassValue } from "@teacss/classes";
 import { createGenerator, type GenerateOptions, type GenerateResult, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PRIMITIVES, LAYER_PROPERTIES, LAYER_SHORTCUTS, LAYER_UTILITIES, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
-import { cn } from "../src/merge";
+import { cn } from "../../../packages-engine/classes/src/merge";
 
 export type RuleTesterInput = string | string[] | Set<string>;
 export type RuleTesterMergeInput = ClassValue | ClassValue[];

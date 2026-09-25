@@ -1,11 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { omitAttributes as classesOmitAttributes, createMerger } from "@teacss/classes";
-import { cn as iconCn, pluginIcon } from "@teacss/preset-icons/merge";
+import { cn as classesCn, omitAttributes as classesOmitAttributes, recipe as classesRecipe } from "@teacss/classes";
 import { breakpointKeywords, globalKeywords } from "@teacss/preset-standard/constants";
-import { pluginStandard, cn as standardCn } from "@teacss/preset-standard/merge";
 import * as ts from "typescript";
+import { createRuntime } from "../../../packages-engine/classes/src/merge";
 import * as coreEntry from "./core";
 import { createGenerator } from "./core";
 import * as defaultEntry from "./index";
@@ -20,11 +19,7 @@ import { defineConfig, presetStandard } from "./preset-standard";
 
 let emittedDeclarations: Map<string, string> | undefined;
 const repoRoot = join(import.meta.dir, "..", "..", "..");
-const explicitStandardCn = createMerger({ plugins: [pluginStandard] });
-const explicitIconCn = createMerger({ plugins: [pluginIcon] });
-const explicitUnifiedCn = createMerger({ plugins: [pluginStandard, pluginIcon] });
-const uncachedUnifiedCn = createMerger({ plugins: [pluginStandard, pluginIcon], cache: false });
-const reversedUnifiedCn = createMerger({ plugins: [pluginIcon, pluginStandard] });
+const uncachedUnifiedCn = createRuntime({ tupleCache: false, resultCache: false, descriptorCache: false }).cn;
 
 function emitDeclaration(fileName: string): string {
   if (emittedDeclarations) return emittedDeclarations.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
@@ -40,10 +35,8 @@ function emitDeclaration(fileName: string): string {
     paths: {
       "@teacss/core": ["packages-engine/core/src/index.ts"],
       "@teacss/classes": ["packages-engine/classes/src/index.ts"],
-      "@teacss/preset-icons/merge": ["packages-presets/preset-icons/src/merge.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/constants": ["packages-presets/preset-standard/src/constants.ts"],
-      "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
       "@teacss/rule-helpers": ["packages-engine/rule-helpers/src/index.ts"],
     },
     removeComments: true,
@@ -71,7 +64,7 @@ describe("teacss meta-package", () => {
     expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:carbon-sun icon:test-tea?bogus");
   });
 
-  it("the default entry exposes recipes bound to the exact official merger", () => {
+  it("the default entry exposes recipes using the fixed Standard and Icons kernel", () => {
     const badge = recipe({
       className: "d:inline-flex p:2",
       variants: {
@@ -213,39 +206,23 @@ describe("teacss meta-package", () => {
     expect(entry.globalKeywords).toEqual(globalKeywords);
   });
 
-  it("composes the official plugins directly without using preset-local mergers", () => {
-    const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
-
-    expect(source.includes('import { createMerger, createReciper, type Merger, type Reciper } from "@teacss/classes"')).toEqual(true);
-    expect(source.includes('import { pluginIcon } from "@teacss/preset-icons/merge"')).toEqual(true);
-    expect(source.includes('import { pluginStandard } from "@teacss/preset-standard/merge"')).toEqual(true);
-    expect(source.includes("plugins: [pluginStandard, pluginIcon]")).toEqual(true);
-    expect(source.includes("let boundReciper: Reciper | undefined")).toEqual(true);
-    expect(source.includes("export const recipe = ((definition: unknown) => {")).toEqual(true);
-    expect(source.includes("export const defineRecipe")).toEqual(false);
-    expect(source.includes("boundReciper ??= createReciper({")).toEqual(true);
-    expect(source.includes("merge: cn")).toEqual(true);
-    expect(source.includes("createStandardMerger")).toEqual(false);
-    expect(source.includes("standardCn")).toEqual(false);
-    expect(source.includes("iconCn")).toEqual(false);
+  it("directly re-exports the classes singletons and shares recipe inheritance", () => {
+    expect(cn).toBe(classesCn);
+    expect(recipe).toBe(classesRecipe);
+    const parent = classesRecipe({ className: "p:2" });
+    const child = recipe({ extend: parent, className: "p:4" });
+    expect(child()).toEqual("p:4");
+    expect(classesRecipe({ extend: child, className: "p:8" })()).toEqual("p:8");
+    expect("createMerger" in defaultEntry).toEqual(false);
+    expect("createRecipeRuntime" in defaultEntry).toEqual(false);
   });
 
-  it("keeps preset-local, explicit, and unified outputs directly equivalent", () => {
-    expect(standardCn("p:4", "p:8")).toEqual("p:8");
-    expect(standardCn("p:4", "p:8")).toEqual(explicitStandardCn("p:4", "p:8"));
-    expect(standardCn("p:4", "p:8")).toEqual(cn("p:4", "p:8"));
-    expect(iconCn("icon:carbon-sun", "icon:carbon-moon")).toEqual("icon:carbon-moon");
-    expect(iconCn("icon:carbon-sun", "icon:carbon-moon")).toEqual(explicitIconCn("icon:carbon-sun", "icon:carbon-moon"));
-    expect(iconCn("icon:carbon-sun", "icon:carbon-moon")).toEqual(cn("icon:carbon-sun", "icon:carbon-moon"));
-  });
-
-  it("keeps unified, explicit, cache-disabled, repeated, and order-permuted composition equivalent", () => {
+  it("keeps the cached singleton and uncached fixed kernel equivalent", () => {
     const input = "p:4 icon:carbon-sun icon:test:tea p:8 icon:carbon-moon";
     expect(cn(input)).toEqual("icon:test:tea p:8 icon:carbon-moon");
-    expect(cn(input)).toEqual(explicitUnifiedCn(input));
     expect(cn(input)).toEqual(uncachedUnifiedCn(input));
-    expect(cn(input)).toEqual(reversedUnifiedCn(input));
-    expect(explicitUnifiedCn(input)).toEqual(explicitUnifiedCn(input));
+    expect(cn(input)).toEqual(classesCn(input));
+    expect(cn(input)).toEqual(cn(input));
   });
 
   it("keeps tagged templates, groups, conditions, importance, and opaque duplicates equivalent", () => {
@@ -267,12 +244,9 @@ describe("teacss meta-package", () => {
   it("declares the all-in-one runtime and recipe exports", () => {
     const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
 
-    expect(declaration).toContain('import { type Merger, type Reciper } from "@teacss/classes";');
-    expect(declaration).toContain('export type { ClassProp, RecipeIntrospection, VariantProps } from "@teacss/classes";');
-    expect(declaration).toContain('export { omitAttributes } from "@teacss/classes";');
+    expect(declaration).toContain('export type { ClassDict, ClassProp, ClassValue, Merger, RecipeIntrospection, Reciper, VariantProps } from "@teacss/classes";');
+    expect(declaration).toContain('export { cn, omitAttributes, recipe } from "@teacss/classes";');
     expect(declaration).toContain('export * from "@teacss/preset-standard/constants";');
-    expect(declaration).toContain("declare const cn: Merger;");
-    expect(declaration).toContain("declare const recipe: Reciper;");
     expect(declaration).not.toContain("declare const defineRecipe");
     expect(declaration).not.toContain("declare const dr");
     expect(declaration).not.toContain("defineVariants");
@@ -282,10 +256,10 @@ describe("teacss meta-package", () => {
     // the suite runs 12-way parallel.
   }, 60_000);
 
-  it("resolves the icon merger from workspace source before packages are built", () => {
+  it("does not resolve retired preset merger subpaths through source aliases", () => {
     const tsconfig = JSON.parse(readFileSync(join(repoRoot, "tsconfig.json"), "utf8"));
-
-    expect(tsconfig.compilerOptions.paths["@teacss/preset-icons/merge"]).toEqual(["./packages-presets/preset-icons/src/merge.ts"]);
+    expect(tsconfig.compilerOptions.paths["@teacss/preset-icons/merge"]).toEqual(undefined);
+    expect(tsconfig.compilerOptions.paths["@teacss/preset-standard/merge"]).toEqual(undefined);
   });
 
   it("teacss/core exposes the engine API", () => {

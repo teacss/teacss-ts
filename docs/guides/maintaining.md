@@ -177,6 +177,12 @@ references describe one executable contract:
 When a rule gains an accepted form, update its authored vocabulary and
 autocomplete metadata in the same change.
 
+For fixed Classes policy changes, use `bun run gen:merge` and check the generated
+manifest. The Standard private policy owns the source; classes consumes only
+compiled descriptors and deletion rows. Keep the historical pure-pair fixture
+and multi-token sequence tests. See [the migration guide](upgrading-classes-fixed-engine.md)
+for API removal and library identity checks.
+
 ## Dependencies
 
 The repository has no Dependabot configuration or GitHub CI workflow. Review

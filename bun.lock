@@ -434,8 +434,10 @@
         "@iconify-json/lucide": "catalog:",
         "@iconify/types": "catalog:",
         "@iconify/utils": "catalog:",
-        "@teacss/classes": "workspace:*",
         "@teacss/core": "workspace:*",
+      },
+      "devDependencies": {
+        "@teacss/classes": "workspace:*",
       },
     },
     "packages-presets/preset-official": {
@@ -450,11 +452,11 @@
       "name": "@teacss/preset-standard",
       "version": "0.6.0",
       "dependencies": {
-        "@teacss/classes": "workspace:*",
         "@teacss/core": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",
       },
       "devDependencies": {
+        "@teacss/classes": "workspace:*",
         "lightningcss": "catalog:",
         "magic-string": "catalog:",
       },

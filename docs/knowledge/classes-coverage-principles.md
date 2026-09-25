@@ -1,9 +1,8 @@
 # Coverage and composition in Classes
 
-Status: design research grounded in TeaCSS 0.6.0. The observations below describe
-shipped code; the proposed model and acceptance criteria are inputs to a future
-specification, not implemented behavior or an approved public API.
-
+Status: semantic research for changes beyond the fixed Classes engine. Current
+behavior is summarized below; joint coverage and richer effect models remain
+research directions, not implemented behavior or public API.
 For runtime specialization and API simplification, see the
 [fixed-engine performance discussion](classes-fixed-engine-performance.md).
 
@@ -14,44 +13,28 @@ handle.
 
 ## Current mechanism and its limits
 
-The generic engine operates on occurrences, each with a raw token, ordered
-conditions, importance, and a footprint of string atoms. Its pipeline is:
+The fixed engine classifies occurrences into generated descriptors, raw ordered
+conditions, and importance. Its pipeline is:
 
 ```text
-class values -> group expansion -> token transforms -> classification
-             -> sequence finalizers -> pair resolution -> survivor string
+class values -> group expansion / token parsing -> fixed classification
+             -> sequence finalizers -> two-way deletion scans -> survivor string
 ```
 
-Under default `precise` policy, a stronger token can delete a weaker token only
-when it covers the weaker token's entire footprint. Equal importance uses input
-order; different importance favors the important token. Partial intersections
-keep both. `symmetric` deliberately permits deleting partially covered tokens
-at equal importance. The engine never splits a token into residual utilities.
+Ordinary full-coverage policy deletes a weaker token only when one stronger
+occurrence covers its entire footprint. Equal importance uses input order;
+different importance favors the important token. Fixed composite rules add
+explicit exceptions. The engine never splits a token into residual utilities.
 
-Coverage is pairwise. This generic example isolates the limitation without
-depending on Standard's directional metadata:
+Coverage is pairwise. Even when several narrow declarations collectively cover
+the broad footprint, they do not supply one deletion edge. For example,
+`cn("p:1", "p-x:2", "p-y:3", "p-a:4", "p-c:5")` retains `p:1`.
 
-```ts
-import { createMerger } from "@teacss/classes";
-
-const merge = createMerger({
-  conflicts: {
-    keywords: {},
-    overlaps: { box: ["x", "y"], x: "x", y: "y" },
-  },
-});
-
-merge("box:1", "x:2", "y:3"); // "box:1 x:2 y:3"
-```
-
-The last two occurrences jointly cover `box`, but neither pair proves complete
-coverage. Standard also retains `p:1` in
-`cn("p:1", "p-x:2", "p-y:3", "p-a:4", "p-c:5")`.
-
-Standard adds dynamic footprints, scoped pair resolvers, and a sequence
-finalizer for filter, backdrop-filter, scrollbar-color, and shadow. Other
-families, including transforms and border-spacing, use pair rules without that
-finalizer. All these policies currently live in one preset merge module.
+Standard owns the private authoring policy. Its finite pair decisions compile
+to E/I deletion tables, including every composite exception. Runtime sequence
+finalization remains only for filter, backdrop-filter, scrollbar-color, and
+shadow. Transforms, border-spacing, gradients, and images use their compiled
+pair edges.
 
 | Relationship | Current example | Meaning |
 | --- | --- | --- |
@@ -65,11 +48,10 @@ finalizer. All these policies currently live in one preset merge module.
 | Semantic exclusivity | canonical icon shapes | A shared family can represent user intent beyond a CSS property name. |
 | Opaque input | `icon:carbon-sun` plus noncanonical `icon:carbon` | An opaque token survives except for an identical raw duplicate. |
 
-The pair engine compares equal **ordered** condition sequences. Its plugin
-protocol is more permissive: token transforms and finalizers see the whole
-sequence, and custom resolvers can replace the default decision. A family label
-only scopes a resolver after an intersection has already been found. Generic
-unknown tokens still merge by prefix; opacity requires an explicit classification.
+The engine compares equal **ordered** condition sequences. Unknown declarations
+merge by prefix; bare names use a separate identity. Canonical icons have one
+fixed family, while other icon shapes are opaque. There is no external merger
+protocol or dynamic resolver configuration.
 
 ## Establish the semantic target first
 
@@ -150,7 +132,7 @@ for actual declaration priorities, including layers and importance.
 
 For fixed footprints and the generic precise priority rule, full dominance is
 transitive: a replacement that fully dominates a covering token also covers
-its dependants. Preset resolvers can break this property. Any optimization
+its dependants. Fixed composite pair rules can break this property. Any optimization
 relying on transitivity must state which policies satisfy it.
 
 ### Model composition as dependencies and state changes
@@ -268,11 +250,11 @@ the future spec as well; shape-only classification cannot prove value validity.
 | Scope isolation | Ordered conditions, child versus subject targets, nested direction and writing modes. |
 | Composition | Independent filter/shadow slots survive; raw-property switches, activation, and reset effects are explicit. |
 | Sequence identity | Duplicate barriers at different positions; components before and after each boundary. |
-| Final normalization | Test idempotence `M(M(x)) = M(x)` for the supported built-in policies; do not assume arbitrary plugins satisfy it. |
+| Final normalization | Test idempotence `M(M(x)) = M(x)` for the supported built-in policies; repeat-call determinism does not establish it. |
 | Partition behavior | Keep both nested counterexamples above; require equivalence only for the state/API contract that actually supports it. |
 | Unknown input | Bare classes, colon-shaped unknowns, invalid values, opaque icon shapes, and external shortcuts. |
-| Recipe behavior | Preserve raw fragments, order of base/variant/compound/caller inputs, and exact reciper identity. |
-| Optimization equivalence | Simple evaluator versus cached, indexed, and fast paths; supported plugin order and repeated calls. |
+| Recipe behavior | Preserve raw fragments, order of base/variant/compound/caller inputs, and shared classes-module identity. |
+| Optimization equivalence | Reference evaluator versus generated graph and every cache mode; original occurrence order and repeated calls. |
 
 Retain existing output tests as compatibility evidence. Add independent
 semantic cases from generated declarations and targeted browser fixtures where
@@ -287,26 +269,27 @@ the reference semantics and compatibility decisions are clear.
 
 ## Implementation evidence
 
-- [Generic merger](../../packages-engine/classes/src/merge.ts):
-  `classifyOccurrence`, `runFinalizers`, `defaultVerdict`, `resolvePairs`, and
-  `createMerger`; [tests](../../packages-engine/classes/src/merge.test.ts)
-  cover coverage, hook protocol, snapshots, and pair traversal.
-- [Standard policy](../../packages-presets/preset-standard/src/merge.ts):
-  footprints, dynamic groups, family resolvers, and `finalizeStandardOccurrences`;
-  [tests](../../packages-presets/preset-standard/src/merge.test.ts) cover barriers
-  and important composite components.
+- [Fixed merger](../../packages-engine/classes/src/merge.ts) and its
+  [input helper](../../packages-engine/classes/src/input.ts): normalization,
+  finalizer/pair deletion boundaries, bounded caches, and original order.
+- [Standard authoring policy](../../packages-presets/preset-standard/src/merge-policy.ts)
+  and [graph compiler](../../scripts/lib/merge-policy.ts): footprint enumeration,
+  fixed pair semantics, E/I compression, and exhaustive verification.
+- [Policy tests](../../packages-presets/preset-standard/tests/merge-policy.test.ts)
+  compare the complete finite graph with the pinned historical pure-pair fixture.
+  [Standard merge tests](../../packages-presets/preset-standard/src/merge.test.ts)
+  cover sequence barriers and important composite components.
 - [Directional mappings](../../packages-presets/preset-standard/src/helpers/mappings.ts),
   [filter rules](../../packages-presets/preset-standard/src/rules/filters.ts),
   [shadow rules](../../packages-presets/preset-standard/src/rules/shadows.ts),
   [gradient rules](../../packages-presets/preset-standard/src/rules/gradients.ts),
   and [spacing tests](../../packages-presets/preset-standard/src/rules/spacing.test.ts)
   establish effects beyond token names and input order.
-- [Icons policy](../../packages-presets/preset-icons/src/merge.ts) distinguishes
-  canonical shapes from opaque occurrences.
-- [Recipe implementation](../../packages-engine/classes/src/recipe.ts):
-  `compileClassName`, fragment cloning, and `resolveSlotStyle` retain inputs until
-  one final merge; [facade](../../packages-integrations/teacss/src/index.ts)
-  binds the official merger and reciper.
+- [Icon syntax](../../packages-presets/preset-icons/src/syntax.ts) owns canonical
+  value shapes; the fixed engine handles opaque occurrences.
+- [Recipes](../../packages-engine/classes/src/recipe.ts) retain fragments through
+  one final merge; the [facade](../../packages-integrations/teacss/src/index.ts)
+  re-exports the same runtime and module registry.
 - [Vocabulary audit](../../scripts/vocab-merge-audit.mjs) and
-  [merger benchmarks](../../packages-engine/classes/bench/merge.bench.ts) provide
-  compatibility and performance tools with different purposes.
+  [Classes benchmarks](../../scripts/bench-classes.mjs) serve compatibility and
+  performance verification respectively.

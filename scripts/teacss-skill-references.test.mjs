@@ -225,11 +225,11 @@ describe("TeaCSS skill", () => {
 
   it("documents the runtime class API without widening its schemas", () => {
     const classes = read(join(referencesDir, "classes.md"));
-    const required = ["`root` is not required or special", "`__proto__`", "`toJSON`", "non-empty array to match any listed choice", 'canonical numeric choice key such as `"2"`', "Pass no top-level `className` to a multi-element recipe call", "exact reciper function"];
+    const required = ["`root` is not required or special", "`__proto__`", "`toJSON`", "non-empty array to match any listed choice", 'canonical numeric choice key such as `"2"`', "Pass no top-level `className` to a multi-element recipe call", "same loaded `@teacss/classes` module"];
 
     expect(required.filter((phrase) => !classes.includes(phrase))).toEqual([]);
     expect(classes.includes("Every `styles` key is ordinary")).toEqual(false);
-    expect(classes.includes("through the integration's official")).toEqual(true);
+    expect(classes.includes("`teacss` directly re-exports them")).toEqual(true);
   });
 
   it("distinguishes numeric spacing from named theme tokens", () => {

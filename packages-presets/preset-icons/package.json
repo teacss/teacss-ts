@@ -15,7 +15,6 @@
     },
     "./browser": "./dist/browser.js",
     "./core": "./dist/core.js",
-    "./merge": "./dist/merge.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -34,8 +33,10 @@
     "@iconify-json/lucide": "catalog:",
     "@iconify/types": "catalog:",
     "@iconify/utils": "catalog:",
-    "@teacss/classes": "workspace:*",
     "@teacss/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@teacss/classes": "workspace:*"
   },
   "engines": {
     "node": ">=22.12.0"

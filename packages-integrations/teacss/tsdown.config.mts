@@ -12,7 +12,7 @@ export default defineConfig({
   format: ["esm"],
   platform: "node",
   deps: {
-    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-standard/merge", "@teacss/preset-icons", "@teacss/preset-icons/merge", "@teacss/preset-official"],
+    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-icons", "@teacss/preset-official"],
   },
   sourcemap: false,
   treeshake: true,

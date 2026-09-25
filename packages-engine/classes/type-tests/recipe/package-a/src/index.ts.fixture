@@ -1,4 +1,4 @@
-import { type ClassValue, createReciper } from "@teacss/classes";
+import { recipe, type Reciper } from "@teacss/classes";
 import { recipe as normalRecipe } from "teacss";
 
 export const normalParent = normalRecipe({
@@ -37,24 +37,18 @@ export const normalSingleParent = normalRecipe({
   },
 });
 
-function customMerge(...inputs: ClassValue[]): string {
-  return inputs.filter((input): input is string => typeof input === "string" && input.length > 0).join(" > ");
-}
+export const sharedRecipe: Reciper = recipe;
 
-export const customRecipe = createReciper({
-  merge: customMerge,
-});
-
-export const customParent = customRecipe({
+export const sharedParent = sharedRecipe({
   className: {
-    root: "custom-parent-base",
-    icon: "custom-parent-icon",
+    root: "shared-parent-base",
+    icon: "shared-parent-icon",
   },
   variants: {
     tone: {
       base: {
-        root: "custom-parent-choice",
-        icon: "custom-parent-icon-choice",
+        root: "shared-parent-choice",
+        icon: "shared-parent-icon-choice",
       },
     },
   },

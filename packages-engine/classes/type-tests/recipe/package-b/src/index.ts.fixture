@@ -1,6 +1,6 @@
 import * as classesEntry from "@teacss/classes";
 import { type VariantProps as ClassesVariantProps } from "@teacss/classes";
-import { customParent, customRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
+import { sharedParent, sharedRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
 import * as normalEntry from "teacss";
 import { type ClassProp, recipe as normalRecipe, type VariantProps as NormalVariantProps } from "teacss";
 
@@ -39,7 +39,7 @@ interface InvalidValueUnionVariants {
   tone: InvalidValueUnionChoices;
 }
 
-const namedInterfaceRecipe = customRecipe({
+const namedInterfaceRecipe = sharedRecipe({
   compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
   className: { icon: "named-icon", root: "named-root" } as NamedParts,
   variants: {
@@ -180,12 +180,12 @@ normalRecipe({
   extend: undefined,
 });
 
-const customChild = customRecipe({
-  extend: customParent,
+const sharedChild = sharedRecipe({
+  extend: sharedParent,
   variants: {
     tone: {
       base: {
-        root: "custom-child-choice",
+        root: "shared-child-choice",
       },
     },
   },
@@ -193,13 +193,13 @@ const customChild = customRecipe({
     {
       tone: "base",
       className: {
-        root: "custom-compound",
+        root: "shared-compound",
       },
     },
     {
       tone: "base",
       classKeys: ["root", "icon"],
-      className: "custom-broadcast",
+      className: "shared-broadcast",
     },
   ],
 });
@@ -288,7 +288,7 @@ function assertDeclarationInference() {
     size: "small",
     emphasis: "high",
   });
-  const customStyles = customChild({
+  const sharedStyles = sharedChild({
     tone: "base",
   });
   const normalSingleClassName = normalSingleChild({
@@ -322,9 +322,9 @@ function assertDeclarationInference() {
     tone: "accent",
     size: "large",
   });
-  customStyles.icon({
+  sharedStyles.icon({
     tone: null,
-    className: "custom-caller",
+    className: "shared-caller",
   });
   exactOptionalStyles.root({
     tone: undefined,
@@ -359,7 +359,7 @@ function assertDeclarationInference() {
   const invalidNamedCompounds: readonly InvalidNamedCompound[] = [{ className: { missing: "", root: "" }, tone: "neutral" }];
 
   // @ts-expect-error Built declarations reject unknown named compound targets.
-  customRecipe({
+  sharedRecipe({
     compoundVariants: invalidNamedCompounds,
     className: { icon: "", root: "" } as NamedParts,
     variants: {
@@ -376,7 +376,7 @@ function assertDeclarationInference() {
     },
   };
 
-  customRecipe({
+  sharedRecipe({
     className: { icon: "", root: "" } as NamedParts,
     // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
     variants: invalidValueUnionVariants,
@@ -391,7 +391,7 @@ function assertDeclarationInference() {
   type CompletedBoolean = Assert<Equal<NormalPropsFromClasses["active"], "true" | "false" | boolean | null | undefined>>;
   type ExactOptionalParameters = Assert<Equal<Parameters<typeof exactOptionalRecipe>, [props?: NormalVariantProps<typeof exactOptionalRecipe> | undefined]>>;
   type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
-  type CustomPartKeys = Assert<Equal<keyof typeof customStyles, "root" | "icon">>;
+  type SharedPartKeys = Assert<Equal<keyof typeof sharedStyles, "root" | "icon">>;
   type StyleKeysVariantKeys = Assert<Equal<keyof NormalVariantProps<typeof styleKeysVariantRecipe>, "styleKeys">>;
   void (0 as unknown as SameNormalProps);
   void (0 as unknown as NormalPartKeys);
@@ -400,7 +400,7 @@ function assertDeclarationInference() {
   void (0 as unknown as CompletedBoolean);
   void (0 as unknown as ExactOptionalParameters);
   void (0 as unknown as ExactOptionalReturn);
-  void (0 as unknown as CustomPartKeys);
+  void (0 as unknown as SharedPartKeys);
   void (0 as unknown as StyleKeysVariantKeys);
 
   // @ts-expect-error Child choices do not mutate the package A parent declaration.
@@ -417,14 +417,14 @@ function assertEqual(label: string, actual: string, expected: string): void {
 }
 
 export function runRecipeFixture(): void {
-  if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "recipe" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
-    throw new Error("@teacss/classes exposes an integration-owned or superseded recipe runtime export");
+  if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "createReciper" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
+    throw new Error("@teacss/classes exposes a superseded recipe runtime export");
   }
   if ("createReciper" in normalEntry || "defineRecipe" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "createRecipeDefiner" in normalEntry) {
     throw new Error("teacss exposes an advanced or superseded recipe runtime export");
   }
-  if (typeof normalEntry.recipe !== "function") {
-    throw new Error("teacss does not expose its integration-owned recipe");
+  if (normalEntry.recipe !== classesEntry.recipe || normalEntry.cn !== classesEntry.cn) {
+    throw new Error("teacss must directly re-export the classes singletons");
   }
 
   const normalStyles = normalNested({
@@ -460,21 +460,21 @@ export function runRecipeFixture(): void {
 
   assertEqual("styleKeys variant with classKeys", styleKeysVariantRoot, "d:flex opacity:100 outline-width:1");
 
-  const customStyles = customChild({
+  const sharedStyles = sharedChild({
     tone: "base",
   });
-  const customRoot = customStyles.root({
-    className: "custom-caller",
+  const sharedRoot = sharedStyles.root({
+    className: "shared-caller",
   });
-  const customIcon = customStyles.icon();
+  const sharedIcon = sharedStyles.icon();
 
-  assertEqual("custom root", customRoot, "custom-parent-base > custom-parent-choice > custom-child-choice > custom-compound > custom-broadcast > custom-caller");
-  assertEqual("custom icon", customIcon, "custom-parent-icon > custom-parent-icon-choice > custom-broadcast");
+  assertEqual("shared root", sharedRoot, "shared-parent-base shared-parent-choice shared-child-choice shared-compound shared-broadcast shared-caller");
+  assertEqual("shared icon", sharedIcon, "shared-parent-icon shared-parent-icon-choice shared-broadcast");
 
   console.log(
     JSON.stringify({
-      customIcon,
-      customRoot,
+      sharedIcon,
+      sharedRoot,
       normalBadge,
       normalIcon,
       normalLabel,

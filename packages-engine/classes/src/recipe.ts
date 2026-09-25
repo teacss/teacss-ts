@@ -1,18 +1,10 @@
-import { appendOwnArrayValue, type ClassValue, setOwnArrayIndex, toClassString } from "./merge";
+import { appendOwnArrayValue, type ClassValue, type Merger, setOwnArrayIndex, toClassString } from "./input";
+import { mergePrepared, type PreparedFragment, prepareFragment } from "./merge";
 
 export type ClassProp = {
   className?: ClassValue;
 };
 
-type RecipeMerger = (this: void, ...inputs: ClassValue[]) => string;
-type ReciperOptions = {
-  readonly apply?: never;
-  readonly bind?: never;
-  readonly call?: never;
-  readonly length?: never;
-  readonly merge: RecipeMerger;
-  readonly prototype?: never;
-};
 type ReservedSlotName = "class" | "className" | "then" | "toJSON" | "toString" | "valueOf";
 type ReservedVariantName = "class" | "className" | "classKeys";
 type StaticallyUnsafeSchemaName = "__proto__";
@@ -314,7 +306,7 @@ type PropertyRecord = Readonly<Record<string, unknown>>;
 type SelectionState = string | null | undefined;
 
 interface ChoicePlan {
-  readonly fragmentsBySlot: readonly (readonly string[] | undefined)[];
+  readonly fragmentsBySlot: readonly (readonly PreparedFragment[] | undefined)[];
 }
 
 interface VariantPlan {
@@ -330,12 +322,12 @@ interface CompoundCondition {
 
 interface CompoundPlan {
   readonly conditions: readonly CompoundCondition[];
-  readonly fragmentsBySlot: readonly (readonly string[] | undefined)[];
+  readonly fragmentsBySlot: readonly (readonly PreparedFragment[] | undefined)[];
 }
 
 interface CompiledPlan {
   readonly slotNames: readonly string[];
-  readonly baseFragmentsBySlot: readonly (readonly string[] | undefined)[];
+  readonly baseFragmentsBySlot: readonly (readonly PreparedFragment[] | undefined)[];
   readonly variants: readonly VariantPlan[];
   readonly defaultStates: readonly SelectionState[];
   readonly compounds: readonly CompoundPlan[];
@@ -347,8 +339,6 @@ const CLASS_NAME_BOUNDARY = "definition.className";
 const VARIANTS_BOUNDARY = "definition.variants";
 const DEFAULTS_BOUNDARY = "definition.defaultVariants";
 const COMPOUNDS_BOUNDARY = "definition.compoundVariants";
-const RECIPER_OPTIONS_BOUNDARY = "createReciper options";
-const RECIPER_MERGE_BOUNDARY = `${RECIPER_OPTIONS_BOUNDARY}.merge`;
 const RECIPE_PROPS_BOUNDARY = "recipe props";
 const CLASS_NAME_FIELD = "className";
 const CLASS_KEYS_FIELD = "classKeys";
@@ -428,12 +418,12 @@ function assertNonWhitespaceName(name: string, boundary: string): void {
   if (name.trim().length === 0) throw recipeError(boundary, "name must contain a non-whitespace character");
 }
 
-function normalizeFragment(value: ClassValue): string | undefined {
+function normalizeFragment(value: ClassValue, prepare: typeof prepareFragment): PreparedFragment | undefined {
   const normalized = toClassString([value]);
-  return normalized.length === 0 ? undefined : normalized;
+  return normalized.length === 0 ? undefined : prepare(normalized);
 }
 
-function appendFragment(target: (readonly string[] | undefined)[], index: number, fragment: string | undefined): void {
+function appendFragment(target: (readonly PreparedFragment[] | undefined)[], index: number, fragment: PreparedFragment | undefined): void {
   if (fragment === undefined) return;
   const existing = propertyIsEnumerable.call(target, index) ? target[index] : undefined;
   target[index] = existing === undefined ? [fragment] : [...existing, fragment];
@@ -458,7 +448,7 @@ function createInlineBuffer<Value>(): (Value | undefined)[] {
 }
 
 // Own slots keep the measured common path fast; larger vectors fall back to explicit own-property creation.
-const INLINE_BUFFER_CAPACITY = createInlineBuffer<never>().length;
+const INLINE_BUFFER_CAPACITY = /* @__PURE__ */ createInlineBuffer<never>().length;
 
 function setBufferedArrayIndex<Value>(target: (Value | undefined)[], index: number, value: Value): void {
   if (index < INLINE_BUFFER_CAPACITY || !(index in target)) {
@@ -468,8 +458,8 @@ function setBufferedArrayIndex<Value>(target: (Value | undefined)[], index: numb
   }
 }
 
-function cloneFragments(source: readonly (readonly string[] | undefined)[], length = source.length): (readonly string[] | undefined)[] {
-  const clone = createDenseSlots<readonly string[]>(length);
+function cloneFragments(source: readonly (readonly PreparedFragment[] | undefined)[], length = source.length): (readonly PreparedFragment[] | undefined)[] {
+  const clone = createDenseSlots<readonly PreparedFragment[]>(length);
   const sourceLength = Math.min(source.length, length);
   for (let index = 0; index < sourceLength; index++) {
     if (!propertyIsEnumerable.call(source, index)) continue;
@@ -522,18 +512,19 @@ function compileClassName(
   classNameValue: unknown,
   parent: CompiledPlan | undefined,
   inherit: boolean,
+  prepare: typeof prepareFragment,
 ): {
   readonly names: string[];
   readonly indexes: Record<string, number>;
-  readonly baseFragments: (readonly string[] | undefined)[];
+  readonly baseFragments: (readonly PreparedFragment[] | undefined)[];
 } {
   if (inherit) classNameValue = parent!.slotNames.length === 0 ? "" : {};
   if (typeof classNameValue === "string") {
     if (parent !== undefined && parent.slotNames.length > 0) {
       throw recipeError(CLASS_NAME_BOUNDARY, "must be a record when extending a multi-element recipe");
     }
-    const baseFragments = parent === undefined ? createDenseSlots<readonly string[]>(1) : cloneFragments(parent.baseFragmentsBySlot, 1);
-    appendFragment(baseFragments, 0, normalizeFragment(classNameValue));
+    const baseFragments = parent === undefined ? createDenseSlots<readonly PreparedFragment[]>(1) : cloneFragments(parent.baseFragmentsBySlot, 1);
+    appendFragment(baseFragments, 0, normalizeFragment(classNameValue, prepare));
     return { names: [], indexes: Object.create(null), baseFragments };
   }
 
@@ -563,16 +554,16 @@ function compileClassName(
       indexes[name] = index;
       appendOwnArrayValue(baseFragments, undefined);
     }
-    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(classes, name, `${CLASS_NAME_BOUNDARY}.${name}`) as ClassValue));
+    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(classes, name, `${CLASS_NAME_BOUNDARY}.${name}`) as ClassValue, prepare));
   }
 
   return { names, indexes, baseFragments };
 }
 
-function compileStyleOutput(fragmentsBySlot: (readonly string[] | undefined)[], value: unknown, single: boolean, slotIndexes: Readonly<Record<string, number>>, boundary: string, requireTarget: boolean): void {
+function compileStyleOutput(fragmentsBySlot: (readonly PreparedFragment[] | undefined)[], value: unknown, single: boolean, slotIndexes: Readonly<Record<string, number>>, boundary: string, requireTarget: boolean, prepare: typeof prepareFragment): void {
   if (single) {
     if (typeof value !== "string") throw recipeError(boundary, "expected a primitive string");
-    appendFragment(fragmentsBySlot, 0, normalizeFragment(value));
+    appendFragment(fragmentsBySlot, 0, normalizeFragment(value, prepare));
     return;
   }
 
@@ -583,7 +574,7 @@ function compileStyleOutput(fragmentsBySlot: (readonly string[] | undefined)[], 
     const slotIndex = slotIndexes[targetName];
     if (slotIndex === undefined) throw recipeError(`${boundary}.${targetName}`, "unknown class target");
     const targetBoundary = `${boundary}.${targetName}`;
-    appendFragment(fragmentsBySlot, slotIndex, normalizeFragment(readOwnEnumerableField(targetRecord, targetName, targetBoundary) as ClassValue));
+    appendFragment(fragmentsBySlot, slotIndex, normalizeFragment(readOwnEnumerableField(targetRecord, targetName, targetBoundary) as ClassValue, prepare));
   }
 }
 
@@ -593,6 +584,7 @@ function compileVariants(
   single: boolean,
   slotIndexes: Readonly<Record<string, number>>,
   slotCount: number,
+  prepare: typeof prepareFragment,
 ): {
   readonly variants: VariantPlan[];
   readonly indexes: Record<string, number>;
@@ -634,8 +626,8 @@ function compileVariants(
       const choiceBoundary = `${variantBoundary}.${choiceName}`;
       const targetValue = readOwnEnumerableField(choicesRecord, choiceName, choiceBoundary);
       const previousChoice = mutableChoices[choiceName];
-      const fragmentsBySlot = previousChoice === undefined ? createDenseSlots<readonly string[]>(slotCount) : cloneFragments(previousChoice.fragmentsBySlot, slotCount);
-      compileStyleOutput(fragmentsBySlot, targetValue, single, slotIndexes, choiceBoundary, false);
+      const fragmentsBySlot = previousChoice === undefined ? createDenseSlots<readonly PreparedFragment[]>(slotCount) : cloneFragments(previousChoice.fragmentsBySlot, slotCount);
+      compileStyleOutput(fragmentsBySlot, targetValue, single, slotIndexes, choiceBoundary, false, prepare);
 
       mutableChoices[choiceName] = { fragmentsBySlot };
     }
@@ -692,7 +684,7 @@ function compileConditionStates(value: unknown, variant: VariantPlan, boundary: 
   return states;
 }
 
-function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, single: boolean, slotIndexes: Readonly<Record<string, number>>, slotCount: number, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): CompoundPlan[] {
+function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefined, single: boolean, slotIndexes: Readonly<Record<string, number>>, slotCount: number, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>, prepare: typeof prepareFragment): CompoundPlan[] {
   const compounds =
     parent === undefined
       ? []
@@ -733,13 +725,13 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
 
     const classNameBoundary = `${entryBoundary}.className`;
     const classNameValue = readOwnEnumerableField(record, CLASS_NAME_FIELD, classNameBoundary);
-    const fragmentsBySlot = createDenseSlots<readonly string[]>(slotCount);
+    const fragmentsBySlot = createDenseSlots<readonly PreparedFragment[]>(slotCount);
     if (hasClassKeys) {
       const classKeysBoundary = `${entryBoundary}.classKeys`;
       if (single) throw recipeError(classKeysBoundary, "only valid for multi-element recipes");
       if (typeof classNameValue !== "string") throw recipeError(classNameBoundary, "expected a primitive string when classKeys is present");
       const targetNames = assertDenseArray(readOwnEnumerableField(record, CLASS_KEYS_FIELD, classKeysBoundary), classKeysBoundary, false);
-      const fragment = normalizeFragment(classNameValue);
+      const fragment = normalizeFragment(classNameValue, prepare);
       for (let targetIndex = 0; targetIndex < targetNames.length; targetIndex++) {
         const targetName = targetNames[targetIndex];
         const targetBoundary = `${classKeysBoundary}[${targetIndex}]`;
@@ -750,14 +742,14 @@ function compileCompounds(compoundsValue: unknown, parent: CompiledPlan | undefi
         appendFragment(fragmentsBySlot, slotIndex, fragment);
       }
     } else {
-      compileStyleOutput(fragmentsBySlot, classNameValue, single, slotIndexes, classNameBoundary, true);
+      compileStyleOutput(fragmentsBySlot, classNameValue, single, slotIndexes, classNameBoundary, true, prepare);
     }
     appendOwnArrayValue(compounds, { conditions, fragmentsBySlot });
   }
   return compounds;
 }
 
-function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledPlan>): CompiledPlan {
+function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledPlan>, prepare: typeof prepareFragment): CompiledPlan {
   const keys = assertSchemaRecord(value, "definition");
   for (const key of keys) {
     if (!DEFINITION_FIELDS.has(key)) throw recipeError(`definition.${key}`, "unknown field");
@@ -776,15 +768,15 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
 
   const hasClassName = keys.includes(CLASS_NAME_FIELD);
   if (!hasClassName && parent === undefined) throw recipeError(CLASS_NAME_BOUNDARY, REQUIRED_OWN_FIELD);
-  const compiledClassName = compileClassName(hasClassName ? readOwnEnumerableField(definition, CLASS_NAME_FIELD, CLASS_NAME_BOUNDARY) : undefined, parent, !hasClassName);
+  const compiledClassName = compileClassName(hasClassName ? readOwnEnumerableField(definition, CLASS_NAME_FIELD, CLASS_NAME_BOUNDARY) : undefined, parent, !hasClassName, prepare);
   const slotCount = compiledClassName.baseFragments.length;
   const single = compiledClassName.names.length === 0;
   const variantsValue = keys.includes("variants") ? readOwnEnumerableField(definition, "variants", VARIANTS_BOUNDARY) : undefined;
-  const compiledVariants = compileVariants(variantsValue, parent, single, compiledClassName.indexes, slotCount);
+  const compiledVariants = compileVariants(variantsValue, parent, single, compiledClassName.indexes, slotCount, prepare);
   const defaultsValue = keys.includes("defaultVariants") ? readOwnEnumerableField(definition, "defaultVariants", DEFAULTS_BOUNDARY) : undefined;
   const defaultStates = compileDefaults(defaultsValue, parent, compiledVariants.variants, compiledVariants.indexes);
   const compoundsValue = keys.includes("compoundVariants") ? readOwnEnumerableField(definition, "compoundVariants", COMPOUNDS_BOUNDARY) : undefined;
-  const compounds = compileCompounds(compoundsValue, parent, single, compiledClassName.indexes, slotCount, compiledVariants.variants, compiledVariants.indexes);
+  const compounds = compileCompounds(compoundsValue, parent, single, compiledClassName.indexes, slotCount, compiledVariants.variants, compiledVariants.indexes, prepare);
   const compoundsBySlot = createDenseSlots<CompoundPlan[]>(slotCount);
   for (const compound of compounds) {
     for (let slotIndex = 0; slotIndex < slotCount; slotIndex++) {
@@ -848,7 +840,7 @@ function compoundMatches(compound: CompoundPlan, captured: readonly SelectionSta
   return true;
 }
 
-function appendFragments(inputs: ClassValue[], inputCount: number, fragments: readonly string[] | undefined): number {
+function appendFragments(inputs: PreparedFragment[], inputCount: number, fragments: readonly PreparedFragment[] | undefined): number {
   if (fragments === undefined) return inputCount;
   for (const fragment of fragments) {
     setBufferedArrayIndex(inputs, inputCount, fragment);
@@ -857,7 +849,7 @@ function appendFragments(inputs: ClassValue[], inputCount: number, fragments: re
   return inputCount;
 }
 
-function resolveSlotStyle(plan: CompiledPlan, slotIndex: number, captured: readonly SelectionState[], props: unknown, merge: RecipeMerger, propsBoundary: string, resultBoundary: string): string {
+function resolveSlotStyle(plan: CompiledPlan, slotIndex: number, captured: readonly SelectionState[], props: unknown, propsBoundary: string, merge: typeof mergePrepared): string {
   let overrides: (SelectionState | undefined)[] | undefined;
   let callerClassName: ClassValue | undefined;
   if (props !== undefined) {
@@ -879,7 +871,7 @@ function resolveSlotStyle(plan: CompiledPlan, slotIndex: number, captured: reado
     }
   }
 
-  const inputs = createInlineBuffer<ClassValue>() as ClassValue[];
+  const inputs = createInlineBuffer<PreparedFragment>() as PreparedFragment[];
   let inputCount = appendFragments(inputs, 0, plan.baseFragmentsBySlot[slotIndex]);
   for (let variantIndex = 0; variantIndex < plan.variants.length; variantIndex++) {
     const state = selectedState(captured, overrides, variantIndex);
@@ -893,15 +885,8 @@ function resolveSlotStyle(plan: CompiledPlan, slotIndex: number, captured: reado
       if (compoundMatches(compound, captured, overrides)) inputCount = appendFragments(inputs, inputCount, compound.fragmentsBySlot[slotIndex]);
     }
   }
-  if (callerClassName !== undefined) {
-    setBufferedArrayIndex(inputs, inputCount, callerClassName);
-    inputCount++;
-  }
   inputs.length = inputCount;
-
-  const output = Reflect.apply(merge, undefined, inputs);
-  if (typeof output !== "string") throw recipeError(resultBoundary, "merger must return a primitive string");
-  return output;
+  return merge(inputs, callerClassName);
 }
 
 // The snapshot objects keep `Object.prototype` so the public
@@ -938,9 +923,9 @@ function attachRecipeIntrospection<Fn extends Function>(recipe: Fn, plan: Compil
   return recipe;
 }
 
-function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
+function createRecipe(plan: CompiledPlan, merge: typeof mergePrepared): BrandedRecipe {
   if (plan.slotNames.length === 0) {
-    return attachRecipeIntrospection(((props?: unknown) => resolveSlotStyle(plan, 0, plan.defaultStates, props, merge, RECIPE_PROPS_BOUNDARY, "recipe result")) as TeaSingleRecipe<VariantSchema>, plan);
+    return attachRecipeIntrospection(((props?: unknown) => resolveSlotStyle(plan, 0, plan.defaultStates, props, RECIPE_PROPS_BOUNDARY, merge)) as TeaSingleRecipe<VariantSchema>, plan);
   }
   return attachRecipeIntrospection(
     ((props?: unknown) => {
@@ -948,7 +933,7 @@ function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
       const result: Record<string, (props?: unknown) => string> = Object.create(null);
       for (let slotIndex = 0; slotIndex < plan.slotNames.length; slotIndex++) {
         const name = plan.slotNames[slotIndex];
-        result[name] = (styleProps?: unknown) => resolveSlotStyle(plan, slotIndex, captured, styleProps, merge, `style props.${name}`, `style result.${name}`);
+        result[name] = (styleProps?: unknown) => resolveSlotStyle(plan, slotIndex, captured, styleProps, `style props.${name}`, merge);
       }
       return result;
     }) as TeaMultiElementRecipe<string, VariantSchema>,
@@ -956,23 +941,23 @@ function createRecipe(plan: CompiledPlan, merge: RecipeMerger): BrandedRecipe {
   );
 }
 
-export function createReciper<const Options = unknown>(options: { readonly merge: RecipeMerger } & Options & NoInfer<ValidateRecordShape<Options> & ValidateKnownKeys<Options, "merge">>): Reciper;
-export function createReciper(options: ReciperOptions): Reciper;
-export function createReciper(options: ReciperOptions): Reciper {
-  const keys = assertSchemaRecord(options, RECIPER_OPTIONS_BOUNDARY);
-  for (const key of keys) {
-    if (key !== "merge") throw recipeError(RECIPER_OPTIONS_BOUNDARY, `unknown field ${JSON.stringify(key)}`);
-  }
-  if (!keys.includes("merge")) throw recipeError(RECIPER_MERGE_BOUNDARY, REQUIRED_OWN_FIELD);
-  const mergeValue = readOwnEnumerableField(options, "merge", RECIPER_MERGE_BOUNDARY);
-  if (typeof mergeValue !== "function") throw recipeError(RECIPER_MERGE_BOUNDARY, "expected a callable merger");
-  const merge = mergeValue as RecipeMerger;
-
+// Source-only construction supports cache-isolated correctness and benchmark adapters.
+// The public entry exports the singleton below; it never exposes this factory.
+export function createRecipeRuntime(runtime: { cn: Merger; prepareFragment: typeof prepareFragment; mergePrepared: typeof mergePrepared }): Reciper {
   const registry = new WeakMap<Function, CompiledPlan>();
   return ((definition: unknown) => {
-    const plan = compileDefinition(definition, registry);
-    const recipe = createRecipe(plan, merge);
-    registry.set(recipe, plan);
-    return recipe;
+    const plan = compileDefinition(definition, registry, runtime.prepareFragment);
+    const result = createRecipe(plan, runtime.mergePrepared);
+    registry.set(result, plan);
+    return result;
   }) as Reciper;
 }
+
+// Ownership follows the physical classes module, including facade re-exports.
+const registry = new WeakMap<Function, CompiledPlan>();
+export const recipe: Reciper = ((definition: unknown) => {
+  const plan = compileDefinition(definition, registry, prepareFragment);
+  const result = createRecipe(plan, mergePrepared);
+  registry.set(result, plan);
+  return result;
+}) as Reciper;

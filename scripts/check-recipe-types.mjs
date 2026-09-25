@@ -110,7 +110,7 @@ function assertBareImports(packageRoot) {
 
 function assertNamedReciper(packageRoot) {
   const declaration = readFileSync(join(packageRoot, "dist/index.d.ts"), "utf8");
-  if (!/export declare const customRecipe: import\(["']@teacss\/classes["']\)\.Reciper;/.test(declaration)) {
+  if (!/export declare const sharedRecipe: Reciper;/.test(declaration) || !/import \{.*Reciper.*\} from ["']@teacss\/classes["']/.test(declaration)) {
     fail("package A declaration must retain the named @teacss/classes Reciper return type");
   }
 }
@@ -223,7 +223,7 @@ function main() {
     const runtimeOutput = run(process.execPath, [join(packageB, "dist/index.js")], temporaryRoot, {
       label: "package B runtime",
     });
-    if (!runtimeOutput.startsWith("{") || !runtimeOutput.includes('"customRoot"')) {
+    if (!runtimeOutput.startsWith("{") || !runtimeOutput.includes('"sharedRoot"')) {
       fail(`package B runtime did not emit its assertion summary: ${JSON.stringify(runtimeOutput)}`);
     }
 

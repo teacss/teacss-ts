@@ -1,7 +1,6 @@
 # Runtime Classes
 
-Normal applications import the merger and recipe reciper already bound to the
-official Standard and icon vocabularies:
+Normal applications import the fixed Standard and Icons runtime:
 
 ```ts
 import {
@@ -14,9 +13,9 @@ import {
 } from "teacss";
 ```
 
-`recipe` creates runtime class recipes through the integration's official
-merger. Use [integration-author APIs](integration-authors.md) only when
-building a custom integration.
+`recipe` creates runtime class recipes.
+`@teacss/classes` owns these functions; `teacss` directly re-exports them.
+See [integration authors](integration-authors.md) for recipe library packaging.
 
 ## `cn`
 
@@ -69,9 +68,12 @@ cn("p:2", "p-x:4!");
 ```
 
 The important horizontal override cannot erase the remaining top and bottom
-padding. Official icon tokens merge as one icon family. Theme and mode live
-in DOM attributes and do not participate in `cn`. Application shortcuts have
-no built-in semantic footprints; add a plugin when they need custom conflict rules.
+padding. Canonical `icon` values merge as one icon family. Bare or noncanonical
+icon tokens only deduplicate by exact raw text. Theme and mode live in DOM
+attributes and do not participate in `cn`. Application shortcuts have
+no built-in cross-prefix footprints. Unknown declarations merge only by their
+own prefix; custom merger plugins and external recipe merger injection are
+not supported.
 An important component of the filter, backdrop-filter, shadow, or scrollbar
 family also removes an ordinary whole-property token under the same conditions:
 `cn("blur:2!", "filter:none")` returns `"blur:2!"`.
@@ -301,6 +303,7 @@ An extending child may omit `className` and inherit its parent's mode, base
 fragments, and named classes. If supplied, child `className` must keep the same
 string/object mode; an object child may add names.
 
-Extension requires the exact reciper function that created the parent. Keep
-recipe schemas finite and concrete; avoid open index signatures or ambiguous
-union-shaped class and variant keys.
+Extension requires the same loaded `@teacss/classes` module as the parent.
+Both public entry points share identity; duplicate classes copies do not.
+Keep recipe schemas finite and concrete; avoid open index signatures or
+ambiguous union-shaped class and variant keys.

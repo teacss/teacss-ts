@@ -1,45 +1,29 @@
 # Integration Authors
 
-Use `@teacss/classes` for custom integrations or mergers; applications use
-`cn` and `recipe` from `teacss`.
-
-## Bind One Reciper
-
-`@teacss/classes` exports `createReciper`, not a pre-bound reciper:
+Applications use `cn` and `recipe` from `teacss`. Libraries can directly
+re-export the same runtime from `@teacss/classes`:
 
 ```ts
-import {
-  createReciper,
-  createMerger,
-  type Reciper,
-} from "@teacss/classes";
-import { pluginIcon } from "@teacss/preset-icons/merge";
-import { pluginStandard } from "@teacss/preset-standard/merge";
-
-const merge = createMerger({
-  plugins: [pluginStandard, pluginIcon],
-});
-
-export const recipe = createReciper({ merge }) as Reciper;
+export { cn, recipe, omitAttributes } from "@teacss/classes";
+export type { ClassValue, Merger, Reciper, ClassProp, VariantProps } from "@teacss/classes";
 ```
-
-- `createReciper` requires `merge`; there is no `merger` alias or default
-  merger.
-- `createMerger()` without plugins resolves same-prefix tokens but lacks
-  vocabulary-specific cross-prefix, composite, shortcut, and icon relations.
-  Add plugins for every vocabulary whose conflicts it must understand.
-- `createReciper` is not exported from `teacss`.
-- `Reciper` is the type-only named return contract.
 
 ## Preserve Extension Identity
 
-`extend` requires the exact reciper instance; export it beside extendable
-parents. Recreating it from the same merger breaks identity. `VariantProps`
-is type-only and has no identity requirement.
+`@teacss/classes` owns fixed Standard + Icons merging and the recipe registry.
+`teacss` re-exports the same function objects. Two facade copies resolving to
+one classes module can share parents; two physical classes copies cannot.
+There is no global registry or external merger injection.
 
-Libraries using official `recipe` should peer-depend on and externalize `teacss`.
-Custom integrations should peer-depend on `@teacss/classes` and deduplicate
-the package owning their reciper; duplicate instances break extension.
+Recipe libraries should peer-depend on and externalize `@teacss/classes`,
+including when their application entry uses `teacss`. Do not bundle a private
+copy into an extendable recipe library. `VariantProps` is type-only and has no
+runtime identity requirement. `Merger` and `Reciper` are callable type contracts.
+
+Custom CSS presets and shortcuts remain generator features. Classes knows only
+its built-in cross-prefix rules: unknown declarations merge by prefix, and bare
+names retain separate identities. Handle additional application conflicts
+explicitly before the final merge without pre-merging built-in fragments.
 
 ## Rule ownership
 

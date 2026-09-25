@@ -1,15 +1,18 @@
-import { createReciper, type VariantProps } from "@teacss/classes";
+import { recipe as fixtureReciper, type VariantProps } from "@teacss/classes";
 
-// @ts-expect-error @teacss/classes exposes the factory, not an integration-owned reciper.
+// @ts-expect-error The defineRecipe alias is not a public export.
 import { defineRecipe as removedClassesDefineRecipe } from "@teacss/classes";
 
-// @ts-expect-error @teacss/classes exposes the factory, not a pre-bound recipe.
-import { recipe as removedClassesRecipe } from "@teacss/classes";
+// @ts-expect-error The injectable reciper factory was removed.
+import { createReciper as removedClassesReciper } from "@teacss/classes";
+
+// @ts-expect-error Internal cache-isolated recipe adapters are not public API.
+import { createRecipeRuntime as privateRecipeRuntime } from "@teacss/classes";
 
 // @ts-expect-error @teacss/classes does not expose any pre-bound dr reciper.
 import { dr as removedDr } from "@teacss/classes";
 
-// @ts-expect-error createReciper is owned only by @teacss/classes.
+// @ts-expect-error teacss does not expose an injectable reciper factory.
 import { createReciper as createReciperFromTeacss } from "teacss";
 
 // @ts-expect-error The previous teacss reciper name was removed in favor of recipe.
@@ -21,7 +24,7 @@ import { dr as removedTeacssDr } from "teacss";
 // @ts-expect-error Recipe is intentionally not a public type export.
 type PublicRecipe = import("@teacss/classes").Recipe;
 
-// Custom recipers retain a nameable public type across declaration builds.
+// Recipe aliases retain a nameable public type across declaration builds.
 type PublicReciper = import("@teacss/classes").Reciper;
 
 // @ts-expect-error RecipeMerger is intentionally not a public type export.
@@ -29,26 +32,6 @@ type PublicRecipeMerger = import("@teacss/classes").RecipeMerger;
 
 // @ts-expect-error PartProps is intentionally not a public type export.
 type PublicPartProps = import("@teacss/classes").PartProps;
-
-const fixtureReciper = createReciper({
-  merge: () => "",
-});
-
-createReciper({
-  merge: (...inputs) => inputs.join(" "),
-});
-
-// @ts-expect-error createReciper options require merge.
-createReciper({});
-
-// @ts-expect-error merger is not a compatibility alias.
-createReciper({ merger: (...inputs: unknown[]) => inputs.join(" ") });
-
-// @ts-expect-error merge must be callable.
-createReciper({ merge: "not-callable" });
-
-// @ts-expect-error Fresh createReciper options reject unknown fields.
-createReciper({ merge: () => "", unknown: undefined });
 
 fixtureReciper({
   // @ts-expect-error Arbitrary functions are not branded recipes.
@@ -244,7 +227,7 @@ fixtureReciper({ className: { root: "" }, variants: { state: { __proto__: { root
 void createReciperFromTeacss;
 void removedDr;
 void removedClassesDefineRecipe;
-void removedClassesRecipe;
+void removedClassesReciper;
 void removedTeacssDefineRecipe;
 void removedTeacssDr;
 void forgedCarrierProps;
@@ -252,3 +235,5 @@ void (0 as unknown as PublicRecipe);
 void (0 as unknown as PublicReciper);
 void (0 as unknown as PublicRecipeMerger);
 void (0 as unknown as PublicPartProps);
+
+void privateRecipeRuntime;

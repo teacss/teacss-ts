@@ -1,12 +1,16 @@
 import { describe, expect, it } from "bun:test";
-import { pluginStandard } from "./merge";
+import { standardMergeDescriptors } from "./merge-policy";
 
-const conflicts = pluginStandard.conflicts!;
+const descriptors = standardMergeDescriptors();
+const conflicts = {
+  keywords: Object.fromEntries(descriptors.filter((entry) => entry.keyword).map((entry) => [entry.prefix, entry.atoms])),
+  overlaps: Object.fromEntries(descriptors.filter((entry) => !entry.keyword).map((entry) => [entry.prefix, entry.atoms])),
+};
 const S = "@teacss/preset-standard:";
 
 describe("standard conflict metadata", () => {
-  it("keeps the public conflict surface size and array shape", () => {
-    expect(Object.keys(conflicts.overlaps).length).toEqual(506);
+  it("keeps the complete private declaration vocabulary and array shape", () => {
+    expect(Object.keys(conflicts.overlaps).length).toEqual(809);
     expect(conflicts.keywords).toEqual({});
     expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
   });

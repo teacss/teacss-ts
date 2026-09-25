@@ -142,7 +142,7 @@ const featuredActionRecipe = recipe({
 });
 
 const classesSummary = [
-  { label: "Import", value: "teacss", copy: "Use the merger bound to standard and icon vocabularies." },
+  { label: "Import", value: "teacss", copy: "Use the fixed Standard and Icons merger." },
   { label: "Inputs", value: "class values", copy: "Strings, nested arrays, objects, and falsy branches." },
   { label: "Resolution", value: "semantic", copy: "Conditions, importance, and declaration footprints decide conflicts." },
   { label: "Output", value: "string", copy: "Assign the surviving tokens to className." },
@@ -311,14 +311,12 @@ const featuredAction = recipe({
   },
 });`;
 
-const recipeEntryExample = `// Normal applications: conflicts resolve with the official cn.
-import { recipe } from "teacss";
+const recipeEntryExample = `import { recipe } from "teacss";
+import { recipe as sharedRecipe } from "@teacss/classes";
 
-// custom-integration.ts
-import { createDefiner, createMerger } from "@teacss/classes";
-
-const merge = createMerger({ conflicts, plugins });
-export const recipe = createDefiner({ merge });`;
+const base = recipe({ className: "p:2" });
+const child = sharedRecipe({ extend: base, className: "p:4" });
+child(); // "p:4"`;
 
 export function Classes() {
   const [active, setActive] = useState(false);
@@ -352,7 +350,7 @@ export function Classes() {
       <h2 className={apiSectionTitleClassName}>Part 1 · cn</h2>
       <GuideSummary ariaLabel="cn API overview" items={classesSummary} />
 
-      <GuideStep n={1} title="Import the official merger" first>
+      <GuideStep n={1} title="Import the shared merger" first>
         <GuideParagraph>Pass class values in source order. Surviving tokens keep that order, while a later token replaces an earlier token when their semantic footprints conflict under the same conditions.</GuideParagraph>
         <GuideCode language="ts">{basicCnExample}</GuideCode>
       </GuideStep>
@@ -482,7 +480,7 @@ export function Classes() {
       <GuideStep n={9} title="Extend without repeating className">
         <GuideParagraph>
           A child keeps the parent classes, variants, defaults, and compounds, then adds its own definition. Omit <code>className</code> to inherit the parent's string or object mode and existing named classes. When a child declares <code>className</code>, it must keep that same mode; an object child may add more
-          names. Extension succeeds only when the parent came from the exact same definer.
+          names. Extension requires the same loaded classes module as the parent.
         </GuideParagraph>
         <GuideCode language="ts">{extensionExample}</GuideCode>
         <div className={exampleCardClassName}>
@@ -497,7 +495,7 @@ export function Classes() {
         </div>
         <GuideCode language="ts">{recipeEntryExample}</GuideCode>
         <GuideNote>
-          Use <code>teacss#recipe</code> in normal applications. <code>@teacss/classes</code> exports <code>createDefiner</code> and no pre-bound definer; every integration owns the definer created with its merger.
+          Both entry points export the same <code>recipe</code>. Recipe libraries should share and externalize <code>@teacss/classes</code> so their parents remain extendable.
         </GuideNote>
       </GuideStep>
     </GuidePage>

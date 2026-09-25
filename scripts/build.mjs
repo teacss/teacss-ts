@@ -4,6 +4,9 @@ import { utimesSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const policy = spawnSync("bun", ["run", "gen:merge", "--check"], { stdio: "inherit" });
+if (policy.status !== 0) process.exit(policy.status ?? 1);
+
 const buildEnvironment = { ...process.env };
 if (buildEnvironment.NO_COLOR !== undefined || buildEnvironment.FORCE_COLOR === "0") {
   // Nx rewrites FORCE_COLOR=0 to NO_COLOR, then injects FORCE_COLOR into task processes.

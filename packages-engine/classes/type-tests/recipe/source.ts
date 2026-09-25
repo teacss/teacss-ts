@@ -1,12 +1,10 @@
-import { type ConflictMeta, createMerger, createReciper, type VariantProps } from "@teacss/classes";
+import { cn, type Reciper, recipe, type VariantProps } from "@teacss/classes";
 import { type VariantProps as NormalVariantProps, recipe as normalRecipe } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
 
-const fixtureReciper = createReciper({
-  merge: () => "",
-});
+const fixtureReciper: Reciper = recipe;
 
 function assertSourceEntryInference() {
   const normal = normalRecipe({
@@ -34,10 +32,8 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const customRecipe = createReciper({
-    merge: (...inputs) => inputs.join(" > "),
-  });
-  const custom = customRecipe({
+  const sharedRecipe: Reciper = recipe;
+  const shared = sharedRecipe({
     className: {
       root: "",
     },
@@ -49,22 +45,13 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const callableOptions = Object.assign(() => undefined, { merge: () => "" });
   const callableDefinition = Object.assign(() => undefined, { className: { root: "" } });
   const callableRecipeProps = Object.assign(() => undefined, { tone: "neutral" as const });
   const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
 
   normal({ tone: "neutral" }).icon({ tone: null, className: "color:red" });
   generated({ active: false }).root({ active: true, className: "opacity:50" });
-  custom({ size: "large" }).root({ size: null, className: "p:2" });
-
-  // @ts-expect-error Public createReciper rejects callable options.
-  createReciper(callableOptions);
-
-  type ExtractedReciperOptions = Parameters<typeof createReciper>[0];
-  // @ts-expect-error Extracted public createReciper options retain the record contract.
-  const invalidExtractedReciperOptions: ExtractedReciperOptions = callableOptions;
-  void invalidExtractedReciperOptions;
+  shared({ size: "large" }).root({ size: null, className: "p:2" });
 
   // @ts-expect-error Generated recipers reject callable definitions.
   fixtureReciper(callableDefinition);
@@ -77,28 +64,16 @@ function assertSourceEntryInference() {
 
   type NormalKeys = Assert<Equal<keyof NormalVariantProps<typeof normal>, "tone">>;
   type GeneratedKeys = Assert<Equal<keyof VariantProps<typeof generated>, "active">>;
-  type CustomKeys = Assert<Equal<keyof VariantProps<typeof custom>, "size">>;
+  type SharedKeys = Assert<Equal<keyof VariantProps<typeof shared>, "size">>;
   void (0 as unknown as NormalKeys);
   void (0 as unknown as GeneratedKeys);
-  void (0 as unknown as CustomKeys);
+  void (0 as unknown as SharedKeys);
 }
 
 function assertNamedInterfaceInference() {
   interface Flags {
     active: boolean;
     hidden: boolean;
-  }
-  interface Keywords {
-    p: string;
-  }
-  interface Overlaps {
-    p: readonly ["px", "py"];
-  }
-  interface InvalidKeywords {
-    p: symbol;
-  }
-  interface InvalidOverlaps {
-    p: { nope: true };
   }
   interface Parts {
     icon: string;
@@ -116,11 +91,6 @@ function assertNamedInterfaceInference() {
     tone: "neutral";
   }
 
-  const keywords: Keywords = { p: "padding" };
-  const overlaps: Overlaps = { p: ["px", "py"] };
-  const conflicts: ConflictMeta<Keywords, Overlaps> = { keywords, overlaps };
-  const invalidKeywords: InvalidKeywords = { p: Symbol("invalid") };
-  const invalidOverlaps: InvalidOverlaps = { p: { nope: true } };
   const recipe = fixtureReciper({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
     className: { icon: "", root: "" } as Parts,
@@ -132,31 +102,7 @@ function assertNamedInterfaceInference() {
     } as Variants,
   });
 
-  createMerger()({ active: true, hidden: false } as Flags);
-  createMerger({ conflicts })("p:1");
-  createMerger({ conflicts: { keywords, overlaps } })("p:1");
-  createMerger({ plugins: [{ conflicts: { keywords, overlaps }, group: (token) => (token.raw === "opaque" ? false : null), name: "named" }] });
-  // @ts-expect-error Public ConflictMeta rejects invalid fresh atoms.
-  const invalidConflictMeta: ConflictMeta = { keywords: { p: Symbol("invalid") }, overlaps: { p: { nope: true } } };
-  // @ts-expect-error Public ConflictMeta rejects callable tables.
-  const invalidCallableConflictMeta: ConflictMeta<() => number, {}> = { keywords: () => 1, overlaps: {} };
-  // @ts-expect-error Public ConflictMeta rejects array tables.
-  const invalidArrayConflictMeta: ConflictMeta<readonly [], {}> = { keywords: [], overlaps: {} };
-  // @ts-expect-error Public createMerger rejects invalid named top-level atoms.
-  createMerger({ conflicts: { keywords: invalidKeywords, overlaps } });
-  // @ts-expect-error Public createMerger rejects callable tables.
-  createMerger({ conflicts: { keywords: () => 1, overlaps: {} } });
-  // @ts-expect-error Public createMerger rejects invalid named plugin atoms.
-  createMerger({ plugins: [{ conflicts: { keywords, overlaps: invalidOverlaps }, name: "invalid" }] });
-  // @ts-expect-error Public createMerger rejects unknown options.
-  createMerger({ unknown: undefined });
-  type ExtractedMergerOptions = NonNullable<Parameters<typeof createMerger>[0]>;
-  // @ts-expect-error Utility-type extraction retains the public atom contract.
-  const invalidExtractedOptions: ExtractedMergerOptions = { conflicts: { keywords: { p: Symbol("invalid") }, overlaps: { p: { nope: true } } } };
-  void invalidConflictMeta;
-  void invalidCallableConflictMeta;
-  void invalidArrayConflictMeta;
-  void invalidExtractedOptions;
+  cn({ active: true, hidden: false } as Flags);
   recipe({ tone: "accent" }).icon({ tone: "neutral" });
 
   type PartKeys = Assert<Equal<keyof ReturnType<typeof recipe>, "icon" | "root">>;

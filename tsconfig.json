@@ -21,9 +21,7 @@
       "@teacss/autocomplete": ["./packages-engine/autocomplete/src/index.ts"],
       "@teacss/preset-standard": ["./packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/constants": ["./packages-presets/preset-standard/src/constants.ts"],
-      "@teacss/preset-standard/merge": ["./packages-presets/preset-standard/src/merge.ts"],
       "@teacss/preset-icons": ["./packages-presets/preset-icons/src/index.ts"],
-      "@teacss/preset-icons/merge": ["./packages-presets/preset-icons/src/merge.ts"],
       "@teacss/preset-official": ["./packages-presets/preset-official/src/index.ts"],
       "@teacss/bun": ["./packages-integrations/bun/src/index.ts"],
       "@teacss/cli": ["./packages-integrations/cli/src/index.ts"],
@@ -59,5 +57,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "exclude": ["**/build/**", "**/dist/**", "**/node_modules/**", "packages-integrations/inspector/client"]
+  "exclude": ["**/build/**", "**/dist/**", "**/node_modules/**", "packages-integrations/inspector/client", "output"]
 }

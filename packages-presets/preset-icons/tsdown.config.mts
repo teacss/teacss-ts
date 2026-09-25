@@ -6,7 +6,6 @@ export default defineConfig({
     "src/index.ts",
     "src/browser.ts",
     "src/core.ts",
-    "src/merge.ts",
   ],
   deps: {
     // Icon data stays an installed dependency instead of being copied into the

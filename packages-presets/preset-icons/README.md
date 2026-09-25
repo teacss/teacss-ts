@@ -51,17 +51,16 @@ Programmatic integrations can call `preset.api.resolveIcon(name)`.
 
 ## Runtime merging
 
-The `/merge` entry exports an icon-only `cn` and `pluginIcon`:
+Import the fixed Standard + Icons merger from `@teacss/classes` or `teacss`:
 
 ```ts
-import { createMerger } from "@teacss/classes";
-import { cn as iconCn, pluginIcon } from "@teacss/preset-icons/merge";
+import { cn } from "@teacss/classes";
 
-const cn = createMerger({ plugins: [pluginIcon] });
+cn("icon:lucide-check", "icon:lucide-x"); // "icon:lucide-x"
 ```
 
-The application `cn` from `teacss` already combines icon and Standard merge
-metadata. Merging validates only the canonical token shape, not whether the icon
-exists.
+Merging validates only the canonical value shape, without checking whether the
+icon exists. Canonical icons share one conflict family; bare `icon` and
+noncanonical `icon:*` tokens only deduplicate identical raw spellings.
 
 Pre-1.0. Output follows the bundled Iconify datasets.

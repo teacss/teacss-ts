@@ -43,7 +43,7 @@ build. Candidates must be scanned, safelisted, or supplied explicitly to Core.
 | --- | --- |
 | Parsing, matching, CSS generation, preflights, and layers | `@teacss/core` |
 | Entry resolution and shared source, transformer, watch, and task state | `@teacss/config`, `@teacss/runtime` |
-| Class joining, conflict resolution, recipes, and merge plugins | `@teacss/classes` |
+| Fixed class joining, conflict resolution, and recipes | `@teacss/classes` |
 | Vocabulary and rule-author support | `@teacss/preset-*`, `@teacss/rule-helpers` |
 | CSS directives and build adapters | `@teacss/directives`, `@teacss/vite`, `@teacss/postcss`, `@teacss/rsbuild`, `@teacss/astro`, `@teacss/bun`, `@teacss/cli` |
 | Completion, inspection, and editor intelligence | `@teacss/autocomplete`, `@teacss/inspector`, `@teacss/language-service`, `@teacss/language-server`, `@teacss/vscode` |
@@ -408,10 +408,17 @@ their camelCase spelling resolve.
 
 ## Runtime classes
 
-### `cn`: joining and conflict resolution
+### Shared public runtime
 
-The facade composes Standard and Icons plugins into its official merger.
-`cn` resolves token shapes without asking the generator whether values are valid:
+`@teacss/classes` owns `cn`, `recipe`, `omitAttributes` and the types `ClassDict`,
+`ClassValue`, `Merger`, `ClassProp`, `RecipeIntrospection`, `Reciper`, `VariantProps`.
+`teacss` directly re-exports the same function objects and types, plus Standard
+constants. `Merger` and `Reciper` describe callable interfaces; neither configures
+an engine. Presets provide CSS generation and private build-time merge policy.
+Classes has fixed Standard + Icons semantics, with no external merge hooks,
+conflict tables, overlap modes, or injected recipe merger.
+
+### `cn`: joining and conflict resolution
 
 ```ts
 import { cn } from "teacss";
@@ -420,80 +427,95 @@ cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
 ```
 
+Class values include strings, nested arrays, truthy own enumerable dictionary
+keys, numbers, bigints, and falsy branches. Ordinary zero values are ignored;
+tagged-template interpolation preserves `0` and `0n`. Arrays snapshot own length
+and indices, ignore inherited slots, and preserve getter receiver/read order.
+Templates retain cooked/raw fallback and exact concatenation. User exceptions
+propagate unchanged; invalid array lengths produce `[TeaCSS classes]` TypeErrors.
+
 The [merge engine](../../packages-engine/classes/src/merge.ts) processes:
 
 ```text
-class values -> group expansion -> plugin token transforms -> classification
-             -> sequence finalizers -> pair resolution -> survivor string
+string-argument cache -> input normalization -> result cache
+-> group expansion / token parsing -> descriptor cache -> ordered-condition groups
+-> four sequence finalizers -> forward / backward deletion scans -> survivor string
 ```
 
-Survivors retain transformed occurrence order, which is authored order with the
-built-in plugins. Pair resolution neither splits partially surviving tokens into
-smaller utilities nor generates replacement tokens.
+Survivors retain expanded raw occurrence order. The engine does not validate
+CSS values, split partially surviving tokens, or generate replacement tokens.
 
 #### Coverage rules
 
-Only identical ordered condition sequences participate in a pair. Generic
-`createMerger()` merges matching prefixes with separate keyword/declaration
-identities. Static or plugin-provided footprints add cross-prefix relations:
+Only identical raw ordered condition sequences compete. Unknown declarations
+merge by prefix; bare names occupy a separate keyword namespace. Known Standard
+prefixes use fixed directional deletion rules:
 
-| Situation | Default `precise` result |
+| Situation | Result |
 | --- | --- |
 | Equal importance, later footprint covers the earlier one | Drop the earlier token. |
-| Equal importance, partial overlap | Keep both. |
-| Different importance | Drop the ordinary token only if the important one fully covers it. |
+| Equal importance, partial overlap | Keep both unless a fixed composite rule applies. |
+| Different importance | Drop the ordinary token only when covered, with explicit native-property composition exceptions. |
 | Disjoint footprints or different ordered conditions | Keep both. |
 
-Condition strings remain raw: `p:2@lang-zh-HK` and `p:4@lang-zh-hk` both survive
-despite matching the same root languages. Use consistent tag spelling; `cn`
-does not infer equivalent case, reordered conditions, or positive/negative pairs.
+`cn("p-x:2", "p:4")` returns `"p:4"`; the reverse order keeps both.
+`cn("p:2", "p-x:4!")` retains the broad token. Coverage remains pairwise:
+several narrow tokens do not jointly delete a broad one. Physical `x/y` and
+logical `a/c` axes remain distinct because classes has no element direction or
+writing-mode context. These rules describe authored override intent, independently
+of Core's generated CSS order.
 
-`cn("p-x:2", "p:4")` returns `"p:4"`; reversing the inputs keeps both.
-`cn("p:2", "p-x:4!")` retains the broad token for its vertical padding.
-`symmetric` mode drops an earlier intersecting token at equal importance even
-when coverage is partial. Coverage remains pairwise: several narrow tokens
-cannot jointly prove that a broad token is dead. These policies do not describe
-Core's independently ordered CSS cascade.
+Condition order, case, and repetitions remain significant. For example,
+`p:2@lang-zh-HK` and `p:4@lang-zh-hk` both survive despite matching the same root
+languages. No case normalization, reordered-condition equivalence, or positive /
+negative inference takes place.
 
-#### Preset policy
+#### Fixed policy and sequence rules
 
-[Standard](../../packages-presets/preset-standard/src/merge.ts) adds directional
-footprints, prefix-shaped classification, composite slots, and whole-property
-replacement. Physical `x/y` and logical `a/c` axes remain distinct; the merger has
-no element direction or writing-mode context. Filter components, shadow layers,
-gradient fields, and generated mask sources need more than one group per CSS property.
+[Standard's private policy](../../packages-presets/preset-standard/src/merge-policy.ts)
+contains footprints, prefix-shaped groups, and finite composite pair decisions.
+The [compiler](../../scripts/lib/merge-policy.ts) enumerates every descriptor and
+importance pair, proves the E/I representation, and deduplicates deletion rows.
+E records later-to-earlier deletion at equal importance; I records important-to-
+ordinary deletion in either order. Self edges are implicit. The generated classes
+data contains no resolver callbacks, atom Sets, or preset factory imports.
+Isolated descriptors with only self edges and no finalizer use the equivalent
+unknown-prefix path. Full enumeration remains in the authoring oracle; the
+manifest records full and runtime counts separately. Relative adjacency patterns
+are restored once on module load, with no pair computation during merging.
+`bun run gen:merge --check` checks deterministic data and its input/hash manifest.
 
-Standard finalizes filter, backdrop-filter, scrollbar-color, and shadow within
-each ordered condition sequence. An important component removes ordinary
-whole-property tokens in its family. When a later important component replaces an
-important whole-property barrier, the finalizer removes family occurrences through
-the latest superseded barrier and retains components after it. Other composite
-families have their own pair rules; there is no universal sequence finalizer.
+Filter, backdrop-filter, scrollbar-color, and shadow have sequence finalizers.
+Within each ordered-condition group and family, let c be the last important
+component and b the last important whole-property token before c. If c exists,
+remove all ordinary whole-property tokens in that family. If b exists, also
+remove all family occurrences at or before b. Other families use pair rules.
+Finalizer-deleted occurrences leave pair analysis; pair-deleted occurrences
+continue contributing their deletion edges. Both scans query before registering
+an occurrence and keep blocked states separate from expanded adjacency rows.
 
-Theme selection has no class merge family. Retired bare utility names have no
-Standard footprints; unknown raw tokens retain generic identity. Canonical icon
-shapes share one footprint without checking icon existence. Noncanonical
-icon shapes use `MERGE_OPAQUE`, deduplicating only identical raw occurrences.
-Other unknown tokens fall back to generic prefix/keyword identity. Invalid
-winning values are not replaced by earlier valid ones.
+Bare utility names carry no Standard footprints. Theme/mode selection belongs
+to DOM attributes. Canonical icon value shapes share one descriptor without an
+existence lookup; bare `icon` and noncanonical `icon:*` tokens deduplicate only
+identical full raw occurrences. Application shortcuts and custom rule prefixes
+do not acquire cross-prefix knowledge. Invalid winners are not replaced by
+an earlier value that happens to generate valid CSS.
 
-#### Plugin execution and caching
+#### Bounded caches and composition
 
-Token transforms and finalizers run in plugin order. The first non-null `group`
-result classifies a token; the first non-null `resolve` verdict decides a pair.
-`resolveFamily` scopes resolver calls to already intersecting candidates and
-creates no overlap itself.
+Private FIFO caches retain at most 64 string argument tuples / 64 KiB, 1,500
+normalized input results / 1 MiB, and 4,096 token descriptors / 512 KiB. Payload
+counts use UTF-16 bytes, including held dynamic strings; these are not exact
+heap limits. Oversize entries bypass caches. Only 1–4 primitive string arguments
+use the tuple trie; arrays, objects, and templates still perform their reads on
+every call. Cache settings are not public API.
 
-Finalizer-deleted occurrences leave pair analysis; pair-deleted occurrences still
-participate in later pair decisions. Custom finalizers receive the whole sequence
-and can delete across conditions, so pair condition isolation is not a global
-plugin guarantee. Static metadata is snapshotted; conflicting definitions fail
-with `MergerProtocolError`. The input LRU defaults to 1,500 entries; hooks that
-read mutable external state require `cache: false`.
+Shared scratch contains only numeric deletion and epoch buffers, retaining
+capacity for at most 4,096 occurrences and 256 KiB of numeric data. Each scan
+keeps its input, token, and result references in local variables. Larger and
+reentrant calls use temporary numeric space. Epoch rollover clears stamps.
 
-#### Composition limit
-
-Flattened and nested merges are not generally equivalent:
+Keep original fragments for one final merge:
 
 ```ts
 cn("filter:none!", "brightness:50", "blur:2!");
@@ -502,14 +524,15 @@ cn(cn("filter:none!", "brightness:50"), "blur:2!");
 // "blur:2!"
 ```
 
-The intermediate string loses a component that the later token makes relevant
-again. Retain original fragments for one final merge; a survivor string is not a
-lossless summary for arbitrary future composition.
+The intermediate string loses a component that a later token makes relevant
+again. Survivor strings are not lossless state for arbitrary later composition.
 
 ### `recipe`: component variants
 
-The facade binds `recipe` to the exact official `cn`. `@teacss/classes` exports
-`createReciper({ merge })`, not a pre-bound recipe; integrations own their reciper.
+Both public entries use the same fixed `cn` and recipe registry. The registry
+belongs to the actual loaded classes module, so two facade copies sharing that
+module can extend each other's recipes; two physical classes copies cannot.
+Copying a function's `.config` does not grant extension identity.
 
 | Concern | Contract |
 | --- | --- |
@@ -517,19 +540,23 @@ The facade binds `recipe` to the exact official `cn`. `@teacss/classes` exports
 | Variants and compounds | Multi-element variants target named elements. A compound supplies a target map or broadcasts one string through `classKeys`. |
 | Caller classes | A single-element call accepts caller `className`; multi-element calls return named resolvers, each accepting its own caller classes. |
 | Selection | Resolver-local selections do not mutate siblings or future calls. Boolean variants use declared `"true"` / `"false"`; `null` disables a selection, omission uses its applicable default or captured selection. |
-| Extension | Parents must use the same loaded reciper. Children inherit mode, variants, compounds, defaults, and named classes; they cannot switch single-/multi-element mode. |
+| Extension | Children inherit mode, variants, compounds, defaults, and named classes; they cannot switch single-/multi-element mode. |
 
 Recipes retain original base, variant, and compound fragments through extension.
-Each element gathers selected fragments and caller classes and invokes the merger
-once; extension does not reuse previously merged output. Recipe libraries
-peer-depend on and externalize their reciper provider to preserve identity.
-Responsive behavior uses static suffix conditions rather than recipe objects.
+Each resolved element merges once. Safe static fragments can retain parsed token
+metadata, never pre-merged output. Groups, literals, quotes, escapes, and comment
+openers cause a whole-slot fallback to the shared input/parser path. A caller
+array becoming the first parameter also keeps the original template dispatcher,
+including own `.raw` reads. Definition snapshots and `.config` stay unchanged.
+Recipe libraries peer-depend on and externalize `@teacss/classes` to share the
+registry. Responsive behavior uses static suffix conditions rather than objects.
 
-A frozen `config` snapshot exposes anatomy, choices, defaults, and compound count.
-`VariantProps` extracts selections; `ClassProp` adds caller classes.
-`omitAttributes` removes owned HTML attributes case-insensitively without mutating
-input. See the [Classes reference](../../packages-engine/classes/README.md) for
-recipe definitions, calls, extension, and custom mergers.
+A deep-frozen, non-enumerable, non-writable, non-configurable `config` exposes
+anatomy, choices, defaults, and compound count. `VariantProps` extracts selections;
+`ClassProp` adds caller classes. `omitAttributes` removes owned HTML attributes
+case-insensitively without mutating input. See the
+[Classes reference](../../packages-engine/classes/README.md) and
+[fixed-engine migration guide](../guides/upgrading-classes-fixed-engine.md).
 
 ## Integrations and tooling
 

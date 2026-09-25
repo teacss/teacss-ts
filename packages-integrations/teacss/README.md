@@ -78,8 +78,14 @@ type BadgeProps = VariantProps<typeof badge> & ClassProp;
 
 `cn` understands Standard and canonical icon conflicts but does not validate
 values. `recipe` supports string or named-element `className` definitions,
-variants, compounds, and exact-reciper extension. Import low-level factories
-such as `createMerger` and `createReciper` from `@teacss/classes`.
+variants, compounds, and extension within the same loaded classes module.
+The runtime functions are direct re-exports from `@teacss/classes`; both entry
+points share identity. The runtime types are `ClassDict`, `ClassValue`, `Merger`,
+`ClassProp`, `RecipeIntrospection`, `Reciper`, and `VariantProps`.
+
+Custom merger hooks, injected recipe mergers, and preset-only merge entries are
+not supported. See the [migration guide](../../docs/guides/upgrading-classes-fixed-engine.md)
+when upgrading an integration that used them.
 
 Standard constant tables are re-exported from the root; there is no
 `teacss/constants` subpath.
