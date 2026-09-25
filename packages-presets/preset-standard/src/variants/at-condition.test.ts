@@ -15,10 +15,18 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("text-color:red-500@!disabled", ".text-color\\:red-500\\@\\!disabled:not(:disabled){color:var(--color-red-500);}");
 
   // Relational condition.
-  assertRule("text-color:red-500@group-hover", "[data-group]:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@group-hover", "[data-css-group]:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
 
   // Attribute condition.
   assertRule("text-color:red-500@data-[state=open]", '.text-color\\:red-500\\@data-\\[state\\=open\\][data-state="open"]{color:var(--color-red-500);}');
+
+  // Generic component attributes remain available when explicitly requested;
+  // their names no longer opt components into TeaCSS context or relations.
+  assertRule("d:block@data-[mode=single]", '.d\\:block\\@data-\\[mode\\=single\\][data-mode="single"]{display:block;}');
+  assertRule("d:block@data-[theme=component]", '.d\\:block\\@data-\\[theme\\=component\\][data-theme="component"]{display:block;}');
+  assertRule("d:block@data-group", ".d\\:block\\@data-group[data-group]{display:block;}");
+  assertRule("d:block@data-peer", ".d\\:block\\@data-peer[data-peer]{display:block;}");
+  assertRule("d:block@group-data-[mode=single]", '[data-css-group][data-mode="single"] .d\\:block\\@group-data-\\[mode\\=single\\]{display:block;}');
 
   // Writing-direction condition.
   assertRule("text-color:red-500@rtl", '[dir="rtl"] .text-color\\:red-500\\@rtl{color:var(--color-red-500);}');
@@ -110,9 +118,9 @@ describe("@ condition axis — live generator integration", () => {
   }, 1_000);
 
   // Dark mode condition with bounded canonical attribute regions.
-  assertRule("text-color:red-500@dark", '@scope (:where([data-mode="dark"],html[data-mode="dark"] :not(html):is([data-theme],[data-mode]):not([data-mode]))) to (:scope :where(:is([data-theme],[data-mode]))){.text-color\\:red-500\\@dark:is(:scope,*){color:var(--color-red-500);}}');
+  assertRule("text-color:red-500@dark", '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-theme],[data-css-mode]):not([data-css-mode]))) to (:scope :where(:is([data-css-theme],[data-css-mode]))){.text-color\\:red-500\\@dark:is(:scope,*){color:var(--color-red-500);}}');
 
   // Stacked selector-first normalization: write order does not change output.
-  assertRule("text-color:red-500@hover@group-hover", "[data-group]:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");
-  assertRule("text-color:red-500@group-hover@hover", "[data-group]:hover .text-color\\:red-500\\@group-hover\\@hover:hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@hover@group-hover", "[data-css-group]:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@group-hover@hover", "[data-css-group]:hover .text-color\\:red-500\\@group-hover\\@hover:hover{color:var(--color-red-500);}");
 });

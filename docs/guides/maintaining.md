@@ -98,8 +98,9 @@ For theme/mode regions, run
 on-demand, default aliases, both ways of disabling preflight, literal names, and
 the optimized routes printed by the server. These cover root fallback, region
 creation/removal, parent moves, partial palettes, aliases, custom/default modes,
-variable prefixes, and declaration points. The optimized routes use the same
-LightningCSS version as the build adapters.
+variable prefixes, declaration points, and independence from third-party
+`data-theme`, `data-mode`, `data-group`, and `data-peer` attributes. The optimized
+routes use the same LightningCSS version as the build adapters.
 
 Region output uses native `@scope`. Its syntax requires Chromium 118+, Firefox
 146+, and Safari 17.4+; Safari 26.0–26.3 has an input/textarea regression, so use
@@ -108,7 +109,7 @@ Safari 26.4+ for current deployments. See
 The tested engine versions establish this fixture's behavior, not every older
 browser version.
 
-The 0.6.0 region fixture passes 582 assertions per engine in Chromium
+The 0.6.0 region fixture passes 773 assertions per engine in Chromium
 153.0.8010.54, Firefox 156.0, and WebKit 26.6, including LightningCSS 1.33.0
 optimized output. The reset/migration fixture passes 58 assertions in Chromium
 and WebKit, both normally and with forced colors enabled.
@@ -130,7 +131,7 @@ then hover the individual and group examples with root `lang="zh-HK"` and
 The fixture covers dynamic root changes, local language, condition composition,
 `@apply`, CSS Modules, and full/on-demand/disabled/optimized preflight paths.
 
-The generated fixture passed 3,708 assertions across Chromium 153.0.8010.12,
+The generated fixture passed 3,708 assertions across Chromium 153.0.8010.54,
 Firefox 156.0, and WebKit 26.6: 1,180 page assertions plus 56 real pointer checks
 per engine across seven routes. Language guards need no extra preflight rules.
 

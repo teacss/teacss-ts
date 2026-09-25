@@ -101,7 +101,7 @@ describe("Storybook preview config", () => {
     const design = readFileSync("packages-presets/preset-official/src/design.ts", "utf8");
     expect(design.includes('input: "var(--color-gray-800)"')).toEqual(true);
     expect(source.includes("--color-input: var(--color-gray-800);")).toEqual(false);
-    expect(source.includes(":root.dark,\n.dark {\n  --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));\n}")).toEqual(true);
+    expect(source.includes(':root[data-css-mode="dark"],\n[data-css-mode="dark"] {\n  --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));\n}')).toEqual(true);
   });
 
   it("loads the teacss entry from source while resolving its built runtime dependencies", () => {

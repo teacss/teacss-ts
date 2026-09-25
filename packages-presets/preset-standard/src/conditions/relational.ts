@@ -50,10 +50,10 @@ function resolveStateSegment(state: string): string | undefined {
 
 /**
  * Relations resolver. Matches:
- *   group-<state>          -> `[data-group]<state> ` (descendant)
- *   group-<state>/<name>   -> `[data-group~="<name>"]<state> ` (named group)
- *   peer-<state>           -> `[data-peer]<state> ~ ` (subsequent sibling)
- *   peer-<state>/<name>    -> `[data-peer~="<name>"]<state> ~ `
+ *   group-<state>          -> `[data-css-group]<state> ` (descendant)
+ *   group-<state>/<name>   -> `[data-css-group~="<name>"]<state> ` (named group)
+ *   peer-<state>           -> `[data-css-peer]<state> ~ ` (subsequent sibling)
+ *   peer-<state>/<name>    -> `[data-css-peer~="<name>"]<state> ~ `
  *   in-<state>             -> `:where(<state>) ` (any ancestor, marker-less)
  */
 export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
@@ -76,7 +76,7 @@ export const relationalConditionResolver: ConditionResolver = (cond: ParsedCondi
       }
       const state = resolveStateSegment(rest);
       if (state == null) return undefined;
-      const marker = name ? `[data-${tag}~=${cssContextString(name)}]` : `[data-${tag}]`;
+      const marker = name ? `[data-css-${tag}~=${cssContextString(name)}]` : `[data-css-${tag}]`;
       return { prefix: `${marker}${state}${combinator}` };
     }
   }

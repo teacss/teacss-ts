@@ -1,8 +1,6 @@
 # Syntax
 
-Use this reference for language-level behavior. A focused
-[property file](properties/index.md) remains the authority for accepted
-prefixes and values.
+For accepted prefixes and values, read the [property index](properties/index.md).
 
 ## Tokens and Values
 
@@ -24,13 +22,12 @@ prefixes and values.
 - Put multi-value shorthands in brackets: `m:[1rem_2rem]`.
 - Reserve bare names for shortcuts; atomic rules use `property:value`.
 
-`keyword` is the parser's no-colon form; only registered shortcuts may generate
-CSS from it. Standard owns no shortcuts. DOM context uses `data-theme`,
-`data-mode`, `data-group`, and `data-peer`, never marker classes.
+`keyword` means no colon; only registered shortcuts generate CSS from it.
+Standard owns no shortcuts. Use [DOM attributes](setup.md#theme-and-mode-regions)
+for context.
 
-Value support is prefix-specific. Do not assume every rule accepts scales,
-units, percentages, fractions, negative values, variables, arbitrary values,
-or CSS-wide keywords.
+Each prefix defines its own accepted scales, units, fractions, negatives,
+variables, arbitrary values, and CSS-wide keywords.
 
 ## Conditions
 
@@ -72,12 +69,9 @@ Result:
 p:4@md m:2@hover@md
 ```
 
-Groups nest five levels deep. Past that, scanned source drops the outermost
-condition chain with no diagnostic, and `@apply` reports the leftover group as an
-unmatched token.
-
-Groups emit no CSS; separate members with `;`, not spaces.
-Groups and scanning preserve escaped condition punctuation like `\;`.
+Groups emit no CSS. Separate members with `;`, not spaces; escapes such as `\;`
+are preserved. Nesting stops at five levels: scanning silently drops the
+outermost conditions, while `@apply` reports the leftover group as unmatched.
 
 ## Source Scanning
 

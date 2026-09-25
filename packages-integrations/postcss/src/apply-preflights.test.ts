@@ -69,8 +69,8 @@ it("keeps on-demand dark modes and theme variants global in CSS Modules", async 
   const css = await transform(".panel{@apply bg-color:$color-ring;}", "styles.module.css?direct#id");
   expect(css.startsWith(".panel{background-color:var(--color-ring);}")).toEqual(true);
   expect(css.includes("@scope (:global(:where(")).toEqual(true);
-  expect(css.includes('[data-mode="dark"]')).toEqual(true);
-  expect(css.includes('[data-theme="ocean"]')).toEqual(true);
+  expect(css.includes('[data-css-mode="dark"]')).toEqual(true);
+  expect(css.includes('[data-css-theme="ocean"]')).toEqual(true);
   expect(css.includes(":global(:where(:scope))")).toEqual(true);
   expect(css.includes("--color-brand-500:green")).toEqual(true);
   expect(css.includes(":global(.panel)")).toEqual(false);
@@ -130,7 +130,7 @@ it("keeps mode aliases global around a local conditioned CSS Module rule", async
   expect(css).toContain(".night");
   expect(css).toContain(".panel:is(:scope,*){padding:");
   expect(css).not.toContain(":global(.panel)");
-  expect(css).toContain(':global(:where([data-mode="dark"])){--T-context-mode-dark-root:initial}');
+  expect(css).toContain(':global(:where([data-css-mode="dark"])){--T-context-mode-dark-root:initial}');
   expect(css).toContain(":global(:where(:is(.night))){--T-context-alias-dark-root:initial}");
   expect(css).toContain(":global(:where(:is(.night)) *){--T-context-alias-dark-descendants:initial}");
   expect(css).toContain(":global(:where(:is(.day))){--T-context-alias-light-root:initial}");

@@ -3,6 +3,23 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "./index";
 
 describe("DOM context regions", () => {
+  test("built-in contexts emit only namespaced markers across preflight settings", async () => {
+    for (const preflight of [true, "on-demand", false] as const) {
+      const generator = await createGenerator({
+        presets: [presetStandard({ preflight })],
+        theme: { themes: { ocean: { semanticColors: { probe: "blue" } } } },
+      });
+      const result = await generator.generate("text-color:$color-probe opacity:40@dark opacity:80@light d:block@group-hover d:block@peer-checked");
+      expect(result.css).toContain('[data-css-mode="dark"]');
+      expect(result.css).toContain('[data-css-mode="light"]');
+      expect(result.css).toContain("[data-css-theme]");
+      expect(result.css).toContain("[data-css-group]:hover");
+      expect(result.css).toContain("[data-css-peer]:checked");
+      expect(result.css).not.toMatch(/\[data-(?:theme|mode|group|peer)(?:[\]~\s=])/);
+      if (preflight) expect(result.css).toContain('[data-css-theme="ocean"]');
+    }
+  });
+
   test("shortcut and leaf mode requirements share one scope and specificity", async () => {
     const generator = await createGenerator({
       presets: [presetStandard({ preflight: false })],
@@ -22,8 +39,8 @@ describe("DOM context regions", () => {
     const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
     const result = await generator.generate(["opacity:80@dark", "opacity:80@dark@dark", "opacity:80@dark@light", "opacity:80@!dark"]);
     expect(result.css).toContain("@scope");
-    expect(result.css).toContain("[data-theme]");
-    expect(result.css).toContain('[data-mode="dark"]');
+    expect(result.css).toContain("[data-css-theme]");
+    expect(result.css).toContain('[data-css-mode="dark"]');
     expect(result.css).toContain(":is(:scope,*)");
     expect(result.matched.has("opacity:80@!dark")).toBe(false);
     expect(result.css).not.toContain("@scope not");
@@ -38,7 +55,7 @@ describe("DOM context regions", () => {
       },
     });
     const result = await generator.generate("text-color:$color-foreground");
-    expect(result.css).toContain('[data-theme="forest"]');
+    expect(result.css).toContain('[data-css-theme="forest"]');
     expect(result.css).toContain("--color-only:initial;");
     expect(result.css).not.toContain(".theme-forest");
   });
@@ -94,8 +111,8 @@ describe("DOM context regions", () => {
         },
       });
       const result = await generator.generate(["text-color:$color-primary", String.raw`outline-color:[var(--T-color\\61)]`], { minify: true });
-      expect(result.css).toContain('[data-theme=" ocean \\"blue\\" \\\\61 😀 "]');
-      expect(result.css).toContain('[data-mode=" ocean \\"blue\\" \\\\61 😀 "]');
+      expect(result.css).toContain('[data-css-theme=" ocean \\"blue\\" \\\\61 😀 "]');
+      expect(result.css).toContain('[data-css-mode=" ocean \\"blue\\" \\\\61 😀 "]');
       expect(result.css).toContain(String.raw`--my-color\\61:red;`);
       expect(result.css).toContain(String.raw`var(--my-color\\61)`);
     }

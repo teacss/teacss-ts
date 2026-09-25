@@ -54,9 +54,9 @@ describe("root language conditions", () => {
 });
 
 describe("language condition composition", () => {
-  assertRule("d:block@lang-en@group-hover", '[data-group]:hover .d\\:block\\@lang-en\\@group-hover:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
-  assertRule("d:block@group-hover@lang-en", '[data-group]:hover .d\\:block\\@group-hover\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
-  assertRule("d:block@lang-en@peer-checked", '[data-peer]:checked ~ .d\\:block\\@lang-en\\@peer-checked:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@lang-en@group-hover", '[data-css-group]:hover .d\\:block\\@lang-en\\@group-hover:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@group-hover@lang-en", '[data-css-group]:hover .d\\:block\\@group-hover\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@lang-en@peer-checked", '[data-css-peer]:checked ~ .d\\:block\\@lang-en\\@peer-checked:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
   assertRule("d:block@>p@lang-en@::before", '.d\\:block\\@\\>p\\@lang-en\\@\\:\\:before:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *) > p::before{display:block;}');
   assertRule("d:block@lang-en@lang-en", '.d\\:block\\@lang-en\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *):is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
   assertRule("d:block@lang-en@lang-fr", '.d\\:block\\@lang-en\\@lang-fr:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *):is(:where(html:root)[lang="fr" i],:where(html:root)[lang="fr" i] *){display:block;}');

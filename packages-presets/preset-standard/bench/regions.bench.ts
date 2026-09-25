@@ -36,7 +36,7 @@ function markup(local: boolean): string {
       const index = start + child + 1;
       return `<span data-probe="${index}" class="${utilities(index)}">${index}</span>`;
     }).join("");
-    return `<section data-region="${region}" data-probe="${start}"${local && !legacy ? ` data-theme="t${themeIndex}"` : ""} class="${utilities(start)} ${local ? marker(themeIndex) : ""}">${start}${children}</section>`;
+    return `<section data-region="${region}" data-probe="${start}"${local && !legacy ? ` data-css-theme="t${themeIndex}"` : ""} class="${utilities(start)} ${local ? marker(themeIndex) : ""}">${start}${children}</section>`;
   }).join("");
 }
 
@@ -87,13 +87,13 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color) {
     if (config.legacy) {
       element.classList.remove(...themeClasses);
       element.classList.add(themeClasses[index]);
-    } else element.setAttribute("data-theme", `t${index}`);
+    } else element.setAttribute("data-css-theme", `t${index}`);
   };
   const setMode = (index: number) => {
     if (config.legacy) {
       root.classList.remove(...modes);
       root.classList.add(modes[index]);
-    } else root.setAttribute("data-mode", modes[index]);
+    } else root.setAttribute("data-css-mode", modes[index]);
   };
   const install = (local: boolean) => {
     fixtureRoot.innerHTML = document.getElementById(local ? "local" : "flat")!.innerHTML;

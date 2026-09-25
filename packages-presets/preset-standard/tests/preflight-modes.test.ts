@@ -16,31 +16,31 @@ async function preflightCss(themeOverride?: object, options?: object) {
 describe("color mode preflights", () => {
   test("default mode palette is emitted at each light region root", async () => {
     const css = await preflightCss();
-    const light = themeRegion(css, 'html[data-mode="light"]');
+    const light = themeRegion(css, 'html[data-css-mode="light"]');
     expect(light.points).toEqual([":where(:scope)"]);
     expect(light.body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
-  test("data-mode dark selects the dark palette mapping", async () => {
+  test("data-css-mode dark selects the dark palette mapping", async () => {
     const css = await preflightCss();
-    const dark = themeRegion(css, 'html[data-mode="dark"]');
-    expect(dark.limit).toBe(":scope :where(:is([data-theme],[data-mode]))");
+    const dark = themeRegion(css, 'html[data-css-mode="dark"]');
+    expect(dark.limit).toBe(":scope :where(:is([data-css-theme],[data-css-mode]))");
     expect(dark.body).toContain("--color-slate-100:oklch(0.179 0.004 285.992)");
     expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(dark.body).not.toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
-  test("a custom dark alias supplements canonical data-mode markers", async () => {
+  test("a custom dark alias supplements canonical data-css-mode markers", async () => {
     const css = await preflightCss(undefined, { modeSelectors: { dark: ".night" } });
-    const dark = themeRegion(css, 'html:is([data-mode="dark"],:not([data-mode]):is(.night))');
-    expect(dark.limit).toBe(":scope :where(:is([data-theme],[data-mode],.night))");
+    const dark = themeRegion(css, 'html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night))');
+    expect(dark.limit).toBe(":scope :where(:is([data-css-theme],[data-css-mode],.night))");
     expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(css).not.toContain(".dark");
   });
 
-  test("a non-dark/light mode uses its literal data-mode value", async () => {
+  test("a non-dark/light mode uses its literal data-css-mode value", async () => {
     const css = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } });
-    expect(themeRegion(css, 'html[data-mode="spring"]').body).toContain("--color-slate-500:#0f0;");
+    expect(themeRegion(css, 'html[data-css-mode="spring"]').body).toContain("--color-slate-500:#0f0;");
   });
 
   test("mode attribute values preserve punctuation, spaces, and escaped backslashes", async () => {
@@ -51,9 +51,9 @@ describe("color mode preflights", () => {
         "back\\slash": { colors: { slate: { "500": "#00f" } } },
       },
     });
-    expect(themeRegion(css, 'html[data-mode="high:contrast"]').body).toContain("--color-slate-500:#f00;");
-    expect(themeRegion(css, 'html[data-mode="space mode"]').body).toContain("--color-slate-500:#0f0;");
-    expect(themeRegion(css, String.raw`html[data-mode="back\\slash"]`).body).toContain("--color-slate-500:#00f;");
+    expect(themeRegion(css, 'html[data-css-mode="high:contrast"]').body).toContain("--color-slate-500:#f00;");
+    expect(themeRegion(css, 'html[data-css-mode="space mode"]').body).toContain("--color-slate-500:#0f0;");
+    expect(themeRegion(css, String.raw`html[data-css-mode="back\\slash"]`).body).toContain("--color-slate-500:#00f;");
   });
 
   test("mode semanticColors are included in the complete mode mapping", async () => {
@@ -71,23 +71,23 @@ describe("color mode preflights", () => {
         },
       },
     });
-    const dark = themeRegion(css, 'html[data-mode="dark"]').body;
+    const dark = themeRegion(css, 'html[data-css-mode="dark"]').body;
     expect(dark).toContain("--color-background:var(--color-gray-950)");
     expect(dark).toContain("--color-border:var(--color-gray-700)");
   });
 
   test("default and neutral modes share one complete base mapping", async () => {
     const css = await preflightCss();
-    const light = themeRegion(css, 'html[data-mode="light"]');
+    const light = themeRegion(css, 'html[data-css-mode="light"]');
     expect(themeRegions(css)).toHaveLength(2);
-    expect(light.roots).toContain('html:is([data-mode]:not([data-mode="dark"],[data-mode="light"]),:not([data-mode]))');
+    expect(light.roots).toContain('html:is([data-css-mode]:not([data-css-mode="dark"],[data-css-mode="light"]),:not([data-css-mode]))');
     expect(light.body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
   test("user can disable mode palettes via $reset", async () => {
     const css = await preflightCss({ modes: { $reset: true } });
     expect(themeBodies(css)).toHaveLength(1);
-    expect(themeRegion(css, 'html[data-mode="dark"]').body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
+    expect(themeRegion(css, 'html[data-css-mode="dark"]').body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
     expect(css).not.toContain("@media (prefers-color-scheme");
   });
 });

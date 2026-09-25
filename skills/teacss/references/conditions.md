@@ -94,12 +94,11 @@ Keys require CSS identifiers; values are safely quoted.
 @in-<state>
 ```
 
-- `@group-*` requires an ancestor with `data-group`; `/card` requires name `card`.
-- `@peer-*` requires a preceding sibling with `data-peer`; `/field` requires `field`.
-- Presence enables unnamed conditions. ASCII-whitespace-separated names such as
-  `data-group="card panel"` also enable both named relations. Empty values enable
-  only unnamed conditions. Names preserve case, punctuation, and Unicode.
-  All qualifying markers participate; there is no nearest-marker ownership.
+- `@group-*` matches ancestors with `data-css-group`; `@peer-*` matches preceding
+  siblings with `data-css-peer`. `/card` requires name `card`.
+- Presence enables unnamed conditions; ASCII-whitespace-separated values also
+  enable each named relation. Empty values enable only unnamed conditions.
+  Names preserve case, punctuation, and Unicode. All matching markers participate.
 - `in` matches any ancestor and needs no marker.
 - `<state>` may be a named pseudo-class, `has-[selector]`, or a named/arbitrary
   ARIA or data condition.
@@ -111,11 +110,11 @@ Keys require CSS identifiers; values are safely quoted.
 Examples:
 
 ```html
-<article data-group="card">
+<article data-css-group="card">
   <a class="text-color:blue-700@group-hover/card">...</a>
 </article>
 
-<input data-peer type="checkbox">
+<input data-css-peer type="checkbox">
 <span class="text-color:green-700@peer-checked">...</span>
 
 <button class="outline-width:2@in-focus">...</button>
@@ -139,7 +138,7 @@ The modes cannot both match. With no explicit mode, neither matches.
 uses its own theme/mode values, then `<html>` for omissions.
 
 `presetStandard({ modeSelectors: { dark: ".night", light: ".day" } })` adds aliases.
-`data-mode` wins; absent it, both aliases matching selects neutral mode.
+`data-css-mode` wins; absent it, both aliases matching selects neutral mode.
 There are no default `.dark` / `.light` aliases. Every alias match starts a
 region; `.night *` marks every descendant.
 

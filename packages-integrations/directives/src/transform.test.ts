@@ -52,7 +52,7 @@ it("keeps theme selectors global when applied from a CSS Module", async () => {
   const code = new MagicString(".panel{ @apply bg-color:red-500; }");
   await transformDirectives(code, generator, {}, "panel.module.css?inline");
   expect(code.toString().includes("@scope (:global(:where(")).toEqual(true);
-  expect(code.toString().includes('[data-mode="dark"]')).toEqual(true);
+  expect(code.toString().includes('[data-css-mode="dark"]')).toEqual(true);
   expect(code.toString().includes(":global(:where(:scope))")).toEqual(true);
   expect(code.toString().startsWith(".panel{")).toEqual(true);
   expect(code.toString().includes(":global(.panel)")).toEqual(false);
@@ -724,7 +724,7 @@ it("keeps mode aliases global while applying a condition to a local CSS Module c
   expect(code.toString()).toContain(".night");
   expect(code.toString()).toContain(".panel:is(:scope,*){padding:");
   expect(code.toString()).not.toContain(":global(.panel)");
-  expect(code.toString()).toContain(':global(:where([data-mode="dark"])){--T-context-mode-dark-root:initial}');
+  expect(code.toString()).toContain(':global(:where([data-css-mode="dark"])){--T-context-mode-dark-root:initial}');
   expect(code.toString()).toContain(":global(:where(:is(.night))){--T-context-alias-dark-root:initial}");
   expect(code.toString()).toContain(":global(:where(:is(.night)) *){--T-context-alias-dark-descendants:initial}");
   expect(code.toString()).toContain(":global(:where(:is(.day))){--T-context-alias-light-root:initial}");

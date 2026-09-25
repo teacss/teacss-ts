@@ -270,7 +270,7 @@ preflight, completion data, and merge footprints.
   for Safari/VoiceOver. Palette and global motion remain application concerns.
 - **Preflight options:** `"on-demand"` keeps the reset and emits referenced
   variable dependencies; `false` disables both reset and variables.
-- **Theme and mode:** `data-theme` and `data-mode` select a shared local region;
+- **Theme and mode:** `data-css-theme` and `data-css-mode` select a shared local region;
   see [DOM context](#dom-context) below. Preflight emits complete variable maps
   and rebinds aliases at every region and configured declaration point.
 - **Child-targeting utilities:** `space-*` and `divide-*` apply subject conditions
@@ -285,18 +285,23 @@ accepted names and values.
 
 ### DOM context
 
-Any `data-theme`, `data-mode`, or configured mode alias starts a region for both
+TeaCSS uses `data-css-theme`, `data-css-mode`, `data-css-group`, and `data-css-peer`.
+The shared prefix reduces collisions with component state. Unprefixed attributes
+have no built-in context meaning; configured aliases and authored attribute
+conditions still match as written. Native `lang` / `dir` keep their standard names.
+
+Any `data-css-theme`, `data-css-mode`, or configured mode alias starts a region for both
 theme and mode. Resolve that root's own selections, filling each omitted dimension
 from the document's `<html>`. Plain descendants inherit the pair until the next
 region. A new region ignores intermediate regions when completing its pair.
 
 ```html
-<html data-theme="ocean" data-mode="dark">
+<html data-css-theme="ocean" data-css-mode="dark">
   <body>
-    <section data-theme="forest" data-mode="light">
+    <section data-css-theme="forest" data-css-mode="light">
       <p>Forest / light</p>
-      <article data-mode="light">Ocean / light</article>
-      <aside data-theme="desert">Desert / dark</aside>
+      <article data-css-mode="light">Ocean / light</article>
+      <aside data-css-theme="desert">Desert / dark</aside>
     </section>
   </body>
 </html>
@@ -315,7 +320,7 @@ modes cannot match; negated modes are unsupported. `@os-dark` / `@os-light` are
 independent media queries. Custom modes affect variables without adding conditions.
 
 `modeSelectors.dark/light` are optional additional region markers. There are no
-implicit `.dark` / `.light` aliases. An explicit `data-mode` wins; without it,
+implicit `.dark` / `.light` aliases. An explicit `data-css-mode` wins; without it,
 exactly one alias selects its mode and both aliases select neutral. Complex
 selectors and lists keep their element-matching meaning. Mode guard specificity
 is always `0,1,0`, independent of alias specificity.
@@ -355,11 +360,11 @@ theme mutations. CSS-entry theme names retain their kebab-case grammar and
 reserved `dark` / `light` names. Known modes include dark/light, defaultMode, and
 the union of all global and named-theme mode keys.
 
-**Relations.** `data-group` identifies an ancestor and `data-peer` identifies a
+**Relations.** `data-css-group` identifies an ancestor and `data-css-peer` identifies a
 preceding sibling. Presence matches anonymous conditions; whitespace-separated
 names match named conditions such as `@group-hover/card` or `@peer-checked/field`.
-A named marker also matches anonymous conditions. HTML permits `data-group` and
-`data-peer`; JSX should use `data-group=""` / `data-peer=""`. Relation names reject
+A named marker also matches anonymous conditions. HTML permits `data-css-group` and
+`data-css-peer`; JSX should use `data-css-group=""` / `data-css-peer=""`. Relation names reject
 ASCII whitespace, empty names, NUL, and unpaired surrogates.
 
 ### Official
@@ -369,7 +374,7 @@ ASCII whitespace, empty names, NUL, and unpaired surrogates.
 provide reusable CSS structure; applications own content, palette, accessible
 names, state, and JavaScript behavior.
 
-Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-mode`
+Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-css-mode`
 is reserved for Standard's context selection.
 
 Official adds semantic color defaults over Standard's palette, theme preflight,
@@ -560,8 +565,8 @@ is written back only when rewriting is enabled.
 Completion flows through autocomplete, the language service, the stdio language
 server, and VS Code. Features include hover, semantic tokens, color previews,
 references, class normalization, unmatched-token fixes, and project status.
-They use the nearest active entry and its source graph. Values in `data-theme`,
-`data-mode`, `data-group`, `data-peer`, and `lang` are excluded from utility
+They use the nearest active entry and its source graph. Values in `data-css-theme`,
+`data-css-mode`, `data-css-group`, `data-css-peer`, and `lang` are excluded from utility
 completion, hover, highlighting, and references, including literal JSX and Vue
 bindings. Class language suffixes remain eligible; declaration completion
 preserves their original spelling. Attribute/language-list completion is not

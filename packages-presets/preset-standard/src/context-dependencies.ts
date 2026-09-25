@@ -8,13 +8,13 @@ import type { PresetStandardOptions, Theme } from "./types";
  * optimizers without changing application styles or managed theme values. */
 export function contextDependencies(options: PresetStandardOptions, theme?: Theme): UtilObject[] {
   const selectors: [string, string][] = [
-    ["marker-mode", "[data-mode]"],
-    ["marker-theme", "[data-theme]"],
+    ["marker-mode", "[data-css-mode]"],
+    ["marker-theme", "[data-css-theme]"],
   ];
   const variants = getOwn(theme, "themes") ?? {};
   const modes = new Set(["dark", "light", getOwn(theme, "defaultMode") ?? "light", ...Object.keys(getOwn(theme, "modes") ?? {}), ...Object.values(variants).flatMap((variant) => Object.keys(getOwn(variant, "modes") ?? {}))]);
-  for (const mode of modes) selectors.push(["mode-" + mode, "[data-mode=" + cssContextString(mode) + "]"]);
-  for (const name of Object.keys(variants)) selectors.push(["theme-" + name, "[data-theme=" + cssContextString(name) + "]"]);
+  for (const mode of modes) selectors.push(["mode-" + mode, "[data-css-mode=" + cssContextString(mode) + "]"]);
+  for (const name of Object.keys(variants)) selectors.push(["theme-" + name, "[data-css-theme=" + cssContextString(name) + "]"]);
   for (const mode of ["dark", "light"] as const) {
     const alias = getOwn(options.modeSelectors, mode);
     if (alias) selectors.push(["alias-" + mode, ":is(" + alias + ")"]);

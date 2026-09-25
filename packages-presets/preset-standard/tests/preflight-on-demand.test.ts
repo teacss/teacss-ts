@@ -39,7 +39,7 @@ describe("on-demand theme preflight", () => {
     expect(styleRoot.includes("--color-gray-500:")).toEqual(false);
 
     const explicit = await generateOnDemandPreflight("text-emphasis:filled text-emphasis-color:gray-500");
-    const root = themeRegion(explicit, 'html[data-mode="light"]').body;
+    const root = themeRegion(explicit, 'html[data-css-mode="light"]').body;
 
     expect(root.includes("--color-gray-500:oklch(88.4% 0 0)")).toEqual(true);
     expect(root.includes("--color-emphasis:")).toEqual(false);
@@ -48,7 +48,7 @@ describe("on-demand theme preflight", () => {
 
   it("emits only the theme variables referenced by filter and shadow utilities", async () => {
     const css = await generateOnDemandPreflight("blur:2x drop-shadow:2x shadow-color:red-800");
-    const root = themeRegion(css, 'html[data-mode="light"]').body;
+    const root = themeRegion(css, 'html[data-css-mode="light"]').body;
 
     expect(root.includes("--blur-2x:0.5rem")).toEqual(true);
     expect(root.includes("--drop-shadow-2x:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15))")).toEqual(true);
@@ -81,8 +81,8 @@ describe("on-demand theme preflight", () => {
         },
       },
     });
-    const root = themeRegion(css, 'html[data-mode="light"]').body;
-    const dark = themeRegion(css, 'html[data-mode="dark"]').body;
+    const root = themeRegion(css, 'html[data-css-mode="light"]').body;
+    const dark = themeRegion(css, 'html[data-css-mode="dark"]').body;
 
     expect(root.includes("--color-audit-100:#eee")).toEqual(true);
     expect(root.includes("--color-audit-900:#111")).toEqual(true);

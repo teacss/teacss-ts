@@ -3,7 +3,7 @@
  *
  * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
  * attribute selector (`prefix`):
- *   dark / light       -> bounded data-mode @scope regions [OS preference: @os-dark / @os-light]
+ *   dark / light       -> bounded data-css-mode @scope regions [OS preference: @os-dark / @os-light]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)
  *   forced-colors      -> @media (forced-colors: active)
@@ -24,16 +24,16 @@ export { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 export interface MediaConditionOptions {
   /**
    * Optional region aliases for `@dark` / `@light` and their color mappings.
-   * Canonical `data-mode` markers always take precedence. OS preference uses
+   * Canonical `data-css-mode` markers always take precedence. OS preference uses
    * `@os-dark` / `@os-light`.
    */
   modeSelectors?: ModeSelectors;
 }
 
-/** Resolve data-mode region roots, including configured aliases for dark/light. */
+/** Resolve data-css-mode region roots, including configured aliases for dark/light. */
 export function modeSelector(mode: string, selectors?: ModeSelectors): string {
   if (mode === "dark" || mode === "light") return modeRegionSelector(mode, selectors);
-  return `[data-mode=${cssContextString(mode)}]`;
+  return `[data-css-mode=${cssContextString(mode)}]`;
 }
 
 /** Create the media-feature and direction resolver, with bounded theme/mode regions. */
@@ -62,5 +62,5 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
   };
 }
 
-/** Default media resolver, using canonical data-mode region markers. */
+/** Default media resolver, using canonical data-css-mode region markers. */
 export const mediaConditionResolver: ConditionResolver = createMediaConditionResolver();

@@ -37,16 +37,32 @@ describe("getMatchedPositions", () => {
   });
 
   it("excludes context attribute values while retaining real classes and selector literals", () => {
-    const code = `<div data-theme="card" data-mode='card' data-group="card panel" data-peer=card class="card p:4@[data-theme=card]" />`;
-    const positions = getMatchedPositions(code, ["card", "panel", "p:4@[data-theme=card]"]);
-    expect(positions.map(([, , token]) => token)).toEqual(["card", "p:4@[data-theme=card]"]);
+    const code = `<div data-css-theme="card" data-css-mode='card' data-css-group="card panel" data-css-peer=card class="card p:4@[data-css-theme=card]" />`;
+    const positions = getMatchedPositions(code, ["card", "panel", "p:4@[data-css-theme=card]"]);
+    expect(positions.map(([, , token]) => token)).toEqual(["card", "p:4@[data-css-theme=card]"]);
     expect(positions[0][0]).toEqual(code.indexOf('class="card') + 7);
   });
 
   it("excludes JSX context expressions and annotations without masking later props", () => {
-    const code = `<Card data-group={active ? "card" : "panel"} data-peer={"card"} className={"card"} />`;
+    const code = `<Card data-css-group={active ? "card" : "panel"} data-css-peer={"card"} className={"card"} />`;
     const annotation = { offset: code.indexOf('"panel"') + 1, length: 5, className: "panel" };
     expect(getMatchedPositions(code, ["card", "panel"], [annotation])).toEqual([[code.lastIndexOf('"card"') + 1, code.lastIndexOf('"card"') + 5, "card"]]);
+  });
+
+  it("reserves only namespaced context values across HTML and Vue bindings", () => {
+    for (const name of ["theme", "mode", "group", "peer"]) {
+      const code = `<div DATA-CSS-${name.toUpperCase()}="card" :data-css-${name}="'card'" v-bind:data-css-${name}="'card'" data-${name}="card" class="card p:4@[data-${name}=card] p:4@[data-css-${name}=card]" />`;
+      const oldSelector = `p:4@[data-${name}=card]`;
+      const selector = `p:4@[data-css-${name}=card]`;
+      const positions = getMatchedPositions(code, ["card", oldSelector, selector]);
+      expect(positions.map(([, , token]) => token)).toEqual(["card", "card", oldSelector, selector]);
+      expect(positions[0][0]).toEqual(code.indexOf(`data-${name}="card"`) + `data-${name}="`.length);
+    }
+  });
+
+  it("keeps context attribute spellings inside ordinary script strings discoverable", () => {
+    const code = `<script>const text = ' data-css-theme="card" data-css-mode="card" data-css-group="card" data-css-peer="card"';</script><div class="card" />`;
+    expect(getMatchedPositions(code, ["card"]).map(([, , token]) => token)).toEqual(["card", "card", "card", "card", "card"]);
   });
 
   it("locates plain class names in markup", () => {

@@ -5,7 +5,7 @@ import { variantAtCondition } from "./at-condition";
 import { importantVariant } from "./important";
 
 export function variants(options: PresetStandardOptions): Variant<Theme>[] {
-  // Pass optional aliases into the canonical data-mode region conditions.
+  // Pass optional aliases into the canonical data-css-mode region conditions.
   // User `containers` merge over the default `@container-*` scale.
   const conditionOptions: ConditionResolverOptions = {
     modeSelectors: options.modeSelectors,

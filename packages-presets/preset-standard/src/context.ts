@@ -32,28 +32,28 @@ export function validateContextNames(theme: Theme): void {
   }
 }
 
-const attr = (name: string, value: string) => `[data-${name}=${cssContextString(value)}]`;
+const attr = (name: "theme" | "mode", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
 const any = (selectors: string[]) => (selectors.length ? `:is(${selectors.join(",")})` : ":not(*)");
 
 export function regionBoundary(selectors?: ModeSelectors): string {
-  return any(["[data-theme]", "[data-mode]", ...[getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value)]);
+  return any(["[data-css-theme]", "[data-css-mode]", ...[getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value)]);
 }
 
 export function omittedMode(selectors?: ModeSelectors): string {
   const aliases = [getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value);
-  return `:not([data-mode])${aliases.length ? `:not(${aliases.join(",")})` : ""}`;
+  return `:not([data-css-mode])${aliases.length ? `:not(${aliases.join(",")})` : ""}`;
 }
 
 export function ownMode(mode: string | null, modes: readonly string[], selectors?: ModeSelectors): string {
   const dark = getOwn(selectors, "dark");
   const light = getOwn(selectors, "light");
   if (mode === null) {
-    const neutral = `[data-mode]:not(${modes.map((name) => attr("mode", name)).join(",")})`;
-    return dark && light ? any([neutral, `:not([data-mode]):is(${dark}):is(${light})`]) : neutral;
+    const neutral = `[data-css-mode]:not(${modes.map((name) => attr("mode", name)).join(",")})`;
+    return dark && light ? any([neutral, `:not([data-css-mode]):is(${dark}):is(${light})`]) : neutral;
   }
   const alias = mode === "dark" ? dark : mode === "light" ? light : undefined;
   const other = mode === "dark" ? light : dark;
-  return alias ? any([attr("mode", mode), `:not([data-mode]):is(${alias})${other ? `:not(${other})` : ""}`]) : attr("mode", mode);
+  return alias ? any([attr("mode", mode), `:not([data-css-mode]):is(${alias})${other ? `:not(${other})` : ""}`]) : attr("mode", mode);
 }
 
 export function modeRegionSelector(mode: "dark" | "light", selectors?: ModeSelectors): string {
@@ -67,10 +67,10 @@ export function regionScope(roots: string, selectors?: ModeSelectors): string {
 
 /** All roots whose own markers, completed from HTML, select exactly this pair. */
 export function pairRegionSelector(name: string | null, mode: string | null, names: readonly string[], modes: readonly string[], selectors?: ModeSelectors): string {
-  const theme = name === null ? `[data-theme]${names.length ? `:not(${names.map((value) => attr("theme", value)).join(",")})` : ""}` : attr("theme", name);
+  const theme = name === null ? `[data-css-theme]${names.length ? `:not(${names.map((value) => attr("theme", value)).join(",")})` : ""}` : attr("theme", name);
   const rootTheme = name === null ? (names.length ? `:not(${names.map((value) => attr("theme", value)).join(",")})` : "") : theme;
   const localMode = ownMode(mode, modes, selectors);
   const missingMode = omittedMode(selectors);
   const rootMode = mode === null ? any([localMode, missingMode]) : localMode;
-  return [`html${rootTheme}${rootMode}`, `:not(html)${theme}${localMode}`, `html${rootMode} :not(html)${theme}${missingMode}`, `html${rootTheme} :not(html):not([data-theme])${localMode}`].join(",");
+  return [`html${rootTheme}${rootMode}`, `:not(html)${theme}${localMode}`, `html${rootMode} :not(html)${theme}${missingMode}`, `html${rootTheme} :not(html):not([data-css-theme])${localMode}`].join(",");
 }

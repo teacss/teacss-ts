@@ -43,7 +43,7 @@ export interface Theme {
   /**
    * Non-default mode color overrides. `theme.colors` and
    * `theme.semanticColors` are the default mode; each entry here (e.g. `dark`)
-   * contributes to the complete mapping for its `data-mode` region (or a
+   * contributes to the complete mapping for its `data-css-mode` region (or a
    * configured `dark`/`light` alias). Only declare values that differ. OS
    * preference uses `@os-dark` / `@os-light`.
    */
@@ -51,7 +51,7 @@ export interface Theme {
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
   /**
-   * Named theme variants (`@custom theme <name>`), selected by `data-theme`.
+   * Named theme variants (`@custom theme <name>`), selected by `data-css-theme`.
    * Every theme/mode marker starts a region; missing components come from HTML.
    * Complete mappings prevent values leaking across regions. A variant may only
    * override values the base theme declares — `@teacss/config` enforces that
@@ -75,7 +75,7 @@ export interface ThemeVariant extends Omit<Theme, "animation" | "modes" | "defau
 
 export type CustomRule = Rule<Theme>;
 
-/** Optional region-marker aliases for `dark` / `light`; canonical `data-mode` takes precedence. */
+/** Optional region-marker aliases for `dark` / `light`; canonical `data-css-mode` takes precedence. */
 export interface ModeSelectors {
   dark?: string;
   light?: string;

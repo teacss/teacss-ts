@@ -13,7 +13,10 @@ describe("context invalidation dependencies", () => {
     expect(names).toContain("--T-context-mode-dark-descendants");
     expect(dependencies.every((utility) => utility.entries.length === 1 && utility.entries[0][1] === "initial")).toBe(true);
     expect(dependencies.every((utility) => utility.layer === "preflights" && utility.parent === undefined)).toBe(true);
-    expect(dependencies.map((utility) => utility.selector)).toContain(':where([data-theme="space theme"]) *');
+    expect(dependencies.map((utility) => utility.selector)).toContain(':where([data-css-theme="space theme"]) *');
+    expect(dependencies.map((utility) => utility.selector)).toContain(":where([data-css-mode])");
+    expect(dependencies.map((utility) => utility.selector)).toContain(":where([data-css-theme]) *");
+    expect(contextDependencyCSS({}, { themes: { ocean: {} } })).not.toMatch(/\[data-(?:mode|theme)(?:[\]~\s=])/);
     // The shared CSS reader checks zero specificity and exactly one private
     // initial-valued declaration before excluding these from scoped mappings.
     expect(themeBodies(contextDependencyCSS({}, { themes: { ocean: {} } }))).toEqual([]);
@@ -44,7 +47,7 @@ describe("context invalidation dependencies", () => {
   });
 
   test("the scoped-mapping reader rejects managed or weighted declarations outside a scope", () => {
-    for (const css of [":where([data-mode]){--color-probe:initial;}", "[data-mode]{--T-context-marker-mode-root:initial;}", ":where([data-mode]){--T-context-marker-mode-root:1;}", ":where([data-mode]){--T-context-marker-mode-root:initial;--color-probe:initial;}"]) {
+    for (const css of [":where([data-css-mode]){--color-probe:initial;}", "[data-css-mode]{--T-context-marker-mode-root:initial;}", ":where([data-css-mode]){--T-context-marker-mode-root:1;}", ":where([data-css-mode]){--T-context-marker-mode-root:initial;--color-probe:initial;}"]) {
       expect(() => themeBodies(css)).toThrow("Expected a theme @scope region");
     }
   });

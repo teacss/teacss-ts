@@ -14,8 +14,8 @@
 @teacss;
 
 :root,
-:root.light,
-.light {
+:root[data-css-mode="light"],
+[data-css-mode="light"] {
   color-scheme: light;
   --color-background: #ffffff;
   --color-foreground: #18181b;
@@ -38,8 +38,8 @@
   --demo-transparent-text-shadow: 0 1px 2px #ffffff;
 }
 
-:root.dark,
-.dark {
+:root[data-css-mode="dark"],
+[data-css-mode="dark"] {
   color-scheme: dark;
   --color-background: #0a0a0b;
   --color-foreground: #ededee;
@@ -70,15 +70,15 @@ body,
 
 /* Storybook brand overrides; all remaining design roles come from Official. */
 :root,
-.light,
-.dark {
+[data-css-mode="light"],
+[data-css-mode="dark"] {
   --color-primary: var(--teacss-accent);
   --color-accent: var(--teacss-accent-soft);
 }
 
 /* Input outlines are interaction boundaries, not decorative separators. */
-:root.dark,
-.dark {
+:root[data-css-mode="dark"],
+[data-css-mode="dark"] {
   --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));
 }
 

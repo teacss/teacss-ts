@@ -104,7 +104,7 @@ Standard's `animation`. `--animation-*` reports unknown and registers nothing.
 Declare keyframes in ordinary CSS.
 
 Mode blocks are color-only. Non-color declarations silently emit nothing; author
-them in ordinary CSS. Set `data-mode="dark"` to select dark variables and `@dark`
+them in ordinary CSS. Set `data-css-mode="dark"` to select dark variables and `@dark`
 conditions. `@os-dark` follows the operating-system preference independently.
 
 `@custom theme <name> {}` declares a named theme variant;
@@ -121,31 +121,34 @@ value; other declarations are dropped and reported.
 
 ### Theme and mode regions
 
+The `data-css-` prefix separates TeaCSS context from component state. Unprefixed
+attributes are not automatic markers. Use `dataset.cssTheme` / `dataset.cssMode`
+in JavaScript; relation markers use `dataset.cssGroup` / `dataset.cssPeer`.
+
 ```html
-<html data-theme="ocean" data-mode="dark">
+<html data-css-theme="ocean" data-css-mode="dark">
   <body>
-    <section data-mode="light">
+    <section data-css-mode="light">
       <!-- ocean + light -->
-      <aside data-theme="forest"><!-- forest + dark, if declared --></aside>
+      <aside data-css-theme="forest"><!-- forest + dark, if declared --></aside>
     </section>
   </body>
 </html>
 ```
 
-Each `data-theme` or `data-mode` starts a region for both values: own values
-win; omitted values come directly from `<html>`, bypassing intermediate regions.
-Descendants inherit that pair until a new region. Attribute changes require no
-regeneration; removing the last marker returns to the enclosing region.
+Each theme/mode marker starts a region: own values win;
+omitted values come directly from `<html>`. Descendants inherit the pair until
+another region. Attribute changes need no regeneration; removing the last marker
+rejoins the enclosing region.
 
 A theme uses its own values and global fallback under the selected mode, never
 an outer named theme. Empty/unknown values select neutral theme/base mode and
 still start regions. No explicit mode means base variables and neither `@dark`
 nor `@light`.
 
-Programmatic theme/mode keys are exact, case-sensitive names, including spaces
-and punctuation. `defaultMode` names the base palette, not a DOM selection.
-`dark` and `light` are always recognized. Empty keys, NUL, and unpaired surrogates
-throw `TypeError` during resolution or a generation consuming those names.
+Programmatic names preserve case, spaces, and punctuation. `defaultMode` names
+the base palette; `dark` and `light` are always recognized. Empty keys, NUL, and
+unpaired surrogates throw `TypeError` when resolved or consumed by generation.
 
 Theme attributes have no class completion, `cn` family, `@apply`, or compile-class
 equivalent. See [mode conditions](conditions.md#modes-direction-and-environment)

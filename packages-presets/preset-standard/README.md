@@ -81,11 +81,11 @@ mode overrides with `@custom dark {}` or `@custom theme <name> dark {}`.
 Select them with DOM attributes:
 
 ```html
-<html data-theme="ocean" data-mode="dark">
+<html data-css-theme="ocean" data-css-mode="dark">
   <body>
-    <section data-mode="light">
+    <section data-css-mode="light">
       <!-- ocean + light -->
-      <aside data-theme="forest"><!-- forest + dark, if declared --></aside>
+      <aside data-css-theme="forest"><!-- forest + dark, if declared --></aside>
     </section>
   </body>
 </html>
@@ -105,7 +105,7 @@ variables use the base. `defaultMode` names that base; `@os-dark` / `@os-light` 
 independent media queries.
 
 `modeSelectors: { dark: ".night", light: ".day" }` adds region-marker aliases.
-Canonical `data-mode` wins; absent it, matching both aliases selects neutral
+Canonical `data-css-mode` wins; absent it, matching both aliases selects neutral
 mode. No `.dark` / `.light` aliases exist by default. Programmatic theme and mode
 names are literal and case-sensitive; empty names, NUL, or unpaired surrogates
 throw `TypeError` at configuration resolution and consuming generation.
@@ -114,9 +114,9 @@ Theme context has no generated class, autocomplete family, or merge rule.
 
 ### Relationship markers
 
-`data-group` enables anonymous ancestor conditions such as `@group-hover`;
-`data-peer` enables preceding-sibling conditions such as `@peer-checked`.
-Named values are ASCII-whitespace-separated lists: `data-group="card panel"`
+`data-css-group` enables anonymous ancestor conditions such as `@group-hover`;
+`data-css-peer` enables preceding-sibling conditions such as `@peer-checked`.
+Named values are ASCII-whitespace-separated lists: `data-css-group="card panel"`
 also enables `@group-hover/card` and `@group-hover/panel`. Presence always
 matches anonymous conditions; an empty value enables only anonymous ones.
 Names are case-sensitive. Group remains descendant matching, peer uses `~`.

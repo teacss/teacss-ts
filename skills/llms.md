@@ -63,10 +63,10 @@ Standard owns utilities and preflight, but no shortcuts. Use application
 `@preset "official"` for the optional structural catalogue. Official does
 not enable Standard.
 
-Set page context on `<html data-theme="ocean" data-mode="dark">`. A local
-`data-theme` or `data-mode` starts a region: own values win, omitted values
-come directly from `<html>`. Relationship markers use `data-group` and
-`data-peer`; their values are whitespace-separated names, and presence also
+Set page context on `<html data-css-theme="ocean" data-css-mode="dark">`. A local
+`data-css-theme` or `data-css-mode` starts a region: own values win, omitted values
+come directly from `<html>`. Relationship markers use `data-css-group` and
+`data-css-peer`; their values are whitespace-separated names, and presence also
 enables anonymous relations. See [conditions](teacss/references/conditions.md).
 
 Choose colors by semantic role and keep one neutral family for surfaces,

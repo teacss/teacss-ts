@@ -24,8 +24,8 @@ describe("preflightTheme", () => {
       },
     );
     expect(themeBodies(css)).toEqual(["--color-primary:black;--color-color-primary:white;", "--color-primary:red;--color-color-primary:blue;"]);
-    expect(themeRegion(css, 'html[data-theme="sample"][data-mode="night"]').body).toEqual("--color-primary:red;--color-color-primary:blue;");
-    expect(themeRegion(css, 'html[data-theme="sample"][data-mode="night-color"]').body).toEqual("--color-primary:red;--color-color-primary:blue;");
+    expect(themeRegion(css, 'html[data-css-theme="sample"][data-css-mode="night"]').body).toEqual("--color-primary:red;--color-color-primary:blue;");
+    expect(themeRegion(css, 'html[data-css-theme="sample"][data-css-mode="night-color"]').body).toEqual("--color-primary:red;--color-color-primary:blue;");
     expect(css).not.toContain("--T-theme-");
   });
 
@@ -202,7 +202,7 @@ describe("preflightTheme — theme variants", () => {
       },
     );
     expect(themeBodies(css)).toEqual(["--color-primary:red;--color-ring:var(--color-primary);--color-focus:var(--color-ring);", "--color-primary:blue;--color-ring:var(--color-primary);--color-focus:var(--color-ring);"]);
-    expect(themeRegion(css, 'html[data-theme="ocean"][data-mode="dark"]').body).toBe("--color-primary:blue;--color-ring:var(--color-primary);--color-focus:var(--color-ring);");
+    expect(themeRegion(css, 'html[data-css-theme="ocean"][data-css-mode="dark"]').body).toBe("--color-primary:blue;--color-ring:var(--color-primary);--color-focus:var(--color-ring);");
   });
 
   it("combines global modes and theme bases into complete mappings at every region", async () => {
@@ -220,7 +220,7 @@ describe("preflightTheme — theme variants", () => {
       "--color-primary:blue;--color-foreground:black;--color-ring:var(--color-primary);",
       "--color-primary:blue;--color-foreground:white;--color-ring:var(--color-primary);",
     ]);
-    expect(themeRegion(css, 'html[data-theme="ocean"][data-mode="dark"]').body).toBe("--color-primary:blue;--color-foreground:white;--color-ring:var(--color-primary);");
+    expect(themeRegion(css, 'html[data-css-theme="ocean"][data-css-mode="dark"]').body).toBe("--color-primary:blue;--color-foreground:white;--color-ring:var(--color-primary);");
   });
 
   it("on-demand retains dependencies selected by a variant mode and respects custom mode aliases", async () => {
@@ -240,8 +240,8 @@ describe("preflightTheme — theme variants", () => {
       "--color-brand-500:red;--color-brand-600:green;--color-primary:blue;--color-ring:var(--color-primary);",
       "--color-brand-500:red;--color-brand-600:green;--color-primary:var(--color-brand-600);--color-ring:var(--color-primary);",
     ]);
-    const oceanDark = themeRegion(css, 'html[data-theme="ocean"]:is([data-mode="dark"],:not([data-mode]):is(.night))');
-    expect(oceanDark.limit).toBe(":scope :where(:is([data-theme],[data-mode],.night))");
+    const oceanDark = themeRegion(css, 'html[data-css-theme="ocean"]:is([data-css-mode="dark"],:not([data-css-mode]):is(.night))');
+    expect(oceanDark.limit).toBe(":scope :where(:is([data-css-theme],[data-css-mode],.night))");
     expect(oceanDark.body).toBe("--color-brand-500:red;--color-brand-600:green;--color-primary:var(--color-brand-600);--color-ring:var(--color-primary);");
     expect(css).not.toContain("color-brand-700:");
   });
@@ -262,16 +262,16 @@ describe("preflightTheme — theme variants", () => {
       },
     );
     expect(themeBodies(css)).toEqual(["--color-brand-500:#0f766e;--radius-md:initial;", "--color-brand-500:#2dd4bf;--radius-md:initial;", "--color-brand-500:#0e7490;--radius-md:0.75rem;", "--color-brand-500:#22d3ee;--radius-md:0.75rem;"]);
-    expect(themeRegion(css, 'html[data-theme="ocean"][data-mode="dark"]').body).toBe("--color-brand-500:#22d3ee;--radius-md:0.75rem;");
+    expect(themeRegion(css, 'html[data-css-theme="ocean"][data-css-mode="dark"]').body).toBe("--color-brand-500:#22d3ee;--radius-md:0.75rem;");
   });
 
   it("honors a configured dark alias while retaining canonical attributes in theme mode scopes", async () => {
     const css = await getPreflightCSS({ preflight: true, modeSelectors: { dark: ".night" } }, { themes: { ocean: { modes: { dark: { semanticColors: { background: "#020617" } } } } } });
     expect(themeBodies(css)).toEqual(["--color-background:initial;", "--color-background:#020617;"]);
-    const oceanDark = themeRegion(css, 'html[data-theme="ocean"]:is([data-mode="dark"],:not([data-mode]):is(.night))');
+    const oceanDark = themeRegion(css, 'html[data-css-theme="ocean"]:is([data-css-mode="dark"],:not([data-css-mode]):is(.night))');
     expect(oceanDark.body).toBe("--color-background:#020617;");
-    expect(oceanDark.roots).toContain(':not(html)[data-theme="ocean"]:is([data-mode="dark"],:not([data-mode]):is(.night))');
-    expect(oceanDark.limit).toBe(":scope :where(:is([data-theme],[data-mode],.night))");
+    expect(oceanDark.roots).toContain(':not(html)[data-css-theme="ocean"]:is([data-css-mode="dark"],:not([data-css-mode]):is(.night))');
+    expect(oceanDark.limit).toBe(":scope :where(:is([data-css-theme],[data-css-mode],.night))");
   });
 
   it("uses dark dependencies for aliases declared outside dark mode and namespaces internal variables", async () => {
@@ -285,14 +285,14 @@ describe("preflightTheme — theme variants", () => {
         themes: { ocean: { semanticColors: { primary: "var(--color-brand-500)" } } },
       },
     );
-    expect(themeRegion(css, 'html[data-theme="ocean"][data-mode="dark"]').body).toBe("--color-brand-500:blue;--color-primary:var(--color-brand-500);--color-ring:var(--color-primary);--ui-factor:1;--ui-factor-alias:var(--ui-factor);");
+    expect(themeRegion(css, 'html[data-css-theme="ocean"][data-css-mode="dark"]').body).toBe("--color-brand-500:blue;--color-primary:var(--color-brand-500);--color-ring:var(--color-primary);--ui-factor:1;--ui-factor-alias:var(--ui-factor);");
     expect(css).not.toContain("--T-");
   });
 
   it("retains complete color mode mappings for a variant that changes only spacing", async () => {
     const css = await getPreflightCSS({ preflight: true }, { semanticColors: { primary: "red" }, modes: { dark: { semanticColors: { primary: "blue" } } }, themes: { roomy: { spacing: { DEFAULT: "1rem" } } } });
     expect(themeBodies(css)).toEqual(["--color-primary:red;--spacing:initial;", "--color-primary:blue;--spacing:initial;", "--color-primary:red;--spacing:1rem;", "--color-primary:blue;--spacing:1rem;"]);
-    expect(themeRegion(css, 'html[data-theme="roomy"][data-mode="dark"]').body).toBe("--color-primary:blue;--spacing:1rem;");
+    expect(themeRegion(css, 'html[data-css-theme="roomy"][data-css-mode="dark"]').body).toBe("--color-primary:blue;--spacing:1rem;");
   });
 
   it("skips the default mode inside a variant like the top-level modes", async () => {

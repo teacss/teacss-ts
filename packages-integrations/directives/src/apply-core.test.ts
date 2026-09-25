@@ -106,7 +106,7 @@ test("renderStandaloneApplyUtility splits composed parents only at top-level del
 
 test("CSS Modules keep fixed generated selectors global without mistaking text for the host", () => {
   const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
-  const selectors = [':where([data-mode="dark"],.night,.night *)', String.raw`[data-label=".\-"] .night`, String.raw`.\-suffix`];
+  const selectors = [':where([data-css-mode="dark"],.night,.night *)', String.raw`[data-label=".\-"] .night`, String.raw`.\-suffix`];
   for (const selector of selectors) {
     const utility = { kind: "standalone" as const, selector, body: "--context:initial;", parent: undefined, noMerge: true };
     const plain = renderStandaloneApplyUtility(host, utility, "panel.css");

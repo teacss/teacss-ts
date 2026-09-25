@@ -1606,9 +1606,9 @@ it("ships on-demand @apply dependencies in CSS modules and removes them after re
 it("keeps on-demand @apply theme dependencies global inside CSS Modules", async () => {
   const projectRoot = configTempDir("production-apply-css-modules-");
   const outputDir = join(projectRoot, "dist");
-  writeFileSync(join(projectRoot, "index.html"), '<html data-mode="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "index.html"), '<html data-css-mode="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
   writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
-  writeFileSync(join(projectRoot, "styles.module.css"), ".panel { @apply bg-color:$color-ring; }.conditioned { @apply opacity:50@dark; }");
+  writeFileSync(join(projectRoot, "styles.module.css"), ".panel { @apply bg-color:$color-ring; }.conditioned { @apply opacity:50@dark; }.grouped { @apply opacity:50@group-hover; }.peered { @apply opacity:50@peer-checked; }");
   await build({
     configFile: false,
     build: { outDir: outputDir, cssMinify: false, minify: false },
@@ -1645,11 +1645,14 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
   expect(panel === "panel").toEqual(false);
   expect(css.includes(`.${panel}`)).toEqual(true);
   expect(css.includes("var(--color-ring)")).toEqual(true);
-  expect(css.includes('[data-mode="dark"]')).toEqual(true);
+  expect(css.includes('[data-css-mode="dark"]')).toEqual(true);
   expect(css.includes(".night")).toEqual(true);
   expect(css.includes(".day")).toEqual(true);
   expect(/--color-brand-500:\s*blue/.test(css)).toEqual(true);
-  expect(css.includes('[data-theme="ocean"]')).toEqual(true);
+  expect(css.includes('[data-css-theme="ocean"]')).toEqual(true);
+  expect(css.includes("[data-css-group]")).toEqual(true);
+  expect(css.includes("[data-css-peer]")).toEqual(true);
+  expect(/\[data-(?:theme|mode|group|peer)(?:[\]~=\s])/.test(css)).toEqual(false);
   expect(/--color-brand-500:\s*green/.test(css)).toEqual(true);
   expect(/\b(?:night|day)\s*:/.test(js)).toEqual(false);
   expect(js.includes('"theme-ocean":')).toEqual(false);

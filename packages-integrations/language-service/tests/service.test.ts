@@ -118,7 +118,7 @@ it("treats context attributes as DOM values across editor features", async () =>
   const { root, service } = await createWorkspace();
   await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@shortcut card "p:4";\n@source "./src/**/*.{tsx,html}";\n@teacss;\n');
   await service.contextManager.contexts[0].reloadConfig();
-  const code = '<div data-theme="card" data-mode="card" data-group={active ? "card" : "panel"} data-peer="card" className="card" />';
+  const code = '<div data-css-theme="card" data-css-mode="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
   const doc = makeDoc(root, code);
   const classStart = code.lastIndexOf("card");
   expect((await service.getMatchedPositions(doc)).map((position) => position.text)).toEqual(["card"]);
@@ -131,6 +131,24 @@ it("treats context attributes as DOM values across editor features", async () =>
   expect(await service.getHover(doc, doc.positionAt(classStart + 2))).not.toEqual(null);
   expect(await service.getCompletions(doc, doc.positionAt(classStart + 2))).not.toEqual(null);
   expect(await service.getDiagnostics(doc)).toEqual([]);
+});
+
+it("keeps generic data attribute values available while excluding namespaced context values", async () => {
+  const { root, service } = await sharedWorkspace();
+  for (const name of ["theme", "mode", "group", "peer"]) {
+    const code = `<div data-${name}="p:4" data-css-${name}="p:4" className="p:4" />`;
+    const doc = makeDoc(root, code);
+    const ordinaryStart = code.indexOf("p:4");
+    const contextStart = code.indexOf("p:4", ordinaryStart + 3);
+    const classStart = code.lastIndexOf("p:4");
+    const positions = await service.getMatchedPositions(doc);
+    expect(positions.map((position) => position.text)).toEqual(["p:4", "p:4"]);
+    expect((await semanticSegments(service, doc)).map((segment) => segment.text).join("")).toEqual("p:4p:4");
+    expect(await service.getHover(doc, doc.positionAt(ordinaryStart + 2))).not.toEqual(null);
+    expect(await service.getHover(doc, doc.positionAt(contextStart + 2))).toEqual(null);
+    expect(await service.getCompletions(doc, doc.positionAt(contextStart + 2))).toEqual(null);
+    expect(await service.getHover(doc, doc.positionAt(classStart + 2))).not.toEqual(null);
+  }
 });
 
 it("emits semantic tokens for confirmed tokens", async () => {

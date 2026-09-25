@@ -7,26 +7,30 @@ import { literalNamePages } from "./theme-browser-names";
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
 const markup = `<main>
   <p id="root" class="${probe}">HTML context</p>
-  <section id="outer" data-theme="forest" data-mode="light" class="${probe}">
+  <section id="outer" data-css-theme="forest" data-css-mode="light" class="${probe}">
     <p id="plain" class="${probe}">Ordinary descendant</p>
     <p id="point" class="app ${probe}">Declaration point</p>
-    <article id="theme" data-theme="desert" class="${probe}"><p id="theme-child" class="${probe}">Theme region</p></article>
-    <article id="mode" data-mode="light" class="app ${probe}">Mode region</article>
-    <article id="both" data-theme="desert" data-mode="light" class="${probe}"><p id="both-child" class="${probe}">Both</p></article>
-    <p id="neutral-theme" data-theme="" class="${probe}">Neutral theme</p>
-    <p id="neutral-mode" data-mode="" class="${probe}">Neutral mode</p>
-    <p id="unknown-theme" data-theme="missing" class="${probe}">Unknown theme</p>
-    <p id="unknown-mode" data-mode="missing" class="${probe}">Unknown mode</p>
+    <article id="legacy-context" data-theme="desert" data-mode="single" class="${probe}"><p id="legacy-child" class="${probe}">Third-party context</p></article>
+    <article id="coexisting-context" data-theme="forest" data-mode="dark" data-css-theme="desert" data-css-mode="light" class="${probe}">Independent namespaces</article>
+    <article id="theme" data-css-theme="desert" class="${probe}"><p id="theme-child" class="${probe}">Theme region</p></article>
+    <article id="mode" data-css-mode="light" class="app ${probe}">Mode region</article>
+    <article id="both" data-css-theme="desert" data-css-mode="light" class="${probe}"><p id="both-child" class="${probe}">Both</p></article>
+    <p id="neutral-theme" data-css-theme="" class="${probe}">Neutral theme</p>
+    <p id="neutral-mode" data-css-mode="" class="${probe}">Neutral mode</p>
+    <p id="unknown-theme" data-css-theme="missing" class="${probe}">Unknown theme</p>
+    <p id="unknown-mode" data-css-mode="missing" class="${probe}">Unknown mode</p>
     <p id="alias" class="night ${probe}">Alias</p>
     <p id="ambiguous" class="night day ${probe}">Ambiguous alias</p>
-    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-mode="dark">Target root</span></div>
-    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-mode="dark">Sibling root</span>
-    <p id="pseudo" data-mode="dark" class="opacity:20@dark@::before">Pseudo host</p>
-    <p id="repeat" data-mode="dark" class="opacity:20@dark@dark">Repeated mode</p>
-    <p id="contradictory" data-mode="dark" class="opacity:10@dark@light">Contradictory modes</p>
+    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-css-mode="dark">Target root</span></div>
+    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-css-mode="dark">Sibling root</span>
+    <p id="pseudo" data-css-mode="dark" class="opacity:20@dark@::before">Pseudo host</p>
+    <p id="repeat" data-css-mode="dark" class="opacity:20@dark@dark">Repeated mode</p>
+    <p id="contradictory" data-css-mode="dark" class="opacity:10@dark@light">Contradictory modes</p>
   </section>
-  <div data-group="card panel" data-active><p id="group" class="opacity:20@group-data-active opacity:40@group-data-active/card">Group</p></div>
-  <input type="checkbox" checked data-peer="field choice"><p id="peer" class="opacity:20@peer-checked">Anonymous peer</p><p id="named-peer" class="opacity:40@peer-checked/field">Named peer</p>
+  <div data-css-group="card panel" data-active><p id="group" class="opacity:20@group-data-active opacity:40@group-data-active/card">Group</p></div>
+  <input type="checkbox" checked data-css-peer="field choice"><p id="peer" class="opacity:20@peer-checked">Anonymous peer</p><p id="named-peer" class="opacity:40@peer-checked/field">Named peer</p>
+  <div id="legacy-group-marker" data-group="card panel" data-active><p id="legacy-group" class="opacity:20@group-data-active opacity:40@group-data-active/card">Third-party group</p></div>
+  <div><input id="legacy-peer-marker" type="checkbox" checked data-peer="field choice"><p id="legacy-peer" class="opacity:20@peer-checked opacity:40@peer-checked/field">Third-party peer</p></div>
   <pre id="results">Checking…</pre>
 </main>`;
 
@@ -41,6 +45,16 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   };
   pair("root", "rgb(0, 255, 255)", "0.2");
   for (const id of ["outer", "plain", "point"]) pair(id, "rgb(0, 128, 0)", "0.8");
+  for (const id of ["legacy-context", "legacy-child"]) pair(id, "rgb(0, 128, 0)", "0.8");
+  pair("coexisting-context", "rgb(0, 0, 0)", "0.8");
+  element("coexisting-context").removeAttribute("data-css-theme");
+  element("coexisting-context").removeAttribute("data-css-mode");
+  pair("coexisting-context", "rgb(0, 128, 0)", "0.8");
+  for (const value of ["dark", "", "light"]) {
+    element("legacy-context").setAttribute("data-mode", value);
+    element("legacy-context").setAttribute("data-theme", value === "dark" ? "ocean" : "");
+    pair("legacy-child", "rgb(0, 128, 0)", "0.8");
+  }
   for (const id of ["theme", "theme-child", "neutral-theme", "unknown-theme"]) pair(id, "rgb(255, 255, 255)", "0.2");
   for (const id of ["mode"]) pair(id, "rgb(0, 0, 255)", "0.8");
   for (const id of ["both", "both-child"]) pair(id, "rgb(0, 0, 0)", "0.8");
@@ -58,44 +72,53 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   check("named group matches anonymous condition", style("group").opacity, "0.4");
   check("named peer matches anonymous condition", style("peer").opacity, "0.2");
   check("named peer condition", style("named-peer").opacity, "0.4");
+  for (const name of ["group", "peer"]) {
+    const id = `legacy-${name}`;
+    const marker = element(`${id}-marker`);
+    check(`${name}: old attribute does not activate`, style(id).opacity, "1");
+    marker.setAttribute(`data-css-${name}`, name === "group" ? "card" : "field");
+    check(`${name}: new attribute activates alongside old`, style(id).opacity, "0.4");
+    marker.removeAttribute(`data-css-${name}`);
+    check(`${name}: removing new attribute ignores old`, style(id).opacity, "1");
+  }
   if (aliases) {
     pair("alias", "rgb(0, 255, 255)", "0.2");
     pair("ambiguous", "rgb(0, 0, 255)", "1");
-    element("alias").setAttribute("data-mode", "light");
+    element("alias").setAttribute("data-css-mode", "light");
     pair("alias", "rgb(0, 0, 255)", "0.8");
-    element("alias").removeAttribute("data-mode");
+    element("alias").removeAttribute("data-css-mode");
     pair("alias", "rgb(0, 255, 255)", "0.2");
     element("alias").classList.remove("night");
     pair("alias", "rgb(0, 128, 0)", "0.8");
   }
-  document.documentElement.setAttribute("data-mode", "light");
+  document.documentElement.setAttribute("data-css-mode", "light");
   pair("theme-child", "rgb(0, 0, 0)", "0.8");
-  document.documentElement.setAttribute("data-theme", "forest");
+  document.documentElement.setAttribute("data-css-theme", "forest");
   pair("mode", "rgb(0, 128, 0)", "0.8");
-  document.documentElement.setAttribute("data-theme", "ocean");
-  document.documentElement.setAttribute("data-mode", "dark");
-  element("both").removeAttribute("data-mode");
+  document.documentElement.setAttribute("data-css-theme", "ocean");
+  document.documentElement.setAttribute("data-css-mode", "dark");
+  element("both").removeAttribute("data-css-mode");
   pair("both-child", "rgb(255, 255, 255)", "0.2");
-  element("both").removeAttribute("data-theme");
+  element("both").removeAttribute("data-css-theme");
   pair("both-child", "rgb(0, 128, 0)", "0.8");
-  element("outer").setAttribute("data-mode", "dark");
+  element("outer").setAttribute("data-css-mode", "dark");
   pair("point", "rgb(255, 192, 203)", "0.2");
   pair("theme-child", "rgb(255, 255, 255)", "0.2");
 
   // Value changes must refresh both ordinary descendants and declaration points.
-  element("outer").setAttribute("data-theme", "ocean");
+  element("outer").setAttribute("data-css-theme", "ocean");
   pair("point", "rgb(0, 255, 255)", "0.2");
   pair("plain", "rgb(0, 255, 255)", "0.2");
   pair("theme-child", "rgb(255, 255, 255)", "0.2");
-  element("outer").setAttribute("data-theme", "forest");
-  element("theme").setAttribute("data-theme", "forest");
+  element("outer").setAttribute("data-css-theme", "forest");
+  element("theme").setAttribute("data-css-theme", "forest");
   pair("theme-child", "rgb(255, 192, 203)", "0.2");
-  element("theme").setAttribute("data-theme", "missing");
+  element("theme").setAttribute("data-css-theme", "missing");
   pair("theme-child", "rgb(255, 255, 255)", "0.2");
-  element("theme").setAttribute("data-theme", "desert");
+  element("theme").setAttribute("data-css-theme", "desert");
 
   if (aliases) {
-    element("outer").removeAttribute("data-mode");
+    element("outer").removeAttribute("data-css-mode");
     pair("point", "rgb(255, 192, 203)", "0.2");
     element("outer").classList.add("day");
     pair("point", "rgb(0, 128, 0)", "0.8");
@@ -105,9 +128,9 @@ function checkBrowser(aliases: boolean, variables: boolean) {
     pair("point", "rgb(255, 192, 203)", "0.2");
     element("outer").classList.remove("night");
     pair("point", "rgb(255, 192, 203)", "0.2");
-    element("outer").setAttribute("data-mode", "dark");
+    element("outer").setAttribute("data-css-mode", "dark");
 
-    document.documentElement.removeAttribute("data-mode");
+    document.documentElement.removeAttribute("data-css-mode");
     document.documentElement.classList.add("day");
     pair("theme-child", "rgb(0, 0, 0)", "0.8");
     document.documentElement.classList.add("night");
@@ -115,13 +138,27 @@ function checkBrowser(aliases: boolean, variables: boolean) {
     document.documentElement.classList.remove("day");
     pair("theme-child", "rgb(255, 255, 255)", "0.2");
     document.documentElement.classList.remove("night");
-    document.documentElement.setAttribute("data-mode", "dark");
+    document.documentElement.setAttribute("data-css-mode", "dark");
   }
 
   element("theme").append(element("point"));
   pair("point", "rgb(255, 255, 255)", "0.2");
   element("outer").append(element("point"));
   pair("point", "rgb(255, 192, 203)", "0.2");
+  const root = document.documentElement;
+  root.setAttribute("data-theme", "forest");
+  root.setAttribute("data-mode", "light");
+  pair("root", "rgb(0, 255, 255)", "0.2");
+  root.removeAttribute("data-css-theme");
+  root.removeAttribute("data-css-mode");
+  pair("root", "rgb(0, 0, 0)", "1");
+  root.setAttribute("data-mode", "dark");
+  pair("root", "rgb(0, 0, 0)", "1");
+  root.setAttribute("data-css-theme", "ocean");
+  root.setAttribute("data-css-mode", "dark");
+  root.removeAttribute("data-theme");
+  root.removeAttribute("data-mode");
+  pair("root", "rgb(0, 255, 255)", "0.2");
   const report = { passed: results.every((result) => result.passed), count: results.length, results };
   element("results").textContent = JSON.stringify(report, null, 2);
   return report;
@@ -160,7 +197,7 @@ for (const [path, preflight, aliases, minify] of [
   const variables = !!preflight && path !== "/generation-no-preflight";
   pages.set(
     path,
-    `<!doctype html><html data-theme="ocean" data-mode="dark"><meta charset="utf-8"><title>TeaCSS region assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
+    `<!doctype html><html data-css-theme="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS region assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
   );
 }
 const server = Bun.serve({

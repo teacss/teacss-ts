@@ -53,7 +53,8 @@ submission. The recipe supplies classes, not the native element or its handler.
     type="email"
     autocomplete="email"
     aria-describedby="email-hint"
-    class="peer w:100% h:9 p-x:3 rd:4x font-size:3x
+    data-css-peer
+    class="w:100% h:9 p-x:3 rd:4x font-size:3x
            bg-color:gray-150 text-color:gray-950
            border-width:1 border-color:gray-600 border-color:gray-700@hover
            border-color:iris-800@focus-visible

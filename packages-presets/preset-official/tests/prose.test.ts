@@ -91,7 +91,7 @@ it("preserves subject states and limits mode conditions to the styled prose regi
   const media = await generate("prose-hans@md");
   const darkProse = dark.getLayer(LAYER_SHORTCUTS) ?? "";
   expect(hover.css.includes(`:where(.prose\\@hover:hover p)${exclusion}`)).toEqual(true);
-  expect(darkProse.startsWith('@scope (:where([data-mode="dark"]')).toEqual(true);
+  expect(darkProse.startsWith('@scope (:where([data-css-mode="dark"]')).toEqual(true);
   expect(darkProse.includes(`:where(.prose\\@dark:is(:scope,*) p)${exclusion}`)).toEqual(true);
   expect(media.css.startsWith("@media (min-width: 1024px){")).toEqual(true);
   expect(media.css.includes(`:where(.prose-hans\\@md p)${exclusion}`)).toEqual(true);

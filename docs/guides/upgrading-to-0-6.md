@@ -31,13 +31,34 @@ between values of the same canonical width rule.
 
 ## DOM attributes
 
+TeaCSS context attributes use the `data-css-` prefix to reduce collisions with
+component state. If you already use the unprefixed context attributes, rename
+all four; old attributes are no longer automatic TeaCSS markers:
+
+| Before | After | JavaScript property |
+| --- | --- | --- |
+| `data-theme` | `data-css-theme` | `dataset.cssTheme` |
+| `data-mode` | `data-css-mode` | `dataset.cssMode` |
+| `data-group` | `data-css-group` | `dataset.cssGroup` |
+| `data-peer` | `data-css-peer` | `dataset.cssPeer` |
+
+Update HTML/JSX, SSR templates, attribute selectors, `setAttribute` / `getAttribute`
+/ `removeAttribute` calls, `dataset` reads/writes, and third-party theme-controller
+configuration. Rebuild generated styles alongside markup. Rename only attributes
+owned by TeaCSS; third-party `data-mode` or `data-theme` state stays independent.
+An old theme/mode attribute no longer creates a region, and an old group/peer
+attribute no longer activates relation conditions. Remove explicit aliases for
+old attributes if they would reintroduce unwanted component matches.
+
+For migrations from the previous class markers:
+
 | Before | After |
 | --- | --- |
-| `class="theme-ocean"` | `data-theme="ocean"` |
-| `class="dark"` / `class="light"` | `data-mode="dark"` / `data-mode="light"` |
-| A custom mode class | `data-mode="the-mode"` |
-| `class="group"` / `class="group/card"` | `data-group` / `data-group="card"` |
-| `class="peer"` / `class="peer/field"` | `data-peer` / `data-peer="field"` |
+| `class="theme-ocean"` | `data-css-theme="ocean"` |
+| `class="dark"` / `class="light"` | `data-css-mode="dark"` / `data-css-mode="light"` |
+| A custom mode class | `data-css-mode="the-mode"` |
+| `class="group"` / `class="group/card"` | `data-css-group` / `data-css-group="card"` |
+| `class="peer"` / `class="peer/field"` | `data-css-peer` / `data-css-peer="field"` |
 | Official filter `data-mode="single"` | `data-filter-mode="single"` |
 
 The filter rename also applies to `multiple`. Update JavaScript class toggles,
@@ -50,9 +71,11 @@ the plain theme scope; express intended conditional switching through state.
 
 Named groups/peers also match anonymous conditions. Review newly activated
 anonymous conditions near named markers. Multiple names use whitespace-separated
-attribute values. HTML permits omitted values; JSX should use `data-group=""`
-and `data-peer=""`. Boolean `true` is the literal name `true`; `undefined` removes
-the attribute.
+attribute values. HTML permits omitted values; JSX should use `data-css-group=""`
+and `data-css-peer=""`. Boolean `true` is the literal name `true`; `undefined` removes
+the attribute. Condition suffixes such as `@dark`, `@light`, `@group-hover`,
+and `@peer-checked` retain their names. Native `lang` / `dir` attributes and the
+Official filter's `data-filter-mode` are unchanged by the prefix migration.
 
 ## Region boundaries
 
@@ -61,12 +84,12 @@ settings. Its own selections win; each omitted setting comes directly from
 `<html>`. Ordinary descendants inherit this pair until the next region.
 
 ```html
-<html data-theme="ocean" data-mode="dark">
+<html data-css-theme="ocean" data-css-mode="dark">
   <body>
-    <section data-theme="forest" data-mode="light">
+    <section data-css-theme="forest" data-css-mode="light">
       <p>Forest / light</p>
-      <article data-mode="light">Ocean / light</article>
-      <aside data-theme="desert">Desert / dark</aside>
+      <article data-css-mode="light">Ocean / light</article>
+      <aside data-css-theme="desert">Desert / dark</aside>
     </section>
   </body>
 </html>
@@ -75,7 +98,7 @@ settings. Its own selections win; each omitted setting comes directly from
 Declare both attributes to retain both local settings at a nested boundary.
 Empty/unknown values create neutral boundaries. Remove the final marker/alias to
 rejoin the enclosing region. An HTML root without a mode uses base values and
-activates neither `@dark` nor `@light`; set `data-mode="light"` for explicit light
+activates neither `@dark` nor `@light`; set `data-css-mode="light"` for explicit light
 behavior.
 
 A partial local theme uses global configuration under its selected mode for
@@ -148,24 +171,27 @@ Reproduce with `bun packages-presets/preset-standard/bench/regions.bench.ts --se
 The fixed fixture has four named themes, three modes, 24 variables, and 1,000
 styled elements in 20 flat local regions. Measurements below use Apple M2 Max,
 Bun 1.4.2, 30 samples after five warmups, and baseline commit `3ae0fe2c`.
+The 0.5.2 column retains the recorded baseline; 0.6.0 was remeasured with the
+`data-css-` attributes. Browser runs use a 1280 × 720 viewport at DPR 1, with
+one engine at a time and no concurrent build.
 
 | Build metric | 0.5.2 | 0.6.0 |
 | --- | ---: | ---: |
-| CSS bytes | 52,812 | 28,887 |
-| Gzip bytes | 6,356 | 5,288 |
-| Warm generation median | 6.625 ms | 4.144 ms |
+| CSS bytes | 52,812 | 30,471 |
+| Gzip bytes | 6,356 | 5,320 |
+| Warm generation median | 6.625 ms | 4.149 ms |
 
 | Browser | Flat root mode change | Root mode with local regions | One local theme change |
 | --- | ---: | ---: | ---: |
-| Chromium 153.0.8010.54 | 3.75 → 8.30 ms | 3.55 → 8.35 ms | 1.60 → 2.40 ms |
+| Chromium 153.0.8010.54 | 3.75 → 8.30 ms | 3.55 → 8.70 ms | 1.60 → 2.50 ms |
 | Firefox 156.0 | 5 → 8 ms | 6 → 8 ms | 1 → 2 ms |
-| WebKit 26.6 | 8 → 24 ms | 8.5 → 26 ms | 1.5 → 2 ms |
+| WebKit 26.6 | 8 → 23 ms | 8.5 → 25 ms | 1.5 → 2 ms |
 
 Each browser sample changes one marker and reads four computed-style fields on
 all 1,000 elements, checking the resulting colors and opacity. It excludes paint.
 Firefox/WebKit timers have coarser precision. Output and warm generation improve
 for this fixture; root changes cost more because the new regions require explicit
-resolution and invalidation. WebKit's 24–26 ms full-tree updates exceed a 16.7 ms
+resolution and invalidation. WebKit's 23–25 ms full-tree updates exceed a 16.7 ms
 frame budget. Treat theme/mode switching as state changes and measure the actual
 application before driving them continuously. These figures do not predict FPS
 or arbitrary DOM/theme configurations.

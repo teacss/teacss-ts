@@ -26,18 +26,18 @@ const declareCode = `@custom { --color-brand-500: #0f766e; }
 @custom theme ocean { --color-brand-500: #0e7490; --radius-4x: 0.75rem; }
 @custom theme ocean dark { --color-brand-500: #22d3ee; }`;
 
-const activateCode = `<html data-mode="dark">
+const activateCode = `<html data-css-mode="dark">
   <body>
-    <section data-theme="ocean">
+    <section data-css-theme="ocean">
       <button class="bg-color:brand-500 rd:4x">Ocean dark brand</button>
     </section>
   </body>
 </html>`;
 
-const regionsCode = `<html data-theme="ocean" data-mode="dark">
-  <section data-mode="light">
+const regionsCode = `<html data-css-theme="ocean" data-css-mode="dark">
+  <section data-css-mode="light">
     <!-- ocean + light: theme falls back to html -->
-    <aside data-theme="forest">
+    <aside data-css-theme="forest">
       <!-- forest + dark: mode falls back to html -->
     </aside>
   </section>
@@ -49,7 +49,7 @@ export function ThemeReference() {
       title="theme"
       intro={
         <>
-          Named themes select the CSS custom properties for a region. Declare them in the CSS entry, then select them with <code>data-theme</code> and select a mode with <code>data-mode</code>.{" "}
+          Named themes select the CSS custom properties for a region. Declare them in the CSS entry, then select them with <code>data-css-theme</code> and select a mode with <code>data-css-mode</code>. The shared prefix reduces collisions with component state.{" "}
           <a href="https://drafts.csswg.org/css-variables/" target="_blank" rel="noreferrer" className={referenceLinkClassName}>
             CSSWG: CSS custom properties
           </a>
@@ -71,7 +71,8 @@ export function ThemeReference() {
         title="Select the theme and mode"
         intro={
           <>
-            Set the page context on <code>&lt;html&gt;</code>. A local <code>data-theme</code> or <code>data-mode</code> starts a region for both values: the element supplies its own values and reads any omitted value directly from <code>&lt;html&gt;</code>. Descendants use that pair until another region starts.
+            Set the page context on <code>&lt;html&gt;</code>. A local <code>data-css-theme</code> or <code>data-css-mode</code> starts a region for both values: the element supplies its own values and reads any omitted value directly from <code>&lt;html&gt;</code>. Descendants use that pair until another region
+            starts.
           </>
         }
         code={activateCode}

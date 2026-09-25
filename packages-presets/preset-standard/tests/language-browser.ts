@@ -25,9 +25,9 @@ const markup = `<main>
   <p id="grouped" class="{opacity:20;outline-width:3px}@lang-zh-HK">Grouped declaration</p>
   <p id="apply" class="applied">Applied declaration</p>
   <p id="module" class="MODULE_CLASS">CSS Module</p>
-  <div data-group="card" data-active><p id="group-a" class="opacity:20@lang-zh-HK@group-data-active/card">Group</p><p id="group-b" class="opacity:20@group-data-active/card@lang-zh-HK">Reordered group</p></div>
-  <input id="peer-input" type="checkbox" checked data-peer="choice"><p id="peer-a" class="opacity:20@lang-zh-HK@peer-checked/choice">Peer</p><p id="peer-b" class="opacity:20@peer-checked/choice@lang-zh-HK">Reordered peer</p>
-  <section id="region" lang="en" data-theme="forest" data-mode="dark">
+  <div data-css-group="card" data-active><p id="group-a" class="opacity:20@lang-zh-HK@group-data-active/card">Group</p><p id="group-b" class="opacity:20@group-data-active/card@lang-zh-HK">Reordered group</p></div>
+  <input id="peer-input" type="checkbox" checked data-css-peer="choice"><p id="peer-a" class="opacity:20@lang-zh-HK@peer-checked/choice">Peer</p><p id="peer-b" class="opacity:20@peer-checked/choice@lang-zh-HK">Reordered peer</p>
+  <section id="region" lang="en" data-css-theme="forest" data-css-mode="dark">
     <p id="mode-a" class="opacity:20@lang-zh-HK@dark">Language then mode</p>
     <p id="mode-b" class="opacity:20@dark@lang-zh-HK">Mode then language</p>
     <p id="mode-no" class="opacity:20@light@lang-zh-HK">Wrong mode</p>
@@ -38,7 +38,7 @@ const markup = `<main>
   <p id="breakpoint-a" class="opacity:20@lang-zh-HK@md">Language then breakpoint</p>
   <p id="breakpoint-b" class="opacity:20@md@lang-zh-HK">Breakpoint then language</p>
   <p id="hover" class="opacity:20@lang-zh-HK@hover outline-width:3px@hover@lang-zh-HK">Hover me</p>
-  <div id="hover-group" data-group="hover"><p id="group-hover" class="opacity:20@lang-zh-HK@group-hover/hover outline-width:3px@group-hover/hover@lang-zh-HK">Hover group</p></div>
+  <div id="hover-group" data-css-group="hover"><p id="group-hover" class="opacity:20@lang-zh-HK@group-hover/hover outline-width:3px@group-hover/hover@lang-zh-HK">Hover group</p></div>
   <pre id="results">Checking…</pre>
 </main>`;
 
@@ -84,15 +84,15 @@ function checkBrowser(variables: boolean) {
   opacity("inserted", true, "local language mutation");
   root.lang = "en";
   for (const id of ["inserted", "group-a", "group-b", "peer-a", "peer-b", "mode-a", "mode-b", "mode-plain", "target", "sibling", "shortcut", "apply", "module"]) opacity(id, false, "root switch");
-  check("root switch leaves theme marker unchanged", element("region").getAttribute("data-theme"), "forest");
-  check("root switch leaves mode marker unchanged", element("region").getAttribute("data-mode"), "dark");
+  check("root switch leaves theme marker unchanged", element("region").getAttribute("data-css-theme"), "forest");
+  check("root switch leaves mode marker unchanged", element("region").getAttribute("data-css-mode"), "dark");
   root.lang = "zh-HK";
-  element("region").setAttribute("data-mode", "light");
+  element("region").setAttribute("data-css-mode", "light");
   opacity("mode-a", false, "mode switch");
   opacity("mode-b", false, "mode switch");
   opacity("mode-no", true, "mode switch");
   opacity("mode-plain", true, "mode switch keeps language");
-  element("region").setAttribute("data-theme", "missing");
+  element("region").setAttribute("data-css-theme", "missing");
   opacity("mode-plain", true, "theme switch keeps language");
   (element("peer-input") as HTMLInputElement).checked = false;
   opacity("peer-a", false, "peer no longer checked");
@@ -135,7 +135,7 @@ for (const [path, preflight, minify, optimized, generationPreflights] of [
   if (optimized) css = transform({ filename: "language.css", code: Buffer.from(css), minify: true }).code.toString();
   pages.set(
     path,
-    `<!doctype html><html lang="zh-HK" data-mode="light" class="${rootClass}"><meta charset="utf-8"><title>TeaCSS root language assertions</title><style>${css}main{padding:24px}#pseudo::before,#mode-pseudo::before{content:"probe"}:where(#grouped,#hover,#group-hover){outline-style:solid;outline-width:0}#results{white-space:pre-wrap}</style>${body}<script>window.languageResult=(${checkBrowser.toString()})(${!!preflight && generationPreflights});</script></html>`,
+    `<!doctype html><html lang="zh-HK" data-css-mode="light" class="${rootClass}"><meta charset="utf-8"><title>TeaCSS root language assertions</title><style>${css}main{padding:24px}#pseudo::before,#mode-pseudo::before{content:"probe"}:where(#grouped,#hover,#group-hover){outline-style:solid;outline-width:0}#results{white-space:pre-wrap}</style>${body}<script>window.languageResult=(${checkBrowser.toString()})(${!!preflight && generationPreflights});</script></html>`,
   );
 }
 const server = Bun.serve({

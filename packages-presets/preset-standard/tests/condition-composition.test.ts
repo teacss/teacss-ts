@@ -10,29 +10,29 @@ function build(token: string, subject: string, options = {}) {
 }
 
 describe("relational conditions", () => {
-  test("text:red@group-hover -> [data-group]:hover .…", () => {
+  test("text:red@group-hover -> [data-css-group]:hover .…", () => {
     const { selector } = build("text:red@group-hover", ".text\\:red");
-    expect(selector).toBe("[data-group]:hover .text\\:red");
+    expect(selector).toBe("[data-css-group]:hover .text\\:red");
   });
 
-  test('named group: @group-hover/card -> [data-group~="card"]:hover .…', () => {
+  test('named group: @group-hover/card -> [data-css-group~="card"]:hover .…', () => {
     const { selector } = build("x@group-hover/card", ".x");
-    expect(selector).toBe('[data-group~="card"]:hover .x');
+    expect(selector).toBe('[data-css-group~="card"]:hover .x');
   });
 
-  test("@peer-checked -> [data-peer]:checked ~ .…", () => {
+  test("@peer-checked -> [data-css-peer]:checked ~ .…", () => {
     const { selector } = build("x@peer-checked", ".x");
-    expect(selector).toBe("[data-peer]:checked ~ .x");
+    expect(selector).toBe("[data-css-peer]:checked ~ .x");
   });
 
-  test("@group-has-[…] -> [data-group]:has(…) .…", () => {
+  test("@group-has-[…] -> [data-css-group]:has(…) .…", () => {
     const { selector } = build("x@group-has-[.active]", ".x");
-    expect(selector).toBe("[data-group]:has(.active) .x");
+    expect(selector).toBe("[data-css-group]:has(.active) .x");
   });
 
   test("relational has arguments decode spaces and retain nested selectors", () => {
-    expect(build("x@group-has-[.active_.child]", ".x").selector).toEqual("[data-group]:has(.active .child) .x");
-    expect(build("x@peer-has-[[data-state=active]:not([hidden])]", ".x").selector).toEqual("[data-peer]:has([data-state=active]:not([hidden])) ~ .x");
+    expect(build("x@group-has-[.active_.child]", ".x").selector).toEqual("[data-css-group]:has(.active .child) .x");
+    expect(build("x@peer-has-[[data-state=active]:not([hidden])]", ".x").selector).toEqual("[data-css-peer]:has([data-state=active]:not([hidden])) ~ .x");
     expect(build("x@in-has-[:not([hidden])]", ".x").selector).toEqual(":where(:has(:not([hidden]))) .x");
   });
 
@@ -50,15 +50,15 @@ describe("relational conditions", () => {
   });
 
   test("relational has arguments accept relative combinators and selector lists", () => {
-    expect(build("x@group-has-[img]", ".x").selector).toEqual("[data-group]:has(img) .x");
-    expect(build("x@group-has-[>img]", ".x").selector).toEqual("[data-group]:has(>img) .x");
-    expect(build("x@group-has-[+img]", ".x").selector).toEqual("[data-group]:has(+img) .x");
-    expect(build("x@group-has-[~img]", ".x").selector).toEqual("[data-group]:has(~img) .x");
-    expect(build("x@group-has-[img,>a]", ".x").selector).toEqual("[data-group]:has(img,>a) .x");
+    expect(build("x@group-has-[img]", ".x").selector).toEqual("[data-css-group]:has(img) .x");
+    expect(build("x@group-has-[>img]", ".x").selector).toEqual("[data-css-group]:has(>img) .x");
+    expect(build("x@group-has-[+img]", ".x").selector).toEqual("[data-css-group]:has(+img) .x");
+    expect(build("x@group-has-[~img]", ".x").selector).toEqual("[data-css-group]:has(~img) .x");
+    expect(build("x@group-has-[img,>a]", ".x").selector).toEqual("[data-css-group]:has(img,>a) .x");
   });
 
   test("named relational markers ignore slashes inside bracket arguments", () => {
-    expect(build('x@group-has-[[href="/docs"]]/card', ".x").selector).toEqual('[data-group~="card"]:has([href="/docs"]) .x');
+    expect(build('x@group-has-[[href="/docs"]]/card', ".x").selector).toEqual('[data-css-group~="card"]:has([href="/docs"]) .x');
   });
 
   test("named relational markers reject an empty name", () => {
@@ -99,7 +99,7 @@ describe("attribute conditions", () => {
 
   test("attribute values escape quotes and backslashes when canonicalized", () => {
     expect(build(String.raw`x@data-[label='a"b\\c']`, ".x").selector).toEqual(String.raw`.x[data-label="a\"b\\c"]`);
-    expect(build(String.raw`x@group-aria-[label='a"b\\c']`, ".x").selector).toEqual(String.raw`[data-group][aria-label="a\"b\\c"] .x`);
+    expect(build(String.raw`x@group-aria-[label='a"b\\c']`, ".x").selector).toEqual(String.raw`[data-css-group][aria-label="a\"b\\c"] .x`);
   });
 
   test("attribute requoting preserves existing CSS string escapes", () => {
@@ -130,16 +130,18 @@ describe("media and environment conditions", () => {
   test("@dark / @light use bounded attribute regions; OS preference is @os-dark", () => {
     const dark = build("x@dark", ".x");
     expect(dark.selector).toBe(".x:is(:scope,*)");
-    expect(dark.parents).toEqual(['@scope (:where([data-mode="dark"],html[data-mode="dark"] :not(html):is([data-theme],[data-mode]):not([data-mode]))) to (:scope :where(:is([data-theme],[data-mode])))']);
+    expect(dark.parents).toEqual(['@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-theme],[data-css-mode]):not([data-css-mode]))) to (:scope :where(:is([data-css-theme],[data-css-mode])))']);
     const light = build("x@light", ".x");
     expect(light.selector).toBe(".x:is(:scope,*)");
-    expect(light.parents).toEqual(['@scope (:where([data-mode="light"],html[data-mode="light"] :not(html):is([data-theme],[data-mode]):not([data-mode]))) to (:scope :where(:is([data-theme],[data-mode])))']);
+    expect(light.parents).toEqual(['@scope (:where([data-css-mode="light"],html[data-css-mode="light"] :not(html):is([data-css-theme],[data-css-mode]):not([data-css-mode]))) to (:scope :where(:is([data-css-theme],[data-css-mode])))']);
   });
 
   test("@dark retains canonical attributes alongside a configured alias", () => {
     const dark = build("x@dark", ".x", { modeSelectors: { dark: ".night" } });
     expect(dark.selector).toBe(".x:is(:scope,*)");
-    expect(dark.parents).toEqual(['@scope (:where(:is([data-mode="dark"],:not([data-mode]):is(.night)),html:is([data-mode="dark"],:not([data-mode]):is(.night)) :not(html):is([data-theme],[data-mode],.night):not([data-mode]):not(.night))) to (:scope :where(:is([data-theme],[data-mode],.night)))']);
+    expect(dark.parents).toEqual([
+      '@scope (:where(:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)),html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)) :not(html):is([data-css-theme],[data-css-mode],.night):not([data-css-mode]):not(.night))) to (:scope :where(:is([data-css-theme],[data-css-mode],.night)))',
+    ]);
   });
 
   test("@motion-reduce / @contrast-more / @forced-colors", () => {
@@ -267,11 +269,11 @@ describe("inversion, scripting, and additional pointer media conditions", () => 
 
 describe("relational ARIA and data conditions", () => {
   test("group-aria-* / peer-aria-* compose the attribute onto the marker", () => {
-    expect(build("x@group-aria-checked", ".x").selector).toBe('[data-group][aria-checked="true"] .x');
-    expect(build("x@peer-aria-[expanded=true]", ".x").selector).toBe('[data-peer][aria-expanded="true"] ~ .x');
+    expect(build("x@group-aria-checked", ".x").selector).toBe('[data-css-group][aria-checked="true"] .x');
+    expect(build("x@peer-aria-[expanded=true]", ".x").selector).toBe('[data-css-peer][aria-expanded="true"] ~ .x');
   });
   test("group-data-* and marker-less in-aria-*", () => {
-    expect(build("x@group-data-active", ".x").selector).toBe("[data-group][data-active] .x");
+    expect(build("x@group-data-active", ".x").selector).toBe("[data-css-group][data-active] .x");
     expect(build("x@in-aria-checked", ".x").selector).toBe(':where([aria-checked="true"]) .x');
   });
 });
@@ -282,7 +284,7 @@ describe("selector-first normalization across relational and pseudo-class condit
     const b = build("x@os-dark@hover@group-hover", ".x");
     expect(a.selector).toBe(b.selector);
     expect(a.parents).toEqual(b.parents);
-    expect(a.selector).toBe("[data-group]:hover .x:hover");
+    expect(a.selector).toBe("[data-css-group]:hover .x:hover");
     expect(a.parents).toEqual(["@media (prefers-color-scheme: dark)"]);
   });
 });

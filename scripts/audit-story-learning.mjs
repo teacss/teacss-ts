@@ -92,7 +92,7 @@ const companionStories = [
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["Declare variants in the CSS entry", "Select the theme and mode", "Each region resolves its own pair", "@custom theme ocean", "data-theme"],
+    requiredText: ["Declare variants in the CSS entry", "Select the theme and mode", "Each region resolves its own pair", "@custom theme ocean", "data-css-theme"],
   },
   {
     storyPath: "stories/standard/gradients/gradients.stories.tsx",
