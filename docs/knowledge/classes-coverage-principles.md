@@ -4,6 +4,9 @@ Status: design research grounded in TeaCSS 0.6.0. The observations below describ
 shipped code; the proposed model and acceptance criteria are inputs to a future
 specification, not implemented behavior or an approved public API.
 
+For runtime specialization and API simplification, see the
+[fixed-engine performance discussion](classes-fixed-engine-performance.md).
+
 The aim is to replace growing lists of pair exceptions with explicit rules for
 which effects survive. Start with the [current contract](../proposals/v00-teacss.md#runtime-classes)
 for supported usage. This document explains the constraints a replacement must
@@ -59,7 +62,7 @@ finalizer. All these policies currently live in one preset merge module.
 | Whole-property switch | `filter:none` versus `blur:2` | A direct property value and a composer compete for an output surface. |
 | Activation/reset | `g-5:none` versus gradient stop fields | Enabling a stop and writing its color/position are different effects. |
 | Multiple active sources | `mask-g-linear:on` plus `mask-g-radial:on` | Both generated layers can survive; raw `mask-image` switches the source. |
-| Semantic exclusivity | theme variants and canonical icon shapes | A shared family can represent user intent beyond a CSS property name. |
+| Semantic exclusivity | canonical icon shapes | A shared family can represent user intent beyond a CSS property name. |
 | Opaque input | `icon:carbon-sun` plus noncanonical `icon:carbon` | An opaque token survives except for an identical raw duplicate. |
 
 The pair engine compares equal **ordered** condition sequences. Its plugin

@@ -458,7 +458,7 @@ Core's independently ordered CSS cascade.
 #### Preset policy
 
 [Standard](../../packages-presets/preset-standard/src/merge.ts) adds directional
-footprints, value-shaped classification, composite slots, and whole-property
+footprints, prefix-shaped classification, composite slots, and whole-property
 replacement. Physical `x/y` and logical `a/c` axes remain distinct; the merger has
 no element direction or writing-mode context. Filter components, shadow layers,
 gradient fields, and generated mask sources need more than one group per CSS property.
