@@ -13,9 +13,15 @@ export function cacheOptions(mode: CacheMode): Record<string, boolean> {
 }
 
 /** Only explicit, prebuilt artifact URLs are accepted; package aliases never participate. */
-export async function loadRuntime(artifact: string): Promise<BenchRuntime> {
+export async function loadRuntime(artifact: string, historical = false): Promise<BenchRuntime> {
   if (!artifact.startsWith("file://") || !artifact.endsWith(".mjs")) throw new TypeError("Expected an absolute .mjs artifact URL");
   const module = await import(artifact);
   if (typeof module.cn !== "function" || typeof module.recipe !== "function") throw new TypeError(`Invalid benchmark runtime: ${artifact}`);
-  return module as BenchRuntime;
+  if (!historical) return module as BenchRuntime;
+  return {
+    cn: module.cn,
+    // Only benchmark setup adapts the old definition API; measured calls use
+    // the original returned recipe. Compound/caller className stays untouched.
+    recipe: (definition) => module.recipe(Object.fromEntries(Object.entries(definition as object).map(([key, value]) => [key === "defaults" ? "className" : key, value]))),
+  };
 }

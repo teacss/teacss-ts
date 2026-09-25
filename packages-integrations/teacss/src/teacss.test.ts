@@ -67,7 +67,7 @@ describe("teacss meta-package", () => {
 
   it("the default entry exposes recipes using the fixed Standard and Icons kernel", () => {
     const badge = recipe({
-      className: "d:inline-flex p:2",
+      defaults: "d:inline-flex p:2",
       variants: {
         size: {
           small: "p:2",
@@ -76,7 +76,7 @@ describe("teacss meta-package", () => {
       },
     });
     const button = recipe({
-      className: {
+      defaults: {
         container: "d:inline-flex p:2",
         icon: "p:8 icon:carbon-sun",
       },
@@ -112,7 +112,7 @@ describe("teacss meta-package", () => {
 
   it("expands group syntax in every single-element recipe field", () => {
     const badge = recipe({
-      className: "d:inline-flex {bg-color:red-500;text-color:white;p:4}@hover",
+      defaults: "d:inline-flex {bg-color:red-500;text-color:white;p:4}@hover",
       variants: {
         tone: {
           info: "{bg-color:blue-100;text-color:blue-900}@focus",
@@ -133,7 +133,7 @@ describe("teacss meta-package", () => {
 
   it("expands group syntax with attached literals, conditions, and importance through recipes", () => {
     const panel = recipe({
-      className: "{w:[calc(100%_-_1rem)];p:4!}@hover",
+      defaults: "{w:[calc(100%_-_1rem)];p:4!}@hover",
       variants: {
         on: {
           true: "{bg-color:$brand|red-500;m:2}@hover@md",
@@ -147,7 +147,7 @@ describe("teacss meta-package", () => {
 
   it("expands group syntax across multi-element recipe slots and compound classKeys", () => {
     const card = recipe({
-      className: {
+      defaults: {
         root: "{bg-color:gray-100;p:4}@hover",
         title: "f:16",
       },
@@ -173,7 +173,7 @@ describe("teacss meta-package", () => {
 
   it("types the recipe config snapshot as RecipeIntrospection", () => {
     const badge = recipe({
-      className: "d:inline-flex p:2",
+      defaults: "d:inline-flex p:2",
       variants: {
         size: {
           small: "p:2",
@@ -210,10 +210,10 @@ describe("teacss meta-package", () => {
   it("directly re-exports the classes singletons and shares recipe inheritance", () => {
     expect(cn).toBe(classesCn);
     expect(recipe).toBe(classesRecipe);
-    const parent = classesRecipe({ className: "p:2" });
-    const child = recipe({ extend: parent, className: "p:4" });
+    const parent = classesRecipe({ defaults: "p:2" });
+    const child = recipe({ extend: parent, defaults: "p:4" });
     expect(child()).toEqual("p:4");
-    expect(classesRecipe({ extend: child, className: "p:8" })()).toEqual("p:8");
+    expect(classesRecipe({ extend: child, defaults: "p:8" })()).toEqual("p:8");
     expect("createMerger" in defaultEntry).toEqual(false);
     expect("createRecipeRuntime" in defaultEntry).toEqual(false);
   });

@@ -67,7 +67,7 @@ import { cn, recipe, type ClassProp, type VariantProps } from "teacss";
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 
 const badge = recipe({
-  className: "d:inline-flex p:2",
+  defaults: "d:inline-flex p:2",
   variants: {
     tone: { accent: "bg-color:blue-500 text-color:white" },
   },
@@ -77,8 +77,10 @@ type BadgeProps = VariantProps<typeof badge> & ClassProp;
 ```
 
 `cn` understands Standard conflicts and merges all `icon:value` declarations
-by prefix without validating values. `recipe` supports string or named-element `className` definitions,
-variants, compounds, and extension within the same loaded classes module.
+by prefix without validating values. `recipe` uses string or named-element
+`defaults` for base styles, `variants` for conditional styles, and
+`defaultVariants` for initial selections. It supports compounds and extension
+within the same loaded classes module.
 The runtime functions are direct re-exports from `@teacss/classes`; both entry
 points share identity. The runtime types are `ClassDict`, `ClassValue`, `Merger`,
 `ClassProp`, `RecipeIntrospection`, `Reciper`, and `VariantProps`.

@@ -36,7 +36,7 @@ type DefinitionVariantSelections<Variants extends VariantSchema> = VariantSelect
  * Read-only introspection snapshot carried by every recipe function so
  * tooling (dead-token guards, docs generators, Storybook controls) can
  * enumerate the variant space without parsing source. `anatomy` lists the
- * declared `className` object keys (empty for single-element recipes),
+ * declared `defaults` object keys (empty for single-element recipes),
  * `variants` maps each axis to its choice names, `defaultVariants` reports
  * declared defaults (booleans in their normalized `"true"`/`"false"`
  * spelling), and `compoundVariantCount` counts the declared compound
@@ -237,7 +237,7 @@ type ValidateMultiElementCompounds<Compounds, Slots extends string, Variants ext
   : unknown;
 
 type SingleRecipeDefinition<Style extends string, Parent extends SingleBrandedRecipe | undefined, Variants extends VariantsInput | undefined, Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined> = {
-  readonly className: Style;
+  readonly defaults: Style;
   readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateSingleVariants<Variants>) | undefined;
   readonly defaultVariants?: DefinitionVariantSelections<NoInfer<EffectiveVariants<Parent, Variants>>> | undefined;
   readonly compoundVariants?: (Compounds & ValidateSingleCompounds<Compounds, EffectiveVariants<Parent, Variants>>) | undefined;
@@ -245,7 +245,7 @@ type SingleRecipeDefinition<Style extends string, Parent extends SingleBrandedRe
 };
 
 type MultiElementRecipeDefinition<Styles extends StylesInput, Parent extends MultiElementBrandedRecipe | undefined, Variants extends VariantsInput | undefined, Compounds extends readonly MultiElementCompoundDefinition<EffectiveSlots<Parent, Styles>, EffectiveVariants<Parent, Variants>>[] | undefined> = {
-  readonly className: Styles & ValidateStyles<Styles> & ValidateStableSchema<Styles> & AllowedSlotNames<Styles>;
+  readonly defaults: Styles & ValidateStyles<Styles> & ValidateStableSchema<Styles> & AllowedSlotNames<Styles>;
   readonly variants?: (Variants & ValidateStableSchema<Exclude<Variants, undefined>> & AllowedVariantNames<Variants> & ValidateMultiElementVariants<Variants, EffectiveSlots<Parent, Styles>>) | undefined;
   readonly defaultVariants?: DefinitionVariantSelections<NoInfer<EffectiveVariants<Parent, Variants>>> | undefined;
   readonly compoundVariants?: (Compounds & ValidateMultiElementCompounds<Compounds, EffectiveSlots<Parent, Styles>, EffectiveVariants<Parent, Variants>>) | undefined;
@@ -253,7 +253,7 @@ type MultiElementRecipeDefinition<Styles extends StylesInput, Parent extends Mul
 };
 
 type RecipeInference<Styles, Parent, Variants, Compounds> = {
-  readonly className: Styles;
+  readonly defaults: Styles;
   readonly variants?: Variants | undefined;
   readonly compoundVariants?: Compounds | undefined;
   readonly extend?: Parent;
@@ -263,15 +263,15 @@ type ExtendedRecipeInference<Styles, Parent, Variants, Compounds> = Omit<RecipeI
   readonly extend: Parent;
 };
 
-type InheritedRecipeInference<Parent, Variants, Compounds> = Omit<ExtendedRecipeInference<never, Parent, Variants, Compounds>, "className">;
-type InheritedSingleRecipeDefinition<Parent extends SingleBrandedRecipe, Variants extends VariantsInput | undefined, Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined> = Omit<SingleRecipeDefinition<string, Parent, Variants, Compounds>, "className">;
+type InheritedRecipeInference<Parent, Variants, Compounds> = Omit<ExtendedRecipeInference<never, Parent, Variants, Compounds>, "defaults">;
+type InheritedSingleRecipeDefinition<Parent extends SingleBrandedRecipe, Variants extends VariantsInput | undefined, Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<Parent, Variants>>[] | undefined> = Omit<SingleRecipeDefinition<string, Parent, Variants, Compounds>, "defaults">;
 type InheritedMultiElementRecipeDefinition<Parent extends MultiElementBrandedRecipe, Variants extends VariantsInput | undefined, Compounds extends readonly MultiElementCompoundDefinition<ParentClassKeys<Parent>, EffectiveVariants<Parent, Variants>>[] | undefined> = Omit<
   MultiElementRecipeDefinition<{}, Parent, Variants, Compounds>,
-  "className"
+  "defaults"
 >;
-type RecipeDefinitionField = "className" | "compoundVariants" | "defaultVariants" | "extend" | "variants";
+type RecipeDefinitionField = "defaults" | "compoundVariants" | "defaultVariants" | "extend" | "variants";
 type ValidateDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, RecipeDefinitionField>;
-type ValidateInheritedDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, Exclude<RecipeDefinitionField, "className">>;
+type ValidateInheritedDefinitionInput<Definition> = ValidateRecordShape<Definition> & ValidateKnownKeys<Definition, Exclude<RecipeDefinitionField, "defaults">>;
 
 export type Reciper = {
   <const Style extends string, const Variants extends VariantsInput | undefined = undefined, const Compounds extends readonly SingleCompoundDefinition<EffectiveVariants<undefined, Variants>>[] | undefined = undefined, const Definition = unknown>(
@@ -335,16 +335,17 @@ interface CompiledPlan {
 }
 
 const propertyIsEnumerable = Object.prototype.propertyIsEnumerable;
-const CLASS_NAME_BOUNDARY = "definition.className";
+const DEFAULTS_BOUNDARY = "definition.defaults";
 const VARIANTS_BOUNDARY = "definition.variants";
-const DEFAULTS_BOUNDARY = "definition.defaultVariants";
+const DEFAULT_VARIANTS_BOUNDARY = "definition.defaultVariants";
 const COMPOUNDS_BOUNDARY = "definition.compoundVariants";
 const RECIPE_PROPS_BOUNDARY = "recipe props";
 const CLASS_NAME_FIELD = "className";
+const DEFAULTS_FIELD = "defaults";
 const CLASS_KEYS_FIELD = "classKeys";
 const NULL_NOT_ALLOWED = "null is not allowed";
 const REQUIRED_OWN_FIELD = "required own enumerable field";
-const DEFINITION_FIELDS = new Set(["className", "variants", "defaultVariants", "compoundVariants", "extend"]);
+const DEFINITION_FIELDS = new Set(["defaults", "variants", "defaultVariants", "compoundVariants", "extend"]);
 const RESERVED_SLOT_NAMES = new Set(["class", "className", "then", "toJSON", "toString", "valueOf"]);
 const RESERVED_VARIANT_NAMES = new Set(["class", "className", "classKeys"]);
 const SNAPSHOT_KEY_SET_THRESHOLD = 16;
@@ -508,8 +509,8 @@ function normalizeSelection(value: unknown, variant: VariantPlan, boundary: stri
   throw recipeError(boundary, "expected null, a declared string or finite numeric choice, or a supported boolean state");
 }
 
-function compileClassName(
-  classNameValue: unknown,
+function compileBaseStyles(
+  defaultsValue: unknown,
   parent: CompiledPlan | undefined,
   inherit: boolean,
   prepare: typeof prepareFragment,
@@ -518,24 +519,24 @@ function compileClassName(
   readonly indexes: Record<string, number>;
   readonly baseFragments: (readonly PreparedFragment[] | undefined)[];
 } {
-  if (inherit) classNameValue = parent!.slotNames.length === 0 ? "" : {};
-  if (typeof classNameValue === "string") {
+  if (inherit) defaultsValue = parent!.slotNames.length === 0 ? "" : {};
+  if (typeof defaultsValue === "string") {
     if (parent !== undefined && parent.slotNames.length > 0) {
-      throw recipeError(CLASS_NAME_BOUNDARY, "must be a record when extending a multi-element recipe");
+      throw recipeError(DEFAULTS_BOUNDARY, "must be a record when extending a multi-element recipe");
     }
     const baseFragments = parent === undefined ? createDenseSlots<readonly PreparedFragment[]>(1) : cloneFragments(parent.baseFragmentsBySlot, 1);
-    appendFragment(baseFragments, 0, normalizeFragment(classNameValue, prepare));
+    appendFragment(baseFragments, 0, normalizeFragment(defaultsValue, prepare));
     return { names: [], indexes: Object.create(null), baseFragments };
   }
 
-  const keys = assertSchemaRecord(classNameValue, CLASS_NAME_BOUNDARY);
+  const keys = assertSchemaRecord(defaultsValue, DEFAULTS_BOUNDARY);
   if (parent !== undefined && parent.slotNames.length === 0) {
-    throw recipeError(CLASS_NAME_BOUNDARY, "must be a string when extending a single-element recipe");
+    throw recipeError(DEFAULTS_BOUNDARY, "must be a string when extending a single-element recipe");
   }
-  if (!inherit && keys.length === 0) throw recipeError(CLASS_NAME_BOUNDARY, "expected at least one named class");
+  if (!inherit && keys.length === 0) throw recipeError(DEFAULTS_BOUNDARY, "expected at least one named class");
 
   for (const name of keys) {
-    const classBoundary = `${CLASS_NAME_BOUNDARY}.${name}`;
+    const classBoundary = `${DEFAULTS_BOUNDARY}.${name}`;
     assertNonWhitespaceName(name, classBoundary);
     if (RESERVED_SLOT_NAMES.has(name)) throw recipeError(classBoundary, "reserved class name");
   }
@@ -544,7 +545,7 @@ function compileClassName(
   const indexes: Record<string, number> = Object.create(null);
   for (let index = 0; index < names.length; index++) indexes[names[index]] = index;
   const baseFragments = parent === undefined ? [] : cloneFragments(parent.baseFragmentsBySlot);
-  const classes = classNameValue as PropertyRecord;
+  const classes = defaultsValue as PropertyRecord;
 
   for (const name of keys) {
     let index = indexes[name];
@@ -554,7 +555,7 @@ function compileClassName(
       indexes[name] = index;
       appendOwnArrayValue(baseFragments, undefined);
     }
-    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(classes, name, `${CLASS_NAME_BOUNDARY}.${name}`) as ClassValue, prepare));
+    appendFragment(baseFragments, index, normalizeFragment(readOwnEnumerableField(classes, name, `${DEFAULTS_BOUNDARY}.${name}`) as ClassValue, prepare));
   }
 
   return { names, indexes, baseFragments };
@@ -642,7 +643,7 @@ function compileVariants(
   return { variants, indexes };
 }
 
-function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefined, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): SelectionState[] {
+function compileDefaultVariants(defaultsValue: unknown, parent: CompiledPlan | undefined, variants: readonly VariantPlan[], variantIndexes: Readonly<Record<string, number>>): SelectionState[] {
   const defaults = createDenseSlots<SelectionState>(variants.length);
   if (parent !== undefined) {
     const parentLength = Math.min(parent.defaultStates.length, variants.length);
@@ -651,18 +652,18 @@ function compileDefaults(defaultsValue: unknown, parent: CompiledPlan | undefine
     }
   }
   if (defaultsValue === undefined) return defaults;
-  if (defaultsValue === null) throw recipeError(DEFAULTS_BOUNDARY, NULL_NOT_ALLOWED);
+  if (defaultsValue === null) throw recipeError(DEFAULT_VARIANTS_BOUNDARY, NULL_NOT_ALLOWED);
 
-  const keys = assertSchemaRecord(defaultsValue, DEFAULTS_BOUNDARY);
+  const keys = assertSchemaRecord(defaultsValue, DEFAULT_VARIANTS_BOUNDARY);
   const keySet = snapshotKeySet(keys);
   for (const name of keys) {
-    if (variantIndexes[name] === undefined) throw recipeError(`${DEFAULTS_BOUNDARY}.${name}`, "unknown variant");
+    if (variantIndexes[name] === undefined) throw recipeError(`${DEFAULT_VARIANTS_BOUNDARY}.${name}`, "unknown variant");
   }
   const record = defaultsValue as PropertyRecord;
   for (let index = 0; index < variants.length; index++) {
     const variant = variants[index];
     if (!snapshotHasKey(keys, keySet, variant.name)) continue;
-    const boundary = `${DEFAULTS_BOUNDARY}.${variant.name}`;
+    const boundary = `${DEFAULT_VARIANTS_BOUNDARY}.${variant.name}`;
     const value = readOwnEnumerableField(record, variant.name, boundary);
     if (value !== undefined) defaults[index] = normalizeSelection(value, variant, boundary);
   }
@@ -766,17 +767,17 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
     }
   }
 
-  const hasClassName = keys.includes(CLASS_NAME_FIELD);
-  if (!hasClassName && parent === undefined) throw recipeError(CLASS_NAME_BOUNDARY, REQUIRED_OWN_FIELD);
-  const compiledClassName = compileClassName(hasClassName ? readOwnEnumerableField(definition, CLASS_NAME_FIELD, CLASS_NAME_BOUNDARY) : undefined, parent, !hasClassName, prepare);
-  const slotCount = compiledClassName.baseFragments.length;
-  const single = compiledClassName.names.length === 0;
+  const hasDefaults = keys.includes(DEFAULTS_FIELD);
+  if (!hasDefaults && parent === undefined) throw recipeError(DEFAULTS_BOUNDARY, REQUIRED_OWN_FIELD);
+  const compiledDefaults = compileBaseStyles(hasDefaults ? readOwnEnumerableField(definition, DEFAULTS_FIELD, DEFAULTS_BOUNDARY) : undefined, parent, !hasDefaults, prepare);
+  const slotCount = compiledDefaults.baseFragments.length;
+  const single = compiledDefaults.names.length === 0;
   const variantsValue = keys.includes("variants") ? readOwnEnumerableField(definition, "variants", VARIANTS_BOUNDARY) : undefined;
-  const compiledVariants = compileVariants(variantsValue, parent, single, compiledClassName.indexes, slotCount, prepare);
-  const defaultsValue = keys.includes("defaultVariants") ? readOwnEnumerableField(definition, "defaultVariants", DEFAULTS_BOUNDARY) : undefined;
-  const defaultStates = compileDefaults(defaultsValue, parent, compiledVariants.variants, compiledVariants.indexes);
+  const compiledVariants = compileVariants(variantsValue, parent, single, compiledDefaults.indexes, slotCount, prepare);
+  const defaultVariantsValue = keys.includes("defaultVariants") ? readOwnEnumerableField(definition, "defaultVariants", DEFAULT_VARIANTS_BOUNDARY) : undefined;
+  const defaultStates = compileDefaultVariants(defaultVariantsValue, parent, compiledVariants.variants, compiledVariants.indexes);
   const compoundsValue = keys.includes("compoundVariants") ? readOwnEnumerableField(definition, "compoundVariants", COMPOUNDS_BOUNDARY) : undefined;
-  const compounds = compileCompounds(compoundsValue, parent, single, compiledClassName.indexes, slotCount, compiledVariants.variants, compiledVariants.indexes, prepare);
+  const compounds = compileCompounds(compoundsValue, parent, single, compiledDefaults.indexes, slotCount, compiledVariants.variants, compiledVariants.indexes, prepare);
   const compoundsBySlot = createDenseSlots<CompoundPlan[]>(slotCount);
   for (const compound of compounds) {
     for (let slotIndex = 0; slotIndex < slotCount; slotIndex++) {
@@ -787,8 +788,8 @@ function compileDefinition(value: unknown, registry: WeakMap<Function, CompiledP
   }
 
   return {
-    slotNames: compiledClassName.names,
-    baseFragmentsBySlot: compiledClassName.baseFragments,
+    slotNames: compiledDefaults.names,
+    baseFragmentsBySlot: compiledDefaults.baseFragments,
     variants: compiledVariants.variants,
     defaultStates,
     compounds,

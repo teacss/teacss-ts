@@ -16,7 +16,7 @@ interface Job {
 
 const job: Job = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const importStarted = performance.now();
-const runtime = await loadRuntime(job.artifact);
+const runtime = await loadRuntime(job.artifact, job.historical);
 const importMs = performance.now() - importStarted;
 const firstStarted = performance.now();
 runtime.cn("p:1", "p:2");

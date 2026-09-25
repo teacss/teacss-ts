@@ -62,8 +62,9 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
   and does not enable Standard. Applications supply colors and behavior.
 - `cn` merges conflicts without validating values; an invalid winner can replace
   a valid token.
-- Use `recipe` for component variants, `@shortcut` for shared static fragments,
-  and utilities for one-off styling.
+- Use `recipe` for component variants: `defaults` supplies base styles,
+  `variants` conditional styles, and `defaultVariants` initial selections.
+  Use `@shortcut` for static reuse and utilities for one-off styling.
 
 ## Load references by task
 

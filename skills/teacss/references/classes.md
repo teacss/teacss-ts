@@ -104,11 +104,11 @@ each element's final merge.
 
 ## Single-Element `recipe`
 
-A string top-level `className` value defines one element:
+A string top-level `defaults` value defines one element:
 
 ```ts
 const badge = recipe({
-  className: "d:inline-flex gap:1x p-y:1x p-x:2x rd:9999px",
+  defaults: "d:inline-flex gap:1x p-y:1x p-x:2x rd:9999px",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",
@@ -133,17 +133,17 @@ badge({
 ```
 
 In string mode, variant choices and compound `className` values are strings.
-The call returns one merged string. Order is base classes, selected variants,
+The call returns one merged string. Order is `defaults`, selected variants,
 matching compounds in declaration order, then caller `className`.
-Every recipe without `extend` must declare top-level `className`.
+Every recipe without `extend` must declare top-level `defaults`.
 
 ## Multi-Element `recipe`
 
-An object top-level `className` value defines named elements:
+An object top-level `defaults` value defines named elements:
 
 ```ts
 const notice = recipe({
-  className: {
+  defaults: {
     frame: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
     title: "font-weight:7x",
@@ -208,8 +208,8 @@ classes.icon();
 classes.title();
 ```
 
-A resolver may replace selections for that invocation and append its own
-`className`. It does not mutate captured selections or sibling resolvers.
+A resolver may replace its selections and append caller `className` without
+mutating captured selections or siblings.
 Pass no top-level `className` to a multi-element recipe call.
 
 ### Compound `classKeys`
@@ -223,15 +223,13 @@ A multi-element compound uses exactly one output form:
 unique, and valid. It is reserved as a variant name. Only nested
 `compoundVariants[].classKeys` is a broadcast selector.
 
-The name `className` is interpreted at its boundary. Top-level
-`definition.className` supplies base classes and selects string or object mode.
-`compoundVariants[].className` supplies a compound output. Caller `className`
-belongs to a single-element recipe call or one named resolver; a multi-element
-recipe call itself accepts shared selections only.
+`defaults` supplies base styles, `variants` adds conditional styles, and
+`defaultVariants` sets initial selections. Compounds use `className` for output;
+callers use `className` on a single-element call or named resolver.
 
 ## Selection Semantics
 
-- Defaults fill omitted selections.
+- `defaultVariants` fills omitted selections; `defaults` supplies base styles.
 - Passing `null` disables a selection.
 - A compound condition may use a non-empty array to match any listed choice:
   `{ tone: ["ready", "queued"], className: "shadow:2x" }`.
@@ -268,9 +266,9 @@ without parsing source:
 ```ts
 const introspection: RecipeIntrospection = notice.config;
 
-introspection.anatomy; // declared className object keys; [] for single-element
+introspection.anatomy; // declared defaults object keys; [] for single-element
 introspection.variants; // axis -> choice names
-introspection.defaultVariants; // declared defaults; booleans as "true"/"false"
+introspection.defaultVariants; // initial selections; booleans as "true"/"false"
 introspection.compoundVariantCount; // declared compound entry count
 ```
 
@@ -307,9 +305,8 @@ const featuredNotice = recipe({
 });
 ```
 
-An extending child may omit `className` and inherit its parent's mode, base
-fragments, and named classes. If supplied, child `className` must keep the same
-string/object mode; an object child may add names.
+A child may omit `defaults` to inherit its parent's mode, base fragments, and
+names. Explicit `defaults` must keep that mode; an object child may add names.
 
 Extension requires the same loaded `@teacss/classes` module as the parent.
 Both public entry points share identity; duplicate classes copies do not.

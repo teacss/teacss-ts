@@ -26,7 +26,7 @@ export function cnDemoClassName({ active, compact, className }: CnDemoOptions): 
 }
 
 const statusRecipe = recipe({
-  className: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x rd:9999px font-size:[12px]",
+  defaults: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x rd:9999px font-size:[12px]",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",
@@ -45,7 +45,7 @@ const statusRecipe = recipe({
 });
 
 const noticeRecipe = recipe({
-  className: {
+  defaults: {
     frame: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] align-items:start gap:3x p:4 border-width:1 border-style:solid rd:2x",
     icon: "d:grid place-items:center w:[36px] h:[36px] rd:9999px font-size:[15px] font-weight:7x",
     content: "d:grid gap:1x min-w:0",
@@ -102,7 +102,7 @@ const noticeRecipe = recipe({
 });
 
 const actionRecipe = recipe({
-  className: {
+  defaults: {
     button: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 rd:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] cursor:pointer",
     indicator: "d:block w:2x h:2x rd:9999px bg-color:gray-500",
   },
@@ -149,8 +149,8 @@ const classesSummary = [
 ] as const;
 
 const recipeSummary = [
-  { label: "Definition", value: "className", copy: "Root definitions select a string or object mode; children may inherit it." },
-  { label: "Selections", value: "variants", copy: "Calls capture typed choices, defaults, and compounds." },
+  { label: "Base styles", value: "defaults", copy: "A string styles one element; an object supplies named elements' base styles." },
+  { label: "Conditional styles", value: "variants", copy: "Selected conditions add styles; defaultVariants sets the initial selections." },
   { label: "Result", value: "string or resolvers", copy: "Single-element calls return a string; multi-element calls return named resolvers." },
   { label: "Caller classes", value: "className", copy: "Pass them to a single call or one named resolver." },
 ] as const;
@@ -218,7 +218,7 @@ const exampleNoteClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:
 const singleRecipeExample = `import { recipe } from "teacss";
 
 const badge = recipe({
-  className: "d:inline-flex rd:9999px p-x:2x",
+  defaults: "d:inline-flex rd:9999px p-x:2x",
   variants: {
     tone: {
       ready: "bg-color:teal-100 text-color:teal-900",
@@ -237,7 +237,7 @@ badge({
 });`;
 
 const definitionExample = `const notice = recipe({
-  className: {
+  defaults: {
     frame: "d:grid gap:3x p:4",
     icon: "w:4x h:4x",
     title: "font-weight:7x",
@@ -299,7 +299,7 @@ function noticeClassName({
 
 const extensionExample = `const featuredBadge = recipe({
   extend: badge,
-  className: "outline-width:2",
+  defaults: "outline-width:2",
 });
 
 const featuredAction = recipe({
@@ -314,8 +314,8 @@ const featuredAction = recipe({
 const recipeEntryExample = `import { recipe } from "teacss";
 import { recipe as sharedRecipe } from "@teacss/classes";
 
-const base = recipe({ className: "p:2" });
-const child = sharedRecipe({ extend: base, className: "p:4" });
+const base = recipe({ defaults: "p:2" });
+const child = sharedRecipe({ extend: base, defaults: "p:4" });
 child(); // "p:4"`;
 
 export function Classes() {
@@ -399,9 +399,9 @@ export function Classes() {
       </GuideParagraph>
       <GuideSummary ariaLabel="recipe API overview" items={recipeSummary} />
 
-      <GuideStep n={5} title="Choose a className mode">
+      <GuideStep n={5} title="Define default styles">
         <GuideParagraph>
-          Use a class string in <code>className</code> for one element, or a non-empty object for multiple named elements. Every object key is ordinary; no special <code>root</code> key is required.
+          Use a class string in <code>defaults</code> for one element's base styles, or a non-empty object for multiple named elements' base styles. Every object key is ordinary; no special <code>root</code> key is required.
         </GuideParagraph>
         <GuideCode language="ts">{singleRecipeExample}</GuideCode>
         <div className={exampleCardClassName}>
@@ -414,11 +414,13 @@ export function Classes() {
         </div>
       </GuideStep>
 
-      <GuideStep n={6} title="Add variants, defaults, and compounds">
+      <GuideStep n={6} title="Add conditional styles and initial selections">
         <GuideParagraph>
-          Single-element variant choices and compound <code>className</code> values are strings. Multi-element variant choices are class target maps. A compound may use the same map form for precise per-element classes, or use <code>classKeys</code> with one string <code>className</code> to broadcast that class to
-          several named elements. This nested <code>classKeys</code> selector is not a top-level alias for <code>className</code>, and <code>classKeys</code> cannot be a variant name. The names <code>parts</code>, <code>styles</code>, and <code>styleKeys</code> remain available as ordinary variant names. Defaults fill
-          omitted selections.
+          <code>variants</code> supplies additional styles when a condition is selected. <code>defaultVariants</code> chooses the component's initial conditions and fills omitted selections. Single-element choices are strings; multi-element choices are class target maps.
+        </GuideParagraph>
+        <GuideParagraph>
+          A compound uses a <code>className</code> map for per-element styles, or <code>classKeys</code> with one string <code>className</code> to broadcast styles to several named elements. <code>classKeys</code> is reserved as a variant name. The names <code>parts</code>, <code>styles</code>, and{" "}
+          <code>styleKeys</code> remain available as ordinary variant names.
         </GuideParagraph>
         <GuideCode language="ts">{definitionExample}</GuideCode>
         <GuideNote>
@@ -428,7 +430,7 @@ export function Classes() {
 
       <GuideStep n={7} title="Resolve shared and element-local selections">
         <GuideParagraph>
-          A multi-element recipe call captures shared selections and returns one named resolver for every object-form <code>className</code> key. A resolver may adjust only its own selection and append caller <code>className</code> without changing a sibling.
+          A multi-element recipe call captures shared selections and returns one named resolver for every object-form <code>defaults</code> key. A resolver may adjust only its own selection and append caller <code>className</code> without changing a sibling.
         </GuideParagraph>
         <GuideCode language="ts">{resolverExample}</GuideCode>
         <div className={exampleGridClassName}>
@@ -477,10 +479,10 @@ export function Classes() {
         </GuideNote>
       </GuideStep>
 
-      <GuideStep n={9} title="Extend without repeating className">
+      <GuideStep n={9} title="Extend without repeating defaults">
         <GuideParagraph>
-          A child keeps the parent classes, variants, defaults, and compounds, then adds its own definition. Omit <code>className</code> to inherit the parent's string or object mode and existing named classes. When a child declares <code>className</code>, it must keep that same mode; an object child may add more
-          names. Extension requires the same loaded classes module as the parent.
+          A child keeps the parent's base styles, variants, initial selections, and compounds, then adds its own definition. Omit <code>defaults</code> to inherit the parent's string or object mode and existing named classes. When a child declares <code>defaults</code>, it must keep that same mode; an object child may
+          add more names. Extension requires the same loaded classes module as the parent.
         </GuideParagraph>
         <GuideCode language="ts">{extensionExample}</GuideCode>
         <div className={exampleCardClassName}>

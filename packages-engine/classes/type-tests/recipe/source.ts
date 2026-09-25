@@ -8,7 +8,7 @@ const fixtureReciper: Reciper = recipe;
 
 function assertSourceEntryInference() {
   const normal = normalRecipe({
-    className: {
+    defaults: {
       root: "",
       icon: "",
     },
@@ -21,7 +21,7 @@ function assertSourceEntryInference() {
     },
   });
   const generated = fixtureReciper({
-    className: {
+    defaults: {
       root: "",
     },
     variants: {
@@ -34,7 +34,7 @@ function assertSourceEntryInference() {
   });
   const sharedRecipe: Reciper = recipe;
   const shared = sharedRecipe({
-    className: {
+    defaults: {
       root: "",
     },
     variants: {
@@ -45,7 +45,7 @@ function assertSourceEntryInference() {
       },
     },
   });
-  const callableDefinition = Object.assign(() => undefined, { className: { root: "" } });
+  const callableDefinition = Object.assign(() => undefined, { defaults: { root: "" } });
   const callableRecipeProps = Object.assign(() => undefined, { tone: "neutral" as const });
   const callablePartProps = Object.assign(() => undefined, { className: "p:2", tone: "neutral" as const });
 
@@ -93,7 +93,7 @@ function assertNamedInterfaceInference() {
 
   const recipe = fixtureReciper({
     compoundVariants: [{ className: { root: "" }, tone: "neutral" }] as readonly CompoundEntry[],
-    className: { icon: "", root: "" } as Parts,
+    defaults: { icon: "", root: "" } as Parts,
     variants: {
       tone: {
         accent: { icon: "" },
@@ -160,24 +160,43 @@ function assertNamedTargetValidation() {
   const callableCompoundEntry = Object.assign(() => undefined, { className: { root: "" }, tone: "neutral" as const });
 
   // @ts-expect-error Optional unknown targets remain invalid through the public source entry.
-  fixtureReciper({ className: styles, variants: optionalInvalidVariants });
+  fixtureReciper({ defaults: styles, variants: optionalInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use known styles.
-  fixtureReciper({ className: styles, variants: unionInvalidVariants });
+  fixtureReciper({ defaults: styles, variants: unionInvalidVariants });
 
   // @ts-expect-error Every branch of a named target union must use valid class values.
-  fixtureReciper({ className: styles, variants: unionInvalidValueVariants });
+  fixtureReciper({ defaults: styles, variants: unionInvalidValueVariants });
 
-  // @ts-expect-error Callable objects cannot masquerade as public className records.
-  fixtureReciper({ className: callableParts });
+  // @ts-expect-error Callable objects cannot masquerade as public defaults records.
+  fixtureReciper({ defaults: callableParts });
 
   // @ts-expect-error Callable objects cannot masquerade as public choice targets.
-  fixtureReciper({ className: styles, variants: { tone: { neutral: callableTarget } } });
+  fixtureReciper({ defaults: styles, variants: { tone: { neutral: callableTarget } } });
 
   // @ts-expect-error Callable objects cannot masquerade as public compound entries.
-  fixtureReciper({ className: styles, compoundVariants: [callableCompoundEntry], variants: { tone: { neutral: { root: "" } } } });
+  fixtureReciper({ defaults: styles, compoundVariants: [callableCompoundEntry], variants: { tone: { neutral: { root: "" } } } });
 }
 
 void assertSourceEntryInference;
 void assertNamedInterfaceInference;
 void assertNamedTargetValidation;
+
+function assertDefaultStylesField() {
+  // @ts-expect-error Single-element definitions no longer accept top-level className.
+  fixtureReciper({ className: "p:1" });
+  // @ts-expect-error Multi-element definitions no longer accept top-level className.
+  fixtureReciper({ className: { root: "p:1" } });
+  // @ts-expect-error The old field cannot accompany defaults.
+  fixtureReciper({ defaults: "p:1", className: "p:2" } as const);
+  const component = fixtureReciper({
+    defaults: { defaults: "p:1" },
+    variants: { defaults: { active: { defaults: "p:2" } } },
+    defaultVariants: { defaults: "active" },
+    compoundVariants: [{ defaults: "active", className: { defaults: "p:3" } }],
+  });
+  component({ defaults: "active" }).defaults({ className: "p:4" });
+  type Keys = Assert<Equal<keyof VariantProps<typeof component>, "defaults">>;
+  void (0 as unknown as Keys);
+}
+void assertDefaultStylesField;

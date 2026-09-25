@@ -89,8 +89,9 @@ Install `teacss` separately from the adapter and its host tool. There is no
 
 `cn` merges conflicts but does not validate values: an invalid winning token
 can replace a valid earlier one. `recipe` creates runtime class recipes; string
-`className` means one element, a non-empty object means named elements. `root`
-is not special. For variants, caller classes and extension, read
+`defaults` means one element, a non-empty object means named elements. `defaults`
+supplies base styles, `variants` conditional styles, and `defaultVariants` initial
+selections. `root` is not special. For caller classes and extension, read
 [runtime classes](teacss/references/classes.md) before constructing the API.
 
 Official supplies structural components, `site` page frames, numbered code

@@ -9,14 +9,14 @@ are not supported.
 
 ## Recipes
 
-A string `className` defines a single-element recipe. Calling it returns a
+A string `defaults` defines a single-element recipe. Calling it returns a
 merged string and accepts a caller override:
 
 ```ts
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 const badge = recipe({
-  className: "d:inline-flex align-items:center p-x:2",
+  defaults: "d:inline-flex align-items:center p-x:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100 text-color:gray-900",
@@ -31,14 +31,18 @@ badge({ tone: "accent", className: "p-x:3" });
 type BadgeProps = VariantProps<typeof badge> & ClassProp;
 ```
 
-An object `className` defines named elements. Every key is ordinary; `root`
+`defaults` supplies base styles, `variants` supplies additional styles when a
+choice is selected, and `defaultVariants` selects the component's initial
+conditions. Omitted selections use `defaultVariants`; `null` disables a selection.
+
+An object `defaults` defines named elements. Every key is ordinary; `root`
 is not required or special. The recipe call selects shared variants and returns
 one resolver per key. Caller `className` belongs to a resolver, not the recipe
 call.
 
 ```ts
 const button = recipe({
-  className: {
+  defaults: {
     container: "d:inline-flex align-items:center p:2",
     icon: "inline-size:4x",
   },
@@ -72,7 +76,7 @@ branchless state. The corresponding string is not an alias. Keep responsive
 behavior in class conditions such as `p:4@md`, not variant objects.
 
 Recipes may `extend` one parent created by the same loaded classes module. A child may
-inherit `className`, but an explicit value must preserve the parent's string or
+inherit `defaults`, but an explicit value must preserve the parent's string or
 object mode.
 
 ## Shared recipe identity
@@ -83,8 +87,8 @@ Both entry points share extension identity:
 import { recipe } from "teacss";
 import { recipe as sharedRecipe } from "@teacss/classes";
 
-const base = recipe({ className: "p:2" });
-const extended = sharedRecipe({ extend: base, className: "p:4" });
+const base = recipe({ defaults: "p:2" });
+const extended = sharedRecipe({ extend: base, defaults: "p:4" });
 extended(); // "p:4"
 ```
 

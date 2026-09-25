@@ -571,7 +571,7 @@ function checkRecipeRuntimeIdentity(workspacePackages, errors) {
 
     const providerSource = `import { recipe } from "@teacss/classes";
 export { recipe as defineProviderRecipe } from "@teacss/classes";
-export const providerRecipe = recipe({ className: { root: "p:1" } });
+export const providerRecipe = recipe({ defaults: { root: "p:1" } });
 `;
     for (const provider of ["provider-a", "provider-b"]) {
       const providerRoot = join(fixtureRoot, provider);
@@ -600,13 +600,13 @@ function capture(label, operation, expectedOutput) {
   }
 }
 
-const classesParent = classesA.recipe({ className: { root: "p:1" } });
-const normalParent = normalA.recipe({ className: { root: "p:1" } });
+const classesParent = classesA.recipe({ defaults: { root: "p:1" } });
+const normalParent = normalA.recipe({ defaults: { root: "p:1" } });
 const results = [
   capture("independent physical classes instances", () => classesB.recipe({ extend: classesParent })),
-  capture("same physical classes instance", () => classesA.recipe({ extend: classesParent, className: { root: "p:2" } })().root(), "p:2"),
-  capture("two facades sharing classes", () => normalB.recipe({ extend: normalParent, className: { root: "p:2" } })().root(), "p:2"),
-  capture("two provider copies sharing classes", () => providerB.defineProviderRecipe({ extend: providerA.providerRecipe, className: { root: "p:2" } })().root(), "p:2"),
+  capture("same physical classes instance", () => classesA.recipe({ extend: classesParent, defaults: { root: "p:2" } })().root(), "p:2"),
+  capture("two facades sharing classes", () => normalB.recipe({ extend: normalParent, defaults: { root: "p:2" } })().root(), "p:2"),
+  capture("two provider copies sharing classes", () => providerB.defineProviderRecipe({ extend: providerA.providerRecipe, defaults: { root: "p:2" } })().root(), "p:2"),
   capture("copied introspection cannot forge registry identity", () => shared.recipe({ extend: Object.assign(() => "", { config: normalParent.config }) })),
   capture("public singleton identities and exports", () => {
     if (shared.cn !== normalA.cn || shared.cn !== normalB.cn || shared.recipe !== normalA.recipe || shared.recipe !== normalB.recipe) throw new Error("facades must re-export the same function objects");

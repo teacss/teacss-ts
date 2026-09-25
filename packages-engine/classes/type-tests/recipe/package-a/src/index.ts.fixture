@@ -2,7 +2,7 @@ import { recipe, type Reciper } from "@teacss/classes";
 import { recipe as normalRecipe } from "teacss";
 
 export const normalParent = normalRecipe({
-  className: {
+  defaults: {
     root: "d:block p:1",
     icon: "inline-size:4x color:gray-500",
   },
@@ -26,7 +26,7 @@ export const normalParent = normalRecipe({
 });
 
 export const normalSingleParent = normalRecipe({
-  className: "d:inline-flex p:1",
+  defaults: "d:inline-flex p:1",
   variants: {
     tone: {
       neutral: "text-color:gray-700",
@@ -40,7 +40,7 @@ export const normalSingleParent = normalRecipe({
 export const sharedRecipe: Reciper = recipe;
 
 export const sharedParent = sharedRecipe({
-  className: {
+  defaults: {
     root: "shared-parent-base",
     icon: "shared-parent-icon",
   },

@@ -1,5 +1,5 @@
-/** Frozen workloads; schema 3 also reviews language condition case normalization. */
-export const CORPUS_VERSION = 3;
+/** Frozen workloads; schema 4 uses defaults for recipe definition styles. */
+export const CORPUS_VERSION = 4;
 export const CORPUS_SEED = 0x5eed1234;
 export const COLD_INPUT_COUNT = 32_768;
 
@@ -88,7 +88,7 @@ function recipeScenarios(): Scenario[] {
       category: "recipe",
       create: ({ recipe }) => {
         const apply = recipe({
-          className: "d:flex p:2",
+          defaults: "d:flex p:2",
           variants: { size: { small: "p:2", large: "p:4" }, active: { true: "font-weight:700", false: "font-weight:400" } },
           defaultVariants: { size: "small" },
           compoundVariants: [{ size: "large", active: true, className: "p-x:6" }],
@@ -104,7 +104,7 @@ function recipeScenarios(): Scenario[] {
       category: "recipe",
       create: ({ recipe }) => {
         const apply = recipe({
-          className: { root: "d:flex p:2", icon: "icon:lucide-check", label: "font-size:2x" },
+          defaults: { root: "d:flex p:2", icon: "icon:lucide-check", label: "font-size:2x" },
           variants: { size: { small: { root: "p:1" }, large: { root: "p:4", label: "font-size:3x" } } },
         });
         return (index) => {
@@ -121,8 +121,8 @@ function recipeScenarios(): Scenario[] {
       id: "recipe/extension",
       category: "recipe",
       create: ({ recipe }) => {
-        const base = recipe({ className: "p:2", variants: { size: { small: "m:1", large: "m:2" } } });
-        const apply = recipe({ extend: base, className: "p:4", variants: { active: { true: "font-weight:700" } } });
+        const base = recipe({ defaults: "p:2", variants: { size: { small: "m:1", large: "m:2" } } });
+        const apply = recipe({ extend: base, defaults: "p:4", variants: { active: { true: "font-weight:700" } } });
         return (index) => {
           const props = { size: index & 1 ? "small" : "large", active: true };
           return () => apply(props);
@@ -133,7 +133,7 @@ function recipeScenarios(): Scenario[] {
       id: "recipe/cross-fragment-fallback",
       category: "recipe",
       create: ({ recipe }) => {
-        const apply = recipe({ className: "{p:1;", variants: { size: { large: "p:2}@hover" } } });
+        const apply = recipe({ defaults: "{p:1;", variants: { size: { large: "p:2}@hover" } } });
         const props = { size: "large" };
         return () => () => apply(props);
       },

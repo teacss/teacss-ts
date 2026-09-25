@@ -29,7 +29,7 @@ function median(values: readonly number[]): number {
 }
 
 const singleDefinition = {
-  className: "d:inline-flex p:2",
+  defaults: "d:inline-flex p:2",
   variants: {
     tone: {
       primary: "bg-color:blue-500",
@@ -48,7 +48,7 @@ const singleProps = {
 const singleResult = singleRecipe(singleProps);
 
 const multiRecipe = benchmarkReciper({
-  className: {
+  defaults: {
     root: "d:flex gap:2",
     icon: "inline-size:3x",
     label: "font-size:1x",
@@ -74,7 +74,7 @@ const multiResult = multiRecipe({
 });
 
 const tabsDefinition = {
-  className: {
+  defaults: {
     root: "d:flex gap:1",
     tab: "p:2 border-width:1",
   },
@@ -117,7 +117,7 @@ const selectedTabsResult = tabs({
 });
 
 const manyVariants = benchmarkReciper({
-  className: "d:block",
+  defaults: "d:block",
   variants: {
     v0: {
       off: "",
@@ -184,11 +184,11 @@ const manyVariants = benchmarkReciper({
   },
 });
 const classNameRecipe = benchmarkReciper({
-  className: "d:block p:2",
+  defaults: "d:block p:2",
 });
 
 const baseRecipe = benchmarkReciper({
-  className: "d:inline-flex p:2",
+  defaults: "d:inline-flex p:2",
   variants: {
     tone: {
       neutral: "bg-color:gray-100",
@@ -202,7 +202,7 @@ const baseRecipe = benchmarkReciper({
 
 const oneLevelRecipe = benchmarkReciper({
   extend: baseRecipe,
-  className: "font-weight:700",
+  defaults: "font-weight:700",
   variants: {
     tone: {
       accent: "text-color:white",

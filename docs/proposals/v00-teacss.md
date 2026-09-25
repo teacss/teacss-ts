@@ -544,11 +544,12 @@ Copying a function's `.config` does not grant extension identity.
 
 | Concern | Contract |
 | --- | --- |
-| Anatomy | String `className` defines one element; a non-empty object defines named elements. `root` has no special meaning. |
-| Variants and compounds | Multi-element variants target named elements. A compound supplies a target map or broadcasts one string through `classKeys`. |
+| Default styles and anatomy | String `defaults` supplies one element's base styles; a non-empty object supplies named elements' base styles. `root` has no special meaning. |
+| Conditional styles | `variants` supplies styles for selected conditions; multi-element variants target named elements. A compound supplies a `className` target map or broadcasts one string `className` through `classKeys`. |
+| Initial conditions | `defaultVariants` selects the initial variant conditions, used when callers omit a selection. |
 | Caller classes | A single-element call accepts caller `className`; multi-element calls return named resolvers, each accepting its own caller classes. |
 | Selection | Resolver-local selections do not mutate siblings or future calls. Boolean variants use declared `"true"` / `"false"`; `null` disables a selection, omission uses its applicable default or captured selection. |
-| Extension | Children inherit mode, variants, compounds, defaults, and named classes; they cannot switch single-/multi-element mode. |
+| Extension | Children inherit mode, `defaults`, variants, `defaultVariants`, compounds, and named classes; they cannot switch single-/multi-element mode. Children may omit `defaults`. |
 
 Recipes retain original base, variant, and compound fragments through extension.
 Each resolved element merges once. Safe static fragments can retain parsed token
@@ -560,7 +561,7 @@ Recipe libraries peer-depend on and externalize `@teacss/classes` to share the
 registry. Responsive behavior uses static suffix conditions rather than objects.
 
 A deep-frozen, non-enumerable, non-writable, non-configurable `config` exposes
-anatomy, choices, defaults, and compound count. `VariantProps` extracts selections;
+anatomy, choices, initial selections, and compound count. `VariantProps` extracts selections;
 `ClassProp` adds caller classes. `omitAttributes` removes owned HTML attributes
 case-insensitively without mutating input. See the
 [Classes reference](../../packages-engine/classes/README.md) and

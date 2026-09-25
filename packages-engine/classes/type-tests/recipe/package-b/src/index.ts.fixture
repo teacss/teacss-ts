@@ -41,7 +41,7 @@ interface InvalidValueUnionVariants {
 
 const namedInterfaceRecipe = sharedRecipe({
   compoundVariants: [{ className: { root: "named-compound" }, tone: "neutral" }] as readonly NamedCompound[],
-  className: { icon: "named-icon", root: "named-root" } as NamedParts,
+  defaults: { icon: "named-icon", root: "named-root" } as NamedParts,
   variants: {
     tone: {
       accent: { icon: "named-accent" },
@@ -52,7 +52,7 @@ const namedInterfaceRecipe = sharedRecipe({
 
 const normalChild = normalRecipe({
   extend: normalParent,
-  className: {
+  defaults: {
     root: "d:flex p:3",
     label: "p:1",
   },
@@ -102,7 +102,7 @@ const normalChild = normalRecipe({
 
 const normalNested = normalRecipe({
   extend: normalChild,
-  className: {
+  defaults: {
     root: "",
     badge: "p:1",
   },
@@ -137,7 +137,7 @@ const normalSingleChild = normalRecipe({
 });
 
 const exactOptionalRecipe = normalRecipe({
-  className: {
+  defaults: {
     root: "",
   },
   variants: {
@@ -151,7 +151,7 @@ const exactOptionalRecipe = normalRecipe({
 });
 
 const styleKeysVariantRecipe = normalRecipe({
-  className: {
+  defaults: {
     root: "d:flex",
   },
   variants: {
@@ -171,7 +171,7 @@ const styleKeysVariantRecipe = normalRecipe({
 });
 
 normalRecipe({
-  className: {
+  defaults: {
     root: "",
   },
   variants: undefined,
@@ -273,7 +273,7 @@ function assertDeclarationInference() {
   ] as const;
   const wideStyles = {} as { readonly [ClassKey in (typeof wideClassKeys)[number]]: string };
   normalRecipe({
-    className: wideStyles,
+    defaults: wideStyles,
     compoundVariants: [
       {
         classKeys: wideClassKeys,
@@ -344,7 +344,7 @@ function assertDeclarationInference() {
   void (0 as unknown as NormalSingleClassNameIsNotVariant);
 
   normalRecipe({
-    className: {
+    defaults: {
       root: "",
     },
     variants: {
@@ -361,7 +361,7 @@ function assertDeclarationInference() {
   // @ts-expect-error Built declarations reject unknown named compound targets.
   sharedRecipe({
     compoundVariants: invalidNamedCompounds,
-    className: { icon: "", root: "" } as NamedParts,
+    defaults: { icon: "", root: "" } as NamedParts,
     variants: {
       tone: {
         accent: { icon: "" },
@@ -377,7 +377,7 @@ function assertDeclarationInference() {
   };
 
   sharedRecipe({
-    className: { icon: "", root: "" } as NamedParts,
+    defaults: { icon: "", root: "" } as NamedParts,
     // @ts-expect-error Built declarations reject invalid values hidden behind a named target union.
     variants: invalidValueUnionVariants,
   });

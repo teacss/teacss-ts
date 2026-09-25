@@ -33,6 +33,34 @@ remain supported, but classes does not infer their cross-prefix conflicts.
 Handle application-specific override decisions explicitly while preserving
 original built-in fragments until the final merge.
 
+## Rename recipe base styles to `defaults`
+
+Rename top-level `className` to `defaults` in both single-element and
+multi-element definitions, including extending children and shared definition
+objects. The old definition field is rejected; it is not an alias.
+
+```ts
+const badge = recipe({
+  defaults: "d:inline-flex p:2",
+  variants: { tone: { accent: "text-color:blue-500" } },
+  defaultVariants: { tone: "accent" },
+  compoundVariants: [{ tone: "accent", className: "font-weight:7x" }],
+});
+
+badge({ className: "p:4" });
+
+const button = recipe({
+  defaults: { container: "d:inline-flex p:2", icon: "w:4x" },
+});
+button().container({ className: "p:4" });
+```
+
+`defaults` supplies base styles, `variants` supplies conditional styles, and
+`defaultVariants` selects initial conditions. Keep `compoundVariants[].className`
+and caller/resolver `className` as shown. `ClassProp` and `VariantProps` continue
+to describe the component call boundary. Children may omit `defaults` to inherit
+the parent's mode and base styles; explicit `defaults` must preserve that mode.
+
 ## Deduplicate the runtime owner
 
 Recipe libraries should peer-depend on and externalize `@teacss/classes`.

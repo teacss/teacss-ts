@@ -23,7 +23,12 @@ fixture, then runs the manually reviewed merge fixtures, 4,096 sequence cases an
 all input/recipe scenarios in separate Bun and Node processes for every cache mode.
 The full graph/output and input-side-effect unit tests remain separate required gates.
 
-Corpus version 3 accepts two explicit semantic changes: all `icon:value` declarations
+Corpus version 4 uses `defaults` for recipe definition styles. Historical adapters
+rename only that top-level field to `className` during scenario setup; compound
+outputs and caller overrides retain `className`. Timed recipe calls execute the
+original returned function, with no field translation in the measured path.
+
+The corpus accepts two explicit merge changes: all `icon:value` declarations
 merge by property without value validation, and bare `icon` uses normal keyword
 merging; named language conditions compare without case differences.
 A check-only oracle applies just the icon deletions to historical survivors.

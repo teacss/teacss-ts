@@ -11,7 +11,7 @@ event handlers or an ARIA widget's keyboard model.
 import { recipe, type ClassProp, type VariantProps } from "teacss";
 
 export const button = recipe({
-  className: [
+  defaults: [
     "d:inline-flex align-items:center justify-content:center gap:2 rd:4x font-weight:5x text-wrap:nowrap",
     "transition-property:colors transition-duration:150 transition-timing:smooth",
     "transition-property:none@motion-reduce",
