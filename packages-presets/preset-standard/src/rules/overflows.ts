@@ -26,24 +26,6 @@ function resolveLineClamp(value: string): string | undefined {
 }
 
 export const overflows: Rule<Theme>[] = [
-  ...makeGlobalRules("overflow", constants.overflowValues),
-  ...makeGlobalRules("overflow-x", constants.overflowValues),
-  ...makeGlobalRules("overflow-y", constants.overflowValues),
-  ...makeGlobalRules("overflow-inline", constants.overflowValues),
-  ...makeGlobalRules("overflow-block", constants.overflowValues),
-
-  ...makeGlobalRules("overflow-anchor", constants.overflowAnchorValues),
-
-  ...makeStaticRules("text-overflow", constants.textOverflowValues),
-
-  makeArbitraryValueRule(/^overflow:(.+)$/, "overflow", "overflow:[]"),
-  makeArbitraryValueRule(/^overflow-x:(.+)$/, "overflow-x", "overflow-x:[]"),
-  makeArbitraryValueRule(/^overflow-y:(.+)$/, "overflow-y", "overflow-y:[]"),
-  makeArbitraryValueRule(/^overflow-inline:(.+)$/, "overflow-inline", "overflow-inline:[]"),
-  makeArbitraryValueRule(/^overflow-block:(.+)$/, "overflow-block", "overflow-block:[]"),
-  makeGlobalValueRule(/^overflow-anchor:(.+)$/, "overflow-anchor", "overflow-anchor:[]"),
-  [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
-  makeGlobalValueRule(/^text-overflow:(.+)$/, "text-overflow", "text-overflow:[]"),
   [
     /^line-clamp:(\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/,
     ([, v]) => {
@@ -52,4 +34,22 @@ export const overflows: Rule<Theme>[] = [
     },
     { autocomplete: "line-clamp:<integer>" },
   ],
+  ...makeGlobalRules("overflow", constants.overflowValues),
+  makeArbitraryValueRule(/^overflow:(.+)$/, "overflow", "overflow:[]"),
+  ...makeGlobalRules("overflow-x", constants.overflowValues),
+  makeArbitraryValueRule(/^overflow-x:(.+)$/, "overflow-x", "overflow-x:[]"),
+  ...makeGlobalRules("overflow-y", constants.overflowValues),
+  makeArbitraryValueRule(/^overflow-y:(.+)$/, "overflow-y", "overflow-y:[]"),
+  ...makeGlobalRules("overflow-inline", constants.overflowValues),
+  makeArbitraryValueRule(/^overflow-inline:(.+)$/, "overflow-inline", "overflow-inline:[]"),
+  ...makeGlobalRules("overflow-block", constants.overflowValues),
+  makeArbitraryValueRule(/^overflow-block:(.+)$/, "overflow-block", "overflow-block:[]"),
+
+  ...makeGlobalRules("overflow-anchor", constants.overflowAnchorValues),
+  makeGlobalValueRule(/^overflow-anchor:(.+)$/, "overflow-anchor", "overflow-anchor:[]"),
+
+  ...makeStaticRules("text-overflow", constants.textOverflowValues),
+  makeGlobalValueRule(/^text-overflow:(.+)$/, "text-overflow", "text-overflow:[]"),
+
+  [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
 ];

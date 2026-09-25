@@ -1,5 +1,5 @@
 import { cssLengthUnits } from "./constants";
-import { consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssWhitespace } from "./css-identifier";
+import { consumeCssEscape, consumeCssIdentifier, decodeCssIdentifier, isCssIdentifier, isCssNameCharacter, isCssWhitespace } from "./css-identifier";
 import { bracketTypeRe } from "./css-value-patterns";
 
 const attrTypeNames = new Set([...cssLengthUnits, "angle", "color", "dpcm", "deg", "dpi", "dppx", "flex", "fr", "frequency", "grad", "hz", "integer", "khz", "length", "ms", "number", "percentage", "rad", "raw-string", "resolution", "s", "string", "time", "turn", "url", "x"]);
@@ -30,8 +30,8 @@ function hasBalancedSquareBrackets(value: string): boolean {
     else if (character === "]" && --depth < 0) return false;
   }
 
-  // Preserve the old brackets-only behavior for malformed, unterminated strings:
-  // replay that one trailing region instead of rejecting unrelated `quoted:` data.
+  // The quoted hint accepts literal unmatched quotes. Its square-bracket budget
+  // is independent of the CSS string that serialization will create.
   if (quoteStart >= 0) {
     for (let index = quoteStart + 1; index < value.length; index++) {
       if (value[index] === "\\") index++;
@@ -47,52 +47,75 @@ function hasBalancedSquareBrackets(value: string): boolean {
  * Shared by every path that splices caller text into a declaration: bracket
  * values and `$name|fallback` fallbacks.
  */
-// Emitted declaration values must not be able to break out of their rule: an
-// unclosed `(` swallows the closing brace and every following rule, an
-// unbalanced `{`/`}` or a top-level `;` splices new declarations or rules into
-// the sheet. Quoted strings and escapes are exempt; `;` is only rejected at
-// paren/brace depth 0 so `url(data:image/png;base64,…)` stays writable. Like
-// the bracket scan above, an unterminated quote replays its trailing region
-// without quote state instead of hiding the rest of the value.
 export function hasSafeDeclarationStructure(value: string): boolean {
-  const scan = (start: number, honorQuotes: boolean): boolean | number => {
-    // The closer each open bracket still needs. A plain depth counter would let
-    // `(` be closed by `}`, which stays balanced here while emitting a `}` that
-    // ends the rule early and swallows the rule after it.
-    const closers: string[] = [];
-    let quote: string | undefined;
-    for (let index = start; index < value.length; index++) {
-      const character = value[index];
-      if (quote) {
-        if (character === "\\") index++;
-        else if (character === quote) quote = undefined;
+  const closers: string[] = [];
+  let quote: string | undefined;
+  for (let index = 0; index < value.length; index++) {
+    const character = value[index];
+    if (!quote && hasIdentifierBoundary(value, index)) {
+      const end = consumeCssIdentifier(value, index);
+      if (end != null) {
+        // Raw URL and bad-URL tokens both end at the first unescaped `)`.
+        // Their contents do not open nested blocks, comments, or strings.
+        // Hashes and at-keywords consume the name instead of starting a function.
+        if (value[index - 1] !== "#" && value[index - 1] !== "@" && value[end] === "(" && decodeCssIdentifier(value.slice(index, end)).toLowerCase() === "url") {
+          let argument = end + 1;
+          while (isCssWhitespace(value[argument])) argument++;
+          if (value[argument] !== '"' && value[argument] !== "'") {
+            const close = consumeUnquotedUrl(value, argument);
+            if (close == null) return false;
+            index = close - 1;
+            continue;
+          }
+        }
+        index = end - 1;
         continue;
       }
-      if (honorQuotes && (character === '"' || character === "'")) quote = character;
-      else if (character === "\\") index++;
-      // A balanced comment is a legitimate part of a value (`[spin/*,*/,_pulse]`
-      // hides a comma). An unterminated `/*` comments out every rule that
-      // follows, and a stray `*/` closes a comment the value never opened.
-      else if (character === "/" && value[index + 1] === "*") {
-        const close = value.indexOf("*/", index + 2);
-        if (close === -1) return false;
-        index = close + 1;
-      } else if (character === "*" && value[index + 1] === "/") return false;
-      else if (character === "(") closers.push(")");
-      else if (character === "{") closers.push("}");
-      else if (character === ")" || character === "}") {
-        if (closers.pop() !== character) return false;
-      } else if (character === ";" && closers.length === 0) return false;
     }
-    if (quote !== undefined) return value.length;
-    return closers.length === 0;
-  };
+    if (character === "\\") {
+      // A CSS string may continue across an escaped newline.
+      if (quote && /[\n\r\f]/.test(value[index + 1] ?? "")) {
+        index += value[index + 1] === "\r" && value[index + 2] === "\n" ? 2 : 1;
+        continue;
+      }
+      const end = consumeCssEscape(value, index);
+      if (end == null) return false;
+      index = end - 1;
+      continue;
+    }
+    if (quote) {
+      if (character === quote) quote = undefined;
+      else if (/[\n\r\f]/.test(character)) return false;
+      continue;
+    }
+    if (character === '"' || character === "'") quote = character;
+    else if (character === "/" && value[index + 1] === "*") {
+      const close = value.indexOf("*/", index + 2);
+      if (close === -1) return false;
+      index = close + 1;
+    } else if (character === "*" && value[index + 1] === "/") return false;
+    else if (character === "(" || character === "[" || character === "{") closers.push(character === "(" ? ")" : character === "[" ? "]" : "}");
+    else if (character === ")" || character === "]" || character === "}") {
+      if (closers.pop() !== character) return false;
+    } else if (character === ";" && closers.length === 0) return false;
+  }
+  return quote == null && closers.length === 0;
+}
 
-  const result = scan(0, true);
-  if (typeof result === "boolean") return result;
-  // Unterminated quote: replay from the start without quote handling so the
-  // odd quote (e.g. `url(/img/o'brien.png)`) cannot mask real structure.
-  return scan(0, false) === true;
+function consumeUnquotedUrl(value: string, start: number): number | undefined {
+  for (let index = start; index < value.length; index++) {
+    if (value[index] === ")") return index + 1;
+    if (value[index] === "\\") {
+      const end = consumeCssEscape(value, index);
+      if (end == null) return;
+      index = end - 1;
+    }
+  }
+}
+
+function quoteCssString(value: string): string {
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: CSS strings must escape control characters.
+  return `"${value.replace(/[\0-\x1f\x7f"\\]/g, (character) => (character === "\0" ? "�" : character === '"' || character === "\\" ? `\\${character}` : `\\${character.charCodeAt(0).toString(16)} `))}"`;
 }
 
 /** @internal Return a plain bracket body only when decoding cannot change it. */
@@ -396,19 +419,23 @@ function decode(value: string): string | undefined {
 
   const type = value.match(bracketTypeRe);
   let fragment = value.slice(type?.[0].length ?? 1, -1);
-  if (!fragment || fragment === '=""' || !hasBalancedSquareBrackets(fragment)) return;
+  if (!fragment || fragment === '=""') return;
 
   const hintedType = type?.[1];
   // The `quoted:` hint emits a quoted, escaped CSS string — structurally inert.
-  if (hintedType === "quoted") return `"${decodePlainUnderscores(fragment).replace(/(["\\])/g, "\\$1")}"`;
+  if (hintedType === "quoted") return hasBalancedSquareBrackets(fragment) ? quoteCssString(decodePlainUnderscores(fragment)) : undefined;
   // Everything else — including the raw-text `string:` hint — lands unquoted
   // in a declaration value and must not be able to break out of it.
   if (!hasSafeDeclarationStructure(fragment)) return;
   // The literal hint keeps the fragment as text — a bare dashed identifier
   // must not be rewritten into a var() reference inside a string.
-  if (hintedType === "string") return decodePlainUnderscores(fragment);
+  if (hintedType === "string") {
+    const decoded = decodePlainUnderscores(fragment);
+    return hasSafeDeclarationStructure(decoded) ? decoded : undefined;
+  }
   if (isBareDashedIdentifier(fragment)) fragment = `var(${fragment})`;
-  return normalizeMathFunctions(decodeUnderscores(fragment));
+  const decoded = normalizeMathFunctions(decodeUnderscores(fragment));
+  return hasSafeDeclarationStructure(decoded) ? decoded : undefined;
 }
 
 /** Decode a TeaCSS arbitrary value using the same rules as `h.bracket`. */

@@ -33,6 +33,39 @@ describe("hasSafeDeclarationStructure", () => {
     expect(hasSafeDeclarationStructure("url(/img/o'brien.png)")).toEqual(true);
     expect(hasSafeDeclarationStructure("o'brien(")).toEqual(false);
   });
+
+  it("keeps semicolons inside matching component-value blocks", () => {
+    expect(hasSafeDeclarationStructure("[a;b]")).toEqual(true);
+    expect(hasSafeDeclarationStructure("f([a;b])")).toEqual(true);
+    expect(hasSafeDeclarationStructure("{a;b}")).toEqual(true);
+    expect(hasSafeDeclarationStructure("[a;b)")).toEqual(false);
+    expect(hasSafeDeclarationStructure("(a;b]")).toEqual(false);
+    expect(hasSafeDeclarationStructure("a]")).toEqual(false);
+  });
+
+  it("rejects unfinished strings outside complete unquoted URLs", () => {
+    expect(hasSafeDeclarationStructure('plain"oops')).toEqual(false);
+    expect(hasSafeDeclarationStructure("url(/img/o'brien.png) 'oops")).toEqual(false);
+    expect(hasSafeDeclarationStructure("url(/img/o'brien.png")).toEqual(false);
+    expect(hasSafeDeclarationStructure('"a\nb"')).toEqual(false);
+    expect(hasSafeDeclarationStructure("myurl(o'brien.png)")).toEqual(false);
+    expect(hasSafeDeclarationStructure("url(/img/o'brien.png) f([a;b])")).toEqual(true);
+    expect(hasSafeDeclarationStructure(String.raw`\75rl(/img/o'brien.png)`)).toEqual(true);
+    expect(hasSafeDeclarationStructure(String.raw`\75rl(/img/o'brien.png) 'oops`)).toEqual(false);
+  });
+
+  it("ends raw URL tokens at their first unescaped closing parenthesis", () => {
+    expect(hasSafeDeclarationStructure("url(a(b);display:none;--y:)")).toEqual(false);
+    expect(hasSafeDeclarationStructure("url(a/*)*/;display:none;--y:)")).toEqual(false);
+    expect(hasSafeDeclarationStructure(String.raw`\75rl(a(b);display:none;--y:)`)).toEqual(false);
+    expect(hasSafeDeclarationStructure(String.raw`url(a\)b.png)`)).toEqual(true);
+    expect(hasSafeDeclarationStructure('url("a(b).png")')).toEqual(true);
+    expect(hasSafeDeclarationStructure("url(a/*b.png)")).toEqual(true);
+    expect(hasSafeDeclarationStructure("url(a\\\n);display:none;--y:)")).toEqual(false);
+    expect(hasSafeDeclarationStructure("#url(a(b))")).toEqual(true);
+    expect(hasSafeDeclarationStructure("@url(a(b))")).toEqual(true);
+    expect(hasSafeDeclarationStructure("f(#url(a(b)))")).toEqual(true);
+  });
 });
 
 describe("isBareDashedIdentifier", () => {
@@ -62,7 +95,8 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[url(foo_bar.svg)]")).toEqual("url(foo_bar.svg)");
     expect(decodeArbitraryValue('[url("a)_b.svg")_center]')).toEqual('url("a)_b.svg") center');
     expect(decodeArbitraryValue("[url(foo\\)_bar.svg)_center]")).toEqual("url(foo\\)_bar.svg) center");
-    expect(decodeArbitraryValue("[image-set(url(foo_(bar).svg)_1x)_center]")).toEqual("image-set(url(foo_(bar).svg) 1x) center");
+    expect(decodeArbitraryValue("[image-set(url(foo_(bar).svg)_1x)_center]")).toEqual(undefined);
+    expect(decodeArbitraryValue(String.raw`[image-set(url(foo_\(bar\).svg)_1x)_center]`)).toEqual(String.raw`image-set(url(foo_\(bar\).svg) 1x) center`);
     expect(decodeArbitraryValue("[URL(foo_bar.svg)]")).toEqual("URL(foo_bar.svg)");
     expect(decodeArbitraryValue("[uRl('a)_b.svg')_center]")).toEqual("uRl('a)_b.svg') center");
     expect(decodeArbitraryValue("[a__b]")).toEqual("a  b");
@@ -79,6 +113,23 @@ describe("decodeArbitraryValue", () => {
     expect(decodeArbitraryValue("[string:--foo]")).toEqual("--foo");
     expect(decodeArbitraryValue("[quoted:--foo]")).toEqual('"--foo"');
     expect(decodeArbitraryValue("[quoted:--a_b]")).toEqual('"--a b"');
+  });
+
+  it("escapes control characters when a quoted hint creates a CSS string", () => {
+    expect(decodeArbitraryValue('[quoted:a\nb\r\fc\0"\\]')).toEqual('"a\\a b\\d \\c c�\\"\\\\"');
+  });
+
+  it("accepts nested square blocks and rejects unfinished strings", () => {
+    expect(decodeArbitraryValue("[[a;b]]")).toEqual("[a;b]");
+    expect(decodeArbitraryValue('[plain"oops]')).toEqual(undefined);
+    expect(decodeArbitraryValue('[string:plain"oops]')).toEqual(undefined);
+  });
+
+  it("checks URL token boundaries again after underscore decoding", () => {
+    expect(decodeArbitraryValue("[url(a(b);display:none;--y:)]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[url(a/*)*/;display:none;--y:)]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[x_url(a(b);display:none;--y:)]")).toEqual(undefined);
+    expect(decodeArbitraryValue("[string:x_url(a(b);display:none;--y:)]")).toEqual(undefined);
   });
 
   it("rejects values that could break out of their declaration, in every unquoted path", () => {
@@ -98,7 +149,7 @@ describe("decodeArbitraryValue", () => {
     // Semicolons inside parens stay writable (data URIs), as do balanced braces.
     expect(decodeArbitraryValue("[url(data:image/png;base64,AAA=)]")).toEqual("url(data:image/png;base64,AAA=)");
     expect(decodeArbitraryValue("[string:{a:1}]")).toEqual("{a:1}");
-    // An unterminated quote replays the tail instead of masking real structure.
+    // Unquoted URL paths retain their local apostrophe compatibility.
     expect(decodeArbitraryValue("[url(/img/o'brien.png)]")).toEqual("url(/img/o'brien.png)");
     expect(decodeArbitraryValue("[url(/img/rock'n'roll.png)]")).toEqual("url(/img/rock'n'roll.png)");
     expect(decodeArbitraryValue("[o'brien(]")).toEqual(undefined);

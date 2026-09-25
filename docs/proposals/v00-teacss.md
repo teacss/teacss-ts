@@ -71,6 +71,13 @@ Standard vocabulary is not hard-coded into Core.
   bracketed values remain raw where allowed, subject to structural validity and
   each property's component limit.
 
+Custom-property declarations preserve raw underscores. Bracket and `$var` forms
+must decode successfully; they never fall back to unchecked raw text. Values
+cannot cross declaration boundaries: mismatched containers, top-level semicolons,
+and unclosed comments/strings are rejected. Complete nested containers and quoted
+semicolons remain valid. Source extraction still determines which complete tokens
+reach these checks; explicit token arrays bypass extraction.
+
 ### Bare names and shortcut ownership
 
 Bare names are reserved for shortcuts. Atomic rules require `property:value`,
@@ -291,6 +298,28 @@ preflight, completion data, and merge footprints.
   to hovering the container.
 - **Radius naming:** `rd:*` is the utility family; theme radius values, native CSS
   properties, and the separate `corner:*` family keep their own names.
+- **Scale defaults:** a configured `DEFAULT` key references the unsuffixed
+  variable, such as `p:DEFAULT` → `var(--spacing)`. Named negatives use the same
+  variable. With preflight disabled, applications supply these variables.
+- **Property ordering:** all accepted forms of a shorthand precede its component
+  overrides. This includes place/gap/columns, text families and corner shapes;
+  `line-clamp` precedes explicit display/overflow rules. Classes keeps its existing
+  full-coverage deletion rules; unrelated conditions and partial physical/logical
+  overlaps do not gain class-string ordering semantics.
+- **Named animations:** names are decoded and serialized as CSS strings in the
+  native shorthand, so keyword-like names still select their keyframes. Numeric
+  zero iteration counts are preserved; raw animation values retain native syntax.
+
+**Shadows.** Named `shadow`, `inset-shadow` and `text-shadow` keys select their
+configured layer list in the final target's theme region, falling back to the
+global key. Colors resolve on that element, so local `*-shadow-color` overrides
+remain independent of parents. A family with theme overrides uses identical
+region partitions for its named, raw and variable paths; the box-shadow composer
+stays in ordinary utility output. `box-shadow:[…]` replaces the complete surface.
+Explicit variable values such as `shadow:$shadow-card` remain complete raw
+values without automatic recoloring. Named keys still require a global definition.
+Literal templates work with preflight disabled; applications supply variables
+referenced by those templates. On-demand output retains their actual dependencies.
 
 See the [Standard reference](../../packages-presets/preset-standard/README.md)
 and [property index](../../skills/teacss/references/properties/index.md) for
@@ -358,7 +387,7 @@ identical maps share one block. Theme scopes have zero specificity.
 Ordinary selector dependency rules with invalid internal custom properties keep
 scope matching current across browser style caches. Each marker/value/alias has
 separate root and descendant dependencies so optimization preserves invalidation.
-These helpers remain available for mode utilities when preflight is disabled;
+These helpers remain available for mode and themed shadow utilities when preflight is disabled;
 they do not supply theme values. `preflightRoot`
 keeps its string/list selectors and authored specificity as additional declaration
 points: each point evaluates its existing region's mapping in its local variable

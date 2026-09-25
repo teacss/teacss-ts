@@ -1,5 +1,5 @@
 import type { DynamicMatcher, DynamicRule, Rule, RuleMeta } from "@teacss/core";
-import { h, isBareDashedIdentifier, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
+import { h, makeGlobalRules, makeGlobalValueRule } from "@teacss/rule-helpers";
 import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import {
   cssLengthPercentageRe,
@@ -45,18 +45,6 @@ function isSvgColor(value: string, theme: Theme, allowTeaAliases = false): boole
   if (allowTeaAliases && (normalized.startsWith("$") || lower === "current")) return true;
   if (normalized.includes("(") || normalized.includes(")")) return false;
   return allowTeaAliases && isDefiniteColor(normalized, theme);
-}
-
-function _bracketValueForSvgValidation(value: string, normalized: string): string {
-  const typePrefix = value.match(/^\[(color|image|length|size|position|quoted|string):/i);
-  if (typePrefix?.[1].toLowerCase() === "quoted" || typePrefix?.[1].toLowerCase() === "string") return normalized;
-
-  let base = value.slice(typePrefix?.[0].length ?? 1, -1);
-  if (isBareDashedIdentifier(base)) base = `var(${base})`;
-  return base
-    .replace(/(url\(.*?\))/g, (url) => url.replace(/_/g, "\\_"))
-    .replace(/(^|[^\\])_/g, "$1 ")
-    .replace(/\\_/g, "_");
 }
 
 function svgColorHandler(property: "fill" | "stroke"): DynamicMatcher<Theme> {

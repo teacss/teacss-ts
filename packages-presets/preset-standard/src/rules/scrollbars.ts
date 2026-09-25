@@ -6,10 +6,6 @@ import type { Theme } from "../types";
 
 const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";
 
-function _hasTwoTopLevelValues(value: string) {
-  return splitTopLevelWhitespace(value).length === 2;
-}
-
 function scrollbarColor([, value]: RegExpMatchArray) {
   if (value === "auto" || h.global(value) != null) return { "scrollbar-color": value };
 

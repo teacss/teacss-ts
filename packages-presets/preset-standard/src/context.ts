@@ -61,8 +61,10 @@ export function modeRegionSelector(mode: "dark" | "light", selectors?: ModeSelec
   return `${own},html${own} :not(html)${regionBoundary(selectors)}${omittedMode(selectors)}`;
 }
 
-export function regionScope(roots: string, selectors?: ModeSelectors): string {
-  return `@scope (:where(${roots})) to (:scope :where(${regionBoundary(selectors)}))`;
+export function regionScope(roots: string, selectors?: ModeSelectors, includeScopeRoot = false): string {
+  // An explicitly scope-aware start can include the enclosing scope's root.
+  // Shadow templates also nest inside mode scopes with that very same root.
+  return `@scope (:where(${roots})${includeScopeRoot ? ":where(:scope,*)" : ""}) to (:scope :where(${regionBoundary(selectors)}))`;
 }
 
 /** All roots whose own markers, completed from HTML, select exactly this pair. */

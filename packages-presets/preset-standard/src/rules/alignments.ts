@@ -9,22 +9,24 @@ import type { Theme } from "../types";
  * `justify-content/items/self`, `align-content/items/self`, `place-content/items/self`.
  */
 export const alignments: Rule<Theme>[] = [
-  ...makeGlobalRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
-  ...makeGlobalRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
   ...makeGlobalRules("place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeGlobalRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
-  makeGlobalValueRule(/^justify-content:(.+)$/, "justify-content", ["justify-content:[]", "justify-content:<cssvar>"]),
-  makeGlobalValueRule(/^justify-items:(.+)$/, "justify-items", ["justify-items:[]", "justify-items:<cssvar>"]),
-  makeGlobalValueRule(/^justify-self:(.+)$/, "justify-self", ["justify-self:[]", "justify-self:<cssvar>"]),
-  makeGlobalValueRule(/^align-content:(.+)$/, "align-content", ["align-content:[]", "align-content:<cssvar>"]),
-  makeGlobalValueRule(/^align-items:(.+)$/, "align-items", ["align-items:[]", "align-items:<cssvar>"]),
-  makeGlobalValueRule(/^align-self:(.+)$/, "align-self", ["align-self:[]", "align-self:<cssvar>"]),
   makeGlobalValueRule(/^place-content:(.+)$/, "place-content", ["place-content:[]", "place-content:<cssvar>"]),
+  ...makeGlobalRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^justify-content:(.+)$/, "justify-content", ["justify-content:[]", "justify-content:<cssvar>"]),
+  ...makeGlobalRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^align-content:(.+)$/, "align-content", ["align-content:[]", "align-content:<cssvar>"]),
+
+  ...makeGlobalRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
   makeGlobalValueRule(/^place-items:(.+)$/, "place-items", ["place-items:[]", "place-items:<cssvar>"]),
+  ...makeGlobalRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^justify-items:(.+)$/, "justify-items", ["justify-items:[]", "justify-items:<cssvar>"]),
+  ...makeGlobalRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^align-items:(.+)$/, "align-items", ["align-items:[]", "align-items:<cssvar>"]),
+
+  ...makeGlobalRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
   makeGlobalValueRule(/^place-self:(.+)$/, "place-self", ["place-self:[]", "place-self:<cssvar>"]),
+  ...makeGlobalRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^justify-self:(.+)$/, "justify-self", ["justify-self:[]", "justify-self:<cssvar>"]),
+  ...makeGlobalRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^align-self:(.+)$/, "align-self", ["align-self:[]", "align-self:<cssvar>"]),
 ];

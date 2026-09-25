@@ -7,26 +7,64 @@ import type { Theme } from "../types";
 import { animations } from "./animations";
 
 describe("animation (named theme animations, on-demand @keyframes)", () => {
-  assertRule("animation:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}");
+  it.each([
+    ["linear", '"linear"'],
+    ["reverse", '"reverse"'],
+    ["paused", '"paused"'],
+    ["infinite", '"infinite"'],
+    [String.raw`l\69near`, '"linear"'],
+    [String.raw`some\"name`, String.raw`"some\"name"`],
+    [String.raw`some\\name`, String.raw`"some\\name"`],
+    [String.raw`some\a name`, String.raw`"some\a name"`],
+  ])("quotes the decoded keyframes name %s in the shorthand", async (name, serialized) => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      theme: { animation: { keyframes: { [name]: "from{opacity:0}to{opacity:1}" } } },
+    });
+    const css = (await generator.generate([`animation:${name}`], { minify: true, preflights: false })).css;
+    expect(css).toContain(`@keyframes ${name}{from{opacity:0}to{opacity:1}}`);
+    expect(css).toContain(`animation:${serialized} 1s;`);
+  });
 
-  assertRule("animation:ping", "@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animation\\:ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite;}");
+  it.each([0, "0"])("keeps an explicit zero iteration count: %s", async (iterations) => {
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      theme: { animation: { keyframes: { zero: "from{opacity:0}to{opacity:1}" }, iterations: { zero: iterations } } },
+    });
+    const css = (await generator.generate("animation:zero", { minify: true, preflights: false })).css;
+    expect(css).toContain('animation:"zero" 1s 0;');
+  });
+
+  it("rejects escaped spellings of the reserved none name", async () => {
+    const name = String.raw`n\6fne`;
+    const generator = await createGenerator({
+      presets: [presetStandard({ preflight: false })],
+      theme: { animation: { keyframes: { [name]: "from{opacity:0}to{opacity:1}" } } },
+    });
+    const css = (await generator.generate([`animation:${name}`, `animation-name:${name}`], { minify: true, preflights: false })).css;
+    expect(css).toEqual("");
+  });
+
+  assertRule("animation:spin", '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s infinite;}');
+
+  assertRule("animation:ping", '@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animation\\:ping{animation:"ping" 1s cubic-bezier(0,0,.2,1) infinite;}');
 
   assertRule(
     "animation:bounce-alt",
-    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animation\\:bounce-alt{animation:bounce-alt 1s infinite;}",
+    '@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animation\\:bounce-alt{animation:"bounce-alt" 1s infinite;}',
   );
 
-  assertRule("animation:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:flash 1s;}");
+  assertRule("animation:flash", '@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:"flash" 1s;}');
 
-  assertRule("animation:skeleton", "@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}.animation\\:skeleton{animation:skeleton 1000ms ease-in-out infinite alternate-reverse;}");
+  assertRule("animation:skeleton", '@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}.animation\\:skeleton{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse;}');
 
-  assertRule("animation:rotate-out-up-right", "@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:rotate-out-up-right 1s;}");
+  assertRule("animation:rotate-out-up-right", '@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:"rotate-out-up-right" 1s;}');
 
-  assertRule("animation:back-in-right", "@keyframes back-in-right{0%{opacity:0.7;transform:translateX(2000px) scale(0.7)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:1;transform:scale(1)}}.animation\\:back-in-right{animation:back-in-right 1s;}");
+  assertRule("animation:back-in-right", '@keyframes back-in-right{0%{opacity:0.7;transform:translateX(2000px) scale(0.7)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:1;transform:scale(1)}}.animation\\:back-in-right{animation:"back-in-right" 1s;}');
 
-  assertRule("animation:back-out-right", "@keyframes back-out-right{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(2000px) scale(0.7)}}.animation\\:back-out-right{animation:back-out-right 1s;}");
+  assertRule("animation:back-out-right", '@keyframes back-out-right{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(2000px) scale(0.7)}}.animation\\:back-out-right{animation:"back-out-right" 1s;}');
 
-  assertRule("animation:back-out-left", "@keyframes back-out-left{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(-2000px) scale(0.7)}}.animation\\:back-out-left{animation:back-out-left 1s;}");
+  assertRule("animation:back-out-left", '@keyframes back-out-left{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(-2000px) scale(0.7)}}.animation\\:back-out-left{animation:"back-out-left" 1s;}');
 
   assertRule("animation:none", ".animation\\:none{animation:none;}");
 
@@ -41,8 +79,8 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
     const conditioned = (await generator.generate("probe@hover", { minify: true, preflights: false })).getLayer("shortcuts");
     const important = (await generator.generate("probe!", { minify: true, preflights: false })).getLayer("shortcuts");
 
-    expect(conditioned).toEqual(".probe\\@hover:hover{animation:skeleton 1000ms ease-in-out infinite alternate-reverse;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}");
-    expect(important).toEqual(".probe\\!{animation:skeleton 1000ms ease-in-out infinite alternate-reverse !important;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}");
+    expect(conditioned).toEqual('.probe\\@hover:hover{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}');
+    expect(important).toEqual('.probe\\!{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse !important;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}');
   });
 
   assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");
@@ -52,7 +90,7 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:inherit", ".animation\\:inherit{animation:inherit;}");
   assertRule(
     ["animation:spin", "animation-direction:reverse", "animation-fill:both", "animation-play:paused", "animation-composition:add"],
-    "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}",
+    '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}',
   );
 
   it("ignores inherited animation structure fields", async () => {
@@ -78,7 +116,7 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
     const auxiliaryResult = match && (await handler(match, { symbols, theme: { animation: auxiliaryAnimation } } as RuleContext<Theme>));
 
     expect(result).toEqual(undefined);
-    expect(Array.isArray(auxiliaryResult) ? auxiliaryResult[0] : undefined).toEqual({ animation: "probe 1s" });
+    expect(Array.isArray(auxiliaryResult) ? auxiliaryResult[0] : undefined).toEqual({ animation: '"probe" 1s' });
   });
 
   it("does not let theme animation data inject unrelated declarations", async () => {
@@ -90,7 +128,7 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
     } as unknown as Theme["animation"];
     const result = match && (await handler(match, { symbols, theme: { animation } } as RuleContext<Theme>));
 
-    expect(Array.isArray(result) ? result[0] : undefined).toEqual({ animation: "probe 1s" });
+    expect(Array.isArray(result) ? result[0] : undefined).toEqual({ animation: '"probe" 1s' });
   });
 
   assertMerge(["animation:none", "animation-name:spin"], "animation:none animation-name:spin");

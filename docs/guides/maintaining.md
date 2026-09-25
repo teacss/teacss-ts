@@ -136,6 +136,28 @@ variable prefixes, declaration points, and independence from third-party
 `data-theme`, `data-mode`, `data-group`, and `data-peer` attributes. The optimized
 routes use the same LightningCSS version as the build adapters.
 
+The `/defaults-*` routes also check configured `DEFAULT` scale values, negative
+spacing, local/root theme selection and application-provided variables with
+preflight disabled, both with CSS layers and optimized output.
+
+For Standard property composition, run
+`bun packages-presets/preset-standard/tests/rules-browser.ts`. Visit all printed
+routes and inspect `window.ruleResult`. Hover `#hover`, call
+`window.runRuleHoverChecks(true)`, move away and call it with `false`; both states
+must pass. The fixture checks shorthand overrides, child spacing/divider
+specificity, malformed declaration rejection and named animations. Unsupported
+properties are listed separately and are not counted as successful assertions.
+
+For themed shadows, run
+`bun packages-presets/preset-standard/tests/shadow-theme-browser.ts`. Inspect
+`window.shadowThemeResult` across all routes in Chromium, Firefox and WebKit.
+Check complete template switching, local colors, raw values, mode conditions,
+shortcuts, `@apply`, child/pseudo targets, DOM mutations and disabled preflight.
+Hover `#hover`, call `window.checkShadowHover(true)`, move away and call it with
+`false` to verify conditional raw shadow replacement and restoration.
+Each fixture server remains running until stopped; HTTP success alone
+does not establish a passing browser report.
+
 Region output uses native `@scope`. Its syntax requires Chromium 118+, Firefox
 146+, and Safari 17.4+; Safari 26.0–26.3 has an input/textarea regression, so use
 Safari 26.4+ for current deployments. See
@@ -143,9 +165,11 @@ Safari 26.4+ for current deployments. See
 The tested engine versions establish this fixture's behavior, not every older
 browser version.
 
-The 0.6.0 region fixture passes 773 assertions per engine in Chromium
+The 0.6.0 region fixture passes 1,273 assertions per engine in Chromium
 153.0.8010.54, Firefox 156.0, and WebKit 26.6, including LightningCSS 1.33.0
-optimized output. The reset/migration fixture passes 58 assertions in Chromium
+optimized output and DEFAULT scale routes. The rule fixture passes 332 assertions
+per engine, including real hover; the shadow fixture passes 675 plus real hover
+entry/restoration checks across nine routes. The reset/migration fixture passes 58 assertions in Chromium
 and WebKit, both normally and with forced colors enabled.
 
 Keep the ordinary context dependency rules when optimizing CSS. Firefox can

@@ -1,4 +1,4 @@
-import { entriesToCss, escapeSelector, type UtilObject } from "@teacss/core";
+import { type CSSValueInput, entriesToCss, escapeSelector, symbols, type UtilObject } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { cssContextString } from "./context";
 import type { PresetStandardOptions, Theme } from "./types";
@@ -37,4 +37,15 @@ export function contextDependencyCSS(options: PresetStandardOptions, theme: Them
   return contextDependencies(options, theme)
     .map((util) => util.selector + "{" + entriesToCss(util.entries) + "}")
     .join("");
+}
+
+/** Rules that select a region need the same invalidation dependencies even when
+ * preflights are disabled. Keep them independent of caller conditions/shortcuts. */
+export function contextDependencyRules(options: PresetStandardOptions, theme: Theme): CSSValueInput[] {
+  return contextDependencies(options, theme).map((util) => ({
+    [symbols.shortcutsNoMerge]: true,
+    [symbols.noMerge]: true,
+    [symbols.variants]: () => [{ parent: "", layer: util.layer, selector: () => util.selector }],
+    ...Object.fromEntries(util.entries),
+  }));
 }

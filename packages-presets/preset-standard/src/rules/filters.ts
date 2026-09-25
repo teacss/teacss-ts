@@ -4,6 +4,7 @@ import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { isValidOpacityModifier, resolveAlphaValue, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
 import { colorHandler } from "../helpers";
+import { standardThemeVariableName } from "../helpers/theme";
 import type { Theme } from "../types";
 
 /**
@@ -92,7 +93,7 @@ const dropShadowMatcher: DynamicMatcher<Theme> = ([, input], { theme }) => {
   let value: string | undefined;
   const dropShadow = getOwn(theme as unknown as Record<string, Theme["dropShadow"]>, "dropShadow");
   // themed key → reference the `--drop-shadow-<key>` var emitted by the preflight.
-  if (getOwn(dropShadow, input) != null) value = `var(--drop-shadow-${input})`;
+  if (getOwn(dropShadow, input) != null) value = `var(${standardThemeVariableName("dropShadow", input)})`;
   else if (input === "none") value = "";
   else {
     // Raw escape hatch: the drop-shadow argument grammar binds nothing here.
@@ -115,7 +116,7 @@ export const filters: Rule<Theme>[] = [
       "blur",
       (value, theme) => {
         const blur = getOwn(theme as unknown as Record<string, Theme["blur"]>, "blur");
-        return value && getOwn(blur, value) != null ? `var(--blur-${value})` : nonnegativeLength(value);
+        return value && getOwn(blur, value) != null ? `var(${standardThemeVariableName("blur", value)})` : nonnegativeLength(value);
       },
       "0",
     ),

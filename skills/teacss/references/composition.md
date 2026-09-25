@@ -64,7 +64,14 @@ text-shadow:4x text-shadow-color:pink-500
 ```
 
 `shadow:none` / `inset-shadow:none` clear only their slot. Bracketed values
-such as `shadow:[…]` supply custom layers. There is no `box-shadow:` utility.
+such as `shadow:[…]` supply custom layers. `box-shadow:[…]` or `box-shadow:$value`
+replaces the complete composed surface.
+
+Named shadows select the target's theme-region layers; their color utilities
+override colors locally without inheritance. A partial theme falls back to the
+global key. `shadow:$shadow-card` reads a complete raw variable and does not
+recolor its contents. With preflight disabled, configured literal layers still
+switch themes; the application supplies any referenced variables.
 
 ## Transforms
 
@@ -94,6 +101,7 @@ For visible 3D depth, put `perspective:` on an ancestor, use
 | `animation-name:<name>` | references existing keyframes |
 
 Conditions and `!` affect only the element's `animation` declaration.
+Named animations safely quote keyword-like names and retain zero iterations.
 Compose supporting properties such as `transform-origin` explicitly; theme
 animation data cannot add them. Author raw keyframes at stylesheet top level;
 there is no `keyframes:<name>` utility.

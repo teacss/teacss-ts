@@ -131,27 +131,40 @@ export const typography: Rule<Theme>[] = [
   ...makeGlobalRules("box-snap", constants.boxSnapValues),
   // CSS Rhythm L1 block/line step controls. The complete shorthand is available
   // through `block-step:[…]`; focused longhands keep individual controls explicit.
+  makeGlobalValueRule(/^block-step:(.+)$/, "block-step", "block-step:[]"),
   ...makeGlobalRules("block-step-size", constants.blockStepSizeValues),
+  [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
   ...makeGlobalRules("block-step-insert", constants.blockStepInsertValues),
+  makeGlobalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
   ...makeGlobalRules("block-step-align", constants.blockStepAlignValues),
+  makeGlobalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),
   ...makeGlobalRules("block-step-round", constants.blockStepRoundValues),
+  makeGlobalValueRule(/^block-step-round:(.+)$/, "block-step-round", ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"]),
   // word-break: full W3C keywords; dynamic fallback for `[…]`/`$var`/globals.
   ...makeStaticRules("word-break", constants.wordBreakValues),
   // line-break: `line-break:` — W3C `auto | loose | normal | strict | anywhere`; `[…]`/`$var`/globals via fallback.
   ...makeGlobalRules("line-break", constants.lineBreakValues),
   // white-space: `white-space:` (full name only). W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("white-space", constants.whiteSpaceValues),
+  makeGlobalValueRule(/^white-space:(.+)$/, "white-space", "white-space:[]"),
   // white-space-collapse: `white-space-collapse:` — W3C `collapse | discard | preserve | preserve-breaks | preserve-spaces | break-spaces`; `[…]`/`$var`/globals via fallback.
   ...makeGlobalRules("white-space-collapse", constants.whiteSpaceCollapseValues),
+  makeGlobalValueRule(/^white-space-collapse:(.+)$/, "white-space-collapse", ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"]),
   // white-space-trim: CSS Text L4 longhand; multi-keyword values use `[…]`.
   ...makeGlobalRules("white-space-trim", constants.whiteSpaceTrimValues),
+  makeGlobalValueRule(/^white-space-trim:(.+)$/, "white-space-trim", ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"]),
   // vertical-align: `vertical-align:`. W3C keywords + `<length>`/`<percentage>` (bare→rem); `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("vertical-align", constants.verticalAlignValues),
+  [/^vertical-align:(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
   // CSS Inline L3 baseline controls. `vertical-align:` is the shorthand; these longhands keep baseline selection, source, and shift explicit.
   ...makeGlobalRules("dominant-baseline", constants.dominantBaselineValues),
+  makeGlobalValueRule(/^dominant-baseline:(.+)$/, "dominant-baseline", ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"]),
   ...makeGlobalRules("baseline-source", constants.baselineSourceValues),
+  makeGlobalValueRule(/^baseline-source:(.+)$/, "baseline-source", ["baseline-source:(auto|first|last)"]),
   ...makeGlobalRules("alignment-baseline", constants.alignmentBaselineValues),
+  makeGlobalValueRule(/^alignment-baseline:(.+)$/, "alignment-baseline", ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"]),
   ...makeGlobalRules("baseline-shift", constants.baselineShiftValues),
+  [/^baseline-shift:(.+)$/, ([, s]) => ({ "baseline-shift": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["baseline-shift:(sub|super|top|center|bottom)", "baseline-shift:[]"] }],
   // CSS Inline L3 text-edge controls. Two-part `<text-edge>` values such as `cap alphabetic` use bracket syntax.
   ...makeGlobalRules("line-fit-edge", constants.lineFitEdgeValues),
   ...makeGlobalRules("text-box-trim", constants.textBoxTrimValues),
@@ -191,11 +204,6 @@ export const typography: Rule<Theme>[] = [
   makeGlobalValueRule(/^line-grid:(.+)$/, "line-grid", ["line-grid:match-parent", "line-grid:create", "line-grid:[]"]),
   makeGlobalValueRule(/^line-snap:(.+)$/, "line-snap", ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"]),
   [/^box-snap:(.+)$/, ([, s]) => ({ "box-snap": resolveBoxSnap(s) }), { autocomplete: ["box-snap:none", "box-snap:block-start", "box-snap:baseline", "box-snap:[]"] }],
-  makeGlobalValueRule(/^block-step:(.+)$/, "block-step", "block-step:[]"),
-  [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
-  makeGlobalValueRule(/^block-step-insert:(.+)$/, "block-step-insert", ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"]),
-  makeGlobalValueRule(/^block-step-align:(.+)$/, "block-step-align", ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"]),
-  makeGlobalValueRule(/^block-step-round:(.+)$/, "block-step-round", ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"]),
   [/^line-height-step:(.+)$/, ([, s]) => ({ "line-height-step": nonNegativeLength(s) }), { autocomplete: ["line-height-step:0", "line-height-step:6", "line-height-step:[]"] }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
@@ -214,14 +222,6 @@ export const typography: Rule<Theme>[] = [
   [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": resolveLinePadding(s) }), { autocomplete: "line-padding:<num>" }],
   makeGlobalValueRule(/^word-break:(.+)$/, "word-break", "word-break:[]"),
   makeGlobalValueRule(/^line-break:(.+)$/, "line-break", ["line-break:(auto|loose|normal|strict|anywhere)"]),
-  makeGlobalValueRule(/^white-space:(.+)$/, "white-space", "white-space:[]"),
-  makeGlobalValueRule(/^white-space-collapse:(.+)$/, "white-space-collapse", ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"]),
-  makeGlobalValueRule(/^white-space-trim:(.+)$/, "white-space-trim", ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"]),
-  [/^vertical-align:(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
-  makeGlobalValueRule(/^dominant-baseline:(.+)$/, "dominant-baseline", ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"]),
-  makeGlobalValueRule(/^baseline-source:(.+)$/, "baseline-source", ["baseline-source:(auto|first|last)"]),
-  makeGlobalValueRule(/^alignment-baseline:(.+)$/, "alignment-baseline", ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"]),
-  [/^baseline-shift:(.+)$/, ([, s]) => ({ "baseline-shift": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["baseline-shift:(sub|super|top|center|bottom)", "baseline-shift:[]"] }],
   makeGlobalValueRule(/^line-fit-edge:(.+)$/, "line-fit-edge", ["line-fit-edge:(leading|text|ideographic|ideographic-ink)", "line-fit-edge:[cap_alphabetic]"]),
   makeGlobalValueRule(/^text-box-trim:(.+)$/, "text-box-trim", ["text-box-trim:(none|trim-start|trim-end|trim-both)"]),
   makeGlobalValueRule(/^text-box-edge:(.+)$/, "text-box-edge", ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"]),
@@ -233,7 +233,7 @@ export const typography: Rule<Theme>[] = [
   makeGlobalValueRule(/^direction:(.+)$/, "direction", "direction:[]"),
   makeGlobalValueRule(/^unicode-bidi:(.+)$/, "unicode-bidi", ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"]),
   makeGlobalValueRule(/^hyphens:(.+)$/, "hyphens", "hyphens:[]"),
-  // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. CSS string values need quotes which `[…]` cannot emit (same limit as `font-feature`), so a custom hyphen glyph must come through a `$var`.
+  // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. Custom strings use quoted brackets such as `["‐"]` or a `$var`.
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
   // hyphenate limit properties: zone takes a length-percentage; chars/lines use non-negative integer grammar.
   [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],

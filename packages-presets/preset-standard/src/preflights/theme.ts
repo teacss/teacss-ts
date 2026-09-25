@@ -2,9 +2,9 @@ import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
 import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
-import { camelToKebab } from "@teacss/rule-helpers/value-resolvers";
 import { pairRegionSelector, regionScope, validateContextNames } from "../context";
 import { contextDependencyCSS } from "../context-dependencies";
+import { standardThemeVariableName } from "../helpers/theme";
 import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
 import type { PresetStandardOptions, Theme } from "../types";
 import { resetPreflightCSS } from "./reset";
@@ -56,8 +56,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
       const v = Array.isArray(value) ? value.join(",") : value;
       // `DEFAULT` is the un-suffixed base, compiled to the bare `--<group>`
       // variable (e.g. `--spacing`), not `--<group>-DEFAULT`.
-      const cssKey = camelToKebab(themeKey);
-      base[name === "DEFAULT" ? `--${cssKey}` : `--${cssKey}-${name}`] = v;
+      base[standardThemeVariableName(themeKey, name)] = v;
     }
   }
 
@@ -73,7 +72,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
       // is a documented `@custom` namespace, so a lone layer arrives unwrapped —
       // the sibling shadow scales above already guard the same way.
       const wrapped = (Array.isArray(layers) ? layers : [layers]).map((layer) => `drop-shadow(${layer})`).join(" ");
-      base[name === "DEFAULT" ? "--drop-shadow" : `--drop-shadow-${name}`] = wrapped;
+      base[standardThemeVariableName("dropShadow", name)] = wrapped;
     }
   }
 

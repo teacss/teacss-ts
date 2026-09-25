@@ -2,6 +2,7 @@
 import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
 import { presetStandard, type Theme } from "../src";
+import { defaultScalePages } from "./theme-browser-defaults";
 import { literalNamePages } from "./theme-browser-names";
 
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
@@ -176,6 +177,7 @@ const theme: Theme = {
   preflightRoot: [":root", ".app"],
 };
 const pages = await literalNamePages();
+for (const [path, html] of await defaultScalePages()) pages.set(path, html);
 for (const [path, preflight, aliases, minify] of [
   ["/", true, true, false],
   ["/on-demand", "on-demand", true, false],

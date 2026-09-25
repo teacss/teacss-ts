@@ -4,6 +4,7 @@ import { splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
 import type { Theme } from "../types";
 import { type DirectionKey, directionMap, directionMaximumComponents, directionSort, isDirectionKey } from "./mappings";
+import { standardThemeVariableName } from "./theme";
 
 type DirectionSizeResolver = (size: string, context: RuleContext<Theme>, direction: DirectionKey) => string | number | undefined;
 
@@ -29,7 +30,7 @@ export function resolveSpacingValue(size: string, theme: Theme, maximumComponent
   if (size.startsWith("-")) {
     const key = size.slice(1);
     if (getOwn(spacing, key) != null && resolveNumber(key) == null) {
-      return `calc(var(--spacing-${key}) * -1)`;
+      return `calc(var(${standardThemeVariableName("spacing", key)}) * -1)`;
     }
   }
 
@@ -41,7 +42,7 @@ export function resolveSpacingValue(size: string, theme: Theme, maximumComponent
   const v = resolveNumber(size, getOwn(spacing, size));
   if (v != null) {
     if (!Number.isNaN(v)) return v === 0 ? 0 : `calc(var(--spacing) * ${v})`;
-    return `var(--spacing-${size})`;
+    return `var(${standardThemeVariableName("spacing", size)})`;
   }
 
   const arbitrary = handler.bracket(size);

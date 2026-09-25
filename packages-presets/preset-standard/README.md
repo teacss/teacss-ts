@@ -195,6 +195,8 @@ only by their own prefix; application shortcuts have no cross-prefix footprint.
 Native shorthands are emitted before their component overrides. For example,
 `cn("border:[1px_solid_red]", "border-t-width:4")` retains both classes and
 produces a 4px top border. Reversing those arguments leaves only the shorthand.
+The same ordering covers place/gap/columns, text families and corner shapes;
+explicit display and overflow can override `line-clamp`'s corresponding declarations.
 
 ## Value and composition boundaries
 
@@ -202,6 +204,16 @@ produces a 4px top border. Reversing those arguments leaves only the shorthand.
   `border-a-width:[1px_2px]`; physical x/y and single-edge forms accept one.
 - `[…]` keeps structurally valid arbitrary CSS, including
   `animation-name:[var(--name)]`. It does not guarantee browser support.
+- Custom-variable values and `font-palette` use the shared structural checks;
+  failed bracket/variable decoding cannot fall back to unchecked raw CSS.
+- A configured `DEFAULT` key references its unsuffixed variable: `p:DEFAULT`
+  reads `--spacing`, including through negative spacing. Applications supply
+  these scale variables when preflight is disabled.
+- Named shadows follow the target's theme region and support local color overrides.
+  `shadow:$shadow-card` reads a complete raw variable without recoloring;
+  `box-shadow:[…]` replaces the whole composed surface.
+- Named animations quote their decoded CSS names to avoid shorthand keyword
+  ambiguity. Numeric zero iteration counts remain zero.
 - Bare background/mask sizes cannot be negative.
 - Border-spacing axis variables do not inherit into nested tables.
 - Gradient properties are registered on demand, retaining shared fallbacks

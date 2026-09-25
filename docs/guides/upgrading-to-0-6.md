@@ -202,6 +202,23 @@ Run `bun run verify` before following the
 [release procedure](maintaining.md#releases). A version commit and push do not
 publish npm packages or a VSIX.
 
+## Standard rule corrections
+
+- Remove malformed declaration values rather than relying on raw fallback after
+  failed bracket or variable decoding. Custom properties and `font-palette` now
+  share declaration-boundary validation.
+- Shorthand/component combinations follow canonical property order regardless
+  of value spelling. Review combinations that relied on a shorthand accidentally
+  resetting a retained child property, including `line-clamp` with display/overflow.
+- Named shadows now use the target's theme-region layer list. Keep color overrides
+  in `shadow-color` / `inset-shadow-color` / `text-shadow-color`; use explicit raw
+  variables for complete runtime shadow values.
+- Configured `DEFAULT` keys consistently reference unsuffixed scale variables.
+  If preflight is disabled, provide those variables; use arbitrary literals where
+  a fixed value is required. Do not define compensating `--*-DEFAULT` variables.
+- Keyword-like animation names now select their keyframes, and numeric
+  `iterations: 0` disables iterations as intended.
+
 ## Measured migration cost
 
 Reproduce with `bun packages-presets/preset-standard/bench/regions.bench.ts --serve`.

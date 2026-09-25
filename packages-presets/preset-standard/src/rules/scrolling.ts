@@ -115,10 +115,15 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 export const scrolling: Rule<Theme>[] = [
   ...makeGlobalRules("scroll-behavior", constants.scrollBehaviorValues),
   ...makeGlobalRules("overscroll-behavior", constants.overscrollBehaviorValues),
+  makeArbitraryValueRule(/^overscroll-behavior:(.+)$/, "overscroll-behavior", "overscroll-behavior:[]"),
   ...makeGlobalRules("overscroll-behavior-x", constants.overscrollBehaviorValues),
+  makeArbitraryValueRule(/^overscroll-behavior-x:(.+)$/, "overscroll-behavior-x", "overscroll-behavior-x:[]"),
   ...makeGlobalRules("overscroll-behavior-y", constants.overscrollBehaviorValues),
+  makeArbitraryValueRule(/^overscroll-behavior-y:(.+)$/, "overscroll-behavior-y", "overscroll-behavior-y:[]"),
   ...makeGlobalRules("overscroll-behavior-inline", constants.overscrollBehaviorValues),
+  makeArbitraryValueRule(/^overscroll-behavior-inline:(.+)$/, "overscroll-behavior-inline", "overscroll-behavior-inline:[]"),
   ...makeGlobalRules("overscroll-behavior-block", constants.overscrollBehaviorValues),
+  makeArbitraryValueRule(/^overscroll-behavior-block:(.+)$/, "overscroll-behavior-block", "overscroll-behavior-block:[]"),
   ...makeGlobalRules("scroll-snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
   ...makeGlobalRules("scroll-snap-align", constants.scrollSnapAlignValues),
   ...makeGlobalRules("scroll-snap-stop", constants.scrollSnapStopValues),
@@ -136,11 +141,6 @@ export const scrolling: Rule<Theme>[] = [
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums win first; CSS-wide keywords use exact dynamic rules).
   makeArbitraryValueRule(/^scroll-behavior:(.+)$/, "scroll-behavior", "scroll-behavior:[]"),
-  makeArbitraryValueRule(/^overscroll-behavior:(.+)$/, "overscroll-behavior", "overscroll-behavior:[]"),
-  makeArbitraryValueRule(/^overscroll-behavior-x:(.+)$/, "overscroll-behavior-x", "overscroll-behavior-x:[]"),
-  makeArbitraryValueRule(/^overscroll-behavior-y:(.+)$/, "overscroll-behavior-y", "overscroll-behavior-y:[]"),
-  makeArbitraryValueRule(/^overscroll-behavior-inline:(.+)$/, "overscroll-behavior-inline", "overscroll-behavior-inline:[]"),
-  makeArbitraryValueRule(/^overscroll-behavior-block:(.+)$/, "overscroll-behavior-block", "overscroll-behavior-block:[]"),
   makeArbitraryValueRule(/^scroll-snap-type:(.+)$/, "scroll-snap-type", "scroll-snap-type:[]"),
   makeArbitraryValueRule(/^scroll-snap-align:(.+)$/, "scroll-snap-align", "scroll-snap-align:[]"),
   makeArbitraryValueRule(/^scroll-snap-stop:(.+)$/, "scroll-snap-stop", "scroll-snap-stop:[]"),

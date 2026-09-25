@@ -34,7 +34,7 @@ describe("preset important option (force-all)", () => {
   });
 
   test("keeps generated keyframe bodies valid", async () => {
-    expect(await css("animation:spin", true)).toEqual("@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite !important;}");
+    expect(await css("animation:spin", true)).toEqual('@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s infinite !important;}');
   });
 
   test("keeps @property descriptors valid", async () => {

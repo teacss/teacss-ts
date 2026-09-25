@@ -1,10 +1,12 @@
-import type { CSSObject, CSSValueInput, DynamicMatcher, Rule, RuleContext } from "@teacss/core";
+import { type CSSObject, type CSSValueInput, type DynamicMatcher, type Rule, type RuleContext, symbols } from "@teacss/core";
 import { type CSSCustomPropertyName, defineProperty, getOwn, h } from "@teacss/rule-helpers";
 import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
 import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/rule-helpers/value-resolvers";
+import { pairRegionSelector, regionScope } from "../context";
+import { contextDependencyRules } from "../context-dependencies";
 import { colorHandler } from "../helpers";
-import type { Theme } from "../types";
+import type { PresetStandardOptions, Theme } from "../types";
 
 /**
  * Shadow & shadow-outline utilities: shadow / inset-shadow / text-shadow + shadow-outline-width / inset-shadow-outline-width.
@@ -54,7 +56,10 @@ function shadowColorHandler(property: string): DynamicMatcher<Theme> {
 
 function isShadowColorComponent(value: string): boolean {
   const functionName = value.match(/^([a-z][\w-]*)\(/i)?.[1].toLowerCase();
-  return (/^[a-z][\w-]*$/i.test(value) && value.toLowerCase() !== "inset") || (functionName !== "var" && functionName !== "env" && isCssColorValue(value));
+  // Configured templates need color recognition, not channel validation: a
+  // substitution can expand to several channels (e.g. rgb(var(--channels))).
+  const colorFunction = functionName != null && /^(?:alpha|color(?:-hdr|-interpolate|-layers|-mix)?|contrast-color|device-cmyk|hsla?|hwb|ictcp|jzazbz|jzczhz|lab|lch|light-dark|oklab|oklch|rgba?)$/.test(functionName);
+  return (/^[a-z][\w-]*$/i.test(value) && value.toLowerCase() !== "inset") || colorFunction || (functionName !== "var" && functionName !== "env" && isCssColorValue(value));
 }
 
 /** Defer a theme layer's optional color to the element where its color utility is defined. */
@@ -125,45 +130,75 @@ function shadowOutlineRules(): Rule<Theme>[] {
 // `text-shadow:` also accepts CSS-wide values because it owns the native property; composed box-shadow
 // slots reject them. NOT a color: a bare color value returns nothing —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
-function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: CSSCustomPropertyName | null, colorVar: CSSCustomPropertyName): DynamicMatcher<Theme> {
+function shadowRule(options: PresetStandardOptions, scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: CSSCustomPropertyName | null, colorVar: CSSCustomPropertyName): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
   const properties = layerVar == null ? [colorProperty] : [defineProperty(layerVar), colorProperty];
   return ([, value], { theme }: RuleContext<Theme>) => {
     const scale = getOwn(theme as unknown as Record<string, Record<string, string[] | string>>, scaleKey);
     const global = h.global(value);
-    if (global != null) return layerVar == null ? [{ [property]: global }, ...properties] : undefined;
-
+    if (global != null && layerVar != null) return;
     const escaped = h.bracket.cssvar(value);
-    if (escaped != null) {
-      if (layerVar != null && h.global(escaped) != null) return;
-      return [shadowDeclaration(property, layerVar, escaped), ...properties];
-    }
+    if (escaped != null && layerVar != null && h.global(escaped) != null) return;
 
     // Opacity belongs to the explicit *-shadow-color: utilities, not a size token.
-    if (value.includes("/")) return;
+    const raw = global ?? escaped;
+    if (raw == null && value.includes("/")) return;
+    const layers = raw == null ? getOwn(scale, value) : undefined;
+    if (raw == null && !layers) return;
+    const base = raw ?? themedShadowValue(layers!, colorVar);
 
-    const layers = getOwn(scale, value);
-    if (layers) return [shadowDeclaration(property, layerVar, themedShadowValue(layers, colorVar)), ...properties];
+    const variants = getOwn(theme, "themes") ?? {};
+    const names = Object.keys(variants);
+    const active = Object.values(variants).some((variant) => Object.keys(getOwn(variant, scaleKey) ?? {}).length > 0);
+    if (!active) return [shadowDeclaration(property, layerVar, base), ...properties];
+
+    // All branches use identical partitions to preserve cascade. Read the live
+    // theme here: Core also supports in-place theme changes between generations.
+    const modes = [...new Set(["dark", "light", getOwn(theme, "defaultMode") ?? "light", ...Object.keys(getOwn(theme, "modes") ?? {}), ...Object.values(variants).flatMap((variant) => Object.keys(getOwn(variant, "modes") ?? {}))])];
+    const scopes: [string | null, string][] = [null, ...names].map((name) => [name, regionScope([null, ...modes].map((mode) => pairRegionSelector(name, mode, names, modes, options.modeSelectors)).join(","), options.modeSelectors, true)]);
+
+    return [
+      // Keep the native composer unscoped so full box-shadow and outline rules
+      // retain their existing order/specificity relative to composed slots.
+      ...(layerVar == null ? [] : [{ "box-shadow": BOX_SHADOW }]),
+      ...scopes.map(([name, scope]): CSSValueInput => {
+        const themed = name == null ? undefined : getOwn(getOwn(getOwn(theme, "themes"), name), scaleKey);
+        const override = raw == null ? getOwn(themed, value) : undefined;
+        return {
+          [symbols.parent]: scope,
+          // Appended after conditions: the final target can read an ancestor
+          // outside its region, while the scope still limits the styled element.
+          [symbols.selector]: (selector: string) => `${selector}:where(:scope,*)`,
+          [layerVar ?? property]: override ? themedShadowValue(override, colorVar) : base,
+        };
+      }),
+      ...properties,
+      ...contextDependencyRules(options, theme),
+    ];
   };
 }
 
-export const shadows: Rule<Theme>[] = [
-  // ── shadow / inset-shadow (independent layer vars, composed) ──────────────────
-  // `shadow:` / `inset-shadow:` take the shadow
-  // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
-  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
-  [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
-  [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
+export function createShadowRules(options: PresetStandardOptions): Rule<Theme>[] {
+  return [
+    // ── shadow / inset-shadow (independent layer vars, composed) ──────────────────
+    // `shadow:` / `inset-shadow:` take the shadow
+    // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
+    [/^shadow:(.+)$/, shadowRule(options, "shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
+    [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
+    [/^inset-shadow:(.+)$/, shadowRule(options, "insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
+    [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
-  // Complete box-shadow surface. Theme-looking bare values stay unmatched so
-  // they cannot be confused with the composed shadow slots.
-  [/^box-shadow:(.+)$/, ([, value]) => ({ "box-shadow": h.bracket.cssvar.global(value) }), { autocomplete: ["box-shadow:[]", "box-shadow:<cssvar>"] }],
+    // Complete box-shadow surface. Theme-looking bare values stay unmatched so
+    // they cannot be confused with the composed shadow slots.
+    [/^box-shadow:(.+)$/, ([, value]) => ({ "box-shadow": h.bracket.cssvar.global(value) }), { autocomplete: ["box-shadow:[]", "box-shadow:<cssvar>"] }],
 
-  // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
-  ...shadowOutlineRules(),
+    // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
+    ...shadowOutlineRules(),
 
-  // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
-  [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$textShadow", "text-shadow:[]"] }],
-  [/^text-shadow-color:(.+)$/, shadowColorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
-];
+    // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
+    [/^text-shadow:(.+)$/, shadowRule(options, "textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$textShadow", "text-shadow:[]"] }],
+    [/^text-shadow-color:(.+)$/, shadowColorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
+  ];
+}
+
+export const shadows: Rule<Theme>[] = createShadowRules({});

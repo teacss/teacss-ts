@@ -10,6 +10,9 @@ arbitrary CSS, variables, and CSS-wide keywords; see [value syntax](syntax.md#to
 
 Numeric spacing scales `--spacing`: `p:4` emits `calc(var(--spacing) * 4)`.
 Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
+`p:DEFAULT` reads `var(--spacing)`. Other scales with a configured `DEFAULT`
+also use their unsuffixed variable. Supply these variables yourself when
+preflight is disabled; use brackets for a fixed literal value.
 
 The default named scales are:
 

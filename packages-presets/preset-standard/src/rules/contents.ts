@@ -46,8 +46,7 @@ export const contents: Rule<Theme>[] = [
   ...makeGlobalRules("marker-side", constants.markerSideValues),
   // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
   ...makeStaticRules("content", constants.contentValues),
-  // quotes: W3C `none | auto | [<string> <string>]+`. `none`/`auto` enums direct. Custom quote-pair strings need
-  // quotes which `[…]` cannot emit (same limit as `content`/`font-feature`), so a pair list (e.g. `"«" "»"`) must come through a `$var`.
+  // quotes: W3C `none | auto | [<string> <string>]+`. Custom pairs use `["«"_"»"]` or `$var`.
   ...makeGlobalRules("quotes", constants.quotesValues),
 
   // Generated content / paged media. Complex `<content-list>` values use `[…]`;

@@ -6,415 +6,415 @@
     },
     {
       "class": "animation:spin",
-      "css": "animation:spin 1s infinite;"
+      "css": "animation:\"spin\" 1s infinite;"
     },
     {
       "class": "animation:ping",
-      "css": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite;"
+      "css": "animation:\"ping\" 1s cubic-bezier(0,0,.2,1) infinite;"
     },
     {
       "class": "animation:pulse",
-      "css": "animation:pulse 2s cubic-bezier(0.4,0,.6,1) infinite;"
+      "css": "animation:\"pulse\" 2s cubic-bezier(0.4,0,.6,1) infinite;"
     },
     {
       "class": "animation:bounce",
-      "css": "animation:bounce 1s infinite;"
+      "css": "animation:\"bounce\" 1s infinite;"
     },
     {
       "class": "animation:bounce-alt",
-      "css": "animation:bounce-alt 1s infinite;"
+      "css": "animation:\"bounce-alt\" 1s infinite;"
     },
     {
       "class": "animation:flash",
-      "css": "animation:flash 1s;"
+      "css": "animation:\"flash\" 1s;"
     },
     {
       "class": "animation:pulse-alt",
-      "css": "animation:pulse-alt 1s ease-in-out infinite;"
+      "css": "animation:\"pulse-alt\" 1s ease-in-out infinite;"
     },
     {
       "class": "animation:rubber-band",
-      "css": "animation:rubber-band 1s;"
+      "css": "animation:\"rubber-band\" 1s;"
     },
     {
       "class": "animation:shake-x",
-      "css": "animation:shake-x 1s;"
+      "css": "animation:\"shake-x\" 1s;"
     },
     {
       "class": "animation:shake-y",
-      "css": "animation:shake-y 1s;"
+      "css": "animation:\"shake-y\" 1s;"
     },
     {
       "class": "animation:head-shake",
-      "css": "animation:head-shake 1s ease-in-out;"
+      "css": "animation:\"head-shake\" 1s ease-in-out;"
     },
     {
       "class": "animation:swing",
-      "css": "animation:swing 1s;"
+      "css": "animation:\"swing\" 1s;"
     },
     {
       "class": "animation:tada",
-      "css": "animation:tada 1s;"
+      "css": "animation:\"tada\" 1s;"
     },
     {
       "class": "animation:wobble",
-      "css": "animation:wobble 1s;"
+      "css": "animation:\"wobble\" 1s;"
     },
     {
       "class": "animation:jello",
-      "css": "animation:jello 1s;"
+      "css": "animation:\"jello\" 1s;"
     },
     {
       "class": "animation:heart-beat",
-      "css": "animation:heart-beat 1.3s ease-in-out;"
+      "css": "animation:\"heart-beat\" 1.3s ease-in-out;"
     },
     {
       "class": "animation:hinge",
-      "css": "animation:hinge 2s;"
+      "css": "animation:\"hinge\" 2s;"
     },
     {
       "class": "animation:jack-in-the-box",
-      "css": "animation:jack-in-the-box 1s;"
+      "css": "animation:\"jack-in-the-box\" 1s;"
     },
     {
       "class": "animation:light-speed-in-left",
-      "css": "animation:light-speed-in-left 1s ease-out;"
+      "css": "animation:\"light-speed-in-left\" 1s ease-out;"
     },
     {
       "class": "animation:light-speed-in-right",
-      "css": "animation:light-speed-in-right 1s ease-out;"
+      "css": "animation:\"light-speed-in-right\" 1s ease-out;"
     },
     {
       "class": "animation:light-speed-out-left",
-      "css": "animation:light-speed-out-left 1s ease-in;"
+      "css": "animation:\"light-speed-out-left\" 1s ease-in;"
     },
     {
       "class": "animation:light-speed-out-right",
-      "css": "animation:light-speed-out-right 1s ease-in;"
+      "css": "animation:\"light-speed-out-right\" 1s ease-in;"
     },
     {
       "class": "animation:flip",
-      "css": "animation:flip 1s;"
+      "css": "animation:\"flip\" 1s;"
     },
     {
       "class": "animation:flip-in-x",
-      "css": "animation:flip-in-x 1s;"
+      "css": "animation:\"flip-in-x\" 1s;"
     },
     {
       "class": "animation:flip-in-y",
-      "css": "animation:flip-in-y 1s;"
+      "css": "animation:\"flip-in-y\" 1s;"
     },
     {
       "class": "animation:flip-out-x",
-      "css": "animation:flip-out-x 0.75s;"
+      "css": "animation:\"flip-out-x\" 0.75s;"
     },
     {
       "class": "animation:flip-out-y",
-      "css": "animation:flip-out-y 0.75s;"
+      "css": "animation:\"flip-out-y\" 0.75s;"
     },
     {
       "class": "animation:rotate-in",
-      "css": "animation:rotate-in 1s;"
+      "css": "animation:\"rotate-in\" 1s;"
     },
     {
       "class": "animation:rotate-in-down-left",
-      "css": "animation:rotate-in-down-left 1s;"
+      "css": "animation:\"rotate-in-down-left\" 1s;"
     },
     {
       "class": "animation:rotate-in-down-right",
-      "css": "animation:rotate-in-down-right 1s;"
+      "css": "animation:\"rotate-in-down-right\" 1s;"
     },
     {
       "class": "animation:rotate-in-up-left",
-      "css": "animation:rotate-in-up-left 1s;"
+      "css": "animation:\"rotate-in-up-left\" 1s;"
     },
     {
       "class": "animation:rotate-in-up-right",
-      "css": "animation:rotate-in-up-right 1s;"
+      "css": "animation:\"rotate-in-up-right\" 1s;"
     },
     {
       "class": "animation:rotate-out",
-      "css": "animation:rotate-out 1s;"
+      "css": "animation:\"rotate-out\" 1s;"
     },
     {
       "class": "animation:rotate-out-down-left",
-      "css": "animation:rotate-out-down-left 1s;"
+      "css": "animation:\"rotate-out-down-left\" 1s;"
     },
     {
       "class": "animation:rotate-out-down-right",
-      "css": "animation:rotate-out-down-right 1s;"
+      "css": "animation:\"rotate-out-down-right\" 1s;"
     },
     {
       "class": "animation:rotate-out-up-left",
-      "css": "animation:rotate-out-up-left 1s;"
+      "css": "animation:\"rotate-out-up-left\" 1s;"
     },
     {
       "class": "animation:rotate-out-up-right",
-      "css": "animation:rotate-out-up-right 1s;"
+      "css": "animation:\"rotate-out-up-right\" 1s;"
     },
     {
       "class": "animation:roll-in",
-      "css": "animation:roll-in 1s;"
+      "css": "animation:\"roll-in\" 1s;"
     },
     {
       "class": "animation:roll-out",
-      "css": "animation:roll-out 1s;"
+      "css": "animation:\"roll-out\" 1s;"
     },
     {
       "class": "animation:zoom-in",
-      "css": "animation:zoom-in 1s;"
+      "css": "animation:\"zoom-in\" 1s;"
     },
     {
       "class": "animation:zoom-in-down",
-      "css": "animation:zoom-in-down 1s;"
+      "css": "animation:\"zoom-in-down\" 1s;"
     },
     {
       "class": "animation:zoom-in-left",
-      "css": "animation:zoom-in-left 1s;"
+      "css": "animation:\"zoom-in-left\" 1s;"
     },
     {
       "class": "animation:zoom-in-right",
-      "css": "animation:zoom-in-right 1s;"
+      "css": "animation:\"zoom-in-right\" 1s;"
     },
     {
       "class": "animation:zoom-in-up",
-      "css": "animation:zoom-in-up 1s;"
+      "css": "animation:\"zoom-in-up\" 1s;"
     },
     {
       "class": "animation:zoom-out",
-      "css": "animation:zoom-out 1s;"
+      "css": "animation:\"zoom-out\" 1s;"
     },
     {
       "class": "animation:zoom-out-down",
-      "css": "animation:zoom-out-down 1s;"
+      "css": "animation:\"zoom-out-down\" 1s;"
     },
     {
       "class": "animation:zoom-out-left",
-      "css": "animation:zoom-out-left 1s;"
+      "css": "animation:\"zoom-out-left\" 1s;"
     },
     {
       "class": "animation:zoom-out-right",
-      "css": "animation:zoom-out-right 1s;"
+      "css": "animation:\"zoom-out-right\" 1s;"
     },
     {
       "class": "animation:zoom-out-up",
-      "css": "animation:zoom-out-up 1s;"
+      "css": "animation:\"zoom-out-up\" 1s;"
     },
     {
       "class": "animation:bounce-in",
-      "css": "animation:bounce-in 0.75s;"
+      "css": "animation:\"bounce-in\" 0.75s;"
     },
     {
       "class": "animation:bounce-in-down",
-      "css": "animation:bounce-in-down 1s;"
+      "css": "animation:\"bounce-in-down\" 1s;"
     },
     {
       "class": "animation:bounce-in-left",
-      "css": "animation:bounce-in-left 1s;"
+      "css": "animation:\"bounce-in-left\" 1s;"
     },
     {
       "class": "animation:bounce-in-right",
-      "css": "animation:bounce-in-right 1s;"
+      "css": "animation:\"bounce-in-right\" 1s;"
     },
     {
       "class": "animation:bounce-in-up",
-      "css": "animation:bounce-in-up 1s;"
+      "css": "animation:\"bounce-in-up\" 1s;"
     },
     {
       "class": "animation:bounce-out",
-      "css": "animation:bounce-out 0.75s;"
+      "css": "animation:\"bounce-out\" 0.75s;"
     },
     {
       "class": "animation:bounce-out-down",
-      "css": "animation:bounce-out-down 1s;"
+      "css": "animation:\"bounce-out-down\" 1s;"
     },
     {
       "class": "animation:bounce-out-left",
-      "css": "animation:bounce-out-left 1s;"
+      "css": "animation:\"bounce-out-left\" 1s;"
     },
     {
       "class": "animation:bounce-out-right",
-      "css": "animation:bounce-out-right 1s;"
+      "css": "animation:\"bounce-out-right\" 1s;"
     },
     {
       "class": "animation:bounce-out-up",
-      "css": "animation:bounce-out-up 1s;"
+      "css": "animation:\"bounce-out-up\" 1s;"
     },
     {
       "class": "animation:slide-in-down",
-      "css": "animation:slide-in-down 1s;"
+      "css": "animation:\"slide-in-down\" 1s;"
     },
     {
       "class": "animation:slide-in-left",
-      "css": "animation:slide-in-left 1s;"
+      "css": "animation:\"slide-in-left\" 1s;"
     },
     {
       "class": "animation:slide-in-right",
-      "css": "animation:slide-in-right 1s;"
+      "css": "animation:\"slide-in-right\" 1s;"
     },
     {
       "class": "animation:slide-in-up",
-      "css": "animation:slide-in-up 1s;"
+      "css": "animation:\"slide-in-up\" 1s;"
     },
     {
       "class": "animation:slide-out-down",
-      "css": "animation:slide-out-down 1s;"
+      "css": "animation:\"slide-out-down\" 1s;"
     },
     {
       "class": "animation:slide-out-left",
-      "css": "animation:slide-out-left 1s;"
+      "css": "animation:\"slide-out-left\" 1s;"
     },
     {
       "class": "animation:slide-out-right",
-      "css": "animation:slide-out-right 1s;"
+      "css": "animation:\"slide-out-right\" 1s;"
     },
     {
       "class": "animation:slide-out-up",
-      "css": "animation:slide-out-up 1s;"
+      "css": "animation:\"slide-out-up\" 1s;"
     },
     {
       "class": "animation:fade-in",
-      "css": "animation:fade-in 1s;"
+      "css": "animation:\"fade-in\" 1s;"
     },
     {
       "class": "animation:fade-in-down",
-      "css": "animation:fade-in-down 1s;"
+      "css": "animation:\"fade-in-down\" 1s;"
     },
     {
       "class": "animation:fade-in-down-big",
-      "css": "animation:fade-in-down-big 1s;"
+      "css": "animation:\"fade-in-down-big\" 1s;"
     },
     {
       "class": "animation:fade-in-left",
-      "css": "animation:fade-in-left 1s;"
+      "css": "animation:\"fade-in-left\" 1s;"
     },
     {
       "class": "animation:fade-in-left-big",
-      "css": "animation:fade-in-left-big 1s;"
+      "css": "animation:\"fade-in-left-big\" 1s;"
     },
     {
       "class": "animation:fade-in-right",
-      "css": "animation:fade-in-right 1s;"
+      "css": "animation:\"fade-in-right\" 1s;"
     },
     {
       "class": "animation:fade-in-right-big",
-      "css": "animation:fade-in-right-big 1s;"
+      "css": "animation:\"fade-in-right-big\" 1s;"
     },
     {
       "class": "animation:fade-in-up",
-      "css": "animation:fade-in-up 1s;"
+      "css": "animation:\"fade-in-up\" 1s;"
     },
     {
       "class": "animation:fade-in-up-big",
-      "css": "animation:fade-in-up-big 1s;"
+      "css": "animation:\"fade-in-up-big\" 1s;"
     },
     {
       "class": "animation:fade-in-top-left",
-      "css": "animation:fade-in-top-left 1s;"
+      "css": "animation:\"fade-in-top-left\" 1s;"
     },
     {
       "class": "animation:fade-in-top-right",
-      "css": "animation:fade-in-top-right 1s;"
+      "css": "animation:\"fade-in-top-right\" 1s;"
     },
     {
       "class": "animation:fade-in-bottom-left",
-      "css": "animation:fade-in-bottom-left 1s;"
+      "css": "animation:\"fade-in-bottom-left\" 1s;"
     },
     {
       "class": "animation:fade-in-bottom-right",
-      "css": "animation:fade-in-bottom-right 1s;"
+      "css": "animation:\"fade-in-bottom-right\" 1s;"
     },
     {
       "class": "animation:fade-out",
-      "css": "animation:fade-out 1s;"
+      "css": "animation:\"fade-out\" 1s;"
     },
     {
       "class": "animation:fade-out-down",
-      "css": "animation:fade-out-down 1s;"
+      "css": "animation:\"fade-out-down\" 1s;"
     },
     {
       "class": "animation:fade-out-down-big",
-      "css": "animation:fade-out-down-big 1s;"
+      "css": "animation:\"fade-out-down-big\" 1s;"
     },
     {
       "class": "animation:fade-out-left",
-      "css": "animation:fade-out-left 1s;"
+      "css": "animation:\"fade-out-left\" 1s;"
     },
     {
       "class": "animation:fade-out-left-big",
-      "css": "animation:fade-out-left-big 1s;"
+      "css": "animation:\"fade-out-left-big\" 1s;"
     },
     {
       "class": "animation:fade-out-right",
-      "css": "animation:fade-out-right 1s;"
+      "css": "animation:\"fade-out-right\" 1s;"
     },
     {
       "class": "animation:fade-out-right-big",
-      "css": "animation:fade-out-right-big 1s;"
+      "css": "animation:\"fade-out-right-big\" 1s;"
     },
     {
       "class": "animation:fade-out-up",
-      "css": "animation:fade-out-up 1s;"
+      "css": "animation:\"fade-out-up\" 1s;"
     },
     {
       "class": "animation:fade-out-up-big",
-      "css": "animation:fade-out-up-big 1s;"
+      "css": "animation:\"fade-out-up-big\" 1s;"
     },
     {
       "class": "animation:fade-out-top-left",
-      "css": "animation:fade-out-top-left 1s;"
+      "css": "animation:\"fade-out-top-left\" 1s;"
     },
     {
       "class": "animation:fade-out-top-right",
-      "css": "animation:fade-out-top-right 1s;"
+      "css": "animation:\"fade-out-top-right\" 1s;"
     },
     {
       "class": "animation:fade-out-bottom-left",
-      "css": "animation:fade-out-bottom-left 1s;"
+      "css": "animation:\"fade-out-bottom-left\" 1s;"
     },
     {
       "class": "animation:fade-out-bottom-right",
-      "css": "animation:fade-out-bottom-right 1s;"
+      "css": "animation:\"fade-out-bottom-right\" 1s;"
     },
     {
       "class": "animation:back-in-up",
-      "css": "animation:back-in-up 1s;"
+      "css": "animation:\"back-in-up\" 1s;"
     },
     {
       "class": "animation:back-in-down",
-      "css": "animation:back-in-down 1s;"
+      "css": "animation:\"back-in-down\" 1s;"
     },
     {
       "class": "animation:back-in-right",
-      "css": "animation:back-in-right 1s;"
+      "css": "animation:\"back-in-right\" 1s;"
     },
     {
       "class": "animation:back-in-left",
-      "css": "animation:back-in-left 1s;"
+      "css": "animation:\"back-in-left\" 1s;"
     },
     {
       "class": "animation:back-out-up",
-      "css": "animation:back-out-up 1s;"
+      "css": "animation:\"back-out-up\" 1s;"
     },
     {
       "class": "animation:back-out-down",
-      "css": "animation:back-out-down 1s;"
+      "css": "animation:\"back-out-down\" 1s;"
     },
     {
       "class": "animation:back-out-right",
-      "css": "animation:back-out-right 1s;"
+      "css": "animation:\"back-out-right\" 1s;"
     },
     {
       "class": "animation:back-out-left",
-      "css": "animation:back-out-left 1s;"
+      "css": "animation:\"back-out-left\" 1s;"
     },
     {
       "class": "animation:spinner",
-      "css": "animation:spinner 1s;"
+      "css": "animation:\"spinner\" 1s;"
     },
     {
       "class": "animation:skeleton",
-      "css": "animation:skeleton 1000ms ease-in-out infinite alternate-reverse;"
+      "css": "animation:\"skeleton\" 1000ms ease-in-out infinite alternate-reverse;"
     },
     {
       "class": "animation:[fade-in_1s_ease-in]",

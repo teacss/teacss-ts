@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
+import { decodeCssIdentifier, getOwn, h, makeGlobalRules } from "@teacss/rule-helpers";
 import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, simpleCssLengthPercentageRe, splitTopLevelCommas, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveKeywordList, resolveNonnegativeTime, resolveTime } from "@teacss/rule-helpers/value-resolvers";
 import * as constants from "../constants";
@@ -25,7 +25,7 @@ function resolveAnimation(animation: Theme["animation"], name: string) {
   const timingFns = getOwn(animation, "timingFns");
   const iterations = getOwn(animation, "iterations");
   // `<name> <duration> <timing> <iteration-count>`. Duration defaults to `1s` (so it actually runs); timing/iterations omitted if unset.
-  const shorthand = [name, getOwn(durations, name) ?? "1s", getOwn(timingFns, name), getOwn(iterations, name)].filter(Boolean).join(" ");
+  const shorthand = [quoteAnimationName(name), getOwn(durations, name) ?? "1s", getOwn(timingFns, name), getOwn(iterations, name)].filter((value) => value != null && value !== "").join(" ");
   return { shorthand, keyframes: body };
 }
 
@@ -111,7 +111,13 @@ function resolveAnimationTimeline(value: string): string | undefined {
 }
 
 function isKeyframesName(value: string): boolean {
-  return value.toLowerCase() !== "none" && h.customIdent(value) != null;
+  return decodeCssIdentifier(value).toLowerCase() !== "none" && h.customIdent(value) != null;
+}
+
+function quoteAnimationName(value: string): string {
+  const name = decodeCssIdentifier(value);
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: CSS strings must escape control characters.
+  return `"${name.replace(/[\0-\x1f\x7f"\\]/g, (character) => (character === "\0" ? "�" : character === '"' || character === "\\" ? `\\${character}` : `\\${character.charCodeAt(0).toString(16)} `))}"`;
 }
 
 function resolveAnimationName(value: string): string | undefined {

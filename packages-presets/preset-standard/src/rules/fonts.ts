@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
-import { cssNumberRe, cssPercentageRe, inferNumericFunction, isCssAngleValue, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
+import { h, isBareDashedIdentifier, makeGlobalRules, makeGlobalValueRule, makeStaticRules } from "@teacss/rule-helpers";
+import { cssNumberRe, inferNumericFunction, isCssLengthPercentageValue, isNegativeNumericLiteral, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import * as constants from "../constants";
 import { resolveStandardThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -20,7 +20,6 @@ const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-const _fontSizeAdjustMetrics = new Set(["cap-height", "ch-width", "ex-height", "ic-height", "ic-width"]);
 
 function resolveFontSize(value: string, theme: Theme): string | number | undefined {
   const themed = resolveStandardThemeVariable(theme, "fontSize", value);
@@ -60,25 +59,7 @@ function resolveFontStretch(value: string): string | undefined {
   const stretchArbitrary = h.bracket(value);
   // Raw escape hatch: structural checks plus the single-value budget.
   if (stretchArbitrary != null) return splitTopLevelWhitespace(stretchArbitrary).length === 1 ? stretchArbitrary : undefined;
-  const candidate = h.global(value);
-  if (candidate == null || h.global(candidate) != null) return candidate;
-  if (splitTopLevelWhitespace(candidate).length !== 1) return;
-  if (cssPercentageRe.test(candidate)) return Number.parseFloat(candidate) >= 0 ? candidate : undefined;
-  const type = inferNumericFunction(candidate, new Set());
-  return type === "percentage" || type === "unknown" ? candidate : undefined;
-}
-
-function _angleWithinObliqueRange(value: string): boolean {
-  if (!isCssAngleValue(value)) return false;
-  // Same literal shape as `cssAngleRe` (including e-notation) with the number
-  // captured; a non-match here is a substitution (var()/calc()) whose angle is
-  // resolved later, so the range cannot be checked statically.
-  const match = /^([+-]?(?:\d+|\d*\.\d+)(?:e[+-]?\d+)?)(deg|grad|rad|turn)$/i.exec(value);
-  if (match == null) return true;
-  const amount = Number(match[1]);
-  const unit = match[2].toLowerCase();
-  const degrees = unit === "grad" ? amount * 0.9 : unit === "rad" ? (amount * 180) / Math.PI : unit === "turn" ? amount * 360 : amount;
-  return degrees >= -90 && degrees <= 90;
+  return h.global(value);
 }
 
 function resolveFontStyle(value: string): string | undefined {
@@ -107,14 +88,10 @@ function resolveFontSizeAdjust(value: string): string | undefined {
 function resolveFontPalette(value: string): string | undefined {
   const indirect = h.cssvar.global(value);
   if (indirect != null) return indirect;
-  if (!value.startsWith("[") || !value.endsWith("]")) return;
-  // Raw escape hatch: structural checks plus the single-value budget. A lone
-  // dashed ident stays the literal palette name (the property's own grammar),
-  // so decode the bracket without the var() shorthand.
-  const candidate = value
-    .slice(1, -1)
-    .replace(/(^|[^\\])_/g, "$1 ")
-    .replace(/\\_/g, "_");
+  const decoded = h.bracket(value);
+  if (decoded == null) return;
+  // Only unwrap a var() that the shared decoder added for a literal palette name.
+  const candidate = isBareDashedIdentifier(value.slice(1, -1)) ? decoded.slice(4, -1) : decoded;
   return splitTopLevelWhitespace(candidate).length === 1 ? candidate : undefined;
 }
 

@@ -49,25 +49,6 @@ function resolvePositiveInteger(value: string): string | undefined {
 }
 
 export const publishing: Rule<Theme>[] = [
-  // Multicol longhands: count is a positive integer, width/height are non-negative lengths
-  // (bare numbers use px), and fill/wrap are keyword enums.
-  ...makeGlobalRules("column-count", constants.columnCountValues),
-  ...makeGlobalRules("column-height", constants.columnHeightValues),
-  ...makeGlobalRules("column-width", constants.columnWidthValues),
-  ...makeGlobalRules("column-fill", constants.columnFillValues),
-  ...makeGlobalRules("column-wrap", constants.columnWrapValues),
-  // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
-  ...makeGlobalRules("column-span", constants.columnSpanValues),
-  ...makeGlobalRules("break-before", constants.breakBeforeValues, { escapeHatch: true }),
-  ...makeGlobalRules("break-after", constants.breakAfterValues, { escapeHatch: true }),
-  ...makeGlobalRules("break-inside", constants.breakInsideValues, { escapeHatch: true }),
-  ...makeGlobalRules("box-decoration-break", constants.boxDecorationValues, { escapeHatch: true }),
-  ...makeGlobalRules("page", constants.pageValues),
-  ...makeGlobalRules("bookmark-level", constants.bookmarkLevelValues),
-  ...makeGlobalRules("bookmark-state", constants.bookmarkStateValues),
-  ...makeGlobalRules("running", constants.runningValues),
-  ...makeGlobalRules("footnote-display", constants.footnoteDisplayValues),
-  ...makeGlobalRules("footnote-policy", constants.footnotePolicyValues),
   // columns: a column count, container key (`3c` → var(--container-3c)),
   // `auto`, or an arbitrary / css-var shorthand. Arbitrary values include
   // Multicol L2's optional `/ <column-height>` segment.
@@ -79,12 +60,31 @@ export const publishing: Rule<Theme>[] = [
     },
     { autocomplete: ["columns:auto", "columns:$container", "columns:<integer>"] },
   ],
+  // Multicol longhands: count is a positive integer, width/height are non-negative lengths
+  // (bare numbers use px), and fill/wrap are keyword enums.
+  ...makeGlobalRules("column-count", constants.columnCountValues),
   [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
+  ...makeGlobalRules("column-height", constants.columnHeightValues),
   [/^column-height:(.+)$/, ([, v], { theme }) => ({ "column-height": resolveColumnLength(v, theme) }), { autocomplete: ["column-height:auto", "column-height:<length>"] }],
+  ...makeGlobalRules("column-width", constants.columnWidthValues),
   [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnLength(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
+  ...makeGlobalRules("column-fill", constants.columnFillValues),
   makeGlobalValueRule(/^column-fill:(.+)$/, "column-fill", ["column-fill:balance", "column-fill:auto"]),
+  ...makeGlobalRules("column-wrap", constants.columnWrapValues),
   makeGlobalValueRule(/^column-wrap:(.+)$/, "column-wrap", ["column-wrap:auto", "column-wrap:nowrap", "column-wrap:wrap"]),
+  // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
+  ...makeGlobalRules("column-span", constants.columnSpanValues),
   makeGlobalValueRule(/^column-span:(.+)$/, "column-span", "column-span:[]"),
+  ...makeGlobalRules("break-before", constants.breakBeforeValues, { escapeHatch: true }),
+  ...makeGlobalRules("break-after", constants.breakAfterValues, { escapeHatch: true }),
+  ...makeGlobalRules("break-inside", constants.breakInsideValues, { escapeHatch: true }),
+  ...makeGlobalRules("box-decoration-break", constants.boxDecorationValues, { escapeHatch: true }),
+  ...makeGlobalRules("page", constants.pageValues),
+  ...makeGlobalRules("bookmark-level", constants.bookmarkLevelValues),
+  ...makeGlobalRules("bookmark-state", constants.bookmarkStateValues),
+  ...makeGlobalRules("running", constants.runningValues),
+  ...makeGlobalRules("footnote-display", constants.footnoteDisplayValues),
+  ...makeGlobalRules("footnote-policy", constants.footnotePolicyValues),
   [
     /^page:(.+)$/,
     ([, v]) => {

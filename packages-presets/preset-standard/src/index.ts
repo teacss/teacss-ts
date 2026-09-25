@@ -3,7 +3,7 @@ import { definePreset } from "@teacss/core";
 import { validateContextNames } from "./context";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
-import { rules } from "./rules";
+import { rulesForOptions } from "./rules";
 import { shorthands } from "./shorthands";
 import { theme } from "./themes";
 import transformerCompileClass from "./transformers/compile-class";
@@ -61,7 +61,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
 
   const preset: Preset<object> = {
     name: "@teacss/preset-standard",
-    rules,
+    rules: rulesForOptions(resolvedOptions),
     blocklist: [blocksCommaCssVarFallback],
     theme,
     variants: variants(resolvedOptions),

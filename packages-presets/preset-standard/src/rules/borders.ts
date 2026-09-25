@@ -45,7 +45,6 @@ for (const suffix of radiusConflictKeys) {
 }
 const CORNER_SIDE_KEYS = ["t", "r", "b", "l", "s", "e", "u", "n"] as const;
 const CORNER_KEYS = ["tl", "tr", "br", "bl", "ss", "se", "es", "ee"] as const;
-const CORNER_STATIC_KEYS = [...CORNER_SIDE_KEYS, ...CORNER_KEYS] as const;
 const SUPERELLIPSE_FUNCTION_RE = /^superellipse\((?:-?(?:\d+(?:\.\d+)?|\.\d+)|-?infinity)\)$/;
 const borderStyleValues: ReadonlySet<string> = new Set(constants.borderStyleValues);
 const borderImageRepeatValues: ReadonlySet<string> = new Set(constants.borderImageRepeatValues);
@@ -227,9 +226,9 @@ function cornerValue(value: string, theme: Theme): string | number | undefined {
   return radiusValue(value, theme) ?? cornerShapeValue(value);
 }
 
-function cornerStaticRules(suffix = ""): Rule<Theme>[] {
-  const rules = makeGlobalRules(`corner${suffix}`, constants.cornerShapeValues);
-  for (const key of CORNER_STATIC_KEYS) {
+function cornerStaticRules(keys: readonly string[], suffix = ""): Rule<Theme>[] {
+  const rules: Rule<Theme>[] = [];
+  for (const key of keys) {
     rules.push(...makeGlobalRules(`corner-${key}${suffix}`, constants.cornerShapeValues, { property: `${CORNER_PROPERTY_BY_KEY[key]}${suffix}` }));
   }
   return rules;
@@ -359,8 +358,6 @@ export const borders: Rule<Theme>[] = [
   // `border-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
   ...makeGlobalRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeGlobalRules("border-shape", constants.borderShapeValues),
-  ...cornerStaticRules("-shape"),
-  ...cornerStaticRules(),
 
   [
     /^border(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?-color:(.+)$/,
@@ -376,9 +373,8 @@ export const borders: Rule<Theme>[] = [
   // Direct W3C property prefixes. Multi-value shorthand syntax uses `[...]` so spaces
   // stay explicit in TeaCSS class tokens; single shape keywords and superellipse() pass directly.
   makeGlobalValueRule(/^border-shape:(.+)$/, "border-shape", "border-shape:[circle(50%)]"),
-  [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:<cssvar>"] }],
-  cornerShapeRule(/^corner-(t|r|b|l|s|e|u|n)-shape:(.+)$/, "corner-(t|r|b|l|s|e|u|n)-shape:<cssvar>"),
-  cornerShapeRule(/^corner-(tl|tr|br|bl|ss|se|es|ee)-shape:(.+)$/, "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:<cssvar>"),
+  // Complete corners precede shape/radius overrides; each scope includes its exact rules.
+  ...makeGlobalRules("corner", constants.cornerShapeValues),
   [
     /^corner:(.+)$/,
     ([, value]: string[], { theme }: RuleContext<Theme>) => {
@@ -387,8 +383,17 @@ export const borders: Rule<Theme>[] = [
     },
     { autocomplete: ["corner:$radius", "corner:[]"] },
   ],
+  ...cornerStaticRules(CORNER_SIDE_KEYS),
   cornerValueRule(/^corner-(t|r|b|l|s|e|u|n):(.+)$/, "corner-(t|r|b|l|s|e|u|n):[]"),
+  ...cornerStaticRules(CORNER_KEYS),
   cornerValueRule(/^corner-(tl|tr|br|bl|ss|se|es|ee):(.+)$/, "corner-(tl|tr|br|bl|ss|se|es|ee):[]"),
+
+  ...makeGlobalRules("corner-shape", constants.cornerShapeValues),
+  [/^corner-shape:(.+)$/, ([, value]) => propertyDeclaration("corner-shape", cornerShapeValue(value)), { autocomplete: ["corner-shape:[]", "corner-shape:<cssvar>"] }],
+  ...cornerStaticRules(CORNER_SIDE_KEYS, "-shape"),
+  cornerShapeRule(/^corner-(t|r|b|l|s|e|u|n)-shape:(.+)$/, "corner-(t|r|b|l|s|e|u|n)-shape:<cssvar>"),
+  ...cornerStaticRules(CORNER_KEYS, "-shape"),
+  cornerShapeRule(/^corner-(tl|tr|br|bl|ss|se|es|ee)-shape:(.+)$/, "corner-(tl|tr|br|bl|ss|se|es|ee)-shape:<cssvar>"),
 
   // ── rd — no bare `rd`, no legacy `radius-*` or `rounded-*` aliases ─────────
   // Side tokens emit the two browser-supported corner longhands they own;

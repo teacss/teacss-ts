@@ -343,12 +343,18 @@ describe("font palette, language override, and emoji variant", () => {
   assertRule("font-palette:light", ".font-palette\\:light{font-palette:light;}");
   assertRule("font-palette:dark", ".font-palette\\:dark{font-palette:dark;}");
   assertRule("font-palette:[--brand]", ".font-palette\\:\\[--brand\\]{font-palette:--brand;}");
+  assertRule("font-palette:[--brand_palette]", ".font-palette\\:\\[--brand_palette\\]{font-palette:--brand_palette;}");
+  assertRule("font-palette:[var(--brand_palette)]", ".font-palette\\:\\[var\\(--brand_palette\\)\\]{font-palette:var(--brand_palette);}");
+  assertRule(String.raw`font-palette:[--\31_23]`, String.raw`.font-palette\:\[--\\31_23\]{font-palette:--\31 23;}`);
+  assertRule("font-palette:[x;display:none]", "");
+  assertRule("font-palette:[x}body{color:red]", "");
+  assertRule('font-palette:[plain"oops]', "");
   assertRule("font-palette:[palette-mix(in_oklab,normal_40%,dark)]", ".font-palette\\:\\[palette-mix\\(in_oklab\\,normal_40\\%\\,dark\\)\\]{font-palette:palette-mix(in oklab,normal 40%,dark);}");
   assertRule("font-palette:$palette", ".font-palette\\:\\$palette{font-palette:var(--palette);}");
   assertRule("font-palette:inherit", ".font-palette\\:inherit{font-palette:inherit;}");
   assertRule("font-palette:brand", "");
   assertRule("font-palette:[foo]", ".font-palette\\:\\[foo\\]{font-palette:foo;}");
-  assertRule("font-palette:[--brand_foo]", "");
+  assertRule("font-palette:[--brand_foo]", ".font-palette\\:\\[--brand_foo\\]{font-palette:--brand_foo;}");
 
   assertRule("font-variant-emoji:normal", ".font-variant-emoji\\:normal{font-variant-emoji:normal;}");
   assertRule("font-variant-emoji:text", ".font-variant-emoji\\:text{font-variant-emoji:text;}");
