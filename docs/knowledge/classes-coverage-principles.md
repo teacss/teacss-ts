@@ -45,13 +45,12 @@ pair edges.
 | Whole-property switch | `filter:none` versus `blur:2` | A direct property value and a composer compete for an output surface. |
 | Activation/reset | `g-5:none` versus gradient stop fields | Enabling a stop and writing its color/position are different effects. |
 | Multiple active sources | `mask-g-linear:on` plus `mask-g-radial:on` | Both generated layers can survive; raw `mask-image` switches the source. |
-| Semantic exclusivity | canonical icon shapes | A shared family can represent user intent beyond a CSS property name. |
-| Opaque input | `icon:carbon-sun` plus noncanonical `icon:carbon` | An opaque token survives except for an identical raw duplicate. |
+| Same-prefix replacement | `icon:carbon-sun` plus `icon:carbon` | The later icon wins at equal importance, even if its value produces no CSS. |
 
 The engine compares equal **ordered** condition sequences. Unknown declarations
-merge by prefix; bare names use a separate identity. Canonical icons have one
-fixed family, while other icon shapes are opaque. There is no external merger
-protocol or dynamic resolver configuration.
+merge by prefix; bare names use a separate identity. Every `icon:value` follows
+the same prefix-based replacement, without value-shape or existence checks.
+There is no external merger protocol or dynamic resolver configuration.
 
 ## Establish the semantic target first
 
@@ -210,7 +209,7 @@ Use a small reference evaluator before replacing the optimized engine:
 
 1. Normalize class values and groups without semantic deletion.
 2. Classify each occurrence into scope, priority, effects, and family operations.
-   Keep vocabulary in presets and opaque handling explicit.
+   Keep vocabulary ownership and invalid-value handling explicit.
 3. Evaluate reset/activation boundaries and composer dependencies in sequence.
 4. For independent effects, compute surviving writers and joint coverage;
    retain an occurrence while any effective contribution remains.
@@ -252,7 +251,7 @@ the future spec as well; shape-only classification cannot prove value validity.
 | Sequence identity | Duplicate barriers at different positions; components before and after each boundary. |
 | Final normalization | Test idempotence `M(M(x)) = M(x)` for the supported built-in policies; repeat-call determinism does not establish it. |
 | Partition behavior | Keep both nested counterexamples above; require equivalence only for the state/API contract that actually supports it. |
-| Unknown input | Bare classes, colon-shaped unknowns, invalid values, opaque icon shapes, and external shortcuts. |
+| Unknown input | Bare classes, colon-shaped unknowns, invalid values including icons, and external shortcuts. |
 | Recipe behavior | Preserve raw fragments, order of base/variant/compound/caller inputs, and shared classes-module identity. |
 | Optimization equivalence | Reference evaluator versus generated graph and every cache mode; original occurrence order and repeated calls. |
 
@@ -285,8 +284,8 @@ the reference semantics and compatibility decisions are clear.
   [gradient rules](../../packages-presets/preset-standard/src/rules/gradients.ts),
   and [spacing tests](../../packages-presets/preset-standard/src/rules/spacing.test.ts)
   establish effects beyond token names and input order.
-- [Icon syntax](../../packages-presets/preset-icons/src/syntax.ts) owns canonical
-  value shapes; the fixed engine handles opaque occurrences.
+- [Icon syntax](../../packages-presets/preset-icons/src/syntax.ts) validates value
+  shapes for CSS generation; classes merges the `icon` prefix without consulting it.
 - [Recipes](../../packages-engine/classes/src/recipe.ts) retain fragments through
   one final merge; the [facade](../../packages-integrations/teacss/src/index.ts)
   re-exports the same runtime and module registry.

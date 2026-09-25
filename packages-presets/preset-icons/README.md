@@ -57,10 +57,14 @@ Import the fixed Standard + Icons merger from `@teacss/classes` or `teacss`:
 import { cn } from "@teacss/classes";
 
 cn("icon:lucide-check", "icon:lucide-x"); // "icon:lucide-x"
+cn("icon:bad icon:other icon:bad"); // "icon:bad"
 ```
 
-Merging validates only the canonical value shape, without checking whether the
-icon exists. Canonical icons share one conflict family; bare `icon` and
-noncanonical `icon:*` tokens only deduplicate identical raw spellings.
+All `icon:value` declarations share one conflict identity, without validating
+the value or checking whether the icon exists. With identical ordered conditions
+and importance, the last declaration wins. An important icon wins over ordinary
+icons under the same conditions. Bare `icon` has a separate keyword identity.
+CSS generation still requires a supported icon name; an invalid merge winner
+emits no icon CSS.
 
 Pre-1.0. Output follows the bundled Iconify datasets.

@@ -495,11 +495,13 @@ continue contributing their deletion edges. Both scans query before registering
 an occurrence and keep blocked states separate from expanded adjacency rows.
 
 Bare utility names carry no Standard footprints. Theme/mode selection belongs
-to DOM attributes. Canonical icon value shapes share one descriptor without an
-existence lookup; bare `icon` and noncanonical `icon:*` tokens deduplicate only
-identical full raw occurrences. Application shortcuts and custom rule prefixes
-do not acquire cross-prefix knowledge. Invalid winners are not replaced by
-an earlier value that happens to generate valid CSS.
+to DOM attributes. All `icon:value` declarations merge by the `icon` prefix,
+without validating value shape or icon existence. Under identical ordered
+conditions, the last icon of equal importance wins; an important icon wins over
+ordinary icons. `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`.
+Bare `icon` uses a separate keyword identity. Application shortcuts and custom
+rule prefixes do not acquire cross-prefix knowledge. Invalid winners are not
+replaced by an earlier value that happens to generate valid CSS.
 
 #### Bounded caches and composition
 

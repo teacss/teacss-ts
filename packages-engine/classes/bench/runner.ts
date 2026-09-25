@@ -9,6 +9,7 @@ interface Job {
   pair: number;
   reverse: boolean;
   quick: boolean;
+  historical?: boolean;
   scenarios?: string[];
   iterations?: Record<string, number>;
 }
@@ -29,7 +30,8 @@ function median(values: number[]): number {
 
 if (job.phase === "check") {
   const outputs: unknown[] = [];
-  for (const [input, expected] of expectedMerges) {
+  for (const [input, current, historical = current] of expectedMerges) {
+    const expected = job.historical ? historical : current;
     const actual = runtime.cn(input);
     if (actual !== expected) throw new Error(`Fixture mismatch: ${JSON.stringify({ input, expected, actual })}`);
     outputs.push(actual);

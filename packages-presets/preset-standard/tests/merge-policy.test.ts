@@ -1,9 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { equalRows, finalizerFlags, iconId, iconValuePattern, importantRows, prefixes, rows } from "../../../packages-engine/classes/src/generated/merge-policy";
+import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "../../../packages-engine/classes/src/generated/merge-policy";
 import { compiledPairVerdict, compileMergePolicy, runtimeMergePolicy } from "../../../scripts/lib/merge-policy";
-import { isCanonicalIconValue } from "../../preset-icons/src/syntax";
 import { standardMergeDescriptors, standardPairVerdict } from "../src/merge-policy";
 import fixture from "./fixtures/merge-policy-baseline.json";
 
@@ -48,7 +47,6 @@ describe("fixed merge policy", () => {
     expect(importantRows).toEqual([...policy.importantRows]);
     expect(rows).toEqual(policy.rows.map((row) => [...row]));
     expect([...finalizerFlags]).toEqual([...policy.finalizerFlags]);
-    expect(prefixes[iconId]).toBe("icon");
     expect(rows[0]).toEqual([]);
     expect(new Set(rows.map((row) => JSON.stringify(row))).size).toBe(rows.length);
     for (let id = 0; id < prefixes.length; id++) {
@@ -66,7 +64,7 @@ describe("fixed merge policy", () => {
       expect(fullPolicy.finalizerFlags[id]).toBe(0);
       expect(fullPolicy.rows.some((row) => row.includes(id))).toBe(false);
     }
-    expect(ids.has("icon")).toBe(true);
+    expect(ids.has("icon")).toBe(false);
   });
 
   test("generated decoding creates own array slots during module initialization", () => {
@@ -101,7 +99,6 @@ if (count !== ${prefixes.length}) throw new Error("Incomplete descriptor initial
     assertPair("border-image!", "border-g", "none");
     assertPair("filter", "blur!", "none");
     assertPair("mask-g-linear", "mask-g-radial", "none");
-    assertPair("icon", "icon!", "earlier");
   });
 
   test("enumeration accepts only the baseline gradient and mask spellings", () => {
@@ -124,11 +121,6 @@ if (count !== ${prefixes.length}) throw new Error("Incomplete descriptor initial
     expect(flag("shadow-outline-width")).toBe(8);
     expect(flag("transform")).toBe(0);
     expect([...finalizerFlags].filter(Boolean)).toHaveLength(29);
-  });
-
-  test("generated canonical icon syntax has one pure source of truth", () => {
-    const pattern = new RegExp(iconValuePattern);
-    for (const value of ["lucide-x", "lucide-arrow-left", "collection_name-icon_1", "lucide-x?mask", "lucide-x?bg", "lucide-x?auto", "bad", "lucide-x?other", "-x", "lucide-x\n", "lucide-", ""]) expect(pattern.test(value)).toBe(isCanonicalIconValue(value));
   });
 
   test("manifest hashes the complete emitted data", () => {

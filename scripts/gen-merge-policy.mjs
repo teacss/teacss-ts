@@ -3,11 +3,10 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { iconValuePattern } from "../packages-presets/preset-icons/src/syntax.ts";
 import { compileMergePolicy, runtimeMergePolicy } from "./lib/merge-policy.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const inputs = ["packages-presets/preset-standard/src/merge-policy.ts", "packages-presets/preset-standard/src/helpers/mappings.ts", "packages-presets/preset-icons/src/syntax.ts", "scripts/lib/merge-policy.ts", "scripts/gen-merge-policy.mjs"];
+const inputs = ["packages-presets/preset-standard/src/merge-policy.ts", "packages-presets/preset-standard/src/helpers/mappings.ts", "scripts/lib/merge-policy.ts", "scripts/gen-merge-policy.mjs"];
 const fullPolicy = compileMergePolicy();
 const policy = runtimeMergePolicy(fullPolicy);
 const numbers = (values) => values.map((value) => value.toString(36)).join(",");
@@ -53,8 +52,6 @@ function decodePrefixes(value: string): string[] {
 }
 
 export const prefixes = decodePrefixes(${JSON.stringify(frontCodedPrefixes)});
-export const iconId = ${policy.iconId};
-export const iconValuePattern = ${JSON.stringify(iconValuePattern)};
 function decodeRows(patternData: string, equalData: string, importantData: string) {
   const patterns = patternData.split("|").map((data) => {
     let previous = 0;

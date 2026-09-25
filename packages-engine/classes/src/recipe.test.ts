@@ -1961,6 +1961,13 @@ describe("recipe composition", () => {
 });
 
 describe("recipe fixed-engine fragments", () => {
+  it("merges icon overrides across prepared definitions, variants and caller input", () => {
+    const icon = testReciper({ className: "icon:bad", variants: { active: { true: "icon:other" } } });
+    expect(icon({ active: true, className: "icon:bad" })).toEqual("icon:bad");
+    expect(icon({ active: true, className: "{icon:lucide-check;icon:bad}" })).toEqual("icon:bad");
+    expect(icon({ active: true, className: "icon:bad! icon:last" })).toEqual("icon:bad!");
+  });
+
   it("prepares definition fragments once and keeps introspection free of internal metadata", () => {
     const prepared: string[] = [];
     const define = createRecipeRuntime({

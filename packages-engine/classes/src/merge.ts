@@ -1,13 +1,12 @@
 /** Fixed Standard / Icons merging. Build-time policy owns every pair verdict. */
 import { expandClassGroups, parseClassToken, splitClassTokens } from "@teacss/core";
 import { StringCache, TupleCache } from "./cache";
-import { equalRows, finalizerFlags, iconValuePattern, importantRows, prefixes, rows } from "./generated/merge-policy";
+import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "./generated/merge-policy";
 import { appendOwnArrayValue, type ClassValue, type Merger, normalizeInput, toClassString } from "./input";
 
 export type { ClassDict, ClassValue, Merger } from "./input";
 
 const ids = new Map(prefixes.map((prefix, id) => [prefix, id]));
-const canonicalIcon = new RegExp(iconValuePattern);
 const unsafeFragment = /[{}[\]()\\'"\x60]|\/\*/;
 const stateCount = prefixes.length * 2;
 const MAX_SCRATCH = 4096;
@@ -49,14 +48,13 @@ function conditionKey(conditions: readonly string[]): string {
 function classify(raw: string): Token {
   const parsed = parseClassToken(raw);
   const prefix = parsed.property ?? parsed.body;
-  const opaque = prefix === "icon" && (parsed.keyword || !canonicalIcon.test(parsed.value!));
-  const id = opaque ? -2 : parsed.keyword ? -1 : (ids.get(prefix) ?? -1);
+  const id = parsed.keyword ? -1 : (ids.get(prefix) ?? -1);
   return {
     raw,
     id,
     important: +parsed.important,
     condition: conditionKey(parsed.conditions),
-    identity: opaque ? raw : id < 0 ? (parsed.keyword ? "k" : "d") + prefix : "",
+    identity: id < 0 ? (parsed.keyword ? "k" : "d") + prefix : "",
     family: id >= 0 ? finalizerFlags[id] : 0,
   };
 }
@@ -150,7 +148,6 @@ export function createRuntime(options: RuntimeOptions = {}) {
           else if (components[family] && barriers[family] < 0) barriers[family] = index;
         }
         let unknown: Map<string, number> | undefined;
-        let opaque: Map<string, number> | undefined;
         for (let position = 0; position < length; position++) {
           const index = indices ? indices[position] : position;
           const token = tokens[index];
@@ -158,10 +155,10 @@ export function createRuntime(options: RuntimeOptions = {}) {
           if (family && (index <= barriers[family] || (token.family & 1 && !token.important && components[family]))) {
             dropped[index] = 2;
           } else if (token.id < 0) {
-            const winners = token.id === -2 ? (opaque ??= new Map()) : (unknown ??= new Map());
+            const winners = (unknown ??= new Map());
             const previous = winners.get(token.identity);
             if (previous !== undefined) {
-              if (token.id !== -2 && tokens[previous].important && !token.important) {
+              if (tokens[previous].important && !token.important) {
                 dropped[index] = 1;
                 continue;
               }

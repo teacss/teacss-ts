@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { BASELINE_COMMIT, CACHE_MODES, cacheOptions } from "../packages-engine/classes/bench/adapters.ts";
 import { CORPUS_SEED, CORPUS_VERSION, scenarios, shuffled } from "../packages-engine/classes/bench/corpus.ts";
+import { ACCEPTED_SEMANTIC_DELTA, compareHistoricalOutputs } from "../packages-engine/classes/bench/equivalence.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const arguments_ = process.argv.slice(2);
@@ -211,9 +212,10 @@ const report = {
     os: `${platform()} ${release()}`,
     cpu: cpus()[0]?.model,
     corpusVersion: CORPUS_VERSION,
+    acceptedSemanticDelta: selfBaseline ? null : ACCEPTED_SEMANTIC_DELTA,
     seed: `0x${CORPUS_SEED.toString(16)}`,
     corpusHash: hash(readFileSync(join(root, "packages-engine/classes/bench/corpus.ts"))),
-    harnessHash: hash(["scripts/bench-classes.mjs", "packages-engine/classes/bench/runner.ts", "packages-engine/classes/bench/adapters.ts", "packages-engine/classes/bench/measurement-manifest.json"].map((path) => readFileSync(join(root, path), "utf8")).join("\0")),
+    harnessHash: hash(["scripts/bench-classes.mjs", "packages-engine/classes/bench/runner.ts", "packages-engine/classes/bench/adapters.ts", "packages-engine/classes/bench/equivalence.ts", "packages-engine/classes/bench/measurement-manifest.json"].map((path) => readFileSync(join(root, path), "utf8")).join("\0")),
     runtimeEnvironmentHash: hash(
       JSON.stringify(
         Object.fromEntries(
@@ -329,7 +331,8 @@ writeFileSync(runnerPath, new Uint8Array(await runner.outputs[0].arrayBuffer()))
 let jobSequence = 0;
 function run(runtime, artifact, phase, pair = 0, iterations, reverse = false, scenarioIds = selectedScenarios.map((scenario) => scenario.id)) {
   const jobPath = join(work, `job-${jobSequence++}.json`);
-  writeFileSync(jobPath, JSON.stringify({ artifact: artifact.url, phase, pair, iterations, reverse, quick, scenarios: scenarioIds }));
+  const historical = artifact.path === baselineBundles.both.path || artifact.path === baselineOff.path;
+  writeFileSync(jobPath, JSON.stringify({ artifact: artifact.url, phase, pair, iterations, reverse, quick, historical, scenarios: scenarioIds }));
   const args = runtime === "node" && phase === "memory" ? ["--expose-gc", runnerPath, jobPath] : [runnerPath, jobPath];
   return JSON.parse(command(runtime, args, work, true));
 }
@@ -346,11 +349,22 @@ for (const runtime of runtimes) {
   const expected = run(runtime, baselineBundles.both, "check");
   const expectedOff = run(runtime, baselineOff, "check");
   if (JSON.stringify(expected.outputs) !== JSON.stringify(expectedOff.outputs)) throw new Error("Historical default/cache:false outputs differ");
+  const historicalPath = join(runOutput, `historical-${runtime}-outputs.json`);
+  const historicalBytes = `${JSON.stringify(expected.outputs, null, 2)}\n`;
+  writeFileSync(historicalPath, historicalBytes);
+  runtimeReport.historical = {
+    path: historicalPath,
+    sha256: hash(historicalBytes),
+    outputHash: hash(JSON.stringify(expected.outputs)),
+    acceptedSemanticDelta: selfBaseline ? null : ACCEPTED_SEMANTIC_DELTA,
+    deltas: [],
+  };
   for (const mode of modes) {
     const actual = run(runtime, currentAdapters[mode], "check");
-    const mismatch = actual.outputs.findIndex((value, index) => JSON.stringify(value) !== JSON.stringify(expected.outputs[index]));
-    runtimeReport.equivalence[mode] = { count: expected.outputs.length, equal: mismatch < 0 && actual.outputs.length === expected.outputs.length, outputHash: hash(JSON.stringify(actual.outputs)) };
-    if (!runtimeReport.equivalence[mode].equal) throw new Error(`${runtime}/${mode} output mismatch at ${mismatch}: ${JSON.stringify({ expected: expected.outputs[mismatch], actual: actual.outputs[mismatch] })}`);
+    const comparison = compareHistoricalOutputs(expected.outputs, actual.outputs, !selfBaseline);
+    runtimeReport.historical.deltas = comparison.deltas;
+    runtimeReport.equivalence[mode] = { count: expected.outputs.length, equal: comparison.equal, acceptedDeltaCount: comparison.deltas.length, outputHash: hash(JSON.stringify(actual.outputs)) };
+    if (!comparison.equal) throw new Error(`${runtime}/${mode} output mismatch at ${comparison.mismatch}: ${JSON.stringify({ historical: expected.outputs[comparison.mismatch], expected: comparison.expected[comparison.mismatch], actual: actual.outputs[comparison.mismatch] })}`);
     if (checkOnly) {
       console.log(`[classes benchmark] ${runtime}/${mode}: exhaustive pair equivalence`);
       runtimeReport.equivalence[mode].pairs = JSON.parse(command(runtime, [join(root, "scripts/lib/check-classes-pairs.mjs"), mode === "all-off" ? baselineOff.path : baselineBundles.both.path, currentAdapters[mode].path], root, true));
@@ -509,7 +523,7 @@ if (sourceCandidate && !checkOnly) report.failures.push("--source-candidate requ
 if (arguments_.includes("--skip-build") && !checkOnly) report.failures.push("--skip-build requires a fresh published-artifact acceptance run");
 if (!checkOnly && Object.values(report.runtimes).some((value) => Object.values(value.modes).some((data) => !data.summary || scenarios.some(({ id }) => !data.summary[id])))) report.failures.push("Full acceptance requires the complete frozen scenario matrix");
 if (!checkOnly && !selfBaseline && ["bun", "node"].some((runtime) => CACHE_MODES.some((mode) => !report.runtimes[runtime]?.modes[mode]?.complete))) report.failures.push("Full acceptance requires Bun and Node and all five cache modes");
-report.status = report.failures.length ? (report.failures.some((failure) => /inconclusive|smoke|requires/.test(failure)) ? "inconclusive" : "failed") : checkOnly ? "equivalent" : selfBaseline ? "self-baseline-passed" : "passed";
+report.status = report.failures.length ? (report.failures.some((failure) => /inconclusive|smoke|requires/.test(failure)) ? "inconclusive" : "failed") : checkOnly ? (selfBaseline ? "equivalent" : "equivalent-with-approved-icon-delta") : selfBaseline ? "self-baseline-passed" : "passed";
 save();
 console.log(`[classes benchmark] ${report.status}: ${reportPath}`);
 for (const failure of report.failures) console.error(`- ${failure}`);

@@ -1,8 +1,9 @@
 # Upgrade to the fixed Classes engine
 
-This is a breaking runtime API migration after 0.6.0. The fixed engine keeps the
-previous default `teacss.cn` / `teacss.recipe` behavior; it does not promise the
-same output for removed generic, Standard-only, Icons-only, or custom mergers.
+This is a breaking runtime API migration after 0.6.0. The fixed engine retains
+the default Standard merge policy and merges every `icon:value` declaration by
+prefix, including unsupported icon values. It does not promise the same output
+for removed generic, Standard-only, Icons-only, or custom mergers.
 An actual release must use a new shared minor version. This guide does not
 publish packages or change the repository version.
 
@@ -17,7 +18,7 @@ import { cn, recipe, omitAttributes } from "teacss";
 | --- | --- |
 | `createMerger` | Import fixed `cn`; remove conflicts, plugins, overlap, and cache options. |
 | `createReciper({ merge })` | Import fixed `recipe`; remove external merger injection. |
-| `@teacss/preset-standard/merge` | Import unified `cn`; canonical icon conflicts now apply too. |
+| `@teacss/preset-standard/merge` | Import unified `cn`; all `icon:value` conflicts now apply too. |
 | `@teacss/preset-icons/merge` | Import unified `cn`; Standard cross-prefix/composite conflicts now apply too. |
 | `pluginStandard`, `pluginIcon`, `createStandardMerger`, `StandardMergerOptions` | Remove preset-merger composition and its configuration. |
 | `MERGE_OPAQUE`, `MergerProtocolError` | Remove plugin protocol dependencies and error-name/code checks. |
@@ -46,8 +47,11 @@ tests; copying `.config` cannot create a valid parent.
   fragments. Nested `cn` calls can lose information required by later tokens.
 - Keep raw condition order and consistent language-tag case. Matching CSS
   conditions do not automatically imply equivalent merge identities.
-- Noncanonical icon strings remain opaque; unknown declarations merge by prefix.
-  Standard classification still accepts invalid CSS values by prefix shape.
+- All `icon:value` declarations now merge by prefix, including invalid or
+  unsupported values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`.
+  The same ordered-condition and importance rules apply; bare `icon` stays a
+  separate keyword. Unknown declarations and Standard classification also accept
+  invalid values by prefix shape. CSS generation still validates icon names.
 - Arrays, dictionaries, and templates still execute own getter/Proxy reads.
   User exceptions propagate unchanged. Invalid input lengths now throw ordinary
   `TypeError` with `[TeaCSS classes]` messages, rather than the removed protocol
@@ -57,8 +61,7 @@ tests; copying `.config` cannot create a valid parent.
 
 ## Maintainer checks
 
-Regenerate fixed policy after changing its Standard authoring source or Icons
-syntax:
+Regenerate fixed policy after changing its authoring policy or compiler:
 
 ```sh
 bun run gen:merge
@@ -72,9 +75,12 @@ bun run verify
 
 The tracked pair fixture is derived from baseline
 `39a1d8d2cc8fec9971051a3fd06924d72f29d1e6`; normal verification uses it offline.
-`bench:classes --check-equivalence` also compares against an isolated historical
-build. Use the complete benchmark command for performance acceptance; cache-hit
-numbers alone do not establish cold-merge or bundle-size improvements.
+`bench:classes --check-equivalence` preserves the isolated historical build
+and its raw output, then applies a check-only projection for the approved icon
+declaration and keyword semantics. Unrelated outputs and the finite canonical
+pair matrix must remain identical. Use the complete benchmark command for
+performance acceptance; cache-hit numbers alone do not establish cold-merge or
+bundle-size improvements.
 
 See the [current runtime contract](../proposals/v00-teacss.md#runtime-classes)
 for supported behavior and [maintaining](maintaining.md) for release procedures.

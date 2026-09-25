@@ -60,8 +60,9 @@ describe("teacss meta-package", () => {
     expect(typeof cn).toEqual("function");
     expect(cn("p:4 d:flex", "p:8")).toEqual("d:flex p:8"); // pre-bound to the standard table
     expect(cn("icon:carbon-sun", "icon:carbon-moon")).toEqual("icon:carbon-moon");
-    expect(cn("icon:carbon-sun", "icon:test:tea")).toEqual("icon:carbon-sun icon:test:tea");
-    expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:carbon-sun icon:test-tea?bogus");
+    expect(cn("icon:carbon-sun", "icon:test:tea")).toEqual("icon:test:tea");
+    expect(cn("icon:carbon-sun", "icon:test-tea?bogus")).toEqual("icon:test-tea?bogus");
+    expect(cn("icon:bad icon:other icon:bad")).toEqual("icon:bad");
   });
 
   it("the default entry exposes recipes using the fixed Standard and Icons kernel", () => {
@@ -219,13 +220,13 @@ describe("teacss meta-package", () => {
 
   it("keeps the cached singleton and uncached fixed kernel equivalent", () => {
     const input = "p:4 icon:carbon-sun icon:test:tea p:8 icon:carbon-moon";
-    expect(cn(input)).toEqual("icon:test:tea p:8 icon:carbon-moon");
+    expect(cn(input)).toEqual("p:8 icon:carbon-moon");
     expect(cn(input)).toEqual(uncachedUnifiedCn(input));
     expect(cn(input)).toEqual(classesCn(input));
     expect(cn(input)).toEqual(cn(input));
   });
 
-  it("keeps tagged templates, groups, conditions, importance, and opaque duplicates equivalent", () => {
+  it("keeps tagged templates, groups, conditions, importance, and icon declarations equivalent", () => {
     const override = "p:8 icon:carbon-moon";
     expect(cn`p:4 icon:carbon-sun ${override}`).toEqual("p:8 icon:carbon-moon");
     expect(cn("{p:4;icon:carbon-sun}@dark", "{p:8;icon:carbon-moon}@dark")).toEqual("p:8@dark icon:carbon-moon@dark");

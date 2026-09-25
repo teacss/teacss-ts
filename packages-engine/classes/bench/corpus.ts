@@ -1,5 +1,5 @@
-/** Frozen workload definitions for the fixed-engine rewrite (schema 1). */
-export const CORPUS_VERSION = 1;
+/** Frozen workloads; schema 2 accepts the all-values icon merge contract. */
+export const CORPUS_VERSION = 2;
 export const CORPUS_SEED = 0x5eed1234;
 export const COLD_INPUT_COUNT = 32_768;
 
@@ -33,12 +33,12 @@ const profiles = {
   normal: ["p", "p-x", "m", "m-y", "font-size", "font-weight", "border-width", "border-color"],
   conditions: ["p@hover", "p-x@focus", "m!", "m-y@hover@focus", "font-size@lang-zh-HK", "font-weight@lang-zh-hk", "border-width!@hover", "border-color@group-hover"],
   composite: ["filter!", "brightness", "blur!", "transform!", "rotate-x", "skew-x!", "box-shadow", "shadow!", "scrollbar-color", "scrollbar-thumb!", "g-1", "g-1-color", "mask-g-linear-1", "mask-g-linear-1-color", "border-image", "border"],
-  mixed: ["p", "custom", "icon", "icon-opaque", "display", "d", "scale-x!", "scale", "token", "border-spacing", "border-spacing-x!", "font-size"],
+  mixed: ["p", "custom", "icon", "icon-invalid", "display", "d", "scale-x!", "scale", "token", "border-spacing", "border-spacing-x!", "font-size"],
 } as const;
 
 function token(shape: string, value: number): string {
   if (shape === "icon") return `icon:lucide-${value}`;
-  if (shape === "icon-opaque") return `icon:bad${value}`;
+  if (shape === "icon-invalid") return `icon:bad${value}`;
   if (shape === "token") return `shortcut${value}`;
   const suffix = shape.search(/[!@]/);
   return suffix < 0 ? `${shape}:${value}` : `${shape.slice(0, suffix)}:${value}${shape.slice(suffix)}`;
@@ -181,7 +181,8 @@ export const scenarios: readonly Scenario[] = [
   ...recipeScenarios(),
 ];
 
-export const expectedMerges: readonly (readonly [string, string])[] = [
+/** Optional third value preserves the pinned historical implementation's output. */
+export const expectedMerges: readonly (readonly [input: string, current: string, historical?: string])[] = [
   ["p-x:2 p:4", "p:4"],
   ["p:4 p-x:2", "p:4 p-x:2"],
   ["p:2 p-x:4!", "p:2 p-x:4!"],
@@ -201,8 +202,11 @@ export const expectedMerges: readonly (readonly [string, string])[] = [
   ["border-image:none! border-g:linear", "border-image:none! border-g:linear"],
   ["d:block display:flex", "d:block display:flex"],
   ["x:1 x:2! x:3", "x:2!"],
-  ["icon:lucide-check icon:bad icon:lucide-x", "icon:bad icon:lucide-x"],
-  ["icon:bad icon:other icon:bad", "icon:other icon:bad"],
+  ["icon:lucide-check icon:bad icon:lucide-x", "icon:lucide-x", "icon:bad icon:lucide-x"],
+  ["icon:bad icon:other icon:bad", "icon:bad", "icon:other icon:bad"],
+  ["icon:bad! icon:lucide-check", "icon:bad!", "icon:bad! icon:lucide-check"],
+  ["icon! icon icon:bad", "icon! icon:bad", "icon! icon icon:bad"],
+  ["{icon:bad;icon:other}@hover icon:bad@focus", "icon:other@hover icon:bad@focus", "icon:bad@hover icon:other@hover icon:bad@focus"],
   ["mask-g-linear-1-angle:1 mask-g-linear-1-angle:2", "mask-g-linear-1-angle:2"],
   ["filter filter:none blur", "filter filter:none blur"],
 ];

@@ -2,18 +2,19 @@
 
 本文提炼当前固定 classes 实现可复用的设计规律。API 与合并行为以
 [v0 当前合同](../proposals/v00-teacss.md#runtime-classes) 为准；升级步骤见
-[迁移指南](../guides/upgrading-classes-fixed-engine.md)。第 7 节记录正式产物与
-完整 Bun / Node 验收，报告状态为 `passed`；收益范围和实测限制一并保留。
+[迁移指南](../guides/upgrading-classes-fixed-engine.md)。第 7 节记录提交
+`5bed18c9` 的正式产物与完整 Bun / Node 验收，报告状态为 `passed`；
+这些测量早于 icon 按 prefix 统一合并，收益范围和实测限制一并保留。
 
 ## 1. 将固定判定移到构建期
 
-`property:value` 已提供清晰的声明边界。Standard 的合并分类主要依赖 prefix，
-Icons 只额外判断 canonical value 的形状；合并过程不需要验证 CSS 值或查询图标。
+`property:value` 已提供清晰的声明边界。Standard 和所有 `icon:value` 的合并
+分类都依赖 prefix，不验证 CSS 值、图标名称形状或图标是否存在。
 因此，可以在构建期枚举有限词汇，编译成数字 descriptor 和有向删除表。
 
-规则知识保留在 Standard 的私有作者模块与 Icons 的纯语法模块中，classes
-消费确定性生成的数据。生成检查确保两者同步，浏览器不携带 preset 工厂、
-CSS 生成器、外部 merger 协议或配置编译器。
+规则知识保留在私有作者模块与编译器中，classes 消费确定性生成的数据。
+Icons 的名称语法只服务于 CSS 生成。生成检查确保合并策略与产物同步，
+浏览器不携带 preset 工厂、CSS 生成器、外部 merger 协议或配置编译器。
 
 **可复用规律：**当默认绑定和判定输入已经固定，优先编译判定结果，减少运行时
 分支与对象分配。移除扩展接口属于独立的 API 决策，性能收益仍须测量。
@@ -97,7 +98,7 @@ Recipe 在定义时保存原始 base、variant、compound 片段，并预解析�
 
 TeaCSS 保留原始条件序列、important 跨普通项覆盖及 pair 已删除项的贡献，
 不能直接替换为上游的判定循环。未知声明只按同 prefix 合并，裸名称保留
-keyword 身份，非 canonical icon 保持 opaque；shortcut 内容不在 classes
+keyword 身份；所有 `icon:value` 按 prefix 合并，shortcut 内容不在 classes
 展开。联合覆盖、条件等价化及应用扫描裁剪均不属于当前实现，后续覆盖研究见
 [Coverage and composition](classes-coverage-principles.md)。
 
@@ -108,7 +109,8 @@ keyword 身份，非 canonical icon 保持 opaque；shortcut 内容不在 classe
 来源为 `output/classes-fixed-acceptance.json` 与
 `output/classes-fixed-release-equivalence.json`，状态分别为 `passed` 和
 `equivalent`。完整 JSON 保留各轮时间、重试、源码与产物哈希。
-`output/` 不入库，复现方法见 [benchmark README](../../packages-engine/classes/bench/README.md)：
+`output/` 不入库；复现这些数值需检出 `5bed18c9`，再运行以下命令。
+方法见 [benchmark README](../../packages-engine/classes/bench/README.md)：
 
 ```sh
 bun run bench:classes --check-equivalence --runtimes bun,node --modes default,all-off,tuple-off,result-off,descriptor-off --json output/classes-fixed-release-equivalence.json
@@ -117,31 +119,32 @@ bun run bench:classes --runtimes bun,node --modes default,all-off,tuple-off,resu
 
 - 固定基线：`39a1d8d2cc8fec9971051a3fd06924d72f29d1e6` 的统一 Standard + Icons 入口。
 - 环境：Apple M2 Max，Darwin 24.6.0，Bun / bundler 1.4.2，Node v24.9.0。
-- 当前实现由本次提交与报告的逐文件、产物哈希共同标识；corpus v1，种子 `0x5eed1234`。
+- 被测实现：`5bed18c9abf9092d0230966beddcd98550127aab`；corpus v1，种子 `0x5eed1234`。
+  本节所有体积、代码行数、性能和哈希均指该提交，不包含后续 icon 合并简化。
 - 消费 bundle 从发布 exports 构建，隔离源码 alias，统一 browser / ESM、minify、
   无 sourcemap；gzip level 9。私有消融 adapter 执行同一生产内核。
 
 等价报告在 Bun / Node × 五种缓存模式中，各完成 2,624,400 次有限描述符配对
 比较，总计 **26,244,000 次**，另各比较 5,015 个输入、序列与 recipe 输出。
 它证明冻结语料下与基线的输出一致，不是任意输入或浏览器 CSS 等价性的证明。
-两份报告的全部运行时产物哈希一致，基线和当前锁文件哈希也分别一致：
+两份报告的全部运行时产物哈希一致，基线和被测实现锁文件哈希也分别一致：
 
 - 基线 `bun.lock`：`07e5218c42cd2e735e00120a713522828640b3579700d3c809f9f4c0ad9d4d48`
-- 当前 `bun.lock`：`7c15124eb058ac6d5c7bc3c6dd826c3fc81098d19a6b4a23cd9730624b223561`
+- 被测实现 `bun.lock`：`7c15124eb058ac6d5c7bc3c6dd826c3fc81098d19a6b4a23cd9730624b223561`
 
-公开产物的当前 SHA-256 为：
+被测提交的公开产物 SHA-256 为：
 
 - `cn`：`24224273e81cd6db1839fb030577a1eaf20fd9f52531d749e0f0b23006a96e67`
 - `cn + recipe`：`73d7cbc7d0061966a87970440801384b467c619a074bf0fcccb06ecca07b8da3`
 
 ### 体积与对称代码计量
 
-| 消费入口 | 基线 raw / gzip（字节） | 当前 raw / gzip（字节） | raw / gzip 减少 |
+| 消费入口 | 基线 raw / gzip（字节） | 被测实现 raw / gzip（字节） | raw / gzip 减少 |
 | --- | ---: | ---: | ---: |
 | `cn` | 42,216 / 13,740 | 23,044 / 8,138 | 45.4% / 40.8% |
 | `cn + recipe` | 53,168 / 17,182 | 33,547 / 11,675 | 36.9% / 32.1% |
 
-| 源码范围 | 基线非空行 / 字节 | 当前非空行 / 字节 |
+| 源码范围 | 基线非空行 / 字节 | 被测实现非空行 / 字节 |
 | --- | ---: | ---: |
 | Runtime + types（含 facade） | 1,900 / 102,975 | 1,402 / 75,941 |
 | Rules / 纯语法 | 1,010 / 49,130 | 841 / 41,836 |
@@ -156,7 +159,7 @@ Runtime + types 中可独立识别的类型声明行是 498 → 326，未单独�
 
 ### 性能与缓存消融
 
-倍数为基线耗时 / 当前耗时，大于 1 表示当前更快。冷矩阵取 12 个场景的配对
+倍数为基线耗时 / 被测实现耗时，大于 1 表示被测实现更快。冷矩阵取 12 个场景的配对
 比值等权几何平均；每场景有五组独立新旧进程、5,000 次预热和九轮测量，
 每轮至少 20,000 次且 50 ms。噪声超过 10% 或时长不足时，重测该场景完整
 五组，保留前次数据并采用最近完整组，不挑最快样本。最慢收敛的场景用了
@@ -190,7 +193,7 @@ Runtime + types 中可独立识别的类型声明行是 498 → 326，未单独�
 `cn("p:1", "p:2")`；
 不包含进程启动，也不是应用首屏时间。
 
-| Runtime | 观察项 | 基线 | 当前 |
+| Runtime | 观察项 | 基线 | 被测实现 |
 | --- | --- | ---: | ---: |
 | Bun | 导入 ms，中位数［范围］ | 3.271［2.985–4.412］ | 2.349［2.055–2.881］ |
 | Bun | 首次 `cn` μs，中位数［范围］ | 745.792［680.750–1,026.292］ | 503.084［470.084–681.250］ |
@@ -201,7 +204,7 @@ Runtime + types 中可独立识别的类型声明行是 498 → 326，未单独�
 每个填充 / churn 周期输入 16,384 次，最后加入 128 个来自 250,000 空格父串的
 短 token；它检查持续保留，不能度量峰值或证明精确缓存预算。
 
-| Runtime | 阶段 | 基线 | 当前 |
+| Runtime | 阶段 | 基线 | 被测实现 |
 | --- | --- | ---: | ---: |
 | Bun | 加载和首次调用后 | 1,099,861 | 808,300 |
 | Bun | 首次填充后 | 2,416,738 | 3,507,102 |
@@ -212,6 +215,6 @@ Runtime + types 中可独立识别的类型声明行是 498 → 326，未单独�
 | Node | 四轮 churn 范围 | 5,694,424–5,759,176 | 6,672,840–6,714,864 |
 | Node | 长父串 / 短 token 压力后 | 37,672,696 | 5,690,488 |
 
-当前实现的 churn 堆占用更高，而长父串压力后的保留量更低；不能据此宣称
+被测实现的 churn 堆占用更高，而长父串压力后的保留量更低；不能据此宣称
 所有负载都减少内存。启动和堆数据是本机诊断观察，不能外推到其他引擎版本、
 设备或应用，也不能用一次 GC 采样证明长期内存上限。

@@ -76,8 +76,8 @@ const badge = recipe({
 type BadgeProps = VariantProps<typeof badge> & ClassProp;
 ```
 
-`cn` understands Standard and canonical icon conflicts but does not validate
-values. `recipe` supports string or named-element `className` definitions,
+`cn` understands Standard conflicts and merges all `icon:value` declarations
+by prefix without validating values. `recipe` supports string or named-element `className` definitions,
 variants, compounds, and extension within the same loaded classes module.
 The runtime functions are direct re-exports from `@teacss/classes`; both entry
 points share identity. The runtime types are `ClassDict`, `ClassValue`, `Merger`,

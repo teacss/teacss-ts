@@ -23,6 +23,18 @@ fixture, then runs the manually reviewed merge fixtures, 4,096 sequence cases an
 all input/recipe scenarios in separate Bun and Node processes for every cache mode.
 The full graph/output and input-side-effect unit tests remain separate required gates.
 
+Corpus version 2 accepts one explicit semantic change: all `icon:value` declarations
+merge by property without value validation, and bare `icon` uses normal keyword
+merging. A check-only oracle applies just those icon deletions to historical
+survivors; unrelated tokens and the complete canonical pair comparison remain
+unchanged. Historical fixtures retain their original expected outputs. Reports
+save the raw historical outputs and their hash, each accepted before/after delta,
+and current output hashes. `--self-baseline` still requires exact historical
+equality; current checks finish as `equivalent-with-approved-icon-delta`.
+The oracle never runs inside timed paths. Inputs retain the original workload,
+but icon-containing scenes can now return fewer tokens; version 1 measurements
+must not be presented as measurements of this contract.
+
 The full performance run uses five independent paired processes per scenario/runtime/mode,
 5,000 warmup calls, and nine rounds with at least 20,000 calls and 50 ms per round.
 Old and new share calibrated iteration counts; input generation is outside timers.

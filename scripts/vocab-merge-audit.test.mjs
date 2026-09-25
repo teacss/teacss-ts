@@ -52,8 +52,9 @@ describe("vocabulary merge corpus", () => {
 
     expect(corpus.find((record) => record.relation === "sequence" && record.input[0] === "filter:invalid!")).toEqual({ relation: "sequence", input: ["filter:invalid!", "brightness:50", "blur:2!"], baselineOutput: "brightness:50 blur:2!" });
     expect(corpus.find((record) => record.relation === "icon-canonical" && record.input[0] === "icon:not-real-name")).toEqual({ relation: "icon-canonical", input: ["icon:not-real-name", "icon:also-not-real"], baselineOutput: "icon:also-not-real" });
-    expect(corpus.find((record) => record.relation === "icon-opaque" && record.input[1] === "icon:test:tea")).toEqual({ relation: "icon-opaque", input: ["icon:carbon-sun", "icon:test:tea"], baselineOutput: "icon:carbon-sun icon:test:tea" });
-    expect(corpus.find((record) => record.relation === "icon-opaque" && record.input.join(" ") === "icon p:1 icon")).toEqual({ relation: "icon-opaque", input: ["icon", "p:1", "icon"], baselineOutput: "p:1 icon" });
+    expect(corpus.find((record) => record.relation === "icon-declaration" && record.input[1] === "icon:test:tea")).toEqual({ relation: "icon-declaration", input: ["icon:carbon-sun", "icon:test:tea"], baselineOutput: "icon:test:tea" });
+    expect(corpus.find((record) => record.relation === "icon-declaration" && record.input[0] === "icon:bad")).toEqual({ relation: "icon-declaration", input: ["icon:bad", "icon:other", "icon:bad"], baselineOutput: "icon:bad" });
+    expect(corpus.find((record) => record.relation === "icon-keyword" && record.input.join(" ") === "icon p:1 icon")).toEqual({ relation: "icon-keyword", input: ["icon", "p:1", "icon"], baselineOutput: "p:1 icon" });
   });
 });
 

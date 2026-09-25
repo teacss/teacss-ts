@@ -68,9 +68,10 @@ cn("p:2", "p-x:4!");
 ```
 
 The important horizontal override cannot erase the remaining top and bottom
-padding. Canonical `icon` values merge as one icon family. Bare or noncanonical
-icon tokens only deduplicate by exact raw text. Theme and mode live in DOM
-attributes and do not participate in `cn`. Application shortcuts have
+padding. All `icon:value` declarations merge by the `icon` prefix, including
+unsupported values, with the same ordered-condition and importance rules. Bare
+`icon` has a separate keyword identity. Theme and mode live in DOM attributes
+and do not participate in `cn`. Application shortcuts have
 no built-in cross-prefix footprints. Unknown declarations merge only by their
 own prefix; custom merger plugins and external recipe merger injection are
 not supported.
@@ -83,6 +84,9 @@ family also removes an ordinary whole-property token under the same conditions:
 ```ts
 cn("p:4", "p:invalid");
 // "p:invalid"
+
+cn("icon:bad icon:other icon:bad");
+// "icon:bad"
 ```
 
 A structurally recognized unsupported winner may therefore emit no CSS.

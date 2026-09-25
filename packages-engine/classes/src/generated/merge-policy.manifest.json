@@ -1,19 +1,19 @@
 {
   "schemaVersion": 2,
   "baseline": "39a1d8d2cc8fec9971051a3fd06924d72f29d1e6",
-  "inputs": ["packages-presets/preset-standard/src/merge-policy.ts", "packages-presets/preset-standard/src/helpers/mappings.ts", "packages-presets/preset-icons/src/syntax.ts", "scripts/lib/merge-policy.ts", "scripts/gen-merge-policy.mjs"],
-  "inputHash": "19f33baf6e94e086e7628484f8368791d2c6488047e14eb9013785df3a261ace",
+  "inputs": ["packages-presets/preset-standard/src/merge-policy.ts", "packages-presets/preset-standard/src/helpers/mappings.ts", "scripts/lib/merge-policy.ts", "scripts/gen-merge-policy.mjs"],
+  "inputHash": "57f02407dabca543be4ac268bfdb9b61cb3c5183dd37c63cc21e18d817c558ff",
   "descriptors": 810,
-  "runtimeDescriptors": 630,
-  "elidedDescriptors": 180,
+  "runtimeDescriptors": 629,
+  "elidedDescriptors": 181,
   "equalEdges": 2176,
   "importantEdges": 1591,
-  "runtimeEqualEdges": 1996,
-  "runtimeImportantEdges": 1411,
+  "runtimeEqualEdges": 1995,
+  "runtimeImportantEdges": 1410,
   "relativePatterns": 164,
   "uniqueRows": 316,
   "storedEdges": 1133,
   "finalizerDescriptors": 29,
-  "dataBytes": 10850,
-  "dataHash": "3b89b2bb9a08d3a6ced46651fe0d58d4372ab74f4ec3c95c60d78625671716c0"
+  "dataBytes": 10734,
+  "dataHash": "dba8dd083cd46a8e1374af20b699ceeb0bada3cfd1e0801cd84dc05c8a716de3"
 }

@@ -3,7 +3,6 @@ import { type MergeDescriptor, type PairVerdict, standardMergeDescriptors, stand
 export interface CompiledMergePolicy {
   readonly descriptors: readonly MergeDescriptor[];
   readonly prefixes: readonly string[];
-  readonly iconId: number;
   readonly rows: readonly (readonly number[])[];
   readonly equalRows: readonly number[];
   readonly importantRows: readonly number[];
@@ -44,7 +43,7 @@ export function compileMergePolicy(): CompiledMergePolicy {
   }
 
   const { rows, equalRows, importantRows } = compressRows(equal, important);
-  const policy = { descriptors, prefixes: descriptors.map((entry) => entry.prefix), iconId: descriptors.findIndex((entry) => entry.prefix === "icon"), rows, equalRows, importantRows, finalizerFlags: descriptors.map((entry) => entry.finalizerFlag), equalEdges, importantEdges };
+  const policy = { descriptors, prefixes: descriptors.map((entry) => entry.prefix), rows, equalRows, importantRows, finalizerFlags: descriptors.map((entry) => entry.finalizerFlag), equalEdges, importantEdges };
   // Prove the compressed representation against the normative oracle, including
   // descriptors whose row happens to be shared with a different descriptor.
   for (let a = 0; a < count; a++) {
@@ -86,7 +85,7 @@ export function runtimeMergePolicy(full: CompiledMergePolicy): CompiledMergePoli
   const kept: number[] = [];
   const indices = new Map<number, number>();
   for (let id = 0; id < full.prefixes.length; id++) {
-    if (id !== full.iconId && !incoming[id] && full.equalRows[id] === 0 && full.importantRows[id] === 0 && full.finalizerFlags[id] === 0) continue;
+    if (!incoming[id] && full.equalRows[id] === 0 && full.importantRows[id] === 0 && full.finalizerFlags[id] === 0) continue;
     indices.set(id, kept.length);
     kept.push(id);
   }
@@ -102,7 +101,6 @@ export function runtimeMergePolicy(full: CompiledMergePolicy): CompiledMergePoli
   return {
     descriptors: kept.map((id) => full.descriptors[id]),
     prefixes: kept.map((id) => full.prefixes[id]),
-    iconId: indices.get(full.iconId)!,
     rows,
     equalRows,
     importantRows,

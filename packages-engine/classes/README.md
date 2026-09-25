@@ -106,6 +106,7 @@ import { cn, type ClassValue } from "@teacss/classes";
 const caller: ClassValue = ["p-x:8!", { "d:flex": true }];
 cn("p:4", caller); // "p:4 p-x:8! d:flex"
 cn("p:4", "p:invalid"); // "p:invalid"
+cn("icon:bad icon:other icon:bad"); // "icon:bad"
 ```
 
 `cn` accepts nested class values, own enumerable truthy dictionary keys, tagged
@@ -119,10 +120,11 @@ it covers. Fixed composite-property exceptions preserve filter, shadow,
 scrollbar, transform, image, and gradient behavior. Several narrow tokens do
 not jointly delete a broader one. Surviving raw tokens retain their order.
 
-Unknown declarations merge by prefix, bare names use a separate identity, and
-noncanonical icons only deduplicate exact raw duplicates. Custom CSS rules and
-shortcuts remain available to the generator; their cross-prefix conflicts are
-not inferred by classes.
+All `icon:value` declarations merge by the `icon` prefix without validating
+the value: the last icon wins under identical ordered conditions and importance.
+Unknown declarations also merge by prefix; bare names, including `icon`, use a
+separate keyword identity. Custom CSS rules and shortcuts remain available to
+the generator; their cross-prefix conflicts are not inferred by classes.
 
 Keep original fragments until one final merge. A survivor string loses sequence
 information, so nested merges need not equal one flat call. Recipes retain
