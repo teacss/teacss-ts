@@ -17,6 +17,16 @@ const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported
 
 const companionStories = [
   {
+    storyPath: "stories/icons/brands.stories.tsx",
+    exportName: "Brands",
+    displayName: "brands",
+    profile: "reference",
+    requiresExplainedCoreGroups: false,
+    requiresTokenReference: false,
+    requiredText: ["icon:brands-github", "Filter"],
+    minimumMarkers: [{ marker: "data-icon-cell=", count: 200 }],
+  },
+  {
     storyPath: "stories/official/components/prose.stories.tsx",
     exportName: "Prose",
     displayName: "prose",

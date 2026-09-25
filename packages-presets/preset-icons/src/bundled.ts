@@ -12,10 +12,11 @@ import { searchForIcon } from "@iconify/utils/lib/loader/modern";
  * configuration, and inherited `Object.prototype` keys must not resolve.
  */
 const BUNDLED_DATASETS = new Map<string, () => Promise<IconifyJSON>>([
+  ["brands", () => import("@iconify-json/bxl").then((module) => module.icons)],
+  ["carbon", () => import("@iconify-json/carbon").then((module) => module.icons)],
   // `crypto` rather than the dataset's own `cryptocurrency-color` prefix: the
   // key is the collection name authors write, and the shorter one keeps
   // `icon:crypto-btc` readable.
-  ["carbon", () => import("@iconify-json/carbon").then((module) => module.icons)],
   ["crypto", () => import("@iconify-json/cryptocurrency-color").then((module) => module.icons)],
   ["flagpack", () => import("@iconify-json/flagpack").then((module) => module.icons)],
   ["lucide", () => import("@iconify-json/lucide").then((module) => module.icons)],
@@ -63,10 +64,9 @@ function separatorCount(id: string): number {
  *
  * A camel spelling joins whatever it cannot separate, so `arrowDown01` reads as
  * `arrow-down-01` rather than `arrow-down-0-1` — that extra separator is one the
- * written form had no way to ask for. Across the four collections 20 of 5,541
- * ids share a spelling, every pair being an id and its own alias, so the
- * rendered icon is the same either way and this only decides which id carries
- * it. Kind and order settle the remaining ties, so the choice is deterministic.
+ * written form had no way to ask for. A collection may have ids and aliases
+ * with the same camel spelling; fewer separators, kind, and lexical order
+ * settle those ties deterministically.
  */
 function preferredId(candidate: string, held: string, isIcon: (id: string) => boolean): boolean {
   const separators = separatorCount(candidate) - separatorCount(held);

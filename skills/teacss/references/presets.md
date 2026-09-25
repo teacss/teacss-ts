@@ -174,14 +174,14 @@ typography, and text wrapping.
 
 ## Icons
 
-Add `@preset "icons";` to enable bundled offline collections `lucide`, `carbon`,
-`flagpack` (flags), and `crypto` (coins). Other collections need
-`presetIcons({ collections })` data.
+Add `@preset "icons";` to enable bundled offline collections `brands`
+(Boxicons Brands), `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins).
+Other collections need `presetIcons({ collections })` data.
 
 Syntax: `icon:<collection>-<icon-name>[?mask|?bg|?auto]`.
-Lucide/Carbon default to text-color masks; Flagpack/crypto use colored
-backgrounds. Flags use ISO codes (`icon:flagpack-jp`); coins use tickers
-(`icon:crypto-0xbtc`).
+Brands/Lucide/Carbon default to text-color masks; Flagpack/crypto use colored
+backgrounds. Use `icon:brands-github` for a brand logo. Flags use ISO codes
+(`icon:flagpack-jp`); coins use tickers (`icon:crypto-0xbtc`).
 
 Names accept case-insensitive kebab-case or camelCase; prefer kebab.
 `icon:lucide-bar-chart-3` and `icon:lucide-barChart3` are equivalent;

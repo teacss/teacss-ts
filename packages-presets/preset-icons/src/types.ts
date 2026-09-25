@@ -54,11 +54,10 @@ export interface IconsOptions {
   /**
    * Extra collections resolved from data the caller supplies.
    *
-   * The preset bundles the `lucide` dataset and loads nothing else on its own —
-   * no filesystem lookup, no registry install, no CDN — so this is the way to
-   * add another collection. Supply the data inline or through a loader that
-   * reads it locally, for example `FileSystemIconLoader` from
-   * `@iconify/utils/lib/loader/fs`.
+   * The preset bundles `brands`, `carbon`, `crypto`, `flagpack`, and `lucide`.
+   * There is no filesystem lookup, registry install, or CDN fetch. Supply
+   * other data inline or through a local loader such as `FileSystemIconLoader`
+   * from `@iconify/utils/lib/loader/fs`.
    */
   collections?: Record<string, (() => Awaitable<IconifyJSON>) | undefined | CustomIconLoader | InlineCollection>;
 

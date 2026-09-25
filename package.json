@@ -62,6 +62,7 @@
     "@biomejs/biome": "2.5.12",
     "@devjskit/biome-config": "^0.3.2",
     "@devjskit/rimraf": "^1.0.0",
+    "@iconify-json/bxl": "catalog:",
     "@iconify-json/carbon": "catalog:",
     "@iconify-json/cryptocurrency-color": "catalog:",
     "@iconify-json/flagpack": "catalog:",
@@ -98,6 +99,7 @@
   },
   "packageManager": "bun@1.4.1",
   "catalog": {
+    "@iconify-json/bxl": "^1.2.4",
     "@iconify-json/flagpack": "^1.2.8",
     "@iconify-json/lucide": "^1.2.129",
     "@iconify/types": "^2.0.0",

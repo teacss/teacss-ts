@@ -1,9 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { icons as bxl } from "@iconify-json/bxl";
 import { icons as carbon } from "@iconify-json/carbon";
 import { icons as cryptocurrency } from "@iconify-json/cryptocurrency-color";
 import { icons as flagpack } from "@iconify-json/flagpack";
 import { icons as lucide } from "@iconify-json/lucide";
 import { renderStoryNode } from "@teacss/storybooks/testing";
+import { BrandsDemo } from "./BrandsDemo";
 import { CarbonDemo } from "./CarbonDemo";
 import { CryptocurrencyDemo } from "./CryptocurrencyDemo";
 import { FlagpackDemo } from "./FlagpackDemo";
@@ -35,6 +37,15 @@ describe("collectionEntries", () => {
 });
 
 describe("icon catalogs", () => {
+  it("renders the Boxicons Brands collection with copyable TeaCSS names", () => {
+    const html = renderStoryNode(<BrandsDemo />);
+    const entries = collectionEntries(bxl);
+
+    expect((html.match(/data-icon-cell=/g) ?? []).length).toEqual(entries.length);
+    expect(html.includes('aria-label="icon:brands-github"')).toEqual(true);
+    expect(html.includes('viewBox="0 0 24 24"')).toEqual(true);
+  });
+
   it("renders every lucide icon as a copy button carrying the class name", () => {
     const html = renderStoryNode(<LucideDemo />);
     const entries = collectionEntries(lucide);

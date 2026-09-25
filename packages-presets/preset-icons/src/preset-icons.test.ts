@@ -16,7 +16,19 @@ function deferred<T>() {
 }
 
 it("recognizes exactly the collections with bundled data", () => {
-  expect(icons).toEqual(["carbon", "crypto", "flagpack", "lucide"]);
+  expect(icons).toEqual(["brands", "carbon", "crypto", "flagpack", "lucide"]);
+});
+
+it("generates a bundled Boxicons Brands icon in mask mode", async () => {
+  const generator = await createGenerator({ presets: [presetIcons()] });
+
+  const { css, matched } = await generator.generate("icon:brands-github", { preflights: false });
+
+  expect([...matched]).toEqual(["icon:brands-github"]);
+  expect(css).toContain("icon\\:brands-github");
+  expect(css).toContain("data:image/svg+xml");
+  expect(css.toLowerCase()).toContain("-webkit-mask");
+  expect(css).toContain("currentColor");
 });
 
 it("generates a bundled crypto icon in background mode", async () => {
@@ -66,15 +78,15 @@ it("generates a bundled flagpack icon in background mode", async () => {
 it("resolves every bundled collection in one generation", async () => {
   const generator = await createGenerator({ presets: [presetIcons()] });
 
-  const { matched } = await generator.generate("icon:lucide-house icon:flagpack-jp icon:crypto-eth icon:carbon-sun", { preflights: false });
+  const { matched } = await generator.generate("icon:brands-github icon:lucide-house icon:flagpack-jp icon:crypto-eth icon:carbon-sun", { preflights: false });
 
-  expect([...matched].sort()).toEqual(["icon:carbon-sun", "icon:crypto-eth", "icon:flagpack-jp", "icon:lucide-house"]);
+  expect([...matched].sort()).toEqual(["icon:brands-github", "icon:carbon-sun", "icon:crypto-eth", "icon:flagpack-jp", "icon:lucide-house"]);
 });
 
 it("resolves the camelCase spelling of every bundled id, digits included", async () => {
   // Guessing the kebab form back from the written name cannot work: once the
   // case boundary is gone `barChart3` could be `bar-chart3` or `bar-chart-3`.
-  // These four used to be the failing half of that guess.
+  // These spellings used to fail under a guessed kebab-case conversion.
   const generator = await createGenerator({ presets: [presetIcons({ warn: false })] });
 
   const { matched } = await generator.generate("icon:carbon-addAlt icon:carbon-db2Database icon:lucide-barChart3 icon:lucide-arrowDown01 icon:carbon-bottles01Dash", { preflights: false });

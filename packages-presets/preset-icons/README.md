@@ -12,13 +12,15 @@ Pure-CSS icon utilities with no client-side runtime.
 
 ```html
 <span class="icon:lucide-sun"></span>
+<span class="icon:brands-github"></span>
 <span class="icon:carbon-sun"></span>
 <span class="icon:flagpack-nl"></span>
 <span class="icon:crypto-btc"></span>
 ```
 
-The grammar is `icon:<collection>-<icon-name>`. The preset bundles Lucide,
-Carbon, Flagpack, and Cryptocurrency Color (named `crypto`) and works offline.
+The grammar is `icon:<collection>-<icon-name>`. The preset bundles Boxicons
+Brands (named `brands`), Lucide, Carbon, Flagpack, and Cryptocurrency Color
+(named `crypto`) and works offline.
 Datasets load only when a matching icon is used.
 
 Names are case-insensitive and accept each collection's canonical kebab-case or

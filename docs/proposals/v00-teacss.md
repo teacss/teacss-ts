@@ -455,8 +455,8 @@ component-specific markup, modifiers, layout, accessibility, and interaction lim
 ### Icons
 
 `@teacss/preset-icons` emits CSS masks or backgrounds without runtime script.
-Bundled `lucide`, `carbon`, `flagpack`, and `crypto` collections load on demand;
-other collections require programmatic `collections` configuration. Tokens use
+Bundled `brands`, `lucide`, `carbon`, `flagpack`, and `crypto` collections load
+on demand; other collections require programmatic `collections` configuration. Tokens use
 `icon:<collection>-<icon-name>[?mask|?bg|?auto]`; canonical kebab-case names and
 their camelCase spelling resolve.
 
