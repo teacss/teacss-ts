@@ -27,6 +27,8 @@ values before using them; accepted values are prefix-specific.
   chosen `@teacss/*` adapter, and its host tool separately.
 - Use `data-css-theme`, `data-css-mode`, `data-css-group`, and `data-css-peer`
   for DOM context. Language conditions read root `<html lang>`.
+- For quick multilingual content, use direct conditions such as
+  `d:none!@!lang-zh`; no language shortcut setup is needed.
 - Use `cn` to merge classes and `recipe` for variants. Recipe `defaults` supplies
   base styles, `variants` conditional styles, and `defaultVariants` initial choices.
 
@@ -41,7 +43,7 @@ without validating values, and a matched token may target the wrong element.
 | --- | --- |
 | Install or configure the CSS entry | [Setup](references/setup.md) |
 | Tokens, scanning, directives, shortcuts | [Syntax](references/syntax.md) |
-| States, responsive behavior, DOM context, language | [Conditions](references/conditions.md) |
+| States, responsive behavior, DOM context, multilingual content | [Conditions](references/conditions.md) |
 | Scales, colors, preflight, Tailwind translation | [Standard](references/standard.md) |
 | Exact prefix or accepted value | Search the [property index](references/properties/index.md) for the prefix, then read its page |
 | Gradients, filters, shadows, transforms, animation, SVG | [Composition](references/composition.md) |

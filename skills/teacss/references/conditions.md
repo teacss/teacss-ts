@@ -184,6 +184,9 @@ Language guards add `0,1,0` specificity before existing wrappers;
 `@apply`. For case-insensitive language identity in `cn`, see
 [merging](classes.md#merge-model); merging does not validate suffixes.
 
+For quick translated labels and sections, use the
+[direct language-condition pattern](patterns.md#multilingual-content).
+
 ## Responsive Conditions
 
 Start with an unconditional default:

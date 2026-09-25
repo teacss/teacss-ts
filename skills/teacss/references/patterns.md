@@ -5,6 +5,58 @@ Supply native semantics, handlers, and any widget keyboard behavior. For styling
 choices, see [design decisions](design.md); for ready-made structures, see
 [Official shortcuts](presets.md).
 
+## Multilingual content
+
+For a few translated labels or sections, write `d:none!@!lang-zh` directly;
+no shortcut declaration is needed. Hide each translation outside its language
+and keep its original display when selected. The important display prevents
+ordinary component/state styles from revealing an inactive translation.
+
+```html
+<html lang="zh">
+  <body>
+    <button type="button">
+      <span lang="zh" class="d:none!@!lang-zh">保存</span>
+      <span lang="en" class="d:none!@!lang-en">Save</span>
+      <span lang="ja" class="d:none!@!lang-ja">保存する</span>
+    </button>
+  </body>
+</html>
+```
+
+Keep the button and its handlers once; switch its text. Local `lang` describes
+the text for language-aware tools; the condition still reads root `html`.
+Use `ja` for Japanese. See [root language](conditions.md#root-language) for matching.
+
+Set an initial supported root language before rendering. An application with
+`zh`, `en`, and `ja` can normalize external locale values and fall back to `zh`:
+
+```js
+const supportedLanguages = new Set(["zh", "en", "ja"]);
+
+function setLanguage(value) {
+  const code = (value ?? "").trim().toLowerCase().split("-")[0];
+  document.documentElement.lang = supportedLanguages.has(code) ? code : "zh";
+}
+
+setLanguage("en"); // Call from the language switcher.
+```
+
+This normalization belongs to the application; TeaCSS matching remains exact.
+SSR must output the resolved root language and hydrate with the same choice.
+
+- Provide every supported translation. Missing/unsupported root language hides
+  all these alternatives; CSS does not fall back when an individual translation
+  is missing.
+- Use one language-specific hiding token per alternative. Combining
+  `d:none!@!lang-zh d:none!@!lang-en` hides the element in every language.
+- Keep other important display declarations off these alternatives. Adjust
+  language-specific layout with ordinary conditions such as `p-x:6@lang-en`.
+- Keep inputs and stateful components once. Translate attributes such as
+  `placeholder`/`aria-label`, page titles, and formatted values in the application.
+  For large content, render the selected translation from a dictionary and use
+  language conditions for styling.
+
 ## Button
 
 ```ts
