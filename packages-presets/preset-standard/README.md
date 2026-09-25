@@ -64,9 +64,25 @@ appearance. Fieldsets use `min-inline-size: 0` so their boxes can shrink inside
 narrow containers; oversized descendants still need responsive sizing.
 Grouped options in `select[multiple]` and `select[size]` retain a 20px
 inline-start indent, following text direction and allowing utility overrides.
-Hidden elements remain hidden despite media/summary display resets, while
-`hidden="until-found"` (case-insensitive) retains native discovery behavior.
-Explicit display utilities can still override this low-specificity baseline.
+The reset enforces native hiding with two global rules:
+
+```css
+:where([hidden]:not([hidden="until-found" i])) { display: none !important; }
+:where([hidden="until-found" i]) { display: revert !important; }
+```
+
+Ordinary display utilities, component CSS and inline styles cannot reveal an
+element with `hidden`; remove the attribute to show it. Explicit `!important`
+declarations still follow the CSS cascade. `until-found` restores the tag's
+native display, with discovery depending on the tag and browser. Prefer `div`
+or `section` containers for discoverable content:
+
+```html
+<section hidden="until-found">Searchable content</section>
+```
+
+These rules run in both default and on-demand preflight. With preflight disabled,
+the application supplies its own hiding rules.
 
 Native control appearance, focus outlines, disabled state, and disclosure
 behavior remain intact. Marker-free semantic lists should use `role="list"`

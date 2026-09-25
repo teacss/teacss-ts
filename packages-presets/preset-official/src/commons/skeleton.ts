@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const skeletonShortcuts: CustomShortcut[] = [
@@ -20,7 +19,7 @@ export const skeletonShortcuts: CustomShortcut[] = [
       "vis:hidden!@::after",
       "vis:hidden!@::before",
       "vis:hidden!@>*",
-      elementDisplay("block", "@empty"),
+      "d:block@empty",
       "h:3x@empty",
       "rd-l:inherit@[:where(:first-child)]",
       "rd-r:inherit@[:where(:nth-last-child(2))]",

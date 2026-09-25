@@ -24,8 +24,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "@teacss/preset-standard": "workspace:*",
-    "@teacss/rule-helpers": "workspace:*"
+    "@teacss/preset-standard": "workspace:*"
   },
   "devDependencies": {
     "lightningcss": "catalog:"

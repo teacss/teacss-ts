@@ -168,7 +168,7 @@ Mode conditions use each final styled child's region.
 ## Preflight
 
 The low-specificity reset gives elements border-box sizing, zero spacing, and
-zero-width solid borders. Utilities override it.
+zero-width solid borders. Utilities override its ordinary declarations.
 
 - Headings inherit size/weight, links inherit color/decoration, and lists lose
   markers. Use Official's `prose` for long-form content. Marker-free lists need
@@ -176,7 +176,13 @@ zero-width solid borders. Utilities override it.
 - Media is block; images/videos fit. Typography, tables, rules, and form-control
   text are normalized. Fieldsets can shrink; size their children separately.
 - Native appearance, focus, disabled state, and disclosure behavior remain.
-  `hidden` and audio without controls stay hidden; `until-found` keeps discovery.
+  Audio without controls stays hidden.
+- `[hidden]` uses `display:none!important`; case-insensitive `until-found` uses
+  `display:revert!important` to restore native tag display. Remove `hidden` to
+  show an element: ordinary display utilities, component CSS and inline styles
+  cannot reveal it. Explicit `!important` declarations follow the cascade.
+  For discoverable content, use `<section hidden="until-found">…</section>` or
+  a `div`; discovery depends on the tag and browser.
 
 Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
@@ -184,7 +190,7 @@ Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
 - `preflight: true` (default): reset + all theme variables;
 - `preflight: "on-demand"`: reset + used variables, including sans/mono;
-- `preflight: false`: neither.
+- `preflight: false`: neither; supply application hiding rules.
 
 ## Translating Tailwind intent
 

@@ -8,12 +8,11 @@ import { transformDirectives } from "./transform";
 
 const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
-it("keeps Official hidden guards on the final applied target and preserves importance", async () => {
+it("applies Official display to the final target and preserves importance", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
   const code = new MagicString(".panel{ @apply hstack!@>button; }");
   await transformDirectives(code, generator, {}, "panel.css");
-  expect(code.toString()).toContain(":is(.panel>button):where(:not([hidden])){display:flex !important;");
-  expect(code.toString()).not.toContain("--teacss-official-display:");
+  expect(code.toString()).toContain(".panel>button{display:flex !important;");
   expect(code.toString()).not.toContain("@apply");
 });
 

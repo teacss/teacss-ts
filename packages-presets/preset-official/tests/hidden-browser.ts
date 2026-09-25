@@ -1,5 +1,6 @@
-// Run with Bun and inspect #results. Routes: /, /?preflight=0, /?minify=1,
-// /?preflight=0&minify=1. Use real Tab between #tab-before and #tab-after;
+// Run with Bun and inspect #results. Routes: /, /?preflight=on-demand,
+// /?preflight=0, /?preflight=0&reset=app; add &minify=1 or &layers=1.
+// With reset enabled, use real Tab between #tab-before and #tab-after;
 // #find-target supports native page-find and fragment-navigation verification.
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
@@ -44,7 +45,13 @@ const markup = `
   <dialog id="closed-modal" class="modal" hidden><button>Closed modal</button></dialog>
   <dialog id="closed-sheet" class="sheet sheet--inline-end" hidden><button>Closed sheet</button></dialog>
   <div id="closed-popover" class="popover-content" popover hidden><button>Closed popover</button></div>
-  <div id="override" class="card d:block" hidden>Explicit application display override</div>
+  <div id="override" class="card d:block" hidden>Ordinary application display</div>
+  <div id="utility-only" class="d:flex" hidden>Standard utility</div>
+  <div id="third-party" class="external-component" hidden>Third-party display</div>
+  <div id="inline-style" style="display:flex" hidden>Inline display</div>
+  <svg id="hidden-svg" class="d:block" hidden><circle r="8" /></svg>
+  <div id="until-found-none" class="d:none" hidden="until-found">Hidden until found with display none</div>
+  <div id="until-found-inline" style="display:none" hidden="UnTiL-FoUnD">Hidden until found with inline display</div>
 </section>
 <section id="tab-order">
   <button id="tab-before">Before hidden content</button><div class="card" hidden><button id="tab-hidden">Hidden tab stop</button></div><button id="tab-after">After hidden content</button>
@@ -52,12 +59,26 @@ const markup = `
 <div class="card" id="find-container" hidden="until-found"><span id="find-target">TeaCSS until found search target</span></div>
 <pre id="results">Checking…</pre>`;
 
-async function checkBrowser() {
+async function checkBrowser(protectedDisplay: boolean) {
   const results: { name: string; passed: boolean }[] = [];
   const check = (name: string, passed: boolean) => results.push({ name, passed });
   const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   const anchor = document.getElementById("focus-anchor")!;
   const fixtures = document.querySelectorAll<HTMLElement>("[data-hidden-fixture]");
+  const display = (id: string) => getComputedStyle(document.getElementById(id)!).display;
+
+  if (!protectedDisplay) {
+    check("without reset, Official display remains an ordinary declaration", getComputedStyle(fixtures[0]!).display === "flex");
+    check("without reset, application display can override hidden", display("override") === "block");
+    check("without reset, Standard display can override hidden", display("utility-only") === "flex");
+    check("without reset, third-party display can override hidden", display("third-party") === "grid");
+    check("without reset, inline display can override hidden", display("inline-style") === "flex");
+    check("without reset, until-found display is application-owned", display("until-found-none") === "none" && display("until-found-inline") === "none");
+    document.getElementById("tab-hidden")!.focus();
+    check("without reset, application must protect focus in hidden content", document.activeElement?.id === "tab-hidden");
+    document.getElementById("results")!.textContent = JSON.stringify({ passed: results.every((result) => result.passed), results }, null, 2);
+    return;
+  }
 
   for (const fixture of fixtures) {
     const name = fixture.dataset.hiddenFixture!;
@@ -77,7 +98,7 @@ async function checkBrowser() {
       check(`${name}: entrance pose has not reached full opacity`, Number.parseFloat(animated.opacity) < 1);
     }
     const focusable = fixture.matches("button,input,select") ? fixture : fixture.querySelector<HTMLElement>("button,input,select")!;
-    for (const value of ["", "hidden", "false"]) {
+    for (const value of ["", "hidden", "false", "unknown"]) {
       anchor.focus();
       fixture.setAttribute("hidden", value);
       check(`${name}: hidden=${JSON.stringify(value)} hides in the same frame`, fixture.getClientRects().length === 0);
@@ -130,7 +151,27 @@ async function checkBrowser() {
     target.removeAttribute("hidden");
     check(`${id}: removing hidden does not open native overlay`, target.getClientRects().length === 0);
   }
-  check("application display utility keeps explicit override", getComputedStyle(document.getElementById("override")!).display === "block");
+  for (const [id, restored] of [
+    ["override", "block"],
+    ["utility-only", "flex"],
+    ["third-party", "grid"],
+    ["inline-style", "flex"],
+    ["hidden-svg", "block"],
+  ]) {
+    const target = document.getElementById(id!)!;
+    check(`${id}: reset overrides ordinary display`, getComputedStyle(target).display === "none" && target.getClientRects().length === 0);
+    target.removeAttribute("hidden");
+    check(`${id}: removing hidden restores authored display`, getComputedStyle(target).display === restored);
+    target.setAttribute("hidden", "");
+  }
+  const nativeUntilFound = document.querySelector<HTMLElement>('[data-native-control="div"]')!;
+  for (const id of ["until-found-none", "until-found-inline"]) {
+    const target = document.getElementById(id)!;
+    check(`${id}: reset restores native display`, getComputedStyle(target).display === getComputedStyle(nativeUntilFound).display);
+    check(`${id}: reset preserves native content visibility`, getComputedStyle(target).contentVisibility === getComputedStyle(nativeUntilFound).contentVisibility);
+    target.removeAttribute("hidden");
+    check(`${id}: removing hidden restores authored display none`, getComputedStyle(target).display === "none");
+  }
   const find = document.getElementById("find-container")!;
   find.addEventListener("beforematch", () => {
     find.dataset.beforematch = "true";
@@ -138,13 +179,20 @@ async function checkBrowser() {
   document.getElementById("results")!.textContent = JSON.stringify({ passed: results.every((result) => result.passed), results }, null, 2);
 }
 
-const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
+const applicationReset = ':where([hidden]:not([hidden="until-found" i])){display:none!important}:where([hidden="until-found" i]){display:revert!important}';
 const pages = new Map<string, string>();
-for (const preflight of [true, false]) {
-  const { css } = await generator.generate(markup, { preflights: preflight });
-  for (const minify of [true, false]) {
-    const output = minify ? transform({ filename: "hidden.css", code: Buffer.from(css), minify: true }).code.toString() : css;
-    pages.set(`${preflight}/${minify}`, output);
+for (const mode of ["full", "on-demand", "off", "app"]) {
+  for (const layers of [true, false]) {
+    const generator = await createGenerator<Theme>({
+      presets: [presetStandard({ preflight: mode === "on-demand" ? "on-demand" : mode === "full" }) as unknown as Preset<Theme>, presetOfficial()],
+      outputToCssLayers: layers,
+    });
+    const generated = await generator.generate(markup);
+    const css = generated.css + (mode === "app" ? applicationReset : "");
+    for (const minify of [true, false]) {
+      const output = minify ? transform({ filename: "hidden.css", code: Buffer.from(css), minify: true }).code.toString() : css;
+      pages.set(`${mode}/${layers}/${minify}`, output);
+    }
   }
 }
 const server = Bun.serve({
@@ -152,9 +200,10 @@ const server = Bun.serve({
   port: 0,
   fetch(request) {
     const params = new URL(request.url).searchParams;
-    const css = pages.get(`${params.get("preflight") !== "0"}/${params.get("minify") === "1"}`)!;
+    const mode = params.get("preflight") === "0" ? (params.get("reset") === "app" ? "app" : "off") : params.get("preflight") === "on-demand" ? "on-demand" : "full";
+    const css = pages.get(`${mode}/${params.get("layers") === "1"}/${params.get("minify") === "1"}`)!;
     return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Official native hidden regressions</title><style>${css}html{--spacing:0.25rem;font:16px system-ui}body{padding:24px}section{margin:24px 0}pre{white-space:pre-wrap}</style>${markup}<script>addEventListener("load",${checkBrowser.toString()});</script></html>`,
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Official native hidden regressions</title><style>${css}html{--spacing:0.25rem;font:16px system-ui}body{padding:24px}section{margin:24px 0}pre{white-space:pre-wrap}.external-component{display:grid}</style>${markup}<script>addEventListener("load",()=>(${checkBrowser.toString()})(${mode !== "off"}));</script></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

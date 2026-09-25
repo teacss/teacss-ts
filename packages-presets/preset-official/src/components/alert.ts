@@ -1,11 +1,10 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const alertShortcuts: CustomShortcut[] = [
   [
     "alert",
     [
-      elementDisplay("grid"),
+      "d:grid",
       "align-items:start",
       "min-inline-size:0",
       "w:100%",

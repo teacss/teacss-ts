@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 const invalid = ":is(:user-invalid,[aria-invalid]:not([aria-invalid=false]))";
@@ -11,7 +10,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
   ["textarea", ["field-base", "h:auto", "h:auto@sm", "min-h:20", "p-y:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
-  ["field-group", [elementDisplay("grid"), "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
+  ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
   ["field-legend", ["text-control", "font-weight:6x", "hstack", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
   ["field-row", ["hstack", "gap:2", "min-inline-size:0", "min-h:9", "min-h:8@sm", "text-control", "overflow-wrap:anywhere", "cursor:pointer@[&:has(input)]"]],
   [
@@ -55,7 +54,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   [
     "input-shell--grid",
     [
-      elementDisplay("grid", "@[.input-shell&]"),
+      "d:grid@[.input-shell&]",
       "grid-columns:[auto_minmax(0,1fr)_auto]@[.input-shell&]",
       "grid-rows:[auto_auto_auto]@[.input-shell&]",
       "align-items:stretch@[.input-shell&]",
@@ -88,7 +87,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   [
     "floating-label",
     [
-      elementDisplay("flex"),
+      "d:flex",
       "pos:relative",
       "min-inline-size:0",
       "pos:absolute@[:where(&)_>_span]",

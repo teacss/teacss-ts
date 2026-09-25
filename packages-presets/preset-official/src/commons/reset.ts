@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const resetShortcuts: CustomShortcut[] = [
@@ -9,7 +8,7 @@ export const resetShortcuts: CustomShortcut[] = [
     "reset-button",
     [
       "appearance:none",
-      elementDisplay("inline-block"),
+      "d:inline-block",
       "rd:none",
       "bg-image:none",
       "bg-color:transparent",
@@ -27,29 +26,13 @@ export const resetShortcuts: CustomShortcut[] = [
   ],
   [
     "reset-select",
-    [
-      "appearance:none",
-      elementDisplay("inline-block"),
-      "rd:none",
-      "bg-image:none",
-      "bg-color:transparent",
-      "text-color:inherit",
-      "font-family:inherit",
-      "font-size:inherit",
-      "font-stretch:inherit",
-      "line-height:inherit",
-      "font-weight:normal",
-      "font-style:normal",
-      "letter-spacing:inherit",
-      "text-align:start",
-      "text-indent:initial",
-    ],
+    ["appearance:none", "d:inline-block", "rd:none", "bg-image:none", "bg-color:transparent", "text-color:inherit", "font-family:inherit", "font-size:inherit", "font-stretch:inherit", "line-height:inherit", "font-weight:normal", "font-style:normal", "letter-spacing:inherit", "text-align:start", "text-indent:initial"],
   ],
   [
     "reset-textarea",
     [
       "appearance:none",
-      elementDisplay("block"),
+      "d:block",
       "rd:none",
       "bg-image:none",
       "bg-color:transparent",
@@ -71,7 +54,7 @@ export const resetShortcuts: CustomShortcut[] = [
     "reset-input",
     [
       "appearance:none",
-      elementDisplay("block"),
+      "d:block",
       "rd:none",
       "bg-image:none",
       "bg-color:transparent",
@@ -88,6 +71,6 @@ export const resetShortcuts: CustomShortcut[] = [
       "cursor:text",
     ],
   ],
-  ["reset-checkbox", ["appearance:none", elementDisplay("inline-block"), "rd:none", "bg-image:none", "bg-color:transparent", "text-color:inherit"]],
-  ["reset-radio", ["appearance:none", elementDisplay("inline-block"), "rd:50%", "bg-image:none", "bg-color:transparent", "text-color:inherit"]],
+  ["reset-checkbox", ["appearance:none", "d:inline-block", "rd:none", "bg-image:none", "bg-color:transparent", "text-color:inherit"]],
+  ["reset-radio", ["appearance:none", "d:inline-block", "rd:50%", "bg-image:none", "bg-color:transparent", "text-color:inherit"]],
 ];

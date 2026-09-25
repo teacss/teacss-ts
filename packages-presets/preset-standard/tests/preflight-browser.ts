@@ -41,11 +41,11 @@ const markup = `
   <svg id="inline-icon" class="d:inline" width="20" height="20" aria-hidden="true"></svg>
   <audio id="silent-audio"></audio>
   <canvas id="hidden-canvas" hidden>Hidden canvas</canvas>
-  <canvas id="explicit-hidden-display" hidden class="d:block" width="1" height="1">Explicit display override</canvas>
+  <canvas id="explicit-hidden-display" hidden class="d:block" width="1" height="1">Hidden takes priority over display</canvas>
   <video id="hidden-video" hidden="hidden"></video>
   <summary id="hidden-summary" hidden="invalid">Hidden summary</summary>
-  <section id="until-found" hidden="until-found"><p>Searchable hidden content</p></section>
-  <section id="until-found-uppercase" hidden="UNTIL-FOUND"><p>Case-insensitive hidden content</p></section>
+  <section id="until-found" hidden="until-found" class="d:none"><p>Searchable hidden content</p></section>
+  <section id="until-found-uppercase" hidden="UNTIL-FOUND" class="d:flex"><p>Case-insensitive hidden content</p></section>
   <table id="table"><tr><th>Header</th><td>Cell</td></tr></table>
   <section id="controls">
     <div style="width:160px"><fieldset id="fieldset"><legend>Details</legend><label>Wide input <input style="width:320px"></label></fieldset></div>
@@ -123,10 +123,13 @@ function checkBrowser() {
   check("SVG display is overridable", style("icon").display === "block" && style("inline-icon").display === "inline");
   check("audio without controls stays hidden", style("silent-audio").display === "none");
   check("hidden media stays hidden", style("hidden-canvas").display === "none" && style("hidden-video").display === "none");
-  check("hidden baseline remains explicitly overridable", style("explicit-hidden-display").display === "block");
+  check("hidden takes priority over ordinary display utilities", style("explicit-hidden-display").display === "none");
+  element("explicit-hidden-display").removeAttribute("hidden");
+  check("removing hidden restores the display utility", style("explicit-hidden-display").display === "block");
+  element("explicit-hidden-display").setAttribute("hidden", "");
   check("invalid hidden values also hide normalized elements", style("hidden-summary").display === "none");
-  check("until-found retains native discoverability", style("until-found").display !== "none" && style("until-found").contentVisibility === "hidden");
-  check("until-found keywords are case-insensitive", style("until-found-uppercase").display !== "none" && style("until-found-uppercase").contentVisibility === "hidden");
+  check("until-found retains native display over display utilities", style("until-found").display === "block" && style("until-found").contentVisibility === "hidden");
+  check("until-found keywords are case-insensitive", style("until-found-uppercase").display === "block" && style("until-found-uppercase").contentVisibility === "hidden");
   check("hr has one border", style("rule").borderTopWidth === "1px" && style("rule").borderBottomWidth === "0px");
   check("table borders collapse", style("table").borderCollapse === "collapse");
   check("code uses theme mono without shrinking", style("code").fontFamily === "monospace" && style("code").fontSize === "20px");

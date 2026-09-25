@@ -94,14 +94,25 @@ The main fixture also measures dropdown caps and modal/sheet footer geometry
 across viewport sizes, root font sizes, spacing scales and LTR/RTL, and checks
 native disabled fieldset/legend behavior on wrapped toggles.
 
-For Official display changes, run
-`bun packages-presets/preset-official/tests/hidden-browser.ts`. Check all four
-routes (preflight on/off, original/LightningCSS output) in all three engines.
-This fixture keeps real transitions enabled: Modal/Sheet must enter an animation
-before dynamic hidden cancels it in the same frame. Compare `until-found` and
-special tags with native elements of the same type. Check real Tab navigation,
-fragment recovery and `beforematch`; then use the browser's Find panel to search
-for `TeaCSS until found search target` and verify that it becomes visible.
+For display and hidden-state changes, run
+`bun packages-presets/preset-official/tests/hidden-browser.ts` and inspect
+`#results` in Chromium, Firefox and WebKit:
+
+| Route | Contract |
+| --- | --- |
+| `/` | Default preflight protects hidden elements. |
+| `/?preflight=on-demand` | On-demand preflight provides the same protection. |
+| `/?preflight=0` | Ordinary component, utility, third-party and inline display styles can override native hiding; the application owns protection. |
+| `/?preflight=0&reset=app` | Application-provided hiding rules restore protection. |
+
+Repeat each route with `minify=1`, `layers=1`, and both query parameters to check
+LightningCSS output and CSS layers. The fixture covers ordinary display overrides,
+SVG, and `until-found` under authored `display:none`. Protected routes keep real
+transitions enabled: Modal/Sheet must enter an animation before dynamic hidden
+cancels it in the same frame. Compare `until-found` and special tags with native
+elements of the same type. Check real Tab navigation, fragment recovery and
+`beforematch`; then use the browser's Find panel to search for
+`TeaCSS until found search target` and verify that it becomes visible.
 `window.find()` is not a substitute for the native Find panel.
 
 The Official matrix passes in Chromium 153.0.8010.54, Firefox 156.0 and WebKit

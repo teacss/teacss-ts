@@ -52,22 +52,20 @@ function visitTopLevel(value: string, visit: (character: string, index: number) 
   }
 }
 
-export function splitTopLevelDelimiter(value: string, delimiter: string, { trim = true }: { trim?: boolean } = {}): string[] {
+export function splitTopLevelDelimiter(value: string, delimiter: string): string[] {
   const parts: string[] = [];
   let start = 0;
   visitTopLevel(value, (character, index) => {
     if (character !== delimiter) return;
-    const part = value.slice(start, index);
-    parts.push(trim ? part.trim() : part);
+    parts.push(value.slice(start, index).trim());
     start = index + 1;
   });
-  const part = value.slice(start);
-  parts.push(trim ? part.trim() : part);
+  parts.push(value.slice(start).trim());
   return parts;
 }
 
-export function splitTopLevelCommas(value: string, options?: { trim?: boolean }): string[] {
-  return splitTopLevelDelimiter(value, ",", options);
+export function splitTopLevelCommas(value: string): string[] {
+  return splitTopLevelDelimiter(value, ",");
 }
 
 export function splitTopLevelWhitespace(value: string): string[] {

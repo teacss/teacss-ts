@@ -79,12 +79,18 @@ Official filter's `data-filter-mode` are unchanged by the prefix migration.
 
 ## Official components
 
-Install the complete `presetOfficial()` object; preserve its rules and variants
-when replacing shortcuts. Rebuild CSS after upgrading.
+Install the complete `presetOfficial()` object; preserve its prose rules when
+replacing shortcuts. Rebuild CSS after upgrading.
 
-- Remove display workarounds used only to make an Official component respect
-  `hidden`. Explicit application display utilities still take precedence normally.
-  `until-found` follows the native behavior of the element and browser.
+- Standard preflight now enforces `hidden` with `display:none!important` and
+  case-insensitive `until-found` with `display:revert!important`. This covers
+  Official, application and third-party components. Remove `hidden` to show an
+  element; ordinary display utilities and inline styles no longer reveal it.
+  Explicit `!important` declarations still follow the cascade. Default and
+  on-demand preflight include these rules; with preflight disabled, supply your
+  own. Use a `div` or `section` for discoverable `until-found` content; discovery
+  follows the native behavior of the tag and browser. Modal/Sheet hidden state
+  continues to stop motion immediately.
 - Direction modifiers now update their direct parts under the same conditions.
   Parent input-grid and child affix-edge conditions compose independently.
 - Keep Swap's native input before its direct faces. Indeterminate takes priority

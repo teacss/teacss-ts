@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const swapShortcuts: CustomShortcut[] = [
@@ -8,7 +7,7 @@ export const swapShortcuts: CustomShortcut[] = [
       { "--teacss-official-swap-on-rotate": "initial", "--teacss-official-swap-off-rotate": "initial", "--teacss-official-swap-on-scale": "initial", "--teacss-official-swap-off-scale": "initial" },
       "focus-proxy",
       "pos:relative",
-      elementDisplay("inline-grid"),
+      "d:inline-grid",
       "place-content:center",
       "vertical-align:middle",
       "flex-shrink:0",

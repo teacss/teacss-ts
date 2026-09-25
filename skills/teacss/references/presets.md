@@ -15,8 +15,7 @@ alongside it for utilities, scales, and preflight:
 Programmatically, pair `presetOfficial()` from `@teacss/preset-official` or
 `teacss/preset-official` with `presetStandard()`. Direct exports include
 `shortcuts` and theme-aware `CustomShortcut`. Only used classes emit CSS.
-Install the complete preset: copying `shortcuts` alone loses required rules and
-display variants.
+Install the complete preset: copying `shortcuts` alone loses required prose rules.
 
 ### Naming and overrides
 
@@ -58,9 +57,11 @@ Keep these relationships direct so nested components retain their own state:
 Shortcuts supply CSS. Applications supply labels, state, event handling, and
 widget keyboard behavior. Preserve native focus and disabled behavior; see
 [accessibility](design.md#accessibility). Read-only fields still submit values.
-Official display respects native `hidden` and `hidden="until-found"` on the
-actual target. Application display utilities can still override it. Modal/Sheet
-hidden state stops motion immediately; removing hidden does not open a dialog.
+Standard preflight makes `hidden` win over ordinary display utilities, component
+CSS and inline styles. Remove `hidden` to show an element. `until-found` restores
+native tag display; use a `div` or `section` for discoverable content. With
+preflight disabled, supply hiding rules. Modal/Sheet hidden state stops motion
+immediately; removing hidden does not open a dialog.
 
 #### Controls and focus
 

@@ -170,9 +170,14 @@ const css = `
   min-inline-size: 0;
 }
 
-/* Keep element display resets from revealing hidden content. Leave until-found to the UA. */
+/* Hidden state takes priority over ordinary layout; remove the attribute to reveal. */
 :where([hidden]:not([hidden="until-found" i])) {
-  display: none;
+  display: none !important;
+}
+
+/* Let native display rules support until-found discovery for each element. */
+:where([hidden="until-found" i]) {
+  display: revert !important;
 }
 `;
 

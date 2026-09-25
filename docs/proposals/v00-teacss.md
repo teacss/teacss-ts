@@ -273,11 +273,16 @@ preflight, completion data, and merge footprints.
 
 - **Preflight:** a low-specificity element reset and theme variables. It
   normalizes headings, links, lists, media, tables, rules, and control typography
-  while preserving native appearance, focus, disabled state, disclosure, and
-  `hidden="until-found"` discovery. Marker-free semantic lists may need `role="list"`
-  for Safari/VoiceOver. Palette and global motion remain application concerns.
+  while preserving native appearance, focus, disabled state and disclosure.
+  `[hidden]` uses `display:none!important`; case-insensitive `until-found` uses
+  `display:revert!important` to restore native tag display. Ordinary utilities,
+  component CSS and inline styles cannot reveal hidden elements; remove the
+  attribute to show them. Discovery depends on the tag and browser. Marker-free
+  semantic lists may need `role="list"` for Safari/VoiceOver. Palette and global
+  motion remain application concerns.
 - **Preflight options:** `"on-demand"` keeps the reset and emits referenced
-  variable dependencies; `false` disables both reset and variables.
+  variable dependencies; `false` disables both reset and variables, leaving
+  hidden-state styling to the application.
 - **Theme and mode:** `data-css-theme` and `data-css-mode` select a shared local region;
   see [DOM context](#dom-context) below. Preflight emits complete variable maps
   and rebinds aliases at every region and configured declaration point.
@@ -396,9 +401,10 @@ Modifiers use descriptive words after `--`, such as `carousel--vertical` and
 owned-part names stay singular. Direct-owner selectors isolate nested components,
 and directional geometry follows the subject's resolved direction. Components
 preserve native focus, disabled, form, and disclosure behavior where applicable.
-Official display yields to native `hidden` on the actual element target, including
-`until-found`; Modal/Sheet hidden state stops transitions immediately. Applications
-retain explicit display overrides. Install the complete preset with its rules and variants.
+Official uses ordinary display utilities. Standard preflight handles native
+`hidden` across all elements; applications provide hiding rules when preflight
+is disabled. Modal/Sheet hidden state stops transitions immediately. Install
+the complete preset to include its prose rules.
 
 Steps/Timeline/Toolbar direction modifiers carry their direct parts under the same
 conditions. Input grid/affix and Swap active/motion conditions compose independently.

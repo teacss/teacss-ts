@@ -172,9 +172,9 @@ describe("component selector behavior", () => {
   });
 
   it("preserves the frame layout and sticky side offset after renaming", async () => {
-    expect(await declarations("frame", "display")).toEqual([":is(.frame):where(:not([hidden])){display:flex}"]);
+    expect(await declarations("frame", "display")).toEqual([".frame{display:flex}"]);
     expect(await declarations("frame", "width")).toEqual([".frame{width:100%}"]);
-    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame{min-inline-size:calc(var(--spacing)*0)}", ".frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame,.frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
     expect(await declarations("frame-side", "flex-shrink")).toEqual([".frame-side{flex-shrink:0}"]);
     expect(await declarations("frame-side", "position")).toEqual([".frame-side{position:sticky}"]);
     expect(await declarations("frame-side", "top")).toEqual([".frame-side{top:var(--frame-offset,0px)}"]);
@@ -228,7 +228,7 @@ describe("component selector behavior", () => {
   it("keeps nested component parts outside an outer modifier's ownership", async () => {
     expect(await declarations("chat--end", "border-end-end-radius")).toEqual([":where(.chat--end)>.chat-bubble{border-end-end-radius:0}"]);
     expect(await declarations("swap--active", "opacity")).toEqual([":where(.swap--active)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on)){opacity:100%}", ":where(.swap--active)>.swap-off{opacity:0%}"]);
-    expect(await declarations("step-connector", "display")).toEqual([":is(:where(.step:first-child>.step-row)>.step-connector):where(:not([hidden])){display:none}"]);
+    expect(await declarations("step-connector", "display")).toEqual([":where(.step:first-child>.step-row)>.step-connector{display:none}"]);
     expect((await declarations("timeline--vertical", "grid-area")).some((entry) => entry.startsWith(":where(.timeline--vertical)>:where(.timeline-item)>.timeline-start{"))).toEqual(true);
     expect(await declarations("card--side", "height")).toEqual([":where(.card--side)>.card-media img{height:100%}"]);
   });

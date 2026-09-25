@@ -1,8 +1,7 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const timelineShortcuts: CustomShortcut[] = [
-  ["timeline", ["plain-list", elementDisplay("flex"), "pos:relative", "min-inline-size:0"]],
+  ["timeline", ["plain-list", "d:flex", "pos:relative", "min-inline-size:0"]],
   [
     "timeline--vertical",
     [
@@ -23,7 +22,7 @@ export const timelineShortcuts: CustomShortcut[] = [
   [
     "timeline-item",
     [
-      elementDisplay("grid"),
+      "d:grid",
       "pos:relative",
       "flex-shrink:0",
       "align-items:center",
@@ -41,5 +40,5 @@ export const timelineShortcuts: CustomShortcut[] = [
   ["timeline-start", ["grid-area:[1/1/2/4]@[:where(&)]", "place-self:[end_center]@[:where(&)]", "m:1", "min-inline-size:0"]],
   ["timeline-middle", ["centered", "grid-row-start:2", "grid-column-start:2"]],
   ["timeline-end", ["grid-area:[3/1/4/4]@[:where(&)]", "place-self:[start_center]@[:where(&)]", "m:1", "min-inline-size:0"]],
-  ["timeline-box", [elementDisplay("block"), "min-inline-size:0", "rd:6x", "border-width:1", "p-y:2", "p-x:4"]],
+  ["timeline-box", ["d:block", "min-inline-size:0", "rd:6x", "border-width:1", "p-y:2", "p-x:4"]],
 ];

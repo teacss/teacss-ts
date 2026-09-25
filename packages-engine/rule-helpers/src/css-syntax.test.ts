@@ -8,13 +8,6 @@ describe("CSS syntax scanning", () => {
     expect(splitTopLevelCommas("red/*,*/blue, green")).toEqual(["red/*,*/blue", "green"]);
   });
 
-  it("can preserve every selector byte while separating top-level commas", () => {
-    const branches = [' :is(.one, #two)[title="a,b"]/*tail*/ ', " .escaped\\ ", " .hex\\20 "];
-    expect(splitTopLevelCommas(branches.join(","), { trim: false })).toEqual(branches);
-    expect(splitTopLevelCommas("  .one, .two  ")).toEqual([".one", ".two"]);
-    expect(splitTopLevelCommas("  .one, .two  ", { trim: true })).toEqual([".one", ".two"]);
-  });
-
   it("splits top-level whitespace and slash separators", () => {
     expect(splitTopLevelWhitespace('  calc(1px + 2px)  "two words" / var(--alpha, 50%)  ')).toEqual(["calc(1px + 2px)", '"two words"', "/", "var(--alpha, 50%)"]);
     expect(topLevelWhitespaceSpans("  inset 0 1px rgb(0 0 0 / 20%) ")).toEqual([

@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 const customizable = "@[select.select&:not([multiple]):not([size])]@supports(appearance:base-select)@!forced-colors";
@@ -14,7 +13,7 @@ export const selectShortcuts: CustomShortcut[] = [
       "text-field",
       "field-disabled",
       "box-sizing:border-box",
-      elementDisplay("block"),
+      "d:block",
       "w:100%",
       "min-inline-size:0",
       "min-h:9",
@@ -55,10 +54,10 @@ export const selectShortcuts: CustomShortcut[] = [
       `appearance:[base-select]${customizable}@::picker(select)`,
       `bg-image:none${customizable}`,
       `p-e:3${customizable}`,
-      elementDisplay("flex", customizable),
+      `d:flex${customizable}`,
       `align-items:center${customizable}`,
       `gap:2${customizable}`,
-      elementDisplay("flex", `${customizable}@>button`),
+      `d:flex${customizable}@>button`,
       `flex:1${customizable}@>button`,
       `min-inline-size:0${customizable}@>button`,
       `align-items:center${customizable}@>button`,
@@ -71,7 +70,7 @@ export const selectShortcuts: CustomShortcut[] = [
       `font-weight:inherit${customizable}@>button`,
       `line-height:inherit${customizable}@>button`,
       `text-align:inherit${customizable}@>button`,
-      elementDisplay("block", `${customizable}@[&_>_button_>_selectedcontent]`),
+      `d:block${customizable}@[&_>_button_>_selectedcontent]`,
       `min-inline-size:0${customizable}@[&_>_button_>_selectedcontent]`,
       `overflow:hidden${customizable}@[&_>_button_>_selectedcontent]`,
       `text-overflow:ellipsis${customizable}@[&_>_button_>_selectedcontent]`,
@@ -84,7 +83,7 @@ export const selectShortcuts: CustomShortcut[] = [
       `max-w:[calc(100vw_-_2rem)]${customizable}@::picker(select)`,
       `overflow:auto${customizable}@::picker(select)`,
       `overscroll-behavior:contain${customizable}@::picker(select)`,
-      ...["@>option", "@[&_>_optgroup_>_option]"].flatMap((target) => [elementDisplay("flex", `${customizable}${target}`), ...optionStyles.map((rule) => `${rule}${customizable}${target}`)]),
+      ...["@>option", "@[&_>_optgroup_>_option]"].flatMap((target) => [`d:flex${customizable}${target}`, ...optionStyles.map((rule) => `${rule}${customizable}${target}`)]),
       ...["@>option", "@[&_>_optgroup_>_option]"].flatMap((target) => smallOptionStyles.map((rule) => `${rule}${customizable}${target}@sm`)),
       ...["@>option:disabled", "@[&_>_optgroup_>_option:disabled]"].flatMap((target) => disabledOptionStyles.map((rule) => `${rule}${customizable}${target}`)),
     ],

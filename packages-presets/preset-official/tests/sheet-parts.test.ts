@@ -7,10 +7,10 @@ const generator = await createGenerator<Theme>({
   presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()],
 });
 
-test("sheet combines geometry and motion while leaving native hidden in control", async () => {
+test("sheet combines geometry and motion while stopping transitions when hidden", async () => {
   const { css } = await generator.generate("sheet", { preflights: false });
-  expect(css).toContain(":is( .sheet[open] ):where(:not([hidden])){display:flex;}");
-  expect(css).toContain(":is( .sheet ):where(:not([hidden])){display:none;}");
+  expect(css).toContain(".sheet[open]{display:flex;}");
+  expect(css).toContain(".sheet{display:none;");
   expect(css).toContain("padding:calc(var(--spacing) * 8)");
   expect(css).toContain("position:fixed;flex-direction:column");
   expect(css).toContain("overflow-y:auto;overscroll-behavior-y:contain");

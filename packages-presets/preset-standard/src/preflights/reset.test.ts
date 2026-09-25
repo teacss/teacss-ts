@@ -12,7 +12,7 @@ function declarations(selector: string, css = resetPreflightCSS) {
     enter(rule) {
       if (rule.prelude.type !== "SelectorList" || !rule.prelude.children.some((entry) => generate(entry) === selector)) return;
       rule.block.children.forEach((entry) => {
-        if (entry.type === "Declaration") result[entry.property] = generate(entry.value);
+        if (entry.type === "Declaration") result[entry.property] = `${generate(entry.value)}${entry.important ? "!important" : ""}`;
       });
     },
   });
@@ -48,12 +48,17 @@ describe("preflightReset", () => {
     expect(declarations(":where(input)::file-selector-button", result.getLayer("preflights"))).toEqual(expected);
   });
 
-  it("restores hidden elements without suppressing until-found discovery", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
-    const result = await generator.generate("", { minify: true, safelist: false });
-    expect(declarations(':where([hidden]:not([hidden="until-found"i]))')).toEqual({ display: "none" });
-    expect(declarations(':where([hidden]:not([hidden="until-found"i]))', result.getLayer("preflights"))).toEqual({ display: "none" });
+  it.each([true, "on-demand"] as const)("prioritizes native hidden states over ordinary display with preflight %s", async (preflight) => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight })] });
+    const result = await generator.generate("d:block d:flex d:none", { minify: true, safelist: false });
+    for (const css of [resetPreflightCSS, result.getLayer("preflights")]) {
+      expect(declarations(':where([hidden]:not([hidden="until-found"i]))', css)).toEqual({ display: "none!important" });
+      expect(declarations(':where([hidden="until-found"i])', css)).toEqual({ display: "revert!important" });
+    }
     expect(declarations(":where([hidden])")).toEqual({});
+    expect(declarations(".d\\:block", result.css)).toEqual({ display: "block" });
+    expect(declarations(".d\\:flex", result.css)).toEqual({ display: "flex" });
+    expect(declarations(".d\\:none", result.css)).toEqual({ display: "none" });
   });
 
   it("normalizes small text and keeps superscripts and subscripts out of line sizing", () => {
@@ -169,10 +174,13 @@ describe("preflightReset", () => {
       presets: [presetStandard({ preflight: false })],
     });
     const enabledGenerator = await createGenerator({ presets: [presetStandard()] });
-    const disabled = await disabledGenerator.generate("", { preflights: true, minify: true, safelist: false });
-    const perGenerationDisabled = await enabledGenerator.generate("p:4", { preflights: false, safelist: false });
+    const disabled = await disabledGenerator.generate("d:block", { preflights: true, minify: true, safelist: false });
+    const perGenerationDisabled = await enabledGenerator.generate("d:block", { preflights: false, safelist: false });
 
-    expect(disabled.getLayer("preflights")).toEqual("");
-    expect(perGenerationDisabled.getLayer("preflights")).toEqual("");
+    for (const result of [disabled, perGenerationDisabled]) {
+      expect(result.getLayer("preflights")).toEqual("");
+      expect(result.css).not.toContain("[hidden]");
+      expect(declarations(".d\\:block", result.css)).toEqual({ display: "block" });
+    }
   });
 });

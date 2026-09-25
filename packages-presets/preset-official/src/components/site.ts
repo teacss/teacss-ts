@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 // Cap the edge gutter locally so the same frame also fits a narrow container.
@@ -11,7 +10,7 @@ export const siteShortcuts: CustomShortcut[] = [
     "site-section",
     [
       "pos:relative",
-      elementDisplay("grid"),
+      "d:grid",
       "min-inline-size:0",
       `grid-columns:[${GUTTER}_minmax(0,1fr)_minmax(0,var(--site-content-width,80rem))_minmax(0,1fr)_${GUTTER}]`,
       "border-b-width:1",
@@ -54,7 +53,7 @@ export const siteShortcuts: CustomShortcut[] = [
     ],
   ],
   ["site-intro", ["vstack", "align-items:center", "justify-content:center", "text-align:center", "min-inline-size:0", "min-h:48", "gap:5", "p:6", "p:12@md"]],
-  ["site-grid", [elementDisplay("grid"), "min-inline-size:0", "grid-columns:[minmax(0,1fr)]", "border-t-width:1", "border-s-width:1", "border-t-width:0@[:where(.site-section>.site-content)>&:first-child]", "m-b:-1px@[:where(.site-section>.site-content)>&:last-child]"]],
+  ["site-grid", ["d:grid", "min-inline-size:0", "grid-columns:[minmax(0,1fr)]", "border-t-width:1", "border-s-width:1", "border-t-width:0@[:where(.site-section>.site-content)>&:first-child]", "m-b:-1px@[:where(.site-section>.site-content)>&:last-child]"]],
   ["site-cell", ["vstack", "min-inline-size:0", "gap:2", "p:6", "p-x:12@md", "border-e-width:1", "border-b-width:1"]],
-  ["site-rule", [elementDisplay("block"), "m:0", "w:100%", "min-h:3", "flex-shrink:0", "border-width:0", "border-b-width:1"]],
+  ["site-rule", ["d:block", "m:0", "w:100%", "min-h:3", "flex-shrink:0", "border-width:0", "border-b-width:1"]],
 ];

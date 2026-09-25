@@ -23,11 +23,13 @@ Select Standard and Official explicitly:
 ```
 
 Official does not enable Standard. Unused classes emit no CSS.
-Official display rules yield to native `hidden`, including `hidden="until-found"`,
-on their actual element targets. Removing the attribute restores the current
-component state. Modal/Sheet motion stops immediately while hidden; removing
-hidden does not open a closed dialog or popover. Explicit application display
-utilities and inline styles still follow the normal CSS cascade.
+Standard preflight makes `hidden` take precedence over ordinary display styles,
+including Official shortcuts, application utilities and inline styles. Remove
+`hidden` to restore the current component state. `hidden="until-found"` restores
+the tag's native display; discovery depends on the tag and browser. Use a `div`
+or `section` container for discoverable content. With preflight disabled, supply
+your own hiding rules. Modal/Sheet motion stops immediately while hidden; removing
+hidden does not open a closed dialog or popover.
 `tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
 and `pagination-ellipsis` do not suppress text selection. `dropzone-content`
 also permits selection while its native input retains pointer ownership. Native controls may
@@ -67,7 +69,7 @@ export const applicationShortcuts: CustomShortcut[] = [
 
 Use the complete `presetOfficial()` when installing the catalogue. If replacing
 its `shortcuts` array programmatically, preserve the returned preset's other
-fields: prose needs its rules, and structural display needs its variants.
+fields: prose needs its rules.
 
 ## Naming
 

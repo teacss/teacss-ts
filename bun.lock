@@ -447,7 +447,6 @@
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
-        "@teacss/rule-helpers": "workspace:*",
       },
       "devDependencies": {
         "lightningcss": "catalog:",

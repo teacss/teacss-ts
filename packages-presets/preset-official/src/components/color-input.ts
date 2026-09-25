@@ -1,4 +1,3 @@
-import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const colorInputShortcuts: CustomShortcut[] = [
@@ -8,7 +7,7 @@ export const colorInputShortcuts: CustomShortcut[] = [
       "field-disabled",
       "appearance:auto",
       "box-sizing:border-box",
-      elementDisplay("inline-block"),
+      "d:inline-block",
       "flex-shrink:0",
       "min-inline-size:0",
       "w:9",
