@@ -8,7 +8,7 @@ not need an editor-only runtime dependency. Completion, hover CSS, colors,
 diagnostics, references, and semantic highlighting follow the active CSS
 entry, presets, sources, and theme. Utility features exclude values of `data-css-theme`,
 `data-css-mode`, `data-css-group`, `data-css-peer`, and `lang`, even if they equal shortcuts.
-Class suffixes such as `@lang-zh-HK` still support declaration completion;
+Class suffixes such as `@lang-zh` still support declaration completion;
 there is no language-list completion.
 
 Use root `index.css`, `src/index.css`, or declare a custom entry:

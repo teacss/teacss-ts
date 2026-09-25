@@ -166,29 +166,27 @@ transition:none@motion-reduce
 ## Root Language
 
 ```html
-<html lang="zh-HK">
-  <body><p lang="en" class="p:4 p:10@lang-zh-HK">...</p></body>
+<html lang="zh">
+  <body><p lang="en" class="p:4 p:10@lang-zh">...</p></body>
 </html>
 ```
 
-`@lang-<tag>` compares the complete root `html:root[lang]` value, ignoring ASCII
-case without trimming. Above, `@lang-zh-HK` matches; `@lang-zh` and `@lang-en` do
-not. Local `lang`, theme, and mode markers cannot override this source.
-Root and descendant utilities, targets, and pseudo-elements all share it.
+`@lang-<code>` compares complete `html:root[lang]`, ignoring ASCII case without
+trimming. Local `lang`, theme, and mode cannot override it. Root, descendants,
+targets, and pseudo-elements share this source.
 
-The lowercase `lang-` prefix accepts 1–8 ASCII letters, then zero or more
-hyphen-separated 1–8 letter/digit segments: `en`, `zh-Hant-HK`, `es-419`.
-Unknown tags may match; this is lexical validation, not BCP 47 certification.
-Empty tags, `_`, whitespace, wildcards, punctuation, and escapes are unmatched.
-`@lang-zh-HK` therefore does not match `lang=" zh-HK "` or `lang="zh_HK"`.
+Use 2–3 lowercase ASCII letters (`zh`, `en`, `deu`); all other shapes, including
+subtags, are unmatched. There is no registry validation.
+`@lang-zh` matches `lang="ZH"`, but not `lang="zh-HK"` or `lang=" zh "`.
 
-`@!lang-en` includes missing/empty root language. Chains remain AND:
-`@lang-en@lang-zh-HK` never matches. Guards have `0,1,0` specificity before
-existing wrappers; `space-*` / `divide-*` stay zero. Repetition uses normal suffix
-behavior. Compose with states, relations, queries, modes, targets, shortcuts, and `@apply`.
+`@!lang-en` includes missing/empty root language. Chains use AND:
+`@lang-en@lang-zh` never matches. Guards have `0,1,0` specificity before
+existing wrappers; `space-*` / `divide-*` stay zero. Other suffixes, shortcuts,
+and `@apply` compose normally.
 
-`cn` merges matching raw suffixes; `@lang-zh-HK` and `@lang-zh-hk` stay separate.
-Keep tag spelling consistent.
+`cn` ignores ASCII language-code case, including negation and unsupported subtags,
+and preserves winning tokens. This does not validate conditions. Order, repetitions,
+and other condition case stay significant; see [merging](classes.md#merge-model).
 `lang-` is reserved; rename custom breakpoints using that prefix.
 
 Root `lang` updates need no regeneration or preflight. Scan/safelist complete

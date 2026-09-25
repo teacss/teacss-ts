@@ -13,8 +13,9 @@ handle.
 
 ## Current mechanism and its limits
 
-The fixed engine classifies occurrences into generated descriptors, raw ordered
-conditions, and importance. Its pipeline is:
+The fixed engine classifies occurrences into generated descriptors, ordered
+conditions, and importance. Only language-code payloads ignore ASCII case; raw
+surviving tokens keep their spelling. Its pipeline is:
 
 ```text
 class values -> group expansion / token parsing -> fixed classification
@@ -81,8 +82,9 @@ owned part, and effect channel. `space-x` styles children while a margin
 utility styles the subject; a common CSS property name does not make their
 effects interchangeable.
 
-Keep exact ordered conditions as the conservative default. Only canonicalize
-conditions after proving that the transformation preserves selector roles and
+Keep exact ordered conditions as the conservative default. Language-code ASCII
+case folding is a fixed exception because root language matching ignores it.
+Only canonicalize other conditions after proving that the transformation preserves selector roles and
 order. Different condition strings can overlap in the browser without being
 safe to merge globally.
 

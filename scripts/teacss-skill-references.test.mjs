@@ -351,24 +351,7 @@ describe("TeaCSS skill", () => {
 
   it("keeps representative Skill examples executable by Standard", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
-    const tokens = [
-      "p:4",
-      "p:4x",
-      "m-t:-2",
-      "bg-color:red-500",
-      "text-color:white",
-      "bg-color:red-600@hover",
-      "p:4@md",
-      "p:10@lang-zh-HK",
-      "p:10@!lang-en",
-      "p:4@lang-zh-Hant-HK",
-      "p:4@lang-es-419",
-      "content:empty@::before",
-      "divide-x-width:1",
-      "mask-g-linear:on",
-      "container-type:inline-size",
-      "grid-columns:2@container-sm",
-    ];
+    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "p:10@lang-zh", "p:10@!lang-en", "p:4@lang-jp", "p:4@lang-es", "content:empty@::before", "divide-x-width:1", "mask-g-linear:on", "container-type:inline-size", "grid-columns:2@container-sm"];
     const { matched } = await generator.generate(tokens, {
       minify: true,
       preflights: false,

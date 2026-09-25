@@ -162,7 +162,7 @@ it("emits semantic tokens for confirmed tokens", async () => {
 
 it("treats language attributes as DOM values while preserving language-conditioned class intelligence", async () => {
   const { root, service } = await sharedWorkspace();
-  const utility = "p:4@lang-zh-HK";
+  const utility = "p:4@lang-zh";
   const samples = [
     ["html", `<html lang="${utility}"><p class="${utility}"></p></html>`],
     ["typescriptreact", `<Panel lang={active ? "${utility}" : "en"} className="${utility}" />`],
@@ -184,8 +184,21 @@ it("treats language attributes as DOM values while preserving language-condition
     expect(hover).not.toEqual(null);
     expect(JSON.stringify(hover)).toContain("lang");
     const completions = await service.getCompletions(doc, doc.positionAt(classStart + 2));
-    expect(completions?.items.some((item) => item.label === "p:4@lang-zh-HK")).toEqual(true);
+    expect(completions?.items.some((item) => item.label === "p:4@lang-zh")).toEqual(true);
     expect(await service.getDiagnostics(doc)).toEqual([]);
+  }
+});
+
+it("does not confirm language conditions outside lowercase primary codes", async () => {
+  const { root, service } = await sharedWorkspace();
+  const invalid = ["p:4@lang-zh-HK", "p:4@lang-zh-hk", "p:4@lang-ZH", "p:4@lang-zh-Hant", "p:4@!lang-en-US"];
+  const code = `<p class="p:4@lang-zh ${invalid.join(" ")}" />`;
+  const doc = makeDoc(root, code);
+
+  expect((await service.getMatchedPositions(doc)).map((position) => position.text)).toEqual(["p:4@lang-zh"]);
+  expect((await semanticSegments(service, doc)).map((segment) => segment.text).join("")).toEqual("p:4@lang-zh");
+  for (const utility of invalid) {
+    expect(await service.getHover(doc, doc.positionAt(code.indexOf(utility) + 2))).toEqual(null);
   }
 });
 

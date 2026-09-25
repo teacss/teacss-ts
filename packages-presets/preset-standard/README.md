@@ -124,20 +124,21 @@ Names are case-sensitive. Group remains descendant matching, peer uses `~`.
 ## Root language conditions
 
 ```html
-<html lang="zh-HK">
-  <body><p lang="en" class="p:4 p:10@lang-zh-HK">...</p></body>
+<html lang="zh">
+  <body><p lang="en" class="p:4 p:10@lang-zh">...</p></body>
 </html>
 ```
 
-`@lang-<tag>` compares the complete root `html:root[lang]` value, ignoring ASCII
-case without trimming. Here `@lang-zh-HK` matches, while `@lang-zh` and `@lang-en`
-do not. Local `lang`, theme, and mode regions do not override the root language.
+`@lang-<code>` compares the complete root `html:root[lang]` value, ignoring ASCII
+case without trimming. Here `@lang-zh` matches and `@lang-en` does not.
+`@lang-zh` does not match a root value of `zh-HK`. Local `lang`, theme, and mode
+regions do not override the root language.
 Root elements, descendants, targets, and pseudo-elements share this condition.
 
-Tags accept 1–8 ASCII letters followed by zero or more hyphen-separated 1–8
-ASCII letter/digit segments (`en`, `zh-Hant-HK`, `es-419`). This is lexical
-validation, not BCP 47 certification. Empty tags, underscores, whitespace,
-wildcards, punctuation, and escapes are unmatched; unknown well-shaped tags
+Use 2–3 lowercase ASCII letters (`zh`, `en`, `deu`), without region, script,
+variant, or private-use subtags. This is lexical validation, not a language
+registry check. Uppercase codes, empty codes, digits, underscores, whitespace,
+wildcards, punctuation, and escapes are unmatched; unknown well-shaped codes
 may match. The lowercase `lang-` prefix is reserved: rename custom breakpoint
 keys using it, including invalid language forms. Existing `@max-<name>` syntax
 is unchanged.
@@ -162,13 +163,14 @@ import { cn } from "@teacss/classes";
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
 cn("p:2@lang-en", "p:4@lang-en"); // "p:4@lang-en"
-cn("p:2@lang-zh-HK", "p:4@lang-zh-hk"); // both survive
+cn("p:2@lang-ZH", "p:4@lang-zh"); // "p:4@lang-zh"
 ```
 
-`cn` uses fixed Standard and canonical Icons rules. `teacss` re-exports the
-same function. Merge uses prefix shape and raw ordered conditions; it does not
-validate values or normalize language tag case. Keep one tag spelling to avoid
-equivalent CSS conditions in separate merge buckets. Unknown declarations merge
+`cn` uses fixed Standard and Icons rules. `teacss` re-exports the same function.
+Merge uses prefix shape and ordered conditions, ignoring ASCII language-code
+case while preserving each winning token's spelling. It does not validate values
+or condition support: uppercase and regional suffixes can merge but emit no CSS.
+Unknown declarations merge
 only by their own prefix; application shortcuts have no cross-prefix footprint.
 
 Native shorthands are emitted before their component overrides. For example,

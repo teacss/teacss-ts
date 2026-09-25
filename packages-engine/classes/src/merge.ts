@@ -8,6 +8,7 @@ export type { ClassDict, ClassValue, Merger } from "./input";
 
 const ids = new Map(prefixes.map((prefix, id) => [prefix, id]));
 const unsafeFragment = /[{}[\]()\\'"\x60]|\/\*/;
+const namedLanguage = /^!?lang-[a-zA-Z]+(?:-[a-zA-Z0-9]+)*$/;
 const stateCount = prefixes.length * 2;
 const MAX_SCRATCH = 4096;
 
@@ -39,10 +40,18 @@ function tokenWeight(key: string, token: Token): number {
 
 function conditionKey(conditions: readonly string[]): string {
   if (!conditions.length) return "";
-  if (conditions.length === 1) return "\0" + conditions[0];
+  if (conditions.length === 1) return "\0" + conditionIdentity(conditions[0]);
   let key = "\x01";
-  for (let index = 0; index < conditions.length; index++) key += conditions[index].length + ":" + conditions[index];
+  for (let index = 0; index < conditions.length; index++) {
+    const condition = conditionIdentity(conditions[index]);
+    key += condition.length + ":" + condition;
+  }
   return key;
+}
+
+function conditionIdentity(condition: string): string {
+  // Only named language tags are case-insensitive; preserve selector text and order.
+  return namedLanguage.test(condition) ? condition.toLowerCase() : condition;
 }
 
 function classify(raw: string): Token {

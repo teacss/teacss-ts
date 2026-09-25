@@ -4,9 +4,9 @@ import type { ConditionResolver } from "@teacss/core";
 export const languageConditionResolver: ConditionResolver = (condition) => {
   if (condition.kind !== "named" || !condition.value.startsWith("lang-")) return undefined;
   const tag = condition.value.slice(5);
-  // Basic language-range shape without wildcards; not registry/BCP 47 validation.
+  // Lowercase primary language codes only; no region/script or registry lookup.
   // The final negative lookahead requires the true end, including after newlines.
-  if (!/^[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*(?![\s\S])/.test(tag)) return undefined;
-  const root = `:where(html:root)[lang="${tag.toLowerCase()}" i]`;
+  if (!/^[a-z]{2,3}(?![\s\S])/.test(tag)) return undefined;
+  const root = `:where(html:root)[lang="${tag}" i]`;
   return { suffix: `:is(${root},${root} *)` };
 };

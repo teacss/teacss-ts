@@ -51,7 +51,7 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
   application `@shortcut`. Standard registers only `property:value` utilities.
 - Set theme, mode, group, and peer context with `data-css-theme`, `data-css-mode`,
   `data-css-group`, and `data-css-peer`; these values are not utility classes.
-- Match the root HTML language with `@lang-zh-HK`; local `lang` cannot override it.
+- Match root HTML language with `@lang-zh`: use 2–3 lowercase letters without subtags; local `lang` cannot override it.
 
 ## Preserve application contracts
 

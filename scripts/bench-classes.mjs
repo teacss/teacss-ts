@@ -8,7 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { BASELINE_COMMIT, CACHE_MODES, cacheOptions } from "../packages-engine/classes/bench/adapters.ts";
-import { CORPUS_SEED, CORPUS_VERSION, scenarios, shuffled } from "../packages-engine/classes/bench/corpus.ts";
+import { CORPUS_SEED, CORPUS_VERSION, expectedMerges, scenarios, shuffled } from "../packages-engine/classes/bench/corpus.ts";
 import { ACCEPTED_SEMANTIC_DELTA, compareHistoricalOutputs } from "../packages-engine/classes/bench/equivalence.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -361,7 +361,7 @@ for (const runtime of runtimes) {
   };
   for (const mode of modes) {
     const actual = run(runtime, currentAdapters[mode], "check");
-    const comparison = compareHistoricalOutputs(expected.outputs, actual.outputs, !selfBaseline);
+    const comparison = compareHistoricalOutputs(expected.outputs, actual.outputs, !selfBaseline, expectedMerges);
     runtimeReport.historical.deltas = comparison.deltas;
     runtimeReport.equivalence[mode] = { count: expected.outputs.length, equal: comparison.equal, acceptedDeltaCount: comparison.deltas.length, outputHash: hash(JSON.stringify(actual.outputs)) };
     if (!comparison.equal) throw new Error(`${runtime}/${mode} output mismatch at ${comparison.mismatch}: ${JSON.stringify({ historical: expected.outputs[comparison.mismatch], expected: comparison.expected[comparison.mismatch], actual: actual.outputs[comparison.mismatch] })}`);
@@ -523,7 +523,7 @@ if (sourceCandidate && !checkOnly) report.failures.push("--source-candidate requ
 if (arguments_.includes("--skip-build") && !checkOnly) report.failures.push("--skip-build requires a fresh published-artifact acceptance run");
 if (!checkOnly && Object.values(report.runtimes).some((value) => Object.values(value.modes).some((data) => !data.summary || scenarios.some(({ id }) => !data.summary[id])))) report.failures.push("Full acceptance requires the complete frozen scenario matrix");
 if (!checkOnly && !selfBaseline && ["bun", "node"].some((runtime) => CACHE_MODES.some((mode) => !report.runtimes[runtime]?.modes[mode]?.complete))) report.failures.push("Full acceptance requires Bun and Node and all five cache modes");
-report.status = report.failures.length ? (report.failures.some((failure) => /inconclusive|smoke|requires/.test(failure)) ? "inconclusive" : "failed") : checkOnly ? (selfBaseline ? "equivalent" : "equivalent-with-approved-icon-delta") : selfBaseline ? "self-baseline-passed" : "passed";
+report.status = report.failures.length ? (report.failures.some((failure) => /inconclusive|smoke|requires/.test(failure)) ? "inconclusive" : "failed") : checkOnly ? (selfBaseline ? "equivalent" : "equivalent-with-approved-deltas") : selfBaseline ? "self-baseline-passed" : "passed";
 save();
 console.log(`[classes benchmark] ${report.status}: ${reportPath}`);
 for (const failure of report.failures) console.error(`- ${failure}`);

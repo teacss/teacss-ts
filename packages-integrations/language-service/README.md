@@ -25,7 +25,7 @@ entry's `@source` graph. Class edits preserve unknown classes.
 DOM context attributes (`lang`, `data-css-theme`, `data-css-mode`, `data-css-group`, and
 `data-css-peer`) contain values, not class usages. Their values, including JSX and
 Vue bindings, are excluded from utility intelligence. Class tokens such as
-`p:4@lang-zh-HK` retain completion, hover, references, and highlighting.
+`p:4@lang-zh` retain completion, hover, references, and highlighting.
 Generic `data-theme`, `data-mode`, `data-group`, and `data-peer` have no special
 TeaCSS context handling.
 

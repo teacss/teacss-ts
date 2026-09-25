@@ -1662,9 +1662,9 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
 it("preserves root language selectors and local apply hosts through LightningCSS Modules and minification", async () => {
   const projectRoot = configTempDir("production-lang-css-modules-");
   const outputDir = join(projectRoot, "dist");
-  writeFileSync(join(projectRoot, "index.html"), '<html lang="zh-HK"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "index.html"), '<html lang="zh"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
   writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
-  writeFileSync(join(projectRoot, "styles.module.css"), ".panel{@apply localized;}.fallback{@apply opacity:50@!lang-en;}.conditioned{@apply m:2@lang-zh-HK@dark;}");
+  writeFileSync(join(projectRoot, "styles.module.css"), ".panel{@apply localized;}.fallback{@apply opacity:50@!lang-en;}.conditioned{@apply m:2@lang-zh@dark;}");
   await build({
     configFile: false,
     build: { outDir: outputDir, cssMinify: "lightningcss", minify: false },
@@ -1672,7 +1672,7 @@ it("preserves root language selectors and local apply hosts through LightningCSS
     root: projectRoot,
     plugins: pluginTeacss({
       presets: [presetStandard({ preflight: "on-demand" })],
-      shortcuts: { localized: "p:4@lang-zh-HK" },
+      shortcuts: { localized: "p:4@lang-zh" },
       content: { filesystem: [] },
     }),
   });
@@ -1691,7 +1691,7 @@ it("preserves root language selectors and local apply hosts through LightningCSS
     expect(exported === name).toEqual(false);
     expect(css).toContain(`.${exported}`);
   }
-  expect(css).toContain(":is(:where(html:root)[lang=zh-hk i],:where(html:root)[lang=zh-hk i] *)");
+  expect(css).toContain(":is(:where(html:root)[lang=zh i],:where(html:root)[lang=zh i] *)");
   expect(css).toContain(":not(:is(:where(html:root)[lang=en i],:where(html:root)[lang=en i] *))");
   expect(css).toContain("@scope");
   expect(css).toContain("var(--spacing)");

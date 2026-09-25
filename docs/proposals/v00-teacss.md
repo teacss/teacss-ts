@@ -108,19 +108,21 @@ Core handles subject selectors such as `@.class` and target selectors such as
 condition only when CSS can represent the negative form. Unresolved or malformed
 conditions leave the whole token unmatched.
 
-Standard's `@lang-<tag>` suffix tests only the current HTML document's root
+Standard's `@lang-<code>` suffix tests only the current HTML document's root
 `html:root[lang]`. It compares the complete attribute value, ignoring ASCII case
-without trimming: `lang="zh-HK"` matches `@lang-zh-HK`, but not `@lang-zh`.
+without trimming: `@lang-zh` matches `lang="zh"` or `lang="ZH"`, but not
+`lang="zh-HK"`. Author language codes in lowercase, such as `@lang-zh` and `@lang-en`.
 Local `lang` and theme/mode regions cannot override it. Root, descendant, target,
 and pseudo-element styles share the same source; changing root `lang` needs no
 regeneration, preflight, or runtime listener. Each iframe uses its own root;
 Shadow DOM and independent XML/SVG language propagation are unsupported.
 
-The lowercase `lang-` prefix is reserved before breakpoint fallback. Tags have
-1–8 ASCII letters followed by zero or more hyphen-separated 1–8 letter/digit
-segments. This lexical shape does not certify BCP 47 validity; unknown tags can
-match. Empty tags, underscores, whitespace, wildcards, punctuation, and escapes
-remain unmatched even if an identically named breakpoint exists. `@max-<name>`
+The lowercase `lang-` prefix is reserved before breakpoint fallback. Codes have
+2–3 lowercase ASCII letters. Region, script, variant, and private-use subtags are
+unsupported. This lexical shape does not validate a language registry; unknown
+codes can match. Uppercase codes, empty codes, digits, underscores, whitespace,
+wildcards, punctuation, and escapes remain unmatched even if an identically named
+breakpoint exists. `@max-<name>`
 keeps existing breakpoint semantics. Language lists and locale inference are absent.
 
 Language uses a subject suffix `:is(:where(html:root)[lang="tag" i],
@@ -447,7 +449,8 @@ CSS values, split partially surviving tokens, or generate replacement tokens.
 
 #### Coverage rules
 
-Only identical raw ordered condition sequences compete. Unknown declarations
+Only identical ordered condition sequences compete after ASCII case folding of
+language-code payloads in `lang-` / `!lang-` conditions. Unknown declarations
 merge by prefix; bare names occupy a separate keyword namespace. Known Standard
 prefixes use fixed directional deletion rules:
 
@@ -465,10 +468,13 @@ logical `a/c` axes remain distinct because classes has no element direction or
 writing-mode context. These rules describe authored override intent, independently
 of Core's generated CSS order.
 
-Condition order, case, and repetitions remain significant. For example,
-`p:2@lang-zh-HK` and `p:4@lang-zh-hk` both survive despite matching the same root
-languages. No case normalization, reordered-condition equivalence, or positive /
-negative inference takes place.
+Condition order and repetitions remain significant. Language-code case is the
+only normalization: `cn("p:1@lang-ZH", "p:2@lang-zh")` returns `"p:2@lang-zh"`.
+This merge identity also covers unsupported regional forms:
+`cn("p:1@lang-zh-HK", "p:2@lang-zh-hk")` returns `"p:2@lang-zh-hk"`, which
+still emits no CSS. Raw surviving tokens retain their authored spelling. Other
+condition case, reordered-condition equivalence, and positive / negative
+inference remain unchanged.
 
 #### Fixed policy and sequence rules
 

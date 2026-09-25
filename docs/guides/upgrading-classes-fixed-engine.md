@@ -45,8 +45,10 @@ tests; copying `.config` cannot create a valid parent.
 
 - Keep caller `className` last and preserve raw base / variant / compound
   fragments. Nested `cn` calls can lose information required by later tokens.
-- Keep raw condition order and consistent language-tag case. Matching CSS
-  conditions do not automatically imply equivalent merge identities.
+- Keep condition order. Language-code payloads in `lang-` / `!lang-` conditions
+  now compare without ASCII case; winning raw tokens retain their spelling.
+  Use lowercase primary codes for generated CSS. Other matching CSS conditions
+  do not automatically imply equivalent merge identities.
 - All `icon:value` declarations now merge by prefix, including invalid or
   unsupported values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`.
   The same ordered-condition and importance rules apply; bare `icon` stays a
@@ -76,9 +78,10 @@ bun run verify
 The tracked pair fixture is derived from baseline
 `39a1d8d2cc8fec9971051a3fd06924d72f29d1e6`; normal verification uses it offline.
 `bench:classes --check-equivalence` preserves the isolated historical build
-and its raw output, then applies a check-only projection for the approved icon
-declaration and keyword semantics. Unrelated outputs and the finite canonical
-pair matrix must remain identical. Use the complete benchmark command for
+and its raw output. Reviewed full-input fixtures cover language case folding;
+a check-only projection covers approved icon declaration and keyword semantics.
+Other outputs and the finite canonical pair matrix must remain identical.
+Use the complete benchmark command for
 performance acceptance; cache-hit numbers alone do not establish cold-merge or
 bundle-size improvements.
 

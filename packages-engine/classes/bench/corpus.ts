@@ -1,5 +1,5 @@
-/** Frozen workloads; schema 2 accepts the all-values icon merge contract. */
-export const CORPUS_VERSION = 2;
+/** Frozen workloads; schema 3 also reviews language condition case normalization. */
+export const CORPUS_VERSION = 3;
 export const CORPUS_SEED = 0x5eed1234;
 export const COLD_INPUT_COUNT = 32_768;
 
@@ -182,14 +182,21 @@ export const scenarios: readonly Scenario[] = [
 ];
 
 /** Optional third value preserves the pinned historical implementation's output. */
-export const expectedMerges: readonly (readonly [input: string, current: string, historical?: string])[] = [
+export type MergeFixture = readonly [input: string, current: string, historical?: string];
+export const expectedMerges: readonly MergeFixture[] = [
   ["p-x:2 p:4", "p:4"],
   ["p:4 p-x:2", "p:4 p-x:2"],
   ["p:2 p-x:4!", "p:2 p-x:4!"],
   ["p:4 p:invalid", "p:invalid"],
   ["p:1 p-x:2 p-y:3", "p:1 p-x:2 p-y:3"],
   ["p:1@hover@focus p:2@focus@hover", "p:1@hover@focus p:2@focus@hover"],
-  ["p:1@lang-zh-HK p:2@lang-zh-hk", "p:1@lang-zh-HK p:2@lang-zh-hk"],
+  ["p:1@lang-zh-HK p:2@lang-zh-hk", "p:2@lang-zh-hk", "p:1@lang-zh-HK p:2@lang-zh-hk"],
+  ["p:1@lang-ZH p:2@lang-zh", "p:2@lang-zh", "p:1@lang-ZH p:2@lang-zh"],
+  ["p:1@!lang-ZH p:2@!lang-zh", "p:2@!lang-zh", "p:1@!lang-ZH p:2@!lang-zh"],
+  ["p:1!@lang-ZH p:2@lang-zh", "p:1!@lang-ZH", "p:1!@lang-ZH p:2@lang-zh"],
+  ["{p:1;p-x:2}@lang-ZH p:3@lang-zh", "p:3@lang-zh", "p:1@lang-ZH p-x:2@lang-ZH p:3@lang-zh"],
+  ["filter:none!@lang-ZH brightness:50@lang-ZH blur:2!@lang-zh", "brightness:50@lang-ZH blur:2!@lang-zh", "filter:none!@lang-ZH blur:2!@lang-zh"],
+  ["icon:bad@lang-ZH icon:other@lang-zh", "icon:other@lang-zh", "icon:bad@lang-ZH icon:other@lang-zh"],
   ["transform:none! rotate-x:30 skew-x:4!", "skew-x:4!"],
   ["filter:none! brightness:50 blur:2!", "brightness:50 blur:2!"],
   ["transform:none rotate-x:2!", "transform:none rotate-x:2!"],

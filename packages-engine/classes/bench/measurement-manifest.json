@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline": "39a1d8d2cc8fec9971051a3fd06924d72f29d1e6",
-  "corpusVersion": 2,
+  "corpusVersion": 3,
   "seed": "0x5eed1234",
   "baselineScope": {
     "runtimeAndTypes": ["packages-engine/classes/src", "packages-integrations/teacss/src/index.ts"],

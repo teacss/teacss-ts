@@ -30,4 +30,16 @@ describe("historical icon contract projection", () => {
     expect(compareHistoricalOutputs(historical, ["p:1 icon:other", "m:2"], false).equal).toBe(false);
     expect(compareHistoricalOutputs(historical, historical, false).equal).toBe(true);
   });
+
+  test("uses reviewed language fixtures without projecting historical survivors", () => {
+    const original = "filter:none!@lang-ZH blur:2!@lang-zh";
+    const current = "brightness:50@lang-ZH blur:2!@lang-zh";
+    const fixtures = [["filter:none!@lang-ZH brightness:50@lang-ZH blur:2!@lang-zh", current, original]] as const;
+    expect(projectHistoricalOutput(original)).toBe(original);
+    expect(compareHistoricalOutputs([original], [current], true, fixtures).equal).toBe(true);
+    expect(compareHistoricalOutputs([original], [original], true, fixtures).equal).toBe(false);
+    expect(compareHistoricalOutputs([original], [current], false, fixtures).equal).toBe(false);
+    expect(() => compareHistoricalOutputs(["changed historical output"], [current], true, fixtures)).toThrow("Historical fixture drift");
+    expect(compareHistoricalOutputs([original, "p:1@lang-ZH p:2@lang-zh"], [current, "p:2@lang-zh"], true, fixtures).equal).toBe(false);
+  });
 });

@@ -166,8 +166,8 @@ const attributeRows: Row[] = [
   { token: "@data-[size=large]", out: '&[data-size="large"]', effect: "suffix", note: "arbitrary key=value" },
 ];
 const languageRows: Row[] = [
-  { token: "@lang-zh-HK", out: '&:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *)', effect: "suffix", note: "complete root lang; ignores ASCII case, not local lang" },
-  { token: "@lang-es-419", out: 'root lang="es-419"', effect: "suffix", note: "1–8 ASCII letters, then hyphen-separated 1–8 letter/digit segments" },
+  { token: "@lang-zh", out: '&:is(:where(html:root)[lang="zh" i],:where(html:root)[lang="zh" i] *)', effect: "suffix", note: "complete root lang; ignores ASCII case, not local lang" },
+  { token: "@lang-en", out: 'root lang="en"', effect: "suffix", note: "2–3 lowercase ASCII letters; no region or script subtags" },
 ];
 const negationRows: Row[] = [
   { token: "@!disabled", out: "&:not(:disabled)", effect: "suffix", note: "negate a subject suffix" },
@@ -225,7 +225,7 @@ const REFERENCE_FAMILIES: ReferenceFamily[] = [
     sections: [
       { title: "Element state", intro: "Attribute-presence aliases on the subject.", rows: stateRows },
       { title: "Attributes (aria / data)", intro: "Attribute selectors on the subject.", rows: attributeRows },
-      { title: "Root language", intro: "@lang-<tag> compares html:root[lang] exactly, ignoring ASCII case without trimming.", rows: languageRows },
+      { title: "Root language", intro: "@lang-<code> uses lowercase primary codes and compares html:root[lang] exactly, ignoring ASCII case without trimming.", rows: languageRows },
       { title: "Subject class / id", intro: "A class or id added to the classed subject.", rows: selfSelectorRows },
       { title: "Relations (group / peer / in)", intro: "Ancestor or sibling context before the classed subject.", rows: relationRows },
       { title: "Mode and direction", intro: "Theme/mode region or ancestor [dir] context; independent of operating-system queries.", rows: [...modeRows, ...directionRows] },
@@ -255,8 +255,8 @@ const COMBINING_REFERENCE: ReferenceSection = {
 const WALKTHROUGH_TOKEN = "bg-color:red-500@group-hover@hover@md";
 const WALKTHROUGH_CSS = "@media (min-width: 1024px){[data-css-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
 const WALKTHROUGH_DISPLAY_CSS = ["@media (min-width: 1024px) {", "  [data-css-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover {", "    background-color: var(--color-red-500);", "  }", "}"].join("\n");
-const LANGUAGE_CSS = '.p\\:10\\@lang-zh-HK:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *){padding:calc(var(--spacing) * 10);}';
-const LANGUAGE_MARKUP = '<html lang="zh-HK">\n  <body>\n    <p lang="en" class="p:4 p:10@lang-zh-HK">繁體中文內容</p>\n  </body>\n</html>';
+const LANGUAGE_CSS = '.p\\:10\\@lang-zh:is(:where(html:root)[lang="zh" i],:where(html:root)[lang="zh" i] *){padding:calc(var(--spacing) * 10);}';
+const LANGUAGE_MARKUP = '<html lang="zh">\n  <body>\n    <p lang="en" class="p:4 p:10@lang-zh">繁體中文內容</p>\n  </body>\n</html>';
 
 const anatomyLegend = [
   { label: "declaration", value: "bg-color:red-500", copy: "The rule matcher receives this body." },
@@ -482,7 +482,7 @@ function RootLanguageExample() {
         Root language controls the document
       </h5>
       <p className={teachingCopyClassName}>
-        <code>@lang-zh-HK</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-zh</code> or <code>@lang-en</code>. Theme and mode regions do not change this source.
+        <code>@lang-zh</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-en</code>. Theme and mode regions do not change this source.
       </p>
       <pre className={generatedCssClassName} data-condition-language-markup={LANGUAGE_MARKUP}>
         <code>
@@ -490,7 +490,7 @@ function RootLanguageExample() {
         </code>
       </pre>
       <p className={teachingCopyClassName}>
-        Matching ignores ASCII case without trimming: <code>ZH-hk</code> matches, but <code> zh-HK </code> does not. <code>@!lang-en</code> also matches missing or empty root language. Changing the root attribute updates existing CSS without regeneration or preflight.
+        Matching ignores ASCII case without trimming: <code>ZH</code> matches, but <code>zh-HK</code> and <code> zh </code> do not. <code>@!lang-en</code> also matches missing or empty root language. Changing the root attribute updates existing CSS without regeneration or preflight.
       </p>
       <pre className={generatedCssClassName} data-condition-language-css={LANGUAGE_CSS}>
         <code>
@@ -498,9 +498,9 @@ function RootLanguageExample() {
         </code>
       </pre>
       <ul className={guardrailListClassName}>
-        <li>Use complete tags such as en, zh-Hant-HK, or es-419. Empty tags, underscores, spaces, wildcards, and escapes are unmatched.</li>
+        <li>Use 2–3 lowercase ASCII letters such as zh, en, or deu. Uppercase codes and region/script subtags are unmatched, as are digits, underscores, spaces, wildcards, and escapes.</li>
         <li>Language guards contribute 0,1,0 specificity before existing wrappers; space/divide utilities stay zero. Conditions remain AND; conflicting languages never match.</li>
-        <li>Keep one tag spelling: cn preserves @lang-zh-HK and @lang-zh-hk in separate condition buckets.</li>
+        <li>cn ignores ASCII language-code case when comparing conditions and preserves the winning token spelling. Order and other condition case remain significant.</li>
         <li>Rename custom breakpoints using the reserved lang- prefix. Applications own translations, dir, and the initial HTML language.</li>
       </ul>
     </section>

@@ -67,6 +67,10 @@ cn("p:2", "p-x:4!");
 // "p:2 p-x:4!"
 ```
 
+Only `lang-` / `!lang-` language-code payloads ignore ASCII case. Other condition
+case, order, and repetitions stay significant. `cn("p:1@lang-ZH", "p:2@lang-zh")`
+returns `"p:2@lang-zh"`. Winners keep their spelling; conditions are not validated.
+
 The important horizontal override cannot erase the remaining top and bottom
 padding. All `icon:value` declarations merge by the `icon` prefix, including
 unsupported values, with the same ordered-condition and importance rules. Bare

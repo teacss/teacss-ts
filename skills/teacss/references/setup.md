@@ -156,11 +156,11 @@ for aliases and target matching.
 
 ### Root language
 
-Set `<html lang="zh-HK">` and use `p:10@lang-zh-HK`. Matching is exact, ignoring
-ASCII case: `@lang-zh` does not match. Local `lang` and theme/mode regions do not
-override it. Set the initial language in SSR; later root updates need no CSS
-regeneration. Applications handle translation and `dir` separately.
-See [language conditions](conditions.md#root-language) for tags, negation, and merging.
+Set `<html lang="zh">` and use `p:10@lang-zh`. Use 2–3 lowercase ASCII letters.
+Matching is exact, ignoring ASCII case: root `zh-HK` does not match. Local `lang`
+and theme/mode cannot override it. Set initial language in SSR; root updates need
+no CSS regeneration. Applications own translation and `dir`.
+See [language conditions](conditions.md#root-language) for negation and merging.
 Rename custom `--breakpoint-lang-*` / `theme.breakpoint` keys: `lang-` is reserved.
 
 Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then

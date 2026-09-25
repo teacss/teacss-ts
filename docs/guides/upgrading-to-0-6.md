@@ -131,18 +131,25 @@ surrogates fail validation, including after hooks and before prepared commits.
 
 ## Root language conditions
 
-Use `p:10@lang-zh-HK` with `<html lang="zh-HK">`. There is no automatic `@zh-HK`
-alias. Matching uses the complete root attribute, ignoring ASCII case without
-trimming; `@lang-zh` does not match `zh-HK`. Local `lang`, theme, and mode markers
-cannot override this source. Set the root language in SSR and update it when the
+Use `p:10@lang-zh` with `<html lang="zh">`. There is no automatic `@zh` alias.
+Language conditions accept only 2–3 lowercase ASCII letters. Replace uppercase
+or regional/script suffixes such as `@lang-ZH` or `@lang-zh-HK` with `@lang-zh`,
+and use the matching primary code on root `html[lang]`. TeaCSS does not truncate
+root values: `@lang-zh` does not match `lang="zh-HK"`. Matching compares the
+complete root attribute, ignoring ASCII case without trimming. Local `lang`,
+theme, and mode markers cannot override this source. Set the root language in SSR and update it when the
 application changes language; TeaCSS handles styling, while the application owns
 translations and `dir`.
 
 Rename custom `theme.breakpoint` keys starting with lowercase `lang-`, including
 CSS-entry declarations such as `--breakpoint-lang-en`. The prefix is reserved;
 valid forms select root language, and invalid forms stay unmatched. `@max-<name>`
-continues to use the existing breakpoint path. Use a consistent language-tag
-spelling: `cn` retains `@lang-zh-HK` and `@lang-zh-hk` as separate condition buckets.
+continues to use the existing breakpoint path. `cn` now ignores ASCII language-code
+case within ordered conditions, including negation and legacy regional forms:
+`cn("p:1@lang-zh-HK", "p:2@lang-zh-hk")` returns `"p:2@lang-zh-hk"`.
+It preserves the winner's spelling; this merge result still emits no CSS until
+the unsupported regional suffix is migrated. Other condition case, order, and
+repetitions remain significant.
 
 Language conditions need no preset options or preflight. Rebuild CSS from complete
 scanned/safelisted tokens and check root updates, negative conditions, and local

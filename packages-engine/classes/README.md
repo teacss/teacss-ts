@@ -114,7 +114,11 @@ templates, numbers, bigints, and falsy branches. Ordinary `0` and `0n` are
 ignored; template interpolation preserves them. Getters run on each call and
 user exceptions propagate unchanged. Invalid array lengths throw `TypeError`.
 
-Only tokens with identical ordered conditions can conflict. A later token can
+Only tokens with identical ordered conditions can conflict; language-code
+payloads in `lang-` / `!lang-` compare without ASCII case. For example,
+`cn("p:1@lang-zh-HK", "p:2@lang-zh-hk")` returns `"p:2@lang-zh-hk"`.
+Winning tokens retain their spelling, including unsupported conditions; use
+lowercase primary language codes for CSS generation. A later token can
 remove a fully covered earlier token; an important token wins only over effects
 it covers. Fixed composite-property exceptions preserve filter, shadow,
 scrollbar, transform, image, and gradient behavior. Several narrow tokens do

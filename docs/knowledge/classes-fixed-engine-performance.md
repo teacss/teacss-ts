@@ -4,7 +4,8 @@
 [v0 当前合同](../proposals/v00-teacss.md#runtime-classes) 为准；升级步骤见
 [迁移指南](../guides/upgrading-classes-fixed-engine.md)。第 7 节记录提交
 `5bed18c9` 的正式产物与完整 Bun / Node 验收，报告状态为 `passed`；
-这些测量早于 icon 按 prefix 统一合并，收益范围和实测限制一并保留。
+这些测量早于 icon 按 prefix 统一合并与语言条件大小写归一，收益范围和实测
+限制一并保留。
 
 ## 1. 将固定判定移到构建期
 
@@ -33,7 +34,8 @@ Icons 的名称语法只服务于 CSS 生成。生成检查确保合并策略与
 
 这些关系描述**单个 token 的覆盖能力**，不会累积多个窄属性去删除宽属性。
 成本取决于输入长度、token 数与实际访问的邻接边数，不能将任意规则图都描述为
-固定成本。条件按原始有序字符串序列隔离，大小写、顺序与重复项不规范化。
+固定成本。条件按有序字符串序列隔离；`lang-` / `!lang-` 的语言部分忽略
+ASCII 大小写，其他条件的大小写、顺序与重复项仍然保留。产出保留获胜原文。
 
 ## 3. 按重复的工作分层缓存
 
@@ -99,7 +101,8 @@ Recipe 在定义时保存原始 base、variant、compound 片段，并预解析�
 TeaCSS 保留原始条件序列、important 跨普通项覆盖及 pair 已删除项的贡献，
 不能直接替换为上游的判定循环。未知声明只按同 prefix 合并，裸名称保留
 keyword 身份；所有 `icon:value` 按 prefix 合并，shortcut 内容不在 classes
-展开。联合覆盖、条件等价化及应用扫描裁剪均不属于当前实现，后续覆盖研究见
+展开。除语言条件的 ASCII 大小写外，不推断条件等价；联合覆盖及应用扫描
+裁剪也不属于当前实现，后续覆盖研究见
 [Coverage and composition](classes-coverage-principles.md)。
 
 ## 7. 正式验收数据

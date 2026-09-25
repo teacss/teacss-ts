@@ -5,40 +5,41 @@ import MagicString from "magic-string";
 import { transformDirectives } from "../../../packages-integrations/directives/src/transform";
 import { presetStandard } from "../src";
 
-const rootClass = "opacity:20@lang-zh-HK";
+const rootClass = "opacity:20@lang-zh";
 const markup = `<main>
-  <p id="hk" class="opacity:20@lang-zh-HK">Exact region</p>
+  <p id="regional" class="opacity:20@lang-zh-hk">Unsupported region</p>
+  <p id="uppercase" class="opacity:20@lang-ZH">Unsupported uppercase suffix</p>
   <p id="zh" class="opacity:20@lang-zh">Exact language</p>
   <p id="en" class="opacity:20@lang-en">English</p>
-  <p id="unknown" class="opacity:20@lang-x-product">Unknown lexical tag</p>
-  <p id="not-hk" class="opacity:20@!lang-zh-HK">Negation</p>
-  <section lang="en"><p id="local" lang="fr" class="opacity:20@lang-zh-HK">Local language ignored</p></section>
-  <p id="duplicate" class="opacity:20@lang-zh-HK@lang-zh-hk">Repeated case-equivalent condition</p>
-  <p id="different" class="opacity:20@lang-zh-HK@lang-en">Contradiction</p>
-  <p id="opposite" class="opacity:20@lang-zh-HK@!lang-zh-hk">Positive and negative contradiction</p>
-  <p id="cascade" class="opacity:20@lang-zh-HK opacity:80">Specificity</p>
-  <p id="important" class="opacity:20!@lang-zh-HK opacity:80!">Important specificity</p>
-  <div class="opacity:20@lang-zh-HK@>span"><span id="target" lang="en">Child target</span></div>
-  <div class="opacity:20@+span@lang-zh-HK"></div><span id="sibling" lang="en">Sibling target</span>
-  <p id="pseudo" class="opacity:20@lang-zh-HK@::before">Pseudo element</p>
-  <p id="shortcut" class="language-card@lang-zh-HK">Shortcut</p>
-  <p id="grouped" class="{opacity:20;outline-width:3px}@lang-zh-HK">Grouped declaration</p>
+  <p id="unknown" class="opacity:20@lang-qaa">Unknown primary code</p>
+  <p id="not-zh" class="opacity:20@!lang-zh">Negation</p>
+  <section lang="en"><p id="local" lang="fr" class="opacity:20@lang-zh">Local language ignored</p></section>
+  <p id="duplicate" class="opacity:20@lang-zh@lang-zh">Repeated condition</p>
+  <p id="different" class="opacity:20@lang-zh@lang-en">Contradiction</p>
+  <p id="opposite" class="opacity:20@lang-zh@!lang-zh">Positive and negative contradiction</p>
+  <p id="cascade" class="opacity:20@lang-zh opacity:80">Specificity</p>
+  <p id="important" class="opacity:20!@lang-zh opacity:80!">Important specificity</p>
+  <div class="opacity:20@lang-zh@>span"><span id="target" lang="en">Child target</span></div>
+  <div class="opacity:20@+span@lang-zh"></div><span id="sibling" lang="en">Sibling target</span>
+  <p id="pseudo" class="opacity:20@lang-zh@::before">Pseudo element</p>
+  <p id="shortcut" class="language-card@lang-zh">Shortcut</p>
+  <p id="grouped" class="{opacity:20;outline-width:3px}@lang-zh">Grouped declaration</p>
   <p id="apply" class="applied">Applied declaration</p>
   <p id="module" class="MODULE_CLASS">CSS Module</p>
-  <div data-css-group="card" data-active><p id="group-a" class="opacity:20@lang-zh-HK@group-data-active/card">Group</p><p id="group-b" class="opacity:20@group-data-active/card@lang-zh-HK">Reordered group</p></div>
-  <input id="peer-input" type="checkbox" checked data-css-peer="choice"><p id="peer-a" class="opacity:20@lang-zh-HK@peer-checked/choice">Peer</p><p id="peer-b" class="opacity:20@peer-checked/choice@lang-zh-HK">Reordered peer</p>
+  <div data-css-group="card" data-active><p id="group-a" class="opacity:20@lang-zh@group-data-active/card">Group</p><p id="group-b" class="opacity:20@group-data-active/card@lang-zh">Reordered group</p></div>
+  <input id="peer-input" type="checkbox" checked data-css-peer="choice"><p id="peer-a" class="opacity:20@lang-zh@peer-checked/choice">Peer</p><p id="peer-b" class="opacity:20@peer-checked/choice@lang-zh">Reordered peer</p>
   <section id="region" lang="en" data-css-theme="forest" data-css-mode="dark">
-    <p id="mode-a" class="opacity:20@lang-zh-HK@dark">Language then mode</p>
-    <p id="mode-b" class="opacity:20@dark@lang-zh-HK">Mode then language</p>
-    <p id="mode-no" class="opacity:20@light@lang-zh-HK">Wrong mode</p>
-    <p id="mode-plain" class="opacity:20@lang-zh-HK">Region creates no language boundary</p>
-    <p id="mode-pseudo" class="opacity:20@dark@lang-zh-HK@::before">Mode pseudo</p>
-    <p id="theme-value" class="text-color:$color-primary@lang-zh-HK">Theme variable</p>
+    <p id="mode-a" class="opacity:20@lang-zh@dark">Language then mode</p>
+    <p id="mode-b" class="opacity:20@dark@lang-zh">Mode then language</p>
+    <p id="mode-no" class="opacity:20@light@lang-zh">Wrong mode</p>
+    <p id="mode-plain" class="opacity:20@lang-zh">Region creates no language boundary</p>
+    <p id="mode-pseudo" class="opacity:20@dark@lang-zh@::before">Mode pseudo</p>
+    <p id="theme-value" class="text-color:$color-primary@lang-zh">Theme variable</p>
   </section>
-  <p id="breakpoint-a" class="opacity:20@lang-zh-HK@md">Language then breakpoint</p>
-  <p id="breakpoint-b" class="opacity:20@md@lang-zh-HK">Breakpoint then language</p>
-  <p id="hover" class="opacity:20@lang-zh-HK@hover outline-width:3px@hover@lang-zh-HK">Hover me</p>
-  <div id="hover-group" data-css-group="hover"><p id="group-hover" class="opacity:20@lang-zh-HK@group-hover/hover outline-width:3px@group-hover/hover@lang-zh-HK">Hover group</p></div>
+  <p id="breakpoint-a" class="opacity:20@lang-zh@md">Language then breakpoint</p>
+  <p id="breakpoint-b" class="opacity:20@md@lang-zh">Breakpoint then language</p>
+  <p id="hover" class="opacity:20@lang-zh@hover outline-width:3px@hover@lang-zh">Hover me</p>
+  <div id="hover-group" data-css-group="hover"><p id="group-hover" class="opacity:20@lang-zh@group-hover/hover outline-width:3px@group-hover/hover@lang-zh">Hover group</p></div>
   <pre id="results">Checking…</pre>
 </main>`;
 
@@ -49,24 +50,25 @@ function checkBrowser(variables: boolean) {
   const results: { name: string; passed: boolean; actual: unknown; expected: unknown }[] = [];
   const check = (name: string, actual: unknown, expected: unknown) => results.push({ name, passed: actual === expected, actual, expected });
   const opacity = (id: string, active: boolean, label: string) => check(`${label}: ${id}`, style(id).opacity, active ? "0.2" : "1");
-  for (const language of ["zh-HK", "ZH-hk", "zh", "en", "zh-Hant-HK", "x-product", "X-PRODUCT", "", " zh-HK ", "zh_HK", "zh-HK-extra", null]) {
+  for (const language of ["zh", "ZH", "en", "EN", "ja", "cmn", "qaa", "QAA", "zh-hk", "zh-HK", "zh-Hant", "", " zh ", "zh_HK", null]) {
     if (language === null) root.removeAttribute("lang");
     else root.setAttribute("lang", language);
     const tag = language?.toLowerCase();
-    const hk = tag === "zh-hk";
+    const zh = tag === "zh";
     const label = `root lang=${JSON.stringify(language)}`;
-    opacity("hk", hk, label);
-    opacity("local", hk, label);
+    opacity("regional", false, label);
+    opacity("uppercase", false, label);
+    opacity("local", zh, label);
     opacity("zh", tag === "zh", label);
     opacity("en", tag === "en", label);
-    opacity("unknown", tag === "x-product", label);
-    opacity("not-hk", !hk, label);
-    opacity("duplicate", hk, label);
+    opacity("unknown", tag === "qaa", label);
+    opacity("not-zh", !zh, label);
+    opacity("duplicate", zh, label);
     opacity("different", false, label);
     opacity("opposite", false, label);
-    check(`${label}: root itself`, getComputedStyle(root).opacity, hk ? "0.2" : "1");
+    check(`${label}: root itself`, getComputedStyle(root).opacity, zh ? "0.2" : "1");
   }
-  root.lang = "zh-HK";
+  root.lang = "zh";
   for (const id of ["target", "sibling", "shortcut", "grouped", "apply", "module", "group-a", "group-b", "peer-a", "peer-b", "mode-a", "mode-b", "mode-plain"]) opacity(id, true, "combination");
   opacity("mode-no", false, "wrong mode");
   for (const id of ["cascade", "important"]) check(`${id}: conditioned wins independent of token input order`, style(id).opacity, "0.2");
@@ -76,7 +78,7 @@ function checkBrowser(variables: boolean) {
   if (variables) check("theme variable inside language condition", style("theme-value").color, "rgb(1, 2, 3)");
   const inserted = document.createElement("p");
   inserted.id = "inserted";
-  inserted.className = "opacity:20@lang-zh-HK";
+  inserted.className = "opacity:20@lang-zh";
   inserted.lang = "en";
   element("region").append(inserted);
   opacity("inserted", true, "dynamic insertion");
@@ -86,7 +88,7 @@ function checkBrowser(variables: boolean) {
   for (const id of ["inserted", "group-a", "group-b", "peer-a", "peer-b", "mode-a", "mode-b", "mode-plain", "target", "sibling", "shortcut", "apply", "module"]) opacity(id, false, "root switch");
   check("root switch leaves theme marker unchanged", element("region").getAttribute("data-css-theme"), "forest");
   check("root switch leaves mode marker unchanged", element("region").getAttribute("data-css-mode"), "dark");
-  root.lang = "zh-HK";
+  root.lang = "zh";
   element("region").setAttribute("data-css-mode", "light");
   opacity("mode-a", false, "mode switch");
   opacity("mode-b", false, "mode switch");
@@ -99,8 +101,8 @@ function checkBrowser(variables: boolean) {
   opacity("peer-b", false, "peer no longer checked");
   root.removeAttribute("lang");
   opacity("inserted", false, "root language removed");
-  opacity("not-hk", true, "negation after removal");
-  root.lang = "zh-HK";
+  opacity("not-zh", true, "negation after removal");
+  root.lang = "zh";
   opacity("inserted", true, "root language restored");
   const report = { passed: results.every((result) => result.passed), count: results.length, results };
   element("results").textContent = JSON.stringify(report, null, 2);
@@ -124,9 +126,9 @@ for (const [path, preflight, minify, optimized, generationPreflights] of [
       config.theme = { breakpoint: { md: "1px" }, semanticColors: { primary: "black" }, themes: { forest: { semanticColors: { primary: "rgb(1 2 3)" } } } };
     },
   });
-  const applied = new MagicString(".applied { @apply opacity:20@lang-zh-HK; }");
+  const applied = new MagicString(".applied { @apply opacity:20@lang-zh; }");
   await transformDirectives(applied, generator, {}, "language.css");
-  const module = new MagicString(".local { @apply opacity:20@lang-zh-HK; }");
+  const module = new MagicString(".local { @apply opacity:20@lang-zh; }");
   await transformDirectives(module, generator, {}, "language.module.css");
   const compiledModule = transform({ filename: "language.module.css", code: Buffer.from(module.toString()), cssModules: true, minify: optimized });
   const moduleName = compiledModule.exports!.local.name;
@@ -135,7 +137,7 @@ for (const [path, preflight, minify, optimized, generationPreflights] of [
   if (optimized) css = transform({ filename: "language.css", code: Buffer.from(css), minify: true }).code.toString();
   pages.set(
     path,
-    `<!doctype html><html lang="zh-HK" data-css-mode="light" class="${rootClass}"><meta charset="utf-8"><title>TeaCSS root language assertions</title><style>${css}main{padding:24px}#pseudo::before,#mode-pseudo::before{content:"probe"}:where(#grouped,#hover,#group-hover){outline-style:solid;outline-width:0}#results{white-space:pre-wrap}</style>${body}<script>window.languageResult=(${checkBrowser.toString()})(${!!preflight && generationPreflights});</script></html>`,
+    `<!doctype html><html lang="zh" data-css-mode="light" class="${rootClass}"><meta charset="utf-8"><title>TeaCSS root language assertions</title><style>${css}main{padding:24px}#pseudo::before,#mode-pseudo::before{content:"probe"}:where(#grouped,#hover,#group-hover){outline-style:solid;outline-width:0}#results{white-space:pre-wrap}</style>${body}<script>window.languageResult=(${checkBrowser.toString()})(${!!preflight && generationPreflights});</script></html>`,
   );
 }
 const server = Bun.serve({

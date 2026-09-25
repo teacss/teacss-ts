@@ -1961,6 +1961,15 @@ describe("recipe composition", () => {
 });
 
 describe("recipe fixed-engine fragments", () => {
+  it("normalizes language identity across prepared definitions and grouped caller input", () => {
+    const spacing = testReciper({ className: "p:1@lang-ZH", variants: { active: { true: "p:2@lang-zh" } } });
+    expect(spacing({ active: true })).toEqual("p:2@lang-zh");
+    expect(spacing({ active: true, className: "p:3@lang-Zh" })).toEqual("p:3@lang-Zh");
+    expect(spacing({ active: true, className: "{p:3;p:4}@lang-Zh" })).toEqual("p:4@lang-Zh");
+    const filter = testReciper({ className: "filter:none!@lang-ZH brightness:50@lang-ZH", variants: { active: { true: "blur:2!@lang-zh" } } });
+    expect(filter({ active: true })).toEqual("brightness:50@lang-ZH blur:2!@lang-zh");
+  });
+
   it("merges icon overrides across prepared definitions, variants and caller input", () => {
     const icon = testReciper({ className: "icon:bad", variants: { active: { true: "icon:other" } } });
     expect(icon({ active: true, className: "icon:bad" })).toEqual("icon:bad");

@@ -38,7 +38,7 @@ function browserBenchmark(config: typeof fixture, language: boolean) {
       await frame();
       const selected = index % 2 === 0;
       const start = performance.now();
-      root.lang = selected ? "zh-HK" : "en";
+      root.lang = selected ? "zh" : "en";
       for (const element of elements) {
         const style = getComputedStyle(element);
         sink += style.paddingTop.length + style.color.length + style.opacity.length;
@@ -69,7 +69,7 @@ function browserBenchmark(config: typeof fixture, language: boolean) {
 for (const language of [false, true]) {
   const markup = Array.from({ length: fixture.elements }, (_, index) => {
     const padding = index % fixture.paddingValues;
-    const classes = `p:${padding + 1}px opacity:80 text-color:[rgb(1_2_3)]${language ? ` p:${padding + 2}px@lang-zh-HK opacity:40@lang-zh-HK text-color:[rgb(4_5_6)]@lang-zh-HK` : ""}`;
+    const classes = `p:${padding + 1}px opacity:80 text-color:[rgb(1_2_3)]${language ? ` p:${padding + 2}px@lang-zh opacity:40@lang-zh text-color:[rgb(4_5_6)]@lang-zh` : ""}`;
     return `<span data-probe="${index}" class="${classes}">${index}</span>`;
   }).join("");
   const raw = (await generator.generate(markup, { minify: false, preflights: false, safelist: false })).css;
@@ -85,7 +85,7 @@ const report = {
   fixture,
   environment: { bun: Bun.version, cpu: cpus()[0]?.model, packageVersion: (await Bun.file(new URL("../package.json", import.meta.url)).json()).version },
   css: payloads,
-  comparison: "baseline has 66 unconditional rules; language adds 66 zh-HK conditions to the same 1,000-element structure; browser timings use LightningCSS-minified CSS",
+  comparison: "baseline has 66 unconditional rules; language adds 66 zh conditions to the same 1,000-element structure; browser timings use LightningCSS-minified CSS",
 };
 console.log(JSON.stringify(report, null, 2));
 if (Bun.argv.includes("--serve")) {

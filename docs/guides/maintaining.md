@@ -126,20 +126,21 @@ and [scope style sharing](https://bugzilla.mozilla.org/show_bug.cgi?id=1889109).
 For root language conditions, run
 `bun packages-presets/preset-standard/tests/language-browser.ts` and open every
 printed route in Chromium, Firefox, and WebKit. Inspect `window.languageResult`;
-then hover the individual and group examples with root `lang="zh-HK"` and
+then hover the individual and group examples with root `lang="zh"` and
 `lang="en"`. Both opacity and outline must switch only for the exact root tag.
 The fixture covers dynamic root changes, local language, condition composition,
 `@apply`, CSS Modules, and full/on-demand/disabled/optimized preflight paths.
 
-The generated fixture passed 3,708 assertions across Chromium 153.0.8010.54,
-Firefox 156.0, and WebKit 26.6: 1,180 page assertions plus 56 real pointer checks
-per engine across seven routes. Language guards need no extra preflight rules.
+The primary-code fixture passed 4,653 assertions across Chromium 153, Firefox
+156.0, and WebKit 26.6: 1,495 page assertions plus 56 real pointer checks per
+engine across seven routes. Language guards need no extra preflight rules.
 
 Run `bun packages-presets/preset-standard/bench/language.bench.ts --serve` for
 CSS sizes and a reproducible `/baseline` versus `/language` comparison; invoke
 `window.runLanguageBenchmark()` on each page in the same browser. The baseline
-has 66 unconditional rules; language adds 66 `zh-HK` rules to the same 1,000
-elements. Raw CSS measured 1,616 → 8,014 bytes; LightningCSS output was
+has 66 unconditional rules; language adds 66 `zh` rules to the same 1,000
+elements. The measurements below are pinned to the record and `zh-HK` fixture at commit `538c4f30`,
+before primary-code-only conditions. Raw CSS measured 1,616 → 8,014 bytes; LightningCSS output was
 1,458 → 7,519 bytes (gzip 327 → 624 bytes).
 
 | Engine | Baseline median | Language median |
