@@ -1,6 +1,8 @@
 # Classes：固定规则内核的性能与精简方案
 
-状态：讨论材料，尚未批准为 spec，也未修改生产实现。
+状态：研究依据；落地方案已整理为
+[固定规则内核 spec](../specs/v00.70-classes-fixed-engine.md)，尚未修改生产实现。
+API、算法和验收细节以该 spec 为准。
 依据：TeaCSS 0.6.0，提交 `2582613a`；审查日期 2026-09-25。
 当前行为以 [v0 现状](../proposals/v00-teacss.md#runtime-classes) 为准，
 覆盖与组合的语义限制见 [Coverage and composition](classes-coverage-principles.md)。
