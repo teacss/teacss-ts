@@ -142,6 +142,35 @@ it("emits semantic tokens for confirmed tokens", async () => {
   expect(tokens.data.length % 5).toBe(0);
 });
 
+it("treats language attributes as DOM values while preserving language-conditioned class intelligence", async () => {
+  const { root, service } = await sharedWorkspace();
+  const utility = "p:4@lang-zh-HK";
+  const samples = [
+    ["html", `<html lang="${utility}"><p class="${utility}"></p></html>`],
+    ["typescriptreact", `<Panel lang={active ? "${utility}" : "en"} className="${utility}" />`],
+    ["vue", `<template><p :lang="active ? '${utility}' : 'en'" v-bind:lang="'${utility}'" class="${utility}" /></template>`],
+  ];
+  for (const [language, code] of samples) {
+    const extension = language === "typescriptreact" ? "tsx" : language;
+    const doc = TextDocument.create(`file://${path.join(root, "src", `Lang-${++docCounter}.${extension}`)}`, language, 1, code);
+    const classStart = code.lastIndexOf(utility);
+    const positions = await service.getMatchedPositions(doc);
+    expect(positions.map((position) => position.text)).toEqual([utility]);
+    expect((await semanticSegments(service, doc)).map((segment) => segment.text).join("")).toEqual(utility);
+    for (let start = code.indexOf(utility); start < classStart; start = code.indexOf(utility, start + utility.length)) {
+      expect(await service.getHover(doc, doc.positionAt(start + 2))).toEqual(null);
+      expect(await service.getReferences(doc, doc.positionAt(start + 2))).toEqual(null);
+      expect(await service.getCompletions(doc, doc.positionAt(start + 2))).toEqual(null);
+    }
+    const hover = await service.getHover(doc, doc.positionAt(classStart + 2));
+    expect(hover).not.toEqual(null);
+    expect(JSON.stringify(hover)).toContain("lang");
+    const completions = await service.getCompletions(doc, doc.positionAt(classStart + 2));
+    expect(completions?.items.some((item) => item.label === "p:4@lang-zh-HK")).toEqual(true);
+    expect(await service.getDiagnostics(doc)).toEqual([]);
+  }
+});
+
 // Own workspace: this test rewrites the CSS entry and reloads the context.
 it("rebuilds semantic token classification after a theme reload", async () => {
   const { root, service } = await createWorkspace();

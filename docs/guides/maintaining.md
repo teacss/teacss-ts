@@ -122,6 +122,38 @@ as full/on-demand output; see
 [Firefox scope invalidation](https://bugzilla.mozilla.org/show_bug.cgi?id=1914188)
 and [scope style sharing](https://bugzilla.mozilla.org/show_bug.cgi?id=1889109).
 
+For root language conditions, run
+`bun packages-presets/preset-standard/tests/language-browser.ts` and open every
+printed route in Chromium, Firefox, and WebKit. Inspect `window.languageResult`;
+then hover the individual and group examples with root `lang="zh-HK"` and
+`lang="en"`. Both opacity and outline must switch only for the exact root tag.
+The fixture covers dynamic root changes, local language, condition composition,
+`@apply`, CSS Modules, and full/on-demand/disabled/optimized preflight paths.
+
+The generated fixture passed 3,708 assertions across Chromium 153.0.8010.12,
+Firefox 156.0, and WebKit 26.6: 1,180 page assertions plus 56 real pointer checks
+per engine across seven routes. Language guards need no extra preflight rules.
+
+Run `bun packages-presets/preset-standard/bench/language.bench.ts --serve` for
+CSS sizes and a reproducible `/baseline` versus `/language` comparison; invoke
+`window.runLanguageBenchmark()` on each page in the same browser. The baseline
+has 66 unconditional rules; language adds 66 `zh-HK` rules to the same 1,000
+elements. Raw CSS measured 1,616 → 8,014 bytes; LightningCSS output was
+1,458 → 7,519 bytes (gzip 327 → 624 bytes).
+
+| Engine | Baseline median | Language median |
+| --- | ---: | ---: |
+| Chromium 153.0.8010.12 | 1.70 ms | 2.10 ms |
+| Firefox 156.0 | 2 ms | 3 ms |
+| WebKit 26.6 | 3 ms | 3 ms |
+
+Measured on Apple M2 Max, macOS 15.8, Bun 1.4.2, LightningCSS 1.33.0,
+1280×720 at DPR 1. Samples alternate root `en`/`zh-HK` after five warmups;
+the table reports 30-sample medians. Each sample measures the mutation plus
+three computed-style reads per element, with correctness checks outside the
+timed interval and frames between samples. Paint is excluded. Firefox/WebKit
+timers have approximately 1 ms resolution; equal medians do not prove zero cost.
+
 For long-form typography, run
 `bun packages-presets/preset-official/tests/prose-browser.ts`. Check its results
 in Chromium and WebKit at desktop and narrow widths. It covers semantic utility

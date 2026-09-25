@@ -7,6 +7,7 @@ import { ConditionsReference } from "./ConditionsReference";
 
 const walkthroughToken = "bg-color:red-500@group-hover@hover@md";
 const walkthroughCss = "@media (min-width: 1024px){[data-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
+const languageCss = '.p\\:10\\@lang-zh-HK:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *){padding:calc(var(--spacing) * 10);}';
 
 describe("ConditionsReference", () => {
   it("parses one complete utility from token parts through normalized output", () => {
@@ -32,6 +33,23 @@ describe("ConditionsReference", () => {
     const result = await generator.generate(walkthroughToken, { minify: true, preflights: false });
 
     expect(result.css).toEqual(walkthroughCss);
+  });
+
+  it("teaches exact root language and shows the generated selector without mutating page state", async () => {
+    const html = renderStoryNode(<ConditionsReference />);
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const result = await generator.generate("p:10@lang-zh-HK", { minify: true, preflights: false });
+
+    expect(result.css).toEqual(languageCss);
+    expect(html.includes('data-condition-root-language=""')).toEqual(true);
+    expect(html.includes('aria-labelledby="condition-language-heading"')).toEqual(true);
+    expect(html.includes("html:root[lang]")).toEqual(true);
+    expect(html.includes("It does not match")).toEqual(true);
+    expect(html.includes("@lang-zh")).toEqual(true);
+    expect(html.includes("without regeneration or preflight")).toEqual(true);
+    expect(html.includes("cn preserves @lang-zh-HK and @lang-zh-hk in separate condition buckets")).toEqual(true);
+    expect(html.includes(`data-condition-language-css="${languageCss.replaceAll('"', "&quot;")}"`)).toEqual(true);
+    expect(html.includes('<html lang="zh-HK">')).toEqual(false);
   });
 
   it("groups visible examples by CSS condition family instead of generated selector role", () => {

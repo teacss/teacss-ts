@@ -1,8 +1,7 @@
 # Setup
 
-Use the app-level `teacss` package with the scoped adapter required by the
-active build system. Install the adapter and its host tool separately from
-`teacss`; the application package does not install either build dependency.
+Install `teacss`, the build system's scoped adapter, and its host tool.
+`teacss` does not install build dependencies.
 
 ## Vite
 
@@ -37,7 +36,7 @@ Import the generated stylesheet once from the application entry:
 import "virtual:teacss.css";
 ```
 
-Then use complete static classes:
+Use complete static classes:
 
 ```html
 <button class="p:4 bg-color:red-500 text-color:white bg-color:red-600@hover">
@@ -47,7 +46,7 @@ Then use complete static classes:
 
 ## CSS entry
 
-The entry is the TeaCSS configuration source:
+Configure TeaCSS through this entry:
 
 ```css
 @preset "standard";
@@ -66,28 +65,19 @@ The entry is the TeaCSS configuration source:
 - `@preset` selects every vocabulary explicitly. There is no default preset.
 - `@source` globs are relative to the CSS entry. If the entry is
   `src/index.css`, use `@source "./**/*.{ts,tsx,html}"`, not `./src/**/*`.
-- Include every source extension the application actually uses, such as
-  `js`, `jsx`, `ts`, `tsx`, `html`, `astro`, `vue`, or `svelte`.
+- Include every source extension: `js`, `jsx`, `ts`, `tsx`, `html`, `astro`,
+  `vue`, or `svelte` as needed.
 - A leading `!` excludes matching sources.
-- `@safelist "<tokens>"` declares tokens to always generate — the escape for
-  classes composed at runtime that never appear literally in scanned source.
-  The quoted list is whitespace-separated, accepts group syntax, and multiple
-  directives accumulate.
+- `@safelist "<tokens>"` generates classes absent from scanned source, including
+  runtime constructions. Lists are whitespace-separated, accept groups, and accumulate.
 - `@custom` registers theme variables, mode overrides, and theme variants
   (details below).
-- `@teacss;` is the generated-CSS insertion point; it must live in the entry
-  file itself.
-- An unconditional local `@import "./file.css";` is followed during config
-  resolution: entry directives in the imported file take effect at the
-  import's position, so `@shortcut`, `@safelist`, `@custom`, and `@source`
-  declarations can be organized across files. Conditional imports, URLs, and
-  missing files remain native CSS.
-- A `@shortcut` or `@safelist` in a `.css` file matched by `@source` also
-  registers, so a component stylesheet can declare them beside its usage.
-  Only these two register this way — `@custom`, `@preset`, and the rest
-  still require the entry or an `@import`. The entry and its `@import`s win
-  shortcut name conflicts with `@source`-matched declarations; safelist
-  tokens accumulate.
+- `@teacss;` inserts generated CSS and must live in the entry itself.
+- Unconditional local `@import "./file.css";` resolves directives at its position.
+  Conditional imports, URLs, and missing files remain native CSS.
+- Source-scanned CSS registers only `@shortcut` and `@safelist`. Other directives
+  require the entry or its imports. Entry/import shortcuts win source-scanned
+  name conflicts; safelists accumulate.
 
 TeaCSS has no `teacss.config.*` and no `@theme` directive.
 
@@ -104,21 +94,17 @@ provided by the active presets. Standard's scalar theme namespaces are:
 --blur-<name>            --drop-shadow-<name>    --timing-<name>
 ```
 
-Palette steps are limited to `100`, `150`, `200`, `300`, `400`, `500`, `600`,
-`700`, `800`, `850`, `900`, and `950`. A name outside the active theme
-namespaces, or a palette color with another numeric step, is not registered as
-a TeaCSS theme value. Define an ordinary application variable in native CSS,
-or attach it to an element with the
-[`$name:value` utility](properties/variable.md), instead.
+Palette steps: `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`,
+`850`, `900`, `950`. Other numeric steps and unknown namespaces do not register.
+Define application variables in native CSS or with
+[`$name:value`](properties/variable.md).
 
-`@custom` reaches value scales only. A preset's structural theme records are not
-namespaces — Standard's `animation` keyframes, durations, and timing functions
-among them — so `--animation-*` names report as unknown and register nothing.
-Declare keyframes as ordinary CSS.
+`@custom` accepts scalar values, excluding structured theme records such as
+Standard's `animation`. `--animation-*` reports unknown and registers nothing.
+Declare keyframes in ordinary CSS.
 
-Mode blocks are color-only. A non-color declaration in a mode block is not
-reported and never reaches the output, so author non-color mode overrides as
-ordinary CSS. Set `data-mode="dark"` to select dark variables and `@dark`
+Mode blocks are color-only. Non-color declarations silently emit nothing; author
+them in ordinary CSS. Set `data-mode="dark"` to select dark variables and `@dark`
 conditions. `@os-dark` follows the operating-system preference independently.
 
 `@custom theme <name> {}` declares a named theme variant;
@@ -164,6 +150,15 @@ throw `TypeError` during resolution or a generation consuming those names.
 Theme attributes have no class completion, `cn` family, `@apply`, or compile-class
 equivalent. See [mode conditions](conditions.md#modes-direction-and-environment)
 for aliases and target matching.
+
+### Root language
+
+Set `<html lang="zh-HK">` and use `p:10@lang-zh-HK`. Matching is exact, ignoring
+ASCII case: `@lang-zh` does not match. Local `lang` and theme/mode regions do not
+override it. Set the initial language in SSR; later root updates need no CSS
+regeneration. Applications handle translation and `dir` separately.
+See [language conditions](conditions.md#root-language) for tags, negation, and merging.
+Rename custom `--breakpoint-lang-*` / `theme.breakpoint` keys: `lang-` is reserved.
 
 Entry discovery checks `package.json#teacss.entry`, then `./index.css`, then
 `./src/index.css`. A conventional entry is discovered only when it contains a

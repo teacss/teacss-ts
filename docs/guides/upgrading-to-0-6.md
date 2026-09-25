@@ -106,6 +106,26 @@ surrogates fail validation, including after hooks and before prepared commits.
   provenance. Caller-created expansion arrays and contexts cannot grant it.
 - Standard owns no shortcuts. CSS layer placement does not establish ownership.
 
+## Root language conditions
+
+Use `p:10@lang-zh-HK` with `<html lang="zh-HK">`. There is no automatic `@zh-HK`
+alias. Matching uses the complete root attribute, ignoring ASCII case without
+trimming; `@lang-zh` does not match `zh-HK`. Local `lang`, theme, and mode markers
+cannot override this source. Set the root language in SSR and update it when the
+application changes language; TeaCSS handles styling, while the application owns
+translations and `dir`.
+
+Rename custom `theme.breakpoint` keys starting with lowercase `lang-`, including
+CSS-entry declarations such as `--breakpoint-lang-en`. The prefix is reserved;
+valid forms select root language, and invalid forms stay unmatched. `@max-<name>`
+continues to use the existing breakpoint path. Use a consistent language-tag
+spelling: `cn` retains `@lang-zh-HK` and `@lang-zh-hk` as separate condition buckets.
+
+Language conditions need no preset options or preflight. Rebuild CSS from complete
+scanned/safelisted tokens and check root updates, negative conditions, and local
+language counterexamples. Real `lang` attribute values are excluded from editor
+utility features; class tokens with `@lang-*` remain supported.
+
 ## Verification and release
 
 Reinstall aligned 0.6.0 packages and update the VS Code extension. Context

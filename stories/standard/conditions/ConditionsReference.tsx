@@ -165,8 +165,13 @@ const attributeRows: Row[] = [
   { token: "@data-active", out: "&[data-active]", effect: "suffix", note: "boolean presence (any name)" },
   { token: "@data-[size=large]", out: '&[data-size="large"]', effect: "suffix", note: "arbitrary key=value" },
 ];
+const languageRows: Row[] = [
+  { token: "@lang-zh-HK", out: '&:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *)', effect: "suffix", note: "complete root lang; ignores ASCII case, not local lang" },
+  { token: "@lang-es-419", out: 'root lang="es-419"', effect: "suffix", note: "1–8 ASCII letters, then hyphen-separated 1–8 letter/digit segments" },
+];
 const negationRows: Row[] = [
   { token: "@!disabled", out: "&:not(:disabled)", effect: "suffix", note: "negate a subject suffix" },
+  { token: "@!lang-en", out: 'root lang is missing, empty, or not "en"', effect: "suffix", note: "negate the complete root language comparison" },
   { token: "@!forced-colors", out: "@media not (forced-colors: active)", effect: "parent", note: "negate a query wrapper" },
   { token: "@!supports(display:grid)", out: "@supports not (display:grid)", effect: "parent" },
 ];
@@ -216,13 +221,14 @@ const REFERENCE_FAMILIES: ReferenceFamily[] = [
   {
     id: "selector",
     title: "Selector conditions",
-    intro: "Subject selectors, relationships, modes, directions, targets, and arbitrary selector fragments.",
+    intro: "Subject selectors, relationships, root language, modes, directions, targets, and arbitrary selector fragments.",
     sections: [
       { title: "Element state", intro: "Attribute-presence aliases on the subject.", rows: stateRows },
       { title: "Attributes (aria / data)", intro: "Attribute selectors on the subject.", rows: attributeRows },
+      { title: "Root language", intro: "@lang-<tag> compares html:root[lang] exactly, ignoring ASCII case without trimming.", rows: languageRows },
       { title: "Subject class / id", intro: "A class or id added to the classed subject.", rows: selfSelectorRows },
       { title: "Relations (group / peer / in)", intro: "Ancestor or sibling context before the classed subject.", rows: relationRows },
-      { title: "Mode and direction", intro: "Class or [dir] context on an ancestor; these are selectors, not media queries.", rows: [...modeRows, ...directionRows] },
+      { title: "Mode and direction", intro: "Theme/mode region or ancestor [dir] context; independent of operating-system queries.", rows: [...modeRows, ...directionRows] },
       { title: "Target selectors", intro: "A combinator moves the declaration to a related target.", rows: targetSelectorRows },
       { title: "Arbitrary selectors", intro: "Place the classed subject explicitly with & when it does not belong at the front.", rows: arbitrarySelectorRows },
     ],
@@ -249,6 +255,8 @@ const COMBINING_REFERENCE: ReferenceSection = {
 const WALKTHROUGH_TOKEN = "bg-color:red-500@group-hover@hover@md";
 const WALKTHROUGH_CSS = "@media (min-width: 1024px){[data-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
 const WALKTHROUGH_DISPLAY_CSS = ["@media (min-width: 1024px) {", "  [data-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover {", "    background-color: var(--color-red-500);", "  }", "}"].join("\n");
+const LANGUAGE_CSS = '.p\\:10\\@lang-zh-HK:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *){padding:calc(var(--spacing) * 10);}';
+const LANGUAGE_MARKUP = '<html lang="zh-HK">\n  <body>\n    <p lang="en" class="p:4 p:10@lang-zh-HK">繁體中文內容</p>\n  </body>\n</html>';
 
 const anatomyLegend = [
   { label: "declaration", value: "bg-color:red-500", copy: "The rule matcher receives this body." },
@@ -260,7 +268,7 @@ const anatomyLegend = [
 const conditionFamilies = [
   { id: "pseudo-class", title: "Pseudo-classes", token: "@hover", output: "&:hover", copy: "Named and functional states on the classed subject, such as @disabled and @nth-[2n+1]." },
   { id: "pseudo-element", title: "Pseudo-elements", token: "@::before", output: "&::before", copy: "A ::pseudo-element on the final styled element. A token may contain at most one." },
-  { id: "selector", title: "Selector conditions", token: "@group-hover", output: "[data-group]:hover &", copy: "Subject attributes, relations, modes, directions, targets, and arbitrary selectors." },
+  { id: "selector", title: "Selector conditions", token: "@group-hover", output: "[data-group]:hover &", copy: "Subject attributes, relations, root language, modes, directions, targets, and arbitrary selectors." },
   { id: "query", title: "Query & at-rule conditions", token: "@md", output: "@media (…) { & }", copy: "Media, viewport, and container queries plus explicit at-rule wrappers around the rule." },
 ] as const;
 
@@ -467,6 +475,38 @@ function ConditionGuardrails() {
   );
 }
 
+function RootLanguageExample() {
+  return (
+    <section className={teachingPanelClassName} data-condition-root-language="" aria-labelledby="condition-language-heading">
+      <h5 id="condition-language-heading" className={teachingEyebrowClassName}>
+        Root language controls the document
+      </h5>
+      <p className={teachingCopyClassName}>
+        <code>@lang-zh-HK</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-zh</code> or <code>@lang-en</code>. Theme and mode regions do not change this source.
+      </p>
+      <pre className={generatedCssClassName} data-condition-language-markup={LANGUAGE_MARKUP}>
+        <code>
+          <HighlightedCode code={LANGUAGE_MARKUP} language="html" />
+        </code>
+      </pre>
+      <p className={teachingCopyClassName}>
+        Matching ignores ASCII case without trimming: <code>ZH-hk</code> matches, but <code> zh-HK </code> does not. <code>@!lang-en</code> also matches missing or empty root language. Changing the root attribute updates existing CSS without regeneration or preflight.
+      </p>
+      <pre className={generatedCssClassName} data-condition-language-css={LANGUAGE_CSS}>
+        <code>
+          <HighlightedCode code={LANGUAGE_CSS} language="css" />
+        </code>
+      </pre>
+      <ul className={guardrailListClassName}>
+        <li>Use complete tags such as en, zh-Hant-HK, or es-419. Empty tags, underscores, spaces, wildcards, and escapes are unmatched.</li>
+        <li>Language guards contribute 0,1,0 specificity before existing wrappers; space/divide utilities stay zero. Conditions remain AND; conflicting languages never match.</li>
+        <li>Keep one tag spelling: cn preserves @lang-zh-HK and @lang-zh-hk in separate condition buckets.</li>
+        <li>Rename custom breakpoints using the reserved lang- prefix. Applications own translations, dir, and the initial HTML language.</li>
+      </ul>
+    </section>
+  );
+}
+
 function RelationConditionDemo() {
   const [active, setActive] = useState(false);
 
@@ -603,6 +643,7 @@ export function ConditionsReference(): ReactNode {
           <div className={familyExamplesClassName}>
             <TargetConditionComparison />
             <RelationConditionDemo />
+            <RootLanguageExample />
           </div>
         </ConditionLearningStep>
         <ConditionLearningStep id="guardrails" number="04" title="Combining conditions safely" note="Use these boundaries when several conditions share one utility token.">

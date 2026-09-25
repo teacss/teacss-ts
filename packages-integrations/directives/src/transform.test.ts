@@ -58,6 +58,23 @@ it("keeps theme selectors global when applied from a CSS Module", async () => {
   expect(code.toString().includes(":global(.panel)")).toEqual(false);
 });
 
+it("applies language-conditioned shortcuts and groups to local CSS Module hosts", async () => {
+  const generator = await createGenerator({
+    presets: [presetStandard({ preflight: false })],
+    shortcuts: { localized: "p:4@lang-zh-HK" },
+  });
+  const code = new MagicString(".panel{@apply localized@hover;}.fallback{@apply {m:2;opacity:50}@!lang-en;}");
+  await transformDirectives(code, generator, {}, "panel.module.css");
+  const out = code.toString();
+  const positive = ':is(:where(html:root)[lang="zh-hk"i],:where(html:root)[lang="zh-hk"i] *)';
+  const negative = ':not(:is(:where(html:root)[lang="en"i],:where(html:root)[lang="en"i] *))';
+  expect(out).toContain(`.panel:hover${positive}{padding:calc(var(--spacing) * 4);}`);
+  expect(out).toContain(`.fallback${negative}{margin:calc(var(--spacing) * 2);opacity:50%;}`);
+  expect(out).not.toContain(":global(.panel)");
+  expect(out).not.toContain("@apply");
+  expect(out).not.toContain(".localized");
+});
+
 it("expands @apply into the utilities' declarations", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ @apply p:4 bg-color:red-500; }");

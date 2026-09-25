@@ -3,7 +3,7 @@
  *
  * These `ConditionResolver`s extend the core `@` condition axis with the
  * standard preset vocabulary: pseudo-classes, negation, relations, attributes,
- * direction and media features, breakpoints, arbitrary selectors, arbitrary
+ * root language, direction and media features, breakpoints, arbitrary selectors, arbitrary
  * at-rules, and container queries.
  *
  * `conditionResolvers(options)` returns the ordered list to pass to the core
@@ -16,6 +16,7 @@ import { atRuleConditionResolver } from "./at-rule";
 import { attributeConditionResolver } from "./attribute";
 import { breakpointConditionResolver } from "./breakpoint";
 import { type ContainerMap, createContainerConditionResolver } from "./container";
+import { languageConditionResolver } from "./language";
 import { createMediaConditionResolver, type MediaConditionOptions } from "./media";
 import { withNot } from "./not";
 import { pseudoConditionResolver } from "./pseudo";
@@ -26,6 +27,7 @@ export * from "./at-rule";
 export * from "./attribute";
 export * from "./breakpoint";
 export * from "./container";
+export * from "./language";
 export * from "./media";
 export * from "./not";
 export * from "./pseudo";
@@ -45,5 +47,5 @@ export interface ConditionResolverOptions extends MediaConditionOptions {
  * suffix-producing conditions.
  */
 export function conditionResolvers(options: ConditionResolverOptions = {}): ConditionResolver[] {
-  return [pseudoConditionResolver, relationalConditionResolver, attributeConditionResolver, createMediaConditionResolver(options), atRuleConditionResolver, createContainerConditionResolver(options.containers), breakpointConditionResolver, arbitraryConditionResolver].map(withNot);
+  return [pseudoConditionResolver, relationalConditionResolver, attributeConditionResolver, languageConditionResolver, createMediaConditionResolver(options), atRuleConditionResolver, createContainerConditionResolver(options.containers), breakpointConditionResolver, arbitraryConditionResolver].map(withNot);
 }

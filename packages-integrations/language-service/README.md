@@ -22,6 +22,11 @@ The service provides completion, hover, colors, references, diagnostics, Quick
 Fixes, semantic tokens, and canonical class edits. References use the active
 entry's `@source` graph. Class edits preserve unknown classes.
 
+DOM context attributes (`lang`, `data-theme`, `data-mode`, `data-group`, and
+`data-peer`) contain values, not class usages. Their values, including JSX and
+Vue bindings, are excluded from utility intelligence. Class tokens such as
+`p:4@lang-zh-HK` retain completion, hover, references, and highlighting.
+
 Use `contextManager.setRoots(roots)` to replace workspace roots; `[]` unloads
 all contexts. Release a document or call `reload()` when a nearer entry becomes
 available after the document was cached.

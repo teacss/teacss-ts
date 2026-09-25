@@ -6,10 +6,10 @@ Install the extension named **TeaCSS**, whose extension identifier is
 `yiqilaitech.teacss`. It bundles the language server, so the application does
 not need an editor-only runtime dependency. Completion, hover CSS, colors,
 diagnostics, references, and semantic highlighting follow the active CSS
-entry, presets, sources, and theme. Values of `data-theme`, `data-mode`,
-`data-group`, and `data-peer` are DOM context, so utility completion, hover,
-references, diagnostics, and highlighting exclude them even if a value equals
-a registered shortcut name.
+entry, presets, sources, and theme. Utility features exclude values of `data-theme`,
+`data-mode`, `data-group`, `data-peer`, and `lang`, even if they equal shortcuts.
+Class suffixes such as `@lang-zh-HK` still support declaration completion;
+there is no language-list completion.
 
 Use root `index.css`, `src/index.css`, or declare a custom entry:
 

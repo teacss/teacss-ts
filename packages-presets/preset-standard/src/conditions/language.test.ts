@@ -1,0 +1,85 @@
+import { describe, expect, test } from "bun:test";
+import { parseCondition } from "@teacss/core";
+import { createTester } from "../../tests/tester";
+import { assertMatched, assertMerge, assertRule, testerPromise } from "../../tests/testers";
+import { presetStandard } from "../index";
+import { languageConditionResolver } from "./language";
+
+describe("root language conditions", () => {
+  assertRule("p:10@lang-zh-HK", '.p\\:10\\@lang-zh-HK:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *){padding:calc(var(--spacing) * 10);}');
+  assertRule("d:block@lang-en", '.d\\:block\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@lang-ZH-hk", '.d\\:block\\@lang-ZH-hk:is(:where(html:root)[lang="zh-hk" i],:where(html:root)[lang="zh-hk" i] *){display:block;}');
+  assertRule("d:block@!lang-en", '.d\\:block\\@\\!lang-en:not(:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)){display:block;}');
+  assertRule("d:block!@lang-en@md", '@media (min-width: 1024px){.d\\:block\\!\\@lang-en\\@md:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block !important;}}');
+
+  assertMatched("d:block@lang-zh-Hant-HK d:block@lang-es-419 d:block@lang-x-product", ["d:block@lang-zh-Hant-HK", "d:block@lang-es-419", "d:block@lang-x-product"]);
+  assertMatched("d:block@lang-a d:block@lang-abcdefgh-12345678", ["d:block@lang-a", "d:block@lang-abcdefgh-12345678"]);
+  assertMatched("d:block@zh-HK d:block@Lang-en", []);
+  assertMatched("d:block@lang- d:block@lang-zh_HK d:block@lang-zh--HK d:block@lang-*", []);
+  assertMatched("d:block@lang-abcdefghi d:block@lang-en-123456789 d:block@lang-1en d:block@lang-en-", []);
+  assertMatched("d:block@lang-en_US d:block@lang-中文 d:block@lang-[en] d:block@!lang-zh_HK", []);
+
+  test("rejects raw whitespace, escapes and injection before selector assembly", () => {
+    for (const tag of ["en\n", "en\r", "en\t", "en\u2028", "en\u0000", " en", "en us", "e\\6e", 'en"]', "en/*x*/"]) {
+      expect(languageConditionResolver(parseCondition(`lang-${tag}`), { conditions: [] })).toBeUndefined();
+    }
+    expect(languageConditionResolver({ raw: "lang-en", value: "lang-en", kind: "arbitrary", negate: false }, { conditions: [] })).toBeUndefined();
+  });
+
+  test("language names cannot fall through to custom breakpoints", async () => {
+    const tester = await createTester({
+      preset: presetStandard,
+      config: { theme: { breakpoint: { "lang-en": "10px", "lang-": "20px", "lang-zh_HK": "30px", "lang-en-": "40px" } } },
+      generate: { minify: true },
+    });
+    await tester.assertRule("d:block@lang-en", '.d\\:block\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+    await tester.assertMatched(["d:block@lang-", "d:block@!lang-", "d:block@lang-zh_HK", "d:block@!lang-zh_HK", "d:block@lang-en-"], []);
+    await tester.assertRule("d:block@max-lang-en", "@media (max-width: 10px){.d\\:block\\@max-lang-en{display:block;}}");
+  });
+
+  test("unprefixed and differently cased custom breakpoints retain their names", async () => {
+    const tester = await createTester({ preset: presetStandard, config: { theme: { breakpoint: { "zh-HK": "10px", "Lang-en": "20px" } } }, generate: { minify: true } });
+    await tester.assertRule("d:block@zh-HK", "@media (min-width: 10px){.d\\:block\\@zh-HK{display:block;}}");
+    await tester.assertRule("d:block@Lang-en", "@media (min-width: 20px){.d\\:block\\@Lang-en{display:block;}}");
+  });
+
+  test("source groups and explicit tokens emit the same language rules", async () => {
+    const tester = await testerPromise;
+    const source = await tester.generate('<html lang="zh-HK"><div class="{d:block;p:10}@lang-zh-HK"></div></html>');
+    const explicit = await tester.generate(["d:block@lang-zh-HK", "p:10@lang-zh-HK"]);
+    expect(source.css).toBe(explicit.css);
+    expect([...source.matched].sort()).toEqual([...explicit.matched].sort());
+    await tester.assertMatched('<html lang="zh-HK"><p lang="en"></p></html>', []);
+  });
+});
+
+describe("language condition composition", () => {
+  assertRule("d:block@lang-en@group-hover", '[data-group]:hover .d\\:block\\@lang-en\\@group-hover:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@group-hover@lang-en", '[data-group]:hover .d\\:block\\@group-hover\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@lang-en@peer-checked", '[data-peer]:checked ~ .d\\:block\\@lang-en\\@peer-checked:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@>p@lang-en@::before", '.d\\:block\\@\\>p\\@lang-en\\@\\:\\:before:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *) > p::before{display:block;}');
+  assertRule("d:block@lang-en@lang-en", '.d\\:block\\@lang-en\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *):is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *){display:block;}');
+  assertRule("d:block@lang-en@lang-fr", '.d\\:block\\@lang-en\\@lang-fr:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *):is(:where(html:root)[lang="fr" i],:where(html:root)[lang="fr" i] *){display:block;}');
+  assertRule("d:block@lang-en@!lang-en", '.d\\:block\\@lang-en\\@\\!lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *):not(:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)){display:block;}');
+});
+
+describe("language conditions preserve existing zero-specificity wrappers", () => {
+  assertRule(
+    "space-x:2@lang-en",
+    ':where(.space-x\\:2\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)>:not(:last-child)){--T-space-x-reverse:0;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse));margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse)));}',
+  );
+  assertRule(
+    "divide-x-width:1@lang-en",
+    ':where(.divide-x-width\\:1\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)>:not(:last-child)){--T-divide-x-width:1px;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);}',
+  );
+  assertRule("d:block@lang-en@[:where(&)]", ':where(.d\\:block\\@lang-en\\@\\[\\:where\\(\\&\\)\\]:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)){display:block;}');
+});
+
+describe("language conditions preserve raw merge buckets", () => {
+  assertMerge(["p:2@lang-en", "p:4@lang-en"], "p:4@lang-en");
+  assertMerge(["p:2@lang-en", "p:4@lang-zh-HK"], "p:2@lang-en p:4@lang-zh-HK");
+  assertMerge(["p:2", "p:4@lang-en"], "p:2 p:4@lang-en");
+  assertMerge(["p:2@lang-zh-HK", "p:4@lang-zh-hk"], "p:2@lang-zh-HK p:4@lang-zh-hk");
+  assertMerge(["p:2@lang-en@hover", "p:4@hover@lang-en"], "p:2@lang-en@hover p:4@hover@lang-en");
+  assertMerge(["p:2@lang-en", "p:4@!lang-en"], "p:2@lang-en p:4@!lang-en");
+});

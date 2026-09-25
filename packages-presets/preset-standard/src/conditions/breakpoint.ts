@@ -35,6 +35,9 @@ export const breakpointConditionResolver: ConditionResolver = (cond: ParsedCondi
   if (cond.kind !== "named") return undefined;
   const value = cond.value;
 
+  // Standard owns this prefix even when the language tag is invalid.
+  if (value.startsWith("lang-")) return undefined;
+
   // arbitrary: min-[600px] / max-[600px] (no theme needed)
   for (const kind of ["min", "max"] as const) {
     if (!value.startsWith(`${kind}-[`)) continue;

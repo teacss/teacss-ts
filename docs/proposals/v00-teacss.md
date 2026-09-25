@@ -108,6 +108,30 @@ Core handles subject selectors such as `@.class` and target selectors such as
 condition only when CSS can represent the negative form. Unresolved or malformed
 conditions leave the whole token unmatched.
 
+Standard's `@lang-<tag>` suffix tests only the current HTML document's root
+`html:root[lang]`. It compares the complete attribute value, ignoring ASCII case
+without trimming: `lang="zh-HK"` matches `@lang-zh-HK`, but not `@lang-zh`.
+Local `lang` and theme/mode regions cannot override it. Root, descendant, target,
+and pseudo-element styles share the same source; changing root `lang` needs no
+regeneration, preflight, or runtime listener. Each iframe uses its own root;
+Shadow DOM and independent XML/SVG language propagation are unsupported.
+
+The lowercase `lang-` prefix is reserved before breakpoint fallback. Tags have
+1–8 ASCII letters followed by zero or more hyphen-separated 1–8 letter/digit
+segments. This lexical shape does not certify BCP 47 validity; unknown tags can
+match. Empty tags, underscores, whitespace, wildcards, punctuation, and escapes
+remain unmatched even if an identically named breakpoint exists. `@max-<name>`
+keeps existing breakpoint semantics. Language lists and locale inference are absent.
+
+Language uses a subject suffix `:is(:where(html:root)[lang="tag" i],
+:where(html:root)[lang="tag" i] *)`. Each guard contributes `0,1,0` specificity
+before existing wrappers; `space-*` / `divide-*` remain zero specificity.
+`@!lang-en` negates the full match, including missing/empty root language.
+Chains are AND; repeated suffixes retain ordinary behavior and contradictory
+languages never match. Other conditions, shortcuts, `@apply`, and CSS Modules
+retain their normal composition; application classes stay local in CSS Modules.
+Applications own translation, direction, and initial SSR language.
+
 Selector roles assemble in canonical order; conditions within the same role
 retain authored order. Inside `@[…]`, a type selector precedes the implicit
 subject: use `@[li&]`, not `@[li]` or `@[&li]`. Structural selectors respect CSS
@@ -415,6 +439,10 @@ identities. Static or plugin-provided footprints add cross-prefix relations:
 | Different importance | Drop the ordinary token only if the important one fully covers it. |
 | Disjoint footprints or different ordered conditions | Keep both. |
 
+Condition strings remain raw: `p:2@lang-zh-HK` and `p:4@lang-zh-hk` both survive
+despite matching the same root languages. Use consistent tag spelling; `cn`
+does not infer equivalent case, reordered conditions, or positive/negative pairs.
+
 `cn("p-x:2", "p:4")` returns `"p:4"`; reversing the inputs keeps both.
 `cn("p:2", "p-x:4!")` retains the broad token for its vertical padding.
 `symmetric` mode drops an earlier intersecting token at equal importance even
@@ -533,9 +561,11 @@ Completion flows through autocomplete, the language service, the stdio language
 server, and VS Code. Features include hover, semantic tokens, color previews,
 references, class normalization, unmatched-token fixes, and project status.
 They use the nearest active entry and its source graph. Values in `data-theme`,
-`data-mode`, `data-group`, and `data-peer` are excluded from utility completion,
-hover, highlighting, and references, including literal JSX values. Attribute
-completion is not provided. Theme declarations do not add class completions.
+`data-mode`, `data-group`, `data-peer`, and `lang` are excluded from utility
+completion, hover, highlighting, and references, including literal JSX and Vue
+bindings. Class language suffixes remain eligible; declaration completion
+preserves their original spelling. Attribute/language-list completion is not
+provided. Theme declarations do not add class completions.
 
 The extension activates only in trusted workspaces because configuration may run
 local code. Its VSIX bundles Jiti's static transformer entry so local JavaScript

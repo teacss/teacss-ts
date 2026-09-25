@@ -1656,6 +1656,47 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
   expect(css.includes(":global(")).toEqual(false);
 });
 
+it("preserves root language selectors and local apply hosts through LightningCSS Modules and minification", async () => {
+  const projectRoot = configTempDir("production-lang-css-modules-");
+  const outputDir = join(projectRoot, "dist");
+  writeFileSync(join(projectRoot, "index.html"), '<html lang="zh-HK"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
+  writeFileSync(join(projectRoot, "styles.module.css"), ".panel{@apply localized;}.fallback{@apply opacity:50@!lang-en;}.conditioned{@apply m:2@lang-zh-HK@dark;}");
+  await build({
+    configFile: false,
+    build: { outDir: outputDir, cssMinify: "lightningcss", minify: false },
+    logLevel: "silent",
+    root: projectRoot,
+    plugins: pluginTeacss({
+      presets: [presetStandard({ preflight: "on-demand" })],
+      shortcuts: { localized: "p:4@lang-zh-HK" },
+      content: { filesystem: [] },
+    }),
+  });
+  const assets = readdirSync(join(outputDir, "assets"));
+  const css = assets
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(outputDir, "assets", file), "utf8"))
+    .join("\n");
+  const js = assets
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => readFileSync(join(outputDir, "assets", file), "utf8"))
+    .join("\n");
+  for (const name of ["panel", "fallback", "conditioned"]) {
+    const exported = js.match(new RegExp(`${name}:\\s*"([^"]+)"`))?.[1];
+    expect(typeof exported).toEqual("string");
+    expect(exported === name).toEqual(false);
+    expect(css).toContain(`.${exported}`);
+  }
+  expect(css).toContain(":is(:where(html:root)[lang=zh-hk i],:where(html:root)[lang=zh-hk i] *)");
+  expect(css).toContain(":not(:is(:where(html:root)[lang=en i],:where(html:root)[lang=en i] *))");
+  expect(css).toContain("@scope");
+  expect(css).toContain("var(--spacing)");
+  expect(css).not.toContain("@apply");
+  expect(css).not.toContain(":global(");
+  expect(js).not.toMatch(/\b(?:lang|html|localized)\s*:/);
+});
+
 it("rehashes dynamic import chunks when late-generated CSS changes their references", async () => {
   const projectRoot = configTempDir("production-dynamic-css-hash-");
   const sourceDir = join(projectRoot, "src");

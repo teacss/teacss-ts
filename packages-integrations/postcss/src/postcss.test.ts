@@ -1148,6 +1148,16 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
     expect(norm(postcssResult).includes(expectedSelector)).toEqual(true);
   });
 
+  it("agrees on root language conditions composed through apply groups and shortcuts", async () => {
+    const input = ".panel{@apply localized@hover;}.fallback{@apply {m:2;opacity:50}@!lang-en;}";
+    const config = { presets: [presetStandard({ preflight: false })], shortcuts: { localized: "p:4@lang-zh-HK" } };
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+    expect(stripEmpty(norm(postcssResult))).toEqual(stripEmpty(norm(directives)));
+    expect(directives).toContain('.panel:hover:is(:where(html:root)[lang="zh-hk"i],:where(html:root)[lang="zh-hk"i] *){padding:');
+    expect(directives).toContain('.fallback:not(:is(:where(html:root)[lang="en"i],:where(html:root)[lang="en"i] *)){margin:');
+    expect(postcssResult).not.toContain("@apply");
+  });
+
   it("keeps canonical host selector spacing for conditioned utilities", async () => {
     const input = ".a, .b{@apply m:2@md;}";
     const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);

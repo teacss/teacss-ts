@@ -121,6 +121,39 @@ also enables `@group-hover/card` and `@group-hover/panel`. Presence always
 matches anonymous conditions; an empty value enables only anonymous ones.
 Names are case-sensitive. Group remains descendant matching, peer uses `~`.
 
+## Root language conditions
+
+```html
+<html lang="zh-HK">
+  <body><p lang="en" class="p:4 p:10@lang-zh-HK">...</p></body>
+</html>
+```
+
+`@lang-<tag>` compares the complete root `html:root[lang]` value, ignoring ASCII
+case without trimming. Here `@lang-zh-HK` matches, while `@lang-zh` and `@lang-en`
+do not. Local `lang`, theme, and mode regions do not override the root language.
+Root elements, descendants, targets, and pseudo-elements share this condition.
+
+Tags accept 1–8 ASCII letters followed by zero or more hyphen-separated 1–8
+ASCII letter/digit segments (`en`, `zh-Hant-HK`, `es-419`). This is lexical
+validation, not BCP 47 certification. Empty tags, underscores, whitespace,
+wildcards, punctuation, and escapes are unmatched; unknown well-shaped tags
+may match. The lowercase `lang-` prefix is reserved: rename custom breakpoint
+keys using it, including invalid language forms. Existing `@max-<name>` syntax
+is unchanged.
+
+`@!lang-en` also matches missing/empty root language. Conditions compose with
+states, relations, queries, modes, targets, shortcuts, and `@apply` using AND.
+Conflicting languages never match; repetition follows ordinary suffix behavior.
+The language guard contributes `0,1,0` specificity before existing wrappers;
+`space-*` / `divide-*` keep their zero-specificity selectors.
+
+Changing root `lang` updates generated CSS without runtime listeners or
+regeneration, including with preflight disabled. Keep complete tokens in scanned
+sources or safelists; do not escape `@` in HTML/JSX class strings. Each HTML iframe
+uses its own root; propagation across Shadow DOM or independent XML documents
+is unsupported. Applications own translation, `dir`, and SSR's initial language.
+
 ## Class merging
 
 ```ts
@@ -128,10 +161,14 @@ import { cn, pluginStandard } from "@teacss/preset-standard/merge";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 cn("p:4", "p:invalid"); // "p:invalid"
+cn("p:2@lang-en", "p:4@lang-en"); // "p:4@lang-en"
+cn("p:2@lang-zh-HK", "p:4@lang-zh-hk"); // both survive
 ```
 
 The `/merge` entry also exports `createStandardMerger()`. Merge uses token
-shape and does not validate values. Combine preset plugins for a wider merger:
+shape and raw ordered condition strings; it does not validate values or normalize
+language tag case. Keep one tag spelling to avoid equivalent CSS conditions in
+separate merge buckets. Combine preset plugins for a wider merger:
 
 ```ts
 import { createMerger } from "@teacss/classes";

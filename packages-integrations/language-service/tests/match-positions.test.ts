@@ -25,6 +25,17 @@ it("does not evaluate the global safelist while locating source tokens", async (
 });
 
 describe("getMatchedPositions", () => {
+  it("excludes only real lang values in HTML, JSX and Vue bindings", () => {
+    const code = `<html LANG='card'><div lang=card class="card p:4@lang-zh-HK p:4@[lang=card]" />
+<Card lang={active ? "card" : "panel"} className={"card"} />
+<div :lang="active ? 'card' : 'panel'" v-bind:lang="'card'" :class="'card'" />
+<script>const lang = "card"; const text = ' lang="panel"';</script>`;
+    const positions = getMatchedPositions(code, ["card", "panel", "p:4@lang-zh-HK", "p:4@[lang=card]"]);
+    expect(positions.map(([, , token]) => token)).toEqual(["card", "p:4@lang-zh-HK", "p:4@[lang=card]", "card", "card", "card", "panel"]);
+    expect(positions[0][0]).toEqual(code.indexOf('class="card') + 7);
+    expect(positions.at(-2)?.[0]).toEqual(code.indexOf('lang = "card"') + 8);
+  });
+
   it("excludes context attribute values while retaining real classes and selector literals", () => {
     const code = `<div data-theme="card" data-mode='card' data-group="card panel" data-peer=card class="card p:4@[data-theme=card]" />`;
     const positions = getMatchedPositions(code, ["card", "panel", "p:4@[data-theme=card]"]);

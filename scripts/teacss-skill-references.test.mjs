@@ -85,9 +85,8 @@ describe("TeaCSS skill", () => {
     expect(shortDescription.length >= 25 && shortDescription.length <= 64).toEqual(true);
     expect(openai.includes("$teacss")).toEqual(true);
     expect(skill.includes("(property:value | keyword)[!](@condition)*")).toEqual(true);
-    expect(skill.includes("separately install the scoped `@teacss/*` adapter")).toEqual(true);
-    expect(compactSkill.includes("Installing `teacss` alone does not install either build dependency")).toEqual(true);
-    expect(/`cn` merges .* conflicts but does not validate values/.test(compactSkill)).toEqual(true);
+    expect(compactSkill.includes("Install `teacss`, the scoped `@teacss/*` adapter, and its host tool separately")).toEqual(true);
+    expect(compactSkill.includes("`cn` merges conflicts without validating values")).toEqual(true);
     expect(skill.includes("Build adapters are optional")).toEqual(false);
   });
 
@@ -352,7 +351,24 @@ describe("TeaCSS skill", () => {
 
   it("keeps representative Skill examples executable by Standard", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
-    const tokens = ["p:4", "p:4x", "m-t:-2", "bg-color:red-500", "text-color:white", "bg-color:red-600@hover", "p:4@md", "content:empty@::before", "divide-x-width:1", "mask-g-linear:on", "container-type:inline-size", "grid-columns:2@container-sm"];
+    const tokens = [
+      "p:4",
+      "p:4x",
+      "m-t:-2",
+      "bg-color:red-500",
+      "text-color:white",
+      "bg-color:red-600@hover",
+      "p:4@md",
+      "p:10@lang-zh-HK",
+      "p:10@!lang-en",
+      "p:4@lang-zh-Hant-HK",
+      "p:4@lang-es-419",
+      "content:empty@::before",
+      "divide-x-width:1",
+      "mask-g-linear:on",
+      "container-type:inline-size",
+      "grid-columns:2@container-sm",
+    ];
     const { matched } = await generator.generate(tokens, {
       minify: true,
       preflights: false,

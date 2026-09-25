@@ -27,7 +27,7 @@ Parent queries wrap the complete rule.
 | Role | Representative forms |
 | --- | --- |
 | context | `@group-hover`, `@peer-checked`, `@in-focus`, `@rtl` |
-| subject | `@hover`, `@data-active`, `@.is-active`, `@#main` |
+| subject | `@hover`, `@data-active`, `@.is-active`, `@#main`, `@lang-en` |
 | target | `@>li`, `@_p`, `@+span`, `@~span` |
 | pseudo-element | `@::before`, `@::marker` |
 | parent | `@md`, `@print`, `@supports(display:grid)`, `@dark`, `@light` |
@@ -37,13 +37,11 @@ authored order.
 
 ## Named Subject States
 
-Use the closed names below. Most map to the same-named CSS pseudo-class; the
-short structural aliases map as noted.
+Closed names (CSS pseudo-classes unless noted):
 
 - Interaction: `@hover`, `@focus`, `@focus-visible`, `@focus-within`,
   `@active`, `@visited`, `@target`.
-  `@hover` is bare CSS `:hover`, never media-wrapped (unlike Tailwind).
-  Some touch browsers keep it after a tap; gate where it matters:
+  `@hover` emits `:hover` without a media guard. To gate sticky touch hover:
   `p:2@hover@hover-hover`.
 - Forms: `@checked`, `@disabled`, `@enabled`, `@required`, `@optional`,
   `@valid`, `@invalid`, `@user-valid`, `@user-invalid`, `@in-range`,
@@ -64,19 +62,18 @@ Functional structure uses a valid `An+B` argument in brackets:
 @nth-[2n+1_of_.item:not([hidden])]
 ```
 
-These correspond to `:nth-child`, `:nth-last-child`, `:nth-of-type`, and
-`:nth-last-of-type`. `_` decodes to a space.
+They map to the four CSS `:nth-*` forms; `_` decodes to a space.
 
 ## ARIA and Data
 
-Named ARIA booleans compare against `"true"`:
+Named ARIA conditions compare with `"true"`:
 
 ```txt
 @aria-busy @aria-checked @aria-disabled @aria-expanded @aria-grabbed
 @aria-hidden @aria-pressed @aria-readonly @aria-required @aria-selected
 ```
 
-Use brackets for another key, explicit value, or presence check:
+Other keys, values, or presence:
 
 ```txt
 @aria-[current=page]
@@ -85,8 +82,7 @@ Use brackets for another key, explicit value, or presence check:
 @data-[state=open]
 ```
 
-Keys must be valid CSS identifiers. Generated attribute values are quoted
-safely.
+Keys require CSS identifiers; values are safely quoted.
 
 ## Group, Peer, and Ancestor Relations
 
@@ -98,21 +94,17 @@ safely.
 @in-<state>
 ```
 
-- `@group-*` requires an ancestor with `data-group`; `@group-hover/card`
-  requires that attribute to include the name `card`.
-- `@peer-*` requires a preceding sibling with `data-peer`;
-  `@peer-checked/field` requires the name `field`.
-- Presence enables unnamed conditions, even on named markers. Values are
-  ASCII-whitespace-separated names: `data-group="card panel"` enables the
-  unnamed relation and both named relations. Empty values enable only unnamed
-  conditions. Names are case-sensitive; supported punctuation and Unicode keep
-  their identity. No nearest-marker ownership is applied.
+- `@group-*` requires an ancestor with `data-group`; `/card` requires name `card`.
+- `@peer-*` requires a preceding sibling with `data-peer`; `/field` requires `field`.
+- Presence enables unnamed conditions. ASCII-whitespace-separated names such as
+  `data-group="card panel"` also enable both named relations. Empty values enable
+  only unnamed conditions. Names preserve case, punctuation, and Unicode.
+  All qualifying markers participate; there is no nearest-marker ownership.
 - `in` matches any ancestor and needs no marker.
 - `<state>` may be a named pseudo-class, `has-[selector]`, or a named/arbitrary
   ARIA or data condition.
-- `has-[…]` takes a relative selector list (`has-[img]`, `has-[>img]`,
-  `has-[img,>a]`); `_` decodes to a space. An invalid selector body leaves the
-  complete token unmatched.
+- `has-[…]` takes a relative selector list (`has-[img,>a]`); `_` decodes to a space.
+  Invalid selectors leave the token unmatched.
 - `open` and `inert` are subject attribute aliases, not relation states.
 - Markers are DOM attributes, not generated utility classes.
 
@@ -137,20 +129,19 @@ Region modes and direction:
 @dark @light @rtl @ltr
 ```
 
-`@dark` and `@light` inspect the final styled element's region, including the
-marker element itself. A target utility such as `text-color:red@>p@dark` uses
-that child's region; a pseudo-element uses its originating element's region.
-The two conditions cannot both match. With no explicit mode, neither matches.
+`@dark` and `@light` inspect the final styled element's region, including markers.
+`text-color:red@>p@dark` uses the child's region; pseudo-elements use their host.
+The modes cannot both match. With no explicit mode, neither matches.
 `@os-dark` / `@os-light` remain independent operating-system media queries.
 `@rtl` / `@ltr` match ancestors with the corresponding `dir` attribute.
 
 [Theme regions](setup.md#theme-and-mode-regions) apply to modes: each marker
 uses its own theme/mode values, then `<html>` for omissions.
 
-`presetStandard({ modeSelectors: { dark: ".night", light: ".day" } })` adds
-region aliases. `data-mode` wins; without it, both aliases matching selects
-neutral mode. There are no default `.dark` / `.light` aliases. Every element
-matching a complex alias starts a region; `.night *` marks every descendant.
+`presetStandard({ modeSelectors: { dark: ".night", light: ".day" } })` adds aliases.
+`data-mode` wins; absent it, both aliases matching selects neutral mode.
+There are no default `.dark` / `.light` aliases. Every alias match starts a
+region; `.night *` marks every descendant.
 
 Closed environment/media names:
 
@@ -166,16 +157,48 @@ Closed environment/media names:
 @touch @stylus @inverted-colors @noscript
 ```
 
-They may compose with subject and responsive conditions:
+Compose with subject and responsive conditions:
 
 ```txt
 outline-width:2@focus-visible@contrast-more
 transition:none@motion-reduce
 ```
 
+## Root Language
+
+```html
+<html lang="zh-HK">
+  <body><p lang="en" class="p:4 p:10@lang-zh-HK">...</p></body>
+</html>
+```
+
+`@lang-<tag>` compares the complete root `html:root[lang]` value, ignoring ASCII
+case without trimming. Above, `@lang-zh-HK` matches; `@lang-zh` and `@lang-en` do
+not. Local `lang`, theme, and mode markers cannot override this source.
+Root and descendant utilities, targets, and pseudo-elements all share it.
+
+The lowercase `lang-` prefix accepts 1–8 ASCII letters, then zero or more
+hyphen-separated 1–8 letter/digit segments: `en`, `zh-Hant-HK`, `es-419`.
+Unknown tags may match; this is lexical validation, not BCP 47 certification.
+Empty tags, `_`, whitespace, wildcards, punctuation, and escapes are unmatched.
+`@lang-zh-HK` therefore does not match `lang=" zh-HK "` or `lang="zh_HK"`.
+
+`@!lang-en` includes missing/empty root language. Chains remain AND:
+`@lang-en@lang-zh-HK` never matches. Guards have `0,1,0` specificity before
+existing wrappers; `space-*` / `divide-*` stay zero. Repetition uses normal suffix
+behavior. Compose with states, relations, queries, modes, targets, shortcuts, and `@apply`.
+
+`cn` merges matching raw suffixes; `@lang-zh-HK` and `@lang-zh-hk` stay separate.
+Keep tag spelling consistent.
+`lang-` is reserved; rename custom breakpoints using that prefix.
+
+Root `lang` updates need no regeneration or preflight. Scan/safelist complete
+tokens; write `@` unescaped. Each HTML iframe uses its own root; Shadow DOM/XML
+propagation is unsupported. Applications own translation, `dir`, and SSR language.
+
 ## Responsive Conditions
 
-Put the default layout on the unconditioned utility, then add suffix overrides:
+Start with an unconditional default:
 
 ```txt
 flex-direction:column flex-direction:row@md
@@ -191,16 +214,15 @@ Named viewport widths:
 | `@lg` | `@max-lg` | `1280px` |
 | `@xl` | `@max-xl` | `1440px` |
 
-Minimums match that width and wider; maximums are inclusive.
-Stack them for a closed range:
+Minimums and maximums are inclusive; stack for a closed range:
 
 ```txt
 d:none d:flex@md@max-lg
 @min-[600px] @max-[80rem]
 ```
 
-Arbitrary viewport widths accept CSS lengths or unitless zero, not percentages.
-Width ordering compares logical viewport and root-font units within each unit.
+Arbitrary widths accept CSS lengths or unitless zero, not percentages.
+Logical viewport/root-font widths sort within each unit.
 
 Named container widths:
 
@@ -228,13 +250,10 @@ For a named container:
 </aside>
 ```
 
-Arbitrary forms are `@container-min-[475px]`,
-`@container-max-[60rem]`, and `@container-min-[475px]/sidebar`. Container
-breakpoints are unrelated to Standard size values `1c…9c`. The named widths
-above are defaults; only programmatic `presetStandard({ containers })`
-integrations can override a size or add a name (merged over the defaults),
-e.g. `{ containers: { sm: "30rem", card: "20rem" } }` enables
-`@container-card`.
+Arbitrary: `@container-min-[475px]`, `@container-max-[60rem]`,
+`@container-min-[475px]/sidebar`. These widths are unrelated to size values
+`1c…9c`. Only programmatic `presetStandard({ containers })` can merge overrides
+with defaults: `{ containers: { sm: "30rem", card: "20rem" } }` enables `@container-card`.
 
 ## Subject, Target, and Pseudo-elements
 
@@ -249,16 +268,15 @@ Target forms:
 | `@+span` | next sibling |
 | `@~span` | subsequent siblings |
 
-Keep target-owned state inside the target segment:
+Keep target state inside its segment:
 
 ```txt
 text-color:red-500@>li:hover  # hovered li
 text-color:red-500@>li@hover  # hovered classed subject
 ```
 
-`@::<name>` needs a CSS identifier. Escapes keep identity.
-Chains like `@::part(tab):hover::before` allow non-ASCII arguments, but no
-whitespace between pseudo-elements.
+`@::<name>` needs a CSS identifier; escapes keep identity.
+`@::part(tab):hover::before` accepts Unicode arguments, but no separating whitespace.
 
 ## Arbitrary Selectors and At-rules
 
@@ -272,17 +290,15 @@ Use one balanced selector relative to the classed subject:
 @[li&]
 ```
 
-`_` decodes to a space. `&` is implicit at the front when omitted; otherwise
-write exactly one explicit `&`. Top-level selector lists are rejected.
+`_` decodes to a space. Omit `&` for an implicit leading subject, or write it
+exactly once. Top-level selector lists are rejected.
 
-`&` stands for one simple selector, so a type selector or `*` cannot follow it.
-Put the element before the `&`: write `@[li&]`, `@[li.active&]`, and
-`@[input&[type=text]]`. `@[li]`, `@[&li]`, and `@[li.active]` leave the token
-unmatched. A class, ID, attribute, pseudo-class, or combinator may still follow
-it — `@[&.active]`, `@[&>div]`.
+`&` is a simple selector; types and `*` go before it: `@[li&]`, `@[li.active&]`,
+`@[input&[type=text]]`. `@[li]`, `@[&li]`, and `@[li.active]` are unmatched.
+Classes, IDs, attributes, pseudo-classes, and combinators may follow: `@[&.active]`, `@[&>div]`.
 
-Prefer a utility where one exists: `space-a:-3` beats
-`m-e:-3@[&>*:not(:last-child)]`, at zero specificity. Positive gaps want `gap:3`.
+Prefer `space-a:-3` over `m-e:-3@[&>*:not(:last-child)]` (zero specificity).
+Use `gap:3` for positive gaps.
 
 Only these functional at-rule names are available:
 
@@ -293,8 +309,7 @@ Only these functional at-rule names are available:
 @media((min-width:600px)_and_(max-width:800px))
 ```
 
-In queries, a top-level `_` decodes to a space (`\_` stays an underscore; `_`
-inside nested parentheses stays literal), matching bracket values.
+Query-level `_` becomes a space; `\_` and nested-parenthesis `_` stay literal.
 
 ## Negation
 
@@ -302,6 +317,7 @@ Negate only a representable subject or query:
 
 ```txt
 @!disabled
+@!lang-en
 @!open
 @!.is-active
 @!forced-colors

@@ -51,20 +51,19 @@ is unavailable, say that its domain was not reviewed; follow the user's directio
   application `@shortcut`. Standard registers only `property:value` utilities.
 - Set theme, mode, group, and peer context with `data-theme`, `data-mode`,
   `data-group`, and `data-peer`; these values are not utility classes.
+- Match the root HTML language with `@lang-zh-HK`; local `lang` cannot override it.
 
 ## Preserve application contracts
 
-- Install `teacss`, then separately install the scoped `@teacss/*` adapter and
-  its host tool. Installing `teacss` alone does not install either build
-  dependency.
+- Install `teacss`, the scoped `@teacss/*` adapter, and its host tool separately.
 - Configure through the CSS entry: no `teacss.config.*`, implicit preset or
   `@theme` directive. Register theme variables with `@custom`.
 - Standard owns atomic rules and preflight; Official owns reusable structure
   and does not enable Standard. Applications supply colors and behavior.
-- `cn` merges TeaCSS conflicts but does not validate values; an unsupported
-  winning token can still replace a valid earlier token.
-- Use `recipe` for a typed variant API owned by one component, `@shortcut` for
-  a shared static fragment, and plain utilities for one-off styling.
+- `cn` merges conflicts without validating values; an invalid winner can replace
+  a valid token.
+- Use `recipe` for component variants, `@shortcut` for shared static fragments,
+  and utilities for one-off styling.
 
 ## Load references by task
 
