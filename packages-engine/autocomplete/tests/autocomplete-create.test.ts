@@ -52,16 +52,16 @@ test("preserves complete language suffixes while completing declarations and fil
     ],
   });
   const autocomplete = createAutocomplete(generator);
-  expect(await autocomplete.suggest("p:@lang-zh-hans-cn")).toEqual(["p:4@lang-zh-hans-cn", "p:8@lang-zh-hans-cn"]);
-  expect(await autocomplete.suggest("p:@!lang-en-u-ca-gregory@hover")).toEqual(["p:4@!lang-en-u-ca-gregory@hover", "p:8@!lang-en-u-ca-gregory@hover"]);
-  const content = '<p class="p:@lang-zh-cn" lang="en">';
+  expect(await autocomplete.suggest("p:@lang-zh-Hans-CN")).toEqual(["p:4@lang-zh-Hans-CN", "p:8@lang-zh-Hans-CN"]);
+  expect(await autocomplete.suggest("p:@!lang-en-U-ca-gregory@hover")).toEqual(["p:4@!lang-en-U-ca-gregory@hover", "p:8@!lang-en-U-ca-gregory@hover"]);
+  const content = '<p class="p:@lang-zh-CN" lang="en">';
   const start = content.indexOf("p:@");
   const result = await autocomplete.suggestInFile(content, start + 2);
   expect(result?.suggestions).toEqual([
-    ["p:4@lang-zh-cn", "p:4@lang-zh-cn"],
-    ["p:8@lang-zh-cn", "p:8@lang-zh-cn"],
+    ["p:4@lang-zh-CN", "p:4@lang-zh-CN"],
+    ["p:8@lang-zh-CN", "p:8@lang-zh-CN"],
   ]);
-  expect(result?.resolveReplacement("p:4@lang-zh-cn")).toEqual({ start, end: start + "p:@lang-zh-cn".length, replacement: "p:4@lang-zh-cn" });
+  expect(result?.resolveReplacement("p:4@lang-zh-CN")).toEqual({ start, end: start + "p:@lang-zh-CN".length, replacement: "p:4@lang-zh-CN" });
 });
 
 test("locates processed utilities with regular-expression metacharacters literally", async () => {

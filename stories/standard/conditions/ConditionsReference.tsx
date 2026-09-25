@@ -167,8 +167,8 @@ const attributeRows: Row[] = [
 ];
 const languageRows: Row[] = [
   { token: "@lang-zh", out: '&:is(:where(html:root)[lang="zh" i],:where(html:root)[lang="zh" i] *)', effect: "suffix", note: "complete root lang; ignores ASCII case, not local lang" },
-  { token: "@lang-zh-cn", out: 'root lang="zh-cn"', effect: "suffix", note: "complete lowercase tag; independent of zh and zh-hans" },
-  { token: "@lang-zh-hans", out: 'root lang="zh-hans"', effect: "suffix", note: "script tags use the same exact comparison" },
+  { token: "@lang-zh-CN", out: 'root lang="zh-cn" (ASCII case-insensitive)', effect: "suffix", note: "complete tag; independent of zh and zh-Hans" },
+  { token: "@lang-zh-Hans", out: 'root lang="zh-hans" (ASCII case-insensitive)', effect: "suffix", note: "script tags use the same exact comparison" },
   { token: "@lang-en-u-ca-gregory", out: 'root lang="en-u-ca-gregory"', effect: "suffix", note: "extension subtags stay part of the complete identity" },
 ];
 const negationRows: Row[] = [
@@ -227,7 +227,7 @@ const REFERENCE_FAMILIES: ReferenceFamily[] = [
     sections: [
       { title: "Element state", intro: "Attribute-presence aliases on the subject.", rows: stateRows },
       { title: "Attributes (aria / data)", intro: "Attribute selectors on the subject.", rows: attributeRows },
-      { title: "Root language", intro: "@lang-<tag> uses complete lowercase BCP 47 tags and compares html:root[lang] exactly, ignoring ASCII case without trimming or parent-language matching.", rows: languageRows },
+      { title: "Root language", intro: "@lang-<tag> uses complete BCP 47 tags and compares html:root[lang] exactly, ignoring ASCII case without trimming or parent-language matching.", rows: languageRows },
       { title: "Subject class / id", intro: "A class or id added to the classed subject.", rows: selfSelectorRows },
       { title: "Relations (group / peer / in)", intro: "Ancestor or sibling context before the classed subject.", rows: relationRows },
       { title: "Mode and direction", intro: "Theme/mode region or ancestor [dir] context; independent of operating-system queries.", rows: [...modeRows, ...directionRows] },
@@ -257,8 +257,8 @@ const COMBINING_REFERENCE: ReferenceSection = {
 const WALKTHROUGH_TOKEN = "bg-color:red-500@group-hover@hover@md";
 const WALKTHROUGH_CSS = "@media (min-width: 1024px){[data-css-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover{background-color:var(--color-red-500);}}";
 const WALKTHROUGH_DISPLAY_CSS = ["@media (min-width: 1024px) {", "  [data-css-group]:hover .bg-color\\:red-500\\@group-hover\\@hover\\@md:hover {", "    background-color: var(--color-red-500);", "  }", "}"].join("\n");
-const LANGUAGE_CSS = '.p\\:10\\@lang-zh-cn:is(:where(html:root)[lang="zh-cn" i],:where(html:root)[lang="zh-cn" i] *){padding:calc(var(--spacing) * 10);}';
-const LANGUAGE_MARKUP = '<html lang="zh-cn">\n  <body>\n    <p lang="en" class="p:4 p:10@lang-zh-cn">English content</p>\n  </body>\n</html>';
+const LANGUAGE_CSS = '.p\\:10\\@lang-zh-CN:is(:where(html:root)[lang="zh-cn" i],:where(html:root)[lang="zh-cn" i] *){padding:calc(var(--spacing) * 10);}';
+const LANGUAGE_MARKUP = '<html lang="zh-CN">\n  <body>\n    <p lang="en" class="p:4 p:10@lang-zh-CN">English content</p>\n  </body>\n</html>';
 
 const anatomyLegend = [
   { label: "declaration", value: "bg-color:red-500", copy: "The rule matcher receives this body." },
@@ -484,7 +484,7 @@ function RootLanguageExample() {
         Root language controls the document
       </h5>
       <p className={teachingCopyClassName}>
-        <code>@lang-zh-cn</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-zh</code>, <code>@lang-zh-hans</code>, or <code>@lang-en</code>. Theme and mode regions do not change this source.
+        <code>@lang-zh-CN</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-zh</code>, <code>@lang-zh-Hans</code>, or <code>@lang-en</code>. Theme and mode regions do not change this source.
       </p>
       <pre className={generatedCssClassName} data-condition-language-markup={LANGUAGE_MARKUP}>
         <code>
@@ -492,8 +492,8 @@ function RootLanguageExample() {
         </code>
       </pre>
       <p className={teachingCopyClassName}>
-        Write tags in lowercase. Matching the root attribute still ignores ASCII case without trimming: <code>ZH-CN</code> matches <code>@lang-zh-cn</code>, but <code>zh</code>, <code>zh-hans</code>, and <code> zh-cn </code> do not. <code>@!lang-en</code> also matches missing or empty root language. Changing the root
-        attribute updates existing CSS without regeneration or preflight.
+        Language tags ignore ASCII case: <code>@lang-zh-CN</code>, <code>@lang-zh-cn</code>, and <code>@lang-ZH-CN</code> match the same root language. Matching does not trim or infer relationships: <code>zh</code>, <code>zh-Hans</code>, and <code> zh-CN </code> do not match. <code>@!lang-en</code> also matches missing
+        or empty root language. Changing the root attribute updates existing CSS without regeneration or preflight.
       </p>
       <pre className={generatedCssClassName} data-condition-language-css={LANGUAGE_CSS}>
         <code>
@@ -501,7 +501,7 @@ function RootLanguageExample() {
         </code>
       </pre>
       <ul className={guardrailListClassName}>
-        <li>Use complete lowercase BCP 47 tags: zh, zh-cn, zh-hans, es-419, en-u-ca-gregory, x-private, or i-klingon. Uppercase conditions, underscores, spaces, wildcards, and malformed tags are unmatched.</li>
+        <li>Use complete BCP 47 tags: zh, zh-CN, zh-Hans, es-419, en-u-ca-gregory, x-private, or i-klingon. The lang- prefix remains case-sensitive; underscores, spaces, wildcards, and malformed tags are unmatched.</li>
         <li>Language guards contribute 0,1,0 specificity before existing wrappers; space/divide utilities stay zero. Conditions remain AND; conflicting languages never match.</li>
         <li>cn ignores ASCII language-tag case when comparing conditions and preserves the winning token spelling. Distinct complete tags never merge; order and other condition case remain significant.</li>
         <li>Rename custom breakpoints using the reserved lang- prefix. Applications own translations, dir, and the initial HTML language.</li>

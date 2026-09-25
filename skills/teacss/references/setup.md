@@ -171,8 +171,8 @@ for `data-css-group` / `data-css-peer`.
 
 ### Root language
 
-Set `<html lang="zh-cn">` and use `p:10@lang-zh-cn`. Language conditions use
-complete lowercase BCP 47 tags and read only `<html>`; `zh`, `zh-cn`, and
-`zh-hans` match independently. Set the initial language in SSR; root updates
-need no regeneration. See [language conditions](conditions.md#root-language)
+Set `<html lang="zh-CN">` and use `p:10@lang-zh-CN`. Language conditions compare
+complete BCP 47 tags without ASCII case differences and read only `<html>`;
+`zh`, `zh-CN`, and `zh-Hans` match independently. Set the initial language in SSR;
+root updates need no regeneration. See [language conditions](conditions.md#root-language)
 for exact matching, negation, and reserved names.

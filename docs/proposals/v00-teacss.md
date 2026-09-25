@@ -111,28 +111,29 @@ conditions leave the whole token unmatched.
 Standard's `@lang-<tag>` suffix tests only the current HTML document's root
 `html:root[lang]`. It compares the complete attribute value, ignoring ASCII case
 without trimming: `@lang-zh` matches `lang="zh"` or `lang="ZH"`, but not
-`lang="zh-cn"`. Author complete language tags in lowercase: `@lang-zh`,
-`@lang-zh-cn`, and `@lang-zh-hans` are independent conditions with no parent
-matching or fallback.
+`lang="zh-CN"`. Tag spelling is ASCII case-insensitive: `@lang-zh-CN` and
+`@lang-zh-cn` identify the same language. `@lang-zh`, `@lang-zh-CN`, and
+`@lang-zh-Hans` are independent conditions with no parent matching or fallback.
 Local `lang` and theme/mode regions cannot override it. Root, descendant, target,
 and pseudo-element styles share the same source; changing root `lang` needs no
 regeneration, preflight, or runtime listener. Each iframe uses its own root;
 Shadow DOM and independent XML/SVG language propagation are unsupported.
 
 The lowercase `lang-` prefix is reserved before breakpoint fallback. Tags follow
-lowercase BCP 47 structure, including extlang, script, alphabetic/numeric region,
+BCP 47 structure, including extlang, script, alphabetic/numeric region,
 variant, extension, private-use, and grandfathered forms. Examples include
-`zh-hans-cn`, `es-419`, `de-1996`, `en-u-ca-gregory`, `x-project`, and `i-klingon`.
+`zh-Hans-CN`, `es-419`, `de-1996`, `en-u-ca-gregory`, `x-project`, and `i-klingon`.
 Validation checks tag structure, not registry membership or preferred aliases;
-unknown well-formed tags can match. Uppercase tags, empty/invalid subtags,
+unknown well-formed tags can match. Non-ASCII characters, empty/invalid subtags,
 underscores, whitespace, wildcards, punctuation other than hyphens, and escapes
 remain unmatched even if an identically named breakpoint exists. `@max-<name>`
 keeps existing breakpoint semantics. Language lists, alias canonicalization,
 locale inference, and subtag fallback are absent.
 
 Language uses a subject suffix `:is(:where(html:root)[lang="tag" i],
-:where(html:root)[lang="tag" i] *)`. Each guard contributes `0,1,0` specificity
-before existing wrappers; `space-*` / `divide-*` remain zero specificity.
+:where(html:root)[lang="tag" i] *)`. Generated attribute values use ASCII lowercase;
+class selectors keep the authored token spelling. Each guard contributes
+`0,1,0` specificity before existing wrappers; `space-*` / `divide-*` remain zero specificity.
 `@!lang-en` negates the full match, including missing/empty root language.
 Chains are AND; repeated suffixes retain ordinary behavior and contradictory
 languages never match. Other conditions, shortcuts, `@apply`, and CSS Modules
@@ -477,9 +478,9 @@ Condition order and repetitions remain significant. Language-tag case is the
 only normalization: `cn("p:1@lang-ZH", "p:2@lang-zh")` returns `"p:2@lang-zh"`.
 Case folding covers the complete tag:
 `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
-`@lang-zh`, `@lang-zh-cn`, and `@lang-zh-hans` remain separate merge identities.
-Raw surviving tokens retain their authored spelling; uppercase or malformed
-survivors may still emit no CSS. Other condition case, reordered-condition
+`@lang-zh`, `@lang-zh-CN`, and `@lang-zh-Hans` remain separate merge identities.
+Raw surviving tokens retain their authored spelling; malformed survivors may
+still emit no CSS. Other condition case, reordered-condition
 equivalence, and positive / negative inference remain unchanged.
 
 #### Fixed policy and sequence rules

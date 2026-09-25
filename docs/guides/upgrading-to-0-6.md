@@ -131,14 +131,14 @@ surrogates fail validation, including after hooks and before prepared commits.
 
 ## Root language conditions
 
-Use `p:10@lang-zh-cn` with `<html lang="zh-cn">`. There is no automatic `@zh`
-alias. Language conditions accept complete lowercase BCP 47 tags, including
+Use `p:10@lang-zh-CN` with `<html lang="zh-CN">`. There is no automatic `@zh`
+alias. Language conditions accept complete BCP 47 tags, including
 script, region, variant, extension, private-use, and grandfathered forms.
-Lowercase the complete suffix: `@lang-zh-CN` becomes `@lang-zh-cn`, and
-`@lang-zh-Hans` becomes `@lang-zh-hans`. Keep the full tag in application language
+Tag case does not affect matching: `@lang-zh-CN` and `@lang-zh-cn` are equivalent.
+Keep the `lang-` prefix lowercase and the full tag in application language
 switchers; remove code that truncates tags with `split("-")[0]`.
 
-`zh`, `zh-cn`, and `zh-hans` are independent choices. Matching compares the
+`zh`, `zh-CN`, and `zh-Hans` are independent choices. Matching compares the
 complete root attribute, ignoring ASCII case without trimming; there is no
 parent fallback or alias canonicalization. Local `lang`, theme, and mode markers
 cannot override this source. Set the root language in SSR and update it when the
@@ -150,8 +150,8 @@ valid forms select root language, and invalid forms stay unmatched. `@max-<name>
 continues to use the existing breakpoint path. `cn` ignores ASCII language-tag
 case within ordered conditions, including negation:
 `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
-It preserves the winner's spelling; uppercase or malformed survivors still
-emit no CSS. Other condition case, order, and repetitions remain significant.
+It preserves the winner's spelling; malformed survivors still emit no CSS.
+Other condition case, order, and repetitions remain significant.
 
 Language conditions need no preset options or preflight. Rebuild CSS from complete
 scanned/safelisted tokens and check root updates, negative conditions, and local

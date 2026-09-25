@@ -75,7 +75,7 @@ tests; copying `.config` cannot create a valid parent.
   fragments. Nested `cn` calls can lose information required by later tokens.
 - Keep condition order. Complete language-tag payloads in `lang-` / `!lang-`
   conditions compare without ASCII case; winning raw tokens retain their spelling.
-  Use lowercase BCP 47 tags for generated CSS. `zh`, `zh-cn`, and `zh-hans` have
+  Use complete BCP 47 tags for generated CSS. `zh`, `zh-CN`, and `zh-Hans` have
   separate identities. Other matching CSS conditions do not automatically imply
   equivalent merge identities.
 - All `icon:value` declarations now merge by prefix, including invalid or

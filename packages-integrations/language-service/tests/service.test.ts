@@ -162,7 +162,7 @@ it("emits semantic tokens for confirmed tokens", async () => {
 
 it("treats language attributes as DOM values while preserving language-conditioned class intelligence", async () => {
   const { root, service } = await sharedWorkspace();
-  const utility = "p:4@lang-zh-hans-cn";
+  const utility = "p:4@lang-zh-Hans-CN";
   const samples = [
     ["html", `<html lang="${utility}"><p class="${utility}"></p></html>`],
     ["typescriptreact", `<Panel lang={active ? "${utility}" : "en"} className="${utility}" />`],
@@ -189,9 +189,9 @@ it("treats language attributes as DOM values while preserving language-condition
   }
 });
 
-it("confirms complete lowercase language tags without treating related tags as aliases", async () => {
+it("confirms complete language tags in any ASCII case without treating related tags as aliases", async () => {
   const { root, service } = await sharedWorkspace();
-  const utilities = ["p:4@lang-zh", "p:4@lang-zh-cn", "p:4@lang-zh-hans", "p:4@lang-en-u-ca-gregory", "p:4@lang-i-klingon", "p:4@lang-x-private", "p:4@!lang-zh-hans-cn"];
+  const utilities = ["p:4@lang-ZH", "p:4@lang-zh-CN", "p:4@lang-zh-Hans", "p:4@lang-en-U-ca-gregory", "p:4@lang-i-Klingon", "p:4@lang-x-Private", "p:4@!lang-ZH-Hans-CN"];
   const code = `<p class="${utilities.join(" ")}" />`;
   const doc = makeDoc(root, code);
 
@@ -200,16 +200,16 @@ it("confirms complete lowercase language tags without treating related tags as a
   for (const utility of utilities) {
     const hover = await service.getHover(doc, doc.positionAt(code.indexOf(utility) + 2));
     expect(hover).not.toEqual(null);
-    expect(JSON.stringify(hover)).toContain(utility.slice(utility.indexOf("lang-") + 5));
+    expect(JSON.stringify(hover)).toContain(utility.slice(utility.indexOf("lang-") + 5).toLowerCase());
     const completions = await service.getCompletions(doc, doc.positionAt(code.indexOf(utility) + 2));
     expect(completions?.items.some((item) => item.label === utility)).toEqual(true);
   }
   expect(await service.getDiagnostics(doc)).toEqual([]);
 });
 
-it("does not confirm uppercase or malformed language conditions", async () => {
+it("does not confirm malformed language tags or case changes to the lang prefix", async () => {
   const { root, service } = await sharedWorkspace();
-  const invalid = ["p:4@lang-zh-HK", "p:4@lang-ZH", "p:4@lang-zh-Hant", "p:4@!lang-en-US", "p:4@lang-zh_cn", "p:4@lang-zh-", "p:4@lang-zh--cn", "p:4@lang-x"];
+  const invalid = ["p:4@Lang-zh", "p:4@LANG-zh-CN", "p:4@lang-zh_cn", "p:4@lang-zh-", "p:4@lang-zh--cn", "p:4@lang-x", "p:4@lang-sl-ROZAJ-rozaj", "p:4@lang-en-U-ca-u-nu"];
   const code = `<p class="p:4@lang-zh ${invalid.join(" ")}" />`;
   const doc = makeDoc(root, code);
 

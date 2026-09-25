@@ -131,17 +131,18 @@ Names are case-sensitive. Group remains descendant matching, peer uses `~`.
 
 `@lang-<tag>` compares the complete root `html:root[lang]` value, ignoring ASCII
 case without trimming. Here `@lang-zh` matches and `@lang-en` does not.
-`zh`, `zh-cn`, and `zh-hans` are independent: `@lang-zh` does not match a root
-value of `zh-cn`. Local `lang`, theme, and mode regions do not override the root
+`zh`, `zh-CN`, and `zh-Hans` are independent: `@lang-zh` does not match a root
+value of `zh-CN`. Local `lang`, theme, and mode regions do not override the root
 language.
 Root elements, descendants, targets, and pseudo-elements share this condition.
 
-Use lowercase BCP 47 tags: `zh`, `zh-cn`, `zh-hans`, `zh-hans-cn`, `es-419`,
+Use BCP 47 tags: `zh`, `zh-CN`, `zh-Hans`, `zh-Hans-CN`, `es-419`,
 `de-1996`, and `en-u-ca-gregory`. Extlang, private-use (`x-project`), and
 grandfathered (`i-klingon`) forms are also supported. Validation checks structure,
 not registry membership; it does not canonicalize aliases or infer parent tags.
-Uppercase tags, malformed subtags, underscores, whitespace, wildcards, and
-escapes are unmatched. The lowercase `lang-` prefix is reserved: rename custom
+Tag case is unrestricted: `@lang-zh-CN` and `@lang-zh-cn` match identically.
+Non-ASCII characters, malformed subtags, underscores, whitespace, wildcards,
+and escapes are unmatched. The lowercase `lang-` prefix is reserved: rename custom
 breakpoint keys using it, including invalid language forms. Existing `@max-<name>`
 syntax is unchanged.
 
@@ -171,7 +172,7 @@ cn("p:2@lang-ZH", "p:4@lang-zh"); // "p:4@lang-zh"
 `cn` uses fixed Standard and Icons rules. `teacss` re-exports the same function.
 Merge uses prefix shape and ordered conditions, ignoring ASCII language-tag
 case while preserving each winning token's spelling. It does not validate values
-or condition support: uppercase or malformed suffixes can merge but emit no CSS.
+or condition support: malformed suffixes can merge but emit no CSS.
 Unknown declarations merge
 only by their own prefix; application shortcuts have no cross-prefix footprint.
 

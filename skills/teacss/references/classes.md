@@ -47,7 +47,7 @@ cn("blur:2!", "filter:none"); // "blur:2!"
   whole-property token under the same conditions.
 - Only complete `lang-` / `!lang-` tag payloads ignore ASCII case.
   `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
-  `zh`, `zh-cn`, and `zh-hans` stay separate. Other condition case, order, and
+  `zh`, `zh-CN`, and `zh-Hans` stay separate. Other condition case, order, and
   repetition stay significant; the winner keeps its spelling.
 - All `icon:value` tokens share the `icon` identity, including unsupported
   values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`. Bare `icon`

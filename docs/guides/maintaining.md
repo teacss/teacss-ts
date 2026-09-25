@@ -126,17 +126,18 @@ and [scope style sharing](https://bugzilla.mozilla.org/show_bug.cgi?id=1889109).
 For root language conditions, run
 `bun packages-presets/preset-standard/tests/language-browser.ts` and open every
 printed route in Chromium, Firefox, and WebKit. Inspect `window.languageResult`;
-then hover the individual and group examples with root `lang="zh"` and
-`lang="en"`. Both opacity and outline must switch only for the exact root tag.
-The fixture covers independent complete tags (`zh`, `zh-cn`, `zh-hans`,
-`zh-hans-cn`), extlang/script/region/variant/extension/private-use/grandfathered
-forms, direct multilingual hiding, dynamic root changes, local language,
+then hover the individual and group examples with root `lang="zh"`, `lang="ZH"`,
+`lang="zh-cn"`, and `lang="zh-CN"`. Both opacity and outline must switch only
+for the complete root tag, ignoring ASCII case.
+The fixture covers independent complete tags (`zh`, `zh-CN`, `zh-Hans`,
+`zh-Hans-CN`), extlang/script/region/variant/extension/private-use/grandfathered
+forms, mixed-case conditions and root values, direct multilingual hiding, dynamic root changes, local language,
 condition composition, `@apply`, CSS Modules, and full/on-demand/disabled/optimized
 preflight paths.
 
-The complete-tag fixture passed 27,564 assertions across Chromium 153.0.8010.54,
-Firefox 156.0, and WebKit 26.6: 9,188 per engine across seven routes, including
-28 real hover/group-hover checks per engine. Language guards need no extra
+The complete-tag fixture passed 34,704 assertions across Chromium 153.0.8010.54,
+Firefox 156.0, and WebKit 26.6: 11,568 per engine across seven routes, including
+56 real hover/group-hover checks per engine. Language guards need no extra
 preflight rules.
 
 Run `bun packages-presets/preset-standard/bench/language.bench.ts --serve` for

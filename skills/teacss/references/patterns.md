@@ -13,12 +13,12 @@ and keep its original display when selected. The important display prevents
 ordinary component/state styles from revealing an inactive translation.
 
 ```html
-<html lang="zh-cn">
+<html lang="zh-CN">
   <body>
     <button type="button">
       <span lang="zh" class="d:none!@!lang-zh">保存</span>
-      <span lang="zh-cn" class="d:none!@!lang-zh-cn">保存</span>
-      <span lang="zh-hans" class="d:none!@!lang-zh-hans">保存</span>
+      <span lang="zh-CN" class="d:none!@!lang-zh-CN">保存</span>
+      <span lang="zh-Hans" class="d:none!@!lang-zh-Hans">保存</span>
       <span lang="en" class="d:none!@!lang-en">Save</span>
       <span lang="ja" class="d:none!@!lang-ja">保存する</span>
     </button>
@@ -26,27 +26,29 @@ ordinary component/state styles from revealing an inactive translation.
 </html>
 ```
 
-Keep the button and its handlers once; switch its text. Local `lang` describes
-the text for language-aware tools; the condition still reads root `html`.
+Keep the button and its handlers once; switch its text. Give each span its
+corresponding `lang` to make the text's language clear when reading the markup.
+These attributes label the text; TeaCSS conditions still read only root `html`.
 Use `ja` for Japanese. See [root language](conditions.md#root-language) for matching.
 
-Set an initial supported root language before rendering. An application with
-these translations can lowercase external locale values while keeping the
-complete tag, and use `zh` as its default for unsupported values:
+Set an initial supported root language before rendering. Match external locale
+values without ASCII case differences, keep the configured spelling, and use
+`zh` as the application's default for unsupported values:
 
 ```js
-const supportedLanguages = new Set(["zh", "zh-cn", "zh-hans", "en", "ja"]);
+const supportedLanguages = ["zh", "zh-CN", "zh-Hans", "en", "ja"];
 
 function setLanguage(value) {
-  const tag = (value ?? "").trim().toLowerCase();
-  document.documentElement.lang = supportedLanguages.has(tag) ? tag : "zh";
+  const key = (value ?? "").trim().replace(/[A-Z]/g, letter => letter.toLowerCase());
+  document.documentElement.lang = supportedLanguages.find(tag => tag.toLowerCase() === key) ?? "zh";
 }
 
-setLanguage("zh-CN"); // Selects only zh-cn.
+setLanguage("zh-cn"); // Selects zh-CN using the configured spelling.
+setLanguage("zh-Hans"); // Selects only zh-Hans.
 ```
 
-This normalization and default belong to the application. TeaCSS matches the
-complete tag: `zh`, `zh-cn`, and `zh-hans` do not activate one another. Keep
+This spelling choice and default belong to the application. TeaCSS matches the
+complete tag: `zh`, `zh-CN`, and `zh-Hans` do not activate one another. Keep
 hyphenated subtags when selecting a language.
 SSR must output the resolved root language and hydrate with the same choice.
 

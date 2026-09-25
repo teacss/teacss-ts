@@ -1662,9 +1662,9 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
 it("preserves root language selectors and local apply hosts through LightningCSS Modules and minification", async () => {
   const projectRoot = configTempDir("production-lang-css-modules-");
   const outputDir = join(projectRoot, "dist");
-  writeFileSync(join(projectRoot, "index.html"), '<html lang="zh-cn"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "index.html"), '<html lang="zh-CN"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
   writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
-  writeFileSync(join(projectRoot, "styles.module.css"), ".panel{@apply localized;}.fallback{@apply opacity:50@!lang-zh-hans;}.conditioned{@apply m:2@lang-zh-cn@dark;}");
+  writeFileSync(join(projectRoot, "styles.module.css"), ".panel{@apply localized;}.fallback{@apply opacity:50@!lang-zh-Hans;}.conditioned{@apply m:2@lang-zh-CN@dark;}");
   await build({
     configFile: false,
     build: { outDir: outputDir, cssMinify: "lightningcss", minify: false },
@@ -1672,7 +1672,7 @@ it("preserves root language selectors and local apply hosts through LightningCSS
     root: projectRoot,
     plugins: pluginTeacss({
       presets: [presetStandard({ preflight: "on-demand" })],
-      shortcuts: { localized: "p:4@lang-zh-cn" },
+      shortcuts: { localized: "p:4@lang-zh-CN" },
       content: { filesystem: [] },
     }),
   });

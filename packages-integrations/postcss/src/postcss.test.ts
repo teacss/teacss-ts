@@ -1149,8 +1149,8 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
   });
 
   it("agrees on root language conditions composed through apply groups and shortcuts", async () => {
-    const input = ".panel{@apply localized@hover;}.fallback{@apply {m:2;opacity:50}@!lang-zh-hans;}";
-    const config = { presets: [presetStandard({ preflight: false })], shortcuts: { localized: "p:4@lang-zh-cn" } };
+    const input = ".panel{@apply localized@hover;}.fallback{@apply {m:2;opacity:50}@!lang-zh-Hans;}";
+    const config = { presets: [presetStandard({ preflight: false })], shortcuts: { localized: "p:4@lang-zh-CN" } };
     const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
     expect(stripEmpty(norm(postcssResult))).toEqual(stripEmpty(norm(directives)));
     expect(directives).toContain('.panel:hover:is(:where(html:root)[lang="zh-cn"i],:where(html:root)[lang="zh-cn"i] *){padding:');

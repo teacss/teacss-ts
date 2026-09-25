@@ -122,7 +122,7 @@ Only tokens with identical ordered conditions can conflict; complete language-ta
 payloads in `lang-` / `!lang-` compare without ASCII case. For example,
 `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
 Winning tokens retain their spelling, including unsupported conditions; use
-lowercase BCP 47 tags for CSS generation. `zh`, `zh-cn`, and `zh-hans` have
+complete BCP 47 tags for CSS generation. `zh`, `zh-CN`, and `zh-Hans` have
 separate identities. A later token can remove a fully covered earlier token;
 an important token wins only over effects
 it covers. Fixed composite-property exceptions preserve filter, shadow,

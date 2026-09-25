@@ -2048,9 +2048,9 @@ describe("recipe composition", () => {
 
 describe("recipe fixed-engine fragments", () => {
   it("keeps complete language tags distinct across defaults, variants and caller overrides", () => {
-    const spacing = testReciper({ defaults: "p:1@lang-zh p:2@lang-zh-cn", variants: { active: { true: "p:3@lang-zh-hans p:4@lang-zh-cn" } } });
-    expect(spacing({ active: true })).toEqual("p:1@lang-zh p:3@lang-zh-hans p:4@lang-zh-cn");
-    expect(spacing({ active: true, className: "{p:5;p:6}@lang-zh-CN" })).toEqual("p:1@lang-zh p:3@lang-zh-hans p:6@lang-zh-CN");
+    const spacing = testReciper({ defaults: "p:1@lang-ZH p:2@lang-zh-CN", variants: { active: { true: "p:3@lang-zh-Hans p:4@lang-zh-cn" } } });
+    expect(spacing({ active: true })).toEqual("p:1@lang-ZH p:3@lang-zh-Hans p:4@lang-zh-cn");
+    expect(spacing({ active: true, className: "{p:5;p:6}@lang-ZH-Cn" })).toEqual("p:1@lang-ZH p:3@lang-zh-Hans p:6@lang-ZH-Cn");
   });
 
   it("normalizes language identity across prepared definitions and grouped caller input", () => {

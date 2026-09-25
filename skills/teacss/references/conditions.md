@@ -167,16 +167,18 @@ transition:none@motion-reduce
 case without trimming. Local `lang`, theme, and mode cannot override it;
 targets and pseudo-elements use the same root.
 
-- Use lowercase BCP 47 tags: `zh`, `zh-cn`, `zh-hans`, `zh-hans-cn`, `es-419`,
+- Use BCP 47 tags: `zh`, `zh-CN`, `zh-Hans`, `zh-Hans-CN`, `es-419`,
   `de-1996`, `en-u-ca-gregory`. Extlang, private-use (`x-project`), and
   grandfathered (`i-klingon`) forms also work. Validation checks structure,
-  not registry membership; uppercase tags and malformed subtags are unmatched.
-- `zh`, `zh-cn`, and `zh-hans` match independently, with no parent fallback or
-  alias canonicalization. `@lang-zh-cn` matches `lang="zh-cn"` or `lang="ZH-CN"`,
-  but not `lang="zh"`, `lang="zh-hans"`, or `lang=" zh-cn "`.
+  not registry membership; malformed subtags and non-ASCII characters are unmatched.
+- Tag case is unrestricted: `@lang-zh-CN` and `@lang-zh-cn` match identically.
+  Conventional spellings such as `zh-CN` and `zh-Hans` are useful but optional.
+- `zh`, `zh-CN`, and `zh-Hans` match independently, with no parent fallback or
+  alias canonicalization. `@lang-zh-CN` matches `lang="zh-cn"` or `lang="ZH-CN"`,
+  but not `lang="zh"`, `lang="zh-Hans"`, or `lang=" zh-CN "`.
 - `@!lang-en` also matches missing/empty root language.
   `@lang-en@lang-zh` never matches.
-- `lang-` is reserved and cannot name a custom breakpoint.
+- The `lang-` prefix must be lowercase; it is reserved and cannot name a custom breakpoint.
 
 Root language changes apply without regeneration or preflight. Scan/safelist
 complete tokens and write `@` unescaped. Each HTML iframe uses its own root;

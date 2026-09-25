@@ -25,24 +25,30 @@ const languages = [
   ["four-letter-primary", "abcd"],
   ["long-primary", "abcde"],
   ["unknown", "qaa"],
+  ["uppercase", "ZH"],
+  ["uppercase-region", "zh-CN"],
+  ["mixed-script", "zh-Hans"],
+  ["mixed-script-region", "zh-Hans-CN"],
+  ["mixed-extension", "en-US-u-ca-gregory"],
+  ["uppercase-private", "X-TEACSS"],
+  ["uppercase-grandfathered", "I-KLINGON"],
 ] as const;
-const copyLanguages = ["zh", "zh-cn", "zh-hans", "zh-hans-cn"];
-const rootClass = "opacity:20@lang-zh opacity:40@lang-zh-cn";
+const copyLanguages = ["zh", "zh-CN", "zh-Hans", "zh-Hans-CN"];
+const rootClass = "opacity:20@lang-zh opacity:40@lang-zh-CN";
 const markup = `<main>
   ${languages.map(([id, language]) => `<p id="${id}" class="opacity:20@lang-${language}">${language}</p>`).join("\n  ")}
-  <p id="uppercase" class="opacity:20@lang-ZH">Unsupported uppercase suffix</p>
-  <p id="uppercase-region" class="opacity:20@lang-zh-CN">Unsupported uppercase region</p>
+  <p id="uppercase-prefix" class="opacity:20@Lang-zh">Unsupported uppercase prefix</p>
   <p id="not-zh" class="opacity:20@!lang-zh">Negation</p>
-  <p id="not-regional" class="opacity:20@!lang-zh-cn">Exact region negation</p>
+  <p id="not-regional" class="opacity:20@!lang-zh-CN">Exact region negation</p>
   <button type="button">${copyLanguages.map((language) => `<span id="copy-${language}" lang="${language}" aria-expanded="true" class="d:none!@!lang-${language} d:flex@aria-expanded">${language}</span>`).join("")}</button>
   <section lang="en"><p id="local" lang="fr" class="opacity:20@lang-zh">Local language ignored</p></section>
   <section lang="zh"><p id="local-regional" lang="en" class="opacity:20@lang-zh-cn">Local base language ignored</p></section>
   <p id="duplicate" class="opacity:20@lang-zh@lang-zh">Repeated condition</p>
   <p id="different" class="opacity:20@lang-zh@lang-en">Contradiction</p>
   <p id="opposite" class="opacity:20@lang-zh@!lang-zh">Positive and negative contradiction</p>
-  <p id="regional-duplicate" class="opacity:20@lang-zh-cn@lang-zh-cn">Repeated regional condition</p>
+  <p id="regional-duplicate" class="opacity:20@lang-zh-CN@lang-ZH-cn">Repeated regional condition</p>
   <p id="regional-different" class="opacity:20@lang-zh-cn@lang-zh">Region and base contradiction</p>
-  <p id="regional-opposite" class="opacity:20@lang-zh-cn@!lang-zh-cn">Regional positive and negative contradiction</p>
+  <p id="regional-opposite" class="opacity:20@lang-zh-CN@!lang-ZH-cn">Regional positive and negative contradiction</p>
   <p id="cascade" class="opacity:20@lang-zh opacity:80">Specificity</p>
   <p id="important" class="opacity:20!@lang-zh opacity:80!">Important specificity</p>
   <div class="opacity:20@lang-zh@>span"><span id="target" lang="en">Child target</span></div>
@@ -59,13 +65,13 @@ const markup = `<main>
     <p id="mode-b" class="opacity:20@dark@lang-zh">Mode then language</p>
     <p id="mode-no" class="opacity:20@light@lang-zh">Wrong mode</p>
     <p id="mode-plain" class="opacity:20@lang-zh">Region creates no language boundary</p>
-    <p id="mode-pseudo" class="opacity:20@dark@lang-zh@::before">Mode pseudo</p>
+    <p id="mode-pseudo" class="opacity:20@dark@lang-ZH@::before">Mode pseudo</p>
     <p id="theme-value" class="text-color:$color-primary@lang-zh">Theme variable</p>
   </section>
   <p id="breakpoint-a" class="opacity:20@lang-zh@md">Language then breakpoint</p>
   <p id="breakpoint-b" class="opacity:20@md@lang-zh">Breakpoint then language</p>
-  <p id="hover" class="opacity:20@lang-zh@hover outline-width:3px@hover@lang-zh">Hover me</p>
-  <div id="hover-group" data-css-group="hover"><p id="group-hover" class="opacity:20@lang-zh@group-hover/hover outline-width:3px@group-hover/hover@lang-zh">Hover group</p></div>
+  <p id="hover" class="opacity:20@lang-ZH@hover outline-width:3px@hover@lang-zh">Hover me</p>
+  <div id="hover-group" data-css-group="hover"><p id="group-hover" class="opacity:20@lang-zH@group-hover/hover outline-width:3px@group-hover/hover@lang-zh">Hover group</p></div>
   <pre id="results">Checking…</pre>
 </main>`;
 
@@ -76,20 +82,19 @@ function checkBrowser(variables: boolean, languages: readonly (readonly [string,
   const results: { name: string; passed: boolean; actual: unknown; expected: unknown }[] = [];
   const check = (name: string, actual: unknown, expected: unknown) => results.push({ name, passed: actual === expected, actual, expected });
   const opacity = (id: string, active: boolean, label: string) => check(`${label}: ${id}`, style(id).opacity, active ? "0.2" : "1");
-  for (const language of [...languages.map(([, language]) => language), "ZH", "EN", "QAA", "zh-CN", "zh-Hans", "ZH-HANS-CN", "ES-419", "I-KLINGON", "ja", "cmn", "zh-hk", "zh-Hant", "", " zh ", "zh_CN", null]) {
+  for (const language of new Set([...languages.map(([, language]) => language), "ZH", "EN", "QAA", "zh-CN", "zh-Hans", "ZH-HANS-CN", "ES-419", "I-KLINGON", "ja", "cmn", "zh-hk", "zh-Hant", "", " zh ", "zh_CN", null])) {
     if (language === null) root.removeAttribute("lang");
     else root.setAttribute("lang", language);
     const tag = language?.toLowerCase();
     const zh = tag === "zh";
     const label = `root lang=${JSON.stringify(language)}`;
-    for (const [id, language] of languages) opacity(id, tag === language, label);
-    opacity("uppercase", false, label);
-    opacity("uppercase-region", false, label);
+    for (const [id, language] of languages) opacity(id, tag === language.toLowerCase(), label);
+    opacity("uppercase-prefix", false, label);
     opacity("local", zh, label);
     opacity("local-regional", tag === "zh-cn", label);
     opacity("not-zh", !zh, label);
     opacity("not-regional", tag !== "zh-cn", label);
-    for (const language of copyLanguages) check(`${label}: ${language} copy visibility`, style(`copy-${language}`).display, tag === language ? "flex" : "none");
+    for (const language of copyLanguages) check(`${label}: ${language} copy visibility`, style(`copy-${language}`).display, tag === language.toLowerCase() ? "flex" : "none");
     opacity("duplicate", zh, label);
     opacity("different", false, label);
     opacity("opposite", false, label);
@@ -156,9 +161,9 @@ for (const [path, preflight, minify, optimized, generationPreflights] of [
       config.theme = { breakpoint: { md: "1px" }, semanticColors: { primary: "black" }, themes: { forest: { semanticColors: { primary: "rgb(1 2 3)" } } } };
     },
   });
-  const applied = new MagicString(".applied { @apply opacity:20@lang-zh; }");
+  const applied = new MagicString(".applied { @apply opacity:20@lang-ZH; }");
   await transformDirectives(applied, generator, {}, "language.css");
-  const module = new MagicString(".local { @apply opacity:20@lang-zh; }");
+  const module = new MagicString(".local { @apply opacity:20@lang-zH; }");
   await transformDirectives(module, generator, {}, "language.module.css");
   const compiledModule = transform({ filename: "language.module.css", code: Buffer.from(module.toString()), cssModules: true, minify: optimized });
   const moduleName = compiledModule.exports!.local.name;
