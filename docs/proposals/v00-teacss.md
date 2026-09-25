@@ -108,22 +108,27 @@ Core handles subject selectors such as `@.class` and target selectors such as
 condition only when CSS can represent the negative form. Unresolved or malformed
 conditions leave the whole token unmatched.
 
-Standard's `@lang-<code>` suffix tests only the current HTML document's root
+Standard's `@lang-<tag>` suffix tests only the current HTML document's root
 `html:root[lang]`. It compares the complete attribute value, ignoring ASCII case
 without trimming: `@lang-zh` matches `lang="zh"` or `lang="ZH"`, but not
-`lang="zh-HK"`. Author language codes in lowercase, such as `@lang-zh` and `@lang-en`.
+`lang="zh-cn"`. Author complete language tags in lowercase: `@lang-zh`,
+`@lang-zh-cn`, and `@lang-zh-hans` are independent conditions with no parent
+matching or fallback.
 Local `lang` and theme/mode regions cannot override it. Root, descendant, target,
 and pseudo-element styles share the same source; changing root `lang` needs no
 regeneration, preflight, or runtime listener. Each iframe uses its own root;
 Shadow DOM and independent XML/SVG language propagation are unsupported.
 
-The lowercase `lang-` prefix is reserved before breakpoint fallback. Codes have
-2–3 lowercase ASCII letters. Region, script, variant, and private-use subtags are
-unsupported. This lexical shape does not validate a language registry; unknown
-codes can match. Uppercase codes, empty codes, digits, underscores, whitespace,
-wildcards, punctuation, and escapes remain unmatched even if an identically named
-breakpoint exists. `@max-<name>`
-keeps existing breakpoint semantics. Language lists and locale inference are absent.
+The lowercase `lang-` prefix is reserved before breakpoint fallback. Tags follow
+lowercase BCP 47 structure, including extlang, script, alphabetic/numeric region,
+variant, extension, private-use, and grandfathered forms. Examples include
+`zh-hans-cn`, `es-419`, `de-1996`, `en-u-ca-gregory`, `x-project`, and `i-klingon`.
+Validation checks tag structure, not registry membership or preferred aliases;
+unknown well-formed tags can match. Uppercase tags, empty/invalid subtags,
+underscores, whitespace, wildcards, punctuation other than hyphens, and escapes
+remain unmatched even if an identically named breakpoint exists. `@max-<name>`
+keeps existing breakpoint semantics. Language lists, alias canonicalization,
+locale inference, and subtag fallback are absent.
 
 Language uses a subject suffix `:is(:where(html:root)[lang="tag" i],
 :where(html:root)[lang="tag" i] *)`. Each guard contributes `0,1,0` specificity
@@ -450,7 +455,7 @@ CSS values, split partially surviving tokens, or generate replacement tokens.
 #### Coverage rules
 
 Only identical ordered condition sequences compete after ASCII case folding of
-language-code payloads in `lang-` / `!lang-` conditions. Unknown declarations
+language-tag payloads in `lang-` / `!lang-` conditions. Unknown declarations
 merge by prefix; bare names occupy a separate keyword namespace. Known Standard
 prefixes use fixed directional deletion rules:
 
@@ -468,13 +473,14 @@ logical `a/c` axes remain distinct because classes has no element direction or
 writing-mode context. These rules describe authored override intent, independently
 of Core's generated CSS order.
 
-Condition order and repetitions remain significant. Language-code case is the
+Condition order and repetitions remain significant. Language-tag case is the
 only normalization: `cn("p:1@lang-ZH", "p:2@lang-zh")` returns `"p:2@lang-zh"`.
-This merge identity also covers unsupported regional forms:
-`cn("p:1@lang-zh-HK", "p:2@lang-zh-hk")` returns `"p:2@lang-zh-hk"`, which
-still emits no CSS. Raw surviving tokens retain their authored spelling. Other
-condition case, reordered-condition equivalence, and positive / negative
-inference remain unchanged.
+Case folding covers the complete tag:
+`cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
+`@lang-zh`, `@lang-zh-cn`, and `@lang-zh-hans` remain separate merge identities.
+Raw surviving tokens retain their authored spelling; uppercase or malformed
+survivors may still emit no CSS. Other condition case, reordered-condition
+equivalence, and positive / negative inference remain unchanged.
 
 #### Fixed policy and sequence rules
 

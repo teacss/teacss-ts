@@ -13,10 +13,12 @@ and keep its original display when selected. The important display prevents
 ordinary component/state styles from revealing an inactive translation.
 
 ```html
-<html lang="zh">
+<html lang="zh-cn">
   <body>
     <button type="button">
       <span lang="zh" class="d:none!@!lang-zh">保存</span>
+      <span lang="zh-cn" class="d:none!@!lang-zh-cn">保存</span>
+      <span lang="zh-hans" class="d:none!@!lang-zh-hans">保存</span>
       <span lang="en" class="d:none!@!lang-en">Save</span>
       <span lang="ja" class="d:none!@!lang-ja">保存する</span>
     </button>
@@ -29,20 +31,23 @@ the text for language-aware tools; the condition still reads root `html`.
 Use `ja` for Japanese. See [root language](conditions.md#root-language) for matching.
 
 Set an initial supported root language before rendering. An application with
-`zh`, `en`, and `ja` can normalize external locale values and fall back to `zh`:
+these translations can lowercase external locale values while keeping the
+complete tag, and use `zh` as its default for unsupported values:
 
 ```js
-const supportedLanguages = new Set(["zh", "en", "ja"]);
+const supportedLanguages = new Set(["zh", "zh-cn", "zh-hans", "en", "ja"]);
 
 function setLanguage(value) {
-  const code = (value ?? "").trim().toLowerCase().split("-")[0];
-  document.documentElement.lang = supportedLanguages.has(code) ? code : "zh";
+  const tag = (value ?? "").trim().toLowerCase();
+  document.documentElement.lang = supportedLanguages.has(tag) ? tag : "zh";
 }
 
-setLanguage("en"); // Call from the language switcher.
+setLanguage("zh-CN"); // Selects only zh-cn.
 ```
 
-This normalization belongs to the application; TeaCSS matching remains exact.
+This normalization and default belong to the application. TeaCSS matches the
+complete tag: `zh`, `zh-cn`, and `zh-hans` do not activate one another. Keep
+hyphenated subtags when selecting a language.
 SSR must output the resolved root language and hydrate with the same choice.
 
 - Provide every supported translation. Missing/unsupported root language hides

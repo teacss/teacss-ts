@@ -73,10 +73,11 @@ tests; copying `.config` cannot create a valid parent.
 
 - Keep caller `className` last and preserve raw base / variant / compound
   fragments. Nested `cn` calls can lose information required by later tokens.
-- Keep condition order. Language-code payloads in `lang-` / `!lang-` conditions
-  now compare without ASCII case; winning raw tokens retain their spelling.
-  Use lowercase primary codes for generated CSS. Other matching CSS conditions
-  do not automatically imply equivalent merge identities.
+- Keep condition order. Complete language-tag payloads in `lang-` / `!lang-`
+  conditions compare without ASCII case; winning raw tokens retain their spelling.
+  Use lowercase BCP 47 tags for generated CSS. `zh`, `zh-cn`, and `zh-hans` have
+  separate identities. Other matching CSS conditions do not automatically imply
+  equivalent merge identities.
 - All `icon:value` declarations now merge by prefix, including invalid or
   unsupported values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`.
   The same ordered-condition and importance rules apply; bare `icon` stays a

@@ -163,13 +163,17 @@ transition:none@motion-reduce
 </html>
 ```
 
-`@lang-<code>` matches the complete root `<html lang>` value, ignoring ASCII
+`@lang-<tag>` matches the complete root `<html lang>` value, ignoring ASCII
 case without trimming. Local `lang`, theme, and mode cannot override it;
 targets and pseudo-elements use the same root.
 
-- Use 2–3 lowercase ASCII letters: `zh`, `en`, `deu`. Subtags and other shapes
-  are unmatched; codes are not checked against a registry.
-- `@lang-zh` matches `lang="ZH"`, but not `lang="zh-HK"` or `lang=" zh "`.
+- Use lowercase BCP 47 tags: `zh`, `zh-cn`, `zh-hans`, `zh-hans-cn`, `es-419`,
+  `de-1996`, `en-u-ca-gregory`. Extlang, private-use (`x-project`), and
+  grandfathered (`i-klingon`) forms also work. Validation checks structure,
+  not registry membership; uppercase tags and malformed subtags are unmatched.
+- `zh`, `zh-cn`, and `zh-hans` match independently, with no parent fallback or
+  alias canonicalization. `@lang-zh-cn` matches `lang="zh-cn"` or `lang="ZH-CN"`,
+  but not `lang="zh"`, `lang="zh-hans"`, or `lang=" zh-cn "`.
 - `@!lang-en` also matches missing/empty root language.
   `@lang-en@lang-zh` never matches.
 - `lang-` is reserved and cannot name a custom breakpoint.

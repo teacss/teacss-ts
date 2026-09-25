@@ -26,7 +26,8 @@ values before using them; accepted values are prefix-specific.
   There is no `teacss.config.*` or `@theme` directive. Install `teacss`, the
   chosen `@teacss/*` adapter, and its host tool separately.
 - Use `data-css-theme`, `data-css-mode`, `data-css-group`, and `data-css-peer`
-  for DOM context. Language conditions read root `<html lang>`.
+  for DOM context. Language conditions read root `<html lang>` and use lowercase
+  complete tags; `zh`, `zh-cn`, and `zh-hans` match independently.
 - For quick multilingual content, use direct conditions such as
   `d:none!@!lang-zh`; no language shortcut setup is needed.
 - Use `cn` to merge classes and `recipe` for variants. Recipe `defaults` supplies

@@ -45,9 +45,10 @@ cn("blur:2!", "filter:none"); // "blur:2!"
 - Importance takes precedence over source order. An important component in the
   filter, backdrop-filter, shadow, or scrollbar family also removes an ordinary
   whole-property token under the same conditions.
-- Only `lang-` / `!lang-` language-code payloads ignore ASCII case.
-  `cn("p:1@lang-ZH", "p:2@lang-zh")` returns `"p:2@lang-zh"`. Other condition
-  case, order, and repetition stay significant; the winner keeps its spelling.
+- Only complete `lang-` / `!lang-` tag payloads ignore ASCII case.
+  `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
+  `zh`, `zh-cn`, and `zh-hans` stay separate. Other condition case, order, and
+  repetition stay significant; the winner keeps its spelling.
 - All `icon:value` tokens share the `icon` identity, including unsupported
   values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`. Bare `icon`
   has a separate keyword identity.

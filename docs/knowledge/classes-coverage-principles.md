@@ -14,8 +14,8 @@ handle.
 ## Current mechanism and its limits
 
 The fixed engine classifies occurrences into generated descriptors, ordered
-conditions, and importance. Only language-code payloads ignore ASCII case; raw
-surviving tokens keep their spelling. Its pipeline is:
+conditions, and importance. Only complete language-tag payloads ignore ASCII
+case; raw surviving tokens keep their spelling. Its pipeline is:
 
 ```text
 class values -> group expansion / token parsing -> fixed classification

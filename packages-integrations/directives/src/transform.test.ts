@@ -61,13 +61,13 @@ it("keeps theme selectors global when applied from a CSS Module", async () => {
 it("applies language-conditioned shortcuts and groups to local CSS Module hosts", async () => {
   const generator = await createGenerator({
     presets: [presetStandard({ preflight: false })],
-    shortcuts: { localized: "p:4@lang-zh" },
+    shortcuts: { localized: "p:4@lang-zh-cn" },
   });
-  const code = new MagicString(".panel{@apply localized@hover;}.fallback{@apply {m:2;opacity:50}@!lang-en;}");
+  const code = new MagicString(".panel{@apply localized@hover;}.fallback{@apply {m:2;opacity:50}@!lang-zh-hans;}");
   await transformDirectives(code, generator, {}, "panel.module.css");
   const out = code.toString();
-  const positive = ':is(:where(html:root)[lang="zh"i],:where(html:root)[lang="zh"i] *)';
-  const negative = ':not(:is(:where(html:root)[lang="en"i],:where(html:root)[lang="en"i] *))';
+  const positive = ':is(:where(html:root)[lang="zh-cn"i],:where(html:root)[lang="zh-cn"i] *)';
+  const negative = ':not(:is(:where(html:root)[lang="zh-hans"i],:where(html:root)[lang="zh-hans"i] *))';
   expect(out).toContain(`.panel:hover${positive}{padding:calc(var(--spacing) * 4);}`);
   expect(out).toContain(`.fallback${negative}{margin:calc(var(--spacing) * 2);opacity:50%;}`);
   expect(out).not.toContain(":global(.panel)");

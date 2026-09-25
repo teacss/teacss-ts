@@ -162,7 +162,7 @@ it("emits semantic tokens for confirmed tokens", async () => {
 
 it("treats language attributes as DOM values while preserving language-conditioned class intelligence", async () => {
   const { root, service } = await sharedWorkspace();
-  const utility = "p:4@lang-zh";
+  const utility = "p:4@lang-zh-hans-cn";
   const samples = [
     ["html", `<html lang="${utility}"><p class="${utility}"></p></html>`],
     ["typescriptreact", `<Panel lang={active ? "${utility}" : "en"} className="${utility}" />`],
@@ -184,14 +184,32 @@ it("treats language attributes as DOM values while preserving language-condition
     expect(hover).not.toEqual(null);
     expect(JSON.stringify(hover)).toContain("lang");
     const completions = await service.getCompletions(doc, doc.positionAt(classStart + 2));
-    expect(completions?.items.some((item) => item.label === "p:4@lang-zh")).toEqual(true);
+    expect(completions?.items.some((item) => item.label === utility)).toEqual(true);
     expect(await service.getDiagnostics(doc)).toEqual([]);
   }
 });
 
-it("does not confirm language conditions outside lowercase primary codes", async () => {
+it("confirms complete lowercase language tags without treating related tags as aliases", async () => {
   const { root, service } = await sharedWorkspace();
-  const invalid = ["p:4@lang-zh-HK", "p:4@lang-zh-hk", "p:4@lang-ZH", "p:4@lang-zh-Hant", "p:4@!lang-en-US"];
+  const utilities = ["p:4@lang-zh", "p:4@lang-zh-cn", "p:4@lang-zh-hans", "p:4@lang-en-u-ca-gregory", "p:4@lang-i-klingon", "p:4@lang-x-private", "p:4@!lang-zh-hans-cn"];
+  const code = `<p class="${utilities.join(" ")}" />`;
+  const doc = makeDoc(root, code);
+
+  expect((await service.getMatchedPositions(doc)).map((position) => position.text)).toEqual(utilities);
+  expect((await semanticSegments(service, doc)).map((segment) => segment.text).join("")).toEqual(utilities.join(""));
+  for (const utility of utilities) {
+    const hover = await service.getHover(doc, doc.positionAt(code.indexOf(utility) + 2));
+    expect(hover).not.toEqual(null);
+    expect(JSON.stringify(hover)).toContain(utility.slice(utility.indexOf("lang-") + 5));
+    const completions = await service.getCompletions(doc, doc.positionAt(code.indexOf(utility) + 2));
+    expect(completions?.items.some((item) => item.label === utility)).toEqual(true);
+  }
+  expect(await service.getDiagnostics(doc)).toEqual([]);
+});
+
+it("does not confirm uppercase or malformed language conditions", async () => {
+  const { root, service } = await sharedWorkspace();
+  const invalid = ["p:4@lang-zh-HK", "p:4@lang-ZH", "p:4@lang-zh-Hant", "p:4@!lang-en-US", "p:4@lang-zh_cn", "p:4@lang-zh-", "p:4@lang-zh--cn", "p:4@lang-x"];
   const code = `<p class="p:4@lang-zh ${invalid.join(" ")}" />`;
   const doc = makeDoc(root, code);
 
