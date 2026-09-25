@@ -11,7 +11,8 @@ test("color-input exposes a native square picker without owning its palette or f
   expect(css.includes("appearance:auto")).toEqual(true);
   expect(css.includes("box-sizing:border-box")).toEqual(true);
   expect(css.includes("vertical-align:middle")).toEqual(true);
-  expect(css.includes(".color-input[hidden]")).toEqual(true);
+  expect(css.includes(":is( .color-input ):where(:not([hidden])){display:inline-block;")).toEqual(true);
+  expect(css.includes(".color-input[hidden]")).toEqual(false);
   expect(css.includes(".color-input:disabled")).toEqual(true);
   expect(css.includes('.color-input[aria-disabled="true"]')).toEqual(true);
   expect(css.includes("background-color:")).toEqual(false);

@@ -71,9 +71,9 @@ describe("grid input shells", () => {
   });
 
   it("places affixes on explicit logical edges", async () => {
-    expect((await declarations("input-affix--inline-start", "grid-column-start")).some((entry) => entry.endsWith("{grid-column-start:1}"))).toEqual(true);
-    expect((await declarations("input-affix--inline-end", "grid-column-start")).some((entry) => entry.endsWith("{grid-column-start:3}"))).toEqual(true);
-    expect((await declarations("input-affix--block-start", "grid-row-start")).some((entry) => entry.endsWith("{grid-row-start:1}"))).toEqual(true);
-    expect((await declarations("input-affix--block-end", "grid-row-start")).some((entry) => entry.endsWith("{grid-row-start:3}"))).toEqual(true);
+    expect(await declarations("input-affix--inline-start", "--teacss-official-affix-area")).toEqual([".input-affix--inline-start{--teacss-official-affix-area:2 / 1 / auto / auto}"]);
+    expect(await declarations("input-affix--inline-end", "--teacss-official-affix-area")).toEqual([".input-affix--inline-end{--teacss-official-affix-area:2 / 3 / auto / auto}"]);
+    expect(await declarations("input-affix--block-start", "--teacss-official-affix-area")).toEqual([".input-affix--block-start{--teacss-official-affix-area:1 / 1 / auto / -1}"]);
+    expect(await declarations("input-affix--block-end", "--teacss-official-affix-area")).toEqual([".input-affix--block-end{--teacss-official-affix-area:3 / 1 / auto / -1}"]);
   });
 });

@@ -1,4 +1,9 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
+
+const invalid = ":is(:user-invalid,[aria-invalid]:not([aria-invalid=false]))";
+const fieldSource = ":not(.field,.field-group)";
+const affixDefaults = { "--teacss-official-affix-area": "auto", "--teacss-official-affix-border-inline": "0px", "--teacss-official-affix-border-block": "0px" };
 
 export const fieldShortcuts: CustomShortcut[] = [
   ["field", ["vstack", "align-items:start", "gap:2", "min-inline-size:0"]],
@@ -6,10 +11,22 @@ export const fieldShortcuts: CustomShortcut[] = [
   ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
   ["textarea", ["field-base", "h:auto", "h:auto@sm", "min-h:20", "p-y:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
-  ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
+  ["field-group", [elementDisplay("grid"), "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
   ["field-legend", ["text-control", "font-weight:6x", "hstack", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
   ["field-row", ["hstack", "gap:2", "min-inline-size:0", "min-h:9", "min-h:8@sm", "text-control", "overflow-wrap:anywhere", "cursor:pointer@[&:has(input)]"]],
-  ["field-error", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0", "vis:hidden", "vis:visible@[:is(:user-invalid,:has(:user-invalid),[aria-invalid]:not([aria-invalid=false]),:has([aria-invalid]:not([aria-invalid=false])))_~_&]"]],
+  [
+    "field-error",
+    [
+      "text-dense",
+      "line-height:3x",
+      "line-height:2x@sm",
+      "m:0",
+      "vis:hidden@[:where(&)]",
+      `vis:visible@[:where(.field>:is(input,textarea,select)${fieldSource}${invalid})~&]`,
+      `vis:visible@[:where(.field>:is(.input-shell,.floating-label,.field-row)${fieldSource}:has(>:is(input,textarea,select)${invalid}))~&]`,
+      `vis:visible@[:where(.field>${fieldSource}[aria-invalid]:not([aria-invalid=false]))~&]`,
+    ],
+  ],
   [
     "input-shell",
     [
@@ -31,11 +48,14 @@ export const fieldShortcuts: CustomShortcut[] = [
       "cursor:not-allowed@[&:has(>input:disabled,>textarea:disabled)]",
     ],
   ],
-  ["input-affix", ["hstack", "flex-shrink:0", "white-space:nowrap", "h:[calc(100%_-_0.5rem)]", "p-x:3", "font-size:inherit", "line-height:inherit", "m-s:-3@[&:first-child]", "m-e:3@[&:first-child]", "border-e-width:1@[&:first-child]", "m-s:3@[&:last-child]", "m-e:-3@[&:last-child]", "border-s-width:1@[&:last-child]"]],
+  [
+    "input-affix",
+    [affixDefaults, "hstack", "flex-shrink:0", "white-space:nowrap", "h:[calc(100%_-_0.5rem)]", "p-x:3", "font-size:inherit", "line-height:inherit", "m-s:-3@[&:first-child]", "m-e:3@[&:first-child]", "border-e-width:1@[&:first-child]", "m-s:3@[&:last-child]", "m-e:-3@[&:last-child]", "border-s-width:1@[&:last-child]"],
+  ],
   [
     "input-shell--grid",
     [
-      "d:grid@[.input-shell&]",
+      elementDisplay("grid", "@[.input-shell&]"),
       "grid-columns:[auto_minmax(0,1fr)_auto]@[.input-shell&]",
       "grid-rows:[auto_auto_auto]@[.input-shell&]",
       "align-items:stretch@[.input-shell&]",
@@ -55,18 +75,20 @@ export const fieldShortcuts: CustomShortcut[] = [
       "min-inline-size:0@[.input-shell&_>_.input-affix]",
       "h:auto@[.input-shell&_>_.input-affix]",
       "m:0@[.input-shell&_>_.input-affix]",
-      "border-width:0@[.input-shell&_>_.input-affix]",
+      "grid-area:[var(--teacss-official-affix-area)]@[.input-shell&>.input-affix]",
+      "border-a-width:[var(--teacss-official-affix-border-inline)]@[.input-shell&>.input-affix]",
+      "border-c-width:[var(--teacss-official-affix-border-block)]@[.input-shell&>.input-affix]",
       "p-y:1.5@[.input-shell&_>_.input-affix]",
     ],
   ],
-  ["input-affix--inline-start", ["grid-column-start:1@[.input-shell.input-shell--grid_>_.input-affix&]", "grid-row-start:2@[.input-shell.input-shell--grid_>_.input-affix&]", "border-e-width:1@[.input-shell.input-shell--grid_>_.input-affix&]"]],
-  ["input-affix--inline-end", ["grid-column-start:3@[.input-shell.input-shell--grid_>_.input-affix&]", "grid-row-start:2@[.input-shell.input-shell--grid_>_.input-affix&]", "border-s-width:1@[.input-shell.input-shell--grid_>_.input-affix&]"]],
-  ["input-affix--block-start", ["grid-column:[1/-1]@[.input-shell.input-shell--grid_>_.input-affix&]", "grid-row-start:1@[.input-shell.input-shell--grid_>_.input-affix&]", "border-n-width:1@[.input-shell.input-shell--grid_>_.input-affix&]"]],
-  ["input-affix--block-end", ["grid-column:[1/-1]@[.input-shell.input-shell--grid_>_.input-affix&]", "grid-row-start:3@[.input-shell.input-shell--grid_>_.input-affix&]", "border-u-width:1@[.input-shell.input-shell--grid_>_.input-affix&]"]],
+  ["input-affix--inline-start", [{ ...affixDefaults, "--teacss-official-affix-area": "2 / 1 / auto / auto", "--teacss-official-affix-border-inline": "0px 1px" }], { sort: 1 }],
+  ["input-affix--inline-end", [{ ...affixDefaults, "--teacss-official-affix-area": "2 / 3 / auto / auto", "--teacss-official-affix-border-inline": "1px 0px" }], { sort: 1 }],
+  ["input-affix--block-start", [{ ...affixDefaults, "--teacss-official-affix-area": "1 / 1 / auto / -1", "--teacss-official-affix-border-block": "0px 1px" }], { sort: 1 }],
+  ["input-affix--block-end", [{ ...affixDefaults, "--teacss-official-affix-area": "3 / 1 / auto / -1", "--teacss-official-affix-border-block": "1px 0px" }], { sort: 1 }],
   [
     "floating-label",
     [
-      "d:flex",
+      elementDisplay("flex"),
       "pos:relative",
       "min-inline-size:0",
       "pos:absolute@[:where(&)_>_span]",

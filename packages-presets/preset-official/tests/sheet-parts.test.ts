@@ -5,18 +5,16 @@ import { presetOfficial } from "../src";
 
 const generator = await createGenerator<Theme>({
   presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()],
-  shortcuts: [
-    [
-      "legacy-sheet",
-      "d:none d:flex@open pos:fixed m:0 max-w:none max-h:none flex-direction:column gap:8 scroll-y border-width:1 p:8 opacity:0 opacity:100@open opacity:0@open@starting transition:[opacity_150ms_ease-out,translate_150ms_ease-out,display_150ms_allow-discrete,overlay_150ms_allow-discrete] transition-duration:200@open transition:none@motion-reduce",
-    ],
-  ],
 });
 
-test("sheet keeps its complete default CSS when motion is extracted", async () => {
-  const current = await generator.generate("sheet", { preflights: false });
-  const legacy = await generator.generate("legacy-sheet", { preflights: false });
-  expect(current.css).toEqual(legacy.css.replaceAll("legacy-sheet", "sheet"));
+test("sheet combines geometry and motion while leaving native hidden in control", async () => {
+  const { css } = await generator.generate("sheet", { preflights: false });
+  expect(css).toContain(":is( .sheet[open] ):where(:not([hidden])){display:flex;}");
+  expect(css).toContain(":is( .sheet ):where(:not([hidden])){display:none;}");
+  expect(css).toContain("padding:calc(var(--spacing) * 8)");
+  expect(css).toContain("position:fixed;flex-direction:column");
+  expect(css).toContain("overflow-y:auto;overscroll-behavior-y:contain");
+  expect(css).toContain(".sheet[hidden]{transition:none;}");
 });
 
 test("sheet-motion exposes open-state transitions without imposing a layout or direction", async () => {

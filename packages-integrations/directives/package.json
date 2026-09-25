@@ -32,6 +32,7 @@
   },
   "devDependencies": {
     "@teacss/preset-icons": "workspace:*",
+    "@teacss/preset-official": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "magic-string": "catalog:"
   },

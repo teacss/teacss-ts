@@ -49,6 +49,15 @@ const rows = [
   ]),
   specimenRow("step-group--vertical", [
     {
+      caption: "step-group--vertical@md — the row and connector change direction together at md",
+      node: (
+        <ol className="step-group step-group--vertical@md w:[20rem] max-w:100%">
+          {renderStepItem({ body: "Prepare the first version", current: true, index: 1, label: "Draft" })}
+          {renderStepItem({ body: "Check the responsive layout", index: 2, label: "Review" })}
+        </ol>
+      ),
+    },
+    {
       caption: "step-group--vertical — A vertical progress sequence with shrinkable content",
       node: (
         <ol className="step-group step-group--vertical w:[20rem] max-w:100%">

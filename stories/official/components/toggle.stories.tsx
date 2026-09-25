@@ -44,6 +44,16 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("wrapped disabled", [
+    {
+      caption: ":has(> input:disabled) — A disabled direct input dims its visible track",
+      node: (
+        <label className={`toggle ${TRACK} ${KNOB}`}>
+          <input aria-label="Disabled wrapped input" className="appearance:none w:0 h:0 m:0 p:0 border-width:0" defaultChecked disabled type="checkbox" />
+        </label>
+      ),
+    },
+  ]),
   specimenRow("direction", [
     {
       caption: "checked in LTR and RTL — The thumb follows logical direction without layout animation",

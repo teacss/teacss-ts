@@ -129,7 +129,7 @@ const rows = [
   ]),
   specimenRow("field-error", [
     {
-      caption: "field-error \u2014 reserved validation message space",
+      caption: "field-error — reads preceding controls in its own field; hidden messages reserve space",
       node: (
         <div className="vstack gap:2 w:[20rem] max-w:100%">
           <div className="field">
@@ -152,6 +152,31 @@ const rows = [
               This hint never moves.
             </p>
           </div>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("nested field errors", [
+    {
+      caption: "field-error — an invalid nested field does not reveal the outer field's message",
+      node: (
+        <div className="field w:[20rem] max-w:100%">
+          <label className={`field-label ${tone.text}`} htmlFor="field-project">
+            Project
+          </label>
+          <input id="field-project" className={`input ${tone.input}`} defaultValue="Website" aria-describedby="field-project-error" />
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="field-owner">
+              Owner
+            </label>
+            <input id="field-owner" className={`input ${tone.input}`} aria-invalid="true" aria-describedby="field-owner-error" defaultValue="Unknown owner" />
+            <p id="field-owner-error" className={`field-error ${ERROR}`}>
+              Choose an existing owner.
+            </p>
+          </div>
+          <p id="field-project-error" className={`field-error ${ERROR}`}>
+            Enter a project name.
+          </p>
         </div>
       ),
     },

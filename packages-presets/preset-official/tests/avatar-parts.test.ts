@@ -23,7 +23,7 @@ test("ring groups opt in without changing legacy border groups", async () => {
   expect(css.includes("border-width:0px")).toEqual(true);
   expect(css.includes("shadow-outline")).toEqual(true);
   expect(css.includes(".avatar:not([hidden]) ~ .avatar:not([hidden])")).toEqual(true);
-  expect(css.includes(".avatar-group.avatar-group--ring > .avatar[hidden]")).toEqual(true);
+  expect(css.includes(".avatar-group.avatar-group--ring > .avatar[hidden]")).toEqual(false);
   expect(css.includes("border-color:")).toEqual(false);
   const legacy = await generator.generate("avatar-group avatar", { preflights: false });
   expect(legacy.css.includes("border-width:2px")).toEqual(true);

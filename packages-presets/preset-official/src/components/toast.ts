@@ -12,7 +12,6 @@ export const toastShortcuts: CustomShortcut[] = [
       "z-index:50",
       "pointer-events:none",
       "pointer-events:auto@[&>*]",
-      "d:none@[[hidden]]",
       "m:0@[:where(&)]",
       "p:0@[:where(&)]",
       "w:auto@[:where(&)]",

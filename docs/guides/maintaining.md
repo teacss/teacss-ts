@@ -85,7 +85,30 @@ flow even when computed geometry is symmetric.
 Also run `bun packages-presets/preset-official/tests/browser-boundaries.ts`
 and open its URL for self/nested direction and nested part-ownership checks.
 Its results cover select, badge, breadcrumb, tooltip, steps, timeline, chat,
-swap, and side-card media using actual computed CSS.
+swap, affix, field errors, and side-card media using actual computed CSS.
+Repeat in Chromium, Firefox and WebKit at 640px and 1280px with both motion
+preferences. Re-run `window.checkModifierContracts()` after changing conditions;
+use real focus and hover on `[data-contract-hover]` specimens and check
+`window.checkHoverModifierContracts()` on entry and exit. Include forced colors.
+The main fixture also measures dropdown caps and modal/sheet footer geometry
+across viewport sizes, root font sizes, spacing scales and LTR/RTL, and checks
+native disabled fieldset/legend behavior on wrapped toggles.
+
+For Official display changes, run
+`bun packages-presets/preset-official/tests/hidden-browser.ts`. Check all four
+routes (preflight on/off, original/LightningCSS output) in all three engines.
+This fixture keeps real transitions enabled: Modal/Sheet must enter an animation
+before dynamic hidden cancels it in the same frame. Compare `until-found` and
+special tags with native elements of the same type. Check real Tab navigation,
+fragment recovery and `beforematch`; then use the browser's Find panel to search
+for `TeaCSS until found search target` and verify that it becomes visible.
+`window.find()` is not a substitute for the native Find panel.
+
+The Official matrix passes in Chromium 153.0.8010.54, Firefox 156.0 and WebKit
+26.6. Native customizable-select assertions run only where the browser exposes
+the feature; unsupported engines retain their native select. Desktop Chrome's
+Find panel also restores the hidden-until-found Card. These results establish
+behavior in the tested engines, not every browser version.
 
 For Standard's global reset, run
 `bun packages-presets/preset-standard/tests/preflight-browser.ts`. Its browser

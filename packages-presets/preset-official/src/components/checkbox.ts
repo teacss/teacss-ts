@@ -1,3 +1,4 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const checkboxShortcuts: CustomShortcut[] = [
@@ -34,7 +35,7 @@ export const checkboxShortcuts: CustomShortcut[] = [
       "d:none@forced-colors@[&:is(input)]@::after",
     ],
   ],
-  ["checkbox-control", ["pos:relative", "d:inline-flex", "flex-shrink:0"]],
-  ["checkbox-indicator", ["pos:absolute", "i:0", "m:auto", "w:3.5", "h:3.5", "w:3@sm", "h:3@sm", "pointer-events:none", "opacity:0", "transition-opacity", "transition:none@motion-reduce", "d:none@forced-colors", "opacity:100@peer-checked", "d:none@peer-indeterminate"]],
-  ["checkbox-indicator-mixed", ["pos:absolute", "i:0", "m:auto", "w:3.5", "h:3.5", "w:3@sm", "h:3@sm", "pointer-events:none", "opacity:0", "transition-opacity", "transition:none@motion-reduce", "d:none@forced-colors", "opacity:100@peer-indeterminate"]],
+  ["checkbox-control", ["pos:relative", elementDisplay("inline-flex"), "flex-shrink:0"]],
+  ["checkbox-indicator", ["pos:absolute", "i:0", "m:auto", "w:3.5", "h:3.5", "w:3@sm", "h:3@sm", "pointer-events:none", "opacity:0", "transition-opacity", "transition:none@motion-reduce", elementDisplay("none", "@forced-colors"), "opacity:100@peer-checked", elementDisplay("none", "@peer-indeterminate")]],
+  ["checkbox-indicator-mixed", ["pos:absolute", "i:0", "m:auto", "w:3.5", "h:3.5", "w:3@sm", "h:3@sm", "pointer-events:none", "opacity:0", "transition-opacity", "transition:none@motion-reduce", elementDisplay("none", "@forced-colors"), "opacity:100@peer-indeterminate"]],
 ];

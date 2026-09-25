@@ -23,6 +23,11 @@ Select Standard and Official explicitly:
 ```
 
 Official does not enable Standard. Unused classes emit no CSS.
+Official display rules yield to native `hidden`, including `hidden="until-found"`,
+on their actual element targets. Removing the attribute restores the current
+component state. Modal/Sheet motion stops immediately while hidden; removing
+hidden does not open a closed dialog or popover. Explicit application display
+utilities and inline styles still follow the normal CSS cascade.
 `tab`, `listbox-option`, `fab`, `step-marker`, `file-input`, `rating`, `toggle`
 and `pagination-ellipsis` do not suppress text selection. `dropzone-content`
 also permits selection while its native input retains pointer ownership. Native controls may
@@ -31,7 +36,11 @@ application adds dragging, scope any `user-select:none` to that interaction.
 Swap only excludes inactive faces from selection; the visible face remains
 selectable. Its decorative faces still need `aria-hidden` and a named control.
 Swap fades for 150ms by default; explicit `swap--rotate` and `swap--scale`
-retain 300ms motion. Reduced motion disables all three transitions.
+retain 300ms motion. Reduced motion disables all three transitions and removes
+rotate/scale poses. Active and motion modifiers can have independent conditions.
+Keep the native input before its direct faces: checked displays on, while
+indeterminate displays mixed even when `swap--active` also matches. Nested swaps
+keep their own state.
 
 Checkbox marks use an undelayed 100ms opacity transition, disabled under
 reduced motion. Checked and mixed shapes change without a drawing animation.
@@ -58,7 +67,7 @@ export const applicationShortcuts: CustomShortcut[] = [
 
 Use the complete `presetOfficial()` when installing the catalogue. If replacing
 its `shortcuts` array programmatically, preserve the returned preset's other
-fields: prose uses a private rule to keep descendant scope and ordering intact.
+fields: prose needs its rules, and structural display needs its variants.
 
 ## Naming
 
@@ -113,10 +122,36 @@ provide an accessible name for the field, and retain native focus. Use a div
 wrapper when addons contain buttons, not a wrapping label. Supply colors and
 validation presentation. Addon controls are not disabled by CSS; implement
 their behavior in the application. Existing inline shells are unchanged.
+The parent's grid condition and each affix's edge condition are independent:
+`input-shell--grid@md` composes with
+`input-affix--block-start@!sm input-affix--inline-start@sm`.
 
 Grid modifiers use compound direct-owner selectors. For example, override root
 padding with `p:2@[.input-shell&]`; override an affix edge with a matching
-`.input-shell.input-shell--grid > .input-affix` condition.
+`.input-shell.input-shell--grid > .input-affix` condition, including the actual
+conditional grid class when used, or an explicit important utility.
+
+### Field errors
+
+Use one `.field` per logical field and place its `.field-error` directly inside,
+after the control. Automatic visibility reads preceding direct input/textarea/select
+controls and controls directly inside a preceding `.input-shell`, `.floating-label`,
+or `.field-row`. Native `:user-invalid` and explicit `aria-invalid` activate it.
+A direct custom-control wrapper may declare `aria-invalid` itself; arbitrary
+wrapper descendants, affix controls and nested `.field`/`.field-group` do not
+trigger the outer error.
+
+```html
+<div class="field">
+  <label class="field-label" for="email">Email</label>
+  <input id="email" class="input" aria-invalid="true" aria-describedby="email-error">
+  <p id="email-error" class="field-error">Enter a valid email.</p>
+</div>
+```
+
+Hidden errors reserve space. Applications supply validation, error text and
+accessible associations; use `vis:hidden` to suppress an automatic error, or
+explicit visibility utilities for other structures.
 
 ### Trees and native select enhancement
 
@@ -242,8 +277,12 @@ Popover placement modifiers try the requested side, its axis flip, then
 while preserving viewport caps and scrolling; it may overlap the trigger.
 
 `modal` bounds its grid column and wraps long text. Padding is `p:4` below sm,
-`p:8` from sm; the sticky footer matches these insets. Supply its background
-and allow long action labels to wrap so scrolled text does not show through.
+`p:8` from sm; the sticky footer follows the same spacing scale for padding,
+insets and negative margins. Customizing `--spacing` keeps them aligned. If
+overriding the modal's padding directly, also adjust footer geometry. Supply its
+background and allow long action labels to wrap so scrolled text does not show through.
+In Sheet, a static footer can clear modal footer insets, margins and block-end
+padding at both the base and sm breakpoints.
 
 `carousel` contains scrolling on the horizontal axis; `carousel--vertical`
 reuses `scroll-y` to contain vertical scrolling and allow block-axis shrinking.
@@ -291,6 +330,12 @@ and state.
 
 Vertical step connectors share the marker's grid center in LTR and RTL;
 only their block-axis translation connects them to the preceding marker.
+Steps, Timeline and Toolbar direction modifiers apply their root and part changes
+together, including suffix conditions such as `step-group--vertical@md`.
+Affected part defaults have lower specificity than the modifier. Ordinary utilities
+can override static, responsive and root-pseudo direction rules on Step rows and
+connectors, Timeline start/end parts, and Toolbar separators. Timeline `hr` rules
+and group/peer prefixes retain higher specificity; match it or use explicit `!`.
 
 `list-content` grows from a `12ch` flex basis and permits word breaking, so
 narrow rows can move the content below adjacent media instead of clipping it.
@@ -340,10 +385,14 @@ the input, provide a label, or forward focus from a nested component. A wrapping
 toggle label keeps its native input directly inside the track so keyboard
 focus outlines the visible control rather than the zero-sized input. Its checked
 appearance also reads only a direct input, never a nested component's selection.
+Its disabled opacity and cursor follow that input's native `:disabled` state,
+including disabled fieldsets and the first-legend exception.
 
 `overlay-bounds` shares viewport width/height limits and contained scrolling
 across dropdown, popover, and tooltip surfaces. Positioning, collision
 avoidance, focus management, and palette remain application-owned.
+Dropdown panels/content have a minimum inline size of spacing step 32, capped by
+the viewport minus 2rem; the default minimum is 128px when space permits.
 
 `floating-label` keeps its label visible at rest, when filled, and when
 disabled. It moves without shrinking the label; the placeholder is hidden

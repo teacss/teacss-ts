@@ -15,8 +15,8 @@ alongside it for utilities, scales, and preflight:
 Programmatically, pair `presetOfficial()` from `@teacss/preset-official` or
 `teacss/preset-official` with `presetStandard()`. Direct exports include
 `shortcuts` and theme-aware `CustomShortcut`. Only used classes emit CSS.
-Install the complete preset: copying `shortcuts` alone loses prose's private
-descendant rules.
+Install the complete preset: copying `shortcuts` alone loses required rules and
+display variants.
 
 ### Naming and overrides
 
@@ -28,6 +28,10 @@ descendant rules.
 - Modifier overrides must match specificity:
   `card card--side flex-direction:column@[.card&]`.
 - Logical directions follow local `dir`.
+- Steps, Timeline and Toolbar direction conditions also apply to direct parts:
+  `step-group step-group--vertical@md`. Ordinary utilities override these
+  static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
+  and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
 - Official adds semantic color variables through Standard preflight, not metric
   scales. Use `$` utilities. Neutral roles `--color-neutral` /
   `--color-neutral-foreground` use steps 300/950 from gray (default), mauve,
@@ -54,6 +58,9 @@ Keep these relationships direct so nested components retain their own state:
 Shortcuts supply CSS. Applications supply labels, state, event handling, and
 widget keyboard behavior. Preserve native focus and disabled behavior; see
 [accessibility](design.md#accessibility). Read-only fields still submit values.
+Official display respects native `hidden` and `hidden="until-found"` on the
+actual target. Application display utilities can still override it. Modal/Sheet
+hidden state stops motion immediately; removing hidden does not open a dialog.
 
 #### Controls and focus
 
@@ -62,7 +69,7 @@ widget keyboard behavior. Preserve native focus and disabled behavior; see
 | `focus-ring` | Native 2px focus outline/offset. `focus-ring--flat` uses 0px offset; `focus-ring--inset` uses -2px. Check custom colors in forced colors. |
 | `focus-proxy` | Outlines direct native-input keyboard focus; included by dropzone, swap, and toggle. |
 | `range` | Keeps native behavior; focus restores opacity and a solid 2px outline/offset. Check color and clipping. |
-| `toggle` | Resize with definite dimensions; retain its query container and zero padding. Supply thumb fill, e.g. `bg-color:current@::before`. |
+| `toggle` | Resize with definite dimensions; retain its query container and zero padding. Supply thumb fill, e.g. `bg-color:current@::before`. A wrapping track reads its direct input's checked, focus and native disabled states. |
 | `color-input` | Styles native color input/swatches. Defaults to 36px below `sm`, 32px above; override both dimensions when resizing. Supply colors, label, and value handling; keep native picker/focus. |
 | `reset-fieldset` | Resets box spacing/borders. Keep native `fieldset`/`legend` semantics and disabled inheritance. |
 | `floating-label` | Associate it with the input; keep it visible and unscaled, with a matching input background. |
@@ -74,6 +81,16 @@ widget keyboard behavior. Preserve native focus and disabled behavior; see
 `--block-start`, and `--block-end`; inline edges follow RTL. Use a `div` shell
 for interactive addons and preserve DOM/tab order. Override root styles with
 `p:2@[.input-shell&]`.
+Parent grid and child edge conditions compose independently, such as
+`input-shell--grid@md` with `input-affix--block-start@!sm input-affix--inline-start@sm`.
+
+Place `field-error` directly inside its `.field`, after the control. It reads
+preceding direct input/textarea/select controls, or those directly owned by a
+preceding `input-shell`, `floating-label` or `field-row`. Native `:user-invalid`
+and explicit `aria-invalid` reveal it. A direct wrapper may declare ARIA itself;
+nested fields, arbitrary wrapper descendants and affix inputs are independent.
+Supply `aria-describedby` and validation; hidden errors reserve space. Use
+`vis:hidden` to suppress automatic errors or explicit visibility for other structures.
 
 `select select--customizable` enhances supported single-row pickers outside
 forced colors; `multiple`/`size` remain native. Popup height is capped at 20rem
@@ -90,8 +107,12 @@ Optional `button > selectedcontent` truncates; verify native reset or omit it.
   `dropdown-panel--floating` for `hidden` with no position. Supply placement
   and runtime behavior. These modifiers do not apply to `dropdown-content`;
   match `.dropdown-panel` specificity when overriding.
+  Panels/content use a spacing-step-32 minimum inline size, capped by viewport
+  width minus 2rem (128px by default when space permits).
 - Modal padding is `p:4 p:8@sm`, with matching sticky-footer offsets. Supply
-  background colors and wrapping actions.
+  background colors and wrapping actions. All footer geometry follows spacing;
+  direct padding overrides require matching footer changes. In Sheet, clear
+  footer insets, margins and block-end padding at base and sm for a static footer.
 - `sheet` includes `sheet-motion`, also usable alone for `[open]` transitions
   without layout. Keep native dialog state; opacity does not hide accessible
   content. `sheet sheet--safe-area` adds four physical safe-area paddings of
@@ -107,6 +128,10 @@ Optional `button > selectedcontent` truncates; verify native reset or omit it.
 Built-in timings: checkbox fades for 100ms without delay; swap fades for 150ms
 and rotates/scales for 300ms; filter fades for 150ms but skips motion on focus.
 All skip animation under reduced motion.
+Swap also removes rotate/scale poses under reduced motion. Active and motion
+conditions compose independently. Keep the direct native input before faces:
+checked shows on; indeterminate shows mixed even with active. Nested swaps reset
+their own state.
 
 #### Navigation and content groups
 

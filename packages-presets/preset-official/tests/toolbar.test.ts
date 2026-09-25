@@ -38,10 +38,10 @@ test("vertical toolbar requires its base and does not reverse DOM order", async 
 });
 
 test("toolbar separators change logical border axes only for their direct owner", async () => {
-  const { css, matched } = await generator.generate("toolbar-separator", { preflights: false });
+  const { css, matched } = await generator.generate("toolbar-separator toolbar--vertical", { preflights: false });
   expect(matched.has("toolbar-separator")).toEqual(true);
   expect(css.includes("border-inline-start-width:1px")).toEqual(true);
-  expect(css.includes(".toolbar.toolbar--vertical > .toolbar-separator{")).toEqual(true);
+  expect(css.includes(":where(.toolbar--vertical)>.toolbar-separator{")).toEqual(true);
   expect(css.includes("border-inline-start-width:0px")).toEqual(true);
   expect(css.includes("border-block-start-width:1px")).toEqual(true);
   expect(css.includes(".toolbar.toolbar--vertical .toolbar-separator")).toEqual(false);

@@ -3,6 +3,7 @@
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { presetOfficial } from "../src";
+import { checkHoverModifierContracts, checkModifierContracts, modifierContractsMarkup } from "./browser-modifier-contracts";
 
 const markup = `
 <h1>Owned shortcut boundaries</h1>
@@ -88,9 +89,19 @@ const markup = `
 <label id="toggle-direct-owner" class="toggle"><input aria-label="Direct checked fixture" type="checkbox" checked></label>
 <label id="toggle-direct-rtl" dir="rtl" class="toggle"><input aria-label="Direct checked RTL fixture" type="checkbox" checked></label>
 <label id="toggle-wrapped-track" class="toggle bg-color:currentColor@::before"><input id="toggle-wrapped-input" aria-label="Wrapped toggle" type="checkbox" style="appearance:none;width:0;height:0;margin:0;padding:0;border:0"></label>
+${modifierContractsMarkup}
 <pre id="results"></pre>`;
 
-function checkBrowser() {
+async function checkBrowser() {
+  // Container units can settle after the first layout and start a finite thumb
+  // transition. These assertions inspect the settled state, not animation timing.
+  await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  await Promise.allSettled(
+    document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY)
+      .map((animation) => animation.finished),
+  );
   (document.getElementById("swap-mixed-input") as HTMLInputElement).indeterminate = true;
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
   const centeredConnector = (id: string) => {
@@ -100,6 +111,7 @@ function checkBrowser() {
     return Math.abs(a.x + a.width / 2 - b.x - b.width / 2) < 0.5;
   };
   const checks = {
+    ...checkModifierContracts(),
     swapVisibleSelection: s("swap-copy-off").userSelect === "auto" && s("swap-copy-on").userSelect === "none",
     swapActiveSelection: s("swap-active-on").userSelect === "auto" && s("swap-active-off").userSelect === "none",
     swapMixedSelection: s("swap-mixed-face").userSelect === "auto" && s("swap-mixed-on").userSelect === "none" && s("swap-mixed-off").userSelect === "none",
@@ -168,7 +180,7 @@ const server = Bun.serve({
   port: 0,
   fetch() {
     return new Response(
-      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{padding:40px}section{display:flex;gap:32px;margin:64px 0}select{width:180px!important}.step-row{width:180px}.timeline,.step-group,.chat{margin:32px 0}</style>${markup}<script>window.addEventListener("load", ${checkBrowser.toString()});</script></html>`,
+      `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}body{padding:40px}section{display:flex;gap:32px;margin:64px 0}select{width:180px!important}.step-row{width:180px}.timeline,.step-group,.chat{margin:32px 0}[data-contract-fixture] *{transition:none!important}</style>${markup}<script>${checkModifierContracts.toString()};${checkHoverModifierContracts.toString()};window.checkModifierContracts=checkModifierContracts;window.checkHoverModifierContracts=checkHoverModifierContracts;window.addEventListener("load", ${checkBrowser.toString()});</script></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

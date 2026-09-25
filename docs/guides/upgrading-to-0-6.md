@@ -77,6 +77,28 @@ the attribute. Condition suffixes such as `@dark`, `@light`, `@group-hover`,
 and `@peer-checked` retain their names. Native `lang` / `dir` attributes and the
 Official filter's `data-filter-mode` are unchanged by the prefix migration.
 
+## Official components
+
+Install the complete `presetOfficial()` object; preserve its rules and variants
+when replacing shortcuts. Rebuild CSS after upgrading.
+
+- Remove display workarounds used only to make an Official component respect
+  `hidden`. Explicit application display utilities still take precedence normally.
+  `until-found` follows the native behavior of the element and browser.
+- Direction modifiers now update their direct parts under the same conditions.
+  Parent input-grid and child affix-edge conditions compose independently.
+- Keep Swap's native input before its direct faces. Indeterminate takes priority
+  over active; reduced motion removes rotate/scale poses as well as transitions.
+- Put each error directly in its `.field`, after the associated source. Automatic
+  errors read direct controls and those directly inside `input-shell`,
+  `floating-label` or `field-row`. For deeper/custom wrappers, declare
+  `aria-invalid` on a supported direct source or control visibility explicitly.
+  Nested fields no longer activate outer errors. Retain `aria-describedby`.
+- Wrapped Toggle disabled feedback follows its direct input, including fieldsets.
+  Dropdown's minimum inline size follows spacing step 32 and the viewport cap.
+  Modal footer follows the spacing scale; direct modal padding overrides still
+  require corresponding footer geometry.
+
 ## Region boundaries
 
 A theme marker, mode marker, or configured mode alias starts a region for both

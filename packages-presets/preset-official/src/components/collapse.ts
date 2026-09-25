@@ -1,10 +1,11 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const collapseShortcuts: CustomShortcut[] = [
   [
     "collapse",
     [
-      "d:grid",
+      elementDisplay("grid"),
       "grid-columns:[minmax(0,1fr)]",
       "grid-rows:[max-content_0fr]",
       "w:100%",
@@ -35,7 +36,7 @@ export const collapseShortcuts: CustomShortcut[] = [
     ],
   ],
   ["collapse-icon", ["pos:absolute", "i-e:4", "inline-centered", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[.collapse[open]_>_.collapse-title_>_&]", "rotate:180@[.collapse[data-open]_>_.collapse-title_>_&]"]],
-  ["collapse-folds", ["d:none@[&:not([open])_>_*:not(summary)]"]],
+  ["collapse-folds", [elementDisplay("none", "@[&:not([open])_>_*:not(summary)]")]],
   [
     "collapse-content",
     [

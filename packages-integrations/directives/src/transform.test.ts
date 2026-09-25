@@ -1,11 +1,21 @@
 import { expect, it } from "bun:test";
-import { type CSSObjectInput, createGenerator, symbols } from "@teacss/core";
+import { type CSSObjectInput, createGenerator, type Preset, symbols } from "@teacss/core";
 import presetIcons from "@teacss/preset-icons";
-import { presetStandard } from "@teacss/preset-standard";
+import { presetOfficial } from "@teacss/preset-official";
+import { presetStandard, type Theme } from "@teacss/preset-standard";
 import MagicString from "magic-string";
 import { transformDirectives } from "./transform";
 
 const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
+
+it("keeps Official hidden guards on the final applied target and preserves importance", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
+  const code = new MagicString(".panel{ @apply hstack!@>button; }");
+  await transformDirectives(code, generator, {}, "panel.css");
+  expect(code.toString()).toContain(":is(.panel>button):where(:not([hidden])){display:flex !important;");
+  expect(code.toString()).not.toContain("--teacss-official-display:");
+  expect(code.toString()).not.toContain("@apply");
+});
 
 it("carries on-demand preflight dependencies with applied CSS without extra utility selectors", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });

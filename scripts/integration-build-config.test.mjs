@@ -38,8 +38,8 @@ describe("integration build configuration", () => {
     expect(presetOfficialConfig.entry).toEqual(["src/index.ts"]);
     expect(presetOfficialConfig.deps?.neverBundle).toEqual(["@teacss/core"]);
     expect(presetOfficialManifest.publishConfig).toEqual({ access: "public" });
-    expect(presetOfficialManifest.dependencies).toEqual({ "@teacss/core": "workspace:*", "@teacss/preset-standard": "workspace:*" });
-    expect(presetOfficialManifest.devDependencies).toEqual(undefined);
+    expect(presetOfficialManifest.dependencies).toEqual({ "@teacss/core": "workspace:*", "@teacss/preset-standard": "workspace:*", "@teacss/rule-helpers": "workspace:*" });
+    expect(presetOfficialManifest.devDependencies).toEqual({ lightningcss: "catalog:" });
     expect(presetOfficialManifest.files).not.toContain("src/**/*.css");
     expect(rsbuildManifest.devDependencies["@teacss/preset-official"]).toEqual("workspace:*");
     expect(rootTsconfig.compilerOptions.paths["teacss/preset-official"]).toEqual(["./packages-integrations/teacss/src/preset-official.ts"]);

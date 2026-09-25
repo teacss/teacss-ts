@@ -1,3 +1,4 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const mockupShortcuts: CustomShortcut[] = [
@@ -37,7 +38,7 @@ export const mockupShortcuts: CustomShortcut[] = [
     "mockup-code-body",
     [
       "scroll-x",
-      "d:grid",
+      elementDisplay("grid"),
       "grid-columns:[minmax(max-content,1fr)]",
       "p-y:4",
       "direction:ltr",
@@ -47,7 +48,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "tab-size:2",
       "font-variant-ligatures:none",
       "outline-offset:-4@focus-visible",
-      "d:grid@[:where(&)_>_pre]",
+      elementDisplay("grid", "@[:where(&)_>_pre]"),
       "grid-columns:[3ch_1fr]@[:where(&)_>_pre]",
       "min-w:max@[:where(&)_>_pre]",
       "gap-column:2ch@[:where(&)_>_pre]",
@@ -58,7 +59,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "text-align:end@[:where(&)_>_pre]@::before",
     ],
   ],
-  ["mockup-phone", ["d:inline-grid", "justify-items:center", "w:100%", "max-w:462px", "aspect-ratio:[462/978]", "p:1.5", "rd:65px", "border-width:5", "overflow:hidden"]],
+  ["mockup-phone", [elementDisplay("inline-grid"), "justify-items:center", "w:100%", "max-w:462px", "aspect-ratio:[462/978]", "p:1.5", "rd:65px", "border-width:5", "overflow:hidden"]],
   ["mockup-phone-camera", ["grid-area:[1/1]", "z-index:1", "w:28%", "h:3.7%", "m-t:3%", "rd:17px"]],
   ["mockup-phone-display", ["grid-area:[1/1]", "w:100%", "h:100%", "overflow:hidden", "rd:54px", "object-fit:cover@[:where(&)_>_img]", "w:100%@[:where(&)_>_img]", "h:100%@[:where(&)_>_img]"]],
 ];

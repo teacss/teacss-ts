@@ -25,7 +25,7 @@ function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sh
         <div className="modal-body">
           <p className="text-pretty m:0">The sheet reuses modal parts while its base owns edge geometry, scrolling and reduced-motion behavior.</p>
         </div>
-        <form className="modal-footer pos:static@!sm bg-color:$color-popover i-n:-2rem m-n:-2rem p-n:8" method="dialog">
+        <form className="modal-footer pos:static i-n:auto i-n:auto@sm m-n:0 m-n:0@sm p-n:0 p-n:0@sm bg-color:$color-popover" method="dialog">
           <button className={`${ACTION} ${tone.outline}`} type="submit">
             Close
           </button>

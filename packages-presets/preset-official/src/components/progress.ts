@@ -1,3 +1,4 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const progressShortcuts: CustomShortcut[] = [
@@ -5,7 +6,7 @@ export const progressShortcuts: CustomShortcut[] = [
     "progress",
     [
       "appearance:none",
-      "d:block",
+      elementDisplay("block"),
       "pos:relative",
       "w:100%",
       "h:1.5",
@@ -26,6 +27,6 @@ export const progressShortcuts: CustomShortcut[] = [
       "transition:none@motion-reduce@[&::-moz-progress-bar]",
     ],
   ],
-  ["progress-indicator", ["d:block", "h:100%", "max-w:100%", "rd:9999px", "transition-property:[width]", "transition-duration:300", "transition-timing:ease-out", "transition:none@motion-reduce"]],
+  ["progress-indicator", [elementDisplay("block"), "h:100%", "max-w:100%", "rd:9999px", "transition-property:[width]", "transition-duration:300", "transition-timing:ease-out", "transition:none@motion-reduce"]],
   ["progress-indicator--indeterminate", ["w:1/3", "w:100%@motion-reduce"]],
 ];

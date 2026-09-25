@@ -1,3 +1,4 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const fileInputShortcuts: CustomShortcut[] = [
@@ -38,7 +39,7 @@ export const fileInputShortcuts: CustomShortcut[] = [
     [
       "focus-proxy",
       "pos:relative",
-      "d:grid",
+      elementDisplay("grid"),
       "place-items:center",
       "w:100%",
       "min-h:32",

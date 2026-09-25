@@ -1,10 +1,11 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const joinShortcuts: CustomShortcut[] = [
   [
     "join",
     [
-      "d:inline-flex",
+      elementDisplay("inline-flex"),
       "w:fit",
       "flex-direction:row",
       "align-items:stretch",

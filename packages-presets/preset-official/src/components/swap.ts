@@ -1,12 +1,14 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const swapShortcuts: CustomShortcut[] = [
   [
     "swap",
     [
+      { "--teacss-official-swap-on-rotate": "initial", "--teacss-official-swap-off-rotate": "initial", "--teacss-official-swap-on-scale": "initial", "--teacss-official-swap-off-scale": "initial" },
       "focus-proxy",
       "pos:relative",
-      "d:inline-grid",
+      elementDisplay("inline-grid"),
       "place-content:center",
       "vertical-align:middle",
       "flex-shrink:0",
@@ -28,33 +30,35 @@ export const swapShortcuts: CustomShortcut[] = [
   ["swap-on", ["opacity:0", "user-select:none", "pointer-events:none", "opacity:100@[.swap>input:checked_~_&]", "user-select:auto@[.swap>input:checked_~_&]", "opacity:0@[.swap>input:indeterminate_~_&]", "user-select:none@[.swap>input:indeterminate_~_&]"]],
   ["swap-off", ["opacity:100", "pointer-events:none", "opacity:0@[.swap>input:checked_~_&]", "user-select:none@[.swap>input:checked_~_&]", "opacity:0@[.swap>input:indeterminate_~_&]", "user-select:none@[.swap>input:indeterminate_~_&]"]],
   ["swap-indeterminate", ["opacity:0", "user-select:none", "pointer-events:none", "opacity:100@[.swap>input:indeterminate_~_&]", "user-select:auto@[.swap>input:indeterminate_~_&]"]],
-  ["swap--active", ["opacity:100@[&>_.swap-on]", "user-select:auto@[&>_.swap-on]", "opacity:0@[&>_.swap-off]", "user-select:none@[&>_.swap-off]"]],
+  [
+    "swap--active",
+    [
+      { "--teacss-official-swap-on-rotate": "0deg", "--teacss-official-swap-off-rotate": "-45deg", "--teacss-official-swap-on-scale": "1", "--teacss-official-swap-off-scale": ".25" },
+      "opacity:100@[:where(&)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on))]",
+      "user-select:auto@[:where(&)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on))]",
+      "opacity:0@[:where(&)>.swap-off]",
+      "user-select:none@[:where(&)>.swap-off]",
+    ],
+    { sort: 1 },
+  ],
   [
     "swap--rotate",
     [
       "transition-duration:300@motion-safe@[&>_*]",
-      "rotate:45@[&>_.swap-on]",
-      "rotate:0@[&>input:is(:checked,:indeterminate)_~_.swap-on]",
-      "rotate:-45@[&>input:is(:checked,:indeterminate)_~_.swap-off]",
-      "rotate:0@[&.swap--active>_.swap-on]",
-      "rotate:-45@[&.swap--active>_.swap-off]",
-      "rotate:none@motion-reduce@[&>_.swap-on]",
-      "rotate:none@motion-reduce@[&>input:is(:checked,:indeterminate)_~_.swap-off]",
-      "rotate:none@motion-reduce@[&.swap--active>_.swap-off]",
+      "rotate:[var(--teacss-official-swap-on-rotate,45deg)]@motion-safe@[:where(&)>.swap-on]",
+      "rotate:[var(--teacss-official-swap-off-rotate,none)]@motion-safe@[:where(&)>.swap-off]",
+      "rotate:0@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-on]",
+      "rotate:-45@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-off]",
     ],
   ],
   [
     "swap--scale",
     [
       "transition-duration:300@motion-safe@[&>_*]",
-      "scale:25@[&>_.swap-on]",
-      "scale:100@[&>input:is(:checked,:indeterminate)_~_.swap-on]",
-      "scale:25@[&>input:is(:checked,:indeterminate)_~_.swap-off]",
-      "scale:100@[&.swap--active>_.swap-on]",
-      "scale:25@[&.swap--active>_.swap-off]",
-      "scale:none@motion-reduce@[&>_.swap-on]",
-      "scale:none@motion-reduce@[&>input:is(:checked,:indeterminate)_~_.swap-off]",
-      "scale:none@motion-reduce@[&.swap--active>_.swap-off]",
+      "scale:[var(--teacss-official-swap-on-scale,.25)]@motion-safe@[:where(&)>.swap-on]",
+      "scale:[var(--teacss-official-swap-off-scale,none)]@motion-safe@[:where(&)>.swap-off]",
+      "scale:100@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-on]",
+      "scale:25@motion-safe@[&>input:is(:checked,:indeterminate)~.swap-off]",
     ],
   ],
 ];

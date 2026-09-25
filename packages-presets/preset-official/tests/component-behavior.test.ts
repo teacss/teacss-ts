@@ -52,7 +52,7 @@ describe("component selector behavior", () => {
     expect((await declarations("swap-on", "user-select")).includes(".swap-on{user-select:none}")).toEqual(true);
     expect((await declarations("swap-on", "user-select")).includes(".swap>input:checked~.swap-on{user-select:auto}")).toEqual(true);
     expect((await declarations("swap-indeterminate", "user-select")).includes(".swap>input:indeterminate~.swap-indeterminate{user-select:auto}")).toEqual(true);
-    expect((await declarations("swap--active", "user-select")).includes(".swap--active>.swap-on{user-select:auto}")).toEqual(true);
+    expect((await declarations("swap--active", "user-select")).includes(":where(.swap--active)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on)){user-select:auto}")).toEqual(true);
   });
 
   it("reveals a keyboard-focused filter option without an entrance transition", async () => {
@@ -118,7 +118,7 @@ describe("component selector behavior", () => {
     expect(await declarations("modal", "grid-template-columns")).toEqual([".modal{grid-template-columns:minmax(0,1fr)}"]);
     expect(await declarations("modal", "overflow-wrap")).toEqual([".modal{overflow-wrap:anywhere}"]);
     expect((await declarations("modal", "padding"))[0]).toEqual(".modal{padding:calc(var(--spacing)*4)}");
-    expect((await declarations("modal-footer", "inset-block-end"))[0]).toEqual(".modal-footer{inset-block-end:-1rem}");
+    expect((await declarations("modal-footer", "inset-block-end"))[0]).toEqual(".modal-footer{inset-block-end:calc(var(--spacing)*-4)}");
   });
 
   it("falls back to the full anchor grid only after the requested side and flip fail", async () => {
@@ -172,9 +172,9 @@ describe("component selector behavior", () => {
   });
 
   it("preserves the frame layout and sticky side offset after renaming", async () => {
-    expect(await declarations("frame", "display")).toEqual([".frame{display:flex}"]);
+    expect(await declarations("frame", "display")).toEqual([":is(.frame):where(:not([hidden])){display:flex}"]);
     expect(await declarations("frame", "width")).toEqual([".frame{width:100%}"]);
-    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame,.frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("frame frame-main", "min-inline-size")).toEqual([".frame{min-inline-size:calc(var(--spacing)*0)}", ".frame-main{min-inline-size:calc(var(--spacing)*0)}"]);
     expect(await declarations("frame-side", "flex-shrink")).toEqual([".frame-side{flex-shrink:0}"]);
     expect(await declarations("frame-side", "position")).toEqual([".frame-side{position:sticky}"]);
     expect(await declarations("frame-side", "top")).toEqual([".frame-side{top:var(--frame-offset,0px)}"]);
@@ -227,15 +227,15 @@ describe("component selector behavior", () => {
 
   it("keeps nested component parts outside an outer modifier's ownership", async () => {
     expect(await declarations("chat--end", "border-end-end-radius")).toEqual([":where(.chat--end)>.chat-bubble{border-end-end-radius:0}"]);
-    expect(await declarations("swap--active", "opacity")).toEqual([".swap--active>.swap-on{opacity:100%}", ".swap--active>.swap-off{opacity:0%}"]);
-    expect(await declarations("step-connector", "display")).toEqual([":where(.step:first-child>.step-row)>.step-connector{display:none}"]);
-    expect((await declarations("timeline-start", "grid-area")).some((entry) => entry.startsWith(":where(.timeline--vertical>.timeline-item)>.timeline-start{"))).toEqual(true);
+    expect(await declarations("swap--active", "opacity")).toEqual([":where(.swap--active)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on)){opacity:100%}", ":where(.swap--active)>.swap-off{opacity:0%}"]);
+    expect(await declarations("step-connector", "display")).toEqual([":is(:where(.step:first-child>.step-row)>.step-connector):where(:not([hidden])){display:none}"]);
+    expect((await declarations("timeline--vertical", "grid-area")).some((entry) => entry.startsWith(":where(.timeline--vertical)>:where(.timeline-item)>.timeline-start{"))).toEqual(true);
     expect(await declarations("card--side", "height")).toEqual([":where(.card--side)>.card-media img{height:100%}"]);
   });
 
   it("centers vertical step connectors without directional offsets", async () => {
-    expect(await declarations("step-connector", "place-self")).toEqual([":where(.step-group--vertical>.step>.step-row)>.step-connector{place-self:center}"]);
-    expect(await declarations("step-connector", "translate")).toEqual([":where(.step-group--vertical>.step>.step-row)>.step-connector{translate:0px -50%}"]);
+    expect(await declarations("step-group--vertical", "place-self")).toEqual([":where(.step-group--vertical)>:where(.step)>:where(.step-row)>.step-connector{place-self:center}"]);
+    expect(await declarations("step-group--vertical", "translate")).toEqual([":where(.step-group--vertical)>:where(.step)>:where(.step-row)>.step-connector{translate:0px -50%}"]);
   });
 
   it("restores native rating inputs in forced colors without fading focus", async () => {

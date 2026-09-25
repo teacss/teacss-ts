@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { StaticShortcut } from "@teacss/core";
-import { presetStandard } from "@teacss/preset-standard";
+import { createGenerator, type Preset, type StaticShortcut } from "@teacss/core";
+import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { accessibilityShortcuts } from "../src/commons/accessibility";
 import { chevronShortcuts } from "../src/commons/chevron";
 import { layoutShortcuts } from "../src/commons/layout";
@@ -11,6 +11,7 @@ import { skeletonShortcuts } from "../src/commons/skeleton";
 import { transitionShortcuts } from "../src/commons/transition";
 import { typographyShortcuts } from "../src/commons/typography";
 import { componentsShortcuts } from "../src/components";
+import { elementDisplay } from "../src/display";
 import { presetOfficial, shortcuts as shortcutEntries } from "../src/index";
 import type { CustomShortcut } from "../src/types";
 
@@ -307,13 +308,13 @@ describe("commons shortcut ownership", () => {
   test("registers inline-hstack as a documented layout primitive", () => {
     const story = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
 
-    expect(shortcuts["inline-hstack"]).toBe("d:inline-flex flex-direction:row align-items:center");
+    expect(shortcuts["inline-hstack"]).toBe(`${elementDisplay("inline-flex")} flex-direction:row align-items:center`);
     expect(story).toContain("inline-hstack");
   });
 
   test("owns repeated cross-component foundations under commons", () => {
     const expected = {
-      "checkable-base": "field-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer",
+      "checkable-base": `field-disabled appearance:none box-sizing:border-box ${elementDisplay("inline-block")} pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
       "scroll-x": "min-inline-size:0 overflow-x:auto overscroll-behavior-x:contain",
       "scroll-y": "min-block-size:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
@@ -790,7 +791,8 @@ describe("catalogue correctness", () => {
   test("sheet specimens keep tall actions in flow and preserve sheet footer spacing", () => {
     const story = readFileSync(join(STORIES, "components/sheet.stories.tsx"), "utf8");
     expect(story.includes("white-space:normal h:auto h:auto@sm")).toEqual(true);
-    expect(story.includes("modal-footer pos:static@!sm bg-color:$color-popover i-n:-2rem m-n:-2rem p-n:8")).toEqual(true);
+    expect(story.includes("modal-footer pos:static")).toEqual(true);
+    for (const token of ["i-n:auto", "i-n:auto@sm", "m-n:0", "m-n:0@sm", "p-n:0", "p-n:0@sm"]) expect(story).toContain(token);
   });
 
   test("dropdown specimens constrain disclosure roots and allow long labels to wrap", () => {
@@ -1317,11 +1319,14 @@ describe("catalogue correctness", () => {
     expect(story).not.toMatch(/>\s*(?:Valid|Invalid)\s*</u);
   });
 
-  test("base controls preserve hidden state and filter groups are named", () => {
+  test("base controls preserve hidden state and filter groups are named", async () => {
     const control = shortcuts["control-base"] ?? "";
     const story = readFileSync(join(STORIES, "components/filter.stories.tsx"), "utf8");
 
-    expect(control).toContain("d:none@[[hidden]]");
+    expect(control).not.toContain("d:none@[[hidden]]");
+    const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
+    const { css } = await generator.generate("control-base", { preflights: false });
+    expect(css).toContain(":is( .control-base ):where(:not([hidden])){display:inline-flex;");
     expect(story.match(/<fieldset/gu)?.length).toBe(6);
     expect(story).toContain('<legend className="sr-only">Framework button filter</legend>');
     expect(story).toContain('<legend className="sr-only">Sort order</legend>');

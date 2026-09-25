@@ -1,7 +1,8 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const calendarShortcuts: CustomShortcut[] = [
-  ["calendar", ["d:inline-flex", "flex-direction:column", "gap:3", "p:3", "rd:6x", "border-width:1"]],
+  ["calendar", [elementDisplay("inline-flex"), "flex-direction:column", "gap:3", "p:3", "rd:6x", "border-width:1"]],
   ["calendar-header", ["hstack", "justify-content:space-between", "gap:2"]],
   ["calendar-grid", ["border-collapse:collapse", "table-layout:fixed"]],
   ["calendar-weekday", ["text-caption", "w:9", "h:8", "w:8@sm", "h:7@sm", "p:0", "font-weight:5x", "text-align:center"]],

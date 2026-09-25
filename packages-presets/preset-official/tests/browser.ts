@@ -3,6 +3,7 @@
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { presetOfficial } from "../src";
+import { checkStateSizing, stateSizingMarkup } from "./state-sizing-browser-fixture";
 
 const markup = `
 <h1>Official preset browser regressions</h1>
@@ -69,9 +70,10 @@ const markup = `
   <div id="sheet-start" dir="rtl" class="sheet sheet--inline-start d:block transition:none"></div>
   <dialog id="sheet-open" open dir="rtl" class="sheet sheet--inline-end transition:none"></dialog>
 </div>
+${stateSizingMarkup}
 <pre id="results" role="status">Checking…</pre>`;
 
-function checkBrowser() {
+async function checkBrowser() {
   const element = (id: string) => document.getElementById(id)!;
   const style = (id: string, pseudo?: string) => getComputedStyle(element(id), pseudo);
   const results: { name: string; passed: boolean }[] = [];
@@ -165,6 +167,7 @@ function checkBrowser() {
   check("prose restores unordered markers", style("prose-ul").listStyleType === "disc");
   check("prose restores ordered markers", style("prose-ol").listStyleType === "decimal");
   check("prose restores link underlines", style("prose-link").textDecorationLine === "underline");
+  results.push(...(await checkStateSizing()));
   element("results").textContent = JSON.stringify({ forcedColors, passed: results.every((result) => result.passed), results }, null, 2);
 }
 
@@ -181,7 +184,7 @@ const server = Bun.serve({
       label{display:flex;gap:8px;align-items:center}.sheet-fixtures{visibility:hidden;pointer-events:none}
       .indicator{min-width:100px} section:has(.dropdown){margin-top:100px}
       pre{margin-top:80px;font-size:12px} *,*::before{transition:none!important}
-      </style>${markup}<script>(${checkBrowser.toString()})();</script></html>`,
+      </style>${markup}<script>${checkStateSizing.toString()};(${checkBrowser.toString()})();</script></html>`,
       { headers: { "content-type": "text/html" } },
     );
   },

@@ -20,9 +20,9 @@ test("popover panel mode requires its base and reads native popover state", asyn
 test("floating panel mode reads hidden state without deciding position", async () => {
   const { css, matched } = await generator.generate("dropdown-panel--floating", { preflights: false });
   expect(matched.has("dropdown-panel--floating")).toEqual(true);
-  expect(css.includes(".dropdown-panel.dropdown-panel--floating[hidden]")).toEqual(true);
+  expect(css.includes(":is( .dropdown-panel.dropdown-panel--floating ):where(:not([hidden]))")).toEqual(true);
   expect(css.includes("display:grid")).toEqual(true);
-  expect(css.includes("display:none")).toEqual(true);
+  expect(css.includes("display:none")).toEqual(false);
   expect(css.includes("position:")).toEqual(false);
   expect(css.includes(":popover-open")).toEqual(false);
 });

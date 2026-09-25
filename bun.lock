@@ -264,6 +264,7 @@
       },
       "devDependencies": {
         "@teacss/preset-icons": "workspace:*",
+        "@teacss/preset-official": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "magic-string": "catalog:",
       },
@@ -446,6 +447,10 @@
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
+        "@teacss/rule-helpers": "workspace:*",
+      },
+      "devDependencies": {
+        "lightningcss": "catalog:",
       },
     },
     "packages-presets/preset-standard": {

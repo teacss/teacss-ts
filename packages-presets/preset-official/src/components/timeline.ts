@@ -1,12 +1,29 @@
+import { elementDisplay } from "../display";
 import type { CustomShortcut } from "../types";
 
 export const timelineShortcuts: CustomShortcut[] = [
-  ["timeline", ["plain-list", "d:flex", "pos:relative", "min-inline-size:0"]],
-  ["timeline--vertical", ["flex-direction:column"]],
+  ["timeline", ["plain-list", elementDisplay("flex"), "pos:relative", "min-inline-size:0"]],
+  [
+    "timeline--vertical",
+    [
+      "flex-direction:column",
+      "justify-items:center@[:where(&)>.timeline-item]",
+      "w:1px@[:where(&)>.timeline-item>hr]",
+      "h:100%@[:where(&)>.timeline-item>hr]",
+      "grid-row-start:1@[:where(&)>.timeline-item>hr:first-child]",
+      "grid-column-start:2@[:where(&)>.timeline-item>hr:first-child]",
+      "grid-row-start:3@[:where(&)>.timeline-item>hr:last-child]",
+      "grid-column-start:2@[:where(&)>.timeline-item>hr:last-child]",
+      "grid-area:[1/1/4/2]@[:where(&)>:where(.timeline-item)>.timeline-start]",
+      "place-self:[center_end]@[:where(&)>:where(.timeline-item)>.timeline-start]",
+      "grid-area:[1/3/4/4]@[:where(&)>:where(.timeline-item)>.timeline-end]",
+      "place-self:[center_start]@[:where(&)>:where(.timeline-item)>.timeline-end]",
+    ],
+  ],
   [
     "timeline-item",
     [
-      "d:grid",
+      elementDisplay("grid"),
       "pos:relative",
       "flex-shrink:0",
       "align-items:center",
@@ -19,17 +36,10 @@ export const timelineShortcuts: CustomShortcut[] = [
       "grid-column-start:1@[:where(&)>hr:first-child]",
       "grid-row-start:2@[:where(&)>hr:last-child]",
       "grid-column-start:3@[:where(&)>hr:last-child]",
-      "justify-items:center@[:where(.timeline--vertical)>&]",
-      "w:1px@[:where(.timeline--vertical)>&>hr]",
-      "h:100%@[:where(.timeline--vertical)>&>hr]",
-      "grid-row-start:1@[:where(.timeline--vertical)>&>hr:first-child]",
-      "grid-column-start:2@[:where(.timeline--vertical)>&>hr:first-child]",
-      "grid-row-start:3@[:where(.timeline--vertical)>&>hr:last-child]",
-      "grid-column-start:2@[:where(.timeline--vertical)>&>hr:last-child]",
     ],
   ],
-  ["timeline-start", ["grid-area:[1/1/2/4]", "place-self:[end_center]", "m:1", "min-inline-size:0", "grid-area:[1/1/4/2]@[:where(.timeline--vertical>.timeline-item)>&]", "place-self:[center_end]@[:where(.timeline--vertical>.timeline-item)>&]"]],
+  ["timeline-start", ["grid-area:[1/1/2/4]@[:where(&)]", "place-self:[end_center]@[:where(&)]", "m:1", "min-inline-size:0"]],
   ["timeline-middle", ["centered", "grid-row-start:2", "grid-column-start:2"]],
-  ["timeline-end", ["grid-area:[3/1/4/4]", "place-self:[start_center]", "m:1", "min-inline-size:0", "grid-area:[1/3/4/4]@[:where(.timeline--vertical>.timeline-item)>&]", "place-self:[center_start]@[:where(.timeline--vertical>.timeline-item)>&]"]],
-  ["timeline-box", ["d:block", "min-inline-size:0", "rd:6x", "border-width:1", "p-y:2", "p-x:4"]],
+  ["timeline-end", ["grid-area:[3/1/4/4]@[:where(&)]", "place-self:[start_center]@[:where(&)]", "m:1", "min-inline-size:0"]],
+  ["timeline-box", [elementDisplay("block"), "min-inline-size:0", "rd:6x", "border-width:1", "p-y:2", "p-x:4"]],
 ];

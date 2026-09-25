@@ -396,6 +396,17 @@ Modifiers use descriptive words after `--`, such as `carousel--vertical` and
 owned-part names stay singular. Direct-owner selectors isolate nested components,
 and directional geometry follows the subject's resolved direction. Components
 preserve native focus, disabled, form, and disclosure behavior where applicable.
+Official display yields to native `hidden` on the actual element target, including
+`until-found`; Modal/Sheet hidden state stops transitions immediately. Applications
+retain explicit display overrides. Install the complete preset with its rules and variants.
+
+Steps/Timeline/Toolbar direction modifiers carry their direct parts under the same
+conditions. Input grid/affix and Swap active/motion conditions compose independently.
+Swap preserves native mixed-state priority and omits rotate/scale under reduced motion.
+Wrapped Toggle reads its direct input's native disabled state. A direct `field-error`
+reads only preceding controls owned by that field or its supported direct wrappers;
+nested fields remain independent. Dropdown uses a viewport-capped logical minimum;
+Modal footer geometry uses the same spacing scale as its container.
 
 The catalogue covers controls, overlays, forms, navigation, page structure (`site`),
 code presentation (`mockup-code`), and prose. `prose`, `prose-hans`, and `prose-hant`
