@@ -1,7 +1,8 @@
 # Build Integrations
 
-Install `teacss` as an application dependency and the packages below as
-development dependencies, using npm, pnpm, Yarn, or Bun. All adapters use the
+Install `teacss` and the packages below as development dependencies, using
+npm, pnpm, Yarn, or Bun. Install `@teacss/classes` as an application dependency
+only when using runtime class helpers. All adapters use the
 same [CSS entry and discovery rules](setup.md#css-entry).
 
 | Build system | Development packages | Load generated CSS |
@@ -133,8 +134,14 @@ export and named `pluginTeacss` export are the same plugin.
 
 ## CLI
 
-Install `@teacss/cli` as a development dependency, then use the matching local
-binary runner:
+Install `teacss` as a development dependency, then use its CLI through the
+matching local binary runner. The independent `@teacss/cli` package remains
+available, and both `teacss/cli` and `@teacss/cli` expose `build` for
+programmatic use:
+
+```ts
+import { build } from "teacss/cli";
+```
 
 | Package manager | Run command prefix |
 | --- | --- |

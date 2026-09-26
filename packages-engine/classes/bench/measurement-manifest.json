@@ -10,7 +10,7 @@
     "generated": []
   },
   "currentScope": {
-    "runtimeAndTypes": ["packages-engine/classes/src", "packages-integrations/teacss/src/index.ts"],
+    "runtimeAndTypes": ["packages-engine/classes/src"],
     "rules": ["packages-presets/preset-standard/src/merge-policy.ts", "packages-presets/preset-icons/src/syntax.ts"],
     "generator": ["scripts/gen-merge-policy.mjs", "scripts/lib/merge-policy.ts"],
     "generated": ["packages-engine/classes/src/generated"]

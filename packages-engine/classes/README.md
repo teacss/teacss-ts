@@ -3,9 +3,9 @@
 Typed class composition and vocabulary-aware conflict resolution.
 
 This package owns the fixed Standard + Icons `cn` and `recipe` runtime.
-`teacss` directly re-exports the same functions. Neither entry generates CSS
-or validates utility values; merger plugins and custom conflict configuration
-are not supported.
+The `teacss` development tool does not re-export these helpers. Classes do not
+generate CSS or validate utility values; merger plugins and custom conflict
+configuration are not supported.
 
 ## Recipes
 
@@ -13,7 +13,7 @@ A string `defaults` defines a single-element recipe. Calling it returns a
 merged string and accepts a caller override:
 
 ```ts
-import { recipe, type ClassProp, type VariantProps } from "teacss";
+import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 const badge = recipe({
   defaults: "d:inline-flex align-items:center p-x:2",
@@ -81,22 +81,11 @@ object mode.
 
 ## Shared recipe identity
 
-Both entry points share extension identity:
-
-```ts
-import { recipe } from "teacss";
-import { recipe as sharedRecipe } from "@teacss/classes";
-
-const base = recipe({ defaults: "p:2" });
-const extended = sharedRecipe({ extend: base, defaults: "p:4" });
-extended(); // "p:4"
-```
-
-Recipe libraries should peer-depend on and externalize `@teacss/classes`.
-Two facade copies sharing that package can extend each other's recipes. Two
-physical classes copies have separate private registries and reject cross-copy
-extension. Copying a recipe's frozen `.config` cannot forge its identity.
-`VariantProps` is type-only and can infer types across package copies.
+Recipe libraries should peer-depend on and externalize `@teacss/classes` so
+parents and children use the same loaded module. Two physical classes copies
+have separate private registries and reject cross-copy extension. Copying a
+recipe's frozen `.config` cannot forge its identity. `VariantProps` is
+type-only and can infer types across package copies.
 
 ## Class merging
 

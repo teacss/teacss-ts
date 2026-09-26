@@ -9,14 +9,15 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@teacss/classes": "workspace:*",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "teacss": "workspace:*"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@teacss/vite": "workspace:*",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "teacss": "workspace:*",
     "typescript": "^7.0.2",
     "vite": "catalog:"
   }

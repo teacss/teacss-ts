@@ -1,6 +1,8 @@
 # @teacss/cli
 
-Generate a standalone TeaCSS stylesheet from the command line.
+Generate a standalone TeaCSS stylesheet from the command line. The `teacss`
+development tool also includes this command and exposes `build` from
+`teacss/cli`; this independent package remains available for direct use.
 
 ```sh
 npm install --save-dev @teacss/cli

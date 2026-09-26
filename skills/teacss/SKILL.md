@@ -23,7 +23,7 @@ the property reference; accepted values are prefix-specific.
   variables where the prefix supports them.
 - Configure the CSS entry with `@presets "standard,official"` and `@custom`.
   There is no `teacss.config.*` or `@theme`. Install `teacss`, the chosen
-  `@teacss/*` adapter, and its host tool separately.
+  `@teacss/*` adapter, and its host tool as development dependencies.
 - **Component colors:** use `primary`, `neutral`, `focused`, `success`, `warning`,
   `failure`, or `general` plus a palette step, such as `bg-color:primary-200`.
   Do not introduce background/hover/foreground aliases, component color tokens,
@@ -33,7 +33,8 @@ the property reference; accepted values are prefix-specific.
   For quick translations, write `d:none!@!lang-zh` directly. Language conditions
   match complete root `<html lang>` tags ignoring ASCII case; local `lang`
   describes text language and does not switch TeaCSS conditions.
-- Merge with `cn`; define variants with `recipe`. Recipe definitions use
+- Import `cn`, `recipe`, and their types from the application dependency
+  `@teacss/classes`. Recipe definitions use
   `defaults` for base styles. Caller overrides and compound outputs retain
   `className`.
 

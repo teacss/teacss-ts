@@ -249,13 +249,12 @@ export function auditVocabularyMergeCorpus(corpus, mergers) {
 }
 
 async function loadOfficialMergers() {
-  const [classes, { createRuntime }, unified] = await Promise.all([import("../packages-engine/classes/src/index.ts"), import("../packages-engine/classes/src/merge.ts"), import("../packages-integrations/teacss/src/index.ts")]);
+  const [classes, { createRuntime }] = await Promise.all([import("../packages-engine/classes/src/index.ts"), import("../packages-engine/classes/src/merge.ts")]);
   return {
     standardLocal: classes.cn,
     iconLocal: classes.cn,
     variants: [
       { name: "classes", merge: classes.cn },
-      { name: "unified", merge: unified.cn },
       { name: "tuple-disabled", merge: createRuntime({ tupleCache: false }).cn },
       { name: "result-disabled", merge: createRuntime({ resultCache: false }).cn },
       { name: "descriptor-disabled", merge: createRuntime({ descriptorCache: false }).cn },

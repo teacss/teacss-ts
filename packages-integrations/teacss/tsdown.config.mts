@@ -4,6 +4,7 @@ export default defineConfig({
   // One entry per subpath export. The facade packages are never bundled.
   entry: {
     index: "src/index.ts",
+    cli: "src/cli.ts",
     core: "src/core.ts",
     "preset-standard": "src/preset-standard.ts",
     "preset-icons": "src/preset-icons.ts",
@@ -12,7 +13,7 @@ export default defineConfig({
   format: ["esm"],
   platform: "node",
   deps: {
-    neverBundle: ["@teacss/core", "@teacss/classes", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-icons", "@teacss/preset-official"],
+    neverBundle: ["@teacss/cli", "@teacss/core", "@teacss/preset-standard", "@teacss/preset-standard/constants", "@teacss/preset-icons", "@teacss/preset-official"],
   },
   sourcemap: false,
   treeshake: true,

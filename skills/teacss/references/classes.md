@@ -1,7 +1,8 @@
 # Runtime Classes
 
-Import `cn` and `recipe` from `teacss` or `@teacss/classes`. Both entry points
-share the same fixed Standard + Icons runtime. For reusable package setup, see
+Install `@teacss/classes` as an application dependency and import `cn`,
+`recipe`, and their types directly from it. `teacss` is a development tool and
+does not re-export runtime class helpers. For reusable package setup, see
 [integration authors](integration-authors.md).
 
 ## `cn`
@@ -9,7 +10,7 @@ share the same fixed Standard + Icons runtime. For reusable package setup, see
 Pass classes in source order, with caller overrides last:
 
 ```ts
-import { cn } from "teacss";
+import { cn } from "@teacss/classes";
 
 cn("d:flex p:2", "p:4"); // "d:flex p:4"
 
@@ -84,7 +85,7 @@ compounds in declaration order → caller `className`.
 ## Single-element recipe
 
 ```ts
-import { recipe } from "teacss";
+import { recipe } from "@teacss/classes";
 
 const badge = recipe({
   defaults: "d:inline-flex gap:1x p-y:1x p-x:2x rd:9999px",
@@ -168,7 +169,7 @@ Only `compoundVariants[].classKeys` broadcasts styles.
 ## Component props
 
 ```ts
-import { omitAttributes, type ClassProp, type VariantProps } from "teacss";
+import { omitAttributes, type ClassProp, type VariantProps } from "@teacss/classes";
 
 type NoticeProps = VariantProps<typeof notice> & ClassProp;
 
@@ -200,11 +201,11 @@ Explicit `defaults` must retain that mode; a map may add slots. Keep schemas
 finite and concrete, without open index signatures or ambiguous union-shaped
 slot/variant keys.
 
-Parent and child must use the same loaded `@teacss/classes` module. The two
-public entry points share identity; duplicate installed copies do not.
+Parent and child must use the same loaded `@teacss/classes` module. Duplicate
+installed copies do not share recipe identity.
 
 Every recipe exposes a read-only, deeply frozen `config` snapshot typed as
-`RecipeIntrospection` (exported by both entry points):
+`RecipeIntrospection` (exported by `@teacss/classes`):
 
 | Property | Contents |
 | --- | --- |

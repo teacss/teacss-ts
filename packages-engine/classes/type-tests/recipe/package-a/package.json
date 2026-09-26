@@ -12,7 +12,6 @@
   },
   "types": "./dist/index.d.ts",
   "peerDependencies": {
-    "@teacss/classes": "*",
-    "teacss": "*"
+    "@teacss/classes": "*"
   }
 }

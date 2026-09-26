@@ -26,11 +26,14 @@ complete source tokens, safelist them, or pass them directly to Core.
 | `@teacss/classes` | Fixed Standard + Icons conflict rules, `cn`, `recipe`, `omitAttributes` and their types. |
 | Adapters and `@teacss/directives` | Host build lifecycle and CSS directives. |
 | Autocomplete, inspector and language tooling | Completion, diagnostics and editor integration. |
-| `teacss` | Application facade: shared Classes exports, constants, Core and preset subpaths. |
+| `teacss` | Development tool: CLI command and `teacss/cli` API, Standard constants, Core and preset subpaths. |
 
 Presets and adapters are explicit. Official does not enable Standard, and the
 facade does not install hosts or expose adapter subpaths. Install the scoped
-adapter and its host separately; the CLI is also a separate package.
+adapter and its host separately. The `teacss` package includes the CLI; the
+independent `@teacss/cli` package remains available. Install `teacss` as a
+development dependency and `@teacss/classes` as an application dependency when
+using runtime class composition.
 
 ## Language contract
 
@@ -292,8 +295,9 @@ These relation markers do not create color regions.
 
 ### `cn`
 
-`teacss` re-exports the same functions owned by `@teacss/classes`. The runtime has
-fixed Standard + Icons semantics; no external merger, conflict tables or injected
+Import `cn`, `recipe`, `omitAttributes`, and their types directly from
+`@teacss/classes`. `teacss` does not re-export them. The runtime has fixed
+Standard + Icons semantics; no external merger, conflict tables or injected
 recipe merger are supported. It composes strings without generating CSS or
 validating values.
 
@@ -344,8 +348,8 @@ preparsed, never premerged. Slot-local selections do not mutate siblings.
 Responsive styles use suffix conditions. Frozen `.config` exposes introspection;
 `VariantProps` extracts choices and `ClassProp` adds caller classes.
 
-Recipe libraries peer-depend on and externalize `@teacss/classes`. Facades sharing
-that module share extension identity; separate physical Classes copies do not.
+Recipe libraries peer-depend on and externalize `@teacss/classes`. Libraries
+sharing that module share extension identity; separate physical Classes copies do not.
 `omitAttributes` removes owned HTML attributes case-insensitively without mutating
 input. See the [Classes reference](../../packages-engine/classes/README.md).
 

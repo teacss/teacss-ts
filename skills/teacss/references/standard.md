@@ -265,10 +265,11 @@ These valid tokens can differ from familiar conventions:
 
 ## Constant tables
 
-Import Standard constants from `teacss` or `@teacss/preset-standard/constants`:
+Import Standard constants directly from `@teacss/preset-standard/constants` in
+application code. The `teacss` root also exports them for development tools:
 
 ```ts
-import { breakpointKeywords, primaryColors } from "teacss";
+import { breakpointKeywords, primaryColors } from "@teacss/preset-standard/constants";
 ```
 
 There is no `teacss/constants` entry.

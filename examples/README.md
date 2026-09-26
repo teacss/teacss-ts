@@ -10,7 +10,7 @@ fixtures and do not import TeaCSS.
 - `react-next`: React + Next.js using `@teacss/postcss`.
 - `astro-basic`: Astro using `@teacss/astro`.
 - `bun-build`: Bun's programmatic bundler using `@teacss/bun`.
-- `cli-standalone`: Plain HTML with a standalone stylesheet from `@teacss/cli`.
+- `cli-standalone`: Plain HTML with a standalone stylesheet from the `teacss` CLI.
 - `react-tailwind`: React + Tailwind comparison fixture.
 - `astro-tailwind`: Astro + Tailwind comparison fixture.
 

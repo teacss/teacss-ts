@@ -1,7 +1,6 @@
 import { recipe, type Reciper } from "@teacss/classes";
-import { recipe as normalRecipe } from "teacss";
 
-export const normalParent = normalRecipe({
+export const normalParent = recipe({
   defaults: {
     root: "d:block p:1",
     icon: "inline-size:4x color:gray-500",
@@ -25,7 +24,7 @@ export const normalParent = normalRecipe({
   },
 });
 
-export const normalSingleParent = normalRecipe({
+export const normalSingleParent = recipe({
   defaults: "d:inline-flex p:1",
   variants: {
     tone: {

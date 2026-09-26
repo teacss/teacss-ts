@@ -3,8 +3,7 @@
 PostCSS 8 integration for TeaCSS.
 
 ```sh
-npm install teacss
-npm install --save-dev @teacss/postcss postcss
+npm install --save-dev teacss @teacss/postcss postcss
 ```
 
 ```js

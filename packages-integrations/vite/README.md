@@ -30,4 +30,4 @@ Generated utility CSS has no build sourcemap.
 Astro projects should use `@teacss/astro`. Add `@teacss/inspector` only for
 development inspection.
 
-Pre-1.0. Install this adapter beside `teacss`.
+Pre-1.0. Install this adapter and `teacss` as development dependencies.

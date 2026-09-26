@@ -9,11 +9,11 @@
     "preview": "astro preview --host 0.0.0.0"
   },
   "dependencies": {
-    "astro": "catalog:",
-    "teacss": "workspace:*"
+    "astro": "catalog:"
   },
   "devDependencies": {
     "@teacss/astro": "workspace:*",
+    "teacss": "workspace:*",
     "typescript": "^7.0.2",
     "vite": "catalog:"
   }

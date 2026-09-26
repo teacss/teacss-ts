@@ -234,7 +234,7 @@ export function UserSelectDemo() {
         <Surface className="user-select:none" title="drag handle" detail="selection disabled" />
       </DemoSection>
       <DemoSection label="user-select:all" note="A single click can select the whole command for copying.">
-        <Surface className="user-select:all" title="copyable command" detail="bun add teacss" />
+        <Surface className="user-select:all" title="copyable command" detail="bun add -d teacss" />
       </DemoSection>
       <DemoSection label="user-select:text" note="Keeps normal paragraph selection available inside richer surfaces.">
         <Surface className="user-select:text" title="readable note" detail="select any part of this text normally" />

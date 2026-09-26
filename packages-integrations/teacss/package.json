@@ -1,7 +1,7 @@
 {
   "name": "teacss",
   "version": "0.6.0",
-  "description": "The TeaCSS application entry with the official `cn`, `recipe`, engine, and preset subpaths.",
+  "description": "TeaCSS developer tooling with a CLI and engine and preset subpaths.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",
   "license": "MIT",
@@ -10,6 +10,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
+    "./cli": "./dist/cli.js",
     "./core": "./dist/core.js",
     "./preset-icons": "./dist/preset-icons.js",
     "./preset-official": "./dist/preset-official.js",
@@ -17,7 +18,11 @@
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
+  "bin": {
+    "teacss": "./bin/teacss.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "README.md"
   ],
@@ -26,7 +31,7 @@
     "dev": "tsdown --watch"
   },
   "dependencies": {
-    "@teacss/classes": "workspace:*",
+    "@teacss/cli": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
     "@teacss/preset-official": "workspace:*",

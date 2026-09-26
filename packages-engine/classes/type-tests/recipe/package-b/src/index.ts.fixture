@@ -1,8 +1,6 @@
 import * as classesEntry from "@teacss/classes";
-import { type VariantProps as ClassesVariantProps } from "@teacss/classes";
 import { sharedParent, sharedRecipe, normalParent, normalSingleParent } from "@teacss-fixture/recipe-library";
-import * as normalEntry from "teacss";
-import { type ClassProp, recipe as normalRecipe, type VariantProps as NormalVariantProps } from "teacss";
+import { type ClassProp, recipe as normalRecipe, type VariantProps as NormalVariantProps } from "@teacss/classes";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
@@ -382,9 +380,7 @@ function assertDeclarationInference() {
     variants: invalidValueUnionVariants,
   });
 
-  type NormalPropsFromClasses = ClassesVariantProps<typeof normalNested>;
-  type NormalPropsFromTeacss = NormalVariantProps<typeof normalNested>;
-  type SameNormalProps = Assert<Equal<NormalPropsFromClasses, NormalPropsFromTeacss>>;
+  type NormalPropsFromClasses = NormalVariantProps<typeof normalNested>;
   type NormalPartKeys = Assert<Equal<keyof typeof normalStyles, "root" | "icon" | "label" | "badge">>;
   type NormalVariantKeys = Assert<Equal<keyof NormalPropsFromClasses, "tone" | "active" | "size" | "emphasis">>;
   type InheritedTone = Assert<Equal<NormalPropsFromClasses["tone"], "neutral" | "accent" | null | undefined>>;
@@ -393,7 +389,6 @@ function assertDeclarationInference() {
   type ExactOptionalReturn = Assert<Equal<ReturnType<typeof exactOptionalRecipe>, typeof exactOptionalStyles>>;
   type SharedPartKeys = Assert<Equal<keyof typeof sharedStyles, "root" | "icon">>;
   type StyleKeysVariantKeys = Assert<Equal<keyof NormalVariantProps<typeof styleKeysVariantRecipe>, "styleKeys">>;
-  void (0 as unknown as SameNormalProps);
   void (0 as unknown as NormalPartKeys);
   void (0 as unknown as NormalVariantKeys);
   void (0 as unknown as InheritedTone);
@@ -419,12 +414,6 @@ function assertEqual(label: string, actual: string, expected: string): void {
 export function runRecipeFixture(): void {
   if ("defineRecipe" in classesEntry || "defineVariants" in classesEntry || "createReciper" in classesEntry || "dr" in classesEntry || "createRecipeDefiner" in classesEntry) {
     throw new Error("@teacss/classes exposes a superseded recipe runtime export");
-  }
-  if ("createReciper" in normalEntry || "defineRecipe" in normalEntry || "dr" in normalEntry || "defineVariants" in normalEntry || "createRecipeDefiner" in normalEntry) {
-    throw new Error("teacss exposes an advanced or superseded recipe runtime export");
-  }
-  if (normalEntry.recipe !== classesEntry.recipe || normalEntry.cn !== classesEntry.cn) {
-    throw new Error("teacss must directly re-export the classes singletons");
   }
 
   const normalStyles = normalNested({

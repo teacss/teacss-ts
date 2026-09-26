@@ -9,10 +9,10 @@
     "start": "next start"
   },
   "dependencies": {
+    "@teacss/classes": "workspace:*",
     "next": "catalog:",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "teacss": "workspace:*"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@teacss/postcss": "workspace:*",
@@ -20,6 +20,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "postcss": "catalog:",
+    "teacss": "workspace:*",
     "typescript": "^7.0.2"
   }
 }

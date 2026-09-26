@@ -59,7 +59,7 @@ describe("concepts/classes", () => {
     expect(html.includes("extend")).toEqual(true);
     expect(html.includes("@teacss/classes")).toEqual(true);
     expect(html.includes("createDefiner")).toEqual(false);
-    expect(html.includes("sharedRecipe")).toEqual(true);
+    expect(html.includes("sharedRecipe")).toEqual(false);
     expect(html.includes("same loaded classes module")).toEqual(true);
     expect(html.includes("defineJoinOnlyRecipe")).toEqual(false);
     expect(html.includes("Core and preset rules remain utilities")).toEqual(true);

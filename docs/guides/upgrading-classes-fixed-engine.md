@@ -10,8 +10,7 @@ publish packages or change the repository version.
 ## Replace runtime imports
 
 ```ts
-import { cn, recipe, omitAttributes } from "teacss";
-// The same function objects are available from "@teacss/classes".
+import { cn, recipe, omitAttributes } from "@teacss/classes";
 ```
 
 | Removed API | Required change |
@@ -24,8 +23,9 @@ import { cn, recipe, omitAttributes } from "teacss";
 | `MERGE_OPAQUE`, `MergerProtocolError` | Remove plugin protocol dependencies and error-name/code checks. |
 | `ConflictAtoms`, `ConflictMeta`, `MergerOptions`, `MergerPlugin`, `MergerProtocolErrorCode`, `MergerTokenOccurrence`, `MergerTokenView`, `OverlapMode`, `ResolveVerdict` | Remove retired custom-merger type references. |
 
-Both root entries export the callable types `Merger` and `Reciper`, plus
+`@teacss/classes` exports the callable types `Merger` and `Reciper`, plus
 `ClassDict`, `ClassValue`, `ClassProp`, `RecipeIntrospection`, and `VariantProps`.
+Replace prior `teacss` runtime imports with this direct package import.
 
 There is no silent preset-only compatibility wrapper. Review exact output at
 old call sites before migration. Custom CSS rules and `@shortcut` generation
@@ -64,10 +64,10 @@ the parent's mode and base styles; explicit `defaults` must preserve that mode.
 ## Deduplicate the runtime owner
 
 Recipe libraries should peer-depend on and externalize `@teacss/classes`.
-`teacss` is a facade over it; two facade copies resolving to one classes module
-can now extend each other's recipes. Two classes copies have separate registries
-and reject cross-copy parents. Keep cross-package extension and `VariantProps`
-tests; copying `.config` cannot create a valid parent.
+The `teacss` development tool no longer re-exports its runtime. Two classes
+copies have separate registries and reject cross-copy parents. Keep
+cross-package extension and `VariantProps` tests; copying `.config` cannot
+create a valid parent.
 
 ## Verify input and sequence boundaries
 

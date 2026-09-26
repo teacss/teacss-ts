@@ -6,10 +6,8 @@
   "scripts": {
     "build": "bun run build.ts"
   },
-  "dependencies": {
-    "teacss": "workspace:*"
-  },
   "devDependencies": {
-    "@teacss/bun": "workspace:*"
+    "@teacss/bun": "workspace:*",
+    "teacss": "workspace:*"
   }
 }

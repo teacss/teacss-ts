@@ -136,7 +136,7 @@ describe("TeaCSS skill", () => {
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
     expect(entries.includes("defineRecipe")).toEqual(false);
     expect(contract.includes("](teacss/SKILL.md)")).toEqual(true);
-    expect(/import \{[^}]*\bcn\b[^}]*\} from "teacss"/.test(index)).toEqual(true);
+    expect(/import \{[^}]*\bcn\b[^}]*\} from "@teacss\/classes"/.test(index)).toEqual(true);
     expect(index.includes("Design decisions:")).toEqual(false);
     expect(contract.includes("Make design decisions")).toEqual(false);
   });
@@ -201,7 +201,7 @@ describe("TeaCSS skill", () => {
     const required = ["`cn`", "`recipe`", "`defaults`", "`variants`", "`defaultVariants`", "`compoundVariants`", "`className`", "`classKeys`", "`extend`", "`VariantProps`", "`ClassProp`", "`RecipeIntrospection`", "`__proto__`", "`toJSON`"];
 
     expect(required.filter((name) => !classes.includes(name))).toEqual([]);
-    expect(classes.includes('from "teacss"')).toEqual(true);
+    expect(classes.includes('from "@teacss/classes"')).toEqual(true);
     expect(classes.includes("`@teacss/classes`")).toEqual(true);
   });
 

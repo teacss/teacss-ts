@@ -48,10 +48,10 @@
       "name": "@example/astro-basic",
       "dependencies": {
         "astro": "catalog:",
-        "teacss": "workspace:*",
       },
       "devDependencies": {
         "@teacss/astro": "workspace:*",
+        "teacss": "workspace:*",
         "typescript": "^7.0.2",
         "vite": "catalog:",
       },
@@ -70,29 +70,24 @@
     },
     "examples/bun-build": {
       "name": "@example/bun-build",
-      "dependencies": {
-        "teacss": "workspace:*",
-      },
       "devDependencies": {
         "@teacss/bun": "workspace:*",
+        "teacss": "workspace:*",
       },
     },
     "examples/cli-standalone": {
       "name": "@example/cli-standalone",
-      "dependencies": {
-        "teacss": "workspace:*",
-      },
       "devDependencies": {
-        "@teacss/cli": "workspace:*",
+        "teacss": "workspace:*",
       },
     },
     "examples/react-next": {
       "name": "@example/react-next",
       "dependencies": {
+        "@teacss/classes": "workspace:*",
         "next": "catalog:",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
-        "teacss": "workspace:*",
       },
       "devDependencies": {
         "@teacss/postcss": "workspace:*",
@@ -100,15 +95,16 @@
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
         "postcss": "catalog:",
+        "teacss": "workspace:*",
         "typescript": "^7.0.2",
       },
     },
     "examples/react-rsbuild": {
       "name": "@example/react-rsbuild",
       "dependencies": {
+        "@teacss/classes": "workspace:*",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
-        "teacss": "workspace:*",
       },
       "devDependencies": {
         "@rsbuild/core": "^2.2.3",
@@ -116,6 +112,7 @@
         "@teacss/rsbuild": "workspace:*",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
+        "teacss": "workspace:*",
         "typescript": "^7.0.2",
       },
     },
@@ -137,14 +134,15 @@
     "examples/react-vite": {
       "name": "@example/react-vite",
       "dependencies": {
+        "@teacss/classes": "workspace:*",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
-        "teacss": "workspace:*",
       },
       "devDependencies": {
         "@teacss/vite": "workspace:*",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
+        "teacss": "workspace:*",
         "typescript": "^7.0.2",
         "vite": "catalog:",
       },
@@ -389,8 +387,11 @@
     "packages-integrations/teacss": {
       "name": "teacss",
       "version": "0.6.0",
+      "bin": {
+        "teacss": "./bin/teacss.mjs",
+      },
       "dependencies": {
-        "@teacss/classes": "workspace:*",
+        "@teacss/cli": "workspace:*",
         "@teacss/core": "workspace:*",
         "@teacss/preset-icons": "workspace:*",
         "@teacss/preset-official": "workspace:*",

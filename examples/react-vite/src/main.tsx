@@ -1,6 +1,6 @@
+import { cn } from "@teacss/classes";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { cn } from "teacss";
 import "virtual:teacss.css";
 import "./app.css";
 
@@ -11,10 +11,10 @@ function App() {
     <main className="demo-shell d:grid place-items:center p:6">
       <section className="demo-card max-w:2c">
         <p className="text:sm font-weight:6x text-color:brand-500">React + Vite</p>
-        <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS from the public meta package</h1>
+        <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS through Vite</h1>
         <p className="m-t:3 line-height:relaxed text-color:slate-850">
           This example imports the Vite integration from <code>@teacss/vite</code>, the generated stylesheet from
-          <code>virtual:teacss.css</code>, and the runtime merger from <code>teacss</code>.
+          <code>virtual:teacss.css</code>, and the runtime merger from <code>@teacss/classes</code>.
         </p>
 
         <div className={cn("m-t:5 rd:3x border-width:1 border-style:solid border-color:slate-500 p:4", expanded && "bg-color:brand-500 text-color:white")}>

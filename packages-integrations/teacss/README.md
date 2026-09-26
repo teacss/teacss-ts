@@ -1,14 +1,15 @@
 # TeaCSS
 
-The application package for TeaCSS.
+The development tool package for TeaCSS.
 
-The root entry exports the official `cn`, `recipe`, `omitAttributes`,
-runtime types, and Standard constant tables. Engine and preset factories are
-available through explicit subpaths.
+It provides the `teacss` command, the `teacss/cli` programmatic API, and
+Standard constant tables at the root. Core and preset factories remain
+available through explicit subpaths. Runtime class helpers live in
+`@teacss/classes`.
 
 ## Install
 
-Install `teacss` as an application dependency and add the adapter for the
+Install `teacss` as a development dependency with the adapter and host for the
 project's build tool:
 
 | Build tool     | Development packages            |
@@ -18,7 +19,21 @@ project's build tool:
 | Rsbuild        | `@teacss/rsbuild @rsbuild/core` |
 | PostCSS        | `@teacss/postcss postcss`       |
 | Bun Build      | `@teacss/bun`                   |
-| Standalone CLI | `@teacss/cli`                   |
+| Standalone CLI | Included with `teacss`        |
+
+For example, `npm install --save-dev teacss @teacss/vite vite` sets up Vite.
+For standalone output, install only `teacss` and run its CLI:
+
+```sh
+npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+```
+
+The independent `@teacss/cli` package remains available for direct installs.
+Both `teacss/cli` and `@teacss/cli` expose the programmatic `build` API:
+
+```ts
+import { build } from "teacss/cli";
+```
 
 Example with Vite:
 
@@ -60,8 +75,15 @@ and does not enable Standard. Preset factories are available from subpaths:
 
 ## Runtime classes
 
+Install `@teacss/classes` as an application dependency to compose class
+strings at runtime:
+
+```sh
+npm install @teacss/classes
+```
+
 ```ts
-import { cn, recipe, type ClassProp, type VariantProps } from "teacss";
+import { cn, recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 cn("p:4 d:flex", "p:8"); // "d:flex p:8"
 
@@ -80,9 +102,9 @@ by prefix without validating values. `recipe` uses string or named-element
 `defaults` for base styles, `variants` for conditional styles, and
 `defaultVariants` for initial selections. It supports compounds and extension
 within the same loaded classes module.
-The runtime functions are direct re-exports from `@teacss/classes`; both entry
-points share identity. The runtime types are `ClassDict`, `ClassValue`, `Merger`,
-`ClassProp`, `RecipeIntrospection`, `Reciper`, and `VariantProps`.
+These functions and their `ClassDict`, `ClassValue`, `Merger`, `ClassProp`,
+`RecipeIntrospection`, `Reciper`, and `VariantProps` types are exported only by
+`@teacss/classes`. The `teacss` root no longer re-exports them.
 
 Custom merger hooks, injected recipe mergers, and preset-only merge entries are
 not supported. See the [migration guide](../../docs/guides/upgrading-classes-fixed-engine.md)

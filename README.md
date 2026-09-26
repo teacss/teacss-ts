@@ -15,11 +15,10 @@ at-rules.
 
 ## Quick start
 
-Install TeaCSS, Vite, and the Vite adapter:
+Install TeaCSS as a development tool with Vite and its adapter:
 
 ```sh
-npm install teacss
-npm install --save-dev vite @teacss/vite
+npm install --save-dev teacss vite @teacss/vite
 ```
 
 Create a CSS entry:
@@ -93,11 +92,15 @@ for its coverage and how to author presentation on top of it.
 
 ## Runtime classes
 
-The `teacss` package exports `cn` for conflict-aware class merging and `recipe`
-for typed component variants:
+Install `@teacss/classes` as an application dependency when components need
+conflict-aware class merging or typed variants:
+
+```sh
+npm install @teacss/classes
+```
 
 ```ts
-import { cn, recipe } from "teacss";
+import { cn, recipe } from "@teacss/classes";
 
 cn("p:2 d:flex", "p:4"); // "d:flex p:4"
 
@@ -108,8 +111,9 @@ const badge = recipe({
 ```
 
 See [Runtime classes](skills/teacss/references/classes.md) for recipes,
-multi-element components, extension, and conflict boundaries. Both `teacss` and
-`@teacss/classes` expose the same fixed Standard + Icons runtime.
+multi-element components, extension, and conflict boundaries. `teacss` provides
+the CLI and development-facing Core and preset exports; runtime class helpers
+come only from `@teacss/classes`.
 
 ## Documentation
 
@@ -127,7 +131,7 @@ multi-element components, extension, and conflict boundaries. Both `teacss` and
 | ------------------------ | ----------------------------------------------------------------- |
 | `packages-engine/`       | Parser, generator, configuration, runtime, and class composition. |
 | `packages-presets/`      | Standard, Official, and Icons vocabularies.                        |
-| `packages-integrations/` | Build adapters, CLI, editor tooling, and the application package. |
+| `packages-integrations/` | Build adapters, CLI, editor tooling, and the development tool package. |
 | `examples/`              | Runnable integration examples.                                    |
 | `stories/`               | Storybook learning and reference pages.                           |
 | `skills/`                | Self-contained guidance published for AI agents.                  |

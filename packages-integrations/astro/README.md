@@ -24,4 +24,4 @@ teacss({
 
 Use `@teacss/vite` directly for non-Astro Vite applications.
 
-Pre-1.0. Install this adapter beside `teacss`.
+Pre-1.0. Install this adapter and `teacss` as development dependencies.

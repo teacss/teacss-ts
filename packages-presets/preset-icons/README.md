@@ -52,7 +52,7 @@ Programmatic integrations can call `preset.api.resolveIcon(name)`.
 
 ## Runtime merging
 
-Import the fixed Standard + Icons merger from `@teacss/classes` or `teacss`:
+Import the fixed Standard + Icons merger from `@teacss/classes`:
 
 ```ts
 import { cn } from "@teacss/classes";

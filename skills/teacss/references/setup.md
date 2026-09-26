@@ -1,15 +1,15 @@
 # Setup
 
-Install `teacss` as an application dependency, plus the build adapter and host
-tool as development dependencies. `teacss` does not install them for you.
+Install `teacss` as a development dependency, plus the build adapter and host
+tool. `teacss` does not install them for you. Add `@teacss/classes` as an
+application dependency only when using `cn` or `recipe` at runtime.
 
 ## Vite
 
 Use the project's package manager; for npm:
 
 ```sh
-npm install teacss
-npm install --save-dev @teacss/vite vite
+npm install --save-dev teacss @teacss/vite vite
 ```
 
 ```ts

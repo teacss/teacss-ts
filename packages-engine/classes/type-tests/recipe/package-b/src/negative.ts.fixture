@@ -12,15 +12,6 @@ import { createRecipeRuntime as privateRecipeRuntime } from "@teacss/classes";
 // @ts-expect-error @teacss/classes does not expose any pre-bound dr reciper.
 import { dr as removedDr } from "@teacss/classes";
 
-// @ts-expect-error teacss does not expose an injectable reciper factory.
-import { createReciper as createReciperFromTeacss } from "teacss";
-
-// @ts-expect-error The previous teacss reciper name was removed in favor of recipe.
-import { defineRecipe as removedTeacssDefineRecipe } from "teacss";
-
-// @ts-expect-error The short teacss reciper name was removed in favor of recipe.
-import { dr as removedTeacssDr } from "teacss";
-
 // @ts-expect-error Recipe is intentionally not a public type export.
 type PublicRecipe = import("@teacss/classes").Recipe;
 
@@ -234,12 +225,9 @@ fixtureReciper({ defaults: { root: "" }, variants: { __proto__: { enabled: {} } 
 // @ts-expect-error Published declarations reject the statically unsafe __proto__ choice spelling.
 fixtureReciper({ defaults: { root: "" }, variants: { state: { __proto__: { root: "" } } } });
 
-void createReciperFromTeacss;
 void removedDr;
 void removedClassesDefineRecipe;
 void removedClassesReciper;
-void removedTeacssDefineRecipe;
-void removedTeacssDr;
 void forgedCarrierProps;
 void (0 as unknown as PublicRecipe);
 void (0 as unknown as PublicReciper);

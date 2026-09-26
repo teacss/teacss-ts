@@ -20,7 +20,7 @@ const introductionSummary = [
   { label: "Audience", value: "Large language models", copy: "Design starts with stable output prediction." },
   { label: "Shape", value: "property:value", copy: "Utilities stay close to ordinary CSS declarations." },
   { label: "Conditions", value: "@ axis", copy: "State, responsive, relation, and selector logic share one model." },
-  { label: "Package", value: "teacss", copy: "Use the root runtime with a separately owned build adapter." },
+  { label: "Tool", value: "teacss", copy: "Use the CLI and add a build adapter for your host." },
 ] as const;
 
 export function Introduce() {
@@ -58,7 +58,9 @@ export function Introduce() {
       </GuideStep>
 
       <GuideStep n={3} title="Install the skill and package">
-        <GuideParagraph>The optional TeaCSS skill gives Codex compact, agent-facing instructions. The root package gives applications the runtime and official presets; install the separately owned build adapter the application uses.</GuideParagraph>
+        <GuideParagraph>
+          The optional TeaCSS skill gives Codex compact, agent-facing instructions. Install the <code>teacss</code> development tool and the build adapter your application uses. Install <code>@teacss/classes</code> separately if components use runtime class helpers.
+        </GuideParagraph>
         <GuideSplit>
           <GuideStack>
             <GuideSectionLabel>Codex skill</GuideSectionLabel>
@@ -66,15 +68,15 @@ export function Introduce() {
             <GuideNote>Restart Codex after installing the skill.</GuideNote>
           </GuideStack>
           <GuideStack>
-            <GuideSectionLabel>Application package</GuideSectionLabel>
-            <GuideCode>{"bun add teacss\nbun add -d @teacss/vite vite"}</GuideCode>
+            <GuideSectionLabel>Development packages</GuideSectionLabel>
+            <GuideCode>{"bun add -d teacss @teacss/vite vite"}</GuideCode>
           </GuideStack>
         </GuideSplit>
       </GuideStep>
 
       <GuideStep n={4} title="Wire the CSS entry">
         <GuideParagraph>
-          Use the root application package with a direct <code>@teacss/*</code> build adapter, create a TeaCSS CSS entry, and import the generated virtual stylesheet once from your app entry.
+          Use a direct <code>@teacss/*</code> build adapter with the <code>teacss</code> development tool, create a TeaCSS CSS entry, and import the generated virtual stylesheet once from your app entry.
         </GuideParagraph>
         <GuideSplit>
           <GuideStack>

@@ -14,18 +14,6 @@ const PUBLISHED_PACKAGES = [
     source: join(ROOT, "packages-engine/classes"),
     target: "@teacss/classes",
   },
-  {
-    source: join(ROOT, "packages-presets/preset-standard"),
-    target: "@teacss/preset-standard",
-  },
-  {
-    source: join(ROOT, "packages-presets/preset-icons"),
-    target: "@teacss/preset-icons",
-  },
-  {
-    source: join(ROOT, "packages-integrations/teacss"),
-    target: "teacss",
-  },
 ];
 
 function fail(message) {
@@ -95,7 +83,7 @@ function assertNoSourcePaths(packageRoot) {
 function assertPackageAPeers(packageRoot) {
   const manifest = readJson(join(packageRoot, "package.json"));
   const peers = Object.keys(manifest.peerDependencies ?? {}).sort();
-  const expected = ["@teacss/classes", "teacss"];
+  const expected = ["@teacss/classes"];
   if (JSON.stringify(peers) !== JSON.stringify(expected)) {
     fail(`package A peer dependencies must equal ${expected.join(", ")}, received ${peers.join(", ")}`);
   }
@@ -104,8 +92,8 @@ function assertPackageAPeers(packageRoot) {
 
 function assertBareImports(packageRoot) {
   const javascript = readFileSync(join(packageRoot, "dist/index.js"), "utf8");
-  if (!/(?:from\s*|import\s*)["']teacss["']/.test(javascript)) fail("package A output must retain a bare teacss import");
   if (!/(?:from\s*|import\s*)["']@teacss\/classes["']/.test(javascript)) fail("package A output must retain a bare @teacss/classes import");
+  if (/(?:from\s*|import\s*)["']teacss["']/.test(javascript)) fail("package A output must not import the teacss developer package");
 }
 
 function assertNamedReciper(packageRoot) {
@@ -132,7 +120,7 @@ function packageInstances(root, packageName, found = []) {
 function assertSingletonPeers(temporaryRoot, packageA, packageB) {
   if (existsSync(join(packageA, "node_modules"))) fail("package A must not contain a nested node_modules");
   if (existsSync(join(packageB, "node_modules"))) fail("package B must not contain a nested node_modules");
-  for (const packageName of ["@teacss/classes", "teacss"]) {
+  for (const packageName of ["@teacss/classes"]) {
     const instances = packageInstances(temporaryRoot, packageName);
     if (instances.length !== 1) {
       fail(`temporary consumer must contain exactly one ${packageName} instance, received ${instances.length}`);
@@ -163,7 +151,7 @@ function assertDuplicateRuntimeBoundary(temporaryRoot, packageA) {
     copyPublishedPackage(published.source, join(nestedNodeModules, published.target));
   }
 
-  for (const name of ["@teacss/classes", "teacss"]) {
+  for (const name of ["@teacss/classes"]) {
     const instances = packageInstances(duplicateRoot, name);
     if (instances.length !== 2) fail(`duplicate declaration topology must contain two physical ${name} instances, received ${instances.length}`);
   }

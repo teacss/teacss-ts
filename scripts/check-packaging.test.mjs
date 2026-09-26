@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors } from "./check-packaging.mjs";
+import { deprecatedAliasDeclarationError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors, teacssToolBoundaryErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires every public workspace package to have a built dist directory", () => {
@@ -50,7 +50,17 @@ describe("packaging policy", () => {
     ]);
     expect(retiredMergeExportErrors({ name: "@teacss/preset-icons", peerDependencies: { "@teacss/classes": "*" } })).toEqual(["@teacss/preset-icons: peerDependencies must not depend on the classes runtime"]);
     expect(retiredMergeExportErrors({ name: "@teacss/preset-standard", devDependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
-    expect(retiredMergeExportErrors({ name: "teacss", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual([]);
+  });
+
+  it("keeps teacss as a CLI facade without a Classes dependency", () => {
+    expect(teacssToolBoundaryErrors({ name: "@teacss/cli" })).toEqual([]);
+    expect(teacssToolBoundaryErrors({ name: "teacss", dependencies: { "@teacss/cli": "workspace:*" }, bin: { teacss: "./bin/teacss.mjs" }, exports: { "./cli": "./dist/cli.js" } })).toEqual([]);
+    expect(teacssToolBoundaryErrors({ name: "teacss", dependencies: { "@teacss/classes": "workspace:*" } })).toEqual([
+      "teacss: dependencies must not include @teacss/classes",
+      "teacss: dependencies must include @teacss/cli",
+      "teacss: bin.teacss must point to ./bin/teacss.mjs",
+      "teacss: ./cli must export ./dist/cli.js",
+    ]);
   });
 
   it("requires Bun tarballs to replace workspace and catalog protocols exactly", () => {
@@ -105,18 +115,9 @@ describe("packaging policy", () => {
   it("applies independent raw and gzip budgets to each configured runtime graph", () => {
     const results = [
       { label: "@teacss/classes", reachableRawBytes: 32_001, reachableGzipBytes: 10_000 },
-      { label: "teacss", reachableRawBytes: 120_000, reachableGzipBytes: 37_792 },
       { label: "@teacss/unbudgeted", reachableRawBytes: 999_999, reachableGzipBytes: 999_999 },
     ];
 
-    expect(
-      runtimeGraphBudgetErrors(
-        results,
-        new Map([
-          ["@teacss/classes", { raw: 32_000, gzip: 10_500 }],
-          ["teacss", { raw: 125_713, gzip: 37_791 }],
-        ]),
-      ),
-    ).toEqual(["@teacss/classes: deduplicated runtime graph is 32001 raw bytes (baseline budget: 32000)", "teacss: deduplicated runtime graph is 37792 gzip bytes (baseline budget: 37791)"]);
+    expect(runtimeGraphBudgetErrors(results, new Map([["@teacss/classes", { raw: 32_000, gzip: 10_500 }]]))).toEqual(["@teacss/classes: deduplicated runtime graph is 32001 raw bytes (baseline budget: 32000)"]);
   });
 });

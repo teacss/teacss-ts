@@ -1,7 +1,7 @@
 "use client";
 
+import { cn } from "@teacss/classes";
 import { useState } from "react";
-import { cn } from "teacss";
 
 export default function Page() {
   const [expanded, setExpanded] = useState(false);
@@ -12,7 +12,7 @@ export default function Page() {
         <p className="text:sm font-weight:6x text-color:brand-500">React + Next.js</p>
         <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS from the PostCSS adapter</h1>
         <p className="m-t:3 line-height:relaxed text-color:slate-850">
-          This example processes the CSS entry with <code>@teacss/postcss</code> inside the Next.js PostCSS pipeline and imports the runtime merger from <code>teacss</code>.
+          This example processes the CSS entry with <code>@teacss/postcss</code> inside the Next.js PostCSS pipeline and imports the runtime merger from <code>@teacss/classes</code>.
         </p>
 
         <div className={cn("m-t:5 rd:3x border-width:1 border-style:solid border-color:slate-500 p:4", expanded && "bg-color:brand-500 text-color:white")}>

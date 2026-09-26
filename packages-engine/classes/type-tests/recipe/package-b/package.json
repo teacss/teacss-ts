@@ -5,7 +5,6 @@
   "type": "module",
   "dependencies": {
     "@teacss-fixture/recipe-library": "1.0.0",
-    "@teacss/classes": "*",
-    "teacss": "*"
+    "@teacss/classes": "*"
   }
 }

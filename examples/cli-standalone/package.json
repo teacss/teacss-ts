@@ -6,10 +6,7 @@
   "scripts": {
     "build": "teacss \"src/**/*.html\" --out-file dist/tea.css --no-preflights"
   },
-  "dependencies": {
-    "teacss": "workspace:*"
-  },
   "devDependencies": {
-    "@teacss/cli": "workspace:*"
+    "teacss": "workspace:*"
   }
 }

@@ -1,5 +1,4 @@
 import { cn, type Reciper, recipe, type VariantProps } from "@teacss/classes";
-import { type VariantProps as NormalVariantProps, recipe as normalRecipe } from "teacss";
 
 type Equal<Left, Right> = (<Value>() => Value extends Left ? 1 : 2) extends <Value>() => Value extends Right ? 1 : 2 ? true : false;
 type Assert<Condition extends true> = Condition;
@@ -7,7 +6,7 @@ type Assert<Condition extends true> = Condition;
 const fixtureReciper: Reciper = recipe;
 
 function assertSourceEntryInference() {
-  const normal = normalRecipe({
+  const normal = recipe({
     defaults: {
       root: "",
       icon: "",
@@ -62,7 +61,7 @@ function assertSourceEntryInference() {
   // @ts-expect-error Public style resolvers reject callable props.
   normal().icon(callablePartProps);
 
-  type NormalKeys = Assert<Equal<keyof NormalVariantProps<typeof normal>, "tone">>;
+  type NormalKeys = Assert<Equal<keyof VariantProps<typeof normal>, "tone">>;
   type GeneratedKeys = Assert<Equal<keyof VariantProps<typeof generated>, "active">>;
   type SharedKeys = Assert<Equal<keyof VariantProps<typeof shared>, "size">>;
   void (0 as unknown as NormalKeys);

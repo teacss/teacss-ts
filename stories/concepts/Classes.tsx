@@ -1,8 +1,8 @@
 // concepts/classes - guide and interactive examples for TeaCSS class composition.
 
+import { cn, recipe } from "@teacss/classes";
 import { GuideCode, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideStep, GuideStrong, GuideSummary, GuideW3cLink } from "@teacss/storybooks/standard/GuideDocs";
 import { useState } from "react";
-import { cn, recipe } from "teacss";
 
 type CnDemoOptions = {
   active: boolean;
@@ -142,7 +142,7 @@ const featuredActionRecipe = recipe({
 });
 
 const classesSummary = [
-  { label: "Import", value: "teacss", copy: "Use the fixed Standard and Icons merger." },
+  { label: "Import", value: "@teacss/classes", copy: "Use the fixed Standard and Icons merger." },
   { label: "Inputs", value: "class values", copy: "Strings, nested arrays, objects, and falsy branches." },
   { label: "Resolution", value: "semantic", copy: "Conditions, importance, and declaration footprints decide conflicts." },
   { label: "Output", value: "string", copy: "Assign the surviving tokens to className." },
@@ -155,7 +155,7 @@ const recipeSummary = [
   { label: "Caller classes", value: "className", copy: "Pass them to a single call or one named resolver." },
 ] as const;
 
-const basicCnExample = `import { cn } from "teacss";
+const basicCnExample = `import { cn } from "@teacss/classes";
 
 cn("d:flex p:2", "p:4");
 // "d:flex p:4"`;
@@ -215,7 +215,7 @@ const exampleCardClassName = "box-sizing:border-box d:grid align-content:start g
 const exampleLabelClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
 const exampleNoteClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
 
-const singleRecipeExample = `import { recipe } from "teacss";
+const singleRecipeExample = `import { recipe } from "@teacss/classes";
 
 const badge = recipe({
   defaults: "d:inline-flex rd:9999px p-x:2x",
@@ -285,7 +285,7 @@ noticeClasses.icon(); // keeps the captured compact: false selection`;
 const componentPropsExample = `import {
   type ClassProp,
   type VariantProps,
-} from "teacss";
+} from "@teacss/classes";
 
 type NoticeProps =
   VariantProps<typeof notice> & ClassProp;
@@ -311,11 +311,10 @@ const featuredAction = recipe({
   },
 });`;
 
-const recipeEntryExample = `import { recipe } from "teacss";
-import { recipe as sharedRecipe } from "@teacss/classes";
+const recipeEntryExample = `import { recipe } from "@teacss/classes";
 
 const base = recipe({ defaults: "p:2" });
-const child = sharedRecipe({ extend: base, defaults: "p:4" });
+const child = recipe({ extend: base, defaults: "p:4" });
 child(); // "p:4"`;
 
 export function Classes() {
@@ -343,7 +342,7 @@ export function Classes() {
       <GuideHeader eyebrow="concepts / classes" title="classes">
         <GuideLead>
           <GuideStrong>cn</GuideStrong> merges conditional TeaCSS class values, while <GuideStrong>recipe</GuideStrong> turns typed component choices into one class string or a named resolver set. Both APIs return ordinary values for the{" "}
-          <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>, and the normal <GuideStrong>teacss</GuideStrong> entry resolves conflicts with the standard and official icon vocabularies.
+          <GuideW3cLink href="https://www.w3.org/TR/selectors-4/#class-html">class selector</GuideW3cLink>. Import both APIs directly from <GuideStrong>@teacss/classes</GuideStrong> for the fixed Standard and Icons conflict rules.
         </GuideLead>
       </GuideHeader>
 
@@ -497,7 +496,7 @@ export function Classes() {
         </div>
         <GuideCode language="ts">{recipeEntryExample}</GuideCode>
         <GuideNote>
-          Both entry points export the same <code>recipe</code>. Recipe libraries should share and externalize <code>@teacss/classes</code> so their parents remain extendable.
+          Recipe libraries should peer-depend on and externalize <code>@teacss/classes</code> so their parents and children resolve through one loaded module.
         </GuideNote>
       </GuideStep>
     </GuidePage>

@@ -30,7 +30,7 @@ const setupSummary = [
     value: "teacss",
     copy: (
       <>
-        Runtime <code>cn</code> and official presets; build adapters are separate packages.
+        CLI and development-facing preset exports; runtime helpers live in <code>@teacss/classes</code>.
       </>
     ),
   },
@@ -68,23 +68,26 @@ export function Using() {
 
       <GuideStep n={1} title="Install the package" first>
         <GuideParagraph>
-          Install <code>teacss</code> for the application runtime, then add the separate adapter and host used by the build. Each build adapter is owned and imported through its direct <code>@teacss/*</code> package.
+          Install <code>teacss</code> as a development tool with the adapter and host used by the build. Add <code>@teacss/classes</code> as an application dependency when components use <code>cn</code> or <code>recipe</code>. Each build adapter is owned and imported through its direct <code>@teacss/*</code> package.
         </GuideParagraph>
         <GuideChoiceGrid>
           <GuideChoice
-            title="Application package"
+            title="Development tool and Vite"
             copy={
               <>
-                Includes the runtime <code>cn</code> helper and official presets. This Vite example installs the independently owned <code>@teacss/vite</code> adapter.
+                Includes the CLI and development-facing preset exports. This Vite example installs the independently owned <code>@teacss/vite</code> adapter.
               </>
             }
           >
-            <GuideCode language="shell">{`bun add teacss\nbun add -d @teacss/vite vite`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d teacss @teacss/vite vite`}</GuideCode>
           </GuideChoice>
           <GuideChoice title="Standalone CSS output" ariaLabel="Standalone CLI" copy="Use this path for a watched CSS file, design-system package, or no-bundler workflow.">
-            <GuideCode language="shell">{`bun add -d @teacss/cli\nbun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
+            <GuideCode language="shell">{`bun add -d teacss\nbun run teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
           </GuideChoice>
         </GuideChoiceGrid>
+        <GuideNote>
+          For runtime class composition, install <code>@teacss/classes</code> separately and import helpers from that package. The independent <code>@teacss/cli</code> package remains available.
+        </GuideNote>
       </GuideStep>
 
       <GuideStep n={2} title="Declare the CSS entry">
@@ -164,7 +167,7 @@ export function Using() {
             <code>bg-color:red-600@hover@md</code> means hover and the md breakpoint must both be true.
           </GuideCard>
           <GuideCard title="Runtime classes">
-            Use <code>cn("p:4", active && "bg-color:red-500")</code> when a component needs conditional class strings.
+            Import <code>cn</code> from <code>@teacss/classes</code> when a component needs conditional class strings.
           </GuideCard>
         </GuideGrid>
         <GuideNote>

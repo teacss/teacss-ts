@@ -9,9 +9,9 @@
     "preview": "rsbuild preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@teacss/classes": "workspace:*",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "teacss": "workspace:*"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@rsbuild/core": "^2.2.3",
@@ -19,6 +19,7 @@
     "@teacss/rsbuild": "workspace:*",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "teacss": "workspace:*",
     "typescript": "^7.0.2"
   }
 }

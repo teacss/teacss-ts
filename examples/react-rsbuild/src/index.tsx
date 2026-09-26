@@ -1,6 +1,6 @@
+import { cn } from "@teacss/classes";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { cn } from "teacss";
 import "./index.css";
 import "./app.css";
 

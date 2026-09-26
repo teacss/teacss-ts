@@ -13,13 +13,13 @@ export type { ClassValue, Merger, Reciper, ClassProp, VariantProps } from "@teac
 ```
 
 `@teacss/classes` owns fixed Standard + Icons merging and the recipe registry.
-`teacss` re-exports the same function objects. Recipe extension requires one
-loaded classes module; two physical copies cannot share parents. There is no
-global registry or external merger injection.
+The `teacss` development tool does not re-export it. Recipe extension requires
+one loaded classes module; two physical copies cannot share parents. There is
+no global registry or external merger injection.
 
 Peer-depend on and externalize `@teacss/classes` in extendable recipe libraries,
-even when the application imports `teacss`. `VariantProps` is type-only;
-`Merger` and `Reciper` are callable type contracts.
+and install it directly in applications. `VariantProps` is type-only; `Merger`
+and `Reciper` are callable type contracts.
 
 Custom presets and shortcuts affect generation, not the fixed merge policy.
 See [class merging](classes.md) before composing application-specific conflicts;

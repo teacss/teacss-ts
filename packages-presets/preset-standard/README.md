@@ -218,7 +218,8 @@ cn("p:2@lang-en", "p:4@lang-en"); // "p:4@lang-en"
 cn("p:2@lang-ZH", "p:4@lang-zh"); // "p:4@lang-zh"
 ```
 
-`cn` uses fixed Standard and Icons rules. `teacss` re-exports the same function.
+`cn` uses fixed Standard and Icons rules. Install and import `@teacss/classes`
+directly for runtime class composition.
 Merge uses prefix shape and ordered conditions, ignoring ASCII language-tag
 case while preserving each winning token's spelling. It does not validate values
 or condition support: malformed suffixes can merge but emit no CSS.

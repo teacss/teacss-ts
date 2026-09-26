@@ -53,7 +53,7 @@ document.documentElement.lang = resolveLanguage("zh-cn"); // zh-CN
 ## Button
 
 ```ts
-import { recipe, type ClassProp, type VariantProps } from "teacss";
+import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 export const button = recipe({
   defaults: [

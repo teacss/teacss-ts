@@ -5,11 +5,10 @@ selectors, and responsive conditions follow the utility with `@`.
 
 ## Quick start
 
-For Vite, install the application package, adapter, and host tool:
+For Vite, install the development tool, adapter, and host tool:
 
 ```sh
-npm install teacss
-npm install --save-dev @teacss/vite vite
+npm install --save-dev teacss @teacss/vite vite
 ```
 
 Register the plugin in `vite.config.ts`:
@@ -77,8 +76,14 @@ and [theme configuration](teacss/references/setup.md#role-palettes-and-mode-regi
 
 ## Runtime classes
 
+Install the separate runtime package when components need class composition:
+
+```sh
+npm install @teacss/classes
+```
+
 ```ts
-import { cn, recipe } from "teacss";
+import { cn, recipe } from "@teacss/classes";
 
 cn("p:2", "p:4"); // "p:4"
 

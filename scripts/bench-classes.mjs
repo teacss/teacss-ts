@@ -142,13 +142,13 @@ async function bundle(directory, label, source, privateSource = false) {
   return { path: destination, url: pathToFileURL(destination).href, bytes: bytes.byteLength, gzip: gzipSync(bytes, { level: 9 }).byteLength, sha256: hash(bytes) };
 }
 
-async function publicBundles(directory, prefix) {
+async function publicBundles(directory, prefix, packageName) {
   return {
-    cn: await bundle(directory, `${prefix}-cn`, 'export { cn } from "teacss";'),
-    both: await bundle(directory, `${prefix}-cn-recipe`, 'export { cn, recipe } from "teacss";'),
+    cn: await bundle(directory, `${prefix}-cn`, `export { cn } from ${JSON.stringify(packageName)};`),
+    both: await bundle(directory, `${prefix}-cn-recipe`, `export { cn, recipe } from ${JSON.stringify(packageName)};`),
   };
 }
-const baselineBundles = await publicBundles(baselineRoot, "baseline");
+const baselineBundles = await publicBundles(baselineRoot, "baseline", "teacss");
 const baselineOff = await bundle(
   baselineRoot,
   "baseline-all-off",
@@ -259,7 +259,7 @@ const currentBundles = selfBaseline
         cn: await bundle(root, "current-cn", `export { cn } from ${JSON.stringify(resolve(root, sourceCandidate))};`, true),
         both: await bundle(root, "current-cn-recipe", `export { cn } from ${JSON.stringify(resolve(root, sourceCandidate))}; export { recipe } from ${JSON.stringify(join(root, "packages-engine/classes/src/recipe.ts"))};`, true),
       }
-    : await publicBundles(root, "current");
+    : await publicBundles(root, "current", "@teacss/classes");
 report.artifacts.current = currentBundles;
 report.source.current = selfBaseline ? baselineScope : countScope(root, scopeManifest.currentScope);
 report.source.development = {
