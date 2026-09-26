@@ -24,7 +24,7 @@ npm install --save-dev teacss vite @teacss/vite
 Create a CSS entry:
 
 ```css
-@presets "standard";
+@presets "standard,official,icons";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -59,7 +59,7 @@ See the [syntax](skills/teacss/references/syntax.md),
 [Standard preset](skills/teacss/references/standard.md) references for the full
 language contract.
 
-## Optional presets
+## Presets
 
 | Preset      | Purpose                                                     |
 | ----------- | ----------------------------------------------------------- |
@@ -67,10 +67,10 @@ language contract.
 | `official`  | Official structural components such as `card` and `hstack`. |
 | `icons`     | Icon utilities backed by bundled or configured collections. |
 
-Enable only what the project uses:
+The recommended starting set includes all three. Remove any the project does not use:
 
 ```css
-@presets "standard,official";
+@presets "standard,official,icons";
 ```
 
 Official does not enable Standard automatically.

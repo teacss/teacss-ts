@@ -2,10 +2,10 @@
 
 ## Structural shortcuts
 
-Official supplies structure; enable Standard for utilities, scales and preflight:
+The recommended entry enables Standard utilities, Official structure, and Icons:
 
 ```css
-@presets "standard,official";
+@presets "standard,official,icons";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -172,7 +172,8 @@ typography, and text wrapping.
 
 ## Icons
 
-Add `@presets "icons";` to enable bundled offline collections `brands`
+The recommended entry already enables Icons. For a smaller existing entry, add
+`@presets "icons";` to enable bundled offline collections `brands`
 (Boxicons Brands), `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins).
 Other collections need `presetIcons({ collections })` data.
 

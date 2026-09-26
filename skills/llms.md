@@ -2,7 +2,9 @@
 
 TeaCSS is an atomic CSS toolkit. Write `property:value` utilities with trailing
 conditions, such as `p:4@hover`. Bare names are reserved for registered shortcuts.
-Configuration lives in the CSS entry; presets are explicit. Components use the
+Configuration lives in the CSS entry; start with
+`@presets "standard,official,icons";` and remove unneeded presets explicitly.
+Presets are never implicit. Components use the
 seven numbered role colors directly; configure palette choices centrally.
 
 Start with the [TeaCSS skill](teacss/SKILL.md) for core rules and task routing,

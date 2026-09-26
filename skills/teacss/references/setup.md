@@ -24,7 +24,7 @@ export default defineConfig({
 Create `index.css` at the project root:
 
 ```css
-@presets "standard";
+@presets "standard,official,icons";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -49,7 +49,7 @@ For Astro, Rsbuild, Bun Build, PostCSS, Next.js, or CLI, see
 Select presets, sources and theme values in the entry:
 
 ```css
-@presets "standard,icons";
+@presets "standard,official,icons";
 @source "./src/**/*.{ts,tsx,html}";
 @source "!./src/**/*.test.tsx";
 @primary "gray,blue";
@@ -58,7 +58,8 @@ Select presets, sources and theme values in the entry:
 @teacss;
 ```
 
-- `@presets "standard,official"` selects vocabulary in list order; none is implicit.
+- `@presets "standard,official,icons"` is the recommended starting set and
+  selects vocabulary in list order; none is implicit.
   Quoted, comma-separated lists are trimmed; repeats append. Relative imports
   resolve from their CSS file. Empty items, escaped commas, missing semicolons,
   nesting and `@preset` are errors; comma paths need a wrapper.
@@ -124,7 +125,7 @@ Use the [seven roles and steps](standard.md#colors) for component colors.
 CSS lists enable selectable physical palettes without changing defaults:
 
 ```css
-@presets "standard,official";
+@presets "standard,official,icons";
 @primary "gray,gold,red,blue";
 @neutral "sage,slate";
 @focused "gray,blue";
