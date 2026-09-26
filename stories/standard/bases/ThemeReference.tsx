@@ -6,7 +6,7 @@ const definition = `@presets "standard";
   --radius-4x: 0.75rem;
 }
 @custom dark { --color-brand-500: #2dd4bf; }
-@primary "gold,red,blue";
+@primary "gray,gold,red,blue";
 @teacss;`;
 
 export function ThemeReference() {

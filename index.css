@@ -1,6 +1,6 @@
 /* TeaCSS entry — @presets / @source / @teacss are TeaCSS directives, consumed by the @teacss/rsbuild plugin (excluded from biome in biome.json). */
 @presets "standard,official";
-@primary "gold,red,blue";
+@primary "gray,gold,red,blue";
 @neutral "sage,gray,slate";
 @focused "gray,blue";
 @success "jade,green";

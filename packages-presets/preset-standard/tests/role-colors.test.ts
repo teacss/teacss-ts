@@ -46,7 +46,8 @@ test("role output puts state colors after primary and neutral", async () => {
 test("on-demand selection follows default and configured dependencies without consuming unused roles", async () => {
   const gen = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })], theme: { rolePalettes: { primary: ["red", "blue"], success: ["orange"] }, semanticColors: { surface: "var(--color-primary-150)" } } });
   const { css } = await gen.generate("bg-color:$color-surface", { minify: true });
-  for (const name of ["primary", "gold", "red", "blue"]) expect(css).toContain(`--color-${name}-150:`);
+  for (const name of ["primary", "gray", "red", "blue"]) expect(css).toContain(`--color-${name}-150:`);
+  expect(css).not.toContain("--color-gold-150:");
   expect(css).not.toContain("--color-primary-900:");
   expect(css).not.toContain("--color-orange-150:");
   expect(css).toContain('[data-css-primary="red"]');

@@ -326,7 +326,7 @@ accepted names and values.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Standard provides seven 12-step roles: primary → gold, neutral → sage,
+Standard provides seven 12-step roles: primary → gray, neutral → sage,
 focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
 `bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
 semantic defaults; enable Official or define application semantics with `@custom`.
@@ -344,7 +344,7 @@ Declare selectable physical palettes in the CSS entry:
 
 ```css
 @presets "standard,official";
-@primary "gold,red,blue";
+@primary "gray,gold,red,blue";
 @neutral "sage,slate";
 @focused "gray,blue";
 @success "jade,green";
@@ -364,11 +364,11 @@ earlier arrays per role, and `[]` clears that role. It is global configuration,
 not a scale or a mode field. No DOM scanning is involved.
 
 ```html
-<html data-css-primary="gold" data-css-neutral="sage" data-css-mode="dark">
+<html data-css-primary="gray" data-css-neutral="sage" data-css-mode="dark">
   <body>
     <section data-css-primary="red" data-css-mode="light">
       <p>Red / sage / light</p>
-      <article data-css-neutral="slate">Gold / slate / dark</article>
+      <article data-css-neutral="slate">Gray / slate / dark</article>
     </section>
   </body>
 </html>

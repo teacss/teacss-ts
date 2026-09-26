@@ -49,7 +49,7 @@ test("Official owns exactly forty-four semantic uses and keeps role defaults ind
     if (name !== "backdrop") expect(value).toMatch(/^var\(--color-(primary|neutral|success|warning|failure|general|focused)-[0-9]+\)$/);
   }
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as never, presetOfficial()] });
-  expect((generator.config.theme as Theme).colors?.primary?.["150"]).toBe("var(--color-gold-150)");
+  expect((generator.config.theme as Theme).colors?.primary?.["150"]).toBe("var(--color-gray-150)");
   expect((generator.config.theme as Theme).colors?.neutral?.["150"]).toBe("var(--color-sage-150)");
 });
 

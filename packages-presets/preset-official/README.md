@@ -7,7 +7,7 @@ and theme preflight. Use `bg-color:$color-neutral-background` for panels.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Primary defaults to gold; neutral defaults to sage. State colors follow them:
+Primary defaults to gray; neutral defaults to sage. State colors follow them:
 focused (follows neutral), success (jade), warning (amber), failure (red),
 and general (blue). Standard owns their 12-step scales; Official owns 44 semantic defaults built from them.
 For solid buttons pair `$color-primary-solid` with `$color-primary-solid-foreground`;

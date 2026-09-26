@@ -81,7 +81,7 @@ for components, imports, and options.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Standard provides seven 12-step roles: primary (gold), neutral (sage), focused
+Standard provides seven 12-step roles: primary (gray), neutral (sage), focused
 (follows neutral), success (jade), warning (amber), failure (red), and general (blue). Declare selectable
 schemes with `@primary "red,blue";`, then switch using `data-css-primary="red"`.
 Use `bg-color:primary-150` directly, or Official's paired semantic variables.

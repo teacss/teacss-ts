@@ -37,14 +37,14 @@ file. Items are trimmed literal module names; empty items, trailing/escaped comm
 nested directives and missing semicolons fail. A module path containing a comma
 needs a wrapper module. CLI `--preset` and programmatic `presets` are unchanged.
 
-Standard now owns seven 12-step roles: primary → gold, neutral → sage, focused → neutral,
+Standard now owns seven 12-step roles: primary → gray, neutral → sage, focused → neutral,
 success → jade, warning → amber, failure → red, general → blue. It no longer supplies semantic
 background/foreground/border/emphasis defaults. Enable Official for semantics or
 supply your own; `$color-*` syntax still works with application variables.
 
 ```css
 @presets "standard,official";
-@primary "gold,red,blue";
+@primary "gray,gold,red,blue";
 @neutral "sage,slate";
 @focused "gray,blue";
 @success "jade,green";
@@ -146,11 +146,11 @@ all eight dimensions. Each selects its own value, then root HTML, then the
 configured default. Intermediate regions do not fill omitted dimensions.
 
 ```html
-<html data-css-primary="gold" data-css-mode="dark">
+<html data-css-primary="gray" data-css-mode="dark">
   <body>
     <section data-css-primary="red" data-css-mode="light">
       <p>Red / light</p>
-      <article data-css-neutral="slate">Gold / dark / slate</article>
+      <article data-css-neutral="slate">Gray / dark / slate</article>
     </section>
   </body>
 </html>

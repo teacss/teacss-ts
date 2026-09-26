@@ -3,7 +3,7 @@ import { useState } from "react";
 import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "../../../packages-presets/preset-standard/src/themes/roles";
 
 const entry = `@presets "standard";
-@primary "gold,red,blue";
+@primary "gray,gold,red,blue";
 @neutral "sage,slate";
 @focused "gray,blue";
 @success "jade,green";
@@ -19,7 +19,7 @@ export function RoleColorsReference() {
   return (
     <DemoCanvas
       title="role-colors"
-      intro="Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state. Primary defaults to gold, neutral to sage, and focused follows neutral. All roles have the same twelve steps as the physical palettes."
+      intro="Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state. Primary defaults to gray, neutral to sage, and focused follows neutral. All roles have the same twelve steps as the physical palettes."
       examplesNote="Change attributes at runtime without changing classes or rebuilding CSS; every selectable series must be declared in the entry."
     >
       <pre className="m:0 p:4 font-family:mono font-size:2x white-space:pre-wrap">
@@ -29,7 +29,8 @@ export function RoleColorsReference() {
         <label>
           Primary{" "}
           <select value={primary} onChange={(event) => setPrimary(event.target.value)}>
-            <option value="">Default gold</option>
+            <option value="">Default gray</option>
+            <option>gray</option>
             <option>gold</option>
             <option>red</option>
             <option>blue</option>
@@ -56,7 +57,7 @@ export function RoleColorsReference() {
         {(["light", "dark"] as const).map((mode) => (
           <section key={mode} data-css-mode={mode} data-css-primary={primary} data-css-neutral={neutral} data-css-focused={focused} className="p:4 bg-color:neutral-100 text-color:neutral-950">
             <h3>
-              {mode} · primary {primary || "gold"} / neutral {neutral || "sage"}
+              {mode} · primary {primary || "gray"} / neutral {neutral || "sage"}
             </h3>
             <button type="button" className="p:3 bg-color:primary-900 text-color:primary-100 bg-color:primary-950@hover outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible">
               Primary action

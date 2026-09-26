@@ -31,7 +31,7 @@ Install the complete preset: copying `shortcuts` alone loses required prose rule
   static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
   and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
 - Official owns 44 semantic defaults, built from Standard's seven role scales.
-  Primary defaults to gold and neutral to sage. Panels use
+  Primary defaults to gray and neutral to sage. Panels use
   `$color-neutral-background` / `$color-neutral-foreground`; solid buttons use
   `$color-primary-solid` / `$color-primary-solid-foreground`. `$color-primary`
   is emphasized text. Statuses are success, warning, failure and general.
