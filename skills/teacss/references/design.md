@@ -1,20 +1,17 @@
 # Implement Design Decisions
 
-Translate interface decisions into TeaCSS using the project's tokens and
-interaction model. These examples use Standard defaults; they are starting
-points, not a required visual style. See [Standard](standard.md#values) for
-units/scales and [component patterns](patterns.md) for complete examples.
+Use the project's interaction model and existing TeaCSS tokens. See
+[Standard scales](standard.md#values) and [component patterns](patterns.md).
 
 ## Color
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
-Use primary for emphasis, neutral for surfaces and structure, then focused,
-success, warning, failure and general for state. Focused follows neutral unless
-a configured focused palette is selected.
 
-Use [semantic colors](standard.md#colors) and verify rendered contrast.
-Standard palette variables adapt to mode; do not invert step numbers with
-`@dark`. Custom families need both `@custom` and `@custom dark` values.
+Use the seven role scales or existing Official semantics in components. Define
+no component color tokens and use no raw colors. Select physical palettes
+centrally and switch root `data-css-<role>` attributes; local selections override
+the site. Focused defaults to neutral. Follow the [palette bands](standard.md#choosing-a-step),
+keep steps unchanged across modes, and verify contrast.
 
 | Role | Example |
 | --- | --- |
@@ -23,11 +20,11 @@ Standard palette variables adapt to mode; do not invert step numbers with
 | Control | `bg-color:neutral-200 border-color:neutral-600` |
 | Secondary text | `text-color:neutral-900` |
 | Interactive fill | `bg-color:neutral-200 bg-color:neutral-300@hover bg-color:neutral-400@active` |
-| Status | `bg-color:red-200 text-color:red-950`, plus text that names the status. |
-| Scrim | `bg-color:black/50`; literal colors do not flip with mode. |
+| Status | `bg-color:failure-200 text-color:failure-950`, plus text that names the status. |
+| Scrim | `bg-color:$color-backdrop` with Official enabled. |
 
-Solid 800/850 fills generally pair with `text-color:white`; bright families
-`sky`, `mint`, `lime`, `yellow`, and `amber` use their own 950 text step.
+Prefer 200 backgrounds with 950 text. Verify solid 800/850 foregrounds in each
+palette and mode, or reuse Official’s solid/solid-foreground pair.
 Prefer explicit text colors over parent opacity, which fades the whole subtree.
 For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 `bg-color:neutral-150@transparency-reduce backdrop-blur:none@transparency-reduce`.
@@ -58,7 +55,7 @@ spacing and radius use different scales.
 - Use `rd:100%` on squares for circles, `rd:9999px` for pills.
   `overflow:hidden` clips child corners and focus indicators.
 - Shadows and rings compose: `shadow:2x shadow-outline-width:2
-  shadow-outline-color:iris-800/40`. `inset-shadow:1x` can mark a pressed state.
+  shadow-outline-color:focused-900/40`. `inset-shadow:1x` can mark a pressed state.
 - Change border color rather than width to avoid layout shifts.
   Row separators use `divide-y-width:1 divide-color:neutral-500`.
 
@@ -113,9 +110,8 @@ A custom outline needs style, width, and color:
 </button>
 ```
 
-With Official, use `outline-color:$color-focused@focus-visible` for the same
-role through its semantic token. See [role configuration](setup.md#role-palettes-and-mode-regions)
-for `@focused` and `data-css-focused`; they select colors, not focus state.
+Official also provides `outline-color:$color-focused@focus-visible`.
+[Role configuration](setup.md#role-palettes-and-mode-regions) selects colors, not focus state.
 
 - Preserve native outlines. `@focus-visible` follows browser heuristics;
   shadow rings need an outline fallback in forced colors. `@focus-within` or

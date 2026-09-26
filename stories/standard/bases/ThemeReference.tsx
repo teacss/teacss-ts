@@ -1,29 +1,148 @@
 import { DemoCanvas } from "@teacss/storybooks/standard/DemoCanvas";
+import { ROLE_DEFAULTS } from "../../../packages-presets/preset-standard/src/themes/roles";
+import { ThemePreview, themeEntry } from "./ThemePreview";
 
-const definition = `@presets "standard";
-@custom {
-  --color-brand-500: #0f766e;
-  --radius-4x: 0.75rem;
-}
-@custom dark { --color-brand-500: #2dd4bf; }
-@primary "gray,gold,red,blue";
-@teacss;`;
+const roles = {
+  primary: "Emphasis, key actions and brand accents.",
+  neutral: "Page surfaces, component structure, borders and ordinary text.",
+  focused: "The current interaction focus; follows neutral by default.",
+  success: "Successful outcomes and confirmation.",
+  warning: "Attention and actions that need care.",
+  failure: "Errors and failed operations.",
+  general: "Informational state without success, warning or failure.",
+};
+const bands = [
+  ["100 / 150", "Page / subtle surfaces", "bg-color:neutral-100 · bg-color:neutral-150"],
+  ["200 / 300 / 400", "Normal / hovered / selected UI backgrounds", "bg-color:primary-200 · bg-color:primary-300@hover · bg-color:primary-400@active"],
+  ["500 / 600 / 700", "Subtle / normal / hovered borders", "border-color:neutral-500 · border-color:neutral-600 · border-color:neutral-700@hover"],
+  ["800 / 850", "Solid / hovered solid fills", "bg-color:primary-800 · bg-color:primary-850@hover"],
+  ["900 / 950", "Supporting / high-contrast text", "text-color:neutral-900 · text-color:neutral-950"],
+];
+const code = "m:0 p:4 rd:2x bg-color:neutral-150 text-color:neutral-950 font-family:mono font-size:2x white-space:pre-wrap overflow-wrap:anywhere";
+const section = "d:grid gap:4 p-y:5 border-b-width:1 border-color:neutral-500";
+const cell = "p:3 text-align:left vertical-align:top border-b-width:1 border-color:neutral-500";
+const link = "text-color:primary-900 decoration-line:underline outline-offset:2";
+const component = `<button class="bg-color:primary-200 text-color:primary-950
+  bg-color:primary-300@hover bg-color:primary-400@active
+  outline-style:solid@focus-visible outline-width:2@focus-visible
+  outline-offset:2 outline-color:focused-900@focus-visible">
+  Save changes
+</button>
+<p class="bg-color:success-200 text-color:success-950">
+  Success — Your changes have been saved.
+</p>`;
+const root = `<html data-css-primary="blue" data-css-neutral="slate"
+  data-css-success="green" data-css-warning="yellow"
+  data-css-failure="ruby" data-css-general="cyan" data-css-mode="dark">`;
 
 export function ThemeReference() {
   return (
-    <DemoCanvas title="theme" intro="Configure global scales with @custom and color overrides with @custom dark. Select palettes independently through seven role attributes; data-css-mode selects the color mode." examplesNote="Global scales, mode colors and selectable role palettes have separate responsibilities.">
-      <pre className="m:0 p:4 font-family:mono font-size:2x white-space:pre-wrap">
-        <code>{definition}</code>
-      </pre>
-      <p>Standard owns physical and role color scales. Define your own semantic variables or enable Official for its defaults. Palette selection changes colors; it does not switch spacing, radii or shadow templates.</p>
-      <a className="text-color:primary-900 decoration-line:underline" href="/?path=/story/standard-bases--role-colors">
-        Explore role palettes and root fallback
-      </a>
-      <p>
-        <a href="https://www.w3.org/TR/css-variables-1/" target="_blank" rel="noreferrer">
-          W3C CSS custom properties
+    <DemoCanvas title="theme" intro="Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state." examplesNote="Build components with seven role palettes, choose steps by purpose, then change palette selections centrally.">
+      <section className={section}>
+        <h3 className="m:0 font-weight:6x">Write components with role colors</h3>
+        <p className="m:0">Use the seven predefined role colors throughout reusable components. Keep physical palette names, hex values and other raw colors in central theme configuration. Reuse existing role steps or Official semantic tokens instead of creating another set of component color tokens.</p>
+        <p className="m:0">This keeps component classes stable: changing the role selections updates surfaces, actions, text and states together.</p>
+        <div className="overflow-x:auto">
+          <table className="w:100% border-collapse:collapse">
+            <caption className="text-align:left font-weight:6x">Seven roles, in display order</caption>
+            <thead>
+              <tr>
+                {["Role", "Default", "Use"].map((heading) => (
+                  <th key={heading} scope="col" className={cell}>
+                    {heading}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(roles).map(([role, use]) => (
+                <tr key={role}>
+                  <th scope="row" className={cell}>
+                    {role}
+                  </th>
+                  <td className={cell}>{ROLE_DEFAULTS[role as keyof typeof ROLE_DEFAULTS]}</td>
+                  <td className={cell}>{use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className={section}>
+        <h3 className="m:0 font-weight:6x">Choose steps by palette purpose</h3>
+        <p className="m:0">All seven roles share the palette’s twelve steps. Choose the role for meaning and the step for usage. Keep the same steps in light and dark modes; the palette supplies the mode values.</p>
+        <div className="overflow-x:auto">
+          <table className="w:100% border-collapse:collapse">
+            <caption className="text-align:left font-weight:6x">Palette usage bands</caption>
+            <thead>
+              <tr>
+                {["Steps", "Purpose", "Role-based examples"].map((heading) => (
+                  <th key={heading} scope="col" className={cell}>
+                    {heading}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {bands.map(([steps, purpose, example]) => (
+                <tr key={steps}>
+                  <th scope="row" className={cell}>
+                    {steps}
+                  </th>
+                  <td className={cell}>{purpose}</td>
+                  <td className={cell}>
+                    <code>{example}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="m:0">
+          The examples below pair soft 200 backgrounds with 950 text. Solid 800/850 fills need a foreground checked against the selected palette in both modes; a fixed white foreground does not suit every palette. Official provides existing solid/solid-foreground pairs when enabled. Recheck contrast after changing
+          palettes.
+        </p>
+        <p className="m:0">Use focused-900 for a visible focus outline with an explicit style and width. Subtle borders are decorative; use a stronger 900 step for control boundaries that need more contrast. State colors should accompany a label or icon, as in the examples below.</p>
+        <a className={link} href="/?path=/story/concepts-palette--palette">
+          Read the full palette reference
         </a>
-      </p>
+      </section>
+      <section className={section}>
+        <h3 className="m:0 font-weight:6x">Keep component classes stable</h3>
+        <pre className={code}>
+          <code>{component}</code>
+        </pre>
+        <p className="m:0">With Official enabled, existing tokens such as $color-primary-background and $color-primary-foreground provide the same role-based composition. Keep palette selection outside reusable components so they follow the site’s theme.</p>
+      </section>
+      <section className={section}>
+        <h3 className="m:0 font-weight:6x">Switch palettes without rewriting components</h3>
+        <p className="m:0">Declare available physical palettes once in the CSS entry. Lists enable choices; they do not change defaults. No @focused declaration is needed when focus should follow neutral.</p>
+        <pre className={code}>
+          <code>{themeEntry}</code>
+        </pre>
+        <ThemePreview />
+      </section>
+      <section className={section}>
+        <h3 className="m:0 font-weight:6x">Apply the theme at the root</h3>
+        <pre className={code}>
+          <code>{root}</code>
+        </pre>
+        <p className="m:0">
+          A theme switcher sets these root HTML attributes in one action. Plain descendants inherit their region. A role attribute or data-css-mode starts a new region: each selection uses its own attribute, then root HTML, then its default, skipping intermediate regions. Local selections intentionally stay fixed when
+          the root changes.
+        </p>
+        <p className="m:0">Empty, unknown or undeclared selections choose the default and block root fallback. Focused’s default follows the region’s neutral palette; an explicitly selected focused palette is independent. Removing the last marker rejoins the enclosing region.</p>
+        <p className="m:0">On-demand preflight includes consumed steps and all configured alternatives. Disabling preflight leaves variable definitions to application CSS. Palette selection changes colors only; global spacing, radii and shadow templates stay shared.</p>
+        <p className="m:0">Configure existing global scales centrally with @custom, for example @custom &#123; --radius-4x: 0.75rem; &#125;. @custom dark is a theme-level color override, not a place to introduce component-specific color tokens.</p>
+        <div className="d:flex flex-wrap:wrap gap:4">
+          <a className={link} href="/?path=/story/official-commons--design">
+            Official semantic colors
+          </a>
+          <a className={link} href="https://www.w3.org/TR/css-variables-1/" target="_blank" rel="noreferrer">
+            W3C CSS custom properties
+          </a>
+        </div>
+      </section>
     </DemoCanvas>
   );
 }

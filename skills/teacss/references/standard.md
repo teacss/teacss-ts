@@ -65,16 +65,16 @@ supports them.
 
 ## Colors
 
-Use `<family>-<step>` after an accepted color prefix:
+Write `<role>-<step>` in components, using the [seven roles](#semantic-roles-and-custom-palettes).
+Select physical palettes centrally; reuse tokens instead of defining component colors.
 
 ```txt
-bg-color:red-500
-text-color:teal-950
-border-color:blue-600/50
+bg-color:primary-200
+text-color:neutral-950
+border-color:neutral-600/50
 ```
 
-Color-aware prefixes may accept an opacity suffix such as `/50`. It takes a
-plain percentage number, not brackets or a fraction.
+Opacity suffixes such as `/50` take plain percentages, without brackets.
 
 ### Choosing a family
 
@@ -85,9 +85,8 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
           amber orange
 ```
 
-Use one neutral family for surfaces, borders, and body text. `gray` is pure;
-`mauve`, `slate`, `sage`, `olive`, and `sand` lean purple, blue, green, lime, and
-yellow. Choose accents for interaction and brand.
+Use one neutral family for surfaces, borders and text. Gray is pure; the other
+neutrals lean purple, blue, green, lime and yellow respectively.
 
 ### Choosing a step
 
@@ -104,19 +103,17 @@ Families share semantic steps:
 Move within a role band for interaction states:
 
 ```txt
-bg-color:gray-100 text-color:gray-950
-bg-color:iris-800 bg-color:iris-850@hover text-color:white
+bg-color:neutral-100 text-color:neutral-950
+bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950
 ```
 
-Solid `800`/`850` backgrounds usually pair with `white` text. The bright
-families `sky`, `mint`, `lime`, `yellow`, and `amber` need a dark foreground.
+Verify `800`/`850` foregrounds per palette and mode; fixed white can fail.
+Reuse Official solid/solid-foreground pairs, or prefer `200` with `950` text.
 
 ### Dark mode
 
-Palette variables adapt to mode while preserving semantic roles: `100` stays
-the page surface and `950` the highest-contrast text. Keep those steps rather
-than swapping them with `@dark`. Literal colors (`white`, `black`, CSS names,
-hex, functions) stay fixed.
+Keep step numbers across modes: `100` remains a page surface and `950` body text.
+The palette changes values; literal colors stay fixed.
 
 ### Semantic roles and custom palettes
 

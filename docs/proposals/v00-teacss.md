@@ -326,6 +326,14 @@ accepted names and values.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
+Component guidance uses the seven role scales or existing Official semantic tokens,
+with steps chosen by palette purpose. Physical palette choices belong in central
+configuration; reusable components keep their color classes and consume the
+selected roles without introducing component color tokens. Root attribute changes
+can then switch the site together; explicit local selections remain overrides.
+The Storybook `standard/bases/theme` page combines configuration, role palettes,
+step guidance and live component examples.
+
 Standard provides seven 12-step roles: primary → gray, neutral → sage,
 focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
 `bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in

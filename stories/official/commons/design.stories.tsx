@@ -22,8 +22,8 @@ const rows = [
             <p>Standard supplies seven role palettes. Primary defaults to gray and neutral to sage. Official supplies the semantic names below, including page surfaces, text and borders.</p>
             <p>Declare selectable palettes in the CSS entry, then use data-css-primary and data-css-neutral. Components keep their class names when the palette changes. Lists declare available choices; the first item does not change the default.</p>
             <p>Focused follows the region’s neutral palette by default. Declare alternatives with @focused and select with data-css-focused to override it. Apply the color with @focus-visible; the selection attribute does not create focus.</p>
-            <a className="decoration-line:underline focus-ring" href="/?path=/story/standard-bases--role-colors">
-              Role palettes and region selection
+            <a className="decoration-line:underline focus-ring" href="/?path=/story/standard-bases--theme">
+              Theme, role palettes and region selection
             </a>
             <pre className="m:0 p:4 white-space:pre-wrap font-size:1x bg-color:$color-neutral-background">
               <code>{configuration}</code>
