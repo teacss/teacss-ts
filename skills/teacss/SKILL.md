@@ -46,6 +46,7 @@ unrelated classes are ignored. `cn` resolves conflicts without validating CSS.
 
 | Task | Reference |
 | --- | --- |
+| Upgrade an existing 0.5.2 application to 0.6.0 | [Upgrade checklist](references/upgrading.md) |
 | Install, CSS entry, palette selection, region inheritance | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |

@@ -1,8 +1,7 @@
 # Runtime Classes
 
-Install `@teacss/classes` as an application dependency and import `cn`,
-`recipe`, and their types directly from it. `teacss` is a development tool and
-does not re-export runtime class helpers. For reusable package setup, see
+Install `@teacss/classes` for `cn`, `recipe` and their types; `teacss` does not
+re-export runtime helpers. For reusable packages, see
 [integration authors](integration-authors.md).
 
 ## `cn`
@@ -22,9 +21,9 @@ const className = cn(
 );
 ```
 
-Inputs may be strings, nested arrays/tuples, truthy object keys, falsy branches,
-numbers, bigints, or tagged templates. Keep complete tokens statically visible
-for CSS extraction. Tagged templates concatenate exactly, so include spaces:
+Inputs: strings, nested arrays/tuples, truthy object keys, falsy branches, numbers,
+bigints or tagged templates. Keep tokens static for extraction. Templates
+concatenate exactly; include spaces:
 
 ```ts
 const spacing = "p:4";
@@ -33,8 +32,8 @@ cn`${spacing} ${callerClassName}`;
 
 ### Merge model
 
-Built-in coverage rules resolve conflicts within the same ordered condition
-sequence. A broader declaration stays when a later one overrides only part of it:
+Coverage rules resolve conflicts within one ordered condition sequence.
+Partial overrides preserve the broader declaration:
 
 ```ts
 cn("p:2@hover", "p:4");       // "p:2@hover p:4"
@@ -43,9 +42,8 @@ cn("p:2", "p-x:4!");         // "p:2 p-x:4!" — vertical padding survives
 cn("blur:2!", "filter:none"); // "blur:2!"
 ```
 
-- Importance takes precedence over source order. An important component in the
-  filter, backdrop-filter, shadow, or scrollbar family also removes an ordinary
-  whole-property token under the same conditions.
+- Importance precedes source order. Important filter, backdrop-filter, shadow
+  or scrollbar components also remove ordinary whole-property tokens.
 - Only complete `lang-` / `!lang-` tag payloads ignore ASCII case.
   `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
   `zh`, `zh-CN`, and `zh-Hans` stay separate. Other condition case, order, and
@@ -57,14 +55,13 @@ cn("blur:2!", "filter:none"); // "blur:2!"
   no built-in cross-prefix coverage. Merger plugins and recipe merger injection
   are unsupported. DOM role/mode attributes do not participate in `cn`.
 
-`cn` validates neither values nor conditions and generates no CSS.
-`cn("p:4", "p:invalid")` returns `"p:invalid"`, which emits no CSS. Choose
-supported values from the [property reference](properties/index.md).
+`cn` generates no CSS and validates no values/conditions:
+`cn("p:4", "p:invalid")` returns `"p:invalid"`, which emits nothing.
+Check the [property reference](properties/index.md).
 
-Pass original fragments to one final `cn` call. Pre-merging can lose information:
-merging `filter:none!` with `brightness:50` first, then adding `blur:2!`, loses
-brightness; merging all three together retains it. Recipes already preserve
-fragments until each element's final merge.
+Pass raw fragments to one final `cn`: merging `filter:none!` and `brightness:50`
+before adding `blur:2!` loses brightness; merging all three retains it.
+Recipes preserve fragments until each element's final merge.
 
 ## `recipe` fields
 
@@ -136,10 +133,9 @@ classes.icon();
 classes.title();
 ```
 
-An object with even one slot uses multi-element mode. `root` has no special
-meaning. Each resolver can replace selections and append caller `className`
-without changing shared selections or sibling slots. Pass `className` to a
-resolver, not to the top-level multi-element call.
+Any slot map uses multi-element mode; `root` has no special meaning. Resolvers
+replace selections and append `className` independently. Pass caller `className`
+to a resolver, not the top-level multi-element call.
 
 Variant choices use slot maps. Each compound uses exactly one output form:
 
@@ -196,16 +192,14 @@ const featuredNotice = recipe({
 });
 ```
 
-A child may omit `defaults` to inherit the parent's mode and base styles.
-Explicit `defaults` must retain that mode; a map may add slots. Keep schemas
-finite and concrete, without open index signatures or ambiguous union-shaped
-slot/variant keys.
+A child can omit `defaults` to inherit mode/base styles; explicit defaults must
+retain mode but may add slots. Use finite schemas without open index signatures
+or ambiguous union slot/variant keys.
 
-Parent and child must use the same loaded `@teacss/classes` module. Duplicate
-installed copies do not share recipe identity.
+Parents and children require one loaded `@teacss/classes` module; duplicates do
+not share recipe identity.
 
-Every recipe exposes a read-only, deeply frozen `config` snapshot typed as
-`RecipeIntrospection` (exported by `@teacss/classes`):
+Every recipe exposes deeply frozen `config`, typed as `RecipeIntrospection`:
 
 | Property | Contents |
 | --- | --- |

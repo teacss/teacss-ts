@@ -2,8 +2,7 @@
 
 ## Structural shortcuts
 
-Official provides component structure without color tokens. Enable Standard
-alongside it for utilities, scales, and preflight:
+Official supplies structure; enable Standard for utilities, scales and preflight:
 
 ```css
 @presets "standard,official";
@@ -11,10 +10,10 @@ alongside it for utilities, scales, and preflight:
 @teacss;
 ```
 
-Programmatically, pair `presetOfficial()` from `@teacss/preset-official` or
-`teacss/preset-official` with `presetStandard()`. Direct exports include
-`shortcuts` and theme-aware `CustomShortcut`. Only used classes emit CSS.
-Install the complete preset: copying `shortcuts` alone loses required prose rules.
+Pair `presetOfficial()` from `@teacss/preset-official` or `teacss/preset-official`
+with `presetStandard()`. Exports include `shortcuts` and theme-aware
+`CustomShortcut`. Only used classes emit CSS. Install the complete preset;
+copying shortcuts loses prose rules.
 
 ### Naming and overrides
 
@@ -51,14 +50,13 @@ Keep these relationships direct so nested components retain their own state:
 
 ### Interaction boundaries
 
-Shortcuts supply CSS. Applications supply labels, state, event handling, and
-widget keyboard behavior. Preserve native focus and disabled behavior; see
-[accessibility](design.md#accessibility). Read-only fields still submit values.
-Standard preflight makes `hidden` win over ordinary display utilities, component
-CSS and inline styles. Remove `hidden` to show an element. `until-found` restores
-native tag display; use a `div` or `section` for discoverable content. With
-preflight disabled, supply hiding rules. Modal/Sheet hidden state stops motion
-immediately; removing hidden does not open a dialog.
+Applications supply labels, state, events and keyboard behavior; preserve native
+focus/disabled semantics and [accessibility](design.md#accessibility). Read-only
+fields still submit. Standard preflight makes `hidden` override ordinary display
+utilities, component CSS and inline styles. Remove it to show content.
+`until-found` restores native display; use `div`/`section` for discoverability.
+Disabled preflight needs application hiding rules. Hidden Modal/Sheet stops motion
+immediately; removing hidden does not open dialogs.
 
 #### Controls and focus
 
@@ -75,21 +73,18 @@ immediately; removing hidden does not open a dialog.
 | Rating | Keep overflow unclipped. Shape `::before` and hide that shape in forced colors. |
 | Custom checkbox/radio | Use `Canvas` surfaces and `CanvasText` marks/borders under `@forced-colors`; retain `forced-color-adjust:auto`. |
 
-`input-shell input-shell--grid` takes one direct input/textarea plus direct
-`input-affix` parts. Affix modifiers are `--inline-start`, `--inline-end`,
-`--block-start`, and `--block-end`; inline edges follow RTL. Use a `div` shell
-for interactive addons and preserve DOM/tab order. Override root styles with
-`p:2@[.input-shell&]`.
-Parent grid and child edge conditions compose independently, such as
+`input-shell input-shell--grid` takes one direct input/textarea and direct
+`input-affix` parts (`--inline-start`, `--inline-end`, `--block-start`, `--block-end`).
+Inline edges follow RTL. Use a `div` for interactive addons; preserve tab order.
+Override root styles with `p:2@[.input-shell&]`. Grid/edge conditions compose:
 `input-shell--grid@md` with `input-affix--block-start@!sm input-affix--inline-start@sm`.
 
-Place `field-error` directly inside its `.field`, after the control. It reads
-preceding direct input/textarea/select controls, or those directly owned by a
-preceding `input-shell`, `floating-label` or `field-row`. Native `:user-invalid`
-and explicit `aria-invalid` reveal it. A direct wrapper may declare ARIA itself;
-nested fields, arbitrary wrapper descendants and affix inputs are independent.
-Supply `aria-describedby` and validation; hidden errors reserve space. Use
-`vis:hidden` to suppress automatic errors or explicit visibility for other structures.
+Put `field-error` directly in `.field`, after its source: a direct control or a
+direct `input-shell`, `floating-label` or `field-row` containing a direct control.
+`:user-invalid` or `aria-invalid` reveals it; the direct wrapper may declare ARIA.
+Nested fields, deeper descendants and affix inputs are independent. Supply
+validation and `aria-describedby`; hidden errors reserve space. `vis:hidden`
+suppresses automatic errors; other structures need explicit visibility.
 
 `select select--customizable` enhances supported single-row pickers outside
 forced colors; `multiple`/`size` remain native. Popup height is capped at 20rem
@@ -128,13 +123,11 @@ For sibling checkbox SVG marks, put `data-css-peer` on the actual input and
   Supply size, stacking, states, and labels; hide decorative icons and gate
   scale poses with `@motion-safe`.
 
-Built-in timings: checkbox fades for 100ms without delay; swap fades for 150ms
-and rotates/scales for 300ms; filter fades for 150ms but skips motion on focus.
-All skip animation under reduced motion.
-Swap also removes rotate/scale poses under reduced motion. Active and motion
-conditions compose independently. Keep the direct native input before faces:
-checked shows on; indeterminate shows mixed even with active. Nested swaps reset
-their own state.
+Timings: checkbox fade 100ms, no delay; swap fade 150ms, rotate/scale 300ms;
+filter fade 150ms, skipped on focus. All respect reduced motion; Swap also removes
+rotate/scale poses. Active/motion conditions compose independently. Keep the
+native input before direct faces: checked shows on; indeterminate shows mixed
+even with active. Nested swaps reset their state.
 
 #### Navigation and content groups
 

@@ -90,10 +90,9 @@ Keys must be CSS identifiers; attribute values are safely quoted.
 | `@peer-<state>` | any preceding sibling with `data-css-peer` |
 | `@in-<state>` | any ancestor, without a marker |
 
-Add `/name` to group or peer conditions to require that marker name. A marker's
-ASCII-whitespace-separated values enable each named relation **and** unnamed
-conditions. Empty markers enable only unnamed conditions. Names preserve case,
-punctuation, and Unicode; all matching markers participate.
+Append `/name` to require a group/peer name. ASCII-whitespace-separated marker
+values enable named **and** unnamed conditions; empty markers enable only unnamed
+conditions. Names retain case, punctuation and Unicode; all matches participate.
 
 ```html
 <article data-css-group="card">
@@ -156,16 +155,16 @@ transition:none@motion-reduce
 </html>
 ```
 
-`@lang-<tag>` matches the complete root `<html lang>` value, ignoring ASCII
-case without trimming. Local `lang`, role palettes, and mode cannot override it;
-targets and pseudo-elements use the same root.
+`@lang-<tag>` matches complete root `<html lang>`, ignoring ASCII case without
+trimming. Local `lang`, roles and mode cannot override it; targets/pseudo-elements
+use the same root.
 
 - Use BCP 47 tags: `zh`, `zh-CN`, `zh-Hans`, `zh-Hans-CN`, `es-419`,
   `de-1996`, `en-u-ca-gregory`. Extlang, private-use (`x-project`), and
-  grandfathered (`i-klingon`) forms also work. Validation checks structure,
-  not registry membership; malformed subtags and non-ASCII characters are unmatched.
-- Tag case is unrestricted: `@lang-zh-CN` and `@lang-zh-cn` match identically.
-  Conventional spellings such as `zh-CN` and `zh-Hans` are useful but optional.
+  grandfathered (`i-klingon`) forms work. Validation checks structure, not registry
+  membership; malformed/non-ASCII tags are unmatched.
+- Tag case is unrestricted: `@lang-zh-CN` and `@lang-zh-cn` match identically;
+  conventional case such as `zh-CN`/`zh-Hans` is optional.
 - `zh`, `zh-CN`, and `zh-Hans` match independently, with no parent fallback or
   alias canonicalization. `@lang-zh-CN` matches `lang="zh-cn"` or `lang="ZH-CN"`,
   but not `lang="zh"`, `lang="zh-Hans"`, or `lang=" zh-CN "`.
@@ -173,18 +172,16 @@ targets and pseudo-elements use the same root.
   `@lang-en@lang-zh` never matches.
 - The `lang-` prefix must be lowercase; it is reserved and cannot name a custom breakpoint.
 
-Root language changes apply without regeneration or preflight. Scan/safelist
-complete tokens and write `@` unescaped. Each HTML iframe uses its own root;
-Shadow DOM/XML propagation is unsupported. Applications supply translation,
-`dir`, and the SSR language.
+Language changes need no regeneration/preflight. Scan/safelist complete tokens;
+write `@` unescaped. Each iframe uses its own root; Shadow DOM/XML propagation is
+unsupported. Applications supply translations, `dir` and SSR language.
 
 Language guards add `0,1,0` specificity before existing wrappers;
 `space-*` / `divide-*` remain zero. Conditions compose with shortcuts and
 `@apply`. For case-insensitive language identity in `cn`, see
 [merging](classes.md#merge-model); merging does not validate suffixes.
 
-For quick translated labels and sections, use the
-[direct language-condition pattern](patterns.md#multilingual-content).
+For translations, use the [direct pattern](patterns.md#multilingual-content).
 
 ## Responsive Conditions
 

@@ -1,8 +1,7 @@
 # Setup
 
-Install `teacss` as a development dependency, plus the build adapter and host
-tool. `teacss` does not install them for you. Add `@teacss/classes` as an
-application dependency only when using `cn` or `recipe` at runtime.
+Use Node.js 22.12.0 or later. Install `teacss`, the adapter and host tool as
+development dependencies; add `@teacss/classes` for runtime `cn` or `recipe`.
 
 ## Vite
 
@@ -30,8 +29,7 @@ Create `index.css` at the project root:
 @teacss;
 ```
 
-Import the generated stylesheet once from the application entry, then use
-complete static classes:
+Import generated CSS once from the application entry; use complete static classes:
 
 ```ts
 import "virtual:teacss.css";
@@ -48,7 +46,7 @@ For Astro, Rsbuild, Bun Build, PostCSS, Next.js, or CLI, see
 
 ## CSS entry
 
-The entry selects presets, source files, and theme values:
+Select presets, sources and theme values in the entry:
 
 ```css
 @presets "standard,icons";
@@ -60,28 +58,27 @@ The entry selects presets, source files, and theme values:
 @teacss;
 ```
 
-- `@presets "standard,official"` selects vocabulary in list order; no preset is implicit.
-  Lists are quoted, comma-separated and trimmed. Repeated declarations append.
-  Imported relative paths resolve from their CSS file. Empty items, escaped commas,
-  missing semicolons, nested use and old `@preset` are errors; comma paths need a wrapper.
+- `@presets "standard,official"` selects vocabulary in list order; none is implicit.
+  Quoted, comma-separated lists are trimmed; repeats append. Relative imports
+  resolve from their CSS file. Empty items, escaped commas, missing semicolons,
+  nesting and `@preset` are errors; comma paths need a wrapper.
 - `@source` globs are relative to the CSS entry. If the entry is
   `src/index.css`, use `@source "./**/*.{ts,tsx,html}"`, not `./src/**/*`.
-- Include the project's source extensions. A leading `!` excludes files.
-- `@safelist "<tokens>"` generates classes absent from scanned source, including
-  runtime constructions. Lists are whitespace-separated, accept groups, and accumulate.
+- Include source extensions; leading `!` excludes files.
+- `@safelist "<tokens>"` covers unscanned/dynamic classes. Whitespace-separated
+  lists accept groups and accumulate.
 - `@custom` registers [theme values](#theme-values) and color modes.
 - `@teacss;` inserts generated CSS and must live in the entry itself.
-- Unconditional local `@import "./file.css";` resolves directives at its position.
-  Conditional imports, URLs, and missing files remain native CSS.
-- Source-scanned CSS registers only `@shortcut` and `@safelist`. Other directives
-  require the entry or its imports. Entry/import shortcuts win source-scanned
-  name conflicts; safelists accumulate.
+- Unconditional local `@import "./file.css";` resolves directives in place.
+  Conditional, URL and missing imports remain native CSS.
+- Scanned CSS registers only `@shortcut` and `@safelist`; other directives need
+  the entry/import graph. Entry/import shortcuts win scanned name conflicts.
 
-TeaCSS has no `teacss.config.*` and no `@theme` directive.
+There is no `teacss.config.*` or `@theme`.
 
 ### Entry discovery
 
-Discovery checks these paths from the project root, in order:
+Discovery checks from the project root:
 
 1. `package.json#teacss.entry` (must point to an existing file).
 2. `./index.css`.
@@ -96,8 +93,8 @@ For a custom path:
 
 ### Theme values
 
-`@custom` is not a general CSS-variable container. It accepts namespaces
-provided by active presets. Standard accepts these scalar namespaces:
+`@custom` accepts active-preset namespaces, not arbitrary variables.
+Standard scalar namespaces:
 
 ```txt
 --color-<family>-<step>  --color-<name>
@@ -114,8 +111,8 @@ Palette steps: `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`,
 Define application variables in native CSS or with
 [`$name:value`](properties/variable.md).
 
-Structured records such as `animation` are unsupported: `--animation-*`
-registers nothing and reports an unknown namespace. Declare keyframes in CSS.
+Structured records such as `--animation-*` report an unknown namespace.
+Declare keyframes in CSS.
 
 Mode blocks are color-only; non-color declarations silently emit nothing.
 `data-css-mode="dark"` selects dark variables and `@dark` conditions.
@@ -123,10 +120,8 @@ Mode blocks are color-only; non-color declarations silently emit nothing.
 
 ### Role palettes and mode regions
 
-The [seven roles and palette steps](standard.md#colors) define component colors.
-Palette lists enable runtime choices; they do not change the default mappings.
-
-Declare selectable physical palettes in the CSS entry:
+Use the [seven roles and steps](standard.md#colors) for component colors.
+CSS lists enable selectable physical palettes without changing defaults:
 
 ```css
 @presets "standard,official";
@@ -140,13 +135,12 @@ Declare selectable physical palettes in the CSS entry:
 @teacss;
 ```
 
-Lists in repeated declarations/imports union and sort. Names must be lowercase
-kebab-case physical palettes with all 12 base steps; direct/transitive role
-references in any mode are invalid. There is no DOM scanning.
+Repeated/imported lists union and sort, without DOM scanning. Names must be
+lowercase kebab-case physical palettes with all 12 base steps; direct/transitive
+role references in any mode are invalid.
 
-Programmatic `theme.rolePalettes` has seven optional arrays. Later arrays replace
-earlier arrays per role; `[]` clears its choices. This is global configuration,
-not a scale or mode field.
+Programmatic `theme.rolePalettes` has seven optional arrays: later arrays replace
+per role; `[]` clears choices. It is global configuration, not a scale/mode field.
 
 ```html
 <html data-css-primary="gray" data-css-neutral="sage" data-css-mode="dark">
@@ -159,42 +153,38 @@ not a scale or mode field.
 </html>
 ```
 
-Any `data-css-<role>`, `data-css-mode`, or configured mode alias starts a region.
-Resolve all seven roles and mode independently:
+Any `data-css-<role>`, `data-css-mode` or mode alias starts a region.
+Resolve each role and mode independently:
 
 1. Its own attribute, if present.
 2. Otherwise the root `<html>` attribute.
 3. Otherwise the configured default.
 
-Skip intermediate regions. Plain descendants inherit their region. In the
-example, the paragraph inherits red/sage/light, but the article starts a new
-region and resolves gray/slate/dark from its own and root attributes.
+Skip intermediate regions; plain descendants inherit. Above, the paragraph
+inherits red/sage/light; the article starts a region resolving gray/slate/dark.
 Empty, unknown, or undeclared values select the default and block root fallback;
 removing the last marker rejoins the enclosing region.
 
-For `focused`, the default is that region's resolved `neutral`, step for step.
-A valid own/root focused selection chooses an independent palette. Declaring
-`@focused` only enables choices; omitting it keeps neutral fallback. An invalid
-own focused value blocks a valid root choice and returns to local neutral.
-Application `@custom` overrides still take precedence in the base mapping.
+`focused` defaults to resolved `neutral`, step for step. Valid own/root focused
+selection chooses an independent palette; `@focused` only enables choices.
+An invalid own value blocks root selection and returns to local neutral.
+Application `@custom` overrides take precedence in the base mapping.
 
-To change the site's theme at once, update the root `data-css-<role>` attributes;
-component classes stay unchanged. Explicit local selections remain local.
-Attribute changes require no CSS regeneration, provided the choices were listed.
-`data-css-theme` has no TeaCSS meaning.
+Switch root `data-css-<role>` attributes to change site colors; local selections
+remain local. Listed choices need no CSS regeneration. `data-css-theme` has no
+TeaCSS meaning.
 
-`@dark` / `@light` test the final styled target's region; pseudo-elements use
-their host. With no explicit mode, neither matches. `defaultMode` names the base
-palette; `@os-dark` / `@os-light` independently query the operating system.
+`@dark` / `@light` test the final target's region; pseudo-elements use their host.
+Neither matches without explicit mode. `defaultMode` names the base palette;
+`@os-dark` / `@os-light` query the operating system independently.
 `modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit attributes
 win, both aliases select neutral mode, and no aliases exist by default. Every
 alias match starts a region, so `.night *` marks every descendant. Programmatic
 mode names retain case, spaces and punctuation; empty names, NUL and unpaired
 surrogates are invalid.
 
-Palette selection changes colors only. Use global `@custom` for spacing, radii,
-and other scales; `@custom dark` changes colors only. Whole-theme variants
-(`@custom theme ...`, `theme.themes`) are unsupported.
+Use global `@custom` for non-color scales; palette selection and `@custom dark`
+change colors only. Whole themes (`@custom theme ...`, `theme.themes`) are unsupported.
 
 ### Root language
 
