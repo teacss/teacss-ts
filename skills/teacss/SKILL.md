@@ -21,7 +21,7 @@ the property reference; accepted values are prefix-specific.
 - Keep complete tokens visible to scanning. Use `@safelist` for dynamic
   candidates, `[CSS_value]` for arbitrary values, and `$name|fallback` for
   variables where the prefix supports them.
-- Start the CSS entry with `@presets "standard,official,icons"`. This is the
+- Start the CSS entry with `@presets "standard,icons,official"`. This is the
   recommended set; presets are explicit, and unused ones can be removed.
   Use `@custom` when changing theme values.
   There is no `teacss.config.*` or `@theme`. Install `teacss`, the chosen

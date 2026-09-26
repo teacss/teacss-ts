@@ -24,7 +24,7 @@ npm install --save-dev teacss vite @teacss/vite
 Create a CSS entry:
 
 ```css
-@presets "standard,official,icons";
+@presets "standard,icons,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -70,7 +70,7 @@ language contract.
 The recommended starting set includes all three. Remove any the project does not use:
 
 ```css
-@presets "standard,official,icons";
+@presets "standard,icons,official";
 ```
 
 Official does not enable Standard automatically.

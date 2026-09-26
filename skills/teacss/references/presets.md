@@ -5,7 +5,7 @@
 The recommended entry enables Standard utilities, Official structure, and Icons:
 
 ```css
-@presets "standard,official,icons";
+@presets "standard,icons,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```

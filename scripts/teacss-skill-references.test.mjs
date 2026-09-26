@@ -131,7 +131,7 @@ describe("TeaCSS skill", () => {
     const contract = read(join(skillsDir, "llms.md"));
     const entries = `${index}\n${contract}`;
     const forbidden = [/AGENTS\.md/, /README\.md/, /docs\//, /stories\//, /Storybook/i, /packages-(?:engine|integrations|presets)\//, /bun run (?:verify|test|build|typecheck|gen:)/];
-    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite"', '@presets "standard,official,icons"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", "Accepted values are prefix-specific"];
+    const requiredIndexContent = ['pluginTeacss } from "@teacss/vite"', '@presets "standard,icons,official"', '@source "./src/**/*.{ts,tsx,html}"', "@teacss;", "(property:value | keyword)[!](@condition)*", "Accepted values are prefix-specific"];
 
     expect(forbidden.filter((pattern) => pattern.test(entries))).toEqual([]);
     expect(requiredIndexContent.filter((phrase) => !index.includes(phrase))).toEqual([]);
