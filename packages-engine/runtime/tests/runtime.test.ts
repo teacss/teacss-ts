@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 import { extractorSplit, IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
+import { consola } from "consola";
 import MagicString from "magic-string";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
 import { acquireModuleLifecycle, getModuleContent, getModulePhaseVersion, getModulePipelineVersion, getModuleRemovalVersion, getModuleSource } from "../src/module-state";
@@ -4589,7 +4590,17 @@ it("reloads role-only entry changes and recovers a newly invalid import without 
     expect(first).not.toContain("--color-primary-150:var(--color-blue-150)");
     writeFileSync(imported, '@primary "missing";');
     writeFileSync(entry, '@presets "standard"; @import "./palettes.css"; @teacss;');
-    await ctx.reloadConfig();
+    const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
+    const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+    try {
+      await ctx.reloadConfig();
+      expect(reportError.mock.calls.length).toEqual(1);
+      expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+      expect(reportError.mock.calls[0]?.[1]).toBeInstanceOf(TypeError);
+      expect(String(reportError.mock.calls[0]?.[1])).toContain("rolePalettes.primary: missing must be a physical palette with all 12 base steps");
+    } finally {
+      reportError.mockRestore();
+    }
     expect(ctx.getConfigFileList()).toContain(imported);
     expect(await css()).toBe(first);
     writeFileSync(imported, '@primary "blue";');
