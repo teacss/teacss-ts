@@ -42,8 +42,9 @@ test("focused directives resolve and generate independent selectable palettes", 
   const { config, unknown } = await resolveEntryConfig(entry, import.meta.dir);
   expect(unknown).toEqual([]);
   const generator = await createGenerator(config);
-  const { css } = await generator.generate("outline-color:$color-focused@focus-visible");
-  expect(css).toContain("--color-focused:var(--color-focused-900)");
+  const { css } = await generator.generate("outline-color:focused-900@focus-visible");
+  expect(css).toContain("outline-color:var(--color-focused-900)");
+  expect(css).not.toContain("--color-focused:");
   for (const name of ["gray", "blue", "red"]) expect(css).toContain(`--color-focused-900:var(--color-${name}-900)`);
   await expect(resolveEntryConfig('@focused "blue";', import.meta.dir)).rejects.toThrow("Standard");
 });

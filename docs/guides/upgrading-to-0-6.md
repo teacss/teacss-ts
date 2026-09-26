@@ -39,8 +39,8 @@ needs a wrapper module. CLI `--preset` and programmatic `presets` are unchanged.
 
 Standard now owns seven 12-step roles: primary → gray, neutral → sage, focused → neutral,
 success → jade, warning → amber, failure → red, general → blue. It no longer supplies semantic
-background/foreground/border/emphasis defaults. Enable Official for semantics or
-supply your own; `$color-*` syntax still works with application variables.
+background/foreground/border/emphasis defaults, and Official adds none. Components
+use numbered roles; `$color-*` syntax still works with application variables.
 
 ```css
 @presets "standard,official";
@@ -64,32 +64,36 @@ for this behavior; declaring alternatives alone does not change it. To preserve
 a gray focus color, declare `@focused "gray";` and select
 `data-css-focused="gray"` on HTML or a local region.
 
-Official now owns 44 semantic defaults over the role scales. Migrate by usage:
+Official no longer installs `design.ts` or its 44 semantic color aliases. Replace
+uses with numbered Standard roles, including inside shortcuts, recipes and CSS.
+Remove application overrides of retired aliases; choose palettes centrally instead.
 
-| Old token/use | Replacement |
+| Former token/use | Direct role step |
 | --- | --- |
-| card, popover / their foregrounds | background / foreground |
-| muted, readonly | neutral-background |
-| muted-foreground, placeholder | neutral |
-| accent / accent-foreground | primary-background / primary-foreground |
-| hover / hover-foreground | neutral-background-hover / neutral-foreground |
-| selected / selected-foreground | neutral-background-active / neutral-foreground |
-| input, border-strong | neutral-border-strong |
-| ring | focused |
-| invalid | failure |
-| info, info-* | general, general-* |
-| destructive, destructive-* | failure, failure-* |
-| emphasis | neutral-500, primary-900 or neutral-950, according to use |
-| primary used as a solid fill | primary-solid |
-| primary-foreground on a solid fill | primary-solid-foreground |
-| neutral used as a soft fill | neutral-background |
+| background, card, popover | neutral-100 |
+| foreground and card/popover foregrounds | neutral-950 |
+| border | neutral-500 |
+| primary / neutral / focused / success / warning / failure / general | same role, step 900 |
+| `<role>-background` | same role, step 150 |
+| primary/neutral-background-hover | same role, step 300 |
+| primary/neutral-background-active | same role, step 400 |
+| `<role>-foreground` | same role, step 950 |
+| `<role>-border` | same role, step 500 |
+| primary/neutral-border-strong | same role, step 900 |
+| primary/neutral-solid / solid-hover / solid-foreground | same role, steps 900 / 950 / 100 |
+| backdrop | neutral-950/32 (tint now follows palette and mode) |
+| muted / readonly / placeholder | neutral-150 surface / neutral-900 text |
+| accent / selected | primary-200 / primary-400 surface |
+| ring / invalid | focused-900 / failure-900 |
+| info / destructive | general / failure with a step appropriate to the use |
 
-Do not mechanically replace every `primary` reference: it now means emphasized
-text. Pair solid / solid-foreground and background / foreground. Failure has
-soft background/foreground/border semantics, without built-in solid variants.
-Default primary and neutral colors change visually. No old aliases are installed;
-application-owned variables can keep their names. Decorative border colors do not
-promise control contrast: use `*-border-strong` with focus offset against a surface.
+For example, `bg-color:$color-primary-background` becomes `bg-color:primary-150`;
+CSS `var(--color-foreground)` becomes `var(--color-neutral-950)`. These replacements
+preserve existing color values except backdrop. For new UI backgrounds, use
+200/300/400 for normal/hover/active and 950 text. Check foreground contrast before
+using 800/850 solid fills; no palette guarantees fixed-white foregrounds. Decorative
+500 borders do not guarantee control contrast; 900 is used for strong boundaries
+and focus outlines. The Theme Storybook page now owns the color guidance.
 
 ## DOM attributes
 

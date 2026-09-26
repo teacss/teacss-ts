@@ -2,29 +2,32 @@
 
 An optional catalogue of structural component shortcuts. It lets applications
 reuse semantic class names without repeating long utility strings.
-It also installs Design semantic color defaults. Enable Standard for the palette
-and theme preflight. Use `bg-color:$color-neutral-background` for panels.
+Enable Standard for the seven role palettes, scales and preflight. Official adds
+no theme tokens. Components use numbered role colors directly:
+
+```html
+<button class="btn bg-color:primary-200 text-color:primary-950 bg-color:primary-300@hover bg-color:primary-400@active focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
+  Save changes
+</button>
+```
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Primary defaults to gray; neutral defaults to sage. State colors follow them:
-focused (follows neutral), success (jade), warning (amber), failure (red),
-and general (blue). Standard owns their 12-step scales; Official owns 44 semantic defaults built from them.
-For solid buttons pair `$color-primary-solid` with `$color-primary-solid-foreground`;
-`$color-primary` is emphasized text. Declare alternatives with `@primary "red,blue";`
-and select with `data-css-primary="red"`. Global or mode `@custom` can override
-individual semantic tokens. Existing radius/spacing/shadow scales are reused.
-For focus indicators, use `$color-focused` with `@focus-visible` (or `@focus`).
-The role follows the region’s resolved neutral palette by default. Declare
-`@focused "gray,blue";` and select `data-css-focused="blue"` for an independent color. Like success, it provides `focused`,
-`focused-background`, `focused-foreground`, and `focused-border`. The palette
-list does not change the neutral fallback. The border is decorative; use `focused` (900) for outlines. Selection does not trigger
-focus. Native `focus-ring` remains browser styled; for a colored outline use
-`outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2
-outline-color:$color-focused@focus-visible`.
-Official adds no global size, focus or motion variables; shared non-color scales
-belong to Standard.
-Disabling preflights disables variable defaults; on-demand mode emits used dependencies.
+The roles are primary (gray), neutral (sage), focused (follows neutral), success
+(jade), warning (amber), failure (red), and general (blue). Declare available
+palettes centrally with `@primary "red,blue";`, then select with
+`data-css-primary="red"`. Components keep their color classes when the theme changes.
+
+Use 100/150 for page/subtle surfaces, 200/300/400 for normal/hover/active UI
+surfaces, 500/600/700 for borders, 800/850 for solid fills, and 900/950 for text.
+Do not add background, hover or component color aliases. Prefer 200 with 950
+text; check 800/850 foreground contrast for each selected palette and mode.
+Existing high-contrast inverted specimens use 900/100 directly.
+Focus outlines use `focused-900` with an explicit style and width. A palette
+selection does not trigger focus. A neutral scrim uses `neutral-950/32`; its tint
+follows the palette and mode. Existing spacing/radius/shadow scales are reused.
+Disabling preflight leaves variable definitions to the application; on-demand
+mode emits used dependencies.
 
 ## Usage
 
@@ -214,7 +217,7 @@ from assistive technology to avoid duplicate names.
 
 `avatar-group avatar-group--ring` replaces borders on direct `.avatar` children with a
 2px decorative outer shadow ring, preserving image area. Supply
-`shadow-outline-color:$color-background@[&_>_.avatar]` on the group. Hidden avatar-group
+`shadow-outline-color:neutral-100@[&_>_.avatar]` on the group. Hidden avatar-group
 are removed and skipped for overlap; inline overlap mirrors in RTL. The ring
 is decorative and may disappear in forced colors; it is not a focus indicator.
 Existing `avatar-group` retains its border geometry. A trailing `+3` reuses `avatar`
@@ -463,12 +466,12 @@ keep their top border and have no negative margin. Use one grid per content
 wrapper when it should meet section edges.
 
 ```html
-<section class="site-section border-color:$color-border border-color:$color-border@::before border-color:$color-border@::after">
-  <div class="site-content border-color:$color-border@::before border-color:$color-border@::after">
+<section class="site-section border-color:neutral-500 border-color:neutral-500@::before border-color:neutral-500@::after">
+  <div class="site-content border-color:neutral-500@::before border-color:neutral-500@::after">
     <div class="site-intro">Content grows beyond the minimum height.</div>
-    <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md border-color:$color-border">
-      <div class="site-cell border-color:$color-border">First</div>
-      <div class="site-cell border-color:$color-border">Second</div>
+    <div class="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@md border-color:neutral-500">
+      <div class="site-cell border-color:neutral-500">First</div>
+      <div class="site-cell border-color:neutral-500">Second</div>
     </div>
   </div>
 </section>

@@ -1,9 +1,9 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const LINES = "border-color:$color-border border-color:$color-border@::before border-color:$color-border@::after";
-const SURFACE = "bg-color:$color-background text-color:$color-foreground";
-const COPY = "m:0 text-description text-color:$color-foreground overflow-wrap:anywhere";
+const LINES = "border-color:neutral-500 border-color:neutral-500@::before border-color:neutral-500@::after";
+const SURFACE = "bg-color:neutral-100 text-color:neutral-950";
+const COPY = "m:0 text-description text-color:neutral-950 overflow-wrap:anywhere";
 const TITLE = "m:0 font-size:4x line-height:4x font-size:3x@container-max-[10rem] font-weight:6x overflow-wrap:anywhere";
 
 const rows = [
@@ -27,19 +27,19 @@ const rows = [
               <div className={`site-content ${LINES}`}>
                 <div className="hero p:6 p-x:1@container-max-[18rem]">
                   <div className="vstack align-items:center gap:5 text-align:center w:100% max-w:[32rem] min-inline-size:0">
-                    <p className="m:0 text-caption text-color:$color-neutral">A shared foundation</p>
+                    <p className="m:0 text-caption text-color:neutral-900">A shared foundation</p>
                     <h2 className="m:0 font-size:3x line-height:1.5 font-size:4x@container-min-[10rem] font-size:6x@container-min-[18rem] font-weight:6x overflow-wrap:anywhere" id="site-welcome">
                       Space to build something lasting.
                     </h2>
                     <p className={COPY}>A quiet structure for considered work. Aligned edges, generous space, and a rhythm that continues through the page.</p>
-                    <a className="btn h:auto min-h:9 p-y:2 p-x:1@container-max-[18rem] overflow-wrap:anywhere max-w:100% white-space:normal text-align:center border-color:$color-border" href="#site-principles">
+                    <a className="btn h:auto min-h:9 p-y:2 p-x:1@container-max-[18rem] overflow-wrap:anywhere max-w:100% white-space:normal text-align:center border-color:neutral-500" href="#site-principles">
                       Explore the principles
                     </a>
                   </div>
                 </div>
               </div>
             </section>
-            <div aria-hidden="true" className="site-rule border-color:$color-border" />
+            <div aria-hidden="true" className="site-rule border-color:neutral-500" />
             <section aria-labelledby="site-principles" className={`site-section ${LINES}`}>
               <div className={`site-content ${LINES}`}>
                 <div className="site-intro p-x:1@container-max-[18rem]">
@@ -48,16 +48,16 @@ const rows = [
                   </h3>
                   <p className={COPY}>One content boundary. A flexible grid. Details that belong together.</p>
                 </div>
-                <div className="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@container-min-[18rem] border-color:$color-border">
-                  <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:$color-border">
+                <div className="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@container-min-[18rem] border-color:neutral-500">
+                  <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">
                     <h4 className="m:0 text-body font-weight:6x">Shared edges</h4>
                     <p className={COPY}>The header, introduction and footer follow the same content width.</p>
                   </div>
-                  <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:$color-border">
+                  <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">
                     <h4 className="m:0 text-body font-weight:6x">Natural height</h4>
                     <p className={COPY}>Minimum heights set the rhythm. More content simply makes more room.</p>
                   </div>
-                  <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:$color-border">
+                  <div className="site-cell p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">
                     <h4 className="m:0 text-body font-weight:6x">Your composition</h4>
                     <p className={COPY}>Choose columns, type and colour with standard utilities. An incomplete row keeps its own edges.</p>
                   </div>
@@ -91,9 +91,9 @@ const rows = [
           </div>
           <div className={`site-section ${LINES}`}>
             <div className={`site-content ${LINES}`}>
-              <div className="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@container-min-[18rem] border-color:$color-border">
-                <div className="site-cell p:4 p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:$color-border">Start</div>
-                <div className="site-cell p:4 p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:$color-border">End</div>
+              <div className="site-grid grid-columns:[repeat(2,minmax(0,1fr))]@container-min-[18rem] border-color:neutral-500">
+                <div className="site-cell p:4 p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">Start</div>
+                <div className="site-cell p:4 p-x:1@container-max-[18rem] overflow-wrap:anywhere border-color:neutral-500">End</div>
               </div>
             </div>
           </div>
@@ -114,7 +114,7 @@ const rows = [
               </div>
             </div>
           </section>
-          <div aria-hidden="true" className="site-rule min-h:8 border-color:$color-border" />
+          <div aria-hidden="true" className="site-rule min-h:8 border-color:neutral-500" />
         </div>
       ),
     },

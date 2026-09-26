@@ -75,8 +75,8 @@ Enable only what the project uses:
 ```
 
 Official does not enable Standard automatically.
-Official adds semantic colors and structural components; Standard supplies the
-base palette and non-color scales. See [Presets](skills/teacss/references/presets.md)
+Official adds structural components; Standard supplies the seven role palettes
+and non-color scales. See [Presets](skills/teacss/references/presets.md)
 for components, imports, and options.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
@@ -84,7 +84,7 @@ Primary creates emphasis. Neutral builds the interface. Semantic colors communic
 Standard provides seven 12-step roles: primary (gray), neutral (sage), focused
 (follows neutral), success (jade), warning (amber), failure (red), and general (blue). Declare selectable
 schemes with `@primary "red,blue";`, then switch using `data-css-primary="red"`.
-Use `bg-color:primary-150` directly, or Official's paired semantic variables.
+Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.
 See [role configuration](skills/teacss/references/setup.md#role-palettes-and-mode-regions).
 
 Standard includes a default element reset for headings, links, lists, media,

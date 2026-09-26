@@ -271,7 +271,7 @@ if (!documentRootResetRE.test(downstreamCss)) {
 for (const [label, needle] of [
   ["font-family:sans", "font-family: var(--font-family-sans)"],
   ["font-size:[14px]", "font-size: 14px"],
-  ["text-color:$color-foreground", "color: var(--color-foreground)"],
+  ["text-color:neutral-950", "color: var(--color-neutral-950)"],
   ["line-height:[1.5]", "line-height: 1.5"],
   ["generated conic stop 1 registration", "@property --T-g-1-at-angle"],
   ["generated conic stop 5 registration", "@property --T-g-5-at-angle"],

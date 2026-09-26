@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { CheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const SOFT = "bg-color:$color-success/16 text-color:$color-foreground border-color:transparent";
+const SOFT = "bg-color:success-900/16 text-color:neutral-950 border-color:transparent";
 const rows = [
   specimenRow("badge", [
     {
@@ -62,7 +62,7 @@ const rows = [
     {
       caption: "in a squeezed row — the label truncates, the badge does not",
       node: (
-        <div className="hstack gap:2 w:[15rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-4x p:3">
+        <div className="hstack gap:2 w:[15rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
           <span className="text-caption min-w:0 truncate">A deployment name long enough to run out of room</span>
           <span className={`badge ${SOFT}`}>In review</span>
         </div>

@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { TrendingUpIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const BAR = "d:block h:1 rd:$radius-2x bg-color:$color-border";
+const BAR = "d:block h:1 rd:$radius-2x bg-color:neutral-500";
 const rows = [
   specimenRow("composition", [
     {
@@ -59,10 +59,10 @@ const rows = [
             <dt className={`stat-title m:0 ${tone.muted}`}>Account balance</dt>
             <dd className="stat-value m:0">$89,400</dd>
             <dd className="stat-actions m:0">
-              <button className="btn p-x:2@!sm bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
+              <button className="btn p-x:2@!sm bg-color:primary-900 text-color:primary-100 border-color:transparent" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
                 Add funds
               </button>
-              <button className="btn p-x:2@!sm border-color:$color-border" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
+              <button className="btn p-x:2@!sm border-color:neutral-500" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
                 Withdraw
               </button>
             </dd>

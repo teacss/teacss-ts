@@ -25,7 +25,7 @@ function DockedDemo() {
   }, []);
 
   return (
-    <div className="pos:relative contain:layout overflow:hidden w:[20rem] max-w:100% h:[15rem] border-width:1 border-color:$color-border rd:6x bg-color:$color-background text-color:$color-foreground">
+    <div className="pos:relative contain:layout overflow:hidden w:[20rem] max-w:100% h:[15rem] border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named page specimen must remain keyboard-scrollable. */}
       <section aria-label="Dock page content" className="scroll-y focus-ring h:100%" ref={contentRef} tabIndex={0}>
         <p className="text-description p:4 m:0">Page content scrolls with space reserved for the bar; the bar stays at the bottom edge.</p>
@@ -77,7 +77,7 @@ const rows = [
     },
     {
       caption: "dock-label — compact navigation text",
-      node: <span className="dock-label text-color:$color-neutral">Settings</span>,
+      node: <span className="dock-label text-color:neutral-900">Settings</span>,
     },
   ]),
   specimenRow("state", [

@@ -2,7 +2,7 @@
 
 ## Structural shortcuts
 
-Official provides component structure and semantic colors. Enable Standard
+Official provides component structure without color tokens. Enable Standard
 alongside it for utilities, scales, and preflight:
 
 ```css
@@ -30,18 +30,12 @@ Install the complete preset: copying `shortcuts` alone loses required prose rule
   `step-group step-group--vertical@md`. Ordinary utilities override these
   static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
   and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
-- Official owns 44 semantic defaults, built from Standard's seven role scales.
-  Primary defaults to gray and neutral to sage. Panels use
-  `$color-neutral-background` / `$color-neutral-foreground`; solid buttons use
-  `$color-primary-solid` / `$color-primary-solid-foreground`. `$color-primary`
-  is emphasized text. Statuses are success, warning, failure and general.
-  Focus uses `$color-focused` (follows neutral by default) with `@focus-visible` or `@focus`;
-  pair an explicit solid outline style/width with this color. `@focused "gray,blue"`
-  enables `data-css-focused="blue"` selection without triggering focus.
-  `focused-background` / `focused-foreground` pair soft surfaces; `focused-border`
-  is decorative, not the focus outline color.
-  Configure available schemes with `@primary "red,blue"` and select using
-  `data-css-primary="red"`; application `@custom` can override individual semantics.
+- Use Standard's seven numbered roles directly; do not add background/hover
+  or component color aliases. Panels use `bg-color:neutral-100 text-color:neutral-950`;
+  actions use `bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950`.
+  See [palette step guidance](standard.md#choosing-a-step).
+  Focus uses `outline-color:focused-900@focus-visible` with an explicit style/width.
+  Configure choices with `@primary "red,blue";` and select `data-css-primary="red"`.
 
 ### Required structure
 
@@ -148,7 +142,7 @@ their own state.
 | `stat-group` | Preserves metric widths and scrolls when bounded. Add a name, `tabindex="0"`, and `focus-ring` for keyboard access. |
 | `toolbar` | Scrolls horizontally; `toolbar-group` does not shrink. `toolbar--vertical` stacks groups and rotates direct separator borders while nested toolbars stay independent. Groups remain horizontal. Supply colors and keyboard behavior for `role="toolbar"`, or use named native groups; scroll clipped focus into view. |
 | `choice-marker` | In-flow icon slot visible under a direct `aria-current="true"` parent. Supply icon, `aria-hidden="true"`, state, and colors. `menu-indicator` is a separate positioned marker. |
-| `avatar-image` | Fills/crops over `avatar-fallback`; set `data-avatar-hidden` after load/error. `avatar-group--ring` adds direct-avatar outer rings; color them with `shadow-outline-color:$color-background@[&_>_.avatar]`. Default borders remain. Count chips can reuse labelled `avatar`. |
+| `avatar-image` | Fills/crops over `avatar-fallback`; set `data-avatar-hidden` after load/error. `avatar-group--ring` adds direct-avatar outer rings; color them with `shadow-outline-color:neutral-100@[&_>_.avatar]`. Default borders remain. Count chips can reuse labelled `avatar`. |
 | `calendar-*` | Month geometry only. Use native tables; applications supply state, locale, ARIA, and colors. |
 | `divider--block` | Restores native `hr` auto height; opt into wrapping for long labels. |
 | `hero` | Bounds its grid and wraps long content; bound actions and wrap media rows. |

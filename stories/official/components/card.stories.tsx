@@ -25,10 +25,10 @@ const rows = [
           </div>
           <div className={BODY}>Body content sits under the header and carries the block's inline padding.</div>
           <div className="card-footer p-x:3 p-x:6@container-min-[20rem]">
-            <button className={`${ACTION} border-color:$color-border`} type="button">
+            <button className={`${ACTION} border-color:neutral-500`} type="button">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent`} type="button">
+            <button className={`${ACTION} bg-color:primary-900 text-color:primary-100 border-color:transparent`} type="button">
               Save
             </button>
           </div>
@@ -79,8 +79,8 @@ const rows = [
       caption: "card-media \u2014 names the image slot; m:0 kills the UA figure margin that breaks a full-bleed image",
       node: (
         <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
-          <figure className="card-media h:[9rem] bg-color:$color-neutral-background">
-            <div className="centered h:100% text-caption text-color:$color-neutral">image slot</div>
+          <figure className="card-media h:[9rem] bg-color:neutral-150">
+            <div className="centered h:100% text-caption text-color:neutral-900">image slot</div>
           </figure>
           <div className={BODY}>A vertical card puts its media above the body.</div>
         </div>
@@ -90,8 +90,8 @@ const rows = [
       caption: "card-overlay — the caption fills the media and pins content to the block end; narrow containers keep the caption in flow",
       node: (
         <div className="w:[22rem] max-w:100% container-type:inline-size">
-          <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:6x bg-color:$color-neutral-background">
-            <figcaption className="card-overlay pos:static pos:absolute@container-min-[20rem] bg-color:$color-foreground/85 text-color:$color-background">
+          <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:6x bg-color:neutral-150">
+            <figcaption className="card-overlay pos:static pos:absolute@container-min-[20rem] bg-color:neutral-950/85 text-color:neutral-100">
               <strong>Autumn release</strong>
               <span className="text-caption">Media may be an image, video, picture, or SVG.</span>
             </figcaption>
@@ -104,8 +104,8 @@ const rows = [
       node: (
         <div className="w:[26rem] max-w:100% container-type:inline-size">
           <div className={`card card--side@container-min-[24rem] ${tone.card} w:100%`}>
-            <figure className="card-media centered w:100% w:[8rem]@container-min-[24rem] min-h:[6rem] bg-color:$color-neutral-background">
-              <div className="centered h:100% text-caption text-color:$color-neutral">media</div>
+            <figure className="card-media centered w:100% w:[8rem]@container-min-[24rem] min-h:[6rem] bg-color:neutral-150">
+              <div className="centered h:100% text-caption text-color:neutral-900">media</div>
             </figure>
             <div className={BODY}>
               <h3 className="card-title">Side card</h3>

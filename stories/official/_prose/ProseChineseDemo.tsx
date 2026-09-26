@@ -8,7 +8,7 @@ const scopeClasses = { hans: "prose-hans", hant: "prose-hant" } as const;
 const verticalClasses = { hans: "prose-hans writing-mode:vertical-rl", hant: "prose-hant writing-mode:vertical-rl" } as const;
 
 const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:$teacss-accent overflow-wrap:anywhere";
-const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:$color-foreground";
+const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:neutral-950";
 const sampleFrameClassName = "p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-s-color:[color-mix(in_oklab,currentColor_25%,transparent)]@_blockquote";
 
 /**
@@ -29,7 +29,7 @@ export function ProseChineseDemo({ variant }: { variant: "hans" | "hant" }): Rea
       intro={
         <>
           <code>prose-{variant}</code> includes the semantic coverage of <code>prose</code> and adds what Han text needs: the spacing between Han and Latin that{" "}
-          <a href="https://www.w3.org/TR/css-text-4/#text-autospace-property" target="_blank" rel="noreferrer" className="text-color:$color-foreground decoration-line:underline">
+          <a href="https://www.w3.org/TR/css-text-4/#text-autospace-property" target="_blank" rel="noreferrer" className="text-color:neutral-950 decoration-line:underline">
             W3C CSS Text 4 text-autospace
           </a>{" "}
           inserts, punctuation squeezing through <code>text-spacing-trim</code>, <code>line-break: strict</code> for 避头尾, leading raised to 1.8, justification across the uniform-width glyphs, and paragraphs separated by space rather than indented. It selects {script} glyphs and a matching face, and caps the measure
@@ -56,7 +56,7 @@ export function ProseChineseDemo({ variant }: { variant: "hans" | "hant" }): Rea
         </p>
         <p className={sampleNoteClassName}>
           The ordinary{" "}
-          <a href="https://www.w3.org/TR/css-writing-modes-4/#block-flow" target="_blank" rel="noreferrer" className="text-color:$color-foreground decoration-line:underline">
+          <a href="https://www.w3.org/TR/css-writing-modes-4/#block-flow" target="_blank" rel="noreferrer" className="text-color:neutral-950 decoration-line:underline">
             W3C CSS Writing Modes writing-mode
           </a>{" "}
           utility turns the flow into right-to-left columns. The logical properties throughout the shared table turn with it, and that same measure now caps column height. <code>pre</code> is the one element that stays horizontal — code would lose every alignment it has — which makes it an orthogonal box, so the

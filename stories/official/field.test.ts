@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { tone } from "../../packages-integrations/storybooks/src/tone";
 
 test("assigns a semantic placeholder color to native fields and direct shell children", () => {
-  expect(tone.input.includes("text-color:$color-neutral@::placeholder")).toEqual(true);
-  expect(tone.input.includes("text-color:$color-neutral@[&>:is(input,textarea)]@::placeholder")).toEqual(true);
+  expect(tone.input.includes("text-color:neutral-900@::placeholder")).toEqual(true);
+  expect(tone.input.includes("text-color:neutral-900@[&>:is(input,textarea)]@::placeholder")).toEqual(true);
 });
 
 test("keeps input addons from consuming the narrow editable column", () => {

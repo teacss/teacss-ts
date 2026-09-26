@@ -3,7 +3,7 @@ import { CheckIcon, MinusIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const TICK = "text-color:$color-primary bg-color:currentColor@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after";
+const TICK = "text-color:primary-900 bg-color:currentColor@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after";
 
 /** `indeterminate` is an IDL property with no attribute; only script sets it. */
 function Indeterminate({ className }: { className: string }) {
@@ -37,13 +37,13 @@ const rows = [
         <>
           <span className="checkbox-control">
             <input aria-label="Overlay unchecked" className={`checkbox peer ${tone.inputBare}`} type="checkbox" />
-            <CheckIcon className="checkbox-indicator text-color:$color-primary" />
-            <MinusIcon className="checkbox-indicator-mixed text-color:$color-primary" />
+            <CheckIcon className="checkbox-indicator text-color:primary-900" />
+            <MinusIcon className="checkbox-indicator-mixed text-color:primary-900" />
           </span>
           <span className="checkbox-control">
             <input aria-label="Overlay checked" className={`checkbox peer ${tone.inputBare}`} defaultChecked type="checkbox" />
-            <CheckIcon className="checkbox-indicator text-color:$color-primary" />
-            <MinusIcon className="checkbox-indicator-mixed text-color:$color-primary" />
+            <CheckIcon className="checkbox-indicator text-color:primary-900" />
+            <MinusIcon className="checkbox-indicator-mixed text-color:primary-900" />
           </span>
         </>
       ),
@@ -59,8 +59,8 @@ const rows = [
             <Indeterminate className={`checkbox ${tone.inputBare} ${TICK}`} />
             <span className="checkbox-control">
               <Indeterminate className={`checkbox peer ${tone.inputBare}`} />
-              <CheckIcon className="checkbox-indicator text-color:$color-primary" />
-              <MinusIcon className="checkbox-indicator-mixed text-color:$color-primary" />
+              <CheckIcon className="checkbox-indicator text-color:primary-900" />
+              <MinusIcon className="checkbox-indicator-mixed text-color:primary-900" />
             </span>
           </>
         ),

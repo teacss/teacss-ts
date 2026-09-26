@@ -8,13 +8,13 @@ import preview from "#.storybook/preview";
  * icon slot, and a disabled contract. `btn` is one composition of it. These
  * specimens apply it to anchors, spans and selects to show that.
  */
-const TAG = "text-color:$color-neutral font-family:mono font-size:1x line-height:1x";
+const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1x";
 const CONTROL = "control-base max-w:100% white-space:normal overflow-wrap:anywhere h:auto min-h:9 min-h:8@sm p-x:3 p-x:1@!sm";
 function CheckableDemo() {
   const [checked, setChecked] = useState(true);
   return (
     <label className="hstack flex-wrap:wrap max-w:100% overflow-wrap:anywhere gap:2 min-h:8">
-      <input checked={checked} className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:$color-primary-solid@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
+      <input checked={checked} className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:primary-900@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
       <span>
         Shared checkable foundation
         <span aria-hidden="true" className="d:block text-caption">

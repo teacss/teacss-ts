@@ -14,7 +14,7 @@ function articles(html: string): string[] {
 describe("Chinese article demos", () => {
   it("uses body ink for explanatory reading notes", () => {
     const html = renderStoryNode(<ProseChineseDemo variant="hans" />);
-    expect(html.includes('line-height:[1.5] text-color:$color-foreground">Horizontal is the initial flow')).toEqual(true);
+    expect(html.includes('line-height:[1.5] text-color:neutral-950">Horizontal is the initial flow')).toEqual(true);
     expect(html.includes("currentColor_55%")).toEqual(false);
   });
 

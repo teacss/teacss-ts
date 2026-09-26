@@ -20,13 +20,13 @@ type GuideSummaryItem = {
 };
 
 const inlineCodeClassName = "font-family:mono@_code font-size:[12px]@_code bg-color:[color-mix(in_oklab,currentColor_8%,transparent)]@_code p-y:[1px]@_code p-x:[5px]@_code white-space:nowrap@_code";
-const pageClassName = "box-sizing:border-box box-sizing:border-box@_* font-family:sans font-family:mono@_code text-color:$color-foreground line-height:[1.6]";
+const pageClassName = "box-sizing:border-box box-sizing:border-box@_* font-family:sans font-family:mono@_code text-color:neutral-950 line-height:[1.6]";
 const pageWidthClassNames = { default: "max-w:[1040px]", wide: "max-w:[1260px]" } as const;
 const headerClassName = "d:grid gap:3x p-t:0 p-x:0 p-b:[22px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)]";
 const eyebrowClassName = "m:0 font-family:mono font-size:[12px] font-weight:[650] text-color:$teacss-accent";
 const titleClassName = "m:0 font-size:[28px] font-size:[24px]@max-[620px] font-weight:7x letter-spacing:0 line-height:[1.18]";
 const leadClassName = `m:0 max-w:[75ch] font-size:[14px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] ${inlineCodeClassName}`;
-const strongClassName = "text-color:$color-foreground font-weight:[650]";
+const strongClassName = "text-color:neutral-950 font-weight:[650]";
 const linkClassName = "text-color:$teacss-accent decoration-thickness:1 underline-offset:2";
 const summaryClassName = "d:grid grid-columns:[minmax(0,1fr)]@max-[860px] gap:[10px] m-t:[2px]";
 const summaryColumnClassNames = { adaptive: "grid-columns:[repeat(auto-fit,minmax(145px,1fr))]", four: "grid-columns:[repeat(4,minmax(0,1fr))]" } as const;
@@ -34,10 +34,10 @@ const summaryItemBaseClassName =
   "min-w:0 border-t-width:3 border-e-width:1 border-b-width:1 border-s-width:1 border-style:solid border-e-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-b-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-s-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p-y:[11px] p-x:3x";
 const summaryAccentClassNames = "border-t-color:$teacss-accent border-t-color:#2563eb border-t-color:#b45309 border-t-color:#be123c border-t-color:#6d28d9".split(" ");
 const summaryLabelClassName = "d:block m-t:0 m-x:0 m-b:[2px] font-family:mono font-size:[11px] font-weight:[650] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const summaryValueClassName = "d:block m:0 font-size:[13px] font-weight:7x text-color:$color-foreground";
+const summaryValueClassName = "d:block m:0 font-size:[13px] font-weight:7x text-color:neutral-950";
 const summaryCopyClassName = `m-t:[3px] m-x:0 m-b:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] ${inlineCodeClassName}`;
 const stepBaseClassName = "d:grid grid-columns:[34px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:[0_16px] gap:[9px]@max-[620px] p-y:[22px] border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
-const stepNumberClassName = "w:[30px] w:[28px]@max-[620px] h:[30px] h:[28px]@max-[620px] d:grid place-items:center font-family:mono font-size:[13px] font-weight:7x text-color:$color-background bg-color:$color-foreground";
+const stepNumberClassName = "w:[30px] w:[28px]@max-[620px] h:[30px] h:[28px]@max-[620px] d:grid place-items:center font-family:mono font-size:[13px] font-weight:7x text-color:neutral-100 bg-color:neutral-950";
 const stepBodyClassName = "min-w:0 d:grid gap:[10px]";
 const stepTitleClassName = "m-t:[1px] m-x:0 m-b:0 font-size:[17px] font-weight:7x letter-spacing:0 line-height:[1.35]";
 const paragraphClassName = `m:0 max-w:[78ch] font-size:[13.5px] text-color:[color-mix(in_oklab,currentColor_74%,transparent)] ${inlineCodeClassName}`;

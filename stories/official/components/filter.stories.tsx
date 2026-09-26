@@ -3,11 +3,11 @@ import { useState } from "react";
 import preview from "#.storybook/preview";
 
 /** Radio chips use their accessible name as visible generated content. */
-const CHIP = "btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after border-color:$color-border bg-color:$color-background text-color:$color-foreground bg-color:$color-primary-solid@checked border-color:transparent@checked text-color:$color-primary-solid-foreground@checked";
-const RESET = "btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const NATIVE_RESET = "btn aspect-ratio:square p-x:0 border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const WRAPPED = "btn border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const BUTTON_CHIP = "btn min-w:9 min-w:8@sm p-x:2 decoration-line:underline@aria-pressed border-color:$color-border bg-color:$color-background text-color:$color-foreground bg-color:$color-primary-solid@aria-pressed border-color:transparent@aria-pressed text-color:$color-primary-solid-foreground@aria-pressed";
+const CHIP = "btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 bg-color:primary-900@checked border-color:transparent@checked text-color:primary-100@checked";
+const RESET = "btn aspect-ratio:square p-x:0 appearance:none content:['×']@::after border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const NATIVE_RESET = "btn aspect-ratio:square p-x:0 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const WRAPPED = "btn border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const BUTTON_CHIP = "btn min-w:9 min-w:8@sm p-x:2 decoration-line:underline@aria-pressed border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 bg-color:primary-900@aria-pressed border-color:transparent@aria-pressed text-color:primary-100@aria-pressed";
 const GROUP = "m:0 p:0 border-width:0 min-inline-size:0";
 const FRAMEWORK_OPTIONS = ["Svelte", "Vue", "React"] as const;
 

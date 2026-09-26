@@ -38,7 +38,7 @@ const rows = [
     {
       caption: "inline loading aligns with surrounding text",
       node: (
-        <p className="text-description text-color:$color-foreground">
+        <p className="text-description text-color:neutral-950">
           Building the index{" "}
           <span aria-hidden="true" className={`loading ${tone.accent}`}>
             <LoaderCircleIcon className="d:block w:100% h:100%" />

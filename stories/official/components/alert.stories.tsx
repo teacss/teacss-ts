@@ -2,8 +2,8 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { CircleCheckIcon, InfoIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const INFO = "border-color:$color-general bg-color:$color-background text-color:$color-foreground";
-const SUCCESS = "border-color:$color-success bg-color:$color-background text-color:$color-foreground";
+const INFO = "border-color:general-900 bg-color:neutral-100 text-color:neutral-950";
+const SUCCESS = "border-color:success-900 bg-color:neutral-100 text-color:neutral-950";
 const rows = [
   specimenRow("alert", [
     {

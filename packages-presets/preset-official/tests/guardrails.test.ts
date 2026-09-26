@@ -428,7 +428,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(67);
+    expect(stories).toHaveLength(66);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -444,7 +444,7 @@ describe("catalogue documentation", () => {
 
     expect(rootFoundations).toEqual([]);
     expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "overlay.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
-    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "design.stories.tsx", "layout.stories.tsx", "overlay.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
+    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "overlay.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
     expect(commonTitles).toEqual(Array(commonStoryFiles.length).fill("official/commons"));
   });
 
@@ -453,7 +453,7 @@ describe("catalogue documentation", () => {
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
     expect(preview).toMatch(/"official",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
-    expect(titles.filter((title) => title === "official/commons")).toHaveLength(10);
+    expect(titles.filter((title) => title === "official/commons")).toHaveLength(9);
     expect(titles.filter((title) => title === "official/components")).toHaveLength(57);
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
@@ -487,7 +487,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "commons/skeleton.stories.tsx"), "utf8");
     expect(story.includes('aria-hidden="true" className={BOX}')).toEqual(true);
     expect(story.includes("outline-style:solid@forced-colors")).toEqual(true);
-    expect(story.includes("bg-color:$color-neutral-background")).toEqual(true);
+    expect(story.includes("bg-color:neutral-150")).toEqual(true);
     expect(story.includes("Loading preview…")).toEqual(true);
   });
 
@@ -637,7 +637,7 @@ describe("catalogue correctness", () => {
     expect(shortcuts["avatar-group"]).toContain("inline-hstack");
     expect(shortcuts.avatars).toBeUndefined();
     expect(story).toMatch(/className="avatar-group"/u);
-    expect(story).toContain("shadow-outline-color:$color-background@[&_>_.avatar]");
+    expect(story).toContain("shadow-outline-color:neutral-100@[&_>_.avatar]");
     expect(story).not.toMatch(/\bavatars\b/u);
     expect(readme).toMatch(/avatar avatar-image avatar-fallback avatar-group avatar-group--ring/u);
     expect(readme).not.toMatch(/\bavatars\b/u);
@@ -751,14 +751,14 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/list.stories.tsx"), "utf8");
     const separator = story.match(/const RULE = "([^"]+)";/u)?.[1]?.split(" ");
 
-    expect(separator).toEqual(["border-t-width:1", "border-color:$color-border", "rd-t:0"]);
+    expect(separator).toEqual(["border-t-width:1", "border-color:neutral-500", "rd-t:0"]);
     expect(shortcuts["list-row"]?.includes("rd:4x")).toEqual(true);
   });
 
   test("navigation menus expose current pages and valid decorative separators", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
-    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:$color-primary-background text-color:$color-foreground font-weight:5x";');
+    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:primary-150 text-color:neutral-950 font-weight:5x";');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-drafts"/u);
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-overview"/u);
     expect(story).not.toMatch(/<ul[^>]*>[\s\S]*?<hr className=\{`menu-separator/u);
@@ -784,7 +784,7 @@ describe("catalogue correctness", () => {
     expect(story.match(/>\s*Delete workspace\s*</gu)?.length).toBeGreaterThanOrEqual(2);
     expect(story).not.toMatch(/>\s*Delete\s*</u);
     expect(story.includes("white-space:normal h:auto h:auto@sm")).toEqual(true);
-    expect(story.match(/modal-footer pos:static@!sm bg-color:\$color-background/gu)?.length).toEqual(3);
+    expect(story.match(/modal-footer pos:static@!sm bg-color:neutral-100/gu)?.length).toEqual(3);
   });
 
   test("sheet specimens keep tall actions in flow and preserve sheet footer spacing", () => {
@@ -1012,7 +1012,7 @@ describe("catalogue correctness", () => {
 
   test("enabled dropzone uses a control boundary instead of a decorative line", () => {
     const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
-    expect(story.includes("dropzone border-color:$color-neutral-border-strong bg-color:$color-background")).toEqual(true);
+    expect(story.includes("dropzone border-color:neutral-900 bg-color:neutral-100")).toEqual(true);
   });
 
   test("swap faces stay out of the accessibility tree", () => {
@@ -1209,7 +1209,7 @@ describe("catalogue correctness", () => {
     expect(story.includes("bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors")).toEqual(true);
-    expect(story.includes("progress-indicator--indeterminate bg-color:$color-primary-solid bg-color:CanvasText@forced-colors")).toEqual(true);
+    expect(story.includes("progress-indicator--indeterminate bg-color:primary-900 bg-color:CanvasText@forced-colors")).toEqual(true);
   });
 
   test("status examples pair coloured marks with visible state text", () => {

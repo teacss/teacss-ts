@@ -10,7 +10,7 @@ export function ProseDemo(): ReactNode {
       intro={
         <>
           The Shortcuts preset supplies <code>prose</code> with zero-specificity descendant selectors. It sets a readable root scale and measure; ordinary utilities customize layout, colors and individual elements. Its selector model follows{" "}
-          <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:$color-foreground decoration-line:underline">
+          <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:neutral-950 decoration-line:underline">
             W3C Selectors Level 4
           </a>
           .
@@ -34,7 +34,7 @@ export function ProseDemo(): ReactNode {
 
           <figure>
             <img src={mediaPreview} alt="Abstract teal cover with a pale circular focal point" />
-            <figcaption className="text-color:$color-neutral">A restrained visual can establish atmosphere without interrupting the reading rhythm.</figcaption>
+            <figcaption className="text-color:neutral-900">A restrained visual can establish atmosphere without interrupting the reading rhythm.</figcaption>
           </figure>
 
           <h2>Start with readable structure</h2>
@@ -81,7 +81,7 @@ export function ProseDemo(): ReactNode {
           </p>
           <hr className="border-u-color:[color-mix(in_oklab,currentColor_25%,transparent)]" />
           <table>
-            <caption className="text-color:$color-neutral">A small publishing schedule</caption>
+            <caption className="text-color:neutral-900">A small publishing schedule</caption>
             <thead>
               <tr>
                 <th scope="col">Stage</th>
@@ -103,7 +103,7 @@ export function ProseDemo(): ReactNode {
             <video muted controls poster={mediaPreview} aria-label="Silent video poster specimen" />
             <figcaption>Media follows the reading measure without requiring fixed dimensions.</figcaption>
           </figure>
-          <section data-teacss-article-exclude className="border-width:1 border-color:$color-border p:4">
+          <section data-teacss-article-exclude className="border-width:1 border-color:neutral-500 p:4">
             <h2 className="font-size:3x m:0">Embedded application UI</h2>
             <p className="m:0">This subtree keeps its own element styles while inheriting the root font.</p>
           </section>

@@ -5,7 +5,7 @@ import { DemoAuditModeProvider, DemoCanvas, DemoCanvasWithReference, DemoSection
 describe("DemoCanvas", () => {
   it("uses foreground ink for continuous introductory reading", () => {
     const html = renderToStaticMarkup(<DemoCanvas title="Article" intro="An explanatory paragraph." />);
-    expect(html.includes('line-height:[1.6] text-color:$color-foreground">An explanatory paragraph.')).toEqual(true);
+    expect(html.includes('line-height:[1.6] text-color:neutral-950">An explanatory paragraph.')).toEqual(true);
   });
 
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
@@ -22,7 +22,7 @@ describe("DemoCanvas", () => {
     expect(html.includes("border-t-width:0@first")).toEqual(true);
     expect(html.includes("<h1")).toEqual(true);
     expect(html.includes("<h3")).toEqual(true);
-    expect(html.includes("text-color:$color-neutral")).toEqual(true);
+    expect(html.includes("text-color:neutral-900")).toEqual(true);
     expect(html.includes("currentColor_55%")).toEqual(false);
   });
 

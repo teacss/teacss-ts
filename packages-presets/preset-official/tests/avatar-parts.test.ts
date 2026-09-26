@@ -32,8 +32,8 @@ test("ring groups opt in without changing legacy border groups", async () => {
 });
 
 test("ring color is supplied on the direct avatar rather than inherited from the group", async () => {
-  const { css, matched } = await generator.generate("shadow-outline-color:$color-background@[&_>_.avatar]", { preflights: false });
+  const { css, matched } = await generator.generate("shadow-outline-color:neutral-100@[&_>_.avatar]", { preflights: false });
   expect(matched.size).toEqual(1);
   expect(css.includes(" > .avatar{")).toEqual(true);
-  expect(css.includes("--T-shadow-outline-color:var(--color-background)")).toEqual(true);
+  expect(css.includes("--T-shadow-outline-color:var(--color-neutral-100)")).toEqual(true);
 });

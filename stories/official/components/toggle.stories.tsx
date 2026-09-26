@@ -2,9 +2,9 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 
-const TRACK = "border-color:$color-neutral-border-strong bg-color:$color-neutral-background";
-const KNOB = "text-color:$color-foreground bg-color:currentColor@::before";
-const ON = "bg-color:$color-primary-solid@checked border-color:transparent@checked text-color:$color-primary-solid-foreground@checked";
+const TRACK = "border-color:neutral-900 bg-color:neutral-150";
+const KNOB = "text-color:neutral-950 bg-color:currentColor@::before";
+const ON = "bg-color:primary-900@checked border-color:transparent@checked text-color:primary-100@checked";
 
 function AriaSwitch() {
   const [checked, setChecked] = useState(true);

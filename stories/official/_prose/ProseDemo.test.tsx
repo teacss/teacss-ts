@@ -16,8 +16,8 @@ describe("ProseDemo", () => {
 
   it("uses semantic secondary text for figure and table captions", () => {
     const html = renderStoryNode(<ProseDemo />);
-    expect(html.includes('<figcaption class="text-color:$color-neutral">')).toEqual(true);
-    expect(html.includes('<caption class="text-color:$color-neutral">')).toEqual(true);
+    expect(html.includes('<figcaption class="text-color:neutral-900">')).toEqual(true);
+    expect(html.includes('<caption class="text-color:neutral-900">')).toEqual(true);
   });
 
   it("keeps Core examples focused on one editorial article template", () => {

@@ -326,7 +326,7 @@ accepted names and values.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Component guidance uses the seven role scales or existing Official semantic tokens,
+Component guidance uses the seven numbered role scales directly,
 with steps chosen by palette purpose. Physical palette choices belong in central
 configuration; reusable components keep their color classes and consume the
 selected roles without introducing component color tokens. Root attribute changes
@@ -336,8 +336,9 @@ step guidance and live component examples.
 
 Standard provides seven 12-step roles: primary → gray, neutral → sage,
 focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
-`bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
-semantic defaults; enable Official or define application semantics with `@custom`.
+`bg-color:primary-200 text-color:primary-950` directly. Neither Standard nor
+Official adds background/hover/foreground aliases; role steps already describe
+those uses. Keep palette selection in central configuration.
 
 The role order is primary, neutral, then the states: focused, success, warning,
 failure, general. Focused follows the resolved neutral scale at each step when
@@ -359,8 +360,6 @@ Declare selectable physical palettes in the CSS entry:
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
-@custom { --color-primary-solid: var(--color-primary-900); }
-@custom dark { --color-primary-solid: var(--color-primary-950); }
 @teacss;
 ```
 
@@ -433,20 +432,15 @@ names, state, and JavaScript behavior.
 Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-css-mode`
 is reserved for Standard's context selection.
 
-Official owns 44 semantic defaults: primary and neutral each have text,
-background, background-hover, background-active, foreground, border, border-strong,
-solid, solid-hover and solid-foreground. Each status and focused have text, background,
-foreground and border. Global background/foreground/border use neutral;
-backdrop uses black at 32% opacity. All other defaults reference role steps.
-Use `$color-primary-solid` with `$color-primary-solid-foreground` for solid buttons;
-`$color-primary` is emphasized text. Applications can override individual semantics
-via `@custom`; selecting a role only changes its numbered scale.
-`focused` follows the region’s resolved neutral palette by default and represents interaction focus. Use
-`outline-color:$color-focused@focus-visible` with an outline style and width;
-Standard-only code uses `outline-color:focused-900@focus-visible`.
-`@focused "gray,blue";` and `data-css-focused="blue"` select its palette,
-independently of primary and neutral. They do not create focus or a new condition.
-`focused-border` (500) is decorative; use `focused` (900) for the focus indicator.
+Official installs no theme defaults or semantic color aliases. Its component
+examples consume Standard's seven numbered roles directly: surfaces use 100/150,
+UI backgrounds use 200/300/400 for normal/hover/active, borders use 500/600/700,
+solid fills use 800/850, and text uses 900/950. Foreground contrast must be checked
+for each palette and mode; soft 200/950 pairs and inverted 900/100 pairs avoid
+assuming a universal white foreground. No component color tokens are introduced.
+Focus uses `outline-color:focused-900@focus-visible` with a style and width;
+`@focused` and `data-css-focused` select its palette without triggering focus.
+Storybook consumers also use role steps; the Theme page owns color guidance.
 
 Modifiers use descriptive words after `--`, such as `carousel--vertical` and
 `sheet--block-start`. Repeated-item compositions use `*-group`; component and

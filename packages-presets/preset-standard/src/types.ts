@@ -18,7 +18,7 @@ export interface ThemeAnimation {
 export interface Theme {
   /** Named color palette; each color is a 12-step `100...950` scale. */
   colors?: ColorPalette;
-  /** Application / Official semantic colors. Standard supplies an empty namespace. */
+  /** Application semantic colors. Presets supply an empty namespace. */
   semanticColors?: SemanticColors;
   /** Physical palettes available through each data-css-<role> attribute. Lists replace per role. */
   rolePalettes?: Partial<Record<ColorRole, readonly string[]>>;

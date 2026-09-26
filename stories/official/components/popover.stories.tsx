@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useRef } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground shadow:$shadow-lg";
+const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 shadow:$shadow-lg";
 const PLACEMENTS = [
   "popover-content--block-start",
   "popover-content--block-start-inline-start",

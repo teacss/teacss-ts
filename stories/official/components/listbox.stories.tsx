@@ -3,8 +3,8 @@ import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "reac
 import preview from "#.storybook/preview";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
-const PANEL = "border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground rd:$radius-5x w:[14rem] max-h:32";
-const SELECTED = "bg-color:$color-primary-background text-color:$color-foreground font-weight:5x";
+const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 rd:$radius-5x w:[14rem] max-h:32";
+const SELECTED = "bg-color:primary-150 text-color:neutral-950 font-weight:5x";
 
 function ListboxDemo() {
   const [activeIndex, setActiveIndex] = useState(0);

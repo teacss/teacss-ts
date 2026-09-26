@@ -2,8 +2,8 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { type ReactNode, useId, useRef } from "react";
 import preview from "#.storybook/preview";
 
-const SLIDE = "centered rd:$radius-4x border-width:1 border-color:$color-border bg-color:$color-neutral-background text-color:$color-neutral text-caption";
-const TRACK = "border-width:1 border-color:$color-border rd:$radius-5x p-x:2";
+const SLIDE = "centered rd:$radius-4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 text-caption";
+const TRACK = "border-width:1 border-color:neutral-500 rd:$radius-5x p-x:2";
 const INLINE_CONTROL = "pos:static@container-max-[18rem] grid-row-start:2@container-max-[18rem] m:0@container-max-[18rem]";
 
 const SLIDES = ["one", "two", "three", "four", "five", "six"];

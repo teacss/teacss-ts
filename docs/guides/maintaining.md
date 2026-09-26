@@ -140,10 +140,10 @@ The `/defaults-*` routes also check configured `DEFAULT` scale values, negative
 spacing, local/root role selection and application-provided variables with
 preflight disabled, both with CSS layers and optimized output.
 
-The `/roles-*` routes cover Standard-only and Official semantics, independent
+The `/roles-*` routes cover Standard roles with and without Official, independent
 role selections, combined markers, declaration points and dynamic focused outlines.
-`/contrast` checks 54
-light/dark semantic pairs using browser-resolved sRGB luminance (4.5:1 text,
+`/contrast` checks 58
+light/dark role-step pairs using browser-resolved sRGB luminance (4.5:1 text,
 3:1 control boundaries and focus indicators); inspect `window.regionResult` in all three engines.
 The `/focused-default-*` routes check neutral fallback and explicit focus selections
 in both modes, with Standard/Official and full/on-demand optimized layered CSS.

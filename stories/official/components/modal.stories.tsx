@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useRef } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground";
+const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100%";
 
 const FLATTENED = "pos:static d:grid i:auto m:0 w:100% max-h:none";
@@ -13,7 +13,7 @@ function LiveModal() {
 
   return (
     <>
-      <button className="btn border-color:$color-border" onClick={() => ref.current?.showModal()} ref={trigger} type="button">
+      <button className="btn border-color:neutral-500" onClick={() => ref.current?.showModal()} ref={trigger} type="button">
         Open dialog
       </button>
       <dialog aria-labelledby="modal-demo-title" className={`modal modal--motion modal--backdrop-motion ${SURFACE}`} onClose={() => trigger.current?.focus()} ref={ref}>
@@ -33,11 +33,11 @@ function LiveModal() {
               Enter “Teasim” to confirm.
             </p>
           </div>
-          <div className="modal-footer pos:static@!sm bg-color:$color-background">
-            <button className={`${ACTION} border-color:$color-border`} formNoValidate type="submit" value="cancel">
+          <div className="modal-footer pos:static@!sm bg-color:neutral-100">
+            <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:$color-failure-foreground text-color:$color-primary-solid-foreground border-color:transparent`} type="submit" value="delete">
+            <button className={`${ACTION} bg-color:failure-950 text-color:primary-100 border-color:transparent`} type="submit" value="delete">
               Delete workspace
             </button>
           </div>
@@ -73,11 +73,11 @@ const rows = [
                 Enter “Teasim” to confirm.
               </p>
             </div>
-            <div className="modal-footer pos:static@!sm bg-color:$color-background">
-              <button className={`${ACTION} border-color:$color-border`} formNoValidate type="submit" value="cancel">
+            <div className="modal-footer pos:static@!sm bg-color:neutral-100">
+              <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
                 Cancel
               </button>
-              <button className={`${ACTION} bg-color:$color-failure-foreground text-color:$color-primary-solid-foreground border-color:transparent`} type="submit" value="delete">
+              <button className={`${ACTION} bg-color:failure-950 text-color:primary-100 border-color:transparent`} type="submit" value="delete">
                 Delete workspace
               </button>
             </div>
@@ -91,11 +91,11 @@ const rows = [
       caption: "The action bar stacks on narrow screens and aligns to the end above them.",
       node: (
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>
-          <div className="modal-footer pos:static@!sm bg-color:$color-background">
-            <button className={`${ACTION} border-color:$color-border`} type="button">
+          <div className="modal-footer pos:static@!sm bg-color:neutral-100">
+            <button className={`${ACTION} border-color:neutral-500`} type="button">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent`} type="button">
+            <button className={`${ACTION} bg-color:primary-900 text-color:primary-100 border-color:transparent`} type="button">
               Confirm
             </button>
           </div>

@@ -9,10 +9,9 @@ export interface CodePanelProps {
 }
 
 // A border-only hover keeps the control distinct from the panel in both themes.
-const CONTROL =
-  "min-h:6 rd:$radius-4x border-width:1 border-color:$color-neutral-border-strong bg-color:$color-background p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:$color-foreground transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:$color-primary-border-strong@hover";
+const CONTROL = "min-h:6 rd:$radius-4x border-width:1 border-color:neutral-900 bg-color:neutral-100 p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:neutral-950 transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:primary-900@hover";
 
-const VEIL = "bg-color:[color-mix(in_oklab,var(--color-background)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-background)_30%,color-mix(in_oklab,var(--color-background)_60%,transparent))]";
+const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]";
 
 const LISTING = "min-w:0 overflow-x:auto transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
 
@@ -86,9 +85,9 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
   useEffect(() => () => window.clearTimeout(settle.current), []);
 
   return (
-    <div className="min-w:0 bg-color:$color-neutral-background bg-color:$color-background@dark">
+    <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark">
       <div className="d:flex flex-wrap:wrap align-items:center justify-content:end gap:2 p-t:2 p-x:2">
-        {copied === "failed" && <span className="font-size:1x line-height:[1.45] text-color:$color-neutral">Select the code to copy it manually.</span>}
+        {copied === "failed" && <span className="font-size:1x line-height:[1.45] text-color:neutral-900">Select the code to copy it manually.</span>}
         <button
           className={`min-w:[4.5rem] ${CONTROL}`}
           onClick={() => {
@@ -125,7 +124,7 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
           <pre className={`m:0 p-x:0 p-t:0 font-family:mono font-size:2x line-height:[1.6] ${fits ? "p-b:3" : "p-b:12"}`}>
             {lines.map((line, index) => (
               <span className="d:flex gap:3.5 p-e:3.5" key={index}>
-                <span aria-hidden="true" className="w:9 flex-shrink:0 text-align:end user-select:none text-color:$color-neutral">
+                <span aria-hidden="true" className="w:9 flex-shrink:0 text-align:end user-select:none text-color:neutral-900">
                   {index + 1}
                 </span>
                 <span>

@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { ArrowUpIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const CAP = "border-color:$color-border bg-color:$color-neutral-background text-color:$color-foreground";
+const CAP = "border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
 
 const rows = [
   specimenRow("kbd", [
@@ -71,7 +71,7 @@ const rows = [
     {
       caption: "Fixed key caps stay together; the complete action label wraps when space is tight.",
       node: (
-        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-4x p:3">
+        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
           <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment</span>
           <span className="kbd-group">
             <kbd className={`kbd ${CAP}`}>⌘</kbd>

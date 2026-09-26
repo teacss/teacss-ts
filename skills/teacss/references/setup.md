@@ -130,8 +130,9 @@ Primary creates emphasis. Neutral builds the interface. Semantic colors communic
 
 Standard provides seven 12-step roles: primary → gray, neutral → sage,
 focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
-`bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
-semantic defaults; enable Official or define application semantics with `@custom`.
+`bg-color:primary-200 text-color:primary-950` directly. Neither Standard nor
+Official adds background/hover/foreground aliases; role steps already describe
+those uses. Keep palette selection in central configuration.
 
 The role order is primary, neutral, then the states: focused, success, warning,
 failure, general. Focused follows the resolved neutral scale at each step when
@@ -153,8 +154,6 @@ Declare selectable physical palettes in the CSS entry:
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
-@custom { --color-primary-solid: var(--color-primary-900); }
-@custom dark { --color-primary-solid: var(--color-primary-950); }
 @teacss;
 ```
 

@@ -1,9 +1,9 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const INITIALS = "bg-color:$color-neutral-background text-color:$color-foreground text-dense";
+const INITIALS = "bg-color:neutral-150 text-color:neutral-950 text-dense";
 /** The ring in a group is a border WIDTH; its colour is the page behind it. */
-const RING = "border-color:$color-background";
+const RING = "border-color:neutral-100";
 
 /** A data URI rather than a network image, so a specimen renders offline. */
 function portraitDataUri(hue: number, height = 48): string {
@@ -93,7 +93,7 @@ const rows = [
       caption: "avatar-group · avatar-group--ring — The decorative outer ring preserves image area. +3 reuses avatar; no count alias is needed.",
       node: (
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
-        <div className="avatar-group avatar-group--ring shadow-outline-color:$color-background@[&_>_.avatar]" role="group" aria-label="Project contributors">
+        <div className="avatar-group avatar-group--ring shadow-outline-color:neutral-100@[&_>_.avatar]" role="group" aria-label="Project contributors">
           <span className="avatar" hidden>
             <img alt="Hidden contributor" className="avatar-image" src={portraitDataUri(20)} />
           </span>
@@ -113,7 +113,7 @@ const rows = [
       caption: "avatar-group--ring · RTL — Overlap follows inline direction; direct avatar children own the ring.",
       node: (
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
-        <div className="avatar-group avatar-group--ring shadow-outline-color:$color-background@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
+        <div className="avatar-group avatar-group--ring shadow-outline-color:neutral-100@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
           <span className="avatar">
             <img alt="آدا" className="avatar-image" src={portraitDataUri(210)} />
           </span>
@@ -131,7 +131,7 @@ const rows = [
     {
       caption: "flex-shrink:0 — The avatar keeps its circle; the complete identity wraps onto a new row when space is tight.",
       node: (
-        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:$color-border rd:$radius-4x p:3">
+        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
           <span className="avatar">
             <img alt="" src={portraitDataUri(150)} />
           </span>

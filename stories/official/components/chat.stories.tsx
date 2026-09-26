@@ -1,8 +1,8 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const INCOMING = "bg-color:$color-neutral-background text-color:$color-foreground";
-const OUTGOING = "bg-color:$color-primary-solid text-color:$color-primary-solid-foreground";
+const INCOMING = "bg-color:neutral-150 text-color:neutral-950";
+const OUTGOING = "bg-color:primary-900 text-color:primary-100";
 
 /** A data URI rather than a network image, so a specimen renders offline. */
 function portraitDataUri(hue: number): string {
@@ -121,7 +121,7 @@ const rows = [
         <div className="chat chat--end w:[26rem] max-w:100%">
           <div className={`chat-bubble ${OUTGOING}`}>
             Absolutely positioned against the bubble
-            <span aria-hidden="true" className="status pos:absolute i-e:2 i-b:2 bg-color:$color-success" />
+            <span aria-hidden="true" className="status pos:absolute i-e:2 i-b:2 bg-color:success-900" />
           </div>
         </div>
       ),

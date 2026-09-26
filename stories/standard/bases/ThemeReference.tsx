@@ -40,7 +40,10 @@ export function ThemeReference() {
     <DemoCanvas title="theme" intro="Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state." examplesNote="Build components with seven role palettes, choose steps by purpose, then change palette selections centrally.">
       <section className={section}>
         <h3 className="m:0 font-weight:6x">Write components with role colors</h3>
-        <p className="m:0">Use the seven predefined role colors throughout reusable components. Keep physical palette names, hex values and other raw colors in central theme configuration. Reuse existing role steps or Official semantic tokens instead of creating another set of component color tokens.</p>
+        <p className="m:0">
+          Use the seven predefined role colors throughout reusable components. Keep physical palette names, hex values and other raw colors in central theme configuration. Use numbered role steps directly; do not introduce background, hover or component color aliases. Official supplies component structure and adds no
+          color tokens.
+        </p>
         <p className="m:0">This keeps component classes stable: changing the role selections updates surfaces, actions, text and states together.</p>
         <div className="overflow-x:auto">
           <table className="w:100% border-collapse:collapse">
@@ -99,8 +102,7 @@ export function ThemeReference() {
           </table>
         </div>
         <p className="m:0">
-          The examples below pair soft 200 backgrounds with 950 text. Solid 800/850 fills need a foreground checked against the selected palette in both modes; a fixed white foreground does not suit every palette. Official provides existing solid/solid-foreground pairs when enabled. Recheck contrast after changing
-          palettes.
+          The examples below pair soft 200 backgrounds with 950 text. Solid 800/850 fills need a foreground checked against the selected palette in both modes; a fixed white foreground does not suit every palette. An inverted 900 background with 100 text is another option. Recheck contrast after changing palettes.
         </p>
         <p className="m:0">Use focused-900 for a visible focus outline with an explicit style and width. Subtle borders are decorative; use a stronger 900 step for control boundaries that need more contrast. State colors should accompany a label or icon, as in the examples below.</p>
         <a className={link} href="/?path=/story/concepts-palette--palette">
@@ -112,7 +114,7 @@ export function ThemeReference() {
         <pre className={code}>
           <code>{component}</code>
         </pre>
-        <p className="m:0">With Official enabled, existing tokens such as $color-primary-background and $color-primary-foreground provide the same role-based composition. Keep palette selection outside reusable components so they follow the site’s theme.</p>
+        <p className="m:0">The same numbered colors work on Official components such as btn, card and alert. The number identifies the use, and @hover or @active identifies the condition. Keep palette selection outside reusable components so they follow the site’s theme.</p>
       </section>
       <section className={section}>
         <h3 className="m:0 font-weight:6x">Switch palettes without rewriting components</h3>
@@ -135,9 +137,6 @@ export function ThemeReference() {
         <p className="m:0">On-demand preflight includes consumed steps and all configured alternatives. Disabling preflight leaves variable definitions to application CSS. Palette selection changes colors only; global spacing, radii and shadow templates stay shared.</p>
         <p className="m:0">Configure existing global scales centrally with @custom, for example @custom &#123; --radius-4x: 0.75rem; &#125;. @custom dark is a theme-level color override, not a place to introduce component-specific color tokens.</p>
         <div className="d:flex flex-wrap:wrap gap:4">
-          <a className={link} href="/?path=/story/official-commons--design">
-            Official semantic colors
-          </a>
           <a className={link} href="https://www.w3.org/TR/css-variables-1/" target="_blank" rel="noreferrer">
             W3C CSS custom properties
           </a>

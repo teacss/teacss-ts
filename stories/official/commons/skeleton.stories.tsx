@@ -1,7 +1,7 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const BOX = `skeleton min-h:8 w:100% p-x:3 rd:$radius-4x bg-color:$color-neutral-background outline-width:1@forced-colors outline-style:solid@forced-colors ${tone.outline}`;
+const BOX = `skeleton min-h:8 w:100% p-x:3 rd:$radius-4x bg-color:neutral-150 outline-width:1@forced-colors outline-style:solid@forced-colors ${tone.outline}`;
 
 const rows = [
   specimenRow("placeholder", [

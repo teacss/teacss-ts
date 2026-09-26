@@ -3,7 +3,7 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-width:1 border-color:$color-border rd:4x p:3 bg-color:$color-background text-color:$color-foreground";
+const SURFACE = "border-width:1 border-color:neutral-500 rd:4x p:3 bg-color:neutral-100 text-color:neutral-950";
 type Tri = "off" | "on" | "mixed";
 const STATE_LABELS: Record<Tri, string> = { off: "Unsorted", on: "Ascending", mixed: "Descending" };
 
@@ -79,7 +79,7 @@ const rows = [
     {
       caption: "swap inline — Aligns with surrounding text without changing line height",
       node: (
-        <p className="text-description text-color:$color-foreground max-w:[26rem]">
+        <p className="text-description text-color:neutral-950 max-w:[26rem]">
           Notifications are{" "}
           <label className="swap font-weight:5x">
             <input aria-label="Notifications enabled" type="checkbox" />

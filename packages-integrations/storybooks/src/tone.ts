@@ -1,26 +1,26 @@
 /**
- * Shared semantic colour utilities for story specimens. Geometry and type
+ * Shared numbered role colour utilities for story specimens. Geometry and type
  * remain local to each story because they are not colour roles.
  */
 export const tone = {
   /** Default body text. */
-  text: "text-color:$color-foreground",
+  text: "text-color:neutral-950",
   /** Secondary text: hints, captions, metadata, an idle tab. */
-  muted: "text-color:$color-neutral",
+  muted: "text-color:neutral-900",
   /** Text carrying the primary hue — a current item, a rating star. */
-  accent: "text-color:$color-primary",
+  accent: "text-color:primary-900",
   /** A hairline, on an element that sets its own border width. */
-  line: "border-color:$color-border",
+  line: "border-color:neutral-500",
   /** The outline pairing: a bordered control that keeps default text. */
-  outline: "border-color:$color-neutral-border-strong text-color:$color-foreground",
+  outline: "border-color:neutral-900 text-color:neutral-950",
   /** The filled pairing. `border-color:transparent` keeps the box the same size as its outline sibling. */
-  solid: "bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent",
+  solid: "bg-color:primary-900 text-color:primary-100 border-color:transparent",
   /** A raised surface: card, list, table, navbar. */
-  card: "border-color:$color-border bg-color:$color-background text-color:$color-foreground",
+  card: "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950",
   /** A form control's box, including placeholders on itself or direct shell fields. */
-  input: "border-color:$color-neutral-border-strong bg-color:$color-background text-color:$color-foreground text-color:$color-neutral@::placeholder text-color:$color-neutral@[&>:is(input,textarea)]@::placeholder",
+  input: "border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 text-color:neutral-900@::placeholder text-color:neutral-900@[&>:is(input,textarea)]@::placeholder",
   /** The same box where the control paints its own mark, as a checkbox and a radio do. */
-  inputBare: "border-color:$color-neutral-border-strong bg-color:$color-background",
+  inputBare: "border-color:neutral-900 bg-color:neutral-100",
 } as const;
 
 export type Tone = typeof tone;

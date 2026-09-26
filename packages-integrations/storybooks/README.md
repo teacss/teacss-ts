@@ -17,7 +17,7 @@ package follows the workspace version but is not published.
 - `CodePanel` and `specimenCode` show copyable consumer markup.
 - `Canvas` and `canvasSpecimen` mark scaffolding that should not appear in
   snippets.
-- `tone` contains shared semantic color utilities.
+- `tone` contains shared numbered role color utilities.
 - `DemoCanvas` and the guide components build Standard and concepts pages.
 - `renderDemo` and `renderStoryNode` support static assertions.
 

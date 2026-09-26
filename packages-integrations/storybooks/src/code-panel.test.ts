@@ -42,7 +42,7 @@ describe("fitsTeaser", () => {
 
 test("uses a darker neutral surface for readable dark-theme code", () => {
   const html = renderToStaticMarkup(createElement(CodePanel, { code: "const ready = true;" }));
-  expect(html.includes("bg-color:$color-neutral-background bg-color:$color-background@dark")).toEqual(true);
+  expect(html.includes("bg-color:neutral-150 bg-color:neutral-100@dark")).toEqual(true);
 });
 
 test("the listing height transition stops under reduced motion", () => {
@@ -56,7 +56,7 @@ test("a collapsed long listing renders a theme-adaptive scrim beneath its fade",
   const html = renderToStaticMarkup(createElement(CodePanel, { code }));
 
   expect(html).toContain('data-code-veil="true"');
-  expect(html).toContain("bg-color:[color-mix(in_oklab,var(--color-background)_45%,transparent)]");
-  expect(html).toContain("bg-image:[linear-gradient(to_top,var(--color-background)_30%,color-mix(in_oklab,var(--color-background)_60%,transparent))]");
+  expect(html).toContain("bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)]");
+  expect(html).toContain("bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]");
   expect(html).toContain("opacity:100");
 });

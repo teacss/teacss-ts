@@ -1,11 +1,11 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const BAR = "border-width:1 border-color:$color-border rd:6x bg-color:$color-background text-color:$color-foreground";
-const LINK = "text-color:$color-neutral text-control";
-const CURRENT = "text-color:$color-foreground text-label";
-const BRAND = "navbar-brand text-color:$color-foreground";
-const BRAND_TEXT = "font-weight:6x text-color:$color-foreground";
+const BAR = "border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950";
+const LINK = "text-color:neutral-900 text-control";
+const CURRENT = "text-color:neutral-950 text-label";
+const BRAND = "navbar-brand text-color:neutral-950";
+const BRAND_TEXT = "font-weight:6x text-color:neutral-950";
 const CLIP = "min-w:0 truncate";
 const NAVBAR = "navbar flex-direction:column flex-direction:row@container-min-[30rem]";
 const START = "navbar-start w:100% w:50%@container-min-[30rem]";
@@ -33,7 +33,7 @@ const rows = [
               </a>
             </div>
             <div className={END}>
-              <a className={`${ACTION} bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent`} href="#navbar-sign-in">
+              <a className={`${ACTION} bg-color:primary-900 text-color:primary-100 border-color:transparent`} href="#navbar-sign-in">
                 Sign in
               </a>
             </div>
@@ -84,7 +84,7 @@ const rows = [
             </div>
             <span className={`${CENTER} ${BRAND_TEXT}`}>Centre</span>
             <div className={END}>
-              <a className={`${ACTION} border-color:$color-border`} href="#navbar-sign-in">
+              <a className={`${ACTION} border-color:neutral-500`} href="#navbar-sign-in">
                 Sign in
               </a>
             </div>

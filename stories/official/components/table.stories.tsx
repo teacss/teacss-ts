@@ -1,9 +1,9 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const FRAME = "border-width:1 border-color:$color-border rd:$radius-6x bg-color:$color-background text-color:$color-foreground";
-const SEPARATOR = "border-color:$color-border";
-const PINNED = "bg-color:$color-background";
+const FRAME = "border-width:1 border-color:neutral-500 rd:$radius-6x bg-color:neutral-100 text-color:neutral-950";
+const SEPARATOR = "border-color:neutral-500";
+const PINNED = "bg-color:neutral-100";
 
 const ROWS = [
   { name: "Ada Lovelace", plan: "Team", seats: 12, status: "Active" },

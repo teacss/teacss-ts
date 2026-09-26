@@ -2,9 +2,9 @@ import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybo
 import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const ACTIVE = "text-color:$color-foreground border-b-width:2 border-color:$color-primary";
-const PANEL = "border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground m-t:3 overflow-wrap:anywhere p:2@!sm";
-const LIST = "tab-list border-width:1 border-color:$color-border";
+const ACTIVE = "text-color:neutral-950 border-b-width:2 border-color:primary-900";
+const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm";
+const LIST = "tab-list border-width:1 border-color:neutral-500";
 const STATE_TAB = "max-w:100% white-space:normal overflow-wrap:anywhere";
 
 interface TabPane {

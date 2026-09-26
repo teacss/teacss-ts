@@ -21,9 +21,9 @@ export function VariantGrid({ rows, title = "Shortcut specimens" }: VariantGridP
       <h1 className="story-visually-hidden">{title}</h1>
       {rows.map((row) => (
         <section className="d:flex flex-direction:column gap:3 min-w:0" key={row.label}>
-          <h2 className="d:flex align-items:center gap:2.5 m:0 min-w:0 font-size:2x font-weight:6x line-height:[1.4] text-color:$color-foreground">
+          <h2 className="d:flex align-items:center gap:2.5 m:0 min-w:0 font-size:2x font-weight:6x line-height:[1.4] text-color:neutral-950">
             {row.label}
-            <span aria-hidden="true" className="flex:1 border-t-width:1 border-color:$color-border" />
+            <span aria-hidden="true" className="flex:1 border-t-width:1 border-color:neutral-500" />
           </h2>
           <div className={row.stacked ? "d:flex flex-direction:column gap:5 align-items:stretch min-w:0" : "d:flex flex-wrap:wrap gap:5 align-items:start min-w:0"}>{row.specimens}</div>
         </section>

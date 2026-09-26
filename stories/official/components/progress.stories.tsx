@@ -4,8 +4,8 @@ import preview from "#.storybook/preview";
 
 const FORCED_TRACK = "bg-color:Canvas@forced-colors border-width:1@forced-colors border-color:CanvasText@forced-colors";
 const FORCED_NATIVE = `${FORCED_TRACK} bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors`;
-const PRIMARY = `bg-color:$color-neutral-background@[&::-webkit-progress-bar] bg-color:$color-primary-solid@[&::-webkit-progress-value] bg-color:$color-primary-solid@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
-const DANGER = `bg-color:$color-neutral-background@[&::-webkit-progress-bar] bg-color:$color-failure@[&::-webkit-progress-value] bg-color:$color-failure@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
+const PRIMARY = `bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:primary-900@[&::-webkit-progress-value] bg-color:primary-900@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
+const DANGER = `bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:failure-900@[&::-webkit-progress-value] bg-color:failure-900@[&::-moz-progress-bar] ${FORCED_NATIVE}`;
 
 function LiveProgress() {
   const [value, setValue] = useState(20);
@@ -45,8 +45,8 @@ const rows = [
     {
       caption: "A custom indeterminate progress bar omits aria-valuenow.",
       node: (
-        <div aria-label="Background task progress" aria-valuemax={100} aria-valuemin={0} className={`progress bg-color:$color-neutral-background ${FORCED_TRACK}`} role="progressbar">
-          <span className="progress-indicator progress-indicator--indeterminate bg-color:$color-primary-solid bg-color:CanvasText@forced-colors" />
+        <div aria-label="Background task progress" aria-valuemax={100} aria-valuemin={0} className={`progress bg-color:neutral-150 ${FORCED_TRACK}`} role="progressbar">
+          <span className="progress-indicator progress-indicator--indeterminate bg-color:primary-900 bg-color:CanvasText@forced-colors" />
         </div>
       ),
     },

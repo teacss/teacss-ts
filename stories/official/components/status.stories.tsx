@@ -1,7 +1,7 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const LABEL = "text-caption text-color:$color-neutral";
+const LABEL = "text-caption text-color:neutral-900";
 const DOT = "status bg-color:CanvasText@forced-colors";
 
 function StatusLabel({ label, className }: { label: string; className: string }) {
@@ -19,10 +19,10 @@ const rows = [
       caption: "status — Pair each consumer-provided tone with a visible state label",
       node: (
         <>
-          <StatusLabel label="Operational" className="bg-color:$color-success" />
-          <StatusLabel label="Degraded" className="bg-color:$color-warning" />
-          <StatusLabel label="Down" className="bg-color:$color-failure" />
-          <StatusLabel label="Unknown" className="bg-color:$color-neutral" />
+          <StatusLabel label="Operational" className="bg-color:success-900" />
+          <StatusLabel label="Degraded" className="bg-color:warning-900" />
+          <StatusLabel label="Down" className="bg-color:failure-900" />
+          <StatusLabel label="Unknown" className="bg-color:neutral-900" />
         </>
       ),
     },
@@ -36,7 +36,7 @@ const rows = [
       caption: "status inline — Aligns with adjacent text",
       node: (
         <p className={`m:0 max-w:[26rem] ${LABEL}`}>
-          <span aria-hidden="true" className={`${DOT} bg-color:$color-success`} /> All six regions are operational.
+          <span aria-hidden="true" className={`${DOT} bg-color:success-900`} /> All six regions are operational.
         </p>
       ),
     },
@@ -46,16 +46,16 @@ const rows = [
       caption: "status in a flex row — Keeps its circular shape and exposes the state by name",
       node: (
         <div className="vstack gap:2 w:[15rem] max-w:100%">
-          <div className="hstack gap:2 border-width:1 border-color:$color-border rd:$radius-4x p:3">
+          <div className="hstack gap:2 border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
             <div className="vstack gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>eu-west-1 primary replica</span>
-              <StatusLabel label="Operational" className="bg-color:$color-success" />
+              <StatusLabel label="Operational" className="bg-color:success-900" />
             </div>
           </div>
-          <div className="hstack gap:2 border-width:1 border-color:$color-border rd:$radius-4x p:3">
+          <div className="hstack gap:2 border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
             <div className="vstack gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>ap-southeast-2 read replica</span>
-              <StatusLabel label="Down" className="bg-color:$color-failure" />
+              <StatusLabel label="Down" className="bg-color:failure-900" />
             </div>
           </div>
         </div>
@@ -68,8 +68,8 @@ const rows = [
       node: (
         <span className="inline-hstack gap:2">
           <span className="pos:relative d:inline-block">
-            <span className="avatar bg-color:$color-neutral-background text-color:$color-foreground text-dense">AL</span>
-            <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:$color-background bg-color:$color-success`} />
+            <span className="avatar bg-color:neutral-150 text-color:neutral-950 text-dense">AL</span>
+            <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:neutral-100 bg-color:success-900`} />
           </span>
           <span className={LABEL}>Online</span>
         </span>

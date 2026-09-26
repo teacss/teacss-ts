@@ -26,7 +26,7 @@ const LEGEND: { role: Role; label: string; example: string }[] = [
   { role: "group", label: "variant group", example: "{  ;  }" },
 ];
 
-const rootClassName = `${SYNTAX_THEME_CLASS_NAME} min-w:0 max-w:[920px] font-family:sans text-color:$color-foreground`;
+const rootClassName = `${SYNTAX_THEME_CLASS_NAME} min-w:0 max-w:[920px] font-family:sans text-color:neutral-950`;
 const catalogIntroClassName = "m-t:0 m-x:0 m-b:3x font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const legendClassName = "d:flex flex-wrap:wrap gap:[8px_16px] m-t:0 m-x:0 m-b:3x min-w:0";
 const legendKeyClassName = "d:inline-flex align-items:baseline gap:[6px] min-w:0 text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
@@ -38,7 +38,7 @@ const catalogGroupClassName = "d:grid min-w:0";
 const catalogGroupHeaderClassName = "d:grid gap:[3px] min-w:0 p-y:[13px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";
 const firstCatalogGroupHeaderClassName = "d:grid gap:[3px] min-w:0 p-y:[13px] border-t-width:0";
 const catalogGroupEyebrowClassName = "m:0 font-family:mono font-size:[10px] font-weight:7x letter-spacing:[0.04em] text-transform:uppercase text-color:$teacss-accent";
-const catalogGroupTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:$color-foreground";
+const catalogGroupTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:neutral-950";
 const catalogGroupDescriptionClassName = "m:0 max-w:[70ch] font-size:[12px] line-height:[1.5] text-color:$syntax-count-color";
 const catalogGridClassName = "d:grid min-w:0";
 const sectionClassName = "d:grid gap:[7px] min-w:0 p-y:[11px] border-t-width:1 border-t-style:solid border-t-color:$syntax-section-border";

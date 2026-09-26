@@ -541,7 +541,7 @@ function VocabPageStatus({ property, metadata }: { property: string; metadata: V
       data-vocab-page={property}
       data-vocab-tier={metadata.tier}
       data-vocab-kind={metadata.kind}
-      style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 10px", marginBlockEnd: 12, padding: "8px 10px", border: `1px solid ${tone.border}`, background: tone.background, color: "var(--color-foreground)", fontSize: 12, lineHeight: 1.45 }}
+      style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 10px", marginBlockEnd: 12, padding: "8px 10px", border: `1px solid ${tone.border}`, background: tone.background, color: "var(--color-neutral-950)", fontSize: 12, lineHeight: 1.45 }}
     >
       <strong style={{ color: tone.color, textTransform: "uppercase", letterSpacing: "0.055em", fontSize: 10.5 }}>{metadata.tier}</strong>
       <code>{metadata.kind === "mixed" ? `mixed (${metadata.kinds.join(" + ")})` : metadata.kind}</code>

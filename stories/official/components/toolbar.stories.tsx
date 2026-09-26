@@ -2,8 +2,8 @@ import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground";
-const CONTROL = `btn ${SURFACE} bg-color:$color-neutral-background@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
+const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+const CONTROL = `btn ${SURFACE} bg-color:neutral-150@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
 
 function Formatting({ title, vertical = false, rtl = false, narrow = false }: { title: string; vertical?: boolean; rtl?: boolean; narrow?: boolean }) {
   const [bold, setBold] = useState(false);
@@ -22,7 +22,7 @@ function Formatting({ title, vertical = false, rtl = false, narrow = false }: { 
             {rtl ? "مائل" : "Italic"}
           </button>
         </div>
-        <span aria-hidden="true" className="toolbar-separator border-color:$color-border" />
+        <span aria-hidden="true" className="toolbar-separator border-color:neutral-500" />
         <div className={`toolbar-group ${vertical ? "flex-wrap:wrap" : ""}`}>
           <button aria-pressed={underline} className={CONTROL} onClick={() => setUnderline(!underline)} type="button">
             {rtl ? "تسطير" : "Underline"}
@@ -63,7 +63,7 @@ const rows = [
       node: (
         <div className={`toolbar toolbar--vertical max-w:100% ${SURFACE}`}>
           <Formatting title="Nested formatting" />
-          <span aria-hidden="true" className="toolbar-separator border-color:$color-border" />
+          <span aria-hidden="true" className="toolbar-separator border-color:neutral-500" />
           <p className="m:0 p:2 text-caption">Outer vertical container</p>
         </div>
       ),

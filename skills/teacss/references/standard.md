@@ -108,7 +108,7 @@ bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950
 ```
 
 Verify `800`/`850` foregrounds per palette and mode; fixed white can fail.
-Reuse Official solid/solid-foreground pairs, or prefer `200` with `950` text.
+Prefer `200` with `950` text; inverted `900`/`100` pairs are another option.
 
 ### Dark mode
 
@@ -119,12 +119,12 @@ The palette changes values; literal colors stay fixed.
 
 Standard has seven numbered roles: primary (gray), neutral (sage), focused
 (follows neutral), success (jade), warning (amber), failure (red), general (blue), each with all 12 steps. It supplies
-no semantic defaults. Enable Official for `$color-background` / `$color-foreground`
-or define them in application `@custom`. See [role configuration](setup.md#role-palettes-and-mode-regions).
+no background/hover/foreground aliases, and Official adds none. Use the role
+steps directly. See [role configuration](setup.md#role-palettes-and-mode-regions).
 
 ```txt
-bg-color:$color-background
-text-color:$color-foreground
+bg-color:neutral-100
+text-color:neutral-950
 ```
 
 Register custom palette steps in the CSS entry; `@custom dark` supplies mode
@@ -142,7 +142,8 @@ bg-color:brand-500/50   -> 50% opacity via color-mix
 
 Unregistered families, missing steps, bare semantic roles such as
 `bg-color:background`, and non-color values such as `bg-color:10px` emit
-nothing. Use `$color-background` for the semantic role.
+nothing. Use `bg-color:neutral-100` for the page background. Explicit `$name`
+variables remain available when supplied by application CSS.
 
 Variable fallbacks are literal CSS: use `bg-color:$brand|#0f766e`.
 `bg-color:$brand|red-500` emits the invalid `var(--brand, red-500)`.

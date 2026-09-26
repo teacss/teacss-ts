@@ -2,8 +2,8 @@ import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Indicator placement composes one logical inline axis with one block axis. */
-const SURFACE = "d:grid place-items:center max-w:100% overflow-wrap:anywhere text-align:center rd:$radius-6x border-width:1 border-color:$color-border bg-color:$color-neutral-background text-color:$color-foreground";
-const MARK = "bg-color:$color-neutral-background text-color:$color-foreground border-color:transparent";
+const SURFACE = "d:grid place-items:center max-w:100% overflow-wrap:anywhere text-align:center rd:$radius-6x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
+const MARK = "bg-color:neutral-150 text-color:neutral-950 border-color:transparent";
 const TARGET = "indicator max-w:[calc(100%_-_1.5rem)] m-x:3 m-y:2";
 const STATUS = "w:max max-w:[3.5rem] p-x:0.5 white-space:normal overflow-wrap:anywhere h:auto h:auto@sm min-h:5.5 min-h:4.5@sm";
 
@@ -37,7 +37,7 @@ const rows = [
             <span aria-hidden="true" className={`indicator-item badge ${STATUS} ${tone.solid}`}>
               New
             </span>
-            <button aria-label="Notifications, new items" className="btn max-w:100% white-space:normal overflow-wrap:anywhere h:auto h:auto@sm min-h:9 min-h:8@sm p-x:2 p-t:4 p-b:2 border-color:$color-border text-color:$color-foreground" type="button">
+            <button aria-label="Notifications, new items" className="btn max-w:100% white-space:normal overflow-wrap:anywhere h:auto h:auto@sm min-h:9 min-h:8@sm p-x:2 p-t:4 p-b:2 border-color:neutral-500 text-color:neutral-950" type="button">
               Notifications
             </button>
           </div>

@@ -22,7 +22,7 @@ export function ColorCases() {
 
       <section data-case="numbers scale keywords and strings" className="text-size:16px text-size:sm text-size:lg rd:4 shadow:md" />
 
-      <section data-case="important flag and variable sigil" className="bg-color:red-500! p:4! d:flex! p:$space-4 text-color:$color-background" />
+      <section data-case="important flag and variable sigil" className="bg-color:red-500! p:4! d:flex! p:$space-4 text-color:$color-neutral-100" />
 
       <section data-case="arbitrary value brackets and escaped spaces" className="w:[calc(100%-1rem)] bg-position:[center_top] grid-columns:[repeat(2,_minmax(0,_1fr))] content:['Ready']" />
 

@@ -69,28 +69,28 @@ function checkRoles(roles: readonly string[], official: boolean) {
   root.removeAttribute("data-css-primary");
   matches("point", "gold-950");
   if (official) {
-    const sample = element("semantic");
+    const sample = element("component");
     sample.setAttribute("data-css-primary", "red");
     sample.append(reference);
     reference.style.color = "var(--color-red-150)";
-    check("Official semantic alias rebinds on region root", getComputedStyle(sample).backgroundColor, getComputedStyle(reference).color);
+    check("Official component color rebinds on region root", getComputedStyle(sample).backgroundColor, getComputedStyle(reference).color);
     reference.remove();
     sample.setAttribute("data-css-primary", "blue");
     sample.append(reference);
     reference.style.color = "var(--color-blue-150)";
-    check("Official semantic alias follows mutation", getComputedStyle(sample).backgroundColor, getComputedStyle(reference).color);
+    check("Official component color follows mutation", getComputedStyle(sample).backgroundColor, getComputedStyle(reference).color);
     reference.remove();
-    const focus = element("semantic-focus");
+    const focus = element("component-focus");
     check("palette selection does not focus the element", document.activeElement === focus, false);
     focus.focus();
     check("focus uses the existing focus-visible condition", focus.matches(":focus-visible"), true);
-    check("custom focus indicator has an explicit style", style("semantic-focus").outlineStyle, "solid");
-    check("custom focus indicator has an explicit width", style("semantic-focus").outlineWidth, "2px");
+    check("custom focus indicator has an explicit style", style("component-focus").outlineStyle, "solid");
+    check("custom focus indicator has an explicit width", style("component-focus").outlineWidth, "2px");
     for (const palette of ["gray", "blue"]) {
       focus.setAttribute("data-css-focused", palette);
       sample.append(reference);
       reference.style.color = `var(--color-${palette}-900)`;
-      check(`focus outline follows ${palette}`, style("semantic-focus").outlineColor, getComputedStyle(reference).color);
+      check(`focus outline follows ${palette}`, style("component-focus").outlineColor, getComputedStyle(reference).color);
       reference.remove();
     }
     focus.blur();
@@ -121,7 +121,7 @@ export async function rolePalettePages(): Promise<Map<string, string>> {
       <div id="nested" data-css-neutral="slate" class="${probe}">Root fallback</div><p id="empty" data-css-primary class="${probe}">Default</p><p id="unknown" data-css-primary="missing" class="${probe}">Unknown</p><p id="unconfigured" data-css-primary="yellow" class="${probe}">Undeclared</p><p id="explicit" data-css-primary="gold" class="${probe}">Original gold</p></section>
       ${COLOR_ROLES.map((role) => `<p id="role-${role}" data-css-${role}="blue" class="text-color:${role}-900">${role}</p>`).join("")}
       <section ${COLOR_ROLES.map((role) => `data-css-${role}="${role === "general" ? "cyan" : "red"}"`).join(" ")}>${COLOR_ROLES.map((role) => `<p id="all-${role}" class="text-color:${role}-900">${role}</p>`).join("")}</section>
-      ${official ? '<p id="semantic" data-css-primary="red" class="bg-color:$color-primary-background">Semantic</p><input id="semantic-focus" aria-label="Focus color" data-css-focused="gray" class="outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:$color-focused@focus-visible">' : ""}<pre id="results"></pre></body>`;
+      ${official ? '<p id="component" data-css-primary="red" class="bg-color:primary-150">Role color</p><input id="component-focus" aria-label="Focus color" data-css-focused="gray" class="outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible">' : ""}<pre id="results"></pre></body>`;
         const { css } = await generator.generate(markup);
         for (const optimized of [false, true]) {
           const output = optimized ? transform({ filename: "roles.css", code: Buffer.from(css), minify: true }).code.toString() : css;
@@ -190,7 +190,7 @@ export async function focusedDefaultPages(): Promise<Map<string, string>> {
           theme: { rolePalettes: { neutral: ["slate", "blue", "gray"], ...(configured ? { focused: ["blue"] } : {}) } },
           outputToCssLayers: true,
         });
-        const token = official ? "text-color:$color-focused" : "text-color:focused-900";
+        const token = "text-color:focused-900";
         const markup = `<p id="root" class="${token}">Root</p><section data-css-neutral="blue"><p id="inherited" class="${token}">Inherited</p><p id="nested" data-css-primary class="${token}">Nested region</p></section><p id="local" data-css-neutral="blue" class="${token}">Local selection</p>`;
         const { css } = await generator.generate(markup);
         const optimized = transform({ filename: "focused-default.css", code: Buffer.from(css), minify: true }).code.toString();

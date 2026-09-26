@@ -96,12 +96,11 @@ describe("Storybook preview config", () => {
     expect(source).toContain("text-align: start");
   });
 
-  it("uses Official defaults without preview palette overrides", () => {
+  it("uses Standard role steps without preview palette overrides", () => {
     const source = readFileSync("index.css", "utf8");
-    const design = readFileSync("packages-presets/preset-official/src/design.ts", "utf8");
-    expect(design).toContain('"neutral-border-strong": "var(--color-neutral-900)"');
     expect(source).not.toMatch(/--color-(primary|background|foreground|input):/);
-    expect(source).toContain("--teacss-accent: var(--color-primary)");
+    expect(source).toContain("--teacss-accent: var(--color-primary-900)");
+    expect(source).toContain("background: var(--color-neutral-100");
   });
 
   it("loads the teacss entry from source while resolving its built runtime dependencies", () => {
