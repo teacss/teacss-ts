@@ -1,8 +1,52 @@
-# Upgrade to TeaCSS 0.6.0
+# Upgrade from TeaCSS 0.5.2: verify the 0.6.0 target
 
-Upgrade all TeaCSS packages together, then rebuild generated CSS and application
-bundles. 0.6.0 introduces breaking syntax and DOM context changes without built-in
-compatibility aliases.
+Start with the self-contained [upgrade checklist](../../skills/teacss/references/upgrading.md)
+for package alignment, before/after examples, source scans and application
+verification. This page retains the detailed current-source migration notes.
+
+## Version scope
+
+Do not treat the current source manifest's `0.6.0` as proof that npm 0.6.0 has
+these APIs. The reviewed history contains materially different contracts:
+
+| Source checkpoint | Observed contract |
+| --- | --- |
+| `3ae0fe2c5c4d50be22775aa088922944f7cbd384` | 0.5.2 baseline |
+| `0b686864f41b9384506f55d4a63669d29814ce94` | Earlier 0.6.0: runtime helpers from `teacss`, recipe `className`, singular `@preset`, named themes |
+| `fdce1bcdc7e7bf80df2e0171db9786cb797f07b4` | Reviewed current source: fixed Classes, recipe `defaults`, plural `@presets`, role palettes; manifest still says 0.6.0 |
+
+These are source checkpoints, not assertions about published package contents.
+Inspect the exact target artifact's exports, parser and configuration before
+selecting migration steps. Intermediate commits need not implement every current
+feature. The [fixed Classes migration](upgrading-classes-fixed-engine.md) explicitly
+requires a new shared minor release after 0.6.0; this documentation does not choose
+that version, bump manifests or publish packages.
+
+For an exact 0.6.0 artifact retaining the earlier contract, keep its runtime
+imports, recipe field, CSS directive and named-theme support. Migrate plain
+`theme-ocean` to `data-css-theme="ocean"`, rather than removing named themes.
+For the current source, use the role-palette sections below instead. Utility
+activators and mode/group/peer marker migration apply to both observed targets.
+
+Upgrade the verified TeaCSS packages together, then rebuild generated CSS and
+application bundles. There are no implicit compatibility aliases for removed
+syntax or DOM context markers.
+
+## Runtime classes
+
+Only for a verified fixed-engine target: move `cn`, `recipe`, `omitAttributes`
+and their types from `teacss` to the application dependency `@teacss/classes`.
+`teacss` and adapters then remain development dependencies. Rename recipe
+**definition-level** `className` to `defaults` in both single-element and slot-map
+modes; compound outputs, JSX/component props and caller/slot-resolver overrides
+retain `className`. Do not globally replace that property name.
+
+Remove merger factories, preset `/merge` imports and custom-merger injection only
+when adopting the fixed engine. Review custom conflict policies, preserve raw
+fragments until the final merge and deduplicate the runtime owner across recipe
+libraries. The [fixed-engine guide](upgrading-classes-fixed-engine.md) lists the
+removed exports and maintainer checks. The earlier 0.6.0 contract instead retains
+runtime imports from `teacss` and top-level recipe `className`.
 
 ## Utility tokens
 
@@ -31,11 +75,13 @@ between values of the same canonical width rule.
 
 ## CSS entry and palettes
 
-Use `@presets "standard,official";` instead of singular `@preset`. Preserve order;
-multiple declarations append. Each imported relative module resolves from its CSS
-file. Items are trimmed literal module names; empty items, trailing/escaped commas,
-nested directives and missing semicolons fail. A module path containing a comma
-needs a wrapper module. CLI `--preset` and programmatic `presets` are unchanged.
+This section describes the current role-palette source, not earlier named-theme
+0.6.0 artifacts. Use `@presets "standard,official";` instead of singular `@preset`.
+Preserve order; multiple declarations append. Each imported relative module
+resolves from its CSS file. Items are trimmed literal module names; empty items,
+trailing/escaped commas, nested directives and missing semicolons fail. A module
+path containing a comma needs a wrapper module. CLI `--preset` and programmatic
+`presets` are unchanged.
 
 Standard now owns seven 12-step roles: primary → gray, neutral → sage, focused → neutral,
 success → jade, warning → amber, failure → red, general → blue. It no longer supplies semantic
@@ -88,18 +134,23 @@ Remove application overrides of retired aliases; choose palettes centrally inste
 | info / destructive | general / failure with a step appropriate to the use |
 
 For example, `bg-color:$color-primary-background` becomes `bg-color:primary-150`;
-CSS `var(--color-foreground)` becomes `var(--color-neutral-950)`. These replacements
-preserve existing color values except backdrop. For new UI backgrounds, use
-200/300/400 for normal/hover/active and 950 text. Check foreground contrast before
-using 800/850 solid fills; no palette guarantees fixed-white foregrounds. Decorative
-500 borders do not guarantee control contrast; 900 is used for strong boundaries
-and focus outlines. The Theme Storybook page now owns the color guidance.
+CSS `var(--color-foreground)` becomes `var(--color-neutral-950)`. These mappings
+preserve the former alias-to-role-step intent, not guaranteed computed colors:
+changed primary/neutral defaults, focused following neutral and application
+overrides can change the result. Backdrop additionally changes from a fixed tint.
+Record old computed values, choose palettes explicitly and compare both modes
+before redesigning. For new UI backgrounds, use 200/300/400 for normal/hover/active
+and 950 text. Check foreground contrast before using 800/850 solid fills; no
+palette guarantees fixed-white foregrounds. Decorative 500 borders do not
+guarantee control contrast; 900 is used for strong boundaries and focus outlines.
+The Theme Storybook page now owns the color guidance.
 
 ## DOM attributes
 
-Replace whole theme selection with independent palette selection. For example,
-replace a former ocean theme with `data-css-primary="blue"` only after declaring
-`@primary "blue";`. `data-css-theme`, `theme.themes` and `@custom theme` have been
+For the current role-palette source, replace whole theme selection with independent
+palette selection. For example, replace a former ocean theme with
+`data-css-primary="blue"` only after declaring `@primary "blue";` and reviewing its
+other theme settings. `data-css-theme`, `theme.themes` and `@custom theme` have been
 removed; the configuration forms throw errors and the old attribute is ordinary
 application data. Move global scales to `@custom`, color modes to `@custom dark`,
 and non-color component variants to recipes or application CSS.
@@ -117,8 +168,9 @@ in JSX. Boolean true is the literal name `true`; undefined removes the marker.
 
 ## Official components
 
-Install the complete `presetOfficial()` object; preserve its prose rules when
-replacing shortcuts. Rebuild CSS after upgrading.
+The following notes describe current-source component behavior. Install the
+complete `presetOfficial()` object; preserve its prose rules when replacing
+shortcuts. Rebuild CSS after upgrading.
 
 - Standard preflight now enforces `hidden` with `display:none!important` and
   case-insensitive `until-found` with `display:revert!important`. This covers
@@ -145,9 +197,10 @@ replacing shortcuts. Rebuild CSS after upgrading.
 
 ## Region boundaries
 
-Any role attribute, mode attribute or configured mode alias starts a region for
-all eight dimensions. Each selects its own value, then root HTML, then the
-configured default. Intermediate regions do not fill omitted dimensions.
+For the current role-palette source, any role attribute, mode attribute or
+configured mode alias starts a region for all eight dimensions. Each selects its
+own value, then root HTML, then the configured default. Intermediate regions do
+not fill omitted dimensions.
 
 ```html
 <html data-css-primary="gray" data-css-mode="dark">
@@ -186,11 +239,11 @@ configured alternatives for used steps; disabled preflight requires application 
 ## Root language conditions
 
 Use `p:10@lang-zh-CN` with `<html lang="zh-CN">`. There is no automatic `@zh`
-alias. Language conditions accept complete BCP 47 tags, including
-script, region, variant, extension, private-use, and grandfathered forms.
-Tag case does not affect matching: `@lang-zh-CN` and `@lang-zh-cn` are equivalent.
-Keep the `lang-` prefix lowercase and the full tag in application language
-switchers; remove code that truncates tags with `split("-")[0]`.
+alias. The current source accepts complete BCP 47 tags, including script, region,
+variant, extension, private-use, and grandfathered forms. Tag case does not affect
+CSS matching: `@lang-zh-CN` and `@lang-zh-cn` are equivalent. Keep the `lang-` prefix
+lowercase and the full tag in application language switchers; remove code that
+truncates tags with `split("-")[0]`.
 
 `zh`, `zh-CN`, and `zh-Hans` are independent choices. Matching compares the
 complete root attribute, ignoring ASCII case without trimming; there is no
@@ -201,22 +254,25 @@ application changes language; the application owns translations and `dir`.
 Rename custom `theme.breakpoint` keys starting with lowercase `lang-`, including
 CSS-entry declarations such as `--breakpoint-lang-en`. The prefix is reserved;
 valid forms select root language, and invalid forms stay unmatched. `@max-<name>`
-continues to use the existing breakpoint path. `cn` ignores ASCII language-tag
-case within ordered conditions, including negation:
+continues to use the existing breakpoint path. The current fixed `cn` ignores
+ASCII language-tag case within ordered conditions, including negation:
 `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
 It preserves the winner's spelling; malformed survivors still emit no CSS.
-Other condition case, order, and repetitions remain significant.
+Other condition case, order, and repetitions remain significant. Earlier mergers
+can retain differently cased tags in separate buckets; use consistent spelling
+unless the target's case-folding behavior has been verified.
 
 Language conditions need no preset options or preflight. Rebuild CSS from complete
 scanned/safelisted tokens and check root updates, negative conditions, and local
 language counterexamples. Real `lang` attribute values are excluded from editor
-utility features; class tokens with `@lang-*` remain supported.
+utility features; class tokens with `@lang-*` remain supported. Introducing
+localization is optional, not a requirement of the upgrade.
 
 ## Verification and release
 
-Reinstall aligned 0.6.0 packages and update the VS Code extension. Context
-attribute values are excluded from utility completion, hover, highlighting,
-and references.
+Reinstall the verified aligned target packages and a compatible VS Code extension.
+For the current tooling, context attribute values are excluded from utility
+completion, hover, highlighting, and references.
 
 Check full/on-demand/minified output, CSS Modules and `@apply`, root updates,
 local boundaries, relation states, reverse spacing, masks, and divider widths.
@@ -224,11 +280,16 @@ Region CSS requires native `@scope`, `:scope`, `:is()`, and `:where()` support.
 Preserve these semantics in CSS optimizers. Reproducible browser fixtures are in
 the [maintaining guide](maintaining.md#verification).
 
-Run `bun run verify` before following the
-[release procedure](maintaining.md#releases). A version commit and push do not
-publish npm packages or a VSIX.
+Use the [application verification matrix](../../skills/teacss/references/upgrading.md#8-scan-verify-and-report)
+for consumer upgrades. For changes in this repository, run `bun run check:generated`
+and `bun run verify` before following the [release procedure](maintaining.md#releases).
+A version commit and push do not publish npm packages or a VSIX. Do not publish
+post-0.6.0 breaking APIs under an assumed existing 0.6.0 release.
 
 ## Standard rule corrections
+
+These notes describe the reviewed current source; check their presence in an
+exact-version target before relying on corrected output.
 
 - Remove malformed declaration values rather than relying on raw fallback after
   failed bracket or variable decoding. Custom properties and `font-palette` now
@@ -247,8 +308,9 @@ publish npm packages or a VSIX.
 
 ## Performance verification
 
-Run `bun packages-presets/preset-standard/bench/regions.bench.ts --serve` to measure
-four selectable palettes, three modes and 1,000 elements on the target machine.
-Role bindings grow independently rather than multiplying across roles and modes.
-The fixture measures marker changes plus computed-style reads, excluding paint.
-Previous whole-theme measurements do not describe this implementation.
+Run `bun packages-presets/preset-standard/bench/regions.bench.ts --serve` against
+the current source to measure four selectable palettes, three modes and 1,000
+elements on the target machine. Role bindings grow independently rather than
+multiplying across roles and modes. The fixture measures marker changes plus
+computed-style reads, excluding paint. Previous whole-theme measurements do not
+describe this implementation.

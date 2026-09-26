@@ -1,6 +1,6 @@
 ---
 name: teacss
-description: "Write and debug TeaCSS utilities, CSS configuration, component recipes, presets, and build integrations."
+description: "Write and debug TeaCSS utilities, CSS configuration, component recipes, presets, and build integrations; migrate existing applications with version-checked upgrade steps."
 ---
 
 # TeaCSS
@@ -9,7 +9,17 @@ Inspect the installed version, CSS entry, enabled presets, and target markup.
 Read only the references needed below. Check unfamiliar prefixes and values in
 the property reference; accepted values are prefix-specific.
 
+**Upgrading from 0.5.2:** read the [upgrade guide](references/upgrading.md) first.
+Verify the actual target artifact and exports before editing. Source history
+contains different contracts labelled 0.6.0; the fixed Classes engine is a
+post-0.6.0 breaking migration, not an automatic consequence of installing 0.6.0.
+Do not infer npm publication or compatibility from the repository version.
+
 ## Working rules
+
+These rules describe the current source contract. For an older installed or
+exact-version target, use the upgrade guide's capability checks before adopting
+new directives, role palettes, runtime imports or recipe fields.
 
 ```txt
 (property:value | keyword)[!](@condition)*
@@ -41,12 +51,14 @@ the property reference; accepted values are prefix-specific.
 To debug missing styles, inspect emitted selectors and declarations. Enable
 `unmatched: "error"` or CLI `--unmatched error` for known/near-known prefixes;
 unrelated classes are ignored. `cn` resolves conflicts without validating CSS.
+For migrations, also search retired tokens and inspect actual CSS/UI output;
+a clean build or retained token in `cn` is not proof of compatibility.
 
 ## Read by task
 
 | Task | Reference |
 | --- | --- |
-| Upgrade an existing 0.5.2 application to 0.6.0 | [Upgrade checklist](references/upgrading.md) |
+| Upgrade 0.5.2 to a verified 0.6.0 artifact, or distinguish current-source changes | [Upgrade guide: target checks, before/after examples, scans and verification](references/upgrading.md) |
 | Install, CSS entry, palette selection, region inheritance | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |
