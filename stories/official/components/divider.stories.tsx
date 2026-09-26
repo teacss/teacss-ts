@@ -29,13 +29,13 @@ const rows = [
       node: (
         <div className="vstack gap:2 w:[22rem] max-w:100%">
           <div className={`${LONG_LABEL_RULE} text-color:neutral-500`}>
-            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">border</span>
+            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">neutral-500</span>
           </div>
           <div className={`${LONG_LABEL_RULE} text-color:neutral-900`}>
-            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">muted-foreground</span>
+            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">neutral-900</span>
           </div>
           <div className={`${LONG_LABEL_RULE} text-color:failure-900`}>
-            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">destructive</span>
+            <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">failure-900</span>
           </div>
         </div>
       ),

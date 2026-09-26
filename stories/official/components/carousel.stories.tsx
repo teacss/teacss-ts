@@ -17,34 +17,49 @@ function ScrollSample({ label, className, children }: { label: string; className
   );
 }
 
-function CarouselDemo({ vertical = false }: { vertical?: boolean }) {
+function CarouselDemo({ vertical = false, dir, trackDir }: { vertical?: boolean; dir?: "ltr" | "rtl"; trackDir?: "ltr" | "rtl" }) {
   const trackId = useId();
   const track = useRef<HTMLDivElement>(null);
+  const nestedDirection = dir !== undefined && trackDir !== undefined && dir !== trackDir;
 
   const scroll = (step: number) => {
     const node = track.current;
     if (!node) return;
 
     node.scrollBy({
-      left: vertical ? 0 : step * node.clientWidth,
+      left: vertical ? 0 : step * node.clientWidth * (getComputedStyle(node).direction === "rtl" ? -1 : 1),
       top: vertical ? step * node.clientHeight : 0,
     });
   };
 
   return (
-    <div className={vertical ? "carousel-root w:[12rem] m-y:12" : "carousel-root w:[24rem] max-w:100% container-type:inline-size d:grid grid-columns:2 gap:2"}>
-      <button aria-controls={trackId} aria-label="Previous slide" className={`carousel-control ${vertical ? "carousel-control--top" : `carousel-control--start ${INLINE_CONTROL} justify-self:start`} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(-1)} type="button">
-        {vertical ? "↑" : "‹"}
+    <div className={vertical ? "carousel-root w:[12rem] m-y:12" : "carousel-root w:[24rem] max-w:100% container-type:inline-size d:grid grid-columns:2 gap:2"} dir={dir}>
+      <button
+        aria-controls={trackId}
+        aria-label="Previous slide"
+        className={`carousel-control ${vertical ? "carousel-control--top" : `carousel-control--start ${INLINE_CONTROL} justify-self:[self-start] ${nestedDirection ? "grid-column:2@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
+        dir={trackDir}
+        onClick={() => scroll(-1)}
+        type="button"
+      >
+        {vertical ? "↑" : <span aria-hidden="true">‹</span>}
       </button>
-      <section aria-label={vertical ? "Vertical slides" : "Slides"} aria-roledescription="carousel" className={vertical ? `carousel carousel--vertical ${TRACK} gap:2 h:[11rem]` : `carousel ${TRACK} gap:2 grid-column:[1/-1] grid-row-start:1`} id={trackId} ref={track}>
+      <section aria-label={vertical ? "Vertical slides" : "Slides"} aria-roledescription="carousel" className={vertical ? `carousel carousel--vertical ${TRACK} gap:2 h:[11rem]` : `carousel ${TRACK} gap:2 grid-column:[1/-1] grid-row-start:1`} dir={trackDir} id={trackId} ref={track}>
         {SLIDES.map((slide, index) => (
           <article aria-label={`${index + 1} of ${SLIDES.length}`} aria-roledescription="slide" className={vertical ? `carousel-item ${SLIDE} h:[5rem]` : `carousel-item ${SLIDE} w:[7rem] h:[5rem]`} key={slide}>
             {slide}
           </article>
         ))}
       </section>
-      <button aria-controls={trackId} aria-label="Next slide" className={`carousel-control ${vertical ? "carousel-control--bottom" : `carousel-control--end ${INLINE_CONTROL} justify-self:end`} btn aspect-ratio:square p-x:0 ${tone.outline}`} onClick={() => scroll(1)} type="button">
-        {vertical ? "↓" : "›"}
+      <button
+        aria-controls={trackId}
+        aria-label="Next slide"
+        className={`carousel-control ${vertical ? "carousel-control--bottom" : `carousel-control--end ${INLINE_CONTROL} justify-self:[self-end] ${nestedDirection ? "grid-column:1@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
+        dir={trackDir}
+        onClick={() => scroll(1)}
+        type="button"
+      >
+        {vertical ? "↓" : <span aria-hidden="true">›</span>}
       </button>
       {!vertical && (
         <button aria-label="Hidden carousel control" className="carousel-control" hidden type="button">
@@ -80,6 +95,18 @@ const rows = [
           </ScrollSample>
         </div>
       ),
+    },
+  ]),
+  specimenRow("RTL controls", [
+    {
+      caption: 'dir="rtl" — Next follows slide order; Previous returns, and the arrows face the matching inline direction.',
+      node: <CarouselDemo dir="rtl" />,
+    },
+  ]),
+  specimenRow("track direction", [
+    {
+      caption: 'section dir="rtl" inside an LTR carousel root — controls follow the track rather than the outer direction.',
+      node: <CarouselDemo dir="ltr" trackDir="rtl" />,
     },
   ]),
   specimenRow("carousel--vertical", [

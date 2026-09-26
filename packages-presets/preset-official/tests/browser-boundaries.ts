@@ -20,12 +20,19 @@ const markup = `
 <label>Consumer resize override <textarea id="textarea-override" class="textarea textarea--autosize resize:vertical">Manual override</textarea></label>
 <div id="carousel-axis-horizontal" class="carousel" style="width:160px;height:80px"><div class="carousel-item" style="width:320px">Horizontal scroll</div></div>
 <div id="carousel-axis-vertical" class="carousel carousel--vertical" tabindex="0" role="region" aria-label="Vertical carousel fixture" style="width:160px;height:80px"><div class="carousel-item" style="height:160px">Vertical scroll</div></div>
+<div dir="ltr"><div id="carousel-rtl" dir="rtl" class="carousel" style="width:160px;height:80px;scroll-behavior:auto"><div class="carousel-item" style="width:160px">One</div><div class="carousel-item" style="width:160px">Two</div><div class="carousel-item" style="width:160px">Three</div></div></div>
+<div id="avatar-square" class="avatar rd:0"><img id="avatar-square-image" class="avatar-image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3C/svg%3E"><span id="avatar-square-fallback" class="avatar-fallback">A</span></div>
+<div id="avatar-rounded" class="avatar rd:4x"><img id="avatar-rounded-image" class="avatar-image" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3C/svg%3E"><span id="avatar-rounded-fallback" class="avatar-fallback">B</span></div>
+<div class="avatar-group"><span id="avatar-hidden-first" class="avatar" hidden></span><span id="avatar-visible-first" class="avatar"></span><span id="avatar-visible-second" class="avatar"></span></div>
+<div class="avatar-group avatar-group--ring"><span class="avatar" hidden></span><span id="avatar-ring-first" class="avatar"></span><span id="avatar-ring-second" class="avatar"></span></div>
 <section><select id="select-self" dir="rtl" class="select"><option>RTL</option></select>
 <div dir="rtl"><select id="select-nested" dir="ltr" class="select"><option>LTR inside RTL</option></select></div>
 <a id="badge-self" dir="rtl" class="badge badge--link" href="#results">RTL</a>
 <div dir="rtl"><a id="badge-nested" dir="ltr" class="badge badge--link" href="#results">LTR</a></div></section>
 <ol class="breadcrumb-list"><li id="crumb-self" dir="rtl" class="breadcrumb-item">RTL</li><li>End</li></ol>
 <ol class="breadcrumb-list" dir="rtl"><li id="crumb-nested" dir="ltr" class="breadcrumb-item">LTR</li><li>End</li></ol>
+<ol class="breadcrumb-list"><li id="crumb-before-hidden-tail" class="breadcrumb-item">Visible</li><li id="crumb-hidden-tail" class="breadcrumb-item" hidden>Hidden</li></ol>
+<ol class="breadcrumb-list" dir="rtl"><li id="crumb-before-hidden-middle" class="breadcrumb-item">First</li><li id="crumb-hidden-middle" class="breadcrumb-item" hidden>Hidden</li><li id="crumb-visible-last" class="breadcrumb-item">Last</li></ol>
 <section><div class="tooltip">Anchor<span id="tooltip-self" dir="rtl" class="tooltip-content tooltip-content--top">RTL</span></div>
 <div class="tooltip" dir="rtl">Anchor<span id="tooltip-nested" dir="ltr" class="tooltip-content tooltip-content--top">LTR</span></div></section>
 <ol class="step-group step-group--vertical" dir="rtl"><li class="step"><div class="step-row"><span class="step-marker">1</span></div></li><li class="step"><div class="step-row"><span id="connector-self" class="step-connector"></span><span class="step-marker">2</span></div></li></ol>
@@ -104,6 +111,23 @@ async function checkBrowser() {
   );
   (document.getElementById("swap-mixed-input") as HTMLInputElement).indeterminate = true;
   const s = (id: string, pseudo?: string) => getComputedStyle(document.getElementById(id)!, pseudo);
+  const squareAvatar = ["avatar-square-image", "avatar-square-fallback"].every((id) => s(id).borderTopLeftRadius === "0px");
+  const roundedAvatar = ["avatar-rounded-image", "avatar-rounded-fallback"].every((id) => s(id).borderTopLeftRadius === s("avatar-rounded").borderTopLeftRadius);
+  const firstAvatar = document.getElementById("avatar-hidden-first")!;
+  const initialAvatarMargins = s("avatar-visible-first").marginInlineStart === "0px" && Number.parseFloat(s("avatar-visible-second").marginInlineStart) < 0 && s("avatar-ring-first").marginInlineStart === "0px" && Number.parseFloat(s("avatar-ring-second").marginInlineStart) < 0;
+  firstAvatar.removeAttribute("hidden");
+  const revealedAvatarMargin = Number.parseFloat(s("avatar-visible-first").marginInlineStart) < 0;
+  firstAvatar.setAttribute("hidden", "");
+  const tail = document.getElementById("crumb-hidden-tail")!;
+  const hiddenTailSeparator = s("crumb-before-hidden-tail", "::after").display === "none";
+  tail.removeAttribute("hidden");
+  const revealedTailSeparator = s("crumb-before-hidden-tail", "::after").display === "block";
+  tail.setAttribute("hidden", "");
+  const rtlTrack = document.getElementById("carousel-rtl")!;
+  rtlTrack.scrollBy({ left: rtlTrack.clientWidth * (s("carousel-rtl").direction === "rtl" ? -1 : 1), behavior: "auto" });
+  const rtlNext = rtlTrack.scrollLeft < 0;
+  rtlTrack.scrollBy({ left: rtlTrack.clientWidth, behavior: "auto" });
+  const rtlPrevious = rtlTrack.scrollLeft === 0;
   const centeredConnector = (id: string) => {
     const line = document.getElementById(id)!;
     const a = line.getBoundingClientRect();
@@ -128,6 +152,11 @@ async function checkBrowser() {
     carouselHorizontalContainment: s("carousel-axis-horizontal").overscrollBehaviorX === "contain",
     carouselVerticalContainment: s("carousel-axis-vertical").overscrollBehaviorY === "contain",
     carouselVerticalShrink: s("carousel-axis-vertical").minBlockSize === "0px",
+    carouselRtlNextAndPrevious: rtlNext && rtlPrevious,
+    avatarPartsInheritRootRadius: squareAvatar && roundedAvatar,
+    avatarHiddenFirstOverlap: initialAvatarMargins && revealedAvatarMargin,
+    breadcrumbHiddenTail: hiddenTailSeparator && revealedTailSeparator,
+    breadcrumbHiddenMiddle: s("crumb-before-hidden-middle", "::after").display === "block" && s("crumb-visible-last", "::after").display === "none",
     toggleNestedOwner: s("toggle-nested-owner", "::before").translate === "0px",
     toggleDirectOwner: s("toggle-direct-owner", "::before").translate === "calc(-100% + 36px)",
     toggleDirectRtl: s("toggle-direct-rtl", "::before").translate === "calc(100% - 36px)",

@@ -33,6 +33,49 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("hidden items", [
+    {
+      caption: "A hidden tail leaves no separator on the last visible item; a hidden middle item does not end the trail.",
+      node: (
+        <div className="vstack gap:3">
+          <nav aria-label="Breadcrumb with hidden tail" className="breadcrumb">
+            <ol className="breadcrumb-list">
+              <li className={ITEM}>
+                <a className="breadcrumb-link" href="#crumb-hidden-tail-home">
+                  Home
+                </a>
+              </li>
+              <li className={ITEM}>
+                <span aria-current="page" className={CURRENT}>
+                  Current
+                </span>
+              </li>
+              <li className={ITEM} hidden>
+                Optional
+              </li>
+            </ol>
+          </nav>
+          <nav aria-label="Breadcrumb with hidden middle" className="breadcrumb">
+            <ol className="breadcrumb-list">
+              <li className={ITEM}>
+                <a className="breadcrumb-link" href="#crumb-hidden-middle-home">
+                  Home
+                </a>
+              </li>
+              <li className={ITEM} hidden>
+                Optional
+              </li>
+              <li className={ITEM}>
+                <span aria-current="page" className={CURRENT}>
+                  Current
+                </span>
+              </li>
+            </ol>
+          </nav>
+        </div>
+      ),
+    },
+  ]),
   specimenRow("item-owned separator", [
     {
       caption: "ltr · rtl — the logical bordered chevron mirrors automatically and disappears on the last item",

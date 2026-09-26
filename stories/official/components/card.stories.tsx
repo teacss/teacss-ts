@@ -58,7 +58,7 @@ const rows = [
             <div className="card-title">
               <h3>Passed in as a slot</h3>
             </div>
-            <p className={`card-description text-caption ${tone.muted}`}>The h3 would be 28px and bold on its own.</p>
+            <p className={`card-description text-caption ${tone.muted}`}>Standard resets heading appearance; the h3 keeps its semantic level while card-title sets its presentation.</p>
           </div>
         </div>
       ),

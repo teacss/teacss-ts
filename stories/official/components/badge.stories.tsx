@@ -39,11 +39,11 @@ const rows = [
   ]),
   specimenRow("radius is yours", [
     {
-      caption: "badge rd:1x — daisyUI's calc(size/2 − border) pill padding is dropped, so squaring the corners does not leave the label crowded against the edge",
+      caption: "badge defaults to a 3x radius; ordinary utilities can choose a smaller radius or square corners",
       node: (
         <>
-          <span className={`badge ${tone.solid}`}>pill</span>
-          <span className={`badge rd:1x ${tone.solid}`}>squared</span>
+          <span className={`badge ${tone.solid}`}>default</span>
+          <span className={`badge rd:1x ${tone.solid}`}>rd:1x</span>
           <span className={`badge rd:0 ${tone.solid}`}>rd:0</span>
         </>
       ),

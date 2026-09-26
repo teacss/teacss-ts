@@ -29,6 +29,14 @@ const rows = [
         </button>
       ),
     },
+    {
+      caption: "focus-ring · focused-900 — Choose the site's focused palette at the point of use; keyboard focus still controls when the outline appears.",
+      node: (
+        <button className={`focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible ${FRAME}`} type="button">
+          Themed focus
+        </button>
+      ),
+    },
   ]),
   specimenRow("focus-proxy", [
     {

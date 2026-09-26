@@ -56,7 +56,7 @@ const rows = [
   ]),
   specimenRow("the crop", [
     {
-      caption: "overflow:hidden rd:50% plus object-fit:cover on the img — a 48×64 source is cropped to the square rather than squashed into it; a square avatar is not reachable from here",
+      caption: "overflow:hidden rd:50% plus object-fit:cover on the img — a 48×64 source is cropped to the square rather than squashed into it. The default is round; a root radius utility can change the shape.",
       node: (
         <>
           <span className="avatar">
@@ -67,11 +67,41 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("shape inheritance", [
+    {
+      caption: "avatar-image and avatar-fallback follow the root: default round, rd:0 square, and rd:4x rounded corners.",
+      node: (
+        <div className="hstack flex-wrap:wrap gap:3">
+          <span className="avatar" role="img" aria-label="Round image">
+            <img alt="" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className={`avatar ${INITIALS}`} role="img" aria-label="Round fallback">
+            <span className="avatar-fallback">AL</span>
+          </span>
+          <span className="avatar rd:0" role="img" aria-label="Square image">
+            <img alt="" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className={`avatar rd:0 ${INITIALS}`} role="img" aria-label="Square fallback">
+            <span className="avatar-fallback">AL</span>
+          </span>
+          <span className="avatar rd:4x" role="img" aria-label="Rounded image">
+            <img alt="" className="avatar-image" src={portraitDataUri(210)} />
+          </span>
+          <span className={`avatar rd:4x ${INITIALS}`} role="img" aria-label="Rounded fallback">
+            <span className="avatar-fallback">AL</span>
+          </span>
+        </div>
+      ),
+    },
+  ]),
   specimenRow("avatar-group", [
     {
-      caption: "avatar-group — the overlap is built in (m-s:-2 on every .avatar after the first) instead of left to a spacing utility, and the 2px ring is a border width you colour yourself",
+      caption: "avatar-group — visible siblings overlap after the first; a hidden first child does not shift the group. The 2px ring uses the border colour supplied on each avatar.",
       node: (
         <span className="avatar-group">
+          <span className="avatar" hidden>
+            <img alt="Hidden contributor" src={portraitDataUri(20)} />
+          </span>
           <span className={`avatar ${RING}`}>
             <img alt="Ada" src={portraitDataUri(210)} />
           </span>

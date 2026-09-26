@@ -6,14 +6,14 @@ import preview from "#.storybook/preview";
 const TICK = "text-color:primary-900 bg-color:currentColor@::after bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::after";
 
 /** `indeterminate` is an IDL property with no attribute; only script sets it. */
-function Indeterminate({ className }: { className: string }) {
+function Indeterminate({ className, ...inputProps }: { className: string; "data-css-peer"?: string }) {
   const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (ref.current) ref.current.indeterminate = true;
   }, []);
 
-  return <input aria-label="Some rows selected" className={className} ref={ref} type="checkbox" />;
+  return <input aria-label="Some rows selected" className={className} ref={ref} type="checkbox" {...inputProps} />;
 }
 
 function AriaCheckbox({ initial, label }: { initial: boolean | "mixed"; label: string }) {
@@ -36,14 +36,14 @@ const rows = [
       node: (
         <>
           <span className="checkbox-control">
-            <input aria-label="Overlay unchecked" className={`checkbox peer ${tone.inputBare}`} type="checkbox" />
-            <CheckIcon className="checkbox-indicator text-color:primary-900" />
-            <MinusIcon className="checkbox-indicator-mixed text-color:primary-900" />
+            <input aria-label="Overlay unchecked" className={`checkbox ${tone.inputBare}`} data-css-peer="" type="checkbox" />
+            <CheckIcon aria-hidden="true" className="checkbox-indicator text-color:primary-900" />
+            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed text-color:primary-900" />
           </span>
           <span className="checkbox-control">
-            <input aria-label="Overlay checked" className={`checkbox peer ${tone.inputBare}`} defaultChecked type="checkbox" />
-            <CheckIcon className="checkbox-indicator text-color:primary-900" />
-            <MinusIcon className="checkbox-indicator-mixed text-color:primary-900" />
+            <input aria-label="Overlay checked" className={`checkbox ${tone.inputBare}`} data-css-peer="" defaultChecked type="checkbox" />
+            <CheckIcon aria-hidden="true" className="checkbox-indicator text-color:primary-900" />
+            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed text-color:primary-900" />
           </span>
         </>
       ),
@@ -58,9 +58,9 @@ const rows = [
           <>
             <Indeterminate className={`checkbox ${tone.inputBare} ${TICK}`} />
             <span className="checkbox-control">
-              <Indeterminate className={`checkbox peer ${tone.inputBare}`} />
-              <CheckIcon className="checkbox-indicator text-color:primary-900" />
-              <MinusIcon className="checkbox-indicator-mixed text-color:primary-900" />
+              <Indeterminate className={`checkbox ${tone.inputBare}`} data-css-peer="" />
+              <CheckIcon aria-hidden="true" className="checkbox-indicator text-color:primary-900" />
+              <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed text-color:primary-900" />
             </span>
           </>
         ),

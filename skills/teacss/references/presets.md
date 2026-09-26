@@ -70,6 +70,7 @@ immediately; removing hidden does not open a dialog.
 | `toggle` | Resize with definite dimensions; retain its query container and zero padding. Supply thumb fill, e.g. `bg-color:current@::before`. A wrapping track reads its direct input's checked, focus and native disabled states. |
 | `color-input` | Styles native color input/swatches. Defaults to 36px below `sm`, 32px above; override both dimensions when resizing. Supply colors, label, and value handling; keep native picker/focus. |
 | `reset-fieldset` | Resets box spacing/borders. Keep native `fieldset`/`legend` semantics and disabled inheritance. |
+| `reset-checkbox` / `reset-radio` | Remove native presentation. Supply labelled checked/focus feedback; restore native marks in forced colors when hiding custom marks. |
 | `floating-label` | Associate it with the input; keep it visible and unscaled, with a matching input background. |
 | Rating | Keep overflow unclipped. Shape `::before` and hide that shape in forced colors. |
 | Custom checkbox/radio | Use `Canvas` surfaces and `CanvasText` marks/borders under `@forced-colors`; retain `forced-color-adjust:auto`. |
@@ -94,6 +95,10 @@ Supply `aria-describedby` and validation; hidden errors reserve space. Use
 forced colors; `multiple`/`size` remain native. Popup height is capped at 20rem
 and the available anchor area minus 1rem. Give it a label and option values.
 Optional `button > selectedcontent` truncates; verify native reset or omit it.
+
+For sibling checkbox SVG marks, put `data-css-peer` on the actual input and
+`aria-hidden="true"` on the marks. The `checkbox-indicator` and
+`checkbox-indicator-mixed` shortcuts read that input's state.
 
 #### Disclosure, overlays, and motion
 
@@ -139,6 +144,9 @@ their own state.
 | `toolbar` | Scrolls horizontally; `toolbar-group` does not shrink. `toolbar--vertical` stacks groups and rotates direct separator borders while nested toolbars stay independent. Groups remain horizontal. Supply colors and keyboard behavior for `role="toolbar"`, or use named native groups; scroll clipped focus into view. |
 | `choice-marker` | In-flow icon slot visible under a direct `aria-current="true"` parent. Supply icon, `aria-hidden="true"`, state, and colors. `menu-indicator` is a separate positioned marker. |
 | `avatar-image` | Fills/crops over `avatar-fallback`; set `data-avatar-hidden` after load/error. `avatar-group--ring` adds direct-avatar outer rings; color them with `shadow-outline-color:neutral-100@[&_>_.avatar]`. Default borders remain. Count chips can reuse labelled `avatar`. |
+| `progress` | Root `rd:*` controls the native track/fill and a direct `progress-indicator`; the default is a pill, while `rd:0` squares all parts. |
+| `breadcrumb-item` | The separator appears only before a later non-`[hidden]` sibling item; the last visible item has none. |
+| `skeleton` | Default radius is `rd:1x` regardless of siblings; set an explicit root radius to override it. |
 | `calendar-*` | Month geometry only. Use native tables; applications supply state, locale, ARIA, and colors. |
 | `divider--block` | Restores native `hr` auto height; opt into wrapping for long labels. |
 | `hero` | Bounds its grid and wraps long content; bound actions and wrap media rows. |

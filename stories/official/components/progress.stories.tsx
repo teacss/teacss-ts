@@ -80,10 +80,17 @@ const rows = [
   ]),
   specimenRow("overridden", [
     {
-      caption: "Explicit utilities can override the default height and radius.",
+      caption: "Root utilities change the height and radius of native tracks and direct-child indicators together.",
       node: (
         <div className="vstack gap:2 w:[18rem] max-w:100%">
           <progress aria-label="Sixty percent" className={`progress ${PRIMARY} h:3 rd:0`} max={100} value={60} />
+          <progress aria-label="Sixty percent with rounded corners" className={`progress ${PRIMARY} h:3 rd:4x`} max={100} value={60} />
+          <div aria-label="Sixty percent custom progress" aria-valuemax={100} aria-valuemin={0} aria-valuenow={60} className={`progress bg-color:neutral-150 h:3 rd:0 ${FORCED_TRACK}`} role="progressbar">
+            <span className="progress-indicator w:3/5 bg-color:primary-900 bg-color:CanvasText@forced-colors" />
+          </div>
+          <div aria-label="Sixty percent custom progress with rounded corners" aria-valuemax={100} aria-valuemin={0} aria-valuenow={60} className={`progress bg-color:neutral-150 h:3 rd:4x ${FORCED_TRACK}`} role="progressbar">
+            <span className="progress-indicator w:3/5 bg-color:primary-900 bg-color:CanvasText@forced-colors" />
+          </div>
         </div>
       ),
     },

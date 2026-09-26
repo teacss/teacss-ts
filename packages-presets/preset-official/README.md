@@ -63,14 +63,26 @@ keep their own state.
 
 Checkbox marks use an undelayed 100ms opacity transition, disabled under
 reduced motion. Checked and mixed shapes change without a drawing animation.
+For sibling `checkbox-indicator` marks, set `data-css-peer` on the native input,
+then place decorative, `aria-hidden` marks after it in the same wrapper.
 Filter options use 150ms opacity/visibility feedback without scale animation; keyboard
 focus and reduced motion disable the transition.
 
 For Skeleton, put sizing text inside a child and mark the decorative container
 `aria-hidden="true"`; transparent direct text can reappear in forced colors.
+Its default `rd:1x` does not depend on sibling position; override the root radius
+explicitly when a different outline is needed.
 Keep a visible loading explanation outside it. Supply a static background for
 reduced motion and an outline in forced colors; do not put focusable controls
 inside the placeholder or rely on CSS to hide sensitive content.
+
+`reset-checkbox` and `reset-radio` remove native presentation. Add labelled
+checked and focus feedback when using them, and restore native appearance in
+forced colors if custom marks are hidden.
+
+Native `progress` tracks and fills, and a direct `progress-indicator` child,
+inherit the root radius. For example, `progress rd:0` makes both track and fill
+square while the default remains pill-shaped.
 
 Programmatic consumers import `presetOfficial` from
 `@teacss/preset-official` or `teacss/preset-official`. The direct package
@@ -214,15 +226,19 @@ styling remains supported. Image loading/error detection and accessible names
 belong to the consumer; `avatar-fallback` uses the same hiding attribute. For
 one outer `role="img"` label, use empty image alt text and hide fallback text
 from assistive technology to avoid duplicate names.
+Both image and fallback inherit the `avatar` radius, including `rd:0` and `rd:4x`.
 
 `avatar-group avatar-group--ring` replaces borders on direct `.avatar` children with a
 2px decorative outer shadow ring, preserving image area. Supply
 `shadow-outline-color:neutral-100@[&_>_.avatar]` on the group. Hidden avatar-group
-are removed and skipped for overlap; inline overlap mirrors in RTL. The ring
+children are skipped for overlap in both group forms; inline overlap mirrors in RTL. The ring
 is decorative and may disappear in forced colors; it is not a focus indicator.
 Existing `avatar-group` retains its border geometry. A trailing `+3` reuses `avatar`
 with a meaningful accessible label; there is no separate count alias or size API.
 Match the `.avatar-group` condition when overriding the modifier's child rules.
+
+`breadcrumb-item` draws a separator only when a later non-`[hidden]` sibling
+item exists. The final visible item has no trailing separator in LTR or RTL.
 
 ### Toolbar structure
 

@@ -180,6 +180,10 @@ read their direct component; modifiers use descriptive `--` names and logical
 directions. Install the complete preset to retain prose rules.
 
 Official filter uses `data-filter-mode`; `data-css-mode` is reserved for Standard.
+Skeleton radius is independent of sibling position. Avatar image/fallback and
+Progress track/fill inherit their root radius; Avatar groups skip `[hidden]`
+children when overlapping, and Breadcrumb suppresses the final visible item's
+separator. Sibling checkbox marks read `data-css-peer` on their native input.
 The [Official reference](../../packages-presets/preset-official/README.md) defines
 each component's required markup, modifiers and interaction limits.
 

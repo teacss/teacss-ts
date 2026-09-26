@@ -9,7 +9,7 @@ export function ProseDemo(): ReactNode {
       title="Complete semantic content"
       intro={
         <>
-          The Shortcuts preset supplies <code>prose</code> with zero-specificity descendant selectors. It sets a readable root scale and measure; ordinary utilities customize layout, colors and individual elements. Its selector model follows{" "}
+          The Official preset supplies <code>prose</code> with zero-specificity descendant selectors. It sets a readable root scale and measure; ordinary utilities customize layout, colors and individual elements. Its selector model follows{" "}
           <a href="https://www.w3.org/TR/selectors-4/#zero-matches" target="_blank" rel="noreferrer" className="text-color:neutral-950 decoration-line:underline">
             W3C Selectors Level 4
           </a>
@@ -18,7 +18,7 @@ export function ProseDemo(): ReactNode {
       }
       examplesNote="A complete editorial specimen. Colors on code, borders and captions are consumer-owned utilities, not prose defaults."
     >
-      <div className="p-y:4x p-x:[min(1rem,4%)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]">
+      <div className="p-y:4x p-x:[min(1rem,4%)] bg-color:neutral-100 text-color:neutral-950">
         <article data-article-template="" className="prose">
           <p>
             <strong>Field notes</strong> · 7 min read
@@ -39,7 +39,7 @@ export function ProseDemo(): ReactNode {
 
           <h2>Start with readable structure</h2>
           <p>Semantic HTML gives the article a useful shape before decoration arrives. The utility can then establish rhythm while ordinary utilities continue to own width, color, and responsive scale.</p>
-          <blockquote className="border-s-color:[color-mix(in_oklab,currentColor_25%,transparent)]">Good defaults do not remove choice. They make the common path feel considered before customization begins.</blockquote>
+          <blockquote className="border-s-color:neutral-600">Good defaults do not remove choice. They make the common path feel considered before customization begins.</blockquote>
 
           <h2>A small publishing checklist</h2>
           <ul>
@@ -48,7 +48,7 @@ export function ProseDemo(): ReactNode {
             <li>Keep media and code inside the reading measure.</li>
           </ul>
           {/* biome-ignore lint/a11y/noNoninteractiveTabindex lint/a11y/useSemanticElements: preserve preformatted code semantics while naming its keyboard-scrollable region. */}
-          <pre aria-label="Article markup example" className="bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] focus-ring" role="region" tabIndex={0}>
+          <pre aria-label="Article markup example" className="bg-color:neutral-200 focus-ring" role="region" tabIndex={0}>
             <code>{`<article class="prose">
   <h1>Article title</h1>
   <p>Opening paragraph…</p>
@@ -79,7 +79,7 @@ export function ProseDemo(): ReactNode {
           <p>
             A long reference should wrap: <a href="#publishing-reference">publishing-reference-with-a-deliberately-long-unbroken-identifier-for-narrow-reading-measures</a>.
           </p>
-          <hr className="border-u-color:[color-mix(in_oklab,currentColor_25%,transparent)]" />
+          <hr className="border-u-color:neutral-600" />
           <table>
             <caption className="text-color:neutral-900">A small publishing schedule</caption>
             <thead>

@@ -65,6 +65,19 @@ const markup = `
   </div>
   <article class="prose"><ul id="prose-ul"><li>Unordered</li></ul><ol id="prose-ol"><li>Ordered</li></ol><a id="prose-link" href="#results">Read results</a></article>
 </section>
+<section style="display:block">
+  <h2>Radius inheritance (inspect the native 60% fill in each engine)</h2>
+  <span id="radius-one-reference" class="rd:1x"></span><span id="radius-four-reference" class="rd:4x"></span>
+  <div class="rd:0"><div id="skeleton-first" class="skeleton w:10 bg-color:neutral-150"></div><div class="skeleton w:10 bg-color:neutral-150"></div><div id="skeleton-last" class="skeleton w:10 bg-color:neutral-150"></div></div>
+  <div class="rd:4x" dir="rtl"><div id="skeleton-rtl" class="skeleton w:10 bg-color:neutral-150"></div></div>
+  <div id="skeleton-override" class="skeleton rd:4x w:10 bg-color:neutral-150"></div>
+  <div style="display:grid;gap:12px;max-width:240px">
+    <progress id="progress-native-square" aria-label="Native square progress" class="progress rd:0 bg-color:neutral-150 bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:primary-900@[&::-webkit-progress-value] bg-color:primary-900@[&::-moz-progress-bar]" max="100" value="60"></progress>
+    <progress id="progress-native-rounded" aria-label="Native rounded progress" class="progress rd:4x bg-color:neutral-150 bg-color:neutral-150@[&::-webkit-progress-bar] bg-color:primary-900@[&::-webkit-progress-value] bg-color:primary-900@[&::-moz-progress-bar]" max="100" value="60" dir="rtl"></progress>
+    <div id="progress-custom-square" aria-label="Custom square progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" role="progressbar" class="progress rd:0 bg-color:neutral-150"><span id="progress-custom-square-fill" class="progress-indicator w:3/5 bg-color:primary-900"></span></div>
+    <div id="progress-custom-rounded" aria-label="Custom rounded progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" role="progressbar" class="progress rd:4x bg-color:neutral-150"><span id="progress-custom-rounded-fill" class="progress-indicator w:3/5 bg-color:primary-900"></span></div>
+  </div>
+</section>
 <div class="sheet-fixtures" aria-hidden="true">
   <div id="sheet-end" dir="rtl" class="sheet sheet--inline-end d:block transition:none"></div>
   <div id="sheet-start" dir="rtl" class="sheet sheet--inline-start d:block transition:none"></div>
@@ -79,6 +92,7 @@ async function checkBrowser() {
   const results: { name: string; passed: boolean }[] = [];
   const check = (name: string, passed: boolean) => results.push({ name, passed });
   const forcedColors = matchMedia("(forced-colors: active)").matches;
+  const cornersMatch = (id: string, expected: string) => [style(id).borderTopLeftRadius, style(id).borderTopRightRadius, style(id).borderBottomRightRadius, style(id).borderBottomLeftRadius].every((corner) => corner === expected);
 
   function radioCentered(id: string) {
     const control = style(id);
@@ -167,6 +181,15 @@ async function checkBrowser() {
   check("prose restores unordered markers", style("prose-ul").listStyleType === "disc");
   check("prose restores ordered markers", style("prose-ol").listStyleType === "decimal");
   check("prose restores link underlines", style("prose-link").textDecorationLine === "underline");
+  const smallRadius = style("radius-one-reference").borderTopLeftRadius;
+  const largeRadius = style("radius-four-reference").borderTopLeftRadius;
+  check(
+    "skeleton corners ignore siblings, parent radius and RTL",
+    ["skeleton-first", "skeleton-last", "skeleton-rtl"].every((id) => cornersMatch(id, smallRadius)),
+  );
+  check("skeleton explicit radius wins", largeRadius !== smallRadius && cornersMatch("skeleton-override", largeRadius));
+  check("native progress roots accept square and rounded overrides", cornersMatch("progress-native-square", "0px") && cornersMatch("progress-native-rounded", largeRadius));
+  check("custom progress fill inherits both root radii", cornersMatch("progress-custom-square-fill", "0px") && cornersMatch("progress-custom-rounded-fill", largeRadius));
   results.push(...(await checkStateSizing()));
   element("results").textContent = JSON.stringify({ forcedColors, passed: results.every((result) => result.passed), results }, null, 2);
 }

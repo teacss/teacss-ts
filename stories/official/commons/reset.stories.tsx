@@ -1,7 +1,11 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { CheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
 const BOX = `min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
+const CHOICE = "pos:relative d:inline-flex w:5 h:5 flex-shrink:0";
+const INPUT = "focus-ring d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-200@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors";
+const MARK = "pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors";
 
 const rows = [
   specimenRow("reset-fieldset", [
@@ -51,13 +55,68 @@ const rows = [
           </select>
           <textarea aria-label="Reset textarea" className={`reset-textarea ${BOX}`} defaultValue="Textarea" />
           <input aria-label="Reset input" className={`reset-input ${BOX}`} defaultValue="Input" />
-          <label className="hstack gap:2">
-            <input className={`reset-checkbox w:4 h:4 border-width:1 ${tone.input}`} type="checkbox" /> Checkbox
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("reset-checkbox", [
+    {
+      caption: "reset-checkbox — The reset removes native paint; a sibling mark restores visible checked state. Tab and Space keep native input behavior.",
+      node: (
+        <div className="vstack gap:2">
+          <label className="hstack gap:2 min-h:11">
+            <span className={CHOICE}>
+              <input data-css-peer="" className={`reset-checkbox ${INPUT}`} type="checkbox" />
+              <CheckIcon aria-hidden="true" className={`${MARK} w:3 h:3 text-color:primary-950`} />
+            </span>
+            Unchecked
           </label>
-          <label className="hstack gap:2">
-            <input className={`reset-radio w:4 h:4 border-width:1 ${tone.input}`} type="radio" /> Radio
+          <label className="hstack gap:2 min-h:11">
+            <span className={CHOICE}>
+              <input data-css-peer="" className={`reset-checkbox ${INPUT}`} defaultChecked type="checkbox" />
+              <CheckIcon aria-hidden="true" className={`${MARK} w:3 h:3 text-color:primary-950`} />
+            </span>
+            Checked
+          </label>
+          <label className="hstack gap:2 min-h:11">
+            <span className={CHOICE}>
+              <input data-css-peer="" className={`reset-checkbox ${INPUT}`} disabled type="checkbox" />
+              <CheckIcon aria-hidden="true" className={`${MARK} w:3 h:3 text-color:primary-950`} />
+            </span>
+            Unavailable (disabled)
           </label>
         </div>
+      ),
+    },
+  ]),
+  specimenRow("reset-radio", [
+    {
+      caption: "reset-radio — Two native radios share a name, so selecting either moves the visible dot and preserves keyboard selection.",
+      node: (
+        <fieldset className="reset-fieldset vstack gap:2">
+          <legend className="text-label m-b:2">Choose an option</legend>
+          <label className="hstack gap:2 min-h:11">
+            <span className={CHOICE}>
+              <input data-css-peer="" className={`reset-radio ${INPUT}`} defaultChecked name="reset-choice" type="radio" value="one" />
+              <span aria-hidden="true" className={`${MARK} w:2 h:2 rd:100% bg-color:primary-950`} />
+            </span>
+            First option
+          </label>
+          <label className="hstack gap:2 min-h:11">
+            <span className={CHOICE}>
+              <input data-css-peer="" className={`reset-radio ${INPUT}`} name="reset-choice" type="radio" value="two" />
+              <span aria-hidden="true" className={`${MARK} w:2 h:2 rd:100% bg-color:primary-950`} />
+            </span>
+            Second option
+          </label>
+          <label className="hstack gap:2 min-h:11">
+            <span className={CHOICE}>
+              <input data-css-peer="" className={`reset-radio ${INPUT}`} disabled name="reset-choice" type="radio" value="unavailable" />
+              <span aria-hidden="true" className={`${MARK} w:2 h:2 rd:100% bg-color:primary-950`} />
+            </span>
+            Unavailable (disabled)
+          </label>
+        </fieldset>
       ),
     },
   ]),

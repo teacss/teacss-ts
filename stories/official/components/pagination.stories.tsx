@@ -1,8 +1,9 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const LINK = `pagination-link ${tone.text} border-color:transparent bg-color:transparent`;
-const CURRENT = `${tone.input} shadow:$shadow-sm decoration-line:underline@forced-colors`;
+const LINK = "pagination-link";
+const PAGE = `${LINK} ${tone.text} border-color:transparent bg-color:transparent`;
+const CURRENT = `${LINK} border-color:primary-500 bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page]`;
 
 const rows = [
   specimenRow("pagination", [
@@ -12,17 +13,17 @@ const rows = [
         <nav aria-label="Search result pages" className="pagination">
           <ul className="pagination-list">
             <li className="pagination-item">
-              <button className={LINK} disabled type="button">
+              <button className={PAGE} disabled type="button">
                 Previous
               </button>
             </li>
             <li className="pagination-item">
-              <a aria-current="page" className={`${LINK} ${CURRENT}`} href="#pagination-page-1">
+              <a aria-current="page" className={CURRENT} href="#pagination-page-1">
                 1
               </a>
             </li>
             <li className="pagination-item">
-              <a className={LINK} href="#pagination-page-2">
+              <a className={PAGE} href="#pagination-page-2">
                 2
               </a>
             </li>
@@ -33,12 +34,12 @@ const rows = [
               </span>
             </li>
             <li className="pagination-item">
-              <a className={LINK} href="#pagination-page-8">
+              <a className={PAGE} href="#pagination-page-8">
                 8
               </a>
             </li>
             <li className="pagination-item">
-              <a className={LINK} href="#pagination-next" rel="next">
+              <a className={PAGE} href="#pagination-next" rel="next">
                 Next
               </a>
             </li>

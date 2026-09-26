@@ -7,9 +7,9 @@ import { AnalectsTraditional } from "./AnalectsTraditional";
 const scopeClasses = { hans: "prose-hans", hant: "prose-hant" } as const;
 const verticalClasses = { hans: "prose-hans writing-mode:vertical-rl", hant: "prose-hant writing-mode:vertical-rl" } as const;
 
-const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:$teacss-accent overflow-wrap:anywhere";
+const sampleLabelClassName = "d:block m:0 m-b:2x font-family:mono font-size:[12.5px] text-color:primary-900 overflow-wrap:anywhere";
 const sampleNoteClassName = "m:0 m-b:2x font-size:[12.5px] line-height:[1.5] text-color:neutral-950";
-const sampleFrameClassName = "p:4x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-s-color:[color-mix(in_oklab,currentColor_25%,transparent)]@_blockquote";
+const sampleFrameClassName = "p:4x bg-color:neutral-150 text-color:neutral-950 border-s-color:neutral-600@_blockquote";
 
 /**
  * One canvas per script, showing that script flat and turned.

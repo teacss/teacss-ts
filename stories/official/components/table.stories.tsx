@@ -91,9 +91,9 @@ const rows = [
             <tfoot className="table-footer">
               <tr className="table-row">
                 <th className={`${PINNED} ${SEPARATOR}`} colSpan={2} scope="row">
-                  6 members
+                  {ROWS.length} members
                 </th>
-                <td className={`${PINNED} ${SEPARATOR}`}>3 active</td>
+                <td className={`${PINNED} ${SEPARATOR}`}>{ROWS.filter((row) => row.status === "Active").length} active</td>
               </tr>
             </tfoot>
           </table>

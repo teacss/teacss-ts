@@ -485,7 +485,7 @@ describe("catalogue documentation", () => {
 describe("catalogue correctness", () => {
   test("skeleton examples separate decorative sizing content from loading text", () => {
     const story = readFileSync(join(STORIES, "commons/skeleton.stories.tsx"), "utf8");
-    expect(story.includes('aria-hidden="true" className={BOX}')).toEqual(true);
+    expect(story).toMatch(/<span aria-hidden="true" className=\{[^>]+\}>\s*<span>Placeholder dimensions<\/span>/u);
     expect(story.includes("outline-style:solid@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:neutral-150")).toEqual(true);
     expect(story.includes("Loading preview…")).toEqual(true);

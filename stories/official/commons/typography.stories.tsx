@@ -7,7 +7,7 @@ import preview from "#.storybook/preview";
  * `@sm` because controls are touch-sized on small screens and denser once
  * there is room. Caption metrics remain unchanged across the breakpoint.
  */
-const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:$radius-4x p:4 p:2@!sm w:[26rem] max-w:100% overflow-wrap:anywhere text-color:neutral-950";
+const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:$radius-4x p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
 const TRUNCATE_FRAME = "truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3 text-color:neutral-950";
 
@@ -18,7 +18,7 @@ const rows = [
     {
       caption: "text-body \u00b7 text-control \u00b7 text-dense \u00b7 text-caption \u2014 each pairs a size with its leading; all but text-caption step down at @sm",
       node: (
-        <div className={FRAME}>
+        <div className={`${FRAME} w:[26rem]`}>
           <span className={TAG}>text-body — 3x/4x, stepping to 2x/3x</span>
           <p className="text-body m:0">{SAMPLE}</p>
           <span className={TAG}>text-control — 3x/3x, stepping to 2x/2x</span>
@@ -35,7 +35,7 @@ const rows = [
     {
       caption: "text-label — text-control with the shared 5x label weight, independent of any component family",
       node: (
-        <div className={FRAME}>
+        <div className={`${FRAME} w:[26rem]`}>
           <span className="text-label">Workspace name</span>
           <span className={TAG}>text-control · font-weight:5x</span>
         </div>
@@ -58,7 +58,7 @@ const rows = [
     {
       caption: "text-eyebrow — uppercase label metrics without prescribing a font family or colour",
       node: (
-        <div className={FRAME}>
+        <div className={`${FRAME} w:[26rem]`}>
           <span className="text-eyebrow">Release notes</span>
           <span className={TAG}>1x/2x · 0.12em tracking · uppercase</span>
         </div>
@@ -69,7 +69,7 @@ const rows = [
     {
       caption: "text-description — text-body with the paragraph's user-agent margin reset",
       node: (
-        <div className={FRAME}>
+        <div className={`${FRAME} w:[26rem]`}>
           <p className="text-description">{SAMPLE}</p>
           <span className={TAG}>text-body · m:0</span>
         </div>
@@ -80,7 +80,7 @@ const rows = [
     {
       caption: "text-field — responsive control metrics with an inherited font family",
       node: (
-        <div className={FRAME}>
+        <div className={`${FRAME} w:[26rem]`}>
           <input aria-label="Text field type sample" className="text-field border-width:1 border-color:neutral-900 rd:$radius-4x p-x:3 h:9 h:8@sm bg-color:neutral-100" defaultValue={SAMPLE} />
           <p className="text-description">Uses text-control sizing and line height. The font family follows the parent, including when form preflight is disabled.</p>
         </div>
@@ -91,7 +91,7 @@ const rows = [
     {
       caption: "plain-list — a list that carries structure rather than bullets",
       node: (
-        <ul className={`plain-list ${FRAME}`}>
+        <ul className={`plain-list ${FRAME} w:[26rem]`}>
           <li>First item</li>
           <li>Second item</li>
           <li>Third item</li>
@@ -103,7 +103,7 @@ const rows = [
     {
       caption: "heading-inherit — nested headings inherit size, weight and line height; Standard preflight also inherits heading metrics",
       node: (
-        <div className={FRAME}>
+        <div className={`${FRAME} w:[26rem]`}>
           <div className="heading-inherit text-body">
             <h3>With heading-inherit: the surrounding text role</h3>
           </div>

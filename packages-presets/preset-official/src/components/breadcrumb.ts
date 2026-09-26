@@ -21,7 +21,7 @@ export const breadcrumbShortcuts: CustomShortcut[] = [
       "border-e-width:1.5@::after",
       "rotate:45@::after",
       "rotate:-45@[:where(:dir(rtl))]@::after",
-      "d:none@last-of-type@::after",
+      "d:none@[:where(:not(:has(~.breadcrumb-item:not([hidden]))))]@::after",
     ],
   ],
   ["breadcrumb-link", ["inline-centered", "gap:2", "min-inline-size:0", "rd:1x", "cursor:pointer", "decoration-line:none", "underline-offset:4", "decoration-line:underline@hover", "decoration-line:none@aria-[current=page]", "font-weight:5x@aria-[current=page]"]],
