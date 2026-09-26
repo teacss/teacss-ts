@@ -6,51 +6,54 @@ description: "Write and debug TeaCSS utilities, CSS configuration, component rec
 # TeaCSS
 
 Inspect the installed version, CSS entry, enabled presets, and target markup.
-Read only the references needed for the task. Confirm unfamiliar prefixes and
-values before using them; accepted values are prefix-specific.
+Read only the references needed below. Check unfamiliar prefixes and values in
+the property reference; accepted values are prefix-specific.
 
-## Core rules
+## Working rules
 
 ```txt
 (property:value | keyword)[!](@condition)*
 ```
 
-- Write `p:4`, `m-t:-2`, and `p:4!@hover@md`. Conditions follow the complete
-  utility and compose as ordered AND operations.
-- Reserve bare names for registered shortcuts. Standard provides
-  `property:value` utilities; Official and applications may define shortcuts.
-- Use `[CSS_value]` for arbitrary values, `_` for spaces, and `$name` or
-  `$name|fallback` for variables, where the prefix accepts them.
-- Keep complete tokens visible to scanning; use `@safelist` for dynamic candidates.
-- Configure in the CSS entry with `@presets "standard,official"` and `@custom` values.
-  There is no `teacss.config.*` or `@theme` directive. Install `teacss`, the
-  chosen `@teacss/*` adapter, and its host tool separately.
-- Use seven `data-css-<role>` attributes, `data-css-mode`, `data-css-group`, and `data-css-peer`
-  for DOM context. Language conditions read root `<html lang>` and compare complete
-  tags ignoring ASCII case; `zh`, `zh-CN`, and `zh-Hans` match independently.
-- For quick multilingual content, use direct conditions such as
-  `d:none!@!lang-zh`; no language shortcut setup is needed.
-- Use `cn` to merge classes and `recipe` for variants. Recipe `defaults` supplies
-  base styles, `variants` conditional styles, and `defaultVariants` initial choices.
+- Write `property:value` with suffix conditions: `m-t:-2`, `p:4!@hover@md`.
+  Conditions compose as ordered AND operations. Bare names belong only to
+  registered shortcuts; Standard supplies none.
+- Keep complete tokens visible to scanning. Use `@safelist` for dynamic
+  candidates, `[CSS_value]` for arbitrary values, and `$name|fallback` for
+  variables where the prefix supports them.
+- Configure the CSS entry with `@presets "standard,official"` and `@custom`.
+  There is no `teacss.config.*` or `@theme`. Install `teacss`, the chosen
+  `@teacss/*` adapter, and its host tool separately.
+- **Component colors:** use `primary`, `neutral`, `focused`, `success`, `warning`,
+  `failure`, or `general` plus a palette step, such as `bg-color:primary-200`.
+  Do not introduce background/hover/foreground aliases, component color tokens,
+  or fixed colors. Choose palettes centrally and switch root
+  `data-css-<role>` attributes; Official supplies structure without color aliases.
+- Use `data-css-mode`, `data-css-group`, and `data-css-peer` for DOM context.
+  For quick translations, write `d:none!@!lang-zh` directly. Language conditions
+  match complete root `<html lang>` tags ignoring ASCII case; local `lang`
+  describes text language and does not switch TeaCSS conditions.
+- Merge with `cn`; define variants with `recipe`. Recipe definitions use
+  `defaults` for base styles. Caller overrides and compound outputs retain
+  `className`.
 
-Enable `unmatched: "error"` or CLI `--unmatched error` to diagnose known or
-near-known prefixes. Unrelated class names are not checked.
-Inspect emitted selectors and declarations when debugging: `cn` merges conflicts
-without validating values, and a matched token may target the wrong element.
+To debug missing styles, inspect emitted selectors and declarations. Enable
+`unmatched: "error"` or CLI `--unmatched error` for known/near-known prefixes;
+unrelated classes are ignored. `cn` resolves conflicts without validating CSS.
 
-## References
+## Read by task
 
-| Task | Read |
+| Task | Reference |
 | --- | --- |
-| Install or configure the CSS entry | [Setup](references/setup.md) |
-| Tokens, scanning, directives, shortcuts | [Syntax](references/syntax.md) |
-| States, responsive behavior, DOM context, multilingual content | [Conditions](references/conditions.md) |
-| Scales, colors, preflight, Tailwind translation | [Standard](references/standard.md) |
-| Exact prefix or accepted value | Search the [property index](references/properties/index.md) for the prefix, then read its page |
+| Install, CSS entry, palette selection, region inheritance | [Setup](references/setup.md) |
+| Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
+| States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |
+| Seven color roles, palette steps, scales, preflight, Tailwind translation | [Standard](references/standard.md) |
+| Exact prefix or accepted value | Search the [property index](references/properties/index.md), then read its page |
 | Gradients, filters, shadows, transforms, animation, SVG | [Composition](references/composition.md) |
 | `cn`, `recipe`, variants, types, extension | [Classes](references/classes.md) |
-| Official components, icons, prose | [Presets](references/presets.md) |
+| Official structures, icons, prose | [Presets](references/presets.md) |
 | Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, CLI | [Integrations](references/integrations.md) |
-| Missing CSS, diagnostics, editor, inspector | [Tooling](references/tooling.md) |
+| Diagnostics, editor, inspector | [Tooling](references/tooling.md) |
 | Build a recipe library, rule, or adapter | [Integration authors](references/integration-authors.md) |
-| Apply a design with TeaCSS | [Design](references/design.md) and [component patterns](references/patterns.md) |
+| Choose styling and compose a component | [Design](references/design.md), then relevant [patterns](references/patterns.md) |

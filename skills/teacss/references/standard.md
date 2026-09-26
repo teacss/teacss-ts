@@ -56,7 +56,7 @@ Where supported, CSS-wide keywords are `inherit`, `initial`, `revert`,
 
 ```txt
 p-x:4 p-a:4 m-n:2 i-t:0 scroll-m-s:4
-border-u-color:red-500
+border-u-color:neutral-500
 ```
 
 Compact physical aliases such as `pt:` and `mt:` are not Standard utilities.
@@ -65,8 +65,24 @@ supports them.
 
 ## Colors
 
-Write `<role>-<step>` in components, using the [seven roles](#semantic-roles-and-custom-palettes).
-Select physical palettes centrally; reuse tokens instead of defining component colors.
+Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
+
+### Semantic roles and custom palettes
+
+Use these seven roles directly in component classes:
+
+| Role | Purpose | Default palette |
+| --- | --- | --- |
+| `primary` | Main actions and emphasis | `gray` |
+| `neutral` | Surfaces, borders, and ordinary text | `sage` |
+| `focused` | Keyboard/operation focus | resolved `neutral` |
+| `success` | Successful state | `jade` |
+| `warning` | Warning state | `amber` |
+| `failure` | Error or destructive state | `red` |
+| `general` | Informational state (instead of `info`) | `blue` |
+
+Every role has the same 12 steps. Write `<role>-<step>`; a `/50` suffix means
+50% opacity (no brackets):
 
 ```txt
 bg-color:primary-200
@@ -74,9 +90,44 @@ text-color:neutral-950
 border-color:neutral-600/50
 ```
 
-Opacity suffixes such as `/50` take plain percentages, without brackets.
+**Component convention:** no additional background, hover, or foreground aliases;
+no component color tokens, fixed literal colors, or physical palette names.
+Neither Standard nor Official supplies those aliases. Keep palette selection in
+the CSS entry and switch root attributes as shown in
+[setup](setup.md#role-palettes-and-mode-regions).
+`transparent` and `current` retain their CSS meaning.
+`focused` selects a color; use `@focus-visible` or `@focus` to select the state.
+
+### Choosing a step
+
+| Steps | Intended use |
+| --- | --- |
+| `100`, `150` | application and subtle backgrounds |
+| `200`, `300`, `400` | normal, hovered, and selected/active UI backgrounds |
+| `500`, `600`, `700` | subtle, normal, and hovered borders |
+| `800`, `850` | solid and hovered solid backgrounds |
+| `900`, `950` | low- and high-contrast text |
+
+Use the number for purpose and a suffix for state:
+
+```txt
+bg-color:neutral-100 text-color:neutral-950
+bg-color:primary-200 bg-color:primary-300@hover bg-color:primary-400@active text-color:primary-950
+```
+
+Prefer `200` backgrounds with `950` text for reusable controls. Check contrast
+for each enabled palette and mode, especially solid `800`/`850` fills; fixed white
+is not a universal foreground. Inverted `900`/`100` pairs also need checking.
+
+### Dark mode
+
+Keep the same step numbers: `100` remains a page surface and `950` body text.
+Palette values change with the mode. Do not invert numbers or add separate dark
+color classes merely to switch modes.
 
 ### Choosing a family
+
+Choose physical palettes in configuration, not in component classes:
 
 ```txt
 neutrals  gray mauve slate sage olive sand
@@ -85,68 +136,30 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
           amber orange
 ```
 
-Use one neutral family for surfaces, borders and text. Gray is pure; the other
-neutrals lean purple, blue, green, lime and yellow respectively.
+Gray is pure; the other neutral families lean purple, blue, green, lime and
+yellow respectively. `primary` can also use gray, as its default does.
 
-### Choosing a step
+### Customization and accepted values
 
-Families share semantic steps:
-
-| Step | Intended role |
-| --- | --- |
-| `100`, `150` | application and subtle backgrounds |
-| `200`, `300`, `400` | normal, hovered, and selected UI backgrounds |
-| `500`, `600`, `700` | subtle, normal, and hovered borders |
-| `800`, `850` | solid and hovered solid backgrounds |
-| `900`, `950` | low- and high-contrast text |
-
-Move within a role band for interaction states:
-
-```txt
-bg-color:neutral-100 text-color:neutral-950
-bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950
-```
-
-Verify `800`/`850` foregrounds per palette and mode; fixed white can fail.
-Prefer `200` with `950` text; inverted `900`/`100` pairs are another option.
-
-### Dark mode
-
-Keep step numbers across modes: `100` remains a page surface and `950` body text.
-The palette changes values; literal colors stay fixed.
-
-### Semantic roles and custom palettes
-
-Standard has seven numbered roles: primary (gray), neutral (sage), focused
-(follows neutral), success (jade), warning (amber), failure (red), general (blue), each with all 12 steps. It supplies
-no background/hover/foreground aliases, and Official adds none. Use the role
-steps directly. See [role configuration](setup.md#role-palettes-and-mode-regions).
-
-```txt
-bg-color:neutral-100
-text-color:neutral-950
-```
-
-Register custom palette steps in the CSS entry; `@custom dark` supplies mode
-overrides:
+The engine supports physical colors, custom palettes, literal CSS and variables;
+this capability does not change the component convention above. In central
+configuration, register palette steps with `@custom` and mode overrides with
+`@custom dark`. For example, a partial custom palette can define:
 
 ```css
 @custom { --color-brand-500: #0f766e; }
 @custom dark { --color-brand-500: #2dd4bf; }
 ```
 
-```txt
-bg-color:brand-500      -> background-color: var(--color-brand-500)
-bg-color:brand-500/50   -> 50% opacity via color-mix
-```
+It makes `bg-color:brand-500` emit `var(--color-brand-500)`. To select `brand`
+through a role directive, define **all 12 base steps** and list it in that directive.
+Partial palettes are not selectable. Component classes continue to use the role.
 
-Unregistered families, missing steps, bare semantic roles such as
-`bg-color:background`, and non-color values such as `bg-color:10px` emit
-nothing. Use `bg-color:neutral-100` for the page background. Explicit `$name`
-variables remain available when supplied by application CSS.
-
-Variable fallbacks are literal CSS: use `bg-color:$brand|#0f766e`.
-`bg-color:$brand|red-500` emits the invalid `var(--brand, red-500)`.
+Unregistered families, missing steps, bare roles (`bg-color:primary`), absent
+aliases (`bg-color:background`), and non-colors (`bg-color:10px`) emit nothing.
+Explicit `$name` variables work when supplied by application CSS. Variable
+fallbacks are literal CSS: `$brand|#0f766e` is valid; `$brand|red-500` emits the
+invalid `var(--brand, red-500)`. Literal colors do not switch with the theme.
 
 ## Explicit activators
 
@@ -210,10 +223,10 @@ Preserve CSS intent and breakpoint widths; names and scales differ.
 | `leading-6` | `line-height:1.5rem` |
 | `tracking-tight`, `tracking-wide` | `letter-spacing:tight`, `letter-spacing:wide` |
 | `rounded-lg`, `rounded-full` | `rd:4x` (8px); `rd:100%` for a circle or `rd:9999px` for a pill (there is no `full` value) |
-| `border`, `border-gray-200` | `border-width:1`, `border-color:gray-200` (preflight supplies the solid style) |
+| `border`, `border-gray-200` | `border-width:1`, `border-color:neutral-500` (choose by purpose; preflight supplies solid style) |
 | `border-none`, `outline-none` | `border-width:0`, `outline-style:none` (`border:none` and `outline:none` do not match) |
 | `shadow-md`, `shadow-none` | choose `shadow:1x` through `shadow:6x`; `shadow:none` |
-| `ring-2 ring-blue-500` | `shadow-outline-width:2 shadow-outline-color:blue-500` |
+| `ring-2 ring-blue-500` | `shadow-outline-width:2 shadow-outline-color:focused-900` |
 | `z-10` | `z-index:10` (`z:` is not a prefix) |
 | `top-0`, `inset-0` | `i-t:0`, `i:0` (`top:`, `right:`, `bottom:`, `left:` are not prefixes) |
 | `invisible` | `vis:hidden` (`visibility:` is not a prefix) |
@@ -226,7 +239,7 @@ Preserve CSS intent and breakpoint widths; names and scales differ.
 | `sr-only` | define an application accessibility shortcut or explicit visually-hidden CSS |
 | `duration-150`, `delay-75` | `transition-duration:150`, `transition-delay:75` (bare numbers mean `ms`) |
 | `scale-105` | `scale:105` |
-| `bg-gradient-to-r from-red-500 to-blue-500` | `bg-g:linear g-to:right g-1-color:red-500 g-9-color:blue-500` |
+| `bg-gradient-to-r from-red-500 to-blue-500` | `bg-g:linear g-to:right g-1-color:primary-500 g-9-color:general-500` |
 
 See [composition](composition.md) for gradients, shadows, filters, and transforms.
 

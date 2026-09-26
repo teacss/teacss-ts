@@ -30,12 +30,8 @@ Install the complete preset: copying `shortcuts` alone loses required prose rule
   `step-group step-group--vertical@md`. Ordinary utilities override these
   static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
   and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
-- Use Standard's seven numbered roles directly; do not add background/hover
-  or component color aliases. Panels use `bg-color:neutral-100 text-color:neutral-950`;
-  actions use `bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950`.
-  See [palette step guidance](standard.md#choosing-a-step).
-  Focus uses `outline-color:focused-900@focus-visible` with an explicit style/width.
-  Configure choices with `@primary "red,blue";` and select `data-css-primary="red"`.
+- Apply [Standard role colors](standard.md#colors) to these structures. Use
+  [component patterns](patterns.md) for palettes, focus, and state examples.
 
 ### Required structure
 

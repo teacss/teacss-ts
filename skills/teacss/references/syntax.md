@@ -35,7 +35,7 @@ text after failed decoding; raw custom-variable values retain underscores.
 Append conditions to the complete token:
 
 ```txt
-bg-color:red-600@hover
+bg-color:primary-300@hover
 p:4@md
 content:empty@::before
 ```
@@ -48,8 +48,8 @@ states, selectors, media, and responsive queries.
 Separate group members with `;` to share conditions:
 
 ```txt
-{bg-color:red-500;text-color:white;p:4}@hover
-→ bg-color:red-500@hover text-color:white@hover p:4@hover
+{bg-color:primary-200;text-color:primary-950;p:4}@hover
+→ bg-color:primary-200@hover text-color:primary-950@hover p:4@hover
 ```
 
 Nested groups append outer conditions after inner ones:
@@ -80,34 +80,20 @@ A literal group in served markup styles nothing.
 
 ## CSS Entry Directives
 
+See [setup](setup.md#css-entry) for presets, sources, palette lists, custom values,
+and import resolution. Safelists use the same token/group grammar:
+
 ```css
-@presets "standard,official";
-@source "./src/**/*.{ts,tsx,html}";
-@safelist "bg-color:red-500 {p:4;m:2}@hover";
-@custom { --color-brand-500: #0f766e; }
-@custom dark { --color-brand-500: #2dd4bf; }
-@teacss;
+@safelist "bg-color:primary-200 {p:4;m:2}@hover";
 ```
 
-- `@presets`: select each vocabulary explicitly.
-- `@source`: choose files to scan.
-- `@safelist`: always generate these tokens. Quoted, whitespace-separated lists
-  accept groups and accumulate across directives; tokens must still match.
-- `@custom`: register global theme variables and color mode overrides;
-  see [setup](setup.md). There is no `@theme` directive.
-- `@teacss`: insert generated CSS. Keep it in the entry file.
-
-Unconditional local imports such as `@import "./file.css";` contribute their
-top-level directives at the import position. Relative `@presets`/`@source`
-paths resolve from each imported file. Conditional imports (media, `layer(…)`,
-`supports(…)`), URLs, and missing files remain native CSS without contributing
-configuration. Source-matched CSS contributes only `@shortcut` and `@safelist`.
+Quoted whitespace-separated lists accumulate; their tokens must still match.
 
 ## `@apply` and CSS Helpers
 
 ```css
 .button {
-  @apply d:inline-flex p:4 bg-color:red-500 bg-color:red-600@hover;
+  @apply d:inline-flex p:4 bg-color:primary-200 bg-color:primary-300@hover;
 }
 ```
 
@@ -153,7 +139,7 @@ use a group to distribute conditions to individual utilities.
 Declare `@shortcut` in the CSS entry, its `@import`s, or `@source`-matched CSS:
 
 ```css
-@shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
+@shortcut popup-surface "p:1 rd:2x bg-color:neutral-300@hover";
 ```
 
 Later declarations of the same name win; entry/import declarations take
@@ -169,7 +155,7 @@ const nativePicker = "popup-surface@supports(appearance:base-select)@::picker(se
 ```
 
 The engine composes inner conditions under the outer scope: the shortcut's
-`bg-color:gray-200@hover` becomes `:hover::picker(select)`. Appending suffixes
+`bg-color:neutral-300@hover` becomes `:hover::picker(select)`. Appending suffixes
 at runtime hides the resulting names from the scanner. Use string constants
 for unconditioned composition and shortcuts for conditioned reuse.
 
@@ -179,7 +165,7 @@ Standard enables compile-class by default: `:css:` becomes one generated
 `css-*` shortcut in supported integrations.
 
 ```html
-<div class=":css: d:flex p:4 bg-color:red-500"></div>
+<div class=":css: d:flex p:4 bg-color:primary-200"></div>
 ```
 
 | Integration | `:css:` behavior |

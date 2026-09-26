@@ -38,7 +38,7 @@ import "virtual:teacss.css";
 ```
 
 ```html
-<button class="p:4 bg-color:red-500 text-color:white bg-color:red-600@hover">
+<button class="p:4 bg-color:primary-200 text-color:primary-950 bg-color:primary-300@hover">
   Submit
 </button>
 ```
@@ -54,12 +54,9 @@ The entry selects presets, source files, and theme values:
 @presets "standard,icons";
 @source "./src/**/*.{ts,tsx,html}";
 @source "!./src/**/*.test.tsx";
-@custom {
-  --color-brand-500: #0f766e;
-}
-@custom dark {
-  --color-brand-500: #2dd4bf;
-}
+@primary "gray,blue";
+@neutral "sage,slate";
+@custom { --radius-control: 0.5rem; }
 @teacss;
 ```
 
@@ -103,7 +100,7 @@ For a custom path:
 provided by active presets. Standard accepts these scalar namespaces:
 
 ```txt
---color-<family>-<step>  --color-<semantic-role>
+--color-<family>-<step>  --color-<name>
 --spacing                --spacing-<name>
 --breakpoint-<name>      --container-<name>      --radius-<name>
 --font-family-<name>     --font-weight-<name>    --font-size-<name>
@@ -126,22 +123,8 @@ Mode blocks are color-only; non-color declarations silently emit nothing.
 
 ### Role palettes and mode regions
 
-Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
-
-Standard provides seven 12-step roles: primary → gray, neutral → sage,
-focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
-`bg-color:primary-200 text-color:primary-950` directly. Neither Standard nor
-Official adds background/hover/foreground aliases; role steps already describe
-those uses. Keep palette selection in central configuration.
-
-The role order is primary, neutral, then the states: focused, success, warning,
-failure, general. Focused follows the resolved neutral scale at each step when
-no focused selection applies, including when `@focused` is omitted. Declaring
-`@focused` only enables choices; it does not change this fallback. A configured
-`data-css-focused` selection overrides it. Empty, unknown or undeclared selections
-return to the region’s neutral palette; `theme.rolePalettes.focused: []` clears
-independent choices. Application `@custom` overrides still take precedence in
-the base mapping.
+The [seven roles and palette steps](standard.md#colors) define component colors.
+Palette lists enable runtime choices; they do not change the default mappings.
 
 Declare selectable physical palettes in the CSS entry:
 
@@ -157,12 +140,13 @@ Declare selectable physical palettes in the CSS entry:
 @teacss;
 ```
 
-Lists add available selections, not defaults. Repeated declarations/imports union
-and sort each role's names. Sources must be lowercase kebab-case physical palettes
-with all 12 base steps and no direct or transitive role references in any mode.
-Programmatic `theme.rolePalettes` has seven optional arrays; later arrays replace
-earlier arrays per role, and `[]` clears that role. It is global configuration,
-not a scale or a mode field. No DOM scanning is involved.
+Lists in repeated declarations/imports union and sort. Names must be lowercase
+kebab-case physical palettes with all 12 base steps; direct/transitive role
+references in any mode are invalid. There is no DOM scanning.
+
+Programmatic `theme.rolePalettes` has seven optional arrays. Later arrays replace
+earlier arrays per role; `[]` clears its choices. This is global configuration,
+not a scale or mode field.
 
 ```html
 <html data-css-primary="gray" data-css-neutral="sage" data-css-mode="dark">
@@ -175,30 +159,45 @@ not a scale or a mode field. No DOM scanning is involved.
 </html>
 ```
 
-Any of the seven `data-css-<role>` attributes, `data-css-mode`, or configured mode
-alias starts a region. Each of its eight dimensions uses the same selection order:
-**own attribute → root HTML attribute → configured default**. Intermediate
-regions are ignored. Plain descendants inherit until the next region. Empty,
-unknown, or undeclared values explicitly select the configured default and block
-root fallback. Removing the last marker rejoins the enclosing region. Runtime
-attribute changes need no regeneration. `data-css-theme` has no TeaCSS meaning.
+Any `data-css-<role>`, `data-css-mode`, or configured mode alias starts a region.
+Resolve all seven roles and mode independently:
 
-`@dark` / `@light` test the final styled target's region; pseudo-elements use their
-host. No explicit mode activates neither condition. `defaultMode` names the base
-palette; `@os-dark` / `@os-light` remain independent media queries.
-`modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit mode
-attributes win, both aliases select neutral mode, and neither alias is implicit.
-Programmatic mode names preserve case, spaces and punctuation; empty names, NUL
-and unpaired surrogates are rejected.
+1. Its own attribute, if present.
+2. Otherwise the root `<html>` attribute.
+3. Otherwise the configured default.
 
-Global `@custom` sets scales and colors; `@custom dark` changes colors only.
-Whole-theme variants are unsupported. `@custom theme ...` and `theme.themes`
-are errors. Palette selection never changes spacing, radii or shadow templates.
+Skip intermediate regions. Plain descendants inherit their region. In the
+example, the paragraph inherits red/sage/light, but the article starts a new
+region and resolves gray/slate/dark from its own and root attributes.
+Empty, unknown, or undeclared values select the default and block root fallback;
+removing the last marker rejoins the enclosing region.
+
+For `focused`, the default is that region's resolved `neutral`, step for step.
+A valid own/root focused selection chooses an independent palette. Declaring
+`@focused` only enables choices; omitting it keeps neutral fallback. An invalid
+own focused value blocks a valid root choice and returns to local neutral.
+Application `@custom` overrides still take precedence in the base mapping.
+
+To change the site's theme at once, update the root `data-css-<role>` attributes;
+component classes stay unchanged. Explicit local selections remain local.
+Attribute changes require no CSS regeneration, provided the choices were listed.
+`data-css-theme` has no TeaCSS meaning.
+
+`@dark` / `@light` test the final styled target's region; pseudo-elements use
+their host. With no explicit mode, neither matches. `defaultMode` names the base
+palette; `@os-dark` / `@os-light` independently query the operating system.
+`modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit attributes
+win, both aliases select neutral mode, and no aliases exist by default. Every
+alias match starts a region, so `.night *` marks every descendant. Programmatic
+mode names retain case, spaces and punctuation; empty names, NUL and unpaired
+surrogates are invalid.
+
+Palette selection changes colors only. Use global `@custom` for spacing, radii,
+and other scales; `@custom dark` changes colors only. Whole-theme variants
+(`@custom theme ...`, `theme.themes`) are unsupported.
 
 ### Root language
 
-Set `<html lang="zh-CN">` and use `p:10@lang-zh-CN`. Language conditions compare
-complete BCP 47 tags without ASCII case differences and read only `<html>`;
-`zh`, `zh-CN`, and `zh-Hans` match independently. Set the initial language in SSR;
-root updates need no regeneration. See [language conditions](conditions.md#root-language)
-for exact matching, negation, and reserved names.
+Set the initial `<html lang>` in SSR and update it to switch language conditions.
+Use complete tags such as `@lang-zh-CN`; see [matching rules](conditions.md#root-language)
+and the [direct multilingual pattern](patterns.md#multilingual-content).

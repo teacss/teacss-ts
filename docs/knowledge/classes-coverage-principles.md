@@ -1,175 +1,65 @@
-# Coverage and composition in Classes
+# Classes：覆盖规则与性能设计
 
-Status: semantic research for changes beyond the fixed Classes engine. Current
-behavior is summarized below; joint coverage and richer effect models remain
-research directions, not implemented behavior or public API.
-For runtime specialization and API simplification, see the
-[fixed-engine performance discussion](classes-fixed-engine-performance.md).
+目的：为下一版 Classes 寻找更简单、可验证的覆盖规则。本文保留当前实现的约束与
+可复用规律；“候选方向”尚未实现，也不是公共 API。现有用法见
+[当前合同](../proposals/v00-teacss.md#runtime-classes)与
+[Classes README](../../packages-engine/classes/README.md)。
 
-The aim is to replace growing lists of pair exceptions with explicit rules for
-which effects survive. Start with the [current contract](../proposals/v00-teacss.md#runtime-classes)
-for supported usage. This document explains the constraints a replacement must
-handle.
+## 当前边界
 
-## Current mechanism and its limits
+`cn` 表达作者追加样式时的覆盖意图。它不验证值、不生成 CSS、不读取 DOM，也不保证
+合并前后的浏览器渲染等价。例如 `cn("p:4", "p:invalid")` 得到 `"p:invalid"`；
+类名输入顺序与生成 CSS 的规则顺序是不同的概念。
 
-The fixed engine classifies occurrences into generated descriptors, ordered
-conditions, and importance. Only complete language-tag payloads ignore ASCII
-case; raw surviving tokens keep their spelling. Its pipeline is:
+| 约束 | 当前行为 |
+| --- | --- |
+| 比较范围 | 只比较相同的有序条件序列；完整 `lang-` / `!lang-` 标签忽略 ASCII 大小写，其余条件不重排、不推断等价。 |
+| 优先级 | 同重要性采用后项覆盖；important 只覆盖自身涉及的效果，不扩大范围。 |
+| 基础覆盖规则 | 一条 token 完全覆盖另一条才可删除；多个窄属性不联合删除宽属性，也不拆出残余 token。复合属性另有固定规则。 |
+| 复合属性 | 私有固定规则处理组合、重置和源切换；不能仅按最终 CSS 属性名判冲突。 |
+| 未知内容 | 未知声明按 prefix 合并；裸名称以独立 keyword 身份比较。shortcut 内容不展开、不推断跨 prefix 冲突。 |
+| Icons | 所有 `icon:value` 按 prefix 合并，不验证值或图标存在性；同条件、同重要性最后一个生效。 |
+| 输出 | 保留存活 token 的原文及相对顺序。固定 Standard + Icons 引擎不接受外部 merger。 |
 
-```text
-class values -> group expansion / token parsing -> fixed classification
-             -> sequence finalizers -> two-way deletion scans -> survivor string
-```
+当前流水线是：输入归一化 → 分组展开与解析 → 固定分类 → 序列处理 → 成对删除 → 输出。
+Standard 的私有规则编译为同重要性和 important 两类有向删除表；filter、backdrop-filter、
+shadow、scrollbar-color 另有序列处理。**成对删除的项仍贡献删除关系；被序列处理移除的项
+则退出后续比较。** 跳过所有已删除项会改变行为。
 
-Ordinary full-coverage policy deletes a weaker token only when one stronger
-occurrence covers its entire footprint. Equal importance uses input order;
-different importance favors the important token. Fixed composite rules add
-explicit exceptions. The engine never splits a token into residual utilities.
+## 可复用的覆盖规律
 
-Coverage is pairwise. Even when several narrow declarations collectively cover
-the broad footprint, they do not supply one deletion edge. For example,
-`cn("p:1", "p-x:2", "p-y:3", "p-a:4", "p-c:5")` retains `p:1`.
+### 1. 先确定效果的范围，再比较覆盖
 
-Standard owns the private authoring policy. Its finite pair decisions compile
-to E/I deletion tables, including every composite exception. Runtime sequence
-finalization remains only for filter, backdrop-filter, scrollbar-color, and
-shadow. Transforms, border-spacing, gradients, and images use their compiled
-pair edges.
+范围至少要区分条件、目标元素和效果通道。`space-x` 作用于子元素，普通 margin 作用于
+自身；二者都涉及间距不代表可以互相删除。物理方向与逻辑方向也不能直接等同，
+`p-s` 不一定指左侧。缺少 direction / writing-mode 信息时，保留无法证明覆盖的项。
 
-| Relationship | Current example | Meaning |
-| --- | --- | --- |
-| Directional containment | `cn("p-x:2", "p:4")` → `"p:4"`; reverse order keeps both | Coverage has a direction. |
-| Partial important override | `cn("p:2", "p-x:4!")` keeps both | Importance does not widen the effects of a token. |
-| Unresolved logical mapping | `cn("p-x:2", "p-s:4")` keeps both | Physical and logical edges cannot be equated without environment information. |
-| Independent composer inputs | `cn("blur:2", "brightness:50")` keeps both | Both emit `filter`, but supply different inputs to its composed value. |
-| Whole-property switch | `filter:none` versus `blur:2` | A direct property value and a composer compete for an output surface. |
-| Activation/reset | `g-5:none` versus gradient stop fields | Enabling a stop and writing its color/position are different effects. |
-| Multiple active sources | `mask-g-linear:on` plus `mask-g-radial:on` | Both generated layers can survive; raw `mask-image` switches the source. |
-| Same-prefix replacement | `icon:carbon-sun` plus `icon:carbon` | The later icon wins at equal importance, even if its value produces no CSS. |
+删除要求完整替换，包括隐式重置。例如 `border` 的覆盖范围包含五个 `border-image-*`
+属性。现有冲突 atom 还含物理/逻辑别名，不能把这些 atom 当成彼此独立的 CSS 写入并直接求并集。
 
-The engine compares equal **ordered** condition sequences. Unknown declarations
-merge by prefix; bare names use a separate identity. Every `icon:value` follows
-the same prefix-based replacement, without value-shape or existence checks.
-There is no external merger protocol or dynamic resolver configuration.
+### 2. 优先级属于具体效果
 
-## Establish the semantic target first
+`cn("p-x:2", "p:4")` 得到 `"p:4"`，逆序保留两者；
+`cn("p:2", "p-x:4!")` 也保留两者。覆盖有方向，局部 important 不删除其他方向的效果。
 
-Three different questions must not share one oracle:
+若目标包含渲染等价，还要记录实际声明的 layer、importance 和默认值来源。
+例如 `border-g:linear` 在 primitive 层提供默认 slice，显式 slice 写入应保持自己的优先级。
+不能给整个 token 一个统一排名便假定所有声明都相同。
 
-1. **Authored override intent:** which class contributions should a caller
-   replace when it appends a token? This is the present merger's main policy.
-2. **Generation validity:** does a token produce CSS under the enabled presets
-   and configuration? Core and the presets decide this.
-3. **Rendered behavior:** what happens under the actual selector, layer, DOM,
-   direction, writing mode, variables, and browser capabilities?
+### 3. 组合与重置需要保留事件顺序
 
-`cn("p:4", "p:invalid")` returns `"p:invalid"`. Class order also differs from
-Core's generated rule order. Therefore the present merger is not a general
-CSS-equivalence optimizer for its unmerged input.
+`blur`、`brightness` 写入不同输入变量，共同构成 filter；只按 `filter` 属性合并会丢失
+有效输入。反过来，仅看变量又会漏掉 `filter:none` 的整体替换。
+分析模型需要区分普通写入、组合输入与读取、激活、重置、源切换。
 
-A replacement needs an explicit reference interpretation of the authored
-sequence. Its deletion rules should preserve that interpretation. Rendered
-equivalence is an additional claim requiring generator and browser evidence;
-it cannot be inferred from matching today's returned strings.
+同名 token 在不同位置是不同事件。重置项即使最终不输出，也可能影响前后的组件项；
+不能在序列分析前去重。各复合 family 的规则也不完全相同，不能因语法相似就统一重置逻辑。
 
-## General coverage rules
+### 4. 局部合并的字符串不能代替原始 token 流
 
-### Compare effects in a known scope
-
-A useful comparison domain includes the condition context, target element or
-owned part, and effect channel. `space-x` styles children while a margin
-utility styles the subject; a common CSS property name does not make their
-effects interchangeable.
-
-Keep exact ordered conditions as the conservative default. Language-code ASCII
-case folding is a fixed exception because root language matching ignores it.
-Only canonicalize other conditions after proving that the transformation preserves selector roles and
-order. Different condition strings can overlap in the browser without being
-safe to merge globally.
-
-### Require complete replacement, including resets
-
-Intersection identifies candidates. Deletion requires all contributions of the
-removed occurrence to be accounted for. Native shorthands can reset properties
-not visibly named in their values: Standard's `border` footprint includes the
-five `border-image-*` components. These reset effects belong in the model.
-
-For independent writes with fixed footprints, a simple rule is sufficient. If
-every effect of token `t` has a stronger surviving writer, `t` can be deleted:
-
-```text
-effects(t) ⊆ union(effects(u) that outrank t in the same comparison domain)
-```
-
-This formula assumes independent writes, known scope, valid effect metadata,
-and no remaining read, activation, or reset obligation. It is not sufficient
-for every CSS utility. Keeping whole tokens until all their effects are covered
-avoids synthesizing new public utility spellings.
-
-### Separate alias relationships from independent effects
-
-Physical `x/y` means horizontal/vertical; logical `a/c` means inline/block.
-Standard's root padding footprint lists eight physical/logical conflict atoms,
-but these are not eight independent CSS edges. Simply taking a union of the
-existing atom arrays would preserve that modeling limitation.
-
-A next model should distinguish actual writes from aliases whose mapping
-depends on direction or writing mode. Without that context, prove coverage for
-every supported mapping or retain the token. Do not assume `p-s` means left.
-
-### Rank each effect before deleting an occurrence
-
-An important narrow token cannot delete unrelated ordinary effects of a broad
-token. Decide winners per effect, then delete the original token only when it
-has no remaining contribution. A collection of normal tokens also cannot
-replace an important effect merely because their footprints form a union.
-
-Priority belongs to effects, not necessarily to one token-wide rank. For
-example, `border-g:linear` emits its default `border-image-slice:1` in the
-primitive layer, and can coexist with an explicit slice utility. Distinguish
-defaults from explicit writes. A claim about rendered equivalence must account
-for actual declaration priorities, including layers and importance.
-
-For fixed footprints and the generic precise priority rule, full dominance is
-transitive: a replacement that fully dominates a covering token also covers
-its dependants. Fixed composite pair rules can break this property. Any optimization
-relying on transitivity must state which policies satisfy it.
-
-### Model composition as dependencies and state changes
-
-Filter components write private input variables and each emits a `filter`
-declaration that reads the shared chain. Shadow layers, gradient stops, and
-generated masks have similar dependencies with different activation rules.
-Merging solely by emitted property names would delete useful components;
-merging solely by private slots misses whole-property replacement.
-
-Use explicit concepts for ordinary writes, composer inputs/reads, activation,
-and reset or source switching. These are analysis concepts, not proposed API
-fields. A reset boundary is a sequence effect even if its class is absent from
-the final output. Preserve occurrence identity until sequence analysis is done;
-deduplicating names early can erase the position of the relevant reset.
-
-### Keep deletion evidence valid
-
-Each deletion needs either a surviving replacement or an explicit sequence rule
-that records its effect. In the current pair pass, an occurrence already marked
-for deletion still influences later comparisons. In contrast, a finalizer drop
-removes the occurrence from pair analysis entirely. Changing the loop to skip
-all dropped tokens would change behavior.
-
-A cleaner replacement should represent reset effects explicitly and keep
-replacement dependencies valid as winners change. Recompute affected coverage
-or retain a proof that the replacement chain is complete. A deleted pair
-participant should not be the hidden mechanism for remembering a reset.
-
-## A survivor string is not a composable state
-
-Both directions of pre-merging fail with the public `teacss` merger:
+当前合并不满足一般结合律，两种分段方式都可能丢失信息：
 
 ```ts
-import { cn } from "teacss";
-
 cn("filter:none!", "brightness:50", "blur:2!");
 // "brightness:50 blur:2!"
 cn(cn("filter:none!", "brightness:50"), "blur:2!");
@@ -181,116 +71,62 @@ cn("blur:2", cn("filter:none", "brightness:50"));
 // "blur:2 brightness:50"
 ```
 
-In the first case an important whole-property barrier temporarily suppresses
-brightness. A later important component removes the barrier; brightness after
-the barrier becomes relevant again. The intermediate string already discarded
-it. In the second case the intermediate string discards the reset that would
-have removed the earlier blur.
+中间字符串已丢掉可能再次有效的输入或重置事件，后续调用无法恢复。
+因此保留 defaults、variant、compound、caller 的原始片段，最终统一合并；recipe 的继承
+已经这样处理。若将来确实需要增量组合，应保留结构化状态或原始事件直到输出，
+或明确修改语义；不能承诺只靠存活字符串实现任意分段等价。
 
-This is an information limit, not just a traversal defect. `cn(A, B)` and
-`cn(A)` can return the same string, while appending `C` to their original
-sequences requires different results. A deterministic function receiving only
-that string and `C` cannot recover which sequence produced it.
+## 当前实现可复用的性能做法
 
-Choose the contract explicitly:
+- **构建期编译固定知识。** 运行时读取数字 descriptor 与有向表，不加载 preset 工厂、
+  CSS 生成器或配置编译器。成本取决于输入长度、token 数和访问的边数，不能笼统承诺固定成本。
+- **缓存重复工作。** 字符串参数 tuple 在拼接前查询，整串缓存复用结果，descriptor 缓存
+  复用解析。均限制条目数与 payload；超大项绕过缓存，不按可变对象身份缓存 getter 结果。
+- **控制持久引用。** 缓存短 token 时分离其字符串存储，避免保留巨大父串；共享 scratch
+  只留数字状态，大输入与重入使用临时空间。payload 预算不等于 JS 堆上限。
+- **预解析而不提前删项。** recipe 复用安全静态片段的解析结果；括号、引号、转义、注释等
+  可能影响拼接词法的片段回退到完整解析。片段随 recipe 释放，不建立全局强引用注册表。
+- **测量实际消费产物。** 同时计入手写代码、生成表、生成器与可达依赖；从发布 exports
+  构建 bundle，分别检查 `cn` 与 `cn + recipe`、raw/gzip、启动和持续内存。
+  用全新 token、稳定输入、混合调用点、recipe 和缓存消融区分收益，不能用命中场景代表一般调用。
 
-| Goal | Required approach |
-| --- | --- |
-| Preserve current sequence semantics and string output | Merge original fragments once; do not promise arbitrary nested equivalence. |
-| Preserve those semantics and support incremental composition | Carry sufficient structured state or original events until final string serialization. |
-| Allow arbitrary composition of survivor strings | Redesign the semantics so discarded effects can never become relevant to later context; document resulting behavior changes. |
+性能方法与命令统一见 [benchmark README](../../packages-engine/classes/bench/README.md)。
+知识库不保存旧版本跑分作为当前性能结论。
 
-The recommended starting point is one final merge over original fragments,
-using an internal effect/state representation. Keep `recipe`'s existing
-fragment retention through extension. Add a public structured composition
-mechanism only if a concrete consumer requires incremental composition.
+## 候选方向：先建立参考解释器，再优化
 
-## Candidate implementation direction
+下一版可研究“每个效果的存活写入者”，以减少不断增加的成对例外。只对范围明确、相互独立、
+没有残留读取或重置义务的写入，才考虑联合覆盖：
 
-Use a small reference evaluator before replacing the optimized engine:
-
-1. Normalize class values and groups without semantic deletion.
-2. Classify each occurrence into scope, priority, effects, and family operations.
-   Keep vocabulary ownership and invalid-value handling explicit.
-3. Evaluate reset/activation boundaries and composer dependencies in sequence.
-4. For independent effects, compute surviving writers and joint coverage;
-   retain an occurrence while any effective contribution remains.
-5. Serialize retained original tokens in stable order. Keep the semantic state
-   available internally until serialization is final.
-
-Generate merge metadata from the same authored semantic descriptions used by
-rules where practical. Do not infer it solely from CSS declaration keys: target
-selectors, shorthand resets, layers, private inputs, and activation would be
-lost. A shared description should remain lightweight enough for the runtime
-merger to operate without generating CSS.
-
-Use separate operations for the families that differ today. For example:
-
-```ts
-cn("filter:none!", "brightness:50", "blur:2!");
-// "brightness:50 blur:2!"
-cn("transform:none!", "rotate-x:30", "skew-x:4!");
-// "skew-x:4!"
-cn("translate:none!", "translate-x:1", "translate-y:2!");
-// "translate-y:2!"
-cn("border-spacing:3!", "border-spacing-x:1", "border-spacing-y:2!");
-// "border-spacing-y:2!"
+```text
+effects(t) ⊆ union(effects(u)；u 在同一范围内存活且优先级高于 t)
 ```
 
-Investigate whether these differences follow the intended family semantics
-before unifying them. Similar syntax is not evidence of interchangeable reset
-behavior. Decide the invalid-value policy and exact compatibility boundary in
-the future spec as well; shape-only classification cannot prove value validity.
+这不是现行删除规则，也不能直接套用到全部复合属性。需要先解决：
 
-## Acceptance criteria for the next specification
+1. 保留 occurrence 顺序，将 token 分为范围、实际效果、优先级与 family 操作；明确无效值策略。
+2. 先解释重置、激活与组合依赖，再计算独立效果的存活写入者；整条 token 无贡献后才删除。
+3. 每次删除保留有效依据。覆盖者后来消失时，重算关联效果或证明替代链仍完整；
+   不能假定当前复合规则具有传递性，也不能靠已删除项暗中记住重置。
+4. 尽可能复用规则作者的轻量描述生成元数据；不能只从 CSS 属性键推导目标、别名和默认优先级。
+5. 最后按原顺序输出原文。语义、兼容边界与值验证范围明确后，再编译与优化。
 
-| Property | Evidence or test to require |
+### 下一份 spec 的验证要求
+
+| 问题 | 必须提供的证据 |
 | --- | --- |
-| Complete coverage | Broad/narrow pairs in both orders; broad token retained after partial important override. |
-| Joint coverage | Generic `box/x/y` example, then physical/logical spacing with explicitly modeled aliases. |
-| Scope isolation | Ordered conditions, child versus subject targets, nested direction and writing modes. |
-| Composition | Independent filter/shadow slots survive; raw-property switches, activation, and reset effects are explicit. |
-| Sequence identity | Duplicate barriers at different positions; components before and after each boundary. |
-| Final normalization | Test idempotence `M(M(x)) = M(x)` for the supported built-in policies; repeat-call determinism does not establish it. |
-| Partition behavior | Keep both nested counterexamples above; require equivalence only for the state/API contract that actually supports it. |
-| Unknown input | Bare classes, colon-shaped unknowns, invalid values including icons, and external shortcuts. |
-| Recipe behavior | Preserve raw fragments, order of base/variant/compound/caller inputs, and shared classes-module identity. |
-| Optimization equivalence | Reference evaluator versus generated graph and every cache mode; original occurrence order and repeated calls. |
+| 覆盖是否完整 | 宽/窄正反顺序、局部 important、多个窄写入、简写隐式重置。 |
+| 范围是否独立 | 有序条件、语言大小写、子元素/自身、方向与 writing-mode。 |
+| 组合是否正确 | 独立输入共存、raw 属性切换、重复重置在不同位置、各 family 的差异。 |
+| 未知内容是否稳定 | 无效值、未知 prefix、裸名称、所有 icon 值、未展开的 shortcuts。 |
+| 能否安全组合 | 保留上面两个局部合并反例；按实际承诺分别验证幂等性和分段等价，重复调用确定性不能替代它们。 |
+| 优化是否等价 | 参考解释器与生成表/全部缓存模式对比；recipe 片段顺序、getter、异常与模块身份保持一致。 |
 
-Retain existing output tests as compatibility evidence. Add independent
-semantic cases from generated declarations and targeted browser fixtures where
-rendering is the claim. The vocabulary merge audit is useful but not a complete
-CSS oracle: it uses selected containment families and explicit sequence cases.
-Passing the present baseline does not prove a new coverage model correct.
+作者顺序有意义，无须要求交换律。旧输出测试用于界定兼容范围；若声称渲染等价，需独立的
+生成 CSS 与浏览器证据。现有审计通过不等于已证明新覆盖模型正确。
 
-Do not require commutativity: authored override order is intentional. Do not
-equate repeat-call determinism with idempotence or partition independence.
-Measure performance with the existing merger and recipe benchmarks only after
-the reference semantics and compatibility decisions are clear.
+## 实现入口
 
-## Implementation evidence
-
-- [Fixed merger](../../packages-engine/classes/src/merge.ts) and its
-  [input helper](../../packages-engine/classes/src/input.ts): normalization,
-  finalizer/pair deletion boundaries, bounded caches, and original order.
-- [Standard authoring policy](../../packages-presets/preset-standard/src/merge-policy.ts)
-  and [graph compiler](../../scripts/lib/merge-policy.ts): footprint enumeration,
-  fixed pair semantics, E/I compression, and exhaustive verification.
-- [Policy tests](../../packages-presets/preset-standard/tests/merge-policy.test.ts)
-  compare the complete finite graph with the pinned historical pure-pair fixture.
-  [Standard merge tests](../../packages-presets/preset-standard/src/merge.test.ts)
-  cover sequence barriers and important composite components.
-- [Directional mappings](../../packages-presets/preset-standard/src/helpers/mappings.ts),
-  [filter rules](../../packages-presets/preset-standard/src/rules/filters.ts),
-  [shadow rules](../../packages-presets/preset-standard/src/rules/shadows.ts),
-  [gradient rules](../../packages-presets/preset-standard/src/rules/gradients.ts),
-  and [spacing tests](../../packages-presets/preset-standard/src/rules/spacing.test.ts)
-  establish effects beyond token names and input order.
-- [Icon syntax](../../packages-presets/preset-icons/src/syntax.ts) validates value
-  shapes for CSS generation; classes merges the `icon` prefix without consulting it.
-- [Recipes](../../packages-engine/classes/src/recipe.ts) retain fragments through
-  one final merge; the [facade](../../packages-integrations/teacss/src/index.ts)
-  re-exports the same runtime and module registry.
-- [Vocabulary audit](../../scripts/vocab-merge-audit.mjs) and
-  [Classes benchmarks](../../scripts/bench-classes.mjs) serve compatibility and
-  performance verification respectively.
+- [合并与解析](../../packages-engine/classes/src/merge.ts)、[recipe 片段](../../packages-engine/classes/src/recipe.ts)。
+- [Standard 覆盖规则](../../packages-presets/preset-standard/src/merge-policy.ts)、[表编译器](../../scripts/lib/merge-policy.ts)。
+- [合并行为测试](../../packages-presets/preset-standard/src/merge.test.ts)、[输入与缓存测试](../../packages-engine/classes/src/merge.test.ts)。

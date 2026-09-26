@@ -103,7 +103,7 @@ cn("p:2 d:flex", "p:4"); // "d:flex p:4"
 
 const badge = recipe({
   defaults: "d:inline-flex p:2",
-  variants: { tone: { accent: "bg-color:blue-500 text-color:white" } },
+  variants: { tone: { accent: "bg-color:primary-200 text-color:primary-950" } },
 });
 ```
 

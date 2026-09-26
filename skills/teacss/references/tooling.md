@@ -84,7 +84,7 @@ the first argument replaces entry discovery.
 
 Only known or near-known prefixes qualify. A near-known prefix has at least six
 characters and differs by one edit, or shares a whole hyphen segment with a
-known prefix. Thus `justify-contnt:center` and `bg-colour:red-500` are reported;
+known prefix. Thus `justify-contnt:center` and `bg-colour:primary-200` are reported;
 `flexx:1`, import specifiers, URLs, and unrelated `word:word` text are not.
 
 With diagnostics enabled, `generate()` exposes `result.diagnostics.unmatched`;

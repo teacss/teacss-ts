@@ -48,7 +48,7 @@ The CSS entry selects presets, source files, and custom theme values. See
 ```
 
 ```html
-<button class="d:inline-flex p:4 bg-color:red-500 bg-color:red-600@hover">
+<button class="d:inline-flex p:4 bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950">
   Save
 </button>
 ```
@@ -62,6 +62,19 @@ The CSS entry selects presets, source files, and custom theme values. See
 Accepted values are prefix-specific. Check the [property index](teacss/references/properties/index.md)
 for unfamiliar forms and [syntax](teacss/references/syntax.md) for grammar details.
 
+## Colors and themes
+
+Use Standard's seven numbered roles in components: `primary`, `neutral`,
+`focused`, `success`, `warning`, `failure`, `general`. The role identifies meaning;
+the step identifies surface, interaction, border or text use. Keep step numbers
+across light/dark modes. Official supplies structure and adds no color aliases.
+
+Declare palette choices centrally, for example `@primary "gray,blue";`, then
+switch root `data-css-primary`. Lists enable choices without changing defaults;
+focused follows neutral unless explicitly selected. Components keep their classes
+and need no new color tokens. Read [palette usage](teacss/references/standard.md#choosing-a-step)
+and [theme configuration](teacss/references/setup.md#role-palettes-and-mode-regions).
+
 ## Runtime classes
 
 ```ts
@@ -71,7 +84,7 @@ cn("p:2", "p:4"); // "p:4"
 
 const badge = recipe({
   defaults: "d:inline-flex p:2",
-  variants: { tone: { accent: "bg-color:blue-500 text-color:white" } },
+  variants: { tone: { accent: "bg-color:primary-200 text-color:primary-950" } },
 });
 ```
 

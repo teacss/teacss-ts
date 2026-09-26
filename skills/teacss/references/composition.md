@@ -15,7 +15,7 @@ g-* -> {bg|border|mask}-g-* -> mask-g-{linear|radial|conic}-*
 ```
 
 ```html
-<div class="bg-g:linear g-to:right g-1-color:blue-500 g-9-color:violet-500">
+<div class="bg-g:linear g-to:right g-1-color:primary-500 g-9-color:general-500">
   ...
 </div>
 ```
@@ -24,7 +24,7 @@ g-* -> {bg|border|mask}-g-* -> mask-g-{linear|radial|conic}-*
   conic stops may take angles. `g-5:none` disables shared stop 5; use the
   corresponding surface prefix to disable it locally.
 - `g-to:` sets linear direction (`g-to:right`); `g-from:` sets the conic start
-  angle (`g-from:45deg`). Colors use numbered stops such as `g-1-color:red-500`.
+  angle (`g-from:45deg`). Colors use numbered stops such as `g-1-color:primary-500`.
 
 `bg-g:*` and `border-g:*` accept linear, radial, conic, and repeating forms.
 A border gradient also needs visible border width and style.
@@ -58,9 +58,9 @@ function. Use `opacity:` for element opacity.
 in one `box-shadow`. `text-shadow:` is separate.
 
 ```txt
-shadow:4x shadow-color:teal-700
-inset-shadow:2x inset-shadow-color:teal-500
-text-shadow:4x text-shadow-color:pink-500
+shadow:4x shadow-color:neutral-700
+inset-shadow:2x inset-shadow-color:neutral-500
+text-shadow:4x text-shadow-color:neutral-500
 ```
 
 `shadow:none` / `inset-shadow:none` clear only their slot. Bracketed values
@@ -143,7 +143,7 @@ CSS-wide keyword. To set palette colors independently:
 
 ```txt
 overflow-y:auto scrollbar-width:thin
-scrollbar-thumb:teal-500 scrollbar-track:teal-100
+scrollbar-thumb:neutral-600 scrollbar-track:neutral-100
 ```
 
 `scrollbar-width:none` hides the UI but leaves the element scrollable.

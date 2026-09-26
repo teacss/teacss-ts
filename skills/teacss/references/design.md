@@ -5,13 +5,8 @@ Use the project's interaction model and existing TeaCSS tokens. See
 
 ## Color
 
-Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
-
-Use the seven numbered role scales directly in components. Define
-no component color tokens and use no raw colors. Select physical palettes
-centrally and switch root `data-css-<role>` attributes; local selections override
-the site. Focused defaults to neutral. Follow the [palette bands](standard.md#choosing-a-step),
-keep steps unchanged across modes, and verify contrast.
+Choose a [role and palette step](standard.md#colors), then apply states with
+suffix conditions. Keep component classes stable when changing the site's palette.
 
 | Role | Example |
 | --- | --- |
@@ -23,9 +18,8 @@ keep steps unchanged across modes, and verify contrast.
 | Status | `bg-color:failure-200 text-color:failure-950`, plus text that names the status. |
 | Scrim | `bg-color:neutral-950/32`; tint follows palette and mode. |
 
-Prefer 200 backgrounds with 950 text. Verify solid 800/850 foregrounds in each
-palette and mode; inverted 900/100 pairs also need no extra token names.
-Prefer explicit text colors over parent opacity, which fades the whole subtree.
+Check contrast in every enabled palette/mode. Prefer explicit text colors over
+parent opacity, which fades the whole subtree.
 For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 `bg-color:neutral-150@transparency-reduce backdrop-blur:none@transparency-reduce`.
 

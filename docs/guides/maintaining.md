@@ -352,6 +352,8 @@ Pages deployment is configured in its dashboard.
 
 `bun run docs:start` builds the same dependencies and starts Storybook on
 port 3000. Exact-port mode exits if that port is occupied.
+After adding or removing stories, check `/index.json` and the preview in the
+running dev server. Restart it if its index still references removed files.
 
 ## Agent rules
 

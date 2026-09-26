@@ -3,10 +3,10 @@
 Append conditions to a complete utility or registered shortcut:
 
 ```txt
-bg-color:red-500@hover
+bg-color:primary-300@hover
 p:4@md
 popup-surface@focus
-bg-color:red-500@group-hover@hover@md
+bg-color:primary-300@group-hover@hover@md
 ```
 
 - Chains mean AND: every suffix must match.
@@ -97,11 +97,11 @@ punctuation, and Unicode; all matching markers participate.
 
 ```html
 <article data-css-group="card">
-  <a class="text-color:blue-700@group-hover/card">...</a>
+  <a class="text-color:primary-900@group-hover/card">...</a>
 </article>
 
 <input data-css-peer type="checkbox">
-<span class="text-color:green-700@peer-checked">...</span>
+<span class="text-color:success-900@peer-checked">...</span>
 
 <button class="outline-width:2@in-focus">...</button>
 ```
@@ -116,18 +116,11 @@ are not relation states.
 ### Role and mode regions
 
 `@dark` / `@light` inspect the final styled element's region:
-`text-color:red-500@>p@dark` uses the child's region; pseudo-elements use their host.
+`text-color:primary-900@>p@dark` uses the child's region; pseudo-elements use their host.
 They cannot both match; with no explicit mode, neither matches.
 
-Each region uses its marker's values, falling back to `<html>` for omissions.
-See [role and mode regions](setup.md#role-palettes-and-mode-regions) for attributes
-and inheritance.
-
-To add mode aliases, use
-`presetStandard({ modeSelectors: { dark: ".night", light: ".day" } })`.
-`data-css-mode` takes precedence; without it, matching both aliases selects
-neutral mode. No `.dark` / `.light` aliases exist by default. Each alias match
-starts a region, so `.night *` marks every descendant.
+See [region resolution and modeSelectors](setup.md#role-palettes-and-mode-regions)
+for own → root → default selection, inheritance, and optional mode aliases.
 
 ### Direction and media
 
@@ -271,8 +264,8 @@ Target forms:
 Keep target state inside its segment:
 
 ```txt
-text-color:red-500@>li:hover  # hovered li
-text-color:red-500@>li@hover  # hovered classed subject
+text-color:primary-900@>li:hover  # hovered li
+text-color:primary-900@>li@hover  # hovered classed subject
 ```
 
 `@::<name>` requires a CSS identifier; escapes retain identity. Functional

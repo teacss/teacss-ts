@@ -19,8 +19,8 @@ const badge = recipe({
   defaults: "d:inline-flex align-items:center p-x:2",
   variants: {
     tone: {
-      neutral: "bg-color:gray-100 text-color:gray-900",
-      accent: "bg-color:blue-500 text-color:white",
+      neutral: "bg-color:neutral-200 text-color:neutral-950",
+      accent: "bg-color:primary-200 text-color:primary-950",
     },
   },
   defaultVariants: { tone: "neutral" },

@@ -16,7 +16,7 @@ cn("d:flex p:2", "p:4"); // "d:flex p:4"
 const className = cn(
   "d:inline-flex gap:2x p-x:3x",
   compact && "gap:1x p-x:2x",
-  { "bg-color:teal-700 text-color:white": active },
+  { "bg-color:primary-200 text-color:primary-950": active },
   callerClassName,
 );
 ```
@@ -54,7 +54,7 @@ cn("blur:2!", "filter:none"); // "blur:2!"
   has a separate keyword identity.
 - Unknown declarations merge by their own prefix. Application shortcuts have
   no built-in cross-prefix coverage. Merger plugins and recipe merger injection
-  are unsupported. DOM theme/mode attributes do not participate in `cn`.
+  are unsupported. DOM role/mode attributes do not participate in `cn`.
 
 `cn` validates neither values nor conditions and generates no CSS.
 `cn("p:4", "p:invalid")` returns `"p:invalid"`, which emits no CSS. Choose
@@ -75,6 +75,9 @@ fragments until each element's final merge.
 | `compoundVariants` | `className` styles applied when its selections match. |
 | `extend` | Parent recipe whose mode, slots, styles, and variants are inherited. |
 
+Use `defaults` at the definition's top level in both modes. Do not rename
+`compoundVariants[].className` or caller `className` to `defaults`.
+
 Each element merges in this order: base styles → selected variants → matching
 compounds in declaration order → caller `className`.
 
@@ -87,8 +90,8 @@ const badge = recipe({
   defaults: "d:inline-flex gap:1x p-y:1x p-x:2x rd:9999px",
   variants: {
     tone: {
-      ready: "bg-color:teal-100 text-color:teal-900",
-      queued: "bg-color:gray-100 text-color:gray-700",
+      ready: "bg-color:success-200 text-color:success-950",
+      queued: "bg-color:neutral-200 text-color:neutral-950",
     },
   },
   defaultVariants: { tone: "ready" },
@@ -114,14 +117,14 @@ const notice = recipe({
   },
   variants: {
     tone: {
-      neutral: { frame: "border-color:gray-300" },
-      success: { frame: "border-color:green-500", title: "text-color:green-800" },
+      neutral: { frame: "border-color:neutral-500" },
+      success: { frame: "border-color:success-600", title: "text-color:success-950" },
     },
     compact: { true: { frame: "p:2" } },
   },
   defaultVariants: { tone: "neutral", compact: false },
   compoundVariants: [
-    { tone: "success", compact: true, className: { frame: "bg-color:green-100" } },
+    { tone: "success", compact: true, className: { frame: "bg-color:success-200" } },
     { tone: "success", classKeys: ["title", "message"], className: "letter-spacing:[0]" },
   ],
 });
