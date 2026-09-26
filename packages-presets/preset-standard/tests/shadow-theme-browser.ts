@@ -10,11 +10,11 @@ const markup = `<main>
   <p id="root" class="shadow:card">Root theme</p>
   <p id="inset" class="inset-shadow:card">Inset</p>
   <p id="text" class="text-shadow:card">Text</p>
-  <section id="outer" data-css-theme="forest" class="shadow:card">
+  <section id="outer" data-css-primary="forest" class="shadow:card">
     <p id="plain" class="shadow:card">Forest descendant</p>
-    <p id="partial" data-css-theme="partial" class="shadow:card">Missing key falls back to base</p>
-    <p id="unknown" data-css-theme="unknown" class="shadow:card">Unknown identity</p>
-    <p id="empty" data-css-theme="" class="shadow:card">Neutral identity</p>
+    <p id="partial" data-css-primary="partial" class="shadow:card">Missing key falls back to base</p>
+    <p id="unknown" data-css-primary="unknown" class="shadow:card">Unknown identity</p>
+    <p id="empty" data-css-primary="" class="shadow:card">Neutral identity</p>
     <p id="mode" data-css-mode="light" class="shadow:card">Mode-only boundary</p>
     <p id="mode-unknown" data-css-mode="unknown" class="shadow:card">Unknown mode boundary</p>
     <p id="mode-empty" data-css-mode="" class="shadow:card">Empty mode boundary</p>
@@ -40,15 +40,15 @@ const markup = `<main>
   <p id="repeated-mode" class="shadow:card@dark@dark">Repeated mode</p>
   <p id="opposed-mode" class="shadow:card@dark@light">Opposed mode</p>
   <p id="text-global" data-active class="text-shadow:card text-shadow:initial@data-active">Text global</p>
-  <div class="shadow:card@>span"><span id="child-target" data-css-theme="forest">Child target</span></div>
-  <div class="shadow:card@+span"></div><span id="sibling-target" data-css-theme="forest">Sibling target</span>
-  <p id="pseudo" data-css-theme="forest" class="shadow:card@::before">Pseudo</p>
-  <div data-css-group data-active><section data-css-theme="forest"><p id="group" class="shadow:card@group-data-active">Ancestor outside scope</p></section></div>
-  <input checked type="checkbox" data-css-peer><p id="peer" data-css-theme="forest" class="shadow:card@peer-checked">Peer outside scope</p>
+  <div class="shadow:card@>span"><span id="child-target" data-css-primary="forest">Child target</span></div>
+  <div class="shadow:card@+span"></div><span id="sibling-target" data-css-primary="forest">Sibling target</span>
+  <p id="pseudo" data-css-primary="forest" class="shadow:card@::before">Pseudo</p>
+  <div data-css-group data-active><section data-css-primary="forest"><p id="group" class="shadow:card@group-data-active">Ancestor outside scope</p></section></div>
+  <input checked type="checkbox" data-css-peer><p id="peer" data-css-primary="forest" class="shadow:card@peer-checked">Peer outside scope</p>
   <p id="shortcut" data-active class="shadow-card@data-active">Shortcut</p>
-  <div class="shadow-child"><span id="shortcut-target" data-css-theme="forest">Shortcut target</span></div>
+  <div class="shadow-child"><span id="shortcut-target" data-css-primary="forest">Shortcut target</span></div>
   <p id="applied" data-active class="applied">Applied</p>
-  <p id="applied-pseudo" data-css-theme="forest" class="applied-pseudo">Applied pseudo</p>
+  <p id="applied-pseudo" data-css-primary="forest" class="applied-pseudo">Applied pseudo</p>
   <p id="hover" class="shadow:card shadow:[0_0_7px_purple]@hover@md">Hover after automated assertions</p>
   <pre id="results">Checking…</pre>
 </main>`;
@@ -67,8 +67,8 @@ function checkBrowser(publicVariables: boolean) {
   const box = (id: string, outer: string, inset = "0 0 #0000", pseudo?: string) => check(`${id}${pseudo ?? ""}: box`, style(id, pseudo).boxShadow, expected("boxShadow", `${inset},0 0 #0000,0 0 #0000,${outer}`));
   const text = (id: string, value: string) => check(`${id}: text`, style(id).textShadow, expected("textShadow", value));
   const ocean = "0 0 20px blue,0 0 30px green";
-  const forest = "0 0 10px orange";
-  const base = "0 0 2px red";
+  const forest = ocean;
+  const base = ocean;
   box("root", ocean);
   box("inset", "0 0 #0000", "inset 0 0 21px blue");
   text("text", "0 0 22px blue");
@@ -95,12 +95,12 @@ function checkBrowser(publicVariables: boolean) {
   box("applied-pseudo", forest, "0 0 #0000", "::before");
 
   // Marker addition/removal and identity changes must synchronously invalidate
-  // both the scope selection and all descendant computed templates.
+  // mode selection while global shadow templates remain stable.
   for (const name of ["ocean", "partial", "", "missing", "forest"]) {
-    element("boundary").setAttribute("data-css-theme", name);
+    element("boundary").setAttribute("data-css-primary", name);
     box("boundary-child", name === "ocean" ? ocean : name === "forest" ? forest : base);
   }
-  element("boundary").removeAttribute("data-css-theme");
+  element("boundary").removeAttribute("data-css-primary");
   box("boundary-child", forest);
   element("boundary").setAttribute("data-css-mode", "light");
   box("boundary-child", ocean);
@@ -111,20 +111,20 @@ function checkBrowser(publicVariables: boolean) {
   element("boundary").className = "";
   box("boundary-child", forest);
 
-  document.documentElement.setAttribute("data-css-theme", "forest");
+  document.documentElement.setAttribute("data-css-primary", "forest");
   for (const id of ["root", "mode", "mode-unknown", "mode-empty", "alias", "ambiguous"]) box(id, forest);
-  box("inset", "0 0 #0000", "inset 0 0 3px red");
-  text("text", "0 0 4px red");
-  box("color-parent", "0 0 10px lime");
-  document.documentElement.setAttribute("data-css-theme", "");
+  box("inset", "0 0 #0000", "inset 0 0 21px blue");
+  text("text", "0 0 22px blue");
+  box("color-parent", "0 0 20px lime,0 0 30px lime");
+  document.documentElement.setAttribute("data-css-primary", "");
   box("root", base);
   box("plain", forest);
   box("mode", base);
-  document.documentElement.setAttribute("data-css-theme", "unknown");
+  document.documentElement.setAttribute("data-css-primary", "unknown");
   box("root", base);
-  document.documentElement.removeAttribute("data-css-theme");
+  document.documentElement.removeAttribute("data-css-primary");
   box("root", base);
-  document.documentElement.setAttribute("data-css-theme", "ocean");
+  document.documentElement.setAttribute("data-css-primary", "ocean");
   document.documentElement.setAttribute("data-css-mode", "light");
   box("root", ocean);
   check("mode condition turns off", style("mode-condition").boxShadow, "none");
@@ -159,21 +159,11 @@ function checkHover(hovered: boolean) {
 
 const theme: Theme = {
   breakpoint: { md: "1px" },
-  shadow: { card: ["0 0 2px red"], variable: ["0 0 4px rgb(var(--color-shadow))"], none: ["0 0 #0000"] },
-  insetShadow: { card: ["inset 0 0 3px red"] },
-  textShadow: { card: ["0 0 4px red"] },
-  semanticColors: { shadow: "255 0 0" },
-  themes: {
-    ocean: {
-      shadow: { card: ["0 0 20px blue", "0 0 30px green"], variable: ["0 0 24px rgb(var(--color-shadow))"] },
-      insetShadow: { card: ["inset 0 0 21px blue"] },
-      textShadow: { card: ["0 0 22px blue"] },
-      semanticColors: { shadow: "0 0 255" },
-      modes: { dark: { semanticColors: { shadow: "0 255 255" } } },
-    },
-    forest: { shadow: { card: ["0 0 10px orange"] } },
-    partial: { radius: { md: "4px" } },
-  },
+  shadow: { card: ["0 0 20px blue", "0 0 30px green"], variable: ["0 0 24px rgb(var(--color-shadow))"], none: ["0 0 #0000"] },
+  insetShadow: { card: ["inset 0 0 21px blue"] },
+  textShadow: { card: ["0 0 22px blue"] },
+  semanticColors: { shadow: "0 0 255" },
+  modes: { dark: { semanticColors: { shadow: "0 255 255" } } },
 };
 
 const pages = new Map<string, string>();
@@ -206,7 +196,7 @@ for (const [path, preflight, minify, optimized, layers, prefix, generationPrefli
   const applicationVariables = publicVariables ? "" : ":root{--color-shadow:255 192 203}";
   pages.set(
     path,
-    `<!doctype html><html data-css-theme="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS shadow theme assertions</title><style>${css}${applicationVariables}main{padding:24px}#pseudo::before,#applied-pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.shadowThemeResult=(${checkBrowser.toString()})(${publicVariables});window.checkShadowHover=${checkHover.toString()};</script></html>`,
+    `<!doctype html><html data-css-primary="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS shadow theme assertions</title><style>${css}${applicationVariables}main{padding:24px}#pseudo::before,#applied-pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.shadowThemeResult=(${checkBrowser.toString()})(${publicVariables});window.checkShadowHover=${checkHover.toString()};</script></html>`,
   );
 }
 const server = Bun.serve({

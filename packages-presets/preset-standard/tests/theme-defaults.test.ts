@@ -17,7 +17,6 @@ describe("DEFAULT theme keys", () => {
     blur: { DEFAULT: "4px" },
     dropShadow: { DEFAULT: ["0 0 2px red", "0 0 3px blue"] },
     timing: { DEFAULT: "linear" },
-    themes: { roomy: { spacing: { DEFAULT: "6px" }, blur: { DEFAULT: "8px" }, timing: { DEFAULT: "ease-in" } } },
   };
   const tokens = ["p:DEFAULT", "m:-DEFAULT", "space-x:DEFAULT", "space-y:-DEFAULT", "blur:DEFAULT", "backdrop-blur:DEFAULT", "drop-shadow:DEFAULT", "transition-timing:DEFAULT", "animation-timing:DEFAULT"];
 
@@ -41,12 +40,12 @@ describe("DEFAULT theme keys", () => {
       if (preflight === false) expect(preflights).toBe("");
       else {
         expect(preflights).toContain("--spacing:3px;");
-        expect(preflights).toContain("--spacing:6px;");
+        expect(preflights).not.toContain("--spacing:6px;");
         expect(preflights).toContain("--blur:4px;");
-        expect(preflights).toContain("--blur:8px;");
+        expect(preflights).not.toContain("--blur:8px;");
         expect(preflights).toContain("--drop-shadow:drop-shadow(0 0 2px red) drop-shadow(0 0 3px blue);");
         expect(preflights).toContain("--timing:linear;");
-        expect(preflights).toContain("--timing:ease-in;");
+        expect(preflights).not.toContain("--timing:ease-in;");
         if (preflight === "on-demand") expect(preflights).not.toContain("--blur-9x:");
       }
     });

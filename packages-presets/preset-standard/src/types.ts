@@ -5,6 +5,7 @@ import type { CompileClassOptions } from "./transformers/compile-class";
 export type ColorPalette = Record<string, Record<string, string>>;
 /** Semantic color roles emitted as `--color-<role>` variables. */
 export type SemanticColors = Record<string, string | number>;
+export type ColorRole = "primary" | "neutral" | "success" | "warning" | "failure" | "general";
 
 export interface ThemeAnimation {
   keyframes?: Record<string, string>;
@@ -17,8 +18,10 @@ export interface ThemeAnimation {
 export interface Theme {
   /** Named color palette; each color is a 12-step `100...950` scale. */
   colors?: ColorPalette;
-  /** Semantic color roles such as `background`, `foreground`, `border`, and `emphasis`. */
+  /** Application / Official semantic colors. Standard supplies an empty namespace. */
   semanticColors?: SemanticColors;
+  /** Physical palettes available through each data-css-<role> attribute. Lists replace per role. */
+  rolePalettes?: Partial<Record<ColorRole, readonly string[]>>;
   breakpoint?: Record<string, string>;
   container?: Record<string, string>;
   spacing?: Record<string, string>;
@@ -50,27 +53,10 @@ export interface Theme {
   modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
-  /**
-   * Named theme variants (`@custom theme <name>`), selected by `data-css-theme`.
-   * Every theme/mode marker starts a region; missing components come from HTML.
-   * Complete mappings prevent values leaking across regions. A variant may only
-   * override values the base theme declares — `@teacss/config` enforces that
-   * contract for entry-declared variants.
-   */
-  themes?: Record<string, ThemeVariant>;
-  /** Additional declaration points inside every theme/mode region; region roots always receive the complete mapping. */
+  /** Additional declaration points inside every mode/palette region; roots always receive the complete mapping. */
   preflightRoot?: Arrayable<string>;
   /** Additional CSS custom properties merged after the default theme-derived preflight variables */
   preflightBase?: Record<string, string | number>;
-}
-
-/**
- * One named theme variant: the scalar scales plus color-only mode overrides
- * (entry-authored variants carry only `dark`). Structural records, mode
- * bookkeeping, and preflight options stay top-level-theme-only.
- */
-export interface ThemeVariant extends Omit<Theme, "animation" | "modes" | "defaultMode" | "themes" | "preflightRoot" | "preflightBase"> {
-  modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
 }
 
 export type CustomRule = Rule<Theme>;

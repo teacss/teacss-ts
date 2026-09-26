@@ -2,7 +2,7 @@ import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybo
 import preview from "#.storybook/preview";
 
 const ACCENT = "accent-color:$color-primary";
-const TICK = "text-color:$color-muted-foreground font-size:1x line-height:1x";
+const TICK = "text-color:$color-neutral font-size:1x line-height:1x";
 
 const rows = [
   specimenRow("range", [
@@ -28,7 +28,7 @@ const rows = [
       node: (
         <>
           <input aria-label="Primary range" className={`range ${ACCENT} w:[16rem]`} defaultValue={55} type="range" />
-          <input aria-label="Destructive range" className="range accent-color:$color-destructive w:[16rem]" defaultValue={55} type="range" />
+          <input aria-label="Destructive range" className="range accent-color:$color-failure w:[16rem]" defaultValue={55} type="range" />
         </>
       ),
     },

@@ -56,7 +56,7 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 
   assertRule("animation:flash", '@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:"flash" 1s;}');
 
-  assertRule("animation:skeleton", '@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}.animation\\:skeleton{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse;}');
+  assertRule("animation:skeleton", '@keyframes skeleton{from{background-color:var(--color-neutral-200)}to{background-color:var(--color-neutral-300)}}.animation\\:skeleton{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse;}');
 
   assertRule("animation:rotate-out-up-right", '@keyframes rotate-out-up-right{from{transform-origin:right bottom;opacity:1}to{transform-origin:right bottom;transform:rotate3d(0,0,1,90deg);opacity:0}}.animation\\:rotate-out-up-right{animation:"rotate-out-up-right" 1s;}');
 
@@ -79,8 +79,8 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
     const conditioned = (await generator.generate("probe@hover", { minify: true, preflights: false })).getLayer("shortcuts");
     const important = (await generator.generate("probe!", { minify: true, preflights: false })).getLayer("shortcuts");
 
-    expect(conditioned).toEqual('.probe\\@hover:hover{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}');
-    expect(important).toEqual('.probe\\!{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse !important;}@keyframes skeleton{from{background-color:var(--color-gray-200)}to{background-color:var(--color-gray-300)}}');
+    expect(conditioned).toEqual('.probe\\@hover:hover{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse;}@keyframes skeleton{from{background-color:var(--color-neutral-200)}to{background-color:var(--color-neutral-300)}}');
+    expect(important).toEqual('.probe\\!{animation:"skeleton" 1000ms ease-in-out infinite alternate-reverse !important;}@keyframes skeleton{from{background-color:var(--color-neutral-200)}to{background-color:var(--color-neutral-300)}}');
   });
 
   assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");

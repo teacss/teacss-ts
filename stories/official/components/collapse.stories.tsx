@@ -3,8 +3,8 @@ import { useId, useState } from "react";
 import preview from "#.storybook/preview";
 
 /** Collapse supports native open and component-managed data-open state. */
-const SURFACE = "border-width:1 border-color:$color-border bg-color:$color-card text-color:$color-card-foreground";
-const BODY = "text-caption text-color:$color-muted-foreground";
+const SURFACE = "border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground";
+const BODY = "text-caption text-color:$color-neutral";
 
 function DataOpenCollapse() {
   const contentId = useId();

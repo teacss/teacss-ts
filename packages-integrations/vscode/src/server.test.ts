@@ -123,7 +123,7 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
   const dir = mkdtempSync(join(tmpBase, "server-"));
   const configuredRoot = join(dir, "configured");
   mkdirSync(configuredRoot);
-  writeFileSync(join(configuredRoot, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
+  writeFileSync(join(configuredRoot, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
   const file = join(configuredRoot, "index.html");
   const code = '<div class="p:4 bg-color:red-500"></div>\n';
   writeFileSync(file, code);
@@ -182,7 +182,7 @@ it("loads local JavaScript and TypeScript presets from the built extension witho
   const rootUri = pathToFileURL(project).href;
   const uri = pathToFileURL(join(project, "index.html")).href;
   const code = '<div class="p:4 m:2"></div>\n';
-  writeFileSync(join(project, "index.css"), '@preset "./preset.ts";\n@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(join(project, "index.css"), '@presets "./preset.ts";\n@presets "./preset.mjs";\n@teacss;\n');
   writeFileSync(join(project, "spacing.ts"), 'export const spacing: string = "1rem";\n');
   writeFileSync(join(project, "preset.ts"), 'import { spacing } from "./spacing.ts";\nexport default () => ({ name: "local-typescript", rules: [["p:4", { padding: spacing }]] });\n');
   writeFileSync(join(project, "preset.mjs"), 'const margin = await Promise.resolve("0.5rem");\nexport default () => ({ name: "local-javascript", rules: [["m:2", { margin }]] });\n');

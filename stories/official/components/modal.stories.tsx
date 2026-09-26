@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useRef } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground";
+const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100%";
 
 const FLATTENED = "pos:static d:grid i:auto m:0 w:100% max-h:none";
@@ -33,11 +33,11 @@ function LiveModal() {
               Enter “Teasim” to confirm.
             </p>
           </div>
-          <div className="modal-footer pos:static@!sm bg-color:$color-popover">
+          <div className="modal-footer pos:static@!sm bg-color:$color-background">
             <button className={`${ACTION} border-color:$color-border`} formNoValidate type="submit" value="cancel">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:$color-destructive-foreground text-color:$color-primary-foreground border-color:transparent`} type="submit" value="delete">
+            <button className={`${ACTION} bg-color:$color-failure-foreground text-color:$color-primary-solid-foreground border-color:transparent`} type="submit" value="delete">
               Delete workspace
             </button>
           </div>
@@ -73,11 +73,11 @@ const rows = [
                 Enter “Teasim” to confirm.
               </p>
             </div>
-            <div className="modal-footer pos:static@!sm bg-color:$color-popover">
+            <div className="modal-footer pos:static@!sm bg-color:$color-background">
               <button className={`${ACTION} border-color:$color-border`} formNoValidate type="submit" value="cancel">
                 Cancel
               </button>
-              <button className={`${ACTION} bg-color:$color-destructive-foreground text-color:$color-primary-foreground border-color:transparent`} type="submit" value="delete">
+              <button className={`${ACTION} bg-color:$color-failure-foreground text-color:$color-primary-solid-foreground border-color:transparent`} type="submit" value="delete">
                 Delete workspace
               </button>
             </div>
@@ -91,11 +91,11 @@ const rows = [
       caption: "The action bar stacks on narrow screens and aligns to the end above them.",
       node: (
         <div className={`modal ${FLATTENED} ${SURFACE} max-w:[28rem]`}>
-          <div className="modal-footer pos:static@!sm bg-color:$color-popover">
+          <div className="modal-footer pos:static@!sm bg-color:$color-background">
             <button className={`${ACTION} border-color:$color-border`} type="button">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:$color-primary text-color:$color-primary-foreground border-color:transparent`} type="button">
+            <button className={`${ACTION} bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent`} type="button">
               Confirm
             </button>
           </div>

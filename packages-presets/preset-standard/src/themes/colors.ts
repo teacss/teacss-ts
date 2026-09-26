@@ -1,4 +1,5 @@
 import type { Theme } from "../types";
+import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
 
 /**
  * Named color palette. Each color has a 12-step `100…950` scale whose step
@@ -453,11 +454,5 @@ export const colors = {
     "900": "oklch(59.2% 0.186 46.954)",
     "950": "oklch(35% 0.069 40.823)",
   },
+  ...Object.fromEntries(COLOR_ROLES.map((role) => [role, Object.fromEntries(COLOR_STEPS.map((step) => [step, `var(--color-${ROLE_DEFAULTS[role]}-${step})`]))])),
 } satisfies Theme["colors"];
-
-export const semanticColors = {
-  background: "var(--color-gray-100)",
-  foreground: "var(--color-gray-950)",
-  border: "var(--color-gray-500)",
-  emphasis: "var(--color-gray-500)",
-} satisfies Theme["semanticColors"];

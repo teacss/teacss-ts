@@ -1,30 +1,30 @@
 import { describe, expect, test } from "bun:test";
 import { parseEntry } from "./parseEntry";
 
-describe("parseEntry — @preset", () => {
+describe("parseEntry — @presets", () => {
   test("single specifier", () => {
-    expect(parseEntry(`@preset "@teacss/preset-standard";`).presets).toEqual(["@teacss/preset-standard"]);
+    expect(parseEntry(`@presets "@teacss/preset-standard";`).presets).toEqual(["@teacss/preset-standard"]);
   });
   test("multiple, in source order", () => {
-    const out = parseEntry(`@preset "@teacss/preset-standard";\n@preset "./my-preset.ts";`);
+    const out = parseEntry(`@presets "@teacss/preset-standard";\n@presets "./my-preset.ts";`);
     expect(out.presets).toEqual(["@teacss/preset-standard", "./my-preset.ts"]);
   });
   test("single quotes work too", () => {
-    expect(parseEntry(`@preset '@teacss/preset-standard';`).presets).toEqual(["@teacss/preset-standard"]);
+    expect(parseEntry(`@presets '@teacss/preset-standard';`).presets).toEqual(["@teacss/preset-standard"]);
   });
   test("preserves escaped quoted text and rejects trailing prelude content", () => {
-    const out = parseEntry(String.raw`@preset "quoted\"preset"; @preset "ignored" layer;`);
+    const out = parseEntry(String.raw`@presets "quoted\"preset"; @presets "ignored" layer;`);
     expect(out.presets).toEqual([String.raw`quoted\"preset`]);
   });
-  test("no @preset → empty", () => {
+  test("no @presets → empty", () => {
     expect(parseEntry(`@teacss;`).presets).toEqual([]);
   });
   test("text inside strings and nested CSS rules is ignored", () => {
-    const out = parseEntry(`.example { content: '@preset "nested"'; }\n"@preset \\"quoted\\"";\n@preset "root";`);
+    const out = parseEntry(`.example { content: '@presets "nested"'; }\n"@presets \\"quoted\\"";\n@presets "root";`);
     expect(out.presets).toEqual(["root"]);
   });
   test("directive-shaped text inside an at-rule prelude is ignored", () => {
-    expect(parseEntry(`@supports selector(@preset "nested") { color: red; }`).presets).toEqual([]);
+    expect(parseEntry(`@supports selector(@presets "nested") { color: red; }`).presets).toEqual([]);
   });
 });
 
@@ -82,13 +82,10 @@ describe("parseEntry — @custom", () => {
   test("empty block → no declarations", () => {
     expect(parseEntry(`@custom {}`).custom).toEqual([{ mode: undefined, declarations: [] }]);
   });
-  test("theme variant block → theme name, no mode", () => {
-    const out = parseEntry(`@custom theme ocean { --color-brand-500: #0e7490; }`);
-    expect(out.custom).toEqual([{ theme: "ocean", mode: undefined, declarations: [{ property: "--color-brand-500", value: "#0e7490" }] }]);
-  });
-  test("theme variant dark block → theme name + dark mode", () => {
-    const out = parseEntry(`@custom theme ocean dark { --color-brand-500: #22d3ee; }`);
-    expect(out.custom).toEqual([{ theme: "ocean", mode: "dark", declarations: [{ property: "--color-brand-500", value: "#22d3ee" }] }]);
+  test("retired theme blocks never register as mode configuration", () => {
+    expect(parseEntry(`@custom theme ocean { --color-brand-500: red; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme ocean dark { --color-brand-500: blue; }`).custom).toEqual([]);
+    expect(parseEntry(`@custom theme-dark { --color-brand-500: blue; }`).custom[0].mode).toBe("theme-dark");
   });
   test("reserved and malformed theme preludes drop the block", () => {
     expect(parseEntry(`@custom theme dark { --color-brand-500: #fff; }`).custom).toEqual([]);
@@ -98,12 +95,11 @@ describe("parseEntry — @custom", () => {
     expect(parseEntry(`@custom theme ocean light { --color-brand-500: #fff; }`).custom).toEqual([]);
     expect(parseEntry(`@custom theme ocean dark extra { --color-brand-500: #fff; }`).custom).toEqual([]);
   });
-  test("base, mode, and theme blocks coexist in source order", () => {
+  test("base and mode blocks survive editor recovery after a retired theme block", () => {
     const out = parseEntry(`@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@custom theme ocean { --c: #0ea5e9; }`);
     expect(out.custom).toEqual([
       { mode: undefined, declarations: [{ property: "--c", value: "#fff" }] },
       { mode: "dark", declarations: [{ property: "--c", value: "#111" }] },
-      { theme: "ocean", mode: undefined, declarations: [{ property: "--c", value: "#0ea5e9" }] },
     ]);
   });
   test("balanced blocks, strings, and semicolons stay inside declaration values", () => {
@@ -155,7 +151,7 @@ describe("parseEntry — @teacss", () => {
     expect(parseEntry(`.example { content: "@teacss;"; }\n"@teacss;"`).hasTeacss).toEqual(false);
   });
   test("similarly named at-rules do not match entry directives", () => {
-    expect(parseEntry(`@preset-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
+    expect(parseEntry(`@presets-extra "x"; @source-map "x"; @custom_media { --c: x; } @teacss-other;`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
   });
   test("only an empty statement is an entry placeholder", () => {
     expect(parseEntry(`@teacss utilities; @teacss { color: red; }`)).toEqual({ presets: [], sources: [], custom: [], shortcuts: [], safelist: [], hasTeacss: false });
@@ -166,7 +162,7 @@ describe("parseEntry — @teacss", () => {
 describe("parseEntry — ignores non-TeaCSS CSS", () => {
   test("directive-shaped text inside comments is ignored", () => {
     const out = parseEntry(`/*
-@preset "ignored";
+@presets "ignored";
 @source "./ignored/**";
 @custom { --spacing: 9rem; }
 @teacss;
@@ -190,7 +186,7 @@ describe("parseEntry — full entry", () => {
   test("the spec's index.css example", () => {
     const out = parseEntry(`
 @import "./reset.css";
-@preset "@teacss/preset-standard";
+@presets "@teacss/preset-standard";
 @source "./src/**/*.{ts,tsx,html}";
 @source "!./src/**/*.stories.tsx";
 

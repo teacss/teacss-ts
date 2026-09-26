@@ -4,7 +4,7 @@ import type { Stats } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { dirname, extname, join, normalize, relative, resolve } from "node:path";
 import process from "node:process";
-import { createRecoveryConfigLoader, entryDiscoveryFiles, getConfigSourcesFromError } from "@teacss/config";
+import { createRecoveryConfigLoader, entryDiscoveryFiles, getConfigSourcesFromError, ROLE_DIRECTIVES } from "@teacss/config";
 import type { GenerateResult, TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
@@ -80,7 +80,7 @@ function replaceRuleWithCss(rule: AtRule, generatedCss: string): void {
 // Entry configuration directives are consumed from the entry file by the
 // config loader; when the entry itself flows through PostCSS they must not
 // survive into the output (mirrors the splice semantics of other adapters).
-const ENTRY_STATEMENT_DIRECTIVES = new Set(["preset", "source", "shortcut", "safelist"]);
+const ENTRY_STATEMENT_DIRECTIVES = new Set(["presets", "source", "shortcut", "safelist", ...ROLE_DIRECTIVES]);
 
 function removeEntryDirectives(root: Root): void {
   root.walkAtRules((rule) => {

@@ -2,7 +2,7 @@ import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useEffect, useId, useState } from "react";
 import preview from "#.storybook/preview";
 
-const BUBBLE = "bg-color:$color-popover text-color:$color-popover-foreground border-color:$color-border";
+const BUBBLE = "bg-color:$color-background text-color:$color-foreground border-color:$color-border";
 const SLOT = "align-items:center justify-content:center w:[24rem] min-w:[24rem] h:[14rem]";
 
 function HoverTooltip() {

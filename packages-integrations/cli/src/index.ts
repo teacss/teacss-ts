@@ -38,7 +38,7 @@ async function readFilesInOrder(files: readonly string[], consume: (file: string
 
 async function applyStandalonePreset(ctx: ReturnType<typeof createContext>, preset: CliOptions["preset"]) {
   if (ctx.getConfigFileList().length) return;
-  if (!preset) throw new PrettyError(`No TeaCSS CSS entry was found. Create an entry with an explicit @preset, or pass ${cyan("--preset standard")} for a standalone CLI build.`);
+  if (!preset) throw new PrettyError(`No TeaCSS CSS entry was found. Create an entry with an explicit @presets, or pass ${cyan("--preset standard")} for a standalone CLI build.`);
 
   const defaultPresets = {
     standard: async () => (await import("@teacss/preset-standard")).presetStandard(),
@@ -117,7 +117,7 @@ export async function checkProject(options: CliOptions) {
   const lines = ["TeaCSS project check", `Root: ${cwd}`, `Entry: ${configFiles[0] ?? "not found"}`, `Presets: ${presets.length ? presets.join(", ") : "none"}`, `Sources: ${sources.length ? sources.join(", ") : "implicit build-tool discovery"}`, `Rules: ${config.rulesSize}`, `Shortcuts: ${config.shortcuts.length}`];
 
   process.stdout.write(`${lines.join("\n")}\n`);
-  if (!configFiles.length && !preset) throw new PrettyError(`No TeaCSS CSS entry was found. Create an entry with an explicit @preset, or pass ${cyan("--preset standard")} to inspect standalone CLI configuration.`);
+  if (!configFiles.length && !preset) throw new PrettyError(`No TeaCSS CSS entry was found. Create an entry with an explicit @presets, or pass ${cyan("--preset standard")} to inspect standalone CLI configuration.`);
   return { configFiles, presets, root: cwd, rules: config.rulesSize, shortcuts: config.shortcuts.length, sources };
 }
 

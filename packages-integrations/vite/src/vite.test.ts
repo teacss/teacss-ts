@@ -544,7 +544,7 @@ it("does not restore an in-flight module after it is deleted", async () => {
 it("registers the CSS entry, package preset, and entry-discovery topology as watched files", async () => {
   const configRoot = configTempDir("config-watch-");
   const entry = join(configRoot, "index.css");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const watched: string[] = [];
 
@@ -565,7 +565,7 @@ it("watches and reloads a local preset dependency graph", async () => {
   const dependency = join(configRoot, "dependency.mjs");
   writeFileSync(dependency, 'export const color = "red";\n');
   writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const watched: string[] = [];
   const id = join(configRoot, "app.tsx");
@@ -606,7 +606,7 @@ it("replaces stale preset graph sources while keeping the current graph and miss
   writeFileSync(dependencyA, 'export const color = "red";\n');
   writeFileSync(dependencyB, 'export const color = "blue";\n');
   writeFileSync(preset, `import { color } from "./dependency-a.mjs";\nconst control = globalThis[${JSON.stringify(controlKey)}];\ncontrol.executions += 1;\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n`);
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
 
   try {
@@ -680,7 +680,7 @@ it("keeps the last CSS snapshot while a configuration reload is pending", async 
   });
   (globalThis as Record<string, unknown>)[controlKey] = { markStarted, pending };
   writeFileSync(preset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
 
   await main.configResolved({ command: "serve", root: configRoot });
@@ -712,7 +712,7 @@ it("keeps the last CSS snapshot when a configuration reload fails", async () => 
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
   let failReplay = false;
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
   const main = pluginTeacss(undefined, {
     transformers: [
       {
@@ -731,7 +731,7 @@ it("keeps the last CSS snapshot when a configuration reload fails", async () => 
   expect((await main.load(resolved)).includes(".p\\:4")).toEqual(true);
 
   failReplay = true;
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await expect(main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" })).rejects.toThrow("broken configuration replay");
 
   const css = await main.load(resolved);
@@ -751,7 +751,7 @@ it("watches recovery sources after staging fails and replays when a missing pres
   let failReplay = false;
   let revision = "initial";
   writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
-  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./initial.mjs";\n@teacss;\n');
   const main = pluginTeacss(undefined, {
     transformers: [
       {
@@ -783,7 +783,7 @@ it("watches recovery sources after staging fails and replays when a missing pres
 
   revision = "candidate";
   failReplay = true;
-  writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./missing.mjs";\n@teacss;\n');
   await expect(
     main.watchChange.call(
       {
@@ -822,7 +822,7 @@ it("recovers when a previously missing local preset is created", async () => {
   const initialPreset = join(configRoot, "initial.mjs");
   const missingPreset = join(configRoot, "missing.mjs");
   writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
-  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./initial.mjs";\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
@@ -831,7 +831,7 @@ it("recovers when a previously missing local preset is created", async () => {
   const resolved = await main.resolveId("virtual:teacss.css");
   expect((await main.load(resolved)).includes("color:red")).toEqual(true);
 
-  writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./missing.mjs";\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
   writeFileSync(missingPreset, 'export default { name: "created", rules: [["brand:rule", { color: "blue" }]] };\n');
   await main.watchChange.call({ addWatchFile() {} }, missingPreset, { event: "create" });
@@ -846,7 +846,7 @@ it("recovers when a previously missing local preset is created", async () => {
 
 it("keeps CSS entry discovery when only Vite options are passed", async () => {
   const configRoot = configTempDir("config-vite-options-");
-  writeFileSync(join(configRoot, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+  writeFileSync(join(configRoot, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
   const plugins = pluginTeacss({ lightningcss: false, mode: "global" });
   const main = plugins[0] as any;
   const api = (plugins[1] as any).api;
@@ -861,7 +861,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   const fallbackEntry = join(configRoot, "src", "index.css");
   const primaryEntry = join(configRoot, "index.css");
   mkdirSync(join(configRoot, "src"), { recursive: true });
-  writeFileSync(fallbackEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(fallbackEntry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
@@ -870,7 +870,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   await main.transform('<div class="bg-color:brand-500"></div>', id);
   expect((await main.load(resolved)).includes("#111111")).toEqual(true);
 
-  writeFileSync(primaryEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(primaryEntry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, primaryEntry, { event: "create" });
 
   const css = await main.load(resolved);
@@ -881,7 +881,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
 it("reloads the CSS configuration entry when it changes", async () => {
   const configRoot = configTempDir("config-reload-");
   const entry = join(configRoot, "index.css");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
   const main = pluginTeacss()[0] as any;
   const id = join(configRoot, "app.tsx");
 
@@ -891,7 +891,7 @@ it("reloads the CSS configuration entry when it changes", async () => {
   await main.transform('<div class="bg-color:brand-500"></div>', id);
   expect((await main.load(resolved)).includes("#111111")).toEqual(true);
 
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   const css = await main.load(resolved);
@@ -903,7 +903,7 @@ it("replays source transformers after the CSS configuration reloads", async () =
   const configRoot = configTempDir("config-transform-replay-");
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
   const plugins = pluginTeacss();
   const main = plugins[0] as any;
 
@@ -912,7 +912,7 @@ it("replays source transformers after the CSS configuration reloads", async () =
   await main.transform('<div class=":css-card: d:flex"></div>', id);
   expect((await main.load(resolved)).includes("display:flex")).toEqual(true);
 
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   const css = await main.load(resolved);
@@ -927,7 +927,7 @@ it("restores an unchanged module after the pipeline excludes and then includes i
   const id = join(configRoot, "included.tsx");
   const source = '<div class="brand:rule"></div>';
   writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/included[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const plugins = pluginTeacss(undefined, {
     transformers: [
       {
@@ -968,7 +968,7 @@ it("activates an unchanged module that the initial pipeline excluded", async () 
   const id = join(configRoot, "app.tsx");
   const source = '<div class="brand:rule"></div>';
   writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/other[.]tsx$/] } }, rules: [["brand:rule", { color: "red" }]] };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const plugins = pluginTeacss(undefined, {
     transformers: [
       {
@@ -1021,7 +1021,7 @@ it("invalidates cached id-filtered transformer output across reloads while the g
   const preset = join(configRoot, "preset.mjs");
   const id = join(configRoot, "hidden.tsx");
   writeFileSync(preset, 'export default { name: "filtered", content: { pipeline: { include: [/visible[.]tsx$/] } } };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   let revision = "first";
   const plugins = pluginTeacss(undefined, {
     transformers: [
@@ -1062,19 +1062,19 @@ it("invalidates cached id-filtered transformer output across reloads while the g
   expect(ctx.modules.has(id)).toEqual(false);
 
   revision = "second";
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n/* second */\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n/* second */\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
   expect(ctx.modules.has(id)).toEqual(false);
   expect(invalidated).toEqual([moduleNode]);
 
   revision = "third";
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n/* third */\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n/* third */\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
   expect(ctx.modules.has(id)).toEqual(false);
   expect(invalidated).toEqual([moduleNode, moduleNode]);
   expect(messages.filter((message) => message.type === "full-reload").length).toEqual(2);
 
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n/* unchanged output */\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n/* unchanged output */\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
   expect(invalidated).toEqual([moduleNode, moduleNode]);
 });
@@ -1085,7 +1085,7 @@ it("invalidates a module when config replay recovers its first failed transform"
   const preset = join(configRoot, "preset.mjs");
   const id = join(configRoot, "recover.tsx");
   writeFileSync(preset, 'export default { name: "recovery" };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   let shouldFail = true;
   const plugins = pluginTeacss(undefined, {
     transformers: [
@@ -1126,7 +1126,7 @@ it("invalidates a module when config replay recovers its first failed transform"
   expect(ctx.modules.has(id)).toEqual(false);
 
   shouldFail = false;
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n/* recovered */\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n/* recovered */\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   expect(ctx.modules.get(id)).toEqual("source-recovered");
@@ -1138,7 +1138,7 @@ it("invalidates Vite modules when configuration replay changes transformed code"
   const configRoot = configTempDir("config-transform-output-");
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
   let revision = 0;
   const plugins = pluginTeacss(undefined, {
     transformers: [
@@ -1177,7 +1177,7 @@ it("invalidates Vite modules when configuration replay changes transformed code"
   expect(initial.code.includes("config-revision:0")).toEqual(true);
 
   revision = 1;
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   await main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
 
   expect(invalidated).toEqual([moduleNode]);
@@ -1188,7 +1188,7 @@ it("finishes in-flight transforms before configuration replay", async () => {
   const configRoot = configTempDir("config-transform-pending-");
   const entry = join(configRoot, "index.css");
   const id = join(configRoot, "app.tsx");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
   let markStarted!: () => void;
   let release!: () => void;
   const started = new Promise<void>((resolve) => {
@@ -1224,7 +1224,7 @@ it("finishes in-flight transforms before configuration replay", async () => {
   const transform = main.transform('<div class="p:4"></div>', id);
   await started;
 
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
   const reload = main.watchChange.call({ addWatchFile() {} }, entry, { event: "update" });
   await Promise.resolve();
   release();
@@ -1618,10 +1618,10 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
       presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night", light: ".day" } })],
       content: { filesystem: [] },
       theme: {
-        colors: { brand: { "500": "red" } },
-        semanticColors: { ring: "var(--color-brand-500)" },
-        modes: { dark: { colors: { brand: { "500": "blue" } } } },
-        themes: { ocean: { colors: { brand: { "500": "green" } } } },
+        colors: { primary: { "500": "red" } },
+        semanticColors: { ring: "var(--color-primary-500)" },
+        modes: { dark: { colors: { primary: { "500": "blue" } } } },
+        rolePalettes: { primary: ["green"] },
       },
     }),
   });
@@ -1648,12 +1648,12 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
   expect(css.includes('[data-css-mode="dark"]')).toEqual(true);
   expect(css.includes(".night")).toEqual(true);
   expect(css.includes(".day")).toEqual(true);
-  expect(/--color-brand-500:\s*blue/.test(css)).toEqual(true);
-  expect(css.includes('[data-css-theme="ocean"]')).toEqual(true);
+  expect(/--color-primary-500:\s*blue/.test(css)).toEqual(true);
+  expect(css.includes('[data-css-primary="green"]')).toEqual(true);
   expect(css.includes("[data-css-group]")).toEqual(true);
   expect(css.includes("[data-css-peer]")).toEqual(true);
   expect(/\[data-(?:theme|mode|group|peer)(?:[\]~=\s])/.test(css)).toEqual(false);
-  expect(/--color-brand-500:\s*green/.test(css)).toEqual(true);
+  expect(/--color-primary-500:\s*var\(--color-green-500\)/.test(css)).toEqual(true);
   expect(/\b(?:night|day)\s*:/.test(js)).toEqual(false);
   expect(js.includes('"theme-ocean":')).toEqual(false);
   expect(css.includes(":global(")).toEqual(false);

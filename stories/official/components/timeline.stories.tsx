@@ -3,7 +3,7 @@ import { CircleCheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
 const RULE = "bg-color:$color-border";
-const MUTED = "text-caption text-color:$color-muted-foreground";
+const MUTED = "text-caption text-color:$color-neutral";
 const VERTICAL = "timeline timeline--vertical w:100% max-w:[24rem] container-type:inline-size";
 const ITEM = "timeline-item grid-columns:[auto_minmax(0,1fr)]@container-max-[18rem] grid-rows:[auto_auto_auto]@container-max-[18rem] grid-column-start:1@container-max-[18rem]@[&>hr:first-child] grid-column-start:1@container-max-[18rem]@[&>hr:last-child]";
 const START = "timeline-start max-w:100% overflow-wrap:anywhere grid-area:[1/2/2/3]@container-max-[18rem] justify-self:start@container-max-[18rem]";

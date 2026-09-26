@@ -1,20 +1,18 @@
 import { type CSSValueInput, entriesToCss, escapeSelector, symbols, type UtilObject } from "@teacss/core";
 import { getOwn } from "@teacss/rule-helpers";
 import { cssContextString } from "./context";
+import { COLOR_ROLES, configuredRolePalettes } from "./role-palettes";
 import type { PresetStandardOptions, Theme } from "./types";
 
 /** Gecko needs ordinary selector dependencies to invalidate @scope matching.
  * Distinct, invalid custom properties preserve each dependency through CSS
  * optimizers without changing application styles or managed theme values. */
 export function contextDependencies(options: PresetStandardOptions, theme?: Theme): UtilObject[] {
-  const selectors: [string, string][] = [
-    ["marker-mode", "[data-css-mode]"],
-    ["marker-theme", "[data-css-theme]"],
-  ];
-  const variants = getOwn(theme, "themes") ?? {};
-  const modes = new Set(["dark", "light", getOwn(theme, "defaultMode") ?? "light", ...Object.keys(getOwn(theme, "modes") ?? {}), ...Object.values(variants).flatMap((variant) => Object.keys(getOwn(variant, "modes") ?? {}))]);
+  const selectors: [string, string][] = [["marker-mode", "[data-css-mode]"]];
+  for (const role of COLOR_ROLES) selectors.push([`marker-${role}`, `[data-css-${role}]`]);
+  const modes = new Set(["dark", "light", getOwn(theme, "defaultMode") ?? "light", ...Object.keys(getOwn(theme, "modes") ?? {})]);
   for (const mode of modes) selectors.push(["mode-" + mode, "[data-css-mode=" + cssContextString(mode) + "]"]);
-  for (const name of Object.keys(variants)) selectors.push(["theme-" + name, "[data-css-theme=" + cssContextString(name) + "]"]);
+  for (const [role, palette] of configuredRolePalettes(theme ?? {})) selectors.push([`${role}-${palette}`, `[data-css-${role}=${cssContextString(palette)}]`]);
   for (const mode of ["dark", "light"] as const) {
     const alias = getOwn(options.modeSelectors, mode);
     if (alias) selectors.push(["alias-" + mode, ":is(" + alias + ")"]);

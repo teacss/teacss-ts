@@ -1,7 +1,7 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const UPCOMING_MARKER = "bg-color:$color-background text-color:$color-muted-foreground border-color:$color-border";
+const UPCOMING_MARKER = "bg-color:$color-background text-color:$color-neutral border-color:$color-border";
 const CONNECTOR = `step-connector ${tone.line}`;
 
 function renderStepItem({ body, current, currentLabel = "Current", index, label }: { body: string; current?: boolean; currentLabel?: string; index: number; label: string }) {
@@ -14,7 +14,7 @@ function renderStepItem({ body, current, currentLabel = "Current", index, label 
           <strong className="step-title text-color:$color-foreground">
             {label} {current && <span className="text-caption font-weight:4x">({currentLabel})</span>}
           </strong>
-          <p className="text-caption text-color:$color-muted-foreground">{body}</p>
+          <p className="text-caption text-color:$color-neutral">{body}</p>
         </div>
       </div>
     </li>

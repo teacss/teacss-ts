@@ -80,7 +80,7 @@ describe("defaults", () => {
     try {
       mkdirSync(join(root, "styles"), { recursive: true });
       writeFileSync(preset, 'export default { name: "entry-filter", content: { pipeline: { include: ["./src/**/*.tsx"] } } };\n');
-      writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+      writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
       const ctx = createContext(entry);
       await ctx.ready;
 
@@ -1701,7 +1701,7 @@ describe("defaults", () => {
     const recoveryPreset = join(root, "recovery.mjs");
     const moduleId = join(root, "app.tsx");
     writeFileSync(workingPreset, 'export default { name: "working", transformers: [{ name: "working", transform() {} }] };\n');
-    writeFileSync(entry, '@preset "./working.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./working.mjs";\n@teacss;\n');
     const ctx = createContext(root);
 
     try {
@@ -1711,7 +1711,7 @@ describe("defaults", () => {
       expect(ctx.getConfigFileList()).toEqual([entry, realpathSync(workingPreset)]);
 
       writeFileSync(recoveryPreset, 'export default { name: "recovery", transformers: [{ name: "broken", transform() { throw new Error("staging failed"); } }] };\n');
-      writeFileSync(entry, '@preset "./recovery.mjs";\n@teacss;\n');
+      writeFileSync(entry, '@presets "./recovery.mjs";\n@teacss;\n');
 
       await expect(ctx.reloadConfig()).rejects.toThrow("staging failed");
 
@@ -1726,7 +1726,7 @@ describe("defaults", () => {
     const root = mkdtempSync(join(tmpdir(), "teacss-runtime-initial-recovery-"));
     const entry = join(root, "index.css");
     const missingPreset = join(root, "missing.mjs");
-    writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./missing.mjs";\n@teacss;\n');
     const ctx = createContext(entry);
 
     try {
@@ -4570,4 +4570,34 @@ describe("applyTransformers", () => {
   it("returns undefined when the three-phase pipeline makes no change", async () => {
     expect(await applyTransformerPipeline(ctxWith([]), "a", "a.ts")).toBeUndefined();
   });
+});
+
+it("reloads role-only entry changes and recovers a newly invalid import without changing tokens", async () => {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, "role-reload-"));
+  try {
+    const entry = join(dir, "index.css");
+    const imported = join(dir, "palettes.css");
+    writeFileSync(entry, '@presets "standard"; @primary "red"; @teacss;');
+    const ctx = createContext(entry);
+    await ctx.ready;
+    await ctx.extract('<p class="bg-color:primary-150" data-css-primary="blue">', join(dir, "app.tsx"));
+    const css = async () => (await ctx.generator.generate(ctx.tokens)).css;
+    const first = await css();
+    expect(first).toContain("--color-primary-150:var(--color-red-150)");
+    expect(first).not.toContain("--color-primary-150:var(--color-blue-150)");
+    writeFileSync(imported, '@primary "missing";');
+    writeFileSync(entry, '@presets "standard"; @import "./palettes.css"; @teacss;');
+    await ctx.reloadConfig();
+    expect(ctx.getConfigFileList()).toContain(imported);
+    expect(await css()).toBe(first);
+    writeFileSync(imported, '@primary "blue";');
+    await ctx.reloadConfig();
+    const next = await css();
+    expect(next).toContain("--color-primary-150:var(--color-blue-150)");
+    expect(next).not.toContain("--color-primary-150:var(--color-red-150)");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

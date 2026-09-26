@@ -13,19 +13,19 @@ Standard palette variables adapt to mode; do not invert step numbers with
 
 | Role | Example |
 | --- | --- |
-| Page | `bg-color:gray-100 text-color:gray-950` |
-| Panel | `bg-color:gray-150 border-color:gray-500` |
-| Control | `bg-color:gray-200 border-color:gray-600` |
-| Secondary text | `text-color:gray-900` |
-| Interactive fill | `bg-color:gray-200 bg-color:gray-300@hover bg-color:gray-400@active` |
+| Page | `bg-color:neutral-100 text-color:neutral-950` |
+| Panel | `bg-color:neutral-150 border-color:neutral-500` |
+| Control | `bg-color:neutral-200 border-color:neutral-600` |
+| Secondary text | `text-color:neutral-900` |
+| Interactive fill | `bg-color:neutral-200 bg-color:neutral-300@hover bg-color:neutral-400@active` |
 | Status | `bg-color:red-200 text-color:red-950`, plus text that names the status. |
 | Scrim | `bg-color:black/50`; literal colors do not flip with mode. |
 
 Solid 800/850 fills generally pair with `text-color:white`; bright families
 `sky`, `mint`, `lime`, `yellow`, and `amber` use their own 950 text step.
 Prefer explicit text colors over parent opacity, which fades the whole subtree.
-For glass, pair `bg-color:gray-150/80 backdrop-blur:2x` with
-`bg-color:gray-150@transparency-reduce backdrop-blur:none@transparency-reduce`.
+For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
+`bg-color:neutral-150@transparency-reduce backdrop-blur:none@transparency-reduce`.
 
 ## Typography
 
@@ -55,7 +55,7 @@ spacing and radius use different scales.
 - Shadows and rings compose: `shadow:2x shadow-outline-width:2
   shadow-outline-color:iris-800/40`. `inset-shadow:1x` can mark a pressed state.
 - Change border color rather than width to avoid layout shifts.
-  Row separators use `divide-y-width:1 divide-color:gray-500`.
+  Row separators use `divide-y-width:1 divide-color:neutral-500`.
 
 ## Layout
 

@@ -34,7 +34,7 @@ export function ProseDemo(): ReactNode {
 
           <figure>
             <img src={mediaPreview} alt="Abstract teal cover with a pale circular focal point" />
-            <figcaption className="text-color:$color-muted-foreground">A restrained visual can establish atmosphere without interrupting the reading rhythm.</figcaption>
+            <figcaption className="text-color:$color-neutral">A restrained visual can establish atmosphere without interrupting the reading rhythm.</figcaption>
           </figure>
 
           <h2>Start with readable structure</h2>
@@ -81,7 +81,7 @@ export function ProseDemo(): ReactNode {
           </p>
           <hr className="border-u-color:[color-mix(in_oklab,currentColor_25%,transparent)]" />
           <table>
-            <caption className="text-color:$color-muted-foreground">A small publishing schedule</caption>
+            <caption className="text-color:$color-neutral">A small publishing schedule</caption>
             <thead>
               <tr>
                 <th scope="col">Stage</th>

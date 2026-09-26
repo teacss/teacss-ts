@@ -1,7 +1,7 @@
-import { scanTopLevelAtRules } from "@teacss/config";
+import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 import type { MagicStringLike } from "@teacss/core";
 
-const ENTRY_STATEMENT_DIRECTIVES = new Set(["preset", "source", "shortcut", "safelist"]);
+const ENTRY_STATEMENT_DIRECTIVES = new Set(["presets", "source", "shortcut", "safelist", ...ROLE_DIRECTIVES]);
 
 /**
  * Remove entry configuration directives that strayed into a non-entry
@@ -27,5 +27,5 @@ export function stripStrayEntryDirectives(code: MagicStringLike): void {
 
 /** Whether the stylesheet contains any stray entry directive worth a strip pass. */
 export function hasStrayEntryDirectives(css: string): boolean {
-  return css.includes("@preset") || css.includes("@source") || css.includes("@shortcut") || css.includes("@safelist") || css.includes("@custom");
+  return ROLE_DIRECTIVES.some((role) => css.includes(`@${role}`)) || css.includes("@preset") || css.includes("@source") || css.includes("@shortcut") || css.includes("@safelist") || css.includes("@custom");
 }

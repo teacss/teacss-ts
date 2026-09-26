@@ -25,7 +25,7 @@ export default {
 ```
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```

@@ -11,6 +11,7 @@ import { scanTopLevelAtRules } from "./scanCustom";
 // consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
 export * from "./customToTheme";
 export * from "./diagnoseCustom";
+export * from "./entry-lists";
 export * from "./parseEntry";
 export * from "./resolveEntryConfig";
 export { getPresetSourcesFromError as getConfigSourcesFromError, resolvePresets } from "./resolvePresets";
@@ -97,7 +98,7 @@ export function findEntry(root: string): string | undefined {
  * directory (or entry file) to discover the entry from. There is no
  * `teacss.config.ts` — the CSS entry is the only config source. No entry found →
  * empty config (just the caller's `defaults`). An entry that declares no
- * `@preset` warns: config never reaches for a specific preset itself.
+ * `@presets` warns: config never reaches for a specific preset itself.
  */
 export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
   if (typeof configOrPath !== "string") {
@@ -119,12 +120,12 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
   const { config } = resolvedEntry;
   const merged = mergeDefinedConfig(defaults, config as U);
 
-  // No implicit default preset: an entry that declares no `@preset` produces no
+  // No implicit default preset: an entry that declares no `@presets` produces no
   // utilities. Honor a caller-supplied default (e.g. the editor's), else prompt
   // the user to declare one — config never reaches for a specific preset itself.
   if (!config.presets?.length) {
     if (defaults.presets?.length) merged.presets = defaults.presets;
-    else consola.warn(`[@teacss/config] "${entry}" declares no @preset — no utilities will be generated. Add one, e.g. \`@preset "standard";\``);
+    else consola.warn(`[@teacss/config] "${entry}" declares no @presets — no utilities will be generated. Add one, e.g. \`@presets "standard";\``);
   }
 
   return { config: merged, sources: Array.from(new Set([entry, ...resolvedEntry.sources])) };

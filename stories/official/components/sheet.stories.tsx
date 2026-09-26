@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { useRef } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground shadow:$shadow-xl bg-color:black/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
+const SURFACE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground shadow:$shadow-xl bg-color:black/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100% overflow-wrap:anywhere";
 
 function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start"; safeArea?: boolean }) {
@@ -25,7 +25,7 @@ function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sh
         <div className="modal-body">
           <p className="text-pretty m:0">The sheet reuses modal parts while its base owns edge geometry, scrolling and reduced-motion behavior.</p>
         </div>
-        <form className="modal-footer pos:static i-n:auto i-n:auto@sm m-n:0 m-n:0@sm p-n:0 p-n:0@sm bg-color:$color-popover" method="dialog">
+        <form className="modal-footer pos:static i-n:auto i-n:auto@sm m-n:0 m-n:0@sm p-n:0 p-n:0@sm bg-color:$color-background" method="dialog">
           <button className={`${ACTION} ${tone.outline}`} type="submit">
             Close
           </button>

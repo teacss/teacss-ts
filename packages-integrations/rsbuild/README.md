@@ -12,7 +12,7 @@ export default defineConfig({
 ```
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

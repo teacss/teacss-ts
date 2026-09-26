@@ -18,7 +18,12 @@ export function themeRegions(input: string | null | undefined) {
       const selector = selectors[0];
       const parts = selector?.type === "Selector" ? selector.children.toArray() : [];
       const zeroSpecificity = parts[0]?.type === "PseudoClassSelector" && parts[0].name === "where" && (parts.length === 1 || (parts.length === 3 && parts[1]?.type === "Combinator" && parts[1].name === " " && parts[2]?.type === "TypeSelector" && parts[2].name === "*"));
-      const privateDependency = declarations.length === 1 && declaration?.type === "Declaration" && /^--.*context-(?:marker-(?:mode|theme)|(?:mode|theme|alias)-.+)-(?:root|descendants)$/.test(declaration.property) && !declaration.important && source(declaration.value).trim() === "initial";
+      const privateDependency =
+        declarations.length === 1 &&
+        declaration?.type === "Declaration" &&
+        /^--.*context-(?:marker-(?:mode|primary|neutral|success|warning|failure|general)|(?:mode|primary|neutral|success|warning|failure|general|alias)-.+)-(?:root|descendants)$/.test(declaration.property) &&
+        !declaration.important &&
+        source(declaration.value).trim() === "initial";
       if (selectors.length === 1 && zeroSpecificity && privateDependency) return [];
     }
     if (node.type !== "Atrule" || node.name !== "scope" || node.prelude?.type !== "AtrulePrelude" || !node.block) throw new Error("Expected a theme @scope region");

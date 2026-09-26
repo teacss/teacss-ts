@@ -37,9 +37,9 @@ describe("getMatchedPositions", () => {
   });
 
   it("excludes context attribute values while retaining real classes and selector literals", () => {
-    const code = `<div data-css-theme="card" data-css-mode='card' data-css-group="card panel" data-css-peer=card class="card p:4@[data-css-theme=card]" />`;
-    const positions = getMatchedPositions(code, ["card", "panel", "p:4@[data-css-theme=card]"]);
-    expect(positions.map(([, , token]) => token)).toEqual(["card", "p:4@[data-css-theme=card]"]);
+    const code = `<div data-css-primary="card" data-css-mode='card' data-css-group="card panel" data-css-peer=card class="card p:4@[data-css-primary=card]" />`;
+    const positions = getMatchedPositions(code, ["card", "panel", "p:4@[data-css-primary=card]"]);
+    expect(positions.map(([, , token]) => token)).toEqual(["card", "p:4@[data-css-primary=card]"]);
     expect(positions[0][0]).toEqual(code.indexOf('class="card') + 7);
   });
 
@@ -50,7 +50,7 @@ describe("getMatchedPositions", () => {
   });
 
   it("reserves only namespaced context values across HTML and Vue bindings", () => {
-    for (const name of ["theme", "mode", "group", "peer"]) {
+    for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "mode", "group", "peer"]) {
       const code = `<div DATA-CSS-${name.toUpperCase()}="card" :data-css-${name}="'card'" v-bind:data-css-${name}="'card'" data-${name}="card" class="card p:4@[data-${name}=card] p:4@[data-css-${name}=card]" />`;
       const oldSelector = `p:4@[data-${name}=card]`;
       const selector = `p:4@[data-css-${name}=card]`;
@@ -61,7 +61,7 @@ describe("getMatchedPositions", () => {
   });
 
   it("keeps context attribute spellings inside ordinary script strings discoverable", () => {
-    const code = `<script>const text = ' data-css-theme="card" data-css-mode="card" data-css-group="card" data-css-peer="card"';</script><div class="card" />`;
+    const code = `<script>const text = ' data-css-primary="card" data-css-mode="card" data-css-group="card" data-css-peer="card"';</script><div class="card" />`;
     expect(getMatchedPositions(code, ["card"]).map(([, , token]) => token)).toEqual(["card", "card", "card", "card", "card"]);
   });
 

@@ -1,3 +1,4 @@
+import { type ColorRole, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
 import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
 
 export interface EntrySource {
@@ -15,38 +16,17 @@ export interface EntryCustomDecl {
 }
 
 export interface EntryCustomBlock {
-  /**
-   * Mode name from the prelude (`@custom dark`); undefined for the base
-   * `@custom {}`. On a theme variant block, the `dark` sub-block mode.
-   */
+  /** Mode name, or undefined for the base block. */
   mode?: string;
-  /** Theme variant name from a `@custom theme <name> [dark]` prelude. */
-  theme?: string;
   declarations: EntryCustomDecl[];
 }
 
-/** A `@custom` prelude, interpreted: base block, mode block, theme variant block, or invalid. */
-export type CustomPrelude = { kind: "base" } | { kind: "mode"; mode: string } | { kind: "theme"; theme: string; mode?: "dark" } | { kind: "invalid" };
+/** The retired leading word theme is never interpreted as a mode. */
+export type CustomPrelude = { kind: "base" } | { kind: "mode"; mode: string } | { kind: "invalid" };
 
-const THEME_NAME_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
-
-/**
- * Interpret a `@custom` prelude. The `theme` leading word claims the theme
- * variant grammar (`theme <name>` / `theme <name> dark`, kebab names, `dark` /
- * `light` reserved); anything else `theme`-led is invalid and its block must
- * register nothing. Non-`theme` preludes keep their historic meaning: the
- * whole prelude is the mode name. Shared by `parseEntry` and `diagnoseCustom`
- * so the build and the editor agree on which blocks are alive.
- */
 export function parseCustomPrelude(prelude: string | undefined): CustomPrelude {
   if (!prelude) return { kind: "base" };
-  const words = prelude.split(/\s+/);
-  if (words[0] !== "theme") return { kind: "mode", mode: prelude };
-  const name = words[1];
-  if (!name || !THEME_NAME_RE.test(name) || name === "dark" || name === "light") return { kind: "invalid" };
-  if (words.length === 2) return { kind: "theme", theme: name };
-  if (words.length === 3 && words[2] === "dark") return { kind: "theme", theme: name, mode: "dark" };
-  return { kind: "invalid" };
+  return prelude.split(/\s+/)[0] === "theme" ? { kind: "invalid" } : { kind: "mode", mode: prelude };
 }
 
 export interface EntryShortcut {
@@ -57,8 +37,10 @@ export interface EntryShortcut {
 }
 
 export interface EntryConfig {
-  /** `@preset "<spec>"` specifiers, in source order. */
+  /** `@presets "<spec>"` specifiers, in source order. */
   presets: string[];
+  /** Explicit selectable physical palettes, only present for declared roles. */
+  rolePalettes?: RolePalettes;
   /** `@source "<glob>"` entries (`!`-prefixed → exclude). */
   sources: EntrySource[];
   /** `@custom {}` / `@custom <mode> {}` blocks, in source order. */
@@ -114,6 +96,7 @@ function quotedPrelude(prelude: string): string | undefined {
 export function parseEntry(css: string): EntryConfig {
   const topLevelAtRules = scanTopLevelAtRules(css);
   const presets: string[] = [];
+  const rolePalettes: RolePalettes = {};
   const sources: EntrySource[] = [];
   const shortcuts: EntryShortcut[] = [];
   const safelist: string[] = [];
@@ -125,6 +108,16 @@ export function parseEntry(css: string): EntryConfig {
     else if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") hasTeacss = true;
 
     if (rule.terminator !== ";") continue;
+    if (ROLE_DIRECTIVES.includes(rule.name as ColorRole)) {
+      try {
+        const role = rule.name as ColorRole;
+        const items = parseEntryList(rule.prelude);
+        rolePalettes[role] = [...new Set([...(rolePalettes[role] ?? []), ...items])].sort();
+      } catch {
+        // Shared entry diagnostics report the invalid list.
+      }
+      continue;
+    }
     if (rule.name === "shortcut") {
       // `@shortcut <name> "<expansion>";` — name is a bare class (no `:`, no
       // quotes: a `property:value` shape could silently shadow a built-in
@@ -137,11 +130,15 @@ export function parseEntry(css: string): EntryConfig {
       if (expansion) shortcuts.push({ name, expansion });
       continue;
     }
-    if (rule.name !== "preset" && rule.name !== "source" && rule.name !== "safelist") continue;
+    if (rule.name !== "presets" && rule.name !== "source" && rule.name !== "safelist") continue;
     const value = quotedPrelude(rule.prelude)?.trim();
     if (!value) continue;
-    if (rule.name === "preset") {
-      presets.push(value);
+    if (rule.name === "presets") {
+      try {
+        presets.push(...parseEntryList(rule.prelude));
+      } catch {
+        // diagnoseEntry reports malformed configuration without breaking editor recovery.
+      }
       continue;
     }
     if (rule.name === "safelist") {
@@ -160,12 +157,11 @@ export function parseEntry(css: string): EntryConfig {
         return [
           {
             mode: prelude.kind === "base" ? undefined : prelude.mode,
-            ...(prelude.kind === "theme" ? { theme: prelude.theme } : {}),
             declarations: declarations.map(({ property, value }) => ({ property, value: stripComments(value).trim() })),
           },
         ];
       })
     : [];
 
-  return { presets, sources, custom, shortcuts, safelist, hasTeacss };
+  return { presets, ...(Object.keys(rolePalettes).length ? { rolePalettes } : {}), sources, custom, shortcuts, safelist, hasTeacss };
 }

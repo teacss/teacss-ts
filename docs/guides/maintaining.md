@@ -127,18 +127,23 @@ checks cover native elements, utility overrides, prose/Official composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
-For theme/mode regions, run
+For role/mode regions, run
 `bun packages-presets/preset-standard/tests/theme-browser.ts`. Check full,
 on-demand, default aliases, both ways of disabling preflight, literal names, and
 the optimized routes printed by the server. These cover root fallback, region
-creation/removal, parent moves, partial palettes, aliases, custom/default modes,
+creation/removal, parent moves, six independent roles, aliases, custom/default modes,
 variable prefixes, declaration points, and independence from third-party
 `data-theme`, `data-mode`, `data-group`, and `data-peer` attributes. The optimized
 routes use the same LightningCSS version as the build adapters.
 
 The `/defaults-*` routes also check configured `DEFAULT` scale values, negative
-spacing, local/root theme selection and application-provided variables with
+spacing, local/root role selection and application-provided variables with
 preflight disabled, both with CSS layers and optimized output.
+
+The `/roles-*` routes cover Standard-only and Official semantics, independent
+role selections, combined markers and declaration points. `/contrast` checks 48
+light/dark semantic pairs using browser-resolved sRGB luminance (4.5:1 text,
+3:1 control boundaries); inspect `window.regionResult` in all three engines.
 
 For Standard property composition, run
 `bun packages-presets/preset-standard/tests/rules-browser.ts`. Visit all printed
@@ -148,10 +153,10 @@ must pass. The fixture checks shorthand overrides, child spacing/divider
 specificity, malformed declaration rejection and named animations. Unsupported
 properties are listed separately and are not counted as successful assertions.
 
-For themed shadows, run
+For global shadow templates, run
 `bun packages-presets/preset-standard/tests/shadow-theme-browser.ts`. Inspect
 `window.shadowThemeResult` across all routes in Chromium, Firefox and WebKit.
-Check complete template switching, local colors, raw values, mode conditions,
+Check stable global templates across role changes, local colors, raw values, mode conditions,
 shortcuts, `@apply`, child/pseudo targets, DOM mutations and disabled preflight.
 Hover `#hover`, call `window.checkShadowHover(true)`, move away and call it with
 `false` to verify conditional raw shadow replacement and restoration.

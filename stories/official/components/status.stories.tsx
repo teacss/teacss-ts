@@ -1,7 +1,7 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const LABEL = "text-caption text-color:$color-muted-foreground";
+const LABEL = "text-caption text-color:$color-neutral";
 const DOT = "status bg-color:CanvasText@forced-colors";
 
 function StatusLabel({ label, className }: { label: string; className: string }) {
@@ -21,8 +21,8 @@ const rows = [
         <>
           <StatusLabel label="Operational" className="bg-color:$color-success" />
           <StatusLabel label="Degraded" className="bg-color:$color-warning" />
-          <StatusLabel label="Down" className="bg-color:$color-destructive" />
-          <StatusLabel label="Unknown" className="bg-color:$color-muted-foreground" />
+          <StatusLabel label="Down" className="bg-color:$color-failure" />
+          <StatusLabel label="Unknown" className="bg-color:$color-neutral" />
         </>
       ),
     },
@@ -55,7 +55,7 @@ const rows = [
           <div className="hstack gap:2 border-width:1 border-color:$color-border rd:$radius-4x p:3">
             <div className="vstack gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>ap-southeast-2 read replica</span>
-              <StatusLabel label="Down" className="bg-color:$color-destructive" />
+              <StatusLabel label="Down" className="bg-color:$color-failure" />
             </div>
           </div>
         </div>
@@ -68,7 +68,7 @@ const rows = [
       node: (
         <span className="inline-hstack gap:2">
           <span className="pos:relative d:inline-block">
-            <span className="avatar bg-color:$color-neutral text-color:$color-foreground text-dense">AL</span>
+            <span className="avatar bg-color:$color-neutral-background text-color:$color-foreground text-dense">AL</span>
             <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:$color-background bg-color:$color-success`} />
           </span>
           <span className={LABEL}>Online</span>

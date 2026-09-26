@@ -21,7 +21,7 @@ beforeEach(() => {
     Object.assign(
       (...arguments_: unknown[]) => {
         const output = String(arguments_[0]);
-        if (output.includes("[@teacss/config]") && output.includes("declares no @preset")) {
+        if (output.includes("[@teacss/config]") && output.includes("declares no @presets")) {
           configWarnings.push(output);
           return;
         }
@@ -270,7 +270,7 @@ it("keeps failed config sources so a missing local preset can trigger recovery",
   const workspaceRoot = await createTempWorkspace();
   const entry = path.join(workspaceRoot, "index.css");
   const missingPreset = path.join(workspaceRoot, "missing.mjs");
-  await writeFile(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  await writeFile(entry, '@presets "./missing.mjs";\n@teacss;\n');
 
   const manager = new ContextManager(workspaceRoot, logger);
   await manager.ready;
@@ -471,8 +471,8 @@ it("does not add an implicit preset to a CSS entry", async () => {
   expect(manager.contexts[0].generator.config.presets).toEqual([]);
   expect(manager.contexts[0].generator.config.rulesSize).toEqual(0);
   expect(configWarnings.length).toEqual(2);
-  expect(configWarnings[0]?.includes("declares no @preset")).toEqual(true);
-  expect(configWarnings[1]?.includes("declares no @preset")).toEqual(true);
+  expect(configWarnings[0]?.includes("declares no @presets")).toEqual(true);
+  expect(configWarnings[1]?.includes("declares no @presets")).toEqual(true);
 });
 
 it("warns once when Yarn PnP setup fails across context reloads", async () => {

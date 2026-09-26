@@ -6,7 +6,7 @@ import preview from "#.storybook/preview";
  * Layout primitives carry no colour at all, so every specimen here paints its
  * children with utilities just to make the geometry visible.
  */
-const TILE = "d:flex align-items:center justify-content:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:$radius-4x border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
+const TILE = "d:flex align-items:center justify-content:center min-w:12 min-h:8 max-w:100% overflow-wrap:anywhere text-align:center rd:$radius-4x border-width:1 border-color:$color-border bg-color:$color-neutral-background text-color:$color-neutral text-caption";
 /**
  * No width here on purpose. Two conflicting `w:` utilities on one element
  * resolve by emission order, which the author does not control — so each

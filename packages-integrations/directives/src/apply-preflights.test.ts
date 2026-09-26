@@ -183,11 +183,11 @@ it("globalizes complete selectors inside layers and media without changing keyfr
 it("globalizes scope roots and limits together with dependency declarations", async () => {
   const generator = await createGenerator({
     rules: [["test:used", { color: "var(--used)" }]],
-    preflights: [{ getCSS: ({ generated }) => (generated?.length ? '@scope (:where(html.night,[data-css-mode="dark"])) to (:scope :where([data-css-theme],.day)){:where(:scope){--used:red}}' : undefined) }],
+    preflights: [{ getCSS: ({ generated }) => (generated?.length ? '@scope (:where(html.night,[data-css-mode="dark"])) to (:scope :where([data-css-primary],.day)){:where(:scope){--used:red}}' : undefined) }],
   });
   const generated = (await generator.parseToken("test:used", "-"))!;
   const css = await generateApplyPreflights(generator, generated, "styles.module.css");
-  expect(css).toContain('@scope (:global(:where(html.night,[data-css-mode="dark"]))) to (:global(:scope :where([data-css-theme],.day)))');
+  expect(css).toContain('@scope (:global(:where(html.night,[data-css-mode="dark"]))) to (:global(:scope :where([data-css-primary],.day)))');
   expect(css).toContain(":global(:where(:scope)){--used:red}");
   expect(await generateApplyPreflights(generator, generated, "styles.css")).not.toContain(":global(");
 });

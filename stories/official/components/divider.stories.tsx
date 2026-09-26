@@ -1,9 +1,9 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const TILE = "centered min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:6x border-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-muted-foreground text-caption";
+const TILE = "centered min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:6x border-width:1 border-color:$color-border bg-color:$color-neutral-background text-color:$color-neutral text-caption";
 const RULE = "text-color:$color-border";
-const LABEL = "text-color:$color-muted-foreground text-caption";
+const LABEL = "text-color:$color-neutral text-caption";
 const LONG_LABEL_RULE = "divider gap:2 min-w:2@::before min-w:2@::after";
 
 const rows = [
@@ -29,13 +29,13 @@ const rows = [
       node: (
         <div className="vstack gap:2 w:[22rem] max-w:100%">
           <div className={`${LONG_LABEL_RULE} text-color:$color-border`}>
-            <span className="text-color:$color-muted-foreground white-space:normal overflow-wrap:anywhere">border</span>
+            <span className="text-color:$color-neutral white-space:normal overflow-wrap:anywhere">border</span>
           </div>
-          <div className={`${LONG_LABEL_RULE} text-color:$color-muted-foreground`}>
-            <span className="text-color:$color-muted-foreground white-space:normal overflow-wrap:anywhere">muted-foreground</span>
+          <div className={`${LONG_LABEL_RULE} text-color:$color-neutral`}>
+            <span className="text-color:$color-neutral white-space:normal overflow-wrap:anywhere">muted-foreground</span>
           </div>
-          <div className={`${LONG_LABEL_RULE} text-color:$color-destructive`}>
-            <span className="text-color:$color-muted-foreground white-space:normal overflow-wrap:anywhere">destructive</span>
+          <div className={`${LONG_LABEL_RULE} text-color:$color-failure`}>
+            <span className="text-color:$color-neutral white-space:normal overflow-wrap:anywhere">destructive</span>
           </div>
         </div>
       ),

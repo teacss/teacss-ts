@@ -9,7 +9,7 @@ it("respects empty transformed sources and writes them only with rewrite enabled
   const source = join(root, "page.html");
   const output = join(root, "tea.css");
   writeFileSync(source, "test:removed");
-  writeFileSync(join(root, "index.css"), '@preset "./preset.mjs"; @teacss;');
+  writeFileSync(join(root, "index.css"), '@presets "./preset.mjs"; @teacss;');
   writeFileSync(join(root, "preset.mjs"), 'export default { name: "empty-transform", rules: [["test:removed", { color: "red" }]], transformers: [{ name: "remove-source", transform(code) { code.remove(0, code.original.length); } }] };');
   try {
     await build({ cwd: root, patterns: ["page.html"], outFile: output, preflights: false });

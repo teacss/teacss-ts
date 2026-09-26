@@ -22,7 +22,7 @@ describe("DemoCanvas", () => {
     expect(html.includes("border-t-width:0@first")).toEqual(true);
     expect(html.includes("<h1")).toEqual(true);
     expect(html.includes("<h3")).toEqual(true);
-    expect(html.includes("text-color:$color-muted-foreground")).toEqual(true);
+    expect(html.includes("text-color:$color-neutral")).toEqual(true);
     expect(html.includes("currentColor_55%")).toEqual(false);
   });
 

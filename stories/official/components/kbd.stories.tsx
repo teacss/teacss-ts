@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { ArrowUpIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const CAP = "border-color:$color-border bg-color:$color-muted text-color:$color-foreground";
+const CAP = "border-color:$color-border bg-color:$color-neutral-background text-color:$color-foreground";
 
 const rows = [
   specimenRow("kbd", [

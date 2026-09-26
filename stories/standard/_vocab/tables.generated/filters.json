@@ -2741,6 +2741,294 @@
       "css": "flood-color:var(--color-orange-950);"
     },
     {
+      "class": "flood-color:primary-100",
+      "css": "flood-color:var(--color-primary-100);"
+    },
+    {
+      "class": "flood-color:primary-150",
+      "css": "flood-color:var(--color-primary-150);"
+    },
+    {
+      "class": "flood-color:primary-200",
+      "css": "flood-color:var(--color-primary-200);"
+    },
+    {
+      "class": "flood-color:primary-300",
+      "css": "flood-color:var(--color-primary-300);"
+    },
+    {
+      "class": "flood-color:primary-400",
+      "css": "flood-color:var(--color-primary-400);"
+    },
+    {
+      "class": "flood-color:primary-500",
+      "css": "flood-color:var(--color-primary-500);"
+    },
+    {
+      "class": "flood-color:primary-600",
+      "css": "flood-color:var(--color-primary-600);"
+    },
+    {
+      "class": "flood-color:primary-700",
+      "css": "flood-color:var(--color-primary-700);"
+    },
+    {
+      "class": "flood-color:primary-800",
+      "css": "flood-color:var(--color-primary-800);"
+    },
+    {
+      "class": "flood-color:primary-850",
+      "css": "flood-color:var(--color-primary-850);"
+    },
+    {
+      "class": "flood-color:primary-900",
+      "css": "flood-color:var(--color-primary-900);"
+    },
+    {
+      "class": "flood-color:primary-950",
+      "css": "flood-color:var(--color-primary-950);"
+    },
+    {
+      "class": "flood-color:neutral-100",
+      "css": "flood-color:var(--color-neutral-100);"
+    },
+    {
+      "class": "flood-color:neutral-150",
+      "css": "flood-color:var(--color-neutral-150);"
+    },
+    {
+      "class": "flood-color:neutral-200",
+      "css": "flood-color:var(--color-neutral-200);"
+    },
+    {
+      "class": "flood-color:neutral-300",
+      "css": "flood-color:var(--color-neutral-300);"
+    },
+    {
+      "class": "flood-color:neutral-400",
+      "css": "flood-color:var(--color-neutral-400);"
+    },
+    {
+      "class": "flood-color:neutral-500",
+      "css": "flood-color:var(--color-neutral-500);"
+    },
+    {
+      "class": "flood-color:neutral-600",
+      "css": "flood-color:var(--color-neutral-600);"
+    },
+    {
+      "class": "flood-color:neutral-700",
+      "css": "flood-color:var(--color-neutral-700);"
+    },
+    {
+      "class": "flood-color:neutral-800",
+      "css": "flood-color:var(--color-neutral-800);"
+    },
+    {
+      "class": "flood-color:neutral-850",
+      "css": "flood-color:var(--color-neutral-850);"
+    },
+    {
+      "class": "flood-color:neutral-900",
+      "css": "flood-color:var(--color-neutral-900);"
+    },
+    {
+      "class": "flood-color:neutral-950",
+      "css": "flood-color:var(--color-neutral-950);"
+    },
+    {
+      "class": "flood-color:success-100",
+      "css": "flood-color:var(--color-success-100);"
+    },
+    {
+      "class": "flood-color:success-150",
+      "css": "flood-color:var(--color-success-150);"
+    },
+    {
+      "class": "flood-color:success-200",
+      "css": "flood-color:var(--color-success-200);"
+    },
+    {
+      "class": "flood-color:success-300",
+      "css": "flood-color:var(--color-success-300);"
+    },
+    {
+      "class": "flood-color:success-400",
+      "css": "flood-color:var(--color-success-400);"
+    },
+    {
+      "class": "flood-color:success-500",
+      "css": "flood-color:var(--color-success-500);"
+    },
+    {
+      "class": "flood-color:success-600",
+      "css": "flood-color:var(--color-success-600);"
+    },
+    {
+      "class": "flood-color:success-700",
+      "css": "flood-color:var(--color-success-700);"
+    },
+    {
+      "class": "flood-color:success-800",
+      "css": "flood-color:var(--color-success-800);"
+    },
+    {
+      "class": "flood-color:success-850",
+      "css": "flood-color:var(--color-success-850);"
+    },
+    {
+      "class": "flood-color:success-900",
+      "css": "flood-color:var(--color-success-900);"
+    },
+    {
+      "class": "flood-color:success-950",
+      "css": "flood-color:var(--color-success-950);"
+    },
+    {
+      "class": "flood-color:warning-100",
+      "css": "flood-color:var(--color-warning-100);"
+    },
+    {
+      "class": "flood-color:warning-150",
+      "css": "flood-color:var(--color-warning-150);"
+    },
+    {
+      "class": "flood-color:warning-200",
+      "css": "flood-color:var(--color-warning-200);"
+    },
+    {
+      "class": "flood-color:warning-300",
+      "css": "flood-color:var(--color-warning-300);"
+    },
+    {
+      "class": "flood-color:warning-400",
+      "css": "flood-color:var(--color-warning-400);"
+    },
+    {
+      "class": "flood-color:warning-500",
+      "css": "flood-color:var(--color-warning-500);"
+    },
+    {
+      "class": "flood-color:warning-600",
+      "css": "flood-color:var(--color-warning-600);"
+    },
+    {
+      "class": "flood-color:warning-700",
+      "css": "flood-color:var(--color-warning-700);"
+    },
+    {
+      "class": "flood-color:warning-800",
+      "css": "flood-color:var(--color-warning-800);"
+    },
+    {
+      "class": "flood-color:warning-850",
+      "css": "flood-color:var(--color-warning-850);"
+    },
+    {
+      "class": "flood-color:warning-900",
+      "css": "flood-color:var(--color-warning-900);"
+    },
+    {
+      "class": "flood-color:warning-950",
+      "css": "flood-color:var(--color-warning-950);"
+    },
+    {
+      "class": "flood-color:failure-100",
+      "css": "flood-color:var(--color-failure-100);"
+    },
+    {
+      "class": "flood-color:failure-150",
+      "css": "flood-color:var(--color-failure-150);"
+    },
+    {
+      "class": "flood-color:failure-200",
+      "css": "flood-color:var(--color-failure-200);"
+    },
+    {
+      "class": "flood-color:failure-300",
+      "css": "flood-color:var(--color-failure-300);"
+    },
+    {
+      "class": "flood-color:failure-400",
+      "css": "flood-color:var(--color-failure-400);"
+    },
+    {
+      "class": "flood-color:failure-500",
+      "css": "flood-color:var(--color-failure-500);"
+    },
+    {
+      "class": "flood-color:failure-600",
+      "css": "flood-color:var(--color-failure-600);"
+    },
+    {
+      "class": "flood-color:failure-700",
+      "css": "flood-color:var(--color-failure-700);"
+    },
+    {
+      "class": "flood-color:failure-800",
+      "css": "flood-color:var(--color-failure-800);"
+    },
+    {
+      "class": "flood-color:failure-850",
+      "css": "flood-color:var(--color-failure-850);"
+    },
+    {
+      "class": "flood-color:failure-900",
+      "css": "flood-color:var(--color-failure-900);"
+    },
+    {
+      "class": "flood-color:failure-950",
+      "css": "flood-color:var(--color-failure-950);"
+    },
+    {
+      "class": "flood-color:general-100",
+      "css": "flood-color:var(--color-general-100);"
+    },
+    {
+      "class": "flood-color:general-150",
+      "css": "flood-color:var(--color-general-150);"
+    },
+    {
+      "class": "flood-color:general-200",
+      "css": "flood-color:var(--color-general-200);"
+    },
+    {
+      "class": "flood-color:general-300",
+      "css": "flood-color:var(--color-general-300);"
+    },
+    {
+      "class": "flood-color:general-400",
+      "css": "flood-color:var(--color-general-400);"
+    },
+    {
+      "class": "flood-color:general-500",
+      "css": "flood-color:var(--color-general-500);"
+    },
+    {
+      "class": "flood-color:general-600",
+      "css": "flood-color:var(--color-general-600);"
+    },
+    {
+      "class": "flood-color:general-700",
+      "css": "flood-color:var(--color-general-700);"
+    },
+    {
+      "class": "flood-color:general-800",
+      "css": "flood-color:var(--color-general-800);"
+    },
+    {
+      "class": "flood-color:general-850",
+      "css": "flood-color:var(--color-general-850);"
+    },
+    {
+      "class": "flood-color:general-900",
+      "css": "flood-color:var(--color-general-900);"
+    },
+    {
+      "class": "flood-color:general-950",
+      "css": "flood-color:var(--color-general-950);"
+    },
+    {
       "class": "flood-color:transparent",
       "css": "flood-color:transparent;"
     },
@@ -4343,6 +4631,294 @@
     {
       "class": "lighting-color:orange-950",
       "css": "lighting-color:var(--color-orange-950);"
+    },
+    {
+      "class": "lighting-color:primary-100",
+      "css": "lighting-color:var(--color-primary-100);"
+    },
+    {
+      "class": "lighting-color:primary-150",
+      "css": "lighting-color:var(--color-primary-150);"
+    },
+    {
+      "class": "lighting-color:primary-200",
+      "css": "lighting-color:var(--color-primary-200);"
+    },
+    {
+      "class": "lighting-color:primary-300",
+      "css": "lighting-color:var(--color-primary-300);"
+    },
+    {
+      "class": "lighting-color:primary-400",
+      "css": "lighting-color:var(--color-primary-400);"
+    },
+    {
+      "class": "lighting-color:primary-500",
+      "css": "lighting-color:var(--color-primary-500);"
+    },
+    {
+      "class": "lighting-color:primary-600",
+      "css": "lighting-color:var(--color-primary-600);"
+    },
+    {
+      "class": "lighting-color:primary-700",
+      "css": "lighting-color:var(--color-primary-700);"
+    },
+    {
+      "class": "lighting-color:primary-800",
+      "css": "lighting-color:var(--color-primary-800);"
+    },
+    {
+      "class": "lighting-color:primary-850",
+      "css": "lighting-color:var(--color-primary-850);"
+    },
+    {
+      "class": "lighting-color:primary-900",
+      "css": "lighting-color:var(--color-primary-900);"
+    },
+    {
+      "class": "lighting-color:primary-950",
+      "css": "lighting-color:var(--color-primary-950);"
+    },
+    {
+      "class": "lighting-color:neutral-100",
+      "css": "lighting-color:var(--color-neutral-100);"
+    },
+    {
+      "class": "lighting-color:neutral-150",
+      "css": "lighting-color:var(--color-neutral-150);"
+    },
+    {
+      "class": "lighting-color:neutral-200",
+      "css": "lighting-color:var(--color-neutral-200);"
+    },
+    {
+      "class": "lighting-color:neutral-300",
+      "css": "lighting-color:var(--color-neutral-300);"
+    },
+    {
+      "class": "lighting-color:neutral-400",
+      "css": "lighting-color:var(--color-neutral-400);"
+    },
+    {
+      "class": "lighting-color:neutral-500",
+      "css": "lighting-color:var(--color-neutral-500);"
+    },
+    {
+      "class": "lighting-color:neutral-600",
+      "css": "lighting-color:var(--color-neutral-600);"
+    },
+    {
+      "class": "lighting-color:neutral-700",
+      "css": "lighting-color:var(--color-neutral-700);"
+    },
+    {
+      "class": "lighting-color:neutral-800",
+      "css": "lighting-color:var(--color-neutral-800);"
+    },
+    {
+      "class": "lighting-color:neutral-850",
+      "css": "lighting-color:var(--color-neutral-850);"
+    },
+    {
+      "class": "lighting-color:neutral-900",
+      "css": "lighting-color:var(--color-neutral-900);"
+    },
+    {
+      "class": "lighting-color:neutral-950",
+      "css": "lighting-color:var(--color-neutral-950);"
+    },
+    {
+      "class": "lighting-color:success-100",
+      "css": "lighting-color:var(--color-success-100);"
+    },
+    {
+      "class": "lighting-color:success-150",
+      "css": "lighting-color:var(--color-success-150);"
+    },
+    {
+      "class": "lighting-color:success-200",
+      "css": "lighting-color:var(--color-success-200);"
+    },
+    {
+      "class": "lighting-color:success-300",
+      "css": "lighting-color:var(--color-success-300);"
+    },
+    {
+      "class": "lighting-color:success-400",
+      "css": "lighting-color:var(--color-success-400);"
+    },
+    {
+      "class": "lighting-color:success-500",
+      "css": "lighting-color:var(--color-success-500);"
+    },
+    {
+      "class": "lighting-color:success-600",
+      "css": "lighting-color:var(--color-success-600);"
+    },
+    {
+      "class": "lighting-color:success-700",
+      "css": "lighting-color:var(--color-success-700);"
+    },
+    {
+      "class": "lighting-color:success-800",
+      "css": "lighting-color:var(--color-success-800);"
+    },
+    {
+      "class": "lighting-color:success-850",
+      "css": "lighting-color:var(--color-success-850);"
+    },
+    {
+      "class": "lighting-color:success-900",
+      "css": "lighting-color:var(--color-success-900);"
+    },
+    {
+      "class": "lighting-color:success-950",
+      "css": "lighting-color:var(--color-success-950);"
+    },
+    {
+      "class": "lighting-color:warning-100",
+      "css": "lighting-color:var(--color-warning-100);"
+    },
+    {
+      "class": "lighting-color:warning-150",
+      "css": "lighting-color:var(--color-warning-150);"
+    },
+    {
+      "class": "lighting-color:warning-200",
+      "css": "lighting-color:var(--color-warning-200);"
+    },
+    {
+      "class": "lighting-color:warning-300",
+      "css": "lighting-color:var(--color-warning-300);"
+    },
+    {
+      "class": "lighting-color:warning-400",
+      "css": "lighting-color:var(--color-warning-400);"
+    },
+    {
+      "class": "lighting-color:warning-500",
+      "css": "lighting-color:var(--color-warning-500);"
+    },
+    {
+      "class": "lighting-color:warning-600",
+      "css": "lighting-color:var(--color-warning-600);"
+    },
+    {
+      "class": "lighting-color:warning-700",
+      "css": "lighting-color:var(--color-warning-700);"
+    },
+    {
+      "class": "lighting-color:warning-800",
+      "css": "lighting-color:var(--color-warning-800);"
+    },
+    {
+      "class": "lighting-color:warning-850",
+      "css": "lighting-color:var(--color-warning-850);"
+    },
+    {
+      "class": "lighting-color:warning-900",
+      "css": "lighting-color:var(--color-warning-900);"
+    },
+    {
+      "class": "lighting-color:warning-950",
+      "css": "lighting-color:var(--color-warning-950);"
+    },
+    {
+      "class": "lighting-color:failure-100",
+      "css": "lighting-color:var(--color-failure-100);"
+    },
+    {
+      "class": "lighting-color:failure-150",
+      "css": "lighting-color:var(--color-failure-150);"
+    },
+    {
+      "class": "lighting-color:failure-200",
+      "css": "lighting-color:var(--color-failure-200);"
+    },
+    {
+      "class": "lighting-color:failure-300",
+      "css": "lighting-color:var(--color-failure-300);"
+    },
+    {
+      "class": "lighting-color:failure-400",
+      "css": "lighting-color:var(--color-failure-400);"
+    },
+    {
+      "class": "lighting-color:failure-500",
+      "css": "lighting-color:var(--color-failure-500);"
+    },
+    {
+      "class": "lighting-color:failure-600",
+      "css": "lighting-color:var(--color-failure-600);"
+    },
+    {
+      "class": "lighting-color:failure-700",
+      "css": "lighting-color:var(--color-failure-700);"
+    },
+    {
+      "class": "lighting-color:failure-800",
+      "css": "lighting-color:var(--color-failure-800);"
+    },
+    {
+      "class": "lighting-color:failure-850",
+      "css": "lighting-color:var(--color-failure-850);"
+    },
+    {
+      "class": "lighting-color:failure-900",
+      "css": "lighting-color:var(--color-failure-900);"
+    },
+    {
+      "class": "lighting-color:failure-950",
+      "css": "lighting-color:var(--color-failure-950);"
+    },
+    {
+      "class": "lighting-color:general-100",
+      "css": "lighting-color:var(--color-general-100);"
+    },
+    {
+      "class": "lighting-color:general-150",
+      "css": "lighting-color:var(--color-general-150);"
+    },
+    {
+      "class": "lighting-color:general-200",
+      "css": "lighting-color:var(--color-general-200);"
+    },
+    {
+      "class": "lighting-color:general-300",
+      "css": "lighting-color:var(--color-general-300);"
+    },
+    {
+      "class": "lighting-color:general-400",
+      "css": "lighting-color:var(--color-general-400);"
+    },
+    {
+      "class": "lighting-color:general-500",
+      "css": "lighting-color:var(--color-general-500);"
+    },
+    {
+      "class": "lighting-color:general-600",
+      "css": "lighting-color:var(--color-general-600);"
+    },
+    {
+      "class": "lighting-color:general-700",
+      "css": "lighting-color:var(--color-general-700);"
+    },
+    {
+      "class": "lighting-color:general-800",
+      "css": "lighting-color:var(--color-general-800);"
+    },
+    {
+      "class": "lighting-color:general-850",
+      "css": "lighting-color:var(--color-general-850);"
+    },
+    {
+      "class": "lighting-color:general-900",
+      "css": "lighting-color:var(--color-general-900);"
+    },
+    {
+      "class": "lighting-color:general-950",
+      "css": "lighting-color:var(--color-general-950);"
     },
     {
       "class": "lighting-color:transparent",

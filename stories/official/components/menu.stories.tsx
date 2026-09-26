@@ -3,9 +3,9 @@ import { InboxIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const PANEL = "max-w:100% overflow-wrap:anywhere border-width:1 border-color:$color-border bg-color:$color-popover text-color:$color-popover-foreground rd:$radius-5x";
-const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:$color-popover-foreground";
-const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:$color-accent text-color:$color-foreground font-weight:5x";
+const PANEL = "max-w:100% overflow-wrap:anywhere border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground rd:$radius-5x";
+const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:$color-foreground";
+const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:$color-primary-background text-color:$color-foreground font-weight:5x";
 const CHECKBOX_ITEMS = ["Show archived", "Show drafts"] as const;
 
 function useVerticalRovingFocus(selector: string, count: number) {

@@ -124,9 +124,9 @@ describe("ConditionsReference", () => {
     expect(/<button(?=[^>]*data-condition-toggle="")(?=[^>]*type="button")(?=[^>]*aria-pressed="false")[^>]*>/.test(html)).toEqual(true);
     expect(html.includes('aria-live="polite"')).toEqual(true);
     expect(html.includes('data-condition-relation-state="inactive"')).toEqual(true);
-    expect(html.includes("bg-color:$color-foreground@group-data-active")).toEqual(true);
-    expect(html.includes("text-color:$color-background@group-data-active")).toEqual(true);
-    expect(html.includes("border-color:$color-foreground@group-data-active")).toEqual(true);
+    expect(html.includes("bg-color:neutral-950@group-data-active")).toEqual(true);
+    expect(html.includes("text-color:neutral-100@group-data-active")).toEqual(true);
+    expect(html.includes("border-color:neutral-950@group-data-active")).toEqual(true);
     expect(html.includes("text-color:white@group-data-active")).toEqual(false);
   });
 
@@ -162,6 +162,6 @@ describe("ConditionsReference", () => {
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(' style="')).toEqual(false);
     expect(html.includes('data-source="')).toEqual(true);
-    expect(html.includes("bg-color:$color-foreground@group-data-active")).toEqual(true);
+    expect(html.includes("bg-color:neutral-950@group-data-active")).toEqual(true);
   });
 });

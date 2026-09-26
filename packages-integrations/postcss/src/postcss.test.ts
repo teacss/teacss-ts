@@ -146,9 +146,9 @@ it("does not repeat an explicitly emitted layer", async () => {
 });
 
 it("strips consumed entry directives from the output stylesheet", async () => {
-  const result = await run(`@preset "standard";\n@source "./src/**/*.tsx";\n@shortcut popup-surface "p:1";\n@safelist "p:2@hover";\n@custom { --color-brand-500: #0f766e; }\n@custom dark { --color-brand-500: #2dd4bf; }\n@media (min-width: 640px) { .keep { color: red } }\n@teacss;`);
+  const result = await run(`@presets "standard";\n@source "./src/**/*.tsx";\n@shortcut popup-surface "p:1";\n@safelist "p:2@hover";\n@custom { --color-brand-500: #0f766e; }\n@custom dark { --color-brand-500: #2dd4bf; }\n@media (min-width: 640px) { .keep { color: red } }\n@teacss;`);
 
-  expect(result.css).not.toContain("@preset");
+  expect(result.css).not.toContain("@presets");
   expect(result.css).not.toContain("@source");
   expect(result.css).not.toContain("@shortcut");
   expect(result.css).not.toContain("@safelist");
@@ -161,7 +161,7 @@ it("registers @shortcut from a file the entry @imports and strips it from that f
   const dir = repoTempDir("postcss-import-shortcut-");
   const from = join(dir, "generated.css");
   writeFileSync(join(dir, "shortcuts.css"), '@shortcut card-surface "p:4 rd:2x";\n.plain { color: red }\n');
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@import "./shortcuts.css";\n@safelist "card-surface";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@import "./shortcuts.css";\n@safelist "card-surface";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
 
   const generated = await processor.process("@teacss;", { from });
@@ -176,7 +176,7 @@ it("registers @shortcut from a file the entry @imports and strips it from that f
 it("generates safelisted tokens from a discovered CSS entry without any scanned source", async () => {
   const dir = repoTempDir("postcss-safelist-");
   const from = join(dir, "generated.css");
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@safelist "p:8@hover {m:2;text-color:red-500}@md";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@safelist "p:8@hover {m:2;text-color:red-500}@md";\n@teacss;\n');
 
   const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process("@teacss;", { from });
 
@@ -684,7 +684,7 @@ it("resolves nested-entry sources and directory dependencies from the CSS entry"
   const contentDir = join(entryDir, "content");
   const from = join(dir, "generated.css");
   mkdirSync(contentDir, { recursive: true });
-  writeFileSync(join(entryDir, "index.css"), '@preset "@teacss/preset-standard";\n@source "./content/**/*.html";\n@teacss;\n');
+  writeFileSync(join(entryDir, "index.css"), '@presets "@teacss/preset-standard";\n@source "./content/**/*.html";\n@teacss;\n');
   writeFileSync(join(contentDir, "page.html"), '<div class="p:8"></div>\n');
 
   const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process("@teacss;", { from });
@@ -734,7 +734,7 @@ it("falls back to an existing directory without treating glob-like cwd character
   const entryDir = join(root, "src");
   const from = join(root, "generated.css");
   mkdirSync(entryDir, { recursive: true });
-  writeFileSync(join(entryDir, "index.css"), '@preset "@teacss/preset-standard";\n@source "./future/**/*.html";\n@teacss;\n');
+  writeFileSync(join(entryDir, "index.css"), '@presets "@teacss/preset-standard";\n@source "./future/**/*.html";\n@teacss;\n');
 
   const result = await postcss([pluginTeacss({ cwd: root, configOrPath: root })]).process("@teacss;", { from });
 
@@ -788,7 +788,7 @@ it("reloads a changed CSS entry config with an older timestamp", async () => {
   const dir = repoTempDir("postcss-reload-");
   const entry = join(dir, "index.css");
   writeFileSync(join(dir, "content.html"), '<div class="bg-color:brand-500"></div>\n');
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #111111 }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #111111 }\n@teacss;\n');
 
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   const from = join(dir, "input.css");
@@ -796,7 +796,7 @@ it("reloads a changed CSS entry config with an older timestamp", async () => {
   expect(first.css).toContain("#111111");
 
   const initialMtime = statSync(entry).mtimeMs;
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
   const olderTime = (initialMtime - 1000) / 1000;
   utimesSync(entry, olderTime, olderTime);
 
@@ -813,7 +813,7 @@ it("reports and reloads a local preset dependency graph", async () => {
   const from = join(dir, "input.css");
   writeFileSync(dependency, 'export const color = "red";\n');
   writeFileSync(preset, 'import { color } from "./dependency.mjs";\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
 
   const first = await processor.process(".brand { @apply brand:rule; }", { from });
@@ -836,7 +836,7 @@ it("publishes a changed preset graph with its new signature", async () => {
   writeFileSync(join(dir, "red.mjs"), 'export const color = "red";\n');
   writeFileSync(join(dir, "blue.mjs"), 'export const color = "blue";\n');
   writeFileSync(preset, 'import { color } from "./red.mjs";\nglobalThis.__teacssPostcssPresetLoads = (globalThis.__teacssPostcssPresetLoads ?? 0) + 1;\nexport default { name: "brand", rules: [["brand:rule", { color }]] };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   (globalThis as any).__teacssPostcssPresetLoads = 0;
 
@@ -867,11 +867,11 @@ it("recovers after a missing local preset is created", async () => {
   const missingPreset = join(dir, "missing.mjs");
   const from = join(dir, "input.css");
   writeFileSync(initialPreset, 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
-  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./initial.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process(".brand { @apply brand:rule; }", { from })).css.includes("color:red")).toEqual(true);
 
-  writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./missing.mjs";\n@teacss;\n');
   const recovered = await processor.process(".brand { @apply brand:rule; }", { from });
   expect(recovered.css.includes("color:red")).toEqual(true);
   expect(recovered.messages.some((message: any) => message.type === "dependency" && message.file === missingPreset)).toEqual(true);
@@ -892,12 +892,12 @@ it("reloads when CSS entry priority changes", async () => {
   const from = join(dir, "input.css");
   mkdirSync(join(dir, "src"), { recursive: true });
   writeFileSync(join(dir, "content.html"), '<div class="bg-color:brand-500"></div>\n');
-  writeFileSync(fallbackEntry, '@preset "@teacss/preset-standard";\n@source "../content.html";\n@custom { --color-brand-500: #111111 }\n@teacss;\n');
+  writeFileSync(fallbackEntry, '@presets "@teacss/preset-standard";\n@source "../content.html";\n@custom { --color-brand-500: #111111 }\n@teacss;\n');
 
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process("@teacss;", { from })).css.includes("#111111")).toEqual(true);
 
-  writeFileSync(primaryEntry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
+  writeFileSync(primaryEntry, '@presets "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
   const primary = await processor.process("@teacss;", { from });
   expect(primary.css.includes("#222222")).toEqual(true);
   expect(primary.css.includes("#111111")).toEqual(false);
@@ -912,13 +912,13 @@ it("retries configuration after the initial CSS entry load fails", async () => {
   const dir = repoTempDir("postcss-initial-recovery-");
   const entry = join(dir, "index.css");
   const from = join(dir, "input.css");
-  writeFileSync(entry, '@preset "./missing-preset.ts";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./missing-preset.ts";\n@teacss;\n');
   writeFileSync(join(dir, "content.html"), '<div class="p:4"></div>\n');
 
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   await expect(processor.process("@teacss;", { from }).async()).rejects.toThrow();
 
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
   const recovered = await processor.process("@teacss;", { from });
 
   expect(recovered.css).toContain(".p\\:4");
@@ -929,7 +929,7 @@ it("publishes error-derived dependencies when the initial config load fails", as
   const entry = join(dir, "index.css");
   const missingPreset = join(dir, "missing-preset.mjs");
   const from = join(dir, "input.css");
-  writeFileSync(entry, '@preset "./missing-preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./missing-preset.mjs";\n@teacss;\n');
   const messages: any[] = [];
 
   await expect(
@@ -975,7 +975,7 @@ it("retries when a config source changes while the config is loading", async () 
   const input = ".brand { @apply brand:rule; }";
   writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(slowPreset, 'globalThis.__teacssPostcssStableStarted();\nawait globalThis.__teacssPostcssStableRelease;\nexport default { name: "slow", rules: [["brand:rule", { color: "blue" }]] };\n');
-  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./initial.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
 
@@ -992,7 +992,7 @@ it("retries when a config source changes while the config is loading", async () 
   let reloading: Promise<postcss.Result> | undefined;
 
   try {
-    writeFileSync(entry, '@preset "./slow.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./slow.mjs";\n@teacss;\n');
     reloading = processor.process(input, { from }).async();
     await started;
 
@@ -1025,7 +1025,7 @@ it("retries when the same transitive config source changes between load and stat
     join(dir, "preset.mjs"),
     'import { color } from "./dependency.mjs";\nif (globalThis.__teacssPostcssTransitiveStableEnabled) {\n  globalThis.__teacssPostcssTransitiveStableStarted();\n  await globalThis.__teacssPostcssTransitiveStableRelease;\n}\nexport default { name: "stable", rules: [["brand:rule", { color }]] };\n',
   );
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
   (globalThis as any).__teacssPostcssTransitiveStableEnabled = false;
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
@@ -1075,7 +1075,7 @@ it("keeps the latest config when concurrent reloads finish out of order", async 
   writeFileSync(join(dir, "initial.mjs"), 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(join(dir, "slow.mjs"), 'globalThis.__teacssPostcssSlowStarted();\nawait globalThis.__teacssPostcssSlowRelease;\nexport default { name: "slow", rules: [["brand:rule", { color: "blue" }]] };\n');
   writeFileSync(join(dir, "latest.mjs"), 'export default { name: "latest", rules: [["brand:rule", { color: "lime" }]] };\n');
-  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./initial.mjs";\n@teacss;\n');
   const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
   expect((await processor.process(input, { from })).css.includes("color:red")).toEqual(true);
 
@@ -1092,11 +1092,11 @@ it("keeps the latest config when concurrent reloads finish out of order", async 
   let stale: Promise<unknown> | undefined;
 
   try {
-    writeFileSync(entry, '@preset "./slow.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./slow.mjs";\n@teacss;\n');
     stale = processor.process(input, { from }).async();
     await started;
 
-    writeFileSync(entry, '@preset "./latest.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./latest.mjs";\n@teacss;\n');
     const latest = await processor.process(input, { from });
     expect(latest.css.includes("color:lime")).toEqual(true);
 

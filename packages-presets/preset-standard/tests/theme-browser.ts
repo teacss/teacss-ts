@@ -2,23 +2,26 @@
 import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
 import { presetStandard, type Theme } from "../src";
+import { COLOR_STEPS } from "../src/role-palettes";
+import { contrastPage } from "./theme-browser-contrast";
 import { defaultScalePages } from "./theme-browser-defaults";
 import { literalNamePages } from "./theme-browser-names";
+import { rolePalettePages } from "./theme-browser-roles";
 
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
 const markup = `<main>
   <p id="root" class="${probe}">HTML context</p>
-  <section id="outer" data-css-theme="forest" data-css-mode="light" class="${probe}">
+  <section id="outer" data-css-primary="forest" data-css-mode="light" class="${probe}">
     <p id="plain" class="${probe}">Ordinary descendant</p>
     <p id="point" class="app ${probe}">Declaration point</p>
     <article id="legacy-context" data-theme="desert" data-mode="single" class="${probe}"><p id="legacy-child" class="${probe}">Third-party context</p></article>
-    <article id="coexisting-context" data-theme="forest" data-mode="dark" data-css-theme="desert" data-css-mode="light" class="${probe}">Independent namespaces</article>
-    <article id="theme" data-css-theme="desert" class="${probe}"><p id="theme-child" class="${probe}">Theme region</p></article>
+    <article id="coexisting-context" data-theme="forest" data-mode="dark" data-css-primary="desert" data-css-mode="light" class="${probe}">Independent namespaces</article>
+    <article id="theme" data-css-primary="desert" class="${probe}"><p id="theme-child" class="${probe}">Theme region</p></article>
     <article id="mode" data-css-mode="light" class="app ${probe}">Mode region</article>
-    <article id="both" data-css-theme="desert" data-css-mode="light" class="${probe}"><p id="both-child" class="${probe}">Both</p></article>
-    <p id="neutral-theme" data-css-theme="" class="${probe}">Neutral theme</p>
+    <article id="both" data-css-primary="desert" data-css-mode="light" class="${probe}"><p id="both-child" class="${probe}">Both</p></article>
+    <p id="neutral-theme" data-css-primary="" class="${probe}">Neutral theme</p>
     <p id="neutral-mode" data-css-mode="" class="${probe}">Neutral mode</p>
-    <p id="unknown-theme" data-css-theme="missing" class="${probe}">Unknown theme</p>
+    <p id="unknown-theme" data-css-primary="missing" class="${probe}">Unknown theme</p>
     <p id="unknown-mode" data-css-mode="missing" class="${probe}">Unknown mode</p>
     <p id="alias" class="night ${probe}">Alias</p>
     <p id="ambiguous" class="night day ${probe}">Ambiguous alias</p>
@@ -48,7 +51,7 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   for (const id of ["outer", "plain", "point"]) pair(id, "rgb(0, 128, 0)", "0.8");
   for (const id of ["legacy-context", "legacy-child"]) pair(id, "rgb(0, 128, 0)", "0.8");
   pair("coexisting-context", "rgb(0, 0, 0)", "0.8");
-  element("coexisting-context").removeAttribute("data-css-theme");
+  element("coexisting-context").removeAttribute("data-css-primary");
   element("coexisting-context").removeAttribute("data-css-mode");
   pair("coexisting-context", "rgb(0, 128, 0)", "0.8");
   for (const value of ["dark", "", "light"]) {
@@ -61,8 +64,8 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   for (const id of ["both", "both-child"]) pair(id, "rgb(0, 0, 0)", "0.8");
   for (const id of ["neutral-mode", "unknown-mode"]) pair(id, "rgb(0, 0, 255)", "1");
   if (variables) {
-    check("missing outer-only variable uses consumer fallback", style("theme").outlineColor, "rgb(255, 0, 0)");
-    check("declaration point keeps outer-only variable", style("point").outlineColor, "rgb(255, 165, 0)");
+    check("semantic alias rebinds at a new role region", style("theme").outlineColor, "rgb(255, 255, 255)");
+    check("declaration point rebinds its semantic alias", style("point").outlineColor, "rgb(0, 128, 0)");
     check("mode-only region resets non-color scale", style("mode").getPropertyValue("--radius-md").trim(), "4px");
   }
   check("child target can be its own region", style("target").backgroundColor, "rgb(7, 8, 9)");
@@ -94,29 +97,29 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   }
   document.documentElement.setAttribute("data-css-mode", "light");
   pair("theme-child", "rgb(0, 0, 0)", "0.8");
-  document.documentElement.setAttribute("data-css-theme", "forest");
+  document.documentElement.setAttribute("data-css-primary", "forest");
   pair("mode", "rgb(0, 128, 0)", "0.8");
-  document.documentElement.setAttribute("data-css-theme", "ocean");
+  document.documentElement.setAttribute("data-css-primary", "ocean");
   document.documentElement.setAttribute("data-css-mode", "dark");
   element("both").removeAttribute("data-css-mode");
   pair("both-child", "rgb(255, 255, 255)", "0.2");
-  element("both").removeAttribute("data-css-theme");
+  element("both").removeAttribute("data-css-primary");
   pair("both-child", "rgb(0, 128, 0)", "0.8");
   element("outer").setAttribute("data-css-mode", "dark");
   pair("point", "rgb(255, 192, 203)", "0.2");
   pair("theme-child", "rgb(255, 255, 255)", "0.2");
 
   // Value changes must refresh both ordinary descendants and declaration points.
-  element("outer").setAttribute("data-css-theme", "ocean");
+  element("outer").setAttribute("data-css-primary", "ocean");
   pair("point", "rgb(0, 255, 255)", "0.2");
   pair("plain", "rgb(0, 255, 255)", "0.2");
   pair("theme-child", "rgb(255, 255, 255)", "0.2");
-  element("outer").setAttribute("data-css-theme", "forest");
-  element("theme").setAttribute("data-css-theme", "forest");
+  element("outer").setAttribute("data-css-primary", "forest");
+  element("theme").setAttribute("data-css-primary", "forest");
   pair("theme-child", "rgb(255, 192, 203)", "0.2");
-  element("theme").setAttribute("data-css-theme", "missing");
+  element("theme").setAttribute("data-css-primary", "missing");
   pair("theme-child", "rgb(255, 255, 255)", "0.2");
-  element("theme").setAttribute("data-css-theme", "desert");
+  element("theme").setAttribute("data-css-primary", "desert");
 
   if (aliases) {
     element("outer").removeAttribute("data-css-mode");
@@ -150,12 +153,12 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   root.setAttribute("data-theme", "forest");
   root.setAttribute("data-mode", "light");
   pair("root", "rgb(0, 255, 255)", "0.2");
-  root.removeAttribute("data-css-theme");
+  root.removeAttribute("data-css-primary");
   root.removeAttribute("data-css-mode");
   pair("root", "rgb(0, 0, 0)", "1");
   root.setAttribute("data-mode", "dark");
   pair("root", "rgb(0, 0, 0)", "1");
-  root.setAttribute("data-css-theme", "ocean");
+  root.setAttribute("data-css-primary", "ocean");
   root.setAttribute("data-css-mode", "dark");
   root.removeAttribute("data-theme");
   root.removeAttribute("data-mode");
@@ -165,19 +168,18 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   return report;
 }
 
+const palette = (value: string) => Object.fromEntries(COLOR_STEPS.map((step) => [step, value]));
 const theme: Theme = {
-  semanticColors: { primary: "black" },
-  radius: { md: "1px" },
-  modes: { dark: { semanticColors: { primary: "white" } } },
-  themes: {
-    ocean: { semanticColors: { primary: "blue" }, radius: { md: "4px" }, modes: { dark: { semanticColors: { primary: "cyan" } } } },
-    forest: { semanticColors: { primary: "green", only: "orange" }, radius: { md: "8px" }, modes: { dark: { semanticColors: { primary: "pink" } } } },
-    desert: { radius: { md: "9px" } },
-  },
+  colors: { primary: palette("black"), ocean: palette("blue"), forest: palette("green"), desert: palette("black") },
+  rolePalettes: { primary: ["ocean", "forest", "desert"] },
+  semanticColors: { primary: "var(--color-primary-900)", only: "var(--color-primary-150)" },
+  radius: { md: "4px" },
+  modes: { dark: { colors: { primary: palette("white"), ocean: palette("cyan"), forest: palette("pink"), desert: palette("white") } } },
   preflightRoot: [":root", ".app"],
 };
 const pages = await literalNamePages();
-for (const [path, html] of await defaultScalePages()) pages.set(path, html);
+pages.set("/contrast", await contrastPage());
+for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages())]) pages.set(path, html);
 for (const [path, preflight, aliases, minify] of [
   ["/", true, true, false],
   ["/on-demand", "on-demand", true, false],
@@ -199,7 +201,7 @@ for (const [path, preflight, aliases, minify] of [
   const variables = !!preflight && path !== "/generation-no-preflight";
   pages.set(
     path,
-    `<!doctype html><html data-css-theme="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS region assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
+    `<!doctype html><html data-css-primary="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS region assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
   );
 }
 const server = Bun.serve({

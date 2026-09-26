@@ -206,7 +206,7 @@ describe("@teacss/bun plugin", () => {
     mkdirSync(join(projectRoot, "build"), { recursive: true });
     mkdirSync(join(projectRoot, "storybook-static"), { recursive: true });
     writeFileSync(join(projectRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
-    writeFileSync(join(projectRoot, "index.css"), '@preset "@teacss/preset-standard";\n@source "./node_modules/fixture/**/*.html";\n@source "./dist/**/*.html";\n@source "./build/**/*.html";\n@source "./storybook-static/**/*.html";\n@teacss;\n');
+    writeFileSync(join(projectRoot, "index.css"), '@presets "@teacss/preset-standard";\n@source "./node_modules/fixture/**/*.html";\n@source "./dist/**/*.html";\n@source "./build/**/*.html";\n@source "./storybook-static/**/*.html";\n@teacss;\n');
     writeFileSync(join(projectRoot, "node_modules", "fixture", "content.html"), '<div class="p:1"></div>\n');
     writeFileSync(join(projectRoot, "dist", "content.html"), '<div class="m:2"></div>\n');
     writeFileSync(join(projectRoot, "build", "content.html"), '<div class="d:grid"></div>\n');
@@ -263,7 +263,7 @@ describe("@teacss/bun plugin", () => {
     mkdirSync(join(projectRoot, "content"), { recursive: true });
     writeFileSync(join(projectRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
     const configEntry = join(configRoot, "entry.pcss");
-    writeFileSync(configEntry, '@preset "@teacss/preset-standard";\n@source "./content/*.html";\n@teacss;\n');
+    writeFileSync(configEntry, '@presets "@teacss/preset-standard";\n@source "./content/*.html";\n@teacss;\n');
     writeFileSync(join(configRoot, "content", "nested.html"), '<div class="p:4"></div>\n');
     writeFileSync(join(projectRoot, "content", "root.html"), '<div class="m:2"></div>\n');
 
@@ -289,14 +289,14 @@ describe("@teacss/bun plugin", () => {
     const entry = join(configRoot, "index.css");
     writeFileSync(join(configRoot, "App.tsx"), 'export default () => <div class="bg-color:brand-500" />;');
     writeFileSync(join(configRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
-    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+    writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
     const plugin = pluginTeacss();
 
     try {
       const first = await Bun.build({ entrypoints: [join(configRoot, "entry.ts")], root: configRoot, plugins: [plugin] });
       expect(hasBrandColor(await cssFrom(first), "#111")).toEqual(true);
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+      writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
       const second = await Bun.build({ entrypoints: [join(configRoot, "entry.ts")], root: configRoot, plugins: [plugin] });
       const css = await cssFrom(second);
 
@@ -313,9 +313,9 @@ describe("@teacss/bun plugin", () => {
     const rootA = mkdtempSync(join(base, "concurrent-a-"));
     const rootB = mkdtempSync(join(base, "concurrent-b-"));
     writeFileSync(join(rootA, "App.tsx"), '<div class="bg-color:brand-500" />\n');
-    writeFileSync(join(rootA, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+    writeFileSync(join(rootA, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
     writeFileSync(join(rootB, "App.tsx"), '<div class="bg-color:brand-500" />\n');
-    writeFileSync(join(rootB, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+    writeFileSync(join(rootB, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
     const plugin = pluginTeacss();
     const buildA = pluginHarness(rootA);
     const buildB = pluginHarness(rootB);
@@ -341,7 +341,7 @@ describe("@teacss/bun plugin", () => {
     const rebuildRoot = mkdtempSync(join(base, "config-rebuild-"));
     const entry = join(rebuildRoot, "index.css");
     writeFileSync(join(rebuildRoot, "App.tsx"), '<div class="bg-color:brand-500" />\n');
-    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+    writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
     const plugin = pluginTeacss();
     const build = pluginHarness(rebuildRoot);
 
@@ -351,7 +351,7 @@ describe("@teacss/bun plugin", () => {
       const first = await build.loadVirtual();
       expect(hasBrandColor(first, "#111")).toEqual(true);
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
+      writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n');
       await build.start();
       const second = await build.loadVirtual();
 
@@ -617,7 +617,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
     const missingPreset = join(watchRoot, "missing.mjs");
     writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
     writeFileSync(join(watchRoot, "content.html"), '<div class="brand:rule"></div>\n');
-    writeFileSync(entry, '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./missing.mjs";\n@source "./content.html";\n@teacss;\n');
 
     const successful = fakeBuildOutput(true);
     let buildCalls = 0;
@@ -1093,7 +1093,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
     writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
     writeFileSync(join(firstDirectory, "content.tsx"), '<div class="p:4" />\n');
     writeFileSync(join(secondDirectory, "content.tsx"), '<div class="m:2" />\n');
-    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./first/**/*.tsx";\n@teacss;\n');
+    writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./first/**/*.tsx";\n@teacss;\n');
 
     const session = await watchTeacssBuild(
       {
@@ -1107,7 +1107,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
     try {
       expect((await cssFrom(requireBuildResult(session))).includes("padding:")).toEqual(true);
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./second/**/*.tsx";\n@teacss;\n');
+      writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./second/**/*.tsx";\n@teacss;\n');
       await waitForBuildVersion(session, 2);
       expect((await cssFrom(requireBuildResult(session))).includes("margin:")).toEqual(true);
 
@@ -1148,7 +1148,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
       const stableVersion = session.version;
       expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(false);
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
+      writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
       await waitForBuildVersion(session, stableVersion + 1);
 
       expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(true);
@@ -1179,7 +1179,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
       const stableVersion = session.version;
       expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(false);
 
-      writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
+      writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./content.html";\n@teacss;\n');
       await waitForBuildVersion(session, stableVersion + 1);
 
       expect((await cssFrom(requireBuildResult(session))).includes(".p\\:4")).toEqual(true);
@@ -1199,7 +1199,7 @@ describe("@teacss/bun watchTeacssBuild", () => {
     mkdirSync(sourceDirectory, { recursive: true });
     writeFileSync(join(watchRoot, "entry.ts"), 'import "virtual:teacss.css";\n');
     writeFileSync(source, '<div class="p:4"></div>\n');
-    writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./node_modules/fixture/**/*.html";\n@teacss;\n');
+    writeFileSync(entry, '@presets "@teacss/preset-standard";\n@source "./node_modules/fixture/**/*.html";\n@teacss;\n');
 
     const session = await watchTeacssBuild(
       {
@@ -1232,12 +1232,12 @@ describe("@teacss/bun watchTeacssBuild", () => {
     const entry = join(watchRoot, "index.css");
     const buildEntry = join(watchRoot, "entry.ts");
     const missingPreset = join(watchRoot, "missing.mjs");
-    const failedEntryContents = '@preset "./missing.mjs";\n@source "./content.html";\n@teacss;\n';
+    const failedEntryContents = '@presets "./missing.mjs";\n@source "./content.html";\n@teacss;\n';
     const recoveredPresetContents = 'export default { name: "recovered", rules: [["brand:rule", { color: "blue" }]] };\n';
     writeFileSync(buildEntry, 'import "virtual:teacss.css";\n');
     writeFileSync(join(watchRoot, "content.html"), '<div class="brand:rule"></div>\n');
     writeFileSync(join(watchRoot, "initial.mjs"), 'export default { name: "initial", rules: [["brand:rule", { color: "red" }]] };\n');
-    writeFileSync(entry, '@preset "./initial.mjs";\n@source "./content.html";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./initial.mjs";\n@source "./content.html";\n@teacss;\n');
 
     const session = await watchTeacssBuild(
       {

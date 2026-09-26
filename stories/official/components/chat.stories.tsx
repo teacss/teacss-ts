@@ -1,8 +1,8 @@
 import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const INCOMING = "bg-color:$color-muted text-color:$color-foreground";
-const OUTGOING = "bg-color:$color-primary text-color:$color-primary-foreground";
+const INCOMING = "bg-color:$color-neutral-background text-color:$color-foreground";
+const OUTGOING = "bg-color:$color-primary-solid text-color:$color-primary-solid-foreground";
 
 /** A data URI rather than a network image, so a specimen renders offline. */
 function portraitDataUri(hue: number): string {

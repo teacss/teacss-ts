@@ -220,7 +220,7 @@ const responsiveExampleGroups = [
             <HighlightedCode
               language="css"
               code={`/* index.css */
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 

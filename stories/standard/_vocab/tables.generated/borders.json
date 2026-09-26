@@ -3991,6 +3991,294 @@
       "css": "border-color:var(--color-orange-950);"
     },
     {
+      "class": "border-color:primary-100",
+      "css": "border-color:var(--color-primary-100);"
+    },
+    {
+      "class": "border-color:primary-150",
+      "css": "border-color:var(--color-primary-150);"
+    },
+    {
+      "class": "border-color:primary-200",
+      "css": "border-color:var(--color-primary-200);"
+    },
+    {
+      "class": "border-color:primary-300",
+      "css": "border-color:var(--color-primary-300);"
+    },
+    {
+      "class": "border-color:primary-400",
+      "css": "border-color:var(--color-primary-400);"
+    },
+    {
+      "class": "border-color:primary-500",
+      "css": "border-color:var(--color-primary-500);"
+    },
+    {
+      "class": "border-color:primary-600",
+      "css": "border-color:var(--color-primary-600);"
+    },
+    {
+      "class": "border-color:primary-700",
+      "css": "border-color:var(--color-primary-700);"
+    },
+    {
+      "class": "border-color:primary-800",
+      "css": "border-color:var(--color-primary-800);"
+    },
+    {
+      "class": "border-color:primary-850",
+      "css": "border-color:var(--color-primary-850);"
+    },
+    {
+      "class": "border-color:primary-900",
+      "css": "border-color:var(--color-primary-900);"
+    },
+    {
+      "class": "border-color:primary-950",
+      "css": "border-color:var(--color-primary-950);"
+    },
+    {
+      "class": "border-color:neutral-100",
+      "css": "border-color:var(--color-neutral-100);"
+    },
+    {
+      "class": "border-color:neutral-150",
+      "css": "border-color:var(--color-neutral-150);"
+    },
+    {
+      "class": "border-color:neutral-200",
+      "css": "border-color:var(--color-neutral-200);"
+    },
+    {
+      "class": "border-color:neutral-300",
+      "css": "border-color:var(--color-neutral-300);"
+    },
+    {
+      "class": "border-color:neutral-400",
+      "css": "border-color:var(--color-neutral-400);"
+    },
+    {
+      "class": "border-color:neutral-500",
+      "css": "border-color:var(--color-neutral-500);"
+    },
+    {
+      "class": "border-color:neutral-600",
+      "css": "border-color:var(--color-neutral-600);"
+    },
+    {
+      "class": "border-color:neutral-700",
+      "css": "border-color:var(--color-neutral-700);"
+    },
+    {
+      "class": "border-color:neutral-800",
+      "css": "border-color:var(--color-neutral-800);"
+    },
+    {
+      "class": "border-color:neutral-850",
+      "css": "border-color:var(--color-neutral-850);"
+    },
+    {
+      "class": "border-color:neutral-900",
+      "css": "border-color:var(--color-neutral-900);"
+    },
+    {
+      "class": "border-color:neutral-950",
+      "css": "border-color:var(--color-neutral-950);"
+    },
+    {
+      "class": "border-color:success-100",
+      "css": "border-color:var(--color-success-100);"
+    },
+    {
+      "class": "border-color:success-150",
+      "css": "border-color:var(--color-success-150);"
+    },
+    {
+      "class": "border-color:success-200",
+      "css": "border-color:var(--color-success-200);"
+    },
+    {
+      "class": "border-color:success-300",
+      "css": "border-color:var(--color-success-300);"
+    },
+    {
+      "class": "border-color:success-400",
+      "css": "border-color:var(--color-success-400);"
+    },
+    {
+      "class": "border-color:success-500",
+      "css": "border-color:var(--color-success-500);"
+    },
+    {
+      "class": "border-color:success-600",
+      "css": "border-color:var(--color-success-600);"
+    },
+    {
+      "class": "border-color:success-700",
+      "css": "border-color:var(--color-success-700);"
+    },
+    {
+      "class": "border-color:success-800",
+      "css": "border-color:var(--color-success-800);"
+    },
+    {
+      "class": "border-color:success-850",
+      "css": "border-color:var(--color-success-850);"
+    },
+    {
+      "class": "border-color:success-900",
+      "css": "border-color:var(--color-success-900);"
+    },
+    {
+      "class": "border-color:success-950",
+      "css": "border-color:var(--color-success-950);"
+    },
+    {
+      "class": "border-color:warning-100",
+      "css": "border-color:var(--color-warning-100);"
+    },
+    {
+      "class": "border-color:warning-150",
+      "css": "border-color:var(--color-warning-150);"
+    },
+    {
+      "class": "border-color:warning-200",
+      "css": "border-color:var(--color-warning-200);"
+    },
+    {
+      "class": "border-color:warning-300",
+      "css": "border-color:var(--color-warning-300);"
+    },
+    {
+      "class": "border-color:warning-400",
+      "css": "border-color:var(--color-warning-400);"
+    },
+    {
+      "class": "border-color:warning-500",
+      "css": "border-color:var(--color-warning-500);"
+    },
+    {
+      "class": "border-color:warning-600",
+      "css": "border-color:var(--color-warning-600);"
+    },
+    {
+      "class": "border-color:warning-700",
+      "css": "border-color:var(--color-warning-700);"
+    },
+    {
+      "class": "border-color:warning-800",
+      "css": "border-color:var(--color-warning-800);"
+    },
+    {
+      "class": "border-color:warning-850",
+      "css": "border-color:var(--color-warning-850);"
+    },
+    {
+      "class": "border-color:warning-900",
+      "css": "border-color:var(--color-warning-900);"
+    },
+    {
+      "class": "border-color:warning-950",
+      "css": "border-color:var(--color-warning-950);"
+    },
+    {
+      "class": "border-color:failure-100",
+      "css": "border-color:var(--color-failure-100);"
+    },
+    {
+      "class": "border-color:failure-150",
+      "css": "border-color:var(--color-failure-150);"
+    },
+    {
+      "class": "border-color:failure-200",
+      "css": "border-color:var(--color-failure-200);"
+    },
+    {
+      "class": "border-color:failure-300",
+      "css": "border-color:var(--color-failure-300);"
+    },
+    {
+      "class": "border-color:failure-400",
+      "css": "border-color:var(--color-failure-400);"
+    },
+    {
+      "class": "border-color:failure-500",
+      "css": "border-color:var(--color-failure-500);"
+    },
+    {
+      "class": "border-color:failure-600",
+      "css": "border-color:var(--color-failure-600);"
+    },
+    {
+      "class": "border-color:failure-700",
+      "css": "border-color:var(--color-failure-700);"
+    },
+    {
+      "class": "border-color:failure-800",
+      "css": "border-color:var(--color-failure-800);"
+    },
+    {
+      "class": "border-color:failure-850",
+      "css": "border-color:var(--color-failure-850);"
+    },
+    {
+      "class": "border-color:failure-900",
+      "css": "border-color:var(--color-failure-900);"
+    },
+    {
+      "class": "border-color:failure-950",
+      "css": "border-color:var(--color-failure-950);"
+    },
+    {
+      "class": "border-color:general-100",
+      "css": "border-color:var(--color-general-100);"
+    },
+    {
+      "class": "border-color:general-150",
+      "css": "border-color:var(--color-general-150);"
+    },
+    {
+      "class": "border-color:general-200",
+      "css": "border-color:var(--color-general-200);"
+    },
+    {
+      "class": "border-color:general-300",
+      "css": "border-color:var(--color-general-300);"
+    },
+    {
+      "class": "border-color:general-400",
+      "css": "border-color:var(--color-general-400);"
+    },
+    {
+      "class": "border-color:general-500",
+      "css": "border-color:var(--color-general-500);"
+    },
+    {
+      "class": "border-color:general-600",
+      "css": "border-color:var(--color-general-600);"
+    },
+    {
+      "class": "border-color:general-700",
+      "css": "border-color:var(--color-general-700);"
+    },
+    {
+      "class": "border-color:general-800",
+      "css": "border-color:var(--color-general-800);"
+    },
+    {
+      "class": "border-color:general-850",
+      "css": "border-color:var(--color-general-850);"
+    },
+    {
+      "class": "border-color:general-900",
+      "css": "border-color:var(--color-general-900);"
+    },
+    {
+      "class": "border-color:general-950",
+      "css": "border-color:var(--color-general-950);"
+    },
+    {
       "class": "border-color:transparent",
       "css": "border-color:transparent;"
     },

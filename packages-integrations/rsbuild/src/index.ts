@@ -36,7 +36,7 @@ function matches(pattern: RegExp, value: string): boolean {
 }
 
 function hasDirectiveSyntax(code: string): boolean {
-  return code.includes("@apply") || code.includes("--at-apply") || code.includes("@screen") || code.includes("theme(") || code.includes("icon(");
+  return /@(presets?|primary|neutral|success|warning|failure|general|custom|source|shortcut|safelist)\b/.test(code) || code.includes("@apply") || code.includes("--at-apply") || code.includes("@screen") || code.includes("theme(") || code.includes("icon(");
 }
 
 function addConfigDependency(source: string, addDependency: (file: string) => void, addMissingDependency: (file: string) => void, addContextDependency: (directory: string) => void) {
@@ -169,7 +169,7 @@ function sameSpecifiers(left: readonly string[], right: readonly string[]): bool
 }
 
 export interface GenerateEntryCssOptions {
-  /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
+  /** Entry file directory — base for `@presets` relative specifiers and `@source` globs. */
   base: string;
   /** Entry filename, when known, so local `@import` cycles include the root identity. */
   entryFile?: string;
@@ -185,7 +185,7 @@ export interface GenerateEntryCssOptions {
  * `@import`). Returns the final (unoptimized) CSS, the scanned files, and the
  * utility count. Optimization (lightningcss) is the caller's step.
  */
-export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; undeclared: string[]; hasPreset: boolean }> {
+export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; hasPreset: boolean }> {
   return generateEntryCssWithState(entryCss, options, await resolveEntryGenerator(entryCss, options.base, options.entryFile));
 }
 
@@ -200,7 +200,6 @@ interface EntryGeneratorSnapshot extends GeneratorSnapshot {
   scanBase?: string;
   hasPreset: boolean;
   unknown: string[];
-  undeclared: string[];
 }
 
 interface EntryRecoverySnapshot {
@@ -219,7 +218,7 @@ async function entrySourcePatterns(generator: TeacssGenerator): Promise<{ includ
   };
 }
 
-async function generateEntryCssWithState(entryCss: string, options: GenerateEntryCssOptions, state: EntryGeneratorSnapshot): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; undeclared: string[]; hasPreset: boolean }> {
+async function generateEntryCssWithState(entryCss: string, options: GenerateEntryCssOptions, state: EntryGeneratorSnapshot): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; hasPreset: boolean }> {
   const { spliceEntry } = await import("@teacss/directives");
   // Use the resolved graph: imported directives have already been rebased and
   // a recovered generator must keep the source configuration it resolved with.
@@ -231,7 +230,6 @@ async function generateEntryCssWithState(entryCss: string, options: GenerateEntr
     files,
     matched: result.matched.size,
     unknown: state.unknown,
-    undeclared: state.undeclared,
     hasPreset: state.hasPreset,
   };
 }
@@ -293,14 +291,13 @@ async function resolveGeneratorWithSources(options: TeacssGenerateOptions, loadC
 /** Build the generator for an entry from the current transform input, not a possibly stale file on disk. */
 async function resolveEntryGenerator(entryCss: string, base: string, entryFile?: string): Promise<EntryGeneratorSnapshot> {
   const [{ resolveEntryConfig }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
-  const { config, sources, unknown, undeclared } = await resolveEntryConfig(entryCss, base, entryFile);
+  const { config, sources, unknown } = await resolveEntryConfig(entryCss, base, entryFile);
   return {
     generator: await createGenerator(config),
     sources,
     unknown,
-    undeclared,
     hasPreset: Boolean(config.presets?.length),
-    hasEntryConfig: Boolean(config.presets?.length || config.content || config.shortcuts || Object.keys(config.theme ?? {}).length || unknown.length || undeclared.length),
+    hasEntryConfig: Boolean(config.presets?.length || config.content || config.shortcuts || Object.keys(config.theme ?? {}).length || unknown.length),
     safelist: (config.safelist ?? []).filter((token): token is string => typeof token === "string"),
   };
 }
@@ -382,13 +379,13 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         const applyCandidate = hasDirectives && matches(applyTest, path);
         if (!entryCandidate && !applyCandidate) return code;
 
-        const { parseEntry, scanTopLevelAtRules } = await import("@teacss/config");
+        const { parseEntry, scanTopLevelAtRules, diagnoseEntry } = await import("@teacss/config");
         const entry = entryCandidate ? parseEntry(code) : undefined;
         // Entry = the configured entry file carrying an exact, top-level
         // `@teacss;` placeholder outside comments, strings, and nested CSS.
         const isEntry = entry?.hasTeacss === true;
         if (!isEntry && !applyCandidate) return code;
-        const hasDirectEntryConfig = Boolean(entry && (entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0 || entry.shortcuts.length > 0));
+        const hasDirectEntryConfig = Boolean(entry && (diagnoseEntry(code).length || entry.rolePalettes || entry.presets.length > 0 || entry.sources.length > 0 || entry.custom.length > 0 || entry.shortcuts.length > 0));
         const hasImports = isEntry && scanTopLevelAtRules(code).some((rule) => rule.name === "import" && rule.terminator === ";");
         const hasEntryConfig = hasDirectEntryConfig || hasImports;
         const entryBase = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
@@ -488,7 +485,6 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let utilities: number;
         let files: string[];
         let unknown: string[] = [];
-        let undeclared: string[] = [];
         let hasPreset = true;
         let presetDependencies: string[] = [];
 
@@ -500,7 +496,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
           for (const source of (await entrySourcePatterns(state.generator)).includes) {
             addConfigDependency(sourceWatchTarget(scanBase, source), addDependency, addMissingDependency, addContextDependency);
           }
-          ({ css: replaced, files, matched: utilities, unknown, undeclared, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, contents: generateOptions.contents, readSources: makeReadSources(scanBase, generateOptions.ignore) }, state));
+          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCssWithState(working, { base: entryBase, contents: generateOptions.contents, readSources: makeReadSources(scanBase, generateOptions.ignore) }, state));
           try {
             resolvedPackagePresetDependencies = packagePresetDependencies(currentPackagePresetSpecifiers, entryBase);
           } catch (error) {
@@ -521,17 +517,12 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
           presetDependencies = activeGenerator.sources;
         }
 
-        // No implicit default preset: an entry with no `@preset` generates nothing.
+        // No implicit default preset: an entry with no `@presets` generates nothing.
         // Prompt the user to declare one rather than silently emitting empty CSS.
-        if (!hasPreset) api.logger.warn(`@teacss/rsbuild: ${resourcePath || "entry"} declares no @preset — no utilities generated. Add one, e.g. \`@preset "standard";\``);
+        if (!hasPreset) api.logger.warn(`@teacss/rsbuild: ${resourcePath || "entry"} declares no @presets — no utilities generated. Add one, e.g. \`@presets "standard";\``);
 
-        // @custom vars whose prefix matched no namespace (or an illegal color step)
-        // were emitted to :root but not registered — surface them at build time.
+        // Report @custom declarations rejected by namespace / color-step mapping.
         if (unknown.length) api.logger.warn(`@teacss/rsbuild: ${unknown.length} @custom var(s) not registered (unknown namespace / illegal color step): ${unknown.join(", ")}`);
-
-        // @custom theme vars overriding nothing the base theme declares were
-        // dropped — a theme variant can only override declared values.
-        if (undeclared.length) api.logger.warn(`@teacss/rsbuild: ${undeclared.length} @custom theme var(s) not registered (no declared base value): ${undeclared.join(", ")}`);
 
         // Watch the scanned content — editing any of it re-runs this transform.
         for (const file of files) addDependency(file);

@@ -63,7 +63,7 @@ describe("resolveEntryConfig — @import following", () => {
   test("does not parse the root entry again when an imported file points back to it", async () => {
     const dir = fixtureDir("teacss-import-root-cycle-");
     const entry = join(dir, "index.css");
-    const entryCss = '@import "./child.css";\n@preset "./preset.mjs";\n@teacss;';
+    const entryCss = '@import "./child.css";\n@presets "./preset.mjs";\n@teacss;';
     writeFileSync(entry, entryCss);
     writeFileSync(join(dir, "child.css"), '@import "./index.css";\n');
     writeFileSync(join(dir, "preset.mjs"), 'export default { name: "root-cycle" };\n');
@@ -120,20 +120,20 @@ describe("resolveEntryConfig — @import following", () => {
     expect(config.content?.filesystem).toEqual(["./styles/content/**/*.html", "./styles/spaced/**/*.html", "!./styles/content/**/*.draft.html"]);
   });
 
-  test("keeps a bare @preset specifier a package name", async () => {
+  test("keeps a bare @presets specifier a package name", async () => {
     const dir = fixtureDir("teacss-import-preset-bare-");
     mkdirSync(join(dir, "styles"));
-    writeFileSync(join(dir, "styles", "presets.css"), '@preset "@teacss/preset-standard";\n');
+    writeFileSync(join(dir, "styles", "presets.css"), '@presets "@teacss/preset-standard";\n');
     const { config } = await resolveEntryConfig(`@import "./styles/presets.css";\n@teacss;`, dir);
 
     expect(config.presets?.length).toBe(1);
   });
 
-  test("rebases a relative @preset specifier declared in an imported subdirectory file", async () => {
+  test("rebases a relative @presets specifier declared in an imported subdirectory file", async () => {
     const dir = fixtureDir("teacss-import-preset-");
     mkdirSync(join(dir, "styles"));
     writeFileSync(join(dir, "styles", "preset.mjs"), 'export default { name: "imported-local-preset" };\n');
-    writeFileSync(join(dir, "styles", "presets.css"), '@preset "./preset.mjs";\n');
+    writeFileSync(join(dir, "styles", "presets.css"), '@presets "./preset.mjs";\n');
     const { config, sources } = await resolveEntryConfig(`@import "./styles/presets.css";\n@teacss;`, dir);
 
     expect(config.presets?.length).toBe(1);
@@ -144,7 +144,7 @@ describe("resolveEntryConfig — @import following", () => {
   test("registers @custom and @safelist from imported files", async () => {
     const dir = fixtureDir("teacss-import-custom-");
     writeFileSync(join(dir, "theme.css"), '@custom { --color-brand-500: #0f766e; }\n@safelist "p:8@hover";\n');
-    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@import "./theme.css";\n@teacss;`, dir);
+    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@import "./theme.css";\n@teacss;`, dir);
 
     expect((config.theme as any).colors.brand["500"]).toBe("#0f766e");
     expect(config.safelist).toEqual(["p:8@hover"]);
@@ -162,7 +162,7 @@ describe("resolveEntryConfig — @import following", () => {
     const { createGenerator } = await import("@teacss/core");
     const dir = fixtureDir("teacss-import-e2e-");
     writeFileSync(join(dir, "shortcuts.css"), '@shortcut card-surface "p:4 rd:2x";\n');
-    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@import "./shortcuts.css";\n@teacss;`, dir);
+    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@import "./shortcuts.css";\n@teacss;`, dir);
     const generator = await createGenerator(config);
     const result = await generator.generate("card-surface", { preflights: false, minify: true });
 
@@ -170,4 +170,18 @@ describe("resolveEntryConfig — @import following", () => {
     expect(result.css).toContain("card-surface");
     expect(result.css).toContain("padding");
   });
+});
+
+test("imported preset lists rebase every literal module and preserve order", async () => {
+  const dir = fixtureDir("teacss-preset-list-");
+  mkdirSync(join(dir, "nested"));
+  writeFileSync(join(dir, "nested", "My Preset.mjs"), 'export default {name:"one"};');
+  writeFileSync(join(dir, "two.mjs"), 'export default {name:"two"};');
+  writeFileSync(join(dir, "nested", "entry.css"), '@presets "./My Preset.mjs,../two.mjs,standard"; @primary "red";');
+  const { config } = await resolveEntryConfig('@import "./nested/entry.css"; @primary "blue,red";', dir);
+  expect(config.presets!.map((preset: any) => preset.name)).toEqual(["one", "two", "@teacss/preset-standard"]);
+  expect((config.theme as any).rolePalettes.primary).toEqual(["blue", "red"]);
+  mkdirSync(join(dir, "comma,path"));
+  writeFileSync(join(dir, "comma,path", "entry.css"), '@presets "./preset.mjs";');
+  await expect(resolveEntryConfig('@import "./comma,path/entry.css";', dir)).rejects.toThrow("comma");
 });

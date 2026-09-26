@@ -2,7 +2,7 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import { SearchIcon } from "lucide-react";
 import preview from "#.storybook/preview";
 
-const ERROR = "text-color:$color-destructive-foreground";
+const ERROR = "text-color:$color-failure-foreground";
 const START_ADDON = "input-affix input-affix--block-start@!sm input-affix--inline-start@sm";
 const END_ADDON = "input-affix input-affix--block-end@!sm input-affix--inline-end@sm";
 const rows = [
@@ -101,7 +101,7 @@ const rows = [
           <label className={`field-label ${tone.text}`} htmlFor="field-bad">
             Email
           </label>
-          <input aria-describedby="field-bad-error" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:$color-destructive`} defaultValue="not-an-email" id="field-bad" name="email" spellCheck={false} type="email" />
+          <input aria-describedby="field-bad-error" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:$color-failure`} defaultValue="not-an-email" id="field-bad" name="email" spellCheck={false} type="email" />
           <p className={`field-hint ${ERROR}`} id="field-bad-error">
             Enter a valid email address.
           </p>
@@ -144,7 +144,7 @@ const rows = [
             <label className={`field-label ${tone.text}`} htmlFor="field-invalid">
               Email
             </label>
-            <input aria-describedby="field-invalid-error field-invalid-hint" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:$color-destructive`} defaultValue="not-an-email" id="field-invalid" name="email" spellCheck={false} type="email" />
+            <input aria-describedby="field-invalid-error field-invalid-hint" aria-invalid="true" autoComplete="email" className={`input ${tone.input} border-color:$color-failure`} defaultValue="not-an-email" id="field-invalid" name="email" spellCheck={false} type="email" />
             <p className={`field-error ${ERROR}`} id="field-invalid-error">
               Enter a valid email address.
             </p>

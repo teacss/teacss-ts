@@ -5,7 +5,7 @@ const here = import.meta.dir;
 const PRESET = "standard";
 
 const ENTRY = `
-@preset "${PRESET}";
+@presets "${PRESET}";
 @custom {
   --color-brand-500: #0f766e;
   --spacing: 0.5rem;
@@ -33,26 +33,26 @@ describe("generateEntry (e2e)", () => {
     expect(layers).toContain("--spacing:0.5rem");
   });
 
-  test("no @preset → no implicit default; nothing generated, hasPreset:false", async () => {
+  test("no @presets → no implicit default; nothing generated, hasPreset:false", async () => {
     const { matched, hasPreset } = await generateEntry(`@teacss;`, { base: here, contents: ["flex"] });
     expect(hasPreset).toBe(false); // entry declared no preset — caller warns
     expect(matched).toBe(0); // no preset → `flex` resolves to nothing
   });
 
   test("@recipe is no longer compiled into a named class", async () => {
-    const entry = `@preset "${PRESET}";\n@recipe btn { @apply d:inline-flex p:4 rd:2x; }\n@teacss;`;
+    const entry = `@presets "${PRESET}";\n@recipe btn { @apply d:inline-flex p:4 rd:2x; }\n@teacss;`;
     const { layers, matched } = await generateEntry(entry, { base: here, contents: [`<button class="btn">`] });
     expect(layers).not.toContain(".btn");
     expect(matched).toBe(0);
   });
 
   test("unknown @custom var → reported, not registered", async () => {
-    const { unknown } = await generateEntry(`@preset "${PRESET}"; @custom { --totally-random: 1 } @teacss;`, { base: here, contents: [] });
+    const { unknown } = await generateEntry(`@presets "${PRESET}"; @custom { --totally-random: 1 } @teacss;`, { base: here, contents: [] });
     expect(unknown).toEqual(["--totally-random"]);
   });
 
   test("passes scanned file ids to custom extractors", async () => {
-    const entry = '@preset "./__fixtures__/id-extractor-preset.ts";\n@teacss;';
+    const entry = '@presets "./__fixtures__/id-extractor-preset.ts";\n@teacss;';
     const readSources = async () => ({ files: ["/content/component.tea"], sources: [""] });
 
     const { layers } = await generateEntry(entry, { base: here, readSources });

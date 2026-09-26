@@ -3,7 +3,7 @@ import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef, useState } fro
 import preview from "#.storybook/preview";
 
 const ACTIVE = "text-color:$color-foreground border-b-width:2 border-color:$color-primary";
-const PANEL = "border-width:1 border-color:$color-border bg-color:$color-card text-color:$color-card-foreground m-t:3 overflow-wrap:anywhere p:2@!sm";
+const PANEL = "border-width:1 border-color:$color-border bg-color:$color-background text-color:$color-foreground m-t:3 overflow-wrap:anywhere p:2@!sm";
 const LIST = "tab-list border-width:1 border-color:$color-border";
 const STATE_TAB = "max-w:100% white-space:normal overflow-wrap:anywhere";
 

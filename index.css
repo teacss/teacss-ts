@@ -1,6 +1,11 @@
-/* TeaCSS entry — @preset / @source / @teacss are TeaCSS directives, consumed by the @teacss/rsbuild plugin (excluded from biome in biome.json). */
-@preset "standard";
-@preset "official";
+/* TeaCSS entry — @presets / @source / @teacss are TeaCSS directives, consumed by the @teacss/rsbuild plugin (excluded from biome in biome.json). */
+@presets "standard,official";
+@primary "gold,red,blue";
+@neutral "sage,gray,slate";
+@success "jade,green";
+@warning "amber,yellow";
+@failure "red,ruby";
+@general "blue,cyan";
 @shortcut story-visually-hidden "pos:absolute w:1px h:1px p:0 m:-1px overflow:hidden clip-path:[inset(50%)] white-space:nowrap border-width:0";
 @source "./stories/**/*.{js,ts,jsx,tsx}";
 @source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";
@@ -17,12 +22,10 @@
 :root[data-css-mode="light"],
 [data-css-mode="light"] {
   color-scheme: light;
-  --color-background: #ffffff;
-  --color-foreground: #18181b;
-  --teacss-accent: var(--color-teal-900, oklch(53% 0.124 179.04));
-  --teacss-accent-hover: var(--color-teal-950, oklch(32.7% 0.05 185.019));
-  --teacss-accent-on-dark: oklch(0.789 0.147 175.659);
-  --teacss-accent-soft: var(--color-teal-100, oklch(99.4% 0.005 177.549));
+  --teacss-accent: var(--color-primary);
+  --teacss-accent-hover: var(--color-primary-foreground);
+  --teacss-accent-on-dark: var(--color-primary-900);
+  --teacss-accent-soft: var(--color-primary-background);
   --code-attribute-color: #0f766e;
   --code-comment-color: color-mix(in oklab, currentColor 52%, transparent);
   --code-condition-color: #b45309;
@@ -41,12 +44,10 @@
 :root[data-css-mode="dark"],
 [data-css-mode="dark"] {
   color-scheme: dark;
-  --color-background: #0a0a0b;
-  --color-foreground: #ededee;
-  --teacss-accent: var(--color-teal-900, oklch(0.789 0.147 175.659));
-  --teacss-accent-hover: var(--color-teal-950, oklch(0.905 0.072 175.256));
-  --teacss-accent-on-dark: var(--color-teal-900, oklch(0.789 0.147 175.659));
-  --teacss-accent-soft: var(--color-teal-200, oklch(0.274 0.038 186.349));
+  --teacss-accent: var(--color-primary);
+  --teacss-accent-hover: var(--color-primary-foreground);
+  --teacss-accent-on-dark: var(--color-primary-900);
+  --teacss-accent-soft: var(--color-primary-background);
   --code-attribute-color: #ffd479;
   --code-comment-color: #a9a4ad;
   --code-condition-color: #ffb86c;
@@ -66,20 +67,6 @@ html,
 body,
 #storybook-root {
   min-height: 100%;
-}
-
-/* Storybook brand overrides; all remaining design roles come from Official. */
-:root,
-[data-css-mode="light"],
-[data-css-mode="dark"] {
-  --color-primary: var(--teacss-accent);
-  --color-accent: var(--teacss-accent-soft);
-}
-
-/* Input outlines are interaction boundaries, not decorative separators. */
-:root[data-css-mode="dark"],
-[data-css-mode="dark"] {
-  --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));
 }
 
 html,

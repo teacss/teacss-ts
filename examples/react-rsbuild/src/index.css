@@ -1,4 +1,4 @@
-@preset "standard";
+@presets "standard";
 
 @source "./**/*.{ts,tsx}";
 

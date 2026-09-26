@@ -5,13 +5,13 @@ import { createTester } from "./tester";
 const testerPromise = createTester({
   config: {
     presets: [presetStandard()],
-    theme: { themes: { ocean: { colors: { brand: { "500": "#0e7490" } } } } },
+    theme: { rolePalettes: { primary: ["blue"] } },
   },
   generate: { minify: true },
 });
 
 describe("retired theme class activator", () => {
-  it("leaves declared theme classes unmatched without an indicator", async () => {
+  it("leaves old theme classes unmatched with role palettes configured", async () => {
     const result = await (await testerPromise).generate(["theme-ocean"]);
     expect(result.matched.has("theme-ocean")).toEqual(false);
     expect(result.getLayer("utilities")).toEqual("");
@@ -22,7 +22,7 @@ describe("retired theme class activator", () => {
     expect(result.matched.has("theme-forest")).toEqual(false);
   });
 
-  it("stays unmatched when no themes are declared at all", async () => {
+  it("stays unmatched without role palettes", async () => {
     const bare = await createTester({ config: { presets: [presetStandard()] }, generate: { minify: true } });
     const result = await bare.generate(["theme-ocean"]);
     expect(result.matched.has("theme-ocean")).toEqual(false);

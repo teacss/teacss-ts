@@ -6,8 +6,7 @@ Official provides component structure and semantic colors. Enable Standard
 alongside it for utilities, scales, and preflight:
 
 ```css
-@preset "standard";
-@preset "official";
+@presets "standard,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -31,10 +30,13 @@ Install the complete preset: copying `shortcuts` alone loses required prose rule
   `step-group step-group--vertical@md`. Ordinary utilities override these
   static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
   and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
-- Official adds semantic color variables through Standard preflight, not metric
-  scales. Use `$` utilities. Neutral roles `--color-neutral` /
-  `--color-neutral-foreground` use steps 300/950 from gray (default), mauve,
-  slate, sage, olive, or sand.
+- Official owns 40 semantic defaults, built from Standard's six role scales.
+  Primary defaults to gold and neutral to sage. Panels use
+  `$color-neutral-background` / `$color-neutral-foreground`; solid buttons use
+  `$color-primary-solid` / `$color-primary-solid-foreground`. `$color-primary`
+  is emphasized text. Statuses are success, warning, failure and general.
+  Configure available schemes with `@primary "red,blue"` and select using
+  `data-css-primary="red"`; application `@custom` can override individual semantics.
 
 ### Required structure
 
@@ -174,7 +176,7 @@ typography, and text wrapping.
 
 ## Icons
 
-Add `@preset "icons";` to enable bundled offline collections `brands`
+Add `@presets "icons";` to enable bundled offline collections `brands`
 (Boxicons Brands), `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins).
 Other collections need `presetIcons({ collections })` data.
 

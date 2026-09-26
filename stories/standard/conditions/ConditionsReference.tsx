@@ -36,7 +36,7 @@ const learningHeaderClassName = "d:grid grid-columns:[auto_minmax(0,1fr)] gap:3x
 const learningNumberClassName =
   "d:inline-flex align-items:center justify-content:center w:[30px] h:[30px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_42%,transparent)] bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_8%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] font-weight:7x";
 const learningHeaderCopyClassName = "d:grid gap:[3px] min-w:0";
-const learningTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:$color-foreground";
+const learningTitleClassName = "m:0 font-size:[14px] font-weight:7x text-color:neutral-950";
 const learningNoteClassName = "m:0 max-w:[72ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const learningContentClassName = "min-w:0";
 const teachingPanelClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid gap:3x min-w:0 max-w:100% p:4x border-width:1 border-style:solid border-color:$syntax-panel-border bg-color:$syntax-panel-background`;
@@ -57,7 +57,7 @@ const generatedCssClassName =
   "m:0 max-w:100% overflow-x:auto p:3x border-width:1 border-style:solid border-color:$syntax-section-border bg-color:[#2d2a2e] text-color:[#e7e4e8] font-family:mono font-size:[11.5px] line-height:[1.6] white-space:pre text-color:[#A1A1AA]@_.syntax-comment text-color:[#D2A3FF]@_.syntax-string text-color:[#67C7C9]@_.syntax-at-rule text-color:[#C5BDF0]@_.syntax-variable text-color:[#BFA3E6]@_.syntax-selector text-color:[#AFCEF6]@_.syntax-property text-color:[#DFAE5E]@_.syntax-number text-color:[#67C7C9]@_.syntax-function text-color:[#BDBDC2]@_.syntax-punctuation";
 const familyGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2x";
 const familyCardClassName = "min-w:0 d:grid align-content:start gap:[4px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const familyCardTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
+const familyCardTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:neutral-950";
 const familyCardCodeClassName = "font-family:mono font-size:[12px] overflow-wrap:anywhere";
 const familyCardCopyClassName = "m:0 font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const familyMappingClassName = "m:0 d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:2x p-y:2x";
@@ -67,19 +67,19 @@ const familyMappingValueClassName = "m:0 min-w:0";
 const familyExamplesClassName = "d:grid gap:3x min-w:0";
 const targetCompareClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2x";
 const targetCompareCardClassName = "min-w:0 d:grid align-content:start gap:[6px] p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
-const targetCompareTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
+const targetCompareTitleClassName = "m:0 font-size:[12px] font-weight:7x text-color:neutral-950";
 const guardrailListClassName = "m:0 p-l:[18px] d:grid gap:[4px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const relationDemoClassName = "d:grid gap:3x min-w:0 p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_2%,transparent)]";
 const relationIntroClassName = "d:grid gap:[3px] min-w:0";
-const relationHeadingClassName = "m:0 font-size:[12px] font-weight:7x text-color:$color-foreground";
+const relationHeadingClassName = "m:0 font-size:[12px] font-weight:7x text-color:neutral-950";
 const relationDescriptionClassName = "m:0 max-w:[68ch] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const relationSyntaxClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[520px] gap:2x";
 const relationSyntaxItemClassName = "d:grid gap:[3px] min-w:0 p:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_10%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const relationControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:2x";
-const relationButtonClassName = "appearance:none min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:$color-background text-color:$color-foreground font-family:mono font-size:[12px] cursor:pointer outline-offset:3";
+const relationButtonClassName = "appearance:none min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:neutral-100 text-color:neutral-950 font-family:mono font-size:[12px] cursor:pointer outline-offset:3";
 const relationStatusClassName = "font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const relationResultClassName =
-  "min-w:0 d:grid gap:1x p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] border-color:$color-foreground@group-data-active bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] bg-color:$color-foreground@group-data-active text-color:$color-background@group-data-active transition-property:colors transition-duration:150 transition-timing:ease";
+  "min-w:0 d:grid gap:1x p:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_14%,transparent)] border-color:neutral-950@group-data-active bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] bg-color:neutral-950@group-data-active text-color:neutral-100@group-data-active transition-property:colors transition-duration:150 transition-timing:ease";
 const relationResultTitleClassName = "m:0 font-size:[13px] font-weight:7x";
 const relationResultCopyClassName = "m:0 font-family:mono font-size:[11.5px] overflow-wrap:anywhere";
 
@@ -545,9 +545,9 @@ function RelationConditionDemo() {
         <h6 id="condition-relation-result-title" className={relationResultTitleClassName}>
           Relation target
         </h6>
-        <p className={relationResultCopyClassName}>border-color:$color-foreground@group-data-active</p>
-        <p className={relationResultCopyClassName}>bg-color:$color-foreground@group-data-active</p>
-        <p className={relationResultCopyClassName}>text-color:$color-background@group-data-active</p>
+        <p className={relationResultCopyClassName}>border-color:neutral-950@group-data-active</p>
+        <p className={relationResultCopyClassName}>bg-color:neutral-950@group-data-active</p>
+        <p className={relationResultCopyClassName}>text-color:neutral-100@group-data-active</p>
       </section>
     </section>
   );

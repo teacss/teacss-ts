@@ -2,9 +2,9 @@ import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /** Direct-child grid rules exclude non-rendered script, style, and template nodes. */
-const BAND = "border-width:1 border-color:$color-border rd:6x bg-color:$color-card text-color:$color-card-foreground p:6 p:3@!sm overflow-wrap:anywhere";
-const TITLE = "footer-title text-color:$color-muted-foreground";
-const LINK = "text-control text-color:$color-card-foreground";
+const BAND = "border-width:1 border-color:$color-border rd:6x bg-color:$color-background text-color:$color-foreground p:6 p:3@!sm overflow-wrap:anywhere";
+const TITLE = "footer-title text-color:$color-neutral";
+const LINK = "text-control text-color:$color-foreground";
 
 const rows = [
   specimenRow("footer", [

@@ -2,10 +2,11 @@ import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
 import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { splitTopLevelCommas } from "@teacss/rule-helpers/css-syntax";
-import { pairRegionSelector, regionScope, validateContextNames } from "../context";
+import { baseRegionSelector, regionScope, roleRegionSelector, validateContextNames } from "../context";
 import { contextDependencyCSS } from "../context-dependencies";
 import { standardThemeVariableName } from "../helpers/theme";
 import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "../postprocessors/theme-variable-usage";
+import { configuredRolePalettes, roleEntries } from "../role-palettes";
 import type { PresetStandardOptions, Theme } from "../types";
 import { resetPreflightCSS } from "./reset";
 
@@ -142,28 +143,22 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
     getCSS({ generated = [], theme }) {
       validateContextNames(theme);
       const base = { ...createPreflightBase(theme), ...getOwn(theme, "preflightBase") };
-      const variants = getOwn(theme, "themes") ?? {};
-      const names = Object.keys(variants);
       const defaultMode = getOwn(theme, "defaultMode") ?? "light";
-      const modes = [...new Set(["dark", "light", defaultMode, ...Object.keys(getOwn(theme, "modes") ?? {}), ...Object.values(variants).flatMap((variant) => Object.keys(getOwn(variant, "modes") ?? {}))])];
-      const blocks: ModeBlock[] = [];
-      const allKeys = new Set<string>();
-      for (const name of [null, ...names]) {
-        const variant = name === null ? undefined : getOwn(variants, name);
-        for (const mode of [null, ...modes]) {
-          const values = {
-            ...base,
-            ...modeValues(theme, mode, defaultMode),
-            ...(variant ? createPreflightBase(variant) : {}),
-            ...(variant ? modeValues(variant, mode, defaultMode) : {}),
-          };
-          for (const key of Object.keys(values)) allKeys.add(key);
-          blocks.push({ selector: pairRegionSelector(name, mode, names, modes, options.modeSelectors), entries: Object.entries(values) });
-        }
-      }
+      const modes = [...new Set(["dark", "light", defaultMode, ...Object.keys(getOwn(theme, "modes") ?? {})])];
+      const blocks: ModeBlock[] = [null, ...modes].map((mode) => ({
+        selector: baseRegionSelector(mode, modes, options.modeSelectors),
+        entries: Object.entries({ ...base, ...modeValues(theme, mode, defaultMode) }),
+      }));
+      const roleBlocks: ModeBlock[] = configuredRolePalettes(theme).map(([role, palette]) => ({
+        selector: roleRegionSelector(role, palette, options.modeSelectors),
+        entries: roleEntries(role, palette),
+      }));
+      const allKeys = new Set(blocks.flatMap((block) => block.entries.map(([key]) => key)));
       const variablePrefix = options.variablePrefix ?? "T-";
       const included =
-        options.preflight === "on-demand" ? referencedVariableClosure([...resetPreflightVariableReferences, ...generated.flatMap((utility) => extractCssVariableReferences(utility[2])), ...generated.flatMap((utility) => utility[4]?.custom?.preflightKeys ?? [])], Object.entries(base), blocks, variablePrefix) : undefined;
+        options.preflight === "on-demand"
+          ? referencedVariableClosure([...resetPreflightVariableReferences, ...generated.flatMap((utility) => extractCssVariableReferences(utility[2])), ...generated.flatMap((utility) => utility[4]?.custom?.preflightKeys ?? [])], Object.entries(base), [...blocks, ...roleBlocks], variablePrefix)
+          : undefined;
       const keys = [...allKeys].filter((key) => !included || included.has(decodeCssIdentifier(key)));
       if (!keys.length) return;
       // Every region gets a complete mapping. This avoids inherited partial
@@ -185,7 +180,14 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
         .flatMap((selector) => splitTopLevelCommas(selector))
         .map((selector) => `:is(${selector}):where(:scope,*)`);
       const points = [":where(:scope)", ...declarationPoints].join(",");
-      return contextDependencyCSS(options, theme) + [...grouped].map(([body, selectors]) => `${regionScope(selectors.join(","), options.modeSelectors)}{${points}{${body}}}`).join("");
+      const baseCSS = [...grouped].map(([body, selectors]) => `${regionScope(selectors.join(","), options.modeSelectors)}{${points}{${body}}}`).join("");
+      const roleCSS = roleBlocks
+        .map((block) => {
+          const entries = block.entries.filter(([key]) => !included || included.has(key));
+          return entries.length ? `${regionScope(block.selector, options.modeSelectors)}{${points}{${entriesToCss(prefixedEntries(entries, variablePrefix))}}}` : "";
+        })
+        .join("");
+      return contextDependencyCSS(options, theme) + baseCSS + roleCSS;
     },
   };
 }

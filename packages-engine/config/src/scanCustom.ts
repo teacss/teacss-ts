@@ -22,6 +22,8 @@ export interface ScannedCustomBlock {
 }
 
 export interface ScannedTopLevelAtRule {
+  /** Included only by the nested diagnostic scan. */
+  depth?: number;
   /** At-rule name without the leading `@`. */
   name: string;
   /** Trimmed text between the name and its terminator/opening brace. */
@@ -67,7 +69,7 @@ function cleanPrelude(css: string, start: number, end: number): string {
   return out.trim();
 }
 
-/** Return string values from exact, top-level at-rules such as `@preset "…"`. */
+/** Return string values from exact, top-level at-rules such as `@presets "…"`. */
 export function scanQuotedDirectives(css: string, directive: string): string[] {
   const values: string[] = [];
   const expectedName = directive.startsWith("@") ? directive.slice(1) : directive;
@@ -111,7 +113,7 @@ function findClosingBrace(css: string, open: number): number {
 }
 
 /** Scan complete top-level at-rules without matching text in comments, strings, or nested CSS. */
-export function scanTopLevelAtRules(css: string): ScannedTopLevelAtRule[] {
+export function scanTopLevelAtRules(css: string, includeNested = false): ScannedTopLevelAtRule[] {
   const rules: ScannedTopLevelAtRule[] = [];
   let depth = 0;
 
@@ -132,7 +134,7 @@ export function scanTopLevelAtRules(css: string): ScannedTopLevelAtRule[] {
       depth = Math.max(0, depth - 1);
       continue;
     }
-    if (depth !== 0 || css[i] !== "@") continue;
+    if ((!includeNested && depth !== 0) || css[i] !== "@") continue;
 
     const start = i;
     let nameEnd = start + 1;
@@ -156,23 +158,24 @@ export function scanTopLevelAtRules(css: string): ScannedTopLevelAtRule[] {
       } else if (char === closers.at(-1)) {
         closers.pop();
       } else if (closers.length === 0 && char === ";") {
-        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";" });
+        rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: j + 1, terminator: ";", ...(includeNested ? { depth } : {}) });
         i = j;
         found = true;
         break;
       } else if (closers.length === 0 && char === "{") {
         const close = findClosingBrace(css, j);
-        if (close >= 0) {
-          rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: close + 1, terminator: "block" });
-          i = close;
+        if (close >= 0 || includeNested) {
+          rules.push({ name, prelude: cleanPrelude(css, nameEnd, j), start, end: close < 0 ? css.length : close + 1, terminator: "block", ...(includeNested ? { depth } : {}) });
+          i = includeNested ? j : close;
+          if (includeNested) depth++;
           found = true;
         }
         break;
       }
     }
 
-    if (!found && cleanPrelude(css, nameEnd, css.length) === "") {
-      rules.push({ name, prelude: "", start, end: css.length, terminator: "eof" });
+    if (!found) {
+      rules.push({ name, prelude: cleanPrelude(css, nameEnd, css.length), start, end: css.length, terminator: "eof", ...(includeNested ? { depth } : {}) });
       break;
     }
   }

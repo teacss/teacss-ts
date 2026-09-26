@@ -113,14 +113,14 @@ are not relation states.
 
 ## Modes, Direction, and Environment
 
-### Theme and mode regions
+### Role and mode regions
 
 `@dark` / `@light` inspect the final styled element's region:
 `text-color:red-500@>p@dark` uses the child's region; pseudo-elements use their host.
 They cannot both match; with no explicit mode, neither matches.
 
 Each region uses its marker's values, falling back to `<html>` for omissions.
-See [theme and mode regions](setup.md#theme-and-mode-regions) for attributes
+See [role and mode regions](setup.md#role-palettes-and-mode-regions) for attributes
 and inheritance.
 
 To add mode aliases, use
@@ -164,7 +164,7 @@ transition:none@motion-reduce
 ```
 
 `@lang-<tag>` matches the complete root `<html lang>` value, ignoring ASCII
-case without trimming. Local `lang`, theme, and mode cannot override it;
+case without trimming. Local `lang`, role palettes, and mode cannot override it;
 targets and pseudo-elements use the same root.
 
 - Use BCP 47 tags: `zh`, `zh-CN`, `zh-Hans`, `zh-Hans-CN`, `es-419`,

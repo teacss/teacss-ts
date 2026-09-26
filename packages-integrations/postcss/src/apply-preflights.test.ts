@@ -55,24 +55,24 @@ it("does not repeat static full preflights when apply needs no dynamic preflight
   expect(await transform(".a{@apply p:4;}", "styles.module.css")).toEqual(".a{padding:calc(var(--spacing) * 4);}");
 });
 
-it("keeps on-demand dark modes and theme variants global in CSS Modules", async () => {
+it("keeps on-demand dark modes and role bindings global in CSS Modules", async () => {
   const transform = processor({
     presets: [presetStandard({ preflight: "on-demand" })],
     content: { filesystem: [] },
     theme: {
-      colors: { brand: { "500": "red" } },
-      semanticColors: { ring: "var(--color-brand-500)" },
-      modes: { dark: { colors: { brand: { "500": "blue" } } } },
-      themes: { ocean: { colors: { brand: { "500": "green" } } } },
+      colors: { primary: { "500": "red" } },
+      semanticColors: { ring: "var(--color-primary-500)" },
+      modes: { dark: { colors: { primary: { "500": "blue" } } } },
+      rolePalettes: { primary: ["green"] },
     },
   });
   const css = await transform(".panel{@apply bg-color:$color-ring;}", "styles.module.css?direct#id");
   expect(css.startsWith(".panel{background-color:var(--color-ring);}")).toEqual(true);
   expect(css.includes("@scope (:global(:where(")).toEqual(true);
   expect(css.includes('[data-css-mode="dark"]')).toEqual(true);
-  expect(css.includes('[data-css-theme="ocean"]')).toEqual(true);
+  expect(css.includes('[data-css-primary="green"]')).toEqual(true);
   expect(css.includes(":global(:where(:scope))")).toEqual(true);
-  expect(css.includes("--color-brand-500:green")).toEqual(true);
+  expect(css.includes("--color-primary-500:var(--color-green-500)")).toEqual(true);
   expect(css.includes(":global(.panel)")).toEqual(false);
 });
 
@@ -109,7 +109,7 @@ it("uses the reloaded CSS entry theme for apply dependencies", async () => {
   const entryPath = join(directory, "index.css");
   writeFileSync(presetPath, 'export default () => ({name:"fixture",theme:{color:"red"},rules:[["test:used",{color:"var(--color-brand-500)"}]],preflights:[{getCSS:({theme,generated})=>generated?.length?":root{--color-brand-500:"+theme.color+"}":undefined}]});');
   writeFileSync(join(directory, "blue.mjs"), 'export default () => ({name:"fixture",theme:{color:"blue"},rules:[["test:used",{color:"var(--color-brand-500)"}]],preflights:[{getCSS:({theme,generated})=>generated?.length?":root{--color-brand-500:"+theme.color+"}":undefined}]});');
-  writeFileSync(entryPath, '@preset "./red.mjs";@teacss;');
+  writeFileSync(entryPath, '@presets "./red.mjs";@teacss;');
   const transform = createPlugin({ cwd: directory, configOrPath: entryPath });
   const process = async () => {
     const root = postcss.parse(".a{@apply test:used;}");
@@ -117,7 +117,7 @@ it("uses the reloaded CSS entry theme for apply dependencies", async () => {
     return root.toString();
   };
   expect((await process()).includes("--color-brand-500:red")).toEqual(true);
-  writeFileSync(entryPath, '@preset "./blue.mjs";@teacss;');
+  writeFileSync(entryPath, '@presets "./blue.mjs";@teacss;');
   const changed = await process();
   expect(changed.includes("--color-brand-500:blue")).toEqual(true);
   expect(changed.includes("--color-brand-500:red")).toEqual(false);

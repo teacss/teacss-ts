@@ -67,11 +67,10 @@ text-shadow:4x text-shadow-color:pink-500
 such as `shadow:[…]` supply custom layers. `box-shadow:[…]` or `box-shadow:$value`
 replaces the complete composed surface.
 
-Named shadows select the target's theme-region layers; their color utilities
-override colors locally without inheritance. A partial theme falls back to the
-global key. `shadow:$shadow-card` reads a complete raw variable and does not
-recolor its contents. With preflight disabled, configured literal layers still
-switch themes; the application supplies any referenced variables.
+Named shadows select global templates; color utilities override colors locally
+without inheritance. Role selection never changes template geometry. Explicit
+`shadow:$shadow-card` values remain raw CSS. With preflight disabled, literal
+templates still work and the application supplies referenced variables.
 
 ## Transforms
 

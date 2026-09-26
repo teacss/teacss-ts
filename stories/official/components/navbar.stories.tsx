@@ -1,11 +1,11 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const BAR = "border-width:1 border-color:$color-border rd:6x bg-color:$color-card text-color:$color-card-foreground";
-const LINK = "text-color:$color-muted-foreground text-control";
-const CURRENT = "text-color:$color-card-foreground text-label";
-const BRAND = "navbar-brand text-color:$color-card-foreground";
-const BRAND_TEXT = "font-weight:6x text-color:$color-card-foreground";
+const BAR = "border-width:1 border-color:$color-border rd:6x bg-color:$color-background text-color:$color-foreground";
+const LINK = "text-color:$color-neutral text-control";
+const CURRENT = "text-color:$color-foreground text-label";
+const BRAND = "navbar-brand text-color:$color-foreground";
+const BRAND_TEXT = "font-weight:6x text-color:$color-foreground";
 const CLIP = "min-w:0 truncate";
 const NAVBAR = "navbar flex-direction:column flex-direction:row@container-min-[30rem]";
 const START = "navbar-start w:100% w:50%@container-min-[30rem]";
@@ -33,7 +33,7 @@ const rows = [
               </a>
             </div>
             <div className={END}>
-              <a className={`${ACTION} bg-color:$color-primary text-color:$color-primary-foreground border-color:transparent`} href="#navbar-sign-in">
+              <a className={`${ACTION} bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent`} href="#navbar-sign-in">
                 Sign in
               </a>
             </div>

@@ -16,7 +16,7 @@ import "virtual:teacss.css";
 ```
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```

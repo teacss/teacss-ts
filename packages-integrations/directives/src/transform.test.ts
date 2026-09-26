@@ -681,14 +681,14 @@ it("preserves unrelated empty rules when another rule uses @apply", async () => 
 
 it("strips stray entry directives from a non-entry stylesheet", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
-  const code = new MagicString('@shortcut card-surface "p:4 rd:2x";\n@safelist "p:8@hover";\n@preset "standard";\n@source "./src/**/*.tsx";\n@custom { --color-brand-500: #0f766e; }\n.keep { color: red }\n');
+  const code = new MagicString('@shortcut card-surface "p:4 rd:2x";\n@safelist "p:8@hover";\n@presets "standard";\n@source "./src/**/*.tsx";\n@custom { --color-brand-500: #0f766e; }\n.keep { color: red }\n');
 
   await transformDirectives(code, generator, {}, "shortcuts.css");
   const out = code.toString();
 
   expect(out).not.toContain("@shortcut");
   expect(out).not.toContain("@safelist");
-  expect(out).not.toContain("@preset");
+  expect(out).not.toContain("@presets");
   expect(out).not.toContain("@source");
   expect(out).not.toContain("@custom");
   expect(out).toContain(".keep { color: red }");
@@ -707,7 +707,7 @@ it("strips stray entry directives even alongside @apply content", async () => {
 
 it("leaves entry directives untouched when the stylesheet is the entry (bare @teacss present)", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
-  const source = '@preset "standard";\n@shortcut card-surface "p:4";\n@custom { --color-brand-500: #0f766e; }\n@teacss;\n';
+  const source = '@presets "standard";\n@shortcut card-surface "p:4";\n@custom { --color-brand-500: #0f766e; }\n@teacss;\n';
   const code = new MagicString(source);
 
   await transformDirectives(code, generator, {}, "index.css");

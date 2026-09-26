@@ -119,9 +119,10 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    expect(generatedClasses.length).toEqual(20_328);
-    expect(new Set(generatedClasses).size).toEqual(19_764);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("2271485aee721819d25e2f7c778ff23a4c516d3274fa0a662adbcad9c03d424a");
+    // Six roles × twelve steps × twenty-five color prefixes add 1,800 rows.
+    expect(generatedClasses.length).toEqual(22_128);
+    expect(new Set(generatedClasses).size).toEqual(21_564);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("9f0f173e31f5786f593327fb3c5889c87722eee01ce8c027d4f590035478e25e");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {

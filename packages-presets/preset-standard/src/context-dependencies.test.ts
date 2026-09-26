@@ -6,20 +6,20 @@ import { presetStandard } from "./index";
 
 describe("context invalidation dependencies", () => {
   test("keeps a distinct private invalid property for every root and descendant dependency", () => {
-    const dependencies = contextDependencies({}, { modes: { dark: {}, contrast: {} }, themes: { ocean: {}, "space theme": {} } });
+    const dependencies = contextDependencies({}, { modes: { dark: {}, contrast: {} }, rolePalettes: { primary: ["blue"], neutral: ["slate"] } });
     const names = dependencies.flatMap((utility) => utility.entries.map(([property]) => property));
     expect(new Set(names).size).toBe(names.length);
     expect(names).toContain("--T-context-mode-dark-root");
     expect(names).toContain("--T-context-mode-dark-descendants");
     expect(dependencies.every((utility) => utility.entries.length === 1 && utility.entries[0][1] === "initial")).toBe(true);
     expect(dependencies.every((utility) => utility.layer === "preflights" && utility.parent === undefined)).toBe(true);
-    expect(dependencies.map((utility) => utility.selector)).toContain(':where([data-css-theme="space theme"]) *');
+    expect(dependencies.map((utility) => utility.selector)).toContain(':where([data-css-primary="blue"]) *');
     expect(dependencies.map((utility) => utility.selector)).toContain(":where([data-css-mode])");
-    expect(dependencies.map((utility) => utility.selector)).toContain(":where([data-css-theme]) *");
-    expect(contextDependencyCSS({}, { themes: { ocean: {} } })).not.toMatch(/\[data-(?:mode|theme)(?:[\]~\s=])/);
+    expect(dependencies.map((utility) => utility.selector)).toContain(":where([data-css-primary]) *");
+    expect(contextDependencyCSS({}, { rolePalettes: { primary: ["blue"] } })).not.toMatch(/\[data-(?:mode|theme)(?:[\]~\s=])/);
     // The shared CSS reader checks zero specificity and exactly one private
     // initial-valued declaration before excluding these from scoped mappings.
-    expect(themeBodies(contextDependencyCSS({}, { themes: { ocean: {} } }))).toEqual([]);
+    expect(themeBodies(contextDependencyCSS({}, { rolePalettes: { primary: ["blue"] } }))).toEqual([]);
   });
 
   test("honors default, custom, and empty private prefixes and explicit mode aliases", () => {

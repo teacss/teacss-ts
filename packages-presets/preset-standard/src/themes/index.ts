@@ -1,6 +1,6 @@
 import { animation } from "./animation";
 import { breakpoint } from "./breakpoint";
-import { colors, semanticColors } from "./colors";
+import { colors } from "./colors";
 import { container } from "./container";
 import { blur, dropShadow } from "./filter";
 import { modes } from "./modes";
@@ -12,13 +12,10 @@ import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacin
 
 export const theme = {
   colors,
-  semanticColors,
+  semanticColors: {},
   modes,
   defaultMode: "light" as const,
-  // Named theme variants land here from `@custom theme <name>` blocks; the
-  // empty default keeps `theme.themes` reliably present for the activator
-  // rule and programmatic readers.
-  themes: {},
+  rolePalettes: {},
   breakpoint,
   container,
   radius,

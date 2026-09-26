@@ -16,7 +16,7 @@ Configuration comes from `index.css`, `src/index.css`, or
 `package.json#teacss.entry`:
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```

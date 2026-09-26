@@ -1,12 +1,10 @@
-import { type CSSObject, type CSSValueInput, type DynamicMatcher, type Rule, type RuleContext, symbols } from "@teacss/core";
+import { type CSSObject, type CSSValueInput, type DynamicMatcher, type Rule, type RuleContext } from "@teacss/core";
 import { type CSSCustomPropertyName, defineProperty, getOwn, h } from "@teacss/rule-helpers";
 import { topLevelWhitespaceSpans } from "@teacss/rule-helpers/css-syntax";
 import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { isNonnegativeLengthValue, isValidOpacityModifier, normalizeShadowLength, splitOpacity, splitShadowLayers } from "@teacss/rule-helpers/value-resolvers";
-import { pairRegionSelector, regionScope } from "../context";
-import { contextDependencyRules } from "../context-dependencies";
 import { colorHandler } from "../helpers";
-import type { PresetStandardOptions, Theme } from "../types";
+import type { Theme } from "../types";
 
 /**
  * Shadow & shadow-outline utilities: shadow / inset-shadow / text-shadow + shadow-outline-width / inset-shadow-outline-width.
@@ -130,7 +128,7 @@ function shadowOutlineRules(): Rule<Theme>[] {
 // `text-shadow:` also accepts CSS-wide values because it owns the native property; composed box-shadow
 // slots reject them. NOT a color: a bare color value returns nothing —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
-function shadowRule(options: PresetStandardOptions, scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: CSSCustomPropertyName | null, colorVar: CSSCustomPropertyName): DynamicMatcher<Theme> {
+function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property: string, layerVar: CSSCustomPropertyName | null, colorVar: CSSCustomPropertyName): DynamicMatcher<Theme> {
   const colorProperty = defineProperty(colorVar);
   const properties = layerVar == null ? [colorProperty] : [defineProperty(layerVar), colorProperty];
   return ([, value], { theme }: RuleContext<Theme>) => {
@@ -147,45 +145,18 @@ function shadowRule(options: PresetStandardOptions, scaleKey: "shadow" | "insetS
     if (raw == null && !layers) return;
     const base = raw ?? themedShadowValue(layers!, colorVar);
 
-    const variants = getOwn(theme, "themes") ?? {};
-    const names = Object.keys(variants);
-    const active = Object.values(variants).some((variant) => Object.keys(getOwn(variant, scaleKey) ?? {}).length > 0);
-    if (!active) return [shadowDeclaration(property, layerVar, base), ...properties];
-
-    // All branches use identical partitions to preserve cascade. Read the live
-    // theme here: Core also supports in-place theme changes between generations.
-    const modes = [...new Set(["dark", "light", getOwn(theme, "defaultMode") ?? "light", ...Object.keys(getOwn(theme, "modes") ?? {}), ...Object.values(variants).flatMap((variant) => Object.keys(getOwn(variant, "modes") ?? {}))])];
-    const scopes: [string | null, string][] = [null, ...names].map((name) => [name, regionScope([null, ...modes].map((mode) => pairRegionSelector(name, mode, names, modes, options.modeSelectors)).join(","), options.modeSelectors, true)]);
-
-    return [
-      // Keep the native composer unscoped so full box-shadow and outline rules
-      // retain their existing order/specificity relative to composed slots.
-      ...(layerVar == null ? [] : [{ "box-shadow": BOX_SHADOW }]),
-      ...scopes.map(([name, scope]): CSSValueInput => {
-        const themed = name == null ? undefined : getOwn(getOwn(getOwn(theme, "themes"), name), scaleKey);
-        const override = raw == null ? getOwn(themed, value) : undefined;
-        return {
-          [symbols.parent]: scope,
-          // Appended after conditions: the final target can read an ancestor
-          // outside its region, while the scope still limits the styled element.
-          [symbols.selector]: (selector: string) => `${selector}:where(:scope,*)`,
-          [layerVar ?? property]: override ? themedShadowValue(override, colorVar) : base,
-        };
-      }),
-      ...properties,
-      ...contextDependencyRules(options, theme),
-    ];
+    return [shadowDeclaration(property, layerVar, base), ...properties];
   };
 }
 
-export function createShadowRules(options: PresetStandardOptions): Rule<Theme>[] {
+export function createShadowRules(): Rule<Theme>[] {
   return [
     // ── shadow / inset-shadow (independent layer vars, composed) ──────────────────
     // `shadow:` / `inset-shadow:` take the shadow
     // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
-    [/^shadow:(.+)$/, shadowRule(options, "shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
+    [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:[]"] }],
     [/^shadow-color:(.+)$/, shadowColorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-    [/^inset-shadow:(.+)$/, shadowRule(options, "insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
+    [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
     [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
     // Complete box-shadow surface. Theme-looking bare values stay unmatched so
@@ -196,9 +167,9 @@ export function createShadowRules(options: PresetStandardOptions): Rule<Theme>[]
     ...shadowOutlineRules(),
 
     // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
-    [/^text-shadow:(.+)$/, shadowRule(options, "textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$textShadow", "text-shadow:[]"] }],
+    [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$textShadow", "text-shadow:[]"] }],
     [/^text-shadow-color:(.+)$/, shadowColorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
   ];
 }
 
-export const shadows: Rule<Theme>[] = createShadowRules({});
+export const shadows: Rule<Theme>[] = createShadowRules();

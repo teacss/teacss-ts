@@ -21,11 +21,11 @@ const sectionInfoClassName = "d:grid align-content:start gap:1x min-w:0";
 const sectionTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
 const sectionSampleClassName = "min-w:0";
 const labelClassName = "font-family:mono font-size:[12.5px] text-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] p-x:2x overflow-wrap:anywhere";
-const noteClassName = "m:0 font-size:[12.5px] line-height:[1.5] text-color:$color-muted-foreground";
+const noteClassName = "m:0 font-size:[12.5px] line-height:[1.5] text-color:$color-neutral";
 const referenceLinkClassName = "text-color:$teacss-accent";
 const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent font-size:[13px] font-weight:7x outline-offset:3 content:normal@::marker";
 const collapsibleTitleClassName = "font-weight:7x";
-const collapsibleNoteClassName = "d:block m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:$color-muted-foreground font-size:[12.5px] font-weight:normal line-height:[1.45]";
+const collapsibleNoteClassName = "d:block m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:$color-neutral font-size:[12.5px] font-weight:normal line-height:[1.45]";
 const collapsibleBodyClassName = "p-t:2x";
 
 export function DemoAuditModeProvider({ mode, children }: { mode: DemoAuditMode; children: ReactNode }) {

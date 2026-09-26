@@ -1,5 +1,6 @@
 import { getOwn } from "@teacss/rule-helpers";
-import type { ModeSelectors, Theme } from "./types";
+import { COLOR_ROLES, validateRolePalettes } from "./role-palettes";
+import type { ColorRole, ModeSelectors, Theme } from "./types";
 
 /** Values are literal DOM strings, not selector fragments or token lists. */
 export function isContextName(value: string): boolean {
@@ -21,22 +22,20 @@ export function cssContextString(value: string): string {
 
 export function validateContextNames(theme: Theme): void {
   const check = (value: string) => {
-    if (!value || !isContextName(value)) throw new TypeError(`[Teacss] invalid theme/mode name ${JSON.stringify(value)}`);
+    if (!value || !isContextName(value)) throw new TypeError(`[Teacss] invalid mode name ${JSON.stringify(value)}`);
   };
   const defaultMode = getOwn(theme, "defaultMode");
   if (defaultMode !== undefined) check(defaultMode);
   for (const mode of Object.keys(getOwn(theme, "modes") ?? {})) check(mode);
-  for (const [name, variant] of Object.entries(getOwn(theme, "themes") ?? {})) {
-    check(name);
-    for (const mode of Object.keys(getOwn(variant, "modes") ?? {})) check(mode);
-  }
+  if (Object.hasOwn(theme, "themes")) throw new TypeError("Theme.themes was removed; use rolePalettes and data-css-<role> selectors");
+  validateRolePalettes(theme);
 }
 
-const attr = (name: "theme" | "mode", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
+const attr = (name: ColorRole | "mode", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
 const any = (selectors: string[]) => (selectors.length ? `:is(${selectors.join(",")})` : ":not(*)");
 
 export function regionBoundary(selectors?: ModeSelectors): string {
-  return any(["[data-css-theme]", "[data-css-mode]", ...[getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value)]);
+  return any(["[data-css-mode]", ...COLOR_ROLES.map((role) => `[data-css-${role}]`), ...[getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value)]);
 }
 
 export function omittedMode(selectors?: ModeSelectors): string {
@@ -67,12 +66,15 @@ export function regionScope(roots: string, selectors?: ModeSelectors, includeSco
   return `@scope (:where(${roots})${includeScopeRoot ? ":where(:scope,*)" : ""}) to (:scope :where(${regionBoundary(selectors)}))`;
 }
 
-/** All roots whose own markers, completed from HTML, select exactly this pair. */
-export function pairRegionSelector(name: string | null, mode: string | null, names: readonly string[], modes: readonly string[], selectors?: ModeSelectors): string {
-  const theme = name === null ? `[data-css-theme]${names.length ? `:not(${names.map((value) => attr("theme", value)).join(",")})` : ""}` : attr("theme", name);
-  const rootTheme = name === null ? (names.length ? `:not(${names.map((value) => attr("theme", value)).join(",")})` : "") : theme;
-  const localMode = ownMode(mode, modes, selectors);
-  const missingMode = omittedMode(selectors);
-  const rootMode = mode === null ? any([localMode, missingMode]) : localMode;
-  return [`html${rootTheme}${rootMode}`, `:not(html)${theme}${localMode}`, `html${rootMode} :not(html)${theme}${missingMode}`, `html${rootTheme} :not(html):not([data-css-theme])${localMode}`].join(",");
+/** Every region resolves its own mode, then HTML, then the base mode. */
+export function baseRegionSelector(mode: string | null, modes: readonly string[], selectors?: ModeSelectors): string {
+  const own = ownMode(mode, modes, selectors);
+  const missing = omittedMode(selectors);
+  const root = mode === null ? any([own, missing]) : own;
+  return [`html${root}`, `:not(html)${own}`, `html${root} :not(html)${regionBoundary(selectors)}${missing}`].join(",");
+}
+
+export function roleRegionSelector(role: ColorRole, palette: string, selectors?: ModeSelectors): string {
+  const own = attr(role, palette);
+  return `${own},html${own} :not(html)${regionBoundary(selectors)}:not([data-css-${role}])`;
 }

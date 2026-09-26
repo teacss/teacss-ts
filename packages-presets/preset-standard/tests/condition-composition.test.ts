@@ -130,17 +130,21 @@ describe("media and environment conditions", () => {
   test("@dark / @light use bounded attribute regions; OS preference is @os-dark", () => {
     const dark = build("x@dark", ".x");
     expect(dark.selector).toBe(".x:is(:scope,*)");
-    expect(dark.parents).toEqual(['@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-theme],[data-css-mode]):not([data-css-mode]))) to (:scope :where(:is([data-css-theme],[data-css-mode])))']);
+    expect(dark.parents).toEqual([
+      '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general])))',
+    ]);
     const light = build("x@light", ".x");
     expect(light.selector).toBe(".x:is(:scope,*)");
-    expect(light.parents).toEqual(['@scope (:where([data-css-mode="light"],html[data-css-mode="light"] :not(html):is([data-css-theme],[data-css-mode]):not([data-css-mode]))) to (:scope :where(:is([data-css-theme],[data-css-mode])))']);
+    expect(light.parents).toEqual([
+      '@scope (:where([data-css-mode="light"],html[data-css-mode="light"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general])))',
+    ]);
   });
 
   test("@dark retains canonical attributes alongside a configured alias", () => {
     const dark = build("x@dark", ".x", { modeSelectors: { dark: ".night" } });
     expect(dark.selector).toBe(".x:is(:scope,*)");
     expect(dark.parents).toEqual([
-      '@scope (:where(:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)),html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)) :not(html):is([data-css-theme],[data-css-mode],.night):not([data-css-mode]):not(.night))) to (:scope :where(:is([data-css-theme],[data-css-mode],.night)))',
+      '@scope (:where(:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)),html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)) :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],.night):not([data-css-mode]):not(.night))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],.night)))',
     ]);
   });
 

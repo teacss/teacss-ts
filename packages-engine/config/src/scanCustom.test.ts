@@ -4,15 +4,15 @@ import { scanQuotedDirectives, scanTopLevelAtRules } from "./scanCustom";
 describe("scanQuotedDirectives", () => {
   test("reads exact top-level quoted statements and preserves escapes", () => {
     const css = String.raw`
-@preset "quoted\"preset";
-@preset 'single';
-@preset "ignored" layer;
-/* @preset "commented"; */
-@media (width > 40rem) { @preset "nested"; }
+@presets "quoted\"preset";
+@presets 'single';
+@presets "ignored" layer;
+/* @presets "commented"; */
+@media (width > 40rem) { @presets "nested"; }
 `;
 
-    expect(scanQuotedDirectives(css, "@preset")).toEqual([String.raw`quoted\"preset`, "single"]);
-    expect(scanQuotedDirectives(css, "preset")).toEqual([String.raw`quoted\"preset`, "single"]);
+    expect(scanQuotedDirectives(css, "@presets")).toEqual([String.raw`quoted\"preset`, "single"]);
+    expect(scanQuotedDirectives(css, "presets")).toEqual([String.raw`quoted\"preset`, "single"]);
   });
 });
 

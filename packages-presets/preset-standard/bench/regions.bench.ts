@@ -1,6 +1,5 @@
 /**
- * bun packages-presets/preset-standard/bench/regions.bench.ts [--legacy] [--serve]
- * Copy this file to the same path in a baseline checkout and use --legacy there.
+ * bun packages-presets/preset-standard/bench/regions.bench.ts [--serve]
  * --serve exposes an interactive browser benchmark; run it in each target engine.
  * Results include mutation and computed-style flushes, not paint or presentation.
  */
@@ -8,35 +7,35 @@ import { cpus } from "node:os";
 import { gzipSync } from "node:zlib";
 import { createGenerator } from "@teacss/core";
 import { presetStandard, type Theme } from "../src";
+import { COLOR_STEPS } from "../src/role-palettes";
 
-const legacy = Bun.argv.includes("--legacy");
 const serve = Bun.argv.includes("--serve");
-const fixture = { themes: 4, modes: ["light", "dark", "contrast"], variables: 24, elements: 1_000, regions: 20, warmup: 5, samples: 30, legacy };
+const fixture = { palettes: 4, modes: ["light", "dark", "contrast"], variables: 24, elements: 1_000, regions: 20, warmup: 5, samples: 30 };
 
 function color(theme: number, mode: number, variable: number): string {
   return `rgb(${(theme * 47 + mode * 31 + variable * 7) % 256}, ${(theme * 29 + mode * 59 + variable * 11) % 256}, ${(theme * 71 + mode * 17 + variable * 13) % 256})`;
 }
 
-const roles = (theme: number, mode: number) => Object.fromEntries(Array.from({ length: fixture.variables }, (_, index) => [`slot${index}`, color(theme, mode, index)]));
+const physical = (mode: number) => Object.fromEntries(Array.from({ length: fixture.palettes }, (_, index) => [`t${index}`, Object.fromEntries(COLOR_STEPS.map((step, i) => [step, color(index + 1, mode, i)]))]));
 const theme: Theme = {
   defaultMode: "light",
-  semanticColors: roles(0, 0),
-  modes: { dark: { semanticColors: roles(0, 1) }, contrast: { semanticColors: roles(0, 2) } },
-  themes: Object.fromEntries(Array.from({ length: fixture.themes }, (_, index) => [`t${index}`, { semanticColors: roles(index + 1, 0), modes: { dark: { semanticColors: roles(index + 1, 1) }, contrast: { semanticColors: roles(index + 1, 2) } } }])),
+  colors: { ...physical(0), primary: Object.fromEntries(COLOR_STEPS.map((step) => [step, `var(--color-t0-${step})`])) },
+  semanticColors: Object.fromEntries(Array.from({ length: fixture.variables }, (_, index) => [`slot${index}`, `var(--color-primary-${COLOR_STEPS[index % 12]})`])),
+  modes: { dark: { colors: physical(1) }, contrast: { colors: physical(2) } },
+  rolePalettes: { primary: Array.from({ length: fixture.palettes }, (_, index) => `t${index}`) },
 };
 const utilities = (index: number) => `text-color:$color-slot${index % fixture.variables} bg-color:$color-slot${(index + 1) % fixture.variables} outline-color:$color-slot${(index + 2) % fixture.variables} opacity:40@dark opacity:80@light`;
-const marker = (index: number) => (legacy ? `theme-t${index}` : "");
 
 function markup(local: boolean): string {
   const perRegion = fixture.elements / fixture.regions;
   return Array.from({ length: fixture.regions }, (_, region) => {
     const start = region * perRegion;
-    const themeIndex = region % fixture.themes;
+    const themeIndex = region % fixture.palettes;
     const children = Array.from({ length: perRegion - 1 }, (_, child) => {
       const index = start + child + 1;
       return `<span data-probe="${index}" class="${utilities(index)}">${index}</span>`;
     }).join("");
-    return `<section data-region="${region}" data-probe="${start}"${local && !legacy ? ` data-css-theme="t${themeIndex}"` : ""} class="${utilities(start)} ${local ? marker(themeIndex) : ""}">${start}${children}</section>`;
+    return `<section data-region="${region}" data-probe="${start}"${local ? ` data-css-primary="t${themeIndex}"` : ""} class="${utilities(start)}">${start}${children}</section>`;
   }).join("");
 }
 
@@ -50,7 +49,7 @@ const input = markup(true);
 const generator = await createGenerator({
   presets: [presetStandard({ preflight: true })],
   configResolved(config) {
-    // Use exactly the fixture's 24 public theme variables, without preset defaults.
+    // Isolate this fixture's color dependencies from preset defaults.
     config.theme = theme;
   },
 });
@@ -76,7 +75,6 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color) {
   const output = document.getElementById("results")!;
   const root = document.documentElement;
   const modes = config.modes;
-  const themeClasses = Array.from({ length: config.themes }, (_, index) => `theme-t${index}`);
   const medianMs = (samples: number[]) => {
     const sorted = [...samples].sort((a, b) => a - b);
     const middle = Math.floor(sorted.length / 2);
@@ -84,16 +82,10 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color) {
   };
   const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
   const setTheme = (element: Element, index: number) => {
-    if (config.legacy) {
-      element.classList.remove(...themeClasses);
-      element.classList.add(themeClasses[index]);
-    } else element.setAttribute("data-css-theme", `t${index}`);
+    element.setAttribute("data-css-primary", `t${index}`);
   };
   const setMode = (index: number) => {
-    if (config.legacy) {
-      root.classList.remove(...modes);
-      root.classList.add(modes[index]);
-    } else root.setAttribute("data-css-mode", modes[index]);
+    root.setAttribute("data-css-mode", modes[index]);
   };
   const install = (local: boolean) => {
     fixtureRoot.innerHTML = document.getElementById(local ? "local" : "flat")!.innerHTML;
@@ -113,9 +105,9 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color) {
     for (const element of elements) {
       const index = Number(element.dataset.probe);
       const region = Math.floor(index / (config.elements / config.regions));
-      const themeIndex = local ? (region === 0 ? localTheme : region % config.themes) : 0;
+      const themeIndex = local ? (region === 0 ? localTheme : region % config.palettes) : 0;
       const style = getComputedStyle(element);
-      const expected = expectedColor(themeIndex + 1, mode, index % config.variables);
+      const expected = expectedColor(themeIndex + 1, mode, (index % config.variables) % 12);
       if (style.color !== expected) throw new Error(`Invalid CSS for element ${index}, mode ${modes[mode]}: ${style.color} != ${expected}`);
       const opacity = mode === 0 ? "0.8" : mode === 1 ? "0.4" : "1";
       if (style.opacity !== opacity) throw new Error(`Invalid condition for element ${index}: ${style.opacity} != ${opacity}`);
@@ -130,7 +122,7 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color) {
     let sink = 0;
     for (let index = 0; index < config.warmup + config.samples; index++) {
       await frame();
-      const value = (index + 1) % (localMutation ? config.themes : config.modes.length);
+      const value = (index + 1) % (localMutation ? config.palettes : config.modes.length);
       const start = performance.now();
       if (localMutation) setTheme(firstRegion, value);
       else setMode(value);
@@ -149,7 +141,7 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color) {
       const measurements = [];
       measurements.push(await measure("flat/root-mode-update", false, false));
       measurements.push(await measure("local-regions/root-mode-update", true, false));
-      measurements.push(await measure("local-regions/local-theme-update", true, true));
+      measurements.push(await measure("local-regions/local-palette-update", true, true));
       const result = { userAgent: navigator.userAgent, viewport: { width: innerWidth, height: innerHeight, devicePixelRatio }, fixture: config, measured: "marker mutation plus computed color/background/outline/opacity reads for every element; excludes paint", measurements };
       output.textContent = JSON.stringify(result, null, 2);
       return result;

@@ -77,7 +77,7 @@ const rows = [
     },
     {
       caption: "dock-label — compact navigation text",
-      node: <span className="dock-label text-color:$color-muted-foreground">Settings</span>,
+      node: <span className="dock-label text-color:$color-neutral">Settings</span>,
     },
   ]),
   specimenRow("state", [

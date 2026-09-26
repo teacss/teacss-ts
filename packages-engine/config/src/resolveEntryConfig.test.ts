@@ -7,7 +7,7 @@ import { resolveEntryConfig } from "./resolveEntryConfig";
 const here = import.meta.dir;
 
 const ENTRY = `
-@preset "@teacss/preset-standard";
+@presets "@teacss/preset-standard";
 @source "./src/**/*.{ts,tsx}";
 @source "!./src/**/*.stories.tsx";
 @custom {
@@ -30,25 +30,11 @@ describe("resolveEntryConfig", () => {
     expect(hasTeacss).toBe(true);
   });
 
-  test("theme variants retain contract diagnostics without adding class completion", async () => {
-    const entry = `
-@preset "@teacss/preset-standard";
-@custom { --color-brand-500: #0f766e; }
-@custom theme ocean { --color-brand-500: #0e7490; --color-accent-500: #fff; }
-@custom theme forest-mist dark { --color-brand-500: #14b8a6; }
-@teacss;
-`;
-    const { config, undeclared } = await resolveEntryConfig(entry, here);
-    expect((config.theme as any).themes.ocean.colors.brand["500"]).toBe("#0e7490");
-    expect((config.theme as any).themes["forest-mist"].modes.dark.colors.brand["500"]).toBe("#14b8a6");
-    expect(undeclared).toEqual(["--color-accent-500"]);
-    expect(config.autocomplete).toBeUndefined();
-  });
-
-  test("no theme variants → no autocomplete templates entry", async () => {
-    const { config, undeclared } = await resolveEntryConfig(ENTRY, here);
-    expect(config.autocomplete).toBeUndefined();
-    expect(undeclared).toEqual([]);
+  test("retired theme configuration fails rather than registering an accidental mode", async () => {
+    await expect(resolveEntryConfig('@presets "standard"; @custom theme ocean { --color-brand-500: red; }', here)).rejects.toThrow("named themes were removed");
+    const result = await resolveEntryConfig(ENTRY, here);
+    expect(result.config.autocomplete).toBeUndefined();
+    expect(Object.hasOwn(result, "undeclared")).toBe(false);
   });
 
   test("the resolved config drives a generator: bg-color:brand-500 resolves to the registered var", async () => {
@@ -63,7 +49,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@preset "@teacss/preset-standard";
+@presets "@teacss/preset-standard";
 @custom { --inset-shadow-soft: inset 0 2px 4px #0003; }
 @teacss;
 `,
@@ -79,7 +65,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@preset "@teacss/preset-standard";
+@presets "@teacss/preset-standard";
 @shortcut popup-surface "p:1 bg-color:gray-200@hover";
 @teacss;
 `,
@@ -102,7 +88,7 @@ describe("resolveEntryConfig", () => {
   test("@safelist splits quoted token lists and expands group syntax", async () => {
     const { config } = await resolveEntryConfig(
       `
-@preset "@teacss/preset-standard";
+@presets "@teacss/preset-standard";
 @safelist "bg-color:red-500 p:4@hover";
 @safelist "{m:2;text-color:white}@md";
 @teacss;
@@ -118,7 +104,7 @@ describe("resolveEntryConfig", () => {
   });
 
   test("an entry without @safelist leaves the safelist undeclared", async () => {
-    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@teacss;`, here);
+    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@teacss;`, here);
     expect(config.safelist).toEqual(undefined);
   });
 
@@ -126,7 +112,7 @@ describe("resolveEntryConfig", () => {
     const { createGenerator } = await import("@teacss/core");
     const { config } = await resolveEntryConfig(
       `
-@preset "@teacss/preset-standard";
+@presets "@teacss/preset-standard";
 @safelist "{bg-color:brand-500;p:4}@hover";
 @custom { --color-brand-500: #0f766e; }
 @teacss;
@@ -142,11 +128,11 @@ describe("resolveEntryConfig", () => {
   });
 
   test("an entry without @source leaves content undeclared so default-glob discovery applies", async () => {
-    const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@teacss;`, here);
+    const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@teacss;`, here);
     expect(config.content).toEqual(undefined);
   });
 
-  test("no @preset → no implicit default; resolves to zero presets", async () => {
+  test("no @presets → no implicit default; resolves to zero presets", async () => {
     const { config } = await resolveEntryConfig("@teacss;", here);
     expect(config.presets?.length ?? 0).toBe(0);
     const { createGenerator } = await import("@teacss/core");
@@ -246,7 +232,7 @@ describe("resolveEntryConfig", () => {
     try {
       writeFileSync(join(directory, "surface.css"), `@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n`);
       // Base stays `here` so the workspace preset resolves; the glob is absolute.
-      const { config } = await resolveEntryConfig(`@preset "@teacss/preset-standard";\n@source "${directory}/*.css";\n@teacss;`, here);
+      const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@source "${directory}/*.css";\n@teacss;`, here);
       const gen = await createGenerator(config);
       const css = String((await gen.generate(["popup-surface"], { preflights: false, minify: true })).css);
 
@@ -278,8 +264,8 @@ describe("resolveEntryConfig", () => {
 };\n`,
       );
 
-      await resolveEntryConfig(`@preset "./preset.mjs"; @teacss;`, directory);
-      const withCustom = await resolveEntryConfig(`@preset "./preset.mjs"; @custom { --spacing-card: 2rem; } @teacss;`, directory);
+      await resolveEntryConfig(`@presets "./preset.mjs"; @teacss;`, directory);
+      const withCustom = await resolveEntryConfig(`@presets "./preset.mjs"; @custom { --spacing-card: 2rem; } @teacss;`, directory);
 
       expect(events).toEqual(["extendTheme", "configResolved", "extendTheme", "configResolved"]);
       expect((withCustom.config.theme as any).spacing.card).toEqual("2rem");

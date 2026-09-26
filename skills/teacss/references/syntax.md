@@ -21,8 +21,8 @@ prefixes and values in the [property index](properties/index.md).
 - Put multi-value shorthands in brackets: `m:[1rem_2rem]`.
 - `keyword` means a bare name: only registered shortcuts generate CSS from it.
 
-Standard registers only `property:value` rules. Theme and mode use
-[DOM attributes](setup.md#theme-and-mode-regions).
+Standard registers only `property:value` rules. Roles and mode use
+[DOM attributes](setup.md#role-palettes-and-mode-regions).
 
 Each prefix defines its own accepted scales, units, fractions, negatives,
 variables, arbitrary values, and CSS-wide keywords.
@@ -81,8 +81,7 @@ A literal group in served markup styles nothing.
 ## CSS Entry Directives
 
 ```css
-@preset "standard";
-@preset "official";
+@presets "standard,official";
 @source "./src/**/*.{ts,tsx,html}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom { --color-brand-500: #0f766e; }
@@ -90,16 +89,16 @@ A literal group in served markup styles nothing.
 @teacss;
 ```
 
-- `@preset`: select each vocabulary explicitly.
+- `@presets`: select each vocabulary explicitly.
 - `@source`: choose files to scan.
 - `@safelist`: always generate these tokens. Quoted, whitespace-separated lists
   accept groups and accumulate across directives; tokens must still match.
-- `@custom`: register theme variables, mode overrides, and named themes;
+- `@custom`: register global theme variables and color mode overrides;
   see [setup](setup.md). There is no `@theme` directive.
 - `@teacss`: insert generated CSS. Keep it in the entry file.
 
 Unconditional local imports such as `@import "./file.css";` contribute their
-top-level directives at the import position. Relative `@preset`/`@source`
+top-level directives at the import position. Relative `@presets`/`@source`
 paths resolve from each imported file. Conditional imports (media, `layer(…)`,
 `supports(…)`), URLs, and missing files remain native CSS without contributing
 configuration. Source-matched CSS contributes only `@shortcut` and `@safelist`.

@@ -2,9 +2,9 @@ import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 
-const SHELL = "flex-wrap:wrap border-width:1 border-color:$color-border rd:6x overflow:hidden overflow-wrap:anywhere bg-color:$color-card text-color:$color-card-foreground";
-const FRAME = "max-w:100% border-e-width:1 border-color:$color-border bg-color:$color-muted text-color:$color-foreground";
-const NAV_LINK = "d:block p-y:2 p-x:3 rd:4x text-control text-color:$color-card-foreground";
+const SHELL = "flex-wrap:wrap border-width:1 border-color:$color-border rd:6x overflow:hidden overflow-wrap:anywhere bg-color:$color-background text-color:$color-foreground";
+const FRAME = "max-w:100% border-e-width:1 border-color:$color-border bg-color:$color-neutral-background text-color:$color-foreground";
+const NAV_LINK = "d:block p-y:2 p-x:3 rd:4x text-control text-color:$color-foreground";
 
 function ToggleableFrame() {
   const [open, setOpen] = useState(true);
@@ -34,7 +34,7 @@ function ToggleableFrame() {
         <button aria-controls="frame-sections" aria-expanded={open} className="btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-x:2@!sm border-color:$color-border" onClick={() => setOpen((value) => !value)} type="button">
           {open ? "Hide sections" : "Show sections"}
         </button>
-        <p className="text-description m-t:3 text-color:$color-muted-foreground">Consumers decide when the sections are available; the frame has no responsive breakpoint.</p>
+        <p className="text-description m-t:3 text-color:$color-neutral">Consumers decide when the sections are available; the frame has no responsive breakpoint.</p>
       </div>
     </div>
   );
@@ -69,7 +69,7 @@ const rows = [
             <h3 className="m:0 text-body font-weight:6x" id="frame-inbox-title">
               Inbox
             </h3>
-            <p className="text-description m-t:2 text-color:$color-muted-foreground">Content sits beside the side region when space allows and wraps below it in a narrow container.</p>
+            <p className="text-description m-t:2 text-color:$color-neutral">Content sits beside the side region when space allows and wraps below it in a narrow container.</p>
           </section>
         </div>
       ),
@@ -112,7 +112,7 @@ const rows = [
           <div className="frame-main flex:[1_1_14rem] p:4 p:3@!sm">
             {/* biome-ignore lint/a11y/noNoninteractiveTabindex: this named overflow specimen must remain keyboard-scrollable. */}
             <section aria-label="Wide report content" className="scroll-x focus-ring" tabIndex={0}>
-              <p className="text-description white-space:nowrap text-color:$color-muted-foreground">A single unbreakable line of tabular content that is far wider than the column it sits in</p>
+              <p className="text-description white-space:nowrap text-color:$color-neutral">A single unbreakable line of tabular content that is far wider than the column it sits in</p>
             </section>
           </div>
         </div>

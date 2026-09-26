@@ -5,8 +5,7 @@ Pure-CSS icon utilities with no client-side runtime.
 ## Usage
 
 ```css
-@preset "standard";
-@preset "icons";
+@presets "standard,icons";
 @teacss;
 ```
 

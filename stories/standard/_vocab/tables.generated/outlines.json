@@ -1623,6 +1623,294 @@
       "css": "outline-color:var(--color-orange-950);"
     },
     {
+      "class": "outline-color:primary-100",
+      "css": "outline-color:var(--color-primary-100);"
+    },
+    {
+      "class": "outline-color:primary-150",
+      "css": "outline-color:var(--color-primary-150);"
+    },
+    {
+      "class": "outline-color:primary-200",
+      "css": "outline-color:var(--color-primary-200);"
+    },
+    {
+      "class": "outline-color:primary-300",
+      "css": "outline-color:var(--color-primary-300);"
+    },
+    {
+      "class": "outline-color:primary-400",
+      "css": "outline-color:var(--color-primary-400);"
+    },
+    {
+      "class": "outline-color:primary-500",
+      "css": "outline-color:var(--color-primary-500);"
+    },
+    {
+      "class": "outline-color:primary-600",
+      "css": "outline-color:var(--color-primary-600);"
+    },
+    {
+      "class": "outline-color:primary-700",
+      "css": "outline-color:var(--color-primary-700);"
+    },
+    {
+      "class": "outline-color:primary-800",
+      "css": "outline-color:var(--color-primary-800);"
+    },
+    {
+      "class": "outline-color:primary-850",
+      "css": "outline-color:var(--color-primary-850);"
+    },
+    {
+      "class": "outline-color:primary-900",
+      "css": "outline-color:var(--color-primary-900);"
+    },
+    {
+      "class": "outline-color:primary-950",
+      "css": "outline-color:var(--color-primary-950);"
+    },
+    {
+      "class": "outline-color:neutral-100",
+      "css": "outline-color:var(--color-neutral-100);"
+    },
+    {
+      "class": "outline-color:neutral-150",
+      "css": "outline-color:var(--color-neutral-150);"
+    },
+    {
+      "class": "outline-color:neutral-200",
+      "css": "outline-color:var(--color-neutral-200);"
+    },
+    {
+      "class": "outline-color:neutral-300",
+      "css": "outline-color:var(--color-neutral-300);"
+    },
+    {
+      "class": "outline-color:neutral-400",
+      "css": "outline-color:var(--color-neutral-400);"
+    },
+    {
+      "class": "outline-color:neutral-500",
+      "css": "outline-color:var(--color-neutral-500);"
+    },
+    {
+      "class": "outline-color:neutral-600",
+      "css": "outline-color:var(--color-neutral-600);"
+    },
+    {
+      "class": "outline-color:neutral-700",
+      "css": "outline-color:var(--color-neutral-700);"
+    },
+    {
+      "class": "outline-color:neutral-800",
+      "css": "outline-color:var(--color-neutral-800);"
+    },
+    {
+      "class": "outline-color:neutral-850",
+      "css": "outline-color:var(--color-neutral-850);"
+    },
+    {
+      "class": "outline-color:neutral-900",
+      "css": "outline-color:var(--color-neutral-900);"
+    },
+    {
+      "class": "outline-color:neutral-950",
+      "css": "outline-color:var(--color-neutral-950);"
+    },
+    {
+      "class": "outline-color:success-100",
+      "css": "outline-color:var(--color-success-100);"
+    },
+    {
+      "class": "outline-color:success-150",
+      "css": "outline-color:var(--color-success-150);"
+    },
+    {
+      "class": "outline-color:success-200",
+      "css": "outline-color:var(--color-success-200);"
+    },
+    {
+      "class": "outline-color:success-300",
+      "css": "outline-color:var(--color-success-300);"
+    },
+    {
+      "class": "outline-color:success-400",
+      "css": "outline-color:var(--color-success-400);"
+    },
+    {
+      "class": "outline-color:success-500",
+      "css": "outline-color:var(--color-success-500);"
+    },
+    {
+      "class": "outline-color:success-600",
+      "css": "outline-color:var(--color-success-600);"
+    },
+    {
+      "class": "outline-color:success-700",
+      "css": "outline-color:var(--color-success-700);"
+    },
+    {
+      "class": "outline-color:success-800",
+      "css": "outline-color:var(--color-success-800);"
+    },
+    {
+      "class": "outline-color:success-850",
+      "css": "outline-color:var(--color-success-850);"
+    },
+    {
+      "class": "outline-color:success-900",
+      "css": "outline-color:var(--color-success-900);"
+    },
+    {
+      "class": "outline-color:success-950",
+      "css": "outline-color:var(--color-success-950);"
+    },
+    {
+      "class": "outline-color:warning-100",
+      "css": "outline-color:var(--color-warning-100);"
+    },
+    {
+      "class": "outline-color:warning-150",
+      "css": "outline-color:var(--color-warning-150);"
+    },
+    {
+      "class": "outline-color:warning-200",
+      "css": "outline-color:var(--color-warning-200);"
+    },
+    {
+      "class": "outline-color:warning-300",
+      "css": "outline-color:var(--color-warning-300);"
+    },
+    {
+      "class": "outline-color:warning-400",
+      "css": "outline-color:var(--color-warning-400);"
+    },
+    {
+      "class": "outline-color:warning-500",
+      "css": "outline-color:var(--color-warning-500);"
+    },
+    {
+      "class": "outline-color:warning-600",
+      "css": "outline-color:var(--color-warning-600);"
+    },
+    {
+      "class": "outline-color:warning-700",
+      "css": "outline-color:var(--color-warning-700);"
+    },
+    {
+      "class": "outline-color:warning-800",
+      "css": "outline-color:var(--color-warning-800);"
+    },
+    {
+      "class": "outline-color:warning-850",
+      "css": "outline-color:var(--color-warning-850);"
+    },
+    {
+      "class": "outline-color:warning-900",
+      "css": "outline-color:var(--color-warning-900);"
+    },
+    {
+      "class": "outline-color:warning-950",
+      "css": "outline-color:var(--color-warning-950);"
+    },
+    {
+      "class": "outline-color:failure-100",
+      "css": "outline-color:var(--color-failure-100);"
+    },
+    {
+      "class": "outline-color:failure-150",
+      "css": "outline-color:var(--color-failure-150);"
+    },
+    {
+      "class": "outline-color:failure-200",
+      "css": "outline-color:var(--color-failure-200);"
+    },
+    {
+      "class": "outline-color:failure-300",
+      "css": "outline-color:var(--color-failure-300);"
+    },
+    {
+      "class": "outline-color:failure-400",
+      "css": "outline-color:var(--color-failure-400);"
+    },
+    {
+      "class": "outline-color:failure-500",
+      "css": "outline-color:var(--color-failure-500);"
+    },
+    {
+      "class": "outline-color:failure-600",
+      "css": "outline-color:var(--color-failure-600);"
+    },
+    {
+      "class": "outline-color:failure-700",
+      "css": "outline-color:var(--color-failure-700);"
+    },
+    {
+      "class": "outline-color:failure-800",
+      "css": "outline-color:var(--color-failure-800);"
+    },
+    {
+      "class": "outline-color:failure-850",
+      "css": "outline-color:var(--color-failure-850);"
+    },
+    {
+      "class": "outline-color:failure-900",
+      "css": "outline-color:var(--color-failure-900);"
+    },
+    {
+      "class": "outline-color:failure-950",
+      "css": "outline-color:var(--color-failure-950);"
+    },
+    {
+      "class": "outline-color:general-100",
+      "css": "outline-color:var(--color-general-100);"
+    },
+    {
+      "class": "outline-color:general-150",
+      "css": "outline-color:var(--color-general-150);"
+    },
+    {
+      "class": "outline-color:general-200",
+      "css": "outline-color:var(--color-general-200);"
+    },
+    {
+      "class": "outline-color:general-300",
+      "css": "outline-color:var(--color-general-300);"
+    },
+    {
+      "class": "outline-color:general-400",
+      "css": "outline-color:var(--color-general-400);"
+    },
+    {
+      "class": "outline-color:general-500",
+      "css": "outline-color:var(--color-general-500);"
+    },
+    {
+      "class": "outline-color:general-600",
+      "css": "outline-color:var(--color-general-600);"
+    },
+    {
+      "class": "outline-color:general-700",
+      "css": "outline-color:var(--color-general-700);"
+    },
+    {
+      "class": "outline-color:general-800",
+      "css": "outline-color:var(--color-general-800);"
+    },
+    {
+      "class": "outline-color:general-850",
+      "css": "outline-color:var(--color-general-850);"
+    },
+    {
+      "class": "outline-color:general-900",
+      "css": "outline-color:var(--color-general-900);"
+    },
+    {
+      "class": "outline-color:general-950",
+      "css": "outline-color:var(--color-general-950);"
+    },
+    {
       "class": "outline-color:transparent",
       "css": "outline-color:transparent;"
     },

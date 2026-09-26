@@ -1,5 +1,7 @@
 import * as fs from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { assertEntryDirectives, parseEntryList } from "./entry-lists";
+import { addPresetSourcesToError } from "./resolvePresets";
 import { scanTopLevelAtRules } from "./scanCustom";
 
 export interface ExpandedEntryImports {
@@ -47,7 +49,7 @@ function toPosix(path: string): string {
  * Rewrite a relative reference declared in `childDir` so it resolves identically
  * from `parentDir`.
  *
- * `@preset` names a package or a built-in unless it is spelled as a path, so
+ * `@presets` names a package or a built-in unless it is spelled as a path, so
  * only an explicit `./` or `../` rebases there. A `@source` value is always a
  * path, so a bare `content/**` rebases too: it addresses the same directory as
  * `./content/**` in every glob engine, and leaving it alone silently scanned the
@@ -79,7 +81,7 @@ function applyEdits(css: string, edits: Edit[]): string {
 }
 
 /**
- * Rewrite path-bearing directive preludes (`@preset "./…"`, `@source "./…"`)
+ * Rewrite path-bearing directive preludes (`@presets "./…"`, `@source "./…"`)
  * declared in `childDir` so they keep their meaning once the text is spliced
  * into a file resolved from `parentDir`. Named presets, package specifiers,
  * and absolute paths pass through untouched.
@@ -88,9 +90,18 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
   if (childDir === parentDir) return css;
   const edits: Edit[] = [];
   for (const rule of scanTopLevelAtRules(css)) {
-    if (rule.terminator !== ";" || (rule.name !== "preset" && rule.name !== "source")) continue;
+    if (rule.terminator !== ";" || (rule.name !== "presets" && rule.name !== "source")) continue;
     const quote = rule.prelude[0];
     if ((quote !== '"' && quote !== "'") || rule.prelude[rule.prelude.length - 1] !== quote) continue;
+    if (rule.name === "presets") {
+      const items = parseEntryList(rule.prelude).map((item) => {
+        const rebased = rebaseRelative(item, childDir, parentDir, false);
+        if (rebased.includes(",")) throw new SyntaxError("@presets: rebased module paths cannot contain commas; re-export from a path without commas");
+        return rebased;
+      });
+      edits.push({ start: rule.start, end: rule.end, replacement: `@presets ${quote}${items.join(",")}${quote};` });
+      continue;
+    }
     // `parseEntry` trims the quoted value, so rebasing has to read the same
     // string it will: ` ./content/**` is that directive's path, spaces and all.
     const value = rule.prelude.slice(1, -1).trim();
@@ -106,6 +117,7 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
 }
 
 function expand(css: string, base: string, visited: Set<string>, files: string[], depth: number): string {
+  assertEntryDirectives(css);
   if (depth > IMPORT_DEPTH_LIMIT) return css;
   const edits: Edit[] = [];
   for (const rule of scanTopLevelAtRules(css)) {
@@ -145,8 +157,12 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
  * conditional imports, missing files) stays a native `@import`.
  */
 export function expandEntryImports(css: string, base: string, entryFile?: string): ExpandedEntryImports {
-  if (!css.includes("@import")) return { css, files: [] };
   const files: string[] = [];
   const visited = new Set(entryFile ? [resolve(base, entryFile)] : []);
-  return { css: expand(css, base, visited, files, 0), files };
+  try {
+    return { css: expand(css, base, visited, files, 0), files };
+  } catch (error) {
+    addPresetSourcesToError(error, files);
+    throw error;
+  }
 }

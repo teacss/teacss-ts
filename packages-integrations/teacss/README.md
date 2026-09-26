@@ -30,7 +30,7 @@ export default defineConfig({ plugins: [pluginTeacss()] });
 ```
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -44,9 +44,8 @@ import "virtual:teacss.css";
 Enable optional vocabularies explicitly:
 
 ```css
-@preset "standard";
-@preset "official";
-@preset "icons";
+@presets "standard,official";
+@presets "icons";
 ```
 
 Official includes `prose`, `prose-hans` and `prose-hant` for long-form content

@@ -95,7 +95,7 @@ access; caller-created expansion arrays and contexts cannot grant that access.
 
 Activators use explicit values: `space-{x,y,a,c}-reverse:on` and
 `mask-g-{linear,radial,conic}:on` accept only `on`. Dividers use
-`divide-x-width:1` / `divide-y-width:1`. Theme, mode, group, and peer markers live
+`divide-x-width:1` / `divide-y-width:1`. Role, mode, group, and peer markers live
 in DOM attributes. Retired tokens emit no CSS and receive no built-in aliases.
 Rule helpers reject bare names, `false` prefixes/names, `bareExclude`, and empty
 enum values; `makeShorthandRules` is not exported.
@@ -121,7 +121,7 @@ without trimming: `@lang-zh` matches `lang="zh"` or `lang="ZH"`, but not
 `lang="zh-CN"`. Tag spelling is ASCII case-insensitive: `@lang-zh-CN` and
 `@lang-zh-cn` identify the same language. `@lang-zh`, `@lang-zh-CN`, and
 `@lang-zh-Hans` are independent conditions with no parent matching or fallback.
-Local `lang` and theme/mode regions cannot override it. Root, descendant, target,
+Local `lang` and role/mode regions cannot override it. Root, descendant, target,
 and pseudo-element styles share the same source; changing root `lang` needs no
 regeneration, preflight, or runtime listener. Each iframe uses its own root;
 Shadow DOM and independent XML/SVG language propagation are unsupported.
@@ -172,14 +172,13 @@ classes. `@apply` and safelists accept groups without rewriting unrelated markup
 Applications select vocabulary and sources in CSS; no preset is implicit:
 
 ```css
-@preset "standard";
-@preset "official";
+@presets "standard,official";
 @source "./src/**/*.{ts,tsx}";
 @safelist "bg-color:red-500 {p:4;m:2}@hover";
 @custom {
   --color-brand-500: #0f766e;
 }
-@custom theme ocean {
+@custom dark {
   --color-brand-500: #0e7490;
 }
 @shortcut popup-surface "p:1 rd:2x bg-color:gray-200@hover";
@@ -191,18 +190,22 @@ Entry discovery checks an existing `package.json#teacss.entry`, then conventiona
 
 | Directive | Responsibility |
 | --- | --- |
-| `@preset` | Select vocabulary by short name, package, or local module. |
+| `@presets` | Select vocabulary by short name, package, or local module. |
 | `@source` | Add or exclude source globs relative to the declaring file. |
 | `@safelist` | Include tokens independently of scanning; declarations accumulate and duplicates collapse. |
 | `@custom` | Define scalar theme values in namespaces supplied by enabled presets. |
-| `@custom theme <name>` | Declare a kebab-case subtree theme variant. |
+| `@primary`, `@neutral`, `@success`, `@warning`, `@failure`, `@general` | Declare selectable physical palettes for each role. |
 | `@shortcut` | Define an application composition; later declarations win. |
 | `@teacss` | Mark the generated CSS insertion point. |
 
 `@custom` is not a container for arbitrary CSS variables or structured theme
-records. Named variants override values already declared by a preset or base
-`@custom`. Standard emits mode-specific overrides only for palette and semantic
-colors.
+records. Standard emits mode-specific overrides only for palette and semantic
+colors. `@presets` accepts one quoted comma-separated list, preserves order and
+case, and accumulates across declarations/imports. Each imported relative module
+path is rebased separately. Empty items, nested directives, missing semicolons,
+escaped commas and old `@preset` fail with diagnostics. Commas are literal
+separators; use a wrapper module for a path containing a comma. Core keeps its
+first-preset-name retention and enforce ordering. CLI `--preset` is unchanged.
 
 Configuration resolution awaits `configResolved` hooks in preset order, then
 the user hook, before final validation and rebuilding rule indexes. Invalid prepared commits or
@@ -290,12 +293,8 @@ preflight, completion data, and merge footprints.
 - **Preflight options:** `"on-demand"` keeps the reset and emits referenced
   variable dependencies; `false` disables both reset and variables, leaving
   hidden-state styling to the application.
-- **Theme and mode:** `data-css-theme` and `data-css-mode` select a shared local region;
-  see [DOM context](#dom-context) below. Preflight emits complete variable maps
-  and rebinds aliases at every region and configured declaration point.
-- **Child-targeting utilities:** `space-*` and `divide-*` apply subject conditions
-  to the container and declarations to its children. `space-x:2@hover` responds
-  to hovering the container.
+- **Roles and modes:** six role palettes and `data-css-mode` resolve independently
+  at region roots; global scales remain shared. See [DOM context](#dom-context).
 - **Radius naming:** `rd:*` is the utility family; theme radius values, native CSS
   properties, and the separate `corner:*` family keep their own names.
 - **Scale defaults:** a configured `DEFAULT` key references the unsuffixed
@@ -311,11 +310,9 @@ preflight, completion data, and merge footprints.
   zero iteration counts are preserved; raw animation values retain native syntax.
 
 **Shadows.** Named `shadow`, `inset-shadow` and `text-shadow` keys select their
-configured layer list in the final target's theme region, falling back to the
-global key. Colors resolve on that element, so local `*-shadow-color` overrides
-remain independent of parents. A family with theme overrides uses identical
-region partitions for its named, raw and variable paths; the box-shadow composer
-stays in ordinary utility output. `box-shadow:[…]` replaces the complete surface.
+global configured layer list. Colors resolve on the styled element, so local
+`*-shadow-color` overrides remain independent of parents. Palette selection and
+mode changes never switch template geometry. `box-shadow:[…]` replaces the surface.
 Explicit variable values such as `shadow:$shadow-card` remain complete raw
 values without automatic recoloring. Named keys still require a global definition.
 Literal templates work with preflight disabled; applications supply variables
@@ -327,80 +324,77 @@ accepted names and values.
 
 ### DOM context
 
-TeaCSS uses `data-css-theme`, `data-css-mode`, `data-css-group`, and `data-css-peer`.
-The shared prefix reduces collisions with component state. Unprefixed attributes
-have no built-in context meaning; configured aliases and authored attribute
-conditions still match as written. Native `lang` / `dir` keep their standard names.
+Standard provides six independent 12-step roles: primary → gold, neutral → sage,
+success → jade, warning → amber, failure → red, general → blue. Use
+`bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
+semantic defaults; enable Official or define application semantics with `@custom`.
 
-Any `data-css-theme`, `data-css-mode`, or configured mode alias starts a region for both
-theme and mode. Resolve that root's own selections, filling each omitted dimension
-from the document's `<html>`. Plain descendants inherit the pair until the next
-region. A new region ignores intermediate regions when completing its pair.
+Declare selectable physical palettes in the CSS entry:
+
+```css
+@presets "standard,official";
+@primary "gold,red,blue";
+@neutral "sage,slate";
+@success "jade,green";
+@warning "amber,orange";
+@failure "red,ruby";
+@general "blue,cyan";
+@custom { --color-primary-solid: var(--color-primary-900); }
+@custom dark { --color-primary-solid: var(--color-primary-950); }
+@teacss;
+```
+
+Lists add available selections, not defaults. Repeated declarations/imports union
+and sort each role's names. Sources must be lowercase kebab-case physical palettes
+with all 12 base steps and no direct or transitive role references in any mode.
+Programmatic `theme.rolePalettes` has six optional arrays; later arrays replace
+earlier arrays per role, and `[]` clears that role. It is global configuration,
+not a scale or a mode field. No DOM scanning is involved.
 
 ```html
-<html data-css-theme="ocean" data-css-mode="dark">
+<html data-css-primary="gold" data-css-neutral="sage" data-css-mode="dark">
   <body>
-    <section data-css-theme="forest" data-css-mode="light">
-      <p>Forest / light</p>
-      <article data-css-mode="light">Ocean / light</article>
-      <aside data-css-theme="desert">Desert / dark</aside>
+    <section data-css-primary="red" data-css-mode="light">
+      <p>Red / sage / light</p>
+      <article data-css-neutral="slate">Gold / slate / dark</article>
     </section>
   </body>
 </html>
 ```
 
-Empty or unknown attribute values explicitly select no named theme or mode.
-They create boundaries and are not omissions. Missing values on `<html>` have
-the same neutral identity. Root updates refresh omitted dimensions. Removing one
-marker recomputes a remaining region; removing the last marker or alias rejoins
-the enclosing region. Applications update attributes; TeaCSS adds no DOM resolver.
+Any of the six `data-css-<role>` attributes, `data-css-mode`, or configured mode
+alias starts a region. Each of its seven dimensions resolves independently:
+**own attribute → root HTML attribute → configured default**. Intermediate
+regions are ignored. Plain descendants inherit until the next region. Empty,
+unknown, or undeclared values explicitly select the configured default and block
+root fallback. Removing the last marker rejoins the enclosing region. Runtime
+attribute changes need no regeneration. `data-css-theme` has no TeaCSS meaning.
 
-**Modes.** `@dark` / `@light` use the final styled target's region; pseudo-elements
-use their originating element. A local region blocks ineligible outer mode rules,
-including important ones. Repeated mode conditions are idempotent; contradictory
-modes cannot match; negated modes are unsupported. `@os-dark` / `@os-light` are
-independent media queries. Custom modes affect variables without adding conditions.
+`@dark` / `@light` test the final styled target's region; pseudo-elements use their
+host. No explicit mode activates neither condition. `defaultMode` names the base
+palette; `@os-dark` / `@os-light` remain independent media queries.
+`modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit mode
+attributes win, both aliases select neutral mode, and neither alias is implicit.
+Programmatic mode names preserve case, spaces and punctuation; empty names, NUL
+and unpaired surrogates are rejected.
 
-`modeSelectors.dark/light` are optional additional region markers. There are no
-implicit `.dark` / `.light` aliases. An explicit `data-css-mode` wins; without it,
-exactly one alias selects its mode and both aliases select neutral. Complex
-selectors and lists keep their element-matching meaning. Mode guard specificity
-is always `0,1,0`, independent of alias specificity.
+Global `@custom` sets scales and colors; `@custom dark` changes colors only.
+Whole-theme variants are unsupported. `@custom theme ...` and `theme.themes`
+are errors. Palette selection never changes spacing, radii or shadow templates.
 
-**Variables.** Each region gets the following complete mapping:
+**Generation.** Each region gets a complete base → selected-mode variable map;
+mode-only missing keys reset to `initial`. Six independent role binding patches
+follow in the same scope/layer, without a mode × palette product. Dependent aliases
+are redeclared on the same elements. `defaultMode` overrides are ignored.
+`preflightRoot` supplies extra declaration points within their existing region,
+with authored specificity; it creates no region and does not replace HTML.
+On-demand output follows used variables through default and all selectable source
+steps; declaring a palette alone consumes nothing. Disabling preflight removes
+public variables and bindings while mode conditions remain available.
 
-```text
-global base → global selected-mode values
-→ selected theme base → selected theme selected-mode values
-```
-
-A partial local theme falls back to global configuration under the selected mode,
-without inheriting values from other named themes. `defaultMode` identifies the
-base palette; `modes[defaultMode]` overrides are ignored. Missing keys from the
-union of configured themes and modes are assigned `initial`, enabling consumer
-`var()` fallbacks. Dependent aliases are redeclared, preserving references to
-application variables. Managed keys include colors, scales, and `preflightBase`.
-Other application properties and ordinary CSS inheritance remain intact.
-
-Generated CSS uses `@scope` with explicit region limits and direct variable maps;
-identical maps share one block. Theme scopes have zero specificity.
-Ordinary selector dependency rules with invalid internal custom properties keep
-scope matching current across browser style caches. Each marker/value/alias has
-separate root and descendant dependencies so optimization preserves invalidation.
-These helpers remain available for mode and themed shadow utilities when preflight is disabled;
-they do not supply theme values. `preflightRoot`
-keeps its string/list selectors and authored specificity as additional declaration
-points: each point evaluates its existing region's mapping in its local variable
-context. It creates no region and does not replace `<html>`. On-demand mode keeps
-the closure of referenced variables across all pairs, including resets; disabling
-preflight leaves mode conditions available.
-
-**Names.** Programmatic theme/mode names are exact literal strings, including
-spaces, punctuation, and escapes. Empty names, NUL, and unpaired surrogates throw
-`TypeError` during resolution, prepared commit, or generation that consumes live
-theme mutations. CSS-entry theme names retain their kebab-case grammar and
-reserved `dark` / `light` names. Known modes include dark/light, defaultMode, and
-the union of all global and named-theme mode keys.
+Generated CSS uses zero-specificity `@scope` partitions and ordinary selector
+invalidation dependencies for each marker/value/alias. Prepared configurations,
+forks and live validation use configuration snapshots, without scanning state.
 
 **Relations.** `data-css-group` identifies an ancestor and `data-css-peer` identifies a
 preceding sibling. Presence matches anonymous conditions; whitespace-separated
@@ -419,11 +413,14 @@ names, state, and JavaScript behavior.
 Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-css-mode`
 is reserved for Standard's context selection.
 
-Official adds semantic color defaults over Standard's palette, theme preflight,
-and metric scales. It adds no global metric scale or responsive density preflight.
-Colors are configurable through theme / `@custom`; `neutral` defaults to gray,
-with mauve, slate, sage, olive, and sand alternatives. Disabling preflight suppresses
-variable defaults.
+Official owns 40 semantic defaults: primary and neutral each have text,
+background, background-hover, background-active, foreground, border, border-strong,
+solid, solid-hover and solid-foreground. Each status has text, background,
+foreground and border. Global background/foreground/border use neutral;
+backdrop uses black at 32% opacity. All other defaults reference role steps.
+Use `$color-primary-solid` with `$color-primary-solid-foreground` for solid buttons;
+`$color-primary` is emphasized text. Applications can override individual semantics
+via `@custom`; selecting a role only changes its numbered scale.
 
 Modifiers use descriptive words after `--`, such as `carousel--vertical` and
 `sheet--block-start`. Repeated-item compositions use `*-group`; component and
@@ -553,7 +550,7 @@ Finalizer-deleted occurrences leave pair analysis; pair-deleted occurrences
 continue contributing their deletion edges. Both scans query before registering
 an occurrence and keep blocked states separate from expanded adjacency rows.
 
-Bare utility names carry no Standard footprints. Theme/mode selection belongs
+Bare utility names carry no Standard footprints. Role/mode selection belongs
 to DOM attributes. All `icon:value` declarations merge by the `icon` prefix,
 without validating value shape or icon existence. Under identical ordered
 conditions, the last icon of equal importance wins; an important icon wins over
@@ -654,12 +651,12 @@ is written back only when rewriting is enabled.
 Completion flows through autocomplete, the language service, the stdio language
 server, and VS Code. Features include hover, semantic tokens, color previews,
 references, class normalization, unmatched-token fixes, and project status.
-They use the nearest active entry and its source graph. Values in `data-css-theme`,
+They use the nearest active entry and its source graph. Values in the six role attributes,
 `data-css-mode`, `data-css-group`, `data-css-peer`, and `lang` are excluded from utility
 completion, hover, highlighting, and references, including literal JSX and Vue
 bindings. Class language suffixes remain eligible; declaration completion
-preserves their original spelling. Attribute/language-list completion is not
-provided. Theme declarations do not add class completions.
+preserves their original spelling. Attribute-name and language-list completion is not provided. Role attributes complete configured selections; role directives complete physical
+palettes. Invalid lists, removed syntax and invalid sources produce errors.
 
 The extension activates only in trusted workspaces because configuration may run
 local code. Its VSIX bundles Jiti's static transformer entry so local JavaScript

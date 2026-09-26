@@ -29,53 +29,81 @@ produced 1px; translating the pair produces 2px under canonical width ordering.
 Keep only the intended width. Shortcuts and `@apply` preserve authored order
 between values of the same canonical width rule.
 
+## CSS entry and palettes
+
+Use `@presets "standard,official";` instead of singular `@preset`. Preserve order;
+multiple declarations append. Each imported relative module resolves from its CSS
+file. Items are trimmed literal module names; empty items, trailing/escaped commas,
+nested directives and missing semicolons fail. A module path containing a comma
+needs a wrapper module. CLI `--preset` and programmatic `presets` are unchanged.
+
+Standard now owns six 12-step roles: primary → gold, neutral → sage, success → jade,
+warning → amber, failure → red, general → blue. It no longer supplies semantic
+background/foreground/border/emphasis defaults. Enable Official for semantics or
+supply your own; `$color-*` syntax still works with application variables.
+
+```css
+@presets "standard,official";
+@primary "gold,red,blue";
+@neutral "sage,slate";
+@success "jade,green";
+@warning "amber,orange";
+@failure "red,ruby";
+@general "blue,cyan";
+@teacss;
+```
+
+These lists enable selections, without changing defaults. Sources require all
+12 base steps and cannot reference role variables, even indirectly or in a mode.
+Repeated CSS lists union; programmatic `theme.rolePalettes` arrays replace per
+role and `[]` clears a role. No file scanning is needed for dynamically set attributes.
+
+Official now owns 40 semantic defaults over the role scales. Migrate by usage:
+
+| Old token/use | Replacement |
+| --- | --- |
+| card, popover / their foregrounds | background / foreground |
+| muted, readonly | neutral-background |
+| muted-foreground, placeholder | neutral |
+| accent / accent-foreground | primary-background / primary-foreground |
+| hover / hover-foreground | neutral-background-hover / neutral-foreground |
+| selected / selected-foreground | neutral-background-active / neutral-foreground |
+| input, border-strong | neutral-border-strong |
+| ring | primary-border-strong |
+| invalid | failure |
+| info, info-* | general, general-* |
+| destructive, destructive-* | failure, failure-* |
+| emphasis | neutral-500, primary-900 or neutral-950, according to use |
+| primary used as a solid fill | primary-solid |
+| primary-foreground on a solid fill | primary-solid-foreground |
+| neutral used as a soft fill | neutral-background |
+
+Do not mechanically replace every `primary` reference: it now means emphasized
+text. Pair solid / solid-foreground and background / foreground. Failure has
+soft background/foreground/border semantics, without built-in solid variants.
+Default primary and neutral colors change visually. No old aliases are installed;
+application-owned variables can keep their names. Decorative border colors do not
+promise control contrast: use `*-border-strong` with focus offset against a surface.
+
 ## DOM attributes
 
-TeaCSS context attributes use the `data-css-` prefix to reduce collisions with
-component state. If you already use the unprefixed context attributes, rename
-all four; old attributes are no longer automatic TeaCSS markers:
+Replace whole theme selection with independent palette selection. For example,
+replace a former ocean theme with `data-css-primary="blue"` only after declaring
+`@primary "blue";`. `data-css-theme`, `theme.themes` and `@custom theme` have been
+removed; the configuration forms throw errors and the old attribute is ordinary
+application data. Move global scales to `@custom`, color modes to `@custom dark`,
+and non-color component variants to recipes or application CSS.
 
-| Before | After | JavaScript property |
-| --- | --- | --- |
-| `data-theme` | `data-css-theme` | `dataset.cssTheme` |
-| `data-mode` | `data-css-mode` | `dataset.cssMode` |
-| `data-group` | `data-css-group` | `dataset.cssGroup` |
-| `data-peer` | `data-css-peer` | `dataset.cssPeer` |
+Use `data-css-mode`, `data-css-group`, and `data-css-peer` for TeaCSS context.
+Update HTML/JSX, SSR, selectors, dataset reads/writes and state controllers.
+Unprefixed third-party attributes remain independent. Former `dark` / `light`
+classes become `data-css-mode="dark"` / `"light"`; group/card becomes
+`data-css-group="card"`, peer/field becomes `data-css-peer="field"`.
+Official filter's state uses `data-filter-mode="single"` / `"multiple"`.
 
-Update HTML/JSX, SSR templates, attribute selectors, `setAttribute` / `getAttribute`
-/ `removeAttribute` calls, `dataset` reads/writes, and third-party theme-controller
-configuration. Rebuild generated styles alongside markup. Rename only attributes
-owned by TeaCSS; third-party `data-mode` or `data-theme` state stays independent.
-An old theme/mode attribute no longer creates a region, and an old group/peer
-attribute no longer activates relation conditions. Remove explicit aliases for
-old attributes if they would reintroduce unwanted component matches.
-
-For migrations from the previous class markers:
-
-| Before | After |
-| --- | --- |
-| `class="theme-ocean"` | `data-css-theme="ocean"` |
-| `class="dark"` / `class="light"` | `data-css-mode="dark"` / `data-css-mode="light"` |
-| A custom mode class | `data-css-mode="the-mode"` |
-| `class="group"` / `class="group/card"` | `data-css-group` / `data-css-group="card"` |
-| `class="peer"` / `class="peer/field"` | `data-css-peer` / `data-css-peer="field"` |
-| Official filter `data-mode="single"` | `data-filter-mode="single"` |
-
-The filter rename also applies to `multiple`. Update JavaScript class toggles,
-persisted preferences, and framework props. Theme selection must move from class
-fragments, recipes, shortcuts, safelists, `@apply`, and `:css:` into markup or
-component state. Choose one theme/mode when old markup carried several.
-
-Only plain theme markers translate directly. `theme-ocean@hover` never activated
-the plain theme scope; express intended conditional switching through state.
-
-Named groups/peers also match anonymous conditions. Review newly activated
-anonymous conditions near named markers. Multiple names use whitespace-separated
-attribute values. HTML permits omitted values; JSX should use `data-css-group=""`
-and `data-css-peer=""`. Boolean `true` is the literal name `true`; `undefined` removes
-the attribute. Condition suffixes such as `@dark`, `@light`, `@group-hover`,
-and `@peer-checked` retain their names. Native `lang` / `dir` attributes and the
-Official filter's `data-filter-mode` are unchanged by the prefix migration.
+Named groups/peers also match anonymous conditions. Multiple names are
+whitespace-separated. HTML permits `data-css-group` / `data-css-peer`; use `=""`
+in JSX. Boolean true is the literal name `true`; undefined removes the marker.
 
 ## Official components
 
@@ -107,41 +135,29 @@ replacing shortcuts. Rebuild CSS after upgrading.
 
 ## Region boundaries
 
-A theme marker, mode marker, or configured mode alias starts a region for both
-settings. Its own selections win; each omitted setting comes directly from
-`<html>`. Ordinary descendants inherit this pair until the next region.
+Any role attribute, mode attribute or configured mode alias starts a region for
+all seven dimensions. Each selects its own value, then root HTML, then the
+configured default. Intermediate regions do not fill omitted dimensions.
 
 ```html
-<html data-css-theme="ocean" data-css-mode="dark">
+<html data-css-primary="gold" data-css-mode="dark">
   <body>
-    <section data-css-theme="forest" data-css-mode="light">
-      <p>Forest / light</p>
-      <article data-css-mode="light">Ocean / light</article>
-      <aside data-css-theme="desert">Desert / dark</aside>
+    <section data-css-primary="red" data-css-mode="light">
+      <p>Red / light</p>
+      <article data-css-neutral="slate">Gold / dark / slate</article>
     </section>
   </body>
 </html>
 ```
 
-Declare both attributes to retain both local settings at a nested boundary.
-Empty/unknown values create neutral boundaries. Remove the final marker/alias to
-rejoin the enclosing region. An HTML root without a mode uses base values and
-activates neither `@dark` nor `@light`; set `data-css-mode="light"` for explicit light
-behavior.
-
-A partial local theme uses global configuration under its selected mode for
-missing fields. Other named themes do not supply values. Missing managed keys
-become `initial`. Check palettes, scales, aliases, and consumer `var()` fallbacks.
-`preflightRoot` remains an additional declaration point within its existing
-region, with authored specificity; it does not replace the document root.
-
-`modeSelectors.dark/light` are optional aliases. Canonical attributes always work
-and take precedence. Both aliases matching one element select neutral mode.
-Retain old class selectors only as intentional configured aliases. A selector
-such as `.night *` creates a region on every matching descendant.
-
-Programmatic theme/mode names are literal strings. Empty names, NUL, and unpaired
-surrogates fail validation, including after hooks and before prepared commits.
+Empty, unknown and undeclared selections reset that dimension to the configured
+default, blocking root fallback. Removing the last marker rejoins the enclosing
+region. No explicit mode activates neither `@dark` nor `@light`. Aliases remain
+optional; canonical mode wins and two matching aliases select neutral mode.
+`preflightRoot` is an extra declaration point in the existing region.
+Palette selection changes numbered color steps only. Global shadow geometry,
+spacing and radii no longer switch with a region. On-demand preflight follows all
+configured alternatives for used steps; disabled preflight requires application variables.
 
 ## Custom presets and rule helpers
 
@@ -210,7 +226,7 @@ publish npm packages or a VSIX.
 - Shorthand/component combinations follow canonical property order regardless
   of value spelling. Review combinations that relied on a shorthand accidentally
   resetting a retained child property, including `line-clamp` with display/overflow.
-- Named shadows now use the target's theme-region layer list. Keep color overrides
+- Named shadows now use the global configured layer list. Keep color overrides
   in `shadow-color` / `inset-shadow-color` / `text-shadow-color`; use explicit raw
   variables for complete runtime shadow values.
 - Configured `DEFAULT` keys consistently reference unsuffixed scale variables.
@@ -219,33 +235,10 @@ publish npm packages or a VSIX.
 - Keyword-like animation names now select their keyframes, and numeric
   `iterations: 0` disables iterations as intended.
 
-## Measured migration cost
+## Performance verification
 
-Reproduce with `bun packages-presets/preset-standard/bench/regions.bench.ts --serve`.
-The fixed fixture has four named themes, three modes, 24 variables, and 1,000
-styled elements in 20 flat local regions. Measurements below use Apple M2 Max,
-Bun 1.4.2, 30 samples after five warmups, and baseline commit `3ae0fe2c`.
-The 0.5.2 column retains the recorded baseline; 0.6.0 was remeasured with the
-`data-css-` attributes. Browser runs use a 1280 × 720 viewport at DPR 1, with
-one engine at a time and no concurrent build.
-
-| Build metric | 0.5.2 | 0.6.0 |
-| --- | ---: | ---: |
-| CSS bytes | 52,812 | 30,471 |
-| Gzip bytes | 6,356 | 5,320 |
-| Warm generation median | 6.625 ms | 4.149 ms |
-
-| Browser | Flat root mode change | Root mode with local regions | One local theme change |
-| --- | ---: | ---: | ---: |
-| Chromium 153.0.8010.54 | 3.75 → 8.30 ms | 3.55 → 8.70 ms | 1.60 → 2.50 ms |
-| Firefox 156.0 | 5 → 8 ms | 6 → 8 ms | 1 → 2 ms |
-| WebKit 26.6 | 8 → 23 ms | 8.5 → 25 ms | 1.5 → 2 ms |
-
-Each browser sample changes one marker and reads four computed-style fields on
-all 1,000 elements, checking the resulting colors and opacity. It excludes paint.
-Firefox/WebKit timers have coarser precision. Output and warm generation improve
-for this fixture; root changes cost more because the new regions require explicit
-resolution and invalidation. WebKit's 23–25 ms full-tree updates exceed a 16.7 ms
-frame budget. Treat theme/mode switching as state changes and measure the actual
-application before driving them continuously. These figures do not predict FPS
-or arbitrary DOM/theme configurations.
+Run `bun packages-presets/preset-standard/bench/regions.bench.ts --serve` to measure
+four selectable palettes, three modes and 1,000 elements on the target machine.
+Role bindings grow independently rather than multiplying across roles and modes.
+The fixture measures marker changes plus computed-style reads, excluding paint.
+Previous whole-theme measurements do not describe this implementation.

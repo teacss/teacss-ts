@@ -3,10 +3,14 @@
 An optional catalogue of structural component shortcuts. It lets applications
 reuse semantic class names without repeating long utility strings.
 It also installs Design semantic color defaults. Enable Standard for the palette
-and theme preflight. Use `bg-color:$color-neutral` directly.
-Neutral defaults to gray; alternatives
-are mauve, slate, sage, olive and sand. Existing radius/spacing/shadow scales
-are reused. Colors can be customized through `@custom`/theme.
+and theme preflight. Use `bg-color:$color-neutral-background` for panels.
+Primary defaults to gold; neutral defaults to sage. Status roles are success
+(jade), warning (amber), failure (red), and general (blue). Standard owns their
+12-step scales; Official owns 40 semantic defaults built from them.
+For solid buttons pair `$color-primary-solid` with `$color-primary-solid-foreground`;
+`$color-primary` is emphasized text. Declare alternatives with `@primary "red,blue";`
+and select with `data-css-primary="red"`. Global or mode `@custom` can override
+individual semantic tokens. Existing radius/spacing/shadow scales are reused.
 Official adds no global size, focus or motion variables; shared non-color scales
 belong to Standard.
 Disabling preflights disables variable defaults; on-demand mode emits used dependencies.
@@ -16,8 +20,7 @@ Disabling preflights disables variable defaults; on-demand mode emits used depen
 Select Standard and Official explicitly:
 
 ```css
-@preset "standard";
-@preset "official";
+@presets "standard,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```

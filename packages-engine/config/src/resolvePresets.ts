@@ -97,7 +97,7 @@ function resolveOfficialPreset(packageName: string, requireFromBase: ReturnType<
   }
 }
 
-/** Resolve a `@preset` specifier to an absolute entry file, relative to `base`. */
+/** Resolve a `@presets` specifier to an absolute entry file, relative to `base`. */
 function resolveSpecifier(specifier: string, base: string): string {
   if (specifier.startsWith(".") || isAbsolute(specifier)) return resolve(base, specifier);
   const requireFromBase = createRequire(resolve(base, "_"));
@@ -540,7 +540,7 @@ async function loadPresetModule(file: string, specifier: string, diskCacheSessio
     const module = await evaluation;
     const moduleRecord = module as { __esModule?: boolean; default?: unknown } | undefined;
     const exp = moduleRecord?.__esModule ? moduleRecord.default : moduleRecord;
-    if (exp == null) throw new Error(`@preset "${specifier}" has no default export (expected a Preset or preset factory)`);
+    if (exp == null) throw new Error(`@presets "${specifier}" has no default export (expected a Preset or preset factory)`);
     const preset = typeof exp === "function" ? await exp() : exp;
     collectSources();
     const resolvedSources = Array.from(sources);
@@ -588,7 +588,7 @@ export async function resolvePresetGraph<Theme extends object = object>(specifie
         sources.add(normalizeFile(file));
         exp = await loadPackagePreset(file);
       }
-      if (exp == null) throw new Error(`@preset "${spec}" has no default export (expected a Preset or preset factory)`);
+      if (exp == null) throw new Error(`@presets "${spec}" has no default export (expected a Preset or preset factory)`);
       presets.push((typeof exp === "function" ? await exp() : exp) as Preset<Theme>);
     } catch (error) {
       addPresetSourcesToError(error, file !== undefined && isLocalSpecifier(spec) ? [...sources, normalizeFile(file)] : sources);
@@ -600,7 +600,7 @@ export async function resolvePresetGraph<Theme extends object = object>(specifie
 }
 
 /**
- * Resolve `@preset` specifiers into preset objects for `createGenerator`.
+ * Resolve `@presets` specifiers into preset objects for `createGenerator`.
  * Relative paths resolve against the CSS entry directory; bare names use Node
  * resolution after mapping the exact built-in name `standard` to
  * `@teacss/preset-standard`. Local preset modules are evaluated without a

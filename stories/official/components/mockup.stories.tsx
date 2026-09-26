@@ -1,13 +1,13 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const CODE = "border-color:$color-border bg-color:$color-card text-color:$color-card-foreground";
+const CODE = "border-color:$color-border bg-color:$color-background text-color:$color-foreground";
 const HEADER = "border-color:$color-border bg-color:gray-150 text-color:$color-foreground";
-const LANGUAGE = "bg-color:$color-muted text-color:$color-foreground";
-const GUTTER = "text-color:$color-muted-foreground@::before";
+const LANGUAGE = "bg-color:$color-neutral-background text-color:$color-foreground";
+const GUTTER = "text-color:$color-neutral@::before";
 const BEZEL = "border-color:$color-foreground bg-color:$color-foreground";
 const SCREEN = "bg-color:$color-background text-color:$color-foreground";
-const CAMERA = "bg-color:$color-card";
+const CAMERA = "bg-color:$color-background";
 
 const rows = [
   specimenRow("mockup-code", [
@@ -21,7 +21,7 @@ const rows = [
             </span>
             <span className={`mockup-code-language ${LANGUAGE}`}>bash</span>
             <span className="mockup-code-actions">
-              <a className="btn font-size:1x max-w:100% white-space:normal h:auto h:auto@sm min-h:7 p-y:1 border-color:$color-border bg-color:$color-card border-color:$color-ring@hover" href="#mockup-install-command">
+              <a className="btn font-size:1x max-w:100% white-space:normal h:auto h:auto@sm min-h:7 p-y:1 border-color:$color-border bg-color:$color-background border-color:$color-primary-border-strong@hover" href="#mockup-install-command">
                 Jump to command
               </a>
             </span>
@@ -79,7 +79,7 @@ const rows = [
             <pre className={GUTTER} data-prefix="2">
               <code>Generating utilities for the application, documentation, and component previews…</code>
             </pre>
-            <pre className="bg-color:red-100 text-color:$color-destructive-foreground" data-prefix="3">
+            <pre className="bg-color:red-100 text-color:$color-failure-foreground" data-prefix="3">
               <code>Error: entry.css was not found.</code>
             </pre>
           </section>
@@ -97,7 +97,7 @@ const rows = [
             {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named phone screen must keep enlarged content keyboard-scrollable. */}
             <section aria-label="Phone display content" className="vstack align-items:center justify-content:safe-center w:100% h:100% gap:2 p:5 scroll-y focus-ring focus-ring--inset rd:inherit" tabIndex={0}>
               <p className="text-description font-weight:6x">Docked view</p>
-              <p className="m:0 text-caption text-align:center text-color:$color-muted-foreground">The display clips to a 54px radius, concentric inside the 65px bezel.</p>
+              <p className="m:0 text-caption text-align:center text-color:$color-neutral">The display clips to a 54px radius, concentric inside the 65px bezel.</p>
             </section>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expandClassGroups, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
+import { expandClassGroups, mergeDeep, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
 import { glob } from "tinyglobby";
 import { customToTheme, scaleThemeKeys } from "./customToTheme";
 import { expandEntryImports } from "./expandEntryImports";
@@ -11,8 +11,6 @@ export interface ResolveEntryResult {
   config: UserConfig;
   /** `@custom` var names that didn't register (decision 11 — for diagnostics/warnings). */
   unknown: string[];
-  /** `@custom theme` var names overriding no declared base value (not registered — for diagnostics/warnings). */
-  undeclared: string[];
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
   /** Absolute config dependencies: followed imports, sourced CSS, package preset entries, and local preset modules. */
@@ -65,7 +63,7 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
 
 /**
  * Resolve a CSS entry into a `UserConfig` — the single source every integration
- * uses. `@preset` → presets (no implicit default — an entry with no `@preset`
+ * uses. `@presets` → presets (no implicit default — an entry with no `@presets`
  * gets no presets, and the caller warns); `@source` → `content.filesystem`
  * (`!`-prefixed = exclude); `@custom` → a theme patch; `@shortcut` → custom
  * shortcuts (later declarations of the same name win); `@safelist` → safelist
@@ -78,7 +76,7 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
  * entry/import scoped): they resolve before the entry's own text, so the
  * entry and its `@import`s win shortcut name conflicts while safelist
  * tokens accumulate, and the matched files join `sources`.
- * `base` is the entry file's directory (for `@preset` relative specifiers and
+ * `base` is the entry file's directory (for `@presets` relative specifiers and
  * `@import` resolution). Pass `entryFile` when the CSS has a filesystem identity
  * so an imported file that points back to the root entry closes the cycle.
  */
@@ -92,14 +90,24 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
   });
   const presets = resolvedPresets.presets;
 
-  // Discover the theme's scale namespaces from the resolved presets, then map
-  // @custom into a theme patch (deep-merged by the generator).
-  const probe = await resolveConfig({ presets }).catch((error) => {
+  // Discover namespaces after preset hooks, then validate the completed entry.
+  // A selectable custom palette may be supplied by this same CSS document.
+  let theme: Record<string, unknown> = {};
+  let unknown: string[] = [];
+  await resolveConfig({
+    presets,
+    configResolved(config) {
+      ({ theme, unknown } = customToTheme(entry.custom, scaleThemeKeys(config.theme as Record<string, unknown>)));
+      if (entry.rolePalettes) {
+        if (!config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
+        theme.rolePalettes = entry.rolePalettes;
+      }
+      config.theme = mergeDeep(config.theme, theme);
+    },
+  }).catch((error) => {
     addPresetSourcesToError(error, [...imports.files, ...sourceScan.files, ...resolvedPresets.sources]);
     throw error;
   });
-  const themeKeys = scaleThemeKeys(probe.theme as Record<string, unknown>);
-  const { theme, unknown, undeclared } = customToTheme(entry.custom, themeKeys, probe.theme as Record<string, unknown>);
 
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];
 
@@ -116,7 +124,6 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
     // would silently scan nothing.
     config: { presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
     unknown,
-    undeclared,
     // The insertion point belongs to the entry file itself — a stray bare
     // `@teacss` inside an imported file must not flip it.
     hasTeacss: imports.files.length === 0 ? entry.hasTeacss : parseEntry(entryCss).hasTeacss,

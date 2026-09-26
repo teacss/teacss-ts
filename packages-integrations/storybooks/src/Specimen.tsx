@@ -19,11 +19,11 @@ export function Specimen({ caption, children, code, framed = false }: SpecimenPr
 
   return (
     <div className="d:flex flex-direction:column gap:2 align-items:start min-w:0 max-w:100%">
-      <div className={carded ? "d:flex flex-direction:column align-self:stretch min-w:0 max-w:100% overflow:hidden rd:$radius-6x border-width:1 border-color:$color-border bg-color:$color-card" : "d:flex flex-direction:column gap:2 align-items:start min-w:0 max-w:100% align-self:stretch"}>
+      <div className={carded ? "d:flex flex-direction:column align-self:stretch min-w:0 max-w:100% overflow:hidden rd:$radius-6x border-width:1 border-color:$color-border bg-color:$color-background" : "d:flex flex-direction:column gap:2 align-items:start min-w:0 max-w:100% align-self:stretch"}>
         {value && (
           <p className={`d:flex flex-wrap:wrap gap:1 align-items:baseline m:0 min-w:0 ${carded ? "border-b-width:1 border-color:$color-border p-y:2.5 p-x:[min(1rem,4%)]" : ""}`}>
-            <span className={`rd:$radius-2x p-y:0.5 p-x:1.5 text-color:$color-foreground font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere ${carded ? "bg-color:$color-accent" : "bg-color:$color-muted"}`}>{value}</span>
-            {description && <span className="text-color:$color-muted-foreground font-size:2x line-height:2x overflow-wrap:anywhere">{description}</span>}
+            <span className={`rd:$radius-2x p-y:0.5 p-x:1.5 text-color:$color-foreground font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere ${carded ? "bg-color:$color-primary-background" : "bg-color:$color-neutral-background"}`}>{value}</span>
+            {description && <span className="text-color:$color-neutral font-size:2x line-height:2x overflow-wrap:anywhere">{description}</span>}
           </p>
         )}
         <div className={`d:flex flex-wrap:wrap align-items:center min-h:7 min-w:0 ${carded ? "gap:3 justify-content:center p-y:4 p-y:8@sm p-x:[min(1rem,4%)] p-x:[min(2rem,4%)]@sm" : "gap:2 align-self:stretch"}`}>{children}</div>

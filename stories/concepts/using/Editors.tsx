@@ -82,7 +82,7 @@ export function Editors() {
       <GuideStep n={4} title="Troubleshoot empty completions">
         <GuideList>
           <li>
-            Confirm the CSS entry includes <code>@preset</code>, at least one <code>@source</code>, and <code>@teacss</code>.
+            Confirm the CSS entry includes <code>@presets</code>, at least one <code>@source</code>, and <code>@teacss</code>.
           </li>
           <li>
             Make sure the <code>@source</code> glob includes the file you are editing.

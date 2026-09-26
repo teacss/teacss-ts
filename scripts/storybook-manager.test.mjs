@@ -80,7 +80,7 @@ describe("Storybook preview config", () => {
     expect(source).not.toContain('@source "!./stories/**/*.stories.tsx";');
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
-    expect(source).toContain('@preset "official";');
+    expect(source).toContain('@presets "standard,official";');
     expect(source).not.toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 
@@ -96,12 +96,12 @@ describe("Storybook preview config", () => {
     expect(source).toContain("text-align: start");
   });
 
-  it("refines dark input boundaries without changing light borders or separator roles", () => {
+  it("uses Official defaults without preview palette overrides", () => {
     const source = readFileSync("index.css", "utf8");
     const design = readFileSync("packages-presets/preset-official/src/design.ts", "utf8");
-    expect(design.includes('input: "var(--color-gray-800)"')).toEqual(true);
-    expect(source.includes("--color-input: var(--color-gray-800);")).toEqual(false);
-    expect(source.includes(':root[data-css-mode="dark"],\n[data-css-mode="dark"] {\n  --color-input: color-mix(in oklab, var(--color-gray-800) 90%, var(--color-foreground));\n}')).toEqual(true);
+    expect(design).toContain('"neutral-border-strong": "var(--color-neutral-900)"');
+    expect(source).not.toMatch(/--color-(primary|background|foreground|input):/);
+    expect(source).toContain("--teacss-accent: var(--color-primary)");
   });
 
   it("loads the teacss entry from source while resolving its built runtime dependencies", () => {

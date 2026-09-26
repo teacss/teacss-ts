@@ -35,7 +35,7 @@ test("package preset entries join the watch graph without walking their dependen
 test("imported package presets expose both the stylesheet and package entry", async () => {
   const { root, entry } = fixture();
   const imported = join(root, "shared.css");
-  writeFileSync(imported, '@preset "fixture-preset";');
+  writeFileSync(imported, '@presets "fixture-preset";');
   const result = await resolveEntryConfig('@import "./shared.css"; @teacss;', root);
 
   expect(result.sources).toEqual([imported, realpathSync(entry)]);
@@ -61,7 +61,7 @@ test("a later unresolved package preserves previously discovered dependencies", 
 test("an invalid imported configuration retains the stylesheet for recovery", async () => {
   const { root } = fixture();
   const imported = join(root, "shared.css");
-  writeFileSync(imported, '@preset "missing-fixture-preset";');
+  writeFileSync(imported, '@presets "missing-fixture-preset";');
   const error = await resolveEntryConfig('@import "./shared.css"; @teacss;', root).catch((error: unknown) => error);
 
   expect(error instanceof Error).toEqual(true);
@@ -71,7 +71,7 @@ test("an invalid imported configuration retains the stylesheet for recovery", as
 test("preset validation failures retain the resolved configuration graph", async () => {
   const { root, entry } = fixture();
   const imported = join(root, "shared.css");
-  writeFileSync(imported, '@preset "fixture-preset";');
+  writeFileSync(imported, '@presets "fixture-preset";');
   writeFileSync(entry, "export default {}; ");
   const error = await resolveEntryConfig('@import "./shared.css"; @teacss;', root).catch((error: unknown) => error);
 

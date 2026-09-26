@@ -60,7 +60,7 @@ const markup = `<main>
   <p id="module" class="MODULE_CLASS">CSS Module</p>
   <div data-css-group="card" data-active><p id="group-a" class="opacity:20@lang-zh@group-data-active/card">Group</p><p id="group-b" class="opacity:20@group-data-active/card@lang-zh">Reordered group</p></div>
   <input id="peer-input" type="checkbox" checked data-css-peer="choice"><p id="peer-a" class="opacity:20@lang-zh@peer-checked/choice">Peer</p><p id="peer-b" class="opacity:20@peer-checked/choice@lang-zh">Reordered peer</p>
-  <section id="region" lang="en" data-css-theme="forest" data-css-mode="dark">
+  <section id="region" lang="en" data-css-primary="forest" data-css-mode="dark">
     <p id="mode-a" class="opacity:20@lang-zh@dark">Language then mode</p>
     <p id="mode-b" class="opacity:20@dark@lang-zh">Mode then language</p>
     <p id="mode-no" class="opacity:20@light@lang-zh">Wrong mode</p>
@@ -121,7 +121,7 @@ function checkBrowser(variables: boolean, languages: readonly (readonly [string,
   opacity("inserted", true, "local language mutation");
   root.lang = "en";
   for (const id of ["inserted", "group-a", "group-b", "peer-a", "peer-b", "mode-a", "mode-b", "mode-plain", "target", "sibling", "shortcut", "apply", "module"]) opacity(id, false, "root switch");
-  check("root switch leaves theme marker unchanged", element("region").getAttribute("data-css-theme"), "forest");
+  check("root switch leaves role marker unchanged", element("region").getAttribute("data-css-primary"), "forest");
   check("root switch leaves mode marker unchanged", element("region").getAttribute("data-css-mode"), "dark");
   root.lang = "zh";
   element("region").setAttribute("data-css-mode", "light");
@@ -129,7 +129,7 @@ function checkBrowser(variables: boolean, languages: readonly (readonly [string,
   opacity("mode-b", false, "mode switch");
   opacity("mode-no", true, "mode switch");
   opacity("mode-plain", true, "mode switch keeps language");
-  element("region").setAttribute("data-css-theme", "missing");
+  element("region").setAttribute("data-css-primary", "missing");
   opacity("mode-plain", true, "theme switch keeps language");
   (element("peer-input") as HTMLInputElement).checked = false;
   opacity("peer-a", false, "peer no longer checked");
@@ -158,7 +158,7 @@ for (const [path, preflight, minify, optimized, generationPreflights] of [
     presets: [presetStandard({ preflight })],
     shortcuts: { "language-card": "opacity:20" },
     configResolved(config) {
-      config.theme = { breakpoint: { md: "1px" }, semanticColors: { primary: "black" }, themes: { forest: { semanticColors: { primary: "rgb(1 2 3)" } } } };
+      config.theme = { breakpoint: { md: "1px" }, semanticColors: { primary: "black" } };
     },
   });
   const applied = new MagicString(".applied { @apply opacity:20@lang-ZH; }");

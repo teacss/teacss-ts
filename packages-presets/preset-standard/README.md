@@ -12,7 +12,7 @@ bun add @teacss/preset-standard
 ```
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 ```
@@ -50,7 +50,7 @@ Preflight emits low-specificity reset rules and theme variables. Set
 reset while limiting variables to referenced keys (including the reset's sans
 and monospace families).
 
-Selecting `@preset "standard"` also normalizes headings, links, lists, media,
+Selecting `@presets "standard"` also normalizes headings, links, lists, media,
 tables, horizontal rules, code typography, and form-control typography. Headings
 inherit size and weight; links inherit color and decoration; lists lose their
 markers; images and videos fit their container without losing aspect ratio.
@@ -90,43 +90,65 @@ for Safari/VoiceOver. The reset adds no brand palette or global motion policy.
 Element-local `reset-*` shortcuts belong to the optional Official preset;
 Standard does not register those classes.
 
-### DOM context
+### Role palettes and mode regions
 
-CSS entries declare named variants with `@custom theme <name> {}` and color
-mode overrides with `@custom dark {}` or `@custom theme <name> dark {}`.
-Select them with DOM attributes:
+Standard provides six independent 12-step roles: primary → gold, neutral → sage,
+success → jade, warning → amber, failure → red, general → blue. Use
+`bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
+semantic defaults; enable Official or define application semantics with `@custom`.
+
+Declare selectable physical palettes in the CSS entry:
+
+```css
+@presets "standard,official";
+@primary "gold,red,blue";
+@neutral "sage,slate";
+@success "jade,green";
+@warning "amber,orange";
+@failure "red,ruby";
+@general "blue,cyan";
+@custom { --color-primary-solid: var(--color-primary-900); }
+@custom dark { --color-primary-solid: var(--color-primary-950); }
+@teacss;
+```
+
+Lists add available selections, not defaults. Repeated declarations/imports union
+and sort each role's names. Sources must be lowercase kebab-case physical palettes
+with all 12 base steps and no direct or transitive role references in any mode.
+Programmatic `theme.rolePalettes` has six optional arrays; later arrays replace
+earlier arrays per role, and `[]` clears that role. It is global configuration,
+not a scale or a mode field. No DOM scanning is involved.
 
 ```html
-<html data-css-theme="ocean" data-css-mode="dark">
+<html data-css-primary="gold" data-css-neutral="sage" data-css-mode="dark">
   <body>
-    <section data-css-mode="light">
-      <!-- ocean + light -->
-      <aside data-css-theme="forest"><!-- forest + dark, if declared --></aside>
+    <section data-css-primary="red" data-css-mode="light">
+      <p>Red / sage / light</p>
+      <article data-css-neutral="slate">Gold / slate / dark</article>
     </section>
   </body>
 </html>
 ```
 
-An element carrying either attribute starts a region for both dimensions.
-Its own values win; omitted values come directly from `<html>`, skipping
-intermediate regions. Other descendants inherit that pair until a new region.
-Theme values fall back to global configuration under the selected mode;
-outer named themes never contribute missing values. Empty or unknown values
-select neutral context and still start a region. DOM changes need no regeneration.
+Any of the six `data-css-<role>` attributes, `data-css-mode`, or configured mode
+alias starts a region. Each of its seven dimensions resolves independently:
+**own attribute → root HTML attribute → configured default**. Intermediate
+regions are ignored. Plain descendants inherit until the next region. Empty,
+unknown, or undeclared values explicitly select the configured default and block
+root fallback. Removing the last marker rejoins the enclosing region. Runtime
+attribute changes need no regeneration. `data-css-theme` has no TeaCSS meaning.
 
-`@dark` / `@light` match the final styled element's region, including a marker
-itself. Child/sibling targets use their own region; pseudo-elements use their
-originating element. Without explicit mode, neither condition activates and
-variables use the base. `defaultMode` names that base; `@os-dark` / `@os-light` remain
-independent media queries.
+`@dark` / `@light` test the final styled target's region; pseudo-elements use their
+host. No explicit mode activates neither condition. `defaultMode` names the base
+palette; `@os-dark` / `@os-light` remain independent media queries.
+`modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit mode
+attributes win, both aliases select neutral mode, and neither alias is implicit.
+Programmatic mode names preserve case, spaces and punctuation; empty names, NUL
+and unpaired surrogates are rejected.
 
-`modeSelectors: { dark: ".night", light: ".day" }` adds region-marker aliases.
-Canonical `data-css-mode` wins; absent it, matching both aliases selects neutral
-mode. No `.dark` / `.light` aliases exist by default. Programmatic theme and mode
-names are literal and case-sensitive; empty names, NUL, or unpaired surrogates
-throw `TypeError` at configuration resolution and consuming generation.
-
-Theme context has no generated class, autocomplete family, or merge rule.
+Global `@custom` sets scales and colors; `@custom dark` changes colors only.
+Whole-theme variants are unsupported. `@custom theme ...` and `theme.themes`
+are errors. Palette selection never changes spacing, radii or shadow templates.
 
 ### Relationship markers
 
@@ -209,7 +231,7 @@ explicit display and overflow can override `line-clamp`'s corresponding declarat
 - A configured `DEFAULT` key references its unsuffixed variable: `p:DEFAULT`
   reads `--spacing`, including through negative spacing. Applications supply
   these scale variables when preflight is disabled.
-- Named shadows follow the target's theme region and support local color overrides.
+- Named shadows use global templates and support local color overrides.
   `shadow:$shadow-card` reads a complete raw variable without recoloring;
   `box-shadow:[…]` replaces the whole composed surface.
 - Named animations quote their decoded CSS names to avoid shorthand keyword

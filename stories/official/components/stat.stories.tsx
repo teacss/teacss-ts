@@ -59,7 +59,7 @@ const rows = [
             <dt className={`stat-title m:0 ${tone.muted}`}>Account balance</dt>
             <dd className="stat-value m:0">$89,400</dd>
             <dd className="stat-actions m:0">
-              <button className="btn p-x:2@!sm bg-color:$color-primary text-color:$color-primary-foreground border-color:transparent" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
+              <button className="btn p-x:2@!sm bg-color:$color-primary-solid text-color:$color-primary-solid-foreground border-color:transparent" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
                 Add funds
               </button>
               <button className="btn p-x:2@!sm border-color:$color-border" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">

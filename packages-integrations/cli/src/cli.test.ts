@@ -86,7 +86,7 @@ it("checks a project without requiring scan patterns or writing CSS", () => {
   mkdirSync(base, { recursive: true });
   const dir = mkdtempSync(join(base, "teacss-cli-"));
   dirs.push(dir);
-  writeFileSync(join(dir, "index.css"), '@preset "standard";\n@source "./src/**/*.html";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "standard";\n@source "./src/**/*.html";\n@teacss;\n');
 
   const res = spawnSync("node", [bin, "--check"], { cwd: dir, encoding: "utf8" });
 
@@ -179,7 +179,7 @@ it("scans a scoped fragment @shortcut token and composes its inner condition", (
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-fragment-"));
   dirs.push(dir);
   const presetSpecifier = join(repoRoot, "packages-presets/preset-standard/dist/index.js").replaceAll("\\", "/");
-  writeFileSync(join(dir, "entry.css"), `@preset "${presetSpecifier}";\n@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n@source "./index.html";\n@teacss;\n`);
+  writeFileSync(join(dir, "entry.css"), `@presets "${presetSpecifier}";\n@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n@source "./index.html";\n@teacss;\n`);
   writeFileSync(join(dir, "index.html"), '<div class="popup-surface@[&::picker(select)]"></div>\n');
 
   const res = spawnSync("node", [bin, "index.html", "--stdout", "--no-preflights", "-c", "entry.css"], {

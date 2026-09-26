@@ -21,15 +21,15 @@ function checkDefaults(preflight: boolean) {
   check("positive space DEFAULT", getComputedStyle(element("space-first")).marginRight, "3px");
   check("negative space DEFAULT", getComputedStyle(element("negative-first")).marginRight, "-3px");
   if (preflight) {
-    root.setAttribute("data-css-theme", "ocean");
-    sample("default", 6, 8, "ease-in");
-    sample("local", 9, 12, "ease-out");
-    sample("mode-only", 6, 8, "ease-in");
-    element("local").setAttribute("data-css-theme", "");
+    root.setAttribute("data-css-primary", "ocean");
+    sample("default", 3, 4, "linear");
     sample("local", 3, 4, "linear");
-    element("local").setAttribute("data-css-theme", "unknown");
+    sample("mode-only", 3, 4, "linear");
+    element("local").setAttribute("data-css-primary", "");
     sample("local", 3, 4, "linear");
-    root.removeAttribute("data-css-theme");
+    element("local").setAttribute("data-css-primary", "unknown");
+    sample("local", 3, 4, "linear");
+    root.removeAttribute("data-css-primary");
     sample("mode-only", 3, 4, "linear");
   } else {
     root.style.setProperty("--spacing", "6px");
@@ -51,13 +51,9 @@ export async function defaultScalePages(): Promise<Map<string, string>> {
     blur: { DEFAULT: "4px" },
     dropShadow: { DEFAULT: ["0 0 2px red"] },
     timing: { DEFAULT: "linear" },
-    themes: {
-      ocean: { spacing: { DEFAULT: "6px" }, blur: { DEFAULT: "8px" }, timing: { DEFAULT: "ease-in" } },
-      forest: { spacing: { DEFAULT: "9px" }, blur: { DEFAULT: "12px" }, timing: { DEFAULT: "ease-out" } },
-    },
   };
   const classes = "p:DEFAULT m:-DEFAULT blur:DEFAULT backdrop-blur:DEFAULT drop-shadow:DEFAULT transition-timing:DEFAULT animation-timing:DEFAULT";
-  const markup = `<div id="default" class="${classes}">Root</div><div id="local" data-css-theme="forest" class="${classes}"><div id="mode-only" data-css-mode="light" class="${classes}">Root fallback</div></div>
+  const markup = `<div id="default" class="${classes}">Root</div><div id="local" data-css-primary="forest" class="${classes}"><div id="mode-only" data-css-mode="light" class="${classes}">Root fallback</div></div>
     <div class="space-x:DEFAULT"><span id="space-first">First</span><span>Last</span></div>
     <div class="space-x:-DEFAULT"><span id="negative-first">First</span><span>Last</span></div><pre id="results"></pre>`;
   for (const preflight of [true, "on-demand", false] as const) {

@@ -11,7 +11,7 @@ The extension requires Visual Studio Code 1.125 or later and a trusted
 workspace. Add a conventional `index.css` or `src/index.css` entry:
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{html,js,jsx,ts,tsx,vue,svelte,astro}";
 @teacss;
 ```

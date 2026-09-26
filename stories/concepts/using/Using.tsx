@@ -39,7 +39,7 @@ const setupSummary = [
     value: "CSS entry",
     copy: (
       <>
-        No <code>teacss.config.*</code>; use <code>@preset</code>, <code>@source</code>, and <code>@teacss</code>.
+        No <code>teacss.config.*</code>; use <code>@presets</code>, <code>@source</code>, and <code>@teacss</code>.
       </>
     ),
   },
@@ -97,7 +97,7 @@ export function Using() {
               </strong>
               . The CSS entry is the contract for presets, source files, generated output, and theme variables.
             </GuideParagraph>
-            <GuideFlow ariaLabel="CSS entry requirements" items={["@preset", "@source", "@teacss", "@custom optional"]} />
+            <GuideFlow ariaLabel="CSS entry requirements" items={["@presets", "@source", "@teacss", "@custom optional"]} />
             <GuideParagraph>
               Add theme values with <code>@custom &#123; ... &#125;</code>. The names are real CSS custom properties, so <code>--color-brand-500</code> makes <code>bg-color:brand-500</code> available.
             </GuideParagraph>

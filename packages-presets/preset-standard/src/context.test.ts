@@ -7,16 +7,16 @@ describe("DOM context regions", () => {
     for (const preflight of [true, "on-demand", false] as const) {
       const generator = await createGenerator({
         presets: [presetStandard({ preflight })],
-        theme: { themes: { ocean: { semanticColors: { probe: "blue" } } } },
+        theme: { rolePalettes: { primary: ["blue"] }, semanticColors: { probe: "var(--color-primary-900)" } },
       });
       const result = await generator.generate("text-color:$color-probe opacity:40@dark opacity:80@light d:block@group-hover d:block@peer-checked");
       expect(result.css).toContain('[data-css-mode="dark"]');
       expect(result.css).toContain('[data-css-mode="light"]');
-      expect(result.css).toContain("[data-css-theme]");
+      expect(result.css).toContain("[data-css-primary]");
       expect(result.css).toContain("[data-css-group]:hover");
       expect(result.css).toContain("[data-css-peer]:checked");
       expect(result.css).not.toMatch(/\[data-(?:theme|mode|group|peer)(?:[\]~\s=])/);
-      if (preflight) expect(result.css).toContain('[data-css-theme="ocean"]');
+      if (preflight) expect(result.css).toContain('[data-css-primary="blue"]');
     }
   });
 
@@ -39,25 +39,19 @@ describe("DOM context regions", () => {
     const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
     const result = await generator.generate(["opacity:80@dark", "opacity:80@dark@dark", "opacity:80@dark@light", "opacity:80@!dark"]);
     expect(result.css).toContain("@scope");
-    expect(result.css).toContain("[data-css-theme]");
+    expect(result.css).toContain("[data-css-primary]");
     expect(result.css).toContain('[data-css-mode="dark"]');
     expect(result.css).toContain(":is(:scope,*)");
     expect(result.matched.has("opacity:80@!dark")).toBe(false);
     expect(result.css).not.toContain("@scope not");
   });
 
-  test("preflight uses attributes and resets keys missing from a selected region", async () => {
-    const generator = await createGenerator({
-      presets: [presetStandard()],
-      theme: {
-        semanticColors: { foreground: "black" },
-        themes: { ocean: { semanticColors: { only: "blue" } }, forest: { radius: { md: "9px" } } },
-      },
-    });
+  test("preflight binds semantic aliases to role selections without named themes", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()], theme: { semanticColors: { foreground: "var(--color-primary-900)" }, rolePalettes: { primary: ["blue"] } } });
     const result = await generator.generate("text-color:$color-foreground");
-    expect(result.css).toContain('[data-css-theme="forest"]');
-    expect(result.css).toContain("--color-only:initial;");
-    expect(result.css).not.toContain(".theme-forest");
+    expect(result.css).toContain('[data-css-primary="blue"]');
+    expect(result.css).toContain("--color-primary-900:var(--color-blue-900);");
+    expect(result.css).not.toContain("data-css-theme");
   });
 
   test("invalid names injected after preset hooks reject configuration", async () => {
@@ -106,12 +100,12 @@ describe("DOM context regions", () => {
         configResolved(config) {
           config.theme = {
             preflightBase: { [String.raw`--T-color\\61`]: "red" },
-            themes: { [name]: { semanticColors: { primary: "blue" }, modes: { [name]: { semanticColors: { primary: "green" } } } } },
+            semanticColors: { primary: "blue" },
+            modes: { [name]: { semanticColors: { primary: "green" } } },
           };
         },
       });
       const result = await generator.generate(["text-color:$color-primary", String.raw`outline-color:[var(--T-color\\61)]`], { minify: true });
-      expect(result.css).toContain('[data-css-theme=" ocean \\"blue\\" \\\\61 😀 "]');
       expect(result.css).toContain('[data-css-mode=" ocean \\"blue\\" \\\\61 😀 "]');
       expect(result.css).toContain(String.raw`--my-color\\61:red;`);
       expect(result.css).toContain(String.raw`var(--my-color\\61)`);

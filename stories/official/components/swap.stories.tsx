@@ -3,7 +3,7 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
 
-const SURFACE = "border-width:1 border-color:$color-border rd:4x p:3 bg-color:$color-card text-color:$color-card-foreground";
+const SURFACE = "border-width:1 border-color:$color-border rd:4x p:3 bg-color:$color-background text-color:$color-foreground";
 type Tri = "off" | "on" | "mixed";
 const STATE_LABELS: Record<Tri, string> = { off: "Unsorted", on: "Ascending", mixed: "Descending" };
 

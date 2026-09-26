@@ -34,7 +34,7 @@ function sourceScan(filesystem: string[] | undefined): { globs: string[]; ignore
  * - every `.css` gets `@apply` / `@screen` / `theme()` / `icon()` inlined (the
  *   directive transformer fast-bails when none are present).
  *
- * Configuration comes from the CSS entry (`index.css` with `@preset` / `@source`
+ * Configuration comes from the CSS entry (`index.css` with `@presets` / `@source`
  * / `@custom`) or an inline `UserConfig` — there is no `teacss.config.*` file.
  * Like `@teacss/rsbuild`, this path does not run source transformers (so the
  * `:css:` compile-class transform is not applied here).

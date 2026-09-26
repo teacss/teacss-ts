@@ -1,4 +1,4 @@
-import { scanTopLevelAtRules } from "@teacss/config";
+import { ROLE_DIRECTIVES, scanTopLevelAtRules } from "@teacss/config";
 
 interface Edit {
   start: number;
@@ -10,7 +10,7 @@ interface Edit {
  * Produce the final stylesheet from an entry CSS file and the generated layers:
  *
  * - `@teacss;` → replaced by `layers`
- * - `@preset` / `@source` / `@shortcut` / `@safelist` / `@custom {}` → stripped (consumed)
+ * - `@presets` / `@source` / `@shortcut` / `@safelist` / `@custom {}` → stripped (consumed)
  * - native `@charset` / `@import` → hoisted in CSS-required order
  * - everything else (plain rules, comments, `@media`, …) → kept in place
  *
@@ -29,7 +29,7 @@ export function spliceEntry(entryCss: string, layers: string): string {
     } else if (rule.name === "import" && rule.terminator === ";") {
       imports.push(entryCss.slice(rule.start, rule.end));
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
-    } else if ((rule.name === "preset" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
+    } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (rule.name === "custom" && rule.terminator === "block") {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });

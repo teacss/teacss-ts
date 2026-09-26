@@ -24,7 +24,7 @@ async function createWorkspace(settings = defaultSettings, workspaceLogger: Cont
   const root = await mkdtemp(path.join(base, "svc-"));
   if (track) tempDirs.push(root);
 
-  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  await writeFile(path.join(root, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
 
   const service = new TeacssLanguageService({ rootPath: root, logger: workspaceLogger, getSettings: () => settings });
   await service.ready;
@@ -116,9 +116,9 @@ it("matches TeaCSS tokens in a document", async () => {
 
 it("treats context attributes as DOM values across editor features", async () => {
   const { root, service } = await createWorkspace();
-  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@shortcut card "p:4";\n@source "./src/**/*.{tsx,html}";\n@teacss;\n');
+  await writeFile(path.join(root, "index.css"), '@presets "@teacss/preset-standard";\n@shortcut card "p:4";\n@source "./src/**/*.{tsx,html}";\n@teacss;\n');
   await service.contextManager.contexts[0].reloadConfig();
-  const code = '<div data-css-theme="card" data-css-mode="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
+  const code = '<div data-css-primary="card" data-css-mode="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
   const doc = makeDoc(root, code);
   const classStart = code.lastIndexOf("card");
   expect((await service.getMatchedPositions(doc)).map((position) => position.text)).toEqual(["card"]);
@@ -135,7 +135,7 @@ it("treats context attributes as DOM values across editor features", async () =>
 
 it("keeps generic data attribute values available while excluding namespaced context values", async () => {
   const { root, service } = await sharedWorkspace();
-  for (const name of ["theme", "mode", "group", "peer"]) {
+  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "mode", "group", "peer"]) {
     const code = `<div data-${name}="p:4" data-css-${name}="p:4" className="p:4" />`;
     const doc = makeDoc(root, code);
     const ordinaryStart = code.indexOf("p:4");
@@ -225,12 +225,12 @@ it("rebuilds semantic token classification after a theme reload", async () => {
   const { root, service } = await createWorkspace();
   const entry = path.join(root, "index.css");
 
-  await writeFile(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #0f766e; }\n@teacss;\n');
+  await writeFile(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #0f766e; }\n@teacss;\n');
   await service.contextManager.reload();
   const brand = await semanticSegments(service, makeDoc(root, '<div class="bg-color:brand-500" />\n'));
   expect(brand).toContainEqual({ text: "brand-500", type: "enumMember", modifiers: ["teacss"] });
 
-  await writeFile(entry, '@preset "@teacss/preset-standard";\n@custom { --color-accent-500: #2563eb; }\n@teacss;\n');
+  await writeFile(entry, '@presets "@teacss/preset-standard";\n@custom { --color-accent-500: #2563eb; }\n@teacss;\n');
   await service.contextManager.contexts[0].reloadConfig();
   const accent = await semanticSegments(service, makeDoc(root, '<div class="bg-color:accent-500" />\n'));
   expect(accent).toContainEqual({ text: "accent-500", type: "enumMember", modifiers: ["teacss"] });
@@ -516,7 +516,7 @@ it("does not treat conditioned tokens as equivalent references", async () => {
 it("does not include references whose descendant class names merely share a token prefix", async () => {
   const { root, service } = await createWorkspace();
   await writeFile(path.join(root, "preset.ts"), 'export default { name: "reference-regression", rules: [[/^(one|two):value$/, () => ({ color: "red" })]], variants: [(matcher) => ({ matcher, selector: (selector) => selector + " " + selector + "-child" })] };');
-  await writeFile(path.join(root, "index.css"), '@preset "./preset.ts";\n@teacss;\n');
+  await writeFile(path.join(root, "index.css"), '@presets "./preset.ts";\n@teacss;\n');
   await service.contextManager.reload();
   const code = '<div className="one:value two:value one:value" />;\n';
   const doc = makeDoc(root, code);
@@ -530,7 +530,7 @@ it("does not include references whose descendant class names merely share a toke
 
 it("finds equivalent references across files in the active @source graph", async () => {
   const { root, service } = await createWorkspace();
-  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@source "!./src/**/*.test.tsx";\n@teacss;\n');
+  await writeFile(path.join(root, "index.css"), '@presets "@teacss/preset-standard";\n@source "./src/**/*.tsx";\n@source "!./src/**/*.test.tsx";\n@teacss;\n');
   await service.contextManager.reload();
   const first = path.join(root, "src", "First.tsx");
   const second = path.join(root, "src", "Second.tsx");
@@ -894,7 +894,7 @@ it("preserves importance and conditions when fixing a misspelled utility value",
 it("offers a valid prefixed dynamic utility as an unmatched-token quick fix", async () => {
   const { root, service } = await createWorkspace();
   await writeFile(path.join(root, "preset.ts"), 'export default { name: "prefixed", prefix: "x-", rules: [[/^spacing:(.+)$/, ([, value]) => ({ padding: value + "px" })]] };');
-  await writeFile(path.join(root, "index.css"), '@preset "./preset.ts";\n@teacss;\n');
+  await writeFile(path.join(root, "index.css"), '@presets "./preset.ts";\n@teacss;\n');
   await service.contextManager.reload();
   const doc = makeDoc(root, '<div class="x-spcing:4" />');
   const diagnostics = await service.getDiagnostics(doc);
@@ -958,4 +958,18 @@ it("warns once on repeated diagnostic failures and reports them again after reco
   expect(await service.getDiagnostics(document)).toEqual([]);
 
   expect(sharedWarnings).toEqual([`⚠️ Failed to provide diagnostics for ${document.uri}: position failed`, `⚠️ Failed to provide diagnostics for ${document.uri}: position failed`]);
+});
+
+it("diagnoses retired and malformed entry syntax and validates unsaved role sources", async () => {
+  const { root, service } = await sharedWorkspace();
+  for (const code of ['@preset "standard";', '@primary "red,";', '@media all { @primary "red"; }', "@custom theme ocean { --color-primary-150: red; }", '@primary "missing";']) {
+    const diagnostics = await service.getDiagnostics(makeCssDoc(root, code));
+    expect(diagnostics.some((diagnostic) => diagnostic.severity === DiagnosticSeverity.Error)).toBe(true);
+  }
+  const custom = [100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950].map((step) => `--color-brand-${step}: red;`).join(" ");
+  expect(await service.getDiagnostics(makeCssDoc(root, `@primary "brand"; @custom { ${custom} }`))).toEqual([]);
+  const doc = makeCssDoc(root, '@primary "r');
+  const completion = await service.getCompletions(doc, doc.positionAt(doc.getText().length));
+  expect(completion?.items.some((item) => item.label === "red")).toBe(true);
+  expect(completion?.items.some((item) => item.label === "primary")).toBe(false);
 });

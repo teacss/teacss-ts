@@ -108,7 +108,7 @@ it("uses string injection options as complete module statements", () => {
 
 it("loads the CSS entry by default when no inline TeaCSS config is passed", async () => {
   const dir = tempRoot();
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
 
   const integration = teacss();
   let viteConfig: any;
@@ -126,7 +126,7 @@ it("loads the CSS entry by default when no inline TeaCSS config is passed", asyn
 
 it("loads the CSS entry when only Vite options are passed", async () => {
   const dir = tempRoot();
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
 
   const integration = teacss({ lightningcss: false, mode: "global" });
   let viteConfig: any;

@@ -3,7 +3,7 @@ import { createGenerator } from "@teacss/core";
 import { generateSources } from "@teacss/runtime/source-generation";
 
 export interface GenerateEntryOptions {
-  /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
+  /** Entry file directory — base for `@presets` relative specifiers and `@source` globs. */
   base: string;
   /** Entry filename, when known, so local `@import` cycles include the root identity. */
   entryFile?: string;
@@ -20,20 +20,18 @@ export interface GenerateEntryResult {
   files: string[];
   /** `@custom` var names that matched no namespace / illegal step (decision 11 — for LSP diagnostics). */
   unknown: string[];
-  /** `@custom theme` var names overriding no declared base value (not registered — for diagnostics). */
-  undeclared: string[];
   /** Number of utilities matched. */
   matched: number;
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
-  /** Whether the entry declared at least one `@preset` (false → nothing to generate; caller warns). */
+  /** Whether the entry declared at least one `@presets` (false → nothing to generate; caller warns). */
   hasPreset: boolean;
 }
 
 /**
- * Drive generation from a CSS entry: parse its directives, resolve `@preset`,
+ * Drive generation from a CSS entry: parse its directives, resolve `@presets`,
  * register `@custom` into the theme, scan `@source` content, and generate.
- * There's no implicit default preset — an entry with no `@preset` yields no
+ * There's no implicit default preset — an entry with no `@presets` yields no
  * utilities and reports `hasPreset: false` for the caller to warn. Returns the
  * generated layers (the theme preflight emits `:root`/mode vars from the
  * registered `@custom`) plus the scanned files and `@custom` diagnostics.
@@ -59,7 +57,6 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
     layers: result.getLayers() || "",
     files,
     unknown: resolved.unknown,
-    undeclared: resolved.undeclared,
     matched: result.matched.size,
     hasTeacss: resolved.hasTeacss,
     hasPreset: Boolean(resolved.config.presets?.length),

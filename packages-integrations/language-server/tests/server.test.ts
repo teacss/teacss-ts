@@ -129,7 +129,7 @@ it("resolves config from the index.css entry, emits semantic tokens, and refresh
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
   const file = join(dir, "index.html");
   const code = '<div class="p:4 bg-color:red-500"></div>\n';
   writeFileSync(file, code);
@@ -193,7 +193,7 @@ it("waits for a slow initial context before serving semantic tokens and publishi
   const dir = mkdtempSync(join(tmpBase, "ls-slow-"));
   writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default () => ({ name: "slow", rules: [["p:4", { padding: "1rem" }]] });\n');
   const entry = join(dir, "index.css");
-  const entryCode = '@preset "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
+  const entryCode = '@presets "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
   writeFileSync(entry, entryCode);
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
@@ -239,7 +239,7 @@ it("applies delayed workspace settings without waiting for watcher registration"
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-settings-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -288,7 +288,7 @@ it("republishes diagnostics after a manual config reload", async () => {
   const preset = join(dir, "preset.mjs");
   writeFileSync(preset, 'export default { name: "diagnostics", theme: {} };\n');
   const file = join(dir, "index.css");
-  const code = '@preset "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
+  const code = '@presets "./preset.mjs";\n@custom { --totally-random: 1; }\n@teacss;\n';
   writeFileSync(file, code);
   const uri = pathToFileURL(file).href;
   const rootUri = pathToFileURL(dir).href;
@@ -341,8 +341,8 @@ it("tracks workspace folders added and removed after initialization", async () =
   const workspaceB = join(dir, "b");
   mkdirSync(workspaceA, { recursive: true });
   mkdirSync(workspaceB, { recursive: true });
-  writeFileSync(join(workspaceA, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
-  writeFileSync(join(workspaceB, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(workspaceA, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(workspaceB, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const workspaceAFile = join(workspaceA, "index.html");
   const workspaceACode = '<div class="m:2"></div>\n';
   writeFileSync(workspaceAFile, workspaceACode);
@@ -426,7 +426,7 @@ it("starts the service when an empty client adds its first workspace folder", as
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-first-workspace-folder-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -475,7 +475,7 @@ it("starts the service when an empty client configures an absolute root", async 
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-first-configured-root-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -525,7 +525,7 @@ it("starts the service when an empty client receives an absolute root change", a
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-changed-configured-root-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -572,7 +572,7 @@ it("does not restore a first workspace folder removed while its service loads", 
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-first-workspace-race-"));
   writeFileSync(join(dir, "preset.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 300));\nexport default { name: "slow", rules: [["p:4", { padding: "1rem" }]] };\n');
-  writeFileSync(join(dir, "index.css"), '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./preset.mjs";\n@teacss;\n');
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -624,7 +624,7 @@ it("settles initialization and safely ignores invalid workspace settings", async
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-invalid-settings-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(dir, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -672,7 +672,7 @@ it("serves overlay semantic tokens without replacing the host language provider"
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-overlay-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(dir, "index.tsx");
   const code = '<div className="p:4" />\n';
   writeFileSync(file, code);
@@ -766,8 +766,8 @@ it("re-registers watchers after dynamically discovering a broken nested config",
   const file = join(nested, "src", "App.tsx");
   const code = '<div className="p:4" />\n';
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
-  writeFileSync(join(nested, "index.css"), '@preset "./missing.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(nested, "index.css"), '@presets "./missing.mjs";\n@teacss;\n');
   writeFileSync(file, code);
   const uri = pathToFileURL(file).href;
   const rootUri = pathToFileURL(dir).href;
@@ -876,7 +876,7 @@ it("switches an open document when a watched nested custom entry is created", as
   const file = join(nested, "src", "App.tsx");
   const code = '<div className="p:4" />\n';
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   writeFileSync(join(nested, "package.json"), JSON.stringify({ teacss: { entry: "styles/tea.css" } }));
   writeFileSync(file, code);
   const uri = pathToFileURL(file).href;
@@ -950,8 +950,8 @@ it("replaces config-source watchers after a manual config reload changes the ent
   const firstEntry = join(dir, "a.css");
   const secondEntry = join(dir, "b.css");
   writeFileSync(manifest, JSON.stringify({ teacss: { entry: "a.css" } }));
-  writeFileSync(firstEntry, '@preset "@teacss/preset-standard";\n@teacss;\n');
-  writeFileSync(secondEntry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(firstEntry, '@presets "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(secondEntry, '@presets "@teacss/preset-standard";\n@teacss;\n');
   const rootUri = pathToFileURL(dir).href;
   const registrations: any[] = [];
   let followupTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1003,7 +1003,7 @@ it("does not refresh semantic tokens for completion-only settings", async () => 
   const tmpBase = join(here, ".tmp");
   mkdirSync(tmpBase, { recursive: true });
   const dir = mkdtempSync(join(tmpBase, "ls-settings-refresh-"));
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const rootUri = pathToFileURL(dir).href;
   let refreshRequests = 0;
   let syntaxChangeSent = false;
@@ -1056,7 +1056,7 @@ it("refreshes semantic tokens when a nested context loads on demand", async () =
   const dir = mkdtempSync(join(tmpBase, "ls-context-refresh-"));
   const nested = join(dir, "packages", "app");
   mkdirSync(nested, { recursive: true });
-  writeFileSync(join(nested, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(join(nested, "index.css"), '@presets "@teacss/preset-standard";\n@teacss;\n');
   const file = join(nested, "index.html");
   const code = '<div class="p:4"></div>\n';
   writeFileSync(file, code);
@@ -1141,7 +1141,7 @@ it("refreshes semantic tokens when watcher replacement fails after a config relo
         },
         onServerRequest(message, api) {
           if (message.method === "client/registerCapability" && registrations === 1) {
-            writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+            writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
             api.notify("workspace/didChangeWatchedFiles", { changes: [{ uri: pathToFileURL(entry).href, type: 1 }] });
           }
           if (message.method === "workspace/semanticTokens/refresh") refreshRequests++;

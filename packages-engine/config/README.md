@@ -6,7 +6,7 @@ TeaCSS has no `teacss.config.*` file. Entry discovery checks
 `package.json#teacss.entry`, `index.css`, then `src/index.css`.
 
 ```css
-@preset "standard";
+@presets "standard";
 @source "./src/**/*.{ts,tsx}";
 @custom {
   --color-brand-500: #58a6ff;
@@ -57,3 +57,16 @@ This package does not scan application modules, generate CSS, or manage a build
 tool's lifecycle.
 
 Pre-1.0. Keep behavior aligned across build, CLI, and editor integrations.
+
+## Palette configuration
+
+`@presets "standard,official";` preserves ordered, quoted CSV module names.
+Repeated declarations append; imported relative paths rebase per item.
+Old `@preset`, malformed lists and nested configuration directives fail.
+
+With Standard enabled, `@primary "red,blue";` enables DOM selections through
+`data-css-primary`. The same syntax applies to neutral, success, warning, failure
+and general. Repeated/imported lists union; sources are complete physical palettes
+with no role dependencies. `@custom` defines base values, `@custom dark` color
+overrides. Whole-theme variants are removed. Configuration failures retain
+import/preset dependency paths for editor and development-server recovery.

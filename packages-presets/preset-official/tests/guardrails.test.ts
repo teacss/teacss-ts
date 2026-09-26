@@ -421,7 +421,7 @@ describe("catalogue documentation", () => {
 
     expect(manifest.name).toEqual("@teacss/preset-official");
     expect(manifest.files).not.toContain("src/**/*.css");
-    expect(readme).toContain('@preset "official";');
+    expect(readme).toContain('@presets "standard,official";');
     expect(readme).not.toContain("@import");
   });
 
@@ -487,7 +487,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "commons/skeleton.stories.tsx"), "utf8");
     expect(story.includes('aria-hidden="true" className={BOX}')).toEqual(true);
     expect(story.includes("outline-style:solid@forced-colors")).toEqual(true);
-    expect(story.includes("bg-color:$color-muted")).toEqual(true);
+    expect(story.includes("bg-color:$color-neutral-background")).toEqual(true);
     expect(story.includes("Loading preview…")).toEqual(true);
   });
 
@@ -758,7 +758,7 @@ describe("catalogue correctness", () => {
   test("navigation menus expose current pages and valid decorative separators", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
-    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:$color-accent text-color:$color-foreground font-weight:5x";');
+    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:$color-primary-background text-color:$color-foreground font-weight:5x";');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-drafts"/u);
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-overview"/u);
     expect(story).not.toMatch(/<ul[^>]*>[\s\S]*?<hr className=\{`menu-separator/u);
@@ -784,7 +784,7 @@ describe("catalogue correctness", () => {
     expect(story.match(/>\s*Delete workspace\s*</gu)?.length).toBeGreaterThanOrEqual(2);
     expect(story).not.toMatch(/>\s*Delete\s*</u);
     expect(story.includes("white-space:normal h:auto h:auto@sm")).toEqual(true);
-    expect(story.match(/modal-footer pos:static@!sm bg-color:\$color-popover/gu)?.length).toEqual(3);
+    expect(story.match(/modal-footer pos:static@!sm bg-color:\$color-background/gu)?.length).toEqual(3);
   });
 
   test("sheet specimens keep tall actions in flow and preserve sheet footer spacing", () => {
@@ -1012,7 +1012,7 @@ describe("catalogue correctness", () => {
 
   test("enabled dropzone uses a control boundary instead of a decorative line", () => {
     const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
-    expect(story.includes("dropzone border-color:$color-input bg-color:$color-card")).toEqual(true);
+    expect(story.includes("dropzone border-color:$color-neutral-border-strong bg-color:$color-background")).toEqual(true);
   });
 
   test("swap faces stay out of the accessibility tree", () => {
@@ -1209,7 +1209,7 @@ describe("catalogue correctness", () => {
     expect(story.includes("bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors")).toEqual(true);
-    expect(story.includes("progress-indicator--indeterminate bg-color:$color-primary bg-color:CanvasText@forced-colors")).toEqual(true);
+    expect(story.includes("progress-indicator--indeterminate bg-color:$color-primary-solid bg-color:CanvasText@forced-colors")).toEqual(true);
   });
 
   test("status examples pair coloured marks with visible state text", () => {

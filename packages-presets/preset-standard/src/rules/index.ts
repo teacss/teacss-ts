@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import { routeGlobalKeywordsToExactRules } from "@teacss/rule-helpers";
-import type { PresetStandardOptions, Theme } from "../types";
+import type { Theme } from "../types";
 import { adjustments } from "./adjustments";
 import { alignments } from "./alignments";
 import { animations } from "./animations";
@@ -28,7 +28,7 @@ import { overflows } from "./overflows";
 import { publishing } from "./publishing";
 import { scrollbars } from "./scrollbars";
 import { scrolling } from "./scrolling";
-import { createShadowRules, shadows } from "./shadows";
+import { shadows } from "./shadows";
 import { sizing } from "./sizing";
 import { spacing } from "./spacing";
 import { speech } from "./speech";
@@ -81,7 +81,3 @@ export const ruleGroups = [
 ] as const satisfies readonly (readonly [name: string, rules: readonly Rule<Theme>[]])[];
 
 export const rules: Rule<Theme>[] = routeGlobalKeywordsToExactRules(ruleGroups.flatMap(([, groupRules]) => groupRules));
-
-export function rulesForOptions(options: PresetStandardOptions): Rule<Theme>[] {
-  return routeGlobalKeywordsToExactRules(ruleGroups.flatMap(([name, groupRules]) => (name === "shadows" ? createShadowRules(options) : groupRules)));
-}

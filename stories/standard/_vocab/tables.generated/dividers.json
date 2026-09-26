@@ -1613,6 +1613,294 @@
       "css": "--T-divide-color:var(--color-orange-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
     },
     {
+      "class": "divide-color:primary-100",
+      "css": "--T-divide-color:var(--color-primary-100);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-150",
+      "css": "--T-divide-color:var(--color-primary-150);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-200",
+      "css": "--T-divide-color:var(--color-primary-200);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-300",
+      "css": "--T-divide-color:var(--color-primary-300);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-400",
+      "css": "--T-divide-color:var(--color-primary-400);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-500",
+      "css": "--T-divide-color:var(--color-primary-500);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-600",
+      "css": "--T-divide-color:var(--color-primary-600);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-700",
+      "css": "--T-divide-color:var(--color-primary-700);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-800",
+      "css": "--T-divide-color:var(--color-primary-800);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-850",
+      "css": "--T-divide-color:var(--color-primary-850);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-900",
+      "css": "--T-divide-color:var(--color-primary-900);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:primary-950",
+      "css": "--T-divide-color:var(--color-primary-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-100",
+      "css": "--T-divide-color:var(--color-neutral-100);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-150",
+      "css": "--T-divide-color:var(--color-neutral-150);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-200",
+      "css": "--T-divide-color:var(--color-neutral-200);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-300",
+      "css": "--T-divide-color:var(--color-neutral-300);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-400",
+      "css": "--T-divide-color:var(--color-neutral-400);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-500",
+      "css": "--T-divide-color:var(--color-neutral-500);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-600",
+      "css": "--T-divide-color:var(--color-neutral-600);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-700",
+      "css": "--T-divide-color:var(--color-neutral-700);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-800",
+      "css": "--T-divide-color:var(--color-neutral-800);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-850",
+      "css": "--T-divide-color:var(--color-neutral-850);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-900",
+      "css": "--T-divide-color:var(--color-neutral-900);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:neutral-950",
+      "css": "--T-divide-color:var(--color-neutral-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-100",
+      "css": "--T-divide-color:var(--color-success-100);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-150",
+      "css": "--T-divide-color:var(--color-success-150);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-200",
+      "css": "--T-divide-color:var(--color-success-200);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-300",
+      "css": "--T-divide-color:var(--color-success-300);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-400",
+      "css": "--T-divide-color:var(--color-success-400);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-500",
+      "css": "--T-divide-color:var(--color-success-500);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-600",
+      "css": "--T-divide-color:var(--color-success-600);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-700",
+      "css": "--T-divide-color:var(--color-success-700);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-800",
+      "css": "--T-divide-color:var(--color-success-800);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-850",
+      "css": "--T-divide-color:var(--color-success-850);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-900",
+      "css": "--T-divide-color:var(--color-success-900);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:success-950",
+      "css": "--T-divide-color:var(--color-success-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-100",
+      "css": "--T-divide-color:var(--color-warning-100);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-150",
+      "css": "--T-divide-color:var(--color-warning-150);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-200",
+      "css": "--T-divide-color:var(--color-warning-200);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-300",
+      "css": "--T-divide-color:var(--color-warning-300);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-400",
+      "css": "--T-divide-color:var(--color-warning-400);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-500",
+      "css": "--T-divide-color:var(--color-warning-500);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-600",
+      "css": "--T-divide-color:var(--color-warning-600);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-700",
+      "css": "--T-divide-color:var(--color-warning-700);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-800",
+      "css": "--T-divide-color:var(--color-warning-800);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-850",
+      "css": "--T-divide-color:var(--color-warning-850);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-900",
+      "css": "--T-divide-color:var(--color-warning-900);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:warning-950",
+      "css": "--T-divide-color:var(--color-warning-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-100",
+      "css": "--T-divide-color:var(--color-failure-100);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-150",
+      "css": "--T-divide-color:var(--color-failure-150);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-200",
+      "css": "--T-divide-color:var(--color-failure-200);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-300",
+      "css": "--T-divide-color:var(--color-failure-300);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-400",
+      "css": "--T-divide-color:var(--color-failure-400);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-500",
+      "css": "--T-divide-color:var(--color-failure-500);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-600",
+      "css": "--T-divide-color:var(--color-failure-600);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-700",
+      "css": "--T-divide-color:var(--color-failure-700);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-800",
+      "css": "--T-divide-color:var(--color-failure-800);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-850",
+      "css": "--T-divide-color:var(--color-failure-850);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-900",
+      "css": "--T-divide-color:var(--color-failure-900);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:failure-950",
+      "css": "--T-divide-color:var(--color-failure-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-100",
+      "css": "--T-divide-color:var(--color-general-100);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-150",
+      "css": "--T-divide-color:var(--color-general-150);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-200",
+      "css": "--T-divide-color:var(--color-general-200);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-300",
+      "css": "--T-divide-color:var(--color-general-300);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-400",
+      "css": "--T-divide-color:var(--color-general-400);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-500",
+      "css": "--T-divide-color:var(--color-general-500);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-600",
+      "css": "--T-divide-color:var(--color-general-600);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-700",
+      "css": "--T-divide-color:var(--color-general-700);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-800",
+      "css": "--T-divide-color:var(--color-general-800);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-850",
+      "css": "--T-divide-color:var(--color-general-850);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-900",
+      "css": "--T-divide-color:var(--color-general-900);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
+      "class": "divide-color:general-950",
+      "css": "--T-divide-color:var(--color-general-950);border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
+    },
+    {
       "class": "divide-color:transparent",
       "css": "--T-divide-color:transparent;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);"
     },

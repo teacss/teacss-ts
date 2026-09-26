@@ -3,9 +3,9 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete, searchAttrContext, searchAttrKey } from "@teacss/autocomplete";
-import { diagnoseCustom, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks } from "@teacss/config";
+import { customToTheme, diagnoseCustom, diagnoseEntry, parseEntry, ROLE_DIRECTIVES, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks, scanTopLevelAtRules } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
-import { diagnoseUnmatchedToken, expandClassGroups, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, isTokenShaped, splitClassTokens, tokenConditionBase } from "@teacss/core";
+import { diagnoseUnmatchedToken, expandClassGroups, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, isTokenShaped, mergeDeep, resolveConfig, splitClassTokens, tokenConditionBase } from "@teacss/core";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import { DEFAULT_SOURCE_IGNORE } from "@teacss/runtime/source-generation";
 import { createFilter } from "unplugin-utils";
@@ -402,13 +402,29 @@ export class TeacssLanguageService {
       if (isCssId(id)) {
         const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
         const themeKeys = scaleThemeKeys(theme);
-        diagnostics = diagnoseCustom(code, themeKeys, theme).map((d) => ({
-          range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
-          message: d.message,
-          severity: DiagnosticSeverity.Warning,
-          source: "teacss",
-          code: d.reason,
-        }));
+        diagnostics = diagnoseCustom(code, themeKeys)
+          .filter((d) => d.reason !== "removed-theme")
+          .map((d) => ({
+            range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
+            message: d.message,
+            severity: DiagnosticSeverity.Warning,
+            source: "teacss",
+            code: d.reason,
+          }));
+        const entryDiagnostics = diagnoseEntry(code);
+        diagnostics.push(...entryDiagnostics.map((d) => ({ range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) }, message: d.message, severity: DiagnosticSeverity.Error, source: "teacss", code: "entry-config" })));
+        const parsed = parseEntry(code);
+        if (!entryDiagnostics.length && (parsed.rolePalettes || parsed.custom.length)) {
+          const patch = customToTheme(parsed.custom, themeKeys).theme;
+          if (parsed.rolePalettes) patch.rolePalettes = parsed.rolePalettes;
+          try {
+            if (parsed.rolePalettes && !ctx.generator.config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
+            await resolveConfig({ presets: ctx.generator.config.presets, theme: mergeDeep(mergeDeep({}, theme), patch) });
+          } catch (error) {
+            const rule = scanTopLevelAtRules(code).find((rule) => (ROLE_DIRECTIVES as readonly string[]).includes(rule.name)) ?? scanTopLevelAtRules(code).find((rule) => rule.name === "custom");
+            if (rule) diagnostics.push({ range: { start: snapshot.positionAt(rule.start), end: snapshot.positionAt(rule.end) }, message: (error as Error).message, severity: DiagnosticSeverity.Error, source: "teacss", code: "role-palettes" });
+          }
+        }
       } else if (this.getSettings().unmatchedDiagnostics) {
         const extracted = (await extractorSplit.extract?.({ code, id, generator: ctx.generator } as never)) ?? [];
         const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);
@@ -774,6 +790,19 @@ export class TeacssLanguageService {
       // have changed during the awaits above.
       const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
       const offset = snapshot.offsetAt(position);
+      const roleAttribute = searchAttrKey(code, offset)?.match(/^data-css-(primary|neutral|success|warning|failure|general)$/)?.[1];
+      if (roleAttribute && isContextAttributeValue(code, offset)) {
+        const palettes = (ctx.generator.config.theme as { rolePalettes?: Record<string, string[]> }).rolePalettes?.[roleAttribute] ?? [];
+        return palettes.length ? { isIncomplete: false, items: [...new Set(palettes)].sort().map((label) => ({ label, kind: CompletionItemKind.Value })) } : null;
+      }
+      if (isCssId(id)) {
+        const header = code.slice(0, offset).match(/@(primary|neutral|success|warning|failure|general)\s+["'][^"';]*$/);
+        if (header) {
+          const colors = (ctx.generator.config.theme as { colors?: Record<string, Record<string, string>> }).colors ?? {};
+          const labels = Object.keys(colors).filter((name) => !(ROLE_DIRECTIVES as readonly string[]).includes(name) && ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"].every((step) => typeof colors[name]?.[step] === "string"));
+          return { isIncomplete: false, items: labels.sort().map((label) => ({ label, kind: CompletionItemKind.Value })) };
+        }
+      }
       if (isContextAttributeValue(code, offset)) {
         this.clearFeatureFailure(feature, doc.uri);
         return null;

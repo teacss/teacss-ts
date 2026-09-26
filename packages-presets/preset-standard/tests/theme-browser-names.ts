@@ -10,21 +10,20 @@ function checkNames(name: string) {
   const check = (name: string, actual: string, expected: string) => results.push({ name, actual, expected, passed: actual === expected });
   const color = (element: HTMLElement) => getComputedStyle(element).color;
   check("neutral document uses global base", color(target), "rgb(0, 0, 0)");
-  root.setAttribute("data-css-theme", name);
-  root.setAttribute("data-css-mode", "paper mode");
-  check("literal theme and custom default mode", color(target), "rgb(0, 0, 255)");
+  root.setAttribute("data-css-mode", name);
+  check("literal mode name", color(target), "rgb(0, 0, 255)");
   root.setAttribute("data-css-mode", "dark");
-  check("named theme mode override", color(target), "rgb(0, 255, 255)");
+  check("dark mode", color(target), "rgb(0, 255, 255)");
   local.setAttribute("data-css-mode", "paper mode");
-  check("mode-only root restores theme base", color(local), "rgb(0, 0, 255)");
-  local.setAttribute("data-css-theme", "");
-  check("neutral theme ignores named root palette", color(local), "rgb(0, 0, 0)");
+  check("custom default mode uses global base", color(local), "rgb(0, 0, 0)");
+  local.setAttribute("data-css-primary", "");
+  check("role marker preserves an explicit mode", color(local), "rgb(0, 0, 0)");
   local.setAttribute("data-css-mode", "warm\nmode");
   check("literal custom mode", color(local), "rgb(255, 165, 0)");
-  local.setAttribute("data-css-theme", name);
-  check("theme base overrides global mode", color(local), "rgb(0, 0, 255)");
-  local.setAttribute("data-css-mode", "sparse");
-  check("mode from an inactive theme is recognized", color(local), "rgb(0, 0, 255)");
+  local.removeAttribute("data-css-mode");
+  check("role-only region takes root mode", color(local), "rgb(0, 255, 255)");
+  local.setAttribute("data-css-mode", "unknown");
+  check("unknown mode restores base", color(local), "rgb(0, 0, 0)");
   check("prefixed literal backslash variable", getComputedStyle(target).outlineColor, "rgb(255, 0, 0)");
   check("dependent alias follows selected root mode", getComputedStyle(target).borderTopColor, "rgb(0, 255, 255)");
   check("declaration point rebinds application variable", color(point), "rgb(128, 0, 128)");
@@ -47,11 +46,7 @@ export async function literalNamePages(): Promise<Map<string, string>> {
           semanticColors: { primary: "black", alias: "var(--color-primary)", external: "var(--app-color,green)" },
           preflightBase: { [String.raw`--T-brand\\61`]: "red" },
           preflightRoot: [":root", ".point"],
-          modes: { "paper mode": { semanticColors: { primary: "red" } }, dark: { semanticColors: { primary: "white" } }, "warm\nmode": { semanticColors: { primary: "orange" } } },
-          themes: {
-            [name]: { semanticColors: { primary: "blue" }, modes: { dark: { semanticColors: { primary: "cyan" } }, "paper mode": { semanticColors: { primary: "red" } } } },
-            unused: { modes: { sparse: { semanticColors: { primary: "pink" } } } },
-          },
+          modes: { "paper mode": { semanticColors: { primary: "red" } }, dark: { semanticColors: { primary: "cyan" } }, "warm\nmode": { semanticColors: { primary: "orange" } }, [name]: { semanticColors: { primary: "blue" } } },
         };
       },
     });

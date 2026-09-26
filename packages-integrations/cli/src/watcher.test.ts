@@ -496,7 +496,7 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
   const entry = join(root, "index.css");
   const output = join(root, "tea.css");
   writeFileSync(source, '<div class="bg-color:brand-500"></div>\n');
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
 
   try {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true });
@@ -504,11 +504,11 @@ it("reloads a CSS configuration entry after it is deleted and recreated", async 
     try {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"), "the output to contain #111111");
 
-      await removeUntilObserved(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n', () => existsSync(output) && !readFileSync(output, "utf8").includes("#111111"), "the deleted CSS entry to drop its custom value");
+      await removeUntilObserved(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n', () => existsSync(output) && !readFileSync(output, "utf8").includes("#111111"), "the deleted CSS entry to drop its custom value");
 
-      await writeUntilObserved(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n', () => existsSync(output) && readFileSync(output, "utf8").includes("#222222"), "the recreated CSS entry to reload");
+      await writeUntilObserved(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n', () => existsSync(output) && readFileSync(output, "utf8").includes("#222222"), "the recreated CSS entry to reload");
 
-      await writeUntilObserved(entry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #333333; }\n@teacss;\n', () => existsSync(output) && readFileSync(output, "utf8").includes("#333333"), "the recreated CSS entry to reload again");
+      await writeUntilObserved(entry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #333333; }\n@teacss;\n', () => existsSync(output) && readFileSync(output, "utf8").includes("#333333"), "the recreated CSS entry to reload again");
 
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);
       expect(readFileSync(output, "utf8").includes("#222222")).toEqual(false);
@@ -532,7 +532,7 @@ it("stops watching config dependencies removed from a reloaded graph", async () 
   writeFileSync(source, '<div class="brand:rule"></div>\n');
   writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(secondPreset, 'export default { name: "second", rules: [["brand:rule", { color: "blue" }]] };\n');
-  writeFileSync(entry, '@preset "./first.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./first.mjs";\n@teacss;\n');
 
   const session = await build({ cwd: root, config: entry, patterns: ["index.html"], outFile: output, watch: true });
   const watcher = await getWatcher();
@@ -545,7 +545,7 @@ it("stops watching config dependencies removed from a reloaded graph", async () 
 
   try {
     await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"), "the output to contain color:red");
-    await writeUntilObserved(entry, '@preset "./second.mjs";\n@teacss;\n', () => readFileSync(output, "utf8").includes("color:blue"), "the reloaded preset graph to rebuild");
+    await writeUntilObserved(entry, '@presets "./second.mjs";\n@teacss;\n', () => readFileSync(output, "utf8").includes("color:blue"), "the reloaded preset graph to rebuild");
 
     expect(removed.includes(firstPreset)).toEqual(true);
   } finally {
@@ -570,13 +570,13 @@ it("watches a config source published by a failed runtime staging attempt", asyn
   writeFileSync(source, '<div class="brand:rule"></div>\n');
   writeFileSync(firstPreset, 'export default { name: "first", rules: [["brand:rule", { color: "red" }]] };\n');
   writeFileSync(nextPreset, 'export default { name: "broken", transformers: [{ name: "broken", transform() { throw new Error("staging failed"); } }] };\n');
-  writeFileSync(entry, '@preset "./first.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./first.mjs";\n@teacss;\n');
 
   const session = await build({ cwd: root, config: entry, patterns: ["index.html"], outFile: output, watch: true });
 
   try {
     await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("color:red"), "the output to contain color:red");
-    await writeUntilObserved(entry, '@preset "./next.mjs";\n@teacss;\n', () => reportError.mock.calls.some((call) => String(call[0]).includes("staging failed")), "the staging failure to be reported");
+    await writeUntilObserved(entry, '@presets "./next.mjs";\n@teacss;\n', () => reportError.mock.calls.some((call) => String(call[0]).includes("staging failed")), "the staging failure to be reported");
 
     await writeUntilObserved(nextPreset, 'export default { name: "next", rules: [["brand:rule", { color: "blue" }]] };\n', () => readFileSync(output, "utf8").includes("color:blue"), "the published config source to rebuild");
 
@@ -682,7 +682,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
   const output = join(root, "tea.css");
   mkdirSync(join(root, "src"), { recursive: true });
   writeFileSync(source, '<div class="bg-color:brand-500"></div>\n');
-  writeFileSync(fallbackEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
+  writeFileSync(fallbackEntry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #111111; }\n@teacss;\n');
 
   try {
     await build({ cwd: root, patterns: ["index.html"], outFile: output, watch: true });
@@ -691,7 +691,7 @@ it("reloads when a higher-priority CSS entry is added", async () => {
       await waitFor(() => existsSync(output) && readFileSync(output, "utf8").includes("#111111"), "the output to contain #111111");
 
       const reloaded = () => existsSync(output) && readFileSync(output, "utf8").includes("#222222");
-      await writeUntilObserved(primaryEntry, '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n', reloaded, "the higher-priority CSS entry to take over");
+      await writeUntilObserved(primaryEntry, '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #222222; }\n@teacss;\n', reloaded, "the higher-priority CSS entry to take over");
 
       expect(reloaded()).toEqual(true);
       expect(readFileSync(output, "utf8").includes("#111111")).toEqual(false);

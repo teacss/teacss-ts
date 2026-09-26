@@ -8,7 +8,7 @@ const dirs: string[] = [];
 const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 function tempDir() {
-  // Inside the repo tree so the entry's `@preset "@teacss/preset-standard"`
+  // Inside the repo tree so the entry's `@presets "@teacss/preset-standard"`
   // resolves via the hoisted node_modules (an os tmpdir has no @teacss packages).
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
@@ -29,8 +29,8 @@ it("exposes frozen entry discovery files in resolution order", () => {
 
 it("resolves config from the index.css entry and merges defaults", async () => {
   const dir = tempDir();
-  // @preset provides the theme namespaces; @custom registers a palette step.
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+  // @presets provides the theme namespaces; @custom registers a palette step.
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const result = await loadConfig(dir, dir, { details: true } as any);
   const config = result.config as any;
@@ -63,7 +63,7 @@ it("discovers src/index.css too; no entry → empty config", async () => {
   const empty = tempDir();
   expect((await loadConfig(empty, empty)).sources).toEqual([]);
   expect(reportWarning.mock.calls.length).toEqual(1);
-  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @preset")).toEqual(true);
+  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @presets")).toEqual(true);
 });
 
 it("does not discover a convention file with @teacss text only inside CSS content", () => {
@@ -173,12 +173,12 @@ it("uses package.json entry when no convention entry exists", async () => {
   expect(findEntry(dir)).toBe(join(dir, "custom.css"));
   expect((await loadConfig(dir, dir)).sources).toEqual([join(dir, "custom.css")]);
   expect(reportWarning.mock.calls.length).toEqual(1);
-  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @preset")).toEqual(true);
+  expect(String(reportWarning.mock.calls[0]?.[0]).includes("declares no @presets")).toEqual(true);
 });
 
 it("resolves a relative config path from the provided cwd", async () => {
   const dir = tempDir();
-  writeFileSync(join(dir, "custom.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcdef }\n@teacss;\n');
+  writeFileSync(join(dir, "custom.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcdef }\n@teacss;\n');
 
   const result = await loadConfig(dir, "custom.css");
 
@@ -199,7 +199,7 @@ it("returns the bounded same-package local preset graph as config sources", asyn
   writeFileSync(join(external, "dependency.mjs"), 'export const suffix = "external";\n');
   writeFileSync(join(external, "index.mjs"), 'export { suffix } from "./dependency.mjs";\n');
   writeFileSync(preset, 'import { createGenerator } from "@teacss/core";\nimport { name } from "./dependency.mjs";\nimport { suffix } from "./external/index.mjs";\nexport default async () => ({ name: name + ":" + suffix + ":" + typeof createGenerator });\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
 
   const result = await loadConfig(dir, dir);
 
@@ -214,7 +214,7 @@ it("reloads and tracks CommonJS dependencies imported by a local preset", async 
   const dependency = join(dir, "dependency.cjs");
   writeFileSync(dependency, 'module.exports = { name: "first" };\n');
   writeFileSync(preset, 'import dependency from "./dependency.cjs";\nexport default { name: dependency.name };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
 
   const first = await loadConfig(dir, dir);
   writeFileSync(dependency, 'module.exports = { name: "second" };\n');
@@ -233,7 +233,7 @@ it("reloads and tracks JSON dependencies imported by a local preset", async () =
   const dependency = join(dir, "dependency.json");
   writeFileSync(dependency, '{ "name": "first" }\n');
   writeFileSync(preset, 'import dependency from "./dependency.json";\nexport default { name: dependency.name };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
 
   const first = await loadConfig(dir, dir);
   writeFileSync(dependency, '{ "name": "second" }\n');
@@ -257,15 +257,15 @@ it("does not discover CSS files outside the entry conventions", () => {
 it("recovery loader returns the last good config when resolution throws", async () => {
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
-  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const good = await load(dir, dir);
   expect((good.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
 
-  // A @preset pointing at a missing module makes resolution throw; the recovery
+  // A @presets pointing at a missing module makes resolution throw; the recovery
   // loader falls back to the last successfully loaded config.
-  writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./missing-preset.ts";\n@teacss;\n');
   const recovered = await load(dir, dir);
   expect((recovered.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
   expect(reportError.mock.calls.length).toEqual(1);
@@ -277,12 +277,12 @@ it("recovery loader reports an unchanged failed state only once", async () => {
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
   const entry = join(dir, "index.css");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
 
   try {
     const load = createRecoveryConfigLoader();
     await load(dir, dir);
-    writeFileSync(entry, '@preset "./missing-preset.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./missing-preset.mjs";\n@teacss;\n');
 
     await load(dir, dir);
     await load(dir, dir);
@@ -297,15 +297,15 @@ it("recovery loader reports changed input even when the error text is unchanged"
   const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
   const dir = tempDir();
   const entry = join(dir, "index.css");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
 
   try {
     const load = createRecoveryConfigLoader();
     await load(dir, dir);
-    writeFileSync(entry, '@preset "./missing-preset.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./missing-preset.mjs";\n@teacss;\n');
     await load(dir, dir);
 
-    writeFileSync(entry, '@preset "./missing-preset.mjs";\n\n@teacss;\n');
+    writeFileSync(entry, '@presets "./missing-preset.mjs";\n\n@teacss;\n');
     await load(dir, dir);
 
     const firstError = reportError.mock.calls[0]?.[1];
@@ -324,12 +324,12 @@ it("recovery loader reports the same failed state again after a successful load"
   const dir = tempDir();
   const entry = join(dir, "index.css");
   const preset = join(dir, "recoverable-preset.mjs");
-  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@teacss;\n');
+  writeFileSync(entry, '@presets "@teacss/preset-standard";\n@teacss;\n');
 
   try {
     const load = createRecoveryConfigLoader();
     await load(dir, dir);
-    writeFileSync(entry, '@preset "./recoverable-preset.mjs";\n@teacss;\n');
+    writeFileSync(entry, '@presets "./recoverable-preset.mjs";\n@teacss;\n');
     await load(dir, dir);
 
     writeFileSync(preset, 'export default { name: "recovered" };\n');
@@ -350,11 +350,11 @@ it("recovery loader exposes a missing local preset as a config source", async ()
   const initialPreset = join(dir, "initial.mjs");
   const missingPreset = join(dir, "missing.mjs");
   writeFileSync(initialPreset, 'export default { name: "initial" };\n');
-  writeFileSync(entry, '@preset "./initial.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./initial.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   await load(dir, dir);
-  writeFileSync(entry, '@preset "./missing.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./missing.mjs";\n@teacss;\n');
   const recovered = await load(dir, dir);
 
   expect(recovered.sources.includes(missingPreset)).toEqual(true);
@@ -369,7 +369,7 @@ it("recovery loader exposes and recovers a missing transitive preset dependency"
   const missingDependency = join(dir, "missing.mjs");
   writeFileSync(dependency, 'export const name = "first";\n');
   writeFileSync(preset, 'import { name } from "./dependency.mjs";\nexport default { name };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const first = await load(dir, dir);
@@ -393,7 +393,7 @@ it("recovery loader watches extension candidates for a missing extensionless pre
   const missingDependency = join(dir, "missing.ts");
   writeFileSync(dependency, 'export const name = "first";\n');
   writeFileSync(preset, 'import { name } from "./dependency";\nexport default { name };\n');
-  writeFileSync(entry, '@preset "./preset.mjs";\n@teacss;\n');
+  writeFileSync(entry, '@presets "./preset.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const first = await load(dir, dir);
@@ -410,10 +410,10 @@ it("recovery loader watches extension candidates for a missing extensionless pre
 
 it("recovery loader never returns config from a different root", async () => {
   const goodDir = tempDir();
-  writeFileSync(join(goodDir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
+  writeFileSync(join(goodDir, "index.css"), '@presets "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const brokenDir = tempDir();
-  writeFileSync(join(brokenDir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
+  writeFileSync(join(brokenDir, "index.css"), '@presets "./missing-preset.ts";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   await load(goodDir, goodDir);
@@ -477,17 +477,17 @@ it("recovery loader keeps the latest successful request for a root", async () =>
   const dir = tempDir();
   writeFileSync(join(dir, "slow.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 50));\nexport default { name: "slow" };\n');
   writeFileSync(join(dir, "fast.mjs"), 'export default { name: "fast" };\n');
-  writeFileSync(join(dir, "index.css"), '@preset "./slow.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./slow.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const slowRequest = load(dir, dir);
 
-  writeFileSync(join(dir, "index.css"), '@preset "./fast.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./fast.mjs";\n@teacss;\n');
   const fast = await load(dir, dir);
   expect((fast.config as any).presets[0].name).toEqual("fast");
 
   await slowRequest;
-  writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./missing-preset.mjs";\n@teacss;\n');
 
   const recovered = await load(dir, dir);
   expect((recovered.config as any).presets[0].name).toEqual("fast");
@@ -498,11 +498,11 @@ it("recovery loader does not report failures from superseded requests", async ()
   const dir = tempDir();
   writeFileSync(join(dir, "slow-broken.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 50));\nthrow new Error("stale preset failure");\nexport default { name: "unused" };\n');
   writeFileSync(join(dir, "fast.mjs"), 'export default { name: "fast" };\n');
-  writeFileSync(join(dir, "index.css"), '@preset "./slow-broken.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./slow-broken.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const staleRequest = load(dir, dir);
-  writeFileSync(join(dir, "index.css"), '@preset "./fast.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./fast.mjs";\n@teacss;\n');
   const fast = await load(dir, dir);
   const staleRecovery = await staleRequest;
 
@@ -510,7 +510,7 @@ it("recovery loader does not report failures from superseded requests", async ()
   expect(staleRecovery).toEqual(fast);
   expect(reportError.mock.calls.length).toEqual(0);
 
-  writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./missing-preset.mjs";\n@teacss;\n');
   const latestRecovery = await load(dir, dir);
   expect(latestRecovery.config).toEqual(fast.config);
   expect(latestRecovery.sources).toEqual([...fast.sources, join(dir, "missing-preset.mjs")]);
@@ -522,11 +522,11 @@ it("recovery loader waits for a newer request when a stale request fails first",
   const dir = tempDir();
   writeFileSync(join(dir, "fast-broken.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 20));\nthrow new Error("stale preset failure");\nexport default { name: "unused" };\n');
   writeFileSync(join(dir, "slow-good.mjs"), 'await new Promise((resolve) => setTimeout(resolve, 80));\nexport default { name: "current" };\n');
-  writeFileSync(join(dir, "index.css"), '@preset "./fast-broken.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./fast-broken.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const staleRequest = load(dir, dir);
-  writeFileSync(join(dir, "index.css"), '@preset "./slow-good.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./slow-good.mjs";\n@teacss;\n');
   const currentRequest = load(dir, dir);
   const [staleRecovery, current] = await Promise.all([staleRequest, currentRequest]);
 
@@ -544,11 +544,11 @@ it("recovery loader follows the dynamically latest request while recovering", as
   writeFileSync(join(dir, "fast-broken.mjs"), `import { writeFileSync } from "node:fs";\nawait new Promise((resolve) => setTimeout(resolve, 10));\nwriteFileSync(${JSON.stringify(failureStarted)}, "");\nthrow new Error("stale preset failure");\nexport default { name: "unused" };\n`);
   writeFileSync(join(dir, "slow-middle.mjs"), `import { existsSync, writeFileSync } from "node:fs";\nwriteFileSync(${JSON.stringify(middleStarted)}, "");\nwhile (!existsSync(${JSON.stringify(releaseMiddle)})) await new Promise((resolve) => setTimeout(resolve, 5));\nexport default { name: "middle" };\n`);
   writeFileSync(join(dir, "current.mjs"), 'export default { name: "current" };\n');
-  writeFileSync(join(dir, "index.css"), '@preset "./fast-broken.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./fast-broken.mjs";\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const staleRequest = load(dir, dir);
-  writeFileSync(join(dir, "index.css"), '@preset "./slow-middle.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./slow-middle.mjs";\n@teacss;\n');
   const middleRequest = load(dir, dir);
   const requestsStarted = await Promise.race([
     (async () => {
@@ -566,7 +566,7 @@ it("recovery loader follows the dynamically latest request while recovering", as
     return;
   }
   await Bun.sleep(20);
-  writeFileSync(join(dir, "index.css"), '@preset "./current.mjs";\n@teacss;\n');
+  writeFileSync(join(dir, "index.css"), '@presets "./current.mjs";\n@teacss;\n');
   const current = await load(dir, dir);
   writeFileSync(releaseMiddle, "");
   const [staleRecovery] = await Promise.all([staleRequest, middleRequest]);

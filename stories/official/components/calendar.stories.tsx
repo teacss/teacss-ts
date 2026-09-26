@@ -3,7 +3,7 @@ import { useId, useState } from "react";
 import preview from "#.storybook/preview";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const DAY = "calendar-day scroll-m:1 border-color:transparent border-color:current@aria-pressed decoration-line:underline@aria-pressed@forced-colors bg-color:$color-muted@hover text-color:$color-foreground";
+const DAY = "calendar-day scroll-m:1 border-color:transparent border-color:current@aria-pressed decoration-line:underline@aria-pressed@forced-colors bg-color:$color-neutral-background@hover text-color:$color-foreground";
 
 function CalendarDemo({ rtl = false }: { rtl?: boolean }) {
   const [month, setMonth] = useState(8);
