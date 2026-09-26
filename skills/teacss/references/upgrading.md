@@ -19,8 +19,9 @@
    [conditions](conditions.md) for relations. Root-language conditions are optional.
 4. **Recipes.** Rename top-level `className` to `defaults` in both modes.
    Do not globally replace `className`: compound outputs and caller overrides
-   retain it. Use the fixed [Classes policy](classes.md); remove merger injection
-   and preserve raw fragments until the final merge. Libraries need one loaded
+   retain it. Replace `createMerger` with `cn` and `createReciper` with `recipe`;
+   remove Standard/Icons `/merge` imports and merger options. Follow the fixed
+   [Classes policy](classes.md); preserve raw fragments until the final merge. Libraries need one loaded
    runtime; see [library setup](integration-authors.md).
 5. **Syntax.** Check classes, shortcuts, recipes, `@apply`, safelists and dynamic
    tokens against [syntax](syntax.md)

@@ -138,6 +138,6 @@ The exports are `cn`, `recipe`, `omitAttributes`, and the types `ClassDict`,
 `Merger` and `Reciper` describe callable interfaces, not configurable factories.
 
 For applications using earlier factories or preset-only entries, see the
-[fixed-engine migration](../../docs/guides/upgrading-classes-fixed-engine.md).
+[0.5.2 to 0.6.0 migration](../../docs/guides/upgrading-to-0-6.md#2-classes-与-recipe).
 
 Pre-1.0. Public recipe and merge APIs may change before the stable release.

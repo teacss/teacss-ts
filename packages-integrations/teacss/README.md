@@ -107,7 +107,7 @@ These functions and their `ClassDict`, `ClassValue`, `Merger`, `ClassProp`,
 `@teacss/classes`. The `teacss` root no longer re-exports them.
 
 Custom merger hooks, injected recipe mergers, and preset-only merge entries are
-not supported. See the [migration guide](../../docs/guides/upgrading-classes-fixed-engine.md)
+not supported. See the [migration guide](../../docs/guides/upgrading-to-0-6.md#2-classes-与-recipe)
 when upgrading an integration that used them.
 
 Standard constant tables are re-exported from the root; there is no

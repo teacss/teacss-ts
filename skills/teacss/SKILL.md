@@ -1,6 +1,6 @@
 ---
 name: teacss
-description: "Write and debug TeaCSS utilities, CSS configuration, component recipes, presets, and build integrations."
+description: "Write, debug, and upgrade TeaCSS projects: utilities, CSS configuration, component recipes, presets, and build integrations."
 ---
 
 # TeaCSS

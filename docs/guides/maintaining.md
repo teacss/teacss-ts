@@ -252,8 +252,10 @@ autocomplete metadata in the same change.
 For fixed Classes policy changes, use `bun run gen:merge` and check the generated
 manifest. The Standard private policy owns the source; classes consumes only
 compiled descriptors and deletion rows. Keep the historical pure-pair fixture
-and multi-token sequence tests. See [the migration guide](upgrading-classes-fixed-engine.md)
-for API removal and library identity checks.
+and multi-token sequence tests. See [the migration guide](upgrading-to-0-6.md#2-classes-与-recipe)
+for API removal and library identity checks, and the
+[Classes benchmark guide](../../packages-engine/classes/bench/README.md)
+for historical equivalence and performance acceptance.
 
 ## Dependencies
 

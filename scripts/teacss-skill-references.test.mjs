@@ -105,6 +105,7 @@ describe("TeaCSS skill", () => {
       "references/standard.md",
       "references/syntax.md",
       "references/tooling.md",
+      "references/upgrading.md",
     ];
     const defaultPrompt = openai.match(/default_prompt: "([^"]+)"/)?.[1] ?? "";
 
