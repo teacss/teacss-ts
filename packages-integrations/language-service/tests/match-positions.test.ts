@@ -50,7 +50,7 @@ describe("getMatchedPositions", () => {
   });
 
   it("reserves only namespaced context values across HTML and Vue bindings", () => {
-    for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "mode", "group", "peer"]) {
+    for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "focused", "mode", "group", "peer"]) {
       const code = `<div DATA-CSS-${name.toUpperCase()}="card" :data-css-${name}="'card'" v-bind:data-css-${name}="'card'" data-${name}="card" class="card p:4@[data-${name}=card] p:4@[data-css-${name}=card]" />`;
       const oldSelector = `p:4@[data-${name}=card]`;
       const selector = `p:4@[data-css-${name}=card]`;

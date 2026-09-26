@@ -37,8 +37,8 @@ file. Items are trimmed literal module names; empty items, trailing/escaped comm
 nested directives and missing semicolons fail. A module path containing a comma
 needs a wrapper module. CLI `--preset` and programmatic `presets` are unchanged.
 
-Standard now owns six 12-step roles: primary → gold, neutral → sage, success → jade,
-warning → amber, failure → red, general → blue. It no longer supplies semantic
+Standard now owns seven 12-step roles: primary → gold, neutral → sage, success → jade,
+warning → amber, failure → red, general → blue, focused → gray. It no longer supplies semantic
 background/foreground/border/emphasis defaults. Enable Official for semantics or
 supply your own; `$color-*` syntax still works with application variables.
 
@@ -50,6 +50,7 @@ supply your own; `$color-*` syntax still works with application variables.
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
+@focused "gray,blue";
 @teacss;
 ```
 
@@ -58,7 +59,7 @@ These lists enable selections, without changing defaults. Sources require all
 Repeated CSS lists union; programmatic `theme.rolePalettes` arrays replace per
 role and `[]` clears a role. No file scanning is needed for dynamically set attributes.
 
-Official now owns 40 semantic defaults over the role scales. Migrate by usage:
+Official now owns 44 semantic defaults over the role scales. Migrate by usage:
 
 | Old token/use | Replacement |
 | --- | --- |
@@ -69,7 +70,7 @@ Official now owns 40 semantic defaults over the role scales. Migrate by usage:
 | hover / hover-foreground | neutral-background-hover / neutral-foreground |
 | selected / selected-foreground | neutral-background-active / neutral-foreground |
 | input, border-strong | neutral-border-strong |
-| ring | primary-border-strong |
+| ring | focused |
 | invalid | failure |
 | info, info-* | general, general-* |
 | destructive, destructive-* | failure, failure-* |
@@ -136,7 +137,7 @@ replacing shortcuts. Rebuild CSS after upgrading.
 ## Region boundaries
 
 Any role attribute, mode attribute or configured mode alias starts a region for
-all seven dimensions. Each selects its own value, then root HTML, then the
+all eight dimensions. Each selects its own value, then root HTML, then the
 configured default. Intermediate regions do not fill omitted dimensions.
 
 ```html

@@ -131,12 +131,12 @@ describe("media and environment conditions", () => {
     const dark = build("x@dark", ".x");
     expect(dark.selector).toBe(".x:is(:scope,*)");
     expect(dark.parents).toEqual([
-      '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general])))',
+      '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused])))',
     ]);
     const light = build("x@light", ".x");
     expect(light.selector).toBe(".x:is(:scope,*)");
     expect(light.parents).toEqual([
-      '@scope (:where([data-css-mode="light"],html[data-css-mode="light"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general])))',
+      '@scope (:where([data-css-mode="light"],html[data-css-mode="light"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused])))',
     ]);
   });
 
@@ -144,7 +144,7 @@ describe("media and environment conditions", () => {
     const dark = build("x@dark", ".x", { modeSelectors: { dark: ".night" } });
     expect(dark.selector).toBe(".x:is(:scope,*)");
     expect(dark.parents).toEqual([
-      '@scope (:where(:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)),html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)) :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],.night):not([data-css-mode]):not(.night))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],.night)))',
+      '@scope (:where(:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)),html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night)) :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused],.night):not([data-css-mode]):not(.night))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused],.night)))',
     ]);
   });
 

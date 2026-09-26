@@ -21,7 +21,7 @@ export function themeRegions(input: string | null | undefined) {
       const privateDependency =
         declarations.length === 1 &&
         declaration?.type === "Declaration" &&
-        /^--.*context-(?:marker-(?:mode|primary|neutral|success|warning|failure|general)|(?:mode|primary|neutral|success|warning|failure|general|alias)-.+)-(?:root|descendants)$/.test(declaration.property) &&
+        /^--.*context-(?:marker-(?:mode|primary|neutral|success|warning|failure|general|focused)|(?:mode|primary|neutral|success|warning|failure|general|focused|alias)-.+)-(?:root|descendants)$/.test(declaration.property) &&
         !declaration.important &&
         source(declaration.value).trim() === "initial";
       if (selectors.length === 1 && zeroSpecificity && privateDependency) return [];

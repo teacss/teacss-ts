@@ -28,7 +28,8 @@ function checkContrast() {
     }
   }
   pairs.push(["primary", "primary-background", 4.5]);
-  for (const role of ["success", "warning", "failure", "general"]) pairs.push([`${role}-foreground`, `${role}-background`, 4.5]);
+  for (const role of ["success", "warning", "failure", "general", "focused"]) pairs.push([`${role}-foreground`, `${role}-background`, 4.5]);
+  for (const background of ["background", "neutral-background"]) pairs.push(["focused", background, 3]);
   const results = ["light", "dark"].flatMap((mode) => {
     document.documentElement.setAttribute("data-css-mode", mode);
     return pairs.map(([foreground, background, minimum]) => {

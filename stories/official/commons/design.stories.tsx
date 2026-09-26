@@ -6,6 +6,7 @@ import { designDefinition, designTokenGroups } from "../_design/tokens";
 const configuration = `@presets "standard,official";
 @primary "gold,red,blue";
 @neutral "sage,slate";
+@focused "gray,blue";
 @teacss;
 
 /* Optional override of one semantic use. */
@@ -17,8 +18,9 @@ const rows = [
       {
         node: (
           <div className="vstack gap:3 w:100%">
-            <p>Standard supplies six role palettes. Primary defaults to gold and neutral to sage. Official supplies the semantic names below, including page surfaces, text and borders.</p>
+            <p>Standard supplies seven role palettes. Primary defaults to gold and neutral to sage. Official supplies the semantic names below, including page surfaces, text and borders.</p>
             <p>Declare selectable palettes in the CSS entry, then use data-css-primary and data-css-neutral. Components keep their class names when the palette changes. Lists declare available choices; the first item does not change the default.</p>
+            <p>Focused defaults to gray. Declare alternatives with @focused and select with data-css-focused. Apply the color with @focus-visible; the selection attribute does not create focus.</p>
             <a className="decoration-line:underline focus-ring" href="/?path=/story/standard-bases--role-colors">
               Role palettes and region selection
             </a>
@@ -38,9 +40,9 @@ const rows = [
       {
         node: (
           <div className="vstack gap:4">
-            <p>Pair background with foreground, and solid with solid-foreground. Border is decorative; border-strong is for controls and offset focus outlines. Check contrast again after changing palettes.</p>
+            <p>Pair background with foreground, and solid with solid-foreground. Border is decorative; border-strong is for controls; focused is for focus outlines. Check contrast again after changing palettes.</p>
             <div className="hstack gap:3">
-              <button className="btn bg-color:$color-primary-solid text-color:$color-primary-solid-foreground bg-color:$color-primary-solid-hover@hover focus-ring outline-offset:2 outline-color:$color-primary-border-strong" type="button">
+              <button className="btn bg-color:$color-primary-solid text-color:$color-primary-solid-foreground bg-color:$color-primary-solid-hover@hover focus-ring outline-offset:2 outline-style:solid@focus-visible outline-color:$color-focused@focus-visible" type="button">
                 Primary action
               </button>
               <button className="btn bg-color:$color-neutral-background text-color:$color-neutral-foreground bg-color:$color-neutral-background-hover@hover focus-ring" type="button">
@@ -60,7 +62,7 @@ const rows = [
       {
         node: (
           <div className="vstack gap:3">
-            <p>All semantic defaults are provided by Official. Ordinary colors reference primary or neutral; status colors reference their own role. Backdrop is the explicit black-alpha exception. Non-color scales and utilities belong to Standard.</p>
+            <p>All semantic defaults are provided by Official. Ordinary colors reference primary or neutral; status and focus colors reference their own role. Backdrop is the explicit black-alpha exception. Non-color scales and utilities belong to Standard.</p>
             <pre className="m:0 p:4 white-space:pre-wrap font-size:1x bg-color:$color-neutral-background">
               <code>{designDefinition}</code>
             </pre>

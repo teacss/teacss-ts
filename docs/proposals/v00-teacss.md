@@ -194,7 +194,7 @@ Entry discovery checks an existing `package.json#teacss.entry`, then conventiona
 | `@source` | Add or exclude source globs relative to the declaring file. |
 | `@safelist` | Include tokens independently of scanning; declarations accumulate and duplicates collapse. |
 | `@custom` | Define scalar theme values in namespaces supplied by enabled presets. |
-| `@primary`, `@neutral`, `@success`, `@warning`, `@failure`, `@general` | Declare selectable physical palettes for each role. |
+| `@primary`, `@neutral`, `@success`, `@warning`, `@failure`, `@general`, `@focused` | Declare selectable physical palettes for each role. |
 | `@shortcut` | Define an application composition; later declarations win. |
 | `@teacss` | Mark the generated CSS insertion point. |
 
@@ -293,7 +293,7 @@ preflight, completion data, and merge footprints.
 - **Preflight options:** `"on-demand"` keeps the reset and emits referenced
   variable dependencies; `false` disables both reset and variables, leaving
   hidden-state styling to the application.
-- **Roles and modes:** six role palettes and `data-css-mode` resolve independently
+- **Roles and modes:** seven role palettes and `data-css-mode` resolve independently
   at region roots; global scales remain shared. See [DOM context](#dom-context).
 - **Radius naming:** `rd:*` is the utility family; theme radius values, native CSS
   properties, and the separate `corner:*` family keep their own names.
@@ -324,8 +324,8 @@ accepted names and values.
 
 ### DOM context
 
-Standard provides six independent 12-step roles: primary → gold, neutral → sage,
-success → jade, warning → amber, failure → red, general → blue. Use
+Standard provides seven independent 12-step roles: primary → gold, neutral → sage,
+success → jade, warning → amber, failure → red, general → blue, focused → gray. Use
 `bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
 semantic defaults; enable Official or define application semantics with `@custom`.
 
@@ -339,6 +339,7 @@ Declare selectable physical palettes in the CSS entry:
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
+@focused "gray,blue";
 @custom { --color-primary-solid: var(--color-primary-900); }
 @custom dark { --color-primary-solid: var(--color-primary-950); }
 @teacss;
@@ -347,7 +348,7 @@ Declare selectable physical palettes in the CSS entry:
 Lists add available selections, not defaults. Repeated declarations/imports union
 and sort each role's names. Sources must be lowercase kebab-case physical palettes
 with all 12 base steps and no direct or transitive role references in any mode.
-Programmatic `theme.rolePalettes` has six optional arrays; later arrays replace
+Programmatic `theme.rolePalettes` has seven optional arrays; later arrays replace
 earlier arrays per role, and `[]` clears that role. It is global configuration,
 not a scale or a mode field. No DOM scanning is involved.
 
@@ -362,8 +363,8 @@ not a scale or a mode field. No DOM scanning is involved.
 </html>
 ```
 
-Any of the six `data-css-<role>` attributes, `data-css-mode`, or configured mode
-alias starts a region. Each of its seven dimensions resolves independently:
+Any of the seven `data-css-<role>` attributes, `data-css-mode`, or configured mode
+alias starts a region. Each of its eight dimensions resolves independently:
 **own attribute → root HTML attribute → configured default**. Intermediate
 regions are ignored. Plain descendants inherit until the next region. Empty,
 unknown, or undeclared values explicitly select the configured default and block
@@ -383,7 +384,7 @@ Whole-theme variants are unsupported. `@custom theme ...` and `theme.themes`
 are errors. Palette selection never changes spacing, radii or shadow templates.
 
 **Generation.** Each region gets a complete base → selected-mode variable map;
-mode-only missing keys reset to `initial`. Six independent role binding patches
+mode-only missing keys reset to `initial`. Seven independent role binding patches
 follow in the same scope/layer, without a mode × palette product. Dependent aliases
 are redeclared on the same elements. `defaultMode` overrides are ignored.
 `preflightRoot` supplies extra declaration points within their existing region,
@@ -413,14 +414,20 @@ names, state, and JavaScript behavior.
 Filter option visibility uses `data-filter-mode` (`single` / `multiple`). `data-css-mode`
 is reserved for Standard's context selection.
 
-Official owns 40 semantic defaults: primary and neutral each have text,
+Official owns 44 semantic defaults: primary and neutral each have text,
 background, background-hover, background-active, foreground, border, border-strong,
-solid, solid-hover and solid-foreground. Each status has text, background,
+solid, solid-hover and solid-foreground. Each status and focused have text, background,
 foreground and border. Global background/foreground/border use neutral;
 backdrop uses black at 32% opacity. All other defaults reference role steps.
 Use `$color-primary-solid` with `$color-primary-solid-foreground` for solid buttons;
 `$color-primary` is emphasized text. Applications can override individual semantics
 via `@custom`; selecting a role only changes its numbered scale.
+`focused` defaults to gray and represents interaction focus. Use
+`outline-color:$color-focused@focus-visible` with an outline style and width;
+Standard-only code uses `outline-color:focused-900@focus-visible`.
+`@focused "gray,blue";` and `data-css-focused="blue"` select its palette,
+independently of primary and neutral. They do not create focus or a new condition.
+`focused-border` (500) is decorative; use `focused` (900) for the focus indicator.
 
 Modifiers use descriptive words after `--`, such as `carousel--vertical` and
 `sheet--block-start`. Repeated-item compositions use `*-group`; component and
@@ -651,7 +658,7 @@ is written back only when rewriting is enabled.
 Completion flows through autocomplete, the language service, the stdio language
 server, and VS Code. Features include hover, semantic tokens, color previews,
 references, class normalization, unmatched-token fixes, and project status.
-They use the nearest active entry and its source graph. Values in the six role attributes,
+They use the nearest active entry and its source graph. Values in the seven role attributes,
 `data-css-mode`, `data-css-group`, `data-css-peer`, and `lang` are excluded from utility
 completion, hover, highlighting, and references, including literal JSX and Vue
 bindings. Class language suffixes remain eligible; declaration completion

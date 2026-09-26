@@ -25,7 +25,7 @@ values before using them; accepted values are prefix-specific.
 - Configure in the CSS entry with `@presets "standard,official"` and `@custom` values.
   There is no `teacss.config.*` or `@theme` directive. Install `teacss`, the
   chosen `@teacss/*` adapter, and its host tool separately.
-- Use six `data-css-<role>` attributes, `data-css-mode`, `data-css-group`, and `data-css-peer`
+- Use seven `data-css-<role>` attributes, `data-css-mode`, `data-css-group`, and `data-css-peer`
   for DOM context. Language conditions read root `<html lang>` and compare complete
   tags ignoring ASCII case; `zh`, `zh-CN`, and `zh-Hans` match independently.
 - For quick multilingual content, use direct conditions such as

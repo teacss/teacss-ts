@@ -9,6 +9,7 @@ const entry = `@presets "standard";
 @warning "amber,yellow";
 @failure "red,ruby";
 @general "blue,cyan";
+@focused "gray,blue";
 @teacss;`;
 
 export function RoleColorsReference() {
@@ -17,7 +18,7 @@ export function RoleColorsReference() {
   return (
     <DemoCanvas
       title="role-colors"
-      intro="Six independent palettes provide stable role names. Primary defaults to gold and neutral to sage. All roles have the same twelve steps as the physical palettes."
+      intro="Seven independent palettes provide stable role names. Primary defaults to gold and neutral to sage. All roles have the same twelve steps as the physical palettes."
       examplesNote="Change attributes at runtime without changing classes or rebuilding CSS; every selectable series must be declared in the entry."
     >
       <pre className="m:0 p:4 font-family:mono font-size:2x white-space:pre-wrap">

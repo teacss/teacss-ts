@@ -36,7 +36,7 @@ function matches(pattern: RegExp, value: string): boolean {
 }
 
 function hasDirectiveSyntax(code: string): boolean {
-  return /@(presets?|primary|neutral|success|warning|failure|general|custom|source|shortcut|safelist)\b/.test(code) || code.includes("@apply") || code.includes("--at-apply") || code.includes("@screen") || code.includes("theme(") || code.includes("icon(");
+  return /@(presets?|primary|neutral|success|warning|failure|general|focused|custom|source|shortcut|safelist)\b/.test(code) || code.includes("@apply") || code.includes("--at-apply") || code.includes("@screen") || code.includes("theme(") || code.includes("icon(");
 }
 
 function addConfigDependency(source: string, addDependency: (file: string) => void, addMissingDependency: (file: string) => void, addContextDependency: (directory: string) => void) {

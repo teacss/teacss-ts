@@ -1911,6 +1911,54 @@
       "css": "outline-color:var(--color-general-950);"
     },
     {
+      "class": "outline-color:focused-100",
+      "css": "outline-color:var(--color-focused-100);"
+    },
+    {
+      "class": "outline-color:focused-150",
+      "css": "outline-color:var(--color-focused-150);"
+    },
+    {
+      "class": "outline-color:focused-200",
+      "css": "outline-color:var(--color-focused-200);"
+    },
+    {
+      "class": "outline-color:focused-300",
+      "css": "outline-color:var(--color-focused-300);"
+    },
+    {
+      "class": "outline-color:focused-400",
+      "css": "outline-color:var(--color-focused-400);"
+    },
+    {
+      "class": "outline-color:focused-500",
+      "css": "outline-color:var(--color-focused-500);"
+    },
+    {
+      "class": "outline-color:focused-600",
+      "css": "outline-color:var(--color-focused-600);"
+    },
+    {
+      "class": "outline-color:focused-700",
+      "css": "outline-color:var(--color-focused-700);"
+    },
+    {
+      "class": "outline-color:focused-800",
+      "css": "outline-color:var(--color-focused-800);"
+    },
+    {
+      "class": "outline-color:focused-850",
+      "css": "outline-color:var(--color-focused-850);"
+    },
+    {
+      "class": "outline-color:focused-900",
+      "css": "outline-color:var(--color-focused-900);"
+    },
+    {
+      "class": "outline-color:focused-950",
+      "css": "outline-color:var(--color-focused-950);"
+    },
+    {
       "class": "outline-color:transparent",
       "css": "outline-color:transparent;"
     },

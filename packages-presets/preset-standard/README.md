@@ -92,8 +92,8 @@ Standard does not register those classes.
 
 ### Role palettes and mode regions
 
-Standard provides six independent 12-step roles: primary → gold, neutral → sage,
-success → jade, warning → amber, failure → red, general → blue. Use
+Standard provides seven independent 12-step roles: primary → gold, neutral → sage,
+success → jade, warning → amber, failure → red, general → blue, focused → gray. Use
 `bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
 semantic defaults; enable Official or define application semantics with `@custom`.
 
@@ -107,6 +107,7 @@ Declare selectable physical palettes in the CSS entry:
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
+@focused "gray,blue";
 @custom { --color-primary-solid: var(--color-primary-900); }
 @custom dark { --color-primary-solid: var(--color-primary-950); }
 @teacss;
@@ -115,7 +116,7 @@ Declare selectable physical palettes in the CSS entry:
 Lists add available selections, not defaults. Repeated declarations/imports union
 and sort each role's names. Sources must be lowercase kebab-case physical palettes
 with all 12 base steps and no direct or transitive role references in any mode.
-Programmatic `theme.rolePalettes` has six optional arrays; later arrays replace
+Programmatic `theme.rolePalettes` has seven optional arrays; later arrays replace
 earlier arrays per role, and `[]` clears that role. It is global configuration,
 not a scale or a mode field. No DOM scanning is involved.
 
@@ -130,8 +131,8 @@ not a scale or a mode field. No DOM scanning is involved.
 </html>
 ```
 
-Any of the six `data-css-<role>` attributes, `data-css-mode`, or configured mode
-alias starts a region. Each of its seven dimensions resolves independently:
+Any of the seven `data-css-<role>` attributes, `data-css-mode`, or configured mode
+alias starts a region. Each of its eight dimensions resolves independently:
 **own attribute → root HTML attribute → configured default**. Intermediate
 regions are ignored. Plain descendants inherit until the next region. Empty,
 unknown, or undeclared values explicitly select the configured default and block

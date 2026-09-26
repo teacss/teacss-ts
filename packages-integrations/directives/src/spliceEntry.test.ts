@@ -114,8 +114,8 @@ LAYERS`);
   });
 });
 
-test("all six role declarations are consumed without affecting ordinary CSS", () => {
-  const roles = ["primary", "neutral", "success", "warning", "failure", "general"];
+test("all seven role declarations are consumed without affecting ordinary CSS", () => {
+  const roles = ["primary", "neutral", "success", "warning", "failure", "general", "focused"];
   const css = roles.map((role) => `@${role} "red,blue";`).join("") + ".keep{color:red}@teacss;";
   expect(spliceEntry(css, ".p{padding:1px}")).toBe(".keep{color:red}.p{padding:1px}");
 });

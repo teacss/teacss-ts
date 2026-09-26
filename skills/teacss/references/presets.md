@@ -30,11 +30,16 @@ Install the complete preset: copying `shortcuts` alone loses required prose rule
   `step-group step-group--vertical@md`. Ordinary utilities override these
   static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
   and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
-- Official owns 40 semantic defaults, built from Standard's six role scales.
+- Official owns 44 semantic defaults, built from Standard's seven role scales.
   Primary defaults to gold and neutral to sage. Panels use
   `$color-neutral-background` / `$color-neutral-foreground`; solid buttons use
   `$color-primary-solid` / `$color-primary-solid-foreground`. `$color-primary`
   is emphasized text. Statuses are success, warning, failure and general.
+  Focus uses `$color-focused` (gray by default) with `@focus-visible` or `@focus`;
+  pair an explicit solid outline style/width with this color. `@focused "gray,blue"`
+  enables `data-css-focused="blue"` selection without triggering focus.
+  `focused-background` / `focused-foreground` pair soft surfaces; `focused-border`
+  is decorative, not the focus outline color.
   Configure available schemes with `@primary "red,blue"` and select using
   `data-css-primary="red"`; application `@custom` can override individual semantics.
 

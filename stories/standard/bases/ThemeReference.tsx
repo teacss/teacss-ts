@@ -11,7 +11,7 @@ const definition = `@presets "standard";
 
 export function ThemeReference() {
   return (
-    <DemoCanvas title="theme" intro="Configure global scales with @custom and color overrides with @custom dark. Select palettes independently through six role attributes; data-css-mode selects the color mode." examplesNote="Global scales, mode colors and selectable role palettes have separate responsibilities.">
+    <DemoCanvas title="theme" intro="Configure global scales with @custom and color overrides with @custom dark. Select palettes independently through seven role attributes; data-css-mode selects the color mode." examplesNote="Global scales, mode colors and selectable role palettes have separate responsibilities.">
       <pre className="m:0 p:4 font-family:mono font-size:2x white-space:pre-wrap">
         <code>{definition}</code>
       </pre>

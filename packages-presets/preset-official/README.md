@@ -5,12 +5,21 @@ reuse semantic class names without repeating long utility strings.
 It also installs Design semantic color defaults. Enable Standard for the palette
 and theme preflight. Use `bg-color:$color-neutral-background` for panels.
 Primary defaults to gold; neutral defaults to sage. Status roles are success
-(jade), warning (amber), failure (red), and general (blue). Standard owns their
-12-step scales; Official owns 40 semantic defaults built from them.
+(jade), warning (amber), failure (red), and general (blue); focused (gray) supplies
+interaction focus colors. Standard owns their
+12-step scales; Official owns 44 semantic defaults built from them.
 For solid buttons pair `$color-primary-solid` with `$color-primary-solid-foreground`;
 `$color-primary` is emphasized text. Declare alternatives with `@primary "red,blue";`
 and select with `data-css-primary="red"`. Global or mode `@custom` can override
 individual semantic tokens. Existing radius/spacing/shadow scales are reused.
+For focus indicators, use `$color-focused` with `@focus-visible` (or `@focus`).
+The role defaults to gray; `@focused "gray,blue";` enables selection with
+`data-css-focused="blue"`. Like success, it provides `focused`,
+`focused-background`, `focused-foreground`, and `focused-border`. The border is
+for decoration; use `focused` (900) for outlines. Selection does not trigger
+focus. Native `focus-ring` remains browser styled; for a colored outline use
+`outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2
+outline-color:$color-focused@focus-visible`.
 Official adds no global size, focus or motion variables; shared non-color scales
 belong to Standard.
 Disabling preflights disables variable defaults; on-demand mode emits used dependencies.

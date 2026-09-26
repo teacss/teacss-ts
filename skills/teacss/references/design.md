@@ -103,10 +103,14 @@ Keep native semantics and focus. CSS does not implement widget behavior.
 A custom outline needs style, width, and color:
 
 ```html
-<button type="button" class="outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:iris-800">
+<button type="button" class="outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible">
   Save
 </button>
 ```
+
+With Official, use `outline-color:$color-focused@focus-visible` for the same
+role through its semantic token. See [role configuration](setup.md#role-palettes-and-mode-regions)
+for `@focused` and `data-css-focused`; they select colors, not focus state.
 
 - Preserve native outlines. `@focus-visible` follows browser heuristics;
   shadow rings need an outline fallback in forced colors. `@focus-within` or

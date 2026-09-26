@@ -16,21 +16,21 @@ const uses: Record<string, string> = {
   "background-active": "Selected or pressed soft surface.",
   foreground: "Text and icons on soft surfaces.",
   border: "Decorative separator; use border-strong for control boundaries.",
-  "border-strong": "Control boundary or offset focus outline.",
+  "border-strong": "Control boundary.",
   solid: "Solid action background; pair with solid-foreground.",
   "solid-hover": "Hovered solid action.",
   "solid-foreground": "Text and icons on solid actions.",
 };
 
 /** Names and values come directly from the owning preset. */
-export const designTokenGroups: DesignTokenGroup[] = ["primary", "neutral", "global", "status"].map((title) => ({
+export const designTokenGroups: DesignTokenGroup[] = ["primary", "neutral", "global", "status", "focused"].map((title) => ({
   title,
   tokens: Object.entries(designColors)
     .filter(([name]) => (title === "global" ? ["background", "foreground", "border", "backdrop"].includes(name) : title === "status" ? /^(general|success|warning|failure)(-|$)/.test(name) : name === title || name.startsWith(`${title}-`)))
     .map(([name, value]) => ({
       name: `color-${name}`,
       value,
-      use: name === "backdrop" ? "Transparent black dialog backdrop." : (uses[name.replace(/^(primary|neutral|general|success|warning|failure)-?/, "")] ?? "Emphasized text and icons on ordinary surfaces."),
+      use: name === "focused" ? "Focus outline or indicator; apply with @focus-visible." : name === "backdrop" ? "Transparent black dialog backdrop." : (uses[name.replace(/^(primary|neutral|general|success|warning|failure|focused)-?/, "")] ?? "Emphasized text and icons on ordinary surfaces."),
     })),
 }));
 

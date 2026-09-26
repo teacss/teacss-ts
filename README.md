@@ -79,8 +79,8 @@ Official adds semantic colors and structural components; Standard supplies the
 base palette and non-color scales. See [Presets](skills/teacss/references/presets.md)
 for components, imports, and options.
 
-Standard provides six 12-step roles: primary (gold), neutral (sage), success
-(jade), warning (amber), failure (red), and general (blue). Declare selectable
+Standard provides seven 12-step roles: primary (gold), neutral (sage), success
+(jade), warning (amber), failure (red), general (blue), and focused (gray). Declare selectable
 schemes with `@primary "red,blue";`, then switch using `data-css-primary="red"`.
 Use `bg-color:primary-150` directly, or Official's paired semantic variables.
 See [role configuration](skills/teacss/references/setup.md#role-palettes-and-mode-regions).

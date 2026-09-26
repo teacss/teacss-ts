@@ -1831,6 +1831,54 @@
       "css": "text-decoration-color:var(--color-general-950);"
     },
     {
+      "class": "decoration-color:focused-100",
+      "css": "text-decoration-color:var(--color-focused-100);"
+    },
+    {
+      "class": "decoration-color:focused-150",
+      "css": "text-decoration-color:var(--color-focused-150);"
+    },
+    {
+      "class": "decoration-color:focused-200",
+      "css": "text-decoration-color:var(--color-focused-200);"
+    },
+    {
+      "class": "decoration-color:focused-300",
+      "css": "text-decoration-color:var(--color-focused-300);"
+    },
+    {
+      "class": "decoration-color:focused-400",
+      "css": "text-decoration-color:var(--color-focused-400);"
+    },
+    {
+      "class": "decoration-color:focused-500",
+      "css": "text-decoration-color:var(--color-focused-500);"
+    },
+    {
+      "class": "decoration-color:focused-600",
+      "css": "text-decoration-color:var(--color-focused-600);"
+    },
+    {
+      "class": "decoration-color:focused-700",
+      "css": "text-decoration-color:var(--color-focused-700);"
+    },
+    {
+      "class": "decoration-color:focused-800",
+      "css": "text-decoration-color:var(--color-focused-800);"
+    },
+    {
+      "class": "decoration-color:focused-850",
+      "css": "text-decoration-color:var(--color-focused-850);"
+    },
+    {
+      "class": "decoration-color:focused-900",
+      "css": "text-decoration-color:var(--color-focused-900);"
+    },
+    {
+      "class": "decoration-color:focused-950",
+      "css": "text-decoration-color:var(--color-focused-950);"
+    },
+    {
       "class": "decoration-color:transparent",
       "css": "text-decoration-color:transparent;"
     },
@@ -4157,6 +4205,54 @@
       "css": "text-emphasis-color:var(--color-general-950);"
     },
     {
+      "class": "text-emphasis-color:focused-100",
+      "css": "text-emphasis-color:var(--color-focused-100);"
+    },
+    {
+      "class": "text-emphasis-color:focused-150",
+      "css": "text-emphasis-color:var(--color-focused-150);"
+    },
+    {
+      "class": "text-emphasis-color:focused-200",
+      "css": "text-emphasis-color:var(--color-focused-200);"
+    },
+    {
+      "class": "text-emphasis-color:focused-300",
+      "css": "text-emphasis-color:var(--color-focused-300);"
+    },
+    {
+      "class": "text-emphasis-color:focused-400",
+      "css": "text-emphasis-color:var(--color-focused-400);"
+    },
+    {
+      "class": "text-emphasis-color:focused-500",
+      "css": "text-emphasis-color:var(--color-focused-500);"
+    },
+    {
+      "class": "text-emphasis-color:focused-600",
+      "css": "text-emphasis-color:var(--color-focused-600);"
+    },
+    {
+      "class": "text-emphasis-color:focused-700",
+      "css": "text-emphasis-color:var(--color-focused-700);"
+    },
+    {
+      "class": "text-emphasis-color:focused-800",
+      "css": "text-emphasis-color:var(--color-focused-800);"
+    },
+    {
+      "class": "text-emphasis-color:focused-850",
+      "css": "text-emphasis-color:var(--color-focused-850);"
+    },
+    {
+      "class": "text-emphasis-color:focused-900",
+      "css": "text-emphasis-color:var(--color-focused-900);"
+    },
+    {
+      "class": "text-emphasis-color:focused-950",
+      "css": "text-emphasis-color:var(--color-focused-950);"
+    },
+    {
       "class": "text-emphasis-color:transparent",
       "css": "text-emphasis-color:transparent;"
     },
@@ -6173,6 +6269,54 @@
     {
       "class": "text-stroke-color:general-950",
       "css": "-webkit-text-stroke-color:var(--color-general-950);"
+    },
+    {
+      "class": "text-stroke-color:focused-100",
+      "css": "-webkit-text-stroke-color:var(--color-focused-100);"
+    },
+    {
+      "class": "text-stroke-color:focused-150",
+      "css": "-webkit-text-stroke-color:var(--color-focused-150);"
+    },
+    {
+      "class": "text-stroke-color:focused-200",
+      "css": "-webkit-text-stroke-color:var(--color-focused-200);"
+    },
+    {
+      "class": "text-stroke-color:focused-300",
+      "css": "-webkit-text-stroke-color:var(--color-focused-300);"
+    },
+    {
+      "class": "text-stroke-color:focused-400",
+      "css": "-webkit-text-stroke-color:var(--color-focused-400);"
+    },
+    {
+      "class": "text-stroke-color:focused-500",
+      "css": "-webkit-text-stroke-color:var(--color-focused-500);"
+    },
+    {
+      "class": "text-stroke-color:focused-600",
+      "css": "-webkit-text-stroke-color:var(--color-focused-600);"
+    },
+    {
+      "class": "text-stroke-color:focused-700",
+      "css": "-webkit-text-stroke-color:var(--color-focused-700);"
+    },
+    {
+      "class": "text-stroke-color:focused-800",
+      "css": "-webkit-text-stroke-color:var(--color-focused-800);"
+    },
+    {
+      "class": "text-stroke-color:focused-850",
+      "css": "-webkit-text-stroke-color:var(--color-focused-850);"
+    },
+    {
+      "class": "text-stroke-color:focused-900",
+      "css": "-webkit-text-stroke-color:var(--color-focused-900);"
+    },
+    {
+      "class": "text-stroke-color:focused-950",
+      "css": "-webkit-text-stroke-color:var(--color-focused-950);"
     },
     {
       "class": "text-stroke-color:transparent",

@@ -8,12 +8,14 @@ import { assertRule } from "./testers";
 assertRule("bg-color:primary-150", ".bg-color\\:primary-150{background-color:var(--color-primary-150);}");
 assertRule("text-color:neutral-950", ".text-color\\:neutral-950{color:var(--color-neutral-950);}");
 assertRule("border-color:failure-900", ".border-color\\:failure-900{border-color:var(--color-failure-900);}");
+assertRule("outline-color:focused-900@focus-visible", ".outline-color\\:focused-900\\@focus-visible:focus-visible{outline-color:var(--color-focused-900);}");
+assertRule("outline-color:focused-900@focused", "");
 assertRule("bg-color:primary", "");
 assertRule("bg-color:primary-13", "");
 assertRule("bg-color:gold", ".bg-color\\:gold{background-color:gold;}");
 
-test("Standard owns 72 role steps and an empty semantic namespace", () => {
-  expect(Object.keys(theme.colors)).toHaveLength(37);
+test("Standard owns 84 role steps and an empty semantic namespace", () => {
+  expect(Object.keys(theme.colors)).toHaveLength(38);
   expect(theme.semanticColors).toEqual({});
   for (const role of COLOR_ROLES) for (const step of COLOR_STEPS) expect((theme.colors as Record<string, Record<string, string>>)[role][step]).toBe(`var(--color-${ROLE_DEFAULTS[role]}-${step})`);
 });
@@ -32,6 +34,8 @@ test("invalid role sources and retired themes fail before generation", async () 
   for (const patch of [
     { rolePalettes: { primary: ["missing"] } },
     { rolePalettes: { primary: ["neutral"] } },
+    { rolePalettes: { primary: ["focused"] } },
+    { rolePalettes: { focused: ["missing"] } },
     { rolePalettes: { info: ["blue"] } },
     { themes: {} },
     { modes: { dark: { rolePalettes: { primary: ["red"] } } } },
@@ -39,6 +43,18 @@ test("invalid role sources and retired themes fail before generation", async () 
   ]) {
     await expect(createGenerator({ presets: [presetStandard()], theme: patch })).rejects.toThrow();
   }
+});
+
+test("focused keeps default gray and configured alternatives in on-demand focus styles", async () => {
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })], theme: { rolePalettes: { focused: ["blue"] } } });
+  const { css } = await generator.generate("outline-color:focused-900@focus-visible");
+  expect(css).toContain("--color-focused-900:var(--color-gray-900)");
+  expect(css).toContain("--color-focused-900:var(--color-blue-900)");
+  expect(css).toContain('[data-css-focused="blue"]');
+  expect(css).toContain("--color-gray-900:");
+  expect(css).toContain("--color-blue-900:");
+  expect(css).not.toContain("--color-focused-150:");
+  expect(css).not.toContain("--color-primary-900:");
 });
 
 test("role lists replace per role and prepared configurations retain independent snapshots", async () => {

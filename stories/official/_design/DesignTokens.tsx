@@ -28,7 +28,7 @@ export function DesignExamples() {
       </div>
       <label className="vstack gap:2" htmlFor="design-invalid-input">
         Email address
-        <input aria-describedby="design-invalid-message" aria-invalid="true" className="input bg-color:$color-background text-color:$color-foreground border-color:$color-failure focus-ring outline-color:$color-primary-border-strong@focus-visible" defaultValue="name@" id="design-invalid-input" />
+        <input aria-describedby="design-invalid-message" aria-invalid="true" className="input bg-color:$color-background text-color:$color-foreground border-color:$color-failure focus-ring outline-style:solid@focus-visible outline-color:$color-focused@focus-visible" defaultValue="name@" id="design-invalid-input" />
         <span className="text-caption text-color:$color-failure" id="design-invalid-message">
           Enter a complete email address, such as name@example.com.
         </span>

@@ -3029,6 +3029,54 @@
       "css": "color:var(--color-general-950);"
     },
     {
+      "class": "text-color:focused-100",
+      "css": "color:var(--color-focused-100);"
+    },
+    {
+      "class": "text-color:focused-150",
+      "css": "color:var(--color-focused-150);"
+    },
+    {
+      "class": "text-color:focused-200",
+      "css": "color:var(--color-focused-200);"
+    },
+    {
+      "class": "text-color:focused-300",
+      "css": "color:var(--color-focused-300);"
+    },
+    {
+      "class": "text-color:focused-400",
+      "css": "color:var(--color-focused-400);"
+    },
+    {
+      "class": "text-color:focused-500",
+      "css": "color:var(--color-focused-500);"
+    },
+    {
+      "class": "text-color:focused-600",
+      "css": "color:var(--color-focused-600);"
+    },
+    {
+      "class": "text-color:focused-700",
+      "css": "color:var(--color-focused-700);"
+    },
+    {
+      "class": "text-color:focused-800",
+      "css": "color:var(--color-focused-800);"
+    },
+    {
+      "class": "text-color:focused-850",
+      "css": "color:var(--color-focused-850);"
+    },
+    {
+      "class": "text-color:focused-900",
+      "css": "color:var(--color-focused-900);"
+    },
+    {
+      "class": "text-color:focused-950",
+      "css": "color:var(--color-focused-950);"
+    },
+    {
       "class": "text-color:transparent",
       "css": "color:transparent;"
     },

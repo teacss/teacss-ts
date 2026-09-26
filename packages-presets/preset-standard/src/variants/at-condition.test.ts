@@ -120,7 +120,7 @@ describe("@ condition axis — live generator integration", () => {
   // Dark mode condition with bounded canonical attribute regions.
   assertRule(
     "text-color:red-500@dark",
-    '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]))){.text-color\\:red-500\\@dark:is(:scope,*){color:var(--color-red-500);}}',
+    '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused]))){.text-color\\:red-500\\@dark:is(:scope,*){color:var(--color-red-500);}}',
   );
 
   // Stacked selector-first normalization: write order does not change output.

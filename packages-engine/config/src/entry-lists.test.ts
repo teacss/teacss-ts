@@ -29,10 +29,23 @@ test("malformed, nested and retired declarations produce recoverable diagnostics
   expect(diagnoseEntry('/* @preset "bad"; */ .x { content: \'@presets "bad"\'; } @supports selector(@presets "ignored") {}')).toEqual([]);
 });
 
-test("six role directives union and sort, while malformed values fail", async () => {
+test("seven role directives union and sort, while malformed values fail", async () => {
   expect(parseEntry('@primary "red, blue,red"; @primary \'gold\'; @neutral "slate";').rolePalettes).toEqual({ primary: ["blue", "gold", "red"], neutral: ["slate"] });
   for (const value of ['""', '"red,"', '"Red"', '"red, blue" extra', "red", '"red" {}']) expect(diagnoseEntry(`@primary ${value};`).length).toBeGreaterThan(0);
   await expect(resolveEntryConfig('@primary "red";', import.meta.dir)).rejects.toThrow("Standard");
+});
+
+test("focused directives resolve and generate independent selectable palettes", async () => {
+  const { createGenerator } = await import("@teacss/core");
+  const entry = '@presets "standard,official"; @focused "gray,blue"; @focused "blue,red";';
+  expect(parseEntry(entry).rolePalettes).toEqual({ focused: ["blue", "gray", "red"] });
+  const { config, unknown } = await resolveEntryConfig(entry, import.meta.dir);
+  expect(unknown).toEqual([]);
+  const generator = await createGenerator(config);
+  const { css } = await generator.generate("outline-color:$color-focused@focus-visible");
+  expect(css).toContain("--color-focused:var(--color-focused-900)");
+  for (const name of ["gray", "blue", "red"]) expect(css).toContain(`--color-focused-900:var(--color-${name}-900)`);
+  await expect(resolveEntryConfig('@focused "blue";', import.meta.dir)).rejects.toThrow("Standard");
 });
 
 test("entry source validation includes custom physical and semantic colors declared after lists", async () => {

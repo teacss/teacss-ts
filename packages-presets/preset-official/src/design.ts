@@ -41,4 +41,8 @@ export const designColors = {
   "failure-background": "var(--color-failure-150)",
   "failure-foreground": "var(--color-failure-950)",
   "failure-border": "var(--color-failure-500)",
+  focused: "var(--color-focused-900)",
+  "focused-background": "var(--color-focused-150)",
+  "focused-foreground": "var(--color-focused-950)",
+  "focused-border": "var(--color-focused-500)",
 } satisfies NonNullable<Theme["semanticColors"]>;

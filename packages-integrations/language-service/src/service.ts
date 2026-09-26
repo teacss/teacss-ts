@@ -790,13 +790,13 @@ export class TeacssLanguageService {
       // have changed during the awaits above.
       const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
       const offset = snapshot.offsetAt(position);
-      const roleAttribute = searchAttrKey(code, offset)?.match(/^data-css-(primary|neutral|success|warning|failure|general)$/)?.[1];
+      const roleAttribute = searchAttrKey(code, offset)?.match(/^data-css-(primary|neutral|success|warning|failure|general|focused)$/)?.[1];
       if (roleAttribute && isContextAttributeValue(code, offset)) {
         const palettes = (ctx.generator.config.theme as { rolePalettes?: Record<string, string[]> }).rolePalettes?.[roleAttribute] ?? [];
         return palettes.length ? { isIncomplete: false, items: [...new Set(palettes)].sort().map((label) => ({ label, kind: CompletionItemKind.Value })) } : null;
       }
       if (isCssId(id)) {
-        const header = code.slice(0, offset).match(/@(primary|neutral|success|warning|failure|general)\s+["'][^"';]*$/);
+        const header = code.slice(0, offset).match(/@(primary|neutral|success|warning|failure|general|focused)\s+["'][^"';]*$/);
         if (header) {
           const colors = (ctx.generator.config.theme as { colors?: Record<string, Record<string, string>> }).colors ?? {};
           const labels = Object.keys(colors).filter((name) => !(ROLE_DIRECTIVES as readonly string[]).includes(name) && ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"].every((step) => typeof colors[name]?.[step] === "string"));

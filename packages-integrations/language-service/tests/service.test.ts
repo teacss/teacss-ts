@@ -135,7 +135,7 @@ it("treats context attributes as DOM values across editor features", async () =>
 
 it("keeps generic data attribute values available while excluding namespaced context values", async () => {
   const { root, service } = await sharedWorkspace();
-  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "mode", "group", "peer"]) {
+  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "focused", "mode", "group", "peer"]) {
     const code = `<div data-${name}="p:4" data-css-${name}="p:4" className="p:4" />`;
     const doc = makeDoc(root, code);
     const ordinaryStart = code.indexOf("p:4");
@@ -962,7 +962,7 @@ it("warns once on repeated diagnostic failures and reports them again after reco
 
 it("diagnoses retired and malformed entry syntax and validates unsaved role sources", async () => {
   const { root, service } = await sharedWorkspace();
-  for (const code of ['@preset "standard";', '@primary "red,";', '@media all { @primary "red"; }', "@custom theme ocean { --color-primary-150: red; }", '@primary "missing";']) {
+  for (const code of ['@preset "standard";', '@primary "red,";', '@media all { @primary "red"; }', "@custom theme ocean { --color-primary-150: red; }", '@primary "missing";', '@focused "missing";', '@focused "Blue";']) {
     const diagnostics = await service.getDiagnostics(makeCssDoc(root, code));
     expect(diagnostics.some((diagnostic) => diagnostic.severity === DiagnosticSeverity.Error)).toBe(true);
   }
@@ -972,4 +972,9 @@ it("diagnoses retired and malformed entry syntax and validates unsaved role sour
   const completion = await service.getCompletions(doc, doc.positionAt(doc.getText().length));
   expect(completion?.items.some((item) => item.label === "red")).toBe(true);
   expect(completion?.items.some((item) => item.label === "primary")).toBe(false);
+  expect(await service.getDiagnostics(makeCssDoc(root, '@focused "gray,blue";'))).toEqual([]);
+  const focused = makeCssDoc(root, '@focused "g');
+  const palettes = await service.getCompletions(focused, focused.positionAt(focused.getText().length));
+  expect(palettes?.items.some((item) => item.label === "gray")).toBe(true);
+  expect(palettes?.items.some((item) => item.label === "focused")).toBe(false);
 });

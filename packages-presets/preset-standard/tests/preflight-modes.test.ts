@@ -24,7 +24,7 @@ describe("color mode preflights", () => {
   test("data-css-mode dark selects the dark palette mapping", async () => {
     const css = await preflightCss();
     const dark = themeRegion(css, 'html[data-css-mode="dark"]');
-    expect(dark.limit).toBe(":scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]))");
+    expect(dark.limit).toBe(":scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused]))");
     expect(dark.body).toContain("--color-slate-100:oklch(0.179 0.004 285.992)");
     expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(dark.body).not.toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
@@ -33,7 +33,7 @@ describe("color mode preflights", () => {
   test("a custom dark alias supplements canonical data-css-mode markers", async () => {
     const css = await preflightCss(undefined, { modeSelectors: { dark: ".night" } });
     const dark = themeRegion(css, 'html:is([data-css-mode="dark"],:not([data-css-mode]):is(.night))');
-    expect(dark.limit).toBe(":scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],.night))");
+    expect(dark.limit).toBe(":scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general],[data-css-focused],.night))");
     expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(css).not.toContain(".dark");
   });
