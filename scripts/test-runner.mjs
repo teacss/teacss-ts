@@ -19,9 +19,9 @@ export const TEST_GATE_COMMANDS = [
   { name: "bun test", command: ["bun", "test", "--parallel", "--only-failures"], stream: true, forwardArguments: true },
 ];
 
-export function runGateCommand({ name, command, stream = false }) {
+export function runGateCommand({ name, command, stream = false, spawnCommand = spawn }) {
   return new Promise((resolvePromise) => {
-    const child = spawn(command[0], command.slice(1), {
+    const child = spawnCommand(command[0], command.slice(1), {
       stdio: ["ignore", stream ? "inherit" : "pipe", stream ? "inherit" : "pipe"],
       env: process.env,
     });
@@ -41,12 +41,13 @@ export function runGateCommand({ name, command, stream = false }) {
   });
 }
 
-export async function runGate(commands, extraArguments = [], log = console.error) {
+export async function runGate(commands, extraArguments = [], log = console.error, spawnCommand = spawn) {
   const results = await Promise.all(
     commands.map((entry) =>
       runGateCommand({
         ...entry,
         command: entry.forwardArguments ? [...entry.command, ...extraArguments] : entry.command,
+        spawnCommand,
       }),
     ),
   );

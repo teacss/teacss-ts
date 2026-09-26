@@ -1,9 +1,29 @@
-import { describe, expect, it, setDefaultTimeout } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { EventEmitter } from "node:events";
 import { runGate, runGateCommand, TEST_GATE_COMMANDS } from "./test-runner.mjs";
 
-// These tests spawn real processes while the full suite runs in parallel.
-setDefaultTimeout(20_000);
-const javascriptRuntime = process.execPath;
+// The gate itself exercises real processes; these unit tests control their
+// events so an unrelated child runtime cannot stall the parallel test suite.
+function spawnFixture(resolveResult) {
+  return (command, args) => {
+    const child = new EventEmitter();
+    child.stdout = new EventEmitter();
+    child.stderr = new EventEmitter();
+
+    queueMicrotask(() => {
+      const { stdout = [], stderr = [], exitCode = 0, error } = resolveResult(command, args);
+      if (error) {
+        child.emit("error", new Error(error));
+        return;
+      }
+      for (const chunk of stdout) child.stdout.emit("data", Buffer.from(chunk));
+      for (const chunk of stderr) child.stderr.emit("data", Buffer.from(chunk));
+      child.emit("close", exitCode);
+    });
+
+    return child;
+  };
+}
 
 describe("test-runner gate", () => {
   it("declares every serial check from the previous test script plus the parallel suite", () => {
@@ -17,33 +37,46 @@ describe("test-runner gate", () => {
   });
 
   it("captures a passing command with its buffered output", async () => {
-    const result = await runGateCommand({ name: "ok", command: [javascriptRuntime, "-e", "console.log('fine')"] });
+    const result = await runGateCommand({
+      name: "ok",
+      command: ["ok"],
+      spawnCommand: spawnFixture(() => ({ stdout: ["fi", "ne\n"] })),
+    });
     expect(result.exitCode).toEqual(0);
-    expect(result.output).toContain("fine");
+    expect(result.output).toEqual("fine\n");
   });
 
   it("captures a failing command's exit code and stderr", async () => {
-    const result = await runGateCommand({ name: "bad", command: [javascriptRuntime, "-e", "console.error('broken'); process.exit(3)"] });
+    const result = await runGateCommand({
+      name: "bad",
+      command: ["bad"],
+      spawnCommand: spawnFixture(() => ({ exitCode: 3, stderr: ["broken\n"] })),
+    });
     expect(result.exitCode).toEqual(3);
     expect(result.output).toContain("broken");
   });
 
   it("reports a spawn failure as a non-zero result instead of throwing", async () => {
-    const result = await runGateCommand({ name: "missing", command: ["definitely-not-a-real-binary-xyz"] });
+    const result = await runGateCommand({
+      name: "missing",
+      command: ["missing"],
+      spawnCommand: spawnFixture(() => ({ error: "not found" })),
+    });
     expect(result.exitCode).toEqual(1);
-    expect(result.output.length).toBeGreaterThan(0);
+    expect(result.output).toContain("not found");
   });
 
   it("runs every member even when one fails and aggregates to exit 1", async () => {
     const lines = [];
     const exitCode = await runGate(
       [
-        { name: "pass", command: [javascriptRuntime, "-e", "process.exit(0)"] },
-        { name: "fail", command: [javascriptRuntime, "-e", "console.error('detail'); process.exit(1)"] },
-        { name: "also-pass", command: [javascriptRuntime, "-e", "process.exit(0)"] },
+        { name: "pass", command: ["pass"] },
+        { name: "fail", command: ["fail"] },
+        { name: "also-pass", command: ["also-pass"] },
       ],
       [],
       (line) => lines.push(line),
+      spawnFixture((command) => (command === "fail" ? { exitCode: 1, stderr: ["detail\n"] } : {})),
     );
 
     expect(exitCode).toEqual(1);
@@ -58,11 +91,12 @@ describe("test-runner gate", () => {
     const lines = [];
     const exitCode = await runGate(
       [
-        { name: "one", command: [javascriptRuntime, "-e", "console.log('quiet')"] },
-        { name: "two", command: [javascriptRuntime, "-e", "process.exit(0)"] },
+        { name: "one", command: ["one"] },
+        { name: "two", command: ["two"] },
       ],
       [],
       (line) => lines.push(line),
+      spawnFixture((command) => (command === "one" ? { stdout: ["quiet\n"] } : {})),
     );
 
     expect(exitCode).toEqual(0);
@@ -76,11 +110,12 @@ describe("test-runner gate", () => {
     const lines = [];
     const exitCode = await runGate(
       [
-        { name: "fixed", command: [javascriptRuntime, "-e", "console.error(JSON.stringify(process.argv.slice(1))); process.exit(1)", "--"] },
-        { name: "forwarded", command: [javascriptRuntime, "-e", "console.error(JSON.stringify(process.argv.slice(1))); process.exit(1)", "--", "--base"], forwardArguments: true },
+        { name: "fixed", command: ["fixed"] },
+        { name: "forwarded", command: ["forwarded", "--base"], forwardArguments: true },
       ],
       ["--extra"],
       (line) => lines.push(line),
+      spawnFixture((_command, args) => ({ exitCode: 1, stderr: [JSON.stringify(args)] })),
     );
 
     expect(exitCode).toEqual(1);
