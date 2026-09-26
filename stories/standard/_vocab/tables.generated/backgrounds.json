@@ -1585,6 +1585,54 @@
       "css": "background-color:var(--color-neutral-950);"
     },
     {
+      "class": "bg-color:focused-100",
+      "css": "background-color:var(--color-focused-100);"
+    },
+    {
+      "class": "bg-color:focused-150",
+      "css": "background-color:var(--color-focused-150);"
+    },
+    {
+      "class": "bg-color:focused-200",
+      "css": "background-color:var(--color-focused-200);"
+    },
+    {
+      "class": "bg-color:focused-300",
+      "css": "background-color:var(--color-focused-300);"
+    },
+    {
+      "class": "bg-color:focused-400",
+      "css": "background-color:var(--color-focused-400);"
+    },
+    {
+      "class": "bg-color:focused-500",
+      "css": "background-color:var(--color-focused-500);"
+    },
+    {
+      "class": "bg-color:focused-600",
+      "css": "background-color:var(--color-focused-600);"
+    },
+    {
+      "class": "bg-color:focused-700",
+      "css": "background-color:var(--color-focused-700);"
+    },
+    {
+      "class": "bg-color:focused-800",
+      "css": "background-color:var(--color-focused-800);"
+    },
+    {
+      "class": "bg-color:focused-850",
+      "css": "background-color:var(--color-focused-850);"
+    },
+    {
+      "class": "bg-color:focused-900",
+      "css": "background-color:var(--color-focused-900);"
+    },
+    {
+      "class": "bg-color:focused-950",
+      "css": "background-color:var(--color-focused-950);"
+    },
+    {
       "class": "bg-color:success-100",
       "css": "background-color:var(--color-success-100);"
     },
@@ -1775,54 +1823,6 @@
     {
       "class": "bg-color:general-950",
       "css": "background-color:var(--color-general-950);"
-    },
-    {
-      "class": "bg-color:focused-100",
-      "css": "background-color:var(--color-focused-100);"
-    },
-    {
-      "class": "bg-color:focused-150",
-      "css": "background-color:var(--color-focused-150);"
-    },
-    {
-      "class": "bg-color:focused-200",
-      "css": "background-color:var(--color-focused-200);"
-    },
-    {
-      "class": "bg-color:focused-300",
-      "css": "background-color:var(--color-focused-300);"
-    },
-    {
-      "class": "bg-color:focused-400",
-      "css": "background-color:var(--color-focused-400);"
-    },
-    {
-      "class": "bg-color:focused-500",
-      "css": "background-color:var(--color-focused-500);"
-    },
-    {
-      "class": "bg-color:focused-600",
-      "css": "background-color:var(--color-focused-600);"
-    },
-    {
-      "class": "bg-color:focused-700",
-      "css": "background-color:var(--color-focused-700);"
-    },
-    {
-      "class": "bg-color:focused-800",
-      "css": "background-color:var(--color-focused-800);"
-    },
-    {
-      "class": "bg-color:focused-850",
-      "css": "background-color:var(--color-focused-850);"
-    },
-    {
-      "class": "bg-color:focused-900",
-      "css": "background-color:var(--color-focused-900);"
-    },
-    {
-      "class": "bg-color:focused-950",
-      "css": "background-color:var(--color-focused-950);"
     },
     {
       "class": "bg-color:transparent",

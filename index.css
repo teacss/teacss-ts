@@ -2,11 +2,11 @@
 @presets "standard,official";
 @primary "gold,red,blue";
 @neutral "sage,gray,slate";
+@focused "gray,blue";
 @success "jade,green";
 @warning "amber,yellow";
 @failure "red,ruby";
 @general "blue,cyan";
-@focused "gray,blue";
 @shortcut story-visually-hidden "pos:absolute w:1px h:1px p:0 m:-1px overflow:hidden clip-path:[inset(50%)] white-space:nowrap border-width:0";
 @source "./stories/**/*.{js,ts,jsx,tsx}";
 @source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";

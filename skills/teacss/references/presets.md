@@ -35,7 +35,7 @@ Install the complete preset: copying `shortcuts` alone loses required prose rule
   `$color-neutral-background` / `$color-neutral-foreground`; solid buttons use
   `$color-primary-solid` / `$color-primary-solid-foreground`. `$color-primary`
   is emphasized text. Statuses are success, warning, failure and general.
-  Focus uses `$color-focused` (gray by default) with `@focus-visible` or `@focus`;
+  Focus uses `$color-focused` (follows neutral by default) with `@focus-visible` or `@focus`;
   pair an explicit solid outline style/width with this color. `@focused "gray,blue"`
   enables `data-css-focused="blue"` selection without triggering focus.
   `focused-background` / `focused-foreground` pair soft surfaces; `focused-border`

@@ -65,8 +65,9 @@ Repeated declarations append; imported relative paths rebase per item.
 Old `@preset`, malformed lists and nested configuration directives fail.
 
 With Standard enabled, `@primary "red,blue";` enables DOM selections through
-`data-css-primary`. The same syntax applies to neutral, success, warning, failure,
-general and focused (gray by default). Repeated/imported lists union; sources are complete physical palettes
+`data-css-primary`. The same syntax applies to neutral, focused, success, warning,
+failure and general. Focused follows neutral unless a configured palette is
+selected. Repeated/imported lists union; sources are complete physical palettes
 with no role dependencies. `@custom` defines base values, `@custom dark` color
 overrides. Whole-theme variants are removed. Configuration failures retain
 import/preset dependency paths for editor and development-server recovery.

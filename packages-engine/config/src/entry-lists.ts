@@ -1,6 +1,6 @@
 import { scanTopLevelAtRules } from "./scanCustom";
 
-export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "failure", "general", "focused"] as const;
+export const ROLE_DIRECTIVES = ["primary", "neutral", "focused", "success", "warning", "failure", "general"] as const;
 export type ColorRole = (typeof ROLE_DIRECTIVES)[number];
 export type RolePalettes = Partial<Record<ColorRole, readonly string[]>>;
 

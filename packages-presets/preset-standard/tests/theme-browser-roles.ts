@@ -133,3 +133,68 @@ export async function rolePalettePages(): Promise<Map<string, string>> {
       }
   return pages;
 }
+
+function checkFocusedDefaults(configured: boolean) {
+  const root = document.documentElement;
+  const element = (id: string) => document.getElementById(id)!;
+  const results: { name: string; passed: boolean; actual: string; expected: string }[] = [];
+  const reference = document.createElement("i");
+  const check = (id: string, palette: string, mode: string) => {
+    const target = element(id);
+    target.append(reference);
+    reference.style.color = `var(--color-${palette}-900)`;
+    const actual = getComputedStyle(target).color;
+    const expected = getComputedStyle(reference).color;
+    results.push({ name: `${mode}: ${id} follows ${palette}`, actual, expected, passed: actual === expected });
+    reference.remove();
+  };
+  for (const mode of ["light", "dark"]) {
+    root.setAttribute("data-css-mode", mode);
+    root.setAttribute("data-css-neutral", "slate");
+    root.removeAttribute("data-css-focused");
+    const local = element("local");
+    local.setAttribute("data-css-neutral", "blue");
+    local.removeAttribute("data-css-focused");
+    check("root", "slate", mode);
+    check("inherited", "blue", mode);
+    check("nested", "slate", mode);
+    check("local", "blue", mode);
+    root.setAttribute("data-css-neutral", "gray");
+    check("root", "gray", mode);
+    check("nested", "gray", mode);
+    check("local", "blue", mode);
+    root.setAttribute("data-css-focused", "blue");
+    check("nested", configured ? "blue" : "gray", mode);
+    local.setAttribute("data-css-neutral", "slate");
+    check("local", configured ? "blue" : "slate", mode);
+    for (const fallback of ["", "missing", "red"]) {
+      local.setAttribute("data-css-focused", fallback);
+      check("local", "slate", mode);
+    }
+    local.setAttribute("data-css-focused", "blue");
+    check("local", configured ? "blue" : "slate", mode);
+    local.removeAttribute("data-css-focused");
+    root.removeAttribute("data-css-focused");
+    check("local", "slate", mode);
+  }
+  return { passed: results.every((result) => result.passed), count: results.length, results };
+}
+
+export async function focusedDefaultPages(): Promise<Map<string, string>> {
+  const pages = new Map<string, string>();
+  for (const official of [false, true])
+    for (const preflight of [true, "on-demand"] as const)
+      for (const configured of [false, true]) {
+        const generator = await createGenerator<Theme>({
+          presets: [presetStandard({ preflight }) as never, ...(official ? [presetOfficial()] : [])],
+          theme: { rolePalettes: { neutral: ["slate", "blue", "gray"], ...(configured ? { focused: ["blue"] } : {}) } },
+          outputToCssLayers: true,
+        });
+        const token = official ? "text-color:$color-focused" : "text-color:focused-900";
+        const markup = `<p id="root" class="${token}">Root</p><section data-css-neutral="blue"><p id="inherited" class="${token}">Inherited</p><p id="nested" data-css-primary class="${token}">Nested region</p></section><p id="local" data-css-neutral="blue" class="${token}">Local selection</p>`;
+        const { css } = await generator.generate(markup);
+        const optimized = transform({ filename: "focused-default.css", code: Buffer.from(css), minify: true }).code.toString();
+        pages.set(`/focused-default-${official ? "official" : "standard"}-${preflight}${configured ? "-configured" : ""}`, `<!doctype html><html><meta charset="utf-8"><style>${optimized}</style><body>${markup}<script>window.regionResult=(${checkFocusedDefaults.toString()})(${configured})</script></body></html>`);
+      }
+  return pages;
+}

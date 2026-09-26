@@ -194,7 +194,7 @@ Entry discovery checks an existing `package.json#teacss.entry`, then conventiona
 | `@source` | Add or exclude source globs relative to the declaring file. |
 | `@safelist` | Include tokens independently of scanning; declarations accumulate and duplicates collapse. |
 | `@custom` | Define scalar theme values in namespaces supplied by enabled presets. |
-| `@primary`, `@neutral`, `@success`, `@warning`, `@failure`, `@general`, `@focused` | Declare selectable physical palettes for each role. |
+| `@primary`, `@neutral`, `@focused`, `@success`, `@warning`, `@failure`, `@general` | Declare selectable physical palettes for each role. |
 | `@shortcut` | Define an application composition; later declarations win. |
 | `@teacss` | Mark the generated CSS insertion point. |
 
@@ -293,8 +293,8 @@ preflight, completion data, and merge footprints.
 - **Preflight options:** `"on-demand"` keeps the reset and emits referenced
   variable dependencies; `false` disables both reset and variables, leaving
   hidden-state styling to the application.
-- **Roles and modes:** seven role palettes and `data-css-mode` resolve independently
-  at region roots; global scales remain shared. See [DOM context](#dom-context).
+- **Roles and modes:** seven role palettes and `data-css-mode` resolve at region roots;
+  focused defaults to the region’s neutral palette; global scales remain shared. See [DOM context](#dom-context).
 - **Radius naming:** `rd:*` is the utility family; theme radius values, native CSS
   properties, and the separate `corner:*` family keep their own names.
 - **Scale defaults:** a configured `DEFAULT` key references the unsuffixed
@@ -324,10 +324,21 @@ accepted names and values.
 
 ### DOM context
 
-Standard provides seven independent 12-step roles: primary → gold, neutral → sage,
-success → jade, warning → amber, failure → red, general → blue, focused → gray. Use
+Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
+
+Standard provides seven 12-step roles: primary → gold, neutral → sage,
+focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
 `bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
 semantic defaults; enable Official or define application semantics with `@custom`.
+
+The role order is primary, neutral, then the states: focused, success, warning,
+failure, general. Focused follows the resolved neutral scale at each step when
+no focused selection applies, including when `@focused` is omitted. Declaring
+`@focused` only enables choices; it does not change this fallback. A configured
+`data-css-focused` selection overrides it. Empty, unknown or undeclared selections
+return to the region’s neutral palette; `theme.rolePalettes.focused: []` clears
+independent choices. Application `@custom` overrides still take precedence in
+the base mapping.
 
 Declare selectable physical palettes in the CSS entry:
 
@@ -335,11 +346,11 @@ Declare selectable physical palettes in the CSS entry:
 @presets "standard,official";
 @primary "gold,red,blue";
 @neutral "sage,slate";
+@focused "gray,blue";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
-@focused "gray,blue";
 @custom { --color-primary-solid: var(--color-primary-900); }
 @custom dark { --color-primary-solid: var(--color-primary-950); }
 @teacss;
@@ -364,7 +375,7 @@ not a scale or a mode field. No DOM scanning is involved.
 ```
 
 Any of the seven `data-css-<role>` attributes, `data-css-mode`, or configured mode
-alias starts a region. Each of its eight dimensions resolves independently:
+alias starts a region. Each of its eight dimensions uses the same selection order:
 **own attribute → root HTML attribute → configured default**. Intermediate
 regions are ignored. Plain descendants inherit until the next region. Empty,
 unknown, or undeclared values explicitly select the configured default and block
@@ -422,7 +433,7 @@ backdrop uses black at 32% opacity. All other defaults reference role steps.
 Use `$color-primary-solid` with `$color-primary-solid-foreground` for solid buttons;
 `$color-primary` is emphasized text. Applications can override individual semantics
 via `@custom`; selecting a role only changes its numbered scale.
-`focused` defaults to gray and represents interaction focus. Use
+`focused` follows the region’s resolved neutral palette by default and represents interaction focus. Use
 `outline-color:$color-focused@focus-visible` with an outline style and width;
 Standard-only code uses `outline-color:focused-900@focus-visible`.
 `@focused "gray,blue";` and `data-css-focused="blue"` select its palette,

@@ -44,6 +44,7 @@ test("custom semantic colors override defaults across modes", async () => {
 
 test("Official owns exactly forty-four semantic uses and keeps role defaults independent", async () => {
   expect(Object.keys(designColors)).toHaveLength(44);
+  expect(Object.keys(designColors).filter((name) => ["primary", "neutral", "focused", "success", "warning", "failure", "general"].includes(name))).toEqual(["primary", "neutral", "focused", "success", "warning", "failure", "general"]);
   for (const [name, value] of Object.entries(designColors)) {
     if (name !== "backdrop") expect(value).toMatch(/^var\(--color-(primary|neutral|success|warning|failure|general|focused)-[0-9]+\)$/);
   }
@@ -52,15 +53,15 @@ test("Official owns exactly forty-four semantic uses and keeps role defaults ind
   expect((generator.config.theme as Theme).colors?.neutral?.["150"]).toBe("var(--color-sage-150)");
 });
 
-test("focused semantics use their own gray role and emit only consumed focus dependencies", async () => {
+test("focused semantics follow neutral by default and emit only consumed focus dependencies", async () => {
   expect(designColors.focused).toBe("var(--color-focused-900)");
   expect(designColors["focused-background"]).toBe("var(--color-focused-150)");
   expect(designColors["focused-foreground"]).toBe("var(--color-focused-950)");
   expect(designColors["focused-border"]).toBe("var(--color-focused-500)");
   const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: "on-demand" }) as never, presetOfficial()], theme: { rolePalettes: { focused: ["blue"] } } });
-  expect(generator.config.theme.colors?.focused?.["900"]).toBe("var(--color-gray-900)");
+  expect(generator.config.theme.colors?.focused?.["900"]).toBe("var(--color-neutral-900)");
   const { css } = await generator.generate("outline-color:$color-focused@focus-visible");
-  for (const name of ["gray", "blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);
+  for (const name of ["sage", "neutral", "blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);
   expect(css).toContain("--color-focused:var(--color-focused-900)");
   expect(css).not.toContain("--color-focused-background:");
   expect(css).not.toContain("--color-primary-900:");

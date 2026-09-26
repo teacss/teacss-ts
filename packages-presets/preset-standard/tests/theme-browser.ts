@@ -6,7 +6,7 @@ import { COLOR_STEPS } from "../src/role-palettes";
 import { contrastPage } from "./theme-browser-contrast";
 import { defaultScalePages } from "./theme-browser-defaults";
 import { literalNamePages } from "./theme-browser-names";
-import { rolePalettePages } from "./theme-browser-roles";
+import { focusedDefaultPages, rolePalettePages } from "./theme-browser-roles";
 
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
 const markup = `<main>
@@ -179,7 +179,7 @@ const theme: Theme = {
 };
 const pages = await literalNamePages();
 pages.set("/contrast", await contrastPage());
-for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages())]) pages.set(path, html);
+for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages()), ...(await focusedDefaultPages())]) pages.set(path, html);
 for (const [path, preflight, aliases, minify] of [
   ["/", true, true, false],
   ["/on-demand", "on-demand", true, false],

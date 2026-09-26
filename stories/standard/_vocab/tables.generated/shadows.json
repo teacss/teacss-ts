@@ -1627,6 +1627,54 @@
       "css": "--T-shadow-color:var(--color-neutral-950);"
     },
     {
+      "class": "shadow-color:focused-100",
+      "css": "--T-shadow-color:var(--color-focused-100);"
+    },
+    {
+      "class": "shadow-color:focused-150",
+      "css": "--T-shadow-color:var(--color-focused-150);"
+    },
+    {
+      "class": "shadow-color:focused-200",
+      "css": "--T-shadow-color:var(--color-focused-200);"
+    },
+    {
+      "class": "shadow-color:focused-300",
+      "css": "--T-shadow-color:var(--color-focused-300);"
+    },
+    {
+      "class": "shadow-color:focused-400",
+      "css": "--T-shadow-color:var(--color-focused-400);"
+    },
+    {
+      "class": "shadow-color:focused-500",
+      "css": "--T-shadow-color:var(--color-focused-500);"
+    },
+    {
+      "class": "shadow-color:focused-600",
+      "css": "--T-shadow-color:var(--color-focused-600);"
+    },
+    {
+      "class": "shadow-color:focused-700",
+      "css": "--T-shadow-color:var(--color-focused-700);"
+    },
+    {
+      "class": "shadow-color:focused-800",
+      "css": "--T-shadow-color:var(--color-focused-800);"
+    },
+    {
+      "class": "shadow-color:focused-850",
+      "css": "--T-shadow-color:var(--color-focused-850);"
+    },
+    {
+      "class": "shadow-color:focused-900",
+      "css": "--T-shadow-color:var(--color-focused-900);"
+    },
+    {
+      "class": "shadow-color:focused-950",
+      "css": "--T-shadow-color:var(--color-focused-950);"
+    },
+    {
       "class": "shadow-color:success-100",
       "css": "--T-shadow-color:var(--color-success-100);"
     },
@@ -1817,54 +1865,6 @@
     {
       "class": "shadow-color:general-950",
       "css": "--T-shadow-color:var(--color-general-950);"
-    },
-    {
-      "class": "shadow-color:focused-100",
-      "css": "--T-shadow-color:var(--color-focused-100);"
-    },
-    {
-      "class": "shadow-color:focused-150",
-      "css": "--T-shadow-color:var(--color-focused-150);"
-    },
-    {
-      "class": "shadow-color:focused-200",
-      "css": "--T-shadow-color:var(--color-focused-200);"
-    },
-    {
-      "class": "shadow-color:focused-300",
-      "css": "--T-shadow-color:var(--color-focused-300);"
-    },
-    {
-      "class": "shadow-color:focused-400",
-      "css": "--T-shadow-color:var(--color-focused-400);"
-    },
-    {
-      "class": "shadow-color:focused-500",
-      "css": "--T-shadow-color:var(--color-focused-500);"
-    },
-    {
-      "class": "shadow-color:focused-600",
-      "css": "--T-shadow-color:var(--color-focused-600);"
-    },
-    {
-      "class": "shadow-color:focused-700",
-      "css": "--T-shadow-color:var(--color-focused-700);"
-    },
-    {
-      "class": "shadow-color:focused-800",
-      "css": "--T-shadow-color:var(--color-focused-800);"
-    },
-    {
-      "class": "shadow-color:focused-850",
-      "css": "--T-shadow-color:var(--color-focused-850);"
-    },
-    {
-      "class": "shadow-color:focused-900",
-      "css": "--T-shadow-color:var(--color-focused-900);"
-    },
-    {
-      "class": "shadow-color:focused-950",
-      "css": "--T-shadow-color:var(--color-focused-950);"
     },
     {
       "class": "shadow-color:transparent",
@@ -3527,6 +3527,54 @@
       "css": "--T-shadow-outline-color:var(--color-neutral-950);"
     },
     {
+      "class": "shadow-outline-color:focused-100",
+      "css": "--T-shadow-outline-color:var(--color-focused-100);"
+    },
+    {
+      "class": "shadow-outline-color:focused-150",
+      "css": "--T-shadow-outline-color:var(--color-focused-150);"
+    },
+    {
+      "class": "shadow-outline-color:focused-200",
+      "css": "--T-shadow-outline-color:var(--color-focused-200);"
+    },
+    {
+      "class": "shadow-outline-color:focused-300",
+      "css": "--T-shadow-outline-color:var(--color-focused-300);"
+    },
+    {
+      "class": "shadow-outline-color:focused-400",
+      "css": "--T-shadow-outline-color:var(--color-focused-400);"
+    },
+    {
+      "class": "shadow-outline-color:focused-500",
+      "css": "--T-shadow-outline-color:var(--color-focused-500);"
+    },
+    {
+      "class": "shadow-outline-color:focused-600",
+      "css": "--T-shadow-outline-color:var(--color-focused-600);"
+    },
+    {
+      "class": "shadow-outline-color:focused-700",
+      "css": "--T-shadow-outline-color:var(--color-focused-700);"
+    },
+    {
+      "class": "shadow-outline-color:focused-800",
+      "css": "--T-shadow-outline-color:var(--color-focused-800);"
+    },
+    {
+      "class": "shadow-outline-color:focused-850",
+      "css": "--T-shadow-outline-color:var(--color-focused-850);"
+    },
+    {
+      "class": "shadow-outline-color:focused-900",
+      "css": "--T-shadow-outline-color:var(--color-focused-900);"
+    },
+    {
+      "class": "shadow-outline-color:focused-950",
+      "css": "--T-shadow-outline-color:var(--color-focused-950);"
+    },
+    {
       "class": "shadow-outline-color:success-100",
       "css": "--T-shadow-outline-color:var(--color-success-100);"
     },
@@ -3717,54 +3765,6 @@
     {
       "class": "shadow-outline-color:general-950",
       "css": "--T-shadow-outline-color:var(--color-general-950);"
-    },
-    {
-      "class": "shadow-outline-color:focused-100",
-      "css": "--T-shadow-outline-color:var(--color-focused-100);"
-    },
-    {
-      "class": "shadow-outline-color:focused-150",
-      "css": "--T-shadow-outline-color:var(--color-focused-150);"
-    },
-    {
-      "class": "shadow-outline-color:focused-200",
-      "css": "--T-shadow-outline-color:var(--color-focused-200);"
-    },
-    {
-      "class": "shadow-outline-color:focused-300",
-      "css": "--T-shadow-outline-color:var(--color-focused-300);"
-    },
-    {
-      "class": "shadow-outline-color:focused-400",
-      "css": "--T-shadow-outline-color:var(--color-focused-400);"
-    },
-    {
-      "class": "shadow-outline-color:focused-500",
-      "css": "--T-shadow-outline-color:var(--color-focused-500);"
-    },
-    {
-      "class": "shadow-outline-color:focused-600",
-      "css": "--T-shadow-outline-color:var(--color-focused-600);"
-    },
-    {
-      "class": "shadow-outline-color:focused-700",
-      "css": "--T-shadow-outline-color:var(--color-focused-700);"
-    },
-    {
-      "class": "shadow-outline-color:focused-800",
-      "css": "--T-shadow-outline-color:var(--color-focused-800);"
-    },
-    {
-      "class": "shadow-outline-color:focused-850",
-      "css": "--T-shadow-outline-color:var(--color-focused-850);"
-    },
-    {
-      "class": "shadow-outline-color:focused-900",
-      "css": "--T-shadow-outline-color:var(--color-focused-900);"
-    },
-    {
-      "class": "shadow-outline-color:focused-950",
-      "css": "--T-shadow-outline-color:var(--color-focused-950);"
     },
     {
       "class": "shadow-outline-color:transparent",
@@ -5427,6 +5427,54 @@
       "css": "--T-shadow-outline-offset-color:var(--color-neutral-950);"
     },
     {
+      "class": "shadow-outline-offset-color:focused-100",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-100);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-150",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-150);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-200",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-200);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-300",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-300);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-400",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-400);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-500",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-500);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-600",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-600);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-700",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-700);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-800",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-800);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-850",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-850);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-900",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-900);"
+    },
+    {
+      "class": "shadow-outline-offset-color:focused-950",
+      "css": "--T-shadow-outline-offset-color:var(--color-focused-950);"
+    },
+    {
       "class": "shadow-outline-offset-color:success-100",
       "css": "--T-shadow-outline-offset-color:var(--color-success-100);"
     },
@@ -5617,54 +5665,6 @@
     {
       "class": "shadow-outline-offset-color:general-950",
       "css": "--T-shadow-outline-offset-color:var(--color-general-950);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-100",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-100);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-150",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-150);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-200",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-200);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-300",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-300);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-400",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-400);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-500",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-500);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-600",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-600);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-700",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-700);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-800",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-800);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-850",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-850);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-900",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-900);"
-    },
-    {
-      "class": "shadow-outline-offset-color:focused-950",
-      "css": "--T-shadow-outline-offset-color:var(--color-focused-950);"
     },
     {
       "class": "shadow-outline-offset-color:transparent",
@@ -7315,6 +7315,54 @@
       "css": "--T-inset-shadow-color:var(--color-neutral-950);"
     },
     {
+      "class": "inset-shadow-color:focused-100",
+      "css": "--T-inset-shadow-color:var(--color-focused-100);"
+    },
+    {
+      "class": "inset-shadow-color:focused-150",
+      "css": "--T-inset-shadow-color:var(--color-focused-150);"
+    },
+    {
+      "class": "inset-shadow-color:focused-200",
+      "css": "--T-inset-shadow-color:var(--color-focused-200);"
+    },
+    {
+      "class": "inset-shadow-color:focused-300",
+      "css": "--T-inset-shadow-color:var(--color-focused-300);"
+    },
+    {
+      "class": "inset-shadow-color:focused-400",
+      "css": "--T-inset-shadow-color:var(--color-focused-400);"
+    },
+    {
+      "class": "inset-shadow-color:focused-500",
+      "css": "--T-inset-shadow-color:var(--color-focused-500);"
+    },
+    {
+      "class": "inset-shadow-color:focused-600",
+      "css": "--T-inset-shadow-color:var(--color-focused-600);"
+    },
+    {
+      "class": "inset-shadow-color:focused-700",
+      "css": "--T-inset-shadow-color:var(--color-focused-700);"
+    },
+    {
+      "class": "inset-shadow-color:focused-800",
+      "css": "--T-inset-shadow-color:var(--color-focused-800);"
+    },
+    {
+      "class": "inset-shadow-color:focused-850",
+      "css": "--T-inset-shadow-color:var(--color-focused-850);"
+    },
+    {
+      "class": "inset-shadow-color:focused-900",
+      "css": "--T-inset-shadow-color:var(--color-focused-900);"
+    },
+    {
+      "class": "inset-shadow-color:focused-950",
+      "css": "--T-inset-shadow-color:var(--color-focused-950);"
+    },
+    {
       "class": "inset-shadow-color:success-100",
       "css": "--T-inset-shadow-color:var(--color-success-100);"
     },
@@ -7505,54 +7553,6 @@
     {
       "class": "inset-shadow-color:general-950",
       "css": "--T-inset-shadow-color:var(--color-general-950);"
-    },
-    {
-      "class": "inset-shadow-color:focused-100",
-      "css": "--T-inset-shadow-color:var(--color-focused-100);"
-    },
-    {
-      "class": "inset-shadow-color:focused-150",
-      "css": "--T-inset-shadow-color:var(--color-focused-150);"
-    },
-    {
-      "class": "inset-shadow-color:focused-200",
-      "css": "--T-inset-shadow-color:var(--color-focused-200);"
-    },
-    {
-      "class": "inset-shadow-color:focused-300",
-      "css": "--T-inset-shadow-color:var(--color-focused-300);"
-    },
-    {
-      "class": "inset-shadow-color:focused-400",
-      "css": "--T-inset-shadow-color:var(--color-focused-400);"
-    },
-    {
-      "class": "inset-shadow-color:focused-500",
-      "css": "--T-inset-shadow-color:var(--color-focused-500);"
-    },
-    {
-      "class": "inset-shadow-color:focused-600",
-      "css": "--T-inset-shadow-color:var(--color-focused-600);"
-    },
-    {
-      "class": "inset-shadow-color:focused-700",
-      "css": "--T-inset-shadow-color:var(--color-focused-700);"
-    },
-    {
-      "class": "inset-shadow-color:focused-800",
-      "css": "--T-inset-shadow-color:var(--color-focused-800);"
-    },
-    {
-      "class": "inset-shadow-color:focused-850",
-      "css": "--T-inset-shadow-color:var(--color-focused-850);"
-    },
-    {
-      "class": "inset-shadow-color:focused-900",
-      "css": "--T-inset-shadow-color:var(--color-focused-900);"
-    },
-    {
-      "class": "inset-shadow-color:focused-950",
-      "css": "--T-inset-shadow-color:var(--color-focused-950);"
     },
     {
       "class": "inset-shadow-color:transparent",
@@ -9215,6 +9215,54 @@
       "css": "--T-inset-shadow-outline-color:var(--color-neutral-950);"
     },
     {
+      "class": "inset-shadow-outline-color:focused-100",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-100);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-150",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-150);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-200",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-200);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-300",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-300);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-400",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-400);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-500",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-500);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-600",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-600);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-700",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-700);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-800",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-800);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-850",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-850);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-900",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-900);"
+    },
+    {
+      "class": "inset-shadow-outline-color:focused-950",
+      "css": "--T-inset-shadow-outline-color:var(--color-focused-950);"
+    },
+    {
       "class": "inset-shadow-outline-color:success-100",
       "css": "--T-inset-shadow-outline-color:var(--color-success-100);"
     },
@@ -9405,54 +9453,6 @@
     {
       "class": "inset-shadow-outline-color:general-950",
       "css": "--T-inset-shadow-outline-color:var(--color-general-950);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-100",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-100);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-150",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-150);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-200",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-200);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-300",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-300);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-400",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-400);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-500",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-500);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-600",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-600);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-700",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-700);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-800",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-800);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-850",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-850);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-900",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-900);"
-    },
-    {
-      "class": "inset-shadow-outline-color:focused-950",
-      "css": "--T-inset-shadow-outline-color:var(--color-focused-950);"
     },
     {
       "class": "inset-shadow-outline-color:transparent",
@@ -11141,6 +11141,54 @@
       "css": "--T-text-shadow-color:var(--color-neutral-950);"
     },
     {
+      "class": "text-shadow-color:focused-100",
+      "css": "--T-text-shadow-color:var(--color-focused-100);"
+    },
+    {
+      "class": "text-shadow-color:focused-150",
+      "css": "--T-text-shadow-color:var(--color-focused-150);"
+    },
+    {
+      "class": "text-shadow-color:focused-200",
+      "css": "--T-text-shadow-color:var(--color-focused-200);"
+    },
+    {
+      "class": "text-shadow-color:focused-300",
+      "css": "--T-text-shadow-color:var(--color-focused-300);"
+    },
+    {
+      "class": "text-shadow-color:focused-400",
+      "css": "--T-text-shadow-color:var(--color-focused-400);"
+    },
+    {
+      "class": "text-shadow-color:focused-500",
+      "css": "--T-text-shadow-color:var(--color-focused-500);"
+    },
+    {
+      "class": "text-shadow-color:focused-600",
+      "css": "--T-text-shadow-color:var(--color-focused-600);"
+    },
+    {
+      "class": "text-shadow-color:focused-700",
+      "css": "--T-text-shadow-color:var(--color-focused-700);"
+    },
+    {
+      "class": "text-shadow-color:focused-800",
+      "css": "--T-text-shadow-color:var(--color-focused-800);"
+    },
+    {
+      "class": "text-shadow-color:focused-850",
+      "css": "--T-text-shadow-color:var(--color-focused-850);"
+    },
+    {
+      "class": "text-shadow-color:focused-900",
+      "css": "--T-text-shadow-color:var(--color-focused-900);"
+    },
+    {
+      "class": "text-shadow-color:focused-950",
+      "css": "--T-text-shadow-color:var(--color-focused-950);"
+    },
+    {
       "class": "text-shadow-color:success-100",
       "css": "--T-text-shadow-color:var(--color-success-100);"
     },
@@ -11331,54 +11379,6 @@
     {
       "class": "text-shadow-color:general-950",
       "css": "--T-text-shadow-color:var(--color-general-950);"
-    },
-    {
-      "class": "text-shadow-color:focused-100",
-      "css": "--T-text-shadow-color:var(--color-focused-100);"
-    },
-    {
-      "class": "text-shadow-color:focused-150",
-      "css": "--T-text-shadow-color:var(--color-focused-150);"
-    },
-    {
-      "class": "text-shadow-color:focused-200",
-      "css": "--T-text-shadow-color:var(--color-focused-200);"
-    },
-    {
-      "class": "text-shadow-color:focused-300",
-      "css": "--T-text-shadow-color:var(--color-focused-300);"
-    },
-    {
-      "class": "text-shadow-color:focused-400",
-      "css": "--T-text-shadow-color:var(--color-focused-400);"
-    },
-    {
-      "class": "text-shadow-color:focused-500",
-      "css": "--T-text-shadow-color:var(--color-focused-500);"
-    },
-    {
-      "class": "text-shadow-color:focused-600",
-      "css": "--T-text-shadow-color:var(--color-focused-600);"
-    },
-    {
-      "class": "text-shadow-color:focused-700",
-      "css": "--T-text-shadow-color:var(--color-focused-700);"
-    },
-    {
-      "class": "text-shadow-color:focused-800",
-      "css": "--T-text-shadow-color:var(--color-focused-800);"
-    },
-    {
-      "class": "text-shadow-color:focused-850",
-      "css": "--T-text-shadow-color:var(--color-focused-850);"
-    },
-    {
-      "class": "text-shadow-color:focused-900",
-      "css": "--T-text-shadow-color:var(--color-focused-900);"
-    },
-    {
-      "class": "text-shadow-color:focused-950",
-      "css": "--T-text-shadow-color:var(--color-focused-950);"
     },
     {
       "class": "text-shadow-color:transparent",

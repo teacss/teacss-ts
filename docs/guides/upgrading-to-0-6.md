@@ -37,8 +37,8 @@ file. Items are trimmed literal module names; empty items, trailing/escaped comm
 nested directives and missing semicolons fail. A module path containing a comma
 needs a wrapper module. CLI `--preset` and programmatic `presets` are unchanged.
 
-Standard now owns seven 12-step roles: primary → gold, neutral → sage, success → jade,
-warning → amber, failure → red, general → blue, focused → gray. It no longer supplies semantic
+Standard now owns seven 12-step roles: primary → gold, neutral → sage, focused → neutral,
+success → jade, warning → amber, failure → red, general → blue. It no longer supplies semantic
 background/foreground/border/emphasis defaults. Enable Official for semantics or
 supply your own; `$color-*` syntax still works with application variables.
 
@@ -46,11 +46,11 @@ supply your own; `$color-*` syntax still works with application variables.
 @presets "standard,official";
 @primary "gold,red,blue";
 @neutral "sage,slate";
+@focused "gray,blue";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
-@focused "gray,blue";
 @teacss;
 ```
 
@@ -58,6 +58,11 @@ These lists enable selections, without changing defaults. Sources require all
 12 base steps and cannot reference role variables, even indirectly or in a mode.
 Repeated CSS lists union; programmatic `theme.rolePalettes` arrays replace per
 role and `[]` clears a role. No file scanning is needed for dynamically set attributes.
+
+Focused now follows the active neutral palette instead of gray. Omit `@focused`
+for this behavior; declaring alternatives alone does not change it. To preserve
+a gray focus color, declare `@focused "gray";` and select
+`data-css-focused="gray"` on HTML or a local region.
 
 Official now owns 44 semantic defaults over the role scales. Migrate by usage:
 

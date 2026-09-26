@@ -5,7 +5,7 @@ import type { CompileClassOptions } from "./transformers/compile-class";
 export type ColorPalette = Record<string, Record<string, string>>;
 /** Semantic color roles emitted as `--color-<role>` variables. */
 export type SemanticColors = Record<string, string | number>;
-export type ColorRole = "primary" | "neutral" | "success" | "warning" | "failure" | "general" | "focused";
+export type ColorRole = "primary" | "neutral" | "focused" | "success" | "warning" | "failure" | "general";
 
 export interface ThemeAnimation {
   keyframes?: Record<string, string>;

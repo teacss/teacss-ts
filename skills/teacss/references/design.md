@@ -7,6 +7,11 @@ units/scales and [component patterns](patterns.md) for complete examples.
 
 ## Color
 
+Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
+Use primary for emphasis, neutral for surfaces and structure, then focused,
+success, warning, failure and general for state. Focused follows neutral unless
+a configured focused palette is selected.
+
 Use [semantic colors](standard.md#colors) and verify rendered contrast.
 Standard palette variables adapt to mode; do not invert step numbers with
 `@dark`. Custom families need both `@custom` and `@custom dark` values.

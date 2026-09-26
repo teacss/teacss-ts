@@ -18,9 +18,10 @@ const rows = [
       {
         node: (
           <div className="vstack gap:3 w:100%">
+            <p>Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.</p>
             <p>Standard supplies seven role palettes. Primary defaults to gold and neutral to sage. Official supplies the semantic names below, including page surfaces, text and borders.</p>
             <p>Declare selectable palettes in the CSS entry, then use data-css-primary and data-css-neutral. Components keep their class names when the palette changes. Lists declare available choices; the first item does not change the default.</p>
-            <p>Focused defaults to gray. Declare alternatives with @focused and select with data-css-focused. Apply the color with @focus-visible; the selection attribute does not create focus.</p>
+            <p>Focused follows the region’s neutral palette by default. Declare alternatives with @focused and select with data-css-focused to override it. Apply the color with @focus-visible; the selection attribute does not create focus.</p>
             <a className="decoration-line:underline focus-ring" href="/?path=/story/standard-bases--role-colors">
               Role palettes and region selection
             </a>

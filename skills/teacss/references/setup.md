@@ -126,10 +126,21 @@ Mode blocks are color-only; non-color declarations silently emit nothing.
 
 ### Role palettes and mode regions
 
-Standard provides seven independent 12-step roles: primary → gold, neutral → sage,
-success → jade, warning → amber, failure → red, general → blue, focused → gray. Use
+Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
+
+Standard provides seven 12-step roles: primary → gold, neutral → sage,
+focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
 `bg-color:primary-150 text-color:primary-950` directly. Standard has no built-in
 semantic defaults; enable Official or define application semantics with `@custom`.
+
+The role order is primary, neutral, then the states: focused, success, warning,
+failure, general. Focused follows the resolved neutral scale at each step when
+no focused selection applies, including when `@focused` is omitted. Declaring
+`@focused` only enables choices; it does not change this fallback. A configured
+`data-css-focused` selection overrides it. Empty, unknown or undeclared selections
+return to the region’s neutral palette; `theme.rolePalettes.focused: []` clears
+independent choices. Application `@custom` overrides still take precedence in
+the base mapping.
 
 Declare selectable physical palettes in the CSS entry:
 
@@ -137,11 +148,11 @@ Declare selectable physical palettes in the CSS entry:
 @presets "standard,official";
 @primary "gold,red,blue";
 @neutral "sage,slate";
+@focused "gray,blue";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
 @general "blue,cyan";
-@focused "gray,blue";
 @custom { --color-primary-solid: var(--color-primary-900); }
 @custom dark { --color-primary-solid: var(--color-primary-950); }
 @teacss;
@@ -166,7 +177,7 @@ not a scale or a mode field. No DOM scanning is involved.
 ```
 
 Any of the seven `data-css-<role>` attributes, `data-css-mode`, or configured mode
-alias starts a region. Each of its eight dimensions resolves independently:
+alias starts a region. Each of its eight dimensions uses the same selection order:
 **own attribute → root HTML attribute → configured default**. Intermediate
 regions are ignored. Plain descendants inherit until the next region. Empty,
 unknown, or undeclared values explicitly select the configured default and block

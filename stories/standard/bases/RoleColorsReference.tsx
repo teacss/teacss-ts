@@ -5,20 +5,21 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "../../../packages-prese
 const entry = `@presets "standard";
 @primary "gold,red,blue";
 @neutral "sage,slate";
+@focused "gray,blue";
 @success "jade,green";
 @warning "amber,yellow";
 @failure "red,ruby";
 @general "blue,cyan";
-@focused "gray,blue";
 @teacss;`;
 
 export function RoleColorsReference() {
   const [primary, setPrimary] = useState("");
   const [neutral, setNeutral] = useState("");
+  const [focused, setFocused] = useState("");
   return (
     <DemoCanvas
       title="role-colors"
-      intro="Seven independent palettes provide stable role names. Primary defaults to gold and neutral to sage. All roles have the same twelve steps as the physical palettes."
+      intro="Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state. Primary defaults to gold, neutral to sage, and focused follows neutral. All roles have the same twelve steps as the physical palettes."
       examplesNote="Change attributes at runtime without changing classes or rebuilding CSS; every selectable series must be declared in the entry."
     >
       <pre className="m:0 p:4 font-family:mono font-size:2x white-space:pre-wrap">
@@ -42,14 +43,22 @@ export function RoleColorsReference() {
             <option>slate</option>
           </select>
         </label>
+        <label>
+          Focused{" "}
+          <select value={focused} onChange={(event) => setFocused(event.target.value)}>
+            <option value="">Follow neutral</option>
+            <option>gray</option>
+            <option>blue</option>
+          </select>
+        </label>
       </div>
       <div className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap:4">
         {(["light", "dark"] as const).map((mode) => (
-          <section key={mode} data-css-mode={mode} data-css-primary={primary} data-css-neutral={neutral} className="p:4 bg-color:neutral-100 text-color:neutral-950">
+          <section key={mode} data-css-mode={mode} data-css-primary={primary} data-css-neutral={neutral} data-css-focused={focused} className="p:4 bg-color:neutral-100 text-color:neutral-950">
             <h3>
               {mode} · primary {primary || "gold"} / neutral {neutral || "sage"}
             </h3>
-            <button type="button" className="p:3 bg-color:primary-900 text-color:primary-100 bg-color:primary-950@hover">
+            <button type="button" className="p:3 bg-color:primary-900 text-color:primary-100 bg-color:primary-950@hover outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible">
               Primary action
             </button>
             {COLOR_ROLES.map((role) => (

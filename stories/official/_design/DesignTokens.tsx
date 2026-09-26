@@ -21,10 +21,10 @@ export function DesignExamples() {
   return (
     <div className="vstack gap:6 w:100% min-w:0 text-color:$color-foreground">
       <div className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap:3">
-        <div className="alert bg-color:$color-general-background text-color:$color-general-foreground border-color:$color-general-border">Information — Your changes are saved locally.</div>
         <div className="alert bg-color:$color-success-background text-color:$color-success-foreground border-color:$color-success-border">Success — All files have been uploaded.</div>
         <div className="alert bg-color:$color-warning-background text-color:$color-warning-foreground border-color:$color-warning-border">Warning — Your session expires soon.</div>
         <div className="alert bg-color:$color-failure-background text-color:$color-failure-foreground border-color:$color-failure-border">Error — Check the email address below.</div>
+        <div className="alert bg-color:$color-general-background text-color:$color-general-foreground border-color:$color-general-border">Information — Your changes are saved locally.</div>
       </div>
       <label className="vstack gap:2" htmlFor="design-invalid-input">
         Email address

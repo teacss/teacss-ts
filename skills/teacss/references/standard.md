@@ -120,8 +120,8 @@ hex, functions) stay fixed.
 
 ### Semantic roles and custom palettes
 
-Standard has seven numbered roles: primary (gold), neutral (sage), success (jade),
-warning (amber), failure (red), general (blue), focused (gray), each with all 12 steps. It supplies
+Standard has seven numbered roles: primary (gold), neutral (sage), focused
+(follows neutral), success (jade), warning (amber), failure (red), general (blue), each with all 12 steps. It supplies
 no semantic defaults. Enable Official for `$color-background` / `$color-foreground`
 or define them in application `@custom`. See [role configuration](setup.md#role-palettes-and-mode-regions).
 

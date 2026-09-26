@@ -1585,6 +1585,54 @@
       "css": "fill:var(--color-neutral-950);"
     },
     {
+      "class": "fill-color:focused-100",
+      "css": "fill:var(--color-focused-100);"
+    },
+    {
+      "class": "fill-color:focused-150",
+      "css": "fill:var(--color-focused-150);"
+    },
+    {
+      "class": "fill-color:focused-200",
+      "css": "fill:var(--color-focused-200);"
+    },
+    {
+      "class": "fill-color:focused-300",
+      "css": "fill:var(--color-focused-300);"
+    },
+    {
+      "class": "fill-color:focused-400",
+      "css": "fill:var(--color-focused-400);"
+    },
+    {
+      "class": "fill-color:focused-500",
+      "css": "fill:var(--color-focused-500);"
+    },
+    {
+      "class": "fill-color:focused-600",
+      "css": "fill:var(--color-focused-600);"
+    },
+    {
+      "class": "fill-color:focused-700",
+      "css": "fill:var(--color-focused-700);"
+    },
+    {
+      "class": "fill-color:focused-800",
+      "css": "fill:var(--color-focused-800);"
+    },
+    {
+      "class": "fill-color:focused-850",
+      "css": "fill:var(--color-focused-850);"
+    },
+    {
+      "class": "fill-color:focused-900",
+      "css": "fill:var(--color-focused-900);"
+    },
+    {
+      "class": "fill-color:focused-950",
+      "css": "fill:var(--color-focused-950);"
+    },
+    {
       "class": "fill-color:success-100",
       "css": "fill:var(--color-success-100);"
     },
@@ -1775,54 +1823,6 @@
     {
       "class": "fill-color:general-950",
       "css": "fill:var(--color-general-950);"
-    },
-    {
-      "class": "fill-color:focused-100",
-      "css": "fill:var(--color-focused-100);"
-    },
-    {
-      "class": "fill-color:focused-150",
-      "css": "fill:var(--color-focused-150);"
-    },
-    {
-      "class": "fill-color:focused-200",
-      "css": "fill:var(--color-focused-200);"
-    },
-    {
-      "class": "fill-color:focused-300",
-      "css": "fill:var(--color-focused-300);"
-    },
-    {
-      "class": "fill-color:focused-400",
-      "css": "fill:var(--color-focused-400);"
-    },
-    {
-      "class": "fill-color:focused-500",
-      "css": "fill:var(--color-focused-500);"
-    },
-    {
-      "class": "fill-color:focused-600",
-      "css": "fill:var(--color-focused-600);"
-    },
-    {
-      "class": "fill-color:focused-700",
-      "css": "fill:var(--color-focused-700);"
-    },
-    {
-      "class": "fill-color:focused-800",
-      "css": "fill:var(--color-focused-800);"
-    },
-    {
-      "class": "fill-color:focused-850",
-      "css": "fill:var(--color-focused-850);"
-    },
-    {
-      "class": "fill-color:focused-900",
-      "css": "fill:var(--color-focused-900);"
-    },
-    {
-      "class": "fill-color:focused-950",
-      "css": "fill:var(--color-focused-950);"
     },
     {
       "class": "fill-color:transparent",
@@ -3555,6 +3555,54 @@
       "css": "stroke:var(--color-neutral-950);"
     },
     {
+      "class": "stroke-color:focused-100",
+      "css": "stroke:var(--color-focused-100);"
+    },
+    {
+      "class": "stroke-color:focused-150",
+      "css": "stroke:var(--color-focused-150);"
+    },
+    {
+      "class": "stroke-color:focused-200",
+      "css": "stroke:var(--color-focused-200);"
+    },
+    {
+      "class": "stroke-color:focused-300",
+      "css": "stroke:var(--color-focused-300);"
+    },
+    {
+      "class": "stroke-color:focused-400",
+      "css": "stroke:var(--color-focused-400);"
+    },
+    {
+      "class": "stroke-color:focused-500",
+      "css": "stroke:var(--color-focused-500);"
+    },
+    {
+      "class": "stroke-color:focused-600",
+      "css": "stroke:var(--color-focused-600);"
+    },
+    {
+      "class": "stroke-color:focused-700",
+      "css": "stroke:var(--color-focused-700);"
+    },
+    {
+      "class": "stroke-color:focused-800",
+      "css": "stroke:var(--color-focused-800);"
+    },
+    {
+      "class": "stroke-color:focused-850",
+      "css": "stroke:var(--color-focused-850);"
+    },
+    {
+      "class": "stroke-color:focused-900",
+      "css": "stroke:var(--color-focused-900);"
+    },
+    {
+      "class": "stroke-color:focused-950",
+      "css": "stroke:var(--color-focused-950);"
+    },
+    {
       "class": "stroke-color:success-100",
       "css": "stroke:var(--color-success-100);"
     },
@@ -3745,54 +3793,6 @@
     {
       "class": "stroke-color:general-950",
       "css": "stroke:var(--color-general-950);"
-    },
-    {
-      "class": "stroke-color:focused-100",
-      "css": "stroke:var(--color-focused-100);"
-    },
-    {
-      "class": "stroke-color:focused-150",
-      "css": "stroke:var(--color-focused-150);"
-    },
-    {
-      "class": "stroke-color:focused-200",
-      "css": "stroke:var(--color-focused-200);"
-    },
-    {
-      "class": "stroke-color:focused-300",
-      "css": "stroke:var(--color-focused-300);"
-    },
-    {
-      "class": "stroke-color:focused-400",
-      "css": "stroke:var(--color-focused-400);"
-    },
-    {
-      "class": "stroke-color:focused-500",
-      "css": "stroke:var(--color-focused-500);"
-    },
-    {
-      "class": "stroke-color:focused-600",
-      "css": "stroke:var(--color-focused-600);"
-    },
-    {
-      "class": "stroke-color:focused-700",
-      "css": "stroke:var(--color-focused-700);"
-    },
-    {
-      "class": "stroke-color:focused-800",
-      "css": "stroke:var(--color-focused-800);"
-    },
-    {
-      "class": "stroke-color:focused-850",
-      "css": "stroke:var(--color-focused-850);"
-    },
-    {
-      "class": "stroke-color:focused-900",
-      "css": "stroke:var(--color-focused-900);"
-    },
-    {
-      "class": "stroke-color:focused-950",
-      "css": "stroke:var(--color-focused-950);"
     },
     {
       "class": "stroke-color:transparent",

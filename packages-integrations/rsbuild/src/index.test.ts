@@ -54,7 +54,7 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
     const out = text(await run('@presets "standard"; @focused "blue"; @teacss;', join(import.meta.dir, "index.css")));
     expect(out).not.toContain("@focused");
     expect(out).toContain("--color-focused-900:var(--color-blue-900)");
-    expect(out).toContain("--color-focused-900:var(--color-gray-900)");
+    expect(out).toContain("--color-focused-900:var(--color-neutral-900)");
   });
 
   it("keeps on-demand apply dependencies in entry and later CSS modules", async () => {

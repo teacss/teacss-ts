@@ -131,7 +131,7 @@ For role/mode regions, run
 `bun packages-presets/preset-standard/tests/theme-browser.ts`. Check full,
 on-demand, default aliases, both ways of disabling preflight, literal names, and
 the optimized routes printed by the server. These cover root fallback, region
-creation/removal, parent moves, seven independent roles, aliases, custom/default modes,
+creation/removal, parent moves, seven selectable roles, aliases, custom/default modes,
 variable prefixes, declaration points, and independence from third-party
 `data-theme`, `data-mode`, `data-group`, and `data-peer` attributes. The optimized
 routes use the same LightningCSS version as the build adapters.
@@ -145,6 +145,8 @@ role selections, combined markers, declaration points and dynamic focused outlin
 `/contrast` checks 54
 light/dark semantic pairs using browser-resolved sRGB luminance (4.5:1 text,
 3:1 control boundaries and focus indicators); inspect `window.regionResult` in all three engines.
+The `/focused-default-*` routes check neutral fallback and explicit focus selections
+in both modes, with Standard/Official and full/on-demand optimized layered CSS.
 
 For Standard property composition, run
 `bun packages-presets/preset-standard/tests/rules-browser.ts`. Visit all printed

@@ -1,4 +1,5 @@
 import { designColors } from "../../../packages-presets/preset-official/src/design";
+import { COLOR_ROLES } from "../../../packages-presets/preset-standard/src/themes/roles";
 
 export interface DesignToken {
   name: string;
@@ -23,10 +24,10 @@ const uses: Record<string, string> = {
 };
 
 /** Names and values come directly from the owning preset. */
-export const designTokenGroups: DesignTokenGroup[] = ["primary", "neutral", "global", "status", "focused"].map((title) => ({
+export const designTokenGroups: DesignTokenGroup[] = [...COLOR_ROLES, "global"].map((title) => ({
   title,
   tokens: Object.entries(designColors)
-    .filter(([name]) => (title === "global" ? ["background", "foreground", "border", "backdrop"].includes(name) : title === "status" ? /^(general|success|warning|failure)(-|$)/.test(name) : name === title || name.startsWith(`${title}-`)))
+    .filter(([name]) => (title === "global" ? ["background", "foreground", "border", "backdrop"].includes(name) : name === title || name.startsWith(`${title}-`)))
     .map(([name, value]) => ({
       name: `color-${name}`,
       value,

@@ -68,7 +68,7 @@ it("consumes focused configuration and emits selected focus palettes", async () 
   const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process(entry, { from: join(dir, "index.css") });
   expect(result.css).not.toContain("@focused");
   expect(result.css).toContain("--color-focused-900:var(--color-blue-900)");
-  expect(result.css).toContain("--color-focused-900:var(--color-gray-900)");
+  expect(result.css).toContain("--color-focused-900:var(--color-neutral-900)");
 });
 
 it("accumulates emitted layers across multiple @teacss at-rules", async () => {
