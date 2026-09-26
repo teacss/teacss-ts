@@ -1,5 +1,9 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, it, setDefaultTimeout } from "bun:test";
 import { runGate, runGateCommand, TEST_GATE_COMMANDS } from "./test-runner.mjs";
+
+// These tests spawn real processes while the full suite runs in parallel.
+setDefaultTimeout(20_000);
+const javascriptRuntime = process.execPath;
 
 describe("test-runner gate", () => {
   it("declares every serial check from the previous test script plus the parallel suite", () => {
@@ -13,13 +17,13 @@ describe("test-runner gate", () => {
   });
 
   it("captures a passing command with its buffered output", async () => {
-    const result = await runGateCommand({ name: "ok", command: ["node", "-e", "console.log('fine')"] });
+    const result = await runGateCommand({ name: "ok", command: [javascriptRuntime, "-e", "console.log('fine')"] });
     expect(result.exitCode).toEqual(0);
     expect(result.output).toContain("fine");
   });
 
   it("captures a failing command's exit code and stderr", async () => {
-    const result = await runGateCommand({ name: "bad", command: ["node", "-e", "console.error('broken'); process.exit(3)"] });
+    const result = await runGateCommand({ name: "bad", command: [javascriptRuntime, "-e", "console.error('broken'); process.exit(3)"] });
     expect(result.exitCode).toEqual(3);
     expect(result.output).toContain("broken");
   });
@@ -34,9 +38,9 @@ describe("test-runner gate", () => {
     const lines = [];
     const exitCode = await runGate(
       [
-        { name: "pass", command: ["node", "-e", "process.exit(0)"] },
-        { name: "fail", command: ["node", "-e", "console.error('detail'); process.exit(1)"] },
-        { name: "also-pass", command: ["node", "-e", "process.exit(0)"] },
+        { name: "pass", command: [javascriptRuntime, "-e", "process.exit(0)"] },
+        { name: "fail", command: [javascriptRuntime, "-e", "console.error('detail'); process.exit(1)"] },
+        { name: "also-pass", command: [javascriptRuntime, "-e", "process.exit(0)"] },
       ],
       [],
       (line) => lines.push(line),
@@ -54,8 +58,8 @@ describe("test-runner gate", () => {
     const lines = [];
     const exitCode = await runGate(
       [
-        { name: "one", command: ["node", "-e", "console.log('quiet')"] },
-        { name: "two", command: ["node", "-e", "process.exit(0)"] },
+        { name: "one", command: [javascriptRuntime, "-e", "console.log('quiet')"] },
+        { name: "two", command: [javascriptRuntime, "-e", "process.exit(0)"] },
       ],
       [],
       (line) => lines.push(line),
@@ -72,8 +76,8 @@ describe("test-runner gate", () => {
     const lines = [];
     const exitCode = await runGate(
       [
-        { name: "fixed", command: ["node", "-e", "console.error(JSON.stringify(process.argv.slice(1))); process.exit(1)"] },
-        { name: "forwarded", command: ["node", "-e", "console.error(JSON.stringify(process.argv.slice(1))); process.exit(1)", "--base"], forwardArguments: true },
+        { name: "fixed", command: [javascriptRuntime, "-e", "console.error(JSON.stringify(process.argv.slice(1))); process.exit(1)", "--"] },
+        { name: "forwarded", command: [javascriptRuntime, "-e", "console.error(JSON.stringify(process.argv.slice(1))); process.exit(1)", "--", "--base"], forwardArguments: true },
       ],
       ["--extra"],
       (line) => lines.push(line),
