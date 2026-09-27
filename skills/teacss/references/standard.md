@@ -46,22 +46,41 @@ Where supported, CSS-wide keywords are `inherit`, `initial`, `revert`,
 
 ## Directions
 
-| Suffix | Axis or edge |
+The table describes the currently implemented direction suffixes. Check the
+property reference before using a suffix; not every family supports every axis
+or edge.
+
+| Suffix | Fixed axis or edge |
 | --- | --- |
 | `x`, `y` | physical horizontal, vertical |
 | `a`, `c` | logical inline, block |
-| `s`, `e` | inline start, end |
-| `u`, `n` | block start, end |
-| `t`, `r`, `b`, `l` | physical edges |
+| `s` | `inline-start` |
+| `e` | `inline-end` |
+| `u` | `block-start` |
+| `n` | `block-end` |
+| `t`, `r`, `b`, `l` | physical top, right, bottom, left |
+
+**The four logical edge mappings are fixed pairs across property families.**
+`s/e` always select the inline axis; `u/n` always select the block axis.
+They do not mean generic start/end on a surrounding or inferred axis. Do not
+reinterpret `u/n` as physical top/bottom or replace these suffixes with
+`is/ie/bs/be`. Direction and writing mode change the physical edge a logical
+property maps to, not the suffix's meaning.
 
 ```txt
-p-x:4 p-a:4 m-n:2 i-t:0 scroll-m-s:4
-border-u-color:neutral-500
+p-s:4 p-e:2 p-u:3 p-n:1
+m-s:auto i-e:0 scroll-m-u:4 border-n-width:1
 ```
+
+The four padding tokens target `padding-inline-start`, `padding-inline-end`,
+`padding-block-start`, and `padding-block-end`, respectively. Use logical
+properties for text-flow layout and physical properties for fixed geometry.
+For axes, current examples include `p-x:4 p-a:4`; an unimplemented naming
+proposal is not an accepted utility.
 
 Compact physical aliases such as `pt:` and `mt:` are not Standard utilities.
 Logical corners use `ss`, `se`, `es`, and `ee` where the focused property
-supports them.
+supports them; corner pairs are distinct from the fixed single-edge suffixes.
 
 ## Colors
 
@@ -78,7 +97,7 @@ Use these seven roles directly in component classes:
 | `focused` | Keyboard/operation focus | resolved `neutral` |
 | `success` | Successful state | `jade` |
 | `warning` | Warning state | `amber` |
-| `failure` | Error or destructive state | `red` |
+| `failure` | Error and destructive state | `red` |
 | `general` | Informational state (instead of `info`) | `blue` |
 
 Every role has the same 12 steps. Write `<role>-<step>`; a `/50` suffix means
@@ -86,7 +105,7 @@ Every role has the same 12 steps. Write `<role>-<step>`; a `/50` suffix means
 
 ```txt
 bg-color:primary-200
-text-color:neutral-950
+text-color:primary-950
 border-color:neutral-600/50
 ```
 
@@ -194,11 +213,11 @@ zero-width solid borders. Utilities override its ordinary declarations.
 - Native appearance, focus, disabled state, and disclosure behavior remain.
   Audio without controls stays hidden.
 - `[hidden]` uses `display:none!important`; case-insensitive `until-found` uses
-  `display:revert!important` to restore native tag display. Remove `hidden` to
-  show an element: ordinary display utilities, component CSS and inline styles
-  cannot reveal it. Explicit `!important` declarations follow the cascade.
-  For discoverable content, use `<section hidden="until-found">…</section>` or
-  a `div`; discovery depends on the tag and browser.
+  `display:revert!important`. Remove `hidden` to show an element: ordinary display
+  utilities, component CSS and inline styles cannot reveal it. Explicit
+  `!important` declarations follow the cascade. For discoverable content, use
+  `<section hidden="until-found">…</section>` or a `div`; discovery depends on the
+  tag and browser.
 
 Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
