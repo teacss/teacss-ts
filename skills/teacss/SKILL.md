@@ -18,6 +18,7 @@ the property reference; accepted values are prefix-specific.
 - Write `property:value` with suffix conditions: `m-t:-2`, `p:4!@hover@md`.
   Conditions compose as ordered AND operations. Bare names belong only to
   registered shortcuts; Standard supplies none.
+- Default to logical properties for text-flow layout; use physical properties for fixed geometry.
 - Keep complete tokens visible to scanning. Use `@safelist` for dynamic
   candidates, `[CSS_value]` for arbitrary values, and `$name|fallback` for
   variables where the prefix supports them.
