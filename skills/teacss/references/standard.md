@@ -5,8 +5,8 @@ Find exact accepted values in the [property index](properties/index.md).
 
 ## Values
 
-Each prefix accepts its own combination of names, numbers, lengths, fractions,
-arbitrary CSS, variables, and CSS-wide keywords; see [value syntax](syntax.md#tokens-and-values).
+Accepted names, numbers, lengths, fractions, arbitrary CSS, variables, and globals
+vary by prefix; see [value syntax](syntax.md#tokens-and-values).
 
 Numeric spacing scales `--spacing`: `p:4` emits `calc(var(--spacing) * 4)`.
 Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
@@ -46,9 +46,8 @@ Where supported, CSS-wide keywords are `inherit`, `initial`, `revert`,
 
 ## Directions
 
-The table describes the currently implemented direction suffixes. Check the
-property reference before using a suffix; not every family supports every axis
-or edge.
+Default to logical properties for text-flow layout and physical properties for
+fixed geometry. Use only suffixes listed in the property's reference.
 
 | Suffix | Fixed axis or edge |
 | --- | --- |
@@ -60,35 +59,24 @@ or edge.
 | `n` | `block-end` |
 | `t`, `r`, `b`, `l` | physical top, right, bottom, left |
 
-**The four logical edge mappings are fixed pairs across property families.**
-`s/e` always select the inline axis; `u/n` always select the block axis.
-They do not mean generic start/end on a surrounding or inferred axis. Do not
-reinterpret `u/n` as physical top/bottom or replace these suffixes with
-`is/ie/bs/be`. Direction and writing mode change the physical edge a logical
-property maps to, not the suffix's meaning.
+Logical edge pairs are fixed across properties: never reinterpret them by axis
+or as physical directions, or replace them with `is/ie/bs/be`. Writing mode and
+direction change the mapped physical edge, not the suffix meaning.
 
 ```txt
 p-s:4 p-e:2 p-u:3 p-n:1
 m-s:auto i-e:0 scroll-m-u:4 border-n-width:1
+p-x:4 p-a:4
 ```
 
-The four padding tokens target `padding-inline-start`, `padding-inline-end`,
-`padding-block-start`, and `padding-block-end`, respectively. Use logical
-properties for text-flow layout and physical properties for fixed geometry.
-For axes, current examples include `p-x:4 p-a:4`; an unimplemented naming
-proposal is not an accepted utility.
-
 Compact physical aliases such as `pt:` and `mt:` are not Standard utilities.
-Logical corners use `ss`, `se`, `es`, and `ee` where the focused property
-supports them; corner pairs are distinct from the fixed single-edge suffixes.
+Logical corners use distinct pairs `ss`, `se`, `es`, `ee` where supported.
 
 ## Colors
 
-Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
-
 ### Semantic roles and custom palettes
 
-Use these seven roles directly in component classes:
+Use these roles directly in components:
 
 | Role | Purpose | Default palette |
 | --- | --- | --- |
@@ -100,8 +88,7 @@ Use these seven roles directly in component classes:
 | `failure` | Error or destructive state | `red` |
 | `general` | Informational state (instead of `info`) | `blue` |
 
-Every role has the same 12 steps. Write `<role>-<step>`; a `/50` suffix means
-50% opacity (no brackets):
+Write `<role>-<step>`; `/50` means 50% opacity (no brackets):
 
 ```txt
 bg-color:primary-200
@@ -109,11 +96,9 @@ text-color:neutral-950
 border-color:neutral-600/50
 ```
 
-**Component convention:** no additional background, hover, or foreground aliases;
-no component color tokens, fixed literal colors, or physical palette names.
-Neither Standard nor Official supplies those aliases. Keep palette selection in
-the CSS entry and switch root attributes as shown in
-[setup](setup.md#role-palettes-and-mode-regions).
+**Component convention:** use roles and steps; no background/hover/foreground
+aliases, component color tokens, literals, or physical palettes. Select palettes
+and switch root attributes through [setup](setup.md#role-palettes-and-mode-regions).
 `transparent` and `current` retain their CSS meaning.
 `focused` selects a color; use `@focus-visible` or `@focus` to select the state.
 
@@ -127,22 +112,14 @@ the CSS entry and switch root attributes as shown in
 | `800`, `850` | solid and hovered solid backgrounds |
 | `900`, `950` | low- and high-contrast text |
 
-Use the number for purpose and a suffix for state:
-
-```txt
-bg-color:neutral-100 text-color:neutral-950
-bg-color:primary-200 bg-color:primary-300@hover bg-color:primary-400@active text-color:primary-950
-```
-
-Prefer `200` backgrounds with `950` text for reusable controls. Check contrast
-for each enabled palette and mode, especially solid `800`/`850` fills; fixed white
-is not a universal foreground. Inverted `900`/`100` pairs also need checking.
+Prefer `200` backgrounds with `950` text for controls. Check contrast in every
+palette/mode, especially `800`/`850` fills and inverted `900`/`100` pairs;
+white does not suit every fill.
 
 ### Dark mode
 
-Keep the same step numbers: `100` remains a page surface and `950` body text.
-Palette values change with the mode. Do not invert numbers or add separate dark
-color classes merely to switch modes.
+Palette values change with mode; keep steps unchanged (`100` surface, `950`
+text). Do not invert steps or add dark color classes to switch modes.
 
 ### Choosing a family
 
@@ -160,29 +137,24 @@ yellow respectively. `primary` can also use gray, as its default does.
 
 ### Customization and accepted values
 
-The engine supports physical colors, custom palettes, literal CSS and variables;
-this capability does not change the component convention above. In central
-configuration, register palette steps with `@custom` and mode overrides with
-`@custom dark`. For example, a partial custom palette can define:
+The engine also accepts physical colors, custom palettes, literal CSS and
+variables. Register custom steps and mode overrides centrally:
 
 ```css
 @custom { --color-brand-500: #0f766e; }
 @custom dark { --color-brand-500: #2dd4bf; }
 ```
 
-It makes `bg-color:brand-500` emit `var(--color-brand-500)`. To select `brand`
-through a role directive, define **all 12 base steps** and list it in that directive.
-Partial palettes are not selectable. Component classes continue to use the role.
+`bg-color:brand-500` emits `var(--color-brand-500)`. Role directives require
+**all 12 base steps**; partial palettes cannot be selected. Components use roles.
 
-Unregistered families, missing steps, bare roles (`bg-color:primary`), absent
-aliases (`bg-color:background`), and non-colors (`bg-color:10px`) emit nothing.
-Explicit `$name` variables work when supplied by application CSS. Variable
-fallbacks are literal CSS: `$brand|#0f766e` is valid; `$brand|red-500` emits the
-invalid `var(--brand, red-500)`. Literal colors do not switch with the theme.
+Unknown families/steps, bare roles (`bg-color:primary`), absent aliases
+(`bg-color:background`), and non-colors (`bg-color:10px`) emit nothing.
+Supply `$name` in application CSS. Fallbacks are literal CSS: `$brand|#0f766e`
+works; `$brand|red-500` emits invalid `var(--brand, red-500)`.
+Literal colors do not switch with the theme.
 
 ## Explicit activators
-
-These switches activate composed behavior:
 
 | Token | Behavior |
 | --- | --- |
@@ -202,22 +174,21 @@ Mode conditions use each final styled child's region.
 
 ## Preflight
 
-The low-specificity reset gives elements border-box sizing, zero spacing, and
-zero-width solid borders. Utilities override its ordinary declarations.
+The low-specificity reset supplies border-box sizing, zero spacing, and zero-width
+solid borders. Utilities override ordinary reset declarations.
 
 - Headings inherit size/weight, links inherit color/decoration, and lists lose
   markers. Use Official's `prose` for long-form content. Marker-free lists need
   `role="list"` for Safari/VoiceOver.
-- Media is block; images/videos fit. Typography, tables, rules, and form-control
-  text are normalized. Fieldsets can shrink; size their children separately.
+- Media is block; images/videos fit. Typography, tables, rules, and control text
+  are normalized. Fieldsets can shrink; size their children separately.
 - Native appearance, focus, disabled state, and disclosure behavior remain.
   Audio without controls stays hidden.
 - `[hidden]` uses `display:none!important`; case-insensitive `until-found` uses
-  `display:revert!important` to restore native tag display. Remove `hidden` to
-  show an element: ordinary display utilities, component CSS and inline styles
-  cannot reveal it. Explicit `!important` declarations follow the cascade.
+  `display:revert!important`. Remove `hidden` to reveal an element with ordinary
+  display styles; explicit `!important` follows the cascade.
   For discoverable content, use `<section hidden="until-found">…</section>` or
-  a `div`; discovery depends on the tag and browser.
+  a `div`; support depends on the tag and browser.
 
 Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
@@ -266,26 +237,23 @@ See [composition](composition.md) for gradients, shadows, filters, and transform
 
 These valid tokens can differ from familiar conventions:
 
-- `scale:1.05` means `1.05%`, not a 1.05 factor. Scale values are
-  percentages: write `scale:105`.
-- `line-height:6` is the unitless CSS multiplier `6`, not a spacing step.
-  Write `line-height:1.5`, `line-height:4x`, or a length such as
-  `line-height:1.5rem`.
+- `scale:1.05` means `1.05%`; write `scale:105` for a 1.05 factor.
+- `line-height:6` is a multiplier, not spacing. Use `line-height:1.5`,
+  `line-height:4x`, or `line-height:1.5rem`.
 - `@sm` starts at `768px`; `@md` starts at `1024px`. Use `@min-[768px]` when
   translating an exact viewport threshold.
-- Color steps are the closed set `100 150 200 300 400 500 600 700 800 850
-  900 950`; `gray-50`, `red-250`, and other Tailwind steps do not match.
-- `full` is not a TeaCSS value; `w:full`, `rd:full`, and `transition:full`
-  match nothing. Write `w:100%`, `rd:100%`, or
+- Color steps are `100 150 200 300 400 500 600 700 800 850 900 950`;
+  `gray-50`, `red-250`, and other steps do not match.
+- `w:full`, `rd:full`, and `transition:full` do not match; replace them
+  with `w:100%`, `rd:100%`, or
   `transition-property:all transition-timing:ease transition-duration:150`.
-- A fraction is always a containing-block percentage, never a spacing
-  multiplier — `m:1/2` and `w:1/2` are both `50%`. Length-only properties
-  such as `scroll-m:` reject fractions.
+- Fractions are containing-block percentages: `m:1/2` and `w:1/2` mean `50%`.
+  Length-only properties such as `scroll-m:` reject fractions.
 
 ## Constant tables
 
-Import Standard constants directly from `@teacss/preset-standard/constants` in
-application code. The `teacss` root also exports them for development tools:
+Import application constants from `@teacss/preset-standard/constants`.
+The `teacss` root re-exports them for development tools:
 
 ```ts
 import { breakpointKeywords, primaryColors } from "@teacss/preset-standard/constants";

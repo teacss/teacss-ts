@@ -19,10 +19,8 @@ the property reference; accepted values are prefix-specific.
   Conditions compose as ordered AND operations. Bare names belong only to
   registered shortcuts; Standard supplies none.
 - Default to logical properties for text-flow layout; use physical properties for fixed geometry.
-  Logical edges are fixed pairs: `s = inline-start`, `e = inline-end`,
-  `u = block-start`, `n = block-end`. Never reinterpret them by axis or as
-  physical top/right/bottom/left, or substitute `is/ie/bs/be`. Use only suffixes
-  supported by the property; see [directions](references/standard.md#directions).
+  Keep `s/e/u/n` fixed to `inline-start/inline-end/block-start/block-end`.
+  Use only supported suffixes; see Standard below.
 - Keep complete tokens visible to scanning. Use `@safelist` for dynamic
   candidates, `[CSS_value]` for arbitrary values, and `$name|fallback` for
   variables where the prefix supports them.
@@ -57,7 +55,7 @@ unrelated classes are ignored. `cn` resolves conflicts without validating CSS.
 | Install, CSS entry, palette selection, region inheritance | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |
-| Seven color roles, palette steps, scales, preflight, Tailwind translation | [Standard](references/standard.md) |
+| Directions, color roles, scales, preflight, Tailwind translation | [Standard](references/standard.md) |
 | Exact prefix or accepted value | Search the [property index](references/properties/index.md), then read its page |
 | Gradients, filters, shadows, transforms, animation, SVG | [Composition](references/composition.md) |
 | `cn`, `recipe`, variants, types, extension | [Classes](references/classes.md) |
