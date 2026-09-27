@@ -2,6 +2,8 @@
 
 Use the project's interaction model and existing TeaCSS tokens. See
 [Standard scales](standard.md#values) and [component patterns](patterns.md).
+Use the installed version's supported names. When applying an approved breaking
+rename, update owned call sites rather than restoring removed names with aliases.
 
 ## Color
 
@@ -66,6 +68,10 @@ rows: `d:grid grid-columns:[repeat(auto-fit,_minmax(min(100%,16rem),_1fr))] gap:
   `container-type:inline-size` on an ancestor and use `@container-md` on children.
 - Logical edges (`p-s:4`, `m-s:auto`, `i-s:0`) follow text flow; physical
   edges (`p-l:4`) hold geometry. Mirror icons with `scale-x:-100@rtl`.
+  The suffixes are fixed pairs: `s = inline-start`, `e = inline-end`,
+  `u = block-start`, `n = block-end`. Never reinterpret them by an inferred
+  axis or as physical top/bottom, or replace them with `is/ie/bs/be`.
+  Use only suffixes the property supports; see [directions](standard.md#directions).
 - `pos:sticky i-u:0 z-index:10` creates a sticky region; use a small set of
   z-index levels. Bare position keywords are not utilities.
 - Scroll panes need `overflow-y:auto` and `min-h:0` inside flex;
