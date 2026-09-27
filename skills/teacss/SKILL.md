@@ -19,6 +19,10 @@ the property reference; accepted values are prefix-specific.
   Conditions compose as ordered AND operations. Bare names belong only to
   registered shortcuts; Standard supplies none.
 - Default to logical properties for text-flow layout; use physical properties for fixed geometry.
+  Logical edges are fixed pairs: `s = inline-start`, `e = inline-end`,
+  `u = block-start`, `n = block-end`. Never reinterpret them by axis or as
+  physical top/right/bottom/left, or substitute `is/ie/bs/be`. Use only suffixes
+  supported by the property; see [directions](references/standard.md#directions).
 - Keep complete tokens visible to scanning. Use `@safelist` for dynamic
   candidates, `[CSS_value]` for arbitrary values, and `$name|fallback` for
   variables where the prefix supports them.
