@@ -97,7 +97,7 @@ Use these seven roles directly in component classes:
 | `focused` | Keyboard/operation focus | resolved `neutral` |
 | `success` | Successful state | `jade` |
 | `warning` | Warning state | `amber` |
-| `failure` | Error and destructive state | `red` |
+| `failure` | Error or destructive state | `red` |
 | `general` | Informational state (instead of `info`) | `blue` |
 
 Every role has the same 12 steps. Write `<role>-<step>`; a `/50` suffix means
@@ -105,7 +105,7 @@ Every role has the same 12 steps. Write `<role>-<step>`; a `/50` suffix means
 
 ```txt
 bg-color:primary-200
-text-color:primary-950
+text-color:neutral-950
 border-color:neutral-600/50
 ```
 
@@ -213,11 +213,11 @@ zero-width solid borders. Utilities override its ordinary declarations.
 - Native appearance, focus, disabled state, and disclosure behavior remain.
   Audio without controls stays hidden.
 - `[hidden]` uses `display:none!important`; case-insensitive `until-found` uses
-  `display:revert!important`. Remove `hidden` to show an element: ordinary display
-  utilities, component CSS and inline styles cannot reveal it. Explicit
-  `!important` declarations follow the cascade. For discoverable content, use
-  `<section hidden="until-found">…</section>` or a `div`; discovery depends on the
-  tag and browser.
+  `display:revert!important` to restore native tag display. Remove `hidden` to
+  show an element: ordinary display utilities, component CSS and inline styles
+  cannot reveal it. Explicit `!important` declarations follow the cascade.
+  For discoverable content, use `<section hidden="until-found">…</section>` or
+  a `div`; discovery depends on the tag and browser.
 
 Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
