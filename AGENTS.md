@@ -13,6 +13,12 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
 
 - Use colon syntax and suffix conditions (`p:4@hover`), never `p-4` or
   `hover:p:4`. Verify names and values before using them.
+- Logical edge suffixes are fixed pairs: `s = inline-start`,
+  `e = inline-end`, `u = block-start`, `n = block-end`. Never reinterpret
+  them by axis or as physical directions, or replace them with `is/ie/bs/be`.
+  Apply this mapping consistently wherever an existing property supports
+  logical edges; do not invent unsupported suffixes. Prefer logical properties
+  for text-flow layout and physical properties for fixed geometry.
 - Reserve bare names for registered shortcuts; ordinary rules require a
   top-level `property:value` declaration.
 - Standard owns no shortcuts. Define compositions via application `@shortcut`
