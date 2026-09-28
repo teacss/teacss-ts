@@ -116,17 +116,17 @@ Structured records such as `--animation-*` report an unknown namespace.
 Declare keyframes in CSS.
 
 Mode blocks are color-only; non-color declarations silently emit nothing.
-`data-css-mode="dark"` selects dark variables and `@dark` conditions.
+`data-css-scheme="dark"` selects dark variables and `@dark` conditions.
 `@os-dark` follows the operating-system preference independently.
 
-### Role palettes and mode regions
+### Global role palettes and color scheme
 
-Use the [seven roles and steps](standard.md#colors) for component colors.
-CSS lists enable selectable physical palettes without changing defaults:
+CSS lists are the only candidate-registration interface for the
+[seven roles](standard.md#colors):
 
 ```css
 @presets "standard,icons,official";
-@primary "gray,gold,red,blue";
+@primary "gray,red,blue";
 @neutral "sage,slate";
 @focused "gray,blue";
 @success "jade,green";
@@ -136,56 +136,41 @@ CSS lists enable selectable physical palettes without changing defaults:
 @teacss;
 ```
 
-Repeated/imported lists union and sort, without DOM scanning. Names must be
-lowercase kebab-case physical palettes with all 12 base steps; direct/transitive
-role references in any mode are invalid.
-
-Programmatic `theme.rolePalettes` has seven optional arrays: later arrays replace
-per role; `[]` clears choices. It is global configuration, not a scale/mode field.
+Lists union and sort without changing defaults; remove a role's lists to clear
+its choices. Only built-in physical names qualify. Their effective 12 steps must
+not reference roles, directly or transitively, including modes and fallbacks.
+`@custom`/`theme.colors` can override values; custom names remain utility-only.
+Programmatic consumers use `resolveEntryConfig()`; no public candidate array exists.
 
 ```html
-<html data-css-primary="gray" data-css-neutral="sage" data-css-mode="dark">
-  <body>
-    <section data-css-primary="red" data-css-mode="light">
-      <p>Red / sage / light</p>
-      <article data-css-neutral="slate">Gray / slate / dark</article>
-    </section>
-  </body>
+<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+  <body><p class="text-color:primary-900">Global blue / slate / dark</p></body>
 </html>
 ```
 
-Any `data-css-<role>`, `data-css-mode` or mode alias starts a region.
-Resolve each role and mode independently:
+Only html selects colors; descendant markers are ignored. Missing, empty, unknown
+or undeclared roles restore configured defaults. Focused follows global neutral
+unless a valid focused selection or explicit default override replaces it.
+Registered choices switch without regeneration.
 
-1. Its own attribute, if present.
-2. Otherwise the root `<html>` attribute.
-3. Otherwise the configured default.
+`@dark`/`@light` test html for every target. Neither matches without valid explicit
+mode; `defaultMode` names the base table. `modeSelectors: { dark: ".night", light:
+".day" }` adds html aliases; none are implicit. Canonical `data-css-scheme` wins
+even when invalid; conflicting aliases activate neither condition. Mode names
+preserve case, spaces and punctuation; empty names, NUL and unpaired surrogates
+are invalid. OS conditions are independent.
 
-Skip intermediate regions; plain descendants inherit. Above, the paragraph
-inherits red/sage/light; the article starts a region resolving gray/slate/dark.
-Empty, unknown, or undeclared values select the default and block root fallback;
-removing the last marker rejoins the enclosing region.
+`preflightRoot` explicitly repeats global values at configured selectors, always
+using html selections. Whole themes, role scheme blocks and `data-css-theme`
+are unsupported.
 
-`focused` defaults to resolved `neutral`, step for step. Valid own/root focused
-selection chooses an independent palette; `@focused` only enables choices.
-An invalid own value blocks root selection and returns to local neutral.
-Application `@custom` overrides take precedence in the base mapping.
+### Scale default spacing
 
-Switch root `data-css-<role>` attributes to change site colors; local selections
-remain local. Listed choices need no CSS regeneration. `data-css-theme` has no
-TeaCSS meaning.
-
-`@dark` / `@light` test the final target's region; pseudo-elements use their host.
-Neither matches without explicit mode. `defaultMode` names the base palette;
-`@os-dark` / `@os-light` query the operating system independently.
-`modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit attributes
-win, both aliases select neutral mode, and no aliases exist by default. Every
-alias match starts a region, so `.night *` marks every descendant. Programmatic
-mode names retain case, spaces and punctuation; empty names, NUL and unpaired
-surrogates are invalid.
-
-Use global `@custom` for non-color scales; palette selection and `@custom dark`
-change colors only. Whole themes (`@custom theme ...`, `theme.themes`) are unsupported.
+Set `$scaling:0.5@sm` on html to halve default distances at `sm` (default 768px).
+The chain is `--scaling → --spacing → 1x…9x`, with fallback multiplier 1.
+Root `--spacing` replaces the base formula; custom named values remain final.
+Descendant-only multiplier changes do not recompute inherited root values.
+See [scales and overrides](standard.md#values).
 
 ### Root language
 

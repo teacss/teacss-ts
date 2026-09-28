@@ -74,7 +74,7 @@ literal group left in DOM class text cannot match them.
 
 `@lang-<tag>` compares the complete root `<html lang>` value, ignoring ASCII
 case without trimming. `zh`, `zh-CN` and `zh-Hans` are independent; local `lang`
-attributes and color regions do not affect matching. `@!lang-zh` also matches a
+attributes and color selections do not affect matching. `@!lang-zh` also matches a
 missing or empty root language. Changing root `lang` needs no regeneration.
 
 Tags are validated for BCP 47 structure, including script, region, variants,
@@ -182,7 +182,7 @@ own content, colors, accessibility, state and JavaScript behavior. Owned parts
 read their direct component; modifiers use descriptive `--` names and logical
 directions. Install the complete preset to retain prose rules.
 
-Official filter uses `data-filter-mode`; `data-css-mode` is reserved for Standard.
+Official filter uses `data-filter-mode`; `data-css-scheme` is reserved for Standard.
 Skeleton radius is independent of sibling position. Avatar image/fallback and
 Progress track/fill inherit their root radius; Avatar groups skip `[hidden]`
 children when overlapping, and Breadcrumb suppresses the final visible item's
@@ -231,57 +231,63 @@ contrast; focus indicators use `focused-900` with explicit outline style/width.
 Selecting a focused palette does not focus an element. State color accompanies
 text or another non-color cue.
 
-### Palette selection and regions
+### Global palette selection and scheme
 
-`@primary "red,blue";` enables `data-css-primary="red"` or `"blue"`; the same
-pattern applies to all seven roles. Lists enable choices, **not new defaults**.
-Repeated CSS lists union and sort; programmatic `theme.rolePalettes` arrays replace
-per role and `[]` clears its choices. Sources need lowercase physical palette
-names, all 12 base steps and no direct/transitive role references in any mode.
-No DOM scanning determines which alternatives are generated.
-
-A role attribute, `data-css-mode` or configured mode alias starts a region.
-Each role and mode resolves independently:
-
-1. Its own attribute, if present.
-2. Root HTML's selection.
-3. Its configured default.
-
-Intermediate regions are skipped. Plain descendants inherit the enclosing
-region. Empty, unknown or undeclared selections choose the default and block root
-fallback. Removing the last marker rejoins the enclosing region.
+`@primary "red,blue";` enables the corresponding html primary selections; the
+same CSS list syntax applies to all seven roles. Lists are the only candidate
+registration interface. Repeated lists union and sort; candidates come from
+Standard's original built-in physical palette catalog, excluding role names.
+Overwriting built-in values preserves their identity. Custom palette names remain
+available to ordinary utilities but cannot be candidates. Effective candidates
+need all 12 steps and cannot reference roles directly or transitively, including
+`preflightBase`, mode values and `var()` fallbacks. Programmatic consumers resolve
+the CSS entry with `resolveEntryConfig()`; no public Theme candidate array exists.
 
 ```html
-<html data-css-primary="gray" data-css-neutral="sage" data-css-mode="dark">
-  <body>
-    <section data-css-primary="red" data-css-mode="light">
-      <p>Red / sage / light</p>
-      <article data-css-neutral="slate">Gray / slate / dark</article>
-    </section>
-  </body>
+<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+  <body><p class="text-color:primary-900">Global blue / slate / dark</p></body>
 </html>
 ```
 
-Focused's default is the region's resolved neutral at every step, even when
-`@focused` declares alternatives. A valid focused selection is independent;
-empty/unknown/undeclared focused values return to neutral. Global custom overrides
-can change the base role mapping.
+Only html selects the seven roles and color scheme. Descendant role/scheme
+attributes and mode aliases have no effect. Missing, empty, unknown or undeclared
+role values use configured defaults. Focused follows final global neutral at
+every step unless a configured default override or valid focused selection
+replaces it. Runtime root selection changes require no regeneration.
 
-Changing root role attributes switches the site's palette without changing
-component classes or regenerating CSS. Explicit local selections remain overrides.
-Palette selection never changes spacing, radius or shadow geometry.
+Canonical `data-css-scheme` on html takes priority over configured `modeSelectors`
+aliases, including when invalid. When canonical is absent, matching html aliases
+select the mode. An invalid present canonical value, conflicting aliases, or no
+canonical/alias selection use the base table and activate neither `@dark` nor `@light`.
+`defaultMode` names that base table; its same-name mode patch is not applied.
+Other known modes overlay their color differences. OS conditions are independent.
+Root dark/light conditions cover all final targets and pseudo-elements with the
+existing fixed additional specificity of `0,1,0`; descendant markers do not change
+this result. No mode aliases are installed by default.
 
-`@dark` / `@light` test the styled target's region; pseudo-elements use their host.
-Without a mode selection neither condition matches. `defaultMode` names the base
-palette; OS conditions remain independent media queries. `modeSelectors` can add
-aliases; explicit attributes win and conflicting aliases select neutral mode.
-`data-css-theme` has no TeaCSS meaning.
+Preflight uses zero-specificity ordinary html selectors: the base variable table
+once, mode differences, then explicit role mappings. Each `(role,candidate)`
+mapping is emitted once, independently of mode count. `preflightRoot` explicitly
+repeats the configured values at additional targets, always using html selections.
+No color scopes, local lookups, role state slots or context invalidation helpers
+are emitted. Existing shadow templates still resolve colors at their consumers.
+On-demand output follows consumed dependencies through every candidate and valid
+mode; disabling preflight leaves root mode conditions usable and variables absent.
 
-Generation uses zero-specificity `@scope` regions with a complete mode map and
-independent role patches, without a mode × palette product. Dependent variables
-rebind at their declaration points. `preflightRoot` adds declaration points, not
-regions. On-demand output follows consumed steps through all configured choices;
-with preflight disabled, context conditions remain usable but variables are absent.
+### Default spacing chain
+
+`--spacing` defaults to `calc(0.25rem * var(--scaling, 1))`. Named steps `1x…9x`
+reference that base using multipliers `1,2,3,4,6,8,10,12,16`; `1x` directly uses
+`var(--spacing)`. Numeric rules keep their existing base-unit expressions.
+`$scaling:0.5@sm` on html halves default distances at the configured breakpoint.
+There is no emitted scaling default, new directive, density attribute or solver.
+
+A root `--spacing` override replaces the default base formula and updates default
+named steps. Explicit named overrides are final values. Fixed lengths, custom
+values without a base reference and other scales do not automatically scale.
+CSS resolves custom-property references where declared; changing only a descendant
+multiplier does not recompute inherited root spacing. Existing declaration points
+and CSS overrides retain their normal semantics.
 
 ### Group and peer
 
@@ -289,7 +295,7 @@ with preflight disabled, context conditions remain usable but variables are abse
 Presence matches anonymous conditions, and whitespace-separated names also match
 named conditions such as `@group-hover/card` or `@peer-checked/field`.
 HTML accepts bare `data-css-group` / `data-css-peer`; JSX uses empty strings.
-These relation markers do not create color regions.
+These relation markers do not select colors or the global scheme.
 
 ## Runtime classes
 

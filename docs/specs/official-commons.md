@@ -521,8 +521,8 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
 - 实现时同步 Official README、Storybook、补全/索引、受影响组件和自包含 Skills，
   更新已实现契约；两个仓库的调用点与各自要求的验证均完成后才能声明迁移完成。
 
-本规格只定义待实现能力与验收要求，不表示源码、调用点或验证已完成。
-提案阶段不提前将目标名称写成已发布的 README/Skill 用法，不修改包版本或发布包。
+TeaCSS 的实现和验收已完成，见[实施记录](../knowledge/v0.6.2-implementation.md)。
+本次未修改 Astrosim，不声明跨仓迁移完成；未修改包版本或发布包。
 
 语义依据：[Flex 方向](https://www.w3.org/TR/css-flexbox-1/#flex-direction-property)、
 [Overflow 双轴计算](https://www.w3.org/TR/css-overflow-3/#overflow-properties)、

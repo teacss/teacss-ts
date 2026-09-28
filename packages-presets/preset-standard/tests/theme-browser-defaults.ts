@@ -21,7 +21,7 @@ function checkDefaults(preflight: boolean) {
   check("positive space DEFAULT", getComputedStyle(element("space-first")).marginRight, "3px");
   check("negative space DEFAULT", getComputedStyle(element("negative-first")).marginRight, "-3px");
   if (preflight) {
-    root.setAttribute("data-css-primary", "ocean");
+    root.setAttribute("data-css-primary", "blue");
     sample("default", 3, 4, "linear");
     sample("local", 3, 4, "linear");
     sample("mode-only", 3, 4, "linear");
@@ -53,12 +53,12 @@ export async function defaultScalePages(): Promise<Map<string, string>> {
     timing: { DEFAULT: "linear" },
   };
   const classes = "p:DEFAULT m:-DEFAULT blur:DEFAULT backdrop-blur:DEFAULT drop-shadow:DEFAULT transition-timing:DEFAULT animation-timing:DEFAULT";
-  const markup = `<div id="default" class="${classes}">Root</div><div id="local" data-css-primary="forest" class="${classes}"><div id="mode-only" data-css-mode="light" class="${classes}">Root fallback</div></div>
+  const markup = `<div id="default" class="${classes}">Root</div><div id="local" data-css-primary="red" class="${classes}"><div id="mode-only" data-css-scheme="light" class="${classes}">Global selection</div></div>
     <div class="space-x:DEFAULT"><span id="space-first">First</span><span>Last</span></div>
     <div class="space-x:-DEFAULT"><span id="negative-first">First</span><span>Last</span></div><pre id="results"></pre>`;
   for (const preflight of [true, "on-demand", false] as const) {
     for (const layers of [false, true]) {
-      const generator = await createGenerator({ presets: [presetStandard({ preflight })], theme, outputToCssLayers: layers });
+      const generator = await createGenerator({ presets: [presetStandard({ preflight }) as never], theme, outputToCssLayers: layers });
       const { css } = await generator.generate(markup);
       for (const optimized of [false, true]) {
         const output = optimized ? transform({ filename: "defaults.css", code: Buffer.from(css), minify: true }).code.toString() : css;

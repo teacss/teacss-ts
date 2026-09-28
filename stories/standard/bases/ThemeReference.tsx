@@ -1,6 +1,6 @@
 import { DemoCanvas } from "@teacss/storybooks/standard/DemoCanvas";
 import { ROLE_DEFAULTS } from "../../../packages-presets/preset-standard/src/themes/roles";
-import { ThemePreview, themeEntry } from "./ThemePreview";
+import { SpacingPreview, ThemePreview, themeEntry } from "./ThemePreview";
 
 const roles = {
   primary: "Emphasis, key actions and brand accents.",
@@ -33,7 +33,7 @@ const component = `<button class="bg-color:primary-200 text-color:primary-950
 </p>`;
 const root = `<html data-css-primary="blue" data-css-neutral="slate"
   data-css-success="green" data-css-warning="yellow"
-  data-css-failure="ruby" data-css-general="cyan" data-css-mode="dark">`;
+  data-css-failure="ruby" data-css-general="cyan" data-css-scheme="dark">`;
 
 export function ThemeReference() {
   return (
@@ -125,16 +125,20 @@ export function ThemeReference() {
         <ThemePreview />
       </section>
       <section className={section}>
+        <h3 className="m:0 font-weight:6x">Scale page distances</h3>
+        <pre className={code}>
+          <code>{'<html class="$scaling:0.5@sm">'}</code>
+        </pre>
+        <SpacingPreview />
+      </section>
+      <section className={section}>
         <h3 className="m:0 font-weight:6x">Apply the theme at the root</h3>
         <pre className={code}>
           <code>{root}</code>
         </pre>
-        <p className="m:0">
-          A theme switcher sets these root HTML attributes in one action. Plain descendants inherit their region. A role attribute or data-css-mode starts a new region: each selection uses its own attribute, then root HTML, then its default, skipping intermediate regions. Local selections intentionally stay fixed when
-          the root changes.
-        </p>
-        <p className="m:0">Empty, unknown or undeclared selections choose the default and block root fallback. Focused’s default follows the region’s neutral palette; an explicitly selected focused palette is independent. Removing the last marker rejoins the enclosing region.</p>
-        <p className="m:0">On-demand preflight includes consumed steps and all configured alternatives. Disabling preflight leaves variable definitions to application CSS. Palette selection changes colors only; global spacing, radii and shadow templates stay shared.</p>
+        <p className="m:0">A theme switcher sets these attributes on html. Every descendant follows that root selection; role and scheme attributes on other elements are ignored. Independent light and dark previews use separate iframe documents.</p>
+        <p className="m:0">Empty, unknown or undeclared root selections use the configured default. Focused follows neutral by default; an explicitly selected focused palette is independent. Removing a root attribute restores its default.</p>
+        <p className="m:0">On-demand preflight includes consumed steps and all alternatives declared in the CSS entry. Disabling preflight leaves variable definitions to application CSS. Palette selection changes colors only; global spacing, radii and shadow templates stay shared.</p>
         <p className="m:0">Configure existing global scales centrally with @custom, for example @custom &#123; --radius-4x: 0.75rem; &#125;. @custom dark is a theme-level color override, not a place to introduce component-specific color tokens.</p>
         <div className="d:flex flex-wrap:wrap gap:4">
           <a className={link} href="https://www.w3.org/TR/css-variables-1/" target="_blank" rel="noreferrer">

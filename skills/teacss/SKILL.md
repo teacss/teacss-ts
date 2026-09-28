@@ -34,7 +34,8 @@ the property reference; accepted values are prefix-specific.
   Do not introduce background/hover/foreground aliases, component color tokens,
   or fixed colors. Choose palettes centrally and switch root
   `data-css-<role>` attributes; Official supplies structure without color aliases.
-- Use `data-css-mode`, `data-css-group`, and `data-css-peer` for DOM context.
+- Set `data-css-scheme` and the seven role selections only on `<html>`; descendants inherit.
+  Use `data-css-group` and `data-css-peer` for relation context.
   For quick translations, write `d:none!@!lang-zh` directly. Language conditions
   match complete root `<html lang>` tags ignoring ASCII case; local `lang`
   describes text language and does not switch TeaCSS conditions.
@@ -51,8 +52,8 @@ unrelated classes are ignored. `cn` resolves conflicts without validating CSS.
 
 | Task | Reference |
 | --- | --- |
-| Upgrade an existing 0.5.2 application to 0.6.0 | [Upgrade checklist](references/upgrading.md) |
-| Install, CSS entry, palette selection, region inheritance | [Setup](references/setup.md) |
+| Upgrade an existing application to 0.6.2 | [Upgrade checklist](references/upgrading.md) |
+| Install, CSS entry, global palette selection and scaling | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |
 | Directions, color roles, scales, preflight, Tailwind translation | [Standard](references/standard.md) |

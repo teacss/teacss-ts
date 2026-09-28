@@ -82,9 +82,11 @@ Primary creates emphasis. Neutral builds the interface. Semantic colors communic
 
 Standard provides seven 12-step roles: primary (gray), neutral (sage), focused
 (follows neutral), success (jade), warning (amber), failure (red), and general (blue). Declare selectable
-schemes with `@primary "red,blue";`, then switch using `data-css-primary="red"`.
+palettes with `@primary "red,blue";`, then select `data-css-primary="red"` on html.
+`data-css-scheme="dark"` also belongs on html; descendants inherit global colors.
+Set `$scaling:0.5@sm` on html to halve default spacing at the configured `sm` breakpoint.
 Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.
-See [role configuration](skills/teacss/references/setup.md#role-palettes-and-mode-regions).
+See [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
 Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)

@@ -1,35 +1,36 @@
 // Run with Bun; each URL reports computed-style assertions in #results.
 import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
+import { resolveEntryConfig } from "../../../packages-engine/config/src/resolveEntryConfig";
 import { presetStandard, type Theme } from "../src";
 import { COLOR_STEPS } from "../src/role-palettes";
 import { contrastPage } from "./theme-browser-contrast";
 import { defaultScalePages } from "./theme-browser-defaults";
 import { literalNamePages } from "./theme-browser-names";
 import { focusedDefaultPages, rolePalettePages } from "./theme-browser-roles";
+import { scalingPages } from "./theme-browser-scaling";
 
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
 const markup = `<main>
   <p id="root" class="${probe}">HTML context</p>
-  <section id="outer" data-css-primary="forest" data-css-mode="light" class="${probe}">
+  <section id="outer" data-css-primary="green" data-css-scheme="light" class="${probe}" style="--radius-md:9px">
     <p id="plain" class="${probe}">Ordinary descendant</p>
-    <p id="point" class="app ${probe}">Declaration point</p>
-    <article id="legacy-context" data-theme="desert" data-mode="single" class="${probe}"><p id="legacy-child" class="${probe}">Third-party context</p></article>
-    <article id="coexisting-context" data-theme="forest" data-mode="dark" data-css-primary="desert" data-css-mode="light" class="${probe}">Independent namespaces</article>
-    <article id="theme" data-css-primary="desert" class="${probe}"><p id="theme-child" class="${probe}">Theme region</p></article>
-    <article id="mode" data-css-mode="light" class="app ${probe}">Mode region</article>
-    <article id="both" data-css-primary="desert" data-css-mode="light" class="${probe}"><p id="both-child" class="${probe}">Both</p></article>
-    <p id="neutral-theme" data-css-primary="" class="${probe}">Neutral theme</p>
-    <p id="neutral-mode" data-css-mode="" class="${probe}">Neutral mode</p>
-    <p id="unknown-theme" data-css-primary="missing" class="${probe}">Unknown theme</p>
-    <p id="unknown-mode" data-css-mode="missing" class="${probe}">Unknown mode</p>
-    <p id="alias" class="night ${probe}">Alias</p>
-    <p id="ambiguous" class="night day ${probe}">Ambiguous alias</p>
-    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-css-mode="dark">Target root</span></div>
-    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-css-mode="dark">Sibling root</span>
-    <p id="pseudo" data-css-mode="dark" class="opacity:20@dark@::before">Pseudo host</p>
-    <p id="repeat" data-css-mode="dark" class="opacity:20@dark@dark">Repeated mode</p>
-    <p id="contradictory" data-css-mode="dark" class="opacity:10@dark@light">Contradictory modes</p>
+    <p id="point" class="app ${probe}">Explicit declaration point</p>
+    <article id="legacy-context" data-theme="red" data-mode="single" class="${probe}"><p id="legacy-child" class="${probe}">Third-party context</p></article>
+    <article id="theme" data-css-primary="red" class="${probe}"><p id="theme-child" class="${probe}">Ignored descendant role</p></article>
+    <article id="mode" data-css-scheme="light" class="${probe}">Ignored descendant scheme</article>
+    <article id="both" data-css-primary="red" data-css-scheme="light" class="${probe}"><p id="both-child" class="${probe}">Both ignored</p></article>
+    <p id="neutral-theme" data-css-primary="" class="${probe}">Empty descendant role</p>
+    <p id="neutral-mode" data-css-scheme="" class="${probe}">Empty descendant scheme</p>
+    <p id="unknown-theme" data-css-primary="missing" class="${probe}">Unknown descendant role</p>
+    <p id="unknown-mode" data-css-scheme="missing" class="${probe}">Unknown descendant scheme</p>
+    <p id="alias" class="night ${probe}">Ignored descendant alias</p>
+    <p id="ambiguous" class="night day ${probe}">Ignored descendant aliases</p>
+    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-css-scheme="light">Child target</span></div>
+    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-css-scheme="light">Sibling target</span>
+    <p id="pseudo" data-css-scheme="light" class="opacity:20@dark@::before">Pseudo host</p>
+    <p id="repeat" class="opacity:20@dark@dark">Repeated mode</p>
+    <p id="contradictory" class="opacity:10@dark@light">Contradictory modes</p>
   </section>
   <div data-css-group="card panel" data-active><p id="group" class="opacity:20@group-data-active opacity:40@group-data-active/card">Group</p></div>
   <input type="checkbox" checked data-css-peer="field choice"><p id="peer" class="opacity:20@peer-checked">Anonymous peer</p><p id="named-peer" class="opacity:40@peer-checked/field">Named peer</p>
@@ -39,38 +40,25 @@ const markup = `<main>
 </main>`;
 
 function checkBrowser(aliases: boolean, variables: boolean) {
+  const root = document.documentElement;
   const element = (id: string) => document.getElementById(id)!;
   const style = (id: string, pseudo?: string) => getComputedStyle(element(id), pseudo);
   const results: { name: string; passed: boolean; actual: unknown; expected: unknown }[] = [];
   const check = (name: string, actual: unknown, expected: unknown) => results.push({ name, passed: actual === expected, actual, expected });
   const pair = (id: string, color: string, opacity: string) => {
-    if (variables) check(`${id}: theme`, style(id).color, color);
-    check(`${id}: mode`, style(id).opacity, opacity);
+    if (variables) check(`${id}: global color`, style(id).color, color);
+    check(`${id}: global scheme`, style(id).opacity, opacity);
   };
-  pair("root", "rgb(0, 255, 255)", "0.2");
-  for (const id of ["outer", "plain", "point"]) pair(id, "rgb(0, 128, 0)", "0.8");
-  for (const id of ["legacy-context", "legacy-child"]) pair(id, "rgb(0, 128, 0)", "0.8");
-  pair("coexisting-context", "rgb(0, 0, 0)", "0.8");
-  element("coexisting-context").removeAttribute("data-css-primary");
-  element("coexisting-context").removeAttribute("data-css-mode");
-  pair("coexisting-context", "rgb(0, 128, 0)", "0.8");
-  for (const value of ["dark", "", "light"]) {
-    element("legacy-context").setAttribute("data-mode", value);
-    element("legacy-context").setAttribute("data-theme", value === "dark" ? "ocean" : "");
-    pair("legacy-child", "rgb(0, 128, 0)", "0.8");
-  }
-  for (const id of ["theme", "theme-child", "neutral-theme", "unknown-theme"]) pair(id, "rgb(255, 255, 255)", "0.2");
-  for (const id of ["mode"]) pair(id, "rgb(0, 0, 255)", "0.8");
-  for (const id of ["both", "both-child"]) pair(id, "rgb(0, 0, 0)", "0.8");
-  for (const id of ["neutral-mode", "unknown-mode"]) pair(id, "rgb(0, 0, 255)", "1");
+  for (const id of ["root", "outer", "plain", "point", "legacy-context", "legacy-child", "theme", "theme-child", "mode", "both", "both-child", "neutral-theme", "neutral-mode", "unknown-theme", "unknown-mode", "alias", "ambiguous"]) pair(id, "rgb(0, 255, 255)", "0.2");
   if (variables) {
-    check("semantic alias rebinds at a new role region", style("theme").outlineColor, "rgb(255, 255, 255)");
-    check("declaration point rebinds its semantic alias", style("point").outlineColor, "rgb(0, 128, 0)");
-    check("mode-only region resets non-color scale", style("mode").getPropertyValue("--radius-md").trim(), "4px");
+    check("semantic alias follows global role", style("theme").outlineColor, "rgb(0, 255, 255)");
+    check("explicit declaration point uses html role", style("point").outlineColor, "rgb(0, 255, 255)");
+    check("ignored descendant marker preserves inherited non-color value", style("mode").getPropertyValue("--radius-md").trim(), "9px");
+    check("explicit declaration point repeats configured scale", style("point").getPropertyValue("--radius-md").trim(), "4px");
   }
-  check("child target can be its own region", style("target").backgroundColor, "rgb(7, 8, 9)");
-  check("sibling target can be its own region", style("sibling").backgroundColor, "rgb(9, 8, 7)");
-  check("pseudo uses host region", style("pseudo", "::before").opacity, "0.2");
+  check("child target uses html mode", style("target").backgroundColor, "rgb(7, 8, 9)");
+  check("sibling target uses html mode", style("sibling").backgroundColor, "rgb(9, 8, 7)");
+  check("pseudo uses html mode", style("pseudo", "::before").opacity, "0.2");
   check("repeated mode is idempotent", style("repeat").opacity, "0.2");
   check("contradictory modes never match", style("contradictory").opacity, "1");
   check("named group matches anonymous condition", style("group").opacity, "0.4");
@@ -79,90 +67,66 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   for (const name of ["group", "peer"]) {
     const id = `legacy-${name}`;
     const marker = element(`${id}-marker`);
-    check(`${name}: old attribute does not activate`, style(id).opacity, "1");
+    check(`${name}: third-party attribute does not activate`, style(id).opacity, "1");
     marker.setAttribute(`data-css-${name}`, name === "group" ? "card" : "field");
-    check(`${name}: new attribute activates alongside old`, style(id).opacity, "0.4");
+    check(`${name}: TeaCSS attribute activates alongside third-party`, style(id).opacity, "0.4");
     marker.removeAttribute(`data-css-${name}`);
-    check(`${name}: removing new attribute ignores old`, style(id).opacity, "1");
+    check(`${name}: removing TeaCSS attribute restores`, style(id).opacity, "1");
   }
-  if (aliases) {
-    pair("alias", "rgb(0, 255, 255)", "0.2");
-    pair("ambiguous", "rgb(0, 0, 255)", "1");
-    element("alias").setAttribute("data-css-mode", "light");
-    pair("alias", "rgb(0, 0, 255)", "0.8");
-    element("alias").removeAttribute("data-css-mode");
-    pair("alias", "rgb(0, 255, 255)", "0.2");
-    element("alias").classList.remove("night");
-    pair("alias", "rgb(0, 128, 0)", "0.8");
+  for (const value of ["dark", "", "light", "missing"]) {
+    element("outer").setAttribute("data-css-scheme", value);
+    element("outer").setAttribute("data-css-primary", value === "dark" ? "red" : "");
+    element("outer").classList.toggle("night");
+    pair("plain", "rgb(0, 255, 255)", "0.2");
+    pair("point", "rgb(0, 255, 255)", "0.2");
   }
-  document.documentElement.setAttribute("data-css-mode", "light");
-  pair("theme-child", "rgb(0, 0, 0)", "0.8");
-  document.documentElement.setAttribute("data-css-primary", "forest");
-  pair("mode", "rgb(0, 128, 0)", "0.8");
-  document.documentElement.setAttribute("data-css-primary", "ocean");
-  document.documentElement.setAttribute("data-css-mode", "dark");
-  element("both").removeAttribute("data-css-mode");
-  pair("both-child", "rgb(255, 255, 255)", "0.2");
-  element("both").removeAttribute("data-css-primary");
-  pair("both-child", "rgb(0, 128, 0)", "0.8");
-  element("outer").setAttribute("data-css-mode", "dark");
-  pair("point", "rgb(255, 192, 203)", "0.2");
-  pair("theme-child", "rgb(255, 255, 255)", "0.2");
-
-  // Value changes must refresh both ordinary descendants and declaration points.
-  element("outer").setAttribute("data-css-primary", "ocean");
-  pair("point", "rgb(0, 255, 255)", "0.2");
-  pair("plain", "rgb(0, 255, 255)", "0.2");
-  pair("theme-child", "rgb(255, 255, 255)", "0.2");
-  element("outer").setAttribute("data-css-primary", "forest");
-  element("theme").setAttribute("data-css-primary", "forest");
-  pair("theme-child", "rgb(255, 192, 203)", "0.2");
-  element("theme").setAttribute("data-css-primary", "missing");
-  pair("theme-child", "rgb(255, 255, 255)", "0.2");
-  element("theme").setAttribute("data-css-primary", "desert");
-
-  if (aliases) {
-    element("outer").removeAttribute("data-css-mode");
-    pair("point", "rgb(255, 192, 203)", "0.2");
-    element("outer").classList.add("day");
-    pair("point", "rgb(0, 128, 0)", "0.8");
-    element("outer").classList.add("night");
-    pair("point", "rgb(0, 128, 0)", "1");
-    element("outer").classList.remove("day");
-    pair("point", "rgb(255, 192, 203)", "0.2");
-    element("outer").classList.remove("night");
-    pair("point", "rgb(255, 192, 203)", "0.2");
-    element("outer").setAttribute("data-css-mode", "dark");
-
-    document.documentElement.removeAttribute("data-css-mode");
-    document.documentElement.classList.add("day");
-    pair("theme-child", "rgb(0, 0, 0)", "0.8");
-    document.documentElement.classList.add("night");
-    pair("theme-child", "rgb(0, 0, 0)", "1");
-    document.documentElement.classList.remove("day");
-    pair("theme-child", "rgb(255, 255, 255)", "0.2");
-    document.documentElement.classList.remove("night");
-    document.documentElement.setAttribute("data-css-mode", "dark");
-  }
-
   element("theme").append(element("point"));
-  pair("point", "rgb(255, 255, 255)", "0.2");
+  pair("point", "rgb(0, 255, 255)", "0.2");
   element("outer").append(element("point"));
+  pair("point", "rgb(0, 255, 255)", "0.2");
+  root.setAttribute("data-css-scheme", "light");
+  pair("theme-child", "rgb(0, 0, 255)", "0.8");
+  check("child condition stops with root light", style("target").backgroundColor, "rgba(0, 0, 0, 0)");
+  check("pseudo condition stops with root light", style("pseudo", "::before").opacity, "1");
+  root.setAttribute("data-css-primary", "green");
+  pair("mode", "rgb(0, 128, 0)", "0.8");
+  root.setAttribute("data-css-scheme", "dark");
   pair("point", "rgb(255, 192, 203)", "0.2");
-  const root = document.documentElement;
-  root.setAttribute("data-theme", "forest");
-  root.setAttribute("data-mode", "light");
-  pair("root", "rgb(0, 255, 255)", "0.2");
-  root.removeAttribute("data-css-primary");
-  root.removeAttribute("data-css-mode");
-  pair("root", "rgb(0, 0, 0)", "1");
-  root.setAttribute("data-mode", "dark");
-  pair("root", "rgb(0, 0, 0)", "1");
-  root.setAttribute("data-css-primary", "ocean");
+  root.setAttribute("data-css-primary", "blue");
+  root.removeAttribute("data-css-scheme");
   root.setAttribute("data-css-mode", "dark");
+  pair("root", "rgb(0, 0, 255)", "1");
+  if (aliases) {
+    root.classList.add("day");
+    pair("theme-child", "rgb(0, 0, 255)", "0.8");
+    root.classList.add("night");
+    pair("theme-child", "rgb(0, 0, 255)", "1");
+    root.classList.remove("day");
+    pair("theme-child", "rgb(0, 255, 255)", "0.2");
+    for (const invalid of ["", "unknown"]) {
+      root.setAttribute("data-css-scheme", invalid);
+      pair("point", "rgb(0, 0, 255)", "1");
+    }
+    root.setAttribute("data-css-scheme", "light");
+    pair("root", "rgb(0, 0, 255)", "0.8");
+    root.removeAttribute("data-css-scheme");
+    pair("root", "rgb(0, 255, 255)", "0.2");
+    root.classList.remove("night");
+  } else {
+    root.classList.add("night");
+    pair("root", "rgb(0, 0, 255)", "1");
+    root.classList.remove("night");
+  }
+  root.setAttribute("data-theme", "green");
+  root.setAttribute("data-mode", "dark");
+  root.removeAttribute("data-css-primary");
+  pair("root", "rgb(0, 0, 0)", "1");
+  root.setAttribute("data-css-primary", "blue");
+  root.setAttribute("data-css-scheme", "dark");
+  pair("root", "rgb(0, 255, 255)", "0.2");
   root.removeAttribute("data-theme");
   root.removeAttribute("data-mode");
-  pair("root", "rgb(0, 255, 255)", "0.2");
+  root.removeAttribute("data-css-mode");
   const report = { passed: results.every((result) => result.passed), count: results.length, results };
   element("results").textContent = JSON.stringify(report, null, 2);
   return report;
@@ -170,16 +134,16 @@ function checkBrowser(aliases: boolean, variables: boolean) {
 
 const palette = (value: string) => Object.fromEntries(COLOR_STEPS.map((step) => [step, value]));
 const theme: Theme = {
-  colors: { primary: palette("black"), ocean: palette("blue"), forest: palette("green"), desert: palette("black") },
-  rolePalettes: { primary: ["ocean", "forest", "desert"] },
+  colors: { primary: palette("black"), blue: palette("blue"), green: palette("green"), red: palette("black") },
   semanticColors: { primary: "var(--color-primary-900)", only: "var(--color-primary-150)" },
   radius: { md: "4px" },
-  modes: { dark: { colors: { primary: palette("white"), ocean: palette("cyan"), forest: palette("pink"), desert: palette("white") } } },
+  modes: { dark: { colors: { primary: palette("white"), blue: palette("cyan"), green: palette("pink"), red: palette("white") } } },
   preflightRoot: [":root", ".app"],
 };
+const entry = await resolveEntryConfig('@presets "standard"; @primary "blue,green,red";', import.meta.dir);
 const pages = await literalNamePages();
 pages.set("/contrast", await contrastPage());
-for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages()), ...(await focusedDefaultPages())]) pages.set(path, html);
+for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages()), ...(await focusedDefaultPages()), ...(await scalingPages())]) pages.set(path, html);
 for (const [path, preflight, aliases, minify] of [
   ["/", true, true, false],
   ["/on-demand", "on-demand", true, false],
@@ -191,17 +155,18 @@ for (const [path, preflight, aliases, minify] of [
   ["/generation-no-preflight", true, true, true],
 ] as const) {
   const generator = await createGenerator({
-    presets: [presetStandard({ preflight, modeSelectors: aliases ? { dark: ".night", light: ".day" } : undefined })],
+    ...entry.config,
+    presets: [presetStandard({ preflight, modeSelectors: aliases ? { dark: ".night", light: ".day" } : undefined }), ...(entry.config.presets ?? [])],
     configResolved(config) {
       config.theme = theme;
     },
   });
   let css = (await generator.generate(`${markup} rd:md`, { minify, preflights: path !== "/generation-no-preflight" })).css;
-  if (path.startsWith("/optimized")) css = transform({ filename: "theme-regions.css", code: Buffer.from(css), minify: true }).code.toString();
+  if (path.startsWith("/optimized")) css = transform({ filename: "theme-global.css", code: Buffer.from(css), minify: true }).code.toString();
   const variables = !!preflight && path !== "/generation-no-preflight";
   pages.set(
     path,
-    `<!doctype html><html data-css-primary="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS region assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
+    `<!doctype html><html data-css-primary="blue" data-css-scheme="dark"><meta charset="utf-8"><title>TeaCSS global color assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
   );
 }
 const server = Bun.serve({
@@ -211,4 +176,4 @@ const server = Bun.serve({
     return new Response(pages.get(new URL(request.url).pathname) ?? "Not found", { headers: { "content-type": "text/html" } });
   },
 });
-console.log(`Theme region assertions: ${server.url} (routes: ${[...pages.keys()].join(", ")})`);
+console.log(`Global theme assertions: ${server.url} (routes: ${[...pages.keys()].join(", ")})`);

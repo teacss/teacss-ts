@@ -9,7 +9,7 @@ const preview = definePreview({
   initialGlobals: { theme: "light" },
   decorators: [
     withThemeByDataAttribute({
-      attributeName: "data-css-mode",
+      attributeName: "data-css-scheme",
       parentSelector: "html",
       themes: {
         light: "light",

@@ -1,0 +1,66 @@
+import { expect, test } from "bun:test";
+import { createGenerator, mergeConfigs } from "@teacss/core";
+import { presetStandard } from "@teacss/preset-standard";
+import { configuredRolePalettes } from "../../../packages-presets/preset-standard/src/role-palettes";
+import { resolveEntryConfig } from "./resolveEntryConfig";
+
+const entry = (list = "") => resolveEntryConfig(`@presets "standard"; ${list}`, import.meta.dir);
+
+test("CSS candidates travel outside theme across config merges and prepared commits", async () => {
+  const red = (await entry('@primary "red,red";')).config;
+  expect(Object.hasOwn(red.theme ?? {}, "rolePalettes")).toBe(false);
+  const generator = await createGenerator(mergeConfigs([red, { theme: { spacing: { probe: "3px" } } }]));
+  expect(configuredRolePalettes(generator.config)).toEqual([["primary", "red"]]);
+  const blue = await generator.prepareConfig((await entry('@primary "blue";')).config);
+  expect(configuredRolePalettes(generator.config)).toEqual([["primary", "red"]]);
+  generator.commitConfig(blue);
+  expect(configuredRolePalettes(generator.config)).toEqual([["primary", "blue"]]);
+  await generator.setConfig((await entry()).config);
+  expect(configuredRolePalettes(generator.config)).toEqual([]);
+  const isolated = await createGenerator(red);
+  expect(configuredRolePalettes(isolated.config)).toEqual([["primary", "red"]]);
+});
+
+test("legacy rolePalettes is rejected after hooks and on prepared commit", async () => {
+  for (const theme of [{ rolePalettes: {} }, { modes: { dark: { rolePalettes: {} } } }]) {
+    await expect(createGenerator({ presets: [presetStandard()], theme })).rejects.toThrow("rolePalettes was removed");
+  }
+  const config = (await entry('@primary "red";')).config;
+  await expect(
+    createGenerator({
+      ...config,
+      configResolved(config) {
+        Object.assign(config.theme, { rolePalettes: {} });
+      },
+    }),
+  ).rejects.toThrow("rolePalettes was removed");
+  const generator = await createGenerator(config);
+  const prepared = await generator.prepareConfig(config);
+  Object.assign(prepared.config.theme, { rolePalettes: {} });
+  expect(() => generator.commitConfig(prepared)).toThrow("rolePalettes was removed");
+  expect(configuredRolePalettes(generator.config)).toEqual([["primary", "red"]]);
+});
+
+test("candidates use built-in identity and validate effective preflight references", async () => {
+  const custom = [100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950].map((step) => `--color-brand-${step}:red;`).join("");
+  await expect(entry(`@primary "brand"; @custom {${custom}}`)).rejects.toThrow("built-in physical palette");
+  const config = (await entry('@primary "red";')).config;
+  await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-red-900": "var(--intermediate)", "--intermediate": "var(--unknown,var(--color-primary-900))" } } })).rejects.toThrow("references role variable");
+  await expect(createGenerator({ ...config, theme: { defaultMode: "dark", modes: { dark: { colors: { red: { 900: "var(--color-primary-900)" } } } } } })).resolves.toBeDefined();
+  await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-red-900": "" } } })).rejects.toThrow("all 12");
+});
+
+test("candidate validation resolves escaped intermediate custom-property names", async () => {
+  const config = (await entry('@primary "blue";')).config;
+  await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-blue-900": String.raw`var(--bridge\.tone)`, [String.raw`--bridge\.tone`]: "var(--color-primary-900)" } } })).rejects.toThrow("references role variable");
+});
+
+test("candidate validation follows the emitted private variable prefix", async () => {
+  const config = (await entry('@primary "blue";')).config;
+  await expect(createGenerator({ ...config, presets: [presetStandard({ variablePrefix: "app-" }), ...config.presets!], theme: { preflightBase: { "--color-blue-900": "var(--T-bridge)", "--app-bridge": "var(--color-primary-900)" } } })).rejects.toThrow("references role variable");
+});
+
+test("mode patches override escaped base spellings before candidate validation", async () => {
+  const config = (await entry('@primary "blue";')).config;
+  await expect(createGenerator({ ...config, theme: { preflightBase: { [String.raw`--\63 olor-blue-900`]: "blue" }, modes: { dark: { colors: { blue: { 900: "var(--color-primary-900)" } } } } } })).rejects.toThrow("references role variable");
+});

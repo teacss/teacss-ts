@@ -53,7 +53,7 @@ describe("Official display and Standard hidden reset", () => {
     const { css, matched } = await generator.generate("stack-row@md@lang-zh-CN@dark@group-hover@>span", { preflights: false, scope: "#app" });
     expect(matched.size).toBe(1);
     expect(css).toContain("@media");
-    expect(css).toContain('data-css-mode="dark"');
+    expect(css).toContain('data-css-scheme="dark"');
     expect(css).toContain('lang="zh-cn" i');
     expect(css).toContain("#app [data-css-group]:hover");
     expect(displayRules(css)[0]).toEndWith(">span{display:flex}");

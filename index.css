@@ -19,9 +19,7 @@
 @source "!./stories/concepts/syntax/syntax.examples.ts";
 @teacss;
 
-:root,
-:root[data-css-mode="light"],
-[data-css-mode="light"] {
+:root {
   color-scheme: light;
   --teacss-accent: var(--color-primary-900);
   --teacss-accent-hover: var(--color-primary-950);
@@ -42,8 +40,7 @@
   --demo-transparent-text-shadow: 0 1px 2px #ffffff;
 }
 
-:root[data-css-mode="dark"],
-[data-css-mode="dark"] {
+:root[data-css-scheme="dark"] {
   color-scheme: dark;
   --teacss-accent: var(--color-primary-900);
   --teacss-accent-hover: var(--color-primary-950);

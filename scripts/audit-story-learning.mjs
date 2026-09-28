@@ -102,7 +102,7 @@ const companionStories = [
     profile: "reference",
     requiresExplainedCoreGroups: false,
     requiresTokenReference: false,
-    requiredText: ["@custom dark", "@primary", "@neutral", "data-css-primary", "data-css-mode", "role palettes", "Write components with role colors", "Choose steps by palette purpose", "Apply alternate palette set", "Official"],
+    requiredText: ["@custom dark", "@primary", "@neutral", "data-css-primary", "data-css-scheme", "role palettes", "Write components with role colors", "Choose steps by palette purpose", "Apply alternate palette set", "Official"],
   },
   {
     storyPath: "stories/standard/gradients/gradients.stories.tsx",

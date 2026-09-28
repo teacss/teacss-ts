@@ -15,9 +15,9 @@ const markup = `<main>
     <p id="partial" data-css-primary="partial" class="shadow:card">Missing key falls back to base</p>
     <p id="unknown" data-css-primary="unknown" class="shadow:card">Unknown identity</p>
     <p id="empty" data-css-primary="" class="shadow:card">Neutral identity</p>
-    <p id="mode" data-css-mode="light" class="shadow:card">Mode-only boundary</p>
-    <p id="mode-unknown" data-css-mode="unknown" class="shadow:card">Unknown mode boundary</p>
-    <p id="mode-empty" data-css-mode="" class="shadow:card">Empty mode boundary</p>
+    <p id="mode" data-css-scheme="light" class="shadow:card">Mode-only boundary</p>
+    <p id="mode-unknown" data-css-scheme="unknown" class="shadow:card">Unknown mode boundary</p>
+    <p id="mode-empty" data-css-scheme="" class="shadow:card">Empty mode boundary</p>
     <p id="alias" class="night shadow:card">Mode alias boundary</p>
     <p id="ambiguous" class="night day shadow:card">Ambiguous mode aliases</p>
     <div id="boundary"><p id="boundary-child" class="shadow:card">Dynamic boundary</p></div>
@@ -94,17 +94,16 @@ function checkBrowser(publicVariables: boolean) {
   box("pseudo", forest, "0 0 #0000", "::before");
   box("applied-pseudo", forest, "0 0 #0000", "::before");
 
-  // Marker addition/removal and identity changes must synchronously invalidate
-  // mode selection while global shadow templates remain stable.
+  // Descendant markers are ignored; root changes preserve global shadow templates.
   for (const name of ["ocean", "partial", "", "missing", "forest"]) {
     element("boundary").setAttribute("data-css-primary", name);
     box("boundary-child", name === "ocean" ? ocean : name === "forest" ? forest : base);
   }
   element("boundary").removeAttribute("data-css-primary");
   box("boundary-child", forest);
-  element("boundary").setAttribute("data-css-mode", "light");
+  element("boundary").setAttribute("data-css-scheme", "light");
   box("boundary-child", ocean);
-  element("boundary").removeAttribute("data-css-mode");
+  element("boundary").removeAttribute("data-css-scheme");
   box("boundary-child", forest);
   element("boundary").className = "night";
   box("boundary-child", ocean);
@@ -125,11 +124,11 @@ function checkBrowser(publicVariables: boolean) {
   document.documentElement.removeAttribute("data-css-primary");
   box("root", base);
   document.documentElement.setAttribute("data-css-primary", "ocean");
-  document.documentElement.setAttribute("data-css-mode", "light");
+  document.documentElement.setAttribute("data-css-scheme", "light");
   box("root", ocean);
   check("mode condition turns off", style("mode-condition").boxShadow, "none");
   box("template-variable", publicVariables ? "0 0 24px blue" : "0 0 24px pink");
-  document.documentElement.setAttribute("data-css-mode", "dark");
+  document.documentElement.setAttribute("data-css-scheme", "dark");
   box("mode-condition", ocean);
   element("raw-condition").removeAttribute("data-active");
   box("raw-condition", ocean);
@@ -196,7 +195,7 @@ for (const [path, preflight, minify, optimized, layers, prefix, generationPrefli
   const applicationVariables = publicVariables ? "" : ":root{--color-shadow:255 192 203}";
   pages.set(
     path,
-    `<!doctype html><html data-css-primary="ocean" data-css-mode="dark"><meta charset="utf-8"><title>TeaCSS shadow theme assertions</title><style>${css}${applicationVariables}main{padding:24px}#pseudo::before,#applied-pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.shadowThemeResult=(${checkBrowser.toString()})(${publicVariables});window.checkShadowHover=${checkHover.toString()};</script></html>`,
+    `<!doctype html><html data-css-primary="ocean" data-css-scheme="dark"><meta charset="utf-8"><title>TeaCSS shadow theme assertions</title><style>${css}${applicationVariables}main{padding:24px}#pseudo::before,#applied-pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.shadowThemeResult=(${checkBrowser.toString()})(${publicVariables});window.checkShadowHover=${checkHover.toString()};</script></html>`,
   );
 }
 const server = Bun.serve({

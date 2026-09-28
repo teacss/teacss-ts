@@ -21,14 +21,14 @@ it("carries on-demand preflight dependencies with applied CSS without extra util
   const code = new MagicString(".panel{ @apply p:4 bg-color:red-500; }");
   await transformDirectives(code, generator, {}, "panel.css");
   const out = code.toString();
-  expect(out.includes("--spacing:0.25rem")).toEqual(true);
+  expect(out.includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
   expect(out.includes("--color-red-500:")).toEqual(true);
   expect(out.includes(".p\\:4")).toEqual(false);
   expect(out.includes("box-sizing:border-box")).toEqual(false);
 
   const updated = new MagicString(".panel{ @apply m:2; }");
   await transformDirectives(updated, generator, {}, "panel.css");
-  expect(updated.toString().includes("--spacing:0.25rem")).toEqual(true);
+  expect(updated.toString().includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
   expect(updated.toString().includes("--color-red-500:")).toEqual(false);
 
   const removed = new MagicString(".panel{ color:inherit; }");
@@ -41,10 +41,10 @@ it("collects nested and custom-property apply dependencies once per stylesheet",
   const code = new MagicString("@media (width > 20rem){.panel{ @apply {p:4;m:2}@hover; & .child{ --at-apply:bg-color:red-500; } }}");
   await transformDirectives(code, generator, {}, "panel.css");
   const out = code.toString();
-  expect(out.includes("--spacing:0.25rem")).toEqual(true);
+  expect(out.includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
   expect(out.includes("--color-red-500:")).toEqual(true);
-  // The base and dark palette mappings each carry the shared spacing value.
-  expect(out.match(/--spacing:0.25rem/g)?.length).toEqual(2);
+  // The root base carries spacing once; modes only override changed colors.
+  expect(out.match(/--spacing:/g)?.length).toEqual(1);
   expect(out.includes("@apply")).toEqual(false);
   expect(out.includes("--at-apply")).toEqual(false);
 });
@@ -60,9 +60,9 @@ it("keeps theme selectors global when applied from a CSS Module", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
   const code = new MagicString(".panel{ @apply bg-color:red-500; }");
   await transformDirectives(code, generator, {}, "panel.module.css?inline");
-  expect(code.toString().includes("@scope (:global(:where(")).toEqual(true);
-  expect(code.toString().includes('[data-css-mode="dark"]')).toEqual(true);
-  expect(code.toString().includes(":global(:where(:scope))")).toEqual(true);
+  expect(code.toString().includes(":global(:where(html))")).toEqual(true);
+  expect(code.toString().includes('[data-css-scheme="dark"]')).toEqual(true);
+  expect(code.toString()).not.toContain("@scope");
   expect(code.toString().startsWith(".panel{")).toEqual(true);
   expect(code.toString().includes(":global(.panel)")).toEqual(false);
 });
@@ -729,14 +729,12 @@ it("keeps mode aliases global while applying a condition to a local CSS Module c
   const generator = await createGenerator({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })] });
   const code = new MagicString(".panel{@apply p:4@dark;}");
   await transformDirectives(code, generator, {}, "panel.module.css");
-  expect(code.toString()).toContain("@scope (:global(:where(");
-  expect(code.toString()).toContain(".night");
-  expect(code.toString()).toContain(".panel:is(:scope,*){padding:");
+  expect(code.toString()).toContain('.panel:global(:is(:root:where(html:is([data-css-scheme="dark"]');
+  expect(code.toString()).toContain(":is(.night):not(.day)");
+  expect(code.toString()).toContain("{padding:calc(var(--spacing)*4)}");
   expect(code.toString()).not.toContain(":global(.panel)");
-  expect(code.toString()).toContain(':global(:where([data-css-mode="dark"])){--T-context-mode-dark-root:initial}');
-  expect(code.toString()).toContain(":global(:where(:is(.night))){--T-context-alias-dark-root:initial}");
-  expect(code.toString()).toContain(":global(:where(:is(.night)) *){--T-context-alias-dark-descendants:initial}");
-  expect(code.toString()).toContain(":global(:where(:is(.day))){--T-context-alias-light-root:initial}");
+  expect(code.toString()).not.toContain("@scope");
+  expect(code.toString()).not.toContain("--T-context-");
 });
 
 it("keeps a generated fixed dependency global beside its local apply host", async () => {

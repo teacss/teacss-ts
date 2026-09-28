@@ -30,7 +30,7 @@ attributes. They flag unmatched tokens and offer near-miss Quick Fixes, such as
 `p-4` → `p:4` and `hover:p:4` → `p:4@hover`. The `unmatchedDiagnostics` setting
 does not control [build diagnostics](#unmatched-token-diagnostics).
 
-Utility features exclude the seven `data-css-<role>` attributes, `data-css-mode`, `data-css-group`,
+Utility features exclude the seven `data-css-<role>` attributes, `data-css-scheme`, `data-css-group`,
 `data-css-peer`, and `lang` attribute values, even when they equal shortcuts.
 `@lang-zh` still supports declaration completion; language lists have no completion.
 

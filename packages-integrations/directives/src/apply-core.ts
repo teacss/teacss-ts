@@ -1,8 +1,8 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { notNull } from "@teacss/core";
-import type { DeclarationList, Rule, Selector, SelectorList } from "css-tree";
+import type { CssNode, DeclarationList, List, ListItem, Rule, Selector, SelectorList, WalkContext } from "css-tree";
 import { clone, generate, ident, parse, walk } from "css-tree";
-import { globalizeModuleContext } from "./css-modules";
+import { globalizeModuleContext, isRootContextGuard } from "./css-modules";
 
 type Writeable<T> = { -readonly [P in keyof T]: T[P] };
 interface MergedApplyUtility {
@@ -237,9 +237,9 @@ function renderScopedSelector(hostPrelude: SelectorList, selector: string): { se
   const templatePrelude = rule.prelude as SelectorList;
   let hasHost = false;
   walk(templatePrelude, {
-    visit: "ClassSelector",
-    enter(node) {
-      if (ident.decode(node.name) === "-") hasHost = true;
+    enter(this: WalkContext, node: CssNode) {
+      if (isRootContextGuard(node)) return this.skip;
+      if (node.type === "ClassSelector" && ident.decode(node.name) === "-") hasHost = true;
     },
   });
   if (!hasHost) return { selector: generate(templatePrelude), hasHost };
@@ -251,9 +251,9 @@ function renderScopedSelector(hostPrelude: SelectorList, selector: string): { se
     templatePrelude.children.forEach((templateSelector) => {
       const expandedSelector = clone(templateSelector) as Selector;
       walk(expandedSelector, {
-        visit: "ClassSelector",
-        enter(node, item, list) {
-          if (ident.decode(node.name) === "-") list.replace(item, (clone(hostSelector) as Selector).children);
+        enter(this: WalkContext, node: CssNode, item: ListItem<CssNode>, list: List<CssNode>) {
+          if (isRootContextGuard(node)) return this.skip;
+          if (node.type === "ClassSelector" && ident.decode(node.name) === "-") list.replace(item, (clone(hostSelector) as Selector).children);
         },
       });
       expandedPrelude.children.appendData(expandedSelector);

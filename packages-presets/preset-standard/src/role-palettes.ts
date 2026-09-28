@@ -1,54 +1,58 @@
-import { getOwn } from "@teacss/rule-helpers";
-import { extractCssVariableReferences } from "./postprocessors/theme-variable-usage";
+import type { ResolvedConfig } from "@teacss/core";
+import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
+import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "./postprocessors/theme-variable-usage";
+import { themeVariables } from "./theme-variables";
+import { colors } from "./themes/colors";
 import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./themes/roles";
-import type { ColorRole, Theme } from "./types";
+import type { ColorRole, PresetStandardOptions, Theme } from "./types";
 
 export { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./themes/roles";
+
+/** Original palette identity never depends on the merged application colors. */
+export const BUILTIN_ROLE_PALETTES = Object.freeze(
+  Object.keys(colors)
+    .filter((name) => !Object.hasOwn(ROLE_DEFAULTS, name))
+    .sort(),
+);
+const candidateKey = Symbol.for("@teacss/config/role-palettes");
+type CandidateConfig = Pick<ResolvedConfig<Theme>, "theme">;
+type Candidates = Readonly<Partial<Record<ColorRole, readonly string[]>>>;
 
 export function roleEntries(role: ColorRole, palette: string): [string, string][] {
   return COLOR_STEPS.map((step) => [`--color-${role}-${step}`, `var(--color-${palette}-${step})`]);
 }
 
-export function configuredRolePalettes(theme: Theme): [ColorRole, string][] {
-  return COLOR_ROLES.flatMap((role) => [...new Set(getOwn(getOwn(theme, "rolePalettes"), role) ?? [])].sort().map((palette): [ColorRole, string] => [role, palette]));
+export function configuredRolePalettes(config: CandidateConfig): [ColorRole, string][] {
+  const palettes = (config as unknown as Record<symbol, Candidates>)[candidateKey];
+  return COLOR_ROLES.flatMap((role) => [...new Set(getOwn(palettes, role) ?? [])].sort().map((palette): [ColorRole, string] => [role, palette]));
 }
 
-/** Validate the merged configuration, including mode changes and indirect references. */
-export function validateRolePalettes(theme: Theme): void {
-  const palettes = getOwn(theme, "rolePalettes");
-  if (palettes !== undefined && (!palettes || typeof palettes !== "object" || Array.isArray(palettes))) throw new TypeError("rolePalettes must be a role-to-palette-list record");
-  for (const [role, list] of Object.entries(palettes ?? {})) {
-    if (!Object.hasOwn(ROLE_DEFAULTS, role) || !Array.isArray(list) || list.some((name) => typeof name !== "string" || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(name))) throw new TypeError(`Invalid rolePalettes.${role}: expected a list of lowercase palette names`);
+/** Validate the final graph after hooks and again before prepared commits. */
+export function validateRolePalettes(config: CandidateConfig, options: PresetStandardOptions = {}): void {
+  const { theme } = config;
+  for (const definition of [theme, ...Object.values(getOwn(theme, "modes") ?? {})]) {
+    if (definition && Object.hasOwn(definition, "rolePalettes")) throw new TypeError('theme.rolePalettes was removed; declare candidates with CSS lists such as @primary "red,blue";');
   }
-  const modes = getOwn(theme, "modes") ?? {};
-  for (const [name, mode] of Object.entries(modes)) {
-    if (mode && Object.hasOwn(mode, "rolePalettes")) throw new TypeError(`rolePalettes is global configuration; it cannot appear in mode ${name}`);
+  const candidates = configuredRolePalettes(config);
+  if (!candidates.length) return;
+  for (const [role, palette] of candidates) {
+    if (!BUILTIN_ROLE_PALETTES.includes(palette)) throw new TypeError(`@${role}: ${palette} must be a built-in physical palette`);
   }
-  const schemes = configuredRolePalettes(theme);
-  if (!schemes.length) return;
-  const baseColors = getOwn(theme, "colors") ?? {};
+  const { base, modes } = themeVariables(theme, options);
   const roleKeys = new Set(COLOR_ROLES.flatMap((role) => COLOR_STEPS.map((step) => `--color-${role}-${step}`)));
-  for (const [role, palette] of schemes) {
-    const source = getOwn(baseColors, palette);
-    if (Object.hasOwn(ROLE_DEFAULTS, palette) || COLOR_STEPS.some((step) => typeof getOwn(source, step) !== "string" || !getOwn(source, step)?.trim())) throw new TypeError(`rolePalettes.${role}: ${palette} must be a physical palette with all 12 base steps`);
-  }
-  for (const [modeName, mode] of [["base", undefined], ...Object.entries(modes)] as const) {
-    const values = new Map<string, string>();
-    for (const definition of [theme, mode]) {
-      for (const [name, scale] of Object.entries(getOwn(definition, "colors") ?? {})) {
-        for (const [step, value] of Object.entries(scale)) values.set(`--color-${name}-${step}`, value);
-      }
-      for (const [name, value] of Object.entries(getOwn(definition, "semanticColors") ?? {})) values.set(`--color-${name}`, String(value));
-    }
-    for (const [role, palette] of schemes) {
-      const visited = new Set<string>();
+  for (const [modeName, rawValues] of [["base", base], ...modes] as const) {
+    const prefix = options.variablePrefix ?? "T-";
+    const values = Object.fromEntries(Object.entries(rawValues).map(([key, value]) => [decodeCssIdentifier(rewriteInternalVariableName(key, prefix)), rewriteInternalVariableReferences(String(value), prefix)]));
+    for (const [role, palette] of candidates) {
       const pending: string[] = COLOR_STEPS.map((step) => `--color-${palette}-${step}`);
+      if (pending.some((key) => typeof values[key] !== "string" || !values[key].trim() || values[key] === "initial")) throw new TypeError(`@${role}: ${palette} must provide all 12 steps in ${modeName}`);
+      const visited = new Set<string>();
       for (let index = 0; index < pending.length; index++) {
         const key = pending[index];
-        if (roleKeys.has(key)) throw new TypeError(`rolePalettes.${role}: ${palette} references role variable ${key} in ${modeName}`);
+        if (roleKeys.has(key)) throw new TypeError(`@${role}: ${palette} references role variable ${key} in ${modeName}`);
         if (visited.has(key)) continue;
         visited.add(key);
-        pending.push(...extractCssVariableReferences(values.get(key) ?? ""));
+        pending.push(...extractCssVariableReferences(String(values[key] ?? "")));
       }
     }
   }

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { COLOR_ROLES, COLOR_STEPS } from "../../../packages-presets/preset-standard/src/themes/roles";
 
 const choices = {
@@ -24,6 +25,42 @@ const states = [
 export const themeEntry = `@presets "standard";
 ${COLOR_ROLES.map((role) => `@${role} "${choices[role].join(",")}";`).join("\n")}
 @teacss;`;
+
+function ThemeFrame({ mode, selected, children, rootClassName = "", width }: { mode: "light" | "dark"; selected: typeof defaults; children: ReactNode; rootClassName?: string; width?: number }) {
+  const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
+  const [document, setDocument] = useState<Document | null>(null);
+  useEffect(() => {
+    if (!frame || !document) return;
+    const styles = [...frame.ownerDocument.querySelectorAll('style, link[rel="stylesheet"]')].map((node) => node.cloneNode(true));
+    document.head.append(...styles);
+    const resize = new ResizeObserver(() => {
+      frame.style.height = `${document.body.scrollHeight + 2}px`;
+    });
+    resize.observe(document.body);
+    return () => {
+      resize.disconnect();
+      for (const node of styles) node.parentNode?.removeChild(node);
+    };
+  }, [frame, document]);
+  useEffect(() => {
+    if (!document) return;
+    document.documentElement.setAttribute("data-css-scheme", mode);
+    document.documentElement.className = rootClassName;
+    for (const role of COLOR_ROLES) document.documentElement.setAttribute(`data-css-${role}`, selected[role]);
+  }, [document, mode, selected, rootClassName]);
+  return (
+    <iframe
+      ref={setFrame}
+      title={width ? "Responsive spacing preview" : `${mode} theme preview`}
+      style={width ? { width } : undefined}
+      className="w:100% min-w:0 border-width:0"
+      srcDoc='<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body></body></html>'
+      onLoad={(event) => setDocument(event.currentTarget.contentDocument)}
+    >
+      {document && createPortal(children, document.body)}
+    </iframe>
+  );
+}
 
 export function ThemePreview() {
   const [selected, setSelected] = useState(defaults);
@@ -51,63 +88,80 @@ export function ThemePreview() {
           </label>
         ))}
       </fieldset>
-      <p className="m:0">These local regions compare light and dark with identical component classes. The button changes only the role attributes; focus the input or action to see focused follow neutral unless you choose a separate palette.</p>
+      <p className="m:0">These independent documents compare light and dark with identical component classes. The button changes only the role attributes; focus the input or action to see focused follow neutral unless you choose a separate palette.</p>
       <div className="d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,24rem),1fr))] gap:4">
         {(["light", "dark"] as const).map((mode) => (
-          <section
-            key={mode}
-            aria-label={`${mode} theme preview`}
-            data-css-mode={mode}
-            data-css-primary={selected.primary}
-            data-css-neutral={selected.neutral}
-            data-css-focused={selected.focused}
-            data-css-success={selected.success}
-            data-css-warning={selected.warning}
-            data-css-failure={selected.failure}
-            data-css-general={selected.general}
-            className="d:grid gap:4 min-w:0 p:4 rd:3x bg-color:neutral-100 text-color:neutral-950"
-          >
-            <h4 className="m:0 font-weight:6x">{mode} preview</h4>
-            <div className="d:grid gap:4 p:4 rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150">
-              <div>
-                <p className="m:0 font-weight:6x">Project settings</p>
-                <p className="m:0 text-color:neutral-900">Neutral builds the surface, borders and supporting text.</p>
+          <ThemeFrame key={mode} mode={mode} selected={selected}>
+            <section aria-label={`${mode} theme preview`} className="d:grid gap:4 min-w:0 p:4 rd:3x bg-color:neutral-100 text-color:neutral-950">
+              <h4 className="m:0 font-weight:6x">{mode} preview</h4>
+              <p data-css-primary="red" className="m:0 text-color:primary-900">
+                This descendant follows html’s primary selection; its own role attribute has no effect.
+              </p>
+              <div className="d:grid gap:4 p:4 rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-150">
+                <div>
+                  <p className="m:0 font-weight:6x">Project settings</p>
+                  <p className="m:0 text-color:neutral-900">Neutral builds the surface, borders and supporting text.</p>
+                </div>
+                <label className="d:grid gap:2" htmlFor={`theme-email-${mode}`}>
+                  Notification email
+                  <input id={`theme-email-${mode}`} type="email" defaultValue="team@example.com" className={`w:100% min-w:0 min-h:10 p:2 rd:1x border-width:1 border-color:neutral-900 border-color:focused-900@focus-visible bg-color:neutral-100 text-color:neutral-950 ${focus}`} />
+                </label>
+                <button type="button" className={action}>
+                  Save changes
+                </button>
               </div>
-              <label className="d:grid gap:2" htmlFor={`theme-email-${mode}`}>
-                Notification email
-                <input id={`theme-email-${mode}`} type="email" defaultValue="team@example.com" className={`w:100% min-w:0 min-h:10 p:2 rd:1x border-width:1 border-color:neutral-900 border-color:focused-900@focus-visible bg-color:neutral-100 text-color:neutral-950 ${focus}`} />
-              </label>
-              <button type="button" className={action}>
-                Save changes
-              </button>
-            </div>
-            <div className="d:grid gap:2">
-              {states.map((state) => (
-                <p key={state.name} className={`m:0 p:3 rd:2x border-width:1 ${state.colors}`}>
-                  <strong>{state.name}</strong> — {state.text}
-                </p>
-              ))}
-            </div>
-            <details>
-              <summary className={`cursor:pointer font-weight:6x ${focus}`}>Seven role palettes · 12 steps</summary>
-              <div className="d:grid gap:3 p-t:3">
-                {COLOR_ROLES.map((role) => (
-                  <div key={role}>
-                    <strong>{role}</strong>
-                    <div className="d:grid grid-columns:[repeat(12,minmax(0,1fr))] gap:1">
-                      {COLOR_STEPS.map((step) => (
-                        <div key={step} className="min-w:0 text-align:center">
-                          <span title={`${role}-${step}`} className="d:block h:7" style={{ backgroundColor: `var(--color-${role}-${step})` }} />
-                          <span className="font-family:mono font-size:[10px]">{step}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+              <div className="d:grid gap:2">
+                {states.map((state) => (
+                  <p key={state.name} className={`m:0 p:3 rd:2x border-width:1 ${state.colors}`}>
+                    <strong>{state.name}</strong> — {state.text}
+                  </p>
                 ))}
               </div>
-            </details>
-          </section>
+              <details>
+                <summary className={`cursor:pointer font-weight:6x ${focus}`}>Seven role palettes · 12 steps</summary>
+                <div className="d:grid gap:3 p-t:3">
+                  {COLOR_ROLES.map((role) => (
+                    <div key={role}>
+                      <strong>{role}</strong>
+                      <div className="d:grid grid-columns:[repeat(12,minmax(0,1fr))] gap:1">
+                        {COLOR_STEPS.map((step) => (
+                          <div key={step} className="min-w:0 text-align:center">
+                            <span title={`${role}-${step}`} className="d:block h:7" style={{ backgroundColor: `var(--color-${role}-${step})` }} />
+                            <span className="font-family:mono font-size:[10px]">{step}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            </section>
+          </ThemeFrame>
         ))}
+      </div>
+    </div>
+  );
+}
+
+export function SpacingPreview() {
+  const [width, setWidth] = useState(640);
+  return (
+    <div className="d:grid gap:3">
+      <div className="d:flex gap:3">
+        {[640, 768].map((value) => (
+          <button key={value} type="button" className={action} aria-pressed={width === value} onClick={() => setWidth(value)}>
+            {value}px preview
+          </button>
+        ))}
+      </div>
+      <p className="m:0">The document below uses $scaling:0.5@sm on html. At 768px, numeric padding and named gaps both halve; below 768px they return to their defaults.</p>
+      <div className="overflow-x:auto">
+        <ThemeFrame mode="light" selected={defaults} rootClassName="$scaling:0.5@sm" width={width}>
+          <div className="d:flex gap:5x p:4 bg-color:neutral-150">
+            <div className="p:4 bg-color:primary-200">p:4</div>
+            <div className="p:4x bg-color:primary-200">p:4x · gap:5x</div>
+          </div>
+        </ThemeFrame>
       </div>
     </div>
   );

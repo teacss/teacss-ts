@@ -1,9 +1,16 @@
 import { expect, test } from "bun:test";
+import { resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "../src/role-palettes";
 import { theme } from "../src/themes";
+import type { Theme } from "../src/types";
 import { assertRule } from "./testers";
+
+async function roleConfig(lists: string, theme: Theme = {}) {
+  const { config } = await resolveEntryConfig(`@presets "standard"; ${lists}`, import.meta.dir);
+  return { ...config, presets: [presetStandard({ preflight: "on-demand" }), ...config.presets!], theme };
+}
 
 assertRule("bg-color:primary-150", ".bg-color\\:primary-150{background-color:var(--color-primary-150);}");
 assertRule("text-color:neutral-950", ".text-color\\:neutral-950{color:var(--color-neutral-950);}");
@@ -21,8 +28,8 @@ test("Standard owns 84 role steps and an empty semantic namespace", () => {
 });
 
 test("focus defaults follow neutral selections even without a focused palette list", async () => {
-  for (const focused of [undefined, []]) {
-    const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })], theme: { rolePalettes: { neutral: ["slate"], ...(focused ? { focused } : {}) } } });
+  for (const extra of ["", '@focused "blue";']) {
+    const generator = await createGenerator(await roleConfig(`@neutral "slate"; ${extra}`));
     const { css } = await generator.generate("outline-color:focused-900@focus-visible");
     expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
     expect(css).toContain("--color-neutral-900:var(--color-sage-900)");
@@ -44,7 +51,7 @@ test("role output puts state colors after primary and neutral", async () => {
 });
 
 test("on-demand selection follows default and configured dependencies without consuming unused roles", async () => {
-  const gen = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })], theme: { rolePalettes: { primary: ["red", "blue"], success: ["orange"] }, semanticColors: { surface: "var(--color-primary-150)" } } });
+  const gen = await createGenerator(await roleConfig('@primary "red,blue"; @success "orange";', { semanticColors: { surface: "var(--color-primary-150)" } }));
   const { css } = await gen.generate("bg-color:$color-surface", { minify: true });
   for (const name of ["primary", "gray", "red", "blue"]) expect(css).toContain(`--color-${name}-150:`);
   expect(css).not.toContain("--color-gold-150:");
@@ -70,7 +77,7 @@ test("invalid role sources and retired themes fail before generation", async () 
 });
 
 test("focused follows neutral by default and configured alternatives in on-demand focus styles", async () => {
-  const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })], theme: { rolePalettes: { focused: ["blue"] } } });
+  const generator = await createGenerator(await roleConfig('@focused "blue";'));
   const { css } = await generator.generate("outline-color:focused-900@focus-visible");
   expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
   expect(css).toContain("--color-focused-900:var(--color-blue-900)");
@@ -82,17 +89,17 @@ test("focused follows neutral by default and configured alternatives in on-deman
   expect(css).not.toContain("--color-primary-900:");
 });
 
-test("role lists replace per role and prepared configurations retain independent snapshots", async () => {
-  const preset = presetStandard({ preflight: "on-demand" });
-  const gen = await createGenerator({ presets: [preset, { name: "brand", theme: { rolePalettes: { primary: ["red"], neutral: ["slate"] } } }], theme: { rolePalettes: { primary: [] } } });
+test("CSS list replacement retains independent prepared snapshots and failed updates", async () => {
+  const gen = await createGenerator(await roleConfig('@neutral "slate";'));
   const initial = (await gen.generate("bg-color:primary-150 bg-color:neutral-150")).css;
   expect(initial).not.toContain("--color-primary-150:var(--color-red-150)");
   expect(initial).toContain("--color-neutral-150:var(--color-slate-150)");
-  const prepared = await gen.prepareConfig({ presets: [preset], theme: { rolePalettes: { primary: ["blue"] } } });
+  const prepared = await gen.prepareConfig(await roleConfig('@primary "blue";'));
   expect((await prepared.generator.generate("bg-color:primary-150")).css).toContain("--color-primary-150:var(--color-blue-150)");
   expect((await gen.generate("bg-color:primary-150 bg-color:neutral-150")).css).toBe(initial);
   expect(gen.commitConfig(prepared)).toBe(true);
-  await expect(gen.setConfig({ presets: [preset], theme: { rolePalettes: { primary: ["missing"] } } })).rejects.toThrow();
+  await expect(roleConfig('@primary "missing";')).rejects.toThrow();
   expect((await gen.generate("bg-color:primary-150")).css).toContain("--color-primary-150:var(--color-blue-150)");
-  expect((await gen.generate("")).css).not.toContain("--color-blue-150:");
+  await gen.setConfig(await roleConfig(""));
+  expect((await gen.generate("bg-color:primary-150")).css).not.toContain("--color-primary-150:var(--color-blue-150)");
 });

@@ -149,7 +149,7 @@ describe("TeaCSS skill", () => {
     const tooling = read(join(referencesDir, "tooling.md"));
     const adapterGuidance = `${setup}\n${integrations}\n${tooling}`;
 
-    const setupForms = ['pluginTeacss } from "@teacss/vite"', '@source "./**/*.{ts,tsx,html}"', "@teacss;", "@custom", "--font-family-<name>", "@os-dark", "data-css-theme", "data-css-mode"];
+    const setupForms = ['pluginTeacss } from "@teacss/vite"', '@source "./**/*.{ts,tsx,html}"', "@teacss;", "@custom", "--font-family-<name>", "@os-dark", "data-css-theme", "data-css-scheme"];
     expect(setupForms.filter((form) => !setup.includes(form))).toEqual([]);
     expect(conditions.includes("modeSelectors")).toEqual(true);
     expect(integrations.includes('import "./index.css";')).toEqual(true);

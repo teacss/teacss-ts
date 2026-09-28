@@ -118,7 +118,7 @@ it("treats context attributes as DOM values across editor features", async () =>
   const { root, service } = await createWorkspace();
   await writeFile(path.join(root, "index.css"), '@presets "@teacss/preset-standard";\n@shortcut card "p:4";\n@source "./src/**/*.{tsx,html}";\n@teacss;\n');
   await service.contextManager.contexts[0].reloadConfig();
-  const code = '<div data-css-primary="card" data-css-mode="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
+  const code = '<div data-css-primary="card" data-css-scheme="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
   const doc = makeDoc(root, code);
   const classStart = code.lastIndexOf("card");
   expect((await service.getMatchedPositions(doc)).map((position) => position.text)).toEqual(["card"]);
@@ -135,7 +135,7 @@ it("treats context attributes as DOM values across editor features", async () =>
 
 it("keeps generic data attribute values available while excluding namespaced context values", async () => {
   const { root, service } = await sharedWorkspace();
-  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "focused", "mode", "group", "peer"]) {
+  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "focused", "scheme", "group", "peer"]) {
     const code = `<div data-${name}="p:4" data-css-${name}="p:4" className="p:4" />`;
     const doc = makeDoc(root, code);
     const ordinaryStart = code.indexOf("p:4");
@@ -967,7 +967,7 @@ it("diagnoses retired and malformed entry syntax and validates unsaved role sour
     expect(diagnostics.some((diagnostic) => diagnostic.severity === DiagnosticSeverity.Error)).toBe(true);
   }
   const custom = [100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950].map((step) => `--color-brand-${step}: red;`).join(" ");
-  expect(await service.getDiagnostics(makeCssDoc(root, `@primary "brand"; @custom { ${custom} }`))).toEqual([]);
+  expect((await service.getDiagnostics(makeCssDoc(root, `@primary "brand"; @custom { ${custom} }`))).some((diagnostic) => typeof diagnostic.message === "string" && diagnostic.message.includes("built-in physical palette"))).toBe(true);
   const doc = makeCssDoc(root, '@primary "r');
   const completion = await service.getCompletions(doc, doc.positionAt(doc.getText().length));
   expect(completion?.items.some((item) => item.label === "red")).toBe(true);
@@ -977,4 +977,53 @@ it("diagnoses retired and malformed entry syntax and validates unsaved role sour
   const palettes = await service.getCompletions(focused, focused.positionAt(focused.getText().length));
   expect(palettes?.items.some((item) => item.label === "gray")).toBe(true);
   expect(palettes?.items.some((item) => item.label === "focused")).toBe(false);
+});
+
+it("keeps active CSS candidates isolated from unsaved diagnostics and replaces them on reload", async () => {
+  const { root, service } = await createWorkspace();
+  const entryPath = path.join(root, "index.css");
+  const source = (list: string) => `@presets "standard"; ${list} @custom { --color-brand-900:red; } @teacss;`;
+  const complete = async () => {
+    const doc = makeDoc(root, '<html data-css-primary="" />');
+    return (await service.getCompletions(doc, doc.positionAt(doc.getText().indexOf('""') + 1)))?.items.map((item) => item.label) ?? [];
+  };
+  await writeFile(entryPath, source('@primary "red";'));
+  await service.contextManager.contexts[0].reloadConfig();
+  expect(await complete()).toEqual(["red"]);
+  const unsaved = (text: string) => TextDocument.create(pathToFileURL(entryPath).href, "css", 2, text);
+  expect(await service.getDiagnostics(unsaved(source('@primary "blue";')))).toEqual([]);
+  expect((await service.getDiagnostics(unsaved(source('@primary "brand";')))).some((item) => typeof item.message === "string" && item.message.includes("built-in physical palette"))).toBe(true);
+  expect(await complete()).toEqual(["red"]);
+  const listDoc = makeCssDoc(root, '@primary "b');
+  const labels = (await service.getCompletions(listDoc, listDoc.positionAt(listDoc.getText().length)))?.items.map((item) => item.label);
+  expect(labels).toContain("blue");
+  expect(labels).not.toContain("brand");
+  await writeFile(entryPath, source('@primary "blue";'));
+  await service.contextManager.contexts[0].reloadConfig();
+  expect(await complete()).toEqual(["blue"]);
+  await writeFile(entryPath, source('@primary "missing";'));
+  await service.contextManager.contexts[0].reloadConfig();
+  expect(await complete()).toEqual(["blue"]);
+  await writeFile(entryPath, source(""));
+  await service.contextManager.contexts[0].reloadConfig();
+  expect(await complete()).toEqual([]);
+});
+
+it("unsaved entry resolution removes deleted color overrides before validating new candidates", async () => {
+  const { root, service } = await createWorkspace();
+  const entryPath = path.join(root, "index.css");
+  await writeFile(entryPath, '@presets "standard"; @primary "red"; @custom { --color-blue-900:var(--color-primary-900); } @teacss;');
+  await service.contextManager.contexts[0].reloadConfig();
+  const doc = TextDocument.create(pathToFileURL(entryPath).href, "css", 2, '@presets "standard"; @primary "blue"; @teacss;');
+  expect(await service.getDiagnostics(doc)).toEqual([]);
+});
+
+it("validates unsaved entry preset changes against the new entry rather than the active presets", async () => {
+  const { root, service } = await createWorkspace();
+  const entryPath = path.join(root, "index.css");
+  await writeFile(entryPath, "@teacss;");
+  await service.contextManager.contexts[0].reloadConfig();
+  const doc = (code: string) => TextDocument.create(pathToFileURL(entryPath).href, "css", 2, code);
+  expect(await service.getDiagnostics(doc('@presets "standard"; @primary "blue"; @teacss;'))).toEqual([]);
+  expect((await service.getDiagnostics(doc('@primary "blue"; @teacss;'))).some((diagnostic) => typeof diagnostic.message === "string" && diagnostic.message.includes("Standard"))).toBe(true);
 });

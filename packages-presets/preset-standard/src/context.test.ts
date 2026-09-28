@@ -2,56 +2,34 @@ import { describe, expect, test } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "./index";
 
-describe("DOM context regions", () => {
-  test("built-in contexts emit only namespaced markers across preflight settings", async () => {
-    for (const preflight of [true, "on-demand", false] as const) {
-      const generator = await createGenerator({
-        presets: [presetStandard({ preflight })],
-        theme: { rolePalettes: { primary: ["blue"] }, semanticColors: { probe: "var(--color-primary-900)" } },
-      });
-      const result = await generator.generate("text-color:$color-probe opacity:40@dark opacity:80@light d:block@group-hover d:block@peer-checked");
-      expect(result.css).toContain('[data-css-mode="dark"]');
-      expect(result.css).toContain('[data-css-mode="light"]');
-      expect(result.css).toContain("[data-css-primary]");
-      expect(result.css).toContain("[data-css-group]:hover");
-      expect(result.css).toContain("[data-css-peer]:checked");
-      expect(result.css).not.toMatch(/\[data-(?:theme|mode|group|peer)(?:[\]~\s=])/);
-      if (preflight) expect(result.css).toContain('[data-css-primary="blue"]');
-    }
+describe("html color context", () => {
+  test("conditions use root scheme selectors without scopes or invalidation helpers", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
+    const result = await generator.generate("opacity:40@dark opacity:80@light");
+    expect(result.css).toContain('html[data-css-scheme="dark"]');
+    expect(result.css).toContain('html[data-css-scheme="light"]');
+    expect(result.css).not.toContain("data-css-mode");
+    expect(result.css).not.toContain("@scope");
+    expect(result.css).not.toContain("--T-context-");
   });
 
-  test("shortcut and leaf mode requirements share one scope and specificity", async () => {
+  test("shortcut and leaf root modes deduplicate or reject contradictions", async () => {
     const generator = await createGenerator({
       presets: [presetStandard({ preflight: false })],
-      shortcuts: {
-        probe: "opacity:20@dark",
-        nested: "probe@dark",
-        mixed: "opacity:20@light",
-      },
+      shortcuts: { probe: "opacity:20@dark", nested: "probe@dark", mixed: "opacity:20@light" },
     });
     const repeated = await generator.generate("nested@dark");
-    expect(repeated.css.match(/@scope/g)).toHaveLength(1);
-    expect(repeated.css.match(/:is\(:scope,\*\)/g)).toHaveLength(1);
-    const mixed = await generator.generate("mixed@dark");
-    expect(mixed.css).toBe("");
-  });
-  test("mode conditions use regions even without preflight", async () => {
-    const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
-    const result = await generator.generate(["opacity:80@dark", "opacity:80@dark@dark", "opacity:80@dark@light", "opacity:80@!dark"]);
-    expect(result.css).toContain("@scope");
-    expect(result.css).toContain("[data-css-primary]");
-    expect(result.css).toContain('[data-css-mode="dark"]');
-    expect(result.css).toContain(":is(:scope,*)");
-    expect(result.matched.has("opacity:80@!dark")).toBe(false);
-    expect(result.css).not.toContain("@scope not");
+    expect(repeated.css.match(/:root:where/g)).toHaveLength(1);
+    expect(repeated.css).not.toContain("@scope");
+    expect((await generator.generate("mixed@dark")).css).toBe("");
+    expect((await generator.generate("opacity:20@!dark")).matched.size).toBe(0);
   });
 
-  test("preflight binds semantic aliases to role selections without named themes", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()], theme: { semanticColors: { foreground: "var(--color-primary-900)" }, rolePalettes: { primary: ["blue"] } } });
-    const result = await generator.generate("text-color:$color-foreground");
-    expect(result.css).toContain('[data-css-primary="blue"]');
-    expect(result.css).toContain("--color-primary-900:var(--color-blue-900);");
-    expect(result.css).not.toContain("data-css-theme");
+  test("root aliases defer to the new canonical attribute only", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })] });
+    const { css } = await generator.generate("opacity:20@dark");
+    expect(css).toContain(":not([data-css-scheme]):is(.night):not(.day)");
+    expect(css).not.toContain("data-css-mode");
   });
 
   test("invalid names injected after preset hooks reject configuration", async () => {
@@ -92,6 +70,12 @@ describe("DOM context regions", () => {
     await expect(generator.generate("p:4")).rejects.toThrow(TypeError);
   });
 
+  test("live preflight consumption rejects a retired public role list injected after setup", async () => {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    Object.assign(generator.config.theme, { rolePalettes: { primary: ["red"] } });
+    await expect(generator.generate("bg-color:primary-900")).rejects.toThrow("rolePalettes was removed");
+  });
+
   test("literal context names survive CSS serialization with custom variable prefixes", async () => {
     const name = ' ocean "blue" \\61 😀 ';
     for (const preflight of [true, "on-demand"] as const) {
@@ -106,7 +90,7 @@ describe("DOM context regions", () => {
         },
       });
       const result = await generator.generate(["text-color:$color-primary", String.raw`outline-color:[var(--T-color\\61)]`], { minify: true });
-      expect(result.css).toContain('[data-css-mode=" ocean \\"blue\\" \\\\61 😀 "]');
+      expect(result.css).toContain('[data-css-scheme=" ocean \\"blue\\" \\\\61 😀 "]');
       expect(result.css).toContain(String.raw`--my-color\\61:red;`);
       expect(result.css).toContain(String.raw`var(--my-color\\61)`);
     }

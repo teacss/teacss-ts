@@ -4597,7 +4597,7 @@ it("reloads role-only entry changes and recovers a newly invalid import without 
       expect(reportError.mock.calls.length).toEqual(1);
       expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
       expect(reportError.mock.calls[0]?.[1]).toBeInstanceOf(TypeError);
-      expect(String(reportError.mock.calls[0]?.[1])).toContain("rolePalettes.primary: missing must be a physical palette with all 12 base steps");
+      expect(String(reportError.mock.calls[0]?.[1])).toContain("@primary: missing must be a built-in physical palette");
     } finally {
       reportError.mockRestore();
     }

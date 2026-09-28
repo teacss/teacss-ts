@@ -53,7 +53,7 @@ After resolving all applies, pass their flattened utility payloads to
 stylesheet's top level. It preserves configured CSS layers and keeps dependency
 state local to that stylesheet. Pass the filename so conventional `.module.css`
 stylesheets keep generated theme selectors global. Also pass it to
-`renderStandaloneApplyUtility`: fixed dependency selectors and mode scope
-boundaries stay global while the application host remains local.
+`renderStandaloneApplyUtility`: fixed dependency selectors, html mode selectors and configured
+aliases stay global while the application host remains local.
 
 Pre-1.0. Applications should normally use a build adapter.

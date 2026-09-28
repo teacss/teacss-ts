@@ -8,12 +8,32 @@ async function getPreflightCSS(options: Parameters<typeof preflightTheme>[0], th
     theme: (theme ?? {}) as never,
     generator: {
       activatedRules: new Set(),
+      config: { theme: theme ?? {} },
     } as never,
   });
   return css ?? "";
 }
 
 describe("preflightTheme", () => {
+  it("emits one base and only non-default mode differences with missing-key initialization", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        spacing: { DEFAULT: "4px" },
+        colors: { blue: { "900": "blue" } },
+        semanticColors: { ink: "var(--color-blue-900)" },
+        preflightBase: { "--color-blue-900": "cyan" },
+        modes: { dark: { colors: { blue: { "900": "navy" } }, semanticColors: { only: "white" } } },
+      },
+    );
+    expect(css).toBe(':where(html){--spacing:4px;--color-blue-900:cyan;--color-ink:var(--color-blue-900);--color-only:initial;}:where(html[data-css-scheme="dark"]){--color-blue-900:navy;--color-only:white;}');
+  });
+
+  it("ignores a mode patch whose name is defaultMode", async () => {
+    const css = await getPreflightCSS({ preflight: true }, { defaultMode: "dark", colors: { blue: { "900": "blue" } }, modes: { dark: { colors: { blue: { "900": "navy" } } } } });
+    expect(css).toBe(":where(html){--color-blue-900:blue;}");
+  });
+
   it("does not collide mode names with semantic role name segments", async () => {
     const css = await getPreflightCSS(
       { preflight: true },
@@ -23,9 +43,21 @@ describe("preflightTheme", () => {
       },
     );
     expect(themeBodies(css)).toEqual(["--color-primary:black;--color-color-primary:white;"]);
-    expect(themeRegion(css, 'html[data-css-mode="night"]').body).toEqual("--color-primary:black;--color-color-primary:white;");
-    expect(themeRegion(css, 'html[data-css-mode="night-color"]').body).toEqual("--color-primary:black;--color-color-primary:white;");
+    expect(themeRegion(css, "html").body).toEqual("--color-primary:black;--color-color-primary:white;");
+    expect(themeRegions(css)).toHaveLength(1);
     expect(css).not.toContain("--T-theme-");
+  });
+
+  it("applies mode patches after equivalent escaped base declarations", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        colors: { blue: { "900": "blue" } },
+        preflightBase: { "--\\63 olor-blue-900": "cyan" },
+        modes: { dark: { colors: { blue: { "900": "navy" } } } },
+      },
+    );
+    expect(themeBodies(css)).toEqual(["--\\63 olor-blue-900:cyan;", "--\\63 olor-blue-900:navy;"]);
   });
 
   it("emits nothing when preflightBase is empty", async () => {
@@ -46,7 +78,7 @@ describe("preflightTheme", () => {
     expect(themeBodies(css)).toEqual(["--breakpoint-sm:640px;--container-content:72rem;--radius-md:6px;--spacing-sm:4px;"]);
   });
 
-  it("emits shadow scales as raw joined vars without resolving element-local color overrides at region roots", async () => {
+  it("emits shadow scales as raw joined vars without resolving element-local color overrides at theme declaration points", async () => {
     const css = await getPreflightCSS(
       { preflight: true },
       {
@@ -123,7 +155,7 @@ describe("preflightTheme", () => {
     expect(preflights({})).toBeUndefined();
   });
 
-  it("emits complete CSS variable mappings at each zero-specificity region root", async () => {
+  it("emits a zero-specificity base declaration", async () => {
     const css = await getPreflightCSS(
       { preflight: true },
       {
@@ -142,7 +174,7 @@ describe("preflightTheme", () => {
       },
     );
     expect(themeBodies(css)).toEqual(["--T-color:blue;"]);
-    expect(themeRegions(css)[0]!.points).toEqual([":where(:scope)", ":is(:root):where(:scope,*)"]);
+    expect(themeRegions(css)[0]!.roots).toEqual(["html", "html :is(:root)"]);
   });
 
   it("uses multiple preflightRoot selectors when provided as array", async () => {
@@ -154,7 +186,29 @@ describe("preflightTheme", () => {
       },
     );
     expect(themeBodies(css)).toEqual(["--T-color:blue;"]);
-    expect(themeRegions(css)[0]!.points).toEqual([":where(:scope)", ":is(:root):where(:scope,*)", ":is(.app):where(:scope,*)"]);
+    expect(themeRegions(css)[0]!.roots).toEqual(["html", "html :is(:root)", "html :is(.app)"]);
+  });
+
+  it("root-gates every explicit declaration point while initializing mode-only keys once", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true, modeSelectors: { dark: ".night", light: ".day" } },
+      {
+        preflightRoot: ['.copy, [data-copy="a,b"]', ":is(.a,.b)"],
+        spacing: { DEFAULT: "4px" },
+        semanticColors: { ink: "black" },
+        modes: { dark: { semanticColors: { ink: "white", extra: "red" } }, spring: { semanticColors: { extra: "green" } } },
+      },
+    );
+    const blocks = themeRegions(css);
+    expect(blocks).toHaveLength(3);
+    expect(blocks[0]!.roots).toEqual(["html", "html :is(.copy)", 'html :is([data-copy="a,b"])', "html :is(:is(.a,.b))"]);
+    expect(blocks[0]!.body).toBe("--spacing:4px;--color-ink:black;--color-extra:initial;");
+    const darkRoot = 'html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.night):not(.day))';
+    expect(blocks[1]!.roots).toEqual([darkRoot, `${darkRoot} :is(.copy)`, `${darkRoot} :is([data-copy="a,b"])`, `${darkRoot} :is(:is(.a,.b))`]);
+    expect(blocks[1]!.body).toBe("--color-ink:white;--color-extra:red;");
+    expect(blocks[2]!.body).toBe("--color-extra:green;");
+    expect(css.match(/:initial/g)).toHaveLength(1);
+    expect(css).not.toContain("@scope");
   });
 
   it("replaces --T- prefix with custom variablePrefix", async () => {

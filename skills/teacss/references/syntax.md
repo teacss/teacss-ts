@@ -22,7 +22,7 @@ prefixes and values in the [property index](properties/index.md).
 - `keyword` means a bare name: only registered shortcuts generate CSS from it.
 
 Standard registers only `property:value` rules. Roles and mode use
-[DOM attributes](setup.md#role-palettes-and-mode-regions).
+[DOM attributes](setup.md#global-role-palettes-and-color-scheme).
 
 Each prefix defines its own accepted scales, units, fractions, negatives,
 variables, arbitrary values, and CSS-wide keywords.

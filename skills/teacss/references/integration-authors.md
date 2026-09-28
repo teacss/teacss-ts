@@ -92,7 +92,7 @@ async function compileApply(
 | `standalone` | Outside the host, rendered with its parsed `ApplyHost` selectors |
 | `top-level` | Outside the host |
 
-Pass the CSS filename to keep dependency selectors and mode boundaries global
+Pass the CSS filename to keep dependency selectors, html mode selectors and aliases global
 in CSS Modules while the host class stays local. Include on-demand variable
 dependencies with `generateApplyPreflights(generator, generated, filename)`
 from the same package entry.

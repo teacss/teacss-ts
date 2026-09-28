@@ -49,17 +49,15 @@ test("focused directives resolve and generate independent selectable palettes", 
   await expect(resolveEntryConfig('@focused "blue";', import.meta.dir)).rejects.toThrow("Standard");
 });
 
-test("entry source validation includes custom physical and semantic colors declared after lists", async () => {
+test("entry overrides built-in palette values without registering custom candidate names", async () => {
   const { createGenerator } = await import("@teacss/core");
-  const steps = [100, 150, 200, 300, 400, 500, 600, 700, 800, 850, 900, 950];
-  const declarations = steps.map((step) => `--color-brand-${step}: #123456;`).join(" ");
-  const entry = `@presets "standard"; @primary "brand"; @custom { ${declarations} --color-surface: var(--color-primary-150); } @custom dark { --color-surface: var(--color-primary-200); }`;
+  const entry = '@presets "standard"; @primary "red"; @custom { --color-red-900: #123456; --color-surface: var(--color-primary-150); } @custom dark { --color-surface: var(--color-primary-200); }';
   const resolved = await resolveEntryConfig(entry, import.meta.dir);
   expect(resolved.unknown).toEqual([]);
   const generator = await createGenerator(resolved.config);
   const css = (await generator.generate("bg-color:$color-surface")).css;
-  expect(css).toContain("--color-primary-150:var(--color-brand-150)");
+  expect(css).toContain("--color-primary-150:var(--color-red-150)");
+  expect(css).toContain("--color-red-900:#123456");
   expect(css).toContain("--color-surface:var(--color-primary-200)");
-  await expect(resolveEntryConfig(entry.replace("--color-brand-950: #123456;", ""), import.meta.dir)).rejects.toThrow("all 12 base steps");
-  await expect(resolveEntryConfig(entry.replace("--color-brand-950: #123456;", "--color-brand-950: var(--color-surface);"), import.meta.dir)).rejects.toThrow("references role variable");
+  await expect(resolveEntryConfig(entry.replace("--color-red-900: #123456;", "--color-red-900: var(--color-surface);"), import.meta.dir)).rejects.toThrow("references role variable");
 });

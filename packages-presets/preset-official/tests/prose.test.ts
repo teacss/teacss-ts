@@ -85,14 +85,14 @@ it("keeps consumer colors out of every prose declaration including shorthands", 
   expect(css.includes("color-mix(")).toEqual(false);
 });
 
-it("preserves subject states and limits mode conditions to the styled prose region", async () => {
+it("preserves subject states and applies the global scheme to prose", async () => {
   const hover = await generate("prose@hover");
   const dark = await generate("prose@dark");
   const media = await generate("prose-hans@md");
   const darkProse = dark.getLayer(LAYER_SHORTCUTS) ?? "";
   expect(hover.css.includes(`:where(.prose\\@hover:hover p)${exclusion}`)).toEqual(true);
-  expect(darkProse.startsWith('@scope (:where([data-css-mode="dark"]')).toEqual(true);
-  expect(darkProse.includes(`:where(.prose\\@dark:is(:scope,*) p)${exclusion}`)).toEqual(true);
+  expect(darkProse).not.toContain("@scope");
+  expect(darkProse.includes(`:where(.prose\\@dark:is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *) p)${exclusion}`)).toEqual(true);
   expect(media.css.startsWith("@media (min-width: 1024px){")).toEqual(true);
   expect(media.css.includes(`:where(.prose-hans\\@md p)${exclusion}`)).toEqual(true);
 });

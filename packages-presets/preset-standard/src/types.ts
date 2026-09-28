@@ -20,8 +20,6 @@ export interface Theme {
   colors?: ColorPalette;
   /** Application semantic colors. Presets supply an empty namespace. */
   semanticColors?: SemanticColors;
-  /** Physical palettes available through each data-css-<role> attribute. Lists replace per role. */
-  rolePalettes?: Partial<Record<ColorRole, readonly string[]>>;
   breakpoint?: Record<string, string>;
   container?: Record<string, string>;
   spacing?: Record<string, string>;
@@ -46,14 +44,14 @@ export interface Theme {
   /**
    * Non-default mode color overrides. `theme.colors` and
    * `theme.semanticColors` are the default mode; each entry here (e.g. `dark`)
-   * contributes to the complete mapping for its `data-css-mode` region (or a
+   * contributes to the complete mapping for its `data-css-scheme` on html (or a
    * configured `dark`/`light` alias). Only declare values that differ. OS
    * preference uses `@os-dark` / `@os-light`.
    */
   modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
-  /** Additional declaration points inside every mode/palette region; roots always receive the complete mapping. */
+  /** Additional declaration points that re-declare the complete theme selected on html. */
   preflightRoot?: Arrayable<string>;
   /** Additional CSS custom properties merged after the default theme-derived preflight variables */
   preflightBase?: Record<string, string | number>;
@@ -61,14 +59,14 @@ export interface Theme {
 
 export type CustomRule = Rule<Theme>;
 
-/** Optional region-marker aliases for `dark` / `light`; canonical `data-css-mode` takes precedence. */
+/** Optional html selector aliases for `dark` / `light`; canonical `data-css-scheme` takes precedence. */
 export interface ModeSelectors {
   dark?: string;
   light?: string;
 }
 
 export interface PresetStandardOptions extends PresetOptions {
-  /** Add `dark` / `light` region aliases, e.g. `{ dark: ".night" }`; no aliases are enabled by default. */
+  /** Add `dark` / `light` html aliases, e.g. `{ dark: ".night" }`; no aliases are enabled by default. */
   modeSelectors?: ModeSelectors;
   /**
    * Container sizes for the `@container-*` conditions, merged over the default

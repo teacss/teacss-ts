@@ -130,11 +130,11 @@ describe("shortcut generation", () => {
 });
 
 describe("color mode preflights", () => {
-  test("default and dark palettes use bounded data-css-mode regions", async () => {
+  test("default and dark palettes use root data-css-scheme selectors", async () => {
     const gen = await createGenerator({ presets: [presetStandard()] });
     const pf = (await gen.generate("bg-color:slate-950", { preflights: true, minify: true })).getLayer("preflights") ?? "";
-    expect(themeRegion(pf, 'html[data-css-mode="light"]').body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
-    expect(themeRegion(pf, 'html[data-css-mode="dark"]').body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
+    expect(themeRegion(pf, "html").body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
+    expect(themeRegion(pf, 'html[data-css-scheme="dark"]').body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
   });
 });
 

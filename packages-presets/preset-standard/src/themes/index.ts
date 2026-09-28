@@ -15,7 +15,6 @@ export const theme = {
   semanticColors: {},
   modes,
   defaultMode: "light" as const,
-  rolePalettes: {},
   breakpoint,
   container,
   radius,

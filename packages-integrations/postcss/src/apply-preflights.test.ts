@@ -2,6 +2,7 @@ import { afterEach, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { resolveEntryConfig } from "@teacss/config";
 import type { UserConfig } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import postcss from "postcss";
@@ -56,22 +57,23 @@ it("does not repeat static full preflights when apply needs no dynamic preflight
 });
 
 it("keeps on-demand dark modes and role bindings global in CSS Modules", async () => {
+  const { config } = await resolveEntryConfig('@presets "standard"; @primary "green";', import.meta.dir);
   const transform = processor({
-    presets: [presetStandard({ preflight: "on-demand" })],
+    ...config,
+    presets: [presetStandard({ preflight: "on-demand" }), ...config.presets!],
     content: { filesystem: [] },
     theme: {
       colors: { primary: { "500": "red" } },
       semanticColors: { ring: "var(--color-primary-500)" },
       modes: { dark: { colors: { primary: { "500": "blue" } } } },
-      rolePalettes: { primary: ["green"] },
     },
   });
   const css = await transform(".panel{@apply bg-color:$color-ring;}", "styles.module.css?direct#id");
   expect(css.startsWith(".panel{background-color:var(--color-ring);}")).toEqual(true);
-  expect(css.includes("@scope (:global(:where(")).toEqual(true);
-  expect(css.includes('[data-css-mode="dark"]')).toEqual(true);
+  expect(css.includes(":global(:where(html))")).toEqual(true);
+  expect(css.includes('[data-css-scheme="dark"]')).toEqual(true);
   expect(css.includes('[data-css-primary="green"]')).toEqual(true);
-  expect(css.includes(":global(:where(:scope))")).toEqual(true);
+  expect(css).not.toContain("@scope");
   expect(css.includes("--color-primary-500:var(--color-green-500)")).toEqual(true);
   expect(css.includes(":global(.panel)")).toEqual(false);
 });
@@ -126,12 +128,10 @@ it("uses the reloaded CSS entry theme for apply dependencies", async () => {
 it("keeps mode aliases global around a local conditioned CSS Module rule", async () => {
   const transform = processor({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })], content: { filesystem: [] } });
   const css = await transform(".panel{@apply p:4@dark;}", "panel.module.css");
-  expect(css).toContain("@scope (:global(:where(");
-  expect(css).toContain(".night");
-  expect(css).toContain(".panel:is(:scope,*){padding:");
+  expect(css).toContain('.panel:global(:is(:root:where(html:is([data-css-scheme="dark"]');
+  expect(css).toContain(":is(.night):not(.day)");
+  expect(css).toContain("{padding:calc(var(--spacing)*4)}");
   expect(css).not.toContain(":global(.panel)");
-  expect(css).toContain(':global(:where([data-css-mode="dark"])){--T-context-mode-dark-root:initial}');
-  expect(css).toContain(":global(:where(:is(.night))){--T-context-alias-dark-root:initial}");
-  expect(css).toContain(":global(:where(:is(.night)) *){--T-context-alias-dark-descendants:initial}");
-  expect(css).toContain(":global(:where(:is(.day))){--T-context-alias-light-root:initial}");
+  expect(css).not.toContain("@scope");
+  expect(css).not.toContain("--T-context-");
 });

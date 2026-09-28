@@ -1,5 +1,4 @@
 import { getOwn } from "@teacss/rule-helpers";
-import { COLOR_ROLES, validateRolePalettes } from "./role-palettes";
 import type { ColorRole, ModeSelectors, Theme } from "./types";
 
 /** Values are literal DOM strings, not selector fragments or token lists. */
@@ -27,54 +26,25 @@ export function validateContextNames(theme: Theme): void {
   const defaultMode = getOwn(theme, "defaultMode");
   if (defaultMode !== undefined) check(defaultMode);
   for (const mode of Object.keys(getOwn(theme, "modes") ?? {})) check(mode);
-  if (Object.hasOwn(theme, "themes")) throw new TypeError("Theme.themes was removed; use rolePalettes and data-css-<role> selectors");
-  validateRolePalettes(theme);
+  if (Object.hasOwn(theme, "themes")) throw new TypeError("Theme.themes was removed; use CSS role candidate lists and data-css-<role> on html");
 }
 
-const attr = (name: ColorRole | "mode", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
-const any = (selectors: string[]) => (selectors.length ? `:is(${selectors.join(",")})` : ":not(*)");
+const attr = (name: ColorRole | "scheme", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
 
-export function regionBoundary(selectors?: ModeSelectors): string {
-  return any(["[data-css-mode]", ...COLOR_ROLES.map((role) => `[data-css-${role}]`), ...[getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value)]);
+/** Aliases select the html element itself and never override a present scheme. */
+export function rootModeSelector(mode: string, selectors?: ModeSelectors): string {
+  const alias = mode === "dark" || mode === "light" ? getOwn(selectors, mode) : undefined;
+  if (!alias) return `html${attr("scheme", mode)}`;
+  const other = getOwn(selectors, mode === "dark" ? "light" : "dark");
+  return `html:is(${attr("scheme", mode)},:not([data-css-scheme]):is(${alias})${other ? `:not(${other})` : ""})`;
 }
 
-export function omittedMode(selectors?: ModeSelectors): string {
-  const aliases = [getOwn(selectors, "dark"), getOwn(selectors, "light")].filter((value): value is string => !!value);
-  return `:not([data-css-mode])${aliases.length ? `:not(${aliases.join(",")})` : ""}`;
+export function rootRoleSelector(role: ColorRole, palette: string): string {
+  return `html${attr(role, palette)}`;
 }
 
-export function ownMode(mode: string | null, modes: readonly string[], selectors?: ModeSelectors): string {
-  const dark = getOwn(selectors, "dark");
-  const light = getOwn(selectors, "light");
-  if (mode === null) {
-    const neutral = `[data-css-mode]:not(${modes.map((name) => attr("mode", name)).join(",")})`;
-    return dark && light ? any([neutral, `:not([data-css-mode]):is(${dark}):is(${light})`]) : neutral;
-  }
-  const alias = mode === "dark" ? dark : mode === "light" ? light : undefined;
-  const other = mode === "dark" ? light : dark;
-  return alias ? any([attr("mode", mode), `:not([data-css-mode]):is(${alias})${other ? `:not(${other})` : ""}`]) : attr("mode", mode);
-}
-
-export function modeRegionSelector(mode: "dark" | "light", selectors?: ModeSelectors): string {
-  const own = ownMode(mode, ["dark", "light"], selectors);
-  return `${own},html${own} :not(html)${regionBoundary(selectors)}${omittedMode(selectors)}`;
-}
-
-export function regionScope(roots: string, selectors?: ModeSelectors, includeScopeRoot = false): string {
-  // An explicitly scope-aware start can include the enclosing scope's root.
-  // Shadow templates also nest inside mode scopes with that very same root.
-  return `@scope (:where(${roots})${includeScopeRoot ? ":where(:scope,*)" : ""}) to (:scope :where(${regionBoundary(selectors)}))`;
-}
-
-/** Every region resolves its own mode, then HTML, then the base mode. */
-export function baseRegionSelector(mode: string | null, modes: readonly string[], selectors?: ModeSelectors): string {
-  const own = ownMode(mode, modes, selectors);
-  const missing = omittedMode(selectors);
-  const root = mode === null ? any([own, missing]) : own;
-  return [`html${root}`, `:not(html)${own}`, `html${root} :not(html)${regionBoundary(selectors)}${missing}`].join(",");
-}
-
-export function roleRegionSelector(role: ColorRole, palette: string, selectors?: ModeSelectors): string {
-  const own = attr(role, palette);
-  return `${own},html${own} :not(html)${regionBoundary(selectors)}:not([data-css-${role}])`;
+/** Applies to html and descendants, always adding exactly 0,1,0 specificity. */
+export function modeConditionSuffix(mode: "dark" | "light", selectors?: ModeSelectors): string {
+  const root = rootModeSelector(mode, selectors);
+  return `:is(:root:where(${root}),:where(${root}) *)`;
 }

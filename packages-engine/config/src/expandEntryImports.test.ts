@@ -179,8 +179,12 @@ test("imported preset lists rebase every literal module and preserve order", asy
   writeFileSync(join(dir, "two.mjs"), 'export default {name:"two"};');
   writeFileSync(join(dir, "nested", "entry.css"), '@presets "./My Preset.mjs,../two.mjs,standard"; @primary "red";');
   const { config } = await resolveEntryConfig('@import "./nested/entry.css"; @primary "blue,red";', dir);
-  expect(config.presets!.map((preset: any) => preset.name)).toEqual(["one", "two", "@teacss/preset-standard"]);
-  expect((config.theme as any).rolePalettes.primary).toEqual(["blue", "red"]);
+  expect(config.presets!.map((preset: any) => preset.name)).toEqual(["one", "two", "@teacss/preset-standard", "@teacss/config/role-palettes"]);
+  const { createGenerator } = await import("@teacss/core");
+  const generator = await createGenerator(config);
+  const css = (await generator.generate("bg-color:primary-900")).css;
+  expect(css).toContain("--color-primary-900:var(--color-blue-900)");
+  expect(css).toContain("--color-primary-900:var(--color-red-900)");
   mkdirSync(join(dir, "comma,path"));
   writeFileSync(join(dir, "comma,path", "entry.css"), '@presets "./preset.mjs";');
   await expect(resolveEntryConfig('@import "./comma,path/entry.css";', dir)).rejects.toThrow("comma");

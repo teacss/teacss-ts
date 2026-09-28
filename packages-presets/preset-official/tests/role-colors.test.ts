@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { presetOfficial } from "../src";
@@ -28,9 +29,10 @@ for (const preflight of [true, "on-demand"] as const) {
 }
 
 test("on-demand role dependencies include configured alternatives without semantic aliases", async () => {
-  const generator = await createGenerator<Theme>({
-    presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night" } }) as never, presetOfficial()],
-    theme: { rolePalettes: { focused: ["blue"] } },
+  const { config } = await resolveEntryConfig('@presets "standard"; @focused "blue";', import.meta.dir);
+  const generator = await createGenerator({
+    ...config,
+    presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night" } }), ...config.presets!, presetOfficial()],
   });
   const { css } = await generator.generate("outline-color:focused-900@focus-visible");
   for (const name of ["sage", "neutral", "blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);

@@ -107,7 +107,7 @@ A custom outline needs style, width, and color:
 </button>
 ```
 
-[Role configuration](setup.md#role-palettes-and-mode-regions) selects colors, not focus state.
+[Role configuration](setup.md#global-role-palettes-and-color-scheme) selects colors, not focus state.
 
 - Preserve native outlines. `@focus-visible` follows browser heuristics;
   shadow rings need an outline fallback in forced colors. `@focus-within` or

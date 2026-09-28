@@ -14,7 +14,7 @@ Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
 also use their unsuffixed variable. Supply these variables yourself when
 preflight is disabled; use brackets for a fixed literal value.
 
-The default named scales are:
+The default named scales at `--scaling: 1` are:
 
 | Scale | `1x` / `1c` | `2x` / `2c` | `3x` / `3c` | `4x` / `4c` | `5x` / `5c` | `6x` / `6c` | `7x` / `7c` | `8x` / `8c` | `9x` / `9c` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,10 @@ The default named scales are:
 | letter spacing (em) | .0025 | 0 | 0 | -.0025 | -.005 | -.00625 | -.0075 | -.01 | -.025 |
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
-Spacing stops being linear after `4x`: `5x` is `1.5rem`. Radius values multiply
+Spacing stops being linear after `4x`: `5x` is six base units (`1.5rem` at scaling 1).
+The base is `calc(0.25rem * var(--scaling, 1))`; default named steps reference
+`--spacing`. Fixed overrides stay fixed; custom steps can reference that base.
+Set the multiplier on html; see [scaling](setup.md#scale-default-spacing). Radius values multiply
 `--T-radius-factor` (default `1`). The `1c…9c` scale sizes elements, independently
 of [breakpoints](conditions.md#responsive-conditions).
 
@@ -96,7 +99,7 @@ border-color:neutral-600/50
 
 **Component convention:** use roles and steps; no background/hover/foreground
 aliases, component color tokens, literals, or physical palettes. Select palettes
-and switch root attributes through [setup](setup.md#role-palettes-and-mode-regions).
+and switch root attributes through [setup](setup.md#global-role-palettes-and-color-scheme).
 `transparent` and `current` retain their CSS meaning.
 `focused` selects a color; use `@focus-visible` or `@focus` to select the state.
 
@@ -174,7 +177,7 @@ Paired [logical size](properties/size.md) uses `size:`, `min-size:`, and
 
 Subject conditions on `space-*` and `divide-*` apply to the container:
 `space-x:2@hover` spaces children while the container is hovered.
-Mode conditions use each final styled child's region.
+Mode conditions use the global html scheme for every final styled child.
 
 ## Preflight
 

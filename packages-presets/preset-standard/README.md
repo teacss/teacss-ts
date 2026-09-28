@@ -108,26 +108,14 @@ for Safari/VoiceOver. The reset adds no brand palette or global motion policy.
 Element-local `reset-*` shortcuts belong to the optional Official preset;
 Standard does not register those classes.
 
-### Role palettes and mode regions
+### Global role palettes and color scheme
 
-Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
+Standard has seven 12-step roles: primary → gray, neutral → sage, focused →
+neutral, success → jade, warning → amber, failure → red, and general → blue.
+Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.
+Official adds structure without background/hover/foreground color aliases.
 
-Standard provides seven 12-step roles: primary → gray, neutral → sage,
-focused → neutral, success → jade, warning → amber, failure → red, general → blue. Use
-`bg-color:primary-200 text-color:primary-950` directly. Neither Standard nor
-Official adds background/hover/foreground aliases; role steps already describe
-those uses. Keep palette selection in central configuration.
-
-The role order is primary, neutral, then the states: focused, success, warning,
-failure, general. Focused follows the resolved neutral scale at each step when
-no focused selection applies, including when `@focused` is omitted. Declaring
-`@focused` only enables choices; it does not change this fallback. A configured
-`data-css-focused` selection overrides it. Empty, unknown or undeclared selections
-return to the region’s neutral palette; `theme.rolePalettes.focused: []` clears
-independent choices. Application `@custom` overrides still take precedence in
-the base mapping.
-
-Declare selectable physical palettes in the CSS entry:
+The CSS entry registers the selectable built-in physical palettes:
 
 ```css
 @presets "standard,official";
@@ -141,43 +129,70 @@ Declare selectable physical palettes in the CSS entry:
 @teacss;
 ```
 
-Lists add available selections, not defaults. Repeated declarations/imports union
-and sort each role's names. Sources must be lowercase kebab-case physical palettes
-with all 12 base steps and no direct or transitive role references in any mode.
-Programmatic `theme.rolePalettes` has seven optional arrays; later arrays replace
-earlier arrays per role, and `[]` clears that role. It is global configuration,
-not a scale or a mode field. No DOM scanning is involved.
+Repeated/imported lists union and sort. They enable choices without changing
+defaults; removing every list for a role clears its choices. Only Standard's
+original built-in physical palette names are candidates. Overrides through
+`@custom` or `theme.colors` keep that identity; custom names remain available to
+ordinary color utilities but cannot become role candidates. Enabled palettes
+need all 12 effective steps and no direct/transitive role references, including
+mode overrides, `preflightBase`, and variable fallbacks. Candidate registration
+has no public Theme field; programmatic consumers load the CSS entry with
+`resolveEntryConfig()`.
 
 ```html
-<html data-css-primary="gray" data-css-neutral="sage" data-css-mode="dark">
-  <body>
-    <section data-css-primary="red" data-css-mode="light">
-      <p>Red / sage / light</p>
-      <article data-css-neutral="slate">Gray / slate / dark</article>
-    </section>
-  </body>
+<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+  <body><p class="text-color:primary-900">Global blue / slate / dark</p></body>
 </html>
 ```
 
-Any of the seven `data-css-<role>` attributes, `data-css-mode`, or configured mode
-alias starts a region. Each of its eight dimensions uses the same selection order:
-**own attribute → root HTML attribute → configured default**. Intermediate
-regions are ignored. Plain descendants inherit until the next region. Empty,
-unknown, or undeclared values explicitly select the configured default and block
-root fallback. Removing the last marker rejoins the enclosing region. Runtime
-attribute changes need no regeneration. `data-css-theme` has no TeaCSS meaning.
+Only html role attributes, `data-css-scheme` and configured mode aliases select
+colors. Descendants inherit; the same markers on descendants have no effect.
+Missing, empty, unknown or undeclared role values use configured defaults.
+Focused defaults to final global neutral while preserving explicit default
+step overrides. Valid root focused selection chooses an independent palette.
+Changing root attributes switches registered candidates without regenerating CSS.
 
-`@dark` / `@light` test the final styled target's region; pseudo-elements use their
-host. No explicit mode activates neither condition. `defaultMode` names the base
-palette; `@os-dark` / `@os-light` remain independent media queries.
-`modeSelectors: { dark: ".night", light: ".day" }` adds aliases; explicit mode
-attributes win, both aliases select neutral mode, and neither alias is implicit.
-Programmatic mode names preserve case, spaces and punctuation; empty names, NUL
-and unpaired surrogates are rejected.
+`@dark` / `@light` inspect html for every final target, including pseudo-elements.
+Without a valid explicit mode, neither condition activates, even when `defaultMode` is
+dark; `defaultMode` names the base table. OS conditions remain independent media
+queries. `modeSelectors: { dark: ".night", light: ".day" }` adds optional aliases
+on html. Canonical `data-css-scheme` wins even when empty/invalid; conflicting
+aliases select neither mode. Aliases are never implicit. Mode names preserve
+case, spaces and punctuation; empty names, NUL and unpaired surrogates are invalid.
+
+Theme output uses zero-specificity ordinary html selectors: base variables once,
+mode differences, then independent role mappings. Each role/candidate mapping is
+emitted once, without multiplying it by modes or other roles. `preflightRoot`
+adds explicit re-declaration targets that always use html selections; it does not
+enable local colors. On-demand preflight retains the consumed dependency closure
+through all registered candidates and effective modes. With preflight disabled,
+root mode conditions still work but the application supplies variables.
 
 Global `@custom` sets scales and colors; `@custom dark` changes colors only.
-Whole-theme variants are unsupported. `@custom theme ...` and `theme.themes`
-are errors. Palette selection never changes spacing, radii or shadow templates.
+Whole-theme variants and role scheme blocks are unsupported. Color selection
+never resets inherited spacing or changes radius/shadow geometry.
+
+### Spacing scaling
+
+The default chain is `--scaling → --spacing → default 1x…9x`:
+
+```css
+--spacing: calc(0.25rem * var(--scaling, 1));
+--spacing-1x: var(--spacing);
+--spacing-5x: calc(var(--spacing) * 6);
+```
+
+Set the existing variable utility on html, such as `$scaling:0.5@sm`, to halve
+numeric and default named spacing at the configured `sm` breakpoint (768px by
+default). Named multipliers remain `1,2,3,4,6,8,10,12,16`. Only the base formula
+reads scaling; no extra multiplier or default `--scaling` declaration is emitted.
+
+A root override of `--spacing` replaces the base formula and also changes default
+named steps. Explicit named overrides remain final values; reference `--spacing`
+to make a custom step follow the chain. Fixed lengths and unrelated scales are
+unchanged. Variables resolve where declared, so a descendant-only scaling change
+does not recompute inherited root spacing. Existing `preflightRoot` follows normal
+CSS re-declaration semantics. No density configuration or additional rule is needed.
 
 ### Relationship markers
 
@@ -199,7 +214,7 @@ Names are case-sensitive. Group remains descendant matching, peer uses `~`.
 `@lang-<tag>` compares the complete root `html:root[lang]` value, ignoring ASCII
 case without trimming. Here `@lang-zh` matches and `@lang-en` does not.
 `zh`, `zh-CN`, and `zh-Hans` are independent: `@lang-zh` does not match a root
-value of `zh-CN`. Local `lang`, theme, and mode regions do not override the root
+value of `zh-CN`. Local `lang` and descendant color markers do not override the root
 language.
 Root elements, descendants, targets, and pseudo-elements share this condition.
 

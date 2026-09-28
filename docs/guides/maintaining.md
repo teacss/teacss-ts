@@ -127,26 +127,20 @@ checks cover native elements, utility overrides, prose/Official composition,
 and native-control preservation. Repeat under forced colors, then use Tab to
 verify a visible native focus indicator and Space to toggle the checkbox.
 
-For role/mode regions, run
+For global html role/scheme selection, run
 `bun packages-presets/preset-standard/tests/theme-browser.ts`. Check full,
-on-demand, default aliases, both ways of disabling preflight, literal names, and
-the optimized routes printed by the server. These cover root fallback, region
-creation/removal, parent moves, seven selectable roles, aliases, custom/default modes,
-variable prefixes, declaration points, and independence from third-party
-`data-theme`, `data-mode`, `data-group`, and `data-peer` attributes. The optimized
-routes use the same LightningCSS version as the build adapters.
+on-demand, disabled preflight, literal mode names, root aliases, explicit
+`preflightRoot`, all seven CSS-registered roles, focused fallback and actual
+focus outlines. Descendant role/scheme/alias markers must be ignored; dynamic
+root changes and node moves must preserve the global selection. Optimize routes
+with the same LightningCSS version as build adapters and inspect
+`window.regionResult` in Chromium, Firefox and WebKit.
 
-The `/defaults-*` routes also check configured `DEFAULT` scale values, negative
-spacing, local/root role selection and application-provided variables with
-preflight disabled, both with CSS layers and optimized output.
-
-The `/roles-*` routes cover Standard roles with and without Official, independent
-role selections, combined markers, declaration points and dynamic focused outlines.
-`/contrast` checks 58
-light/dark role-step pairs using browser-resolved sRGB luminance (4.5:1 text,
-3:1 control boundaries and focus indicators); inspect `window.regionResult` in all three engines.
-The `/focused-default-*` routes check neutral fallback and explicit focus selections
-in both modes, with Standard/Official and full/on-demand optimized layered CSS.
+The DEFAULT-scale routes retain explicit custom-value and disabled-preflight
+coverage. Scaling routes additionally inspect `--scaling → --spacing → default
+1x…9x`, numeric and negative values, fixed overrides, and root breakpoint changes.
+Record exact routes, viewport transitions, engine versions and results after
+running the fixtures; starting their servers does not establish passing checks.
 
 For Standard property composition, run
 `bun packages-presets/preset-standard/tests/rules-browser.ts`. Visit all printed
@@ -171,8 +165,8 @@ For 0.6.1 Official commons, run
 JSON in `#results` after load. Exercise all 12 combinations of query parameters
 `preflight=1|on-demand|0`, `layers=0|1`, and `minify=0|1`. The fixture checks
 media sizing, inline display, content bounds, surface overrides, physical/logical
-scroll axes and nested writing modes. Chromium 153.0.8010.54 passed 269 checks
-per combination (3,228 total); inspect `logicalOverflowSupported` separately
+scroll axes and nested writing modes. Chromium 153.0.8010.54, Firefox 156.0 and WebKit 26.6 each passed 269 checks
+per combination (3,228 per engine); inspect `logicalOverflowSupported` separately
 when repeating in engines without logical overflow support.
 
 For the six paired sizing groups, run
@@ -182,6 +176,8 @@ and `/layers-optimized`. Each route checks 1,260 computed values covering
 individual and combined axis overrides, importance, responsive conditions,
 viewport units, physical/logical composition, and nested writing modes. Compare
 the specimens before and after `cn()` merging as well as the generated CSS.
+Chromium 153.0.8010.54, Firefox 156.0 and WebKit 26.6 each passed all four routes
+(5,040 checks per engine).
 
 For global shadow templates, run
 `bun packages-presets/preset-standard/tests/shadow-theme-browser.ts`. Inspect
@@ -193,28 +189,17 @@ Hover `#hover`, call `window.checkShadowHover(true)`, move away and call it with
 Each fixture server remains running until stopped; HTTP success alone
 does not establish a passing browser report.
 
-Region output uses native `@scope`. Its syntax requires Chromium 118+, Firefox
-146+, and Safari 17.4+; Safari 26.0–26.3 has an input/textarea regression, so use
-Safari 26.4+ for current deployments. See
-[MDN's browser compatibility data](https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/scope.json).
-The tested engine versions establish this fixture's behavior, not every older
-browser version.
+The previous 0.6.0 color-region fixture passed 1,273 assertions per engine in
+Chromium 153.0.8010.54, Firefox 156.0 and WebKit 26.6. Those historical results do
+not validate 0.6.2's html-only model. The old scope boundaries and invalidation
+helpers are removed from the color path; do not retain them to satisfy historical
+snapshots. Unrelated explicit scope conditions keep their existing semantics.
 
-The 0.6.0 region fixture passes 1,273 assertions per engine in Chromium
-153.0.8010.54, Firefox 156.0, and WebKit 26.6, including LightningCSS 1.33.0
-optimized output and DEFAULT scale routes. The rule fixture passes 332 assertions
-per engine, including real hover; the shadow fixture passes 675 plus real hover
-entry/restoration checks across nine routes. The reset/migration fixture passes 58 assertions in Chromium
+The earlier rule fixture passed 332 assertions per engine, including real hover;
+the shadow fixture passed 675 plus hover entry/restoration checks across nine
+routes. Re-run affected fixtures against the current source before recording new
+acceptance results. The reset/migration fixture passed 58 assertions in Chromium
 and WebKit, both normally and with forced colors enabled.
-
-Keep the ordinary context dependency rules when optimizing CSS. Firefox can
-otherwise reuse stale scope matching after attribute or alias changes.
-Each root/descendant selector writes a distinct invalid internal custom property,
-so optimizers retain independent dependencies. These do not change visual
-properties or theme values. Browser checks must cover preflight disabled as well
-as full/on-demand output; see
-[Firefox scope invalidation](https://bugzilla.mozilla.org/show_bug.cgi?id=1914188)
-and [scope style sharing](https://bugzilla.mozilla.org/show_bug.cgi?id=1889109).
 
 For root language conditions, run
 `bun packages-presets/preset-standard/tests/language-browser.ts` and open every
@@ -388,3 +373,6 @@ running dev server. Restart it if its index still references removed files.
 
 `AGENTS.md` is the single source. Keep `CLAUDE.md` and other tool entry
 files as thin pointers.
+
+The 0.6.2 [implementation record](../knowledge/v0.6.2-implementation.md) records
+the new root-theme, responsive scaling, shadow and CSS-output acceptance results.

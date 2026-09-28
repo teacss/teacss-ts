@@ -3,6 +3,7 @@ import { definePreset } from "@teacss/core";
 import { validateContextNames } from "./context";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
+import { BUILTIN_ROLE_PALETTES, validateRolePalettes } from "./role-palettes";
 import { rules } from "./rules";
 import { sizingThemeAutocomplete } from "./rules/sizing";
 import { shorthands } from "./shorthands";
@@ -70,6 +71,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     postprocess: postprocessors(resolvedOptions),
     autocomplete: { shorthands },
     configResolved(config) {
+      Object.defineProperty(config, Symbol.for("@teacss/preset-standard/physical-palettes"), { value: BUILTIN_ROLE_PALETTES, configurable: true });
       const key = Symbol.for("@teacss/core/config-validators");
       type FinalConfig = Pick<ResolvedConfig<Theme>, "theme" | "autocomplete">;
       const target = config as unknown as Record<symbol, ((config: FinalConfig) => void)[]>;
@@ -77,6 +79,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
       let previousTemplates: FinalConfig["autocomplete"]["templates"] | undefined;
       const validate = (resolved: FinalConfig) => {
         validateContextNames(resolved.theme);
+        validateRolePalettes(resolved, resolvedOptions);
         // Derive after every configResolved hook. Prepared configs are checked
         // again on commit, so replace only our previous template occurrences.
         const templates = resolved.autocomplete.templates;

@@ -117,11 +117,8 @@ describe("@ condition axis — live generator integration", () => {
     expect([...result.matched]).toEqual([]);
   }, 1_000);
 
-  // Dark mode condition with bounded canonical attribute regions.
-  assertRule(
-    "text-color:red-500@dark",
-    '@scope (:where([data-css-mode="dark"],html[data-css-mode="dark"] :not(html):is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-focused],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]):not([data-css-mode]))) to (:scope :where(:is([data-css-mode],[data-css-primary],[data-css-neutral],[data-css-focused],[data-css-success],[data-css-warning],[data-css-failure],[data-css-general]))){.text-color\\:red-500\\@dark:is(:scope,*){color:var(--color-red-500);}}',
-  );
+  // Dark mode condition uses only the selected page root.
+  assertRule("text-color:red-500@dark", '.text-color\\:red-500\\@dark:is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *){color:var(--color-red-500);}');
 
   // Stacked selector-first normalization: write order does not change output.
   assertRule("text-color:red-500@hover@group-hover", "[data-css-group]:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");

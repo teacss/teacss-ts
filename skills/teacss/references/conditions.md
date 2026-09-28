@@ -112,19 +112,20 @@ are not relation states.
 
 ## Modes, Direction, and Environment
 
-### Role and mode regions
+### Global color scheme
 
-`@dark` / `@light` inspect the final styled element's region:
-`text-color:primary-900@>p@dark` uses the child's region; pseudo-elements use their host.
-They cannot both match; with no explicit mode, neither matches.
+`@dark` / `@light` inspect `<html>` for every styled target, including children
+and pseudo-elements. `text-color:primary-900@>p@dark` uses the global scheme.
+They cannot both match; no valid explicit root selection means neither matches.
+Descendant scheme/role attributes and mode aliases have no effect.
 
-See [region resolution and modeSelectors](setup.md#role-palettes-and-mode-regions)
-for own → root → default selection, inheritance, and optional mode aliases.
+See [html selection and modeSelectors](setup.md#global-role-palettes-and-color-scheme)
+for canonical `data-css-scheme` priority, invalid values and optional root aliases.
 
 ### Direction and media
 
 `@rtl` / `@ltr` match ancestors with the corresponding `dir` attribute.
-`@os-dark` / `@os-light` query the operating system independently of region mode.
+`@os-dark` / `@os-light` query the operating system independently of the html scheme.
 
 Supported environment/media names:
 

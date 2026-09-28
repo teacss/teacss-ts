@@ -1,8 +1,8 @@
-# 从 TeaCSS 0.5.2 升级到 0.6.0
+# 从 TeaCSS 0.5.2 升级到 0.6.2
 
-本指南对照 0.5.2 与当前仓库的 0.6.0 实现。升级包含不兼容变更，完成后需要重新生成 CSS 和应用产物。
+本指南对照 0.5.2 与当前仓库的 0.6.2 接口。升级包含不兼容变更，完成后需要重新生成 CSS 和应用产物。
 
-先确认所需包的 `0.6.0` 已发布，再执行版本安装。仓库中的版本号不代表 npm 发布状态；发布前验证应使用同一版本构建的本地包。
+先确认所需包的 `0.6.2` 已发布，再执行版本安装。仓库中的版本号不代表 npm 发布状态；发布前验证应使用同一版本构建的本地包。
 
 ## 升级顺序
 
@@ -10,13 +10,13 @@
 | --- | --- |
 | 所有项目 | [依赖与入口](#1-依赖与入口)、[CSS 配置](#3-css-配置)、[Utility 语法](#6-utility-语法)、[验收](#8-升级验收) |
 | 使用 `cn`、`recipe` 或自定义 merger | [Classes](#2-classes-与-recipe) |
-| 使用主题、深浅模式、group 或 peer | [DOM 与区域](#4-dom-标记与区域)、[配色](#5-配色迁移) |
+| 使用主题、深浅模式、group 或 peer | [DOM 与全局配色](#4-dom-标记与全局配色)、[配色](#5-配色迁移) |
 | 使用 Official 或自定义 Standard 样式 | [组件与生成结果](#7-组件与生成结果) |
 | 编写 preset、rule 或适配器 | [扩展作者补充](#扩展作者补充) |
 
 ## 1. 依赖与入口
 
-将使用中的 TeaCSS 包统一到 `0.6.0`，保留现有包管理器和锁文件。宿主工具不必一起升级，除非适配器兼容范围要求。Node.js 仍要求 `>=22.12.0`。
+将使用中的 TeaCSS 包统一到 `0.6.2`，保留现有包管理器和锁文件。宿主工具不必一起升级，除非适配器兼容范围要求。Node.js 仍要求 `>=22.12.0`。
 
 | 包 | 放置位置与用途 |
 | --- | --- |
@@ -28,8 +28,8 @@
 以已有 Vite 项目为例，在包发布后执行：
 
 ```sh
-npm install --save-dev --save-exact teacss@0.6.0 @teacss/vite@0.6.0
-npm install --save-exact @teacss/classes@0.6.0
+npm install --save-dev --save-exact teacss@0.6.2 @teacss/vite@0.6.2
+npm install --save-exact @teacss/classes@0.6.2
 ```
 
 项目未使用运行时 Classes 时省略第二条。pnpm、Yarn、Bun 使用对应命令。
@@ -40,7 +40,7 @@ npm install --save-exact @teacss/classes@0.6.0
 // 0.5.2
 import { cn, recipe, omitAttributes, type VariantProps } from "teacss";
 
-// 0.6.0
+// 0.6.2
 import { cn, recipe, omitAttributes, type VariantProps } from "@teacss/classes";
 ```
 
@@ -62,7 +62,7 @@ const badge = recipe({
   compoundVariants: [{ active: true, className: "opacity:80" }],
 });
 
-// 0.6.0
+// 0.6.2
 const badge = recipe({
   defaults: "d:inline-flex p:2",
   variants: { active: { true: "font-weight:7x" } },
@@ -77,7 +77,7 @@ const button = recipe({
 button().root({ className: "p:4" });
 ```
 
-| 位置 | 0.6.0 写法 |
+| 位置 | 0.6.2 写法 |
 | --- | --- |
 | recipe 顶层默认样式 | `defaults`；旧 `className` 不再接受。 |
 | 条件样式、初始条件 | `variants`、`defaultVariants` 不变。 |
@@ -121,7 +121,7 @@ Classes 固定使用 Standard + Icons 合并规则，不再提供外部 merger �
 @preset "standard";
 @preset "official";
 
-/* 0.6.0 */
+/* 0.6.2 */
 @presets "standard,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
@@ -142,42 +142,52 @@ Classes 固定使用 Standard + Icons 合并规则，不再提供外部 merger �
 
 `data-css-theme` 没有 TeaCSS 行为；若项目试用过开发阶段的该属性，也需迁移。不能简单将整套主题标记改名成 `data-css-primary`。
 
-## 4. DOM 标记与区域
+## 4. DOM 标记与全局配色
 
 ### 同步修改标记和控制代码
 
-| 0.5.2 写法 | 0.6.0 写法 |
+| 旧写法 | 0.6.2 写法 |
 | --- | --- |
-| `class="dark"` / `class="light"` | `data-css-mode="dark"` / `"light"` |
+| `.dark` / `.light`、`data-css-mode` | html 上的 `data-css-scheme="dark"` / `"light"` |
 | `class="group"` / `class="group/card"` | `data-css-group` / `data-css-group="card"` |
 | `class="peer"` / `class="peer/field"` | `data-css-peer` / `data-css-peer="field"` |
-| `class="theme-ocean"` | 按旧主题用途选择角色，例如声明 `@primary "blue";` 后设置 `data-css-primary="blue"`。 |
+| `class="theme-ocean"` | 在 CSS 中声明候选，再在 html 选择七个独立角色。 |
 | Official filter 的 `data-mode` | `data-filter-mode="single"` / `"multiple"` |
+| `theme.rolePalettes` | 移至 CSS 的七种角色列表，例如 `@primary "red,blue";` |
 
-同时更新 SSR、客户端状态、CSS 选择器、测试和 `dataset` 读写。例如 `classList.toggle("dark")` 改为设置或移除 `data-css-mode`，JavaScript 属性名为 `dataset.cssMode`。
+同步 SSR、客户端状态、CSS 选择器、测试与 `dataset` 读写；模式控制使用
+`dataset.cssScheme`。旧属性无兼容回退或自动 alias。显式 `modeSelectors` 配置
+仍可用于迁移应用选择器，但只在 html 上判断。
 
-命名 group/peer 也匹配匿名条件。多个名字用空格分隔。HTML 可以写裸属性 `data-css-group` / `data-css-peer`，JSX 写 `data-css-group=""` / `data-css-peer=""`；`true` 会成为名称 `true`，`undefined` 会移除标记。Peer 仍读取前面的兄弟元素。
+命名 group/peer 仍匹配匿名条件，多个名称用空格分隔。HTML 可写裸属性，JSX 使用
+空字符串；`true` 会成为名称，`undefined` 移除标记。Peer 仍读取前面的兄弟元素。
 
-### 每个颜色区域从自身、根 HTML、默认值解析
+### 删除局部颜色区域
 
-任意角色属性、`data-css-mode` 或配置过的 mode 别名都会开启区域，**七个角色和 mode 一起重新解析**：自身有值则用自身，否则用根 `<html>`，再否则用默认值。不会从中间区域补齐。
-
-以下例子假设已声明 `@primary "gray,red";` 和 `@neutral "sage,slate";`：
+七个角色与模式只在 html 上选择，后代直接继承。移除局部 role、scheme 与 mode
+alias 的主题控制；它们不覆盖、不重置全局配色。需要同页独立展示多套配色的预览，
+使用独立文档或 iframe。以下假设已声明相应 CSS 候选：
 
 ```html
-<html data-css-primary="gray" data-css-mode="dark">
-  <body>
-    <section data-css-primary="red" data-css-mode="light">
-      <p>普通后代继承：red / sage / light</p>
-      <article data-css-neutral="slate">新区域：gray / slate / dark</article>
-    </section>
-  </body>
+<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+  <body><p class="text-color:primary-900">全页 blue / slate / dark</p></body>
 </html>
 ```
 
-空值、未知值或未声明的配色选择会回到该维度默认值，并阻止根节点回退。移除最后一个区域标记才重新继承外层区域。未选择 mode 时，`@dark` 与 `@light` 都不匹配；`@os-dark` 仍独立读取系统偏好。
+角色缺失、空值、未知或未启用时恢复配置默认。根 canonical 模式属性存在时优先于
+已配置 aliases，包括其值无效的情况；无效/缺失模式或 alias 冲突使用基础颜色表，
+`@dark` / `@light` 均不匹配。`defaultMode` 仅命名基础图，不自动激活条件；
+`@os-dark` 仍独立读取系统偏好。
 
-旧 `.dark` / `.light` 只有通过 `modeSelectors` 显式配置才可作为别名。普通 group/peer 标记和 `lang` 不创建颜色区域。
+### 根变量统一缩放默认距离
+
+`--scaling → --spacing → 默认 1x…9x` 是唯一缩放链。把 `$scaling:0.5@sm` 放在
+html，在配置的 sm 断点将默认距离减半；无倍率时使用 fallback 1。根上直接覆盖
+`--spacing` 会替换基础公式，同时改变默认档位。显式固定档位、固定长度及字体、
+圆角等独立标尺保持原义；自定义档位通过引用 `--spacing` 选择联动。
+
+仅在后代改变倍率不会重算根上已求值并继承的 spacing。现有 `preflightRoot` 仍是
+显式主题重申点，始终使用 html 配色并遵循普通 CSS 求值；不新增局部密度配置。
 
 ## 5. 配色迁移
 
@@ -189,7 +199,7 @@ Classes 固定使用 Standard + Icons 合并规则，不再提供外部 merger �
 | --- | --- | --- |
 | `primary` | gray | 重点与主要操作。 |
 | `neutral` | sage | 界面、背景、边框、普通文本。 |
-| `focused` | 当前区域解析后的 neutral | 操作焦点。 |
+| `focused` | 当前全局 neutral | 操作焦点。 |
 | `success` | jade | 成功。 |
 | `warning` | amber | 注意。 |
 | `failure` | red | 错误，替代 destructive。 |
@@ -244,23 +254,23 @@ Standard 不再默认提供 `background`、`foreground`、`border`、`emphasis`�
 
 这只保留物理色板，旧别名与组件样式仍需迁移和视觉检查。
 
-不设置 focused 时，它默认跟随该区域的 neutral；仅声明 `@focused` 选项不会改变此行为。根节点显式设置 focused 后，未覆盖它的局部区域会采用根选择。
+不设置 focused 时，它逐档跟随全局 neutral，并保留已有全局默认覆盖。仅声明 `@focused` 选项不会改变默认映射；html 的有效 focused 选择使用独立色板。
 
-每个可选名称必须指向具有全部 12 个基础色阶的物理色板：`100 150 200 300 400 500 600 700 800 850 900 950`。不能指向角色或间接引用角色，模式覆盖也受此限制。
+候选仅接受 Standard 原始内置物理色板名称。覆盖内置值不会改变其身份，自定义颜色名可用于普通 utility，但不能加入候选。有效色板必须具有全部 12 个色阶：`100 150 200 300 400 500 600 700 800 850 900 950`。不能指向角色或间接引用角色，模式覆盖也受此限制。
 
-遇到 `rolePalettes.primary: … must be a physical palette with all 12 base steps`，检查拼写、色板定义是否完整、是否误用了主题名或角色名；不要通过关闭诊断绕过。
+候选诊断报错时，检查内置色板名称、有效档位完整性及直接/间接角色引用，包含 `preflightBase` 和 `var()` fallback；不要关闭诊断绕过。
 
-重复 CSS 列表取并集；程序配置的 `theme.rolePalettes` 数组按角色替换，`[]` 清空备选项。生成哪些备选由配置决定，运行时切换已声明的属性值无需重新扫描或生成。
+重复 CSS 列表去重并集、确定性排序；删除某角色的所有列表即清空其候选。程序化消费者通过 `resolveEntryConfig()` 读取 CSS 入口；没有公开候选数组字段。运行时切换已声明的根属性值无需重新生成。
 
 ## 6. Utility 语法
 
 普通规则必须是顶层 `property:value`，裸名称只用于注册过的 shortcut。
 
-| 0.5.2 | 0.6.0 |
+| 0.5.2 | 0.6.2 |
 | --- | --- |
 | `divide-x`、`divide-y` | `divide-x-width:1`、`divide-y-width:1` |
 | `space-x-reverse`、`space-y-reverse` | `space-x-reverse:on`、`space-y-reverse:on` |
-| `space-a-reverse`、`space-c-reverse` | `space-a-reverse:on`、`space-c-reverse:on` |
+| `space-a-reverse`、`space-c-reverse` | `space-inline-reverse:on`、`space-block-reverse:on` |
 | `mask-g-linear`、`mask-g-radial`、`mask-g-conic` | 各自增加 `:on` |
 
 保留重要性和条件顺序：`space-x-reverse!@hover` → `space-x-reverse:on!@hover`。激活值只接受 `on`；`mask-g:linear` 是另一个单源规则，无需改成上表形式。
@@ -287,7 +297,7 @@ Standard 规则的修正也可能改变依赖旧行为的样式：
 - `DEFAULT` 统一引用无后缀变量，不再通过补写 `--*-DEFAULT` 规避问题。
 - 关键字形状的 animation 名称能正确选择 keyframes；`iterations: 0` 正确禁用迭代。
 
-区域 CSS 使用原生 `@scope`、`:scope`、`:is()`、`:where()`。浏览器和 CSS 优化工具需保留其语义。具体组件标记见 [Official](../../packages-presets/preset-official/README.md)，浏览器复验方法见[维护指南](maintaining.md#verification)。
+配色使用普通零特异性 html 选择器，基础值只输出一次，mode 仅输出差异，候选映射彼此独立；不再生成颜色 scope 或专用失效辅助规则。浏览器和优化器仍需保留根模式条件与变量引用的语义。具体组件标记见 [Official](../../packages-presets/preset-official/README.md)，浏览器复验方法见[维护指南](maintaining.md#verification)。
 
 ## 8. 升级验收
 
@@ -295,7 +305,7 @@ Standard 规则的修正也可能改变依赖旧行为的样式：
 2. 搜索旧 `@preset`、theme 配置、DOM class 标记、颜色别名、裸 utility、merger API；逐项迁移。单独检查 recipe 定义，避免替换 JSX 和调用方的 `className`。
 3. 执行项目原有的类型检查、测试和生产构建，重新生成 CSS；不要只验证开发服务器。
 4. CLI 项目先使用原命令加 `--check` 检查配置，再执行实际生成命令并加 `--unmatched error`。其他适配器可开启 `unmatched: "error"`。
-5. 在浏览器检查根与局部配色、mode、group/peer、焦点/禁用/错误/隐藏状态、嵌套组件、RTL，以及调用方样式覆盖。比较迁移前后关键页面。
+5. 在浏览器检查全局配色、scheme、根倍率响应式切换、无效后代颜色标记、group/peer、焦点/禁用/错误/隐藏状态、嵌套组件、RTL，以及调用方样式覆盖。比较迁移前后关键页面。
 6. 按项目用法复验 CSS Modules、`@apply`、完整/按需 preflight 与压缩输出。复用 recipe 的库需检查跨包 `extend` 与 `VariantProps`。
 
 `--check` 只解析配置；unmatched 诊断会忽略无关名称；`cn` 不校验 CSS。它们都不能代替旧裸 token 排查和页面验收。
@@ -304,7 +314,7 @@ Standard 规则的修正也可能改变依赖旧行为的样式：
 
 ## 可选：新增根语言条件
 
-这是 0.6.0 新能力，不是每个项目都必须迁移的配置。快速显示不同语言文本可直接写条件，无需 shortcut：
+这是 0.6.2 新能力，不是每个项目都必须迁移的配置。快速显示不同语言文本可直接写条件，无需 shortcut：
 
 ```html
 <html lang="zh-CN">

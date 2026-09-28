@@ -1,14 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { resolveEntryConfig } from "@teacss/config";
 import { presetStandard } from "../src/index";
 import { createTester } from "./tester";
 
-const testerPromise = createTester({
-  config: {
-    presets: [presetStandard()],
-    theme: { rolePalettes: { primary: ["blue"] } },
-  },
-  generate: { minify: true },
-});
+const testerPromise = resolveEntryConfig('@presets "standard"; @primary "blue";', import.meta.dir).then(({ config }) => createTester({ config, generate: { minify: true } }));
 
 describe("retired theme class activator", () => {
   it("leaves old theme classes unmatched with role palettes configured", async () => {
