@@ -94,7 +94,7 @@ for (const preflight of [true, "on-demand"] as const) {
   --color-focused-900: var(--color-neutral-900);
 }
 
-:where(html[data-css-mode="dark"]) {
+:where(html[data-css-scheme="dark"]) {
   --color-blue-900: #b4c7ff;
   /* 只声明相对基础表改变的值。 */
 }

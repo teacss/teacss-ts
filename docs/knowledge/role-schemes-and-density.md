@@ -6,8 +6,8 @@ Radix Themes 源码固定于 `1faff10ac26ae17f09944d418c6949b93fc6b566`。
 ## 独立选择与根级配置
 
 Radix 通过公开 CSS tokens 供组件消费，嵌套 Theme 未指定的字段从父 Theme 继承。
-TeaCSS 0.6.2 采用独立角色与公开变量，并按用户确认的范围将七个角色、mode 及其
-别名全部限定在 html。根可组合 primary、success 等属性，未指定角色使用配置默认值；
+TeaCSS 0.6.2 采用独立角色与公开变量，将七个角色、`data-css-scheme` 模式属性
+及其别名全部限定在 html。根可组合 primary、success 等属性，未指定角色使用配置默认值；
 子元素继承已计算颜色，不能通过角色或模式属性建立局部配色。
 
 依据：[Theme API](https://www.radix-ui.com/themes/docs/components/theme)、
