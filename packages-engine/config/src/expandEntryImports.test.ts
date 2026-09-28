@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
@@ -188,4 +188,54 @@ test("imported preset lists rebase every literal module and preserve order", asy
   mkdirSync(join(dir, "comma,path"));
   writeFileSync(join(dir, "comma,path", "entry.css"), '@presets "./preset.mjs";');
   await expect(resolveEntryConfig('@import "./comma,path/entry.css";', dir)).rejects.toThrow("comma");
+});
+
+describe("resolveEntryConfig — unsaved source snapshots", () => {
+  test("uses replaced entry, nested import, and scanned CSS text without changing disk", async () => {
+    const dir = fixtureDir("teacss-import-snapshot-");
+    const styles = join(dir, "styles");
+    const content = join(dir, "content");
+    mkdirSync(styles);
+    mkdirSync(content);
+    const entry = join(dir, "index.css");
+    const outer = join(styles, "outer.css");
+    const inner = join(styles, "inner.css");
+    const scanned = join(content, "tokens.css");
+    writeFileSync(entry, '@shortcut from-entry "p:1"; @teacss;');
+    writeFileSync(outer, '@import "./inner.css"; @import "../index.css";');
+    writeFileSync(inner, '@shortcut removed "m:1";');
+    writeFileSync(scanned, '@shortcut from-source "m:1"; @safelist "p:1";');
+    const entryCss = '@import "./styles/outer.css"; @shortcut from-entry "p:2"; @teacss;';
+    const overrides = new Map([
+      [inner, '@source "../content/*.css"; @shortcut from-import "p:3";'],
+      [scanned, '@shortcut from-source "m:2"; @safelist "p:4";'],
+    ]);
+    const { config, sources } = await resolveEntryConfig(entryCss, dir, entry, overrides);
+    expect(config.shortcuts).toEqual({ "from-source": "m:2", "from-import": "p:3", "from-entry": "p:2" });
+    expect(config.safelist).toEqual(["p:4"]);
+    expect(config.content?.filesystem).toEqual(["./content/*.css"]);
+    expect(sources).toEqual([outer, inner, scanned]);
+    expect(readFileSync(entry, "utf8")).toBe('@shortcut from-entry "p:1"; @teacss;');
+    expect(readFileSync(inner, "utf8")).toBe('@shortcut removed "m:1";');
+    expect(readFileSync(scanned, "utf8")).toBe('@shortcut from-source "m:1"; @safelist "p:1";');
+  });
+
+  test("empty source replacements delete imported and scanned declarations", async () => {
+    const dir = fixtureDir("teacss-import-empty-snapshot-");
+    const imported = join(dir, "imported.css");
+    const scanned = join(dir, "scanned.css");
+    writeFileSync(imported, '@shortcut imported "p:1";');
+    writeFileSync(scanned, '@shortcut scanned "p:2"; @safelist "p:3";');
+    const { config } = await resolveEntryConfig(
+      '@import "./imported.css"; @source "./scanned.css"; @teacss;',
+      dir,
+      undefined,
+      new Map([
+        [imported, ""],
+        [scanned, ""],
+      ]),
+    );
+    expect(config.shortcuts).toBeUndefined();
+    expect(config.safelist).toBeUndefined();
+  });
 });

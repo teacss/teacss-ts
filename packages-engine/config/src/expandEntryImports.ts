@@ -116,7 +116,7 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
   return applyEdits(css, edits);
 }
 
-function expand(css: string, base: string, visited: Set<string>, files: string[], depth: number): string {
+function expand(css: string, base: string, visited: Set<string>, files: string[], depth: number, sourceOverrides?: ReadonlyMap<string, string>): string {
   assertEntryDirectives(css);
   if (depth > IMPORT_DEPTH_LIMIT) return css;
   const edits: Edit[] = [];
@@ -125,13 +125,13 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     const path = importPreludePath(rule.prelude);
     if (path === undefined || !isFollowablePath(path)) continue;
     const file = resolve(base, path);
-    let stats: fs.Stats;
-    try {
-      stats = fs.statSync(file);
-    } catch {
-      continue; // missing → stays a native @import
+    if (!sourceOverrides?.has(file)) {
+      try {
+        if (!fs.statSync(file).isFile()) continue;
+      } catch {
+        continue; // missing → stays a native @import
+      }
     }
-    if (!stats.isFile()) continue;
     if (visited.has(file)) {
       // A file already inlined earlier expands to nothing, like CSS's own
       // duplicate-import deduplication; this also breaks cycles.
@@ -141,7 +141,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     visited.add(file);
     files.push(file);
     const childDir = dirname(file);
-    let childCss = expand(fs.readFileSync(file, "utf8"), childDir, visited, files, depth + 1);
+    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, depth + 1, sourceOverrides);
     childCss = rebaseDirectivePaths(childCss, childDir, base);
     edits.push({ start: rule.start, end: rule.end, replacement: childCss });
   }
@@ -156,11 +156,11 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
  * file relative to the importing file. Everything else (URLs, protocol paths,
  * conditional imports, missing files) stays a native `@import`.
  */
-export function expandEntryImports(css: string, base: string, entryFile?: string): ExpandedEntryImports {
+export function expandEntryImports(css: string, base: string, entryFile?: string, sourceOverrides?: ReadonlyMap<string, string>): ExpandedEntryImports {
   const files: string[] = [];
   const visited = new Set(entryFile ? [resolve(base, entryFile)] : []);
   try {
-    return { css: expand(css, base, visited, files, 0), files };
+    return { css: expand(css, base, visited, files, 0, sourceOverrides), files };
   } catch (error) {
     addPresetSourcesToError(error, files);
     throw error;

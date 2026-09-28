@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeEach, expect, it } from "bun:test";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { TextDocument } from "vscode-languageserver-textdocument";
@@ -1026,4 +1026,82 @@ it("validates unsaved entry preset changes against the new entry rather than the
   const doc = (code: string) => TextDocument.create(pathToFileURL(entryPath).href, "css", 2, code);
   expect(await service.getDiagnostics(doc('@presets "standard"; @primary "blue"; @teacss;'))).toEqual([]);
   expect((await service.getDiagnostics(doc('@primary "blue"; @teacss;'))).some((diagnostic) => typeof diagnostic.message === "string" && diagnostic.message.includes("Standard"))).toBe(true);
+});
+
+it("validates unsaved imported CSS replacements without retaining deleted values or changing active state", async () => {
+  for (const nested of [false, true]) {
+    const { root, service } = await createWorkspace();
+    const entryPath = path.join(root, "index.css");
+    const importedPath = path.join(root, "colors.css");
+    const saved = "@custom { --color-blue-900:var(--color-primary-900); }";
+    await writeFile(importedPath, saved);
+    if (nested) await writeFile(path.join(root, "outer.css"), '@import "./colors.css";');
+    await writeFile(entryPath, `@presets "standard"; @primary "red"; @import "./${nested ? "outer" : "colors"}.css"; @teacss;`);
+    const context = service.contextManager.contexts[0];
+    await context.reloadConfig();
+    const active = context.generator.config;
+    const css = (await context.generator.generate(["bg-color:primary-900"])).css;
+    const document = (code: string) => TextDocument.create(pathToFileURL(importedPath).href, "css", 2, code);
+
+    expect(await service.getDiagnostics(document('@primary "blue";'))).toEqual([]);
+    expect((await service.getDiagnostics(document('@primary "missing";'))).some((diagnostic) => diagnostic.severity === DiagnosticSeverity.Error)).toBe(true);
+    expect(await service.getDiagnostics(document(""))).toEqual([]);
+    expect(await service.getDiagnostics(document('@primary "blue";'))).toEqual([]);
+    expect(await readFile(importedPath, "utf8")).toBe(saved);
+    expect(context.generator.config).toBe(active);
+    expect((await context.generator.generate(["bg-color:primary-900"])).css).toBe(css);
+    const dom = makeDoc(root, '<html data-css-primary="" />');
+    expect((await service.getCompletions(dom, dom.positionAt(dom.getText().indexOf('""') + 1)))?.items.map((item) => item.label)).toEqual(["red"]);
+  }
+});
+
+it("checks unsaved imported custom values against candidates declared by the entry", async () => {
+  const { root, service } = await createWorkspace();
+  const importedPath = path.join(root, "colors.css");
+  await writeFile(importedPath, "");
+  await writeFile(path.join(root, "index.css"), '@presets "standard"; @primary "red"; @import "./colors.css"; @teacss;');
+  await service.contextManager.contexts[0].reloadConfig();
+  const document = TextDocument.create(pathToFileURL(importedPath).href, "css", 2, "@custom { --color-red-900:var(--color-primary-900); }");
+  expect((await service.getDiagnostics(document)).some((diagnostic) => typeof diagnostic.message === "string" && diagnostic.message.includes("references role variable"))).toBe(true);
+});
+
+it("validates the entry graph after an imported override is deleted", async () => {
+  const { root, service } = await createWorkspace();
+  const importedPath = path.join(root, "colors.css");
+  await writeFile(importedPath, "@custom { --color-blue-900:blue; }");
+  await writeFile(path.join(root, "index.css"), '@presets "standard"; @custom { --color-blue-900:var(--color-primary-900); } @import "./colors.css"; @primary "blue"; @teacss;');
+  await service.contextManager.contexts[0].reloadConfig();
+  for (const code of ["body { color: blue; }", ""]) {
+    const document = TextDocument.create(pathToFileURL(importedPath).href, "css", 2, code);
+    expect((await service.getDiagnostics(document)).some((diagnostic) => typeof diagnostic.message === "string" && diagnostic.message.includes("references role variable"))).toBe(true);
+  }
+});
+
+it("diagnoses custom namespaces from unsaved preset removal rather than the active theme", async () => {
+  const { root, service } = await createWorkspace();
+  const entryPath = path.join(root, "index.css");
+  const code = '@presets "official"; @custom { --spacing-probe: 1px; } @teacss;';
+  const document = TextDocument.create(pathToFileURL(entryPath).href, "css", 2, code);
+  const active = service.contextManager.contexts[0].generator.config;
+  const diagnostics = await service.getDiagnostics(document);
+  expect(diagnostics.map((diagnostic) => diagnostic.code)).toEqual(["unknown-prefix"]);
+  expect(diagnostics.map((diagnostic) => code.slice(document.offsetAt(diagnostic.range.start), document.offsetAt(diagnostic.range.end)))).toEqual(["--spacing-probe"]);
+  expect(service.contextManager.contexts[0].generator.config).toBe(active);
+  expect(await readFile(entryPath, "utf8")).toContain('@presets "@teacss/preset-standard"');
+});
+
+it("accepts custom namespaces introduced by an unsaved preset and its hooks", async () => {
+  const { root, service } = await createWorkspace();
+  const entryPath = path.join(root, "index.css");
+  await writeFile(entryPath, '@presets "official"; @teacss;');
+  await writeFile(path.join(root, "scales.mjs"), 'export default { name: "extra-scales", configResolved(config) { config.theme.density = { normal: "1px" }; } };');
+  const context = service.contextManager.contexts[0];
+  await context.reloadConfig();
+  const active = context.generator.config;
+  for (const code of ['@presets "standard"; @custom { --spacing-probe: 1px; } @teacss;', '@presets "./scales.mjs"; @custom { --density-compact: 2px; } @teacss;']) {
+    const document = TextDocument.create(pathToFileURL(entryPath).href, "css", 2, code);
+    expect(await service.getDiagnostics(document)).toEqual([]);
+  }
+  expect(context.generator.config).toBe(active);
+  expect(await readFile(entryPath, "utf8")).toBe('@presets "official"; @teacss;');
 });

@@ -56,6 +56,20 @@ Lower-level APIs:
 This package does not scan application modules, generate CSS, or manage a build
 tool's lifecycle.
 
+When an entry changes, resolve it again and replace the generator configuration
+with the complete new result:
+
+```ts
+const next = await resolveEntryConfig(nextCss, entryDirectory, entryFile);
+await generator.setConfig(next.config);
+```
+
+For staged updates, pass `next.config` to `prepareConfig()` and commit the
+prepared result. Do not merge the new entry result with a previous entry snapshot:
+presets with the same name retain the first occurrence, which can preserve old
+palette candidates after a list changes or is removed. Apply application options
+to each fresh result instead. The built-in runtime reloads entries this way.
+
 Pre-1.0. Keep behavior aligned across build, CLI, and editor integrations.
 
 ## Palette configuration

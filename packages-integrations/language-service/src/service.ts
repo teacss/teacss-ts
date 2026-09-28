@@ -307,7 +307,7 @@ export class TeacssLanguageService {
     if (!this.contextManager.isTarget(id)) return null;
 
     const code = doc.getText();
-    if (!code) return null;
+    if (!code && !isCssId(id)) return null;
 
     const ctx = await this.contextManager.resolveClosestContext(code, id);
     if (!ctx) return null;
@@ -404,27 +404,27 @@ export class TeacssLanguageService {
 
       if (isCssId(id)) {
         const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
-        const themeKeys = scaleThemeKeys(theme);
-        diagnostics = diagnoseCustom(code, themeKeys)
-          .filter((d) => d.reason !== "removed-theme")
-          .map((d) => ({
-            range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
-            message: d.message,
-            severity: DiagnosticSeverity.Warning,
-            source: "teacss",
-            code: d.reason,
-          }));
+        let themeKeys = scaleThemeKeys(theme);
         const entryDiagnostics = diagnoseEntry(code);
-        diagnostics.push(...entryDiagnostics.map((d) => ({ range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) }, message: d.message, severity: DiagnosticSeverity.Error, source: "teacss", code: "entry-config" })));
+        diagnostics = entryDiagnostics.map((d) => ({ range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) }, message: d.message, severity: DiagnosticSeverity.Error, source: "teacss", code: "entry-config" }));
         const parsed = parseEntry(code);
-        if (!entryDiagnostics.length && (parsed.rolePalettes || parsed.custom.length)) {
-          const patch = customToTheme(parsed.custom, themeKeys).theme;
+        const entry = findEntry(ctx.root);
+        const isConfigSource = entry !== undefined && (entry === id || ctx.getConfigFileList().includes(id));
+        if (!entryDiagnostics.length && (isConfigSource || parsed.rolePalettes || parsed.custom.length)) {
           try {
-            if (parsed.presets.length || findEntry(ctx.root) === id) {
+            let entryConfig: UserConfig | undefined;
+            if (isConfigSource) {
+              // Substitute the current document in the whole entry graph. A patch
+              // over the active theme cannot remove its old values or retain the
+              // candidate lists declared by the other files in that graph.
+              const entryCode = entry === id ? code : await readFile(entry, "utf8");
+              entryConfig = (await resolveEntryConfig(entryCode, dirname(entry), entry, new Map([[id, code]]))).config;
+            } else if (parsed.presets.length) {
               // Resolve an unsaved entry from its text, without retaining deleted
               // custom values or candidate carriers from the active snapshot.
-              await resolveEntryConfig(code, dirname(id), id);
+              entryConfig = (await resolveEntryConfig(code, dirname(id), id)).config;
             } else {
+              const patch = customToTheme(parsed.custom, themeKeys).theme;
               if (parsed.rolePalettes && !ctx.generator.config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
               const candidates = Object.freeze(Object.fromEntries(Object.entries(parsed.rolePalettes ?? {}).map(([role, names]) => [role, Object.freeze([...names])])));
               await resolveConfig({
@@ -435,11 +435,27 @@ export class TeacssLanguageService {
                 },
               });
             }
+            // Preset edits can add or remove custom-property namespaces. Resolve
+            // the temporary configuration through Core before position-aware
+            // diagnostics, just as a generator would, without committing it.
+            if (entryConfig) themeKeys = scaleThemeKeys((await resolveConfig(entryConfig)).theme as Record<string, unknown>);
           } catch (error) {
-            const rule = scanTopLevelAtRules(code).find((rule) => (ROLE_DIRECTIVES as readonly string[]).includes(rule.name)) ?? scanTopLevelAtRules(code).find((rule) => rule.name === "custom");
-            if (rule) diagnostics.push({ range: { start: snapshot.positionAt(rule.start), end: snapshot.positionAt(rule.end) }, message: (error as Error).message, severity: DiagnosticSeverity.Error, source: "teacss", code: "role-palettes" });
+            const rules = scanTopLevelAtRules(code);
+            const rule = rules.find((rule) => (ROLE_DIRECTIVES as readonly string[]).includes(rule.name)) ?? rules.find((rule) => rule.name === "custom") ?? rules[0];
+            if (rule || isConfigSource) diagnostics.push({ range: { start: snapshot.positionAt(rule?.start ?? 0), end: snapshot.positionAt(rule?.end ?? code.length) }, message: (error as Error).message, severity: DiagnosticSeverity.Error, source: "teacss", code: "role-palettes" });
           }
         }
+        diagnostics.unshift(
+          ...diagnoseCustom(code, themeKeys)
+            .filter((d) => d.reason !== "removed-theme")
+            .map((d) => ({
+              range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) },
+              message: d.message,
+              severity: DiagnosticSeverity.Warning,
+              source: "teacss",
+              code: d.reason,
+            })),
+        );
       } else if (this.getSettings().unmatchedDiagnostics) {
         const extracted = (await extractorSplit.extract?.({ code, id, generator: ctx.generator } as never)) ?? [];
         const candidates = Array.from(new Set(extracted)).filter((token): token is string => typeof token === "string" && token.length > 0);

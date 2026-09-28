@@ -36,7 +36,7 @@ interface SourceDirectiveScan {
  * reported — one with no registering directive today can gain one later, so
  * watchers must cover them all.
  */
-async function scanSourceDirectives(sources: EntrySource[], base: string, inlined: string[]): Promise<SourceDirectiveScan> {
+async function scanSourceDirectives(sources: EntrySource[], base: string, inlined: string[], sourceOverrides?: ReadonlyMap<string, string>): Promise<SourceDirectiveScan> {
   const includes = sources.filter((s) => !s.exclude).map((s) => s.glob);
   if (includes.length === 0) return { shortcuts: [], safelist: [], files: [] };
   const ignore = sources.filter((s) => s.exclude).map((s) => s.glob);
@@ -48,7 +48,7 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
   for (const file of files) {
     let css: string;
     try {
-      css = readFileSync(file, "utf8");
+      css = sourceOverrides?.get(file) ?? readFileSync(file, "utf8");
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code === "ENOENT") continue; // raced deletion — the next resolve settles it
       throw error;
@@ -80,11 +80,11 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
  * `@import` resolution). Pass `entryFile` when the CSS has a filesystem identity
  * so an imported file that points back to the root entry closes the cycle.
  */
-export async function resolveEntryConfig(entryCss: string, base: string, entryFile?: string): Promise<ResolveEntryResult> {
-  const imports = expandEntryImports(entryCss, base, entryFile);
+export async function resolveEntryConfig(entryCss: string, base: string, entryFile?: string, /** @internal Unsaved CSS text keyed by absolute filename; never committed or written. */ sourceOverrides?: ReadonlyMap<string, string>): Promise<ResolveEntryResult> {
+  const imports = expandEntryImports(entryCss, base, entryFile, sourceOverrides);
   const entry = parseEntry(imports.css);
 
-  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files)]).catch((error) => {
+  const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files, sourceOverrides)]).catch((error) => {
     addPresetSourcesToError(error, imports.files);
     throw error;
   });

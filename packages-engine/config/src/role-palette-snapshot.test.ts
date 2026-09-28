@@ -64,3 +64,27 @@ test("mode patches override escaped base spellings before candidate validation",
   const config = (await entry('@primary "blue";')).config;
   await expect(createGenerator({ ...config, theme: { preflightBase: { [String.raw`--\63 olor-blue-900`]: "blue" }, modes: { dark: { colors: { blue: { 900: "var(--color-primary-900)" } } } } } })).rejects.toThrow("references role variable");
 });
+
+test("programmatic reloads replace complete entry snapshots while reusing unrelated options", async () => {
+  const red = (await entry('@primary "red"; @custom { --spacing-probe:3px; }')).config;
+  const blue = (await entry('@primary "blue";')).config;
+  const cleared = (await entry()).config;
+  const extensions = { safelist: ["p:4"] };
+  const generator = await createGenerator(mergeConfigs([red, extensions]));
+  for (const [snapshot, palette] of [
+    [blue, "blue"],
+    [cleared, undefined],
+    [red, "red"],
+  ] as const) {
+    // An entry is a complete replacement, not an overlay on its predecessor.
+    await generator.setConfig(mergeConfigs([{ ...snapshot }, extensions]));
+    const result = await generator.generate(["bg-color:primary-900"]);
+    expect(result.matched.has("p:4")).toBe(true);
+    expect(result.css.includes('[data-css-primary="red"]')).toBe(palette === "red");
+    expect(result.css.includes('[data-css-primary="blue"]')).toBe(palette === "blue");
+    expect(result.css.includes("--spacing-probe:3px")).toBe(palette === "red");
+  }
+  const independent = await createGenerator(blue);
+  expect(configuredRolePalettes(independent.config)).toEqual([["primary", "blue"]]);
+  expect(configuredRolePalettes(generator.config)).toEqual([["primary", "red"]]);
+});
