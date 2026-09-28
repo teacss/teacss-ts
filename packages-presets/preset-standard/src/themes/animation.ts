@@ -110,11 +110,12 @@ export const animation = {
     "back-out-down": "{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateY(0px) scale(0.7)}100%{opacity:0.7;transform:translateY(700px) scale(0.7)}}",
     "back-out-right": "{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(2000px) scale(0.7)}}",
     "back-out-left": "{0%{opacity:1;transform:scale(1)}80%{opacity:0.7;transform:translateX(0px) scale(0.7)}100%{opacity:0.7;transform:translateX(-2000px) scale(0.7)}}",
-    spinner: "{from{opacity:0}to{opacity:0.25}}",
+    spinner: "{from{opacity:1}to{opacity:0.25}}",
     skeleton: "{from{background-color:var(--color-neutral-200)}to{background-color:var(--color-neutral-300)}}",
   },
   durations: {
     spin: "1s",
+    spinner: "800ms",
     ping: "1s",
     pulse: "2s",
     bounce: "1s",
@@ -127,6 +128,8 @@ export const animation = {
     hinge: "2s",
   },
   timingFns: {
+    spin: "linear",
+    spinner: "linear",
     pulse: "cubic-bezier(0.4,0,.6,1)",
     ping: "cubic-bezier(0,0,.2,1)",
     "head-shake": "ease-in-out",
@@ -140,6 +143,7 @@ export const animation = {
   },
   iterations: {
     spin: "infinite",
+    spinner: "infinite",
     ping: "infinite",
     pulse: "infinite",
     "pulse-alt": "infinite",

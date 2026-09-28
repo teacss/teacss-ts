@@ -280,7 +280,11 @@ explicit display and overflow can override `line-clamp`'s corresponding declarat
   `shadow:$shadow-card` reads a complete raw variable without recoloring;
   `box-shadow:[…]` replaces the whole composed surface.
 - Named animations quote their decoded CSS names to avoid shorthand keyword
-  ambiguity. Numeric zero iteration counts remain zero.
+  ambiguity. Numeric zero iteration counts remain zero. `animation:spin` rotates
+  at `1s linear infinite`; `animation:spinner` fades a spinner leaf from opacity
+  `1` to `.25` at `800ms linear infinite`. Duration, timing, and iteration
+  utilities override these defaults. Gate decorative motion with `@motion-safe`
+  or stop it with `animation:none@motion-reduce`.
 - Bare background/mask sizes cannot be negative.
 - Border-spacing axis variables do not inherit into nested tables.
 - Gradient properties are registered on demand, retaining shared fallbacks

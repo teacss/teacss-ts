@@ -1,5 +1,6 @@
 // Run with Bun. Check window.ruleResult, then hover #hover and call
 // window.runRuleHoverChecks(true); move away and call it again with false.
+// Emulate reduced motion and call window.runRuleMotionChecks().
 import { cn } from "@teacss/classes";
 import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
@@ -24,6 +25,10 @@ const probes: Probe[] = [
   ["child-important", "gap:4 gap-column:normal!", { "column-gap": "normal", "row-gap": "16px" }],
   ["both-important", "gap:4! gap-column:normal!", { "column-gap": "normal", "row-gap": "16px" }],
   ["sentinel", "w:4", { width: "16px" }],
+  ["spin", "animation:spin", { "animation-duration": "1s", "animation-timing-function": "linear", "animation-iteration-count": "infinite" }],
+  ["spinner", "animation:spinner", { "animation-duration": "0.8s", "animation-timing-function": "linear", "animation-iteration-count": "infinite" }],
+  ["override-spin", "animation:spin animation-duration:2000 animation-timing:ease-in animation-iteration:2", { "animation-duration": "2s", "animation-timing-function": "ease-in", "animation-iteration-count": "2" }],
+  ["override-spinner", "animation:spinner animation-duration:2000 animation-timing:ease-in animation-iteration:2", { "animation-duration": "2s", "animation-timing-function": "ease-in", "animation-iteration-count": "2" }],
 ];
 const animationNames = ["linear", "ease", "reverse", "paused", "infinite", String.raw`l\69near`, "zero-number", "zero-string"];
 const attacks = ["$x:red/*", "$x:0}body{display:none", "$x:[a;b]", "$x:$y|bad;value", "$x:url(a(b);display:none;--y:)", "$x:[url(a/*)*/;display:none;--y:)]", "$x:[x_url(a(b);display:none;--y:)]", String.raw`$x:\75rl(a(b);display:none;--y:)`, "font-palette:[x;display:none]", "font-palette:[x}body{display:none]"];
@@ -36,6 +41,10 @@ ${probes.map(([id, tokens]) => `<div id="${id}" class="${escapeHtml(cn(tokens))}
 <div class="${cn("space-x:4")}"><div id="space-local" class="${cn("m-r:2")}">Local margin</div><div id="space-default">Container margin</div><div id="space-last">Last</div></div>
 <div class="${cn("divide-x-width:4 divide-style:solid divide-color:[red]")}"><div id="divide-local" class="${cn("border-r-width:2 border-r-style:dashed border-r-color:[blue]")}">Local border</div><div id="divide-default">Container border</div><div id="divide-last">Last</div></div>
 ${animationNames.map((name, index) => `<div id="animation-${index}" class="${escapeHtml(cn(`animation:${name}`))}">Animation ${index}</div>`).join("\n")}
+<div id="safe-spin" class="animation:spin@motion-safe">Motion safe spin</div>
+<div id="safe-spinner" class="animation:spinner@motion-safe">Motion safe spinner</div>
+<div id="reduce-spin" class="animation:spin animation:none@motion-reduce">Reduced motion spin</div>
+<div id="reduce-spinner" class="animation:spinner animation:none@motion-reduce">Reduced motion spinner</div>
 <pre id="results">Checking…</pre></main>`;
 
 function checkBrowser(probes: Probe[], names: string[], rejectedAttacks: boolean) {
@@ -76,13 +85,48 @@ function checkBrowser(probes: Probe[], names: string[], rejectedAttacks: boolean
     check(`${name}: play state`, style.animationPlayState, "running");
     if (!name.startsWith("zero-")) check(`${name}: matching keyframes run`, (node.getAnimations()[0] as CSSAnimation | undefined)?.animationName, expectedName);
   }
-  const browser = window as typeof window & { ruleResult?: unknown; runRuleHoverChecks?: (hovered: boolean) => unknown };
+  const spin = element("spin").getAnimations()[0];
+  const spinner = element("spinner").getAnimations()[0];
+  spin.pause();
+  spinner.pause();
+  for (const [time, a, b] of [
+    [250, 0, 1],
+    [500, -1, 0],
+    [750, 0, -1],
+    [1250, 0, 1],
+  ]) {
+    spin.currentTime = time;
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(element("spin")).transform);
+    check(`spin at ${time}ms: cosine`, Math.round(matrix.a * 1000) / 1000, a);
+    check(`spin at ${time}ms: sine`, Math.round(matrix.b * 1000) / 1000, b);
+  }
+  for (const [time, opacity] of [
+    [0, 1],
+    [200, 0.8125],
+    [400, 0.625],
+    [600, 0.4375],
+    [799, 0.2509375],
+    [1000, 0.8125],
+  ]) {
+    spinner.currentTime = time;
+    check(`spinner at ${time}ms: opacity`, Number(Number(getComputedStyle(element("spinner")).opacity).toFixed(4)), Number(opacity.toFixed(4)));
+  }
+  const browser = window as typeof window & { ruleResult?: unknown; runRuleHoverChecks?: (hovered: boolean) => unknown; runRuleMotionChecks?: () => unknown };
   const publish = () => {
     const report = { passed: results.every((result) => result.passed), count: results.length, unsupported, hoverStates, results };
     browser.ruleResult = report;
     element("results").textContent = JSON.stringify(report, null, 2);
     return report;
   };
+  browser.runRuleMotionChecks = () => {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const name of ["spin", "spinner"]) {
+      properties(`safe-${name}`, { "animation-name": reduced ? "none" : name });
+      properties(`reduce-${name}`, { "animation-name": reduced ? "none" : name });
+    }
+    return publish();
+  };
+  browser.runRuleMotionChecks();
   properties("hover", { "column-gap": "8px", "row-gap": "4px" });
   browser.runRuleHoverChecks = (hovered) => {
     hoverStates.push(hovered);
@@ -108,7 +152,7 @@ for (const layers of [false, true]) {
     const path = `/${[layers && "layers", optimized && "optimized"].filter(Boolean).join("-")}`;
     pages.set(
       path,
-      `<!doctype html><html lang="en"><meta charset="utf-8"><title>TeaCSS rule assertions</title><style>${css}html{font-size:16px;--gap:12px}main{padding:24px}#hover{height:32px}#results{white-space:pre-wrap}</style>${markup}<script>(${checkBrowser.toString()})(${JSON.stringify(probes)},${JSON.stringify(animationNames)},${attacks.every((token) => !generated.matched.has(token))});</script></html>`,
+      `<!doctype html><html lang="en"><meta charset="utf-8"><title>TeaCSS rule assertions</title><style>${css}html{font-size:16px;--gap:12px}main{padding:24px}#hover{height:32px}[id$=spin],[id$=spinner]{width:32px;pointer-events:none}#results{white-space:pre-wrap}</style>${markup}<script>(${checkBrowser.toString()})(${JSON.stringify(probes)},${JSON.stringify(animationNames)},${attacks.every((token) => !generated.matched.has(token))});</script></html>`,
     );
   }
 }

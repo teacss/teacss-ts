@@ -6,7 +6,7 @@
     },
     {
       "class": "animation:spin",
-      "css": "animation:\"spin\" 1s infinite;"
+      "css": "animation:\"spin\" 1s linear infinite;"
     },
     {
       "class": "animation:ping",
@@ -410,7 +410,7 @@
     },
     {
       "class": "animation:spinner",
-      "css": "animation:\"spinner\" 1s;"
+      "css": "animation:\"spinner\" 800ms linear infinite;"
     },
     {
       "class": "animation:skeleton",

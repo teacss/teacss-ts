@@ -45,7 +45,9 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
     expect(css).toEqual("");
   });
 
-  assertRule("animation:spin", '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s infinite;}');
+  assertRule("animation:spin", '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s linear infinite;}');
+
+  assertRule("animation:spinner", '@keyframes spinner{from{opacity:1}to{opacity:0.25}}.animation\\:spinner{animation:"spinner" 800ms linear infinite;}');
 
   assertRule("animation:ping", '@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animation\\:ping{animation:"ping" 1s cubic-bezier(0,0,.2,1) infinite;}');
 
@@ -90,7 +92,7 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:inherit", ".animation\\:inherit{animation:inherit;}");
   assertRule(
     ["animation:spin", "animation-direction:reverse", "animation-fill:both", "animation-play:paused", "animation-composition:add"],
-    '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}',
+    '@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:"spin" 1s linear infinite;}.animation-direction\\:reverse{animation-direction:reverse;}.animation-fill\\:both{animation-fill-mode:both;}.animation-play\\:paused{animation-play-state:paused;}.animation-composition\\:add{animation-composition:add;}',
   );
 
   it("ignores inherited animation structure fields", async () => {
