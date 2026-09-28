@@ -47,34 +47,29 @@ focused 的默认关系同样在最终声明点绑定；祖先显式 focused=blu
 颜色区域不能重置独立间距。上述规则需要动态浏览器验证，不能只检查静态 CSS。
 固定两层 scope 的候选模板与现有产物测量见[角色 CSS 输出记录](role-css-output.md)。
 
-## 每个默认档位使用原基值乘倍率
+## 一个基础单位控制默认距离
 
 Radix 九档间距以固定基值乘倍率，保留 4、8、12、16、24、32、40、48、64 的比例。
 见 [space tokens](https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/space.css)
 及 [scaling tokens](https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/styles/tokens/scaling.css)。
 
-TeaCSS 同样保留各档原基值：`--spacing` 默认是 `calc(0.25rem * var(--scaling))`，
-`--spacing-5x` 默认是 `calc(1.5rem * var(--scaling))`。倍率默认1，命名比例不变，
-每个默认值只乘一次，公开变量及 utility 原来的变量引用保持可用。
+TeaCSS 按用户确认的链路进一步收敛：`--scaling → --spacing → 所有默认距离`。
+只有基础单位定义 `calc(0.25rem * var(--scaling, 1))`；默认命名档位从 `--spacing`
+派生，倍数为 `1,2,3,4,6,8,10,12,16`。原比例和公开变量不变，倍率只应用一次。
+直接覆盖根 `--spacing` 也会改变默认命名档位。
 
-应用自定义仍是最终 CSS 值，不再统一包一层倍率；想参与缩放时明确写表达式。
-这避免私有基线图、自动转换用户表达式以及重复缩放，也无需新的密度配置字段。
+现有 `$scaling:0.5@sm` 负责输出变量与媒体条件，不增加规则或配置。把 class 放在
+html，根上的 spacing 在断点变化时重新计算，后代同步继承。未设置倍率时 fallback
+为1，因此连 `--scaling: 1` 的默认声明都不需要生成。
 
-## 声明点决定局部缩放是否重新求值
-
-自定义属性中的 `var()` 在声明元素计算后继承。页面根改变 `--scaling` 可以直接
-更新根上的默认间距；普通后代只改倍率，不会重新计算已经继承的间距值。
-因此 0.6.2 固定为页面级优先，局部复用既有 `preflightRoot` 额外声明点。
-额外声明点重发 spacing 表达式，不重置倍率，也不成为颜色区域。
-
-角色引用物理色板时仍需在最终颜色声明点绑定，以使用最近继承的选择与本地模式色值。
+应用的固定间距覆盖仍为最终值；自定义比例可引用 `--spacing`。不自动包装任意
+用户值，不新增局部缩放注册、倍率专用 preflight 分支或通用派生变量求值系统。
+普通子元素只改倍率不会重算祖先已经求值的 spacing；已有扩展点按通用语义工作。
 颜色边界不重新发送独立 spacing、字体或圆角，防止抹去继承的应用覆盖。
-已有 shadow 消费处模板继续处理局部引用；应用任意派生变量遵守原生 CSS 求值，
-本版不提供普遍的变量重绑定系统。
 
 ## Portal 与实际 DOM
 
-TeaCSS 区域依据实际 DOM。Portal 内容继承目标容器的颜色和已计算间距；要在
-目标重新计算间距，应用使用明确的声明点及倍率。不根据组件树自动搬运上下文。
+TeaCSS 区域依据实际 DOM。Portal 内容继承目标容器的颜色和已计算间距，不根据
+组件树自动搬运上下文。
 Radix Portal 参见 [官方文档](https://www.radix-ui.com/themes/docs/components/portal)
 及 [固定版本导出](https://github.com/radix-ui/themes/blob/1faff10ac26ae17f09944d418c6949b93fc6b566/packages/radix-ui-themes/src/components/portal.tsx)。
