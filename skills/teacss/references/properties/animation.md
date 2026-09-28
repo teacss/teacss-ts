@@ -46,3 +46,8 @@ A named theme animation emits one `animation` declaration on the element plus
 its on-demand `@keyframes` resource. It never injects unrelated element
 properties. Add requirements such as `transform-origin:` or `backface-vis:`
 explicitly beside the animation utility.
+
+`spin` defaults to `1s linear infinite`. `spinner` is a fading leaf for a
+multi-part loader: opacity `1` to `.25`, `800ms linear infinite`; rotate and
+stagger the leaves separately. Use `animation:spin@motion-safe` or
+`animation:none@motion-reduce`; keep loading status available without motion.

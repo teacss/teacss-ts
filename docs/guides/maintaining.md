@@ -114,6 +114,8 @@ use real focus and hover on `[data-contract-hover]` specimens and check
 The main fixture also measures dropdown caps and modal/sheet footer geometry
 across viewport sizes, root font sizes, spacing scales and LTR/RTL, and checks
 native disabled fieldset/legend behavior on wrapped toggles.
+It checks text controls and plain, grid and nested input shells at 320/768px,
+root font sizes 16/32px and scaling .5/.9/1, including unchanged default heights.
 
 For display and hidden-state changes, run
 `bun packages-presets/preset-official/tests/hidden-browser.ts` and inspect
@@ -170,6 +172,8 @@ routes and inspect `window.ruleResult`. Hover `#hover`, call
 must pass. The fixture checks shorthand overrides, child spacing/divider
 specificity, malformed declaration rejection and named animations. Unsupported
 properties are listed separately and are not counted as successful assertions.
+The same fixture samples spin/spinner timing and parameter overrides. Emulate
+both motion preferences and call `window.runRuleMotionChecks()` after each change.
 
 For 0.6.1 divider composition, run
 `bun packages-presets/preset-standard/tests/dividers-browser.ts` and inspect

@@ -170,6 +170,8 @@ Set `$scaling:0.5@sm` on html to halve default distances at `sm` (default 768px)
 The chain is `--scaling → --spacing → 1x…9x`, with fallback multiplier 1.
 Root `--spacing` replaces the base formula; custom named values remain final.
 Descendant-only multiplier changes do not recompute inherited root values.
+Type stays unchanged: text controls need content-driven sizing, such as
+`min-block-size:9 p-block:1`, so reduced spacing cannot force text into a fixed height.
 See [scales and overrides](standard.md#values).
 
 ### Root language

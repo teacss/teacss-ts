@@ -95,7 +95,7 @@ For visible 3D depth, put `perspective:` on an ancestor, use
 
 | Form | Keyframes |
 | --- | --- |
-| `animation:<name>` | loads the theme animation and emits its top-level `@keyframes` when used |
+| [`animation:<name>`](properties/animation.md) | loads the theme animation and emits its top-level `@keyframes` when used |
 | `animation:[…]`, `animation:$value` | literal shorthand; define keyframes separately |
 | `animation-name:<name>` | references existing keyframes |
 

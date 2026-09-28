@@ -170,6 +170,9 @@ and the private merge policy. Accepted prefixes/values are documented in the
 - Shorthands precede their component overrides in generated CSS. Named shadows
   share global geometry while color components resolve on the styled element;
   explicit whole-property values replace the composed surface.
+- Named `spin` defaults to `1s linear infinite`; `spinner` fades a loader leaf
+  from opacity 1 to .25 with `800ms linear infinite`. Applications compose the
+  leaves and opt into reduced-motion conditions.
 
 See the [Standard reference](../../packages-presets/preset-standard/README.md)
 for property composition, reset and scale details.
@@ -288,6 +291,10 @@ values without a base reference and other scales do not automatically scale.
 CSS resolves custom-property references where declared; changing only a descendant
 multiplier does not recompute inherited root spacing. Existing declaration points
 and CSS overrides retain their normal semantics.
+
+Text size and line height remain independent of spacing. Official buttons and fields
+use minimum sizes and padding so their content can grow when spacing shrinks;
+fixed geometry and explicit application size overrides retain their own constraints.
 
 ### Group and peer
 

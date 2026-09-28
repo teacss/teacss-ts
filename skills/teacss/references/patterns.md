@@ -71,9 +71,9 @@ export const button = recipe({
       danger: "bg-color:failure-200 bg-color:failure-300@hover text-color:failure-950",
     },
     size: {
-      sm: "h:8 p-x:3 font-size:2x",
-      md: "h:9 p-x:4 font-size:2x",
-      lg: "h:11 p-x:5 font-size:3x",
+      sm: "min-block-size:8 p-block:1 p-inline:3 font-size:2x",
+      md: "min-block-size:9 p-block:1 p-inline:4 font-size:2x",
+      lg: "min-block-size:11 p-block:1 p-inline:5 font-size:3x",
     },
   },
   defaultVariants: { tone: "primary", size: "md" },
@@ -82,8 +82,9 @@ export const button = recipe({
 export type ButtonProps = VariantProps<typeof button> & ClassProp;
 ```
 
-For an icon-only button, add `w:9 h:9 p:0`,
+For an icon-only button, add `w:9 h:9 min-block-size:9 p:0`,
 `min-w:11@pointer-coarse min-h:11@pointer-coarse`, and an accessible name.
+The minimum replaces the size variant's floor; setting height alone cannot lower it.
 Use `<button type="button">` for actions or `type="submit"` for form submission.
 
 ## Field
@@ -98,7 +99,7 @@ Use `<button type="button">` for actions or `type="submit"` for form submission.
     autocomplete="email"
     aria-describedby="email-hint"
     data-css-peer
-    class="w:100% h:9 p-x:3 rd:4x font-size:3x
+    class="w:100% min-block-size:9 p-block:1 p-inline:3 rd:4x font-size:3x
            bg-color:neutral-150 text-color:neutral-950
            border-width:1 border-color:neutral-600 border-color:neutral-700@hover
            border-color:focused-900@focus-visible
@@ -125,7 +126,7 @@ and associate it with the field when invalid.
   <h3 class="font-size:4x line-height:4x font-weight:6x">Title</h3>
   <p class="font-size:3x line-height:3x max-w:[65ch]">Body copy.</p>
   <footer class="d:flex flex-direction:row align-items:center gap:2 justify-content:end">
-    <button type="button" class="rd:4x p-x:3 h:8">Cancel</button>
+    <button type="button" class="rd:4x p-inline:3 p-block:1 min-block-size:8">Cancel</button>
   </footer>
 </article>
 ```
@@ -160,7 +161,7 @@ focus return. This example focuses Cancel; wire the destructive action separatel
 
 ```html
 <div class="d:flex flex-direction:column p:1 rd:5x bg-color:neutral-150 shadow:4x border-width:1 border-color:neutral-500">
-  <button type="button" class="d:flex flex-direction:row align-items:center gap:2 w:100% p-x:3 h:9 rd:4x text-align:start
+  <button type="button" class="d:flex flex-direction:row align-items:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:9 rd:4x text-align:start
                  bg-color:neutral-200@hover
                  outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:[-2px] outline-color:focused-900
                  transition-property:colors transition-duration:75 transition-property:none@motion-reduce">
