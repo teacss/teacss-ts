@@ -12,6 +12,32 @@ function captureError(run: () => unknown): unknown {
   return undefined;
 }
 
+describe("paired sizing recipe overrides", () => {
+  for (const [combined, first, second] of [
+    ["dimensions", "w", "h"],
+    ["min-dimensions", "min-w", "min-h"],
+    ["max-dimensions", "max-w", "max-h"],
+    ["size", "inline-size", "block-size"],
+    ["min-size", "min-inline-size", "min-block-size"],
+    ["max-size", "max-inline-size", "max-block-size"],
+  ]) {
+    it(`combines ${combined} coverage across extension, variants, compounds, and caller`, () => {
+      const parent = testReciper({ defaults: `${combined}:4x`, variants: { wide: { true: `${first}:8` } } });
+      const child = testReciper({ extend: parent, compoundVariants: [{ wide: true, className: `${second}:10` }] });
+      expect(parent({ wide: true })).toBe(`${combined}:4x ${first}:8`);
+      expect(child({ wide: true })).toBe(`${first}:8 ${second}:10`);
+      expect(child({ wide: true, className: `${combined}:6x` })).toBe(`${combined}:6x`);
+
+      const slots = testReciper({ defaults: { root: `${first}:8! ${combined}:4x` }, variants: { tall: { true: { root: `${second}:10` } } } });
+      expect(slots({ tall: true }).root()).toBe(`${first}:8! ${second}:10`);
+      expect(slots({ tall: true }).root({ className: `${combined}:6x!` })).toBe(`${combined}:6x!`);
+
+      const arbitrary = testReciper({ defaults: `${combined}:[calc(100%_-_2rem)]`, variants: { wide: { true: `${first}:$width` } } });
+      expect(arbitrary({ wide: true, className: `${second}:$height` })).toBe(`${first}:$width ${second}:$height`);
+    });
+  }
+});
+
 describe("recipe introspection", () => {
   it("exposes a frozen, non-enumerable config snapshot", () => {
     const button = testReciper({

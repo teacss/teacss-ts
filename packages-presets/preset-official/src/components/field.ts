@@ -12,7 +12,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   ["textarea", ["field-base", "h:auto", "h:auto@sm", "min-h:20", "p-y:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
   ["field-legend", ["text-control", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
-  ["field-row", ["stack-row", "gap:2", "min-inline-size:0", "min-h:9", "min-h:8@sm", "text-control", "overflow-wrap:anywhere", "cursor:pointer@[&:has(input)]"]],
+  ["field-row", ["stack-row", "gap:2", "content-wrap", "min-h:9", "min-h:8@sm", "text-control", "cursor:pointer@[&:has(input)]"]],
   [
     "field-error",
     [

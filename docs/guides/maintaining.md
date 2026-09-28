@@ -156,6 +156,33 @@ must pass. The fixture checks shorthand overrides, child spacing/divider
 specificity, malformed declaration rejection and named animations. Unsupported
 properties are listed separately and are not counted as successful assertions.
 
+For 0.6.1 divider composition, run
+`bun packages-presets/preset-standard/tests/dividers-browser.ts` and inspect
+`window.dividerResult` on all 11 printed routes. Use real hover on the fixture's
+hover specimen, then call `window.runDividerHoverChecks(true)` on entry and
+`window.runDividerHoverChecks(false)` on exit. Check zero-width restoration,
+color/style overrides, outer shortcut conditions, nested containers, all four
+axes, preflight modes, layers, custom prefixes and optimized output. Chromium
+153.0.8010.54 and WebKit 26.6 each passed 591 assertions per route, including
+eight hover checks (13,002 total).
+
+For 0.6.1 Official commons, run
+`bun packages-presets/preset-official/tests/commons-browser.ts` and inspect the
+JSON in `#results` after load. Exercise all 12 combinations of query parameters
+`preflight=1|on-demand|0`, `layers=0|1`, and `minify=0|1`. The fixture checks
+media sizing, inline display, content bounds, surface overrides, physical/logical
+scroll axes and nested writing modes. Chromium 153.0.8010.54 passed 269 checks
+per combination (3,228 total); inspect `logicalOverflowSupported` separately
+when repeating in engines without logical overflow support.
+
+For the six paired sizing groups, run
+`bun packages-presets/preset-standard/tests/sizing-browser.ts` at a viewport at
+least 1024px wide. Inspect `window.sizingResult` on `/`, `/optimized`, `/layers`,
+and `/layers-optimized`. Each route checks 1,260 computed values covering
+individual and combined axis overrides, importance, responsive conditions,
+viewport units, physical/logical composition, and nested writing modes. Compare
+the specimens before and after `cn()` merging as well as the generated CSS.
+
 For global shadow templates, run
 `bun packages-presets/preset-standard/tests/shadow-theme-browser.ts`. Inspect
 `window.shadowThemeResult` across all routes in Chromium, Firefox and WebKit.

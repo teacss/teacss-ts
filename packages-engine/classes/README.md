@@ -115,8 +115,16 @@ complete BCP 47 tags for CSS generation. `zh`, `zh-CN`, and `zh-Hans` have
 separate identities. A later token can remove a fully covered earlier token;
 an important token wins only over effects
 it covers. Fixed composite-property exceptions preserve filter, shadow,
-scrollbar, transform, image, and gradient behavior. Several narrow tokens do
-not jointly delete a broader one. Surviving raw tokens retain their order.
+scrollbar, transform, image, and gradient behavior. Surviving raw tokens retain
+their order.
+
+The `dimensions`, `min-dimensions`, `max-dimensions`, `size`, `min-size`, and
+`max-size` declarations also accumulate coverage from their two matching axes.
+For example, `cn("dimensions:4x", "w:8", "h:10")` returns `"w:8 h:10"`, while
+`cn("size:4x", "inline-size:8")` retains both tokens. Important axes may win
+before or after the combined token. Physical/logical and preferred/min/max
+groups stay independent. Other properties keep pairwise coverage:
+`cn("p:1", "p-x:2", "p-y:3")` retains all three.
 
 All `icon:value` declarations merge by the `icon` prefix without validating
 the value: the last icon wins under identical ordered conditions and importance.

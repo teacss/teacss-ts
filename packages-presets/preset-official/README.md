@@ -444,6 +444,58 @@ versus filled glyphs) and verify contrast with the application's palette.
 property-specific helper over `transition-all`. `prose` restores unordered and
 ordered list markers and link underlines after Standard's preflight.
 
+## Layout, media, content and surfaces
+
+Layout follows text flow: `stack-row` is `d:flex flex-direction:row align-items:center`,
+`stack-column` is `d:flex flex-direction:column`, and `stack-row-inline` uses
+`d:inline-flex` with the same row and alignment. Flex row/column follow the
+container's writing mode. Add `flex-wrap:wrap`, `justify-content:space-between`
+and `gap:` explicitly when needed.
+
+`center-flex` and `center-flex-inline` set both `align-items:center` and
+`justify-content:center`; `center-grid` sets `d:grid place-items:center`.
+These combinations align content within existing space; they do not establish
+container dimensions. The `-inline` endings describe the outer display type.
+
+`fill-flex` combines `flex:1 min-inline-size:0 min-block-size:0` for a flex item.
+`fill-absolute` and `fill-fixed` combine the corresponding position with `i:0`;
+the consumer supplies the containing block. `scroll-x/y` use the physical
+minimum width/height, overflow and overscroll axes. `scroll-inline/block` use
+the matching logical axes. All scrolling combinations use `auto` overflow and
+`contain` overscroll; supply the size constraint and accessible keyboard access.
+
+Apply media combinations to the image or video itself, including the `img`
+inside a `picture`. `media-cover` and `media-contain` combine `d:block size:100%`
+with their respective `object-fit:`. Their parent must provide resolvable sizes
+on both logical axes. `media-fluid` is `d:block inline-size:100% block-size:auto`;
+it preserves intrinsic sizing on the block axis and may enlarge small images.
+
+`content-wrap` is `min-inline-size:0 overflow-wrap:anywhere`; it does not cancel
+`white-space:nowrap`. `content-inline-bounds` is `min-inline-size:0 max-inline-size:100%`;
+it neither forces full width nor guarantees that padding, margins or content
+cannot overflow. Combine them when both behaviors are needed.
+
+| Surface | Exact composition |
+| --- | --- |
+| `surface-card` | `rd:6x border-width:1` |
+| `surface-panel` | `rd:5x border-width:1` |
+| `surface-popup` | `rd:4x border-width:1 shadow:4x` |
+| `surface-overlay` | `border-width:1 shadow:5x` |
+
+Surfaces do not add colors, padding or layout. Card and panel do not clear an
+existing shadow; overlay does not choose a radius. Border style comes from
+Standard's preflight or the application baseline. With preflight disabled,
+the application also provides radius variables; shadow utilities still emit
+their composition slots and registrations.
+
+Choose one complete mode before calling `cn`. Different shortcut names remain
+independent: `media-cover media-contain` and `surface-popup surface-card` both
+survive merging, and class text order does not choose the CSS winner. Ordinary
+utilities override ordinary shortcut defaults at equal specificity. When both
+are important, utilities win with native layers disabled; the shortcut layer
+wins with native layers enabled because important layer priority reverses.
+Repeat the shortcut condition when overriding a conditional declaration.
+
 ## Site layout
 
 The `site` family shares a page frame across headers, sections and footers.

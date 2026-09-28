@@ -367,7 +367,7 @@ for (const runtime of runtimes) {
     if (!comparison.equal) throw new Error(`${runtime}/${mode} output mismatch at ${comparison.mismatch}: ${JSON.stringify({ historical: expected.outputs[comparison.mismatch], expected: comparison.expected[comparison.mismatch], actual: actual.outputs[comparison.mismatch] })}`);
     if (checkOnly) {
       console.log(`[classes benchmark] ${runtime}/${mode}: exhaustive pair equivalence`);
-      runtimeReport.equivalence[mode].pairs = JSON.parse(command(runtime, [join(root, "scripts/lib/check-classes-pairs.mjs"), mode === "all-off" ? baselineOff.path : baselineBundles.both.path, currentAdapters[mode].path], root, true));
+      runtimeReport.equivalence[mode].pairs = JSON.parse(command(runtime, [join(root, "scripts/lib/check-classes-pairs.mjs"), mode === "all-off" ? baselineOff.path : baselineBundles.both.path, currentAdapters[mode].path, ...(!selfBaseline ? ["--migrate-v061"] : [])], root, true));
       save();
     }
   }

@@ -8,8 +8,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "pos:relative",
       "w:100%",
       "overflow-y:hidden",
-      "rd:5x",
-      "border-width:1",
+      "surface-panel",
       "p-y:5",
       "direction:ltr",
       "font-size:2x",
@@ -30,7 +29,7 @@ export const mockupShortcuts: CustomShortcut[] = [
     ],
   ],
   ["mockup-code-header", ["stack-row", "flex-wrap:wrap", "gap:2", "justify-content:space-between", "flex-shrink:0", "min-inline-size:0", "min-h:10", "border-b-width:1", "p-x:4", "p-y:1.5"]],
-  ["mockup-code-title", ["font-size:2x", "line-height:1.5", "flex:[1_1_12ch]", "min-inline-size:0", "overflow-wrap:anywhere", "font-weight:5x"]],
+  ["mockup-code-title", ["font-size:2x", "line-height:1.5", "flex:[1_1_12ch]", "content-wrap", "font-weight:5x"]],
   ["mockup-code-language", ["text-caption", "font-family:mono", "flex-shrink:0", "max-w:100%", "overflow-wrap:anywhere", "rd:2x", "p-x:1.5"]],
   ["mockup-code-actions", ["stack-row", "flex-wrap:wrap", "gap:1", "flex-shrink:0", "max-w:100%", "m-s:auto"]],
   [

@@ -37,7 +37,7 @@ test("kbd context wraps its action label without splitting the chord", () => {
   expect(/<span className="kbd-group">\s*<kbd className=\{`kbd \$\{CAP\}`\}>⌘<\/kbd>\s*<kbd className=\{`kbd \$\{CAP\}`\}>D<\/kbd>\s*<\/span>/u.test(source)).toEqual(true);
 });
 
-test("phone mockup content remains safely center-flex and keyboard scrollable", () => {
+test("phone mockup content remains safely centered and keyboard scrollable", () => {
   const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
   expect(source.includes('aria-label="Phone display content"')).toEqual(true);
   expect(source.includes("justify-content:safe-center")).toEqual(true);
@@ -212,17 +212,17 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
   const uses: string[] = [];
 
   if (["field-disabled", "appearance:none", "box-sizing:border-box", "d:inline-block", "pos:relative", "vertical-align:middle", "flex-shrink:0", "cursor:pointer"].every((token) => tokens.has(token))) uses.push("checkable-base");
-  if (["min-inline-size:0", "overflow-x:auto", "overscroll-behavior-x:contain"].every((token) => tokens.has(token))) uses.push("scroll-x");
-  if (["min-block-size:0", "overflow-y:auto", "overscroll-behavior-y:contain"].every((token) => tokens.has(token))) uses.push("scroll-y");
+  if (["min-w:0", "overflow-x:auto", "overscroll-behavior-x:contain"].every((token) => tokens.has(token))) uses.push("scroll-x");
+  if (["min-h:0", "overflow-y:auto", "overscroll-behavior-y:contain"].every((token) => tokens.has(token))) uses.push("scroll-y");
   if (tokens.has("text-wrap:balance") && tokens.has("overflow-wrap:anywhere")) uses.push("text-balance");
   if (tokens.has("text-wrap:pretty") && tokens.has("overflow-wrap:anywhere")) uses.push("text-pretty");
 
   if (tokens.has("d:flex") && tokens.has("flex-direction:column")) uses.push("stack-column");
   else if (tokens.has("d:flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("center-flex");
-  else if (tokens.has("d:flex") && tokens.has("align-items:center")) uses.push("stack-row");
+  else if (tokens.has("d:flex") && tokens.has("flex-direction:row") && tokens.has("align-items:center")) uses.push("stack-row");
 
   if (tokens.has("d:inline-flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("center-flex-inline");
-  else if (tokens.has("d:inline-flex") && tokens.has("align-items:center")) uses.push("stack-row-inline");
+  else if (tokens.has("d:inline-flex") && tokens.has("flex-direction:row") && tokens.has("align-items:center")) uses.push("stack-row-inline");
 
   if (["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"].every((token) => tokens.has(token))) uses.push("text-truncate");
   if (tokens.has("text-control") && tokens.has("font-weight:5x")) uses.push("text-label");
@@ -233,6 +233,18 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
 
   return uses;
 }
+
+test("canonical layout suggestions require complete, equally scoped leaves", () => {
+  expect(canonicalCommonsUses("d:flex align-items:center")).toEqual([]);
+  expect(canonicalCommonsUses("d:inline-flex align-items:center")).toEqual([]);
+  expect(canonicalCommonsUses("d:flex flex-direction:row@md align-items:center")).toEqual([]);
+  expect(canonicalCommonsUses("d:flex flex-direction:row align-items:center")).toEqual(["stack-row"]);
+  expect(canonicalCommonsUses("d:inline-flex flex-direction:row align-items:center")).toEqual(["stack-row-inline"]);
+  expect(canonicalCommonsUses("min-inline-size:0 overflow-x:auto overscroll-behavior-x:contain")).toEqual([]);
+  expect(canonicalCommonsUses("min-block-size:0 overflow-y:auto overscroll-behavior-y:contain")).toEqual([]);
+  expect(canonicalCommonsUses("min-w:0 overflow-x:auto overscroll-behavior-x:contain")).toEqual(["scroll-x"]);
+  expect(canonicalCommonsUses("min-h:0 overflow-y:auto overscroll-behavior-y:contain")).toEqual(["scroll-y"]);
+});
 
 const shortcutPreset = presetOfficial();
 const shortcuts = staticShortcutMap(shortcutEntries);

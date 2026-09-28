@@ -3,7 +3,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "../../../packages-engine/classes/src/generated/merge-policy";
 import { compiledPairVerdict, compileMergePolicy, runtimeMergePolicy } from "../../../scripts/lib/merge-policy";
+import { migrateMergePrefix } from "../../../scripts/lib/v061-merge-migration.mjs";
 import { standardMergeDescriptors, standardPairVerdict } from "../src/merge-policy";
+import baseline from "./fixtures/merge-policy-baseline.json";
 import fixture from "./fixtures/merge-policy-v061.json";
 
 const fullPolicy = compileMergePolicy();
@@ -19,6 +21,41 @@ function assertPair(earlier: string, later: string, expected: "none" | "earlier"
 }
 
 describe("fixed merge policy", () => {
+  test("the naming migration preserves the historical descriptor and complete pair graph", () => {
+    // Test-only migration mapping: the historical fixture and its hashes remain
+    // immutable. No accepted old spelling enters the runtime policy.
+    const byPrefix = new Map(fullPolicy.descriptors.map((entry) => [entry.prefix, entry]));
+    const migrated = baseline.prefixes.map((prefix) => {
+      const entry = byPrefix.get(migrateMergePrefix(prefix));
+      expect(entry).toBeDefined();
+      return entry!;
+    });
+    const historical = migrated.map(({ keyword, grouped, atoms, resolverKind }, index) => ({
+      prefix: baseline.prefixes[index],
+      keyword,
+      grouped,
+      atoms: atoms.map((atom) => atom.replace(/^@teacss\/preset-standard:space:(inline|block):/, (_, axis) => `@teacss/preset-standard:space:${axis === "inline" ? "a" : "c"}:`)),
+      resolverKind,
+    }));
+    expect(historical).toHaveLength(baseline.descriptorCount);
+    expect(hash(JSON.stringify(historical))).toBe(baseline.descriptorHash);
+    const ids = migrated.map((entry) => fullPolicy.prefixes.indexOf(entry.prefix));
+    const matrix = new Uint8Array(baseline.pairCases);
+    let offset = 0;
+    for (const a of ids) {
+      for (const b of ids) {
+        for (const importantA of [false, true]) {
+          for (const importantB of [false, true]) {
+            const verdict = compiledPairVerdict(fullPolicy, a, importantA, b, importantB);
+            matrix[offset++] = verdict === "earlier" ? 1 : verdict === "later" ? 2 : 0;
+          }
+        }
+      }
+    }
+    expect(offset).toBe(baseline.pairCases);
+    expect(hash(matrix)).toBe(baseline.pairMatrixHash);
+  });
+
   test("all 0.6.1 descriptors and pure pair cases match the pinned policy", () => {
     expect(fullPolicy.descriptors.length).toBe(fixture.descriptorCount);
     const descriptors = fullPolicy.descriptors.map(({ prefix, keyword, grouped, atoms, resolverKind }) => ({ prefix, keyword, grouped, atoms, resolverKind }));

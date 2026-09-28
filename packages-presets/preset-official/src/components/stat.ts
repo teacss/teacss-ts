@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const statShortcuts: CustomShortcut[] = [
-  ["stat-group", ["d:inline-grid", "grid-auto-flow:column", "grid-auto-columns:[minmax(max-content,1fr)]", "pos:relative", "overflow-x:auto", "rd:6x", "border-width:1"]],
+  ["stat-group", ["d:inline-grid", "grid-auto-flow:column", "grid-auto-columns:[minmax(max-content,1fr)]", "pos:relative", "overflow-x:auto", "surface-card"]],
   ["stat-group--vertical", ["grid-auto-flow:row@[.stat-group&]", "overflow-y:auto@[.stat-group&]"]],
   ["stat-group--horizontal", ["grid-auto-flow:column@[.stat-group&]", "overflow-x:auto@[.stat-group&]"]],
   ["stat", ["d:inline-grid", "w:100%", "min-inline-size:0", "grid-columns:[1fr]", "gap-column:4", "p-y:4", "p-x:6"]],

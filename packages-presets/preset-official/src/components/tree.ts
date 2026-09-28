@@ -10,5 +10,5 @@ export const treeShortcuts: CustomShortcut[] = [
   ["tree-spacer", ["flex-shrink:0", "w:3.5"]],
   ["tree-chevron", ["flex-shrink:0", "w:3.5", "h:3.5", "pointer-events:none", "transition-transform@motion-safe", "rotate:180@[details:not([open])_>_summary.tree-summary_>_&:dir(rtl)]", "rotate:90@[details[open]_>_summary.tree-summary_>_&]"]],
   ["tree-icon", ["flex-shrink:0", "w:4", "h:4", "pointer-events:none"]],
-  ["tree-label", ["min-inline-size:0", "overflow-wrap:anywhere"]],
+  ["tree-label", ["content-wrap"]],
 ];

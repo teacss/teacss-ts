@@ -14,10 +14,10 @@ const rows = [
   ]),
   specimenRow("content-inline-bounds", [
     {
-      caption: "content-inline-bounds keeps a child within the available inline size.",
+      caption: "content-inline-bounds sets a zero minimum and a 100% maximum inline size; it does not force the child to fill its parent.",
       node: (
-        <div className="w:40 border-width:1">
-          <div className="content-inline-bounds">Bounded content</div>
+        <div className="inline-size:40 border-width:1">
+          <div className="content-inline-bounds inline-size:20">Bounded content</div>
         </div>
       ),
     },

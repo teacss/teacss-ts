@@ -1,9 +1,10 @@
-import type { Preset, UserConfig } from "@teacss/core";
+import type { Preset, ResolvedConfig, UserConfig } from "@teacss/core";
 import { definePreset } from "@teacss/core";
 import { validateContextNames } from "./context";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
 import { rules } from "./rules";
+import { sizingThemeAutocomplete } from "./rules/sizing";
 import { shorthands } from "./shorthands";
 import { theme } from "./themes";
 import transformerCompileClass from "./transformers/compile-class";
@@ -70,8 +71,25 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     autocomplete: { shorthands },
     configResolved(config) {
       const key = Symbol.for("@teacss/core/config-validators");
-      const target = config as unknown as Record<symbol, ((config: { theme: Theme }) => void)[]>;
-      const validate = (resolved: { theme: Theme }) => validateContextNames(resolved.theme);
+      type FinalConfig = Pick<ResolvedConfig<Theme>, "theme" | "autocomplete">;
+      const target = config as unknown as Record<symbol, ((config: FinalConfig) => void)[]>;
+      let derivedTemplates: string[] = [];
+      let previousTemplates: FinalConfig["autocomplete"]["templates"] | undefined;
+      const validate = (resolved: FinalConfig) => {
+        validateContextNames(resolved.theme);
+        // Derive after every configResolved hook. Prepared configs are checked
+        // again on commit, so replace only our previous template occurrences.
+        const templates = resolved.autocomplete.templates;
+        if (templates === previousTemplates) {
+          for (const template of derivedTemplates) {
+            const index = templates.lastIndexOf(template);
+            if (index >= 0) templates.splice(index, 1);
+          }
+        }
+        derivedTemplates = sizingThemeAutocomplete(resolved.theme);
+        templates.push(...derivedTemplates);
+        previousTemplates = templates;
+      };
       Object.defineProperty(target, key, { value: [...(target[key] ?? []), validate], configurable: true });
     },
     ...(compileClass ? { transformers: [transformerCompileClass(typeof compileClass === "object" ? compileClass : {})] } : {}),

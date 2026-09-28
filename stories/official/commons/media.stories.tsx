@@ -1,23 +1,38 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
+// A wide intrinsic image makes the difference between cover and contain visible.
+const image = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120"><rect width="240" height="120" fill="#bae6fd"/><circle cx="120" cy="60" r="42" fill="#0369a1"/><path d="M0 120 40 60 80 120ZM160 120 200 60 240 120Z" fill="#0c4a6e"/></svg>')}`;
+
 const rows = [
   specimenRow("media-cover", [
     {
-      caption: "media-cover fills both logical axes and crops the image.",
-      node: <img alt="Cover example" className="media-cover w:32 h:20" src="/favicon.svg" />,
+      caption: "media-cover fills both logical axes of a definite parent and crops the image.",
+      node: (
+        <div className="inline-size:32 block-size:24">
+          <img alt="Circle between two triangles, cropped to fill" className="media-cover" src={image} />
+        </div>
+      ),
     },
   ]),
   specimenRow("media-contain", [
     {
-      caption: "media-contain fills both logical axes while preserving the whole image.",
-      node: <img alt="Contain example" className="media-contain w:32 h:20" src="/favicon.svg" />,
+      caption: "media-contain fills the same box while keeping the whole image visible.",
+      node: (
+        <div className="inline-size:32 block-size:24">
+          <img alt="Complete circle and two triangles" className="media-contain" src={image} />
+        </div>
+      ),
     },
   ]),
   specimenRow("media-fluid", [
     {
-      caption: "media-fluid follows the available inline size and keeps intrinsic block size.",
-      node: <img alt="Fluid example" className="media-fluid max-w:32" src="/favicon.svg" />,
+      caption: "media-fluid follows the available inline size and keeps its intrinsic ratio.",
+      node: (
+        <div className="inline-size:32">
+          <img alt="Circle and triangles at their intrinsic aspect ratio" className="media-fluid" src={image} />
+        </div>
+      ),
     },
   ]),
 ];

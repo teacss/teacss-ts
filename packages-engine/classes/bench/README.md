@@ -23,6 +23,15 @@ fixture, then runs the manually reviewed merge fixtures, 4,096 sequence cases an
 all input/recipe scenarios in separate Bun and Node processes for every cache mode.
 The full graph/output and input-side-effect unit tests remain separate required gates.
 
+For 0.6.1, the historical descriptor fixture and adapter retain their original
+names and hashes. The pure-pair test projects the approved names onto the
+current descriptors and verifies the original 2,624,400 pair verdicts. The full
+`cn` pair check applies the same test-only prefix mapping to current inputs and
+expected outputs, and records both historical and migrated output hashes.
+`--self-baseline` performs no projection. New sizing and logical-divider
+descriptors have separate current-policy and explicit behavior tests; they are
+not used to rewrite the historical expectations.
+
 Corpus version 4 uses `defaults` for recipe definition styles. Historical adapters
 rename only that top-level field to `className` during scenario setup; compound
 outputs and caller overrides retain `className`. Timed recipe calls execute the

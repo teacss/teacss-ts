@@ -66,6 +66,24 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
   return `${minmax}${SIZE_PROP[axis]}`;
 }
 
+/** Theme completions follow the same reserved-keyword and size-kind checks as rules. */
+export function sizingThemeAutocomplete(theme: Theme): string[] {
+  const keys = new Set([...Object.keys(theme.container ?? {}), ...Object.keys(theme.spacing ?? {})]);
+  const suggestions: string[] = [];
+  for (const [prefix, kind] of [
+    ["", "preferred"],
+    ["min-", "minimum"],
+    ["max-", "maximum"],
+  ] as const) {
+    for (const key of keys) {
+      if (!key || key.startsWith("_") || key === "DEFAULT") continue;
+      if (resolveSize(theme, "w", key, kind) == null || resolveSize(theme, "h", key, kind) == null) continue;
+      for (const family of ["dimensions", "size", "w", "h", "inline-size", "block-size"]) suggestions.push(`${prefix}${family}:${key}`);
+    }
+  }
+  return suggestions;
+}
+
 export const sizing: Rule<Theme>[] = [
   [
     /^(?:(min|max)-)?(dimensions|size):(.+)$/,
@@ -89,22 +107,16 @@ export const sizing: Rule<Theme>[] = [
     {
       autocomplete: [
         "dimensions:<num>",
-        "dimensions:$container",
         "dimensions:(screen|fit|min|max|auto|stretch|contain)",
         "min-dimensions:<num>",
-        "min-dimensions:$container",
         "min-dimensions:(screen|fit|min|max|auto|stretch|contain)",
         "max-dimensions:<num>",
-        "max-dimensions:$container",
         "max-dimensions:(screen|fit|min|max|none|stretch|contain)",
         "size:<num>",
-        "size:$container",
         "size:(screen|fit|min|max|auto|stretch|contain)",
         "min-size:<num>",
-        "min-size:$container",
         "min-size:(screen|fit|min|max|auto|stretch|contain)",
         "max-size:<num>",
-        "max-size:$container",
         "max-size:(screen|fit|min|max|none|stretch|contain)",
       ],
     },
@@ -118,7 +130,7 @@ export const sizing: Rule<Theme>[] = [
       return [[sizeProp(mm ? `${mm}-` : "", axis as "w" | "h"), v]];
     },
     {
-      autocomplete: ["(w|h):<num>", "(w|h):$container", "(w|h):(screen|fit|min|max|auto|stretch|contain)", "min-(w|h):<num>", "min-(w|h):$container", "min-(w|h):(screen|fit|min|max|auto|stretch|contain)", "max-(w|h):<num>", "max-(w|h):$container", "max-(w|h):(screen|fit|min|max|none|stretch|contain)"],
+      autocomplete: ["(w|h):<num>", "(w|h):(screen|fit|min|max|auto|stretch|contain)", "min-(w|h):<num>", "min-(w|h):(screen|fit|min|max|auto|stretch|contain)", "max-(w|h):<num>", "max-(w|h):(screen|fit|min|max|none|stretch|contain)"],
     },
   ],
 

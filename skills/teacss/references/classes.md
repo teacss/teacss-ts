@@ -44,6 +44,10 @@ cn("blur:2!", "filter:none"); // "blur:2!"
 
 - Importance precedes source order. Important filter, backdrop-filter, shadow
   or scrollbar components also remove ordinary whole-property tokens.
+- `dimensions:` / `size:` and their `min-` / `max-` groups collect both axis
+  overrides: `cn("size:4x", "inline-size:8", "block-size:10")` drops `size:4x`.
+  One axis override keeps it. The six groups remain independent; other properties
+  such as `p:1 p-x:2 p-y:3` keep pairwise coverage.
 - Only complete `lang-` / `!lang-` tag payloads ignore ASCII case.
   `cn("p:1@lang-zh-CN", "p:2@lang-zh-cn")` returns `"p:2@lang-zh-cn"`.
   `zh`, `zh-CN`, and `zh-Hans` stay separate. Other condition case, order, and
@@ -185,27 +189,12 @@ entries without mutating the input, and preserves symbol-keyed entries.
 
 ## Extension and introspection
 
-```ts
-const featuredNotice = recipe({
-  extend: notice,
-  variants: { emphasis: { strong: { title: "font-size:[16px]" } } },
-});
-```
+`extend: notice` inherits that recipe. Omit `defaults` to inherit base styles;
+explicit defaults must retain mode but may add slots. Use finite schemas and
+one loaded `@teacss/classes` module for parent and child; duplicate modules
+have separate recipe identities.
 
-A child can omit `defaults` to inherit mode/base styles; explicit defaults must
-retain mode but may add slots. Use finite schemas without open index signatures
-or ambiguous union slot/variant keys.
-
-Parents and children require one loaded `@teacss/classes` module; duplicates do
-not share recipe identity.
-
-Every recipe exposes deeply frozen `config`, typed as `RecipeIntrospection`:
-
-| Property | Contents |
-| --- | --- |
-| `anatomy` | Effective slot names; `[]` for single-element recipes. |
-| `variants` | Variant names mapped to choice names. |
-| `defaultVariants` | Initial selections; booleans normalized to `"true"` / `"false"`. |
-| `compoundVariantCount` | Number of compound entries. |
-
-A child's snapshot includes its inherited configuration.
+Deeply frozen `.config`, typed as `RecipeIntrospection`, includes inherited `anatomy`
+(slot names; `[]` for single-element recipes), `variants` (choice names),
+`defaultVariants` (boolean selections become `"true"` / `"false"`), and
+`compoundVariantCount`.
