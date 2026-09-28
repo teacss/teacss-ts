@@ -11,6 +11,7 @@ in the [v0 contract](../proposals/v00-teacss.md). Workspace packages are version
 | [0.6.2 Root role palette selection](v0.6.2.1-role-color-schemes.md) | Implemented; html-only selection, CSS candidate lists and flat output verified. |
 | [0.6.2 Spacing scaling](v0.6.2.2-spacing-variables.md) | Implemented; scaling chain and responsive boundaries verified. |
 | [0.6.2 Configuration and root color integration](v0.6.2.3-integration.md) | Implemented; configuration, editor, adapters, documentation and Skills synchronized. |
+| [Official numbered typography](official-typography-scales.md) | Implemented; eighteen text/heading commons with explicit scale references. |
 
 See the [implementation and verification record](../knowledge/v0.6.2-implementation.md)
 for browser matrices, CSS output measurements and repository checks. Future specs

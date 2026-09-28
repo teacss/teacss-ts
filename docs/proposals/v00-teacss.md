@@ -193,6 +193,13 @@ separator. Sibling checkbox marks read `data-css-peer` on their native input.
 The [Official reference](../../packages-presets/preset-official/README.md) defines
 each component's required markup, modifiers and interaction limits.
 
+Official commons typography includes `text-1x…9x` and `heading-1x…9x`. Each sets
+font size, letter spacing and line height; numbered headings reuse the same size
+and tracking with distinct leading at steps 2–5. The 2/3 heading line heights
+derive from `--spacing` using factors 4.5/5.5; other values reference existing
+Standard scales. Conditions and explicit metric utilities compose normally.
+See the [numbered typography specification](../specs/official-typography-scales.md).
+
 Icons provides `icon:<collection>-<name>[?mask|?bg|?auto]` with no runtime script.
 Bundled `brands`, `lucide`, `carbon`, `flagpack` and `crypto` load on demand;
 other collections require programmatic configuration. Kebab-case and corresponding

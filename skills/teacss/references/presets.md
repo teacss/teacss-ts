@@ -2,7 +2,7 @@
 
 ## Structural shortcuts
 
-The recommended entry enables Standard utilities, Official structure, and Icons:
+Enable Standard utilities, Official structure, and Icons:
 
 ```css
 @presets "standard,icons,official";
@@ -11,14 +11,21 @@ The recommended entry enables Standard utilities, Official structure, and Icons:
 ```
 
 Pair `presetOfficial()` from `@teacss/preset-official` or `teacss/preset-official`
-with `presetStandard()`. Exports include `shortcuts` and theme-aware
-`CustomShortcut`. Only used classes emit CSS. Install the complete preset;
-copying shortcuts loses prose rules.
+with `presetStandard()`. It exports `shortcuts` and `CustomShortcut` and emits
+used classes only. Install the complete preset to retain prose rules.
 
 Commons include `stack-*`, `center-*`, `fill-*`, `scroll-*`, `media-*`,
-`content-*`, and `surface-*`. Surface sets shape, border width, and optional
-shadow; consumers supply color and state. Use `text-truncate` and
-`stat-description` for the renamed typography and Stat parts.
+`content-*`, and `surface-*`. Surface sets shape, border width and shadow;
+consumers supply color and state.
+
+### Typography
+
+For N=1…9, `text-Nx` combines `font-size:Nx letter-spacing:Nx line-height:Nx`.
+`heading-Nx` shares size/tracking; its line-height values are `1x`,
+`[calc(var(--spacing)*4.5)]`, `[calc(var(--spacing)*5.5)]`, `3x`, `4x`,
+`6x`, `7x`, `8x`, `9x`. Only the two calculated values follow spacing.
+Choose weight and HTML semantics separately; use `heading-4x heading-6x@md`
+for responsive metrics and ordinary utilities for overrides.
 
 ### Naming and overrides
 
@@ -30,10 +37,9 @@ shadow; consumers supply color and state. Use `text-truncate` and
 - Modifier overrides must match specificity:
   `card card--side flex-direction:column@[.card&]`.
 - Logical directions follow local `dir`.
-- Steps, Timeline and Toolbar direction conditions also apply to direct parts:
-  `step-group step-group--vertical@md`. Ordinary utilities override these
-  static/responsive/root-pseudo rules on Step rows/connectors, Timeline start/end
-  and Toolbar separators. Timeline `hr` and group/peer need matching specificity or `!`.
+- Steps, Timeline and Toolbar direction conditions reach direct parts:
+  `step-group step-group--vertical@md`. Utilities override their static,
+  responsive and root-pseudo rules; Timeline `hr` and group/peer need matching specificity or `!`.
 - Apply [Standard role colors](standard.md#colors) to these structures. Use
   [component patterns](patterns.md) for palettes, focus, and state examples.
 
@@ -57,11 +63,9 @@ Keep these relationships direct so nested components retain their own state:
 
 Applications supply labels, state, events and keyboard behavior; preserve native
 focus/disabled semantics and [accessibility](design.md#accessibility). Read-only
-fields still submit. Standard preflight makes `hidden` override ordinary display
-utilities, component CSS and inline styles. Remove it to show content.
-`until-found` restores native display; use `div`/`section` for discoverability.
-Disabled preflight needs application hiding rules. Hidden Modal/Sheet stops motion
-immediately; removing hidden does not open dialogs.
+fields still submit. Follow [preflight's hiding contract](standard.md#preflight)
+for `hidden`/`until-found`. Hidden Modal/Sheet stops motion immediately;
+removing hidden does not open dialogs.
 
 #### Controls and focus
 

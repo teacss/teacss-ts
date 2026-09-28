@@ -102,6 +102,33 @@ fields: prose needs its rules.
 
 ## Naming
 
+### Numbered typography
+
+Commons `typography` provides `text-1x` through `text-9x` and `heading-1x`
+through `heading-9x`. `text-Nx` combines `font-size:Nx`, `letter-spacing:Nx`
+and `line-height:Nx`. `heading-Nx` uses the same size and tracking, with tighter
+leading at steps 2–5 following [Radix Heading](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/styles/tokens/typography.css).
+Radix's default heading tracking adjustment is zero.
+
+| Step | 1x | 2x | 3x | 4x | 5x | 6x | 7x | 8x | 9x |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Heading `line-height:` value | `1x` | `[calc(var(--spacing)*4.5)]` | `[calc(var(--spacing)*5.5)]` | `3x` | `4x` | `6x` | `7x` | `8x` | `9x` |
+| Default heading line height (px) | 16 | 18 | 22 | 24 | 26 | 30 | 36 | 40 | 60 |
+
+The pixel row assumes a 16px root and default 4px spacing. Heading steps 2/3
+follow `--spacing`; the other metrics follow their referenced Standard tokens.
+For example, changing `lineHeight.3x` affects `text-3x` and `heading-4x`.
+Standard's `8x` font size remains 36px.
+
+Each shortcut sets exactly three properties. Choose font weight, family, colors,
+wrapping and HTML heading level separately. There are no implicit breakpoints;
+use suffix conditions and ordinary utilities to customize the metrics:
+
+```html
+<h2 class="heading-4x heading-6x@md font-weight:7x">Project overview</h2>
+<p class="text-3x line-height:4x">A more relaxed text line.</p>
+```
+
 ### Reusable focus, disclosure and field fragments
 
 `field-row` wraps long label words beside fixed controls (`overflow-wrap:anywhere`).
@@ -642,7 +669,7 @@ reset         reset-fieldset reset-heading reset-list reset-button reset-select 
 skeleton      skeleton
 surface       surface-card surface-panel surface-popup surface-overlay
 transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
-typography    text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit text-truncate
+typography    text-1x text-2x text-3x text-4x text-5x text-6x text-7x text-8x text-9x heading-1x heading-2x heading-3x heading-4x heading-5x heading-6x heading-7x heading-8x heading-9x text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit text-truncate
 ```
 
 Components:

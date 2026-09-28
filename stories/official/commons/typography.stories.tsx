@@ -2,18 +2,53 @@ import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
 /**
- * Type metrics: a font size paired with the leading that belongs to it, and
- * nothing else. No family, no colour, no emphasis. Most of them step down at
- * `@sm` because controls are touch-sized on small screens and denser once
- * there is room. Caption metrics remain unchanged across the breakpoint.
+ * Numbered scales pair size, leading and tracking without built-in breakpoints
+ * or implicit emphasis. Semantic text roles retain their existing responsive
+ * metrics. Samples choose their own colour and heading weight.
  */
 const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:$radius-4x p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
 const TRUNCATE_FRAME = "text-truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3 text-color:neutral-950";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog.";
+const SCALE_SAMPLE = "Clear words. Shared ideas.";
+const SCALE_PAIRS = [
+  { text: "text-1x", heading: "heading-1x" },
+  { text: "text-2x", heading: "heading-2x" },
+  { text: "text-3x", heading: "heading-3x" },
+  { text: "text-4x", heading: "heading-4x" },
+  { text: "text-5x", heading: "heading-5x" },
+  { text: "text-6x", heading: "heading-6x" },
+  { text: "text-7x", heading: "heading-7x" },
+  { text: "text-8x", heading: "heading-8x" },
+  { text: "text-9x", heading: "heading-9x" },
+];
 
 const rows = [
+  ...SCALE_PAIRS.map(({ text, heading }) =>
+    specimenRow(
+      `${text} · ${heading}`,
+      [
+        {
+          caption: `${text} — size, leading and tracking`,
+          node: (
+            <div className={`${FRAME} w:[26rem]`}>
+              <p className={`${text} m:0`}>{SCALE_SAMPLE}</p>
+            </div>
+          ),
+        },
+        {
+          caption: `${heading} · font-weight:7x — weight is explicit`,
+          node: (
+            <div className={`${FRAME} w:[26rem]`}>
+              <h3 className={`${heading} font-weight:7x m:0`}>{SCALE_SAMPLE}</h3>
+            </div>
+          ),
+        },
+      ],
+      { code: false, stacked: false },
+    ),
+  ),
   specimenRow("scale", [
     {
       caption: "text-body \u00b7 text-control \u00b7 text-dense \u00b7 text-caption \u2014 each pairs a size with its leading; all but text-caption step down at @sm",

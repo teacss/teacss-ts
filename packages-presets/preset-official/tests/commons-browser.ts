@@ -14,17 +14,26 @@ const cases = [
   ["surface-overlay", "shadow:none", "box-shadow"],
   ["content-inline-bounds", "min-inline-size:2", "min-inline-size"],
   ["content-inline-bounds", "max-inline-size:50%", "max-inline-size"],
+  ["text-3x", "font-size:5x", "font-size"],
+  ["text-3x", "line-height:1.6", "line-height"],
+  ["text-3x", "letter-spacing:0.12em", "letter-spacing"],
+  ["heading-2x", "font-size:5x", "font-size"],
+  ["heading-2x", "line-height:1.6", "line-height"],
+  ["heading-2x", "letter-spacing:0.12em", "letter-spacing"],
 ];
 const overrideMarkup = cases
-  .map(([shortcut, utility], index) => {
-    const reference = `<div id="shortcut-${index}" class="${shortcut}"></div><div id="utility-${index}" class="${utility}"></div>`;
+  .map(([shortcut, utility, property], index) => {
+    // Relative tracking and leading must share the shortcut's font-size before
+    // comparing computed pixel values with the utility-only reference.
+    const referenceSize = /^(?:text|heading)-[1-9]x$/u.test(shortcut!) && (property === "line-height" || property === "letter-spacing") ? ` font-size:${shortcut!.split("-")[1]}` : "";
+    const reference = `<div id="shortcut-${index}" class="${shortcut}"></div><div id="utility-${index}" class="${utility}${referenceSize}"></div>`;
     const combinations = [false, true].flatMap((shortcutImportant) =>
       [false, true].flatMap((utilityImportant) =>
         [false, true].flatMap((reverse) =>
           ["", "@md"].map((condition) => {
             const classes = [`${shortcut}${shortcutImportant ? "!" : ""}${condition}`, `${utility}${utilityImportant ? "!" : ""}${condition}`];
             if (reverse) classes.reverse();
-            return `<div data-override="${index}" data-shortcut-important="${shortcutImportant}" data-utility-important="${utilityImportant}" class="${classes.join(" ")}"></div>`;
+            return `<div data-override="${index}" data-condition="${condition}" data-shortcut-important="${shortcutImportant}" data-utility-important="${utilityImportant}" class="${classes.join(" ")}"></div>`;
           }),
         ),
       ),
@@ -32,6 +41,11 @@ const overrideMarkup = cases
     return reference + combinations.join("");
   })
   .join("");
+
+const typographyMarkup = `<section id="typography-scale" style="max-inline-size:100%;display:grid;gap:1rem">${Array.from({ length: 9 }, (_, index) => {
+  const step = index + 1;
+  return `<div data-typography-row style="display:grid;gap:0.5rem"><span>${step}x text / heading</span><p data-typography="text" data-step="${step}" class="text-${step}x">Readable / 清晰文字</p><p data-typography="heading" data-step="${step}" class="heading-${step}x">Readable / 清晰文字</p></div>`;
+}).join("")}<p id="text-responsive" class="text-2x text-5x@sm">Responsive text / 响应式正文</p><p id="heading-responsive" class="heading-2x heading-5x@sm">Responsive heading / 响应式标题</p></section>`;
 
 const flows = ["horizontal-tb", "vertical-rl", "vertical-lr"];
 const flowMarkup = flows
@@ -51,7 +65,7 @@ const flowMarkup = flows
     ),
   )
   .join("");
-const markup = `<main><h1>0.6.1 commons computed CSS</h1>${overrideMarkup}${flowMarkup}<div class="surface-overlay" id="overlay-radius" style="border-radius:13px"></div><div class="surface-card" id="card-shadow" style="box-shadow:1px 2px 3px red"></div><div class="surface-panel" id="panel-shadow" style="box-shadow:1px 2px 3px red"></div><pre id="results"></pre></main>`;
+const markup = `<main><h1>Official commons computed CSS</h1>${overrideMarkup}${flowMarkup}${typographyMarkup}<div class="surface-overlay" id="overlay-radius" style="border-radius:13px"></div><div class="surface-card" id="card-shadow" style="box-shadow:1px 2px 3px red"></div><div class="surface-panel" id="panel-shadow" style="box-shadow:1px 2px 3px red"></div><pre id="results"></pre></main>`;
 
 function checkBrowser(matrix: string[][], layers: boolean) {
   const results: { name: string; passed: boolean; actual?: unknown }[] = [];
@@ -59,6 +73,7 @@ function checkBrowser(matrix: string[][], layers: boolean) {
   const style = (element: Element) => getComputedStyle(element);
   const near = (a: number, b: number) => Math.abs(a - b) < 1;
   for (const element of document.querySelectorAll<HTMLElement>("[data-override]")) {
+    if (element.dataset.condition === "@md" && !matchMedia("(min-width: 1024px)").matches) continue;
     const index = Number(element.dataset.override);
     const property = matrix[index]![2]!;
     const shortcutWins = element.dataset.shortcutImportant === "true" && (element.dataset.utilityImportant !== "true" || layers);
@@ -98,6 +113,37 @@ function checkBrowser(matrix: string[][], layers: boolean) {
   }
   check("overlay leaves its radius", style(document.getElementById("overlay-radius")!).borderTopLeftRadius === "13px");
   for (const id of ["card-shadow", "panel-shadow"]) check(`${id} preserved`, style(document.getElementById(id)!).boxShadow.includes("1px 2px 3px"));
+  const root = document.documentElement;
+  const originalStyle = root.style.cssText;
+  const fontSizes = [12, 14, 16, 18, 20, 24, 28, 36, 60];
+  const textLines = [16, 20, 24, 26, 28, 30, 36, 40, 60];
+  const headingLines = [16, 18, 22, 24, 26, 30, 36, 40, 60];
+  const tracking = [0.0025, 0, 0, -0.0025, -0.005, -0.00625, -0.0075, -0.01, -0.025];
+  for (const rootSize of [16, 32]) {
+    root.style.fontSize = `${rootSize}px`;
+    for (const scaling of [1, 0.5]) {
+      root.style.setProperty("--spacing", `${(rootSize / 4) * scaling}px`);
+      for (const node of document.querySelectorAll<HTMLElement>("[data-typography]")) {
+        const index = Number(node.dataset.step) - 1;
+        const heading = node.dataset.typography === "heading";
+        const value = style(node);
+        const size = fontSizes[index]! * (rootSize / 16);
+        const line = (heading ? headingLines : textLines)[index]! * (rootSize / 16) * (heading && (index === 1 || index === 2) ? scaling : 1);
+        const letter = value.letterSpacing === "normal" ? 0 : Number.parseFloat(value.letterSpacing);
+        const label = `${node.className}/${rootSize}px/spacing-scale-${scaling}`;
+        check(`${label}: font-size`, Math.abs(Number.parseFloat(value.fontSize) - size) < 0.01, value.fontSize);
+        check(`${label}: line-height`, Math.abs(Number.parseFloat(value.lineHeight) - line) < 0.01, value.lineHeight);
+        check(`${label}: letter-spacing`, Math.abs(letter - tracking[index]! * size) < 0.01, value.letterSpacing);
+      }
+      for (const family of ["text", "heading"]) {
+        const value = style(document.getElementById(`${family}-responsive`)!);
+        const index = matchMedia("(min-width: 768px)").matches ? 4 : 1;
+        const expected = (family === "text" ? textLines : headingLines)[index]! * (rootSize / 16) * (family === "heading" && index === 1 ? scaling : 1);
+        check(`${family} responsive pair/${rootSize}/${scaling}`, Number.parseFloat(value.fontSize) === fontSizes[index]! * (rootSize / 16) && Math.abs(Number.parseFloat(value.lineHeight) - expected) < 0.01);
+      }
+    }
+  }
+  root.style.cssText = originalStyle;
   document.getElementById("results")!.textContent = JSON.stringify({ passed: results.every((result) => result.passed), count: results.length, failures: results.filter((result) => !result.passed), logicalOverflowSupported: CSS.supports("overflow-inline", "auto") });
 }
 
@@ -117,8 +163,14 @@ const server = Bun.serve({
     const preflight = params.get("preflight") === "0" ? false : params.get("preflight") === "on-demand" ? "on-demand" : true;
     const layers = params.get("layers") === "1";
     const css = pages.get(`${preflight}/${layers}/${params.get("minify") === "1"}`)!;
-    const baseline =
-      "html{--spacing:.25rem;--radius-2x:8px;--radius-4x:16px;--radius-5x:20px;--radius-6x:24px;font:16px sans-serif}*{border-style:solid}body{margin:0}main{padding:8px}[data-flow]{margin:8px;inline-size:400px;block-size:600px}[data-flow] i{display:block;width:10px;height:10px;flex:none}[data-stack],[data-nested-stack]{gap:5px}";
+    // Without preflight the application supplies the public typography tokens.
+    const typographyVariables =
+      preflight === false
+        ? Object.entries({ "font-size": [12, 14, 16, 18, 20, 24, 28, 36, 60].map((value) => `${value / 16}rem`), "line-height": [16, 20, 24, 26, 28, 30, 36, 40, 60].map((value) => `${value / 16}rem`), "letter-spacing": [0.0025, 0, 0, -0.0025, -0.005, -0.00625, -0.0075, -0.01, -0.025].map((value) => `${value}em`) })
+            .flatMap(([property, values]) => values.map((value, index) => `--${property}-${index + 1}x:${value};`))
+            .join("")
+        : "";
+    const baseline = `html{${typographyVariables}--spacing:.25rem;--radius-2x:8px;--radius-4x:16px;--radius-5x:20px;--radius-6x:24px;font:16px sans-serif}*{border-style:solid}body{margin:0}main{padding:8px}[data-flow]{margin:8px;inline-size:400px;block-size:600px}[data-flow] i{display:block;width:10px;height:10px;flex:none}[data-stack],[data-nested-stack]{gap:5px}`;
     return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><style>${css}${baseline}</style>${markup}<script>addEventListener("load",()=>(${checkBrowser.toString()})(${JSON.stringify(cases)},${layers}));</script></html>`, { headers: { "content-type": "text/html" } });
   },
 });

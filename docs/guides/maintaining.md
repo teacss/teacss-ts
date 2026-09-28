@@ -185,14 +185,17 @@ axes, preflight modes, layers, custom prefixes and optimized output. Chromium
 153.0.8010.54 and WebKit 26.6 each passed 591 assertions per route, including
 eight hover checks (13,002 total).
 
-For 0.6.1 Official commons, run
+For Official commons, run
 `bun packages-presets/preset-official/tests/commons-browser.ts` and inspect the
 JSON in `#results` after load. Exercise all 12 combinations of query parameters
-`preflight=1|on-demand|0`, `layers=0|1`, and `minify=0|1`. The fixture checks
+`preflight=1|on-demand|0`, `layers=0|1`, and `minify=0|1` at viewport widths
+320, 767, 768 and 1280px. The fixture checks
 media sizing, inline display, content bounds, surface overrides, physical/logical
-scroll axes and nested writing modes. Chromium 153.0.8010.54, Firefox 156.0 and WebKit 26.6 each passed 269 checks
-per combination (3,228 per engine); inspect `logicalOverflowSupported` separately
-when repeating in engines without logical overflow support.
+scroll axes, nested writing modes and all eighteen numbered typography shortcuts.
+Typography checks cover metric overrides, breakpoint transitions, root text sizes
+16/32px and spacing scales 1/.5. Heading 2x/3x leading follows spacing; the other
+metrics retain their theme references. Inspect `logicalOverflowSupported`
+separately when repeating in engines without logical overflow support.
 
 For the six paired sizing groups, run
 `bun packages-presets/preset-standard/tests/sizing-browser.ts` at a viewport at
