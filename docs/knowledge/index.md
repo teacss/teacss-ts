@@ -4,7 +4,7 @@
 
 - [Classes：覆盖规则与性能设计](classes-coverage-principles.md)：当前边界、顺序与覆盖规律、
   固定引擎的性能做法，以及下一版联合覆盖的研究与验证要求。
-- [角色组合、颜色覆盖与间距缩放](role-schemes-and-density.md)：Radix Themes 的官方设计与固定源码依据，
-  TeaCSS 的逐项继承、内置色板身份、色值覆盖与间距声明点。
-- [角色 CSS 输出基线与简化模板](role-css-output.md)：现有产物实测、单一列表来源、
-  固定作用域模板及实施时的体积与浏览器验收边界。
+- [根级角色选择、颜色覆盖与间距缩放](role-schemes-and-density.md)：Radix Themes 的官方设计与固定源码依据，
+  TeaCSS 的 html 配色范围、内置色板身份、色值覆盖与间距声明点。
+- [角色 CSS 输出基线与根选择模板](role-css-output.md)：旧区域产物基线、单一列表来源、
+  普通根选择器及实施时的体积与浏览器验收边界。
