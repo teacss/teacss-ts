@@ -6,6 +6,7 @@ import { presetStandard } from "@teacss/preset-standard";
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../packages-presets/preset-standard/src/conditions/vocabulary.ts";
 import { colors } from "../packages-presets/preset-standard/src/themes/colors.ts";
 import { theme } from "../packages-presets/preset-standard/src/themes/index.ts";
+import { checkSkillLinks } from "./check-skill-links.mjs";
 import { createPropertyIndex } from "./gen-teacss-skill-references.mjs";
 
 const skillsDir = join(import.meta.dir, "../skills");
@@ -422,6 +423,10 @@ describe("TeaCSS skill", () => {
     expect(externalReferences).toEqual([]);
     expect(mdxDependencies).toEqual([]);
     expect(repositoryDependencies).toEqual([]);
+  });
+
+  it("resolves every published entry and reference link, including heading anchors", () => {
+    expect(checkSkillLinks(skillsDir)).toEqual([]);
   });
 
   it("stays compact when references are loaded by development task", () => {

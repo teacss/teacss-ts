@@ -22,8 +22,8 @@ or [quick start](index.mdx) for a complete Vite setup. Read references as needed
 
 ## Application development
 
-- [Upgrade 0.5.2 to 0.6.0](teacss/references/upgrading.md): migration order, package boundaries and verification.
-- [Setup](teacss/references/setup.md): install packages, configure palette choices and switch root/region attributes.
+- [Upgrade to 0.6.2](teacss/references/upgrading.md): migration order, package boundaries and verification.
+- [Setup](teacss/references/setup.md): install packages, select global palettes and color scheme on html, and scale spacing.
 - [Integrations](teacss/references/integrations.md): build adapters and CLI.
 - [Tooling](teacss/references/tooling.md): diagnostics, editor, inspector.
 - [Integration authors](teacss/references/integration-authors.md): custom rules, adapters, recipe libraries.

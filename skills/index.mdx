@@ -69,10 +69,11 @@ the step identifies surface, interaction, border or text use. Keep step numbers
 across light/dark modes. Official supplies structure and adds no color aliases.
 
 Declare palette choices centrally, for example `@primary "gray,blue";`, then
-switch root `data-css-primary`. Lists enable choices without changing defaults;
+switch `data-css-primary` on html. Set `data-css-scheme` there for the global color scheme.
+Lists enable choices without changing defaults;
 focused follows neutral unless explicitly selected. Components keep their classes
 and need no new color tokens. Read [palette usage](teacss/references/standard.md#choosing-a-step)
-and [theme configuration](teacss/references/setup.md#role-palettes-and-mode-regions).
+and [theme configuration](teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
 ## Runtime classes
 
@@ -99,5 +100,5 @@ for recipe choices, named elements, and extension.
 ## Documentation
 
 - [TeaCSS skill](teacss/SKILL.md): core rules and guidance by task.
-- [Upgrade 0.5.2 to 0.6.0](teacss/references/upgrading.md): migrate an existing application.
+- [Upgrade to 0.6.2](teacss/references/upgrading.md): migrate an existing application.
 - [Reference map](llms.md): all bundled documentation.

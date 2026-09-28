@@ -25,8 +25,11 @@ For example, `npm install --save-dev teacss @teacss/vite vite` sets up Vite.
 For standalone output, install only `teacss` and run its CLI:
 
 ```sh
-npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+npx teacss "src/**/*.{ts,tsx,html}" --preset standard -o tea.css
 ```
+
+`--preset standard` enables utilities when the project has no CSS entry. Add
+`--watch` to rebuild as source files change, and include `tea.css` in the page.
 
 The independent `@teacss/cli` package remains available for direct installs.
 Both `teacss/cli` and `@teacss/cli` expose the programmatic `build` API:

@@ -125,8 +125,8 @@ const directionRows = entriesToRows(
   "prefix",
 );
 const modeRows: Row[] = [
-  { token: "@dark", out: "dark region", effect: "target", note: "final styled element; OS preference via @os-dark" },
-  { token: "@light", out: "light region", effect: "target" },
+  { token: "@dark", out: 'html[data-css-scheme="dark"]', effect: "target", note: "html and descendant targets; OS preference via @os-dark" },
+  { token: "@light", out: 'html[data-css-scheme="light"]', effect: "target", note: "html and descendant targets; configured aliases also match html" },
 ];
 const mediaRows = entriesToRows(
   MEDIA_FEATURES,
@@ -230,7 +230,7 @@ const REFERENCE_FAMILIES: ReferenceFamily[] = [
       { title: "Root language", intro: "@lang-<tag> uses complete BCP 47 tags and compares html:root[lang] exactly, ignoring ASCII case without trimming or parent-language matching.", rows: languageRows },
       { title: "Subject class / id", intro: "A class or id added to the classed subject.", rows: selfSelectorRows },
       { title: "Relations (group / peer / in)", intro: "Ancestor or sibling context before the classed subject.", rows: relationRows },
-      { title: "Mode and direction", intro: "Theme/mode region or ancestor [dir] context; independent of operating-system queries.", rows: [...modeRows, ...directionRows] },
+      { title: "Mode and direction", intro: "Color scheme and configured aliases match html; direction uses ancestor [dir] context. Both are independent of operating-system queries.", rows: [...modeRows, ...directionRows] },
       { title: "Target selectors", intro: "A combinator moves the declaration to a related target.", rows: targetSelectorRows },
       { title: "Arbitrary selectors", intro: "Place the classed subject explicitly with & when it does not belong at the front.", rows: arbitrarySelectorRows },
     ],
@@ -484,7 +484,7 @@ function RootLanguageExample() {
         Root language controls the document
       </h5>
       <p className={teachingCopyClassName}>
-        <code>@lang-zh-CN</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-zh</code>, <code>@lang-zh-Hans</code>, or <code>@lang-en</code>. Theme and mode regions do not change this source.
+        <code>@lang-zh-CN</code> uses only <code>html:root[lang]</code>. The paragraph below matches even with its own <code>lang="en"</code>. It does not match <code>@lang-zh</code>, <code>@lang-zh-Hans</code>, or <code>@lang-en</code>. Palette and color scheme selections do not change this source.
       </p>
       <pre className={generatedCssClassName} data-condition-language-markup={LANGUAGE_MARKUP}>
         <code>
