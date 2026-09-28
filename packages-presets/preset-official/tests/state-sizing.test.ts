@@ -6,6 +6,18 @@ import { presetOfficial } from "../src";
 const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
 
 describe("Official state and sizing contracts", () => {
+  it("uses content-sized text controls with responsive density floors", async () => {
+    for (const name of ["input", "btn", "file-input"]) {
+      const { css } = await generator.generate(name, { preflights: false });
+      expect(css).toContain("block-size:auto;");
+      expect(css).toContain("min-block-size:calc(var(--spacing) * 9);");
+      expect(css).toContain("min-block-size:calc(var(--spacing) * 8);");
+      expect(css).not.toMatch(new RegExp(`\\.${name}\\{(?:[^}]*;)?height:`, "u"));
+    }
+    const { css } = await generator.generate("input-shell", { preflights: false });
+    expect(css).not.toContain("height:100%");
+  });
+
   it("proxies disabled feedback from the toggle's direct native input", async () => {
     const { css } = await generator.generate("toggle", { preflights: false });
     expect(css).toMatch(/\.toggle:has\(>input:disabled\)[^{]*\{opacity:64%;\}/);

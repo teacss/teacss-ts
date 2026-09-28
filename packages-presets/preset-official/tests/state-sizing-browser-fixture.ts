@@ -12,6 +12,17 @@ export const stateSizingMarkup = `
   </fieldset>
 </section>
 <template id="state-sizing-geometry">
+  <div id="density-controls" style="display:grid;gap:1rem;padding:1rem;max-width:100%">
+    <input id="density-input" class="input" aria-label="Name" value="مُحَمَّدٌ ชื่อผู้ใช้ Ågjpq 汉字">
+    <textarea id="density-textarea" class="textarea" aria-label="Description">Description / 描述</textarea>
+    <textarea id="density-textarea-rows" class="textarea" rows="6" aria-label="Long description">Long description / 较长描述</textarea>
+    <button id="density-button" class="btn">Save 保存 حفظ</button>
+    <select id="density-select" class="select" aria-label="Language"><option>English / 中文</option></select>
+    <input id="density-file" class="file-input" type="file" aria-label="Upload file">
+    <label id="density-shell" class="input-shell"><span class="input-affix">Name</span><input id="density-shell-input" aria-label="Shell name" value="مُحَمَّدٌ ชื่อผู้ใช้ Ågjpq 汉字"></label>
+    <div id="density-grid" class="input-shell input-shell--grid"><span class="input-affix input-affix--inline-start">Name</span><input id="density-grid-input" aria-label="Grid name" value="مُحَمَّدٌ ชื่อผู้ใช้ Ågjpq 汉字"></div>
+    <div class="input-shell"><div id="density-nested-shell" class="input-shell"><input id="density-nested-input" aria-label="Nested name" value="Nested / 嵌套"></div></div>
+  </div>
   <div id="dropdown-minimum" class="dropdown-panel">X</div>
   <div id="dropdown-floating" class="dropdown-panel dropdown-panel--floating">X</div>
   <div id="dropdown-positioned" class="dropdown-content">X</div>
@@ -83,6 +94,47 @@ export async function checkStateSizing() {
   const sheet = item("footer-sheet") as HTMLDialogElement;
   const popover = item("dropdown-popover");
   const popoverSupported = typeof popover.showPopover === "function";
+
+  for (const width of [320, 768]) {
+    frame.style.width = `${width}px`;
+    for (const fontSize of [16, 32]) {
+      doc.documentElement.style.fontSize = `${fontSize}px`;
+      for (const scaling of [0.5, 0.9, 1]) {
+        doc.documentElement.style.setProperty("--scaling", String(scaling));
+        for (const direction of ["ltr", "rtl"]) {
+          doc.documentElement.dir = direction;
+          await nextFrame();
+          const label = `${width}px/${fontSize}px/scaling-${scaling}/${direction}`;
+          for (const id of ["density-input", "density-textarea", "density-button", "density-select", "density-file", "density-shell-input", "density-grid-input", "density-nested-input"]) {
+            const control = item(id);
+            const value = computed(control);
+            const contentHeight = control.getBoundingClientRect().height - Number.parseFloat(value.paddingTop) - Number.parseFloat(value.paddingBottom) - Number.parseFloat(value.borderTopWidth) - Number.parseFloat(value.borderBottomWidth);
+            check(`${id} fits its text line ${label}`, contentHeight + 0.5 >= Number.parseFloat(value.lineHeight));
+          }
+          for (const [shellId, inputId] of [
+            ["density-shell", "density-shell-input"],
+            ["density-grid", "density-grid-input"],
+            ["density-nested-shell", "density-nested-input"],
+          ]) {
+            const shell = item(shellId).getBoundingClientRect();
+            const input = item(inputId).getBoundingClientRect();
+            check(`${shellId} contains its own input ${label}`, input.top >= shell.top && input.bottom <= shell.bottom);
+          }
+          const rows = item("density-textarea-rows");
+          const rowStyle = computed(rows);
+          check(`textarea respects six text rows ${label}`, rows.getBoundingClientRect().height >= Number.parseFloat(rowStyle.lineHeight) * 6 + Number.parseFloat(rowStyle.paddingTop) + Number.parseFloat(rowStyle.paddingBottom));
+          if (scaling === 1 && fontSize === 16) {
+            for (const id of ["density-input", "density-button", "density-select", "density-file", "density-shell"]) {
+              check(`${id} preserves default density ${label}`, close(item(id).getBoundingClientRect().height, width >= 768 ? 32 : 36));
+            }
+            check(`textarea preserves its twenty-unit minimum ${label}`, close(Number.parseFloat(computed(item("density-textarea")).minBlockSize), 80));
+          }
+        }
+      }
+    }
+  }
+  doc.documentElement.style.removeProperty("--scaling");
+  item("density-controls").hidden = true;
 
   for (const width of [120, 320, 1024]) {
     frame.style.width = `${width}px`;

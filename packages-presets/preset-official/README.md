@@ -144,6 +144,15 @@ and forced-colors mode. These classes do not suppress native focus.
 preference. Keep bodies in ordinary native flow. Do not combine it with the
 grid-based `collapse` or the immediate `collapse-folds` hiding contract.
 
+Text controls (`btn`, `input`, `file-input`, and `input-shell`) use responsive
+minimum block sizes, with padding that leaves room for their text. At the default
+root font and spacing, the single-line baseline remains 36px below `sm` and 32px
+from `sm`. Reducing root `--scaling` reduces spacing while content can keep the
+control taller than that minimum; font size and line height do not shrink.
+`textarea` retains its 20-unit minimum. If an explicit height should be smaller
+than a component's density floor, override `min-block-size:` as well and retain
+enough space for its text.
+
 `input-shell input-shell--grid` holds exactly one direct native input or
 textarea in its centre. Direct `input-affix` children require one of
 `input-affix--inline-start`, `input-affix--inline-end`,

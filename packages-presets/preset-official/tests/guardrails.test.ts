@@ -1547,22 +1547,20 @@ describe("catalogue correctness", () => {
   });
 
   test("an override of a ramped property is re-asserted at every breakpoint the base ramps", async () => {
-    // `textarea` composes `field-base`, which ramps `h:9 h:8@sm`, and asserts
-    // `h:auto`. Assert only at the base and the media rule wins at every
-    // viewport from 768px up, pinning the box to its min-height and silently
-    // ignoring `rows` and `field-sizing`. Measured before the fix: rows={6}
-    // rendered at 64px instead of 138px.
+    // `field-base` ramps its block minimum at sm. Textarea retains its own
+    // twenty-unit floor there, while auto block sizing lets rows/field-sizing
+    // grow beyond it. A base-only minimum override loses to the media rule.
     const { createGenerator } = await import("teacss/core");
     const generator = await createGenerator(libraryConfig as never);
     const generated = await generator.generate(new Set(["textarea"]), { preflights: false });
     const css = generated.getLayers() ?? "";
 
     const media = /@media[^{]*\(min-width:\s*768px\)\s*\{([\s\S]*?)\n\}/u.exec(css)?.[1] ?? "";
-    // `[^-]` guards against matching `line-height`, `min-height`, `max-height`.
-    const heights = [...media.matchAll(/(?:^|[;{\s])height:\s*([^;}]+)/gu)].map((m) => m[1]?.trim());
+    const minimums = [...media.matchAll(/min-block-size:\s*([^;}]+)/gu)].map((m) => m[1]?.trim());
 
-    expect(heights.length).toBeGreaterThan(0);
-    expect(heights.at(-1)).toBe("auto");
+    expect(minimums.at(-1)).toBe("calc(var(--spacing) * 20)");
+    expect(css).toContain("block-size:auto;");
+    expect(css).not.toMatch(/(?:^|[;{\s])height:/u);
   });
 
   test("no body suppresses the focus outline, because this package ships no ring to replace it", () => {
