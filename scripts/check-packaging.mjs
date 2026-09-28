@@ -1,5 +1,6 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 // Packaging-correctness gate. Catches "passes locally via workspace hoisting,
 // breaks on publish" bugs that lint/typecheck/test can't see:
 //
@@ -56,6 +57,11 @@ const REQUIRED_PACKED_BIN_MODES = new Map([
   ["teacss", ["bin/teacss.mjs"]],
 ]);
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"];
+
+export function measurementRuntimeError(packageManager, versions) {
+  if (packageManager === `bun@${versions.bun}`) return;
+  return `Packaging measurements require ${packageManager}; received ${versions.bun ? `Bun ${versions.bun}` : `Node ${versions.node}`}. Run bun run check:packaging with the pinned Bun version.`;
+}
 
 export function publicPackageDistError(manifest, distExists) {
   if (manifest.private || distExists) return;
@@ -520,7 +526,7 @@ function checkTreeShakenConsumerBundles(workspacePackages, errors) {
       const code = readFileSync(output, "utf8");
       const bytes = Buffer.byteLength(code);
       const gzip = gzipSync(code, { level: 9 }).byteLength;
-      console.log(`  ${probe.label}: ${bytes} raw / ${gzip} gzip bytes`);
+      console.log(`  ${probe.label}: ${bytes} raw / ${gzip} gzip bytes; sha256 ${createHash("sha256").update(code).digest("hex")}`);
       if (!probe.recipe && code.includes("TeaCSS recipe")) errors.push(`${probe.label}: recipe runtime remains in the tree-shaken consumer bundle`);
       if (bytes > probe.budget.raw) errors.push(`${probe.label}: tree-shaken bundle is ${bytes} raw bytes (70% baseline cap: ${probe.budget.raw})`);
       if (gzip > probe.budget.gzip) errors.push(`${probe.label}: tree-shaken bundle is ${gzip} gzip bytes (70% baseline cap: ${probe.budget.gzip})`);
@@ -661,6 +667,11 @@ export function teacssToolBoundaryErrors(manifest) {
 function main() {
   const errors = [];
   const rootManifest = JSON.parse(readFileSync("package.json", "utf8"));
+  const runtimeError = measurementRuntimeError(rootManifest.packageManager, process.versions);
+  if (runtimeError) throw new Error(runtimeError);
+  // Bun owns both the consumer bundler and compressor. Host Node/zlib versions
+  // previously disagreed by >100 bytes on the same bytes near the frozen cap.
+  console.log(`Packaging toolchain: Bun ${process.versions.bun}; zlib ${process.versions.zlib}; gzip level 9`);
   const workspacePackageList = loadWorkspacePackages();
   const workspacePackages = indexWorkspacePackages(workspacePackageList, errors);
   const workspaceVersions = new Map(workspacePackageList.map(({ manifest }) => [manifest.name, manifest.version]));

@@ -26,22 +26,23 @@ export function parseReleaseArguments(args) {
   throw new Error(`Unknown option: ${unknownOption}\nUsage: bun run release:vscode [--dry-run]`);
 }
 
-export function releaseVscode({ artifactExists = existsSync, dryRun = false, environment = process.env, log = console.log, runCommand = executeCommand } = {}) {
+export function releaseVscode({ artifactExists = existsSync, artifactPath, dryRun = false, environment = process.env, log = console.log, runCommand = executeCommand } = {}) {
   const marketplaceOptions = { cwd: workspaceRoot, env: environment };
   const localOptions = { cwd: workspaceRoot, env: withoutMarketplaceToken(environment) };
 
-  runCommand("bun", ["run", "--filter", "@teacss/vscode", "package"], localOptions);
+  if (artifactPath === undefined) runCommand("bun", ["run", "--filter", "@teacss/vscode", "package"], localOptions);
+  const uploadPath = artifactPath ?? vsixPath;
 
-  if (!artifactExists(vsixPath)) {
-    throw new Error(`VSIX was not created at ${vsixPath}`);
+  if (!artifactExists(uploadPath)) {
+    throw new Error(`VSIX was not created at ${uploadPath}`);
   }
 
   if (dryRun) {
-    log(`[release:vscode] Dry run complete: ${vsixPath}`);
+    log(`[release:vscode] Dry run complete: ${uploadPath}`);
     return;
   }
 
-  runCommand(process.execPath, [vsceCliPath, "publish", "--packagePath", vsixPath], marketplaceOptions);
+  runCommand(process.execPath, [vsceCliPath, "publish", "--packagePath", uploadPath], marketplaceOptions);
 }
 
 function main() {

@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { npmRegistry, releasePackages } from "./release-artifacts.mjs";
 
 const PACKAGE_GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const NPM_REGISTRY = "https://registry.npmjs.org/";
@@ -42,35 +43,35 @@ describe("release configuration", () => {
     }
   });
 
-  it("keeps every versioned package at 0.6.0", () => {
+  it("keeps every versioned package at 0.6.2", () => {
     const versions = readVersionedManifests()
       .map(({ manifest }) => `${manifest.name}@${manifest.version}`)
       .sort();
 
     expect(versions).toEqual([
-      "@teacss/astro@0.6.0",
-      "@teacss/autocomplete@0.6.0",
-      "@teacss/bun@0.6.0",
-      "@teacss/classes@0.6.0",
-      "@teacss/cli@0.6.0",
-      "@teacss/config@0.6.0",
-      "@teacss/core@0.6.0",
-      "@teacss/directives@0.6.0",
-      "@teacss/inspector@0.6.0",
-      "@teacss/language-server@0.6.0",
-      "@teacss/language-service@0.6.0",
-      "@teacss/postcss@0.6.0",
-      "@teacss/preset-icons@0.6.0",
-      "@teacss/preset-official@0.6.0",
-      "@teacss/preset-standard@0.6.0",
-      "@teacss/rsbuild@0.6.0",
-      "@teacss/rule-helpers@0.6.0",
-      "@teacss/runtime@0.6.0",
-      "@teacss/storybooks@0.6.0",
-      "@teacss/vite@0.6.0",
-      "@teacss/vscode@0.6.0",
-      "@teacss/workspace@0.6.0",
-      "teacss@0.6.0",
+      "@teacss/astro@0.6.2",
+      "@teacss/autocomplete@0.6.2",
+      "@teacss/bun@0.6.2",
+      "@teacss/classes@0.6.2",
+      "@teacss/cli@0.6.2",
+      "@teacss/config@0.6.2",
+      "@teacss/core@0.6.2",
+      "@teacss/directives@0.6.2",
+      "@teacss/inspector@0.6.2",
+      "@teacss/language-server@0.6.2",
+      "@teacss/language-service@0.6.2",
+      "@teacss/postcss@0.6.2",
+      "@teacss/preset-icons@0.6.2",
+      "@teacss/preset-official@0.6.2",
+      "@teacss/preset-standard@0.6.2",
+      "@teacss/rsbuild@0.6.2",
+      "@teacss/rule-helpers@0.6.2",
+      "@teacss/runtime@0.6.2",
+      "@teacss/storybooks@0.6.2",
+      "@teacss/vite@0.6.2",
+      "@teacss/vscode@0.6.2",
+      "@teacss/workspace@0.6.2",
+      "teacss@0.6.2",
     ]);
   });
 
@@ -79,7 +80,7 @@ describe("release configuration", () => {
     const versions = [...workspaceSection.matchAll(/^\s+"version": "([^"]+)",$/gm)].map((match) => match[1]);
 
     expect(versions.length).toEqual(22);
-    expect([...new Set(versions)]).toEqual(["0.6.0"]);
+    expect([...new Set(versions)]).toEqual(["0.6.2"]);
   });
 
   it("keeps the partial-release runbook pinned to the release version", () => {
@@ -93,7 +94,7 @@ describe("release configuration", () => {
     expect(versions).toEqual([version]);
   });
 
-  it("publishes every public workspace package through Nx", () => {
+  it("includes every public workspace in artifact publishing and keeps manual Nx configuration aligned", () => {
     const versioned = readVersionedManifests();
     const rootName = versioned.find(({ path }) => path === "package.json")?.manifest.name;
     const workspaceNames = versioned
@@ -103,6 +104,13 @@ describe("release configuration", () => {
     const publishable = versioned.filter(({ path, manifest }) => path !== "package.json" && manifest.private !== true);
     const nx = JSON.parse(readFileSync("nx.json", "utf8"));
 
+    const rootVersion = versioned.find(({ path }) => path === "package.json")?.manifest.version;
+    expect(
+      releasePackages(process.cwd(), rootVersion)
+        .map(({ manifest }) => manifest.name)
+        .sort(),
+    ).toEqual(publishable.map(({ manifest }) => manifest.name).sort());
+    expect(npmRegistry).toEqual(NPM_REGISTRY);
     expect([...nx.release.projects].sort()).toEqual(workspaceNames);
     expect([...new Set(publishable.map(({ manifest }) => manifest.publishConfig?.access))]).toEqual(["public"]);
     expect(nx.targetDefaults["nx-release-publish"].options).toEqual({
@@ -114,7 +122,7 @@ describe("release configuration", () => {
   it("uses the release orchestrators and keeps credentials out of the repository", () => {
     const root = JSON.parse(readFileSync("package.json", "utf8"));
 
-    expect(root.packageManager).toEqual("bun@1.4.1");
+    expect(root.packageManager).toEqual("bun@1.4.2");
     expect(root.scripts["prepare:release"]).toEqual("node scripts/prepare-release.mjs");
     expect(root.scripts.release).toEqual("node scripts/release.mjs");
     expect(root.scripts["release:vscode"]).toEqual("node scripts/release-vscode.mjs");

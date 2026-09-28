@@ -396,6 +396,7 @@ describe("preset transform disk cache", () => {
     }
   });
 
+  // This 512-write filesystem stress case can exceed 5s alongside example builds.
   test("skips writes beyond one protected full-table batch instead of evicting it", () => {
     const { root } = prepareCacheRoot("teacss-disk-protected-capacity-");
     const entry = join(root, "preset.mjs");
@@ -425,7 +426,7 @@ describe("preset transform disk cache", () => {
     } finally {
       rmSync(root, { force: true, recursive: true });
     }
-  });
+  }, 15_000);
 
   test("fills every slot before replacing one deterministic victim", () => {
     const { cacheDirectory, root } = prepareCacheRoot("teacss-disk-full-");

@@ -2,7 +2,7 @@
 
 No unimplemented TeaCSS specs remain in this directory. The following completed,
 unreleased specifications retain their acceptance criteria; current usage belongs
-in the [v0 contract](../proposals/v00-teacss.md). Package versions have not changed.
+in the [v0 contract](../proposals/v00-teacss.md). Workspace packages are versioned at 0.6.2; npm publication is a separate release step.
 
 | Spec | Status |
 | --- | --- |

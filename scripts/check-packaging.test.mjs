@@ -1,7 +1,13 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors, teacssToolBoundaryErrors } from "./check-packaging.mjs";
+import { deprecatedAliasDeclarationError, measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors, teacssToolBoundaryErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
+  it("requires the pinned Bun compressor instead of the host Node zlib", () => {
+    expect(measurementRuntimeError("bun@1.4.2", { bun: "1.4.2" })).toBeUndefined();
+    expect(measurementRuntimeError("bun@1.4.2", { node: "24.9.0" })).toContain("bun@1.4.2");
+    expect(measurementRuntimeError("bun@1.4.2", { bun: "1.4.1" })).toContain("1.4.1");
+  });
+
   it("requires every public workspace package to have a built dist directory", () => {
     expect(publicPackageDistError({ name: "@teacss/example" }, false)).toEqual("@teacss/example: dist directory does not exist");
     expect(publicPackageDistError({ name: "@teacss/example" }, true)).toEqual(undefined);

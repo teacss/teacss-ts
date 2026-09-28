@@ -85,6 +85,27 @@ describe("VS Code Marketplace release", () => {
     ]);
   });
 
+  it("uploads a saved release artifact without rebuilding it", () => {
+    const commands = [];
+    const artifactPath = "/release-snapshot/teacss.vsix";
+    const environment = { PATH: "/test/bin", VSCE_PAT: "test-only" };
+    releaseVscode({
+      artifactPath,
+      artifactExists: (path) => path === artifactPath,
+      environment,
+      runCommand(command, args, options) {
+        commands.push({ command, args, options });
+      },
+    });
+    expect(commands).toEqual([
+      {
+        command: process.execPath,
+        args: [vsceCliPath, "publish", "--packagePath", artifactPath],
+        options: { cwd: workspaceRoot, env: environment },
+      },
+    ]);
+  });
+
   it("accepts only the dry-run option", () => {
     expect(parseReleaseArguments([])).toEqual({ dryRun: false });
     expect(parseReleaseArguments(["--dry-run"])).toEqual({ dryRun: true });

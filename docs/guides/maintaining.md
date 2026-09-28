@@ -30,6 +30,25 @@ bun run verify
 This release gate audits dependencies, lint, types, dependency-ordered builds,
 packages, examples, and tests.
 
+Use the Bun version pinned in `package.json` (`bun@1.4.2`) and install with
+`bun install --frozen-lockfile`. Packaging uses that Bun's bundler and gzip
+implementation at level 9, logs the toolchain and consumer SHA-256, and retains
+the frozen raw/gzip budgets. Host Node's zlib is not used for size acceptance.
+
+Before a release, install the browsers for the pinned Playwright dependency and
+run the automated root-color and spacing matrix:
+
+```sh
+bunx --no-install playwright install chromium firefox webkit
+bun run check:browser
+```
+
+This reuses `theme-browser.ts`: all 71 routes in Chromium, Firefox and WebKit,
+including 767↔768px and 899↔900px scaling transitions. It fails on missing or
+failed assertions and writes engine versions and counts to
+`.cache/browser-checks/report.json`. The release command runs this gate after
+`verify`; ordinary `verify` does not require installed browsers.
+
 ### History-informed change checks
 
 For resumed requests and migrations, compare current implementation with the
@@ -41,13 +60,15 @@ For upstream CSS extraction, compare call sites, DOM/state ownership and existin
 Official first. Keep application palette and JavaScript out of shared structure.
 Test unchanged defaults against the prior CSS, plus opt-in and nested behavior.
 For visual fixes, inspect emitted selectors, computed styles and painted/focus
-behavior separately; the browser checks below are not part of the full test gate.
+behavior separately; the additional manual browser checks below complement the
+automated release matrix.
 
 Reuse component naming and guardrail tests and existing browser fixtures instead
 of adding a second audit system.
 
 Before expanding `skills/`, run `bun test scripts/teacss-skill-references.test.mjs`.
-It checks runnable examples, self-contained links and budgets: primary references
+It checks runnable examples, self-contained links (including the published
+entry pages and heading anchors) and budgets: primary references
 under 100,000 bytes, each under 18,000; entry under 5,000; property references under
 350,000 total and 45,000 each. Measure proposed additions and remove duplicate
 explanations with room for the change, not one word at a time after a full build.
@@ -311,15 +332,19 @@ bun run release --dry-run
 bun run release
 ```
 
-The command checks npm identity, normalizes executable modes, runs
-`bun run verify`, publishes npm packages in dependency order, builds the
-VSIX, and uploads that exact artifact. A dry run packs both channels without
-uploading.
+The command requires a clean, unchanged Git commit and the pinned Bun version,
+checks that every target npm version is unpublished, installs the frozen
+lockfile, normalizes executable modes, and runs `verify` plus `check:browser`.
+It packs npm tarballs and the VSIX once, recording the commit and artifact
+integrities under `.cache/releases/`. It publishes those tarballs in dependency
+order, then uploads that VSIX. The orchestrator avoids Nx's same-version skip;
+an existing npm version stops the release and requires the recovery procedure.
+A dry run checks and packs both channels without login or uploading.
 
 If npm publishing stops partway, use
 [Recovering a Partial npm Release](npm-release-recovery.md) from the exact
-release commit. If npm succeeds but Marketplace upload fails, first check
-whether the version exists, then retry only `bun run release:vscode`.
+release commit. If npm succeeds but Marketplace upload fails, check whether the
+version exists and retry the recorded VSIX as described in that guide.
 
 For a Marketplace-only preview or release:
 

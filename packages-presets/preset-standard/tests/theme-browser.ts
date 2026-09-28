@@ -177,3 +177,4 @@ const server = Bun.serve({
   },
 });
 console.log(`Global theme assertions: ${server.url} (routes: ${[...pages.keys()].join(", ")})`);
+console.log(JSON.stringify({ teacssBrowserFixture: "theme", url: server.url.href, routes: [...pages.keys()] }));
