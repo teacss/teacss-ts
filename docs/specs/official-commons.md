@@ -67,7 +67,7 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 | `scroll-*` | 滚动约束对应的轴 | `scroll-x/y` 为物理轴，`scroll-inline/block` 为文字流轴 |
 | `reset-*` | 被重置的元素类别 | 复用现有成员，不合并不同重置行为 |
 | `text-*` | 已定义的排版角色或文本处理 | 复用现有角色，单行截断使用 `text-truncate` |
-| `content-*` | 内容容器的适应行为 | 本次只加入 `content-wrap` |
+| `content-*` | 内容容器的适应行为 | `content-wrap` 控制收缩与长词换行，`content-inline-bounds` 限定 inline 尺寸范围 |
 
 先确定家族职责与后缀含义，再登记有限成员；不能为新增名称反复改变家族定义。
 完整媒体模式和两个已有 inline 组合可以分别列名，其他 display、换行、分布参数继续使用 Standard。
@@ -86,7 +86,7 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 
 ### 2.1 结构片段
 
-本次结构清单共 17 项：layout 13 项、media 3 项、content 1 项。
+本次结构清单共 18 项：layout 13 项、media 3 项、content 2 项。
 另外迁移第 2.3 节的一个既有文本 shortcut 和一个 Stat 部件；
 这些数量不是整个 Official catalogue 的总数。
 
@@ -108,7 +108,8 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 | media | `media-cover` | `d:block size:100% object-fit:cover` |
 | media | `media-contain` | `d:block size:100% object-fit:contain` |
 | media | `media-fluid` | `d:block inline-size:100% block-size:auto` |
-| typography | `content-wrap` | `min-inline-size:0 overflow-wrap:anywhere` |
+| content | `content-wrap` | `min-inline-size:0 overflow-wrap:anywhere` |
+| content | `content-inline-bounds` | `min-inline-size:0 max-inline-size:100%` |
 
 表中列出完整叶子集合，不保证书写顺序等于最终 CSS 声明顺序；
 不附加表外声明，不新增另一套数值、主题、条件或解析规则。
@@ -200,7 +201,7 @@ Classes 仍可保留未知 keyword，这不是 CSS 支持；不增加未知 clas
 `contain` 不自动隐藏滚动条，也不提供全局滚动锁定。
 逻辑滚动片段使用原生逻辑属性，不改写成物理属性或增加兼容回退。
 
-### 3.2 媒体与文本
+### 3.2 媒体与内容
 
 媒体片段施加在 `img`、`video` 等媒体元素自身。
 `picture` 是包装元素；使用 `picture` 时应把片段加在其中的 `img` 上。
@@ -214,6 +215,14 @@ Classes 仍可保留未知 keyword，这不是 CSS 支持；不增加未知 clas
 `content-wrap` 不设置 `white-space`、`word-break`、`hyphens` 或截断行为。
 它不会取消使用方的 `nowrap`，也不能保证所有文本都换行。
 单行省略号使用 `text-truncate`；多行截断继续由现有专用规则、组件或使用方处理。
+
+`content-inline-bounds` 将逻辑 inline 最小尺寸设为 `0`、最大尺寸设为 `100%`。
+百分比按原生 CSS 规则依赖对应包含块尺寸与实际布局上下文解析，
+不等于设置 `inline-size:100%`，也不强制填满父级。
+它不设置 display、overflow、white-space、block-size 或 flex-grow。
+盒子实际占用的空间仍受 box-sizing、padding、border、margin 和其他约束影响，不能保证零溢出。
+它与 `content-wrap` 职责独立，可以同时使用；共享的 `min-inline-size:0`
+不构成 Classes 冲突，也不把换行或最大尺寸添加到另一项的默认展开中。
 
 ## 4. Classes、条件与 CSS 级联
 
@@ -248,6 +257,9 @@ Official、应用 shortcut 或普通 CSS 注册。相同 keyword 在相同有序
 | `stack-row-inline d:flex` | `stack-row-inline d:flex` |
 | `d:flex stack-row-inline` | `d:flex stack-row-inline` |
 | `center-flex-inline d:grid` | `center-flex-inline d:grid` |
+| `content-inline-bounds content-wrap` | `content-inline-bounds content-wrap` |
+| `content-inline-bounds min-inline-size:4` | `content-inline-bounds min-inline-size:4` |
+| `content-inline-bounds max-inline-size:none` | `content-inline-bounds max-inline-size:none` |
 
 上述结果在未加载 Official 时也须成立。CSS 生成器仍按应用启用的 preset 正常解析、
 展开 Official shortcuts；“不展开”只约束 Classes 的合并职责，不删除生成器能力。
@@ -310,11 +322,13 @@ Classes 保留 shortcut 与 utility；最终效果由 CSS 级联决定，不能�
 - [layout.ts](../../packages-presets/preset-official/src/commons/layout.ts) 使用第 2.1 节的 13 项；
   删除第 2.2 节对应旧注册，两个 inline 成员以新名称直接展开，不增加 wrap、between 成员。
 - 新建 `packages-presets/preset-official/src/commons/media.ts`，放置 3 项媒体片段。
-- [typography.ts](../../packages-presets/preset-official/src/commons/typography.ts) 增加 `content-wrap`，
-  迁移既有单行截断名，保持其声明与其他排版角色不变。
+- 新建 `packages-presets/preset-official/src/commons/content.ts`，放置 `content-wrap`
+  与 `content-inline-bounds`；内容容器的尺寸适应和换行约束单独归类。
+- [typography.ts](../../packages-presets/preset-official/src/commons/typography.ts) 只迁移既有
+  单行截断名，保持其声明与其他排版角色不变。
 - Stat 源文件及其 [Storybook](../../stories/official/components/stat.stories.tsx) 同步部件名；
   其他已存在组件只更新受影响引用，不扩大改名范围。
-- [commons/index.ts](../../packages-presets/preset-official/src/commons/index.ts) 注册媒体分类；
+- [commons/index.ts](../../packages-presets/preset-official/src/commons/index.ts) 注册媒体与内容分类；
   沿用现有聚合导出，不新增独立公共模块路径或改变 preset 默认值。
 
 以下为 **2026-09-28 审查快照**，按第 2.2 节映射后的目标名称列示，
@@ -347,6 +361,13 @@ Astrosim 审查了 astra/aster 的 113 个 `.recipe.ts`。
 | `stack-row justify-content:space-between` | 22 / 16 | `packages/astra/src/accordion/index.recipe.ts:8`、`packages/astra/src/mobile-menu/index.recipe.ts:5`、`packages/aster/src/footer-01/index.recipe.ts:13` |
 | `center-grid` | 7 / 3 | `packages/astra/src/canvas/index.recipe.ts:8`、`packages/aster/src/not-found-01/index.recipe.ts:7` |
 | `media-fluid` | 2 / 2 | `packages/astra/src/image/index.recipe.ts:5`、`packages/aster/src/not-found-03/index.recipe.ts:7`，当前为 `d:block w:100% h:auto`，须审查物理到逻辑的变化 |
+
+补充的 `content-inline-bounds` 证据来自同日 Astrosim `0654cc73` 快照：
+`min-inline-size:0` 与 `max-inline-size:100%` 的无条件完整 token 共现于
+32 个静态片段、21 个文件。代表位置为 `packages/astra/src/label/index.recipe.ts:6`、
+`packages/astra/src/button-group/index.recipe.ts:8`、
+`packages/astra/src/navigation-menu/index.recipe.ts:7` 与 `packages/astra/src/meter/index.recipe.ts:8`。
+该统计不展开插值，不代替迁移清单；提取时保留原 fragments、条件和实际覆盖行为。
 
 这些是候选调用点，不代表可以直接整体替换。
 逐点比较原叶子、selector、声明顺序、特异性、重要性与条件，再只提取等价部分。
@@ -387,7 +408,7 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
 
 ## 6. 验收
 
-- 对第 2.1 节 17 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
+- 对第 2.1 节 18 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
   验证只启用 Standard 不注册这些裸名称，缺少依赖时不能静默宣称结构完整。
 - `stack-row` 的直接输出只包含已约定的三项声明，不包含 flex-wrap、justify-content 或 gap。
   分别验证显式添加 wrap、between、两者及条件版本的行为；组件 recipe 的默认组合不泄漏到公共片段。
@@ -410,6 +431,10 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
   保留有意的显式 display 覆盖，检查第 5 节的嵌套及 Aster → Astra Image 集成调用。
 - 浏览器覆盖 LTR、RTL、`vertical-rl`、`vertical-lr` 及嵌套书写模式；
   检查 stack 主轴、物理/逻辑滚动、长内容收缩、固定定位包含块与媒体尺寸。
+- `content-inline-bounds` 验证两项精确声明、与 `content-wrap` 组合，以及单独显式
+  min/max utility 的覆盖；包含条件、important 与既定 layers 矩阵。
+  在 LTR、RTL 和竖排下检查父级尺寸明确/未定、content-box/border-box 及 padding/border，
+  核对实际百分比和尺寸结果，不将最大尺寸约束误判为填满或无溢出保证。
 - 对每个替换点保留原组件回归；单独记录行为差异、预期结果及验证证据，保留 recipe
   原始 fragments 到最终一次合并，验证 defaults、variants、compoundVariants、extend
   与 caller 的双向覆盖，以及 hidden 条件在三种 preflight 模式下的边界。
