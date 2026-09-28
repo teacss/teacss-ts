@@ -240,16 +240,16 @@ describe("parseClassToken — conditions", () => {
 });
 
 describe("parseClassToken — multi-declaration / mechanism tokens", () => {
-  test("truncate (a keyword whose rule emits multiple declarations) parses as keyword", () => {
-    const t = parseClassToken("truncate");
+  test("text-truncate (a keyword whose rule emits multiple declarations) parses as keyword", () => {
+    const t = parseClassToken("text-truncate");
     expect(t.keyword).toBe(true);
-    expect(t.body).toBe("truncate");
+    expect(t.body).toBe("text-truncate");
   });
 
-  test("truncate@md: condition rides the whole output", () => {
-    const t = parseClassToken("truncate@md");
+  test("text-truncate@md: condition rides the whole output", () => {
+    const t = parseClassToken("text-truncate@md");
     expect(t.keyword).toBe(true);
-    expect(t.body).toBe("truncate");
+    expect(t.body).toBe("text-truncate");
     expect(t.conditions).toEqual(["md"]);
   });
 

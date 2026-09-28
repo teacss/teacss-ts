@@ -34,7 +34,7 @@ describe("overflow", () => {
   assertRule("overflow-inline:foo", "");
 
   // The logical axes spell the property out; the direction codes used by the
-  // positional `overflow-m-*` family are not accepted here.
+  // positional `overflow-clip-m-*` family are not accepted here.
   assertRule("overflow-a:auto", "");
   assertRule("overflow-c:clip", "");
   assertRule("overflow-a:[hidden]", "");
@@ -58,51 +58,51 @@ describe("overflow", () => {
   assertMerge(["overflow-x:scroll@hover", "overflow:hidden@hover"], "overflow:hidden@hover");
 });
 
-describe("overflow-anchor / overflow-m", () => {
+describe("overflow-anchor / overflow-clip-m", () => {
   assertRule("overflow-anchor:auto", ".overflow-anchor\\:auto{overflow-anchor:auto;}");
   assertRule("overflow-anchor:none", ".overflow-anchor\\:none{overflow-anchor:none;}");
   assertRule("overflow-anchor:foo", "");
-  assertRule("overflow-m:5", ".overflow-m\\:5{overflow-clip-margin:5px;}");
-  assertRule("overflow-m:content-box", ".overflow-m\\:content-box{overflow-clip-margin:content-box;}");
-  assertRule("overflow-m:[10px]", ".overflow-m\\:\\[10px\\]{overflow-clip-margin:10px;}");
-  assertRule("overflow-m:0", ".overflow-m\\:0{overflow-clip-margin:0px;}");
-  assertRule("overflow-m:-5", "");
-  assertRule("overflow-m:[-2px]", "");
-  assertRule("overflow-m:[content-box_-2px]", "");
-  assertRule("overflow-m:[-2px_content-box]", "");
-  assertRule("overflow-m-t:-5", "");
-  assertRule("overflow-m-x:[-2px]", "");
+  assertRule("overflow-clip-m:5", ".overflow-clip-m\\:5{overflow-clip-margin:5px;}");
+  assertRule("overflow-clip-m:content-box", ".overflow-clip-m\\:content-box{overflow-clip-margin:content-box;}");
+  assertRule("overflow-clip-m:[10px]", ".overflow-clip-m\\:\\[10px\\]{overflow-clip-margin:10px;}");
+  assertRule("overflow-clip-m:0", ".overflow-clip-m\\:0{overflow-clip-margin:0px;}");
+  assertRule("overflow-clip-m:-5", "");
+  assertRule("overflow-clip-m:[-2px]", "");
+  assertRule("overflow-clip-m:[content-box_-2px]", "");
+  assertRule("overflow-clip-m:[-2px_content-box]", "");
+  assertRule("overflow-clip-m-t:-5", "");
+  assertRule("overflow-clip-m-x:[-2px]", "");
   // Math functions keep CSS's computed-value clamping behavior.
-  assertRule("overflow-m:[calc(-2px)]", ".overflow-m\\:\\[calc\\(-2px\\)\\]{overflow-clip-margin:calc(-2px);}");
-  assertRule("overflow-m:[content-box_10px]", ".overflow-m\\:\\[content-box_10px\\]{overflow-clip-margin:content-box 10px;}");
-  assertRule("overflow-m:foo", "");
-  assertRule("overflow-m:2rpx", "");
-  assertRule("overflow-m:[1px_2px]", "");
-  assertRule("overflow-m-x:5", ".overflow-m-x\\:5{overflow-clip-margin-left:5px;overflow-clip-margin-right:5px;}");
-  assertRule("overflow-m-y:2", ".overflow-m-y\\:2{overflow-clip-margin-top:2px;overflow-clip-margin-bottom:2px;}");
-  assertRule("overflow-m-a:5", ".overflow-m-a\\:5{overflow-clip-margin-inline:5px;}");
-  assertRule("overflow-m-c:2", ".overflow-m-c\\:2{overflow-clip-margin-block:2px;}");
-  assertRule("overflow-m-u:content-box", ".overflow-m-u\\:content-box{overflow-clip-margin-block-start:content-box;}");
-  assertRule("overflow-m-e:[1rem]", ".overflow-m-e\\:\\[1rem\\]{overflow-clip-margin-inline-end:1rem;}");
-  assertRule("overflow-m-s:5", ".overflow-m-s\\:5{overflow-clip-margin-inline-start:5px;}");
-  assertRule("overflow-m-n:inherit", ".overflow-m-n\\:inherit{overflow-clip-margin-block-end:inherit;}");
-  assertRule("overflow-m-d:inherit", "");
-  assertRule("overflow-m-t:$m", ".overflow-m-t\\:\\$m{overflow-clip-margin-top:var(--m);}");
-  assertRule("overflow-m-l:inherit", ".overflow-m-l\\:inherit{overflow-clip-margin-left:inherit;}");
+  assertRule("overflow-clip-m:[calc(-2px)]", ".overflow-clip-m\\:\\[calc\\(-2px\\)\\]{overflow-clip-margin:calc(-2px);}");
+  assertRule("overflow-clip-m:[content-box_10px]", ".overflow-clip-m\\:\\[content-box_10px\\]{overflow-clip-margin:content-box 10px;}");
+  assertRule("overflow-clip-m:foo", "");
+  assertRule("overflow-clip-m:2rpx", "");
+  assertRule("overflow-clip-m:[1px_2px]", "");
+  assertRule("overflow-clip-m-x:5", ".overflow-clip-m-x\\:5{overflow-clip-margin-left:5px;overflow-clip-margin-right:5px;}");
+  assertRule("overflow-clip-m-y:2", ".overflow-clip-m-y\\:2{overflow-clip-margin-top:2px;overflow-clip-margin-bottom:2px;}");
+  assertRule("overflow-clip-m-inline:5", ".overflow-clip-m-inline\\:5{overflow-clip-margin-inline:5px;}");
+  assertRule("overflow-clip-m-block:2", ".overflow-clip-m-block\\:2{overflow-clip-margin-block:2px;}");
+  assertRule("overflow-clip-m-u:content-box", ".overflow-clip-m-u\\:content-box{overflow-clip-margin-block-start:content-box;}");
+  assertRule("overflow-clip-m-e:[1rem]", ".overflow-clip-m-e\\:\\[1rem\\]{overflow-clip-margin-inline-end:1rem;}");
+  assertRule("overflow-clip-m-s:5", ".overflow-clip-m-s\\:5{overflow-clip-margin-inline-start:5px;}");
+  assertRule("overflow-clip-m-n:inherit", ".overflow-clip-m-n\\:inherit{overflow-clip-margin-block-end:inherit;}");
+  assertRule("overflow-clip-m-d:inherit", "");
+  assertRule("overflow-clip-m-t:$m", ".overflow-clip-m-t\\:\\$m{overflow-clip-margin-top:var(--m);}");
+  assertRule("overflow-clip-m-l:inherit", ".overflow-clip-m-l\\:inherit{overflow-clip-margin-left:inherit;}");
   assertRule("overflow-clip-margin:5", "");
   assertRule("overflow-mx:5", "");
   assertRule("overflow-ms:5", "");
-  assertRule("overflow-clip-m-x:5", "");
+  assertRule("overflow-m-x:5", "");
 
-  assertMerge(["overflow-m:4", "overflow-m-x:8"], "overflow-m:4 overflow-m-x:8");
-  assertMerge(["overflow-m-x:8", "overflow-m:4"], "overflow-m:4");
-  assertMerge(["overflow-m-x:4", "overflow-m-l:8"], "overflow-m-x:4 overflow-m-l:8");
-  assertMerge(["overflow-m-l:8", "overflow-m-x:4"], "overflow-m-x:4");
-  assertMerge(["overflow-m-a:4", "overflow-m-e:8"], "overflow-m-a:4 overflow-m-e:8");
-  assertMerge(["overflow-m-e:8", "overflow-m-a:4"], "overflow-m-a:4");
+  assertMerge(["overflow-clip-m:4", "overflow-clip-m-x:8"], "overflow-clip-m:4 overflow-clip-m-x:8");
+  assertMerge(["overflow-clip-m-x:8", "overflow-clip-m:4"], "overflow-clip-m:4");
+  assertMerge(["overflow-clip-m-x:4", "overflow-clip-m-l:8"], "overflow-clip-m-x:4 overflow-clip-m-l:8");
+  assertMerge(["overflow-clip-m-l:8", "overflow-clip-m-x:4"], "overflow-clip-m-x:4");
+  assertMerge(["overflow-clip-m-inline:4", "overflow-clip-m-e:8"], "overflow-clip-m-inline:4 overflow-clip-m-e:8");
+  assertMerge(["overflow-clip-m-e:8", "overflow-clip-m-inline:4"], "overflow-clip-m-inline:4");
 
-  assertRule(["overflow-m:4", "overflow-m-x:8", "overflow-m-l:12"], ".overflow-m\\:4{overflow-clip-margin:4px;}.overflow-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-m-l\\:12{overflow-clip-margin-left:12px;}");
-  assertRule(["overflow-m-l:12", "overflow-m-x:8", "overflow-m:4"], ".overflow-m\\:4{overflow-clip-margin:4px;}.overflow-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-m-l\\:12{overflow-clip-margin-left:12px;}");
+  assertRule(["overflow-clip-m:4", "overflow-clip-m-x:8", "overflow-clip-m-l:12"], ".overflow-clip-m\\:4{overflow-clip-margin:4px;}.overflow-clip-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-clip-m-l\\:12{overflow-clip-margin-left:12px;}");
+  assertRule(["overflow-clip-m-l:12", "overflow-clip-m-x:8", "overflow-clip-m:4"], ".overflow-clip-m\\:4{overflow-clip-margin:4px;}.overflow-clip-m-x\\:8{overflow-clip-margin-left:8px;overflow-clip-margin-right:8px;}.overflow-clip-m-l\\:12{overflow-clip-margin-left:12px;}");
 });
 
 describe("text-overflow", () => {

@@ -35,11 +35,11 @@ describe("merged shorthand and longhand output", () => {
 });
 
 describe("logical border native component budgets", () => {
-  assertRule("border-a-width:[1px_2px]", ".border-a-width\\:\\[1px_2px\\]{border-inline-width:1px 2px;}");
-  assertRule("border-c-width:[1px_2px]", ".border-c-width\\:\\[1px_2px\\]{border-block-width:1px 2px;}");
-  assertRule("border-a-style:[solid_dashed]", ".border-a-style\\:\\[solid_dashed\\]{border-inline-style:solid dashed;}");
-  assertRule("border-c-style:[solid_dashed]", ".border-c-style\\:\\[solid_dashed\\]{border-block-style:solid dashed;}");
-  assertMatched("border-a-width:[1px_2px_3px]", []);
+  assertRule("border-inline-width:[1px_2px]", ".border-inline-width\\:\\[1px_2px\\]{border-inline-width:1px 2px;}");
+  assertRule("border-block-width:[1px_2px]", ".border-block-width\\:\\[1px_2px\\]{border-block-width:1px 2px;}");
+  assertRule("border-inline-style:[solid_dashed]", ".border-inline-style\\:\\[solid_dashed\\]{border-inline-style:solid dashed;}");
+  assertRule("border-block-style:[solid_dashed]", ".border-block-style\\:\\[solid_dashed\\]{border-block-style:solid dashed;}");
+  assertMatched("border-inline-width:[1px_2px_3px]", []);
   assertMatched("border-x-width:[1px_2px]", []);
   assertMatched("border-s-style:[solid_dashed]", []);
 });

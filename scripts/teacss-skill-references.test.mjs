@@ -33,7 +33,7 @@ function includesExactCondition(source, token) {
 }
 
 // Retired names stay detectable so copied legacy examples fail generation.
-const RETIRED_BARE_TOKENS = new Set(["mask-g-linear", "mask-g-radial", "mask-g-conic", "divide-x", "divide-y", "space-x-reverse", "space-y-reverse", "space-a-reverse", "space-c-reverse"]);
+const RETIRED_BARE_TOKENS = new Set(["mask-g-linear", "mask-g-radial", "mask-g-conic", "divide-x", "divide-y", "space-x-reverse", "space-y-reverse", "space-inline-reverse", "space-block-reverse"]);
 // `<name>`, `…`, and a capitalized stand-in such as `line-clamp:N` mark a
 // placeholder the reader fills in; `$` and `&` are not generatable alone.
 const PLACEHOLDER = /[<>…&$A-Z]/;
@@ -331,7 +331,7 @@ describe("TeaCSS skill", () => {
   });
 
   it("classifies the nine migrated forms as declarations and rejects retired bare rules", async () => {
-    const tokens = ["divide-x-width:1", "divide-y-width:1", "mask-g-linear:on", "mask-g-radial:on", "mask-g-conic:on", "space-x-reverse:on", "space-y-reverse:on", "space-a-reverse:on", "space-c-reverse:on"];
+    const tokens = ["divide-x-width:1", "divide-y-width:1", "mask-g-linear:on", "mask-g-radial:on", "mask-g-conic:on", "space-x-reverse:on", "space-y-reverse:on", "space-inline-reverse:on", "space-block-reverse:on"];
     const source = tokens.map((token) => `\`${token}\``).join(" ");
     expect([...guidanceTokens(source)]).toEqual(tokens);
     expect(tokens.every((token) => parseClassToken(token)?.keyword === false)).toEqual(true);

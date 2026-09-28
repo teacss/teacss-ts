@@ -13,12 +13,12 @@ function shell(id: string, direction: string) {
   </div>`;
 }
 
-const markup = `<main class="vstack gap:4 p:4">
+const markup = `<main class="stack-column gap:4 p:4">
   <h1>Reusable fragments</h1>
-  <div class="hstack gap:4"><button id="focus" class="focus-ring">Focus</button><button id="flat" class="focus-ring focus-ring--flat">Flat</button><button id="inset" class="focus-ring focus-ring--inset">Inset</button></div>
+  <div class="stack-row gap:4"><button id="focus" class="focus-ring">Focus</button><button id="flat" class="focus-ring focus-ring--flat">Flat</button><button id="inset" class="focus-ring focus-ring--inset">Inset</button></div>
   <details id="outer" class="collapse-motion" open>
-    <summary id="outer-summary" class="collapse-marker-reset collapse-chevron hstack justify-content:space-between">Outer disclosure</summary>
-    <div class="p:3"><details id="inner" class="collapse-motion"><summary id="inner-summary" class="collapse-marker-reset collapse-chevron hstack justify-content:space-between">Inner disclosure</summary><p id="inner-body">Inner content</p></details></div>
+    <summary id="outer-summary" class="collapse-marker-reset collapse-chevron stack-row justify-content:space-between">Outer disclosure</summary>
+    <div class="p:3"><details id="inner" class="collapse-motion"><summary id="inner-summary" class="collapse-marker-reset collapse-chevron stack-row justify-content:space-between">Inner disclosure</summary><p id="inner-body">Inner content</p></details></div>
   </details>
   ${shell("ltr", "ltr")}${shell("rtl", "rtl")}
   <div id="multiline" class="input-shell input-shell--grid"><span class="input-affix input-affix--block-start">Notes</span><textarea id="notes" aria-label="Notes" rows="5">Text can grow.</textarea><span class="input-affix input-affix--block-end">Footer</span></div>

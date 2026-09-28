@@ -27,8 +27,8 @@ describe("spacing demos", () => {
     const html = renderStoryNode(<InsetDemo />);
 
     expect(html.includes("i-x:* writes physical left and right offsets")).toEqual(true);
-    expect(html.includes("i-a:4x")).toEqual(true);
-    expect(html.includes("i-c:4x")).toEqual(true);
+    expect(html.includes("i-inline:4x")).toEqual(true);
+    expect(html.includes("i-block:4x")).toEqual(true);
     expect(html.includes("i-t:1/2")).toEqual(true);
     expect(html.includes('data-inset-sample="i-t:1/2"')).toEqual(true);
     expect(html.includes("translate-y:[-50%]")).toEqual(true);
@@ -44,8 +44,8 @@ describe("spacing demos", () => {
     expect(html.includes('data-space-sample="space-y:2x"')).toEqual(true);
     expect(html.includes('data-space-sample="space-x:4x space-x-reverse:on"')).toEqual(true);
     expect(html.includes('data-space-sample="space-y:4x space-y-reverse:on"')).toEqual(true);
-    expect(html.includes('data-space-sample="space-a:4x space-a-reverse:on"')).toEqual(true);
-    expect(html.includes('data-space-sample="space-c:4x space-c-reverse:on"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-inline:4x space-inline-reverse:on"')).toEqual(true);
+    expect(html.includes('data-space-sample="space-block:4x space-block-reverse:on"')).toEqual(true);
     expect(html.includes("writing-mode:vertical-rl d:flex flex-direction:row-reverse")).toEqual(true);
     expect(html.includes(' style="')).toEqual(false);
   });

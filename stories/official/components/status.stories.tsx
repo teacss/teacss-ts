@@ -6,7 +6,7 @@ const DOT = "status bg-color:CanvasText@forced-colors";
 
 function StatusLabel({ label, className }: { label: string; className: string }) {
   return (
-    <span className={`inline-hstack gap:2 ${LABEL}`}>
+    <span className={`stack-row-inline gap:2 ${LABEL}`}>
       <span aria-hidden="true" className={`${DOT} ${className}`} />
       {label}
     </span>
@@ -45,15 +45,15 @@ const rows = [
     {
       caption: "status in a flex row — Keeps its circular shape and exposes the state by name",
       node: (
-        <div className="vstack gap:2 w:[15rem] max-w:100%">
-          <div className="hstack gap:2 border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
-            <div className="vstack gap:1 min-w:0">
+        <div className="stack-column gap:2 w:[15rem] max-w:100%">
+          <div className="stack-row gap:2 border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
+            <div className="stack-column gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>eu-west-1 primary replica</span>
               <StatusLabel label="Operational" className="bg-color:success-900" />
             </div>
           </div>
-          <div className="hstack gap:2 border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
-            <div className="vstack gap:1 min-w:0">
+          <div className="stack-row gap:2 border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
+            <div className="stack-column gap:1 min-w:0">
               <span className={`overflow-wrap:anywhere ${LABEL}`}>ap-southeast-2 read replica</span>
               <StatusLabel label="Down" className="bg-color:failure-900" />
             </div>
@@ -66,7 +66,7 @@ const rows = [
     {
       caption: "status overlay — Placement and surrounding ring remain consumer-owned",
       node: (
-        <span className="inline-hstack gap:2">
+        <span className="stack-row-inline gap:2">
           <span className="pos:relative d:inline-block">
             <span className="avatar bg-color:neutral-150 text-color:neutral-950 text-dense">AL</span>
             <span aria-hidden="true" className={`${DOT} w:3 h:3 pos:absolute i-b:0 i-e:0 border-width:2 border-color:neutral-100 bg-color:success-900`} />

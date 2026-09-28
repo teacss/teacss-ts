@@ -73,9 +73,9 @@ const markup = `
     <div id="raw-space-x"><div style="margin-left:12px">First</div><div>Last</div></div>
     <div id="space-y" class="space-y:[12px] space-y-reverse:on!@data-active"><div>First</div><div>Last</div></div>
     <div id="raw-space-y"><div style="margin-bottom:12px">First</div><div>Last</div></div>
-    <div id="space-a" dir="rtl" class="space-a:[12px] space-a-reverse:on"><div>First</div><div>Last</div></div>
+    <div id="space-a" dir="rtl" class="space-inline:[12px] space-inline-reverse:on"><div>First</div><div>Last</div></div>
     <div id="raw-space-a" dir="rtl"><div style="margin-inline-start:12px">First</div><div>Last</div></div>
-    <div id="space-c" style="writing-mode:vertical-rl" class="space-c:[12px] space-c-reverse:on"><div>First</div><div>Last</div></div>
+    <div id="space-c" style="writing-mode:vertical-rl" class="space-block:[12px] space-block-reverse:on"><div>First</div><div>Last</div></div>
     <div id="raw-space-c" style="writing-mode:vertical-rl"><div style="margin-block-start:12px">First</div><div>Last</div></div>
     <div id="divide-x" class="divide-x-width:1"><div>First</div><div>Last</div></div>
     <div id="raw-divide-x"><div style="border-right:1px solid currentColor">First</div><div>Last</div></div>
@@ -103,13 +103,13 @@ function checkBrowser() {
   const modal = element("modal-dialog") as HTMLDialogElement;
   modal.showModal();
   const rect = modal.getBoundingClientRect();
-  check("native modal stays centered", Math.abs(rect.left + rect.width / 2 - innerWidth / 2) < 1 && Math.abs(rect.top + rect.height / 2 - innerHeight / 2) < 1);
+  check("native modal stays center-flex", Math.abs(rect.left + rect.width / 2 - innerWidth / 2) < 1 && Math.abs(rect.top + rect.height / 2 - innerHeight / 2) < 1);
   modal.close();
   const popover = element("native-popover");
   check("closed popover stays hidden", style("native-popover").display === "none");
   popover.showPopover();
   const popoverRect = popover.getBoundingClientRect();
-  check("native popover stays centered", Math.abs(popoverRect.left + popoverRect.width / 2 - innerWidth / 2) < 1 && Math.abs(popoverRect.top + popoverRect.height / 2 - innerHeight / 2) < 1);
+  check("native popover stays center-flex", Math.abs(popoverRect.left + popoverRect.width / 2 - innerWidth / 2) < 1 && Math.abs(popoverRect.top + popoverRect.height / 2 - innerHeight / 2) < 1);
   popover.hidePopover();
   check("popover hides after closing", style("native-popover").display === "none");
   const styledPopover = element("styled-popover");

@@ -7,7 +7,7 @@ export const fileInputShortcuts: CustomShortcut[] = [
       "text-field",
       "field-disabled",
       "box-sizing:border-box",
-      "inline-hstack",
+      "stack-row-inline",
       "w:100%",
       "min-inline-size:0",
       "h:9",
@@ -55,6 +55,6 @@ export const fileInputShortcuts: CustomShortcut[] = [
     ],
   ],
   ["dropzone-input", ["pos:absolute", "i:0", "z-index:1", "w:100%", "h:100%", "opacity:0", "cursor:pointer", "cursor:not-allowed@disabled", "cursor:pointer@[&::file-selector-button]", "cursor:not-allowed@disabled@[&::file-selector-button]"]],
-  ["dropzone-content", ["vstack", "text-body", "align-items:center", "gap:2", "font-weight:5x", "pointer-events:none"]],
+  ["dropzone-content", ["stack-column", "text-body", "align-items:center", "gap:2", "font-weight:5x", "pointer-events:none"]],
   ["dropzone-selection", ["max-w:100%", "pointer-events:none", "overflow-wrap:anywhere", "font-size:2x", "line-height:3x", "font-size:1x@sm", "line-height:2x@sm"]],
 ];

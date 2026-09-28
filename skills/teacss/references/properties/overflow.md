@@ -12,4 +12,4 @@ See [overflow composition](../composition.md#truncation-and-overflow) before com
 
 Every form spells the CSS property out, so the logical axes are
 `overflow-inline:` and `overflow-block:`, not the `a` / `c` direction codes used
-by the positional `overflow-m-*` family.
+by the positional `overflow-clip-m-*` family.

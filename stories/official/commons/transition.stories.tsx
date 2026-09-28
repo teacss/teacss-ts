@@ -3,7 +3,7 @@ import { CheckIcon, CircleIcon } from "lucide-react";
 import { useState } from "react";
 import preview from "#.storybook/preview";
 
-const LABEL = `inline-centered min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
+const LABEL = `center-flex-inline min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
 const ICON = "icon-crossfade grid-area:[1/1] w:5 h:5";
 
 function CrossfadeDemo() {
@@ -25,7 +25,7 @@ const rows = [
     {
       caption: "transition-none · transition-all · transition-colors · transition-opacity · transition-shadow · transition-transform",
       node: (
-        <div className="hstack flex-wrap:wrap gap:2">
+        <div className="stack-row flex-wrap:wrap gap:2">
           <span className={`transition-none ${LABEL}`}>none</span>
           <span className={`transition-all ${LABEL}`}>all</span>
           <span className={`transition-colors ${LABEL}`}>colors</span>

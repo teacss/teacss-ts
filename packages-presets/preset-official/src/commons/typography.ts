@@ -13,5 +13,5 @@ export const typographyShortcuts: CustomShortcut[] = [
   ["text-field", ["text-control", "font-family:inherit"]],
   ["plain-list", ["list-style-type:none", "m:0", "p:0"]],
   ["heading-inherit", ["font-size:inherit@[:where(&)_:is(h1,h2,h3,h4,h5,h6)]", "font-weight:inherit@[:where(&)_:is(h1,h2,h3,h4,h5,h6)]", "line-height:inherit@[:where(&)_:is(h1,h2,h3,h4,h5,h6)]"]],
-  ["truncate", ["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"]],
+  ["text-truncate", ["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"]],
 ];

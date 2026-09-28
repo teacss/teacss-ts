@@ -3,14 +3,14 @@ import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { presetOfficial } from "../src";
 
-const markup = `<main class="vstack gap:4 p:4 w:100% max-w:[28rem]">
+const markup = `<main class="stack-column gap:4 p:4 w:100% max-w:[28rem]">
   <h1>Native select enhancement</h1>
-  <form id="form" class="vstack gap:3">
+  <form id="form" class="stack-column gap:3">
     <label for="rich">Tea</label>
     <select id="rich" name="tea" class="select select--customizable">
       <button><selectedcontent></selectedcontent></button>
       <optgroup label="Green teas"><option value="sencha" selected>Sencha</option><option value="matcha">Matcha</option></optgroup>
-      <option value="long">A very long tea name that must wrap in the picker and truncate in the selected content</option>
+      <option value="long">A very long tea name that must wrap in the picker and text-truncate in the selected content</option>
       <optgroup label="Unavailable" disabled><option value="disabled-group">Unavailable blend</option></optgroup>
       <option value="disabled" disabled>Sold out</option>
     </select>

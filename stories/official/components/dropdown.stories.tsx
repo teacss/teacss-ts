@@ -19,7 +19,7 @@ function FloatingPanel() {
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: delegates Escape from the native trigger and panel controls without adding a focus stop.
     <div
-      className="vstack gap:2 max-w:100%"
+      className="stack-column gap:2 max-w:100%"
       onKeyDown={(event) => {
         if (open && event.key === "Escape") {
           event.preventDefault();
@@ -56,7 +56,7 @@ function LiveDropdown() {
     <Canvas className={`${SLOT} justify-content:start`}>
       <details className={ROOT} onKeyDown={closeDropdownOnEscape}>
         <summary className={`${TRIGGER} ${tone.outline}`}>Project actions</summary>
-        <div className={`dropdown-content vstack gap:1 ${PANEL}`}>
+        <div className={`dropdown-content stack-column gap:1 ${PANEL}`}>
           <button className={ITEM} type="button">
             Rename project
           </button>
@@ -144,7 +144,7 @@ const rows = [
         <Canvas className={`${SLOT} justify-content:start`}>
           <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
             <summary className={`${TRIGGER} ${tone.outline}`}>Choose a branch</summary>
-            <div className={`dropdown-content vstack gap:1 ${PANEL} max-h:[8rem]`}>
+            <div className={`dropdown-content stack-column gap:1 ${PANEL} max-h:[8rem]`}>
               {["master", "release/1.4", "feat/tooltip", "feat/toast", "fix/rtl-flip", "chore/deps"].map((branch) => (
                 <button className={ITEM} key={branch} type="button">
                   {branch}
@@ -160,7 +160,7 @@ const rows = [
     {
       caption: "dropdown-panel — placement-free surface for runtime positioners",
       node: (
-        <div className={`dropdown-panel vstack gap:1 ${PANEL}`}>
+        <div className={`dropdown-panel stack-column gap:1 ${PANEL}`}>
           <button className={ITEM} type="button">
             Portalled panel
           </button>

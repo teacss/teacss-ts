@@ -16,7 +16,7 @@ function NativeRating({ label, name, initialScore, className }: { label: string;
   const [score, setScore] = useState<Score | 0>(initialScore ?? 0);
 
   return (
-    <fieldset className={`vstack gap:2 border-width:0 p:0 m:0 ${FRAME}`}>
+    <fieldset className={`stack-column gap:2 border-width:0 p:0 m:0 ${FRAME}`}>
       <legend className="sr-only">{label}</legend>
       <div className={`rating ${className}`}>
         {SCORES.map((value) => (

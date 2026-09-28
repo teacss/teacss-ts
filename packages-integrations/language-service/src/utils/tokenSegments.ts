@@ -21,7 +21,7 @@ import { parseClassToken } from "@teacss/core";
 export const tokenSegmentTypes = [
   /** Property side of `property:value` (e.g. `bg`, `text`, `p`). */
   "property",
-  /** A bare keyword utility (e.g. `flex`, `truncate`). */
+  /** A bare keyword utility (e.g. `flex`, `text-truncate`). */
   "class",
   /** A named/keyword value (e.g. `center`, `bold`) or a pseudo-class condition. */
   "keyword",

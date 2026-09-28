@@ -457,8 +457,8 @@ describe("extractorSplit", () => {
   });
 
   it("uses file-aware JSX policies without treating mixed documents as JSX-only", () => {
-    const typescript = extractorSplit.extract!({ code: 'const x=<T>value; const classes="{hstack}@hover"; // </T>\nconst y=1;', id: "x.ts" } as never) as string[];
-    const tsx = extractorSplit.extract!({ code: 'const view=<X>"hello {hstack}@hover</X>; const later="";', id: "x.tsx" } as never) as string[];
+    const typescript = extractorSplit.extract!({ code: 'const x=<T>value; const classes="{stack-row}@hover"; // </T>\nconst y=1;', id: "x.ts" } as never) as string[];
+    const tsx = extractorSplit.extract!({ code: 'const view=<X>"hello {stack-row}@hover</X>; const later="";', id: "x.tsx" } as never) as string[];
     const genericTsx = extractorSplit.extract!({
       code: 'const identity=<T extends object>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>";',
       id: "x.tsx",
@@ -467,9 +467,9 @@ describe("extractorSplit", () => {
     const mdx = extractorSplit.extract!({ code: "export const view=<T extends object>(x)=>x {name}</T>;", id: "x.mdx" } as never) as string[];
     const mixed = extractorSplit.extract!({ code: '<script lang="ts">const x=<T>value; const classes="{p:4;m:2}@hover"; const fake="</T>";</script>', id: "x.vue" } as never) as string[];
 
-    expect(typescript.includes("hstack@hover")).toEqual(true);
-    expect(tsx.includes("hstack@hover")).toEqual(false);
-    expect(tsx.includes("hstack")).toEqual(true);
+    expect(typescript.includes("stack-row@hover")).toEqual(true);
+    expect(tsx.includes("stack-row@hover")).toEqual(false);
+    expect(tsx.includes("stack-row")).toEqual(true);
     expect(genericTsx.includes("p:4@hover")).toEqual(true);
     expect(genericTsx.includes("m:2@hover")).toEqual(true);
     expect(genericTsx.includes("@hover")).toEqual(false);

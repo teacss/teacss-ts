@@ -72,7 +72,7 @@ describe("ScrollMarginDemo", () => {
     expect(html.includes(">Physical edges</h3>")).toEqual(true);
     expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes("scroll-m-x:4x")).toEqual(true);
-    expect(html.includes("scroll-m-a:4x")).toEqual(true);
+    expect(html.includes("scroll-m-inline:4x")).toEqual(true);
     expect(html.includes("scroll-m-s:4x")).toEqual(true);
     expect(html.includes("scroll-m-t:4x")).toEqual(true);
     expect(html.includes("scroll-mx:4x")).toEqual(false);
@@ -90,7 +90,7 @@ describe("ScrollPaddingDemo", () => {
     expect(html.includes(">Physical edges</h3>")).toEqual(true);
     expect(html.includes(">Supported value forms</h3>")).toEqual(true);
     expect(html.includes("scroll-p-x:4x")).toEqual(true);
-    expect(html.includes("scroll-p-a:4x")).toEqual(true);
+    expect(html.includes("scroll-p-inline:4x")).toEqual(true);
     expect(html.includes("scroll-p-s:4x")).toEqual(true);
     expect(html.includes("scroll-p-t:4x")).toEqual(true);
     expect(html.includes("scroll-px:4x")).toEqual(false);

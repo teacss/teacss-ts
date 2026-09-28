@@ -162,7 +162,7 @@ const responsiveExampleGroups = [
     samples: [
       <ResponsiveLabeledSample key="small-screen-copy" label="text-align:center text-align:left@sm">
         <div className={responsiveSurfaceClassName}>
-          <p className="text-align:center text-align:left@sm m:0">This text is centered by default and left-aligns from @sm.</p>
+          <p className="text-align:center text-align:left@sm m:0">This text is center-flex by default and left-aligns from @sm.</p>
           <p className={mutedParagraphClassName}>
             <Chip>text-align:center@sm</Chip> would only center at @sm and up, leaving mobile at the default.
           </p>

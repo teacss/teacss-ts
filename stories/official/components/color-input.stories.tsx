@@ -9,7 +9,7 @@ function ColorInputDemo() {
       <label className={`field-label ${tone.text}`} htmlFor="color-accent">
         Accent color
       </label>
-      <div className="hstack gap:3">
+      <div className="stack-row gap:3">
         <input aria-describedby="color-accent-hint" className={`color-input ${tone.input}`} id="color-accent" onChange={(event) => setColor(event.currentTarget.value)} type="color" value={color} />
         <output className={`font-family:mono ${tone.text}`} htmlFor="color-accent">
           {color}
@@ -40,7 +40,7 @@ const rows = [
     {
       caption: "RTL — a labelled native color input without physical placement rules",
       node: (
-        <label className={`hstack gap:3 ${tone.text}`} dir="rtl" lang="ar">
+        <label className={`stack-row gap:3 ${tone.text}`} dir="rtl" lang="ar">
           <span>لون التمييز</span>
           <input className={`color-input ${tone.input}`} defaultValue="#0f766e" type="color" />
         </label>

@@ -334,9 +334,9 @@ export const borders: Rule<Theme>[] = [
   // Native shorthands precede their component overrides, including exact rules.
   makeGlobalValueRule(/^border:(.+)$/, "border", "border:[]"),
   [
-    /^border-(x|y|a|c|s|e|u|n|t|r|b|l):(.+)$/,
+    /^border-(x|y|inline|block|s|e|u|n|t|r|b|l):(.+)$/,
     ([, direction, value]: string[], { symbols }: RuleContext<Theme>) => (isDirectionKey(direction) ? { [symbols.sort]: directionSort(direction), ...globalValueDeclarations(borderPropertyPrefixes(direction), value) } : undefined),
-    { autocomplete: "border-(x|y|a|c|s|e|u|n|t|r|b|l):[]" },
+    { autocomplete: "border-(x|y|inline|block|s|e|u|n|t|r|b|l):[]" },
   ],
   makeGlobalValueRule(/^border-image:(.+)$/, "border-image", "border-image:[]"),
   // Interleave exact and fallback rules by directional scope so rule-index
@@ -344,29 +344,29 @@ export const borders: Rule<Theme>[] = [
   ...borderStaticRules("width", constants.borderWidthValues, 0, borderWidthValue),
   [/^border-width:(.+)$/, matchBorderWidth, { autocomplete: "border-width:<num>" }],
   ...borderStaticRules("width", constants.borderWidthValues, 1, borderWidthValue),
-  [/^border-(x|y|a|c)-width:(.+)$/, matchBorderWidth, { autocomplete: "border-(x|y|a|c)-width:<num>" }],
+  [/^border-(x|y|inline|block)-width:(.+)$/, matchBorderWidth, { autocomplete: "border-(x|y|inline|block)-width:<num>" }],
   ...borderStaticRules("width", constants.borderWidthValues, 2, borderWidthValue),
   [/^border-(s|e|u|n|t|r|b|l)-width:(.+)$/, matchBorderWidth, { autocomplete: "border-(s|e|u|n|t|r|b|l)-width:<num>" }],
 
   ...borderStyleStaticRules(0),
   [/^border-style:(.+)$/, matchBorderStyle, { autocomplete: "border-style:[]" }],
   ...borderStyleStaticRules(1),
-  [/^border-(x|y|a|c)-style:(.+)$/, matchBorderStyle, { autocomplete: "border-(x|y|a|c)-style:[]" }],
+  [/^border-(x|y|inline|block)-style:(.+)$/, matchBorderStyle, { autocomplete: "border-(x|y|inline|block)-style:[]" }],
   ...borderStyleStaticRules(2),
   [/^border-(s|e|u|n|t|r|b|l)-style:(.+)$/, matchBorderStyle, { autocomplete: "border-(s|e|u|n|t|r|b|l)-style:[]" }],
 
-  // `border-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
-  ...makeGlobalRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
+  // `border-image-repeat:` aligns with `bg-repeat:` and `mask-repeat:` while emitting `border-image-repeat`.
+  ...makeGlobalRules("border-image-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   ...makeGlobalRules("border-shape", constants.borderShapeValues),
 
   [
-    /^border(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?-color:(.+)$/,
+    /^border(?:-(x|y|inline|block|s|e|u|n|t|r|b|l))?-color:(.+)$/,
     ([, direction = "", value]: string[], context: RuleContext<Theme>) => {
       if (!isDirectionKey(direction)) return;
       const declaration = borderColorDeclaration(direction, value, context);
       return declaration == null ? undefined : { [context.symbols.sort]: directionSort(direction), ...declaration };
     },
-    { autocomplete: ["border-color:$colors", "border-(x|y|a|c|s|e|u|n|t|r|b|l)-color:$colors"] },
+    { autocomplete: ["border-color:$colors", "border-(x|y|inline|block|s|e|u|n|t|r|b|l)-color:$colors"] },
   ],
 
   // ── CSS Borders 4 corner-shape / corner / border-shape ─────────────────────
@@ -429,5 +429,5 @@ export const borders: Rule<Theme>[] = [
   [/^border-image-slice:(.+)$/, ([, value]) => ({ "border-image-slice": resolveBorderImageSlice(value) }), { autocomplete: "border-image-slice:<num>" }],
   [/^border-image-width:(.+)$/, ([, value]) => ({ "border-image-width": resolveBorderImageWidth(value) }), { autocomplete: "border-image-width:<num>" }],
   [/^border-image-outset:(.+)$/, ([, value]) => ({ "border-image-outset": resolveBorderImageOutset(value) }), { autocomplete: "border-image-outset:<num>" }],
-  [/^border-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": resolveBorderImageRepeat(value) }), { autocomplete: "border-repeat:[]" }],
+  [/^border-image-repeat:(.+)$/, ([, value]) => ({ "border-image-repeat": resolveBorderImageRepeat(value) }), { autocomplete: "border-image-repeat:[]" }],
 ];

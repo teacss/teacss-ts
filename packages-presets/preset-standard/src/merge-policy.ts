@@ -157,15 +157,15 @@ const maskGeneratedSourceAtom = standardAtom("gradient", "mask", "generated", "s
 const declarationGroups = nullRecord<readonly string[] | null>({
   "space-x-reverse": atomGroup(standardAtom("space", "x", "reverse")),
   "space-y-reverse": atomGroup(standardAtom("space", "y", "reverse")),
-  "space-a-reverse": atomGroup(standardAtom("space", "a", "reverse")),
-  "space-c-reverse": atomGroup(standardAtom("space", "c", "reverse")),
+  "space-inline-reverse": atomGroup(standardAtom("space", "inline", "reverse")),
+  "space-block-reverse": atomGroup(standardAtom("space", "block", "reverse")),
   "mask-g-linear": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "linear")),
   "mask-g-radial": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "radial")),
   "mask-g-conic": atomGroup("mask-image", "mask-composite", maskGeneratedSourceAtom, standardAtom("gradient", "mask", "generated", "conic")),
   "space-x": atomGroup(standardAtom("space", "x", "value")),
   "space-y": atomGroup(standardAtom("space", "y", "value")),
-  "space-a": atomGroup(standardAtom("space", "a", "value")),
-  "space-c": atomGroup(standardAtom("space", "c", "value")),
+  "space-inline": atomGroup(standardAtom("space", "inline", "value")),
+  "space-block": atomGroup(standardAtom("space", "block", "value")),
   "translate-x": translateXFootprint,
   "translate-y": atomGroup(translateYAtom),
   "translate-z": atomGroup(translateZAtom),
@@ -269,19 +269,21 @@ const [radiusOverlaps, cornerShapeOverlaps, cornerOverlaps] = radiusAndCornerOve
 
 function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
   return {
+    [`${prefix}dimensions`]: [`${atomPrefix}width`, `${atomPrefix}height`],
     [`${prefix}w`]: [`${atomPrefix}width`],
     [`${prefix}h`]: [`${atomPrefix}height`],
+    [`${prefix}size`]: [`${atomPrefix}inline-size`, `${atomPrefix}block-size`],
     [`${prefix}inline-size`]: [`${atomPrefix}inline-size`],
     [`${prefix}block-size`]: [`${atomPrefix}block-size`],
   };
 }
 
-const axisPropertyKeys = ["x", "y", "a", "c"] as const;
+const axisPropertyKeys = ["x", "y", "inline", "block"] as const;
 const axisPropertyPart = {
   x: "x",
   y: "y",
-  a: "inline",
-  c: "block",
+  inline: "inline",
+  block: "block",
 } as const;
 type AxisPropertyKey = (typeof axisPropertyKeys)[number];
 
@@ -297,7 +299,7 @@ function axisPropertyOverlaps(prefix: string, property: string, rootKeys: readon
 
 const flexAtoms = ["flex-grow", "flex-shrink", "flex-basis"];
 const columnAtoms = ["column-width", "column-count", "column-height", "column-wrap"];
-const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "c", "a"]);
+const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "block", "inline"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-composition", "animation-timeline", "animation-range-start", "animation-range-end"];
@@ -461,9 +463,9 @@ const overlaps = defineOverlaps({
   "wrap-through": sameAtom,
 
   "bg-position": "background-position",
-  ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "c", "a"]),
-  ...directional((direction) => (direction ? `overflow-m-${direction}` : "overflow-m"), "overflow-clip-margin"),
-  ...axisPropertyOverlaps("overscroll-behavior", "overscroll-behavior", ["x", "y", "c", "a"]),
+  ...axisPropertyOverlaps("overflow", "overflow", ["x", "y", "block", "inline"]),
+  ...directional((direction) => (direction ? `overflow-clip-m-${direction}` : "overflow-clip-m"), "overflow-clip-margin"),
+  ...axisPropertyOverlaps("overscroll-behavior", "overscroll-behavior", ["x", "y", "block", "inline"]),
   "scroll-marker-group": sameAtom,
   "scroll-target-group": sameAtom,
   "scroll-initial-target": sameAtom,
@@ -576,12 +578,18 @@ const overlaps = defineOverlaps({
   "border-image-slice": sameAtom,
   "border-image-width": sameAtom,
   "border-image-outset": sameAtom,
-  "border-repeat": "border-image-repeat",
+  "border-image-repeat": "border-image-repeat",
   "border-spacing": ["border-spacing-x", "border-spacing-y"],
   "border-spacing-x": sameAtom,
   "border-spacing-y": sameAtom,
   "divide-x-width": sameAtom,
   "divide-y-width": sameAtom,
+  "divide-inline-width": sameAtom,
+  "divide-block-width": sameAtom,
+  "divide-inline-color": sameAtom,
+  "divide-block-color": sameAtom,
+  "divide-inline-style": sameAtom,
+  "divide-block-style": sameAtom,
   "scrollbar-color": Object.values(scrollbarColorAtoms),
   ...scrollbarColorAtoms,
 

@@ -12,7 +12,7 @@ function ToggleableFrame() {
   return (
     <div className={`frame ${SHELL} w:[34rem] max-w:100%`}>
       <nav aria-label="Project sections" className={`frame-side ${FRAME} h:[13rem] w:[11rem] p:3`} hidden={!open} id="frame-sections">
-        <ul className="plain-list vstack gap:1">
+        <ul className="plain-list stack-column gap:1">
           <li>
             <a aria-current="page" className={NAV_LINK} href="#frame-overview">
               Overview
@@ -47,7 +47,7 @@ const rows = [
       node: (
         <div className={`frame ${SHELL} w:[34rem] max-w:100%`}>
           <nav aria-label="Workspace sections" className={`frame-side ${FRAME} h:[13rem] w:[11rem] p:3`}>
-            <ul className="plain-list vstack gap:1">
+            <ul className="plain-list stack-column gap:1">
               <li>
                 <a aria-current="page" className={NAV_LINK} href="#frame-inbox">
                   Inbox
@@ -96,7 +96,7 @@ const rows = [
       node: (
         <div className={`frame ${SHELL} w:[30rem] max-w:100%`}>
           <nav aria-label="Report sections" className={`frame-side ${FRAME} h:[11rem] w:[8rem] p:3`}>
-            <ul className="plain-list vstack gap:1">
+            <ul className="plain-list stack-column gap:1">
               <li>
                 <a className={NAV_LINK} href="#frame-reports">
                   Reports

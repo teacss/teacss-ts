@@ -5,7 +5,7 @@ export const toastShortcuts: CustomShortcut[] = [
     "toast",
     [
       "pos:fixed",
-      "vstack",
+      "stack-column",
       "gap:2",
       "i-s:4",
       "i-e:4",
@@ -22,7 +22,7 @@ export const toastShortcuts: CustomShortcut[] = [
       "i-b:[max(1rem,env(safe-area-inset-bottom))]@[:where(&)]",
     ],
   ],
-  ["toast-list", ["plain-list", "vstack", "gap:3", "w:100%", "max-w:[min(22.5rem,calc(100vw_-_2rem))]", "max-h:[calc(100dvh_-_4rem)]", "overflow-y:auto", "overscroll-behavior:contain", "pointer-events:auto"]],
+  ["toast-list", ["plain-list", "stack-column", "gap:3", "w:100%", "max-w:[min(22.5rem,calc(100vw_-_2rem))]", "max-h:[calc(100dvh_-_4rem)]", "overflow-y:auto", "overscroll-behavior:contain", "pointer-events:auto"]],
   [
     "toast-motion",
     [

@@ -59,11 +59,11 @@ const rows = [
       caption: "checked in LTR and RTL — The thumb follows logical direction without layout animation",
       node: (
         <>
-          <label className={`hstack gap:2 ${tone.text}`} dir="ltr">
+          <label className={`stack-row gap:2 ${tone.text}`} dir="ltr">
             <input aria-label="Left-to-right switch" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
             LTR
           </label>
-          <label className={`hstack gap:2 ${tone.text}`} dir="rtl">
+          <label className={`stack-row gap:2 ${tone.text}`} dir="rtl">
             <input aria-label="Right-to-left switch" className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
             RTL
           </label>
@@ -75,7 +75,7 @@ const rows = [
     {
       caption: "field-row · toggle — A switch paired with a visible label",
       node: (
-        <div className="vstack gap:2 w:[20rem] max-w:100%">
+        <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <label className={`field-row ${tone.text}`}>
             <input className={`toggle ${TRACK} ${KNOB} ${ON}`} defaultChecked type="checkbox" />
             Ship build notifications

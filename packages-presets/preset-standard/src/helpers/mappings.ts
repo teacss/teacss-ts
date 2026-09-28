@@ -2,8 +2,8 @@ export const directionMap = {
   "": [""],
   x: ["-left", "-right"],
   y: ["-top", "-bottom"],
-  a: ["-inline"],
-  c: ["-block"],
+  inline: ["-inline"],
+  block: ["-block"],
   s: ["-inline-start"],
   e: ["-inline-end"],
   u: ["-block-start"],
@@ -17,7 +17,7 @@ export type DirectionKey = keyof typeof directionMap;
 
 export type DirectionConflictSide = "top" | "right" | "bottom" | "left" | "inline-start" | "inline-end" | "block-start" | "block-end";
 
-export const directionKeys = ["", "x", "y", "a", "c", "s", "e", "u", "n", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
+export const directionKeys = ["", "x", "y", "inline", "block", "s", "e", "u", "n", "t", "r", "b", "l"] as const satisfies readonly DirectionKey[];
 
 export function isDirectionKey(value: string): value is DirectionKey {
   return Object.hasOwn(directionMap, value);
@@ -30,19 +30,19 @@ export function directionSort(direction: DirectionKey): number {
 
 /**
  * Arbitrary-value component budget for a direction suffix: the bare form maps
- * to a four-value shorthand, `a`/`c` map to two-value logical-pair shorthands,
+ * to a four-value shorthand, `inline`/`block` map to two-value logical-pair shorthands,
  * and every other suffix maps to single-value longhands.
  */
 export function directionMaximumComponents(direction: DirectionKey): number {
-  return direction === "" ? 4 : direction === "a" || direction === "c" ? 2 : 1;
+  return direction === "" ? 4 : direction === "inline" || direction === "block" ? 2 : 1;
 }
 
 export const directionConflictMap: Record<DirectionKey, readonly DirectionConflictSide[]> = {
   "": ["top", "right", "bottom", "left", "inline-start", "inline-end", "block-start", "block-end"],
   x: ["left", "right"],
   y: ["top", "bottom"],
-  a: ["inline-start", "inline-end"],
-  c: ["block-start", "block-end"],
+  inline: ["inline-start", "inline-end"],
+  block: ["block-start", "block-end"],
   s: ["inline-start"],
   e: ["inline-end"],
   u: ["block-start"],
@@ -57,8 +57,8 @@ export const insetEdgeMap: Record<DirectionKey, string[]> = {
   "": ["inset"],
   x: ["left", "right"],
   y: ["top", "bottom"],
-  a: ["inset-inline"],
-  c: ["inset-block"],
+  inline: ["inset-inline"],
+  block: ["inset-block"],
   s: ["inset-inline-start"],
   e: ["inset-inline-end"],
   u: ["inset-block-start"],

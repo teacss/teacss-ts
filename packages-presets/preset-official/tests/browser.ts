@@ -139,8 +139,8 @@ async function checkBrowser() {
     check("native unchecked fallback", style("off").appearance === "auto" && style("off", "::before").display === "none");
     check("ARIA thumb remains outlined", style("switch-on", "::before").borderTopWidth === "1px" && style("switch-off", "::before").borderTopWidth === "1px");
   } else {
-    check("radio dot stays centered with its responsive inset", radioCentered("radio-dot"));
-    check("RTL radio dot stays centered", radioCentered("radio-rtl-dot"));
+    check("radio dot stays center-flex with its responsive inset", radioCentered("radio-dot"));
+    check("RTL radio dot stays center-flex", radioCentered("radio-rtl-dot"));
     check("resized radio dot follows its control and border", radioCentered("radio-wide-dot"));
     check("default thumb reaches end", reachesEnd("default"));
     check("wide thumb reaches end", reachesEnd("wide"));
@@ -149,7 +149,7 @@ async function checkBrowser() {
     check("nested LTR thumb reaches end", reachesEnd("nested-ltr") && thumbTravel("nested-ltr") > 0);
     check("unchecked thumb stays at start", thumbTravel("off") === 0);
   }
-  check("ARIA radio dot stays centered", radioCentered("radio-aria-dot"));
+  check("ARIA radio dot stays center-flex", radioCentered("radio-aria-dot"));
   check("ARIA checked thumb reaches end", reachesEnd("switch-on"));
   check("ARIA unchecked thumb stays at start", thumbTravel("switch-off") === 0);
   check("indicator self RTL", style("indicator-self").translate === "-50% -50%");

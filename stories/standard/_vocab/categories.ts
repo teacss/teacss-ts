@@ -49,8 +49,8 @@ const backgroundColorValues = [...colorValues, "rgb(0,0,0)", "[lab(50%_40_59.5)]
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
-const paddingPrefixes = ["p", "p-x", "p-y", "p-a", "p-c", "p-s", "p-e", "p-u", "p-n", "p-t", "p-r", "p-b", "p-l"];
-const marginPrefixes = ["m", "m-x", "m-y", "m-a", "m-c", "m-s", "m-e", "m-u", "m-n", "m-t", "m-r", "m-b", "m-l"];
+const paddingPrefixes = ["p", "p-x", "p-y", "p-inline", "p-block", "p-s", "p-e", "p-u", "p-n", "p-t", "p-r", "p-b", "p-l"];
+const marginPrefixes = ["m", "m-x", "m-y", "m-inline", "m-block", "m-s", "m-e", "m-u", "m-n", "m-t", "m-r", "m-b", "m-l"];
 const paddingReferenceValues = [...spacingValues, "0", "0.5", "10", "10px", "10%", "[2px_4px]", "[calc(1rem_+_2px)]", "$padding", "$padding|2px"] as const;
 const directionalPaddingValues = [...spacingValues, "0", "4", "[2px]", "$padding"] as const;
 const preferredSizingReferenceValues = [...c.sizingValues, "0", "0.5", "4", "1/2", "100%", "px", "10px", "[calc(100%_-_2rem)]", "$size", "$size|2px"] as const;
@@ -128,8 +128,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "padding", prefixes: ["p"], values: paddingReferenceValues, globals: true },
     { property: "padding", prefixes: paddingPrefixes.slice(1), values: directionalPaddingValues, globals: true },
     { property: "margin", prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
-    { property: "space", prefixes: ["space-x", "space-y", "space-a", "space-c"], values: spacingValues, kind: "composer" },
-    { property: "inset", prefixes: ["i", "i-x", "i-y", "i-a", "i-c", "i-s", "i-e", "i-u", "i-n", "i-t", "i-r", "i-b", "i-l"], values: c.insetValues },
+    { property: "space", prefixes: ["space-x", "space-y", "space-inline", "space-block"], values: spacingValues, kind: "composer" },
+    { property: "inset", prefixes: ["i", "i-x", "i-y", "i-inline", "i-block", "i-s", "i-e", "i-u", "i-n", "i-t", "i-r", "i-b", "i-l"], values: c.insetValues },
   ],
 
   sizing: [
@@ -141,6 +141,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "inline-size", prefixes: ["max-inline-size"], values: maximumSizingReferenceValues, globals: true },
     { property: "block-size", prefixes: ["block-size", "min-block-size"], values: preferredSizingReferenceValues, globals: true },
     { property: "block-size", prefixes: ["max-block-size"], values: maximumSizingReferenceValues, globals: true },
+    { property: "dimensions", prefixes: ["dimensions", "min-dimensions"], values: preferredSizingReferenceValues, globals: true, kind: "composite" },
+    { property: "dimensions", prefixes: ["max-dimensions"], values: maximumSizingReferenceValues, globals: true, kind: "composite" },
+    { property: "size", prefixes: ["size", "min-size"], values: preferredSizingReferenceValues, globals: true, kind: "composite" },
+    { property: "size", prefixes: ["max-size"], values: maximumSizingReferenceValues, globals: true, kind: "composite" },
   ],
 
   layouts: [
@@ -334,32 +338,32 @@ export const categories: Record<string, VocabGroup[]> = {
   borders: [
     {
       property: "border",
-      prefixes: ["border", "border-x", "border-y", "border-a", "border-c", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"],
+      prefixes: ["border", "border-x", "border-y", "border-inline", "border-block", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-u", "border-n"],
       values: ["[1px_solid_red]", "$border"],
       kind: "shorthand",
       globals: true,
     },
     {
       property: "border-width",
-      prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width", "border-a-width", "border-c-width", "border-s-width", "border-e-width", "border-u-width", "border-n-width"],
+      prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width", "border-inline-width", "border-block-width", "border-s-width", "border-e-width", "border-u-width", "border-n-width"],
       values: [...c.borderWidthValues, ...spacingValues, "[3px]", "$width"],
       globals: true,
     },
     {
       property: "border-style",
-      prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style", "border-a-style", "border-c-style", "border-s-style", "border-e-style", "border-u-style", "border-n-style"],
+      prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style", "border-inline-style", "border-block-style", "border-s-style", "border-e-style", "border-u-style", "border-n-style"],
       values: c.borderStyleValues,
       globals: true,
     },
     { property: "border-color", prefixes: ["border-color"], values: colorValues, globals: true },
-    { property: "border-color", prefixes: ["border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color", "border-a-color", "border-c-color", "border-s-color", "border-e-color", "border-u-color", "border-n-color"], values: directionalColorValues, globals: true },
+    { property: "border-color", prefixes: ["border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color", "border-inline-color", "border-block-color", "border-s-color", "border-e-color", "border-u-color", "border-n-color"], values: directionalColorValues, globals: true },
     { property: "border-shape", prefixes: ["border-shape"], values: borderShapeValues, ...borderShapeStatus, globals: true },
     { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "$image"], globals: true },
     { property: "border-image-source", prefixes: ["border-image-source"], values: ["none", "[url(star.png)]", "[linear-gradient(red,blue)]", "$source"], globals: true },
     { property: "border-image-slice", prefixes: ["border-image-slice"], values: ["0", "1", "2", "3", "4", "[30_fill]", "$slice"], globals: true },
     { property: "border-image-width", prefixes: ["border-image-width"], values: ["0", "1", "2", "3", "4", "[10px]", "$width"], globals: true },
     { property: "border-image-outset", prefixes: ["border-image-outset"], values: ["0", "1", "2", "3", "4", "[7px]", "$outset"], globals: true },
-    { property: "border-repeat", prefixes: ["border-repeat"], values: [...c.borderImageRepeatValues, "[stretch_round]", "$repeat"], globals: true },
+    { property: "border-image-repeat", prefixes: ["border-image-repeat"], values: [...c.borderImageRepeatValues, "[stretch_round]", "$repeat"], globals: true },
     { property: "border-radius", prefixes: ["rd"], values: borderRadiusShorthandValues, globals: true },
     { property: "border-radius", prefixes: borderRadiusSidePrefixes, values: borderRadiusShorthandValues, globals: true },
     { property: "border-radius", prefixes: borderRadiusCornerPrefixes, values: borderRadiusValues, globals: true },
@@ -379,9 +383,9 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   dividers: [
-    { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues, kind: "composer" },
-    { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues, kind: "composer" },
-    { property: "divide-color", prefixes: ["divide-color"], values: colorValues, kind: "composer" },
+    { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width", "divide-inline-width", "divide-block-width"], values: c.borderWidthValues, kind: "composer" },
+    { property: "divide-style", prefixes: ["divide-style", "divide-inline-style", "divide-block-style"], values: c.borderStyleValues, kind: "composer" },
+    { property: "divide-color", prefixes: ["divide-color", "divide-inline-color", "divide-block-color"], values: colorValues, kind: "composer" },
   ],
 
   containments: [
@@ -453,7 +457,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "overflow-anchor", prefixes: ["overflow-anchor"], values: ["auto", "none"] },
     {
       property: "overflow-clip-margin",
-      prefixes: ["overflow-m", "overflow-m-x", "overflow-m-y", "overflow-m-a", "overflow-m-c", "overflow-m-t", "overflow-m-r", "overflow-m-b", "overflow-m-l", "overflow-m-s", "overflow-m-e", "overflow-m-u", "overflow-m-n"],
+      prefixes: ["overflow-clip-m", "overflow-clip-m-x", "overflow-clip-m-y", "overflow-clip-m-inline", "overflow-clip-m-block", "overflow-clip-m-t", "overflow-clip-m-r", "overflow-clip-m-b", "overflow-clip-m-l", "overflow-clip-m-s", "overflow-clip-m-e", "overflow-clip-m-u", "overflow-clip-m-n"],
       values: ["0", "2", "4", "content-box", "[1rem]", "[content-box_2px]"],
     },
     { property: "text-overflow", prefixes: ["text-overflow"], values: c.textOverflowValues },
@@ -463,8 +467,8 @@ export const categories: Record<string, VocabGroup[]> = {
   scrolling: [
     { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues, globals: true },
     { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll-behavior-x", "overscroll-behavior-y", "overscroll-behavior-inline", "overscroll-behavior-block"], values: c.overscrollBehaviorValues, globals: true },
-    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-m-x", "scroll-m-y", "scroll-m-a", "scroll-m-c", "scroll-m-t", "scroll-m-r", "scroll-m-b", "scroll-m-l", "scroll-m-s", "scroll-m-e", "scroll-m-u", "scroll-m-n"], values: [...spacingValues, "[24px]"] },
-    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-p-x", "scroll-p-y", "scroll-p-a", "scroll-p-c", "scroll-p-t", "scroll-p-r", "scroll-p-b", "scroll-p-l", "scroll-p-s", "scroll-p-e", "scroll-p-u", "scroll-p-n"], values: spacingValues },
+    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-m-x", "scroll-m-y", "scroll-m-inline", "scroll-m-block", "scroll-m-t", "scroll-m-r", "scroll-m-b", "scroll-m-l", "scroll-m-s", "scroll-m-e", "scroll-m-u", "scroll-m-n"], values: [...spacingValues, "[24px]"] },
+    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-p-x", "scroll-p-y", "scroll-p-inline", "scroll-p-block", "scroll-p-t", "scroll-p-r", "scroll-p-b", "scroll-p-l", "scroll-p-s", "scroll-p-e", "scroll-p-u", "scroll-p-n"], values: spacingValues },
     { property: "scroll-snap-type", prefixes: ["scroll-snap-type"], values: c.scrollSnapTypeValues, globals: true },
     { property: "scroll-snap-align", prefixes: ["scroll-snap-align"], values: c.scrollSnapAlignValues, globals: true },
     { property: "scroll-snap-stop", prefixes: ["scroll-snap-stop"], values: c.scrollSnapStopValues, globals: true },

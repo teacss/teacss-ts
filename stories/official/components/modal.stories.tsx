@@ -23,7 +23,7 @@ function LiveModal() {
           </h2>
           <p className={`text-description ${tone.text}`}>This cannot be undone. Everything in the workspace goes with it.</p>
         </div>
-        <form method="dialog" className="vstack gap:8">
+        <form method="dialog" className="stack-column gap:8">
           <div className="modal-body field">
             <label className="field-label" htmlFor="workspace-name">
               Workspace name
@@ -63,7 +63,7 @@ const rows = [
             <h2 className="modal-title">Delete workspace</h2>
             <p className={`text-description ${tone.text}`}>This cannot be undone.</p>
           </div>
-          <form method="dialog" className="vstack gap:8">
+          <form method="dialog" className="stack-column gap:8">
             <div className="modal-body field">
               <label className="field-label" htmlFor="flattened-workspace-name">
                 Workspace name

@@ -10,7 +10,7 @@ const S = "@teacss/preset-standard:";
 
 describe("standard conflict metadata", () => {
   it("keeps the complete private declaration vocabulary and array shape", () => {
-    expect(Object.keys(conflicts.overlaps).length).toEqual(809);
+    expect(Object.keys(conflicts.overlaps).length).toEqual(821);
     expect(conflicts.keywords).toEqual({});
     expect(Object.values(conflicts.overlaps).every(Array.isArray)).toEqual(true);
   });

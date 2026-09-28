@@ -107,7 +107,7 @@ function scrollingGuidance(property: string, value: string, className: string) {
   if (property === "scrollbar-gutter") {
     if (value === "auto") return "Use the browser default: no extra gutter is reserved until needed.";
     if (value === "stable") return "Reserve gutter space so text does not shift when scrolling appears.";
-    if (value === "both-edges") return "Reserve stable gutters on both inline edges for centered layouts.";
+    if (value === "both-edges") return "Reserve stable gutters on both inline edges for center-flex layouts.";
   }
   if (property === "scroll-snap-type") return snapTypeGuidance(value);
   if (property === "scroll-snap-align") {
@@ -478,8 +478,8 @@ export function ScrollPaddingDemo() {
         <div className={rulePreviewRowClassName}>
           <ScrollPaddingSample className="scroll-p-x:4x" />
           <ScrollPaddingSample className="scroll-p-y:4x" vertical />
-          <ScrollPaddingSample className="scroll-p-a:4x" />
-          <ScrollPaddingSample className="scroll-p-c:4x" vertical />
+          <ScrollPaddingSample className="scroll-p-inline:4x" />
+          <ScrollPaddingSample className="scroll-p-block:4x" vertical />
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/n target block-start/end.">
@@ -517,8 +517,8 @@ export function ScrollMarginDemo() {
         <div className={rulePreviewRowClassName}>
           <ScrollMarginSample className="scroll-m-x:4x" />
           <ScrollMarginSample className="scroll-m-y:4x" vertical />
-          <ScrollMarginSample className="scroll-m-a:4x" />
-          <ScrollMarginSample className="scroll-m-c:4x" vertical />
+          <ScrollMarginSample className="scroll-m-inline:4x" />
+          <ScrollMarginSample className="scroll-m-block:4x" vertical />
         </div>
       </DemoSection>
       <DemoSection label="Logical edges" note="s/e target inline-start/end, and u/n target block-start/end.">

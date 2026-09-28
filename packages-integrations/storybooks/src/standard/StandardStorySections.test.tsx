@@ -143,7 +143,7 @@ describe("StandardGeneratedTokenReference", () => {
     const rows = [
       standardGeneratedReferenceRow("i:4", "inset:calc(var(--spacing) * 4);", "Offsets all edges."),
       standardGeneratedReferenceRow("i-x:2", "left:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2);", "Offsets physical edges."),
-      standardGeneratedReferenceRow("i-a:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
+      standardGeneratedReferenceRow("i-inline:2", "inset-inline:calc(var(--spacing) * 2);", "Offsets inline logical edges."),
       standardGeneratedReferenceRow("i-s:$gap", "inset-inline-start:var(--gap);", "Reads the logical start edge from a variable."),
       standardGeneratedReferenceRow("i-u:[2ch]", "inset-block-start:2ch;", "Uses an exact logical block start inset."),
       standardGeneratedReferenceRow("i:inherit", "inset:inherit;", "Inherits all inset edges."),

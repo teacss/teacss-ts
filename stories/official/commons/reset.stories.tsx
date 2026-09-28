@@ -14,10 +14,10 @@ const rows = [
       node: (
         <fieldset className="reset-fieldset w:[16rem] max-w:100%">
           <legend className="text-label m-b:2">Delivery method</legend>
-          <label className="hstack gap:2">
+          <label className="stack-row gap:2">
             <input defaultChecked name="reset-delivery" type="radio" value="email" /> Email
           </label>
-          <label className="hstack gap:2">
+          <label className="stack-row gap:2">
             <input name="reset-delivery" type="radio" value="post" /> Postal delivery with a longer label that wraps
           </label>
         </fieldset>
@@ -28,10 +28,10 @@ const rows = [
       node: (
         <fieldset className="reset-fieldset w:[16rem] max-w:100%" disabled>
           <legend className="text-label m-b:2">Unavailable delivery methods</legend>
-          <label className="hstack gap:2">
+          <label className="stack-row gap:2">
             <input defaultChecked name="reset-disabled-delivery" type="radio" value="email" /> Email unavailable
           </label>
-          <label className="hstack gap:2">
+          <label className="stack-row gap:2">
             <input name="reset-disabled-delivery" type="radio" value="post" /> Post unavailable
           </label>
         </fieldset>
@@ -42,7 +42,7 @@ const rows = [
     {
       caption: "reset-heading · reset-list · reset-button · reset-select · reset-textarea · reset-input · reset-checkbox · reset-radio",
       node: (
-        <div className="vstack gap:2 w:[24rem] max-w:100%">
+        <div className="stack-column gap:2 w:[24rem] max-w:100%">
           <h3 className="reset-heading">Heading</h3>
           <ul className="reset-list">
             <li>List item</li>
@@ -63,22 +63,22 @@ const rows = [
     {
       caption: "reset-checkbox — The reset removes native paint; a sibling mark restores visible checked state. Tab and Space keep native input behavior.",
       node: (
-        <div className="vstack gap:2">
-          <label className="hstack gap:2 min-h:11">
+        <div className="stack-column gap:2">
+          <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-checkbox ${INPUT}`} type="checkbox" />
               <CheckIcon aria-hidden="true" className={`${MARK} w:3 h:3 text-color:primary-950`} />
             </span>
             Unchecked
           </label>
-          <label className="hstack gap:2 min-h:11">
+          <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-checkbox ${INPUT}`} defaultChecked type="checkbox" />
               <CheckIcon aria-hidden="true" className={`${MARK} w:3 h:3 text-color:primary-950`} />
             </span>
             Checked
           </label>
-          <label className="hstack gap:2 min-h:11">
+          <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-checkbox ${INPUT}`} disabled type="checkbox" />
               <CheckIcon aria-hidden="true" className={`${MARK} w:3 h:3 text-color:primary-950`} />
@@ -93,23 +93,23 @@ const rows = [
     {
       caption: "reset-radio — Two native radios share a name, so selecting either moves the visible dot and preserves keyboard selection.",
       node: (
-        <fieldset className="reset-fieldset vstack gap:2">
+        <fieldset className="reset-fieldset stack-column gap:2">
           <legend className="text-label m-b:2">Choose an option</legend>
-          <label className="hstack gap:2 min-h:11">
+          <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-radio ${INPUT}`} defaultChecked name="reset-choice" type="radio" value="one" />
               <span aria-hidden="true" className={`${MARK} w:2 h:2 rd:100% bg-color:primary-950`} />
             </span>
             First option
           </label>
-          <label className="hstack gap:2 min-h:11">
+          <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-radio ${INPUT}`} name="reset-choice" type="radio" value="two" />
               <span aria-hidden="true" className={`${MARK} w:2 h:2 rd:100% bg-color:primary-950`} />
             </span>
             Second option
           </label>
-          <label className="hstack gap:2 min-h:11">
+          <label className="stack-row gap:2 min-h:11">
             <span className={CHOICE}>
               <input data-css-peer="" className={`reset-radio ${INPUT}`} disabled name="reset-choice" type="radio" value="unavailable" />
               <span aria-hidden="true" className={`${MARK} w:2 h:2 rd:100% bg-color:primary-950`} />

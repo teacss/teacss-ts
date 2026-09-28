@@ -13,7 +13,7 @@ const CONTROL = "control-base max-w:100% white-space:normal overflow-wrap:anywhe
 function CheckableDemo() {
   const [checked, setChecked] = useState(true);
   return (
-    <label className="hstack flex-wrap:wrap max-w:100% overflow-wrap:anywhere gap:2 min-h:8">
+    <label className="stack-row flex-wrap:wrap max-w:100% overflow-wrap:anywhere gap:2 min-h:8">
       <input checked={checked} className={`checkable-base w:5 h:5 rd:2x border-width:1 ${tone.input} bg-color:primary-900@checked`} onChange={(event) => setChecked(event.currentTarget.checked)} type="checkbox" />
       <span>
         Shared checkable foundation
@@ -28,7 +28,7 @@ function CheckableDemo() {
 function ChoiceMarkerDemo() {
   const [current, setCurrent] = useState("English");
   return (
-    <fieldset aria-label="Language choice" className="reset-fieldset hstack flex-wrap:wrap max-w:100% gap:2">
+    <fieldset aria-label="Language choice" className="reset-fieldset stack-row flex-wrap:wrap max-w:100% gap:2">
       <button aria-current={current === "English" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("English")} type="button">
         English{" "}
         <span aria-hidden="true" className="choice-marker">
@@ -65,7 +65,7 @@ const rows = [
     {
       caption: "the escape hatch — :where() keeps the base size at 0-0-0, so a w:/h: utility on the svg wins",
       node: (
-        <div className="hstack flex-wrap:wrap max-w:100% gap:4">
+        <div className="stack-row flex-wrap:wrap max-w:100% gap:4">
           <span className={`${CONTROL} ${tone.outline}`}>
             <SettingsIcon />
             <span className={TAG}>default</span>
@@ -97,7 +97,7 @@ const rows = [
     {
       caption: "the form-control contract — the element keeps its pointer events, so the not-allowed cursor renders; control-disabled removes only a native disabled pointer target, and the two never compose",
       node: (
-        <div className="vstack gap:2 w:[20rem] max-w:100%">
+        <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <input aria-label="Disabled input specimen" className={`field-base ${tone.input}`} defaultValue="disabled" disabled />
           <input aria-disabled="true" aria-label="Aria-disabled input specimen" className={`field-base ${tone.input}`} defaultValue="aria-disabled" readOnly />
         </div>
@@ -114,7 +114,7 @@ const rows = [
     {
       caption: "field-base + select — shared input metrics with the select-specific arrow geometry",
       node: (
-        <div className="vstack gap:2 w:[20rem] max-w:100%">
+        <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <input aria-label="Text input specimen" className={`field-base ${tone.input}`} defaultValue="A text input" />
           <select aria-label="Select specimen" className={`select ${tone.input}`} defaultValue="two">
             <option value="one">Option one</option>

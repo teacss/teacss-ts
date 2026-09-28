@@ -75,7 +75,7 @@ function BorderSamples({ dynamicAssetStyle = false, fixture, sampleBaseClassName
           <div
             className={`${boxClassName} ${sampleBaseClassName} ${sample.sampleClassName ?? sample.className}`}
             style={sampleStyle || sample.style ? { ...sampleStyle, ...sample.style } : undefined}
-            data-border-repeat-fixture={fixture}
+            data-border-image-repeat-fixture={fixture}
             data-dynamic-asset-style={dynamicAssetStyle ? "" : undefined}
             data-dynamic-variable-style={sample.style && Object.keys(sample.style).some((property) => property.startsWith("--")) ? "" : undefined}
           >
@@ -585,7 +585,7 @@ function borderImageGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function borderRepeatGuidance(value: string) {
+function borderImageRepeatGuidance(value: string) {
   const supportedForm = supportedFormGuidance("border-image-repeat", value, "border-image-repeat", "Uses the exact bracketed CSS value for border-image-repeat, including distinct horizontal and vertical modes.");
   if (supportedForm) return supportedForm;
   if (value === "stretch") return "Stretches each border-image slice until it fills the edge.";
@@ -608,7 +608,7 @@ function borderGuidance(property: string, value: string, className: string) {
   if (property === "outline-color") return colorGuidance(property, "outline color", value);
   if (property === "outline-offset") return outlineOffsetGuidance(value);
   if (property === "divide-width") return divideWidthGuidance(value, className);
-  if (property === "border-repeat") return borderRepeatGuidance(value);
+  if (property === "border-image-repeat") return borderImageRepeatGuidance(value);
   if (property === "border-style" || property === "outline-style" || property === "divide-style") return lineStyleGuidance(property, value);
   if (property === "divide-color") return colorGuidance(property, "divider-line color", value);
   if (property.startsWith("border-image")) return borderImageGuidance(property, value);
@@ -680,7 +680,7 @@ const borderSupportedRows = withAdditionalRows(borderGuidanceRows, [
   borderReferenceRow("border:[2px_solid_#0f766e]", "border:2px solid #0f766e;", "Uses bracket syntax for a complete CSS border shorthand."),
   borderReferenceRow("border:$value", "border:var(--value);", "Reads the complete border shorthand from a value-side CSS variable."),
   borderReferenceRow("border:$value|2px_solid_#0f766e", "border:var(--value, 2px solid #0f766e);", "Reads a CSS variable and falls back to a complete border shorthand when the variable is unset."),
-  borderReferenceRow("border-a:[2px_solid_#0f766e]", "border-inline:2px solid #0f766e;", "Uses bracket syntax for the logical inline-axis border shorthand."),
+  borderReferenceRow("border-inline:[2px_solid_#0f766e]", "border-inline:2px solid #0f766e;", "Uses bracket syntax for the logical inline-axis border shorthand."),
   borderReferenceRow("border-u:$value", "border-block-start:var(--value);", "Reads a logical block-start border shorthand from a value-side CSS variable."),
 ]);
 const borderGlobalRows = globalKeywordValues.map((value) => borderInputRow("border", "border", value, value, cascadeGuidance("border", value)));
@@ -703,7 +703,7 @@ const borderStyleSupportedRows = [
   borderInputRow("border-style", "border-style", "[dashed]", "dashed", "Uses bracket syntax for an exact border-style value."),
   borderInputRow("border-style", "border-style", "$value", "var(--value)", "Reads border-style from a value-side CSS variable."),
   borderInputRow("border-style", "border-style", "$value|dotted", "var(--value, dotted)", "Reads a CSS variable and falls back to dotted when the variable is unset."),
-  borderInputRow("border-a-style", "border-inline-style", "$value", "var(--value)", "Reads a logical inline-axis border style from a value-side CSS variable."),
+  borderInputRow("border-inline-style", "border-inline-style", "$value", "var(--value)", "Reads a logical inline-axis border style from a value-side CSS variable."),
   borderInputRow("border-u-style", "border-block-start-style", "[dashed]", "dashed", "Uses bracket syntax for an exact logical block-start border style."),
 ];
 const borderStyleGlobalRows = borderStyleGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
@@ -727,7 +727,7 @@ const borderColorCssKeywordRows: GeneratedGuidanceRow[] = [
     .map((value) => borderColorInputRow("border-color", "border-color", value, value, `Passes the CSS ${value} color keyword through as the border color.`)),
 ];
 
-const borderColorSupportedClassNames = new Set(["border-color:[#abc]", "border-color:$color", "border-color:$color|white", "border-color:red-500/50", "border-t-color:red-500", "border-t-color:red-500/50", "border-a-color:red-500", "border-s-color:red-500", "border-u-color:red-500", "border-u-color:$color"]);
+const borderColorSupportedClassNames = new Set(["border-color:[#abc]", "border-color:$color", "border-color:$color|white", "border-color:red-500/50", "border-t-color:red-500", "border-t-color:red-500/50", "border-inline-color:red-500", "border-s-color:red-500", "border-u-color:red-500", "border-u-color:$color"]);
 const borderColorSupportedFormRows = borderColorGuidanceRows.filter((row) => borderColorSupportedClassNames.has(row.className));
 const borderColorGlobalKeywordRows = borderColorBaseRows.filter((row) => isGlobalKeywordValue(row.value));
 const borderColorDirectionalKeywordRows = borderColorGuidanceRows.filter((row) => !row.className.startsWith("border-color:") && ["transparent", "current", "black", "white"].includes(row.value));
@@ -763,7 +763,7 @@ function BorderColorTokenReference() {
 }
 
 const borderColorExampleBaseClassName = "border-width:4 border-style:solid";
-const borderColorSourceHint = "border-color:black border-color:white border-t-color:pink-500 border-a-color:teal-500";
+const borderColorSourceHint = "border-color:black border-color:white border-t-color:pink-500 border-inline-color:teal-500";
 
 function borderColorSample(className: string, children?: ReactNode, sampleExtraClassName = ""): BorderSample {
   return {
@@ -777,7 +777,7 @@ const borderColorSamples = {
   arbitrary: borderColorSample("border-color:[lab(50%_40_59.5)]", "arbitrary", "text-color:white"),
   current: borderColorSample("border-color:current", "currentColor", "text-color:#0f766e"),
   functionColor: borderColorSample("border-color:rgb(0,0,0)", "color fn"),
-  inlineAxis: borderColorSample("border-a-color:teal-500", "inline"),
+  inlineAxis: borderColorSample("border-inline-color:teal-500", "inline"),
   inlineStart: borderColorSample("border-s-color:jade-500", "inline start"),
   named: borderColorSample("border-color:red", "named color"),
   opacityArbitrary: borderColorSample("border-color:[#abc]/30", "30% alpha"),
@@ -834,64 +834,64 @@ function BorderColorExamplesSection() {
   return <CoreExampleGroups groups={borderColorExampleGroups} listAttribute="data-bordercolor-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-bordercolor-example-row" sourceHint={borderColorSourceHint} />;
 }
 
-const borderRepeatGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-repeat", (value) => borderRepeatGuidance(value));
-const borderRepeatCssKeywordValues = new Set(["stretch", "repeat", "round", "space"]);
-const borderRepeatCssKeywordRows = borderRepeatGuidanceRows.filter((row) => borderRepeatCssKeywordValues.has(row.value));
-const borderRepeatSupportedFormRows = borderRepeatGuidanceRows.filter((row) => !borderRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
-const borderRepeatGlobalKeywordRows = borderRepeatGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
+const borderImageRepeatGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-image-repeat", (value) => borderImageRepeatGuidance(value));
+const borderImageRepeatCssKeywordValues = new Set(["stretch", "repeat", "round", "space"]);
+const borderImageRepeatCssKeywordRows = borderImageRepeatGuidanceRows.filter((row) => borderImageRepeatCssKeywordValues.has(row.value));
+const borderImageRepeatSupportedFormRows = borderImageRepeatGuidanceRows.filter((row) => !borderImageRepeatCssKeywordValues.has(row.value) && !isGlobalKeywordValue(row.value));
+const borderImageRepeatGlobalKeywordRows = borderImageRepeatGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
-function BorderRepeatTokenReference() {
+function BorderImageRepeatTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
-      rows: referenceRows(borderRepeatCssKeywordRows),
+      rows: referenceRows(borderImageRepeatCssKeywordRows),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      rows: referenceRows(borderRepeatSupportedFormRows),
+      rows: referenceRows(borderImageRepeatSupportedFormRows),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      rows: referenceRows(borderRepeatGlobalKeywordRows),
+      rows: referenceRows(borderImageRepeatGlobalKeywordRows),
     },
   ];
 
-  return <TokenReferenceGroups anchorPrefix="border-repeat" groups={groups} />;
+  return <TokenReferenceGroups anchorPrefix="border-image-repeat" groups={groups} />;
 }
 
-const borderRepeatSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path fill="#0f766e" d="M0 0h30v30H0z"/><path fill="#0f172a" d="M30 0h30v30H30z"/><circle fill="#fff" cx="45" cy="15" r="6"/><path fill="#ec4899" d="M60 0h30v30H60z"/><path fill="#0f172a" d="M60 30h30v30H60z"/><path fill="#fff" d="m75 36 7 9-7 9-7-9z"/><path fill="#7c3aed" d="M60 60h30v30H60z"/><path fill="#0f172a" d="M30 60h30v30H30z"/><path fill="#fff" d="M36 69h18v12H36z"/><path fill="#0891b2" d="M0 60h30v30H0z"/><path fill="#0f172a" d="M0 30h30v30H0z"/><path fill="#fff" d="m6 45 9-7 9 7-9 7z"/></svg>')}`;
-const borderRepeatAssetStyle = { borderImageSource: `url("${borderRepeatSourceUrl}")` } as const;
-const borderRepeatFixtureClassName = "box-sizing:border-box w:[220px] h:[96px] d:grid place-items:center border-width:14 border-style:solid border-image-slice:30";
-const borderRepeatSamples = [
-  { className: "border-repeat:stretch", sampleClassName: "border-repeat:stretch", children: "stretch" },
-  { className: "border-repeat:repeat", sampleClassName: "border-repeat:repeat", children: "repeat" },
-  { className: "border-repeat:round", sampleClassName: "border-repeat:round", children: "round" },
-  { className: "border-repeat:space", sampleClassName: "border-repeat:space", children: "space" },
+const borderImageRepeatSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path fill="#0f766e" d="M0 0h30v30H0z"/><path fill="#0f172a" d="M30 0h30v30H30z"/><circle fill="#fff" cx="45" cy="15" r="6"/><path fill="#ec4899" d="M60 0h30v30H60z"/><path fill="#0f172a" d="M60 30h30v30H60z"/><path fill="#fff" d="m75 36 7 9-7 9-7-9z"/><path fill="#7c3aed" d="M60 60h30v30H60z"/><path fill="#0f172a" d="M30 60h30v30H30z"/><path fill="#fff" d="M36 69h18v12H36z"/><path fill="#0891b2" d="M0 60h30v30H0z"/><path fill="#0f172a" d="M0 30h30v30H0z"/><path fill="#fff" d="m6 45 9-7 9 7-9 7z"/></svg>')}`;
+const borderImageRepeatAssetStyle = { borderImageSource: `url("${borderImageRepeatSourceUrl}")` } as const;
+const borderImageRepeatFixtureClassName = "box-sizing:border-box w:[220px] h:[96px] d:grid place-items:center border-width:14 border-style:solid border-image-slice:30";
+const borderImageRepeatSamples = [
+  { className: "border-image-repeat:stretch", sampleClassName: "border-image-repeat:stretch", children: "stretch" },
+  { className: "border-image-repeat:repeat", sampleClassName: "border-image-repeat:repeat", children: "repeat" },
+  { className: "border-image-repeat:round", sampleClassName: "border-image-repeat:round", children: "round" },
+  { className: "border-image-repeat:space", sampleClassName: "border-image-repeat:space", children: "space" },
 ] as const;
-const borderRepeatExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
+const borderImageRepeatExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
   {
-    title: "border-repeat",
+    title: "border-image-repeat",
     note: "stretch scales each border-image slice to fill the edge. repeat tiles the slices and clips partial tiles.",
-    samples: borderRepeatSamples.slice(0, 2),
+    samples: borderImageRepeatSamples.slice(0, 2),
   },
   {
-    title: "border-repeat",
+    title: "border-image-repeat",
     note: "round scales whole tiles to fit exactly, while space distributes leftover room between whole tiles.",
-    samples: borderRepeatSamples.slice(2),
+    samples: borderImageRepeatSamples.slice(2),
   },
 ];
-const borderRepeatExamplesNote = "Each example uses the same border-image source and changes only the repeat mode.";
-const borderRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for border-image-repeat via border-repeat.";
+const borderImageRepeatExamplesNote = "Each example uses the same border-image source and changes only the repeat mode.";
+const borderImageRepeatReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for border-image-repeat via border-image-repeat.";
 
-function BorderRepeatExamplesSection() {
+function BorderImageRepeatExamplesSection() {
   return (
     <CoreExampleGroups
-      groups={borderRepeatExampleGroups}
+      groups={borderImageRepeatExampleGroups}
       listAttribute="data-borderrepeat-example-list"
-      renderSamples={(group) => <BorderSamples dynamicAssetStyle fixture="discrete-nine-slice" samples={group.samples} sampleBaseClassName={borderRepeatFixtureClassName} sampleStyle={borderRepeatAssetStyle} />}
+      renderSamples={(group) => <BorderSamples dynamicAssetStyle fixture="discrete-nine-slice" samples={group.samples} sampleBaseClassName={borderImageRepeatFixtureClassName} sampleStyle={borderImageRepeatAssetStyle} />}
       rowAttribute="data-borderrepeat-example-row"
     />
   );
@@ -918,8 +918,8 @@ const borderExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [
       borderSample("border-x-width:1 border-x-style:solid border-color:teal-500", "physical x"),
       borderSample("border-y-width:1 border-y-style:solid border-color:blue-500", "physical y"),
-      borderSample("border-a-width:1 border-a-style:solid border-color:jade-500", "inline"),
-      borderSample("border-c-width:1 border-c-style:solid border-color:pink-500", "block"),
+      borderSample("border-inline-width:1 border-inline-style:solid border-color:jade-500", "inline"),
+      borderSample("border-block-width:1 border-block-style:solid border-color:pink-500", "block"),
     ],
   },
   {
@@ -952,7 +952,7 @@ const borderExamplesNote = "Each example focuses on one explicit border authorin
 const borderReferenceNote = "Complete border shorthand forms, directional border forms, and global keywords. Open when you need the full generated surface.";
 
 function BorderExamplesSection() {
-  return <CoreExampleGroups groups={borderExampleGroups} listAttribute="data-border-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-border-example-row" sourceHint="border:[2px_solid_#0f766e] border-x-width:1 border-a-style:solid border-color:teal-500" />;
+  return <CoreExampleGroups groups={borderExampleGroups} listAttribute="data-border-example-list" renderSamples={(group) => <BorderSamples samples={group.samples} />} rowAttribute="data-border-example-row" sourceHint="border:[2px_solid_#0f766e] border-x-width:1 border-inline-style:solid border-color:teal-500" />;
 }
 
 const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
@@ -967,7 +967,7 @@ const borderWidthExampleGroups: readonly CoreExampleGroup<BorderSample>[] = [
     samples: [
       borderSample("border-t-width:3 border-t-style:solid border-color:blue-500", "top"),
       borderSample("border-x-width:3 border-x-style:solid border-color:pink-500", "physical x"),
-      borderSample("border-a-width:3 border-a-style:solid border-color:teal-500", "inline"),
+      borderSample("border-inline-width:3 border-inline-style:solid border-color:teal-500", "inline"),
       borderSample("border-u-width:3 border-u-style:solid border-color:jade-500", "block start"),
     ],
   },
@@ -1631,10 +1631,10 @@ export function BorderImageDemo() {
   );
 }
 
-export function BorderRepeatDemo() {
+export function BorderImageRepeatDemo() {
   return (
-    <DemoCanvasWithReference title="border-repeat" intro="Controls how a border-image tiles along the edges. It maps to CSS border-image-repeat." examplesNote={borderRepeatExamplesNote} reference={<BorderRepeatTokenReference />} referenceNote={borderRepeatReferenceNote}>
-      <BorderRepeatExamplesSection />
+    <DemoCanvasWithReference title="border-image-repeat" intro="Controls how a border-image tiles along the edges. It maps to CSS border-image-repeat." examplesNote={borderImageRepeatExamplesNote} reference={<BorderImageRepeatTokenReference />} referenceNote={borderImageRepeatReferenceNote}>
+      <BorderImageRepeatExamplesSection />
     </DemoCanvasWithReference>
   );
 }

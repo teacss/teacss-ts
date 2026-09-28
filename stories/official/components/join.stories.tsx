@@ -123,7 +123,7 @@ const rows = [
             Project name
           </label>
           <div className={`${GROUP} w:100%`}>
-            <span className="hstack flex:1 flex:auto@container-max-[14rem]">
+            <span className="stack-row flex:1 flex:auto@container-max-[14rem]">
               <input className={`input ${tone.input} w:100%`} id="join-project-name" placeholder="Acme" />
             </span>
             <button className={`${ACTION} ${tone.solid}`} type="button">

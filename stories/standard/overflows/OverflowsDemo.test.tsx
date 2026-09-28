@@ -33,8 +33,8 @@ describe("overflows demos", () => {
     expect(html.includes(">Axis pairs</h3>")).toEqual(true);
     expect(html.includes(">Logical edges</h3>")).toEqual(true);
     expect(html.includes(">Physical edges</h3>")).toEqual(true);
-    expect(html.includes('data-overflow-clip-margin-sample="overflow-m:4"')).toEqual(true);
-    expect(html.includes('data-overflow-clip-margin-sample="overflow-m-a:4"')).toEqual(true);
+    expect(html.includes('data-overflow-clip-margin-sample="overflow-clip-m:4"')).toEqual(true);
+    expect(html.includes('data-overflow-clip-margin-sample="overflow-clip-m-inline:4"')).toEqual(true);
   });
 
   it("organizes text-overflow examples around visible inline clipping behavior", () => {

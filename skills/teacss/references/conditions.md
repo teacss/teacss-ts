@@ -289,7 +289,7 @@ exactly once. Top-level selector lists are rejected.
 pseudo-classes, and combinators may follow: `@[&.active]`, `@[&>div]`.
 `@[li]`, `@[&li]`, and `@[li.active]` are unmatched.
 
-Prefer `space-a:-3` over `m-e:-3@[&>*:not(:last-child)]` (zero specificity).
+Prefer `space-inline:-3` over `m-e:-3@[&>*:not(:last-child)]` (zero specificity).
 Use `gap:3` for positive gaps.
 
 Only these functional at-rule names are available:

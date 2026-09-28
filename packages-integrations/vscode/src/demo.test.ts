@@ -206,5 +206,5 @@ test("monokai preview uses current preset-standard utility syntax", () => {
   expect(code.includes('class="animate:none"')).toEqual(false);
   expect(code.includes('class="scroll-timeline:none"')).toEqual(false);
   expect(code.includes('class="view-timeline:none"')).toEqual(false);
-  expect(code.includes('class="relative border-box truncate italic"')).toEqual(false);
+  expect(code.includes('class="relative border-box text-truncate italic"')).toEqual(false);
 });

@@ -12,7 +12,7 @@ const previewLabelClassName = "max-w:100% min-w:0 font-family:mono font-size:[12
 const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
 const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";
 const horizontalRailClassName = `${ruleFrameClassName} min-h:[38px] p:[6px] d:flex align-items:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
-const horizontalBarClassName = "d:inline-grid align-items:center block-size:[24px] p-a:[4px] bg-color:#0f766e text-color:#fff font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border-box overflow:hidden";
+const horizontalBarClassName = "d:inline-grid align-items:center block-size:[24px] p-inline:[4px] bg-color:#0f766e text-color:#fff font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border-box overflow:hidden";
 const verticalRailClassName = `${ruleFrameClassName} inline-size:[74px] block-size:[136px] p:[6px] d:flex align-items:end justify-content:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
 const verticalBarClassName = "d:block inline-size:[42px] bg-color:#0f766e box-sizing:border-box overflow:hidden";
 const clippedFillClassName = "bg-image:[repeating-linear-gradient(180deg,#0f766e_0_10px,#0d9488_10px_20px)]";
@@ -35,7 +35,7 @@ function isCssWideKeyword(value: string): value is CssWideKeyword {
   return (cssWideKeywords as readonly string[]).includes(value);
 }
 
-function sizeGroups(family: "width" | "height" | "inline-size" | "block-size", definitions: readonly { title: string; prefix: string }[]): RuleTokenGroup[] {
+function sizeGroups(family: "width" | "height" | "inline-size" | "block-size" | "dimensions" | "size", definitions: readonly { title: string; prefix: string }[]): RuleTokenGroup[] {
   const rows = sizingTable[family] ?? [];
   return definitions.map((definition) => ({
     title: definition.title,
@@ -394,6 +394,38 @@ const blockSizeGroups = sizeGroups("block-size", [
   { title: "min-block-size", prefix: "min-block-size" },
   { title: "max-block-size", prefix: "max-block-size" },
 ]);
+const dimensionsGroups = sizeGroups("dimensions", [
+  { title: "dimensions", prefix: "dimensions" },
+  { title: "min-dimensions", prefix: "min-dimensions" },
+  { title: "max-dimensions", prefix: "max-dimensions" },
+]);
+const pairedSizeGroups = sizeGroups("size", [
+  { title: "size", prefix: "size" },
+  { title: "min-size", prefix: "min-size" },
+  { title: "max-size", prefix: "max-size" },
+]);
+
+export function DimensionsDemo() {
+  return (
+    <SizingPage
+      title="dimensions"
+      intro="Dimensions sets width and height to the same input. Its min and max forms constrain both physical axes together."
+      groups={dimensionsGroups}
+      exampleGroups={[sizingExample("Equal physical dimensions", "dimensions:8x sets both width and height. The two axes may still compute differently for relative values.", <div className="dimensions:8x border-width:1 border-color:neutral-500" />, "cards")]}
+    />
+  );
+}
+
+export function PairedSizeDemo() {
+  return (
+    <SizingPage
+      title="size"
+      intro="Size sets inline-size and block-size together, following writing mode. Its min and max forms constrain both logical axes."
+      groups={pairedSizeGroups}
+      exampleGroups={[sizingExample("Equal logical sizes", "size:8x sets both logical axes. In vertical writing modes inline and block map to different physical sides.", <div className="size:8x border-width:1 border-color:neutral-500" />, "cards")]}
+    />
+  );
+}
 
 export function WidthDemo() {
   return (

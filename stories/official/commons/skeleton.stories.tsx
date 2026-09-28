@@ -8,7 +8,7 @@ const rows = [
     {
       caption: "skeleton — Default corners stay consistent regardless of siblings; keep the loading explanation outside the decorative shape.",
       node: (
-        <div className="vstack gap:2 w:[24rem] max-w:100%">
+        <div className="stack-column gap:2 w:[24rem] max-w:100%">
           <span aria-hidden="true" className={`${BOX} w:100%`}>
             <span>Placeholder dimensions</span>
           </span>

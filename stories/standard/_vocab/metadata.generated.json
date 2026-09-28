@@ -40,12 +40,12 @@
           "variable": true,
           "global": true
         },
-        "p-a": {
+        "p-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "p-c": {
+        "p-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -118,12 +118,12 @@
           "variable": true,
           "global": true
         },
-        "m-a": {
+        "m-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "m-c": {
+        "m-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -191,12 +191,12 @@
           "variable": true,
           "global": false
         },
-        "space-a": {
+        "space-inline": {
           "arbitrary": false,
           "variable": true,
           "global": false
         },
-        "space-c": {
+        "space-block": {
           "arbitrary": false,
           "variable": true,
           "global": false
@@ -229,12 +229,12 @@
           "variable": true,
           "global": true
         },
-        "i-a": {
+        "i-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "i-c": {
+        "i-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -389,6 +389,62 @@
           "global": true
         },
         "max-block-size": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        }
+      }
+    },
+    "dimensions": {
+      "tier": "stable",
+      "kind": "composite",
+      "kinds": ["composite"],
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "prefixForms": {
+        "dimensions": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        },
+        "min-dimensions": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        },
+        "max-dimensions": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        }
+      }
+    },
+    "size": {
+      "tier": "stable",
+      "kind": "composite",
+      "kinds": ["composite"],
+      "aliases": [],
+      "forms": {
+        "arbitrary": true,
+        "variable": true,
+        "global": true
+      },
+      "prefixForms": {
+        "size": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        },
+        "min-size": {
+          "arbitrary": true,
+          "variable": true,
+          "global": true
+        },
+        "max-size": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -3848,12 +3904,12 @@
           "variable": true,
           "global": true
         },
-        "border-a": {
+        "border-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "border-c": {
+        "border-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -3946,12 +4002,12 @@
           "variable": true,
           "global": true
         },
-        "border-a-width": {
+        "border-inline-width": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "border-c-width": {
+        "border-block-width": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -4024,12 +4080,12 @@
           "variable": true,
           "global": true
         },
-        "border-a-style": {
+        "border-inline-style": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "border-c-style": {
+        "border-block-style": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -4102,12 +4158,12 @@
           "variable": true,
           "global": true
         },
-        "border-a-color": {
+        "border-inline-color": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "border-c-color": {
+        "border-block-color": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -4243,7 +4299,7 @@
         }
       }
     },
-    "border-repeat": {
+    "border-image-repeat": {
       "tier": "stable",
       "kind": "direct",
       "kinds": ["direct"],
@@ -4254,7 +4310,7 @@
         "global": true
       },
       "prefixForms": {
-        "border-repeat": {
+        "border-image-repeat": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -4670,6 +4726,16 @@
           "arbitrary": true,
           "variable": true,
           "global": false
+        },
+        "divide-inline-width": {
+          "arbitrary": true,
+          "variable": true,
+          "global": false
+        },
+        "divide-block-width": {
+          "arbitrary": true,
+          "variable": true,
+          "global": false
         }
       }
     },
@@ -4688,6 +4754,16 @@
           "arbitrary": true,
           "variable": true,
           "global": false
+        },
+        "divide-inline-style": {
+          "arbitrary": true,
+          "variable": true,
+          "global": false
+        },
+        "divide-block-style": {
+          "arbitrary": true,
+          "variable": true,
+          "global": false
         }
       }
     },
@@ -4703,6 +4779,16 @@
       },
       "prefixForms": {
         "divide-color": {
+          "arbitrary": true,
+          "variable": true,
+          "global": false
+        },
+        "divide-inline-color": {
+          "arbitrary": true,
+          "variable": true,
+          "global": false
+        },
+        "divide-block-color": {
           "arbitrary": true,
           "variable": true,
           "global": false
@@ -5571,67 +5657,67 @@
         "global": true
       },
       "prefixForms": {
-        "overflow-m": {
+        "overflow-clip-m": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-x": {
+        "overflow-clip-m-x": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-y": {
+        "overflow-clip-m-y": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-a": {
+        "overflow-clip-m-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-c": {
+        "overflow-clip-m-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-t": {
+        "overflow-clip-m-t": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-r": {
+        "overflow-clip-m-r": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-b": {
+        "overflow-clip-m-b": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-l": {
+        "overflow-clip-m-l": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-s": {
+        "overflow-clip-m-s": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-e": {
+        "overflow-clip-m-e": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-u": {
+        "overflow-clip-m-u": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "overflow-m-n": {
+        "overflow-clip-m-n": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -5759,12 +5845,12 @@
           "variable": true,
           "global": true
         },
-        "scroll-m-a": {
+        "scroll-m-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "scroll-m-c": {
+        "scroll-m-block": {
           "arbitrary": true,
           "variable": true,
           "global": true
@@ -5837,12 +5923,12 @@
           "variable": true,
           "global": true
         },
-        "scroll-p-a": {
+        "scroll-p-inline": {
           "arbitrary": true,
           "variable": true,
           "global": true
         },
-        "scroll-p-c": {
+        "scroll-p-block": {
           "arbitrary": true,
           "variable": true,
           "global": true

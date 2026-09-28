@@ -23,9 +23,9 @@ describe("Official display and Standard hidden reset", () => {
   it("uses ordinary display rules for roots, child targets and pseudo-elements", async () => {
     const generator = await generatorPromise;
     for (const [input, selector] of [
-      ["hstack", ".hstack"],
-      ["hstack@>span", ".hstack\\@\\>span>span"],
-      ["hstack@::before", ".hstack\\@\\:\\:before::before"],
+      ["stack-row", ".stack-row"],
+      ["stack-row@>span", ".stack-row\\@\\>span>span"],
+      ["stack-row@::before", ".stack-row\\@\\:\\:before::before"],
     ]) {
       expect(displayRules((await generator.generate(input, { preflights: false })).css)).toEqual([`${selector}{display:flex}`]);
     }
@@ -33,24 +33,24 @@ describe("Official display and Standard hidden reset", () => {
 
   it("includes the shared important hidden reset when preflights are enabled", async () => {
     const generator = await generatorPromise;
-    const rules = displayRules((await generator.generate("hstack d:block")).css);
+    const rules = displayRules((await generator.generate("stack-row d:block")).css);
     expect(rules).toContain(':where([hidden]:not([hidden="until-found"i])){display:none!important}');
     expect(rules).toContain(':where([hidden="until-found"i]){display:revert!important}');
-    expect(rules).toContain(".hstack{display:flex}");
+    expect(rules).toContain(".stack-row{display:flex}");
     expect(rules).toContain(".d\\:block{display:block}");
   });
 
   it("leaves hidden protection to the application when preflights are disabled", async () => {
     const generator = await generatorPromise;
-    const { css } = await generator.generate("hstack btn avatar-group--ring dropdown-panel--floating", { preflights: false });
+    const { css } = await generator.generate("stack-row btn avatar-group--ring dropdown-panel--floating", { preflights: false });
     expect(displayRules(css).every((rule) => !rule.includes("[hidden]"))).toBe(true);
-    expect(displayRules(css)).toContain(".hstack{display:flex}");
+    expect(displayRules(css)).toContain(".stack-row{display:flex}");
     expect(displayRules(css)).toContain(".btn{display:inline-flex}");
   });
 
   it("retains conditions and scope on the ordinary display selector", async () => {
     const generator = await generatorPromise;
-    const { css, matched } = await generator.generate("hstack@md@lang-zh-CN@dark@group-hover@>span", { preflights: false, scope: "#app" });
+    const { css, matched } = await generator.generate("stack-row@md@lang-zh-CN@dark@group-hover@>span", { preflights: false, scope: "#app" });
     expect(matched.size).toBe(1);
     expect(css).toContain("@media");
     expect(css).toContain('data-css-mode="dark"');

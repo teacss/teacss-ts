@@ -501,7 +501,7 @@ remain independent compositions. No decorative hatch, node or ruler is included.
 ## Code mockups
 
 Use `mockup-code > mockup-code-header + mockup-code-body` to keep metadata
-stationary while code scrolls. Titles wrap rather than truncate; the header
+stationary while code scrolls. Titles wrap rather than being truncated; the header
 follows the surrounding direction and the code body remains LTR. Put each
 `pre > code` directly inside the body. Rows share the longest line's width,
 including highlights, and reserve a 3ch prefix column even without `data-prefix`.
@@ -572,13 +572,16 @@ Commons:
 ```txt
 accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset
 chevron       chevron-up chevron-down chevron-left chevron-right
+content       content-wrap content-inline-bounds
 control       choice-marker control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
-layout        hstack inline-hstack vstack centered inline-centered scroll-x scroll-y
+layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
+media         media-cover media-contain media-fluid
 overlay       overlay-bounds
 reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
+surface       surface-card surface-panel surface-popup surface-overlay
 transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
-typography    text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit truncate
+typography    text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit text-truncate
 ```
 
 Components:
@@ -640,7 +643,7 @@ rating        rating
 select        select select--customizable
 sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
-stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-desc stat-figure stat-actions
+stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-description stat-figure stat-actions
 status        status
 steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale

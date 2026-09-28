@@ -15,6 +15,11 @@ with `presetStandard()`. Exports include `shortcuts` and theme-aware
 `CustomShortcut`. Only used classes emit CSS. Install the complete preset;
 copying shortcuts loses prose rules.
 
+Commons include `stack-*`, `center-*`, `fill-*`, `scroll-*`, `media-*`,
+`content-*`, and `surface-*`. Surface sets shape, border width, and optional
+shadow; consumers supply color and state. Use `text-truncate` and
+`stat-description` for the renamed typography and Stat parts.
+
 ### Naming and overrides
 
 - Parts nest inside their block (`card > card-body`); modifiers share the block

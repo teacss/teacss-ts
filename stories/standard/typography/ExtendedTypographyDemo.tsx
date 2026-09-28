@@ -8,10 +8,10 @@ export function TextAlignAllDemo() {
     <SimpleTypographyDemo
       property="text-align-all"
       intro="Sets alignment for every line, including lines that normal text-align-last behavior may treat specially."
-      note="Use this when all lines in a block should share one alignment model: logical, physical, centered, justified, or inherited."
+      note="Use this when all lines in a block should share one alignment model: logical, physical, center-flex, justified, or inherited."
       samples={[
         { label: "text-align-all:start", className: "text-align-all:start", children: "Start follows writing direction across every line.", layoutClassName: "w:[240px]" },
-        { label: "text-align-all:center", className: "text-align-all:center", children: "Every line is centered inside the measure.", layoutClassName: "w:[240px]" },
+        { label: "text-align-all:center", className: "text-align-all:center", children: "Every line is center-flex inside the measure.", layoutClassName: "w:[240px]" },
         { label: "text-align-all:justify", className: "text-align-all:justify", children: "Justified copy spreads words across the full line measure.", layoutClassName: "w:[240px]" },
       ]}
       supportNote={{ value: "center", effect: "identical all-line alignment in every engine" }}

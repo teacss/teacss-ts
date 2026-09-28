@@ -58,14 +58,14 @@ const rows = [
     {
       caption: "One-time codes stay left to right inside a right-to-left context.",
       node: (
-        <div className="vstack max-w:100% gap:2" dir="rtl">
+        <div className="stack-column max-w:100% gap:2" dir="rtl">
           <div className="otp">
             <span className={`${CELL} ${tone.input}`}>4</span>
             <span className={`${CELL} ${tone.input}`}>2</span>
             <span className={`${CELL} ${tone.input}`}>0</span>
             <span className={`${CELL} ${tone.input}`}>7</span>
           </div>
-          <div className="hstack gap:2">
+          <div className="stack-row gap:2">
             <span className={`${CELL} ${tone.input}`}>4</span>
             <span className={`${CELL} ${tone.input}`}>2</span>
             <span className={`${CELL} ${tone.input}`}>0</span>
@@ -80,7 +80,7 @@ const rows = [
     {
       caption: "Tabular figures keep changing digits on a stable width.",
       node: (
-        <div className="vstack max-w:100% gap:2">
+        <div className="stack-column max-w:100% gap:2">
           <div className="otp">
             <span className={`${CELL} ${tone.input}`}>1</span>
             <span className={`${CELL} ${tone.input}`}>1</span>

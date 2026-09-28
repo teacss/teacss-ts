@@ -24,10 +24,10 @@ describe("presetOfficial", () => {
 
   it("generates registered shortcuts on demand", async () => {
     const generator = await generatorPromise;
-    const generated = await generator.generate("hstack card unknown-shortcut", { preflights: false });
+    const generated = await generator.generate("stack-row card unknown-shortcut", { preflights: false });
 
-    expect(generated.matched).toEqual(new Set(["hstack", "card"]));
-    expect(generated.getLayer("shortcuts")?.includes(".hstack")).toEqual(true);
+    expect(generated.matched).toEqual(new Set(["stack-row", "card"]));
+    expect(generated.getLayer("shortcuts")?.includes(".stack-row")).toEqual(true);
     expect(generated.getLayer("shortcuts")?.includes(".card")).toEqual(true);
   });
 

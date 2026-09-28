@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "../../../packages-engine/classes/src/generated/merge-policy";
 import { compiledPairVerdict, compileMergePolicy, runtimeMergePolicy } from "../../../scripts/lib/merge-policy";
 import { standardMergeDescriptors, standardPairVerdict } from "../src/merge-policy";
-import fixture from "./fixtures/merge-policy-baseline.json";
+import fixture from "./fixtures/merge-policy-v061.json";
 
 const fullPolicy = compileMergePolicy();
 const policy = runtimeMergePolicy(fullPolicy);
@@ -19,7 +19,7 @@ function assertPair(earlier: string, later: string, expected: "none" | "earlier"
 }
 
 describe("fixed merge policy", () => {
-  test("all descriptors and 2,624,400 pure pair cases match the pinned historical engine", () => {
+  test("all 0.6.1 descriptors and pure pair cases match the pinned policy", () => {
     expect(fullPolicy.descriptors.length).toBe(fixture.descriptorCount);
     const descriptors = fullPolicy.descriptors.map(({ prefix, keyword, grouped, atoms, resolverKind }) => ({ prefix, keyword, grouped, atoms, resolverKind }));
     expect(hash(JSON.stringify(descriptors))).toBe(fixture.descriptorHash);

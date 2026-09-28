@@ -26,6 +26,6 @@ export const alertShortcuts: CustomShortcut[] = [
       "flex-shrink:0@[:where(&)>svg]",
     ],
   ],
-  ["alert-title", ["hstack", "heading-inherit", "text-balance", "gap:2", "m:0", "font-size:2x", "line-height:3x", "font-weight:5x", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]", "flex-shrink:0@[:where(&)_svg]", "pointer-events:none@[:where(&)_svg]"]],
+  ["alert-title", ["stack-row", "heading-inherit", "text-balance", "gap:2", "m:0", "font-size:2x", "line-height:3x", "font-weight:5x", "w:4@[:where(&)_svg]", "h:4@[:where(&)_svg]", "flex-shrink:0@[:where(&)_svg]", "pointer-events:none@[:where(&)_svg]"]],
   ["alert-description", ["m:0", "font-size:2x", "line-height:3x", "text-wrap:pretty", "overflow-wrap:break-word"]],
 ];

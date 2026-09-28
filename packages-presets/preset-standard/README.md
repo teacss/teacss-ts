@@ -35,13 +35,31 @@ separate. `multiplerKeywords` remains a deprecated alias for
 ## Application shortcuts
 
 ```css
-@shortcut hstack "d:flex flex-direction:row align-items:center";
-@shortcut truncate "overflow:hidden text-overflow:ellipsis white-space:nowrap";
+@shortcut stack-row "d:flex flex-direction:row align-items:center";
+@shortcut text-truncate "overflow:hidden text-overflow:ellipsis white-space:nowrap";
 ```
 
 Declarations may live in the CSS entry, imported CSS, or CSS matched by
 `@source`. Conditions remain valid on use, and the last declaration of a name
 wins. Programmatic shortcuts use Core's generic `UserConfig` types.
+
+## Paired sizing and logical dividers
+
+For text-flow sizing, `size:4x`, `min-size:4x`, and `max-size:4x` set both
+inline and block sizes. For fixed geometry, use `dimensions:4x`,
+`min-dimensions:4x`, and `max-dimensions:4x` for width and height. These are
+ordinary Standard declarations. Values must be accepted by both underlying
+single-axis rules. Variables, arbitrary values, and suffix conditions work as
+they do on those rules. `size:screen` emits `100vi` and `100vb`;
+`dimensions:screen` emits `100vw` and `100vh`.
+
+`divide-inline-width:` and `divide-block-width:` draw on logical inline-end
+and block-end edges. `divide-x-width:` and `divide-y-width:` keep physical
+right and bottom edges. `divide-color:` and `divide-style:` supply common
+settings. `divide-inline-color/style:` and `divide-block-color/style:` override
+only the named logical axis. Color and style alone do not draw a divider; each
+axis needs its own width. To change axes at a breakpoint, set the old width to
+`0` and the new width explicitly.
 
 ## Preflight and themes
 
@@ -235,7 +253,7 @@ explicit display and overflow can override `line-clamp`'s corresponding declarat
 ## Value and composition boundaries
 
 - Logical border width/style pairs accept two arbitrary components, such as
-  `border-a-width:[1px_2px]`; physical x/y and single-edge forms accept one.
+  `border-inline-width:[1px_2px]`; physical x/y and single-edge forms accept one.
 - `[…]` keeps structurally valid arbitrary CSS, including
   `animation-name:[var(--name)]`. It does not guarantee browser support.
 - Custom-variable values and `font-palette` use the shared structural checks;
@@ -260,7 +278,7 @@ exactly `on`, with ordinary importance and suffix conditions:
 
 ```txt
 mask-g-linear:on mask-g-radial:on mask-g-conic:on
-space-x-reverse:on space-y-reverse:on space-a-reverse:on space-c-reverse:on
+space-x-reverse:on space-y-reverse:on space-inline-reverse:on space-block-reverse:on
 ```
 
 Use `divide-x-width:1` / `divide-y-width:1` for 1px child dividers. The former

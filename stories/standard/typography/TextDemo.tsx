@@ -291,7 +291,7 @@ export function TextAlignLastDemo() {
         <p className={`text-align-last:left text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line stays at the left edge.</p>
       </DemoSection>
       <DemoSection label="text-align-last:center" note="Centers only the last line of the block.">
-        <p className={`text-align-last:center text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line is centered on its own.</p>
+        <p className={`text-align-last:center text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, but the last line is center-flex on its own.</p>
       </DemoSection>
       <DemoSection label="text-align-last:justify" note="Stretches even the last line to both edges.">
         <p className={`text-align-last:justify text-align:justify w:[240px] max-w:100% ${textFrameClassName}`}>This justified paragraph spreads its lines, and the last line is justified too.</p>

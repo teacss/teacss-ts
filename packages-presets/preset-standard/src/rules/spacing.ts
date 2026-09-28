@@ -12,8 +12,8 @@ type SpacingProperty = "padding" | "margin" | "inset";
 const spaceDirectionMap = {
   x: { directions: ["-left", "-right"], reverseProperty: "--T-space-x-reverse" },
   y: { directions: ["-top", "-bottom"], reverseProperty: "--T-space-y-reverse" },
-  a: { directions: ["-inline-start", "-inline-end"], reverseProperty: "--T-space-a-reverse" },
-  c: { directions: ["-block-start", "-block-end"], reverseProperty: "--T-space-c-reverse" },
+  inline: { directions: ["-inline-start", "-inline-end"], reverseProperty: "--T-space-inline-reverse" },
+  block: { directions: ["-block-start", "-block-end"], reverseProperty: "--T-space-block-reverse" },
 } as const;
 type SpaceAxis = keyof typeof spaceDirectionMap;
 
@@ -108,10 +108,10 @@ function resolveInsetValue(size: string, theme: Theme, direction: SpacingDirecti
 }
 
 export const spacing: Rule<Theme>[] = [
-  createSpacingRule(/^p(?:-(s|e|u|n|x|y|a|c|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "p:0", "p-(x|y|a|c|s|e|u|n|t|r|b|l):0", "p:<num>", "p-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"]),
-  createSpacingRule(/^m(?:-(s|e|u|n|x|y|a|c|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|a|c|s|e|u|n|t|r|b|l):auto", "m:0", "m-(x|y|a|c|s|e|u|n|t|r|b|l):0", "m:<num>", "m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"]),
-  createSpacingRule(/^i(?:-(s|e|u|n|x|y|a|c|t|r|b|l))?:(.+)$/, "inset", ["i:<multiplier>", "i-(x|y|a|c|s|e|u|n|t|r|b|l):<multiplier>", "i:<num>", "i-(x|y|a|c|s|e|u|n|t|r|b|l):<num>", "i:auto", "i-(x|y|a|c|s|e|u|n|t|r|b|l):auto"]),
+  createSpacingRule(/^p(?:-(s|e|u|n|x|y|inline|block|r|l|t|b))?:(.+)$/, "padding", ["p:<multiplier>", "p-(x|y|inline|block|s|e|u|n|t|r|b|l):<multiplier>", "p:0", "p-(x|y|inline|block|s|e|u|n|t|r|b|l):0", "p:<num>", "p-(x|y|inline|block|s|e|u|n|t|r|b|l):<num>"]),
+  createSpacingRule(/^m(?:-(s|e|u|n|x|y|inline|block|r|l|t|b))?:(.+)$/, "margin", ["m:<multiplier>", "m-(x|y|inline|block|s|e|u|n|t|r|b|l):<multiplier>", "m:auto", "m-(x|y|inline|block|s|e|u|n|t|r|b|l):auto", "m:0", "m-(x|y|inline|block|s|e|u|n|t|r|b|l):0", "m:<num>", "m-(x|y|inline|block|s|e|u|n|t|r|b|l):<num>"]),
+  createSpacingRule(/^i(?:-(s|e|u|n|x|y|inline|block|t|r|b|l))?:(.+)$/, "inset", ["i:<multiplier>", "i-(x|y|inline|block|s|e|u|n|t|r|b|l):<multiplier>", "i:<num>", "i-(x|y|inline|block|s|e|u|n|t|r|b|l):<num>", "i:auto", "i-(x|y|inline|block|s|e|u|n|t|r|b|l):auto"]),
 
-  [/^space-(x|y|a|c):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y|a|c):$spacing"] }],
-  [/^space-(x|y|a|c)-reverse:on$/, handlerSpaceReverse, { autocomplete: ["space-(x|y|a|c)-reverse:on"] }],
+  [/^space-(x|y|inline|block):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y|inline|block):$spacing"] }],
+  [/^space-(x|y|inline|block)-reverse:on$/, handlerSpaceReverse, { autocomplete: ["space-(x|y|inline|block)-reverse:on"] }],
 ];

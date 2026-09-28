@@ -33,7 +33,7 @@ for (const axis of ["x", "y", "t", "b", "l", "r"]) {
     }
   }
 }
-for (const prefix of ["space-x", "space-y", "space-a", "space-c", "space-x-reverse", "space-y-reverse", "space-a-reverse", "space-c-reverse", "mask-g-linear", "mask-g-radial", "mask-g-conic", "bg-image", "mask-image", "mask-composite", "bg-g", "border-g", "mask-g"]) prefixes.add(prefix);
+for (const prefix of ["space-x", "space-y", "space-a", "space-c", "space-x-reverse", "space-y-reverse", "space-inline-reverse", "space-block-reverse", "mask-g-linear", "mask-g-radial", "mask-g-conic", "bg-image", "mask-image", "mask-composite", "bg-g", "border-g", "mask-g"]) prefixes.add(prefix);
 prefixes.add("icon");
 const descriptors = [...prefixes].sort().map((prefix) => {
   const token = view(prefix);

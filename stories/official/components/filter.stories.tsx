@@ -58,7 +58,7 @@ const rows = [
     {
       caption: "focus guard — keyboard focus reveals every option",
       node: (
-        <div className="vstack gap:2">
+        <div className="stack-column gap:2">
           <fieldset className={GROUP}>
             <legend className="sr-only">Sort order</legend>
             <div className="filter">

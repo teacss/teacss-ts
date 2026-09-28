@@ -95,7 +95,7 @@ const rows = [
           <div className={`mockup-phone-camera ${CAMERA}`} />
           <div className={`mockup-phone-display ${SCREEN}`}>
             {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named phone screen must keep enlarged content keyboard-scrollable. */}
-            <section aria-label="Phone display content" className="vstack align-items:center justify-content:safe-center w:100% h:100% gap:2 p:5 scroll-y focus-ring focus-ring--inset rd:inherit" tabIndex={0}>
+            <section aria-label="Phone display content" className="stack-column align-items:center justify-content:safe-center w:100% h:100% gap:2 p:5 scroll-y focus-ring focus-ring--inset rd:inherit" tabIndex={0}>
               <p className="text-description font-weight:6x">Docked view</p>
               <p className="m:0 text-caption text-align:center text-color:neutral-900">The display clips to a 54px radius, concentric inside the 65px bezel.</p>
             </section>

@@ -71,7 +71,7 @@ const rows = [
     {
       caption: "avatar-image and avatar-fallback follow the root: default round, rd:0 square, and rd:4x rounded corners.",
       node: (
-        <div className="hstack flex-wrap:wrap gap:3">
+        <div className="stack-row flex-wrap:wrap gap:3">
           <span className="avatar" role="img" aria-label="Round image">
             <img alt="" className="avatar-image" src={portraitDataUri(210)} />
           </span>
@@ -161,7 +161,7 @@ const rows = [
     {
       caption: "flex-shrink:0 — The avatar keeps its circle; the complete identity wraps onto a new row when space is tight.",
       node: (
-        <div className="hstack flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
+        <div className="stack-row flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
           <span className="avatar">
             <img alt="" src={portraitDataUri(150)} />
           </span>

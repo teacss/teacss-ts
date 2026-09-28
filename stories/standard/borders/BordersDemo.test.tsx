@@ -5,11 +5,11 @@ import {
   BorderColorDemo,
   BorderDemo,
   BorderImageOutsetDemo,
+  BorderImageRepeatDemo,
   BorderImageSliceDemo,
   BorderImageSourceDemo,
   BorderImageWidthDemo,
   BorderRadiusDemo,
-  BorderRepeatDemo,
   BorderStyleDemo,
   BorderWidthDemo,
   CornerDemo,
@@ -45,17 +45,17 @@ describe("border story presentation", () => {
     const sliceHtml = renderDemo(BorderImageSliceDemo);
     const widthHtml = renderDemo(BorderImageWidthDemo);
     const outsetHtml = renderDemo(BorderImageOutsetDemo);
-    const repeatHtml = renderDemo(BorderRepeatDemo);
+    const repeatHtml = renderDemo(BorderImageRepeatDemo);
 
     expect(countOccurrences(sourceHtml, 'data-border-image-source-box=""')).toEqual(2);
     expect(countOccurrences(sliceHtml, 'data-border-image-slice-box=""')).toEqual(2);
     expect(countOccurrences(widthHtml, 'data-border-image-width-box=""')).toEqual(2);
     expect(countOccurrences(outsetHtml, 'data-border-image-outset-box=""')).toEqual(2);
-    expect(countOccurrences(repeatHtml, 'data-border-repeat-fixture="discrete-nine-slice"')).toEqual(4);
+    expect(countOccurrences(repeatHtml, 'data-border-image-repeat-fixture="discrete-nine-slice"')).toEqual(4);
     expect(repeatHtml.includes("data:image/svg+xml")).toEqual(true);
     expect(repeatHtml.includes("repeating-linear-gradient")).toEqual(false);
-    expect(repeatHtml.includes("border-repeat:stretch")).toEqual(true);
-    expect(repeatHtml.includes("border-repeat:space")).toEqual(true);
+    expect(repeatHtml.includes("border-image-repeat:stretch")).toEqual(true);
+    expect(repeatHtml.includes("border-image-repeat:space")).toEqual(true);
     expect(countOccurrences(sliceHtml, 'data-dynamic-asset-style=""')).toEqual(2);
     expect(`${sourceHtml}${widthHtml}${outsetHtml}`.includes(" style=")).toEqual(false);
     expect(`${sourceHtml}${sliceHtml}${widthHtml}${outsetHtml}`.includes("data-dynamic-geometry-style")).toEqual(false);
@@ -75,7 +75,7 @@ describe("border story presentation", () => {
     expect(colorHtml.includes("border-width:4 border-style:solid border-color:$line|#0f766e")).toEqual(true);
     expect(colorHtml.includes("border-color:blue-500/50")).toEqual(true);
     expect(colorHtml.includes("border-t-color:pink-500")).toEqual(true);
-    expect(colorHtml.includes("border-a-color:teal-500")).toEqual(true);
+    expect(colorHtml.includes("border-inline-color:teal-500")).toEqual(true);
   });
 
   it("shows canonical directional color forms without repeating the palette", () => {

@@ -30,7 +30,7 @@ const fourColumnSamplesClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))
 const containedSamplesClassName = "min-w:0 max-w:100%";
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
 const spaceThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const spaceSupportedFormValues = ["$value", "[2px]", "space-x-reverse:on", "space-y-reverse:on", "space-a-reverse:on", "space-c-reverse:on"] as const;
+const spaceSupportedFormValues = ["$value", "[2px]", "space-x-reverse:on", "space-y-reverse:on", "space-inline-reverse:on", "space-block-reverse:on"] as const;
 const paddingThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const marginThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const marginNumericScaleValues = ["0", "0.5", "1/2", "10"] as const;
@@ -61,8 +61,8 @@ const physicalPaddingGroups = [
 const axisPaddingGroups = [
   { title: "p-x", prefix: "p-x" },
   { title: "p-y", prefix: "p-y" },
-  { title: "p-a", prefix: "p-a" },
-  { title: "p-c", prefix: "p-c" },
+  { title: "p-inline", prefix: "p-inline" },
+  { title: "p-block", prefix: "p-block" },
 ] as const;
 const logicalInlinePaddingGroups = [
   { title: "p-s", prefix: "p-s", property: "padding-inline-start" },
@@ -123,8 +123,8 @@ function spaceValueCss(value: (typeof spaceThemeScaleValues)[number] | "$value" 
 const spaceAxisProperties = {
   x: ["margin-left", "margin-right"],
   y: ["margin-top", "margin-bottom"],
-  a: ["margin-inline-start", "margin-inline-end"],
-  c: ["margin-block-start", "margin-block-end"],
+  inline: ["margin-inline-start", "margin-inline-end"],
+  block: ["margin-block-start", "margin-block-end"],
 } as const;
 
 type SpaceAxis = keyof typeof spaceAxisProperties;
@@ -167,26 +167,26 @@ const spaceYGroups: RuleTokenGroup[] = [
   },
 ];
 
-const spaceAGroups: RuleTokenGroup[] = [
+const spaceInlineGroups: RuleTokenGroup[] = [
   {
-    title: "space-a",
+    title: "space-inline",
     rows: [
-      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-a:${value}`, css: spaceCss("a", value) })),
-      { className: "space-a:$value", css: spaceCss("a", "$value") },
-      { className: "space-a:[2px]", css: spaceCss("a", "[2px]") },
-      { className: "space-a-reverse:on", css: "--T-space-a-reverse:1;" },
+      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-inline:${value}`, css: spaceCss("inline", value) })),
+      { className: "space-inline:$value", css: spaceCss("inline", "$value") },
+      { className: "space-inline:[2px]", css: spaceCss("inline", "[2px]") },
+      { className: "space-inline-reverse:on", css: "--T-space-inline-reverse:1;" },
     ],
   },
 ];
 
-const spaceCGroups: RuleTokenGroup[] = [
+const spaceBlockGroups: RuleTokenGroup[] = [
   {
-    title: "space-c",
+    title: "space-block",
     rows: [
-      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-c:${value}`, css: spaceCss("c", value) })),
-      { className: "space-c:$value", css: spaceCss("c", "$value") },
-      { className: "space-c:[2px]", css: spaceCss("c", "[2px]") },
-      { className: "space-c-reverse:on", css: "--T-space-c-reverse:1;" },
+      ...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-block:${value}`, css: spaceCss("block", value) })),
+      { className: "space-block:$value", css: spaceCss("block", "$value") },
+      { className: "space-block:[2px]", css: spaceCss("block", "[2px]") },
+      { className: "space-block-reverse:on", css: "--T-space-block-reverse:1;" },
     ],
   },
 ];
@@ -346,7 +346,7 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
   {
     title: "Axis shorthands",
-    note: "i-x:* writes physical left and right offsets. i-y:* writes physical top and bottom offsets. i-a:* and i-c:* write logical inline and block offsets.",
+    note: "i-x:* writes physical left and right offsets. i-y:* writes physical top and bottom offsets. i-inline:* and i-block:* write logical inline and block offsets.",
     samples: [
       {
         key: "inset-axis",
@@ -354,8 +354,8 @@ const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
           <div className={insetSamplesClassName}>
             <InsetBoxSample className="i-x:4x" label="i-x:4x" targetClassName="i-t:[34px] h:[30px]" />
             <InsetBoxSample className="i-y:4x" label="i-y:4x" targetClassName="i-l:[64px] w:[94px]" />
-            <InsetBoxSample className="i-a:4x" label="i-a:4x" targetClassName="i-t:[34px] h:[30px]" />
-            <InsetBoxSample className="i-c:4x" label="i-c:4x" targetClassName="i-l:[64px] w:[94px]" />
+            <InsetBoxSample className="i-inline:4x" label="i-inline:4x" targetClassName="i-t:[34px] h:[30px]" />
+            <InsetBoxSample className="i-block:4x" label="i-block:4x" targetClassName="i-l:[64px] w:[94px]" />
           </div>
         ),
       },
@@ -438,7 +438,7 @@ export function InsetDemo() {
       title="inset"
       intro="Offsets positioned elements with the spacing axis model: all edges, physical pairs, logical axes, logical edges, or physical edges."
       property="inset"
-      label="i: / i-x: / i-y: / i-a: / i-c: / i-s: / i-e: / i-u: / i-n: / i-t: / i-r: / i-b: / i-l:"
+      label="i: / i-x: / i-y: / i-inline: / i-block: / i-s: / i-e: / i-u: / i-n: / i-t: / i-r: / i-b: / i-l:"
       note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; i-x/i-y are physical pairs, i-a/i-c are logical axes, i-s/i-e/i-u/i-n are logical edges, and i-t/i-r/i-b/i-l are physical edges."
       exampleGroups={insetExampleGroups}
       extraReferenceRows={insetExtraReferenceRows}
@@ -459,12 +459,12 @@ function PaddingExamplesSection() {
     ),
     spacingExample(
       "Axis pairs",
-      "p-x:* targets physical left and right. p-y:* targets physical top and bottom. p-a:* and p-c:* target logical inline and block axes.",
+      "p-x:* targets physical left and right. p-y:* targets physical top and bottom. p-inline:* and p-block:* target logical inline and block axes.",
       <>
         <PaddingSample className="p-x:4x" id="axis-inline" />
         <PaddingSample className="p-y:4x" id="axis-block" />
-        <PaddingSample className="p-a:4x" id="axis-logical-inline" />
-        <PaddingSample className="p-c:4x" id="axis-logical-block" />
+        <PaddingSample className="p-inline:4x" id="axis-logical-inline" />
+        <PaddingSample className="p-block:4x" id="axis-logical-block" />
       </>,
       "four",
     ),
@@ -602,12 +602,12 @@ function MarginExamplesSection() {
         ),
         spacingExample(
           "Axis pairs",
-          "m-x:* targets physical left and right. m-y:* targets physical top and bottom. m-a:* and m-c:* target logical inline and block axes.",
+          "m-x:* targets physical left and right. m-y:* targets physical top and bottom. m-inline:* and m-block:* target logical inline and block axes.",
           <>
             <MarginSample className="m-x:auto" id="axis-inline-auto" targetClassName="w:[120px]" />
             <MarginSample className="m-y:6x" id="axis-block" />
-            <MarginSample className="m-a:auto" id="axis-logical-inline-auto" targetClassName="w:[120px]" />
-            <MarginSample className="m-c:6x" id="axis-logical-block" />
+            <MarginSample className="m-inline:auto" id="axis-logical-inline-auto" targetClassName="w:[120px]" />
+            <MarginSample className="m-block:6x" id="axis-logical-block" />
           </>,
           "four",
         ),
@@ -858,12 +858,12 @@ const marginAxisGroups: RuleTokenGroup[] = [
     rows: remapMarginPairRows("m-y", ["margin-top", "margin-bottom"]),
   },
   {
-    title: "m-a",
-    rows: remapMarginRows("m-a", "margin-inline"),
+    title: "m-inline",
+    rows: remapMarginRows("m-inline", "margin-inline"),
   },
   {
-    title: "m-c",
-    rows: remapMarginRows("m-c", "margin-block"),
+    title: "m-block",
+    rows: remapMarginRows("m-block", "margin-block"),
   },
 ];
 const marginPhysicalGroups = marginClassGroups(physicalMarginGroups);
@@ -911,12 +911,12 @@ function SpaceTokenReference() {
     {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
-      rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0], spaceAGroups[0], spaceCGroups[0]], spaceThemeScaleValues)),
+      rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0], spaceInlineGroups[0], spaceBlockGroups[0]], spaceThemeScaleValues)),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0], spaceAGroups[0], spaceCGroups[0]], spaceSupportedFormValues)),
+      rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0], spaceInlineGroups[0], spaceBlockGroups[0]], spaceSupportedFormValues)),
     },
   ];
 
@@ -927,7 +927,7 @@ export function PaddingDemo() {
   return (
     <DemoCanvasWithReference
       title="padding"
-      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for physical pairs, `p-a:*` / `p-c:*` for logical axes, `p-s:*` / `p-e:*` / `p-u:*` / `p-n:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
+      intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, `p-x:*` / `p-y:*` for physical pairs, `p-inline:*` / `p-block:*` for logical axes, `p-s:*` / `p-e:*` / `p-u:*` / `p-n:*` for logical edges, and `p-t:*` / `p-r:*` / `p-b:*` / `p-l:*` for physical edges. CSS padding cannot be negative; use margin for outside spacing."
       examplesNote="Each example focuses on one padding authoring form: all sides, physical pairs, logical axes, physical edges, logical edges, and supported value forms."
       reference={<PaddingTokenReference />}
       referenceNote={paddingReferenceNote}
@@ -941,7 +941,7 @@ export function MarginDemo() {
   return (
     <DemoCanvasWithReference
       title="margin"
-      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for physical pairs, `m-a:*` / `m-c:*` for logical axes, `m-s:*` / `m-e:*` / `m-u:*` / `m-n:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
+      intro="Margin creates outside space around an element. Use `m:*` for all sides, `m-x:*` / `m-y:*` for physical pairs, `m-inline:*` / `m-block:*` for logical axes, `m-s:*` / `m-e:*` / `m-u:*` / `m-n:*` for logical edges, and `m-t:*` / `m-r:*` / `m-b:*` / `m-l:*` for physical edges. Margin also supports `auto` and negative values on the value side."
       examplesNote="Each example focuses on one margin authoring form: all sides, physical pairs, logical axes, physical edges, logical edges, and supported value forms."
       reference={<MarginTokenReference />}
       referenceNote={marginReferenceNote}
@@ -977,7 +977,7 @@ export function SpaceDemo() {
   return (
     <DemoCanvasWithReference
       title="space"
-      intro="Spacing inserted between children via physical `space-x:` / `space-y:` pairs or logical `space-a:` / `space-c:` axes."
+      intro="Spacing inserted between children via physical `space-x:` / `space-y:` pairs or logical `space-inline:` / `space-block:` axes."
       examplesNote="Each example shows one child-spacing axis, including the reverse form used with reversed flex directions."
       reference={<SpaceTokenReference />}
       referenceNote={spaceReferenceNote}
@@ -1004,19 +1004,19 @@ export function SpaceDemo() {
             </div>,
           ),
           spacingExample(
-            "space-a:",
+            "space-inline:",
             "Logical inline-axis spacing follows writing mode. The vertical-rl reverse sample turns the inline axis vertical, rather than repeating the physical x-axis example.",
             <div className={childSpacingSamplesClassName}>
-              <ChildSpacingSample className="space-a:2x" layoutClassName="d:flex" />
-              <ChildSpacingSample className="space-a:4x space-a-reverse:on" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:row-reverse min-h:[150px]" />
+              <ChildSpacingSample className="space-inline:2x" layoutClassName="d:flex" />
+              <ChildSpacingSample className="space-inline:4x space-inline-reverse:on" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:row-reverse min-h:[150px]" />
             </div>,
           ),
           spacingExample(
-            "space-c:",
+            "space-block:",
             "Logical block-axis spacing follows writing mode. The vertical-rl reverse sample moves the block axis horizontally and keeps spacing between reversed siblings.",
             <div className={childSpacingSamplesClassName}>
-              <ChildSpacingSample className="space-c:2x" />
-              <ChildSpacingSample className="space-c:4x space-c-reverse:on" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:column-reverse min-h:[112px]" />
+              <ChildSpacingSample className="space-block:2x" />
+              <ChildSpacingSample className="space-block:4x space-block-reverse:on" layoutClassName="writing-mode:vertical-rl d:flex flex-direction:column-reverse min-h:[112px]" />
             </div>,
           ),
         ]}

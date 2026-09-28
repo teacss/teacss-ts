@@ -100,7 +100,7 @@ const rows = [
     {
       caption: "field-row + checkbox — flex-shrink:0 keeps the box square next to a label long enough to wrap, and vertical-align:middle is what lines it up when the row is not a flex container",
       node: (
-        <div className="vstack gap:2 w:[20rem] max-w:100%">
+        <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <label className={`field-row ${tone.text}`}>
             <input className={`checkbox ${tone.inputBare} ${TICK}`} defaultChecked type="checkbox" />
             Email me about releases

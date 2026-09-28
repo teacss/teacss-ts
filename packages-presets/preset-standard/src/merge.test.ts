@@ -23,7 +23,7 @@ describe("fixed Standard merge policy", () => {
   });
 
   it("keeps authoring footprints stable and rejects lookalike prefixes", () => {
-    expect(descriptors.has("hstack")).toEqual(false);
+    expect(descriptors.has("stack-row")).toEqual(false);
     expect(descriptors.get("space-x")?.atoms).toEqual(["@teacss/preset-standard:space:x:value"]);
     expect(descriptors.get("translate")?.atoms).toEqual(["@teacss/preset-standard:translate:x", "@teacss/preset-standard:translate:y", "@teacss/preset-standard:translate:z"]);
     expect(descriptors.has("transition-all")).toEqual(false);

@@ -36,8 +36,8 @@ describe("directional border shorthands accept only bracketed, variable, or glob
   assertRule("border-r:[1px_dashed]", ".border-r\\:\\[1px_dashed\\]{border-right:1px dashed;}");
   assertRule("border-x:$x", ".border-x\\:\\$x{border-left:var(--x);border-right:var(--x);}");
   assertRule("border-y:inherit", ".border-y\\:inherit{border-top:inherit;border-bottom:inherit;}");
-  assertRule("border-a:$x", ".border-a\\:\\$x{border-inline:var(--x);}");
-  assertRule("border-c:inherit", ".border-c\\:inherit{border-block:inherit;}");
+  assertRule("border-inline:$x", ".border-inline\\:\\$x{border-inline:var(--x);}");
+  assertRule("border-block:inherit", ".border-block\\:inherit{border-block:inherit;}");
   assertRule("border-s:[2px]", ".border-s\\:\\[2px\\]{border-inline-start:2px;}");
   assertRule("border-e:$x", ".border-e\\:\\$x{border-inline-end:var(--x);}");
   assertRule("border-u:[2px]", ".border-u\\:\\[2px\\]{border-block-start:2px;}");
@@ -51,8 +51,8 @@ describe("directional border shorthands accept only bracketed, variable, or glob
   assertMerge(["border-l-color:red-800", "border-x:$x"], "border-x:$x");
   assertMerge(["border-y:inherit!", "border-t-style:dashed"], "border-y:inherit!");
   assertMerge(["border-t-style:dashed@hover", "border-y:inherit@hover"], "border-y:inherit@hover");
-  assertMerge(["border-a:$x", "border-e-color:red-800"], "border-a:$x border-e-color:red-800");
-  assertMerge(["border-e-color:red-800", "border-a:$x"], "border-a:$x");
+  assertMerge(["border-inline:$x", "border-e-color:red-800"], "border-inline:$x border-e-color:red-800");
+  assertMerge(["border-e-color:red-800", "border-inline:$x"], "border-inline:$x");
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
@@ -80,8 +80,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-l-width:$x", ".border-l-width\\:\\$x{border-left-width:var(--x);}");
   assertRule("border-x-width:[2px]", ".border-x-width\\:\\[2px\\]{border-left-width:2px;border-right-width:2px;}");
   assertRule("border-y-width:[2px]", ".border-y-width\\:\\[2px\\]{border-top-width:2px;border-bottom-width:2px;}");
-  assertRule("border-a-width:[2px]", ".border-a-width\\:\\[2px\\]{border-inline-width:2px;}");
-  assertRule("border-c-width:[2px]", ".border-c-width\\:\\[2px\\]{border-block-width:2px;}");
+  assertRule("border-inline-width:[2px]", ".border-inline-width\\:\\[2px\\]{border-inline-width:2px;}");
+  assertRule("border-block-width:[2px]", ".border-block-width\\:\\[2px\\]{border-block-width:2px;}");
   assertRule("border-s-width:1x", ".border-s-width\\:1x{border-inline-start-width:var(--spacing-1x);}");
   assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;}");
   assertRule("border-u-width:$x", ".border-u-width\\:\\$x{border-block-start-width:var(--x);}");
@@ -106,8 +106,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-l-width:2", "border-x-width:1"], "border-x-width:1");
   assertMerge(["border-y-width:1", "border-t-width:2"], "border-y-width:1 border-t-width:2");
   assertMerge(["border-t-width:2", "border-y-width:1"], "border-y-width:1");
-  assertMerge(["border-a-width:1", "border-s-width:2"], "border-a-width:1 border-s-width:2");
-  assertMerge(["border-s-width:2", "border-a-width:1"], "border-a-width:1");
+  assertMerge(["border-inline-width:1", "border-s-width:2"], "border-inline-width:1 border-s-width:2");
+  assertMerge(["border-s-width:2", "border-inline-width:1"], "border-inline-width:1");
   assertMerge(["border-width:1", "border-width:2"], "border-width:2");
   assertMerge(["border-width:1", "border-width:[calc(1px_+_2px)]"], "border-width:[calc(1px_+_2px)]");
   assertMerge(["border-width:1!", "border-t-width:2"], "border-width:1!");
@@ -121,8 +121,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-t-style:dashed", "border-style:solid"], "border-style:solid");
   assertMerge(["border-style:solid", "border-u-style:dashed"], "border-style:solid border-u-style:dashed");
   assertMerge(["border-u-style:dashed", "border-style:solid"], "border-style:solid");
-  assertMerge(["border-a-style:solid", "border-e-style:dashed"], "border-a-style:solid border-e-style:dashed");
-  assertMerge(["border-e-style:dashed", "border-a-style:solid"], "border-a-style:solid");
+  assertMerge(["border-inline-style:solid", "border-e-style:dashed"], "border-inline-style:solid border-e-style:dashed");
+  assertMerge(["border-e-style:dashed", "border-inline-style:solid"], "border-inline-style:solid");
   assertMerge(["border-style:solid", "border-style:dashed"], "border-style:dashed");
   assertMerge(["border-style:solid!", "border-t-style:dashed"], "border-style:solid!");
   assertMerge(["border-t-style:dashed@hover", "border-style:solid@hover"], "border-style:solid@hover");
@@ -133,8 +133,8 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertMerge(["border-t-color:blue-800", "border-color:red-800"], "border-color:red-800");
   assertMerge(["border-color:red-800", "border-u-color:blue-800"], "border-color:red-800 border-u-color:blue-800");
   assertMerge(["border-u-color:blue-800", "border-color:red-800"], "border-color:red-800");
-  assertMerge(["border-a-color:red-800", "border-e-color:blue-800"], "border-a-color:red-800 border-e-color:blue-800");
-  assertMerge(["border-e-color:blue-800", "border-a-color:red-800"], "border-a-color:red-800");
+  assertMerge(["border-inline-color:red-800", "border-e-color:blue-800"], "border-inline-color:red-800 border-e-color:blue-800");
+  assertMerge(["border-e-color:blue-800", "border-inline-color:red-800"], "border-inline-color:red-800");
   assertMerge(["border-color:red-800", "border-color:blue-800"], "border-color:blue-800");
   assertMerge(["border-color:red-800", "border-color:[#abc]/30"], "border-color:[#abc]/30");
   assertMerge(["border-color:red-800!", "border-t-color:blue-800"], "border-color:red-800!");
@@ -150,9 +150,9 @@ describe("border-color (full + directional, full color grammar)", () => {
   assertRule("border-color:red-800/50", ".border-color\\:red-800\\/50{border-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-left-color:blue;border-right-color:blue;}");
-  assertRule("border-a-color:blue", ".border-a-color\\:blue{border-inline-color:blue;}");
+  assertRule("border-inline-color:blue", ".border-inline-color\\:blue{border-inline-color:blue;}");
   assertRule("border-y-color:blue", ".border-y-color\\:blue{border-top-color:blue;border-bottom-color:blue;}");
-  assertRule("border-c-color:blue", ".border-c-color\\:blue{border-block-color:blue;}");
+  assertRule("border-block-color:blue", ".border-block-color\\:blue{border-block-color:blue;}");
   assertRule("border-s-color:blue", ".border-s-color\\:blue{border-inline-start-color:blue;}");
   assertRule("border-e-color:blue", ".border-e-color\\:blue{border-inline-end-color:blue;}");
   assertRule("border-u-color:blue", ".border-u-color\\:blue{border-block-start-color:blue;}");
@@ -202,7 +202,7 @@ describe("border-style", () => {
   assertRule("border-x-style:inherit", ".border-x-style\\:inherit{border-left-style:inherit;border-right-style:inherit;}");
   assertRule(["border-x-style:inherit", "border-r-style:initial"], ".border-x-style\\:inherit{border-left-style:inherit;border-right-style:inherit;}.border-r-style\\:initial{border-right-style:initial;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-left-style:var(--x);border-right-style:var(--x);}");
-  assertRule("border-a-style:$x", ".border-a-style\\:\\$x{border-inline-style:var(--x);}");
+  assertRule("border-inline-style:$x", ".border-inline-style\\:\\$x{border-inline-style:var(--x);}");
 });
 
 describe("border-radius (rd family)", () => {
@@ -361,11 +361,14 @@ describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
   assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
 });
 
-const DIVIDE_COMPOSITION = "border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);";
+const DIVIDE_X = "border-right-width:var(--T-divide-x-width);border-right-style:var(--T-divide-style);border-right-color:var(--T-divide-color, currentColor);";
+const DIVIDE_Y = "border-bottom-width:var(--T-divide-y-width);border-bottom-style:var(--T-divide-style);border-bottom-color:var(--T-divide-color, currentColor);";
+const DIVIDE_INLINE = "border-inline-end-width:var(--T-divide-inline-width);border-inline-end-style:var(--T-divide-inline-style, var(--T-divide-style));border-inline-end-color:var(--T-divide-inline-color, var(--T-divide-color, currentColor));";
+const DIVIDE_BLOCK = "border-block-end-width:var(--T-divide-block-width);border-block-end-style:var(--T-divide-block-style, var(--T-divide-style));border-block-end-color:var(--T-divide-block-color, var(--T-divide-color, currentColor));";
 
 describe("explicit 1px divide widths replace retired bare activators", () => {
-  assertRule("divide-x-width:1", `:where(.divide-x-width\\:1>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-y-width:1", `:where(.divide-y-width\\:1>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-x-width:1", `:where(.divide-x-width\\:1>:not(:last-child)){--T-divide-x-width:1px;${DIVIDE_X}}`);
+  assertRule("divide-y-width:1", `:where(.divide-y-width\\:1>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_Y}}`);
   assertRule("divide-x:2", "");
 
   assertMerge(["divide-x-width:1", "divide-x-width:2"], "divide-x-width:2");
@@ -379,18 +382,18 @@ describe("explicit 1px divide widths replace retired bare activators", () => {
 
 describe("divide escapes: composable axis width + shared color / style", () => {
   assertRule("divide-x-width:px", "");
-  assertRule("divide-x-width:2", `:where(.divide-x-width\\:2>:not(:last-child)){--T-divide-x-width:2px;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-x-width:[3px]", `:where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){--T-divide-x-width:3px;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-x-width:$x", `:where(.divide-x-width\\:\\$x>:not(:last-child)){--T-divide-x-width:var(--x);${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-y-width:1", `:where(.divide-y-width\\:1>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-x-width:0", `:where(.divide-x-width\\:0>:not(:last-child)){--T-divide-x-width:0px;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-color:red-800", `:where(.divide-color\\:red-800>:not(:last-child)){--T-divide-color:var(--color-red-800);${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-color:current", `:where(.divide-color\\:current>:not(:last-child)){--T-divide-color:currentColor;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-color:$x", `:where(.divide-color\\:\\$x>:not(:last-child)){--T-divide-color:var(--x);${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-style:dashed", `:where(.divide-style\\:dashed>:not(:last-child)){--T-divide-style:dashed;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-style:dotted", `:where(.divide-style\\:dotted>:not(:last-child)){--T-divide-style:dotted;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-style:[wavy]", `:where(.divide-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-style:wavy;${DIVIDE_COMPOSITION}}`);
-  assertRule("divide-style:$style", `:where(.divide-style\\:\\$style>:not(:last-child)){--T-divide-style:var(--style);${DIVIDE_COMPOSITION}}`);
+  assertRule("divide-x-width:2", `:where(.divide-x-width\\:2>:not(:last-child)){--T-divide-x-width:2px;${DIVIDE_X}}`);
+  assertRule("divide-x-width:[3px]", `:where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){--T-divide-x-width:3px;${DIVIDE_X}}`);
+  assertRule("divide-x-width:$x", `:where(.divide-x-width\\:\\$x>:not(:last-child)){--T-divide-x-width:var(--x);${DIVIDE_X}}`);
+  assertRule("divide-y-width:1", `:where(.divide-y-width\\:1>:not(:last-child)){--T-divide-y-width:1px;${DIVIDE_Y}}`);
+  assertRule("divide-x-width:0", `:where(.divide-x-width\\:0>:not(:last-child)){--T-divide-x-width:0px;${DIVIDE_X}}`);
+  assertRule("divide-color:red-800", `:where(.divide-color\\:red-800>:not(:last-child)){--T-divide-color:var(--color-red-800);}`);
+  assertRule("divide-color:current", `:where(.divide-color\\:current>:not(:last-child)){--T-divide-color:currentColor;}`);
+  assertRule("divide-color:$x", `:where(.divide-color\\:\\$x>:not(:last-child)){--T-divide-color:var(--x);}`);
+  assertRule("divide-style:dashed", `:where(.divide-style\\:dashed>:not(:last-child)){--T-divide-style:dashed;}`);
+  assertRule("divide-style:dotted", `:where(.divide-style\\:dotted>:not(:last-child)){--T-divide-style:dotted;}`);
+  assertRule("divide-style:[wavy]", `:where(.divide-style\\:\\[wavy\\]>:not(:last-child)){--T-divide-style:wavy;}`);
+  assertRule("divide-style:$style", `:where(.divide-style\\:\\$style>:not(:last-child)){--T-divide-style:var(--style);}`);
   // Slot prefixes reject CSS-wide values.
   assertRule("divide-style:inherit", "");
 
@@ -400,6 +403,22 @@ describe("divide escapes: composable axis width + shared color / style", () => {
   assertMerge(["divide-x-width:1!", "divide-x-width:2"], "divide-x-width:1!");
   assertMerge(["divide-y-width:1@hover", "divide-y-width:2"], "divide-y-width:1@hover divide-y-width:2");
   assertMerge(["divide-y-width:1@hover", "divide-y-width:2@hover"], "divide-y-width:2@hover");
+});
+
+describe("logical dividers and isolated axis settings", () => {
+  assertRule("divide-inline-width:1", `:where(.divide-inline-width\\:1>:not(:last-child)){--T-divide-inline-width:1px;${DIVIDE_INLINE}}`);
+  assertRule("divide-block-width:2", `:where(.divide-block-width\\:2>:not(:last-child)){--T-divide-block-width:2px;${DIVIDE_BLOCK}}`);
+  assertRule("divide-inline-width:0", `:where(.divide-inline-width\\:0>:not(:last-child)){--T-divide-inline-width:0px;${DIVIDE_INLINE}}`);
+  assertRule("divide-inline-color:primary-500", ":where(.divide-inline-color\\:primary-500>:not(:last-child)){--T-divide-inline-color:var(--color-primary-500);}");
+  assertRule("divide-block-color:neutral-500", ":where(.divide-block-color\\:neutral-500>:not(:last-child)){--T-divide-block-color:var(--color-neutral-500);}");
+  assertRule("divide-inline-style:dashed", ":where(.divide-inline-style\\:dashed>:not(:last-child)){--T-divide-inline-style:dashed;}");
+  assertRule("divide-block-style:dotted", ":where(.divide-block-style\\:dotted>:not(:last-child)){--T-divide-block-style:dotted;}");
+  assertRule("divide-inline-width:-1", "");
+  assertRule("divide-inline-color:bogus", "");
+  assertMerge(["divide-inline-color:primary-400", "divide-inline-color:primary-500"], "divide-inline-color:primary-500");
+  assertMerge(["divide-inline-color:primary-500", "divide-color:neutral-500!"], "divide-inline-color:primary-500 divide-color:neutral-500!");
+  assertMerge(["divide-inline-style:dashed", "divide-block-style:dotted"], "divide-inline-style:dashed divide-block-style:dotted");
+  assertMerge(["divide-inline-width:1", "divide-block-width:1"], "divide-inline-width:1 divide-block-width:1");
 });
 
 describe("border-image (source / slice / width / outset / repeat + shorthand)", () => {
@@ -419,29 +438,29 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-image-outset:[2_4px]", ".border-image-outset\\:\\[2_4px\\]{border-image-outset:2 4px;}");
   assertRule("border-image-outset:[10%]", "");
   assertRule("border-image-outset:[-2]", "");
-  assertRule("border-repeat:round", ".border-repeat\\:round{border-image-repeat:round;}");
-  assertRule("border-repeat:stretch", ".border-repeat\\:stretch{border-image-repeat:stretch;}");
-  assertRule("border-repeat:space", ".border-repeat\\:space{border-image-repeat:space;}");
-  assertRule("border-repeat:[stretch_round]", ".border-repeat\\:\\[stretch_round\\]{border-image-repeat:stretch round;}");
-  assertRule("border-repeat:[inherit]", ".border-repeat\\:\\[inherit\\]{border-image-repeat:inherit;}");
-  assertRule("border-repeat:[inherit_round]", ".border-repeat\\:\\[inherit_round\\]{border-image-repeat:inherit round;}");
-  assertRule("border-repeat:[stretch_round_space]", "");
-  assertRule("border-repeat:[stretch_foo]", ".border-repeat\\:\\[stretch_foo\\]{border-image-repeat:stretch foo;}");
-  assertRule("border-repeat:$x", ".border-repeat\\:\\$x{border-image-repeat:var(--x);}");
-  assertRule("border-repeat:inherit", ".border-repeat\\:inherit{border-image-repeat:inherit;}");
-  assertRule("border-repeat:foo", "");
-  assertRule("border-image-repeat:round", "");
+  assertRule("border-image-repeat:round", ".border-image-repeat\\:round{border-image-repeat:round;}");
+  assertRule("border-image-repeat:stretch", ".border-image-repeat\\:stretch{border-image-repeat:stretch;}");
+  assertRule("border-image-repeat:space", ".border-image-repeat\\:space{border-image-repeat:space;}");
+  assertRule("border-image-repeat:[stretch_round]", ".border-image-repeat\\:\\[stretch_round\\]{border-image-repeat:stretch round;}");
+  assertRule("border-image-repeat:[inherit]", ".border-image-repeat\\:\\[inherit\\]{border-image-repeat:inherit;}");
+  assertRule("border-image-repeat:[inherit_round]", ".border-image-repeat\\:\\[inherit_round\\]{border-image-repeat:inherit round;}");
+  assertRule("border-image-repeat:[stretch_round_space]", "");
+  assertRule("border-image-repeat:[stretch_foo]", ".border-image-repeat\\:\\[stretch_foo\\]{border-image-repeat:stretch foo;}");
+  assertRule("border-image-repeat:$x", ".border-image-repeat\\:\\$x{border-image-repeat:var(--x);}");
+  assertRule("border-image-repeat:inherit", ".border-image-repeat\\:inherit{border-image-repeat:inherit;}");
+  assertRule("border-image-repeat:foo", "");
+  assertRule("border-repeat:round", "");
   assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
 
   assertMerge(["border-image:[url(border.png)_30]", "border-image-source:none"], "border-image:[url(border.png)_30] border-image-source:none");
   assertMerge(["border-image-source:none", "border-image:[url(border.png)_30]"], "border-image:[url(border.png)_30]");
   assertMerge(["border-image:[url(border.png)_30]", "border-image-slice:30"], "border-image:[url(border.png)_30] border-image-slice:30");
   assertMerge(["border-image-slice:30", "border-image:[url(border.png)_30]"], "border-image:[url(border.png)_30]");
-  assertMerge(["border-image:[url(border.png)_30]", "border-repeat:round"], "border-image:[url(border.png)_30] border-repeat:round");
-  assertMerge(["border-repeat:round", "border-image:[url(border.png)_30]"], "border-image:[url(border.png)_30]");
+  assertMerge(["border-image:[url(border.png)_30]", "border-image-repeat:round"], "border-image:[url(border.png)_30] border-image-repeat:round");
+  assertMerge(["border-image-repeat:round", "border-image:[url(border.png)_30]"], "border-image:[url(border.png)_30]");
   assertMerge(["border-image:[url(a.png)_20]", "border-image:[url(b.png)_30]"], "border-image:[url(b.png)_30]");
   assertMerge(["border-image-source:none", "border-image-source:[url(b.png)]"], "border-image-source:[url(b.png)]");
-  assertMerge(["border-repeat:round", "border-repeat:stretch"], "border-repeat:stretch");
-  assertMerge(["border-image:[url(border.png)_30]!", "border-repeat:round"], "border-image:[url(border.png)_30]!");
-  assertMerge(["border-repeat:round@hover", "border-image:[url(border.png)_30]@hover"], "border-image:[url(border.png)_30]@hover");
+  assertMerge(["border-image-repeat:round", "border-image-repeat:stretch"], "border-image-repeat:stretch");
+  assertMerge(["border-image:[url(border.png)_30]!", "border-image-repeat:round"], "border-image:[url(border.png)_30]!");
+  assertMerge(["border-image-repeat:round@hover", "border-image:[url(border.png)_30]@hover"], "border-image:[url(border.png)_30]@hover");
 });

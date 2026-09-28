@@ -27,7 +27,7 @@ function AriaRadios() {
   };
 
   return (
-    <span aria-label="ARIA radio state" className="inline-hstack gap:2" onKeyDown={onKeyDown} ref={group} role="radiogroup">
+    <span aria-label="ARIA radio state" className="stack-row-inline gap:2" onKeyDown={onKeyDown} ref={group} role="radiogroup">
       {ARIA_OPTIONS.map((label, index) => (
         // biome-ignore lint/a11y/useSemanticElements: this specimen demonstrates the ARIA state consumed by custom-control libraries with full radio keyboard behavior.
         <button aria-checked={selected === index} aria-label={label} className={`radio ${tone.inputBare} ${DOT}`} key={label} onClick={() => select(index)} role="radio" tabIndex={selected === index ? 0 : -1} type="button" />

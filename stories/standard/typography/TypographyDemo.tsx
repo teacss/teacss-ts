@@ -813,7 +813,7 @@ export function BoxSnapDemo() {
           <section className={`box-snap:block-start ${rhythmBlockClassName}`}>start edge snaps</section>
         </GridRhythmSample>
         <GridRhythmSample label="box-snap:center" className="line-grid:create line-height:3x">
-          <section className={`box-snap:center ${rhythmBlockClassName}`}>block is centered on rhythm</section>
+          <section className={`box-snap:center ${rhythmBlockClassName}`}>block is center-flex on rhythm</section>
         </GridRhythmSample>
         <GridRhythmSample label="box-snap:baseline" className="line-grid:create line-height:3x">
           <section className={`box-snap:baseline ${rhythmBlockClassName}`}>first baseline aligns</section>

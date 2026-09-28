@@ -61,22 +61,22 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`bookmark-label`](bookmark-label.md) | `bookmark-label:` |
 | [`bookmark-level`](bookmark-level.md) | `bookmark-level:` |
 | [`bookmark-state`](bookmark-state.md) | `bookmark-state:` |
-| [`border`](border.md) | `border:`, `border-x:`, `border-y:`, `border-a:`, `border-c:`, `border-t:`, `border-r:`, `border-b:`, `border-l:`, `border-s:`, `border-e:`, `border-u:`, `border-n:` |
+| [`border`](border.md) | `border:`, `border-x:`, `border-y:`, `border-inline:`, `border-block:`, `border-t:`, `border-r:`, `border-b:`, `border-l:`, `border-s:`, `border-e:`, `border-u:`, `border-n:` |
 | [`border-boundary`](border-boundary.md) | `border-boundary:` |
 | [`border-collapse`](border-collapse.md) | `border-collapse:` |
-| [`border-color`](border-color.md) | `border-color:`, `border-t-color:`, `border-r-color:`, `border-b-color:`, `border-l-color:`, `border-x-color:`, `border-y-color:`, `border-a-color:`, `border-c-color:`, `border-s-color:`, `border-e-color:`, `border-u-color:`, `border-n-color:` |
+| [`border-color`](border-color.md) | `border-color:`, `border-t-color:`, `border-r-color:`, `border-b-color:`, `border-l-color:`, `border-x-color:`, `border-y-color:`, `border-inline-color:`, `border-block-color:`, `border-s-color:`, `border-e-color:`, `border-u-color:`, `border-n-color:` |
 | [`border-gradient`](border-gradient.md) | `border-g:`, `g-to:`, `border-g-to:`, `g-angle:`, `border-g-angle:`, `g-from:`, `border-g-from:`, `g-at:`, `border-g-at:`, `g-pivot:`, `border-g-pivot:`, `g-shape:`, `border-g-shape:`, `g-in:`, `border-g-in:`, `g-1-color:`, `g-2-color:`, `g-3-color:`, `g-4-color:`, `g-5-color:`, `g-6-color:`, `g-7-color:`, `g-8-color:`, `g-9-color:`, `border-g-1-color:`, `border-g-2-color:`, `border-g-3-color:`, `border-g-4-color:`, `border-g-5-color:`, `border-g-6-color:`, `border-g-7-color:`, `border-g-8-color:`, `border-g-9-color:`, `g-1-position:`, `g-2-position:`, `g-3-position:`, `g-4-position:`, `g-5-position:`, `g-6-position:`, `g-7-position:`, `g-8-position:`, `g-9-position:`, `border-g-1-position:`, `border-g-2-position:`, `border-g-3-position:`, `border-g-4-position:`, `border-g-5-position:`, `border-g-6-position:`, `border-g-7-position:`, `border-g-8-position:`, `border-g-9-position:`, `g-1-angle:`, `g-2-angle:`, `g-3-angle:`, `g-4-angle:`, `g-5-angle:`, `g-6-angle:`, `g-7-angle:`, `g-8-angle:`, `g-9-angle:`, `border-g-1-angle:`, `border-g-2-angle:`, `border-g-3-angle:`, `border-g-4-angle:`, `border-g-5-angle:`, `border-g-6-angle:`, `border-g-7-angle:`, `border-g-8-angle:`, `border-g-9-angle:`, `g-1:`, `g-2:`, `g-3:`, `g-4:`, `g-5:`, `g-6:`, `g-7:`, `g-8:`, `g-9:`, `border-g-1:`, `border-g-2:`, `border-g-3:`, `border-g-4:`, `border-g-5:`, `border-g-6:`, `border-g-7:`, `border-g-8:`, `border-g-9:` |
 | [`border-image`](border-image.md) | `border-image:` |
 | [`border-image-outset`](border-image-outset.md) | `border-image-outset:` |
+| [`border-image-repeat`](border-image-repeat.md) | `border-image-repeat:` |
 | [`border-image-slice`](border-image-slice.md) | `border-image-slice:` |
 | [`border-image-source`](border-image-source.md) | `border-image-source:` |
 | [`border-image-width`](border-image-width.md) | `border-image-width:` |
 | [`border-radius`](border-radius.md) | `rd:`, `rd-t:`, `rd-r:`, `rd-b:`, `rd-l:`, `rd-s:`, `rd-e:`, `rd-u:`, `rd-n:`, `rd-tl:`, `rd-tr:`, `rd-br:`, `rd-bl:`, `rd-ss:`, `rd-se:`, `rd-es:`, `rd-ee:` |
-| [`border-repeat`](border-repeat.md) | `border-repeat:` |
 | [`border-shape`](border-shape.md) | `border-shape:` |
 | [`border-spacing`](border-spacing.md) | `border-spacing:`, `border-spacing-x:`, `border-spacing-y:` |
-| [`border-style`](border-style.md) | `border-style:`, `border-t-style:`, `border-r-style:`, `border-b-style:`, `border-l-style:`, `border-x-style:`, `border-y-style:`, `border-a-style:`, `border-c-style:`, `border-s-style:`, `border-e-style:`, `border-u-style:`, `border-n-style:` |
-| [`border-width`](border-width.md) | `border-width:`, `border-t-width:`, `border-r-width:`, `border-b-width:`, `border-l-width:`, `border-x-width:`, `border-y-width:`, `border-a-width:`, `border-c-width:`, `border-s-width:`, `border-e-width:`, `border-u-width:`, `border-n-width:` |
+| [`border-style`](border-style.md) | `border-style:`, `border-t-style:`, `border-r-style:`, `border-b-style:`, `border-l-style:`, `border-x-style:`, `border-y-style:`, `border-inline-style:`, `border-block-style:`, `border-s-style:`, `border-e-style:`, `border-u-style:`, `border-n-style:` |
+| [`border-width`](border-width.md) | `border-width:`, `border-t-width:`, `border-r-width:`, `border-b-width:`, `border-l-width:`, `border-x-width:`, `border-y-width:`, `border-inline-width:`, `border-block-width:`, `border-s-width:`, `border-e-width:`, `border-u-width:`, `border-n-width:` |
 | [`box-decoration-break`](box-decoration-break.md) | `box-decoration-break:` |
 | [`box-shadow`](box-shadow.md) | `box-shadow:` |
 | [`box-sizing`](box-sizing.md) | `box-sizing:` |
@@ -119,11 +119,12 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`cue-after`](cue-after.md) | `cue-after:` |
 | [`cue-before`](cue-before.md) | `cue-before:` |
 | [`cursor`](cursor.md) | `cursor:` |
+| [`dimensions`](dimensions.md) | `dimensions:`, `min-dimensions:`, `max-dimensions:` |
 | [`direction`](direction.md) | `direction:` |
 | [`display`](display.md) | `d:` |
-| [`divide-color`](divide-color.md) | `divide-color:` |
-| [`divide-style`](divide-style.md) | `divide-style:` |
-| [`divide-width`](divide-width.md) | `divide-x-width:`, `divide-y-width:` |
+| [`divide-color`](divide-color.md) | `divide-color:`, `divide-inline-color:`, `divide-block-color:` |
+| [`divide-style`](divide-style.md) | `divide-style:`, `divide-inline-style:`, `divide-block-style:` |
+| [`divide-width`](divide-width.md) | `divide-x-width:`, `divide-y-width:`, `divide-inline-width:`, `divide-block-width:` |
 | [`dominant-baseline`](dominant-baseline.md) | `dominant-baseline:` |
 | [`drop-shadow`](drop-shadow.md) | `drop-shadow:` |
 | [`dynamic-range-limit`](dynamic-range-limit.md) | `dynamic-range-limit:` |
@@ -201,7 +202,7 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`initial-letter-wrap`](initial-letter-wrap.md) | `initial-letter-wrap:` |
 | [`inline-size`](inline-size.md) | `inline-size:`, `min-inline-size:`, `max-inline-size:` |
 | [`inline-sizing`](inline-sizing.md) | `inline-sizing:` |
-| [`inset`](inset.md) | `i:`, `i-x:`, `i-y:`, `i-a:`, `i-c:`, `i-s:`, `i-e:`, `i-u:`, `i-n:`, `i-t:`, `i-r:`, `i-b:`, `i-l:` |
+| [`inset`](inset.md) | `i:`, `i-x:`, `i-y:`, `i-inline:`, `i-block:`, `i-s:`, `i-e:`, `i-u:`, `i-n:`, `i-t:`, `i-r:`, `i-b:`, `i-l:` |
 | [`inset-shadow`](inset-shadow.md) | `inset-shadow:` |
 | [`inset-shadow-color`](inset-shadow-color.md) | `inset-shadow-color:` |
 | [`inset-shadow-outline-color`](inset-shadow-outline-color.md) | `inset-shadow-outline-color:` |
@@ -228,7 +229,7 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`list-style-image`](list-style-image.md) | `list-style-image:` |
 | [`list-style-position`](list-style-position.md) | `list-style-position:` |
 | [`list-style-type`](list-style-type.md) | `list-style-type:` |
-| [`margin`](margin.md) | `m:`, `m-x:`, `m-y:`, `m-a:`, `m-c:`, `m-s:`, `m-e:`, `m-u:`, `m-n:`, `m-t:`, `m-r:`, `m-b:`, `m-l:` |
+| [`margin`](margin.md) | `m:`, `m-x:`, `m-y:`, `m-inline:`, `m-block:`, `m-s:`, `m-e:`, `m-u:`, `m-n:`, `m-t:`, `m-r:`, `m-b:`, `m-l:` |
 | [`marker-end`](marker-end.md) | `marker-end:` |
 | [`marker-mid`](marker-mid.md) | `marker-mid:` |
 | [`marker-side`](marker-side.md) | `marker-side:` |
@@ -267,10 +268,10 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`outline-width`](outline-width.md) | `outline-width:` |
 | [`overflow`](overflow.md) | `overflow:`, `overflow-x:`, `overflow-y:`, `overflow-inline:`, `overflow-block:` |
 | [`overflow-anchor`](overflow-anchor.md) | `overflow-anchor:` |
-| [`overflow-clip-margin`](overflow-clip-margin.md) | `overflow-m:`, `overflow-m-x:`, `overflow-m-y:`, `overflow-m-a:`, `overflow-m-c:`, `overflow-m-t:`, `overflow-m-r:`, `overflow-m-b:`, `overflow-m-l:`, `overflow-m-s:`, `overflow-m-e:`, `overflow-m-u:`, `overflow-m-n:` |
+| [`overflow-clip-margin`](overflow-clip-margin.md) | `overflow-clip-m:`, `overflow-clip-m-x:`, `overflow-clip-m-y:`, `overflow-clip-m-inline:`, `overflow-clip-m-block:`, `overflow-clip-m-t:`, `overflow-clip-m-r:`, `overflow-clip-m-b:`, `overflow-clip-m-l:`, `overflow-clip-m-s:`, `overflow-clip-m-e:`, `overflow-clip-m-u:`, `overflow-clip-m-n:` |
 | [`overflow-wrap`](overflow-wrap.md) | `overflow-wrap:` |
 | [`overscroll-behavior`](overscroll-behavior.md) | `overscroll-behavior:`, `overscroll-behavior-x:`, `overscroll-behavior-y:`, `overscroll-behavior-inline:`, `overscroll-behavior-block:` |
-| [`padding`](padding.md) | `p:`, `p-x:`, `p-y:`, `p-a:`, `p-c:`, `p-s:`, `p-e:`, `p-u:`, `p-n:`, `p-t:`, `p-r:`, `p-b:`, `p-l:` |
+| [`padding`](padding.md) | `p:`, `p-x:`, `p-y:`, `p-inline:`, `p-block:`, `p-s:`, `p-e:`, `p-u:`, `p-n:`, `p-t:`, `p-r:`, `p-b:`, `p-l:` |
 | [`page`](page.md) | `page:` |
 | [`paint-order`](paint-order.md) | `paint-order:` |
 | [`pause-after`](pause-after.md) | `pause-after:` |
@@ -321,9 +322,9 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`scale-z`](scale-z.md) | `scale-z:` |
 | [`scroll-behavior`](scroll-behavior.md) | `scroll-behavior:` |
 | [`scroll-initial-target`](scroll-initial-target.md) | `scroll-initial-target:` |
-| [`scroll-margin`](scroll-margin.md) | `scroll-m:`, `scroll-m-x:`, `scroll-m-y:`, `scroll-m-a:`, `scroll-m-c:`, `scroll-m-t:`, `scroll-m-r:`, `scroll-m-b:`, `scroll-m-l:`, `scroll-m-s:`, `scroll-m-e:`, `scroll-m-u:`, `scroll-m-n:` |
+| [`scroll-margin`](scroll-margin.md) | `scroll-m:`, `scroll-m-x:`, `scroll-m-y:`, `scroll-m-inline:`, `scroll-m-block:`, `scroll-m-t:`, `scroll-m-r:`, `scroll-m-b:`, `scroll-m-l:`, `scroll-m-s:`, `scroll-m-e:`, `scroll-m-u:`, `scroll-m-n:` |
 | [`scroll-marker-group`](scroll-marker-group.md) | `scroll-marker-group:` |
-| [`scroll-padding`](scroll-padding.md) | `scroll-p:`, `scroll-p-x:`, `scroll-p-y:`, `scroll-p-a:`, `scroll-p-c:`, `scroll-p-t:`, `scroll-p-r:`, `scroll-p-b:`, `scroll-p-l:`, `scroll-p-s:`, `scroll-p-e:`, `scroll-p-u:`, `scroll-p-n:` |
+| [`scroll-padding`](scroll-padding.md) | `scroll-p:`, `scroll-p-x:`, `scroll-p-y:`, `scroll-p-inline:`, `scroll-p-block:`, `scroll-p-t:`, `scroll-p-r:`, `scroll-p-b:`, `scroll-p-l:`, `scroll-p-s:`, `scroll-p-e:`, `scroll-p-u:`, `scroll-p-n:` |
 | [`scroll-snap-align`](scroll-snap-align.md) | `scroll-snap-align:` |
 | [`scroll-snap-stop`](scroll-snap-stop.md) | `scroll-snap-stop:` |
 | [`scroll-snap-type`](scroll-snap-type.md) | `scroll-snap-type:` |
@@ -346,10 +347,11 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`shape-inside`](shape-inside.md) | `shape-inside:` |
 | [`shape-margin`](shape-margin.md) | `shape-margin:` |
 | [`shape-outside`](shape-outside.md) | `shape-outside:` |
+| [`size`](size.md) | `size:`, `min-size:`, `max-size:` |
 | [`skew`](skew.md) | `skew:` |
 | [`skew-x`](skew-x.md) | `skew-x:` |
 | [`skew-y`](skew-y.md) | `skew-y:` |
-| [`space`](space.md) | `space-x:`, `space-y:`, `space-a:`, `space-c:`, `space-x-reverse:`, `space-y-reverse:`, `space-a-reverse:`, `space-c-reverse:` |
+| [`space`](space.md) | `space-x:`, `space-y:`, `space-inline:`, `space-block:`, `space-x-reverse:`, `space-y-reverse:`, `space-inline-reverse:`, `space-block-reverse:` |
 | [`spatial-navigation-action`](spatial-navigation-action.md) | `spatial-nav-action:` |
 | [`spatial-navigation-contain`](spatial-navigation-contain.md) | `spatial-nav-contain:` |
 | [`spatial-navigation-function`](spatial-navigation-function.md) | `spatial-nav-function:` |

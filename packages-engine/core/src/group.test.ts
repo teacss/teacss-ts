@@ -195,7 +195,7 @@ describe("expandGroups", () => {
     expect(expandGroups("{font-family:Arial,sans-serif;p:4}")).toEqual("font-family:Arial,sans-serif p:4");
     expect(expandGroups("{icon:lucide-home?mask;p:4}")).toEqual("icon:lucide-home?mask p:4");
     expect(expandGroups("{p:4@>li;m:2}")).toEqual("p:4@>li m:2");
-    expect(expandGroups("{hstack@>li;p:4}")).toEqual("hstack@>li p:4");
+    expect(expandGroups("{stack-row@>li;p:4}")).toEqual("stack-row@>li p:4");
     expect(expandGroups("{icon:foo?mask@>svg;p:4}")).toEqual("icon:foo?mask@>svg p:4");
     expect(expandGroups("{foo[bar]!;p:4}")).toEqual("foo[bar]! p:4");
     expect(expandGroups("{foo.bar!;p:4}")).toEqual("foo.bar! p:4");
@@ -428,7 +428,7 @@ describe("expandGroups", () => {
     expect(expandGroups('const x=<T>value; const classes="{p:4;m:2}"; // </T>\nconst y=1;')).toEqual('const x=<T>value; const classes="p:4 m:2"; // </T>\nconst y=1;');
     expect(expandGroups('<X>{"a;b"} {ready ? "p:4" : "m:2"} {/[;:]/.test(value)}</X>')).toEqual('<X>{"a;b"} {ready ? "p:4" : "m:2"} {/[;:]/.test(value)}</X>');
     expect(expandGroups("<X>{<svg:path />} {ready && <svg:path />}</X>")).toEqual("<X>{<svg:path />} {ready && <svg:path />}</X>");
-    expect(expandGroups("<X>{name}@hover {hstack}@hover</X>")).toEqual("<X>{name}@hover {hstack}@hover</X>");
+    expect(expandGroups("<X>{name}@hover {stack-row}@hover</X>")).toEqual("<X>{name}@hover {stack-row}@hover</X>");
     expect(expandGroups("<X prop={() => { if (ok) {} /<X>/.test(value); }}>tail {name}</X>")).toEqual("<X prop={() => { if (ok) {} /<X>/.test(value); }}>tail {name}</X>");
     expect(expandGroups('const x=<T>value; const classes="{p:4;m:2}"; const fake=value as "</T>";')).toEqual('const x=<T>value; const classes="p:4 m:2"; const fake=value as "</T>";');
     expect(expandGroups('<Select<string> className="{p:4;m:2}">tail {name}</Select>')).toEqual('<Select<string> className="p:4 m:2">tail {name}</Select>');
@@ -438,7 +438,7 @@ describe("expandGroups", () => {
     expect(expandGroups('const invalid=<X<; const view=<Select<string> className="{p:4;m:2}">tail {name}</Select>;')).toEqual('const invalid=<X<; const view=<Select<string> className="p:4 m:2">tail {name}</Select>;');
     expect(expandGroups('const angles=<<<>>; const view=<Select<Foo<Bar<Baz>>> className="{p:4;m:2}" />;')).toEqual('const angles=<<<>>; const view=<Select<Foo<Bar<Baz>>> className="p:4 m:2" />;');
     expect(expandGroups('const x=<T>value; const classes="{p:4;m:2}"; const fake="</T>"; const object={a:1;b:2};')).toEqual('const x=<T>value; const classes="p:4 m:2"; const fake="</T>"; const object={a:1;b:2};');
-    expect(expandGroupsWithJsxPolicy('const x=<T>value; const classes="{hstack}@hover"; const fake="</T>"; const object={a:1;b:2};', "none")).toEqual('const x=<T>value; const classes="hstack@hover"; const fake="</T>"; const object={a:1;b:2};');
+    expect(expandGroupsWithJsxPolicy('const x=<T>value; const classes="{stack-row}@hover"; const fake="</T>"; const object={a:1;b:2};', "none")).toEqual('const x=<T>value; const classes="stack-row@hover"; const fake="</T>"; const object={a:1;b:2};');
     expect(expandGroupsWithJsxPolicy('const f=<T extends object>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual('const f=<T extends object>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};');
     expect(expandGroupsWithJsxPolicy('const f=<T = unknown>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</T>"; const object={a:1;b:2};', "tsx")).toEqual('const f=<T = unknown>(value:T)=>value; const classes="p:4@hover m:2@hover"; const fake="</T>"; const object={a:1;b:2};');
     expect(expandGroupsWithJsxPolicy('const f=<const T extends object>(value:T)=>value; const classes="{p:4;m:2}@hover"; const fake="</const>"; const object={a:1;b:2};', "tsx")).toEqual(

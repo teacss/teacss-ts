@@ -7,7 +7,7 @@ export const filterShortcuts: CustomShortcut[] = [
   [
     "filter",
     [
-      "hstack",
+      "stack-row",
       "flex-wrap:wrap",
       "gap-row:2",
       "min-inline-size:0",

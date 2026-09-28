@@ -4,7 +4,7 @@ export const dividerShortcuts: CustomShortcut[] = [
   [
     "divider",
     [
-      "hstack",
+      "stack-row",
       "align-self:stretch",
       "flex-shrink:0",
       "white-space:nowrap",

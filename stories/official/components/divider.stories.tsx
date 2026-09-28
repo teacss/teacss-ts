@@ -1,7 +1,7 @@
 import { specimenRow, VariantGrid } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 
-const TILE = "centered min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:6x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 text-caption";
+const TILE = "center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:6x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 text-caption";
 const RULE = "text-color:neutral-500";
 const LABEL = "text-color:neutral-900 text-caption";
 const LONG_LABEL_RULE = "divider gap:2 min-w:2@::before min-w:2@::after";
@@ -11,7 +11,7 @@ const rows = [
     {
       caption: "labelled and empty — gap:4 only appears when a child element exists, so generated whitespace cannot break a bare rule",
       node: (
-        <div className="vstack gap:2 w:[22rem] max-w:100%">
+        <div className="stack-column gap:2 w:[22rem] max-w:100%">
           <div className={TILE}>content</div>
           <div className={`divider ${LABEL}`}>
             <span>OR</span>
@@ -27,7 +27,7 @@ const rows = [
     {
       caption: "currentColor — rule tone follows the divider while labels keep their own readable text tone",
       node: (
-        <div className="vstack gap:2 w:[22rem] max-w:100%">
+        <div className="stack-column gap:2 w:[22rem] max-w:100%">
           <div className={`${LONG_LABEL_RULE} text-color:neutral-500`}>
             <span className="text-color:neutral-900 white-space:normal overflow-wrap:anywhere">neutral-500</span>
           </div>
@@ -45,7 +45,7 @@ const rows = [
     {
       caption: "divider--block — the rule follows the block axis and exposes vertical separator orientation",
       node: (
-        <div className="hstack gap:2 w:[22rem] max-w:100%">
+        <div className="stack-row gap:2 w:[22rem] max-w:100%">
           <div className={`${TILE} flex:1`}>content</div>
           <div className={`divider divider--block ${LABEL}`}>OR</div>
           <div className={`${TILE} flex:1`}>content</div>
@@ -55,7 +55,7 @@ const rows = [
     {
       caption: "align-self:stretch fills the cross axis; divider--block resets the native hr height so vertical rules can stretch",
       node: (
-        <div className="hstack gap:2 w:[22rem] max-w:100%">
+        <div className="stack-row gap:2 w:[22rem] max-w:100%">
           <div className={`${TILE} flex:1`}>content</div>
           <hr aria-orientation="vertical" className={`divider divider--block ${RULE}`} />
           <div className={`${TILE} flex:1`}>content</div>
@@ -65,15 +65,15 @@ const rows = [
   ]),
   specimenRow("no margin of its own", [
     {
-      caption: "vstack gap:4 above, gap:1 below — the divider ships no margin, so the parent's gap is the only spacing",
+      caption: "stack-column gap:4 above, gap:1 below — the divider ships no margin, so the parent's gap is the only spacing",
       node: (
         <>
-          <div className="vstack gap:4 w:[10rem]">
+          <div className="stack-column gap:4 w:[10rem]">
             <div className={TILE}>content</div>
             <hr className={`divider ${RULE}`} />
             <div className={TILE}>content</div>
           </div>
-          <div className="vstack gap:1 w:[10rem]">
+          <div className="stack-column gap:1 w:[10rem]">
             <div className={TILE}>content</div>
             <hr className={`divider ${RULE}`} />
             <div className={TILE}>content</div>

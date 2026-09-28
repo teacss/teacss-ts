@@ -71,8 +71,8 @@ describe("preset-standard autocomplete", () => {
     expect((await autocomplete.suggest("line-height:1")).includes("line-height:1")).toEqual(true);
     expect(await autocomplete.suggest("space-x-r")).toEqual(["space-x-reverse:on"]);
     expect(await autocomplete.suggest("space-y-r")).toEqual(["space-y-reverse:on"]);
-    expect(await autocomplete.suggest("space-a-r")).toEqual(["space-a-reverse:on"]);
-    expect(await autocomplete.suggest("space-c-r")).toEqual(["space-c-reverse:on"]);
+    expect(await autocomplete.suggest("space-inline-r")).toEqual(["space-inline-reverse:on"]);
+    expect(await autocomplete.suggest("space-block-r")).toEqual(["space-block-reverse:on"]);
     expect(await autocomplete.suggest("space-x:rev")).toEqual([]);
     expect(await autocomplete.suggest("line-height:none")).toEqual([]);
     expect(await autocomplete.suggest("all:")).toEqual([]);
@@ -82,7 +82,7 @@ describe("preset-standard autocomplete", () => {
   it("Standard completion contains only explicit declarations", async () => {
     const tokens = await enumeratedTokensPromise;
     expect(tokens.filter((token) => !token.includes(":"))).toEqual([]);
-    for (const token of ["divide-x-width:1", "divide-y-width:1", "mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on", "space-a-reverse:on", "space-c-reverse:on", "space-x-reverse:on", "space-y-reverse:on"]) {
+    for (const token of ["divide-x-width:1", "divide-y-width:1", "mask-g-conic:on", "mask-g-linear:on", "mask-g-radial:on", "space-inline-reverse:on", "space-block-reverse:on", "space-x-reverse:on", "space-y-reverse:on"]) {
       expect(tokens).toContain(token);
       expect(standardPresetReadme).toContain(token);
       expect(standardReference).toContain(token);

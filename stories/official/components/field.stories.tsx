@@ -131,7 +131,7 @@ const rows = [
     {
       caption: "field-error — reads preceding controls in its own field; hidden messages reserve space",
       node: (
-        <div className="vstack gap:2 w:[20rem] max-w:100%">
+        <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <div className="field">
             <label className={`field-label ${tone.text}`} htmlFor="field-ok">
               Email
@@ -223,7 +223,7 @@ const rows = [
     {
       caption: "floating-label \u2014 label rises on focus or entered content",
       node: (
-        <div className="vstack gap:2 w:[20rem] max-w:100%">
+        <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <label className="floating-label">
             <span className={`field-label ${tone.text} bg-color:neutral-100`}>Workspace</span>
             <input className={`input ${tone.input}`} placeholder="acme-inc" />
@@ -253,7 +253,7 @@ const rows = [
     {
       caption: "wrapped row — fields keep min-inline-size:0 so they shrink instead of overflowing",
       node: (
-        <div className="hstack flex-wrap:wrap gap:2 min-inline-size:0 w:[26rem] max-w:100%">
+        <div className="stack-row flex-wrap:wrap gap:2 min-inline-size:0 w:[26rem] max-w:100%">
           <div className="field flex:1">
             <label className={`field-label ${tone.text}`} htmlFor="field-first">
               First name

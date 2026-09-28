@@ -6,4 +6,4 @@ Controls border, one part of the border drawn around the element.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `border:`, `border-x:`, `border-y:`, `border-a:`, `border-c:`, `border-t:`, `border-r:`, `border-b:`, `border-l:`, `border-s:`, `border-e:`, `border-u:`, `border-n:` | arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `border:[1px_solid_red]`, `border:$border`, `border-x:[1px_solid_red]` |
+| `border:`, `border-x:`, `border-y:`, `border-inline:`, `border-block:`, `border-t:`, `border-r:`, `border-b:`, `border-l:`, `border-s:`, `border-e:`, `border-u:`, `border-n:` | arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `border:[1px_solid_red]`, `border:$border`, `border-x:[1px_solid_red]` |

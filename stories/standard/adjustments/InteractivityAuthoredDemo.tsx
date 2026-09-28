@@ -201,7 +201,7 @@ export function PointerEventsDemo() {
               underlying action
             </button>
             <div className="pointer-events:none pos:absolute i:[18px] d:grid place-items:center bg-color:[rgb(15_118_110_/_0.15)] border-width:1 border-style:dashed border-color:teal-700 text-color:teal-700 font-weight:[650]">click passes through</div>
-            <output aria-live="polite" className="pos:absolute i-b:[4px] i-a:[10px] font-size:[12px]">
+            <output aria-live="polite" className="pos:absolute i-b:[4px] i-inline:[10px] font-size:[12px]">
               {passThroughActivations} activations
             </output>
           </div>

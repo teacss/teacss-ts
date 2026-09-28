@@ -6,30 +6,30 @@ const BAR = "d:block h:1 rd:$radius-2x bg-color:neutral-500";
 const rows = [
   specimenRow("composition", [
     {
-      caption: "stat-group · stat · stat-title · stat-value · stat-desc — Labelled metrics; focus each group and use arrow keys to scroll when needed",
+      caption: "stat-group · stat · stat-title · stat-value · stat-description — Labelled metrics; focus each group and use arrow keys to scroll when needed",
       node: (
         <dl aria-label="Page views and new users" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Total page views</dt>
             <dd className="stat-value m:0">89,400</dd>
-            <dd className={`stat-desc m:0 ${tone.muted}`}>21% more than last month</dd>
+            <dd className={`stat-description m:0 ${tone.muted}`}>21% more than last month</dd>
           </div>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>New users</dt>
             <dd className="stat-value m:0">4,200</dd>
-            <dd className={`stat-desc m:0 ${tone.muted}`}>Since 1 January</dd>
+            <dd className={`stat-description m:0 ${tone.muted}`}>Since 1 January</dd>
           </div>
         </dl>
       ),
     },
     {
-      caption: "stat-desc — Supporting context for a metric",
+      caption: "stat-description — Supporting context for a metric",
       node: (
         <dl aria-label="Uptime" className={`stat-group focus-ring ${tone.card} m:0 max-w:100%`} tabIndex={0}>
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Uptime</dt>
             <dd className="stat-value m:0">99.9%</dd>
-            <dd className={`stat-desc m:0 ${tone.muted}`}>Over the past 30 days</dd>
+            <dd className={`stat-description m:0 ${tone.muted}`}>Over the past 30 days</dd>
           </div>
         </dl>
       ),
@@ -43,7 +43,7 @@ const rows = [
           <div className="stat">
             <dt className={`stat-title m:0 ${tone.muted}`}>Total likes</dt>
             <dd className="stat-value m:0">25.6K</dd>
-            <dd className={`stat-desc m:0 ${tone.muted}`}>21% more than last month</dd>
+            <dd className={`stat-description m:0 ${tone.muted}`}>21% more than last month</dd>
             <dd aria-hidden="true" className={`stat-figure m:0 ${tone.accent}`}>
               <TrendingUpIcon className="w:8 h:8" />
             </dd>

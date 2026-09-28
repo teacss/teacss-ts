@@ -14,7 +14,7 @@
  * ```
  *
  * - A declaration is either `property:value` (split on the first depth-0 `:`) or
- *   a bare keyword (no depth-0 `:`, e.g. `relative`, `sticky`, `truncate`).
+ *   a bare keyword (no depth-0 `:`, e.g. `relative`, `sticky`, `text-truncate`).
  * - `()` and `[]` are literal regions; operators inside them (`:` `!` `@` …) do
  *   not participate in parsing.
  * - `!` immediately after the value (before any `@`) is `!important`.

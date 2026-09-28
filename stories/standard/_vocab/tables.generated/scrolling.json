@@ -313,83 +313,83 @@
       "css": "scroll-margin-top:24px;scroll-margin-bottom:24px;"
     },
     {
-      "class": "scroll-m-a:1x",
+      "class": "scroll-m-inline:1x",
       "css": "scroll-margin-inline:var(--spacing-1x);"
     },
     {
-      "class": "scroll-m-a:2x",
+      "class": "scroll-m-inline:2x",
       "css": "scroll-margin-inline:var(--spacing-2x);"
     },
     {
-      "class": "scroll-m-a:3x",
+      "class": "scroll-m-inline:3x",
       "css": "scroll-margin-inline:var(--spacing-3x);"
     },
     {
-      "class": "scroll-m-a:4x",
+      "class": "scroll-m-inline:4x",
       "css": "scroll-margin-inline:var(--spacing-4x);"
     },
     {
-      "class": "scroll-m-a:5x",
+      "class": "scroll-m-inline:5x",
       "css": "scroll-margin-inline:var(--spacing-5x);"
     },
     {
-      "class": "scroll-m-a:6x",
+      "class": "scroll-m-inline:6x",
       "css": "scroll-margin-inline:var(--spacing-6x);"
     },
     {
-      "class": "scroll-m-a:7x",
+      "class": "scroll-m-inline:7x",
       "css": "scroll-margin-inline:var(--spacing-7x);"
     },
     {
-      "class": "scroll-m-a:8x",
+      "class": "scroll-m-inline:8x",
       "css": "scroll-margin-inline:var(--spacing-8x);"
     },
     {
-      "class": "scroll-m-a:9x",
+      "class": "scroll-m-inline:9x",
       "css": "scroll-margin-inline:var(--spacing-9x);"
     },
     {
-      "class": "scroll-m-a:[24px]",
+      "class": "scroll-m-inline:[24px]",
       "css": "scroll-margin-inline:24px;"
     },
     {
-      "class": "scroll-m-c:1x",
+      "class": "scroll-m-block:1x",
       "css": "scroll-margin-block:var(--spacing-1x);"
     },
     {
-      "class": "scroll-m-c:2x",
+      "class": "scroll-m-block:2x",
       "css": "scroll-margin-block:var(--spacing-2x);"
     },
     {
-      "class": "scroll-m-c:3x",
+      "class": "scroll-m-block:3x",
       "css": "scroll-margin-block:var(--spacing-3x);"
     },
     {
-      "class": "scroll-m-c:4x",
+      "class": "scroll-m-block:4x",
       "css": "scroll-margin-block:var(--spacing-4x);"
     },
     {
-      "class": "scroll-m-c:5x",
+      "class": "scroll-m-block:5x",
       "css": "scroll-margin-block:var(--spacing-5x);"
     },
     {
-      "class": "scroll-m-c:6x",
+      "class": "scroll-m-block:6x",
       "css": "scroll-margin-block:var(--spacing-6x);"
     },
     {
-      "class": "scroll-m-c:7x",
+      "class": "scroll-m-block:7x",
       "css": "scroll-margin-block:var(--spacing-7x);"
     },
     {
-      "class": "scroll-m-c:8x",
+      "class": "scroll-m-block:8x",
       "css": "scroll-margin-block:var(--spacing-8x);"
     },
     {
-      "class": "scroll-m-c:9x",
+      "class": "scroll-m-block:9x",
       "css": "scroll-margin-block:var(--spacing-9x);"
     },
     {
-      "class": "scroll-m-c:[24px]",
+      "class": "scroll-m-block:[24px]",
       "css": "scroll-margin-block:24px;"
     },
     {
@@ -823,75 +823,75 @@
       "css": "scroll-padding-top:var(--spacing-9x);scroll-padding-bottom:var(--spacing-9x);"
     },
     {
-      "class": "scroll-p-a:1x",
+      "class": "scroll-p-inline:1x",
       "css": "scroll-padding-inline:var(--spacing-1x);"
     },
     {
-      "class": "scroll-p-a:2x",
+      "class": "scroll-p-inline:2x",
       "css": "scroll-padding-inline:var(--spacing-2x);"
     },
     {
-      "class": "scroll-p-a:3x",
+      "class": "scroll-p-inline:3x",
       "css": "scroll-padding-inline:var(--spacing-3x);"
     },
     {
-      "class": "scroll-p-a:4x",
+      "class": "scroll-p-inline:4x",
       "css": "scroll-padding-inline:var(--spacing-4x);"
     },
     {
-      "class": "scroll-p-a:5x",
+      "class": "scroll-p-inline:5x",
       "css": "scroll-padding-inline:var(--spacing-5x);"
     },
     {
-      "class": "scroll-p-a:6x",
+      "class": "scroll-p-inline:6x",
       "css": "scroll-padding-inline:var(--spacing-6x);"
     },
     {
-      "class": "scroll-p-a:7x",
+      "class": "scroll-p-inline:7x",
       "css": "scroll-padding-inline:var(--spacing-7x);"
     },
     {
-      "class": "scroll-p-a:8x",
+      "class": "scroll-p-inline:8x",
       "css": "scroll-padding-inline:var(--spacing-8x);"
     },
     {
-      "class": "scroll-p-a:9x",
+      "class": "scroll-p-inline:9x",
       "css": "scroll-padding-inline:var(--spacing-9x);"
     },
     {
-      "class": "scroll-p-c:1x",
+      "class": "scroll-p-block:1x",
       "css": "scroll-padding-block:var(--spacing-1x);"
     },
     {
-      "class": "scroll-p-c:2x",
+      "class": "scroll-p-block:2x",
       "css": "scroll-padding-block:var(--spacing-2x);"
     },
     {
-      "class": "scroll-p-c:3x",
+      "class": "scroll-p-block:3x",
       "css": "scroll-padding-block:var(--spacing-3x);"
     },
     {
-      "class": "scroll-p-c:4x",
+      "class": "scroll-p-block:4x",
       "css": "scroll-padding-block:var(--spacing-4x);"
     },
     {
-      "class": "scroll-p-c:5x",
+      "class": "scroll-p-block:5x",
       "css": "scroll-padding-block:var(--spacing-5x);"
     },
     {
-      "class": "scroll-p-c:6x",
+      "class": "scroll-p-block:6x",
       "css": "scroll-padding-block:var(--spacing-6x);"
     },
     {
-      "class": "scroll-p-c:7x",
+      "class": "scroll-p-block:7x",
       "css": "scroll-padding-block:var(--spacing-7x);"
     },
     {
-      "class": "scroll-p-c:8x",
+      "class": "scroll-p-block:8x",
       "css": "scroll-padding-block:var(--spacing-8x);"
     },
     {
-      "class": "scroll-p-c:9x",
+      "class": "scroll-p-block:9x",
       "css": "scroll-padding-block:var(--spacing-9x);"
     },
     {

@@ -140,7 +140,7 @@ describe("component selector behavior", () => {
   it("contains carousel scrolling on the active vertical axis", async () => {
     expect(await declarations("carousel", "overscroll-behavior-x")).toEqual([".carousel{overscroll-behavior-x:contain}"]);
     expect(await declarations("carousel--vertical", "overscroll-behavior-y")).toEqual([".carousel.carousel--vertical{overscroll-behavior-y:contain}"]);
-    expect(await declarations("carousel--vertical", "min-block-size")).toEqual([".carousel.carousel--vertical{min-block-size:calc(var(--spacing)*0)}"]);
+    expect(await declarations("carousel--vertical", "min-height")).toEqual([".carousel.carousel--vertical{min-height:calc(var(--spacing)*0)}"]);
   });
 
   it("reads wrapped toggle state only from a direct input", async () => {

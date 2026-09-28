@@ -51,5 +51,5 @@ export const overflows: Rule<Theme>[] = [
   ...makeStaticRules("text-overflow", constants.textOverflowValues),
   makeGlobalValueRule(/^text-overflow:(.+)$/, "text-overflow", "text-overflow:[]"),
 
-  [/^overflow-m(?:-(x|y|a|c|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-m:<num>", "overflow-m-(x|y|a|c|s|e|u|n|t|r|b|l):<num>"] }],
+  [/^overflow-clip-m(?:-(x|y|inline|block|s|e|u|n|t|r|b|l))?:(.+)$/, directionSize("overflow-clip-margin", resolveOverflowClipMargin), { autocomplete: ["overflow-clip-m:<num>", "overflow-clip-m-(x|y|inline|block|s|e|u|n|t|r|b|l):<num>"] }],
 ];

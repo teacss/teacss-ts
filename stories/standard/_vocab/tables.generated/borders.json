@@ -85,59 +85,59 @@
       "css": "border-top:unset;border-bottom:unset;"
     },
     {
-      "class": "border-a:[1px_solid_red]",
+      "class": "border-inline:[1px_solid_red]",
       "css": "border-inline:1px solid red;"
     },
     {
-      "class": "border-a:$border",
+      "class": "border-inline:$border",
       "css": "border-inline:var(--border);"
     },
     {
-      "class": "border-a:inherit",
+      "class": "border-inline:inherit",
       "css": "border-inline:inherit;"
     },
     {
-      "class": "border-a:initial",
+      "class": "border-inline:initial",
       "css": "border-inline:initial;"
     },
     {
-      "class": "border-a:revert",
+      "class": "border-inline:revert",
       "css": "border-inline:revert;"
     },
     {
-      "class": "border-a:revert-layer",
+      "class": "border-inline:revert-layer",
       "css": "border-inline:revert-layer;"
     },
     {
-      "class": "border-a:unset",
+      "class": "border-inline:unset",
       "css": "border-inline:unset;"
     },
     {
-      "class": "border-c:[1px_solid_red]",
+      "class": "border-block:[1px_solid_red]",
       "css": "border-block:1px solid red;"
     },
     {
-      "class": "border-c:$border",
+      "class": "border-block:$border",
       "css": "border-block:var(--border);"
     },
     {
-      "class": "border-c:inherit",
+      "class": "border-block:inherit",
       "css": "border-block:inherit;"
     },
     {
-      "class": "border-c:initial",
+      "class": "border-block:initial",
       "css": "border-block:initial;"
     },
     {
-      "class": "border-c:revert",
+      "class": "border-block:revert",
       "css": "border-block:revert;"
     },
     {
-      "class": "border-c:revert-layer",
+      "class": "border-block:revert-layer",
       "css": "border-block:revert-layer;"
     },
     {
-      "class": "border-c:unset",
+      "class": "border-block:unset",
       "css": "border-block:unset;"
     },
     {
@@ -1095,211 +1095,211 @@
       "css": "border-top-width:unset;border-bottom-width:unset;"
     },
     {
-      "class": "border-a-width:0",
+      "class": "border-inline-width:0",
       "css": "border-inline-width:0px;"
     },
     {
-      "class": "border-a-width:1",
+      "class": "border-inline-width:1",
       "css": "border-inline-width:1px;"
     },
     {
-      "class": "border-a-width:2",
+      "class": "border-inline-width:2",
       "css": "border-inline-width:2px;"
     },
     {
-      "class": "border-a-width:3",
+      "class": "border-inline-width:3",
       "css": "border-inline-width:3px;"
     },
     {
-      "class": "border-a-width:4",
+      "class": "border-inline-width:4",
       "css": "border-inline-width:4px;"
     },
     {
-      "class": "border-a-width:5",
+      "class": "border-inline-width:5",
       "css": "border-inline-width:5px;"
     },
     {
-      "class": "border-a-width:6",
+      "class": "border-inline-width:6",
       "css": "border-inline-width:6px;"
     },
     {
-      "class": "border-a-width:7",
+      "class": "border-inline-width:7",
       "css": "border-inline-width:7px;"
     },
     {
-      "class": "border-a-width:8",
+      "class": "border-inline-width:8",
       "css": "border-inline-width:8px;"
     },
     {
-      "class": "border-a-width:9",
+      "class": "border-inline-width:9",
       "css": "border-inline-width:9px;"
     },
     {
-      "class": "border-a-width:1x",
+      "class": "border-inline-width:1x",
       "css": "border-inline-width:var(--spacing-1x);"
     },
     {
-      "class": "border-a-width:2x",
+      "class": "border-inline-width:2x",
       "css": "border-inline-width:var(--spacing-2x);"
     },
     {
-      "class": "border-a-width:3x",
+      "class": "border-inline-width:3x",
       "css": "border-inline-width:var(--spacing-3x);"
     },
     {
-      "class": "border-a-width:4x",
+      "class": "border-inline-width:4x",
       "css": "border-inline-width:var(--spacing-4x);"
     },
     {
-      "class": "border-a-width:5x",
+      "class": "border-inline-width:5x",
       "css": "border-inline-width:var(--spacing-5x);"
     },
     {
-      "class": "border-a-width:6x",
+      "class": "border-inline-width:6x",
       "css": "border-inline-width:var(--spacing-6x);"
     },
     {
-      "class": "border-a-width:7x",
+      "class": "border-inline-width:7x",
       "css": "border-inline-width:var(--spacing-7x);"
     },
     {
-      "class": "border-a-width:8x",
+      "class": "border-inline-width:8x",
       "css": "border-inline-width:var(--spacing-8x);"
     },
     {
-      "class": "border-a-width:9x",
+      "class": "border-inline-width:9x",
       "css": "border-inline-width:var(--spacing-9x);"
     },
     {
-      "class": "border-a-width:[3px]",
+      "class": "border-inline-width:[3px]",
       "css": "border-inline-width:3px;"
     },
     {
-      "class": "border-a-width:$width",
+      "class": "border-inline-width:$width",
       "css": "border-inline-width:var(--width);"
     },
     {
-      "class": "border-a-width:inherit",
+      "class": "border-inline-width:inherit",
       "css": "border-inline-width:inherit;"
     },
     {
-      "class": "border-a-width:initial",
+      "class": "border-inline-width:initial",
       "css": "border-inline-width:initial;"
     },
     {
-      "class": "border-a-width:revert",
+      "class": "border-inline-width:revert",
       "css": "border-inline-width:revert;"
     },
     {
-      "class": "border-a-width:revert-layer",
+      "class": "border-inline-width:revert-layer",
       "css": "border-inline-width:revert-layer;"
     },
     {
-      "class": "border-a-width:unset",
+      "class": "border-inline-width:unset",
       "css": "border-inline-width:unset;"
     },
     {
-      "class": "border-c-width:0",
+      "class": "border-block-width:0",
       "css": "border-block-width:0px;"
     },
     {
-      "class": "border-c-width:1",
+      "class": "border-block-width:1",
       "css": "border-block-width:1px;"
     },
     {
-      "class": "border-c-width:2",
+      "class": "border-block-width:2",
       "css": "border-block-width:2px;"
     },
     {
-      "class": "border-c-width:3",
+      "class": "border-block-width:3",
       "css": "border-block-width:3px;"
     },
     {
-      "class": "border-c-width:4",
+      "class": "border-block-width:4",
       "css": "border-block-width:4px;"
     },
     {
-      "class": "border-c-width:5",
+      "class": "border-block-width:5",
       "css": "border-block-width:5px;"
     },
     {
-      "class": "border-c-width:6",
+      "class": "border-block-width:6",
       "css": "border-block-width:6px;"
     },
     {
-      "class": "border-c-width:7",
+      "class": "border-block-width:7",
       "css": "border-block-width:7px;"
     },
     {
-      "class": "border-c-width:8",
+      "class": "border-block-width:8",
       "css": "border-block-width:8px;"
     },
     {
-      "class": "border-c-width:9",
+      "class": "border-block-width:9",
       "css": "border-block-width:9px;"
     },
     {
-      "class": "border-c-width:1x",
+      "class": "border-block-width:1x",
       "css": "border-block-width:var(--spacing-1x);"
     },
     {
-      "class": "border-c-width:2x",
+      "class": "border-block-width:2x",
       "css": "border-block-width:var(--spacing-2x);"
     },
     {
-      "class": "border-c-width:3x",
+      "class": "border-block-width:3x",
       "css": "border-block-width:var(--spacing-3x);"
     },
     {
-      "class": "border-c-width:4x",
+      "class": "border-block-width:4x",
       "css": "border-block-width:var(--spacing-4x);"
     },
     {
-      "class": "border-c-width:5x",
+      "class": "border-block-width:5x",
       "css": "border-block-width:var(--spacing-5x);"
     },
     {
-      "class": "border-c-width:6x",
+      "class": "border-block-width:6x",
       "css": "border-block-width:var(--spacing-6x);"
     },
     {
-      "class": "border-c-width:7x",
+      "class": "border-block-width:7x",
       "css": "border-block-width:var(--spacing-7x);"
     },
     {
-      "class": "border-c-width:8x",
+      "class": "border-block-width:8x",
       "css": "border-block-width:var(--spacing-8x);"
     },
     {
-      "class": "border-c-width:9x",
+      "class": "border-block-width:9x",
       "css": "border-block-width:var(--spacing-9x);"
     },
     {
-      "class": "border-c-width:[3px]",
+      "class": "border-block-width:[3px]",
       "css": "border-block-width:3px;"
     },
     {
-      "class": "border-c-width:$width",
+      "class": "border-block-width:$width",
       "css": "border-block-width:var(--width);"
     },
     {
-      "class": "border-c-width:inherit",
+      "class": "border-block-width:inherit",
       "css": "border-block-width:inherit;"
     },
     {
-      "class": "border-c-width:initial",
+      "class": "border-block-width:initial",
       "css": "border-block-width:initial;"
     },
     {
-      "class": "border-c-width:revert",
+      "class": "border-block-width:revert",
       "css": "border-block-width:revert;"
     },
     {
-      "class": "border-c-width:revert-layer",
+      "class": "border-block-width:revert-layer",
       "css": "border-block-width:revert-layer;"
     },
     {
-      "class": "border-c-width:unset",
+      "class": "border-block-width:unset",
       "css": "border-block-width:unset;"
     },
     {
@@ -2141,123 +2141,123 @@
       "css": "border-top-style:unset;border-bottom-style:unset;"
     },
     {
-      "class": "border-a-style:solid",
+      "class": "border-inline-style:solid",
       "css": "border-inline-style:solid;"
     },
     {
-      "class": "border-a-style:dashed",
+      "class": "border-inline-style:dashed",
       "css": "border-inline-style:dashed;"
     },
     {
-      "class": "border-a-style:dotted",
+      "class": "border-inline-style:dotted",
       "css": "border-inline-style:dotted;"
     },
     {
-      "class": "border-a-style:double",
+      "class": "border-inline-style:double",
       "css": "border-inline-style:double;"
     },
     {
-      "class": "border-a-style:groove",
+      "class": "border-inline-style:groove",
       "css": "border-inline-style:groove;"
     },
     {
-      "class": "border-a-style:ridge",
+      "class": "border-inline-style:ridge",
       "css": "border-inline-style:ridge;"
     },
     {
-      "class": "border-a-style:inset",
+      "class": "border-inline-style:inset",
       "css": "border-inline-style:inset;"
     },
     {
-      "class": "border-a-style:outset",
+      "class": "border-inline-style:outset",
       "css": "border-inline-style:outset;"
     },
     {
-      "class": "border-a-style:hidden",
+      "class": "border-inline-style:hidden",
       "css": "border-inline-style:hidden;"
     },
     {
-      "class": "border-a-style:none",
+      "class": "border-inline-style:none",
       "css": "border-inline-style:none;"
     },
     {
-      "class": "border-a-style:inherit",
+      "class": "border-inline-style:inherit",
       "css": "border-inline-style:inherit;"
     },
     {
-      "class": "border-a-style:initial",
+      "class": "border-inline-style:initial",
       "css": "border-inline-style:initial;"
     },
     {
-      "class": "border-a-style:revert",
+      "class": "border-inline-style:revert",
       "css": "border-inline-style:revert;"
     },
     {
-      "class": "border-a-style:revert-layer",
+      "class": "border-inline-style:revert-layer",
       "css": "border-inline-style:revert-layer;"
     },
     {
-      "class": "border-a-style:unset",
+      "class": "border-inline-style:unset",
       "css": "border-inline-style:unset;"
     },
     {
-      "class": "border-c-style:solid",
+      "class": "border-block-style:solid",
       "css": "border-block-style:solid;"
     },
     {
-      "class": "border-c-style:dashed",
+      "class": "border-block-style:dashed",
       "css": "border-block-style:dashed;"
     },
     {
-      "class": "border-c-style:dotted",
+      "class": "border-block-style:dotted",
       "css": "border-block-style:dotted;"
     },
     {
-      "class": "border-c-style:double",
+      "class": "border-block-style:double",
       "css": "border-block-style:double;"
     },
     {
-      "class": "border-c-style:groove",
+      "class": "border-block-style:groove",
       "css": "border-block-style:groove;"
     },
     {
-      "class": "border-c-style:ridge",
+      "class": "border-block-style:ridge",
       "css": "border-block-style:ridge;"
     },
     {
-      "class": "border-c-style:inset",
+      "class": "border-block-style:inset",
       "css": "border-block-style:inset;"
     },
     {
-      "class": "border-c-style:outset",
+      "class": "border-block-style:outset",
       "css": "border-block-style:outset;"
     },
     {
-      "class": "border-c-style:hidden",
+      "class": "border-block-style:hidden",
       "css": "border-block-style:hidden;"
     },
     {
-      "class": "border-c-style:none",
+      "class": "border-block-style:none",
       "css": "border-block-style:none;"
     },
     {
-      "class": "border-c-style:inherit",
+      "class": "border-block-style:inherit",
       "css": "border-block-style:inherit;"
     },
     {
-      "class": "border-c-style:initial",
+      "class": "border-block-style:initial",
       "css": "border-block-style:initial;"
     },
     {
-      "class": "border-c-style:revert",
+      "class": "border-block-style:revert",
       "css": "border-block-style:revert;"
     },
     {
-      "class": "border-c-style:revert-layer",
+      "class": "border-block-style:revert-layer",
       "css": "border-block-style:revert-layer;"
     },
     {
-      "class": "border-c-style:unset",
+      "class": "border-block-style:unset",
       "css": "border-block-style:unset;"
     },
     {
@@ -4715,115 +4715,115 @@
       "css": "border-top-color:unset;border-bottom-color:unset;"
     },
     {
-      "class": "border-a-color:red-500",
+      "class": "border-inline-color:red-500",
       "css": "border-inline-color:var(--color-red-500);"
     },
     {
-      "class": "border-a-color:transparent",
+      "class": "border-inline-color:transparent",
       "css": "border-inline-color:transparent;"
     },
     {
-      "class": "border-a-color:current",
+      "class": "border-inline-color:current",
       "css": "border-inline-color:currentColor;"
     },
     {
-      "class": "border-a-color:black",
+      "class": "border-inline-color:black",
       "css": "border-inline-color:black;"
     },
     {
-      "class": "border-a-color:white",
+      "class": "border-inline-color:white",
       "css": "border-inline-color:white;"
     },
     {
-      "class": "border-a-color:[#abc]",
+      "class": "border-inline-color:[#abc]",
       "css": "border-inline-color:#abc;"
     },
     {
-      "class": "border-a-color:$color",
+      "class": "border-inline-color:$color",
       "css": "border-inline-color:var(--color);"
     },
     {
-      "class": "border-a-color:$color|white",
+      "class": "border-inline-color:$color|white",
       "css": "border-inline-color:var(--color, white);"
     },
     {
-      "class": "border-a-color:red-500/50",
+      "class": "border-inline-color:red-500/50",
       "css": "border-inline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
-      "class": "border-a-color:inherit",
+      "class": "border-inline-color:inherit",
       "css": "border-inline-color:inherit;"
     },
     {
-      "class": "border-a-color:initial",
+      "class": "border-inline-color:initial",
       "css": "border-inline-color:initial;"
     },
     {
-      "class": "border-a-color:revert",
+      "class": "border-inline-color:revert",
       "css": "border-inline-color:revert;"
     },
     {
-      "class": "border-a-color:revert-layer",
+      "class": "border-inline-color:revert-layer",
       "css": "border-inline-color:revert-layer;"
     },
     {
-      "class": "border-a-color:unset",
+      "class": "border-inline-color:unset",
       "css": "border-inline-color:unset;"
     },
     {
-      "class": "border-c-color:red-500",
+      "class": "border-block-color:red-500",
       "css": "border-block-color:var(--color-red-500);"
     },
     {
-      "class": "border-c-color:transparent",
+      "class": "border-block-color:transparent",
       "css": "border-block-color:transparent;"
     },
     {
-      "class": "border-c-color:current",
+      "class": "border-block-color:current",
       "css": "border-block-color:currentColor;"
     },
     {
-      "class": "border-c-color:black",
+      "class": "border-block-color:black",
       "css": "border-block-color:black;"
     },
     {
-      "class": "border-c-color:white",
+      "class": "border-block-color:white",
       "css": "border-block-color:white;"
     },
     {
-      "class": "border-c-color:[#abc]",
+      "class": "border-block-color:[#abc]",
       "css": "border-block-color:#abc;"
     },
     {
-      "class": "border-c-color:$color",
+      "class": "border-block-color:$color",
       "css": "border-block-color:var(--color);"
     },
     {
-      "class": "border-c-color:$color|white",
+      "class": "border-block-color:$color|white",
       "css": "border-block-color:var(--color, white);"
     },
     {
-      "class": "border-c-color:red-500/50",
+      "class": "border-block-color:red-500/50",
       "css": "border-block-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
-      "class": "border-c-color:inherit",
+      "class": "border-block-color:inherit",
       "css": "border-block-color:inherit;"
     },
     {
-      "class": "border-c-color:initial",
+      "class": "border-block-color:initial",
       "css": "border-block-color:initial;"
     },
     {
-      "class": "border-c-color:revert",
+      "class": "border-block-color:revert",
       "css": "border-block-color:revert;"
     },
     {
-      "class": "border-c-color:revert-layer",
+      "class": "border-block-color:revert-layer",
       "css": "border-block-color:revert-layer;"
     },
     {
-      "class": "border-c-color:unset",
+      "class": "border-block-color:unset",
       "css": "border-block-color:unset;"
     },
     {
@@ -5311,49 +5311,49 @@
       "css": "border-image-outset:unset;"
     }
   ],
-  "border-repeat": [
+  "border-image-repeat": [
     {
-      "class": "border-repeat:stretch",
+      "class": "border-image-repeat:stretch",
       "css": "border-image-repeat:stretch;"
     },
     {
-      "class": "border-repeat:repeat",
+      "class": "border-image-repeat:repeat",
       "css": "border-image-repeat:repeat;"
     },
     {
-      "class": "border-repeat:round",
+      "class": "border-image-repeat:round",
       "css": "border-image-repeat:round;"
     },
     {
-      "class": "border-repeat:space",
+      "class": "border-image-repeat:space",
       "css": "border-image-repeat:space;"
     },
     {
-      "class": "border-repeat:[stretch_round]",
+      "class": "border-image-repeat:[stretch_round]",
       "css": "border-image-repeat:stretch round;"
     },
     {
-      "class": "border-repeat:$repeat",
+      "class": "border-image-repeat:$repeat",
       "css": "border-image-repeat:var(--repeat);"
     },
     {
-      "class": "border-repeat:inherit",
+      "class": "border-image-repeat:inherit",
       "css": "border-image-repeat:inherit;"
     },
     {
-      "class": "border-repeat:initial",
+      "class": "border-image-repeat:initial",
       "css": "border-image-repeat:initial;"
     },
     {
-      "class": "border-repeat:revert",
+      "class": "border-image-repeat:revert",
       "css": "border-image-repeat:revert;"
     },
     {
-      "class": "border-repeat:revert-layer",
+      "class": "border-image-repeat:revert-layer",
       "css": "border-image-repeat:revert-layer;"
     },
     {
-      "class": "border-repeat:unset",
+      "class": "border-image-repeat:unset",
       "css": "border-image-repeat:unset;"
     }
   ],

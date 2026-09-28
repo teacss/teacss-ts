@@ -93,7 +93,7 @@ const rows = [
     {
       caption: 'dir="rtl" — logical inline placement mirrors',
       node: (
-        <div className="hstack flex-wrap:wrap max-w:100% gap:4" dir="rtl">
+        <div className="stack-row flex-wrap:wrap max-w:100% gap:4" dir="rtl">
           <div className={TARGET}>
             <span aria-hidden="true" className={`indicator-item badge ${STATUS} ${tone.solid}`}>
               end

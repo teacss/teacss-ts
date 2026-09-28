@@ -9,7 +9,7 @@ const rows = [
     {
       caption: "alert — content stays readable with or without a decorative status icon",
       node: (
-        <div className="vstack gap:2 w:[26rem] max-w:100%">
+        <div className="stack-column gap:2 w:[26rem] max-w:100%">
           <div className={`alert ${tone.card}`}>
             <span>Nothing else to show here.</span>
           </div>

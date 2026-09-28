@@ -64,7 +64,7 @@ language contract.
 | Preset      | Purpose                                                     |
 | ----------- | ----------------------------------------------------------- |
 | `standard`  | Core utility vocabulary, theme, conditions, and preflight.  |
-| `official`  | Official structural components such as `card` and `hstack`. |
+| `official`  | Official structural components such as `card` and `stack-row`. |
 | `icons`     | Icon utilities backed by bundled or configured collections. |
 
 The recommended starting set includes all three. Remove any the project does not use:

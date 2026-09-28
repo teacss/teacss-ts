@@ -90,7 +90,7 @@ const rows = [
       caption: "footer--center — centred band and child groups",
       node: (
         <footer className={`footer footer--center ${BAND} w:[30rem] max-w:100%`}>
-          <nav aria-label="Company" className="hstack flex-wrap:wrap justify-content:center max-w:100% gap:4">
+          <nav aria-label="Company" className="stack-row flex-wrap:wrap justify-content:center max-w:100% gap:4">
             <a className={LINK} href="#footer-c-about">
               About
             </a>

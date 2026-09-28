@@ -5,14 +5,14 @@ const fieldSource = ":not(.field,.field-group)";
 const affixDefaults = { "--teacss-official-affix-area": "auto", "--teacss-official-affix-border-inline": "0px", "--teacss-official-affix-border-block": "0px" };
 
 export const fieldShortcuts: CustomShortcut[] = [
-  ["field", ["vstack", "align-items:start", "gap:2", "min-inline-size:0"]],
+  ["field", ["stack-column", "align-items:start", "gap:2", "min-inline-size:0"]],
   ["field-label", ["text-label"]],
   ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
   ["textarea", ["field-base", "h:auto", "h:auto@sm", "min-h:20", "p-y:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
-  ["field-legend", ["text-control", "font-weight:6x", "hstack", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
-  ["field-row", ["hstack", "gap:2", "min-inline-size:0", "min-h:9", "min-h:8@sm", "text-control", "overflow-wrap:anywhere", "cursor:pointer@[&:has(input)]"]],
+  ["field-legend", ["text-control", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
+  ["field-row", ["stack-row", "gap:2", "min-inline-size:0", "min-h:9", "min-h:8@sm", "text-control", "overflow-wrap:anywhere", "cursor:pointer@[&:has(input)]"]],
   [
     "field-error",
     [
@@ -30,7 +30,7 @@ export const fieldShortcuts: CustomShortcut[] = [
     "input-shell",
     [
       "field-base",
-      "inline-hstack",
+      "stack-row-inline",
       "gap:2",
       "cursor:text",
       "appearance:none@[:where(&)_>_:is(input,textarea)]",
@@ -49,7 +49,22 @@ export const fieldShortcuts: CustomShortcut[] = [
   ],
   [
     "input-affix",
-    [affixDefaults, "hstack", "flex-shrink:0", "white-space:nowrap", "h:[calc(100%_-_0.5rem)]", "p-x:3", "font-size:inherit", "line-height:inherit", "m-s:-3@[&:first-child]", "m-e:3@[&:first-child]", "border-e-width:1@[&:first-child]", "m-s:3@[&:last-child]", "m-e:-3@[&:last-child]", "border-s-width:1@[&:last-child]"],
+    [
+      affixDefaults,
+      "stack-row",
+      "flex-shrink:0",
+      "white-space:nowrap",
+      "h:[calc(100%_-_0.5rem)]",
+      "p-x:3",
+      "font-size:inherit",
+      "line-height:inherit",
+      "m-s:-3@[&:first-child]",
+      "m-e:3@[&:first-child]",
+      "border-e-width:1@[&:first-child]",
+      "m-s:3@[&:last-child]",
+      "m-e:-3@[&:last-child]",
+      "border-s-width:1@[&:last-child]",
+    ],
   ],
   [
     "input-shell--grid",
@@ -75,8 +90,8 @@ export const fieldShortcuts: CustomShortcut[] = [
       "h:auto@[.input-shell&_>_.input-affix]",
       "m:0@[.input-shell&_>_.input-affix]",
       "grid-area:[var(--teacss-official-affix-area)]@[.input-shell&>.input-affix]",
-      "border-a-width:[var(--teacss-official-affix-border-inline)]@[.input-shell&>.input-affix]",
-      "border-c-width:[var(--teacss-official-affix-border-block)]@[.input-shell&>.input-affix]",
+      "border-inline-width:[var(--teacss-official-affix-border-inline)]@[.input-shell&>.input-affix]",
+      "border-block-width:[var(--teacss-official-affix-border-block)]@[.input-shell&>.input-affix]",
       "p-y:1.5@[.input-shell&_>_.input-affix]",
     ],
   ],

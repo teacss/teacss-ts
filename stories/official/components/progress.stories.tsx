@@ -11,9 +11,9 @@ function LiveProgress() {
   const [value, setValue] = useState(20);
 
   return (
-    <div className="vstack gap:2 w:[18rem] max-w:100%">
+    <div className="stack-column gap:2 w:[18rem] max-w:100%">
       <progress aria-label="Upload progress" className={`progress ${PRIMARY}`} id="upload-progress" max={100} value={value} />
-      <div className="hstack flex-wrap:wrap gap:2">
+      <div className="stack-row flex-wrap:wrap gap:2">
         <button aria-label="Decrease progress by 30%" className={`btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm ${tone.outline}`} onClick={() => setValue((current) => Math.max(0, current - 30))} type="button">
           Decrease 30%
         </button>
@@ -33,7 +33,7 @@ const rows = [
     {
       caption: "Native progress values share one compact pill track.",
       node: (
-        <div className="vstack gap:2 w:[18rem] max-w:100%">
+        <div className="stack-column gap:2 w:[18rem] max-w:100%">
           <progress aria-label="Zero percent" className={`progress ${PRIMARY}`} max={100} value={0} />
           <progress aria-label="Forty percent" className={`progress ${PRIMARY}`} max={100} value={40} />
           <progress aria-label="One hundred percent" className={`progress ${PRIMARY}`} max={100} value={100} />
@@ -55,7 +55,7 @@ const rows = [
     {
       caption: "Vendor track and value selectors can use a different palette.",
       node: (
-        <div className="vstack gap:2 w:[18rem] max-w:100%">
+        <div className="stack-column gap:2 w:[18rem] max-w:100%">
           <progress aria-label="Storage used" className={`progress ${DANGER}`} max={100} value={92} />
           <p className={`m:0 text-caption ${tone.muted}`}>The same geometry, a different palette, written on the element.</p>
         </div>
@@ -72,7 +72,7 @@ const rows = [
     {
       caption: "A native progress element without a value is indeterminate.",
       node: (
-        <div className="vstack gap:2 w:[18rem] max-w:100%">
+        <div className="stack-column gap:2 w:[18rem] max-w:100%">
           <progress aria-label="Working" className={`progress ${PRIMARY}`} />
         </div>
       ),
@@ -82,7 +82,7 @@ const rows = [
     {
       caption: "Root utilities change the height and radius of native tracks and direct-child indicators together.",
       node: (
-        <div className="vstack gap:2 w:[18rem] max-w:100%">
+        <div className="stack-column gap:2 w:[18rem] max-w:100%">
           <progress aria-label="Sixty percent" className={`progress ${PRIMARY} h:3 rd:0`} max={100} value={60} />
           <progress aria-label="Sixty percent with rounded corners" className={`progress ${PRIMARY} h:3 rd:4x`} max={100} value={60} />
           <div aria-label="Sixty percent custom progress" aria-valuemax={100} aria-valuemin={0} aria-valuenow={60} className={`progress bg-color:neutral-150 h:3 rd:0 ${FORCED_TRACK}`} role="progressbar">

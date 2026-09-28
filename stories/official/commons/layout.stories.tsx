@@ -26,25 +26,25 @@ canvasSpecimen(Tile);
 const rows = [
   specimenRow("foundations", [
     {
-      caption: "hstack · inline-hstack · vstack · centered · inline-centered — direction and centering primitives",
+      caption: "stack-row · stack-row-inline · stack-column · center-flex · center-flex-inline — direction and centering primitives",
       node: (
         <>
-          <div className={`hstack flex-wrap:wrap gap:2 ${FRAME} w:[22rem]`}>
-            <Tile>hstack</Tile>
+          <div className={`stack-row flex-wrap:wrap gap:2 ${FRAME} w:[22rem]`}>
+            <Tile>stack-row</Tile>
             <Tile>cross-axis centred</Tile>
           </div>
-          <span className={`inline-hstack flex-wrap:wrap gap:2 ${FRAME}`}>
-            <Tile>inline-hstack</Tile>
+          <span className={`stack-row-inline flex-wrap:wrap gap:2 ${FRAME}`}>
+            <Tile>stack-row-inline</Tile>
             <Tile>inline flow</Tile>
           </span>
-          <div className={`vstack gap:2 ${FRAME} w:[22rem]`}>
-            <Tile>vstack</Tile>
+          <div className={`stack-column gap:2 ${FRAME} w:[22rem]`}>
+            <Tile>stack-column</Tile>
             <Tile>block direction</Tile>
           </div>
-          <div className={`centered ${FRAME} w:[22rem] min-h:20`}>
-            <Tile>centered</Tile>
+          <div className={`center-flex ${FRAME} w:[22rem] min-h:20`}>
+            <Tile>center-flex</Tile>
           </div>
-          <span className={`inline-centered ${FRAME} min-h:8`}>inline-centered</span>
+          <span className={`center-flex-inline ${FRAME} min-h:8`}>center-flex-inline</span>
         </>
       ),
     },
@@ -55,7 +55,7 @@ const rows = [
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region demonstrates keyboard scrolling.
         <section aria-label="Horizontal layout example" className={`scroll-x focus-ring ${FRAME} w:[22rem]`} tabIndex={0}>
-          <div className="hstack gap:2 min-w:[36rem]">
+          <div className="stack-row gap:2 min-w:[36rem]">
             <Tile>First</Tile>
             <Tile>Second</Tile>
             <Tile>Third</Tile>
@@ -71,13 +71,38 @@ const rows = [
       node: (
         // biome-ignore lint/a11y/noNoninteractiveTabindex: this labelled region demonstrates keyboard scrolling.
         <section aria-label="Vertical layout example" className={`scroll-y focus-ring ${FRAME} w:[22rem] h:24`} tabIndex={0}>
-          <div className="vstack gap:2 min-h:[18rem]">
+          <div className="stack-column gap:2 min-h:[18rem]">
             <Tile>First</Tile>
             <Tile>Second</Tile>
             <Tile>Third</Tile>
             <Tile>Fourth</Tile>
           </div>
         </section>
+      ),
+    },
+  ]),
+  specimenRow("additional layout", [
+    {
+      caption: "center-grid, fill-flex, fill-absolute and fill-fixed express distinct layout mechanisms.",
+      node: (
+        <div className={`stack-row gap:2 ${FRAME}`}>
+          <div className="center-grid fill-flex min-h:12 border-width:1 border-color:neutral-500">center-grid · fill-flex</div>
+          <div className="pos:relative w:12 h:12 border-width:1 border-color:neutral-500">
+            <span className="fill-absolute bg-color:primary-200">fill-absolute</span>
+          </div>
+          <span className="d:none fill-fixed">fill-fixed</span>
+        </div>
+      ),
+    },
+  ]),
+  specimenRow("logical scrolling", [
+    {
+      caption: "scroll-inline and scroll-block follow the element's writing mode.",
+      node: (
+        <div className={`stack-row gap:2 ${FRAME}`}>
+          <div className="scroll-inline w:24">scroll-inline · a long inline sequence</div>
+          <div className="scroll-block h:12">scroll-block · a long block sequence</div>
+        </div>
       ),
     },
   ]),

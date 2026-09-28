@@ -37,7 +37,7 @@ const rows = [
     {
       caption: "A hidden tail leaves no separator on the last visible item; a hidden middle item does not end the trail.",
       node: (
-        <div className="vstack gap:3">
+        <div className="stack-column gap:3">
           <nav aria-label="Breadcrumb with hidden tail" className="breadcrumb">
             <ol className="breadcrumb-list">
               <li className={ITEM}>

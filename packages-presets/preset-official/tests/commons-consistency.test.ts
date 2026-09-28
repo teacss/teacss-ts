@@ -27,6 +27,28 @@ function declarations(css: string, selector: string, property: string) {
 }
 
 describe("Commons output", () => {
+  it("emits paired logical media size and complete inline display", async () => {
+    const generator = await generatorPromise;
+    const { css } = await generator.generate("media-cover media-contain stack-row-inline center-flex-inline", { preflights: false });
+    for (const name of ["media-cover", "media-contain"]) {
+      expect(declarations(css, `.${name}`, "inline-size")).toEqual(["100%"]);
+      expect(declarations(css, `.${name}`, "block-size")).toEqual(["100%"]);
+    }
+    expect(declarations(css, ".stack-row-inline", "display")).toEqual(["inline-flex"]);
+    expect(declarations(css, ".center-flex-inline", "display")).toEqual(["inline-flex"]);
+  });
+
+  it("keeps surface structure free of palette choices", async () => {
+    const generator = await generatorPromise;
+    const { css } = await generator.generate("surface-card surface-panel surface-popup surface-overlay", { preflights: false });
+    for (const name of ["surface-card", "surface-panel", "surface-popup", "surface-overlay"]) {
+      expect(declarations(css, `.${name}`, "border-width")).toEqual(["1px"]);
+      expect(declarations(css, `.${name}`, "background-color")).toEqual([]);
+      expect(declarations(css, `.${name}`, "color")).toEqual([]);
+    }
+    expect(declarations(css, ".surface-popup", "box-shadow").length).toBeGreaterThan(0);
+    expect(declarations(css, ".surface-overlay", "box-shadow").length).toBeGreaterThan(0);
+  });
   it("gives a skeleton one radius regardless of its sibling position", async () => {
     const generator = await generatorPromise;
     const { css } = await generator.generate("skeleton rd:4x", { preflights: false });

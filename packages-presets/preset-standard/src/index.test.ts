@@ -13,7 +13,7 @@ describe("presetStandard", () => {
   it("does not provide preset-owned shortcuts", async () => {
     const preset = presetStandard();
     const generator = await createGenerator({ presets: [preset] });
-    const result = await generator.generate("hstack truncate skeleton sr-only transition-all chevron-up reset-button", { preflights: false });
+    const result = await generator.generate("stack-row text-truncate skeleton sr-only transition-all chevron-up reset-button", { preflights: false });
 
     expect(preset.shortcuts).toEqual(undefined);
     expect(result.matched).toEqual(new Set());

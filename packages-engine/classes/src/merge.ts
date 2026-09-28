@@ -7,6 +7,27 @@ import { appendOwnArrayValue, type ClassValue, type Merger, normalizeInput, toCl
 export type { ClassDict, ClassValue, Merger } from "./input";
 
 const ids = new Map(prefixes.map((prefix, id) => [prefix, id]));
+const dimensionFamilies = [
+  ["dimensions", "w", "h"],
+  ["min-dimensions", "min-w", "min-h"],
+  ["max-dimensions", "max-w", "max-h"],
+  ["size", "inline-size", "block-size"],
+  ["min-size", "min-inline-size", "min-block-size"],
+  ["max-size", "max-inline-size", "max-block-size"],
+] as const;
+const dimensionEffects = new Map<number, readonly number[]>();
+const dimensionCombinations = new Map<number, number>();
+for (let group = 0; group < dimensionFamilies.length; group++) {
+  const [combined, first, second] = dimensionFamilies[group];
+  const combinedId = ids.get(combined);
+  const firstId = ids.get(first);
+  const secondId = ids.get(second);
+  if (combinedId === undefined || firstId === undefined || secondId === undefined) continue;
+  dimensionEffects.set(combinedId, [group * 2, group * 2 + 1]);
+  dimensionEffects.set(firstId, [group * 2]);
+  dimensionEffects.set(secondId, [group * 2 + 1]);
+  dimensionCombinations.set(combinedId, group);
+}
 const unsafeFragment = /[{}[\]()\\'"\x60]|\/\*/;
 const namedLanguage = /^!?lang-[a-zA-Z]+(?:-[a-zA-Z0-9]+)*$/;
 const stateCount = prefixes.length * 2;
@@ -211,6 +232,34 @@ export function createRuntime(options: RuntimeOptions = {}) {
           }
           // Pair-deleted tokens still contribute their full adjacency row.
           expanded[state] = epoch;
+        }
+        // A combined sizing token survives a single-axis override. Remove it
+        // only when the two axes have independent winning declarations.
+        let hasCombination = false;
+        for (let position = 0; position < length; position++) {
+          const index = indices ? indices[position] : position;
+          if (dimensionCombinations.has(tokens[index].id)) {
+            hasCombination = true;
+            break;
+          }
+        }
+        if (hasCombination) {
+          const winners = new Int32Array(dimensionFamilies.length * 2).fill(-1);
+          for (let position = 0; position < length; position++) {
+            const index = indices ? indices[position] : position;
+            const token = tokens[index];
+            const effects = dimensionEffects.get(token.id);
+            if (effects === undefined) continue;
+            for (const effect of effects) {
+              const previous = winners[effect];
+              if (previous < 0 || token.important >= tokens[previous].important) winners[effect] = index;
+            }
+          }
+          for (let position = 0; position < length; position++) {
+            const index = indices ? indices[position] : position;
+            const group = dimensionCombinations.get(tokens[index].id);
+            if (group !== undefined && winners[group * 2] !== index && winners[group * 2 + 1] !== index) dropped[index] = 1;
+          }
         }
       }
       if (sameCondition) bucket();

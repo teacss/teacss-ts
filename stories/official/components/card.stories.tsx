@@ -80,7 +80,7 @@ const rows = [
       node: (
         <div className={`${CARD} ${tone.card} w:[22rem] max-w:100%`}>
           <figure className="card-media h:[9rem] bg-color:neutral-150">
-            <div className="centered h:100% text-caption text-color:neutral-900">image slot</div>
+            <div className="center-flex h:100% text-caption text-color:neutral-900">image slot</div>
           </figure>
           <div className={BODY}>A vertical card puts its media above the body.</div>
         </div>
@@ -104,8 +104,8 @@ const rows = [
       node: (
         <div className="w:[26rem] max-w:100% container-type:inline-size">
           <div className={`card card--side@container-min-[24rem] ${tone.card} w:100%`}>
-            <figure className="card-media centered w:100% w:[8rem]@container-min-[24rem] min-h:[6rem] bg-color:neutral-150">
-              <div className="centered h:100% text-caption text-color:neutral-900">media</div>
+            <figure className="card-media center-flex w:100% w:[8rem]@container-min-[24rem] min-h:[6rem] bg-color:neutral-150">
+              <div className="center-flex h:100% text-caption text-color:neutral-900">media</div>
             </figure>
             <div className={BODY}>
               <h3 className="card-title">Side card</h3>

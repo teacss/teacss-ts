@@ -87,7 +87,7 @@ describe("language conditions preserve existing zero-specificity wrappers", () =
   );
   assertRule(
     "divide-x-width:1@lang-en",
-    ':where(.divide-x-width\\:1\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)>:not(:last-child)){--T-divide-x-width:1px;border-right-width:var(--T-divide-x-width);border-bottom-width:var(--T-divide-y-width);border-right-style:var(--T-divide-style);border-bottom-style:var(--T-divide-style);border-right-color:var(--T-divide-color);border-bottom-color:var(--T-divide-color);}',
+    ':where(.divide-x-width\\:1\\@lang-en:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)>:not(:last-child)){--T-divide-x-width:1px;border-right-width:var(--T-divide-x-width);border-right-style:var(--T-divide-style);border-right-color:var(--T-divide-color, currentColor);}',
   );
   assertRule("d:block@lang-en@[:where(&)]", ':where(.d\\:block\\@lang-en\\@\\[\\:where\\(\\&\\)\\]:is(:where(html:root)[lang="en" i],:where(html:root)[lang="en" i] *)){display:block;}');
 });

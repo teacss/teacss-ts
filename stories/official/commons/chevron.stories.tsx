@@ -6,7 +6,7 @@ const rows = [
     {
       caption: "chevron-up · chevron-down · chevron-left · chevron-right",
       node: (
-        <div className="hstack gap:4">
+        <div className="stack-row gap:4">
           <span aria-hidden="true" className="chevron-up" />
           <span aria-hidden="true" className="chevron-down" />
           <span aria-hidden="true" className="chevron-left" />

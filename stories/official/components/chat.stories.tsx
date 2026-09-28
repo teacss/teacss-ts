@@ -15,7 +15,7 @@ const rows = [
     {
       caption: "chat chat--start · chat chat--end — direction modifiers place message parts within a semantic conversation list",
       node: (
-        <ol aria-label="Conversation" className="vstack plain-list gap:2 w:[26rem] max-w:100%">
+        <ol aria-label="Conversation" className="stack-column plain-list gap:2 w:[26rem] max-w:100%">
           <li className="chat chat--start">
             <div className="chat-media avatar">
               <img alt="" src={portraitDataUri(210)} />
@@ -49,7 +49,7 @@ const rows = [
     {
       caption: "chat--start squares the bubble's block-end start corner; chat--end squares its block-end end corner",
       node: (
-        <div className="vstack gap:2 w:[24rem] max-w:100%">
+        <div className="stack-column gap:2 w:[24rem] max-w:100%">
           <div className="chat chat--start">
             <div className={`chat-bubble ${INCOMING}`}>Bottom-start corner squared</div>
           </div>
@@ -103,7 +103,7 @@ const rows = [
     {
       caption: "min-w:10 · max-w:90% · min-h:8 — short and long messages keep readable bounds",
       node: (
-        <div className="vstack gap:2 w:[26rem] max-w:100%">
+        <div className="stack-column gap:2 w:[26rem] max-w:100%">
           <div className="chat chat--start">
             <div className={`chat-bubble ${INCOMING}`}>?</div>
           </div>

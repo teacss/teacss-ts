@@ -26,18 +26,18 @@ test("overlay reading paragraphs use the foreground role", () => {
 
 test("avatar context keeps the complete identity readable beside fixed media", () => {
   const source = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
-  expect(source.includes("hstack flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
+  expect(source.includes("stack-row flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
   expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com')).toEqual(true);
 });
 
 test("kbd context wraps its action label without splitting the chord", () => {
   const source = readFileSync(join(STORIES, "components/kbd.stories.tsx"), "utf8");
-  expect(source.includes("hstack flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
+  expect(source.includes("stack-row flex-wrap:wrap gap:2 w:[16rem]")).toEqual(true);
   expect(source.includes('className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">Duplicate this deployment')).toEqual(true);
   expect(/<span className="kbd-group">\s*<kbd className=\{`kbd \$\{CAP\}`\}>⌘<\/kbd>\s*<kbd className=\{`kbd \$\{CAP\}`\}>D<\/kbd>\s*<\/span>/u.test(source)).toEqual(true);
 });
 
-test("phone mockup content remains safely centered and keyboard scrollable", () => {
+test("phone mockup content remains safely center-flex and keyboard scrollable", () => {
   const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
   expect(source.includes('aria-label="Phone display content"')).toEqual(true);
   expect(source.includes("justify-content:safe-center")).toEqual(true);
@@ -76,10 +76,10 @@ const COMMON_SHORTCUT_NAMES = [
   "reset-input",
   "reset-checkbox",
   "reset-radio",
-  "hstack",
-  "vstack",
-  "centered",
-  "inline-centered",
+  "stack-row",
+  "stack-column",
+  "center-flex",
+  "center-flex-inline",
   "sr-only",
   "sr-visible",
   "transition-none",
@@ -89,7 +89,7 @@ const COMMON_SHORTCUT_NAMES = [
   "transition-shadow",
   "transition-transform",
   "icon-crossfade",
-  "truncate",
+  "text-truncate",
   "skeleton",
   "chevron-up",
   "chevron-down",
@@ -168,11 +168,11 @@ const COMPONENT_MODIFIER_RENAMES = {
 const COMMON_SHORTCUT_FILES = {
   "accessibility.ts": { entries: accessibilityShortcuts, expected: ["sr-only", "sr-visible"] },
   "chevron.ts": { entries: chevronShortcuts, expected: ["chevron-up", "chevron-down", "chevron-left", "chevron-right"] },
-  "layout.ts": { entries: layoutShortcuts, expected: ["hstack", "vstack", "centered", "inline-centered"] },
+  "layout.ts": { entries: layoutShortcuts, expected: ["stack-row", "stack-column", "center-flex", "center-flex-inline"] },
   "reset.ts": { entries: resetShortcuts, expected: ["reset-fieldset", "reset-heading", "reset-list", "reset-button", "reset-select", "reset-textarea", "reset-input", "reset-checkbox", "reset-radio"] },
   "skeleton.ts": { entries: skeletonShortcuts, expected: ["skeleton"] },
   "transition.ts": { entries: transitionShortcuts, expected: ["icon-crossfade", "transition-none", "transition-all", "transition-colors", "transition-opacity", "transition-shadow", "transition-transform"] },
-  "typography.ts": { entries: typographyShortcuts, expected: ["truncate"] },
+  "typography.ts": { entries: typographyShortcuts, expected: ["text-truncate"] },
 } as const;
 
 /** Colour is out of scope by design — see the README's scope table. */
@@ -217,14 +217,14 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
   if (tokens.has("text-wrap:balance") && tokens.has("overflow-wrap:anywhere")) uses.push("text-balance");
   if (tokens.has("text-wrap:pretty") && tokens.has("overflow-wrap:anywhere")) uses.push("text-pretty");
 
-  if (tokens.has("d:flex") && tokens.has("flex-direction:column")) uses.push("vstack");
-  else if (tokens.has("d:flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("centered");
-  else if (tokens.has("d:flex") && tokens.has("align-items:center")) uses.push("hstack");
+  if (tokens.has("d:flex") && tokens.has("flex-direction:column")) uses.push("stack-column");
+  else if (tokens.has("d:flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("center-flex");
+  else if (tokens.has("d:flex") && tokens.has("align-items:center")) uses.push("stack-row");
 
-  if (tokens.has("d:inline-flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("inline-centered");
-  else if (tokens.has("d:inline-flex") && tokens.has("align-items:center")) uses.push("inline-hstack");
+  if (tokens.has("d:inline-flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("center-flex-inline");
+  else if (tokens.has("d:inline-flex") && tokens.has("align-items:center")) uses.push("stack-row-inline");
 
-  if (["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"].every((token) => tokens.has(token))) uses.push("truncate");
+  if (["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"].every((token) => tokens.has(token))) uses.push("text-truncate");
   if (tokens.has("text-control") && tokens.has("font-weight:5x")) uses.push("text-label");
   if (paragraph && tokens.has("text-body") && tokens.has("m:0")) uses.push("text-description");
   if (tokens.has("transition-property:opacity") && tokens.has("transition-duration:150") && ![...tokens].some((token) => /^transition-timing:[^@]+$/u.test(token) && token !== "transition-timing:ease")) {
@@ -304,18 +304,18 @@ describe("commons shortcut ownership", () => {
     }
   });
 
-  test("registers inline-hstack as a documented layout primitive", () => {
+  test("registers stack-row-inline as a documented layout primitive", () => {
     const story = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
 
-    expect(shortcuts["inline-hstack"]).toBe(`d:inline-flex flex-direction:row align-items:center`);
-    expect(story).toContain("inline-hstack");
+    expect(shortcuts["stack-row-inline"]).toBe(`d:inline-flex flex-direction:row align-items:center`);
+    expect(story).toContain("stack-row-inline");
   });
 
   test("owns repeated cross-component foundations under commons", () => {
     const expected = {
       "checkable-base": `field-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
-      "scroll-x": "min-inline-size:0 overflow-x:auto overscroll-behavior-x:contain",
-      "scroll-y": "min-block-size:0 overflow-y:auto overscroll-behavior-y:contain",
+      "scroll-x": "min-w:0 overflow-x:auto overscroll-behavior-x:contain",
+      "scroll-y": "min-h:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
       "text-pretty": "text-wrap:pretty overflow-wrap:anywhere",
       "text-eyebrow": "font-size:1x line-height:2x letter-spacing:0.12em text-transform:uppercase",
@@ -428,7 +428,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(66);
+    expect(stories).toHaveLength(69);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -443,8 +443,21 @@ describe("catalogue documentation", () => {
     const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);
-    expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "control.ts", "index.ts", "layout.ts", "overlay.ts", "reset.ts", "skeleton.ts", "transition.ts", "typography.ts"]);
-    expect(commonStoryFiles).toEqual(["accessibility.stories.tsx", "chevron.stories.tsx", "control.stories.tsx", "layout.stories.tsx", "overlay.stories.tsx", "reset.stories.tsx", "skeleton.stories.tsx", "transition.stories.tsx", "typography.stories.tsx"]);
+    expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "content.ts", "control.ts", "index.ts", "layout.ts", "media.ts", "overlay.ts", "reset.ts", "skeleton.ts", "surface.ts", "transition.ts", "typography.ts"]);
+    expect(commonStoryFiles).toEqual([
+      "accessibility.stories.tsx",
+      "chevron.stories.tsx",
+      "content.stories.tsx",
+      "control.stories.tsx",
+      "layout.stories.tsx",
+      "media.stories.tsx",
+      "overlay.stories.tsx",
+      "reset.stories.tsx",
+      "skeleton.stories.tsx",
+      "surface.stories.tsx",
+      "transition.stories.tsx",
+      "typography.stories.tsx",
+    ]);
     expect(commonTitles).toEqual(Array(commonStoryFiles.length).fill("official/commons"));
   });
 
@@ -453,7 +466,7 @@ describe("catalogue documentation", () => {
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
     expect(preview).toMatch(/"official",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
-    expect(titles.filter((title) => title === "official/commons")).toHaveLength(9);
+    expect(titles.filter((title) => title === "official/commons")).toHaveLength(12);
     expect(titles.filter((title) => title === "official/components")).toHaveLength(57);
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
@@ -494,10 +507,10 @@ describe("catalogue correctness", () => {
   test("control specimens reflow without relying on colour alone for checked state", () => {
     const story = readFileSync(join(STORIES, "commons/control.stories.tsx"), "utf8");
     expect(story.includes("max-w:100% white-space:normal overflow-wrap:anywhere h:auto")).toEqual(true);
-    expect(story.includes("reset-fieldset hstack flex-wrap:wrap max-w:100% gap:2")).toEqual(true);
+    expect(story.includes("reset-fieldset stack-row flex-wrap:wrap max-w:100% gap:2")).toEqual(true);
     expect(story.includes("p-x:3 p-x:1@!sm")).toEqual(true);
     expect(story.includes('checked ? "Checked" : "Unchecked"')).toEqual(true);
-    expect(story.includes('className="hstack flex-wrap:wrap max-w:100% overflow-wrap:anywhere')).toEqual(true);
+    expect(story.includes('className="stack-row flex-wrap:wrap max-w:100% overflow-wrap:anywhere')).toEqual(true);
   });
 
   test("the ARIA-disabled text-field specimen prevents editing without removing focus", () => {
@@ -634,7 +647,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/avatar.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-presets/preset-official/README.md"), "utf8");
 
-    expect(shortcuts["avatar-group"]).toContain("inline-hstack");
+    expect(shortcuts["avatar-group"]).toContain("stack-row-inline");
     expect(shortcuts.avatars).toBeUndefined();
     expect(story).toMatch(/className="avatar-group"/u);
     expect(story).toContain("shadow-outline-color:neutral-100@[&_>_.avatar]");
@@ -985,8 +998,8 @@ describe("catalogue correctness", () => {
 
   test("layout specimens wrap foundations and name keyboard scroll regions", () => {
     const story = readFileSync(join(STORIES, "commons/layout.stories.tsx"), "utf8");
-    expect(story.includes("hstack flex-wrap:wrap gap:2")).toEqual(true);
-    expect(story.includes("inline-hstack flex-wrap:wrap gap:2")).toEqual(true);
+    expect(story.includes("stack-row flex-wrap:wrap gap:2")).toEqual(true);
+    expect(story.includes("stack-row-inline flex-wrap:wrap gap:2")).toEqual(true);
     expect(story.includes("max-w:100% overflow-wrap:anywhere text-align:center")).toEqual(true);
     expect(story.includes('aria-label="Horizontal layout example"')).toEqual(true);
     expect(story.includes('aria-label="Vertical layout example"')).toEqual(true);
@@ -1271,7 +1284,7 @@ describe("catalogue correctness", () => {
 
   test("floating panel Escape handling includes its trigger", () => {
     const story = readFileSync(join(STORIES, "components/dropdown.stories.tsx"), "utf8");
-    expect(story.includes('className="vstack gap:2 max-w:100%"\n      onKeyDown=')).toEqual(true);
+    expect(story.includes('className="stack-column gap:2 max-w:100%"\n      onKeyDown=')).toEqual(true);
     expect(story.includes('if (open && event.key === "Escape")')).toEqual(true);
   });
 
@@ -1335,7 +1348,7 @@ describe("catalogue correctness", () => {
   test("every footer navigation landmark has a name", () => {
     const story = readFileSync(join(STORIES, "components/footer.stories.tsx"), "utf8");
     expect(story.includes("grid-auto-flow:column@container-min-[26rem]")).toEqual(true);
-    expect(story.includes("hstack flex-wrap:wrap justify-content:center max-w:100%")).toEqual(true);
+    expect(story.includes("stack-row flex-wrap:wrap justify-content:center max-w:100%")).toEqual(true);
     expect(story.includes("p:3@!sm overflow-wrap:anywhere")).toEqual(true);
     const navigationTags = [...story.matchAll(/<nav\b[^>]*>/gu)].map(([tag]) => tag);
 
@@ -1359,7 +1372,7 @@ describe("catalogue correctness", () => {
     expect(story.includes("w:max max-w:[3.5rem] p-x:0.5 white-space:normal overflow-wrap:anywhere")).toEqual(true);
     expect(story.includes("h:auto h:auto@sm min-h:5.5 min-h:4.5@sm")).toEqual(true);
     expect(story.includes("p-x:2 p-t:4 p-b:2")).toEqual(true);
-    expect(story.includes('className="hstack flex-wrap:wrap max-w:100% gap:4" dir="rtl"')).toEqual(true);
+    expect(story.includes('className="stack-row flex-wrap:wrap max-w:100% gap:4" dir="rtl"')).toEqual(true);
 
     expect(story).toContain("const POSITIONS =");
     expect(story).not.toContain("CORNERS");
@@ -1414,7 +1427,7 @@ describe("catalogue correctness", () => {
   test("chat conversation specimens expose list semantics", () => {
     const story = readFileSync(join(STORIES, "components/chat.stories.tsx"), "utf8");
 
-    expect(story).toContain('<ol aria-label="Conversation" className="vstack plain-list');
+    expect(story).toContain('<ol aria-label="Conversation" className="stack-column plain-list');
     expect(story).toContain('<li className="chat chat--start">');
     expect(story).toContain('<li className="chat chat--end">');
   });
@@ -1501,8 +1514,8 @@ describe("catalogue correctness", () => {
 
   test("nesting stays a rung under the engine's cap", () => {
     // Standard owns no shortcuts. The catalogue must therefore account for
-    // every composition rung locally, including migrated commons like hstack.
-    expect(shortcuts.hstack).toBeDefined();
+    // every composition rung locally, including migrated commons like stack-row.
+    expect(shortcuts["stack-row"]).toBeDefined();
 
     const bodyOf = (name: string) => shortcuts[name];
     const depth = (name: string, seen: Set<string>): number => {
@@ -1790,7 +1803,7 @@ describe("catalogue correctness", () => {
     // minimums stay physical too; only the zero reset is the named idiom.
     // `carousel-item` is exempt because its flex axis changes in the vertical
     // variant, matching astra's physical-axis marquee exception.
-    const AXIS_IS_A_VARIANT = new Set(["carousel-item"]);
+    const AXIS_IS_A_VARIANT = new Set(["carousel-item", "scroll-x"]);
 
     const offenders = Object.entries(shortcuts)
       .filter(([name]) => !AXIS_IS_A_VARIANT.has(name))

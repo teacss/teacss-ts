@@ -68,6 +68,48 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
 
 export const sizing: Rule<Theme>[] = [
   [
+    /^(?:(min|max)-)?(dimensions|size):(.+)$/,
+    ([, mm, family, value]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";
+      const logical = family === "size";
+      const first = logical && value === "screen" ? "100vi" : resolveSize(theme, "w", value, kind);
+      const second = logical && value === "screen" ? "100vb" : resolveSize(theme, "h", value, kind);
+      if (first == null || second == null) return;
+      const prefix = mm ? `${mm}-` : "";
+      return logical
+        ? [
+            [`${prefix}inline-size`, first],
+            [`${prefix}block-size`, second],
+          ]
+        : [
+            [`${prefix}width`, first],
+            [`${prefix}height`, second],
+          ];
+    },
+    {
+      autocomplete: [
+        "dimensions:<num>",
+        "dimensions:$container",
+        "dimensions:(screen|fit|min|max|auto|stretch|contain)",
+        "min-dimensions:<num>",
+        "min-dimensions:$container",
+        "min-dimensions:(screen|fit|min|max|auto|stretch|contain)",
+        "max-dimensions:<num>",
+        "max-dimensions:$container",
+        "max-dimensions:(screen|fit|min|max|none|stretch|contain)",
+        "size:<num>",
+        "size:$container",
+        "size:(screen|fit|min|max|auto|stretch|contain)",
+        "min-size:<num>",
+        "min-size:$container",
+        "min-size:(screen|fit|min|max|auto|stretch|contain)",
+        "max-size:<num>",
+        "max-size:$container",
+        "max-size:(screen|fit|min|max|none|stretch|contain)",
+      ],
+    },
+  ],
+  [
     /^(?:(min|max)-)?([wh]):(.+)$/,
     ([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const kind: SizeKind = mm === "min" ? "minimum" : mm === "max" ? "maximum" : "preferred";

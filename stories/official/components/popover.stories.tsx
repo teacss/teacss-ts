@@ -24,9 +24,9 @@ function LivePopover() {
   const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
 
   return (
-    <div className="vstack gap:3 w:100%">
-      <div className="hstack flex-wrap:wrap gap:3">
-        <label className="vstack gap:1 text-label text-color:neutral-950" htmlFor="popover-placement">
+    <div className="stack-column gap:3 w:100%">
+      <div className="stack-row flex-wrap:wrap gap:3">
+        <label className="stack-column gap:1 text-label text-color:neutral-950" htmlFor="popover-placement">
           Placement
           <select className={`select ${tone.input}`} id="popover-placement" onChange={(event) => setPlacement(PLACEMENTS.find((item) => item === event.currentTarget.value) ?? PLACEMENTS[6])} value={placement}>
             {PLACEMENTS.map((item) => (
@@ -36,7 +36,7 @@ function LivePopover() {
             ))}
           </select>
         </label>
-        <label className="vstack gap:1 text-label text-color:neutral-950" htmlFor="popover-direction">
+        <label className="stack-column gap:1 text-label text-color:neutral-950" htmlFor="popover-direction">
           Direction
           <select className={`select ${tone.input}`} id="popover-direction" onChange={(event) => setDirection(event.currentTarget.value === "rtl" ? "rtl" : "ltr")} value={direction}>
             <option value="ltr">LTR</option>

@@ -25,7 +25,7 @@ const markup = `
   <div data-hidden-fixture="Dropdown" class="dropdown-content" hidden><button>Dropdown action</button></div>
   <dialog data-hidden-fixture="Modal motion" class="modal modal--motion" open hidden><button>Modal action</button></dialog>
   <dialog data-hidden-fixture="Sheet motion" class="sheet sheet--inline-end" open hidden><button>Sheet action</button></dialog>
-  <div class="hstack@>span"><span data-hidden-fixture="Outer child target" hidden><button>Child target</button></span></div>
+  <div class="stack-row@>span"><span data-hidden-fixture="Outer child target" hidden><button>Child target</button></span></div>
   <div class="mockup-code-body"><pre data-hidden-fixture="Authored child target" hidden><button>Pre target</button></pre></div>
   <div data-hidden-fixture="Popover" id="native-popover" popover class="popover-content" hidden><button>Popover action</button></div>
 </section>
@@ -33,8 +33,8 @@ const markup = `
   <div data-native-tag="div" class="card" hidden="until-found">Until-found Card</div><div data-native-control="div" hidden="until-found">Native div</div>
   <button data-native-tag="button" class="btn" hidden="UnTiL-FoUnD">Until-found button</button><button data-native-control="button" hidden="UnTiL-FoUnD">Native button</button>
   <select data-native-tag="select" class="select" hidden="until-found"><option>Until-found select</option></select><select data-native-control="select" hidden="until-found"><option>Native select</option></select>
-  <table><tbody data-native-tag="tbody" class="hstack" hidden="false"><tr><td>Hidden table group</td></tr></tbody><tbody data-native-control="tbody" hidden="false"><tr><td>Native table group</td></tr></tbody></table>
-  <embed data-native-tag="embed" class="hstack" hidden><embed data-native-control="embed" hidden>
+  <table><tbody data-native-tag="tbody" class="stack-row" hidden="false"><tr><td>Hidden table group</td></tr></tbody><tbody data-native-control="tbody" hidden="false"><tr><td>Native table group</td></tr></tbody></table>
+  <embed data-native-tag="embed" class="stack-row" hidden><embed data-native-control="embed" hidden>
 </section>
 <section>
   <select id="custom-select" class="select select--customizable">

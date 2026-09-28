@@ -15,7 +15,7 @@ function CalendarDemo({ rtl = false }: { rtl?: boolean }) {
   const offset = first.getUTCDay();
   const weeks = Array.from({ length: Math.ceil((offset + count) / 7) }, (_, week) => week);
   return (
-    <div className="vstack gap:2 min-w:0 max-w:100%" dir={rtl ? "rtl" : undefined}>
+    <div className="stack-column gap:2 min-w:0 max-w:100%" dir={rtl ? "rtl" : undefined}>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the two-dimensional date grid must remain keyboard-scrollable at large text sizes. */}
       <section aria-label="Scrollable calendar" className="scroll-x max-w:100%" tabIndex={0}>
         <div className={`calendar ${tone.outline}`}>

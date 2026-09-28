@@ -52,21 +52,19 @@ fixed geometry. Use only suffixes listed in the property's reference.
 | Suffix | Fixed axis or edge |
 | --- | --- |
 | `x`, `y` | physical horizontal, vertical |
-| `a`, `c` | logical inline, block |
+| `inline`, `block` | logical inline, block |
 | `s` | `inline-start` |
 | `e` | `inline-end` |
 | `u` | `block-start` |
 | `n` | `block-end` |
 | `t`, `r`, `b`, `l` | physical top, right, bottom, left |
 
-Logical edge pairs are fixed across properties: never reinterpret them by axis
-or as physical directions, or replace them with `is/ie/bs/be`. Writing mode and
-direction change the mapped physical edge, not the suffix meaning.
+Logical edges stay fixed across writing modes; never use `is/ie/bs/be`.
 
 ```txt
 p-s:4 p-e:2 p-u:3 p-n:1
 m-s:auto i-e:0 scroll-m-u:4 border-n-width:1
-p-x:4 p-a:4
+p-x:4 p-inline:4
 ```
 
 Compact physical aliases such as `pt:` and `mt:` are not Standard utilities.
@@ -159,14 +157,20 @@ Literal colors do not switch with the theme.
 | Token | Behavior |
 | --- | --- |
 | `mask-g-linear:on`, `mask-g-radial:on`, `mask-g-conic:on` | activate additive mask-gradient layers; configure each with its `mask-g-*:` components |
-| `space-x-reverse:on`, `space-y-reverse:on`, `space-a-reverse:on`, `space-c-reverse:on` | reverse the edge used by matching sibling `space-*:<size>`; do not create a gap alone |
+| `space-x-reverse:on`, `space-y-reverse:on`, `space-inline-reverse:on`, `space-block-reverse:on` | reverse the edge used by matching sibling `space-*:<size>`; do not create a gap alone |
 
 These activators accept only `on`, with optional `!` and suffix conditions.
 Bare names, `off`, `true`, arbitrary values, variables, and globals are unmatched.
 
-Divider widths activate their own border: `divide-x-width:1` /
-`divide-y-width:1` adds a solid, current-color, `1px` right/bottom border to
-every non-last child.
+Divider widths `divide-x-width:1` / `divide-y-width:1` draw only their own
+edge: `x/y` use right/bottom and
+`inline/block` use inline-end/block-end. Color/style configure slots without
+drawing borders; logical axis slots override common slots. See
+[divider forms](properties/divide-width.md).
+
+Paired [logical size](properties/size.md) uses `size:`, `min-size:`, and
+`max-size:`. Paired [physical dimensions](properties/dimensions.md) uses
+`dimensions:`, `min-dimensions:`, and `max-dimensions:`.
 
 Subject conditions on `space-*` and `divide-*` apply to the container:
 `space-x:2@hover` spaces children while the container is hovered.

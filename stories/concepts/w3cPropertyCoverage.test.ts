@@ -73,12 +73,12 @@ describe("W3C coverage invariants", () => {
 describe("public W3C coverage exceptions", () => {
   it("uses the public display and logical-axis prefixes", () => {
     expect(coverageRow("display")?.syntax).toEqual(["d:"]);
-    expect(coverageRow("overflow-clip-margin-inline")?.syntax).toEqual(["overflow-m-a:"]);
-    expect(coverageRow("overflow-clip-margin-block")?.syntax).toEqual(["overflow-m-c:"]);
-    expect(coverageRow("scroll-margin-inline")?.syntax).toEqual(["scroll-m-a:"]);
-    expect(coverageRow("scroll-margin-block")?.syntax).toEqual(["scroll-m-c:"]);
-    expect(coverageRow("scroll-padding-inline")?.syntax).toEqual(["scroll-p-a:"]);
-    expect(coverageRow("scroll-padding-block")?.syntax).toEqual(["scroll-p-c:"]);
+    expect(coverageRow("overflow-clip-margin-inline")?.syntax).toEqual(["overflow-clip-m-inline:"]);
+    expect(coverageRow("overflow-clip-margin-block")?.syntax).toEqual(["overflow-clip-m-block:"]);
+    expect(coverageRow("scroll-margin-inline")?.syntax).toEqual(["scroll-m-inline:"]);
+    expect(coverageRow("scroll-margin-block")?.syntax).toEqual(["scroll-m-block:"]);
+    expect(coverageRow("scroll-padding-inline")?.syntax).toEqual(["scroll-p-inline:"]);
+    expect(coverageRow("scroll-padding-block")?.syntax).toEqual(["scroll-p-block:"]);
   });
 
   it("does not expose the CSS all property", () => {

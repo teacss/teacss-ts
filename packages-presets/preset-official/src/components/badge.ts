@@ -4,7 +4,7 @@ export const badgeShortcuts: CustomShortcut[] = [
   [
     "badge",
     [
-      "inline-centered",
+      "center-flex-inline",
       "text-dense",
       "flex-shrink:0",
       "gap:1",

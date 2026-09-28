@@ -4,7 +4,7 @@ export const ratingShortcuts: CustomShortcut[] = [
   [
     "rating",
     [
-      "inline-hstack",
+      "stack-row-inline",
       "vertical-align:middle",
       "gap:0.5",
       "appearance:none@[:where(&)_>_input]",
