@@ -29,16 +29,14 @@ type Tone = {
   stickyBackground: string;
   foreground: string;
   muted: string;
-  faint: string;
   hairline: string;
 };
 
 const toneFor = (dark: boolean): Tone => ({
-  background: dark ? "#0a0a0b" : "transparent",
+  background: dark ? "#0a0a0b" : "#fff",
   stickyBackground: dark ? "#0a0a0b" : "#fff",
   foreground: dark ? "#ededee" : "#18181b",
   muted: dark ? "color-mix(in oklab, #fff 62%, transparent)" : "color-mix(in oklab, #000 55%, transparent)",
-  faint: dark ? "color-mix(in oklab, #fff 42%, transparent)" : "color-mix(in oklab, #000 42%, transparent)",
   hairline: dark ? "color-mix(in oklab, #fff 12%, transparent)" : "color-mix(in oklab, #000 10%, transparent)",
 });
 
@@ -46,10 +44,6 @@ const rampOf = (family: string, dark: boolean): Ramp => {
   const light = (colors as Record<string, Ramp>)[family] ?? {};
   return dark ? ((modes.dark.colors as Record<string, Ramp>)[family] ?? light) : light;
 };
-
-function textColorForStep(step: string) {
-  return Number(step) >= 600 ? "#fff" : "#18181b";
-}
 
 export async function copyToken(text: string, onCopied: (text: string) => void, writeText: (text: string) => Promise<void> | void = (value) => navigator.clipboard?.writeText(value)) {
   onCopied(text);
@@ -60,10 +54,10 @@ export async function copyToken(text: string, onCopied: (text: string) => void, 
 
 function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; tone: Tone; copiedToken: string; onCopied: (token: string) => void }) {
   const grid: CSSProperties = { display: "grid", gridTemplateColumns: "76px repeat(12, minmax(40px, 1fr))", gap: 4, alignItems: "stretch", minWidth: 620 };
-  const bandHead: CSSProperties = { fontFamily: sans, fontSize: 11, fontWeight: 650, color: tone.faint, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
-  const numHead: CSSProperties = { fontFamily: mono, fontSize: 10.5, color: tone.faint, textAlign: "center", padding: "3px 0 2px" };
+  const bandHead: CSSProperties = { fontFamily: sans, fontSize: 11, fontWeight: 650, color: tone.foreground, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
+  const numHead: CSSProperties = { fontFamily: mono, fontSize: 10.5, color: tone.foreground, textAlign: "center", padding: "3px 0 2px" };
   const famLabel: CSSProperties = { position: "sticky", left: 0, zIndex: 1, background: tone.stickyBackground, fontFamily: mono, fontSize: 12, color: tone.muted, display: "flex", alignItems: "center", justifyContent: "flex-end", textAlign: "right", padding: "0 8px 0 0", whiteSpace: "nowrap" };
-  const swatch: CSSProperties = { minHeight: 34, border: `1px solid ${tone.hairline}`, padding: 0, cursor: "copy", display: "grid", placeItems: "center", fontFamily: mono, fontSize: 10.5, lineHeight: 1 };
+  const swatch: CSSProperties = { minHeight: 34, border: `1px solid ${tone.hairline}`, padding: 0, cursor: "copy" };
 
   return (
     <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label="palette matrix">
@@ -93,11 +87,7 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
               ...STEPS.map((step) => {
                 const value = ramp[step] ?? "transparent";
                 const cls = `bg-color:${family}-${step}`;
-                return (
-                  <button key={`${family}-${step}`} type="button" title={`${cls} -> ${value}`} onClick={() => void copyToken(cls, onCopied)} aria-label={`Copy ${cls}`} data-token={cls} style={{ ...swatch, background: value, color: textColorForStep(step) }}>
-                    {step}
-                  </button>
-                );
+                return <button key={`${family}-${step}`} type="button" title={`${cls} -> ${value}`} onClick={() => void copyToken(cls, onCopied)} aria-label={`Copy ${cls}`} data-token={cls} style={{ ...swatch, background: value }} />;
               }),
             ];
           })}
@@ -112,7 +102,7 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
   const tone = toneFor(dark);
 
   return (
-    <section style={{ display: "grid", gap: 20, fontFamily: sans, color: tone.foreground, width: "100%", minWidth: 0, background: tone.background, padding: "8px 0 0" }}>
+    <section style={{ display: "grid", gap: 20, fontFamily: sans, color: tone.foreground, colorScheme: dark ? "dark" : "light", width: "100%", minWidth: 0, background: tone.background, padding: "8px 0 0" }}>
       <PropertyIntro
         title="palette"
         intro={

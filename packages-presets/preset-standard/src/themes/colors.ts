@@ -10,9 +10,12 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  *
  *   100,150           Backgrounds          (app bg / subtle bg)
  *   200,300,400       Interactive          (UI element / hovered / active-selected)
- *   500,600,700       Borders & separators (subtle / UI·focus-ring / hovered)
+ *   500,600,700       Borders & separators (subtle / UI / hovered)
  *   800,850           Solid colors         (brand fill / hovered solid)
  *   900,950           Accessible text      (low-contrast / high-contrast)
+ *
+ * Use `focused-900` for focus indicators with an explicit outline style and
+ * width; verify contrast against the actual background.
  *
  * `150` and `850` are the two half-steps (Radix 2 and 10). Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
