@@ -25,7 +25,7 @@ For N=1…9, `text-Nx` combines `font-size:Nx letter-spacing:Nx line-height:Nx`.
 `[calc(var(--spacing)*4.5)]`, `[calc(var(--spacing)*5.5)]`, `3x`, `4x`,
 `6x`, `7x`, `8x`, `9x`. Only the two calculated values follow spacing.
 Choose weight and HTML semantics separately; use `heading-4x heading-6x@md`
-for responsive metrics and ordinary utilities for overrides.
+for responsive metrics and ordinary utilities for overrides. No implicit breakpoints.
 
 ### Naming and overrides
 

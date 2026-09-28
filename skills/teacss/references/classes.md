@@ -55,9 +55,9 @@ cn("blur:2!", "filter:none"); // "blur:2!"
 - All `icon:value` tokens share the `icon` identity, including unsupported
   values: `cn("icon:bad icon:other icon:bad")` returns `"icon:bad"`. Bare `icon`
   has a separate keyword identity.
-- Unknown declarations merge by their own prefix. Application shortcuts have
-  no built-in cross-prefix coverage. Merger plugins and recipe merger injection
-  are unsupported. DOM role/mode attributes do not participate in `cn`.
+- Unknown declarations merge by prefix. Bare shortcuts, including Official,
+  are opaque: different names survive; choose mutually exclusive variants first.
+  Merger plugins/injection are unsupported. DOM role/scheme attributes do not merge.
 
 `cn` generates no CSS and validates no values/conditions:
 `cn("p:4", "p:invalid")` returns `"p:invalid"`, which emits nothing.

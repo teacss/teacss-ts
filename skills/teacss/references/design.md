@@ -1,9 +1,7 @@
 # Implement Design Decisions
 
-Use the project's interaction model and existing TeaCSS tokens. See
-[Standard scales](standard.md#values) and [component patterns](patterns.md).
-Use the installed version's supported names. When applying an approved breaking
-rename, update owned call sites rather than restoring removed names with aliases.
+Use supported tokens and the project's interaction model; see [scales](standard.md#values)
+and [patterns](patterns.md). Apply approved renames to owned call sites without aliases.
 
 ## Color
 
@@ -27,19 +25,17 @@ For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 
 ## Typography
 
-- Type scales align by index: `font-size:3x line-height:3x`. Line-height named
-  tokens and `x` values are lengths; bare numbers are multipliers.
-- Preflight resets heading presentation; choose heading levels by meaning.
-- Constrain prose with `max-w:[65ch]`; use `text-wrap:balance` for headings and
-  `text-wrap:pretty` for paragraphs. `overflow-wrap:anywhere` also reduces
-  min-content width.
-- Single-line truncation needs constrained width plus
-  `overflow:hidden text-overflow:ellipsis white-space:nowrap` and `min-w:0`
-  inside flex. Use `line-clamp:2` for multiple lines; keep full text accessible.
-- Use `font-variant-numeric:tabular-nums` for aligned/live numbers,
-  `slashed-zero` for identifiers, and `letter-spacing:wide` for uppercase labels.
-- Theme families are `sans`, `classic` (serif), and `mono`. Register application
-  fonts with `--font-family-<name>`.
+- Prefer [Official text/heading scales](presets.md#typography) when their metrics fit.
+  Named/`x` line heights are lengths; bare numbers are multipliers.
+- Preflight resets headings; HTML levels express meaning.
+- Prose: `max-w:[65ch]`; headings: `text-wrap:balance`; paragraphs: `text-wrap:pretty`.
+  `overflow-wrap:anywhere` reduces min-content width.
+- Truncate with constrained width, `overflow:hidden text-overflow:ellipsis
+  white-space:nowrap` and flex `min-w:0`; use `line-clamp:2` for multiple lines.
+  Keep full text accessible.
+- Use `font-variant-numeric:tabular-nums` for aligned numbers, `slashed-zero` for
+  identifiers, `letter-spacing:wide` for uppercase labels.
+- Families: `sans`, `classic` (serif), `mono`; register fonts with `--font-family-<name>`.
 
 ## Surfaces
 
@@ -129,13 +125,11 @@ A custom outline needs style, width, and color:
 
 ## Verify the rendered result
 
-Inspect generated selectors, computed styles, and actual rendering when layout
-or state changes. Check the cases affected by the change:
+Check emitted CSS, computed styles and rendering for affected cases:
 
 - Narrow/wide layouts, overflow, local RTL, and nested component ownership.
-- Visible focus on scrolled controls; dismissal and focus return for overlays.
-- Pseudo-element paint, state overrides, and relevant user preferences.
-- Production CSS when transforms/minification can affect output.
+- Scrolled focus; overlay dismissal and focus return.
+- Pseudo-element paint, overrides and user preferences.
+- Production transforms/minification.
 
-Report what was exercised; emitted reduced-motion or safe-area rules alone do
-not verify the user's preference or device insets.
+Report exercised cases; emitted rules alone do not verify preferences or device insets.
