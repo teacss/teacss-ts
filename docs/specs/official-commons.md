@@ -1,10 +1,12 @@
-# TeaCSS 0.6.1 — Official 公共结构片段
+# TeaCSS 0.6.1 — Official 命名与公共结构片段
 
-目标版本：**0.6.1**。状态：**待实现**。
+目标版本：**0.6.1**。状态：**命名与范围已确认，待实现**。
 本文是 [0.6.1 提案](../proposals/v0.6.1-standard-logical-axes.md) 的实施契约；
-当前行为仍见 [v0 契约](../proposals/v00-teacss.md)。表中的新增名称暂不可作为已发布能力使用。
+当前行为仍见 [v0 契约](../proposals/v00-teacss.md)。目标名称暂不可作为已发布能力使用。
 
-## 1. 归属与选择门槛
+## 1. 归属、命名与选择门槛
+
+### 1.1 归属与准入
 
 这些名称都是 Official 注册的裸 shortcut，由 Standard 叶子规则生成 CSS。
 Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcut。
@@ -13,72 +15,160 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 公共片段须满足以下条件：
 
 - 展开后至少有两个对该用途有意义的声明，组合表达明确、可复用的结构意图。
+  声明数量只是必要条件，不是增加名称的充分理由。
 - 在真实组件中有跨组件重复依据；从重复声明中提取稳定的共同部分。
-- 不捆绑配色、gap、固定尺寸、组件状态、DOM 或 JavaScript 行为。
+- 这批布局、媒体和内容适应片段不捆绑配色、gap、固定尺寸、组件状态、DOM 或 JavaScript 行为。
 - 不为了命名对称新增缺少用途的变体，也不把一个现有 utility 换成裸别名。
+- display、wrap、alignment、gap 等独立参数优先组合 Standard，不穷举参数组合名称。
 - `0` 最小尺寸、`100%` 填充及 `auto` 属于本规格明确约定的结构约束，
   不引入固定像素、主题档位、断点或组件尺寸。
 
-本次范围固定为下列 19 项，其中 7 项已存在；其他公共片段另行评估。
+上述公共片段限制不扩大成整个 Official 的新禁令；既有组件的几何、圆角、边框、
+尺寸和排版默认值继续按原契约保留。每项公共组合须记录使用前提、实际展开、
+不作承诺的行为；名字不能替代这些边界。
 
-## 2. 名称及精确展开
+### 1.2 名称结构
 
-### 2.1 现有名称
+统一结构关系，不强求所有英文名称使用同一词性。公共组合采用家族优先；
+组件继续区分主体、部件和依赖型变体：
 
-| Shortcut | 0.6.1 叶子 token | 变化 |
+| 类型 | 命名 | 契约 |
 | --- | --- | --- |
-| `hstack` | `d:flex flex-direction:row align-items:center` | 保持 |
-| `inline-hstack` | `d:inline-flex flex-direction:row align-items:center` | 保持 |
-| `vstack` | `d:flex flex-direction:column` | 保持 |
-| `centered` | `d:flex align-items:center justify-content:center` | 保持 |
-| `inline-centered` | `d:inline-flex align-items:center justify-content:center` | 保持 |
-| `scroll-x` | `min-w:0 overflow-x:auto overscroll-behavior-x:contain` | 最小尺寸改为物理宽 |
-| `scroll-y` | `min-h:0 overflow-y:auto overscroll-behavior-y:contain` | 最小尺寸改为物理高 |
+| 公共组合 | `family-descriptor`，如 `fill-flex`、`media-cover`、`reset-button` | 不依赖同元素额外基础类；可以有布局、包含块或 DOM 前提 |
+| 组件主体 | `component`，如 `card`、`modal` | 提供组件基础结构 |
+| 组件部件 | `component-part`，如 `card-body`、`modal-footer` | 描述组件中的职责；明确记录所属关系与选择器范围 |
+| 依赖型变体 | `base--variant`，如 `card--side`、`input-shell--grid` | 必须与对应 base 在同一元素上使用 |
+
+`-` 连接名称中的词，不自动代表部件；`--` 表示依赖基础类的变体。
+`prose-hans`、`prose-hant` 是独立排版组合，不要求再加 `prose`。
+不为公共组合增加无实际职责的 `fill`、`media` 基础类；
+已有 `prose`、`skeleton` 等独立根名不为凑双词而改名。
+
+部件归属来自明确的目录和行为契约，不能仅根据连字符拆词推断。
+命名 guardrails 按已登记类型、家族和成员验证；沿用现有测试设施，
+不新增公共 metadata API、运行时命名解析器或自动生成的家族变体。
+
+### 1.3 家族职责与用词
+
+| 家族 | 后缀含义 | 本次约定 |
+| --- | --- | --- |
+| `stack-*` | Flex 排列方向 | `stack-row`、`stack-column` |
+| `center-*` | 居中的布局机制 | `center-flex`、`center-grid` |
+| `fill-*` | 占据可用空间的机制 | `fill-flex`、`fill-absolute`、`fill-fixed` |
+| `media-*` | 完整媒体呈现模式 | `media-cover`、`media-contain`、`media-fluid`；不是 object-fit 值的通用映射 |
+| `scroll-*` | 滚动约束对应的轴 | `scroll-x/y` 为物理轴，`scroll-inline/block` 为文字流轴 |
+| `reset-*` | 被重置的元素类别 | 复用现有成员，不合并不同重置行为 |
+| `text-*` | 已定义的排版角色或文本处理 | 复用现有角色，单行截断使用 `text-truncate` |
+| `content-*` | 内容容器的适应行为 | 本次只加入 `content-wrap` |
+
+先确定家族职责与后缀含义，再登记有限成员；不能为新增名称反复改变家族定义。
+完整媒体模式可以分别列名，独立 display、换行、分布开关则继续使用 Standard。
+不新增组合爆炸式名称，也不把已有组件或公共片段全部迁移到新的词根。
+
+`body/content` 按结构职责区分，`action/actions` 按单项与集合区分，不机械互换。
+物理方向使用对应物理词，逻辑方向使用 `inline-start/block-end` 等完整词；
+方向名称必须与实际实现一致，不能仅改名称而改变坐标体系。
+`plain-list` 与 `reset-list` 的声明不同，不因名称接近就合并。
+本次只改第 2.2 节列出的名称，其余组件名保持不变。
+
+## 2. 目标清单及精确展开
+
+### 2.1 结构片段
+
+本次结构清单共 15 项：layout 11 项、media 3 项、content 1 项。
+另外迁移第 2.3 节的一个既有文本 shortcut 和一个 Stat 部件；
+这些数量不是整个 Official catalogue 的总数。
+
+| 分组 | Shortcut | 精确展开 |
+| --- | --- | --- |
+| layout | `stack-row` | `d:flex flex-direction:row align-items:center` |
+| layout | `stack-column` | `d:flex flex-direction:column` |
+| layout | `center-flex` | `d:flex align-items:center justify-content:center` |
+| layout | `center-grid` | `d:grid place-items:center` |
+| layout | `fill-flex` | `flex:1 min-inline-size:0 min-block-size:0` |
+| layout | `fill-absolute` | `pos:absolute i:0` |
+| layout | `fill-fixed` | `pos:fixed i:0` |
+| layout | `scroll-x` | `min-w:0 overflow-x:auto overscroll-behavior-x:contain` |
+| layout | `scroll-y` | `min-h:0 overflow-y:auto overscroll-behavior-y:contain` |
+| layout | `scroll-inline` | `min-inline-size:0 overflow-inline:auto overscroll-behavior-inline:contain` |
+| layout | `scroll-block` | `min-block-size:0 overflow-block:auto overscroll-behavior-block:contain` |
+| media | `media-cover` | `d:block size:100% object-fit:cover` |
+| media | `media-contain` | `d:block size:100% object-fit:contain` |
+| media | `media-fluid` | `d:block inline-size:100% block-size:auto` |
+| typography | `content-wrap` | `min-inline-size:0 overflow-wrap:anywhere` |
+
+表中的空格表示有序 token 列表；不附加表外声明，不新增另一套数值、主题、条件或解析规则。
+`media-cover/contain` 依赖 [Standard 尺寸组合](standard-sizing.md) 中的 `size:100%`。
+其实际 CSS 必须同时包含 `inline-size:100%` 与 `block-size:100%`；
+仅把外层 shortcut 标为 `matched`，而遗漏未实现的尺寸叶子，不构成完成。
 
 `scroll-x/y` 当前分别使用 `min-inline-size:0`、`min-block-size:0`。
 本次将其改为 `min-w:0`、`min-h:0`，使最小尺寸与溢出、滚动链约束使用同一物理轴。
 这是明确的行为修正，尤其影响竖排布局；其余叶子不变，不能当作等价重构略过验收。
 
-### 2.2 新增名称
+### 2.2 集中迁移映射
 
-| Shortcut | 精确展开 | 作用 |
+| 旧名或先前拟议名 | 0.6.1 写法 | 处理类型 |
 | --- | --- | --- |
-| `fill-flex` | `flex:1 min-inline-size:0 min-block-size:0` | 可增长且两轴可收缩的 flex item |
-| `fill-absolute` | `pos:absolute i:0` | 绝对定位并将四条物理 inset 设为零 |
-| `fill-fixed` | `pos:fixed i:0` | 固定定位并将四条物理 inset 设为零 |
-| `hstack-wrap` | `hstack flex-wrap:wrap` | 可换行的 hstack |
-| `hstack-between` | `hstack justify-content:space-between` | 两端分布的 hstack |
-| `grid-centered` | `d:grid place-items:center` | 使用 Grid 在单元格内居中 |
-| `scroll-inline` | `min-inline-size:0 overflow-inline:auto overscroll-behavior-inline:contain` | 沿文字流 inline 轴滚动 |
-| `scroll-block` | `min-block-size:0 overflow-block:auto overscroll-behavior-block:contain` | 沿文字流 block 轴滚动 |
-| `media-cover` | `d:block size:100% object-fit:cover` | 媒体盒占满两轴，内容按比例覆盖 |
-| `media-contain` | `d:block size:100% object-fit:contain` | 媒体盒占满两轴，内容按比例完整呈现 |
-| `media-fluid` | `d:block inline-size:100% block-size:auto` | 流式媒体沿 inline 轴伸展、另一轴自动 |
-| `content-wrap` | `min-inline-size:0 overflow-wrap:anywhere` | 内容区域允许收缩并处理长词溢出 |
+| `hstack` | `stack-row` | 已实现名称改名；原展开保持 |
+| `vstack` | `stack-column` | 已实现名称改名；原展开保持 |
+| `centered` | `center-flex` | 已实现名称改名；原展开保持 |
+| `inline-hstack` | `stack-row d:inline-flex` | 删除专用名，改用独立 display 参数 |
+| `inline-centered` | `center-flex d:inline-flex` | 删除专用名，改用独立 display 参数 |
+| `hstack-wrap` | `stack-row flex-wrap:wrap` | 撤销待实现名，不新增换行别名 |
+| `hstack-between` | `stack-row justify-content:space-between` | 撤销待实现名，不新增分布别名 |
+| `grid-centered` | `center-grid` | 原拟新增能力采用统一家族名 |
+| `truncate` | `text-truncate` | 既有文本 shortcut 只改名 |
+| `stat-desc` | `stat-description` | 既有组件部件只改名 |
 
-表中的空格表示 shortcut 的有序叶子列表；两个 `hstack-*` 复用现有嵌套 shortcut。
-不附加表外声明，不新增另一套数值、主题、条件或解析规则。
-`media-cover/contain` 依赖 [Standard 尺寸组合](standard-sizing.md) 中的 `size:100%`。
-其实际 CSS 必须同时包含 `inline-size:100%` 与 `block-size:100%`；
-仅把外层 shortcut 标为 `matched`，而遗漏未实现的尺寸叶子，不构成完成。
+旧名及撤销名均不注册，不留别名、弃用窗口、预处理归一化或兼容 wrapper。
+Classes 仍可保留未知 keyword，这不是 CSS 支持；不增加未知 class 的通用拒绝机制。
+旧拼法仅保留在本节集中映射和精简负向测试中，不留在有效示例、现行实现或生成词条里。
+
+纯改名保留原对齐：`stack-row` 继续包含 `align-items:center`，
+`stack-column` 不新增对齐声明。两者不因统一名字而改变默认布局。
+拆成多个 token 时，原条件链、顺序及 `!` 必须传播到每一项。
+迁移得到的 `stack-row@md d:inline-flex@md` 只在同一条件下改变外部 display，
+不能把其中一个 token 变成无条件规则。
+
+这种拆分必须通过第 4 节的 cascade 验收，不能声称任意场景逐字替换就等价。
+特别是原生 layers 开启、双方 important 时，`stack-row! d:inline-flex!`
+仍可能得到 shortcut 的 `display:flex`。需要原 inline 行为时，可在受影响调用点
+直接使用 `d:inline-flex! flex-direction:row! align-items:center!` 并保留原条件链，
+而不是新增旧名别名、隐藏兼容层或另一套公共变体。普通参数组合示例：
+
+```html
+<div class="stack-row d:inline-flex">Inline row</div>
+<div class="center-flex d:inline-flex">Inline centering</div>
+<div class="stack-row flex-wrap:wrap justify-content:space-between gap:3">Wrapping row</div>
+```
+
+### 2.3 文本与部件改名
+
+`text-truncate` 精确保留 `overflow:hidden text-overflow:ellipsis white-space:nowrap`，
+继续负责单行省略号，不改为多行截断，不增加最小尺寸或字体设置。
+`stat-description` 保留当前部件通过 `stat-title` 展开的样式及结构职责，
+不能因名称含 description 就改套 `text-description`。
+
+更新相关注册、嵌套 shortcut、实际 owner selector、Storybook、测试、引用与消费端类名。
+不更改 DOM 结构、语义、组件导出或用户内容；不按普通英文全文替换。
 
 ## 3. 使用边界
 
 ### 3.1 布局与滚动
 
 布局跟随文字流时默认使用逻辑属性；固定几何方向使用物理属性。
-`hstack/vstack` 继续使用 Flex 的 `row/column`，主轴随容器的书写模式映射，
-并不保证屏幕上水平或垂直。名称不改，文档须说明这项既有语义。
-`inline-hstack` 的 `inline` 指外部 `inline-flex` 显示方式，
-不表示它拥有另一种主轴；`inline-centered` 同理。
+`stack-row/column` 使用 Flex 的 `row/column`，主轴随容器的书写模式映射，
+不保证屏幕上水平或垂直。`d:inline-flex` 选择外部显示类型，不改变主轴。
 
-`centered` 只居中已有空间内的 flex 项，`grid-centered` 只居中网格项目。
-两者不创造父级尺寸，不设置 gap，也不隐含单列网格或覆盖式叠放。
-`hstack-wrap` 保留 `hstack` 的 `align-items:center`，不设置 `align-content`。
-`hstack-between` 不预设 gap 或换行行为；空间分布仍取决于项目数量和可用空间。
+`center-flex` 只居中已有空间内的 flex 项，`center-grid` 只居中各网格区域内的项目。
+两者不创造父级尺寸，不设置 gap，也不隐含单列网格或覆盖式叠放；不作为布局同义词互换。
+`stack-row flex-wrap:wrap` 保留基础对齐，不额外设置 `align-content`；
+两端分布由 `justify-content:space-between` 指定，仍取决于项目数量和可用空间。
 
 `fill-flex` 用于 flex item，自身不设 display，也不替代父级的 flex 容器设置。
-它沿父级主轴分配剩余空间，并允许逻辑两轴收缩；不承诺脱离 flex 布局时填满盒子。
+它沿父级主轴分配剩余空间，并允许逻辑两轴收缩；不承诺脱离 flex 布局时填满盒子，
+也不保证交叉轴拉伸，不强制 overflow 或 `100%` 尺寸。
 `fill-absolute/fixed` 只设置定位与 inset，不建立父级包含块，不清除 margin，
 也不设置 width、height、z-index 或 object-fit。
 固定定位仍受实际固定定位包含块约束；变换等可能使它不以 viewport 为包含块。
@@ -99,16 +189,17 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 不附加 aspect-ratio、裁剪、圆角或 object-position。
 `media-fluid` 只约束 inline 尺寸，block 轴保持 `auto` 以利用媒体固有比例；
 可能放大小图，不是仅限制最大尺寸。最终比例与布局仍受媒体固有尺寸、书写模式
-及使用方 min/max 约束。
+及使用方 min/max 约束。该模式不声明 object-fit，不能把 `media-*` 当成其值别名。
 
 `content-wrap` 不设置 `white-space`、`word-break`、`hyphens` 或截断行为。
 它不会取消使用方的 `nowrap`，也不能保证所有文本都换行。
-多行截断或省略号继续由现有专用规则、组件或使用方处理。
+单行省略号使用 `text-truncate`；多行截断继续由现有专用规则、组件或使用方处理。
 
 ## 4. Classes、条件与 CSS 级联
 
 Classes 将裸 shortcut 视为 opaque keyword，不展开其叶子分析冲突。
-不同 shortcut 不因 CSS 效果重叠而互相删除，不继承 `size:` 的累计覆盖策略：
+同一家族不代表互斥；不同 shortcut 不因 CSS 效果重叠而互相删除，
+不继承 `size:` 的累计覆盖策略：
 
 | `cn` 输入 | 必须保留的结果 |
 | --- | --- |
@@ -116,8 +207,9 @@ Classes 将裸 shortcut 视为 opaque keyword，不展开其叶子分析冲突�
 | `media-cover object-fit:contain` | `media-cover object-fit:contain` |
 | `media-cover inline-size:8 block-size:10` | `media-cover inline-size:8 block-size:10` |
 | `fill-absolute fill-fixed` | `fill-absolute fill-fixed` |
-| `hstack-wrap flex-wrap:nowrap` | `hstack-wrap flex-wrap:nowrap` |
-| `flex-wrap:nowrap hstack-wrap` | `flex-wrap:nowrap hstack-wrap` |
+| `stack-row d:inline-flex` | `stack-row d:inline-flex` |
+| `d:inline-flex stack-row` | `d:inline-flex stack-row` |
+| `center-flex d:inline-flex` | `center-flex d:inline-flex` |
 
 `cn` 保留两者不代表类名文本顺序决定 CSS 胜者。
 普通 utility 覆盖同属性 shortcut 叶子的结果必须通过实际生成 CSS 和浏览器验证，
@@ -128,62 +220,74 @@ Classes 将裸 shortcut 视为 opaque keyword，不展开其叶子分析冲突�
 同时开启、关闭原生 CSS layers；原生层在 important 声明之间反转层优先级，
 不得声称“utility 总能覆盖 shortcut”，尤其不得据普通层顺序推导双方 important 的结果。
 
-以同条件、同特异性、默认输出顺序的 `hstack-wrap` 与 `flex-wrap:nowrap` 为例：
+以同条件、同特异性、默认输出顺序的 `media-cover` 与 `object-fit:contain` 为例：
 
-| Shortcut / utility 重要性 | layers 关闭时的 `flex-wrap` | layers 开启时的 `flex-wrap` |
+| Shortcut / utility 重要性 | layers 关闭时的 `object-fit` | layers 开启时的 `object-fit` |
 | --- | --- | --- |
-| 普通 / 普通 | `nowrap` | `nowrap` |
-| important / 普通 | `wrap` | `wrap` |
-| 普通 / important | `nowrap` | `nowrap` |
-| important / important | `nowrap` | `wrap` |
+| 普通 / 普通 | `contain` | `contain` |
+| important / 普通 | `cover` | `cover` |
+| 普通 / important | `contain` | `contain` |
+| important / important | `contain` | `cover` |
 
-上表在两种 class 输入顺序下分别验证。原本 defaults 的 `flex-wrap:nowrap`
-可被后续 `flex-wrap:wrap` 合并替换；把后者提取成 `hstack-wrap` 后两者都会保留，
-普通 utility 仍覆盖该 shortcut。提取须保持 defaults、variants、compoundVariants、
-extend 与 caller `className` 的预期双向覆盖；不能把 utility 的后写覆盖规则移用于裸 shortcut。
+上表在两种 class 输入顺序下分别验证。另以 `stack-row` 与 `d:inline-flex`
+覆盖相同矩阵：普通/普通为 `inline-flex`；important/普通为 `flex`；
+普通/important 为 `inline-flex`；双方 important 时，layers 关闭为 `inline-flex`、
+开启为 `flex`。`center-flex` 的 inline display 组合也回归相同边界。
 
-支持既有后缀条件与重要性，例如 `hstack-wrap@md`、`media-cover!@hover`。
-外层条件和重要性必须沿现有 Core 路径传播到全部嵌套叶子。
+原本 defaults 的 `object-fit:contain` 可被后续显式 `object-fit:cover` 合并替换；
+把后者提取成 `media-cover` 后两者都会保留，普通 utility 仍覆盖该 shortcut。
+提取须保持 defaults、variants、compoundVariants、extend 与 caller `className`
+的预期双向覆盖，不能把 utility 的后写覆盖规则移用于裸 shortcut。
+
+支持既有后缀条件与重要性，例如 `stack-row@md`、`media-cover!@hover`。
+外层条件和重要性必须沿现有 Core 路径传播到全部嵌套叶子；
+迁移中拆出的 Standard token 也必须保留相同条件，不能只更新外层名字。
 组件内部带 owner selector 的复用继续在原 owner 范围内展开，
 不能把后代条件移到组件根节点，或让嵌套组件的同名部分泄漏样式。
 
 ## 5. 文件归属与提取依据
 
-- [layout.ts](../../packages-presets/preset-official/src/commons/layout.ts) 保留现有 7 项，
-  增加 3 项 fill、两个 `hstack-*`、`grid-centered` 与两项逻辑 scroll，共 15 项。
+- [layout.ts](../../packages-presets/preset-official/src/commons/layout.ts) 使用第 2.1 节的 11 项；
+  删除第 2.2 节对应旧注册，不保留专用 inline、wrap、between 名称。
 - 新建 `packages-presets/preset-official/src/commons/media.ts`，放置 3 项媒体片段。
-- [typography.ts](../../packages-presets/preset-official/src/commons/typography.ts) 增加 `content-wrap`。
+- [typography.ts](../../packages-presets/preset-official/src/commons/typography.ts) 增加 `content-wrap`，
+  迁移既有单行截断名，保持其声明与其他排版角色不变。
+- Stat 源文件及其 [Storybook](../../stories/official/components/stat.stories.tsx) 同步部件名；
+  其他已存在组件只更新受影响引用，不扩大改名范围。
 - [commons/index.ts](../../packages-presets/preset-official/src/commons/index.ts) 注册媒体分类；
   沿用现有聚合导出，不新增独立公共模块路径或改变 preset 默认值。
 
-当前本仓可核对的提取依据：
+下列历史提取证据沿用原规格，按目标用途列示；命名调整不表示重新统计了这些仓库。
+本仓证据基于 `940419d0`，用于识别复用或保留显式组合的候选调用点：
 
-| 片段 | 现有组件依据 |
+| 目标用途 | 现有组件依据 |
 | --- | --- |
-| `hstack-wrap` | [card-footer](../../packages-presets/preset-official/src/components/card.ts)、[list-row](../../packages-presets/preset-official/src/components/list.ts)、breadcrumb-list、mockup-code-header/actions、pagination-list |
-| `hstack-between` | [calendar-header](../../packages-presets/preset-official/src/components/calendar.ts)、[meter-header](../../packages-presets/preset-official/src/components/meter.ts)、mockup-code-header |
+| `stack-row flex-wrap:wrap`（保留显式参数） | [card-footer](../../packages-presets/preset-official/src/components/card.ts)、[list-row](../../packages-presets/preset-official/src/components/list.ts)、breadcrumb-list、mockup-code-header/actions、pagination-list |
+| `stack-row justify-content:space-between`（保留显式参数） | [calendar-header](../../packages-presets/preset-official/src/components/calendar.ts)、[meter-header](../../packages-presets/preset-official/src/components/meter.ts)、mockup-code-header |
 | `content-wrap` | [tree-label](../../packages-presets/preset-official/src/components/tree.ts)、list-content、[step-content](../../packages-presets/preset-official/src/components/steps.ts)、hero-content、mockup-code-title、field-row |
-| `grid-centered` | [dropzone](../../packages-presets/preset-official/src/components/file-input.ts)、[hero](../../packages-presets/preset-official/src/components/hero.ts) |
+| `center-grid` | [dropzone](../../packages-presets/preset-official/src/components/file-input.ts)、[hero](../../packages-presets/preset-official/src/components/hero.ts) |
 | 填充与媒体 | card-overlay、[avatar-fallback/image](../../packages-presets/preset-official/src/components/avatar.ts)、dropzone-input、card-media 等的共同声明 |
 
-上述本仓证据基于 `940419d0`。Astrosim 证据基于
-`c7b0d4a5c91d862180509f595c39bfba23deb953`：检查 astra/aster 的 113 个 `.recipe.ts`，
-共 1,627 个字符串或模板静态片段，仅统计无条件完整 token 共现，不展开插值。
-下表路径均相对 Astrosim 根目录；命中数用于证明重复，不能视为安全替换次数。
+Astrosim 历史证据基于 `c7b0d4a5c91d862180509f595c39bfba23deb953`：
+原规格检查 astra/aster 的 113 个 `.recipe.ts`，共 1,627 个字符串或模板静态片段，
+仅统计无条件完整 token 共现，不展开插值。下表保留原命中数与路径，
+仅将用途列映射到本次目标名称或显式组合；不代表新名称已经存在或可直接安全替换。
+路径均相对 Astrosim 根目录。
 
-| 片段 | 命中片段 / 文件 | 代表证据 |
+| 目标用途 | 历史命中片段 / 文件 | 代表证据 |
 | --- | --- | --- |
 | `content-wrap` | 58 / 46 | `packages/astra/src/accordion/index.recipe.ts:6`、`toc/index.recipe.ts:6`、`label/index.recipe.ts:6`（后两项同属 `packages/astra/src/`） |
-| `hstack-wrap` | 27 / 13 | `packages/astra/src/page-actions/index.recipe.ts:6`、`packages/astra/src/navigation-menu/index.recipe.ts:7`、`packages/aster/src/http-exchange-01/index.recipe.ts:27` |
-| `hstack-between` | 22 / 16 | `packages/astra/src/accordion/index.recipe.ts:8`、`packages/astra/src/mobile-menu/index.recipe.ts:5`、`packages/aster/src/footer-01/index.recipe.ts:13` |
-| `grid-centered` | 7 / 3 | `packages/astra/src/canvas/index.recipe.ts:8`、`packages/aster/src/not-found-01/index.recipe.ts:7` |
+| `stack-row flex-wrap:wrap` | 27 / 13 | `packages/astra/src/page-actions/index.recipe.ts:6`、`packages/astra/src/navigation-menu/index.recipe.ts:7`、`packages/aster/src/http-exchange-01/index.recipe.ts:27` |
+| `stack-row justify-content:space-between` | 22 / 16 | `packages/astra/src/accordion/index.recipe.ts:8`、`packages/astra/src/mobile-menu/index.recipe.ts:5`、`packages/aster/src/footer-01/index.recipe.ts:13` |
+| `center-grid` | 7 / 3 | `packages/astra/src/canvas/index.recipe.ts:8`、`packages/aster/src/not-found-01/index.recipe.ts:7` |
 | `media-fluid` | 2 / 2 | `packages/astra/src/image/index.recipe.ts:5`、`packages/aster/src/not-found-03/index.recipe.ts:7`，当前为 `d:block w:100% h:auto`，须审查物理到逻辑的变化 |
 
 这些是候选调用点，不代表可以直接整体替换。
 逐点比较原叶子、selector、声明顺序、特异性、重要性与条件，再只提取等价部分。
 Astrosim recipe 中的直接 utility 换成 Official shortcut 会改变其输出层归属，
 相同叶子集合也不保证覆盖优先级相同。检查 caller `className`、条件、`!` 和
-主题 recipe 覆盖；超出本规格预期或无法保持所需覆盖行为的调用点保留直接 utility。
+主题 recipe 覆盖；超出本规格预期或无法保持所需覆盖行为的调用点使用直接 utility，
+但不能继续依赖本次已移除的 Official 名称。
 仍属组件自身的状态、尺寸、布局、DOM、可访问性与导出继续保留。
 Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
 保留 recipe 原始 fragments、条件与最终一次合并路径；不能先用 `cn` 压平片段，
@@ -198,23 +302,33 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
 
 ## 6. 验收
 
-- 对 19 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
+- 对第 2.1 节 15 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
   验证只启用 Standard 不注册这些裸名称，缺少依赖时不能静默宣称结构完整。
+- 对第 2.2 节旧名及撤销名写不注册、不补全、不由 Official 生成 CSS 的负向测试；
+  更新两个仓库的 token、嵌套引用、实际 selector、生成数据、故事和文档，不增加别名。
+  不以 `cn` 保留未知裸名或 unmatched 未报错作为兼容或迁移完成的证据。
+- 纯改名保持展开、对齐与所属关系；文本截断保留三项原声明，Stat 描述部件保留原样式。
+  特别验证 stack 的 row/column 行为、inline display 拆分、条件链与 `!`，不得暗改默认对齐。
 - 覆盖直接使用、条件、important、嵌套 shortcut、分组及 `@apply`；
   回归 selector ownership，检查原组件与嵌套组件的实际行为。
 - 对 Classes 表格及 recipe 路径写直接断言，确认不同裸 keyword 不互删，
-  shortcut 叶子不参与 Standard 尺寸组合的累计覆盖。
+  shortcut 叶子不参与 Standard 尺寸组合的累计覆盖，不按家族推断冲突。
 - 用 generated CSS 与 computed styles 验证 utility 覆盖：原生 layers 开关、
   双方重要性四种组合、优化前后，以及 preflight 的 `true`、`"on-demand"`、`false`。
+  inline display 拆分必须验证实际结果；不能仅确认出现两个 token 就算迁移完成。
 - 浏览器覆盖 LTR、RTL、`vertical-rl`、`vertical-lr` 及嵌套书写模式；
   检查 stack 主轴、物理/逻辑滚动、长内容收缩、固定定位包含块与媒体尺寸。
 - 对每个替换点保留原组件回归；单独记录行为差异、预期结果及验证证据，保留 recipe
   fragments、variant/caller 覆盖与 hidden 条件在三种 preflight 模式下的边界。
   不能以横排截图或 `matched` 集合代替竖排与实际 CSS 验证。
-- 实现时同步 Official README、Storybook、受影响组件和自包含 Skills，
+- 命名 guardrails 区分公共组合、主体、部件、依赖型变体，记录家族职责、成员及实际前提。
+  独立组合不要求额外基础类；变体保留 base 依赖；单连字符不一律被判为部件。
+  不注册本次撤销的参数变体，也不新增组合爆炸式名称。
+- 实现时同步 Official README、Storybook、补全/索引、受影响组件和自包含 Skills，
   更新已实现契约；两个仓库的调用点与各自要求的验证均完成后才能声明迁移完成。
 
 本规格只定义待实现能力与验收要求，不表示源码、调用点或验证已完成。
+提案阶段不提前将目标名称写成已发布的 README/Skill 用法，不修改包版本或发布包。
 
 语义依据：[Flex 方向](https://www.w3.org/TR/css-flexbox-1/#flex-direction-property)、
 [Overflow 双轴计算](https://www.w3.org/TR/css-overflow-3/#overflow-properties)、
