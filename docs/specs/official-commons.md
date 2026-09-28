@@ -1,4 +1,4 @@
-# TeaCSS 0.6.1 — Official 命名与公共结构片段
+# TeaCSS 0.6.1 — Official 命名与公共组合
 
 目标版本：**0.6.1**。状态：**命名与范围已确认，待实现**。
 本文是 [0.6.1 提案](../proposals/v0.6.1-standard-logical-axes.md) 的实施契约；
@@ -12,18 +12,19 @@
 Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcut。
 应用须显式启用 Official 及所需 Standard；Official 不隐式加载 Standard。
 
-公共片段须满足以下条件：
+公共组合须满足以下条件：
 
-- 展开后至少有两个对该用途有意义的声明，组合表达明确、可复用的结构意图。
+- 展开后至少有两个对该用途有意义的声明，组合表达明确、可复用的用途。
   声明数量只是必要条件，不是增加名称的充分理由。
 - 区分两种依据：已有片段的提取须有真实跨组件重复，并验证完整叶子等价；
   明确用途的新增或语义调整须写明使用前提、目标行为与验收，不伪称已有等价重复。
-- 这批布局、媒体和内容适应片段不捆绑配色、gap、固定尺寸、组件状态、DOM 或 JavaScript 行为。
+- 布局、媒体和内容适应片段不捆绑外观、gap、固定尺寸、组件状态、DOM 或 JavaScript 行为；
+  `surface-*` 专职提供第 2.1 节明确批准的圆角、边框宽度及阴影默认值。
 - 不为了命名对称新增缺少用途的变体，也不把一个现有 utility 换成裸别名。
 - display、wrap、alignment、gap 等独立参数优先组合 Standard，不穷举参数组合名称；
   第 2.1 节保留两个已有跨组件用途的完整 inline 组合，其叶子与原行为保持一致。
-- `0` 最小尺寸、`100%` 填充及 `auto` 属于本规格明确约定的结构约束，
-  不引入固定像素、主题档位、断点或组件尺寸。
+- 布局、媒体和内容组合中的 `0` 最小尺寸、`100%` 填充及 `auto` 是明确约定的结构约束，
+  不另加固定像素、主题档位、断点或组件尺寸；surface 沿用现有 Standard 外观尺度。
 
 **Official 可以定义稳定、明确的默认行为；Standard 用于覆盖这些默认值及表达独立参数。**
 这不是要求 shortcut 没有默认值，而是不把某个组件常用的完整组合强加给通用片段。
@@ -68,6 +69,7 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 | `reset-*` | 被重置的元素类别 | 复用现有成员，不合并不同重置行为 |
 | `text-*` | 已定义的排版角色或文本处理 | 复用现有角色，单行截断使用 `text-truncate` |
 | `content-*` | 内容容器的适应行为 | `content-wrap` 控制收缩与长词换行，`content-inline-bounds` 限定 inline 尺寸范围 |
+| `surface-*` | 有限的表面外观默认值 | `surface-card`、`surface-panel`、`surface-popup`、`surface-overlay`；不额外选择角色配色或布局 |
 
 先确定家族职责与后缀含义，再登记有限成员；不能为新增名称反复改变家族定义。
 完整媒体模式和两个已有 inline 组合可以分别列名，其他 display、换行、分布参数继续使用 Standard。
@@ -84,9 +86,9 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 
 ## 2. 目标清单及精确展开
 
-### 2.1 结构片段
+### 2.1 公共组合
 
-本次结构清单共 18 项：layout 13 项、media 3 项、content 2 项。
+本次公共组合清单共 22 项：layout 13 项、media 3 项、content 2 项、surface 4 项。
 另外迁移第 2.3 节的一个既有文本 shortcut 和一个 Stat 部件；
 这些数量不是整个 Official catalogue 的总数。
 
@@ -110,9 +112,13 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 | media | `media-fluid` | `d:block inline-size:100% block-size:auto` |
 | content | `content-wrap` | `min-inline-size:0 overflow-wrap:anywhere` |
 | content | `content-inline-bounds` | `min-inline-size:0 max-inline-size:100%` |
+| surface | `surface-card` | `rd:6x border-width:1` |
+| surface | `surface-panel` | `rd:5x border-width:1` |
+| surface | `surface-popup` | `rd:4x border-width:1 shadow:4x` |
+| surface | `surface-overlay` | `border-width:1 shadow:5x` |
 
-表中列出完整叶子集合，不保证书写顺序等于最终 CSS 声明顺序；
-不附加表外声明，不新增另一套数值、主题、条件或解析规则。
+表中列出完整叶子集合，token 数不等于生成的 CSS 声明数，也不保证书写顺序等于最终 CSS 顺序；
+不额外增加表外叶子；沿用各 Standard 规则的完整输出，不新增另一套数值、主题、条件或解析规则。
 两个 inline 组合必须各自直接包含唯一的 `d:inline-flex` 叶子。
 不得注册为包含基础 `stack-row` 或 `center-flex` 再追加 `d:inline-flex` 的嵌套组合：
 Core 按 Standard 规则顺序排列 shortcut 声明，该写法会输出
@@ -224,6 +230,36 @@ Classes 仍可保留未知 keyword，这不是 CSS 支持；不增加未知 clas
 它与 `content-wrap` 职责独立，可以同时使用；共享的 `min-inline-size:0`
 不构成 Classes 冲突，也不把换行或最大尺寸添加到另一项的默认展开中。
 
+### 3.3 表面外观
+
+四项 surface 均是可独立使用的完整叶子组合，不要求同元素上的 `surface` 基础类，
+也不互相嵌套；可在模块内部复用私有数组，不注册内部名或增加公共导出。
+`surface-card/panel` 不声明 `shadow:none`；`surface-overlay` 不声明任何圆角，
+不补 `rd:6x` 或 `rd:none`，继续使用组件或消费方的圆角。
+名称不附带 position、z-index、overflow、padding、display、尺寸或交互状态。
+边框仅设置宽度，不增加 border-style；其可见性沿用 preflight 和应用 CSS 的既有约束。
+
+Surface 不设置背景色、文字色、border-color 或 shadow-color。
+`shadow:4x/5x` 继续使用 Standard 既有阴影尺度、组合槽位、默认颜色 fallback 及变量注册，
+不新增 surface 专属主题 token、颜色别名或另一套阴影实现。
+`rd:*` 引用现有 `--radius-*` 变量，关闭 preflight 时由应用提供；
+`border-width:1` 的 solid 样式由 Standard reset 或应用 baseline 提供。
+`shadow:*` 将主题阴影层写入元素的 `--T-shadow`，保留非继承 `@property` 注册及
+组合 `box-shadow`，关闭 preflight 也会输出，不依赖根 `--shadow-4x/5x`。
+该组合继续保留 inset-shadow 与 shadow-outline 槽位，不替换为孤立的字面 `box-shadow`。
+消费方通过原有角色颜色及普通 utility 选择配色或调整单项默认值，例如：
+
+```html
+<section class="surface-card stack-column p:4 bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500">...</section>
+<div class="surface-overlay rd:6x p:4">...</div>
+```
+
+切换表面模式时先选择对应名称，不叠加后期待 Classes 清理另一模式。
+`surface-popup surface-card` 会同时保留；后者不清除前者的阴影，
+圆角冲突仍由实际 CSS 排序和级联决定，不取决于 class 文本顺序。
+单独调整圆角、边框或阴影时使用 `rd:`、`border-width:`、`shadow:`，
+并按第 4.3 节的重要性与 layers 矩阵验证覆盖。
+
 ## 4. Classes、条件与 CSS 级联
 
 ### 4.1 不引入 Official 专属合并
@@ -260,6 +296,9 @@ Official、应用 shortcut 或普通 CSS 注册。相同 keyword 在相同有序
 | `content-inline-bounds content-wrap` | `content-inline-bounds content-wrap` |
 | `content-inline-bounds min-inline-size:4` | `content-inline-bounds min-inline-size:4` |
 | `content-inline-bounds max-inline-size:none` | `content-inline-bounds max-inline-size:none` |
+| `surface-popup surface-card` | `surface-popup surface-card` |
+| `surface-card rd:4x` | `surface-card rd:4x` |
+| `surface-overlay shadow:none` | `surface-overlay shadow:none` |
 
 上述结果在未加载 Official 时也须成立。CSS 生成器仍按应用启用的 preset 正常解析、
 展开 Official shortcuts；“不展开”只约束 Classes 的合并职责，不删除生成器能力。
@@ -324,11 +363,12 @@ Classes 保留 shortcut 与 utility；最终效果由 CSS 级联决定，不能�
 - 新建 `packages-presets/preset-official/src/commons/media.ts`，放置 3 项媒体片段。
 - 新建 `packages-presets/preset-official/src/commons/content.ts`，放置 `content-wrap`
   与 `content-inline-bounds`；内容容器的尺寸适应和换行约束单独归类。
+- 新建 `packages-presets/preset-official/src/commons/surface.ts`，平铺登记 4 项 surface。
 - [typography.ts](../../packages-presets/preset-official/src/commons/typography.ts) 只迁移既有
   单行截断名，保持其声明与其他排版角色不变。
 - Stat 源文件及其 [Storybook](../../stories/official/components/stat.stories.tsx) 同步部件名；
   其他已存在组件只更新受影响引用，不扩大改名范围。
-- [commons/index.ts](../../packages-presets/preset-official/src/commons/index.ts) 注册媒体与内容分类；
+- [commons/index.ts](../../packages-presets/preset-official/src/commons/index.ts) 注册媒体、内容与表面分类；
   沿用现有聚合导出，不新增独立公共模块路径或改变 preset 默认值。
 
 以下为 **2026-09-28 审查快照**，按第 2.2 节映射后的目标名称列示，
@@ -369,6 +409,31 @@ Astrosim 审查了 astra/aster 的 113 个 `.recipe.ts`。
 `packages/astra/src/navigation-menu/index.recipe.ts:7` 与 `packages/astra/src/meter/index.recipe.ts:8`。
 该统计不展开插值，不代替迁移清单；提取时保留原 fragments、条件和实际覆盖行为。
 
+Surface 审查沿用 Astrosim `0654cc73` 快照。四个现有主题 wrapper 均定义于
+`packages/astra/src/index.css`，对应关系与引用证据如下；数量不代表安全替换次数：
+
+| 保留的应用 wrapper | 可提取的 Official 组合 | 审查引用证据 |
+| --- | --- | --- |
+| `card-surface` | `surface-card` | 7 个片段 / 7 个文件 |
+| `block-surface` | `surface-panel` | 6 个片段 / 5 个文件 |
+| `popup-surface` | `surface-popup` | 6 个 recipe 直接引用，另有 2 个菜单的间接调用 |
+| `modal-surface` | `surface-overlay` | 1 处直接引用，另有 4 处间接调用 |
+
+保留这些应用名称及各自的 `border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950`，
+只用对应 surface 替换已匹配的外观叶子。这些 wrapper 属于应用主题，
+不属于第 2.2 节禁止保留的旧 Official 别名。示例目标写法：
+
+```css
+@shortcut popup-surface "surface-popup border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
+```
+
+Official 中已有 `rd:6x border-width:1` 的 card、calendar、stat-group、timeline-box、modal，
+以及已有 `rd:5x border-width:1` 的 alert、dropzone、toolbar、mockup-code，
+可以逐点验证后等价提取为 card/panel 两项，保留所有其他组件声明。
+popup/overlay 两项不能自动套给原本没有对应阴影的 Official 组件；
+只有消费方已有完整匹配的阴影组合才属于等价提取，新增阴影须单独作出视觉决定。
+尤其不能以 `surface-overlay` 为由统一 modal、sheet 或其他组件的圆角。
+
 这些是候选调用点，不代表可以直接整体替换。
 逐点比较原叶子、selector、声明顺序、特异性、重要性与条件，再只提取等价部分。
 Astrosim recipe 中的直接 utility 换成 Official shortcut 会改变其输出层归属，
@@ -408,7 +473,7 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
 
 ## 6. 验收
 
-- 对第 2.1 节 18 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
+- 对第 2.1 节 22 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
   验证只启用 Standard 不注册这些裸名称，缺少依赖时不能静默宣称结构完整。
 - `stack-row` 的直接输出只包含已约定的三项声明，不包含 flex-wrap、justify-content 或 gap。
   分别验证显式添加 wrap、between、两者及条件版本的行为；组件 recipe 的默认组合不泄漏到公共片段。
@@ -435,6 +500,12 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
   min/max utility 的覆盖；包含条件、important 与既定 layers 矩阵。
   在 LTR、RTL 和竖排下检查父级尺寸明确/未定、content-box/border-box 及 padding/border，
   核对实际百分比和尺寸结果，不将最大尺寸约束误判为填满或无溢出保证。
+- Surface 逐项核对完整叶子及 `shadow:` 生成的阴影组合变量、颜色 fallback 和注册依赖，
+  覆盖 preflight 三种模式、主题值及消费方颜色覆盖，不新增颜色选择或 surface 主题变量。
+  检查 card/panel 未清除阴影、overlay 未改组件圆角，并验证显式圆角、边框、阴影 utility
+  在条件、important、layers 矩阵和生产优化下的覆盖结果。
+  比较四个 Astrosim 主题 wrapper 在直接与嵌套调用中的实际 CSS；提取前后配色、
+  默认外观和覆盖行为等价，保留 hidden 条件及既有嵌套深度限制，不给原无阴影组件增加阴影。
 - 对每个替换点保留原组件回归；单独记录行为差异、预期结果及验证证据，保留 recipe
   原始 fragments 到最终一次合并，验证 defaults、variants、compoundVariants、extend
   与 caller 的双向覆盖，以及 hidden 条件在三种 preflight 模式下的边界。
