@@ -10,7 +10,7 @@ syntax, architecture, and behavior. Git history retains superseded proposals.
 | Target | Proposal | Status |
 | --- | --- | --- |
 | 0.6.1 | [Naming, logical layout, and commons](v0.6.1-standard-logical-axes.md) — unify Standard names; add logical dividers and correct per-axis output; add physical `dimensions:` and logical `size:` with min/max variants and cumulative Classes coverage; unify Official families, parts and dependent variants; define 22 commons including complete inline modes, content inline bounds and four surface presets, plus text and Stat-part renames. | TeaCSS implemented and verified; not released. Astrosim migration is a separate task. |
-| 0.6.2 | [Role color schemes and independent spacing configuration](v0.6.2-role-color-schemes.md) — let each of the seven role selectors choose a custom multi-role color scheme; define composition and region boundaries, keep mode independent, and separate non-color configuration without restoring `data-css-theme`. | Draft; public configuration syntax and a later implementation spec remain to be agreed. |
+| 0.6.2 | [Role color schemes and independent spacing configuration](v0.6.2-role-color-schemes.md) — seven selectors with custom multi-role colors, plus `data-css-spacing` for user-defined compact/comfortable spacing, Standard defaults and independent local inheritance; keep mode separate without restoring `data-css-theme`. | Draft; spacing is included in 0.6.2. Registration syntax and implementation specs remain to be agreed. |
 
 The 0.6.1 migration must update all affected TeaCSS and Astrosim source,
 call sites, generated artifacts, tests, documentation, and Skills together.
