@@ -23,6 +23,12 @@ Standard 继续只提供普通 `property:value` 规则，不拥有这些 shortcu
 - `0` 最小尺寸、`100%` 填充及 `auto` 属于本规格明确约定的结构约束，
   不引入固定像素、主题档位、断点或组件尺寸。
 
+**Official 可以定义稳定、明确的默认行为；Standard 用于覆盖这些默认值及表达独立参数。**
+这不是要求 shortcut 没有默认值，而是不把某个组件常用的完整组合强加给通用片段。
+每项默认值须列入精确展开与验收；增加默认声明属于行为变更，不能混入纯改名。
+具体组件反复使用的 wrap、between 等组合可以留在其 recipe 的 `defaults` 中，
+不因此增加公共参数别名或改变所有 `stack-row` 的默认行为。
+
 上述公共片段限制不扩大成整个 Official 的新禁令；既有组件的几何、圆角、边框、
 尺寸和排版默认值继续按原契约保留。每项公共组合须记录使用前提、实际展开、
 不作承诺的行为；名字不能替代这些边界。
@@ -161,6 +167,12 @@ Classes 仍可保留未知 keyword，这不是 CSS 支持；不增加未知 clas
 `stack-row/column` 使用 Flex 的 `row/column`，主轴随容器的书写模式映射，
 不保证屏幕上水平或垂直。`d:inline-flex` 选择外部显示类型，不改变主轴。
 
+`stack-row` 的默认展开固定为 `d:flex flex-direction:row align-items:center`。
+不默认加入 `flex-wrap:wrap` 或 `justify-content:space-between`，也不额外输出
+`nowrap`、`start` 等重置声明；未声明的属性继续由原生默认值和实际级联决定。
+换行与剩余空间分布是两个独立选择，分别通过 `flex-wrap:` 和 `justify-content:` 指定。
+已有组合示例是显式用法，不是将这些参数提升为 `stack-row` 默认值的依据。
+
 `center-flex` 只居中已有空间内的 flex 项，`center-grid` 只居中各网格区域内的项目。
 两者不创造父级尺寸，不设置 gap，也不隐含单列网格或覆盖式叠放；不作为布局同义词互换。
 `stack-row flex-wrap:wrap` 保留基础对齐，不额外设置 `align-content`；
@@ -197,12 +209,28 @@ Classes 仍可保留未知 keyword，这不是 CSS 支持；不增加未知 clas
 
 ## 4. Classes、条件与 CSS 级联
 
-Classes 将裸 shortcut 视为 opaque keyword，不展开其叶子分析冲突。
-同一家族不代表互斥；不同 shortcut 不因 CSS 效果重叠而互相删除，
-不继承 `size:` 的累计覆盖策略：
+### 4.1 不引入 Official 专属合并
+
+**Classes 不导入 Official、不读取其 shortcut 清单、不展开其叶子声明，
+也不依据家族名、部件名或 `--` 变体关系推断冲突。**
+该边界同时适用于 Classes 运行时及合并策略的构建/生成路径：不得通过间接依赖、
+生成描述符或硬编码名称表引入 Official 合并知识。Official 调整名称或默认值，
+不要求 Classes 同步维护其冲突表。既有 Standard/Icons 合并策略及本次明确批准的
+Standard 变更继续保留；这不是将 `cn` 改成只拼接字符串。
+
+Classes 将所有裸名称按通用 opaque keyword 身份处理，不需要先知道它是否由
+Official、应用 shortcut 或普通 CSS 注册。相同 keyword 在相同有序条件下按既有
+重要性/顺序规则去重；不同完整名称保持独立，即使它们同属一个家族或最终样式重叠。
+尺寸组合的累计覆盖不会穿透 shortcut。以下均为直接断言，不是 Official 专属注册：
 
 | `cn` 输入 | 必须保留的结果 |
 | --- | --- |
+| `stack-row stack-row` | `stack-row` |
+| `stack-row@md stack-row@md` | `stack-row@md` |
+| `stack-row stack-row@md` | `stack-row stack-row@md` |
+| `stack-row! stack-row` | `stack-row!` |
+| `stack-row stack-column` | `stack-row stack-column` |
+| `stack-row flex-direction:column` | `stack-row flex-direction:column` |
 | `media-cover media-contain` | `media-cover media-contain` |
 | `media-cover object-fit:contain` | `media-cover object-fit:contain` |
 | `media-cover inline-size:8 block-size:10` | `media-cover inline-size:8 block-size:10` |
@@ -210,6 +238,25 @@ Classes 将裸 shortcut 视为 opaque keyword，不展开其叶子分析冲突�
 | `stack-row d:inline-flex` | `stack-row d:inline-flex` |
 | `d:inline-flex stack-row` | `d:inline-flex stack-row` |
 | `center-flex d:inline-flex` | `center-flex d:inline-flex` |
+
+上述结果在未加载 Official 时也须成立。CSS 生成器仍按应用启用的 preset 正常解析、
+展开 Official shortcuts；“不展开”只约束 Classes 的合并职责，不删除生成器能力。
+
+### 4.2 模式选择与单属性覆盖
+
+切换完整模式时，由调用方选择对应 shortcut，不叠加两个名称再期待 `cn` 删除旧模式：
+
+```ts
+cn(vertical ? "stack-column" : "stack-row", className);
+```
+
+同时检查 recipe 的 defaults、variants、compoundVariants、extend 和 caller 中没有
+残留不需要的另一完整模式。只调整一个属性时使用显式 Standard utility，
+例如 `stack-row flex-direction:column` 或 `media-cover object-fit:contain`。
+Classes 保留 shortcut 与 utility；最终效果由 CSS 级联决定，不能声称 Classes 已经
+修改了 shortcut 的展开。显式条件可以控制不同模式的生效范围，但不建立家族合并关系。
+
+### 4.3 条件与 CSS 覆盖验收
 
 `cn` 保留两者不代表类名文本顺序决定 CSS 胜者。
 普通 utility 覆盖同属性 shortcut 叶子的结果必须通过实际生成 CSS 和浏览器验证，
@@ -304,6 +351,8 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
 
 - 对第 2.1 节 15 项逐一断言真实生成的完整叶子 CSS；检查两项 scroll 修正及 `size:100%` 两轴。
   验证只启用 Standard 不注册这些裸名称，缺少依赖时不能静默宣称结构完整。
+- `stack-row` 的直接输出只包含已约定的三项声明，不包含 flex-wrap、justify-content 或 gap。
+  分别验证显式添加 wrap、between、两者及条件版本的行为；组件 recipe 的默认组合不泄漏到公共片段。
 - 对第 2.2 节旧名及撤销名写不注册、不补全、不由 Official 生成 CSS 的负向测试；
   更新两个仓库的 token、嵌套引用、实际 selector、生成数据、故事和文档，不增加别名。
   不以 `cn` 保留未知裸名或 unmatched 未报错作为兼容或迁移完成的证据。
@@ -311,8 +360,12 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
   特别验证 stack 的 row/column 行为、inline display 拆分、条件链与 `!`，不得暗改默认对齐。
 - 覆盖直接使用、条件、important、嵌套 shortcut、分组及 `@apply`；
   回归 selector ownership，检查原组件与嵌套组件的实际行为。
-- 对 Classes 表格及 recipe 路径写直接断言，确认不同裸 keyword 不互删，
-  shortcut 叶子不参与 Standard 尺寸组合的累计覆盖，不按家族推断冲突。
+- 对 Classes 表格及 recipe 路径写直接断言：相同 keyword 按既有条件/重要性规则去重，
+  不同名称和 shortcut/utility 均不因 Official 语义互删；shortcut 叶子不参与尺寸累计覆盖。
+  验证未加载 Official 时结果相同，模式选择不残留旧模式；不改变 Standard/Icons 的已定合并职责。
+- 检查 Classes 运行时依赖、合并策略生成输入和产物，不包含 Official 包、shortcut 清单、
+  叶子展开或硬编码家族冲突表；使用示例名称的通用 keyword 测试不属于产品合并注册。
+  Core/生成器按启用的 Official 正常展开 CSS 的能力须继续保留。
 - 用 generated CSS 与 computed styles 验证 utility 覆盖：原生 layers 开关、
   双方重要性四种组合、优化前后，以及 preflight 的 `true`、`"on-demand"`、`false`。
   inline display 拆分必须验证实际结果；不能仅确认出现两个 token 就算迁移完成。
