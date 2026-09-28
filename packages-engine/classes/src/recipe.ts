@@ -488,19 +488,15 @@ function cloneVariants(source: readonly VariantPlan[], slotCount: number): Varia
 
 function normalizeSelection(value: unknown, variant: VariantPlan, boundary: string): SelectionState {
   if (value === null) return null;
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw recipeError(boundary, "expected a finite numeric choice");
+    value = String(value);
+  }
   if (typeof value === "string") {
     if (!propertyIsEnumerable.call(variant.choices, value)) {
       throw recipeError(boundary, `unknown choice ${JSON.stringify(value)}`);
     }
     return value;
-  }
-  if (typeof value === "number") {
-    if (!Number.isFinite(value)) throw recipeError(boundary, "expected a finite numeric choice");
-    const key = String(value);
-    if (!propertyIsEnumerable.call(variant.choices, key)) {
-      throw recipeError(boundary, `unknown choice ${JSON.stringify(key)}`);
-    }
-    return key;
   }
   if (typeof value === "boolean") {
     if (!variant.booleanCapable) throw recipeError(boundary, "boolean selection requires a true or false choice");
@@ -828,15 +824,7 @@ function selectedState(captured: readonly SelectionState[], overrides: readonly 
 
 function compoundMatches(compound: CompoundPlan, captured: readonly SelectionState[], overrides: readonly (SelectionState | undefined)[] | undefined): boolean {
   for (const condition of compound.conditions) {
-    const state = selectedState(captured, overrides, condition.variantIndex);
-    let matched = false;
-    for (const expected of condition.states) {
-      if (state === expected) {
-        matched = true;
-        break;
-      }
-    }
-    if (!matched) return false;
+    if (!condition.states.includes(selectedState(captured, overrides, condition.variantIndex))) return false;
   }
   return true;
 }
@@ -914,32 +902,26 @@ function buildRecipeIntrospection(plan: CompiledPlan): RecipeIntrospection {
   });
 }
 
-function attachRecipeIntrospection<Fn extends Function>(recipe: Fn, plan: CompiledPlan): Fn {
-  Object.defineProperty(recipe, "config", {
+function createRecipe(plan: CompiledPlan, merge: typeof mergePrepared): BrandedRecipe {
+  const result = (
+    plan.slotNames.length === 0
+      ? (props?: unknown) => resolveSlotStyle(plan, 0, plan.defaultStates, props, RECIPE_PROPS_BOUNDARY, merge)
+      : (props?: unknown) => {
+          const captured = captureRecipeSelections(props, plan);
+          const styles: Record<string, (props?: unknown) => string> = Object.create(null);
+          for (let slotIndex = 0; slotIndex < plan.slotNames.length; slotIndex++) {
+            const name = plan.slotNames[slotIndex];
+            styles[name] = (styleProps?: unknown) => resolveSlotStyle(plan, slotIndex, captured, styleProps, `style props.${name}`, merge);
+          }
+          return styles;
+        }
+  ) as TeaSingleRecipe<VariantSchema> | TeaMultiElementRecipe<string, VariantSchema>;
+  return Object.defineProperty(result, "config", {
     value: buildRecipeIntrospection(plan),
     configurable: false,
     enumerable: false,
     writable: false,
   });
-  return recipe;
-}
-
-function createRecipe(plan: CompiledPlan, merge: typeof mergePrepared): BrandedRecipe {
-  if (plan.slotNames.length === 0) {
-    return attachRecipeIntrospection(((props?: unknown) => resolveSlotStyle(plan, 0, plan.defaultStates, props, RECIPE_PROPS_BOUNDARY, merge)) as TeaSingleRecipe<VariantSchema>, plan);
-  }
-  return attachRecipeIntrospection(
-    ((props?: unknown) => {
-      const captured = captureRecipeSelections(props, plan);
-      const result: Record<string, (props?: unknown) => string> = Object.create(null);
-      for (let slotIndex = 0; slotIndex < plan.slotNames.length; slotIndex++) {
-        const name = plan.slotNames[slotIndex];
-        result[name] = (styleProps?: unknown) => resolveSlotStyle(plan, slotIndex, captured, styleProps, `style props.${name}`, merge);
-      }
-      return result;
-    }) as TeaMultiElementRecipe<string, VariantSchema>,
-    plan,
-  );
 }
 
 // Source-only construction supports cache-isolated correctness and benchmark adapters.
