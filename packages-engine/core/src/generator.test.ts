@@ -1,6 +1,7 @@
 import { expect, spyOn, test } from "bun:test";
-import { comparableWidth, compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, TeacssGenerator } from "./generator";
-import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, RuleContext, StringifiedUtil, VariantMatchedResult } from "./types";
+import * as generatorModule from "./generator";
+import { comparableWidth, compareParentAtRules, createGenerator, hasScopePlaceholder, regexScopePlaceholder, symbols, type TeacssGenerator } from "./generator";
+import type { CSSEntries, CSSEntriesInput, CSSObjectInput, Rule, RuleContext, StringifiedUtil, UserConfig, VariantMatchedResult } from "./types";
 import { CountableSet } from "./utils";
 
 test("does not merge an extractor accumulator into itself", async () => {
@@ -4000,10 +4001,8 @@ test("generation retries when the config changes during synchronous materializat
   expect(result.css).toEqual(".changing\\:test{color:blue;}");
 });
 
-test("lazy initialization does not publish config when capturing rule state fails", async () => {
-  let attempts = 0;
+test("factory rejects when capturing rule state fails", async () => {
   let fail = true;
-  let events = 0;
   const failure = new Error("rule snapshot failed");
   const body = new Proxy(() => ({ color: "blue" }), {
     ownKeys(target) {
@@ -4011,180 +4010,47 @@ test("lazy initialization does not publish config when capturing rule state fail
       return Reflect.ownKeys(target);
     },
   });
-  const generator = new TeacssGenerator({
-    rules: [[/^ready:test$/, body]],
-    configResolved() {
-      attempts++;
-    },
-  });
-  generator.events.on("config", () => {
-    events++;
-  });
-
-  await expect(generator.generate(["ready:test"], { preflights: false })).rejects.toThrow(failure);
-
-  expect(generator.config === undefined).toEqual(true);
-  expect(events).toEqual(0);
+  const config: UserConfig = { rules: [[/^ready:test$/, body]] };
+  await expect(createGenerator(config)).rejects.toThrow(failure);
   fail = false;
-  expect((await generator.generate(["ready:test"], { minify: true, preflights: false })).css).toEqual(".ready\\:test{color:blue;}");
-  expect(attempts).toEqual(2);
-  expect(events).toEqual(1);
+  const generator = await createGenerator(config);
+  expect((await generator.generate("ready:test", { minify: true, preflights: false })).css).toEqual(".ready\\:test{color:blue;}");
 });
 
-test("lazy initialization preserves a replacement committed while capturing rule state", async () => {
-  let commitReplacement = () => {};
-  let events = 0;
-  const body = new Proxy(() => ({ color: "red" }), {
-    ownKeys(target) {
-      commitReplacement();
-      return Reflect.ownKeys(target);
-    },
-  });
-  const generator = new TeacssGenerator({ rules: [[/^old:test$/, body]] });
-  const replacement = await generator.prepareConfig({ rules: [["new:test", { color: "blue" }]] });
-  commitReplacement = () => {
-    generator.commitConfig(replacement);
-  };
-  generator.events.on("config", () => {
-    events++;
-  });
-
-  const result = await generator.generate(["old:test", "new:test"], { minify: true, preflights: false });
-
-  expect(result.css).toEqual(".new\\:test{color:blue;}");
-  expect(generator.config === replacement.config).toEqual(true);
-  expect(events).toEqual(1);
-});
-
-test("lazy initialization can retry after an asynchronous configuration hook fails", async () => {
+test("factory rejects asynchronous configuration failures and permits a fresh creation", async () => {
   let attempts = 0;
   const failure = new Error("temporary hook failure");
-  const generator = new TeacssGenerator({
+  const config: UserConfig = {
     rules: [["probe:test", { color: "red" }]],
     async configResolved() {
       await Promise.resolve();
       if (++attempts === 1) throw failure;
     },
-  });
-
-  const first = await generator.generate(["probe:test"]).then(
-    () => undefined,
-    (error) => error,
-  );
-  expect(first).toEqual(failure);
-  const second = await generator.generate(["probe:test"], { minify: true, preflights: false }).then(
-    (result) => result.css,
-    (error) => error,
-  );
-
-  expect(second).toEqual(".probe\\:test{color:red;}");
+  };
+  await expect(createGenerator(config)).rejects.toThrow(failure);
+  const generator = await createGenerator(config);
+  expect((await generator.generate("probe:test", { minify: true, preflights: false })).css).toEqual(".probe\\:test{color:red;}");
   expect(attempts).toEqual(2);
 });
 
-test("concurrent lazy initialization failures share one attempt and allow a later retry", async () => {
-  let enter = () => {};
-  let release = () => {};
-  const started = new Promise<void>((resolve) => {
-    enter = resolve;
-  });
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
+test("setConfig without a replacement preserves the initialized configuration", async () => {
   let attempts = 0;
-  const failure = new Error("temporary preset failure");
-  const generator = new TeacssGenerator({
-    presets: [
-      async () => {
-        if (++attempts === 1) {
-          enter();
-          await gate;
-          throw failure;
-        }
-        return { name: "ready", rules: [["probe:test", { color: "blue" }]] };
-      },
-    ],
-  });
-  const first = generator.parseToken("probe:test").then(
-    () => undefined,
-    (error) => error,
-  );
-  const second = generator.generate(["probe:test"]).then(
-    () => undefined,
-    (error) => error,
-  );
-  await started;
-  release();
-
-  expect(await Promise.all([first, second])).toEqual([failure, failure]);
-  expect(attempts).toEqual(1);
-  const retried = await generator.generate(["probe:test"], { minify: true, preflights: false }).then(
-    (result) => result.css,
-    (error) => error,
-  );
-
-  expect(retried).toEqual(".probe\\:test{color:blue;}");
-  expect(attempts).toEqual(2);
-});
-
-test("a valid replacement config can recover a failed lazy generator", async () => {
-  const failure = new Error("invalid initial config");
-  let attempts = 0;
-  const generator = new TeacssGenerator({
-    configResolved() {
-      attempts++;
-      throw failure;
-    },
-  });
-  expect(
-    await generator.generate([]).then(
-      () => undefined,
-      (error) => error,
-    ),
-  ).toEqual(failure);
-
-  const outcome = await generator.setConfig({ rules: [["fixed:test", { color: "green" }]] }).then(
-    () => "committed",
-    (error) => error,
-  );
-
-  expect(outcome).toEqual("committed");
-  expect(attempts).toEqual(1);
-  expect((await generator.generate(["fixed:test"], { minify: true, preflights: false })).css).toEqual(".fixed\\:test{color:green;}");
-});
-
-test("preparing a config does not initialize an unrelated lazy live configuration", async () => {
-  let attempts = 0;
-  const generator = new TeacssGenerator({
+  const generator = await createGenerator({
     configResolved() {
       attempts++;
     },
   });
-  const prepared = await generator.prepareConfig({ rules: [["candidate:test", { color: "blue" }]] });
-
-  expect(attempts).toEqual(0);
-  expect(generator.config === undefined).toEqual(true);
-  expect(generator.commitConfig(prepared)).toEqual(true);
-  expect((await generator.generate(["candidate:test"], { minify: true, preflights: false })).css).toEqual(".candidate\\:test{color:blue;}");
-});
-
-test("setConfig without a replacement remains a no-op before lazy initialization", async () => {
-  let attempts = 0;
-  const generator = new TeacssGenerator({
-    configResolved() {
-      attempts++;
-    },
-  });
-
+  const config = generator.config;
   await generator.setConfig();
-
-  expect(attempts).toEqual(0);
-  expect(generator.config === undefined).toEqual(true);
+  expect(generator.config).toBe(config);
+  expect(attempts).toEqual(1);
 });
 
 test("factory returns an initialized public generator", async () => {
   const generator = await createGenerator({ rules: [["factory:test", { color: "red" }]] });
 
-  expect(generator instanceof TeacssGenerator).toEqual(true);
+  expect(Object.hasOwn(generatorModule, "TeacssGenerator")).toEqual(false);
+  expect(generator.config).toBeDefined();
   expect((await generator.generate("factory:test", { minify: true, preflights: false })).css).toEqual(".factory\\:test{color:red;}");
 });
 

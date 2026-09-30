@@ -44,8 +44,16 @@ it("`teacss --help` prints usage and exits 0", () => {
   expect(res.stdout).toContain("CSS entry file or project root");
   expect(res.stdout).toContain("disable with --no-preflights");
   expect(res.stdout).toContain("CSS source output mode");
+  expect(res.stdout).toContain("--rewrite");
+  expect(res.stdout).not.toContain("--write-transformed");
   expect(res.stdout).not.toContain("sort [...patterns]");
   expect(res.stdout).not.toContain("Sort TeaCSS class names");
+});
+
+it("rejects the removed --write-transformed option", () => {
+  const res = spawnSync("node", [bin, "--write-transformed"], { encoding: "utf8" });
+  expect(res.status).toBe(1);
+  expect(res.stderr).toContain("Unknown option");
 });
 
 it("requires an explicit preset when no CSS entry exists", () => {

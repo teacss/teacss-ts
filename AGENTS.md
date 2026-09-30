@@ -35,6 +35,8 @@ TeaCSS is a Bun workspace. `CLAUDE.md` points here.
   do not declare completion before both repositories are migrated and verified.
 - The current contract records only shipped behavior; put approved future
   behavior in `docs/specs/`. Keep published `skills/` self-contained.
+- Remove deprecated APIs and their compatibility paths; migrate callers and
+  document replacements in the published Skill's upgrade guide.
 - Use `bun:test`; write direct `assertRule`, `assertMerge`, or `assertMatched`
   assertions for Standard rule tests.
 

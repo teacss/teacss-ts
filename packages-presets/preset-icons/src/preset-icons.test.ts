@@ -278,6 +278,23 @@ it("supports explicit per-icon mask and background modes", async () => {
   expect(forcedMask.css).toContain("background-image:none");
 });
 
+it("passes canonical icon metadata to the CSS processor", async () => {
+  let metadata: unknown;
+  const generator = await createGenerator({
+    presets: [
+      presetIcons({
+        collections: { test: { tea: SVG } },
+        processor: (_css, meta) => {
+          metadata = meta;
+        },
+      }),
+    ],
+  });
+  await generator.generate("icon:test-tea", { preflights: false });
+  expect(metadata).toMatchObject({ collection: "test", name: "tea", mode: "mask", svg: expect.any(String) });
+  expect(Object.keys(metadata as object).sort()).toEqual(["collection", "mode", "name", "svg"]);
+});
+
 it("awaits an asynchronous CSS processor", async () => {
   const processorStarted = deferred<void>();
   const releaseProcessor = deferred<void>();

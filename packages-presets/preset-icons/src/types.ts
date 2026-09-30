@@ -10,11 +10,6 @@ export interface ParsedIcon {
 
 interface IconMeta extends ParsedIcon {
   mode?: IconsOptions["mode"];
-
-  /**
-   * @deprecated renamed to `name`
-   */
-  icon: string;
 }
 
 export interface IconsOptions {

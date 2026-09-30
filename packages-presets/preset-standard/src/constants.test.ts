@@ -16,9 +16,9 @@ describe("@teacss/preset-standard/constants", () => {
     expect(constants.globalKeywords).toEqual(["inherit", "initial", "revert", "revert-layer", "unset"]);
   });
 
-  it("exports the correctly spelled multiplier keyword name with a compatible alias", () => {
+  it("exports only the correctly spelled multiplier keyword name", () => {
     expect(constants.multiplierKeywords).toEqual(["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]);
-    expect(constants.multiplerKeywords).toEqual(constants.multiplierKeywords);
+    expect(Object.hasOwn(constants, "multiplerKeywords")).toEqual(false);
   });
 
   it("does not expose removed legacy property values", () => {

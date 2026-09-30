@@ -24,7 +24,6 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
     .option("--check", "Explain the resolved project without generating CSS", { default: false })
     .option("-w, --watch", "Watch for file changes")
     .option("--rewrite", "Update source files with transformed utilities", { default: false })
-    .option("--write-transformed", "Update source files with transformed utilities (deprecated, use --rewrite)", { default: false })
     .option("--preflights", "Include preflight CSS (disable with --no-preflights)", { default: true })
     .option("-m, --minify", "Minify generated CSS", { default: false })
     .option("--debug", "Enable debug mode", { default: false })

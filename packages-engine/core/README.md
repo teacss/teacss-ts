@@ -79,8 +79,8 @@ already delivered are not rolled back.
 
 ## Configuration lifecycle
 
-Prefer `await createGenerator()`. The constructor is deprecated and initializes
-lazily. `prepareConfig(nextConfig)` creates an isolated candidate;
+Create initialized instances with `await createGenerator()`; `TeacssGenerator`
+is a type-only export. `prepareConfig(nextConfig)` creates an isolated candidate;
 `commitConfig(prepared)` publishes it only while that candidate is current.
 Failed preparation leaves the live configuration unchanged.
 

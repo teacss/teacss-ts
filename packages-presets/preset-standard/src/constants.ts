@@ -4,8 +4,6 @@ export const breakpointKeywords = ["xs", "sm", "md", "lg", "xl"] as const;
 export const magnitudeKeywords = ["mini", "small", "medium", "large", "wide"] as const;
 export const placementKeywords = ["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"] as const;
 export const multiplierKeywords = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-/** @deprecated Use `multiplierKeywords` instead. */
-export const multiplerKeywords = multiplierKeywords;
 export const containerKeywords = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
 export const arabicnumKeywords = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const lineWidthKeywords = ["thin", "medium", "thick"] as const;

@@ -29,8 +29,7 @@ import {
 ```
 
 Each `*Values` export contains common property values. CSS-wide keywords are
-separate. `multiplerKeywords` remains a deprecated alias for
-`multiplierKeywords`.
+separate. Use `multiplierKeywords` for the numbered scale.
 
 ## Application shortcuts
 

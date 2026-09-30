@@ -441,22 +441,22 @@ it("does not leave an extra semicolon for mixed inline and standalone apply-vari
   expect(code.toString()).toEqual(".btn{padding:calc(var(--spacing) * 4);}.btn:hover{margin:calc(var(--spacing) * 2);}");
 });
 
-it("respects deprecated varStyle:false by leaving --at-apply untouched", async () => {
+it("respects applyVariable:false by leaving --at-apply untouched", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ --at-apply: p:4; }");
 
-  await transformDirectives(code, generator, { varStyle: false }, "test.css");
+  await transformDirectives(code, generator, { applyVariable: false }, "test.css");
   const out = code.toString();
 
   expect(out).toContain("--at-apply: p:4");
   expect(out).not.toContain("padding:");
 });
 
-it("maps deprecated varStyle prefixes to custom apply variables only", async () => {
+it("uses only the full custom apply-variable name", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".btn{ --x-apply: p:4; --at-apply: m:2; }");
 
-  await transformDirectives(code, generator, { varStyle: "--x-" }, "test.css");
+  await transformDirectives(code, generator, { applyVariable: "--x-apply" }, "test.css");
   const out = code.toString();
 
   expect(out).toContain("padding:");

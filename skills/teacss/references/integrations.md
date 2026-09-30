@@ -1,9 +1,8 @@
 # Build Integrations
 
-Install `teacss` and the packages below as development dependencies, using
-npm, pnpm, Yarn, or Bun. Install `@teacss/classes` as an application dependency
-only when using runtime class helpers. All adapters use the
-same [CSS entry and discovery rules](setup.md#css-entry).
+Install `teacss` and these adapters as dev dependencies; runtime `@teacss/classes`
+is an application dependency. Use npm, pnpm, Yarn, or Bun.
+All use the same [CSS entry](setup.md#css-entry).
 
 | Build system | Development packages | Load generated CSS |
 | --- | --- | --- |
@@ -25,9 +24,9 @@ export default defineConfig({
 });
 ```
 
-`injectEntry: false` disables automatic injection; import `virtual:teacss.css`
-manually if needed. A string `injectEntry` replaces the default module statement,
-so it must include that import. `injectExtra` adds modules without replacing it.
+`injectEntry: false` requires manually importing `virtual:teacss.css`.
+A string replaces the default statement and must retain that import;
+`injectExtra` adds modules.
 
 ## Rsbuild
 
@@ -90,9 +89,8 @@ const session = await watchTeacssBuild(
 await session.dispose();
 ```
 
-The session exposes the latest successful `result`, background `error`, and
-successful-build `version`. Keep it while watching; `dispose()` stops that
-session and waits for active work.
+The session exposes the latest successful `result`/`version` and background
+`error`. `dispose()` stops watching and waits for active work.
 
 ## PostCSS
 
@@ -108,11 +106,10 @@ Include the processed CSS entry in the application stylesheet pipeline.
 Utilities replace `@teacss;`; positive `@source` globs produce dependency
 messages for runners that support them.
 
-All stylesheets, including those using only `@apply`, `theme()`, or `@screen`,
-share one discovered entry per plugin instance. [Discovery](setup.md#entry-discovery)
-starts at the plugin's `cwd`, never at each stylesheet or an ancestor directory.
-Set `cwd` or `configOrPath` explicitly when the runner starts outside the project
-root.
+All stylesheets, including `@apply`/`theme()`/`@screen`-only files, share one entry
+per plugin instance. [Discovery](setup.md#entry-discovery) starts at plugin `cwd`,
+not stylesheet directories or ancestors. Outside the project root, set `cwd`
+or `configOrPath` explicitly.
 
 ## Next.js
 
@@ -128,27 +125,18 @@ export default {
 };
 ```
 
-Import the CSS entry once from the root layout. It carries the generated
-utilities; `virtual:teacss.css` is not used in this pipeline. The package default
-export and named `pluginTeacss` export are the same plugin.
+Import the CSS entry once from the root layout; no `virtual:teacss.css`.
+The default and named `pluginTeacss` exports are identical.
 
 ## CLI
 
-Install `teacss` as a development dependency, then use its CLI through the
-matching local binary runner. The independent `@teacss/cli` package remains
-available, and both `teacss/cli` and `@teacss/cli` expose `build` for
-programmatic use:
+Both `teacss/cli` and standalone `@teacss/cli` expose `build`:
 
 ```ts
 import { build } from "teacss/cli";
 ```
 
-| Package manager | Run command prefix |
-| --- | --- |
-| npm | `npx teacss` |
-| pnpm | `pnpm exec teacss` |
-| Yarn | `yarn teacss` |
-| Bun | `bun run teacss` |
+Run locally with `npx teacss`, `pnpm exec teacss`, `yarn teacss` or `bun run teacss`:
 
 ```sh
 npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch

@@ -12,14 +12,6 @@ function readDeclarations(directory) {
   return declarations;
 }
 
-function hasAttachedDeprecation(declarations, declaration) {
-  const declarationIndex = declarations.lastIndexOf(declaration);
-  if (declarationIndex < 0) return false;
-  const commentStart = declarations.lastIndexOf("/**", declarationIndex);
-  const commentEnd = declarations.indexOf("*/", commentStart);
-  return commentStart >= 0 && commentEnd > commentStart && commentEnd < declarationIndex && declarations.slice(commentEnd + 2, declarationIndex).trim() === "" && /@deprecated(?:\s|$)/.test(declarations.slice(commentStart, commentEnd));
-}
-
 describe("published API contracts", () => {
   it("does not publish compatibility inputs that TeaCSS ignores", () => {
     const config = readDeclarations("packages-engine/config/dist");
@@ -35,17 +27,23 @@ describe("published API contracts", () => {
     expect(runtime.includes("deprecationCheck")).toEqual(false);
   });
 
-  it("keeps working migration aliases visibly deprecated in published declarations", () => {
+  it("publishes only the current APIs after removing deprecated inputs", () => {
     const cli = readDeclarations("packages-integrations/cli/dist");
     const core = readDeclarations("packages-engine/core/dist");
     const directives = readDeclarations("packages-integrations/directives/dist");
     const icons = readDeclarations("packages-presets/preset-icons/dist");
     const standard = readDeclarations("packages-presets/preset-standard/dist");
 
-    expect(hasAttachedDeprecation(cli, "writeTransformed?: boolean;")).toEqual(true);
-    expect(hasAttachedDeprecation(core, "constructor(userConfig?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>);")).toEqual(true);
-    expect(hasAttachedDeprecation(directives, "varStyle?: false | string;")).toEqual(true);
-    expect(hasAttachedDeprecation(icons, "icon: string;")).toEqual(true);
-    expect(hasAttachedDeprecation(standard, "declare const multiplerKeywords:")).toEqual(true);
+    expect(cli).not.toContain("writeTransformed");
+    expect(cli).toContain("rewrite?: boolean");
+    expect(core).not.toContain("declare class TeacssGenerator<");
+    expect(core).toContain("type TeacssGenerator<");
+    expect(core).toContain("declare function createGenerator<");
+    expect(directives).not.toContain("varStyle");
+    expect(directives).toContain("applyVariable?: false | string | string[]");
+    expect(icons).not.toContain("icon: string;");
+    expect(icons).toContain("name: string;");
+    expect(standard).not.toContain("multiplerKeywords");
+    expect(standard).toContain("multiplierKeywords");
   });
 });

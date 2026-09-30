@@ -68,19 +68,6 @@ export function publicPackageDistError(manifest, distExists) {
   return `${manifest.name}: dist directory does not exist`;
 }
 
-export function deprecatedAliasDeclarationError(manifest, declaration) {
-  if (manifest.name !== "@teacss/preset-standard") return;
-  const alias = "declare const multiplerKeywords:";
-  const aliasIndex = declaration.indexOf(alias);
-  const commentStart = declaration.lastIndexOf("/**", aliasIndex);
-  const commentEnd = declaration.indexOf("*/", commentStart);
-  const attached = commentEnd >= commentStart && declaration.slice(commentEnd + 2, aliasIndex).trim() === "";
-  const deprecated = /@deprecated(?:\s|$)/.test(declaration.slice(commentStart, commentEnd));
-  if (aliasIndex < 0 || commentStart < 0 || commentEnd < commentStart || commentEnd > aliasIndex || !attached || !deprecated) {
-    return `${manifest.name}: dist/constants.d.ts must mark multiplerKeywords as deprecated`;
-  }
-}
-
 export function recipeIdentityResultError(label, result, expectedOutput) {
   if (expectedOutput !== undefined) {
     if (result?.threw === false && result.value === expectedOutput) return;
@@ -684,11 +671,6 @@ function main() {
     if (manifest.private) continue;
 
     checkPackedPackage({ manifest, root }, workspaceVersions, rootManifest.catalog ?? {}, errors);
-    if (manifest.name === "@teacss/preset-standard") {
-      const declarationFile = join(dist, "constants.d.ts");
-      const metadataError = deprecatedAliasDeclarationError(manifest, existsSync(declarationFile) ? readFileSync(declarationFile, "utf8") : "");
-      if (metadataError) errors.push(metadataError);
-    }
 
     const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
 

@@ -49,13 +49,6 @@ export interface CliOptions extends CliGenericOptions {
   rewrite?: boolean;
 
   /**
-   * Update source files with transformed utilities (deprecated, use --rewrite)
-   *
-   * @deprecated use `rewrite` instead
-   */
-  writeTransformed?: boolean;
-
-  /**
    * Enable debug mode
    */
   debug?: boolean;

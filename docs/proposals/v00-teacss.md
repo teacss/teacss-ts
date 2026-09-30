@@ -127,6 +127,7 @@ HTML quoted and unquoted class attributes are supported.
 `createGenerator()` resolves presets, awaits their `configResolved` hooks and the
 user hook, validates the result, then builds rule indexes. Theme records deep-merge;
 `$reset` replaces a branch. Failed preparation or reload retains the last valid state.
+`TeacssGenerator` is a type-only export; creation always awaits the factory.
 
 ```text
 token → parse → conditions → normalize → match → generate

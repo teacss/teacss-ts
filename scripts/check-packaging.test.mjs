@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { deprecatedAliasDeclarationError, measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors, teacssToolBoundaryErrors } from "./check-packaging.mjs";
+import { measurementRuntimeError, packedDependencyErrors, publicPackageDistError, recipeIdentityFailureError, recipeIdentityResultError, retiredMergeExportErrors, runtimeGraphBudgetErrors, teacssToolBoundaryErrors } from "./check-packaging.mjs";
 
 describe("packaging policy", () => {
   it("requires the pinned Bun compressor instead of the host Node zlib", () => {
@@ -12,16 +12,6 @@ describe("packaging policy", () => {
     expect(publicPackageDistError({ name: "@teacss/example" }, false)).toEqual("@teacss/example: dist directory does not exist");
     expect(publicPackageDistError({ name: "@teacss/example" }, true)).toEqual(undefined);
     expect(publicPackageDistError({ name: "@teacss/private", private: true }, false)).toEqual(undefined);
-  });
-
-  it("requires the standard compatibility alias to stay deprecated in published types", () => {
-    const manifest = { name: "@teacss/preset-standard" };
-    expect(deprecatedAliasDeclarationError(manifest, "/** @deprecated Use multiplierKeywords. */\ndeclare const multiplerKeywords: readonly [];")).toEqual(undefined);
-    expect(deprecatedAliasDeclarationError(manifest, "declare const multiplerKeywords: readonly [];")).toEqual("@teacss/preset-standard: dist/constants.d.ts must mark multiplerKeywords as deprecated");
-    expect(deprecatedAliasDeclarationError(manifest, "")).toEqual("@teacss/preset-standard: dist/constants.d.ts must mark multiplerKeywords as deprecated");
-    expect(deprecatedAliasDeclarationError(manifest, "/** @deprecatedly misspelled */\ndeclare const multiplerKeywords: readonly [];")).toEqual("@teacss/preset-standard: dist/constants.d.ts must mark multiplerKeywords as deprecated");
-    expect(deprecatedAliasDeclarationError(manifest, "/** @deprecated unrelated */\ndeclare const other: 1;\ndeclare const multiplerKeywords: readonly [];")).toEqual("@teacss/preset-standard: dist/constants.d.ts must mark multiplerKeywords as deprecated");
-    expect(deprecatedAliasDeclarationError({ name: "@teacss/example" }, "")).toEqual(undefined);
   });
 
   it("requires exact-identity failures to be contextual recipe TypeErrors", () => {

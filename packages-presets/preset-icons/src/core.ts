@@ -210,7 +210,6 @@ export const presetIcons = /* @__PURE__ */ definePreset((options: IconsOptions =
 
           await processor?.(cssObject, {
             ...parsed,
-            icon: parsed.name,
             mode: _mode,
           });
 

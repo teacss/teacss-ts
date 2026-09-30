@@ -4,7 +4,7 @@ import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { createContext } from "@teacss/runtime";
-import { cyan, dim, green, yellow } from "colorette";
+import { cyan, dim, green } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
 import { glob } from "tinyglobby";
@@ -59,7 +59,7 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
     entries.push({
       patterns: options.patterns,
       outFile: options.outFile ?? resolve(options.cwd!, "tea.css"),
-      rewrite: (options.rewrite || options.writeTransformed) ?? false,
+      rewrite: options.rewrite ?? false,
       splitCss: options.splitCss ?? true,
     });
   }
@@ -68,17 +68,13 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig, c
   // the CSS entry doesn't express CLI entries).
   const configEntries = toArray(userConfig.cli?.entry || []).map((entry) => ({
     ...entry,
-    rewrite: entry.rewrite !== undefined ? entry.rewrite : ((options.rewrite || options.writeTransformed) ?? false),
+    rewrite: entry.rewrite ?? options.rewrite ?? false,
     splitCss: entry.splitCss !== undefined ? entry.splitCss : (options.splitCss ?? true),
   }));
   entries.push(...configEntries);
 
   if (!entries.length) {
     throw new PrettyError(`No glob patterns provided. Pass them directly, e.g. ${cyan("teacss <path/to/**/*>")}.`);
-  }
-
-  if (options.writeTransformed) {
-    consola.warn(`--write-transformed is deprecated, please use ${yellow("--rewrite")} instead.`);
   }
 
   return {

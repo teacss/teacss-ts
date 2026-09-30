@@ -1,11 +1,10 @@
 # Upgrade to 0.6.3
 
-Inspect installed support; confirm package publication before installation.
-Keep compatible hosts/package manager; require Node.js 22.12.0+.
+Confirm package publication and host compatibility; require Node.js 22.12.0+.
 
 ## Migration
 
-- `teacss`/adapters: dev dependencies. Runtime Classes imports/types:
+- `teacss`/adapters: dev dependencies. Runtime imports/types:
   application dependency `@teacss/classes`.
 - `@preset` → `@presets`; `theme.rolePalettes` → CSS role lists;
   `data-css-mode` → `data-css-scheme`. Scheme/roles work only on html.
@@ -17,29 +16,44 @@ Keep compatible hosts/package manager; require Node.js 22.12.0+.
 Details: [setup](setup.md), [Classes](classes.md), [integrations](integrations.md),
 [library runtime](integration-authors.md), [syntax](syntax.md).
 
+## Removed APIs
+
+Update callers directly; no compatibility aliases remain.
+
+| Removed | Replacement |
+| --- | --- |
+| `new TeacssGenerator(config, defaults)` / `TeacssGenerator.create(...)` | `await createGenerator(config, defaults)` from `@teacss/core` |
+| `--write-transformed` / `writeTransformed` | `--rewrite` / `rewrite` |
+| Directives `varStyle: false` | `applyVariable: false` |
+| Directives `varStyle: "--x-"` | `applyVariable: "--x-apply"` (full name or array) |
+| Icons processor `meta.icon` | `meta.name` |
+| Standard constants `multiplerKeywords` | `multiplierKeywords` |
+
+Keep `import type { TeacssGenerator }`; replace subclassing with wrappers and
+remove constructor/`instanceof` uses. Await creation before any generator access.
+
 ## Typography
 
-With Standard + Official, an exact same-condition/importance triple
-`font-size:3x letter-spacing:3x line-height:3x` becomes `text-3x`.
-Compare tracking before converting size/leading pairs. Choose `heading-1x…9x`
-by the [mapping](presets.md#typography), preserving weight, semantics and wrapping.
-Keep semantic `text-body`/`text-control`; only heading 2x/3x leading follows spacing.
+With Standard + Official, replace exact same-condition/importance triples
+`font-size:3x letter-spacing:3x line-height:3x` with `text-3x`.
+Compare tracking for size/leading pairs; choose `heading-1x…9x` by the
+[mapping](presets.md#typography). Preserve weight, semantics and wrapping.
+Keep `text-body`/`text-control`; only heading 2x/3x leading follows spacing.
 `cn("text-3x", "heading-5x")` keeps `heading-5x`; conditions/importance apply.
 
 ## Opt-in commons
 
-0.6.2 users need no automatic migration. Astro/React own recipes, variants,
-DOM and controllers; share Official CSS tokens, not a recipe module.
+Astro/React own recipes, variants, DOM and controllers; share Official CSS tokens.
 
-- Choose one `focus-shadow` or `focus-shadow-flat` on the focus owner; do not
-  stack with existing native focus owners. `cn` retains both modes. Set ring
-  color for the surface; spaced gap defaults to white, so provide matching
-  `shadow-outline-offset-color:*` on that same element. Geometry stays fixed.
-- Exact `d:flex flex-direction:column gap:4 p:4` becomes `overlay-content`.
+- Put one `focus-shadow` or `focus-shadow-flat` on the focus owner, avoiding
+  existing native focus owners. `cn` retains both. Set ring color and matching
+  `shadow-outline-offset-color:*` on that element; gap defaults to white.
+  Geometry stays fixed.
+- Exact `d:flex flex-direction:column gap:4 p:4` → `overlay-content`.
   Native outer: `popover-content p:0 gap:0`; inner: `overlay-content`.
-  Padded Viewport inner: `overlay-content p:0`; keep width deduction, scrolling
-  and current/previous panels. Preserve HoverCard/grid-menu layouts.
+  Padded Viewport inner: `overlay-content p:0`. Preserve width deduction,
+  scrolling, current/previous panels and HoverCard/grid-menu layouts.
 
-See [presets](presets.md) for overrides/forced colors. Rebuild and verify Tab,
-pointer inputs, clipping, scaling, root colors and open/closed DOM in browsers.
+See [presets](presets.md) for overrides/forced colors. Rebuild; verify Tab,
+pointer input, clipping, scaling, root colors and open/closed DOM in browsers.
 CLI `--check` checks configuration; `cn` does not validate CSS.

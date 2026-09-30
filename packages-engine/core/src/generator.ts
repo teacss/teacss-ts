@@ -1549,7 +1549,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _contextInputChecks = new WeakMap<RuleContext<Theme>, () => void>();
   private _runtimeRevision = 0;
   private _variantCacheOwner: object = {};
-  private _initialization?: Promise<void>;
   private _constructedCSSResults = new WeakMap<RuleContext<Theme>, Map<string, ConstructedCSSPart[]>>();
   private _constructedCSSSequence = 0;
   private _parsedOutputOrders = new WeakMap<object, AuthoredOutputOrder>();
@@ -1855,44 +1854,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return this._dynamicIndex;
   }
 
-  protected constructor(
+  private constructor(
     public userConfig: UserConfig<Theme> = {},
     public defaults: UserConfigDefaults<Theme> = {},
   ) {}
 
-  protected async ensureInitialized(): Promise<void> {
-    if (this.config) return;
-    if (!this._initialization) {
-      this._initialization = resolveConfig(this.userConfig, this.defaults)
-        .then((config) => {
-          if (this.config) return;
-          const observation = observeRuleCollections(config);
-          const rules = config.rules;
-          const snapshot = captureRuleSnapshot(rules);
-          const shortcuts = config.shortcuts;
-          const shortcutSnapshot = captureRuleSnapshot(shortcuts as unknown as Rule<Theme>[]);
-          // Snapshot reads may fail or commit a replacement through user code.
-          if (this.config) return;
-          this.config = config;
-          this._ruleObservation = observation;
-          this._indexedRules = rules;
-          this._indexedRuleSnapshot = snapshot;
-          this._indexedShortcuts = shortcuts;
-          this._indexedShortcutSnapshot = shortcutSnapshot;
-          this.dispatchConfig(config);
-        })
-        .finally(() => (this._initialization = undefined));
-    }
-    await this._initialization;
-  }
-
-  private static constructPublic<Theme extends object>(userConfig: UserConfig<Theme>, defaults: UserConfigDefaults<Theme>): TeacssGenerator<Theme> {
-    return new TeacssGenerator(userConfig, defaults);
-  }
-
   static async create<Theme extends object = object>(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}): Promise<TeacssGeneratorInternal<Theme>> {
-    const tea = TeacssGeneratorInternal.constructPublic(userConfig, defaults);
-    await tea.ensureInitialized();
+    const config = await resolveConfig(userConfig, defaults);
+    const tea = new TeacssGeneratorInternal(userConfig, defaults);
+    tea.config = config;
+    tea._ruleObservation = observeRuleCollections(config);
+    tea._indexedRules = config.rules;
+    tea._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
+    tea._indexedShortcuts = config.shortcuts;
+    tea._indexedShortcutSnapshot = captureRuleSnapshot(config.shortcuts as unknown as Rule<Theme>[]);
     return tea;
   }
 
@@ -1904,12 +1879,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   /** Resolve a candidate configuration without mutating this live generator. */
   async prepareConfig(userConfig: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<PreparedGeneratorConfig<Theme>> {
-    // Keep request versioning deferred without initializing the old config.
+    // Assign request versions after the async entrypoint boundary.
     await Promise.resolve();
     const version = ++this._configVersion;
     const nextDefaults = defaults ?? this.defaults;
     const config = await resolveConfig(userConfig, nextDefaults);
-    const candidate = TeacssGeneratorInternal.constructPublic(userConfig, nextDefaults);
+    const candidate = new TeacssGeneratorInternal(userConfig, nextDefaults);
     candidate.config = config;
     candidate._indexedRules = config.rules;
     candidate._indexedRuleSnapshot = captureRuleSnapshot(config.rules);
@@ -1964,7 +1939,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private async applyExtractorsCurrent(code: string, id: string | undefined, extracted: Set<string> | CountableSet<string>): Promise<Set<string> | CountableSet<string>> {
-    await this.ensureInitialized();
+    // Async entrypoints yield before sampling mutable configuration.
+    await Promise.resolve();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
@@ -2009,11 +1985,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return extracted;
   }
 
-  private requireInitialized(method: string): ResolvedConfig<Theme> {
-    if (this.config) return this.config;
-    throw new Error(`[Teacss] TeacssGenerator is not initialized; use await createGenerator() before calling ${method}().`);
-  }
-
   private makeContextForConfig(raw: string, applied: VariantMatchedResult<Theme>, config: ResolvedConfig<Theme>): RuleContext<Theme> {
     const context: RuleContext<Theme> = {
       rawSelector: raw,
@@ -2030,11 +2001,11 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   makeContext(raw: string, applied: VariantMatchedResult<Theme>): RuleContext<Theme> {
-    return this.makeContextForConfig(raw, applied, this.requireInitialized("makeContext"));
+    return this.makeContextForConfig(raw, applied, this.config);
   }
 
   private getContextConfig(context?: Readonly<RuleContext<Theme>>): ResolvedConfig<Theme> {
-    return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.requireInitialized("this synchronous entrypoint");
+    return (context && this._contextConfigs.get(context as RuleContext<Theme>)) || this.config;
   }
 
   async parseToken(raw: string, alias?: string): Promise<StringifiedUtil<Theme>[] | undefined | null> {
@@ -2045,7 +2016,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private async parseTokenInternal(raw: string, alias: string | undefined, generationCall: boolean, checkInput?: () => void): Promise<StringifiedUtil<Theme>[] | undefined | null> {
-    await this.ensureInitialized();
+    await Promise.resolve();
     checkInput?.();
     this.ensureRuleIndexesCurrent(!generationCall);
     const config = this.config;
@@ -2271,7 +2242,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private async generateInternal(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean>, collectionGeneration: number | undefined, checkInput?: () => void): Promise<GenerateResult<unknown>> {
-    await this.ensureInitialized();
+    await Promise.resolve();
     checkInput?.();
     this.ensureRuleIndexesCurrent(true);
     const config = this.config;
@@ -2564,7 +2535,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private async matchVariantsCurrent(raw: string, current: string | undefined): Promise<readonly VariantMatchedResult<Theme>[]> {
-    await this.ensureInitialized();
+    await Promise.resolve();
     this.ensureRuleIndexesCurrent(this._preparedConfigMutable);
     const config = this.config;
     const runtimeRevision = this._runtimeRevision;
@@ -2797,7 +2768,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private async parseUtilWithOwnership(input: string | VariantMatchedResult<Theme>, context: RuleContext<Theme>, internal = false, shortcutPrefix?: string | string[], originalInput = isString(input) ? input : input[0], ownedPrefix?: string): Promise<(ParsedUtil | RawUtil)[] | undefined> {
     // Capture before callbacks or asynchronous variant matching can rewrite the input.
     const originalDeclaration = !parseClassToken((ownedPrefix ?? "") + originalInput).keyword;
-    await this.ensureInitialized();
+    await Promise.resolve();
     const hadOwnContextRules = Object.hasOwn(context, "rules");
     const initialContextRules = context.rules;
     const initialContextRulesLength = initialContextRules?.length;
@@ -3133,7 +3104,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async expandShortcut(input: string, context: RuleContext<Theme>, depth = 5): Promise<ExpansionResult | undefined> {
-    await this.ensureInitialized();
+    await Promise.resolve();
     return this.expandConfiguredExpansions(input, context, depth, this.getContextConfig(context).shortcuts, "shortcut");
   }
 
@@ -3152,7 +3123,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<ExpansionResult | undefined>,
     inheritedPrefix?: string,
   ): Promise<ExpansionResult | undefined> {
-    await this.ensureInitialized();
+    await Promise.resolve();
     const config = this.getContextConfig(context);
     if (config === this.config && !this._generationContexts.has(context)) this.ensureRuleIndexesCurrent(true);
     const authority: ExpansionAuthority<Theme> | undefined = entries === config.shortcuts && inheritedPrefix === undefined ? { config } : undefined;
@@ -3334,7 +3305,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta?: RuleMeta, _matchedPrefixes?: ExpansionPrefixes): Promise<StringifiedUtil<Theme>[] | undefined> {
-    await this.ensureInitialized();
+    await Promise.resolve();
     const config = this.getContextConfig(context);
     const runtimeRevision = this._runtimeRevision;
     const pendingWarnings: Array<[number, string]> = [];
@@ -3537,7 +3508,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   isBlocked(raw: string): boolean {
     if (!raw) return true;
-    const { blocklist } = this.requireInitialized("isBlocked");
+    const { blocklist } = this.config;
     for (let index = 0; index < blocklist.length; index++) {
       if (!Object.hasOwn(blocklist, index)) continue;
       const entry = blocklist[index];
@@ -3548,7 +3519,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   getBlocked(raw: string): [BlocklistValue, BlocklistMeta | undefined] | undefined {
-    const { blocklist } = this.requireInitialized("getBlocked");
+    const { blocklist } = this.config;
     for (let index = 0; index < blocklist.length; index++) {
       if (!Object.hasOwn(blocklist, index)) continue;
       const entry = blocklist[index];
@@ -3565,14 +3536,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 }
 
-export class TeacssGenerator<Theme extends object = object> extends TeacssGeneratorInternal<Theme> {
-  /**
-   * @deprecated `new TeacssGenerator` is deprecated, please use `createGenerator()` instead
-   */
-  constructor(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}) {
-    super(userConfig, defaults);
-  }
-}
+/** Generator instance type; create instances with `await createGenerator()`. */
+export type TeacssGenerator<Theme extends object = object> = TeacssGeneratorInternal<Theme>;
 
 export async function createGenerator<Theme extends object = object>(config?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<TeacssGenerator<Theme>> {
   return await TeacssGeneratorInternal.create(config, defaults);

@@ -22,12 +22,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
 }
 
 async function transformStylesheet(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, applyUtilities: Map<number, StringifiedUtil[]>, filename?: string, originalCode?: string, offset?: number) {
-  let { applyVariable } = options;
-  const varStyle = options.varStyle;
-  if (applyVariable === undefined) {
-    applyVariable = varStyle !== undefined ? (varStyle ? [`${varStyle}apply`] : []) : ["--at-apply"];
-  }
-  applyVariable = toArray(applyVariable || []);
+  const applyVariable = toArray((options.applyVariable ?? ["--at-apply"]) || []);
 
   const containsApplySyntax = (code: string) => code.includes("@apply") || applyVariable.some((s) => code.includes(s));
 
