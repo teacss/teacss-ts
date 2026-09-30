@@ -11,7 +11,7 @@ the new features or publish npm packages. Current usage belongs in the
 | --- | --- |
 | [Shadow focus](v01.1-shadow-focus.md) | Accepted; opt-in focus geometry and forced-colors fallback pending. |
 | [Independent overlay content](v01.2-overlay-content.md) | Accepted; content layout and native/runtime boundaries pending. |
-| [Cross-framework integration](v01.3-cross-framework-integration.md) | Accepted; implementation tasks, compatibility checks and documentation gates pending. |
+| [Cross-framework integration](v01.3-cross-framework-integration.md) | Accepted; independent framework recipes consume shared Official CSS. Implementation tasks, compatibility checks and documentation gates pending. |
 
 Sheet/Table extensions and consumer repository migrations are follow-up work,
 not unimplemented 0.6.3 features. See the integration spec for the exact boundary.

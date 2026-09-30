@@ -20,20 +20,23 @@ Astrosim 已经使用大量 Official 类，但它的共享 CSS 入口仍有 **50
 会让两边分别维护相同的视觉规则；全部移入 Official，又会让通用结构绑定 Teasim
 的视觉选择和某一种浏览器运行时。
 
-建议建立两个共享层：
+跨框架 CSS 通过 Official shortcuts 与 Standard 原子规则复用：
 
 1. **Official 共享结构、可组合的视觉几何和明确的部件关系。** 先接入现有能力，
    再补阴影焦点环、独立浮层内容等缺口；按需要扩展现有组件家族。
-2. **Teasim 共享配色与 variant 配方。** Astro、React 使用同一份无框架依赖的样式源，
-   各自负责 DOM、状态适配、事件、表单、定位及无障碍交互。
+2. **Astro、React 各自维护 recipe。** 两端独立组合公共类，并分别定义角色配色、
+   variants、DOM、状态适配、事件、表单、定位及无障碍交互。
+
+本方案不提供共用 recipe、同源配方层或共享 recipe 包，也不要求两端使用相同的
+variant API。公共 CSS 的复用单位是具有明确契约的 shortcut 或组件部件。
 
 ```mermaid
 flowchart TD
   S[Standard 原子规则与尺度] --> O[Official commons 与组件部件]
-  S --> T[Teasim 共用配色与 variant 配方]
-  O --> T
-  T --> A[Astro 组件：DOM 与原生运行时]
-  T --> R[React 组件：DOM 与 React 运行时]
+  O --> A[Astro：独立 recipe、DOM 与运行时]
+  O --> R[React：独立 recipe、DOM 与运行时]
+  S --> A
+  S --> R
 ```
 
 采用同一 CSS 部件，不要求两端拥有相同组件树。例如 Astro Progress 的 root
@@ -93,7 +96,7 @@ Table/Sheet 是后续候选，不是本版新增 API 或发布门槛。
 | --- | --- | --- | --- |
 | P1 | 阴影焦点环 | commons/accessibility，新增显式选择的模式 | 普通/flat/within 在 Astra 经本地别名传递覆盖 38/13/3 个 family；三组有重叠，不相加。抽触发、线宽、间隙和强制配色回退；角色色仍由消费者指定 |
 | P1 | 不绑定打开机制的浮层内容 | 扩展现有 overlay / popover 分层 | Astro Popover 和 React Popover 的正文可选择共用布局；HoverCard/Combobox 的默认布局不同，作为不可机械替换的反例；保留现有原生 Popover 行为 |
-| 先验证 | 区块导语结构 | Teasim 同源 recipe；保留未来公共化候选 | Integration、Services、Team 三个 header 的 token 集合一致，但属于同一套页面设计，暂不据此注册 Official 家族 |
+| 先验证 | 区块导语结构 | 各生态本地 recipe 组合既有 commons；保留未来公共化候选 | Integration、Services、Team 三个 header 的 token 集合一致，但属于同一套页面设计，暂不据此注册 Official 家族 |
 | P2 | Sheet 的物理四边 | 扩展 existing sheet 的方向能力 | Astra Sheet/Drawer 共用四种物理边缘；不能用逻辑 inline-start/end 偷换 top/right/bottom/left |
 | P2 | 双向固定的表格单元格 | 扩展 existing table 的部件能力 | Comparison/Pricing02 共用 sticky corner/column/row 三层结构；列宽、背景、单元格内容和 padding 留给组件 |
 
@@ -128,15 +131,15 @@ React 的测高变量及进入/离开状态继续由自己的运行时适配。
 证据：[Official Popover](../../packages-presets/preset-official/src/components/popover.ts)、
 [React Popover DOM][react-popover]、[React Accordion 动画][react-accordion]。
 
-### 区块导语：先共用配方，再判断公共化价值
+### 区块导语：本地组合既有 commons，按职责评估新增
 
 三个一致的 header 共同提供纵向排列、居中、gap 4、48rem 内容上限和同一组响应式
 padding。它们与现有 `site-intro` 的最小高度、gap 5、整块居中不同，不能直接替换。
 Testimonials 的下内边距、Pricing02 的宽度和留白也不同；应作为覆盖用例，而非
 声称五个区块完全相同。
 
-首轮放进 Teasim 同源 recipe，复用已有 `stack-column` 等组合。未来出现独立消费者、
-且现有组合无法清楚表达共享职责时，再评估 Official 组件；不能仅凭三个设计相同的
+各生态在自己的 recipe 中复用已有 `stack-column`、`content-*` 等组合。未来出现
+独立消费者、且现有组合无法清楚表达公共职责时，再评估 Official 组件；不能仅凭三个设计相同的
 header 就扩大公共家族。保留 `stack-*`、`content-*` 的轻量契约，避免按 gap、对齐、
 断点穷举名称。迁移物理边距到逻辑属性应列为方向行为变化；普通距离沿用 `--spacing`
 链，48rem 内容上限与 rem 断点不会在去重时自动改为缩放值。
@@ -154,22 +157,26 @@ Sheet 的物理方向是固定屏幕几何，RTL 下 right 仍为右边。保留
 
 证据：[Comparison][aster-comparison]、[Pricing02][aster-pricing]、[Sheet][astra-sheet]。
 
-## 4. 配色与整组配方如何跨框架共用
+## 4. 各生态独立组合公共 CSS
 
-Teasim 应维护一份无框架依赖的样式源，包含角色配色、可选视觉效果和纯 recipe。
-它只依赖同一份 `@teacss/classes`，不导入 Astro、React、Base UI 或浏览器 runtime。
-框架各自将 props 映射到公共 variant，把公共样式分配到实际功能对应的 DOM 部件。
-是否建立独立发布包、包名及导出路径，是后续单独的范围决定，本提案不创建包。
+Astro 和 React 在各自项目内维护 recipe，按自己的 props、slots 和状态选择
+Official 类。两端不互相导入 recipe，不提供中间配方层，也不以 recipe 是否相同
+衡量复用。颜色继续使用 Standard 的角色和尺度，由各端本地样式选择具体值。
 
-优先验证这些配方：
+优先验证以下公共 CSS 的消费方式：
 
-- **Card、Button：** 两端已使用相同 Official 结构，适合验证公共外观加框架状态适配。
+- **Card、Button：** 两端已使用相同 Official 结构；各自的 recipe 直接消费相同
+  结构类，并独立添加配色、视觉变体和状态适配。
 - **Integration/Services：** 11 个同名槽位的字符串完全相同，另有一个异名槽位也相同。
-  公共 arrangement 可同源，卡片内部横排/纵排、内容字段和 actions 继续分开。
+  逐项用既有 commons 减少重复；剩余组合由各自组件维护。卡片内部横排/纵排、
+  内容字段和 actions 继续分开，不据此生成一份跨框架 recipe。
 - **编辑式标题：** Integration/Services/Team/Pricing03 的四份标题相同，但包含 classic、
-  特定 clamp、字重和角色色；它们属于 Teasim 配方。`heading-Nx` 与之不等价。
-- **Teasim 外观片段：** `outline-face`、`danger-solid`、`field-shell` 和表面颜色 wrapper
-  只保留公共 Official 之外的差异。减少跨仓复制，并不要求这些颜色进入 Official。
+  特定 clamp、字重和角色色；这些选择由各端本地 recipe 维护。`heading-Nx` 与之不等价。
+- **本地外观片段：** `outline-face`、`danger-solid`、`field-shell` 和表面颜色 wrapper
+  组合 Official 的结构能力与本地差异；角色配色继续留在消费端。
+
+新增 Official shortcut 应有可以独立描述和验证的 CSS 职责。若重复内容仍是特定
+组件的业务组合，就留在各端；不提供共用 recipe 也不意味着全部本地样式都要移入 Official。
 
 背景纹理、插画、品牌水印、编号 Hero/Footer/Shell 的整页布局继续由区块所有者维护。
 例如 React BackgroundPattern 有独立 artwork 层，Astro 直接在 root 绘制；同名不等于
@@ -189,8 +196,8 @@ Teasim 应维护一份无框架依赖的样式源，包含角色配色、可选�
    单独验证。颜色只从 html 的七角色与 scheme 继承，不恢复局部 theme 或 scope 配色。
 4. **保留合并边界。** `cn` 不展开不同裸 shortcut，也不保证最后一个家族成员胜出。
    surface、方向和排版模式使用互斥 variant；单项覆盖使用原子规则，原始片段最终合并一次。
-5. **保证可扫描与按需生成。** 共用配方保留完整 class token、来源入口和必要的扫描标记。
-   两端共享实例时使用同一 Classes 模块；不复制 recipe 实例，也不另设可注入 merger。
+5. **保证可扫描与按需生成。** 各端 recipe 保留完整 class token、来源入口和必要的
+   扫描标记，分别验证自己的构建输入。无需跨框架共享 recipe 实例或运行时模块。
 
 ## 6. 实施顺序与验收方向
 
@@ -198,14 +205,15 @@ Teasim 应维护一份无框架依赖的样式源，包含角色配色、可选�
 | --- | --- | --- |
 | A：复用基线 | 现有能力替换清单；Card、Button、Popup 的 CSS/DOM 样本，分别标记浮层表面、内容、定位 owner | 结构与行为差异可解释，已有 Official 的覆盖确实增加 |
 | B：Official 增量 | 按两份功能 spec 实现阴影焦点环、浮层内容；Table/Sheet 留待后续规格 | 每项有至少两个实际用法、明确边界与反例，默认行为回归通过 |
-| C：双端样板 | 明确 Reactsim 升级范围；同源 Card/Button 配方及各自状态适配 | 实际 Astro/React DOM 都通过；公共层无框架依赖 |
+| C：双端样板 | 明确 Reactsim 升级范围；两端独立 recipe 使用相同 Card/Button 公共类，并分别适配状态 | 两种 DOM 都通过；不互相导入配方、不统一 variant API |
 | D：分批迁移 | 扩至 field/menu/listbox、再到页面区块 | 以每个 family 的覆盖和维护收益决定继续抽取 |
 
 验收同时记录维护和产物两个维度：
 
-- 同一个共享行为是否只维护一份；本地 wrapper 剩余哪些配色/结构差异；两端实际消费哪些部件。
+- 同一公共结构行为是否只在 Official 维护一份；本地 wrapper 剩余哪些配色/结构差异；
+  两端实际消费哪些部件。分别维护本地 recipe 属于预期边界，不算遗漏的去重工作。
 - 对固定组件集合比较生成规则数、原始/minified/gzip 字节和 preflight 依赖；类字符串变短
-  不代表 CSS 变小。扫描整个 recipe 包可能收集全部 variants，必须报告真实入口。
+  不代表 CSS 变小。扫描各端组件库可能收集全部 variants，必须分别报告真实入口。
 - 对等价提取比较展开后的 CSS，并检查条件、important、native layers 与调用方覆盖。
   新布局/方向/默认值明确列出行为变化，不把它们计入“无变化去重”。
 - 浏览器检查窄屏、长文本、RTL、需要支持的 writing-mode、根字体放大、spacing 缩放、
@@ -217,11 +225,12 @@ Astrosim/Reactsim 的迁移、创建新包、发布 npm/GitHub Packages 均不�
 
 ## 7. 已接受的范围与后续决定
 
-- 采用两层共享职责：Official 不拥有角色配色；Teasim 配方同源。
-- 0.6.3 首批新增阴影焦点与浮层内容；Table/Sheet 后续独立推进，导语留在共享配方。
+- 通过 Official shortcuts 共用 CSS；Astro、React 各自维护 recipe、配色和 variants。
+  本方案不提供共用 recipe，也不将其列为后续交付。
+- 0.6.3 首批新增阴影焦点与浮层内容；Table/Sheet 后续独立推进，导语由各端组合既有 commons。
 - 当前仓库以两种实际 DOM 形状验证公共契约；消费仓库的真实迁移单独安排。
-  共享配方的仓库、包名、发布归属及 Reactsim 升级在消费侧任务中确定，
-  不阻塞 TeaCSS 的源码实施，也不据此宣称两个生态已经迁移完成。
+  Reactsim 升级在消费侧任务中确定，不阻塞 TeaCSS 的源码实施，
+  也不据此宣称两个生态已经迁移完成。
 
 [astra-css]: https://github.com/teasim/astrosim/blob/1f947a096de1df724df389a72825419272e21837/packages/astra/src/index.css#L7
 [astra-dialog]: https://github.com/teasim/astrosim/blob/1f947a096de1df724df389a72825419272e21837/packages/astra/src/dialog/index.recipe.ts#L7
