@@ -47,6 +47,24 @@ const markup = `
 <div class="chat chat--start"><div id="chat-reference" class="chat-bubble">Standalone start</div></div>
 <span class="swap swap--active"><span class="swap-on">Outer on<span class="swap"><span id="swap-inner-on" class="swap-on">Inner on</span><span id="swap-inner-off" class="swap-off">Inner off</span></span></span><span class="swap-off">Outer off</span></span>
 <div class="card card--side" style="width:400px"><div class="card-body"><div class="card" style="width:100px"><figure class="card-media" style="height:80px"><img id="card-inner-image" width="100" height="50" alt="Fixture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50'%3E%3C/svg%3E"></figure></div></div></div>
+<figure class="card-media" style="width:160px">
+  <img id="card-direct-image" width="320" height="160" alt="Direct card media" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3C/svg%3E">
+  <picture id="card-direct-picture"><img id="card-picture-image" width="320" height="160" alt="Picture card media" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3C/svg%3E"></picture>
+  <video id="card-direct-video" width="320" height="160" aria-label="Direct video media"></video>
+  <svg id="card-direct-svg" width="320" height="160" viewBox="0 0 320 160" aria-hidden="true"></svg>
+</figure>
+<div class="card card--side" style="width:400px;height:200px">
+  <figure id="card-side-media" class="card-media" style="width:160px">
+    <picture><img id="card-side-picture-image" width="320" height="160" alt="Side picture media" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3C/svg%3E"></picture>
+    <figcaption class="card-overlay">
+      <svg id="card-overlay-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"></svg>
+      <img id="card-overlay-image" width="24" height="12" alt="Overlay media" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3C/svg%3E">
+      <div class="card" style="width:100px;flex-shrink:0"><figure class="card-media" style="height:80px"><img id="card-overlay-nested-image" width="100" height="50" alt="Nested card media" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='50'%3E%3C/svg%3E"></figure></div>
+    </figcaption>
+  </figure>
+  <div class="card-body">Side card with independent overlay content</div>
+</div>
+<div class="card card--side@md" style="width:400px;height:200px"><figure id="card-responsive-media" class="card-media" style="width:160px"><picture><img id="card-responsive-image" width="320" height="160" alt="Responsive side picture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3C/svg%3E"></picture></figure><div class="card-body">Responsive side card</div></div>
 <section class="filter" aria-label="Unselected outer filter">
   <button id="filter-outer-option" class="btn" aria-pressed="false">Outer option</button>
   <button id="filter-outer-reset" class="btn filter-reset" type="reset">Clear outer</button>
@@ -160,7 +178,7 @@ async function checkBrowser() {
     toggleNestedOwner: s("toggle-nested-owner", "::before").translate === "0px",
     toggleDirectOwner: s("toggle-direct-owner", "::before").translate === "calc(-100% + 36px)",
     toggleDirectRtl: s("toggle-direct-rtl", "::before").translate === "calc(100% - 36px)",
-    selectSelf: s("select-self").backgroundPosition === "18px 50%, 14px 50%",
+    selectSelf: s("select-self").backgroundPosition === "14px 50%, 18px 50%",
     selectNested: s("select-nested").backgroundPosition === "calc(100% - 18px) 50%, calc(100% - 14px) 50%",
     badgeSelf: s("badge-self", "::before").translate === "50% -50%",
     badgeNested: s("badge-nested", "::before").translate === "-50% -50%",
@@ -179,6 +197,13 @@ async function checkBrowser() {
     swapInnerOn: s("swap-inner-on").opacity === "0",
     swapInnerOff: s("swap-inner-off").opacity === "1",
     cardInnerHeight: Number.parseFloat(s("card-inner-image").height) === Number.parseFloat(s("card-inner-image").width) / 2,
+    cardDirectMedia: ["card-direct-image", "card-picture-image", "card-direct-video", "card-direct-svg"].every((id) => s(id).width === "160px" && s(id).height === "80px" && s(id).objectFit === "cover"),
+    cardDirectPicture: s("card-direct-picture").display === "block" && s("card-direct-picture").width === "160px",
+    cardSidePicture: s("card-side-picture-image").height === s("card-side-media").height,
+    cardOverlayIcon: s("card-overlay-icon").width === "16px" && s("card-overlay-icon").height === "16px",
+    cardOverlayImage: s("card-overlay-image").width === "24px" && s("card-overlay-image").height === "12px",
+    cardOverlayNestedImage: Number.parseFloat(s("card-overlay-nested-image").height) === Number.parseFloat(s("card-overlay-nested-image").width) / 2,
+    cardResponsivePicture: s("card-responsive-image").height === (matchMedia("(min-width:1024px)").matches ? s("card-responsive-media").height : "80px"),
     filterOuterOption: s("filter-outer-option").opacity === "1" && Number.parseFloat(s("filter-outer-option").width) > 0,
     filterOuterReset: s("filter-outer-reset").visibility === "hidden",
     filterInnerReset: s("filter-inner-reset").visibility === "visible",

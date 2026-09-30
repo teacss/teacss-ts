@@ -16,7 +16,14 @@ function LiveModal() {
       <button className="btn border-color:neutral-500" onClick={() => ref.current?.showModal()} ref={trigger} type="button">
         Open dialog
       </button>
-      <dialog aria-labelledby="modal-demo-title" className={`modal modal--motion modal--backdrop-motion ${SURFACE}`} onClose={() => trigger.current?.focus()} ref={ref}>
+      <dialog
+        aria-labelledby="modal-demo-title"
+        className={`modal modal--motion modal--backdrop-motion ${SURFACE}`}
+        onClose={(event) => {
+          if (!event.currentTarget.open && (document.activeElement === document.body || event.currentTarget.contains(document.activeElement))) trigger.current?.focus();
+        }}
+        ref={ref}
+      >
         <div className="modal-header">
           <h2 className="modal-title" id="modal-demo-title">
             Delete workspace

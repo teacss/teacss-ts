@@ -176,6 +176,33 @@ async function checkBrowser(protectedDisplay: boolean) {
   find.addEventListener("beforematch", () => {
     find.dataset.beforematch = "true";
   });
+  for (const id of ["closed-modal", "closed-sheet"]) {
+    const dialog = document.getElementById(id) as HTMLDialogElement;
+    const outside = document.getElementById("tab-after")!;
+    // Mirrors the local Modal/Sheet story callbacks: a queued close restores
+    // lost focus while preserving native restoration and later user movement.
+    const restore = () => {
+      if (!dialog.open && (document.activeElement === document.body || dialog.contains(document.activeElement))) anchor.focus();
+    };
+    dialog.addEventListener("close", restore);
+    for (const destination of ["native", "outside", "body", "reopened"]) {
+      anchor.focus();
+      dialog.showModal();
+      const closed = new Promise<void>((resolve) => dialog.addEventListener("close", () => resolve(), { once: true }));
+      dialog.close();
+      if (destination === "outside") outside.focus();
+      if (destination === "body") (document.activeElement as HTMLElement).blur();
+      if (destination === "reopened") dialog.showModal();
+      await closed;
+      check(`${id}: queued close preserves ${destination} focus contract`, destination === "reopened" ? dialog.open && dialog.contains(document.activeElement) : document.activeElement === (destination === "outside" ? outside : anchor));
+      if (dialog.open) {
+        const closedAgain = new Promise<void>((resolve) => dialog.addEventListener("close", () => resolve(), { once: true }));
+        dialog.close();
+        await closedAgain;
+      }
+    }
+    dialog.removeEventListener("close", restore);
+  }
   document.getElementById("results")!.textContent = JSON.stringify({ passed: results.every((result) => result.passed), results }, null, 2);
 }
 

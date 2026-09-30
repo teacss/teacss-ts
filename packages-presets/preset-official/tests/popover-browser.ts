@@ -72,6 +72,28 @@ function checkContent(layers: boolean) {
   return report;
 }
 
+function manageNativePopoverFocus() {
+  const panel = document.getElementById("panel")!;
+  let returnFocus = false;
+  panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") returnFocus = true;
+  });
+  panel.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("[popovertargetaction=hide]")) returnFocus = true;
+  });
+  panel.addEventListener("toggle", (event) => {
+    if (event.newState === "open") {
+      returnFocus = false;
+      panel.querySelector("button")!.focus();
+    } else if (returnFocus) {
+      returnFocus = false;
+      // Native focus restoration or another action may already have moved focus
+      // before this queued event runs. Only replace focus lost inside the panel.
+      if (document.activeElement === document.body || panel.contains(document.activeElement)) document.getElementById("trigger")!.focus();
+    }
+  });
+}
+
 const pages = await browserStyles(placements.map(markup).join("\n") + newMarkup);
 const server = Bun.serve({
   hostname: "127.0.0.1",
@@ -93,7 +115,7 @@ button{font:inherit;padding:.25em .5em;border:1px solid;border-radius:.25em}
 #panel{background:white;color:#171717;border-color:#737373}
 ${sample ? `h2,p{margin:0}${query.get("preflight") === "false" ? "[hidden]{display:none!important}" : ""}#positioner{position:fixed;top:60px;left:5%;max-width:90%;--popup-inline-size:320px}#react-popup{inline-size:var(--popup-inline-size);max-inline-size:100%;box-sizing:border-box;border:1px solid;background:#fff;color:#171717}#viewport{--viewport-inline-padding:calc(var(--spacing) * 4);inline-size:calc(100% - var(--viewport-inline-padding) * 2);padding:calc(var(--spacing) * 4);box-sizing:content-box;overflow:auto}#overrides{position:absolute;top:100vh}` : `#panel p{min-height:${compact ? 0 : 45}vh}#panel>*{flex-shrink:0}`}
 </style>${sample ? newMarkup : markup(placement)}
-<script>const panel=document.getElementById('panel');let returnFocus=false;panel.addEventListener('keydown',event=>{if(event.key==='Escape')returnFocus=true});panel.addEventListener('click',event=>{if(event.target.closest('[popovertargetaction=hide]'))returnFocus=true});panel.addEventListener('toggle',event=>{if(event.newState==='open'){returnFocus=false;panel.querySelector('button').focus()}else if(returnFocus){returnFocus=false;document.getElementById('trigger').focus()}});
+<script>(${manageNativePopoverFocus.toString()})();
 ${sample ? `window.checkContent=()=>(${checkContent.toString()})(${query.get("layers") === "1"});const trigger=document.getElementById('react-trigger'),positioner=document.getElementById('positioner');trigger.onclick=()=>{positioner.hidden=false;trigger.setAttribute('aria-expanded','true');document.querySelector('#react-content button').focus()};positioner.onkeydown=event=>{if(event.key==='Escape'){positioner.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus()}};` : ""}</script></html>`,
       { headers: { "content-type": "text/html; charset=utf-8" } },
     );

@@ -34,7 +34,7 @@ export const selectShortcuts: CustomShortcut[] = [
       "bg-image:[linear-gradient(45deg,transparent_50%,currentColor_50%),linear-gradient(135deg,currentColor_50%,transparent_50%)]",
       "bg-size:[4px_4px,4px_4px]",
       "bg-position:[calc(100%_-_1.125rem)_50%,calc(100%_-_0.875rem)_50%]",
-      "bg-position:[1.125rem_50%,0.875rem_50%]@[:where(:dir(rtl))]",
+      "bg-position:[0.875rem_50%,1.125rem_50%]@[:where(:dir(rtl))]",
       "bg-repeat:no-repeat",
       "appearance:auto@forced-colors",
       "bg-image:none@forced-colors",

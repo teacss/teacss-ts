@@ -32,7 +32,8 @@ function checkBrowser() {
   check("root typography follows the 16px / 26px scale", near(style("#base").fontSize, rem) && near(style("#base").lineHeight, rem * 1.625));
   check("headings share scalable 1.4 leading", near(style("#base h1").lineHeight, rem * 2 * 1.4) && near(style("#hans h1").lineHeight, rem * 2 * 1.4) && near(style("#hant h1").lineHeight, rem * 2 * 1.4));
   check("body uses normal wrapping while headings balance", style("#base p").textWrap === "wrap" && style("#hans p").textWrap === "wrap" && style("#hant p").textWrap === "wrap" && style("#base h1").textWrap === "balance");
-  check("consumer can opt into pretty wrapping", style("#base dd").textWrap === "pretty" && style("#hans dd").textWrap === "pretty" && style("#hant dd").textWrap === "pretty");
+  const pretty = CSS.supports("text-wrap", "pretty") ? "pretty" : "wrap";
+  check("consumer pretty wrapping has a normal fallback", style("#base dd").textWrap === pretty && style("#hans dd").textWrap === pretty && style("#hant dd").textWrap === pretty);
   check("root stays inside its frame", node("#base").getBoundingClientRect().width <= node("#base").parentElement!.clientWidth);
   check("semantic descendant utility overrides win", style("#base h2").fontSize === "20px" && style("#hans h2").fontSize === "20px");
   check("nested lists retain markers", style("#base ul ul").listStyleType === "disc");

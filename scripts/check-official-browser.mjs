@@ -54,6 +54,7 @@ const state = (page, id) => page.evaluate((id) => window.focusState(id), id);
 try {
   const fragments = await fixture("fragments");
   const popover = await fixture("popover");
+  const tabs = await fixture("tabs");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
     const browser = await engine.launch({ headless: true });
@@ -251,7 +252,27 @@ try {
         await page.waitForFunction(() => !document.getElementById("panel").matches(":popover-open") && document.activeElement === document.getElementById("trigger"));
         check("native escape returns focus and closes", (await page.locator("#panel").evaluate((node) => !node.matches(":popover-open") && getComputedStyle(node).display === "none")) && (await page.locator("#trigger").evaluate((node) => node === document.activeElement)));
         await page.keyboard.press("Tab");
-        check("closed native content cannot receive Tab", await page.locator("#react-trigger").evaluate((node) => node === document.activeElement));
+        const closedFocus = await page.evaluate(() => ({ id: document.activeElement?.id, tag: document.activeElement?.tagName, insidePanel: document.getElementById("panel").contains(document.activeElement) }));
+        check("closed native content cannot receive Tab", closedFocus.id === "react-trigger", closedFocus);
+        await page.locator("#trigger").click();
+        await page.waitForFunction(() => document.activeElement === document.querySelector("#panel button"));
+        await page.evaluate(() => {
+          const panel = document.getElementById("panel");
+          // Move focus after native closing starts but before the queued toggle
+          // arrives. Waiting for that event verifies restoration cannot steal it.
+          window.nativeCloseEvent = new Promise((resolve) => panel.addEventListener("toggle", resolve, { once: true }));
+          panel.addEventListener(
+            "beforetoggle",
+            (event) => {
+              if (event.newState === "closed") queueMicrotask(() => document.getElementById("react-trigger").focus());
+            },
+            { once: true },
+          );
+        });
+        await page.keyboard.press("Escape");
+        await page.evaluate(() => window.nativeCloseEvent.then(() => undefined));
+        const delayedCloseFocus = await page.evaluate(() => ({ id: document.activeElement?.id, open: document.getElementById("panel").matches(":popover-open") }));
+        check("queued native close preserves focus already moved outside", delayedCloseFocus.id === "react-trigger" && !delayedCloseFocus.open, delayedCloseFocus);
         await page.locator("#trigger").click();
         await page.waitForFunction(() => document.activeElement === document.querySelector("#panel button"));
         await page.locator("#react-trigger").click();
@@ -306,6 +327,22 @@ try {
           await page.waitForFunction(() => document.activeElement === document.getElementById("trigger"));
           check("legacy escape focus return", await page.locator("#trigger").evaluate((node) => node === document.activeElement));
         }
+      }
+      for (const route of tabs.routes) {
+        await page.goto(new URL(route, tabs.url).href);
+        for (const width of [767, 768]) {
+          await page.setViewportSize({ width, height: 900 });
+          for (const direction of ["ltr", "rtl"]) {
+            context = `${engine.name()} tabs ${route}/${width}/${direction}`;
+            await page.evaluate((direction) => {
+              document.documentElement.dir = direction;
+            }, direction);
+            const value = await page.evaluate(() => window.checkTabs());
+            assertBrowserReport(value, context);
+            result.assertions += value.count;
+          }
+        }
+        result.routes.push(`tabs ${route}`);
       }
       check("no fixture page errors", errors.length === 0, errors);
       console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed; forced colors: ${result.forcedColors}`);

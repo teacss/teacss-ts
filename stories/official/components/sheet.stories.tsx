@@ -15,7 +15,15 @@ function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sh
       <button className={`${ACTION} ${tone.outline}`} onClick={() => dialog.current?.showModal()} ref={trigger} type="button">
         Open {label} sheet
       </button>
-      <dialog aria-labelledby={titleId} className={`sheet ${side} ${safeArea ? "sheet--safe-area" : ""} modal--backdrop-motion ${SURFACE}`} dir={safeArea ? "rtl" : undefined} onClose={() => trigger.current?.focus()} ref={dialog}>
+      <dialog
+        aria-labelledby={titleId}
+        className={`sheet ${side} ${safeArea ? "sheet--safe-area" : ""} modal--backdrop-motion ${SURFACE}`}
+        dir={safeArea ? "rtl" : undefined}
+        onClose={(event) => {
+          if (!event.currentTarget.open && (document.activeElement === document.body || event.currentTarget.contains(document.activeElement))) trigger.current?.focus();
+        }}
+        ref={dialog}
+      >
         <div className="modal-header">
           <h2 className="modal-title" id={titleId}>
             {label} sheet

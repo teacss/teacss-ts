@@ -56,7 +56,9 @@ Keep these relationships direct so nested components retain their own state:
 | Filter | `filter > filter-reset`; reads direct states. Use `data-filter-mode="multiple"` for multiple selections; row spacing is `gap-row:2`. |
 | Menu indicator | `menu-action > menu-indicator`; reads its direct state owner. |
 | Table | Pinning follows `table > section > tr > cell`; borders target direct cells. |
-| Chat, swap, side card | Keep chat media/bubbles, swap inputs/faces, and side-card media as direct parts. |
+| Chat / swap | Direct media/bubbles and inputs/faces. |
+| Card media | Direct img/video/picture/svg and picture > img; overlay icons keep their sizes. |
+| Tabs | Bounded tab-group; tab-list scrolls internally. Reveal selected tabs. |
 | List / field row | Text uses `overflow-wrap:anywhere`; list items use `flex:[1_1_12ch]`. |
 
 ### Interaction boundaries

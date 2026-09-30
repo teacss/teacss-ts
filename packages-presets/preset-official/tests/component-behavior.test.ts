@@ -230,7 +230,7 @@ describe("component selector behavior", () => {
     expect(await declarations("swap--active", "opacity")).toEqual([":where(.swap--active)>.swap-on:where(:not(.swap>input:indeterminate~.swap-on)){opacity:100%}", ":where(.swap--active)>.swap-off{opacity:0%}"]);
     expect(await declarations("step-connector", "display")).toEqual([":where(.step:first-child>.step-row)>.step-connector{display:none}"]);
     expect((await declarations("timeline--vertical", "grid-area")).some((entry) => entry.startsWith(":where(.timeline--vertical)>:where(.timeline-item)>.timeline-start{"))).toEqual(true);
-    expect(await declarations("card--side", "height")).toEqual([":where(.card--side)>.card-media img{height:100%}"]);
+    expect(await declarations("card--side", "height")).toEqual([":where(.card--side)>.card-media>:is(img,picture),:where(.card--side)>.card-media>picture>img{height:100%}"]);
   });
 
   it("centers vertical step connectors without directional offsets", async () => {

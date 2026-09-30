@@ -50,10 +50,11 @@ failed assertions and writes engine versions and counts to
 `verify`; ordinary `verify` does not require installed browsers.
 
 The same command also runs `check-official-browser.mjs`, reusing
-`fragments-browser.ts` and `popover-browser.ts`. It checks 12 generated-CSS modes
+`fragments-browser.ts`, `popover-browser.ts` and `tabs-browser.ts`. It checks 12 generated-CSS modes
 per fixture, real Tab/pointer focus, forced-color outlines, important overrides,
 writing modes, font/scaling changes, native placement and explicit portal/viewport
-ownership. Versions, assertions and screenshots remain in
+ownership. Tabs cover bounded strips, focus scrolling, LTR/RTL and the 767/768px
+breakpoint. Versions, assertions and screenshots remain in
 `.cache/official-browser-checks/`. WebKit forced-color emulation retains computed
 shadows; validate the system outline rather than requiring a shadow reset.
 Native fixtures explicitly restore trigger focus on Escape/close because pointer focus

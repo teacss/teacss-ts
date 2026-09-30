@@ -271,6 +271,9 @@ rows with sibling directories, `tree-icon` sizes decorative icons, and
 `tree-label` allows long names to wrap. Supply branch border colors and emphasis;
 use links for navigation and do not add `role="tree"` without its keyboard model.
 
+The ordinary `select` indicator stays downward-pointing at inline-end in LTR,
+RTL and nested direction overrides.
+
 `select select--customizable` opts a native single-row select into
 `appearance:base-select` for the control and `::picker(select)`. It only applies
 when supported, outside forced-colors mode, and without `multiple` or any
@@ -436,6 +439,15 @@ and `card--side` media. Keep the paths `step-group > step > step-row` and
 inside their step row, while timeline parts and connecting `hr` elements
 belong directly inside their item. Nested components retain their own layout
 and state.
+
+`card-media` sizes only direct `img`, `video`, `picture` and `svg` media, plus
+the direct `img` inside a direct `picture`. Icons and nested media inside
+`card-overlay` keep their own sizes. In side cards, the direct `picture` and
+its image fill the media height, including images with intrinsic size attributes.
+
+`tab-group` uses a shrinkable grid column so `tab-list` can scroll within a narrow
+container. Preserve the tab strip's overflow and reveal the selected tab when
+keyboard navigation changes it. `tab-list--vertical` retains its column layout.
 
 Vertical step connectors share the marker's grid center in LTR and RTL;
 only their block-axis translation connects them to the preceding marker.
