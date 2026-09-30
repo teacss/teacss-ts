@@ -1,8 +1,24 @@
 # Implementation specs
 
-No unimplemented TeaCSS specs remain in this directory. The following completed,
-unreleased specifications retain their acceptance criteria; current usage belongs
-in the [v0 contract](../proposals/v00-teacss.md). Workspace packages are versioned at 0.6.2; npm publication is a separate release step.
+The accepted 0.6.3 specifications below define the next implementation work.
+Workspace packages are versioned at 0.6.3; this metadata change does not implement
+the new features or publish npm packages. Current usage belongs in the
+[v0 contract](../proposals/v00-teacss.md).
+
+## 0.6.3 — accepted, awaiting implementation
+
+| Spec | Status |
+| --- | --- |
+| [Shadow focus](v01.1-shadow-focus.md) | Accepted; opt-in focus geometry and forced-colors fallback pending. |
+| [Independent overlay content](v01.2-overlay-content.md) | Accepted; content layout and native/runtime boundaries pending. |
+| [Cross-framework integration](v01.3-cross-framework-integration.md) | Accepted; implementation tasks, compatibility checks and documentation gates pending. |
+
+Sheet/Table extensions and consumer repository migrations are follow-up work,
+not unimplemented 0.6.3 features. See the integration spec for the exact boundary.
+
+## Completed baseline
+
+The following specifications retain their original version and acceptance criteria.
 
 | Spec | Status |
 | --- | --- |
