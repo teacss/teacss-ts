@@ -89,7 +89,7 @@ button().root({ className: "p:4" });
 
 ### 移除 merger 注入
 
-Classes 固定使用 Standard + Icons 合并规则，不再提供外部 merger 接口。
+Classes 固定使用 Standard + Icons 合并规则，以及 Official 十八个编号排版名称的互斥组，不再提供外部 merger 接口。
 
 | 移除的入口 | 迁移方式 |
 | --- | --- |
@@ -106,6 +106,8 @@ Classes 固定使用 Standard + Icons 合并规则，不再提供外部 merger �
 重点检查：
 
 - 所有 `icon:value` 按 `icon` 合并，包含无效名称：`cn("icon:bad icon:other icon:bad")` 得到 `"icon:bad"`。生成器仍校验图标是否存在。
+- `text-1x…9x` 和 `heading-1x…9x` 这十八个精确裸名称属于同一互斥组；相同有序条件内，important 优先，否则后项胜出，跨族也覆盖：`cn("text-3x", "heading-5x")` 得到 `"heading-5x"`。recipe 的默认、variant、compound 和调用方覆盖使用相同规则。名称和 Official 归属无需迁移；Classes 的识别不依赖启用 Official，也不生成或校验 CSS。
+- 编号排版与原子 `font-size:`、`letter-spacing:`、`line-height:` 在任意顺序下都保留，即使三个原子声明同时存在；覆盖效果仍由 CSS 层、条件和重要性决定。Classes 不展开 shortcut，`text-body` 等语义名称、超出九档的名称及其他裸名称仍保留各自身份。
 - 保持条件顺序；只有 `lang-` / `!lang-` 中的完整语言标签忽略 ASCII 大小写，胜出 token 保留原样。不要把整个 class 转成小写。
 - 将原始片段交给一次最终 `cn`。嵌套合并可能丢失后续覆盖所需的信息，不能假设 `cn(cn(a, b), c)` 等于 `cn(a, b, c)`。
 - 组件库应将 `@teacss/classes` 声明为 peer dependency 并从打包结果中 externalize，确保应用与库使用同一个已加载模块。多份副本拥有不同 recipe 注册表，跨副本 `extend` 会被拒绝；复制 `.config` 不能修复身份问题。

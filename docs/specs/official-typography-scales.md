@@ -1,6 +1,7 @@
 # Official numbered typography
 
-Workspace version: 0.6.2. Status: implemented; npm publication is separate.
+Workspace version: 0.6.3. Status: implemented, including the Classes grouping
+extension below. Typography CSS was introduced in 0.6.2; npm publication is separate.
 
 ## Contract
 
@@ -34,6 +35,51 @@ Reference: [Radix typography tokens](https://github.com/radix-ui/themes/blob/mai
 and [Heading implementation](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/heading.css),
 checked 2026-09-28. Radix's extra heading tracking defaults to zero, so heading
 and text tracking match. TeaCSS keeps its existing 36px font-size 8x.
+
+## Classes grouping
+
+Official retains ownership and the existing bare names. Classes recognizes only
+the eighteen exact `text-[1-9]x` / `heading-[1-9]x` keywords as one mutually
+exclusive typography group. Both families replace the same three metrics.
+This is a fixed built-in group, without runtime preset loading, shortcut
+expansion, registration APIs or application recipe sharing.
+
+Within the same ordered condition sequence, later equal-importance tokens win;
+important tokens win over ordinary tokens in either input order. Conditions
+continue using existing language-tag normalization. Preserve the winning token's
+original spelling and position. The public `cn` and recipe paths share this rule.
+
+```ts
+cn("text-3x", "text-5x"); // "text-5x"
+cn("heading-3x", "heading-5x"); // "heading-5x"
+cn("text-3x", "heading-5x"); // "heading-5x"
+cn("heading-5x", "text-3x"); // "text-3x"
+cn("text-3x!", "heading-5x"); // "text-3x!"
+cn("text-3x@sm", "heading-5x@sm"); // "heading-5x@sm"
+cn("text-3x", "text-5x@sm"); // "text-3x text-5x@sm"
+```
+
+Atomic `font-size:`, `letter-spacing:` and `line-height:` remain independent
+and are retained in either order. Their CSS layer, conditions and importance
+determine overrides; `cn` does not expand or partially rewrite shortcuts.
+Even all three atomic overrides do not remove the numbered token. Semantic
+Official names (`text-body`, `text-control`, `heading-inherit`, etc.), unregistered
+steps, application shortcuts and colon declarations remain outside this group.
+
+Implementation is local to Classes keyword classification. Tests cover the exact
+eighteen-name boundary, both families, ordering, importance, ordered conditions,
+group syntax, recipe defaults/variants/caller overrides and independent atomics.
+Official CSS output, Standard rules and the generated Standard/Icons pair policy
+stay unchanged. Check runtime performance and existing consumer size budgets.
+
+Verification commands:
+
+```sh
+bun test packages-engine/classes
+bun test packages-presets/preset-official/tests/typography.test.ts
+bun run bench:classes --check-equivalence
+bun run verify
+```
 
 ## Acceptance
 

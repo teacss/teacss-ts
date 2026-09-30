@@ -11,6 +11,7 @@ Workspace packages are versioned at 0.6.3; npm publication is separate. Current 
 | [Shadow focus](v01.1-shadow-focus.md) | Done; independent opt-in modes and system outline fallback verified. |
 | [Independent overlay content](v01.2-overlay-content.md) | Done; four declarations, single padding ownership and native/runtime boundaries verified. |
 | [Cross-framework integration](v01.3-cross-framework-integration.md) | Done; independent DOM samples consume shared CSS, with no common recipe. Compatibility, browser, documentation and release gates verified. |
+| [Official numbered typography merging](official-typography-scales.md#classes-grouping) | Done; eighteen existing Official names share one fixed group in `cn` and recipes, with independent atomic overrides. |
 
 See the [0.6.3 implementation record](../knowledge/v0.6.3-implementation.md) for measured
 CSS, parser performance and browser/release evidence.

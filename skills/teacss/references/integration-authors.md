@@ -12,7 +12,7 @@ export { cn, recipe, omitAttributes } from "@teacss/classes";
 export type { ClassValue, Merger, Reciper, ClassProp, VariantProps } from "@teacss/classes";
 ```
 
-`@teacss/classes` owns fixed Standard + Icons merging and the recipe registry.
+`@teacss/classes` owns fixed merging (including Official numbered typography) and recipes.
 The `teacss` development tool does not re-export it. Recipe extension requires
 one loaded classes module; two physical copies cannot share parents. There is
 no global registry or external merger injection.

@@ -129,6 +129,27 @@ use suffix conditions and ordinary utilities to customize the metrics:
 <p class="text-3x line-height:4x">A more relaxed text line.</p>
 ```
 
+`cn` and recipes from `@teacss/classes` recognize these eighteen exact names as
+one fixed keyword group. Within the same ordered conditions, later tokens of
+equal importance win across both families; important tokens win over ordinary
+tokens in either order:
+
+```ts
+cn("text-3x", "text-5x"); // "text-5x"
+cn("text-3x", "heading-5x"); // "heading-5x"
+cn("text-3x!", "heading-5x"); // "text-3x!"
+cn("text-3x@sm", "heading-5x@sm"); // "heading-5x@sm"
+cn("text-3x", "heading-5x@sm"); // "text-3x heading-5x@sm"
+```
+
+This recognition is independent of whether Official is enabled; `cn` neither
+generates nor validates CSS. Numbered typography remains owned by Official.
+Classes retains atomic `font-size:`, `letter-spacing:` and `line-height:`
+overrides in either order, even when all three appear, and does not infer
+shortcut expansions. Other bare names, including `text-body`, `text-control`
+and `heading-inherit`, keep their separate identities. See
+[Class merging](../../packages-engine/classes/README.md#class-merging).
+
 ### Reusable focus, disclosure and field fragments
 
 `field-row` wraps long label words beside fixed controls (`overflow-wrap:anywhere`).

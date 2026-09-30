@@ -23,7 +23,7 @@ complete source tokens, safelist them, or pass them directly to Core.
 | `@teacss/core` | Parsing, matching, generation, preflights and layers; presets supply vocabulary. |
 | `@teacss/config`, `@teacss/runtime` | CSS entry resolution, source graph, transforms, watching and current-result publication. |
 | `@teacss/preset-*`, `@teacss/rule-helpers` | Utility vocabulary, defaults and rule-author support. |
-| `@teacss/classes` | Fixed Standard + Icons conflict rules, `cn`, `recipe`, `omitAttributes` and their types. |
+| `@teacss/classes` | Fixed Standard + Icons conflict rules and the numbered Official typography group, `cn`, `recipe`, `omitAttributes` and their types. |
 | Adapters and `@teacss/directives` | Host build lifecycle and CSS directives. |
 | Autocomplete, inspector and language tooling | Completion, diagnostics and editor integration. |
 | `teacss` | Development tool: CLI command and `teacss/cli` API, Standard constants, Core and preset subpaths. |
@@ -328,9 +328,9 @@ These relation markers do not select colors or the global scheme.
 
 Import `cn`, `recipe`, `omitAttributes`, and their types directly from
 `@teacss/classes`. `teacss` does not re-export them. The runtime has fixed
-Standard + Icons semantics; no external merger, conflict tables or injected
-recipe merger are supported. It composes strings without generating CSS or
-validating values.
+Standard + Icons semantics and one keyword group for Official's eighteen numbered
+typography names; no external merger, conflict tables or injected recipe merger
+are supported. It composes strings without generating CSS or validating values.
 
 ```ts
 cn("p-x:2", "p:4");                    // "p:4"
@@ -339,6 +339,8 @@ cn("p:2", "p-x:4!");                   // "p:2 p-x:4!"
 cn("p:4", "p:invalid");                 // "p:invalid"
 cn("icon:bad icon:other icon:bad");     // "icon:bad"
 cn("p:1@lang-zh-CN", "p:2@lang-zh-cn"); // "p:2@lang-zh-cn"
+cn("text-3x", "heading-5x");           // "heading-5x"
+cn("text-3x!", "heading-5x");          // "text-3x!"
 ```
 
 - Only identical ordered conditions compete; language-tag payloads alone ignore
@@ -347,8 +349,15 @@ cn("p:1@lang-zh-CN", "p:2@lang-zh-cn"); // "p:2@lang-zh-cn"
   important effects defeat covered ordinary effects. Partial coverage keeps both,
   subject to fixed composition rules. Several narrow tokens do not jointly remove
   a broad token. Physical/logical axes remain distinct without element context.
-- Unknown declarations and all `icon:value` declarations merge by prefix. Bare
-  names have a separate identity. Shortcut internals and custom cross-prefix
+- The exact bare names `text-1x…9x` and `heading-1x…9x` share one fixed keyword
+  group in `cn` and recipes, independently of enabled presets. Identical ordered
+  conditions compete across both families: important wins over ordinary in
+  either order, otherwise the last token wins. Atomic `font-size:`,
+  `letter-spacing:` and `line-height:` remain independent and are retained in
+  either order, even when all three accompany a numbered token.
+- Unknown declarations and all `icon:value` declarations merge by prefix. Other
+  bare names have separate keyword identities, including semantic typography
+  names and unregistered steps. Shortcut internals and custom cross-prefix
   relationships are opaque to the runtime. Invalid winners are not repaired.
 - Surviving expanded tokens keep their authored spelling and occurrence order.
   Tokens are never split into residual utilities.

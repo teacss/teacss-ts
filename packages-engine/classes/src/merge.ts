@@ -1,4 +1,4 @@
-/** Fixed Standard / Icons merging. Build-time policy owns every pair verdict. */
+/** Fixed declaration policy and Official numbered typography grouping. */
 import { expandClassGroups, parseClassToken, splitClassTokens } from "@teacss/core";
 import { StringCache, TupleCache } from "./cache";
 import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "./generated/merge-policy";
@@ -30,8 +30,9 @@ for (let group = 0; group < dimensionFamilies.length; group++) {
 }
 const unsafeFragment = /[{}[\]()\\'"\x60]|\/\*/;
 const namedLanguage = /^!?lang-[a-zA-Z]+(?:-[a-zA-Z0-9]+)*$/;
+const numberedTypography = /^(?:text|heading)-[1-9]x$/;
 const stateCount = prefixes.length * 2;
-const MAX_SCRATCH = 4096;
+const MAX_SCRATCH = 4096; // Power of two, matching shared scratch growth.
 
 interface Token {
   readonly raw: string;
@@ -76,15 +77,17 @@ function conditionIdentity(condition: string): string {
 }
 
 function classify(raw: string): Token {
-  const parsed = parseClassToken(raw);
-  const prefix = parsed.property ?? parsed.body;
-  const id = parsed.keyword ? -1 : (ids.get(prefix) ?? -1);
+  const { keyword, property, body, important, conditions } = parseClassToken(raw);
+  const prefix = property ?? body;
+  const id = keyword ? -1 : (ids.get(prefix) ?? -1);
   return {
     raw,
     id,
-    important: +parsed.important,
-    condition: conditionKey(parsed.conditions),
-    identity: id < 0 ? (parsed.keyword ? "k" : "d") + prefix : "",
+    important: +important,
+    condition: conditionKey(conditions),
+    // This fixed keyword group replaces all three typography metrics. Other
+    // shortcuts keep their own identity; their declarations are never expanded.
+    identity: keyword ? (numberedTypography.test(prefix) ? "t" : "k" + prefix) : id < 0 ? "d" + prefix : "",
     family: id >= 0 ? finalizerFlags[id] : 0,
   };
 }
@@ -135,7 +138,9 @@ export function createRuntime(options: RuntimeOptions = {}) {
     const work = active || size > MAX_SCRATCH ? createScratch(size) : scratch;
     const previousActive = active;
     active = true;
-    if (work.dropped.length < size) work.dropped = new Uint8Array(Math.min(MAX_SCRATCH, 2 ** Math.ceil(Math.log2(size))));
+    // Large and reentrant calls already have exact capacity; only shared
+    // scratch grows here, with size bounded by the power-of-two MAX_SCRATCH.
+    if (work.dropped.length < size) work.dropped = new Uint8Array(2 ** Math.ceil(Math.log2(size)));
     const dropped = work.dropped;
     dropped.fill(0, 0, size);
     try {
@@ -147,8 +152,8 @@ export function createRuntime(options: RuntimeOptions = {}) {
         }
       }
       function bucket(indices?: readonly number[]): void {
+        // Callers already exclude empty and single-token buckets.
         const length = indices?.length ?? size;
-        if (length < 2) return;
         // A two-item bucket needs only one compiled verdict and no sequence workspace.
         if (length === 2) {
           const first = indices ? indices[0] : 0;

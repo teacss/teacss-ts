@@ -262,19 +262,22 @@ Surface 不设置背景色、文字色、border-color 或 shadow-color。
 
 ## 4. Classes、条件与 CSS 级联
 
-### 4.1 不引入 Official 专属合并
+### 4.1 本规格 commons 保持独立身份
 
 **Classes 不导入 Official、不读取其 shortcut 清单、不展开其叶子声明，
 也不依据家族名、部件名或 `--` 变体关系推断冲突。**
-该边界同时适用于 Classes 运行时及合并策略的构建/生成路径：不得通过间接依赖、
-生成描述符或硬编码名称表引入 Official 合并知识。Official 调整名称或默认值，
+该边界同时适用于本规格 22 项 commons 的运行时及合并策略构建/生成路径。
+这 22 项不通过间接依赖、生成描述符或硬编码名称表注册互斥关系。调整名称或默认值，
 不要求 Classes 同步维护其冲突表。既有 Standard/Icons 合并策略及本次明确批准的
 Standard 变更继续保留；这不是将 `cn` 改成只拼接字符串。
 
-Classes 将所有裸名称按通用 opaque keyword 身份处理，不需要先知道它是否由
+Classes 将本规格中的裸名称按通用 opaque keyword 身份处理，不需要先知道它是否由
 Official、应用 shortcut 或普通 CSS 注册。相同 keyword 在相同有序条件下按既有
 重要性/顺序规则去重；不同完整名称保持独立，即使它们同属一个家族或最终样式重叠。
 尺寸组合的累计覆盖不会穿透 shortcut。以下均为直接断言，不是 Official 专属注册：
+
+0.6.3 的十八个编号排版名称是单独批准的固定互斥组，见
+[编号排版规格](official-typography-scales.md#classes-grouping)；该例外不扩展到本节列出的名称。
 
 | `cn` 输入 | 必须保留的结果 |
 | --- | --- |
@@ -485,11 +488,12 @@ Astrosim 的 recipe 导出及调用接口不得因提取公共片段而删除。
   覆盖原生 layers 开关；所有原 inline 组件迁移前后输出须等价，不暗改默认对齐。
 - 覆盖直接使用、条件、important、嵌套 shortcut、分组及 `@apply`；
   回归 selector ownership，检查原组件与嵌套组件的实际行为。
-- 对 Classes 表格及 recipe 路径写直接断言：相同 keyword 按既有条件/重要性规则去重，
-  不同名称和 shortcut/utility 均不因 Official 语义互删；shortcut 叶子不参与尺寸累计覆盖。
+- 对本规格 Classes 表格及 recipe 路径写直接断言：相同 keyword 按既有条件/重要性规则去重，
+  本规格 22 项的不同名称和 shortcut/utility 均不因 Official 语义互删；shortcut 叶子不参与尺寸累计覆盖。
   验证未加载 Official 时结果相同，模式选择不残留旧模式；不改变 Standard/Icons 的已定合并职责。
-- 检查 Classes 运行时依赖、合并策略生成输入和产物，不包含 Official 包、shortcut 清单、
-  叶子展开或硬编码家族冲突表；使用示例名称的通用 keyword 测试不属于产品合并注册。
+- 检查 Classes 运行时依赖、合并策略生成输入和产物，不包含 Official 包、shortcut 清单或
+  叶子展开，也不注册本规格 22 项的家族冲突表；编号排版组遵循第 4.1 节所列独立规格。
+  使用本规格示例名称的通用 keyword 测试不属于产品合并注册。
   Core/生成器按启用的 Official 正常展开 CSS 的能力须继续保留。
 - 用 generated CSS 与 computed styles 验证 utility 覆盖：原生 layers 开关、
   双方重要性四种组合、优化前后，以及 preflight 的 `true`、`"on-demand"`、`false`。

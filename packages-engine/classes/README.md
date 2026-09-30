@@ -2,7 +2,8 @@
 
 Typed class composition and vocabulary-aware conflict resolution.
 
-This package owns the fixed Standard + Icons `cn` and `recipe` runtime.
+This package owns the fixed `cn` and `recipe` runtime for Standard, Icons and
+Official's eighteen numbered typography names.
 The `teacss` development tool does not re-export these helpers. Classes do not
 generate CSS or validate utility values; merger plugins and custom conflict
 configuration are not supported.
@@ -128,9 +129,31 @@ groups stay independent. Other properties keep pairwise coverage:
 
 All `icon:value` declarations merge by the `icon` prefix without validating
 the value: the last icon wins under identical ordered conditions and importance.
-Unknown declarations also merge by prefix; bare names, including `icon`, use a
-separate keyword identity. Custom CSS rules and shortcuts remain available to
-the generator; their cross-prefix conflicts are not inferred by classes.
+Unknown declarations also merge by prefix. The eighteen exact bare names
+`text-1x` through `text-9x` and `heading-1x` through `heading-9x` share one fixed
+keyword group. Within identical ordered conditions, the last token at equal
+importance wins across both families; an important token wins over an ordinary
+one in either order. Other bare names, including `icon`, retain separate keyword
+identities. Custom CSS rules and shortcuts remain available to the generator;
+their cross-prefix conflicts are not inferred by classes.
+
+```ts
+cn("text-3x", "text-5x"); // "text-5x"
+cn("text-3x", "heading-5x"); // "heading-5x"
+cn("text-3x!", "heading-5x"); // "text-3x!"
+cn("text-3x@sm", "heading-5x@sm"); // "heading-5x@sm"
+cn("text-3x", "heading-5x@sm"); // "text-3x heading-5x@sm"
+cn("text-3x", "font-size:5x"); // "text-3x font-size:5x"
+```
+
+Recipes apply the same typography group to defaults, variants, compounds and
+caller overrides. Recognition does not depend on enabling Official; CSS
+generation still requires the relevant presets. Classes does not expand
+shortcuts: atomic `font-size:`, `letter-spacing:` and `line-height:` declarations
+are retained alongside numbered typography in either order, even when all three
+are supplied. Their CSS layers, conditions and importance determine overrides.
+Semantic names such as `text-body`, out-of-range steps and colon declarations
+are outside the numbered group.
 
 Keep original fragments until one final merge. A survivor string loses sequence
 information, so nested merges need not equal one flat call. Recipes retain

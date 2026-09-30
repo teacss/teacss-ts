@@ -24,7 +24,7 @@ With Standard + Official, an exact same-condition/importance triple
 Compare tracking before converting size/leading pairs. Choose `heading-1x…9x`
 by the [mapping](presets.md#typography), preserving weight, semantics and wrapping.
 Keep semantic `text-body`/`text-control`; only heading 2x/3x leading follows spacing.
-`cn` keeps different names; variants select one complete token per condition.
+`cn("text-3x", "heading-5x")` keeps `heading-5x`; conditions/importance apply.
 
 ## Opt-in commons
 
