@@ -1,5 +1,5 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
-import { notNull } from "@teacss/core";
+import { compareParentAtRules, DEFAULT_LAYERS, LAYER_UTILITIES, notNull } from "@teacss/core";
 import type { CssNode, DeclarationList, List, ListItem, Rule, Selector, SelectorList, WalkContext } from "css-tree";
 import { clone, generate, ident, parse, walk } from "css-tree";
 import { globalizeModuleContext, isRootContextGuard } from "./css-modules";
@@ -142,30 +142,43 @@ function splitParentChain(parent: string): string[] {
   return parents;
 }
 
-export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>): PreparedApplyUtility[] {
+export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], parentOrders: ReadonlyMap<string, number>, layers: Readonly<Record<string, number>> = DEFAULT_LAYERS): PreparedApplyUtility[] {
+  const layerOrder = (layer: string) => (Object.hasOwn(layers, layer) ? (layers[layer] ?? 0) : 0);
   const utilities = tokens
     .flatMap(([, utilities]) => utilities ?? [])
     .filter(notNull)
     .sort((a, b) => {
-      const parentOrder = (a[3] ? (parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (parentOrders.get(b[3]) ?? 0) : 0);
-      return parentOrder || a[0] - b[0];
+      const aLayer = a[4]?.layer ?? LAYER_UTILITIES;
+      const bLayer = b[4]?.layer ?? LAYER_UTILITIES;
+      const nameOrder = aLayer === bLayer ? 0 : aLayer < bLayer ? -1 : 1;
+      return layerOrder(aLayer) - layerOrder(bLayer) || nameOrder || compareParentAtRules(parentOrders, a[3] ?? "", b[3] ?? "") || a[0] - b[0];
     });
   if (!utilities.length) return [];
 
   const merged: MergedApplyUtility[] = [];
+  let layerGroups: MergedApplyUtility[] = [];
+  let currentLayer: string | undefined;
   let groupIndex: ApplyGroupIndex | undefined;
   for (const utility of utilities) {
-    if (!groupIndex && merged.length === APPLY_GROUP_INDEX_THRESHOLD) {
+    const layer = utility[4]?.layer ?? LAYER_UTILITIES;
+    if (layer !== currentLayer) {
+      // Merging a later utility back into an earlier shortcut block would move
+      // it ahead of conditioned shortcut declarations and change the cascade.
+      currentLayer = layer;
+      layerGroups = [];
+      groupIndex = undefined;
+    }
+    if (!groupIndex && layerGroups.length === APPLY_GROUP_INDEX_THRESHOLD) {
       // A few repeated groups are cheaper to scan. Index only after the
       // number of distinct selector/parent pairs makes scanning expensive.
       groupIndex = new Map();
-      for (const group of merged) addApplyGroup(groupIndex, group);
+      for (const group of layerGroups) addApplyGroup(groupIndex, group);
     }
 
     const selector = utility[1];
     const parent = utility[3];
     const topLevel = selector === undefined && parent === undefined && isTopLevelAtRuleBody(utility[2]);
-    const target = groupIndex ? groupIndex.get(parent)?.get(selector)?.get(topLevel) : merged.find((candidate) => candidate.value[1] === selector && candidate.value[3] === parent && candidate.topLevel === topLevel);
+    const target = groupIndex ? groupIndex.get(parent)?.get(selector)?.get(topLevel) : layerGroups.find((candidate) => candidate.value[1] === selector && candidate.value[3] === parent && candidate.topLevel === topLevel);
     if (target) {
       target.value[2] += utility[2];
       continue;
@@ -173,6 +186,7 @@ export function prepareApplyUtilities(tokens: readonly ResolvedApplyToken[], par
 
     const prepared: MergedApplyUtility = { topLevel, value: [...utility] };
     merged.push(prepared);
+    layerGroups.push(prepared);
 
     if (groupIndex) addApplyGroup(groupIndex, prepared);
   }

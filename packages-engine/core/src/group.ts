@@ -1397,6 +1397,10 @@ export type SourceJsxPolicy = "auto" | "none" | "raw" | "tsx";
 
 function indexMatchedJsxOpenings(code: string, typeArgumentEnds: Map<number, number>, jsxPolicy: Exclude<SourceJsxPolicy, "none">): ReadonlySet<number> {
   const matched = new Set<number>();
+  // A matched element needs a closing tag or a self-closing slash before `>`.
+  // Without either marker, type assertions cannot produce a JSX match. Avoid
+  // constructing provisional element stacks across an entire TS source file.
+  if (!code.includes("</") && !/\/\s*>/.test(code)) return matched;
   const frames: IndexedJsxFrame[] = [createIndexedHostFrame(false)];
   let index = 0;
 
@@ -1761,6 +1765,9 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
   const jsxTypeArgumentEnds = new Map<number, number>();
   const matchedJsxOpenings = jsxPolicy !== "none" && code.includes("<") ? indexMatchedJsxOpenings(code, jsxTypeArgumentEnds, jsxPolicy) : new Set<number>();
   let out = "";
+  // Copy unchanged source spans only when a group expands. Per-character
+  // concatenation otherwise builds a large rope even for a single final edit.
+  let copiedUntil = 0;
   let i = 0;
   let hostQuote: HostQuote | undefined;
   let hostComment: "block" | "line" | undefined;
@@ -1787,7 +1794,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     const ch = code[i];
     if (rootCss) {
       const after = consumeCssBlock(code, i, rootCss);
-      out += code.slice(i, after);
       i = after;
       if (rootCss.depth === 0) {
         rootCss = undefined;
@@ -1801,7 +1807,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         hostLiteralLimit = -1;
         hostLiteralCssBoundary = 0;
         if (applyRestrictedLineBoundary(hostExpression, hostBraceKinds.length)) hostDeclarationBoundary = i + 1;
-        out += ch;
         i++;
         continue;
       }
@@ -1809,12 +1814,10 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         hostComment = undefined;
         hostLiteralLimit = -1;
         hostLiteralCssBoundary = 0;
-        out += "*/";
         i += 2;
         continue;
       }
       if (ch !== "{") {
-        out += ch;
         i++;
         continue;
       }
@@ -1825,13 +1828,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         hostLiteralLimit = -1;
         hostLiteralCssBoundary = 0;
         markExpressionEnd(hostExpression, "string");
-        out += ch;
         i++;
         continue;
       }
       if (ch === "\\") {
         const after = escapedSequenceEnd(code, i);
-        out += code.slice(i, after);
         i = after;
         continue;
       }
@@ -1841,12 +1842,10 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         hostLiteralLimit = -1;
         hostLiteralCssBoundary = 0;
         markExpressionEnd(hostExpression, "string");
-        out += ch;
         i++;
         continue;
       }
       if (ch !== "{") {
-        out += ch;
         i++;
         continue;
       }
@@ -1854,14 +1853,12 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       const template = templates.at(-1)!;
       if (ch === "\\") {
         const after = escapedSequenceEnd(code, i, true);
-        out += code.slice(i, after);
         i = after;
         continue;
       }
       if (ch === "`") {
         templates.pop();
         markExpressionEnd(hostExpression, "template");
-        out += ch;
         i++;
         continue;
       }
@@ -1874,13 +1871,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         hostExpression.forceRegex = false;
         hostExpression.lastSignificant = "{";
         hostExpression.lastWord = "";
-        out += ch;
         i++;
         continue;
       }
       if (template.css) {
         const after = consumeCssBlock(code, i, template.css);
-        out += code.slice(i, after);
         i = after;
         if (template.css.depth === 0) {
           template.css = undefined;
@@ -1889,7 +1884,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         continue;
       }
       if (ch !== "{") {
-        out += ch;
         i++;
         continue;
       }
@@ -1897,6 +1891,8 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       if (ch === "{") {
         const group = jsxPolicy === "auto" ? expandUnambiguousJsxTextGroup(code, i) : undefined;
         if (group) {
+          out += code.slice(copiedUntil, i);
+          copiedUntil = group.end;
           if (previousExpansionEnd === i && out.length > 0 && !/\s/.test(out.at(-1)!)) out += " ";
           out += group.value;
           previousExpansionEnd = group.end;
@@ -1918,11 +1914,9 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         const candidate = jsxTagCandidate(code, i);
         jsxTagTypeEnd = candidate ? indexedTagTypeEnd(code, candidate, jsxTypeArgumentEnds) : -1;
       }
-      out += ch;
       i++;
       continue;
     } else if (jsxMode === "tag" && i <= jsxTagTypeEnd) {
-      out += ch;
       i++;
       continue;
     } else if (jsxMode === "tag" && ch === "{") {
@@ -1935,7 +1929,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       hostExpression.forceRegex = false;
       hostExpression.lastSignificant = "{";
       hostExpression.lastWord = "";
-      out += ch;
       i++;
       continue;
     } else if (jsxMode === "tag" && ch === ">") {
@@ -1955,11 +1948,9 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       }
       jsxClosingTag = false;
       jsxTagTypeEnd = -1;
-      out += ch;
       i++;
       continue;
     } else if (jsxMode === "tag" && ch !== "'" && ch !== '"') {
-      out += ch;
       i++;
       continue;
     } else if (ch === "<" && isLikelyJsxRootOpening(i, hostExpression.canEnd, matchedJsxOpenings)) {
@@ -1968,13 +1959,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       jsxMode = "tag";
       const candidate = jsxTagCandidate(code, i);
       jsxTagTypeEnd = candidate ? indexedTagTypeEnd(code, candidate, jsxTypeArgumentEnds) : -1;
-      out += ch;
       i++;
       continue;
     } else if (ch === "\\") {
       const identifierEscape = unicodeIdentifierEscape(code, i);
       if (identifierEscape) {
-        out += code.slice(i, identifierEscape.end);
         i = identifierEscape.end;
         markExpressionEnd(hostExpression, "word");
         continue;
@@ -1984,7 +1973,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       hostClassLiteral = isDirectClassAttributeLiteral(code, i) || isInsideClassHelperCall(hostExpression) || (jsxMode === undefined && jsxClassExpressionRoles.at(-1) === true && isClassAttributeExpressionLiteral(code, i, hostExpression));
       hostLiteralLimit = -1;
       hostLiteralCssBoundary = i + 1;
-      out += ch;
       i++;
       continue;
     } else if (ch === "`") {
@@ -1995,27 +1983,23 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         inText: true,
         interpolationDepth: 0,
       });
-      out += ch;
       i++;
       continue;
     } else if (ch === "/" && code[i + 1] === "/") {
       hostComment = "line";
       hostLiteralLimit = -1;
       hostLiteralCssBoundary = i + 2;
-      out += "//";
       i += 2;
       continue;
     } else if (ch === "/" && code[i + 1] === "*") {
       hostComment = "block";
       hostLiteralLimit = -1;
       hostLiteralCssBoundary = i + 2;
-      out += "/*";
       i += 2;
       continue;
     } else if (ch === "/" && i >= failedRegexUntil && startsRegexLiteral(code, i, hostExpression.forceRegex, hostExpression.canEnd)) {
       const scan = scanRegexLiteral(code, i);
       if (scan.end !== -1) {
-        out += code.slice(i, scan.end);
         i = scan.end;
         markExpressionEnd(hostExpression, "regex");
         continue;
@@ -2051,7 +2035,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       hostExpression.lastWord = "";
       hostExpression.statementStart = closedKind === "B";
       if (closedKind === "B") hostDeclarationBoundary = i + 1;
-      out += ch;
       i++;
       continue;
     }
@@ -2065,7 +2048,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
         applySemicolonBoundary(hostExpression, hostBraceKinds.at(-1) === "T");
         if (hostBraceKinds.length === 0) hostDeclarationBoundary = i + 1;
       }
-      out += ch;
       i++;
       continue;
     }
@@ -2097,7 +2079,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       hostExpression.lastSignificant = "{";
       hostExpression.lastWord = "";
       hostExpression.statementStart = braceKind === "B";
-      out += ch;
       i++;
       continue;
     }
@@ -2114,7 +2095,6 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     if ((code[i - 1] === "#" || code[i - 1] === "@") && !isEscapedAt(code, i - 1)) {
       const interpolationEnd = findCssBlockEnd(code, i, literalLimit);
       if (interpolationEnd !== -1) {
-        out += code.slice(i, interpolationEnd + 1);
         i = interpolationEnd + 1;
         continue;
       }
@@ -2132,13 +2112,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
       const css: CssBlockState = { blockComment: false, depth: 1, lineComment: false, parenDepth: 0 };
       if (inTemplateText) template.css = css;
       else rootCss = css;
-      out += ch;
       i++;
       continue;
     }
     if (boundary.kind !== "close") {
       if (boundary.kind === "open" && nesting) nesting.seen = true;
-      out += code.slice(i, boundary.index);
       i = boundary.index;
       if (inTemplateText) template.cssBoundary = boundary.index;
       else if (hostQuote || hostComment) hostLiteralCssBoundary = boundary.index;
@@ -2150,10 +2128,11 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     const { conds, end: after } = readTrailingConditions(code, end + 1, literalLimit);
     const decls = splitDeclarations(body, true);
     if (decls.length === 0) {
-      out += ch;
       i++;
       continue;
     }
+    out += code.slice(copiedUntil, i);
+    copiedUntil = after;
     if (previousExpansionEnd === i && out.length > 0 && !/\s/.test(out.at(-1)!)) out += " ";
     out += decls.map((d) => `${d}${conds}`).join(" ");
     previousExpansionEnd = after;
@@ -2165,7 +2144,7 @@ function expandHostGroups(code: string, jsxPolicy: SourceJsxPolicy, nesting?: Ne
     i = after;
   }
 
-  return out;
+  return out + code.slice(copiedUntil);
 }
 
 /**

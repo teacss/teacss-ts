@@ -1,13 +1,13 @@
 ---
-status: accepted
+status: implemented
 priority: P1
 target-version: 0.6.3
 ---
 
 # 0.6.3 Official：Astro 与 React 共用的组件样式
 
-审查与批准日期：2026-09-30。目标版本：0.6.3。方向与首批范围已接受；新增能力待实现。
-工作区版本同步为 0.6.3 不表示本提案的功能已经完成，也不表示已经发布 npm。
+审查与批准日期：2026-09-30。目标版本：0.6.3。首批 TeaCSS 能力已实现并通过验收。
+验收见[实施记录](../knowledge/v0.6.3-implementation.md)。尚未发布 npm，消费仓库迁移另行安排。
 
 落地规格：[阴影焦点环](../specs/v01.1-shadow-focus.md)、
 [独立浮层内容](../specs/v01.2-overlay-content.md)、
@@ -205,7 +205,7 @@ Official 类。两端不互相导入 recipe，不提供中间配方层，也不�
 | --- | --- | --- |
 | A：复用基线 | 现有能力替换清单；Card、Button、Popup 的 CSS/DOM 样本，分别标记浮层表面、内容、定位 owner | 结构与行为差异可解释，已有 Official 的覆盖确实增加 |
 | B：Official 增量 | 按两份功能 spec 实现阴影焦点环、浮层内容；Table/Sheet 留待后续规格 | 每项有至少两个实际用法、明确边界与反例，默认行为回归通过 |
-| C：双端样板 | 明确 Reactsim 升级范围；两端独立 recipe 使用相同 Card/Button 公共类，并分别适配状态 | 两种 DOM 都通过；不互相导入配方、不统一 variant API |
+| C：双端样板 | 当前仓库的两种独立 DOM 使用相同 Card/Button 公共类，分别适配状态；消费升级另行安排 | 两种 DOM 都通过；不互相导入配方、不统一 variant API |
 | D：分批迁移 | 扩至 field/menu/listbox、再到页面区块 | 以每个 family 的覆盖和维护收益决定继续抽取 |
 
 验收同时记录维护和产物两个维度：
@@ -219,8 +219,8 @@ Official 类。两端不互相导入 recipe，不提供中间配方层，也不�
 - 浏览器检查窄屏、长文本、RTL、需要支持的 writing-mode、根字体放大、spacing 缩放、
   focus、forced-colors、reduced-motion、隐藏和嵌套；弹层额外验证定位、焦点及关闭生命周期。
 
-本轮交付已接受提案、完整 specs 与工作区版本元数据，功能源码实施为下一步。
-尚未实现的公共名字不进入 Skills；实施时按集成 spec 同步文档和 Skills。
+本轮已完成三份 specs 对应的 TeaCSS 源码、真实 DOM 样板、回归、性能测量和
+文档/Skills 更新。未使用新类时旧产物保持一致；新类按需生成。
 Astrosim/Reactsim 的迁移、创建新包、发布 npm/GitHub Packages 均不在本轮执行范围。
 
 ## 7. 已接受的范围与后续决定

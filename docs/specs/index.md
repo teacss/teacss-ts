@@ -1,17 +1,19 @@
 # Implementation specs
 
-The accepted 0.6.3 specifications below define the next implementation work.
-Workspace packages are versioned at 0.6.3; this metadata change does not implement
-the new features or publish npm packages. Current usage belongs in the
+The 0.6.3 specifications below are implemented and verified in TeaCSS.
+Workspace packages are versioned at 0.6.3; npm publication is separate. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
-## 0.6.3 — accepted, awaiting implementation
+## 0.6.3 — completed
 
 | Spec | Status |
 | --- | --- |
-| [Shadow focus](v01.1-shadow-focus.md) | Accepted; opt-in focus geometry and forced-colors fallback pending. |
-| [Independent overlay content](v01.2-overlay-content.md) | Accepted; content layout and native/runtime boundaries pending. |
-| [Cross-framework integration](v01.3-cross-framework-integration.md) | Accepted; independent framework recipes consume shared Official CSS. Implementation tasks, compatibility checks and documentation gates pending. |
+| [Shadow focus](v01.1-shadow-focus.md) | Done; independent opt-in modes and system outline fallback verified. |
+| [Independent overlay content](v01.2-overlay-content.md) | Done; four declarations, single padding ownership and native/runtime boundaries verified. |
+| [Cross-framework integration](v01.3-cross-framework-integration.md) | Done; independent DOM samples consume shared CSS, with no common recipe. Compatibility, browser, documentation and release gates verified. |
+
+See the [0.6.3 implementation record](../knowledge/v0.6.3-implementation.md) for measured
+CSS, parser performance and browser/release evidence.
 
 Sheet/Table extensions and consumer repository migrations are follow-up work,
 not unimplemented 0.6.3 features. See the integration spec for the exact boundary.

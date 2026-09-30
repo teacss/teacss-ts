@@ -193,6 +193,17 @@ separator. Sibling checkbox marks read `data-css-peer` on their native input.
 The [Official reference](../../packages-presets/preset-official/README.md) defines
 each component's required markup, modifiers and interaction limits.
 
+Astro and React reuse CSS through Official shortcuts and Standard utilities;
+each framework owns its recipes, variants, DOM, colors and controllers. TeaCSS
+provides no cross-framework recipe. The opt-in `focus-shadow` / `focus-shadow-flat`
+modes use only own-element `:focus-visible`, preserve elevation and restore a
+system `Highlight` outline in forced colors. Their 2px rings and 1px/0px gaps are
+fixed geometry; spaced mode's white fallback requires an explicit matching gap
+color on nonwhite surfaces. Existing native focus defaults remain unchanged.
+`overlay-content` supplies only flex column, gap 4 and padding 4 from `--spacing`.
+Use it on inner content with one padding owner; existing Popover/Dropdown
+visibility, positioning and runtime contracts remain independent.
+
 Official commons typography includes `text-1x…9x` and `heading-1x…9x`. Each sets
 font size, letter spacing and line height; numbered headings reuse the same size
 and tracking with distinct leading at steps 2–5. The 2/3 heading line heights

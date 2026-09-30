@@ -537,6 +537,12 @@ describe("expandGroups", () => {
     expect(performance.now() - startedAt < 1_000).toEqual(true);
   });
 
+  test("retains JSX attributes with whitespace before a self-closing delimiter", () => {
+    const source = 'const element=<X className="{p:1;m:2}" / \n >; const classes="{m:3;p:4}";';
+    const expected = 'const element=<X className="p:1 m:2" / \n >; const classes="m:3 p:4";';
+    for (const policy of ["auto", "raw", "tsx"] as const) expect(expandGroupsWithJsxPolicy(source, policy)).toBe(expected);
+  });
+
   test("keeps many groups in one host literal on a linear-time path", () => {
     const groups = 16_000;
     const source = `const classes="${"{p:4;m:2}@hover ".repeat(groups)}"`;

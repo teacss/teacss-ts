@@ -48,6 +48,12 @@ import {
 Core helpers do not mutate a stylesheet. The adapter supplies its AST and source
 operations. When an integration splices an entry, native `@charset` and hoisted
 `@import` rules stay before generated content.
+Pass `generator.config.layers` as the optional third argument to
+`prepareApplyUtilities(tokens, generator.parentOrders, generator.config.layers)`
+to retain configured layer ordering (the default is Core's standard order).
+Within a layer, parent conditions use Core's generator comparator. Applied
+declarations occupy their caller's CSS layer; separate `@apply` directives retain
+source order.
 After resolving all applies, pass their flattened utility payloads to
 `generateApplyPreflights(generator, generated, filename)` and append its CSS at the
 stylesheet's top level. It preserves configured CSS layers and keeps dependency

@@ -16,6 +16,24 @@ it("applies Official display to the final target and preserves importance", asyn
   expect(code.toString()).not.toContain("@apply");
 });
 
+it("applies opt-in focus and overlay groups to consumer selectors", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: "on-demand" }) as unknown as Preset<Theme>, presetOfficial()] });
+  const code = new MagicString(".control{@apply focus-shadow!;}.content{@apply {overlay-content;p:0}@sm;}");
+  await transformDirectives(code, generator, {}, "fragments.css");
+  const out = code.toString();
+  expect(out).toContain(".control:focus-visible");
+  expect(out).toMatch(/outline-color:Highlight\s*!important/u);
+  expect(out).toContain("@media (forced-colors: active)");
+  expect(out).toContain("@property --T-shadow-outline-shadow");
+  expect(out).toContain("@media (min-width: 768px)");
+  expect(out).toContain("display:flex");
+  expect(out.indexOf("outline-style:solid")).toBeGreaterThan(out.indexOf("outline-style:none"));
+  expect(out.indexOf("padding:0")).toBeGreaterThan(out.indexOf("padding:calc(var(--spacing) * 4)"));
+  expect(out).toContain("padding:0");
+  expect(out).toContain("--spacing:calc(0.25rem * var(--scaling, 1))");
+  expect(out).not.toMatch(/@apply|\.focus-shadow|\.overlay-content/u);
+});
+
 it("carries on-demand preflight dependencies with applied CSS without extra utility selectors", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
   const code = new MagicString(".panel{ @apply p:4 bg-color:red-500; }");

@@ -7,4 +7,28 @@ export const accessibilityShortcuts: CustomShortcut[] = [
   ["focus-ring", ["outline-style:auto@focus-visible", "outline-width:2@focus-visible", "outline-offset:2@focus-visible"]],
   ["focus-ring--flat", ["outline-offset:0@[.focus-ring&]@focus-visible"]],
   ["focus-ring--inset", ["outline-offset:-2@[.focus-ring&]@focus-visible"]],
+  [
+    "focus-shadow",
+    [
+      "outline-style:none@focus-visible",
+      "shadow-outline-width:2@focus-visible",
+      "shadow-outline-offset:1@focus-visible",
+      "outline-width:2@focus-visible@forced-colors",
+      "outline-style:solid@focus-visible@forced-colors",
+      "outline-offset:1@focus-visible@forced-colors",
+      "outline-color:[Highlight]@focus-visible@forced-colors",
+    ],
+  ],
+  [
+    "focus-shadow-flat",
+    [
+      "outline-style:none@focus-visible",
+      "shadow-outline-width:2@focus-visible",
+      "shadow-outline-offset:0@focus-visible",
+      "outline-width:2@focus-visible@forced-colors",
+      "outline-style:solid@focus-visible@forced-colors",
+      "outline-offset:0@focus-visible@forced-colors",
+      "outline-color:[Highlight]@focus-visible@forced-colors",
+    ],
+  ],
 ];

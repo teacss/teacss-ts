@@ -20,6 +20,16 @@ function displayRules(css: string) {
 }
 
 describe("Official display and Standard hidden reset", () => {
+  for (const preflight of [true, "on-demand", false] as const) {
+    it(`keeps overlay content's hiding dependency in Standard (${preflight})`, async () => {
+      const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight }) as unknown as Preset<Theme>, presetOfficial()] });
+      const rules = displayRules((await generator.generate("overlay-content")).css);
+      expect(rules).toContain(".overlay-content{display:flex}");
+      expect(rules.some((rule) => rule.includes("[hidden]") && rule.endsWith("display:none!important}"))).toBe(preflight !== false);
+      expect(rules.filter((rule) => rule.startsWith(".overlay-content"))).toHaveLength(1);
+    });
+  }
+
   it("uses ordinary display rules for roots, child targets and pseudo-elements", async () => {
     const generator = await generatorPromise;
     for (const [input, selector] of [

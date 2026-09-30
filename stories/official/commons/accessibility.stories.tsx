@@ -38,6 +38,24 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("shadow focus", [
+    {
+      caption: "focus-shadow — Tab for a 2px ring and 1px gap. Set the gap color to this button's surface; forced colors use a native Highlight outline.",
+      node: (
+        <button className={`focus-shadow shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 ${FRAME}`} type="button">
+          Shadow perimeter
+        </button>
+      ),
+    },
+    {
+      caption: "focus-shadow-flat — Independent edge mode without a gap. Select one focus mode per control; allow space outside its border.",
+      node: (
+        <button className={`focus-shadow-flat shadow:1x shadow-outline-color:focused-900 ${FRAME}`} type="button">
+          Shadow edge
+        </button>
+      ),
+    },
+  ]),
   specimenRow("focus-proxy", [
     {
       caption: "focus-proxy — Show a native-style outline on a wrapper when its own visually hidden input receives keyboard focus.",

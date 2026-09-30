@@ -1511,7 +1511,7 @@ describe("catalogue correctness", () => {
     const offenders = Object.entries(shortcuts)
       .filter(([name]) => !COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]))
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
-      .filter(({ token }) => COLOUR.test(token));
+      .filter(({ name, token }) => COLOUR.test(token) && !(["focus-shadow", "focus-shadow-flat"].includes(name) && token === "outline-color:[Highlight]@focus-visible@forced-colors"));
 
     expect(offenders).toEqual([]);
   });
@@ -1563,24 +1563,24 @@ describe("catalogue correctness", () => {
     expect(css).not.toMatch(/(?:^|[;{\s])height:/u);
   });
 
-  test("no body suppresses the focus outline, because this package ships no ring to replace it", () => {
-    // Focus rings are deliberately out of scope: the geometry is structure but
-    // the colour is not, and a ring with no colour renders nothing. The
-    // consequence is that this package has no right to remove the user agent's
-    // ring either. Measured on a focused `btn`: `:focus-visible` matches and
-    // `outline-style` is `auto` — visible, for free.
-    //
-    // The trap is astra's `control-base`, which composes `focus-ring`, whose
-    // first token is `outline-style:none`. Strip the colour from that and keep
-    // the reset and every control in the catalogue loses its focus indicator
-    // with nothing failing anywhere.
+  test("only opt-in shadow focus replaces the native outline, with a system fallback", () => {
+    // Existing controls retain native focus. Only the two explicit modes may
+    // suppress it, on their own focus-visible state, with a replacement ring.
+    const optIn = new Set(["focus-shadow", "focus-shadow-flat"]);
     const SUPPRESSES = /^outline(?:-style)?:none!?$/u;
 
     const offenders = Object.entries(shortcuts)
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token: token.split("@")[0] ?? "" })))
-      .filter(({ token }) => SUPPRESSES.test(token));
+      .filter(({ name, token }) => SUPPRESSES.test(token) && !optIn.has(name));
 
     expect(offenders).toEqual([]);
+    for (const name of optIn) {
+      const body = shortcuts[name] ?? "";
+      expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual(["outline-style:none@focus-visible"]);
+      expect(body).toContain("shadow-outline-width:2@focus-visible");
+      expect(body).toContain("outline-style:solid@focus-visible@forced-colors");
+      expect(body).toContain("outline-color:[Highlight]@focus-visible@forced-colors");
+    }
   });
 
   test("no arbitrary selector puts an underscore inside a functional pseudo-class", () => {

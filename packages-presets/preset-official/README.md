@@ -164,6 +164,23 @@ offset. Use `focus-ring focus-ring--flat` for zero offset or
 colors/styles remain consumer-owned and must be checked against adjacent colors
 and forced-colors mode. These classes do not suppress native focus.
 
+`focus-shadow` and `focus-shadow-flat` are independent opt-in modes for the
+actual focused element: a fixed 2px shadow ring with a 1px or 0px gap, only on
+`:focus-visible`. They compose with elevation and restore a solid system
+`Highlight` outline in forced colors. Select one mode; `cn` retains both names.
+Keep existing components' native focus owner unless explicitly replacing it.
+The ring defaults to `currentColor`; the gap defaults to **white**. Set matching
+surface color on the same element for spaced rings, especially on dark surfaces.
+Geometry does not scale with `--spacing`; clipping remains consumer-owned.
+
+```html
+<button class="btn focus-shadow shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100">Save</button>
+<input aria-label="Search" class="field-base focus-shadow-flat shadow-outline-color:focused-900">
+```
+
+Standard geometry utilities override normal and forced-colors declarations
+separately; choose matching overrides for both when changing ring dimensions.
+
 `collapse-marker-reset` removes summary markers without adding spacing.
 `collapse-chevron` adds a CSS chevron to the summary, reading only its direct
 `details[open]` owner. `collapse-motion` belongs on native `details`: it animates
@@ -462,6 +479,22 @@ including disabled fieldsets and the first-legend exception.
 `overlay-bounds` shares viewport width/height limits and contained scrolling
 across dropdown, popover, and tooltip surfaces. Positioning, collision
 avoidance, focus management, and palette remain application-owned.
+`overlay-content` independently supplies `d:flex flex-direction:column gap:4 p:4`.
+It follows `--spacing` and belongs on inner content; it supplies no surface,
+visibility, positioning, scroll limits or interaction. Give padding one owner:
+
+```html
+<div popover class="popover-content p:0 gap:0">
+  <div class="overlay-content">...</div>
+</div>
+```
+
+For a framework Viewport that already owns padding and width deduction, place
+`overlay-content p:0` inside its current panel. Do not put this unconditional
+flex class on the native Popover element or change current/previous panel spacing.
+HoverCard and grid-menu bodies need their existing distinct layout.
+Astro and React own their recipes, variants, colors, DOM and controllers;
+Official shares CSS shortcuts and provides no common recipe.
 Dropdown panels/content have a minimum inline size of spacing step 32, capped by
 the viewport minus 2rem; the default minimum is 128px when space permits.
 
@@ -658,13 +691,13 @@ or direction changes remain consumer-owned.
 Commons:
 
 ```txt
-accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset
+accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset focus-shadow focus-shadow-flat
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
 control       choice-marker control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
 layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
 media         media-cover media-contain media-fluid
-overlay       overlay-bounds
+overlay       overlay-bounds overlay-content
 reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
 surface       surface-card surface-panel surface-popup surface-overlay

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { cn, recipe } from "@teacss/classes";
 import { createGenerator, type Preset } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { generate, parse, walk } from "css-tree";
+import { transform } from "lightningcss";
 import { presetOfficial } from "../src";
 
 const generatorPromise = createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
@@ -33,6 +35,78 @@ describe("reusable accessibility fragments", () => {
   it("changes only the perimeter offset with explicit modifiers", async () => {
     expect(await declarations("focus-ring--flat", "outline-offset")).toEqual([".focus-ring.focus-ring--flat:focus-visible{outline-offset:0px}"]);
     expect(await declarations("focus-ring--inset", "outline-offset")).toEqual([".focus-ring.focus-ring--inset:focus-visible{outline-offset:-2px}"]);
+  });
+
+  for (const [name, offset] of [
+    ["focus-shadow", "1px"],
+    ["focus-shadow-flat", "0px"],
+  ] as const) {
+    it(`${name} uses only its own keyboard focus and restores a system outline`, async () => {
+      const generator = await generatorPromise;
+      const { css, matched } = await generator.generate(name, { preflights: false });
+      expect(matched).toEqual(new Set([name]));
+      expect(await declarations(name, "outline-style")).toEqual([`.${name}:focus-visible{outline-style:none}`, `.${name}:focus-visible{outline-style:solid}`]);
+      expect(await declarations(name, "outline-width")).toEqual([`.${name}:focus-visible{outline-width:2px}`]);
+      expect(await declarations(name, "outline-offset")).toEqual([`.${name}:focus-visible{outline-offset:${offset}}`]);
+      expect(await declarations(name, "outline-color")).toEqual([`.${name}:focus-visible{outline-color:Highlight}`]);
+      expect(await declarations(name, "--T-shadow-outline-offset-width")).toEqual([`.${name}:focus-visible{--T-shadow-outline-offset-width:${offset}}`]);
+      expect(css).toContain("@media (forced-colors: active)");
+      expect(css).toContain("calc(2px + var(--T-shadow-outline-offset-width, 0px))");
+      expect(css).not.toMatch(/:has\(|:focus-within|forced-color-adjust|\.focus-shadow[^:{]*\{/u);
+      expect(await declarations(name, "--T-shadow")).toEqual([]);
+      expect(await declarations(name, "--T-shadow-outline-color")).toEqual([]);
+      expect(await declarations(name, "--T-shadow-outline-offset-color")).toEqual([]);
+      for (const property of ["--T-shadow-outline-shadow", "--T-shadow-outline-color", "--T-shadow-outline-offset-width", "--T-shadow-outline-offset-color"]) {
+        expect(css).toContain(`@property ${property}{`);
+      }
+      expect(css.match(/inherits:false/g)).toHaveLength(4);
+    });
+  }
+
+  it("keeps shadow modes opaque to cn and local recipes choose one mode", () => {
+    expect(cn("focus-shadow", "focus-shadow-flat")).toBe("focus-shadow focus-shadow-flat");
+    const control = recipe({ defaults: "btn", variants: { focus: { spaced: "focus-shadow", flat: "focus-shadow-flat" } } });
+    expect(control({ focus: "flat" })).toBe("btn focus-shadow-flat");
+    expect(control({ focus: "spaced" })).toBe("btn focus-shadow");
+  });
+
+  for (const preflight of [true, "on-demand", false] as const) {
+    for (const outputToCssLayers of [false, true]) {
+      it(`keeps focus conditions and noninherited slots through compression (${preflight}/${outputToCssLayers})`, async () => {
+        const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight }) as unknown as Preset<Theme>, presetOfficial()], outputToCssLayers });
+        const group = "{focus-shadow;shadow:1x;inset-shadow:1x}@sm";
+        const { css, matched } = await generator.generate(group);
+        expect(matched.has("focus-shadow@sm")).toBe(true);
+        for (const optimized of [css, transform({ filename: "focus.css", code: Buffer.from(css), minify: true }).code.toString()]) {
+          const declarations: string[] = [];
+          walk(parse(optimized), {
+            visit: "Declaration",
+            enter(node) {
+              declarations.push(`${node.property}:${generate(node.value)}`);
+            },
+          });
+          expect(declarations).toContain("outline-style:none");
+          expect(declarations.some((value) => value === "outline-style:solid" || /^outline:2px solid highlight$/iu.test(value))).toBe(true);
+          expect(declarations.some((value) => value === "outline-color:Highlight" || /^outline:2px solid highlight$/iu.test(value))).toBe(true);
+          expect(declarations.filter((value) => value === "inherits:false")).toHaveLength(8);
+          expect(optimized).not.toContain(".focus-shadow-flat");
+        }
+      });
+    }
+  }
+
+  it("preserves the ring composer under outer conditions, importance and consumer wrappers", async () => {
+    const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()], shortcuts: [["consumer-focus", ["focus-shadow"]]] });
+    const { css } = await generator.generate("consumer-focus!@sm@hover shadow:1x inset-shadow:1x", { preflights: false });
+    expect(css).toContain("@media (min-width: 768px)");
+    expect(css).toContain("@media (forced-colors: active)");
+    expect(css).toContain(":focus-visible");
+    expect(css).toContain(":hover");
+    expect(css).toMatch(/outline-style:none\s*!important/u);
+    expect(css).toMatch(/outline-color:Highlight\s*!important/u);
+    for (const slot of ["--T-inset-shadow", "--T-inset-shadow-outline-shadow", "--T-shadow-outline-shadow", "--T-shadow"]) expect(css).toContain(`var(${slot},`);
+    const standard = await createGenerator({ presets: [presetStandard()] });
+    expect((await standard.generate("focus-shadow focus-shadow-flat", { preflights: false })).matched).toEqual(new Set());
   });
 });
 

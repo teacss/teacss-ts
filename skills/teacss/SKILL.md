@@ -35,6 +35,8 @@ references below; accepted values are prefix-specific.
   `<html lang>` tags ignoring ASCII case; local `lang` only describes text language.
 - Import `cn`, `recipe` and types from application dependency `@teacss/classes`.
   Recipe base styles use `defaults`; callers and compounds retain `className`.
+- Reuse CSS through Official shortcuts and Standard rules. Astro and React own
+  independent recipes, variants, DOM and controllers; TeaCSS supplies no common recipe.
 
 Debug emitted CSS with `unmatched: "error"` or CLI `--unmatched error` for
 known/near-known prefixes; unrelated classes are ignored. `cn` does not validate CSS.
@@ -43,7 +45,7 @@ known/near-known prefixes; unrelated classes are ignored. `cn` does not validate
 
 | Task | Reference |
 | --- | --- |
-| Upgrade to 0.6.2 or adopt numbered typography | [Upgrade checklist](references/upgrading.md) |
+| Upgrade to 0.6.3, numbered typography or opt-in commons | [Upgrade checklist](references/upgrading.md) |
 | Install, CSS entry, global palette selection and scaling | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |

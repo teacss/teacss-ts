@@ -527,3 +527,12 @@ TeaCSS 的实现和验收已完成，见[实施记录](../knowledge/v0.6.2-imple
 语义依据：[Flex 方向](https://www.w3.org/TR/css-flexbox-1/#flex-direction-property)、
 [Overflow 双轴计算](https://www.w3.org/TR/css-overflow-3/#overflow-properties)、
 [object-fit](https://www.w3.org/TR/css-images-3/#the-object-fit)、[CSS 层顺序](https://www.w3.org/TR/css-cascade-5/#layer-order)。
+
+## 0.6.3 扩展
+
+0.6.1 的 22 个 commons 保持原契约。0.6.3 另增加 accessibility 中的
+`focus-shadow` / `focus-shadow-flat` 和 overlay 中的 `overlay-content`；
+编号 typography 的十八项仍由单独规格维护。精确声明和验收分别见
+[焦点规格](v01.1-shadow-focus.md)、[内容规格](v01.2-overlay-content.md)及
+[集成规格](v01.3-cross-framework-integration.md)。这些结构类供各框架独立
+recipe 消费；TeaCSS 不提供共用 recipe。

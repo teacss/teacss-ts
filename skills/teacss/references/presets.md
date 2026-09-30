@@ -72,6 +72,7 @@ removing hidden does not open dialogs.
 | Shortcut | Usage |
 | --- | --- |
 | `focus-ring` | Native 2px focus outline/offset. `focus-ring--flat` uses 0px offset; `focus-ring--inset` uses -2px. Check custom colors in forced colors. |
+| `focus-shadow` / `focus-shadow-flat` | Choose one on the focus element: own `:focus-visible`, 2px ring, 1px/0px gap, elevation preserved; forced colors use `Highlight` outline. Keep a single focus owner. |
 | `focus-proxy` | Outlines direct native-input keyboard focus; included by dropzone, swap, and toggle. |
 | `range` | Keeps native behavior; focus restores opacity and a solid 2px outline/offset. Check color and clipping. |
 | `toggle` | Resize with definite dimensions; retain its query container and zero padding. Supply thumb fill, e.g. `bg-color:current@::before`. A wrapping track reads its direct input's checked, focus and native disabled states. |
@@ -81,6 +82,11 @@ removing hidden does not open dialogs.
 | `floating-label` | Associate it with the input; keep it visible and unscaled, with a matching input background. |
 | Rating | Keep overflow unclipped. Shape `::before` and hide that shape in forced colors. |
 | Custom checkbox/radio | Use `Canvas` surfaces and `CanvasText` marks/borders under `@forced-colors`; retain `forced-color-adjust:auto`. |
+
+Shadow color defaults to `currentColor`, gap to **white**. Set matching
+`shadow-outline-offset-color:*` on the same element; flat needs none.
+Check contrast/clipping. Geometry is fixed; normal ring and forced outline
+utilities override independently. `cn` keeps both modes; variants select one.
 
 `input-shell input-shell--grid` takes one direct input/textarea and direct
 `input-affix` parts (`--inline-start`, `--inline-end`, `--block-start`, `--block-end`).
@@ -106,6 +112,10 @@ For sibling checkbox SVG marks, put `data-css-peer` on the actual input and
 
 #### Disclosure, overlays, and motion
 
+- `overlay-content`: flex column, `gap:4 p:4`, scaled by `--spacing`.
+  Native outer: `popover-content p:0 gap:0`; inner: `overlay-content`.
+  Padded Viewport inner: `overlay-content p:0`; retain width deduction/scrolling
+  and current/previous layout. Visibility, surface, positioning and focus stay local.
 - `overlay-bounds` supplies viewport and scroll limits, without collision
   avoidance or focus management. Popover placement modifiers try the requested
   side, a flip, then `span-all`; the final fallback may overlap the trigger.
@@ -143,9 +153,9 @@ even with active. Nested swaps reset their state.
 | Shortcut | Usage |
 | --- | --- |
 | `stat-group` | Preserves metric widths and scrolls when bounded. Add a name, `tabindex="0"`, and `focus-ring` for keyboard access. |
-| `toolbar` | Scrolls horizontally; `toolbar-group` does not shrink. `toolbar--vertical` stacks groups and rotates direct separator borders while nested toolbars stay independent. Groups remain horizontal. Supply colors and keyboard behavior for `role="toolbar"`, or use named native groups; scroll clipped focus into view. |
+| `toolbar` | Horizontal scrolling, nonshrinking `toolbar-group`. `toolbar--vertical` stacks groups and rotates direct separators; groups stay horizontal, nested toolbars independent. Supply colors and toolbar keyboard behavior or named native groups; reveal clipped focus. |
 | `choice-marker` | In-flow icon slot visible under a direct `aria-current="true"` parent. Supply icon, `aria-hidden="true"`, state, and colors. `menu-indicator` is a separate positioned marker. |
-| `avatar-image` | Fills/crops over `avatar-fallback`; set `data-avatar-hidden` after load/error. `avatar-group--ring` adds direct-avatar outer rings; color them with `shadow-outline-color:neutral-100@[&_>_.avatar]`. Default borders remain. Count chips can reuse labelled `avatar`. |
+| `avatar-image` | Fills/crops over fallback; set `data-avatar-hidden` on load/error. `avatar-group--ring` adds direct outer rings, colored with `shadow-outline-color:neutral-100@[&_>_.avatar]`; borders remain. Label count avatars. |
 | `progress` | Root `rd:*` controls the native track/fill and a direct `progress-indicator`; the default is a pill, while `rd:0` squares all parts. |
 | `breadcrumb-item` | The separator appears only before a later non-`[hidden]` sibling item; the last visible item has none. |
 | `skeleton` | Default radius is `rd:1x` regardless of siblings; set an explicit root radius to override it. |
@@ -181,48 +191,40 @@ typography, and text wrapping.
 
 ## Icons
 
-The recommended entry already enables Icons. For a smaller existing entry, add
-`@presets "icons";` to enable bundled offline collections `brands`
-(Boxicons Brands), `lucide`, `carbon`, `flagpack` (flags), and `crypto` (coins).
-Other collections need `presetIcons({ collections })` data.
+Default entry includes Icons. `@presets "icons";` enables offline `brands`
+(Boxicons Brands), `lucide`, `carbon`, `flagpack` and `crypto`; other collections
+require `presetIcons({ collections })` data.
 
-Syntax: `icon:<collection>-<icon-name>[?mask|?bg|?auto]`.
-Brands/Lucide/Carbon default to text-color masks; Flagpack/crypto use colored
-backgrounds. Use `icon:brands-github` for a brand logo. Flags use ISO codes
-(`icon:flagpack-jp`); coins use tickers (`icon:crypto-0xbtc`).
+`icon:<collection>-<icon-name>[?mask|?bg|?auto]`: Brands/Lucide/Carbon use
+text-color masks; Flagpack/crypto use colored backgrounds. Examples:
+`icon:brands-github`, ISO flag `icon:flagpack-jp`, ticker `icon:crypto-0xbtc`.
 
-Names accept case-insensitive kebab-case or camelCase; prefer kebab.
-`icon:lucide-bar-chart-3` and `icon:lucide-barChart3` are equivalent;
-partial re-hyphenation such as `icon:lucide-bar-chart3` emits nothing.
-In CSS, use the raw qualified name: `background-image: icon("lucide-sun");`.
+Case-insensitive kebab/camel names work: `icon:lucide-bar-chart-3` equals
+`icon:lucide-barChart3`; partial `icon:lucide-bar-chart3` emits nothing.
+CSS functions use raw names: `background-image: icon("lucide-sun");`.
 
 ## Code mockups
 
-Use `mockup-code > mockup-code-header + mockup-code-body`. The header wraps
-metadata/actions; the body scrolls in LTR. Header parts are `mockup-code-title`
-and `mockup-code-language`. Direct `pre > code` rows share width and a 3ch
-`data-prefix` gutter, even without a prefix; set `data-prefix` for line numbers.
-Direct `pre` children of `mockup-code` are also supported.
-
-Give the body `role="region" tabindex="0"` and a name via `aria-label` or
-`aria-labelledby`. Preserve focus; supply colors, unique IDs, and working,
-wrapping actions such as copy.
+`mockup-code > mockup-code-header + mockup-code-body`: header wraps
+`mockup-code-title` / `mockup-code-language` and actions; body scrolls in LTR.
+Direct `pre > code` rows reserve a 3ch `data-prefix` gutter, including empty
+prefixes; direct `pre` under `mockup-code` also works.
+Give body a name and `role="region" tabindex="0"`; keep focus, colors, unique
+IDs and working wrapping actions (e.g. copy).
 
 ## Long-form prose
 
 | Shortcut | Presentation |
 | --- | --- |
-| `prose` | Root typography with centred 65ch measure; zero-specificity styles for headings, paragraphs, links, quotes, rules, lists, code, figures, media, captions, and tables. Headings use 1.4 leading. |
-| `prose-hans` / `prose-hant` | Standalone SC/TC fonts, glyphs, Han spacing, punctuation, strict breaking, justification, ruby, and 36em measure. Set `lang="zh-Hans"` / `lang="zh-Hant"`; no text conversion. |
+| `prose` | Centred 65ch, zero-specificity headings/paragraphs/links/quotes/rules/lists/code/figures/media/captions/tables; heading leading 1.4. |
+| `prose-hans` / `prose-hant` | Independent SC/TC fonts, glyphs, spacing, punctuation, strict breaking, justification, ruby, 36em measure. Set matching `lang`; no text conversion. |
 
-All prose roots use `overflow-wrap:anywhere`; applications supply colors.
-Use utilities for direction, sizes, and descendant overrides such as
-`font-size:3x@_h1`. For vertical Chinese, use `writing-mode:vertical-rl` inside a
-horizontal scroll container; code stays horizontal with physical margins.
-Wrap upright digits in `text-combine-upright:all`.
+All use `overflow-wrap:anywhere`; consumers supply colors. Utilities override,
+e.g. `font-size:3x@_h1`. Vertical Chinese: `writing-mode:vertical-rl` inside a
+horizontal scroll container; code remains horizontal with physical margins;
+upright digits use `text-combine-upright:all`.
 
-`prose@hover`, `prose@dark`, and `prose-hans@md` condition the scope;
-pseudo-element scopes emit nothing. `data-teacss-article-exclude` excludes
-embedded UI from descendant rules; descendants cannot reopen that scope,
-though root font properties still inherit. There are no `not-prose`, size,
-color, or invert variants.
+Conditions work (`prose@hover`, `prose@dark`, `prose-hans@md`); pseudo-element
+scopes emit nothing. `data-teacss-article-exclude` blocks descendant prose UI
+styles; descendants cannot reopen the scope, but root font inheritance remains.
+No `not-prose`, size, color or invert variants.

@@ -47,6 +47,21 @@ test("prepareApplyUtilities groups entries with linear selector reads", () => {
   expect(selectorReads <= utilityCount * 3).toEqual(true);
 });
 
+test("prepareApplyUtilities keeps conditional shortcut fallback before later utility overrides", () => {
+  const tokens = [
+    [
+      "probe",
+      [
+        [2, ".\\-:focus-visible", "outline-style:none;", undefined, { layer: "shortcuts" }],
+        [1, ".\\-:focus-visible", "outline-style:solid;", "@media (forced-colors: active)", { layer: "shortcuts" }],
+        [0, ".\\-:focus-visible", "outline-style:dotted;", undefined, {}],
+      ],
+    ],
+  ] as unknown as ResolvedApplyToken[];
+  expect(prepareApplyUtilities(tokens, new Map()).map((item) => item.body)).toEqual(["outline-style:none;", "outline-style:solid;", "outline-style:dotted;"]);
+  expect(prepareApplyUtilities(tokens, new Map(), { shortcuts: 1, utilities: 0 }).map((item) => item.body)).toEqual(["outline-style:dotted;", "outline-style:none;", "outline-style:solid;"]);
+});
+
 test("prepareApplyUtilities replaces only real selector scope placeholders", () => {
   const utilities = [[0, '[data-value=" $$ "]/* $$ */ $$ .child', "color:red;", undefined, {}]] as unknown as StringifiedUtil[];
   const tokens: ResolvedApplyToken[] = [["probe", utilities]];

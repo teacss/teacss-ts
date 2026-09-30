@@ -1,48 +1,45 @@
-# Upgrade to 0.6.2
+# Upgrade to 0.6.3
 
-Apply only missing changes; check installed support before adopting new classes.
+Inspect installed support; confirm package publication before installation.
+Keep compatible hosts/package manager; require Node.js 22.12.0+.
 
-1. **Inventory.** Inspect packages, entry, presets, recipes and controllers.
-   Keep the package manager and compatible hosts; require Node.js 22.12.0+.
-   Confirm target packages are published before installing.
-2. **Packages.** Keep `teacss`/adapters as dev dependencies; import `cn`, `recipe`,
-   `omitAttributes` and types from application dependency `@teacss/classes`.
-   See [integrations](integrations.md).
-3. **Configuration/DOM.** Replace `@preset` with `@presets`; move
-   `theme.rolePalettes` to CSS role lists. Rename `data-css-mode` to
-   `data-css-scheme`; seven roles and scheme only work on html. Remove local
-   color selection and whole themes; primary/neutral default to gray/sage.
-   Update SSR, selectors and controllers together; no compatibility aliases.
-   See [setup](setup.md), [relations](conditions.md) for group/peer, and use
-   `$scaling:0.5@sm` on html for responsive default spacing.
-4. **Recipes.** Rename definition-level `className` to `defaults`; keep caller
-   and compound `className`. Replace `createMerger`/`createReciper` with `cn`/`recipe`,
-   removing merger options and preset `/merge` imports. Keep raw fragments until
-   the final [merge](classes.md); libraries need [one runtime](integration-authors.md).
-5. **Syntax.** Check recipes, shortcuts, `@apply`, safelists and dynamic tokens
-   against [syntax](syntax.md) and the [property index](properties/index.md).
-   Bare names require registered shortcuts; see [Official](presets.md).
-6. **Verify.** Rebuild CSS/application, run checks and inspect colors, scaling,
-   relations, focus and caller overrides in browsers. CLI `--check` only checks
-   configuration; unmatched ignores unrelated classes; `cn` does not validate CSS.
+## Migration
 
-## Adopt numbered typography
+- `teacss`/adapters: dev dependencies. Runtime Classes imports/types:
+  application dependency `@teacss/classes`.
+- `@preset` → `@presets`; `theme.rolePalettes` → CSS role lists;
+  `data-css-mode` → `data-css-scheme`. Scheme/roles work only on html.
+  Update SSR/controllers/selectors together; `$scaling:0.5@sm` scales spacing.
+- Recipe definition `className` → `defaults`; caller/compound keeps `className`.
+  `createMerger`/`createReciper` → `cn`/`recipe`; remove merger options and
+  preset `/merge` imports. Keep raw fragments until final merge.
 
-Enable Standard + Official; check shortcut name collisions. Replace matching triples
-only when all three share ordered conditions and importance:
+Details: [setup](setup.md), [Classes](classes.md), [integrations](integrations.md),
+[library runtime](integration-authors.md), [syntax](syntax.md).
 
-```txt
-font-size:3x@md letter-spacing:3x@md line-height:3x@md
-```
+## Typography
 
-becomes `text-3x@md`. Size/leading pairs may inherit different tracking; compare
-computed values before adding that property.
+With Standard + Official, an exact same-condition/importance triple
+`font-size:3x letter-spacing:3x line-height:3x` becomes `text-3x`.
+Compare tracking before converting size/leading pairs. Choose `heading-1x…9x`
+by the [mapping](presets.md#typography), preserving weight, semantics and wrapping.
+Keep semantic `text-body`/`text-control`; only heading 2x/3x leading follows spacing.
+`cn` keeps different names; variants select one complete token per condition.
 
-Choose `heading-1x…9x` using the [exact mapping](presets.md#typography), preserving
-weight, wrapping and HTML semantics. Preserve semantic roles such as `text-body`
-and `text-control` with their responsive metrics and extra properties.
+## Opt-in commons
 
-`cn("text-3x", "text-5x")` keeps both. Select one complete token per condition in
-variants; class order does not pick the CSS winner. Keep atomic overrides; check
-conditions, importance and layers. Compare breakpoints and spacing scales: only
-heading 2x/3x leading follows `--spacing`; other metrics keep their theme references.
+0.6.2 users need no automatic migration. Astro/React own recipes, variants,
+DOM and controllers; share Official CSS tokens, not a recipe module.
+
+- Choose one `focus-shadow` or `focus-shadow-flat` on the focus owner; do not
+  stack with existing native focus owners. `cn` retains both modes. Set ring
+  color for the surface; spaced gap defaults to white, so provide matching
+  `shadow-outline-offset-color:*` on that same element. Geometry stays fixed.
+- Exact `d:flex flex-direction:column gap:4 p:4` becomes `overlay-content`.
+  Native outer: `popover-content p:0 gap:0`; inner: `overlay-content`.
+  Padded Viewport inner: `overlay-content p:0`; keep width deduction, scrolling
+  and current/previous panels. Preserve HoverCard/grid-menu layouts.
+
+See [presets](presets.md) for overrides/forced colors. Rebuild and verify Tab,
+pointer inputs, clipping, scaling, root colors and open/closed DOM in browsers.
+CLI `--check` checks configuration; `cn` does not validate CSS.

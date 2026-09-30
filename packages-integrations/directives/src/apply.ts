@@ -92,7 +92,7 @@ async function parseApply({ code, generator, applyVariable, options, filename, a
     throw new Error(`${formatMissingApplyTokens(missing)}${filename ? ` in ${filename}` : ""}`);
   }
 
-  const utils = prepareApplyUtilities(parsed, generator.parentOrders);
+  const utils = prepareApplyUtilities(parsed, generator.parentOrders, generator.config.layers);
   applyUtilities?.set(
     childNode.loc!.start.offset,
     parsed.flatMap(([, utilities]) => utilities ?? []),

@@ -36,7 +36,7 @@ implementation at level 9, logs the toolchain and consumer SHA-256, and retains
 the frozen raw/gzip budgets. Host Node's zlib is not used for size acceptance.
 
 Before a release, install the browsers for the pinned Playwright dependency and
-run the automated root-color and spacing matrix:
+run the automated root-color, spacing and Official fragment matrices:
 
 ```sh
 bunx --no-install playwright install chromium firefox webkit
@@ -48,6 +48,20 @@ including 767↔768px and 899↔900px scaling transitions. It fails on missing o
 failed assertions and writes engine versions and counts to
 `.cache/browser-checks/report.json`. The release command runs this gate after
 `verify`; ordinary `verify` does not require installed browsers.
+
+The same command also runs `check-official-browser.mjs`, reusing
+`fragments-browser.ts` and `popover-browser.ts`. It checks 12 generated-CSS modes
+per fixture, real Tab/pointer focus, forced-color outlines, important overrides,
+writing modes, font/scaling changes, native placement and explicit portal/viewport
+ownership. Versions, assertions and screenshots remain in
+`.cache/official-browser-checks/`. WebKit forced-color emulation retains computed
+shadows; validate the system outline rather than requiring a shadow reset.
+Native fixtures explicitly restore trigger focus on Escape/close because pointer focus
+differs across engines. They are adapter samples, not a framework runtime test.
+
+Run `docs:build` and `verify` sequentially: the focused documentation build
+recreates package output and cannot share its build directories with release
+packaging checks. Rebuild all packages via `verify` after a documentation build.
 
 ### History-informed change checks
 
