@@ -1756,6 +1756,7 @@ it("keeps production watch hashes stable when an unrelated watched file rebuilds
   const plugins = pluginTeacss({ presets: [presetStandard()] });
 
   let completedBuilds = 0;
+  let building = true;
   let watchError: unknown;
   const result = await build({
     build: { emptyOutDir: true, manifest: true, outDir: outputDir, watch: {} },
@@ -1774,7 +1775,11 @@ it("keeps production watch hashes stable when an unrelated watched file rebuilds
   const watcher = result as any;
   watcher.on("event", (event: any) => {
     if (event.code === "ERROR") watchError = event.error;
-    if (event.code === "END") completedBuilds++;
+    if (event.code === "START") building = true;
+    if (event.code === "END") {
+      completedBuilds++;
+      building = false;
+    }
   });
 
   async function waitForBuild(version: number) {
@@ -1790,7 +1795,8 @@ it("keeps production watch hashes stable when an unrelated watched file rebuilds
     for (let attempt = 0; attempt < 20; attempt++) {
       const observedBuilds = completedBuilds;
       await Bun.sleep(150);
-      if (completedBuilds === observedBuilds) return;
+      if (watchError) throw watchError;
+      if (!building && completedBuilds === observedBuilds) return;
     }
     throw new Error("Timed out waiting for Vite watch builds to settle");
   }
