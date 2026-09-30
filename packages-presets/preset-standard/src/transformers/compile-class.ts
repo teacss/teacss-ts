@@ -1,5 +1,6 @@
 import type { SourceCodeTransformer, StaticShortcut, TeacssGenerator } from "@teacss/core";
 import { escapeRegExp, expandClassGroups, expandVariantGroup, hash, splitClassTokens } from "@teacss/core";
+import { decodeJavaScriptLiteral, encodeJavaScriptLiteral, hasTemplateExpressions, isJavaScriptLiteral } from "./compile-class-literal";
 
 interface RegisteredCompileClass {
   body: string;
@@ -214,7 +215,12 @@ export default function transformerCompileClass(options: CompileClassOptions = {
         for (const match of s.original.matchAll(regexp)) {
           const start = match.index!;
           if (guardEscapedOpening && isEscaped(s.original, start)) continue;
-          const expandedBody = match.length === 4 && match.groups ? expandVariantGroup(match[3].trim()) : expandVariantGroup(match[2].trim());
+          const rawBody = match.length === 4 && match.groups ? match[3] : match[2];
+          if (match[1] === "`" && hasTemplateExpressions(rawBody)) continue;
+          const javascript = rawBody.includes("\\") && isJavaScriptLiteral(s.original, start, id);
+          const literalBody = javascript ? decodeJavaScriptLiteral(rawBody, match[1]) : rawBody;
+          if (literalBody == null) continue;
+          const expandedBody = expandVariantGroup(literalBody.trim());
           const bodyTokens = splitClassTokens(expandClassGroups(expandedBody));
           let body = bodyTokens.join(" ");
 
@@ -248,7 +254,8 @@ export default function transformerCompileClass(options: CompileClassOptions = {
             if (tokens) tokens.add(className);
           }
 
-          s.overwrite(start + 1, start + match[0].length - 1, replacements.join(" "));
+          const replacement = replacements.join(" ");
+          s.overwrite(start + 1, start + match[0].length - 1, javascript ? encodeJavaScriptLiteral(replacement, match[1]) : replacement);
         }
 
         if (moduleRequests.get(id) !== request) return;

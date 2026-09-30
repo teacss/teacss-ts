@@ -168,16 +168,12 @@ Standard enables compile-class by default: `:css:` becomes one generated
 <div class=":css: d:flex p:4 bg-color:primary-200"></div>
 ```
 
-| Integration | `:css:` behavior |
-| --- | --- |
-| Vite | transforms loaded source modules during the build |
-| Astro | supported through its Vite integration |
-| CLI | transforms scanned input; pass `--rewrite` to persist the generated class in source files |
-| Rsbuild | unsupported; its adapter extracts classes but does not transform source |
-| Bun Build | unsupported |
-| PostCSS | unsupported |
+Vite (including Astro) transforms loaded modules. CLI transforms scanned input;
+`--rewrite` saves replacements. Rsbuild, Bun Build and PostCSS do not support
+`:css:`; use ordinary classes there.
 
-Do not leave `:css:` in source handled by an unsupported integration.
+Static JS strings decode escapes once; JSX/HTML attributes and `String.raw`
+preserve CSS escapes. Dynamic templates stay unchanged. Keep compiled classes static.
 
 ## Layers
 

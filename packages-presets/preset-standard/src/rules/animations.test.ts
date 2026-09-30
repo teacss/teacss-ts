@@ -141,8 +141,17 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertMerge(["animation-timing:linear", "animation:none"], "animation:none");
   assertMerge(["animation:none", "animation-fill:both"], "animation:none animation-fill:both");
   assertMerge(["animation-fill:both", "animation:none"], "animation:none");
-  assertMerge(["animation-composition:add", "animation:spin"], "animation:spin");
+  assertMerge(["animation-composition:add", "animation:spin"], "animation-composition:add animation:spin");
   assertMerge(["animation:spin", "animation-composition:add"], "animation:spin animation-composition:add");
+  assertMerge(["animation-composition:add!", "animation:spin"], "animation-composition:add! animation:spin");
+  assertMerge(["animation-composition:add", "animation:spin!"], "animation-composition:add animation:spin!");
+  assertMerge(["animation:spin!", "animation-composition:add"], "animation:spin! animation-composition:add");
+  assertMerge(["animation-composition:add!", "animation:spin!"], "animation-composition:add! animation:spin!");
+  assertMerge(["animation-composition:add@hover", "animation:spin@hover"], "animation-composition:add@hover animation:spin@hover");
+  assertMerge(["animation:spin@hover", "animation-composition:add@hover"], "animation:spin@hover animation-composition:add@hover");
+  assertMerge(["animation-composition:add@hover", "animation:spin@focus"], "animation-composition:add@hover animation:spin@focus");
+  assertMerge(["animation-composition:add", "animation:spin", "animation-composition:accumulate"], "animation:spin animation-composition:accumulate");
+  assertMerge(["animation-composition:add!", "animation:spin", "animation-composition:accumulate"], "animation-composition:add! animation:spin");
   assertMerge(["animation:none", "animation:[spin_1s_linear]"], "animation:[spin_1s_linear]");
   assertMerge(["animation:none!", "animation-duration:300"], "animation:none!");
   assertMerge(["animation-duration:300", "animation:none!"], "animation:none!");

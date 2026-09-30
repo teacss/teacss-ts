@@ -4,13 +4,35 @@ import { readFileSync } from "node:fs";
 import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "../../../packages-engine/classes/src/generated/merge-policy";
 import { compiledPairVerdict, compileMergePolicy, runtimeMergePolicy } from "../../../scripts/lib/merge-policy";
 import { migrateMergePrefix } from "../../../scripts/lib/v061-merge-migration.mjs";
-import { standardMergeDescriptors, standardPairVerdict } from "../src/merge-policy";
+import { type PairVerdict, standardMergeDescriptors, standardPairVerdict } from "../src/merge-policy";
 import baseline from "./fixtures/merge-policy-baseline.json";
 import fixture from "./fixtures/merge-policy-v061.json";
 
 const fullPolicy = compileMergePolicy();
 const policy = runtimeMergePolicy(fullPolicy);
 const hash = (value: string | Uint8Array) => createHash("sha256").update(value).digest("hex");
+
+// Both fixtures predate the correction that animation leaves composition intact.
+// Project only that reviewed difference back to history, preserving every hash.
+function historicalAnimationAtoms(prefix: string, atoms: readonly string[]): readonly string[] {
+  if (prefix !== "animation") return atoms;
+  expect(atoms).not.toContain("animation-composition");
+  const position = atoms.indexOf("animation-play-state");
+  expect(position).toBeGreaterThanOrEqual(0);
+  return [...atoms.slice(0, position + 1), "animation-composition", ...atoms.slice(position + 1)];
+}
+
+function historicalAnimationVerdict(earlier: string, later: string, importantA: boolean, importantB: boolean, current: PairVerdict): PairVerdict {
+  if (earlier === "animation-composition" && later === "animation") {
+    expect(current).toBe("none");
+    return importantA && !importantB ? "none" : "earlier";
+  }
+  if (earlier === "animation" && later === "animation-composition") {
+    expect(current).toBe("none");
+    return importantA && !importantB ? "later" : "none";
+  }
+  return current;
+}
 
 function assertPair(earlier: string, later: string, expected: "none" | "earlier" | "later"): void {
   const a = policy.prefixes.indexOf(earlier.replace(/!$/, ""));
@@ -21,7 +43,7 @@ function assertPair(earlier: string, later: string, expected: "none" | "earlier"
 }
 
 describe("fixed merge policy", () => {
-  test("the naming migration preserves the historical descriptor and complete pair graph", () => {
+  test("the naming migration preserves the historical graph except the reviewed composition correction", () => {
     // Test-only migration mapping: the historical fixture and its hashes remain
     // immutable. No accepted old spelling enters the runtime policy.
     const byPrefix = new Map(fullPolicy.descriptors.map((entry) => [entry.prefix, entry]));
@@ -34,7 +56,7 @@ describe("fixed merge policy", () => {
       prefix: baseline.prefixes[index],
       keyword,
       grouped,
-      atoms: atoms.map((atom) => atom.replace(/^@teacss\/preset-standard:space:(inline|block):/, (_, axis) => `@teacss/preset-standard:space:${axis === "inline" ? "a" : "c"}:`)),
+      atoms: historicalAnimationAtoms(migrated[index].prefix, atoms).map((atom) => atom.replace(/^@teacss\/preset-standard:space:(inline|block):/, (_, axis) => `@teacss/preset-standard:space:${axis === "inline" ? "a" : "c"}:`)),
       resolverKind,
     }));
     expect(historical).toHaveLength(baseline.descriptorCount);
@@ -46,7 +68,8 @@ describe("fixed merge policy", () => {
       for (const b of ids) {
         for (const importantA of [false, true]) {
           for (const importantB of [false, true]) {
-            const verdict = compiledPairVerdict(fullPolicy, a, importantA, b, importantB);
+            const current = compiledPairVerdict(fullPolicy, a, importantA, b, importantB);
+            const verdict = historicalAnimationVerdict(fullPolicy.prefixes[a], fullPolicy.prefixes[b], importantA, importantB, current);
             matrix[offset++] = verdict === "earlier" ? 1 : verdict === "later" ? 2 : 0;
           }
         }
@@ -56,9 +79,9 @@ describe("fixed merge policy", () => {
     expect(hash(matrix)).toBe(baseline.pairMatrixHash);
   });
 
-  test("all 0.6.1 descriptors and pure pair cases match the pinned policy", () => {
+  test("all 0.6.1 descriptors and pair cases retain their pinned policy after the composition correction", () => {
     expect(fullPolicy.descriptors.length).toBe(fixture.descriptorCount);
-    const descriptors = fullPolicy.descriptors.map(({ prefix, keyword, grouped, atoms, resolverKind }) => ({ prefix, keyword, grouped, atoms, resolverKind }));
+    const descriptors = fullPolicy.descriptors.map(({ prefix, keyword, grouped, atoms, resolverKind }) => ({ prefix, keyword, grouped, atoms: historicalAnimationAtoms(prefix, atoms), resolverKind }));
     expect(hash(JSON.stringify(descriptors))).toBe(fixture.descriptorHash);
     expect(descriptors.map((entry) => entry.prefix)).toEqual(fixture.prefixes);
     const runtimeIds = descriptors.map((entry) => policy.prefixes.indexOf(entry.prefix));
@@ -68,7 +91,8 @@ describe("fixed merge policy", () => {
       for (let b = 0; b < descriptors.length; b++) {
         for (const importantA of [false, true]) {
           for (const importantB of [false, true]) {
-            const verdict = runtimeIds[a] < 0 || runtimeIds[b] < 0 ? (a !== b ? "none" : importantA && !importantB ? "later" : "earlier") : compiledPairVerdict(policy, runtimeIds[a], importantA, runtimeIds[b], importantB);
+            const current = runtimeIds[a] < 0 || runtimeIds[b] < 0 ? (a !== b ? "none" : importantA && !importantB ? "later" : "earlier") : compiledPairVerdict(policy, runtimeIds[a], importantA, runtimeIds[b], importantB);
+            const verdict = historicalAnimationVerdict(descriptors[a].prefix, descriptors[b].prefix, importantA, importantB, current);
             matrix[offset++] = verdict === "earlier" ? 1 : verdict === "later" ? 2 : 0;
           }
         }

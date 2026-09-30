@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
+import { createTester } from "../../tests/tester";
 import { assertMatched, assertMerge, assertProperties, assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
@@ -454,4 +455,62 @@ describe("reverse spacing activation", () => {
   assertMerge(["space-x-reverse:on", "space-x-reverse:off"], "space-x-reverse:off");
   assertMerge(["space-x-reverse:on!@hover", "space-x:4!@hover"], "space-x-reverse:on!@hover space-x:4!@hover");
   assertMerge(["space-x-reverse:on@hover@focus", "space-x-reverse:on@focus@hover"], "space-x-reverse:on@hover@focus space-x-reverse:on@focus@hover");
+});
+
+describe("conditional child spacing", () => {
+  assertRule(
+    ["space-inline:8", "space-inline:2@data-active"],
+    ":where(.space-inline\\:8>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 8) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-inline-reverse)));}:where(.space-inline\\:2\\@data-active[data-active]>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 2) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-inline-reverse)));}",
+  );
+  assertRule(
+    ["space-x:8!", "space-x:2!@hover"],
+    ":where(.space-x\\:8\\!>:not(:last-child)){--T-space-x-reverse:0 !important;margin-left: calc(calc(var(--spacing) * 8) * var(--T-space-x-reverse)) !important;margin-right: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-x-reverse))) !important;}:where(.space-x\\:2\\!\\@hover:hover>:not(:last-child)){--T-space-x-reverse:0 !important;margin-left: calc(calc(var(--spacing) * 2) * var(--T-space-x-reverse)) !important;margin-right: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-x-reverse))) !important;}",
+  );
+  assertRule(
+    ["space-y:8@data-active", "space-y:2@data-active@hover"],
+    ":where(.space-y\\:8\\@data-active[data-active]>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(calc(var(--spacing) * 8) * var(--T-space-y-reverse));margin-bottom: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-y-reverse)));}:where(.space-y\\:2\\@data-active\\@hover[data-active]:hover>:not(:last-child)){--T-space-y-reverse:0;margin-top: calc(calc(var(--spacing) * 2) * var(--T-space-y-reverse));margin-bottom: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-y-reverse)));}",
+  );
+  assertRule(
+    ["space-block:8", "space-block:2@focus", "space-block-reverse:on"],
+    ":where(.space-block\\:8>:not(:last-child)){--T-space-block-reverse:0;margin-block-start: calc(calc(var(--spacing) * 8) * var(--T-space-block-reverse));margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-block-reverse)));}:where(.space-block\\:2\\@focus:focus>:not(:last-child)){--T-space-block-reverse:0;margin-block-start: calc(calc(var(--spacing) * 2) * var(--T-space-block-reverse));margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-block-reverse)));}:where(.space-block-reverse\\:on>:not(:last-child)){--T-space-block-reverse:1;}",
+  );
+
+  it("keeps shortcut outer and leaf conditions on the spacing owner", async () => {
+    const tester = await createTester({
+      config: {
+        presets: [presetStandard()],
+        shortcuts: {
+          spaced: "space-inline:4",
+          reversed: "space-inline-reverse:on",
+          inner: "space-inline:2@data-active space-inline:8",
+          outer: "inner",
+          authored: "space-inline:8@data-active space-inline:2@data-active",
+          reverseLeaf: "space-inline-reverse:on@data-active",
+        },
+      },
+      generate: { minify: true },
+    });
+    await tester.assertShortcut(
+      "spaced@data-active",
+      ":where(.spaced\\@data-active[data-active]>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-inline-reverse)));}",
+    );
+    await tester.assertShortcut("reversed!@hover", ":where(.reversed\\!\\@hover:hover>:not(:last-child)){--T-space-inline-reverse:1 !important;}");
+    await tester.assertShortcut(
+      "outer@focus",
+      ":where(.outer\\@focus:focus>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 8) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-inline-reverse)));}:where(.outer\\@focus:focus[data-active]>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 2) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-inline-reverse)));}",
+    );
+    await tester.assertShortcut(
+      "authored",
+      ":where(.authored[data-active]>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 8) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-inline-reverse)));--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 2) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-inline-reverse)));}",
+    );
+    await tester.assertShortcut("reverseLeaf@focus", ":where(.reverseLeaf\\@focus:focus[data-active]>:not(:last-child)){--T-space-inline-reverse:1;}");
+  });
+
+  it("counts direct conditions once alongside combined shortcut conditions", async () => {
+    const tester = await createTester({ config: { presets: [presetStandard()], shortcutsLayer: "utilities", shortcuts: { activated: "space-inline:2@hover" } }, generate: { minify: true } });
+    await tester.assertRule(
+      ["activated@data-active", "space-inline:8@data-active"],
+      ":where(.space-inline\\:8\\@data-active[data-active]>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 8) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--T-space-inline-reverse)));}:where(.activated\\@data-active[data-active]:hover>:not(:last-child)){--T-space-inline-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 2) * var(--T-space-inline-reverse));margin-inline-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--T-space-inline-reverse)));}",
+    );
+  });
 });

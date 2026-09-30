@@ -1,6 +1,18 @@
 import type { VariantObject } from "@teacss/core";
 import { parseClassToken } from "@teacss/core";
+import { consumeCssIdentifier, decodeCssIdentifier } from "@teacss/rule-helpers";
+import { findLastTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
 import type { Theme } from "../types";
+
+/** A priority is a top-level bang followed by the `important` identifier. */
+function hasImportant(value: string): boolean {
+  const bang = findLastTopLevelDelimiter(value, "!");
+  if (bang < 0) return false;
+  const priority = value.slice(bang + 1);
+  const start = /^(?:[\t\n\f\r ]|\/\*[\s\S]*?\*\/)*/.exec(priority)![0].length;
+  const end = consumeCssIdentifier(priority, start);
+  return end != null && decodeCssIdentifier(priority.slice(start, end)).toLowerCase() === "important" && /^(?:[\t\n\f\r ]|\/\*[\s\S]*?\*\/)*$/.test(priority.slice(end));
+}
 
 /**
  * The `!important` value suffix.
@@ -36,7 +48,7 @@ export const importantVariant: VariantObject<Theme> = {
       matcher: `${parsed.body}${conditions}`,
       body: (entries) => {
         for (const entry of entries) {
-          if (entry[1] != null && !String(entry[1]).includes("!important")) {
+          if (entry[1] != null && !hasImportant(String(entry[1]))) {
             entry[1] = `${entry[1]} !important`;
           }
         }

@@ -44,6 +44,7 @@ cn("blur:2!", "filter:none"); // "blur:2!"
 
 - Importance precedes source order. Important filter, backdrop-filter, shadow
   or scrollbar components also remove ordinary whole-property tokens.
+- `animation-composition:` survives `animation:` in either order.
 - `dimensions:` / `size:` and their `min-` / `max-` groups collect both axis
   overrides: `cn("size:4x", "inline-size:8", "block-size:10")` drops `size:4x`.
   One axis override keeps it. The six groups remain independent; other properties

@@ -12,6 +12,27 @@ function captureError(run: () => unknown): unknown {
   return undefined;
 }
 
+describe("animation composition recipe overrides", () => {
+  it("preserves composition across animation variants and caller overrides", () => {
+    const animated = testReciper({
+      defaults: "animation-composition:add",
+      variants: { motion: { spin: "animation:spin", bounce: "animation:bounce" } },
+    });
+
+    expect(animated({ motion: "spin" })).toBe("animation-composition:add animation:spin");
+    expect(animated({ motion: "spin", className: "animation:bounce" })).toBe("animation-composition:add animation:bounce");
+    expect(animated({ motion: "spin", className: "animation-composition:accumulate" })).toBe("animation:spin animation-composition:accumulate");
+  });
+
+  it("keeps independent animation properties in prepared slots and extension", () => {
+    const parent = testReciper({ defaults: { root: "animation-composition:add!@hover" } });
+    const child = testReciper({ extend: parent, defaults: { root: "animation:spin!@hover" } });
+
+    expect(child().root()).toBe("animation-composition:add!@hover animation:spin!@hover");
+    expect(child().root({ className: "animation-composition:accumulate!@hover" })).toBe("animation:spin!@hover animation-composition:accumulate!@hover");
+  });
+});
+
 describe("paired sizing recipe overrides", () => {
   for (const [combined, first, second] of [
     ["dimensions", "w", "h"],

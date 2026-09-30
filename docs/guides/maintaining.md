@@ -49,6 +49,12 @@ failed assertions and writes engine versions and counts to
 `.cache/browser-checks/report.json`. The release command runs this gate after
 `verify`; ordinary `verify` does not require installed browsers.
 
+Standard also runs `spacing-browser.ts` (12 output modes, logical/physical axes,
+shortcut conditions, reverse, local overrides and real hover) and
+`regressions-browser.ts` (raw/minified, with/without layers: compiled string
+content, important text, reserved container names and additive animation merging).
+Their reports are `spacing-report.json` and `regressions-report.json` in the same directory.
+
 The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts` and `tabs-browser.ts`. It checks 12 generated-CSS modes
 per fixture, real Tab/pointer focus, forced-color outlines, important overrides,

@@ -478,11 +478,7 @@ function cloneVariants(source: readonly VariantPlan[], slotCount: number): Varia
         fragmentsBySlot: cloneFragments(variant.choices[key].fragmentsBySlot, slotCount),
       };
     }
-    return {
-      name: variant.name,
-      choices,
-      booleanCapable: variant.booleanCapable,
-    };
+    return { ...variant, choices };
   });
 }
 

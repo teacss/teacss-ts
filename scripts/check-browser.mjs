@@ -17,29 +17,29 @@ export function assertBrowserReport(report, label) {
   if (report.passed !== true || failures.length) throw new Error(`${label}: ${JSON.stringify(failures)}`);
 }
 
-async function run() {
-  const server = spawn("bun", ["packages-presets/preset-standard/tests/theme-browser.ts"], { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
+async function run(name, resultKey) {
+  const server = spawn("bun", [`packages-presets/preset-standard/tests/${name}-browser.ts`], { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
   const lines = createInterface({ input: server.stdout });
   let stderr = "";
   server.stderr.on("data", (chunk) => {
     stderr += chunk;
   });
   const report = { passed: false, engines: [] };
-  let context = "theme fixture startup";
+  let context = `${name} fixture startup`;
   try {
     const fixture = await new Promise((accept, reject) => {
-      const timer = setTimeout(() => reject(new Error(`Theme fixture did not start within 45s: ${stderr}`)), 45_000);
+      const timer = setTimeout(() => reject(new Error(`${name} fixture did not start within 45s: ${stderr}`)), 45_000);
       const finish = (error, value) => {
         clearTimeout(timer);
         error ? reject(error) : accept(value);
       };
       server.once("error", (error) => finish(error));
-      server.once("exit", (code) => finish(new Error(`Theme fixture exited ${code}: ${stderr}`)));
+      server.once("exit", (code) => finish(new Error(`${name} fixture exited ${code}: ${stderr}`)));
       lines.on("line", (line) => {
         if (!line.startsWith('{"teacssBrowserFixture":')) return;
         try {
           const value = JSON.parse(line);
-          if (value.teacssBrowserFixture !== "theme" || !value.routes?.length) throw new Error("Invalid theme fixture manifest");
+          if (value.teacssBrowserFixture !== name || !value.routes?.length) throw new Error(`Invalid ${name} fixture manifest`);
           finish(undefined, value);
         } catch (error) {
           finish(error);
@@ -61,9 +61,17 @@ async function run() {
           await page.setViewportSize({ width: 767, height: 900 });
           const response = await page.goto(new URL(route, fixture.url).href);
           if (!response?.ok()) throw new Error(`${engine.name()} ${route}: HTTP ${response?.status()}`);
-          await page.waitForFunction(() => !!window.regionResult, undefined, { timeout: 10_000 });
-          let assertions = await page.evaluate(() => window.regionResult);
+          await page.waitForFunction((key) => !!window[key], resultKey, { timeout: 10_000 });
+          let assertions = await page.evaluate((key) => window[key], resultKey);
           assertBrowserReport(assertions, `${engine.name()} ${route}`);
+          if (name === "spacing") {
+            await page.locator("#hover").hover({ position: { x: 4, y: 4 } });
+            assertions = await page.evaluate(() => window.runSpacingHoverChecks(true));
+            assertBrowserReport(assertions, `${engine.name()} ${route} hovered`);
+            await page.mouse.move(0, 0);
+            assertions = await page.evaluate(() => window.runSpacingHoverChecks(false));
+            assertBrowserReport(assertions, `${engine.name()} ${route} unhovered`);
+          }
           if (route.startsWith("/scaling-")) {
             // Both the standard 768px and customized 900px breakpoint, then restoration.
             for (const width of [767, 768, 899, 900, 767]) {
@@ -80,7 +88,7 @@ async function run() {
           result.routes.push({ route, assertions: assertions.count });
           result.assertions += assertions.count;
         }
-        console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed`);
+        console.log(`${name}: ${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed`);
       } finally {
         await browser.close();
       }
@@ -93,10 +101,12 @@ async function run() {
     lines.close();
     server.kill();
     mkdirSync(output, { recursive: true });
-    writeFileSync(join(output, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
+    writeFileSync(join(output, name === "theme" ? "report.json" : `${name}-report.json`), `${JSON.stringify(report, null, 2)}\n`);
   }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await run();
+  await run("theme", "regionResult");
+  await run("spacing", "spacingResult");
+  await run("regressions", "regressionResult");
 }

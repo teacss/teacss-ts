@@ -170,6 +170,8 @@ and the private merge policy. Accepted prefixes/values are documented in the
 - Shorthands precede their component overrides in generated CSS. Named shadows
   share global geometry while color components resolve on the styled element;
   explicit whole-property values replace the composed surface.
+- Conditional `space-*` and reverse shortcuts target their container and retain
+  zero specificity; conditional distances follow defaults in the cascade.
 - Named `spin` defaults to `1s linear infinite`; `spinner` fades a loader leaf
   from opacity 1 to .25 with `800ms linear infinite`. Applications compose the
   leaves and opt into reduced-motion conditions.
@@ -349,6 +351,8 @@ cn("text-3x!", "heading-5x");          // "text-3x!"
   important effects defeat covered ordinary effects. Partial coverage keeps both,
   subject to fixed composition rules. Several narrow tokens do not jointly remove
   a broad token. Physical/logical axes remain distinct without element context.
+- `animation-composition:` is independent of `animation:` and survives either
+  argument order, including important animation declarations.
 - The exact bare names `text-1x…9x` and `heading-1x…9x` share one fixed keyword
   group in `cn` and recipes, independently of enabled presets. Identical ordered
   conditions compete across both families: important wins over ordinary in
@@ -403,7 +407,9 @@ input. See the [Classes reference](../../packages-engine/classes/README.md).
 | Bun Build | Unsupported. | Single build; use `watchTeacssBuild()` for watching. |
 | CLI | Scanned source; persists only with `--rewrite`. | Own watch session. |
 
-`:css:` emits registered `css-*` classes. CLI `--check` reports resolved setup
+`:css:` emits registered `css-*` classes. Static JS/TS strings decode host escapes
+once; markup attributes and `String.raw` preserve CSS escapes. Dynamic templates
+stay unchanged. CLI `--check` reports resolved setup
 without generating CSS; `--preset standard` can select vocabulary without an entry.
 See [integrations](../../skills/teacss/references/integrations.md) for setup.
 

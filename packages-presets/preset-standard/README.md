@@ -264,6 +264,27 @@ Native shorthands are emitted before their component overrides. For example,
 produces a 4px top border. Reversing those arguments leaves only the shorthand.
 The same ordering covers place/gap/columns, text families and corner shapes;
 explicit display and overflow can override `line-clamp`'s corresponding declarations.
+`animation-composition:` stays independent of `animation:` in either input order;
+merging a named animation preserves its additive or accumulating behavior.
+
+## Source and condition boundaries
+
+`space-*` conditions, including conditions on enclosing shortcuts and reverse
+activators, target the container. Conditional spacing overrides its default even
+when the requested distance is smaller; child-local margin utilities still win
+against the zero-specificity container rules.
+
+Named container queries require a valid container name. CSS-wide keywords,
+`default`, `none`, `and`, `or`, and `not` are rejected, including escaped or
+case-varied spellings, rather than becoming anonymous queries.
+
+The `!` suffix marks the declaration important even when its value contains the
+literal text `!important`. Quoted text and function arguments are not priorities.
+
+The default `:css:` transformer decodes static JS/TS string escapes once before
+compilation. JSX/HTML attribute values and `String.raw` retain their CSS escapes.
+Dynamic template literals are left unchanged; use complete static strings for
+compiled classes. Kept unknown classes are escaped back into the original JS quote.
 
 ## Value and composition boundaries
 

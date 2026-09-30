@@ -66,7 +66,7 @@ describe("transformerCompileClass — basic compile (`:css:`)", () => {
     const name = compiledName(out)!;
 
     expect(out).toEqual(`const classes = "${name}";`);
-    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:[\\"hello\\"] p:4');
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:["hello"] p:4');
   });
 
   it("does not treat an escaped single quote as the host string boundary", async () => {
@@ -74,7 +74,7 @@ describe("transformerCompileClass — basic compile (`:css:`)", () => {
     const name = compiledName(out)!;
 
     expect(out).toEqual(`const classes = '${name}';`);
-    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:[\\'hello\\'] p:4");
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:['hello'] p:4");
   });
 
   it("does not treat an escaped backtick as the host string boundary", async () => {
@@ -82,7 +82,7 @@ describe("transformerCompileClass — basic compile (`:css:`)", () => {
     const name = compiledName(out)!;
 
     expect(out).toEqual(`const classes = \`${name}\`;`);
-    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:[\\`hello\\`] p:4");
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual("content:[`hello`] p:4");
   });
 
   it("does not start the default trigger at an escaped host-string quote", async () => {
@@ -199,7 +199,7 @@ describe("transformerCompileClass — options", () => {
     const name = compiledName(out)!;
 
     expect(out).toEqual(`const classes = "${name}";`);
-    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:[\\"hello\\"] p:4');
+    expect(shortcuts.find((shortcut) => shortcut[0] === name)?.[1]).toEqual('content:["hello"] p:4');
   });
 
   it("a string trigger does not start at an escaped host-string quote", async () => {
@@ -411,5 +411,73 @@ describe("transformerCompileClass — enabled by default in presetStandard", () 
     const s = new MagicString('<div class=":css: d:flex">');
     await transformer.transform(s, "x.tsx", { generator, tokens: new Set<string>(), invalidate: () => {} } as unknown as TeacssPluginContext);
     expect(s.toString()).toMatch(/^<div class="uno-[0-9a-z]{6}">$/);
+  });
+});
+
+describe("transformerCompileClass — host string semantics", () => {
+  for (const id of ["/src/test.ts", "/src/test.tsx", "/src/test.js", "/src/test.mjs?direct", "/src/test.jsx", "/src/test.astro"]) {
+    it(`decodes quoted JS content before generating CSS (${id})`, async () => {
+      const generator = await makeGen();
+      const source = String.raw`const classes = ":css: content:[\"hello\"]@::before";`;
+      const { out } = await run(source, undefined, { generator, tokens: new Set(), id });
+      const css = (await generator.generate(compiledName(out)!, { preflights: false })).css;
+      expect(css).toContain('::before{content:"hello";}');
+    });
+  }
+
+  it("decodes JS escapes exactly once while retaining intentional CSS escapes", async () => {
+    const { out, generator } = await run(String.raw`const classes = ":css: content:['\\2192']@::before content:['\u2192']@::after p:\x34";`);
+    const css = (await generator.generate(compiledName(out)!, { preflights: false })).css;
+    expect(css).toContain(String.raw`::before{content:'\2192';}`);
+    expect(css).toContain("::after{content:'→';}");
+    expect(css).toContain("padding:calc(var(--spacing) * 4)");
+  });
+
+  it("keeps CSS escapes in JSX attributes, including after an expression prop", async () => {
+    for (const expression of ["{ fn: () => 1 }", '/* } " */ 1', '/}/.test("}")', "6 / 2", "// }\n1"]) {
+      const { out, generator } = await run(`<div data-value={${expression}} className=":css: content:['\\2192']@::before" />`);
+      const css = (await generator.generate(compiledName(out)!, { preflights: false })).css;
+      expect(css).toContain(String.raw`::before{content:'\2192';}`);
+    }
+  });
+
+  it("decodes JS expressions inside JSX attributes", async () => {
+    const { out, generator } = await run(String.raw`<div className={":css: content:[\"hello\"]@::before"} />`);
+    expect((await generator.generate(compiledName(out)!, { preflights: false })).css).toContain('content:"hello"');
+  });
+
+  it("decodes a JS assignment after a leading JSX fragment", async () => {
+    const { out, generator } = await run(String.raw`<></>; const classes = ":css: content:[\"hello\"]@::before";`);
+    expect(out).toBe(`<></>; const classes = "${compiledName(out)}";`);
+    expect((await generator.generate(compiledName(out)!, { preflights: false })).css).toContain('::before{content:"hello";}');
+  });
+
+  it("keeps HTML attribute escapes but decodes script contents", async () => {
+    const generator = await makeGen();
+    const { out } = await run(String.raw`<div class=":css: content:['\2192']@::before"></div><script>const s = ":css: content:[\"hello\"]@::before";</script>`, undefined, { generator, tokens: new Set(), id: "index.html" });
+    const names = [...out.matchAll(/css-[\w-]+/g)].map((match) => match[0]);
+    const css = (await generator.generate(names, { preflights: false })).css;
+    expect(css).toContain(String.raw`content:'\2192'`);
+    expect(css).toContain('content:"hello"');
+  });
+
+  it("retains String.raw CSS escapes", async () => {
+    const source = 'const classes = String.raw`:css: content:["\\2192"]@::before`;';
+    const { out, generator } = await run(source);
+    expect((await generator.generate(compiledName(out)!, { preflights: false })).css).toContain(String.raw`content:"\2192"`);
+  });
+
+  it("re-escapes kept unknown classes into their original JS string", async () => {
+    const { out } = await run(String.raw`":css: p:4 unknown-\"quoted\""`);
+    expect(JSON.parse(out)).toBe(`${compiledName(out)} unknown-"quoted"`);
+  });
+
+  it("keeps dynamic templates and invalid JS escapes unchanged", async () => {
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: literal JavaScript source under test.
+    for (const source of ["const s = `:css: p:4 ${size}`;", "const s = String.raw`:css: p:4 ${size}`;", String.raw`const s = ":css: p:4 bad-\uZZZZ";`]) {
+      const { out, tokens } = await run(source, { keepUnknown: false });
+      expect(out).toBe(source);
+      expect(tokens.size).toBe(0);
+    }
   });
 });

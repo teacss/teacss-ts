@@ -177,7 +177,18 @@ describe("TeaCSS skill", () => {
   it("documents source-transform and low-level integration boundaries", () => {
     const syntax = read(join(referencesDir, "syntax.md"));
     const integrationAuthors = read(join(referencesDir, "integration-authors.md"));
-    const requiredSyntax = ["Vite | transforms loaded source modules", "Astro | supported through its Vite integration", "CLI | transforms scanned input", "Rsbuild | unsupported", "Bun Build | unsupported", "PostCSS | unsupported", "`@screen lt-md`", "`--rewrite`"];
+    const requiredSyntax = [
+      "Vite (including Astro) transforms loaded modules",
+      "CLI transforms scanned input",
+      "Rsbuild, Bun Build and PostCSS do not support",
+      "`:css:`; use ordinary classes there",
+      "Static JS strings decode escapes once",
+      "JSX/HTML attributes and `String.raw`",
+      "preserve CSS escapes",
+      "Dynamic templates stay unchanged",
+      "`@screen lt-md`",
+      "`--rewrite`",
+    ];
     const requiredLowLevel = [
       "await resolveApplyTokens",
       "missingApplyTokens(resolved)",

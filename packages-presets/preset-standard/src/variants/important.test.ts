@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createGenerator } from "@teacss/core";
+import { assertRule } from "../../tests/testers";
 import { presetStandard } from "../index";
 
 async function css(input: string) {
@@ -8,6 +9,18 @@ async function css(input: string) {
 }
 
 describe("!important utility suffix", () => {
+  assertRule('content:["!important"]!@::before', String.raw`.content\:\[\"\!important\"\]\!\@\:\:before::before{content:"!important" !important;}`);
+  assertRule('content:[var(--content,"!important")]!@::before', String.raw`.content\:\[var\(--content\,\"\!important\"\)\]\!\@\:\:before::before{content:var(--content,"!important") !important;}`);
+  assertRule('font-family:["!important"]!', String.raw`.font-family\:\[\"\!important\"\]\!{font-family:"!important" !important;}`);
+  assertRule(String.raw`$literal:[\!important]!`, String.raw`.\$literal\:\[\\\!important\]\!{--literal:\!important !important;}`);
+
+  test("preserves existing top-level priorities, including CSS trivia and identifier escapes", async () => {
+    for (const value of ["red !important", "red !IMPORTANT", "red ! /*before*/ important /*after*/", String.raw`red !\69mportant`]) {
+      const gen = await createGenerator({ presets: [presetStandard()], rules: [["custom:priority", { color: value }]] });
+      expect((await gen.generate(["custom:priority!"], { preflights: false, minify: true })).css).toEqual(`.custom\\:priority\\!{color:${value};}`);
+    }
+  });
+
   test("scale value: p:4! → padding !important", async () => {
     expect(await css("p:4!")).toBe(".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   });

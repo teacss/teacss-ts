@@ -1,4 +1,4 @@
-import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
+import { type CSSValueInput, parseClassToken, type Rule, type RuleContext } from "@teacss/core";
 import { defineProperty, getOwn, h, notLastChildSelector } from "@teacss/rule-helpers";
 import { cssLengthPercentageRe, cssNumberRe, inferNumericFunction, isNonnegativeCssLengthPercentageValue, normalizedCssIdentifier, splitTopLevelWhitespace } from "@teacss/rule-helpers/css-value-syntax";
 import { resolveNumber } from "@teacss/rule-helpers/value-resolvers";
@@ -24,9 +24,21 @@ function isSpaceLengthPercentage(value: string): boolean {
   return type === "length" || type === "percentage" || type === "length-percentage" || type === "unknown";
 }
 
-function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleContext<Theme>) {
+function spaceDeclaration(ctx: RuleContext<Theme>, declaration: Record<string, string>): CSSValueInput {
+  const leaf = ctx.variantMatch[0];
+  const conditions = parseClassToken(leaf).conditions.length + (leaf === ctx.rawSelector ? 0 : parseClassToken(ctx.rawSelector).conditions.length);
+  return {
+    // Expand owned children after shortcut outer conditions, keeping conditions
+    // on the container and inside :where(). Order them after their defaults.
+    [ctx.symbols.variants]: (handlers) => [...handlers, { selector: notLastChildSelector, order: 1 }],
+    [ctx.symbols.sort]: conditions,
+    ...declaration,
+  };
+}
+
+function* handlerSpace([, direction, size]: string[], ctx: RuleContext<Theme>) {
+  const { theme } = ctx;
   const { directions, reverseProperty } = spaceDirectionMap[direction as SpaceAxis];
-  const selector = notLastChildSelector;
 
   // Negative named scale key (`space-x:-1x` → `calc(var(--spacing-1x) * -1)`);
   // numeric negatives (`-4`, `-0.5`) are handled by the `.spacing` resolver below.
@@ -51,17 +63,16 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
   }
   if (value == null) return;
 
-  yield {
-    [symbols.selector]: selector,
+  yield spaceDeclaration(ctx, {
     [reverseProperty]: "0",
     ...Object.fromEntries(directions.map((item, index): [string, string] => [`margin${item}`, ` calc(${value} * ${index === 0 ? `var(${reverseProperty})` : `calc(1 - var(${reverseProperty}))`})`])),
-  };
+  });
   yield defineProperty(reverseProperty, { initialValue: 0 });
 }
 
-function* handlerSpaceReverse([, direction]: string[], { symbols }: RuleContext<Theme>) {
+function* handlerSpaceReverse([, direction]: string[], ctx: RuleContext<Theme>) {
   const { reverseProperty } = spaceDirectionMap[direction as SpaceAxis];
-  yield { [symbols.selector]: notLastChildSelector, [reverseProperty]: "1" };
+  yield spaceDeclaration(ctx, { [reverseProperty]: "1" });
   yield defineProperty(reverseProperty, { initialValue: 0 });
 }
 

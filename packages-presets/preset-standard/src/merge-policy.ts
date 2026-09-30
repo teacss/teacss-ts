@@ -302,7 +302,8 @@ const columnAtoms = ["column-width", "column-count", "column-height", "column-wr
 const overflowAtoms = axisPropertyAtoms("overflow", ["x", "y", "block", "inline"]);
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
-const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-composition", "animation-timeline", "animation-range-start", "animation-range-end"];
+// The native animation shorthand leaves animation-composition unchanged.
+const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state", "animation-timeline", "animation-range-start", "animation-range-end"];
 const positionTryAtoms = ["position-try-order", "position-try-fallbacks"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];

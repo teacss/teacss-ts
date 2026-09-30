@@ -13,13 +13,15 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import { getOwn, isCssIdentifier } from "@teacss/rule-helpers";
+import { getOwn, h } from "@teacss/rule-helpers";
 import { findFirstTopLevelDelimiter } from "@teacss/rule-helpers/css-syntax";
-import { isCssLengthValue } from "@teacss/rule-helpers/css-value-syntax";
+import { isCssLengthValue, normalizedCssIdentifier } from "@teacss/rule-helpers/css-value-syntax";
 import { decodeConditionBracket } from "./bracket-value";
 import { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
 
 export { type ContainerMap, DEFAULT_CONTAINERS } from "./vocabulary";
+
+const reservedContainerNames = new Set(["none", "and", "or", "not"]);
 
 /** Build an `@container [name] (feature: value)` parent. */
 function atContainer(name: string, feature: "min-width" | "max-width", value: string): string {
@@ -40,7 +42,7 @@ export function createContainerConditionResolver(containers: ContainerMap = DEFA
     if (slash !== -1) {
       name = rest.slice(slash + 1);
       rest = rest.slice(0, slash);
-      if (!isCssIdentifier(name)) return undefined;
+      if (h.customIdent(name) == null || reservedContainerNames.has(normalizedCssIdentifier(name))) return undefined;
     }
 
     // arbitrary: container-min-[475px] / container-max-[475px]
