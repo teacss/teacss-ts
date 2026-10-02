@@ -116,7 +116,7 @@ Structured records such as `--animation-*` report an unknown namespace.
 Declare keyframes in CSS.
 
 Mode blocks are color-only; non-color declarations silently emit nothing.
-`data-css-scheme="dark"` selects dark variables and `@dark` conditions.
+`data-css-appearance="dark"` selects dark variables and `@dark` conditions.
 `@os-dark` follows the operating-system preference independently.
 
 ### Global role palettes and color scheme
@@ -143,7 +143,7 @@ not reference roles, directly or transitively, including modes and fallbacks.
 Programmatic consumers use `resolveEntryConfig()`; no public candidate array exists.
 
 ```html
-<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+<html data-css-primary="blue" data-css-neutral="slate" data-css-appearance="dark">
   <body><p class="text-color:primary-900">Global blue / slate / dark</p></body>
 </html>
 ```
@@ -155,7 +155,7 @@ Registered choices switch without regeneration.
 
 `@dark`/`@light` test html for every target. Neither matches without valid explicit
 mode; `defaultMode` names the base table. `modeSelectors: { dark: ".night", light:
-".day" }` adds html aliases; none are implicit. Canonical `data-css-scheme` wins
+".day" }` adds html aliases; none are implicit. Canonical `data-css-appearance` wins
 even when invalid; conflicting aliases activate neither condition. Mode names
 preserve case, spaces and punctuation; empty names, NUL and unpaired surrogates
 are invalid. OS conditions are independent.

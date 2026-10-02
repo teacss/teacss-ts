@@ -29,14 +29,14 @@ export function validateContextNames(theme: Theme): void {
   if (Object.hasOwn(theme, "themes")) throw new TypeError("Theme.themes was removed; use CSS role candidate lists and data-css-<role> on html");
 }
 
-const attr = (name: ColorRole | "scheme", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
+const attr = (name: ColorRole | "appearance", value: string) => `[data-css-${name}=${cssContextString(value)}]`;
 
-/** Aliases select the html element itself and never override a present scheme. */
+/** Aliases select the html element itself and never override a present appearance. */
 export function rootModeSelector(mode: string, selectors?: ModeSelectors): string {
   const alias = mode === "dark" || mode === "light" ? getOwn(selectors, mode) : undefined;
-  if (!alias) return `html${attr("scheme", mode)}`;
+  if (!alias) return `html${attr("appearance", mode)}`;
   const other = getOwn(selectors, mode === "dark" ? "light" : "dark");
-  return `html:is(${attr("scheme", mode)},:not([data-css-scheme]):is(${alias})${other ? `:not(${other})` : ""})`;
+  return `html:is(${attr("appearance", mode)},:not([data-css-appearance]):is(${alias})${other ? `:not(${other})` : ""})`;
 }
 
 export function rootRoleSelector(role: ColorRole, palette: string): string {

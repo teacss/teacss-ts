@@ -1607,7 +1607,7 @@ it("ships on-demand @apply dependencies in CSS modules and removes them after re
 it("keeps on-demand @apply theme dependencies global inside CSS Modules", async () => {
   const projectRoot = configTempDir("production-apply-css-modules-");
   const outputDir = join(projectRoot, "dist");
-  writeFileSync(join(projectRoot, "index.html"), '<html data-css-scheme="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
+  writeFileSync(join(projectRoot, "index.html"), '<html data-css-appearance="dark"><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>');
   writeFileSync(join(projectRoot, "main.js"), 'import "virtual:teacss.css"; import styles from "./styles.module.css"; document.getElementById("app").className = styles.panel; console.log(styles);');
   writeFileSync(join(projectRoot, "styles.module.css"), ".panel { @apply bg-color:$color-ring; }.conditioned { @apply opacity:50@dark; }.grouped { @apply opacity:50@group-hover; }.peered { @apply opacity:50@peer-checked; }");
   const { config } = await resolveEntryConfig('@presets "standard"; @primary "green";', import.meta.dir);
@@ -1647,7 +1647,7 @@ it("keeps on-demand @apply theme dependencies global inside CSS Modules", async 
   expect(panel === "panel").toEqual(false);
   expect(css.includes(`.${panel}`)).toEqual(true);
   expect(css.includes("var(--color-ring)")).toEqual(true);
-  expect(css.includes('[data-css-scheme="dark"]')).toEqual(true);
+  expect(css.includes('[data-css-appearance="dark"]')).toEqual(true);
   expect(css.includes(".night")).toEqual(true);
   expect(css.includes(".day")).toEqual(true);
   expect(/--color-primary-500:\s*blue/.test(css)).toEqual(true);
@@ -1696,7 +1696,7 @@ it("preserves root language selectors and local apply hosts through LightningCSS
   expect(css).toContain(":is(:where(html:root)[lang=zh-cn i],:where(html:root)[lang=zh-cn i] *)");
   expect(css).toContain(":not(:is(:where(html:root)[lang=zh-hans i],:where(html:root)[lang=zh-hans i] *))");
   expect(css).not.toContain("@scope");
-  expect(css).toContain("html[data-css-scheme=dark]");
+  expect(css).toContain("html[data-css-appearance=dark]");
   expect(css).toContain("var(--spacing)");
   expect(css).not.toContain("@apply");
   expect(css).not.toContain(":global(");

@@ -30,7 +30,7 @@ function checkContrast() {
   for (const role of ["success", "warning", "failure", "general", "focused"]) pairs.push([`${role}-950`, `${role}-150`, 4.5]);
   for (const background of ["neutral-100", "neutral-150"]) pairs.push(["focused-900", background, 3]);
   const results = ["light", "dark"].flatMap((mode) => {
-    document.documentElement.setAttribute("data-css-scheme", mode);
+    document.documentElement.setAttribute("data-css-appearance", mode);
     return pairs.map(([foreground, background, minimum]) => {
       const a = luminance(foreground);
       const b = luminance(background);

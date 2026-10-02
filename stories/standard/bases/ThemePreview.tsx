@@ -44,7 +44,7 @@ function ThemeFrame({ mode, selected, children, rootClassName = "", width }: { m
   }, [frame, document]);
   useEffect(() => {
     if (!document) return;
-    document.documentElement.setAttribute("data-css-scheme", mode);
+    document.documentElement.setAttribute("data-css-appearance", mode);
     document.documentElement.className = rootClassName;
     for (const role of COLOR_ROLES) document.documentElement.setAttribute(`data-css-${role}`, selected[role]);
   }, [document, mode, selected, rootClassName]);

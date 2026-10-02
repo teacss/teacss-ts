@@ -129,21 +129,21 @@ describe("writing-direction conditions", () => {
 describe("media and environment conditions", () => {
   test("@dark / @light test html state on the final target", () => {
     const dark = build("x@dark", ".x");
-    expect(dark.selector).toBe('.x:is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *)');
+    expect(dark.selector).toBe('.x:is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *)');
     expect(dark.parents).toEqual([]);
     const light = build("x@light", ".x");
-    expect(light.selector).toBe('.x:is(:root:where(html[data-css-scheme="light"]),:where(html[data-css-scheme="light"]) *)');
+    expect(light.selector).toBe('.x:is(:root:where(html[data-css-appearance="light"]),:where(html[data-css-appearance="light"]) *)');
     expect(light.parents).toEqual([]);
   });
 
   test("@dark retains canonical attributes alongside a configured root alias", () => {
     const dark = build("x@dark", ".x", { modeSelectors: { dark: ".night" } });
-    expect(dark.selector).toBe('.x:is(:root:where(html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.night))),:where(html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.night))) *)');
+    expect(dark.selector).toBe('.x:is(:root:where(html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.night))),:where(html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.night))) *)');
     expect(dark.parents).toEqual([]);
   });
 
   test("root conditions remain outside arbitrary selector wrappers in either order", () => {
-    const expected = 'div:not(.x):is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *)';
+    const expected = 'div:not(.x):is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *)';
     expect(build("x@dark@[div:not(&)]", ".x").selector).toBe(expected);
     expect(build("x@[div:not(&)]@dark", ".x").selector).toBe(expected);
     expect(build("x@dark@[div:not(&)]@::before", ".x").selector).toBe(`${expected}::before`);

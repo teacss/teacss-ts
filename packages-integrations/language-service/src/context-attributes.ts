@@ -38,7 +38,7 @@ function valueEnd(code: string, start: number): number {
 /** DOM context values are not class usages, including strings in JSX bindings. */
 export function getContextAttributeRanges(code: string): [number, number][] {
   const ranges: [number, number][] = [];
-  const attributes = /(?:^|\s)((?::|v-bind:)?(?:data-css-(?:primary|neutral|success|warning|failure|general|focused|scheme|group|peer)|lang))\s*=\s*/gi;
+  const attributes = /(?:^|\s)((?::|v-bind:)?(?:data-css-(?:primary|neutral|success|warning|failure|general|focused|appearance|group|peer)|lang))\s*=\s*/gi;
   for (let match = attributes.exec(code); match; match = attributes.exec(code)) {
     const start = match.index + match[0].length;
     // Confirm markup context: a spelling inside a class selector or an ordinary

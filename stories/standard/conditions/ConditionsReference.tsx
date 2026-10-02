@@ -125,8 +125,8 @@ const directionRows = entriesToRows(
   "prefix",
 );
 const modeRows: Row[] = [
-  { token: "@dark", out: 'html[data-css-scheme="dark"]', effect: "target", note: "html and descendant targets; OS preference via @os-dark" },
-  { token: "@light", out: 'html[data-css-scheme="light"]', effect: "target", note: "html and descendant targets; configured aliases also match html" },
+  { token: "@dark", out: 'html[data-css-appearance="dark"]', effect: "target", note: "html and descendant targets; OS preference via @os-dark" },
+  { token: "@light", out: 'html[data-css-appearance="light"]', effect: "target", note: "html and descendant targets; configured aliases also match html" },
 ];
 const mediaRows = entriesToRows(
   MEDIA_FEATURES,

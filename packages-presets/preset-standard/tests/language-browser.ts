@@ -60,7 +60,7 @@ const markup = `<main>
   <p id="module" class="MODULE_CLASS">CSS Module</p>
   <div data-css-group="card" data-active><p id="group-a" class="opacity:20@lang-zh@group-data-active/card">Group</p><p id="group-b" class="opacity:20@group-data-active/card@lang-zh">Reordered group</p></div>
   <input id="peer-input" type="checkbox" checked data-css-peer="choice"><p id="peer-a" class="opacity:20@lang-zh@peer-checked/choice">Peer</p><p id="peer-b" class="opacity:20@peer-checked/choice@lang-zh">Reordered peer</p>
-  <section id="region" lang="en" data-css-primary="forest" data-css-scheme="dark">
+  <section id="region" lang="en" data-css-primary="forest" data-css-appearance="dark">
     <p id="mode-a" class="opacity:20@lang-zh@dark">Language then mode</p>
     <p id="mode-b" class="opacity:20@dark@lang-zh">Mode then language</p>
     <p id="mode-no" class="opacity:20@light@lang-zh">Wrong mode</p>
@@ -122,9 +122,9 @@ function checkBrowser(variables: boolean, languages: readonly (readonly [string,
   root.lang = "en";
   for (const id of ["inserted", "group-a", "group-b", "peer-a", "peer-b", "mode-a", "mode-b", "mode-plain", "target", "sibling", "shortcut", "apply", "module"]) opacity(id, false, "root switch");
   check("root switch leaves role marker unchanged", element("region").getAttribute("data-css-primary"), "forest");
-  check("root switch leaves mode marker unchanged", element("region").getAttribute("data-css-scheme"), "dark");
+  check("root switch leaves mode marker unchanged", element("region").getAttribute("data-css-appearance"), "dark");
   root.lang = "zh";
-  root.setAttribute("data-css-scheme", "light");
+  root.setAttribute("data-css-appearance", "light");
   opacity("mode-a", false, "mode switch");
   opacity("mode-b", false, "mode switch");
   opacity("mode-no", true, "mode switch");
@@ -172,7 +172,7 @@ for (const [path, preflight, minify, optimized, generationPreflights] of [
   if (optimized) css = transform({ filename: "language.css", code: Buffer.from(css), minify: true }).code.toString();
   pages.set(
     path,
-    `<!doctype html><html lang="zh" data-css-scheme="dark" class="${rootClass}"><meta charset="utf-8"><title>TeaCSS root language assertions</title><style>${css}main{padding:24px}#pseudo::before,#mode-pseudo::before{content:"probe"}:where(#grouped,#hover,#group-hover){outline-style:solid;outline-width:0}#results{white-space:pre-wrap}</style>${body}<script>window.languageResult=(${checkBrowser.toString()})(${!!preflight && generationPreflights},${JSON.stringify(languages)},${JSON.stringify(copyLanguages)});</script></html>`,
+    `<!doctype html><html lang="zh" data-css-appearance="dark" class="${rootClass}"><meta charset="utf-8"><title>TeaCSS root language assertions</title><style>${css}main{padding:24px}#pseudo::before,#mode-pseudo::before{content:"probe"}:where(#grouped,#hover,#group-hover){outline-style:solid;outline-width:0}#results{white-space:pre-wrap}</style>${body}<script>window.languageResult=(${checkBrowser.toString()})(${!!preflight && generationPreflights},${JSON.stringify(languages)},${JSON.stringify(copyLanguages)});</script></html>`,
   );
 }
 const server = Bun.serve({

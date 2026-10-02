@@ -1,7 +1,9 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-Workspace packages are versioned at 0.6.3; npm publication is separate. Current usage belongs in the
+Workspace packages are versioned at 0.6.4; npm publication is separate. The
+[0.6.3 to 0.6.4 migration](../guides/upgrading-to-0-6.md#从-063-升级到-064)
+covers the appearance attribute rename. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
 ## 0.6.3 — completed

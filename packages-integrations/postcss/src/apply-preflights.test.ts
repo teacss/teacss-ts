@@ -71,7 +71,7 @@ it("keeps on-demand dark modes and role bindings global in CSS Modules", async (
   const css = await transform(".panel{@apply bg-color:$color-ring;}", "styles.module.css?direct#id");
   expect(css.startsWith(".panel{background-color:var(--color-ring);}")).toEqual(true);
   expect(css.includes(":global(:where(html))")).toEqual(true);
-  expect(css.includes('[data-css-scheme="dark"]')).toEqual(true);
+  expect(css.includes('[data-css-appearance="dark"]')).toEqual(true);
   expect(css.includes('[data-css-primary="green"]')).toEqual(true);
   expect(css).not.toContain("@scope");
   expect(css.includes("--color-primary-500:var(--color-green-500)")).toEqual(true);
@@ -128,7 +128,7 @@ it("uses the reloaded CSS entry theme for apply dependencies", async () => {
 it("keeps mode aliases global around a local conditioned CSS Module rule", async () => {
   const transform = processor({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })], content: { filesystem: [] } });
   const css = await transform(".panel{@apply p:4@dark;}", "panel.module.css");
-  expect(css).toContain('.panel:global(:is(:root:where(html:is([data-css-scheme="dark"]');
+  expect(css).toContain('.panel:global(:is(:root:where(html:is([data-css-appearance="dark"]');
   expect(css).toContain(":is(.night):not(.day)");
   expect(css).toContain("{padding:calc(var(--spacing)*4)}");
   expect(css).not.toContain(":global(.panel)");

@@ -21,24 +21,26 @@ describe("color mode preflights", () => {
     expect(light.body).toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
   });
 
-  test("data-css-scheme dark selects the dark palette mapping", async () => {
+  test("data-css-appearance dark selects the dark palette mapping", async () => {
     const css = await preflightCss();
-    const dark = themeRegion(css, 'html[data-css-scheme="dark"]');
+    const dark = themeRegion(css, 'html[data-css-appearance="dark"]');
     expect(dark.body).toContain("--color-slate-100:oklch(0.179 0.004 285.992)");
     expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(dark.body).not.toContain("--color-slate-950:oklch(24.1% 0.01 249.517)");
+    expect(css).not.toContain("data-css-scheme");
   });
 
-  test("a custom dark alias supplements canonical data-css-scheme markers", async () => {
+  test("a custom dark alias supplements canonical data-css-appearance markers", async () => {
     const css = await preflightCss(undefined, { modeSelectors: { dark: ".night" } });
-    const dark = themeRegion(css, 'html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.night))');
+    const dark = themeRegion(css, 'html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.night))');
     expect(dark.body).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(css).not.toContain(".dark");
+    expect(css).not.toContain("data-css-scheme");
   });
 
-  test("a non-dark/light mode uses its literal data-css-scheme value", async () => {
+  test("a non-dark/light mode uses its literal data-css-appearance value", async () => {
     const css = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } });
-    expect(themeRegion(css, 'html[data-css-scheme="spring"]').body).toContain("--color-slate-500:#0f0;");
+    expect(themeRegion(css, 'html[data-css-appearance="spring"]').body).toContain("--color-slate-500:#0f0;");
   });
 
   test("mode attribute values preserve punctuation, spaces, and escaped backslashes", async () => {
@@ -49,9 +51,9 @@ describe("color mode preflights", () => {
         "back\\slash": { colors: { slate: { "500": "#00f" } } },
       },
     });
-    expect(themeRegion(css, 'html[data-css-scheme="high:contrast"]').body).toContain("--color-slate-500:#f00;");
-    expect(themeRegion(css, 'html[data-css-scheme="space mode"]').body).toContain("--color-slate-500:#0f0;");
-    expect(themeRegion(css, String.raw`html[data-css-scheme="back\\slash"]`).body).toContain("--color-slate-500:#00f;");
+    expect(themeRegion(css, 'html[data-css-appearance="high:contrast"]').body).toContain("--color-slate-500:#f00;");
+    expect(themeRegion(css, 'html[data-css-appearance="space mode"]').body).toContain("--color-slate-500:#0f0;");
+    expect(themeRegion(css, String.raw`html[data-css-appearance="back\\slash"]`).body).toContain("--color-slate-500:#00f;");
   });
 
   test("mode semanticColors are included in the mode differences", async () => {
@@ -69,7 +71,7 @@ describe("color mode preflights", () => {
         },
       },
     });
-    const dark = themeRegion(css, 'html[data-css-scheme="dark"]').body;
+    const dark = themeRegion(css, 'html[data-css-appearance="dark"]').body;
     expect(dark).toContain("--color-background:var(--color-gray-950)");
     expect(dark).toContain("--color-border:var(--color-gray-700)");
   });

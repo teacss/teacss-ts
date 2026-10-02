@@ -47,8 +47,8 @@ function checkRoles(roles: readonly string[], official: boolean) {
   matches("role-focused", "gray-900");
   element("outer").setAttribute("data-css-primary", "blue");
   matches("plain", "red-900");
-  root.setAttribute("data-css-scheme", "dark");
-  check("root scheme mutation reaches every descendant", style("nested").opacity, "0.2");
+  root.setAttribute("data-css-appearance", "dark");
+  check("root appearance mutation reaches every descendant", style("nested").opacity, "0.2");
   matches("nested", "red-900");
   element("nested").removeAttribute("data-css-neutral");
   matches("nested", "red-900");
@@ -110,7 +110,7 @@ export async function rolePalettePages(): Promise<Map<string, string>> {
           outputToCssLayers: layers,
         });
         const markup = `<body><p id="root" class="${probe}">Root</p><p id="point" class="point ${probe}">Point</p>
-      <section id="outer" data-css-primary="red" data-css-scheme="dark" class="${probe}"><p id="plain" class="${probe}">Plain</p><p id="legacy" data-css-theme="old" class="${probe}">Retired marker</p>
+      <section id="outer" data-css-primary="red" data-css-appearance="dark" class="${probe}"><p id="plain" class="${probe}">Plain</p><p id="legacy" data-css-theme="old" class="${probe}">Retired marker</p>
       <div id="nested" data-css-neutral="slate" class="${probe}">Global selection</div><p id="empty" data-css-primary class="${probe}">Default</p><p id="unknown" data-css-primary="missing" class="${probe}">Unknown</p><p id="unconfigured" data-css-primary="yellow" class="${probe}">Undeclared</p><p id="explicit" data-css-primary="gold" class="${probe}">Original gold</p></section>
       ${COLOR_ROLES.map((role) => `<p id="role-${role}" data-css-${role}="blue" class="text-color:${role}-900">${role}</p>`).join("")}
       <section ${COLOR_ROLES.map((role) => `data-css-${role}="${role === "general" ? "cyan" : "red"}"`).join(" ")}>${COLOR_ROLES.map((role) => `<p id="all-${role}" class="text-color:${role}-900">${role}</p>`).join("")}</section>
@@ -120,7 +120,7 @@ export async function rolePalettePages(): Promise<Map<string, string>> {
           const output = optimized ? transform({ filename: "roles.css", code: Buffer.from(css), minify: true }).code.toString() : css;
           pages.set(
             `/roles-${official ? "official" : "standard"}-${preflight}${layers ? "-layers" : ""}${optimized ? "-optimized" : ""}`,
-            `<!doctype html><html data-css-primary="blue" data-css-neutral="gray" data-css-scheme="light"><meta charset="utf-8"><style>${output}</style>${markup}<script>window.regionResult=(${checkRoles.toString()})(${JSON.stringify(COLOR_ROLES)},${official})</script></html>`,
+            `<!doctype html><html data-css-primary="blue" data-css-neutral="gray" data-css-appearance="light"><meta charset="utf-8"><style>${output}</style>${markup}<script>window.regionResult=(${checkRoles.toString()})(${JSON.stringify(COLOR_ROLES)},${official})</script></html>`,
           );
         }
       }
@@ -142,7 +142,7 @@ function checkFocusedDefaults(configured: boolean) {
     reference.remove();
   };
   for (const mode of ["light", "dark"]) {
-    root.setAttribute("data-css-scheme", mode);
+    root.setAttribute("data-css-appearance", mode);
     root.setAttribute("data-css-neutral", "slate");
     root.removeAttribute("data-css-focused");
     const local = element("local");

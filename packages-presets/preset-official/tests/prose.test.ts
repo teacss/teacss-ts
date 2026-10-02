@@ -92,7 +92,7 @@ it("preserves subject states and applies the global scheme to prose", async () =
   const darkProse = dark.getLayer(LAYER_SHORTCUTS) ?? "";
   expect(hover.css.includes(`:where(.prose\\@hover:hover p)${exclusion}`)).toEqual(true);
   expect(darkProse).not.toContain("@scope");
-  expect(darkProse.includes(`:where(.prose\\@dark:is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *) p)${exclusion}`)).toEqual(true);
+  expect(darkProse.includes(`:where(.prose\\@dark:is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *) p)${exclusion}`)).toEqual(true);
   expect(media.css.startsWith("@media (min-width: 1024px){")).toEqual(true);
   expect(media.css.includes(`:where(.prose-hans\\@md p)${exclusion}`)).toEqual(true);
 });

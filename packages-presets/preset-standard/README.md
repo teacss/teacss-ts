@@ -139,12 +139,12 @@ has no public Theme field; programmatic consumers load the CSS entry with
 `resolveEntryConfig()`.
 
 ```html
-<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+<html data-css-primary="blue" data-css-neutral="slate" data-css-appearance="dark">
   <body><p class="text-color:primary-900">Global blue / slate / dark</p></body>
 </html>
 ```
 
-Only html role attributes, `data-css-scheme` and configured mode aliases select
+Only html role attributes, `data-css-appearance` and configured mode aliases select
 colors. Descendants inherit; the same markers on descendants have no effect.
 Missing, empty, unknown or undeclared role values use configured defaults.
 Focused defaults to final global neutral while preserving explicit default
@@ -155,7 +155,7 @@ Changing root attributes switches registered candidates without regenerating CSS
 Without a valid explicit mode, neither condition activates, even when `defaultMode` is
 dark; `defaultMode` names the base table. OS conditions remain independent media
 queries. `modeSelectors: { dark: ".night", light: ".day" }` adds optional aliases
-on html. Canonical `data-css-scheme` wins even when empty/invalid; conflicting
+on html. Canonical `data-css-appearance` wins even when empty/invalid; conflicting
 aliases select neither mode. Aliases are never implicit. Mode names preserve
 case, spaces and punctuation; empty names, NUL and unpaired surrogates are invalid.
 

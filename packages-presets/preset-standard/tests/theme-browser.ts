@@ -13,22 +13,22 @@ import { scalingPages } from "./theme-browser-scaling";
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
 const markup = `<main>
   <p id="root" class="${probe}">HTML context</p>
-  <section id="outer" data-css-primary="green" data-css-scheme="light" class="${probe}" style="--radius-md:9px">
+  <section id="outer" data-css-primary="green" data-css-appearance="light" class="${probe}" style="--radius-md:9px">
     <p id="plain" class="${probe}">Ordinary descendant</p>
     <p id="point" class="app ${probe}">Explicit declaration point</p>
     <article id="legacy-context" data-theme="red" data-mode="single" class="${probe}"><p id="legacy-child" class="${probe}">Third-party context</p></article>
     <article id="theme" data-css-primary="red" class="${probe}"><p id="theme-child" class="${probe}">Ignored descendant role</p></article>
-    <article id="mode" data-css-scheme="light" class="${probe}">Ignored descendant scheme</article>
-    <article id="both" data-css-primary="red" data-css-scheme="light" class="${probe}"><p id="both-child" class="${probe}">Both ignored</p></article>
+    <article id="mode" data-css-appearance="light" class="${probe}">Ignored descendant appearance</article>
+    <article id="both" data-css-primary="red" data-css-appearance="light" class="${probe}"><p id="both-child" class="${probe}">Both ignored</p></article>
     <p id="neutral-theme" data-css-primary="" class="${probe}">Empty descendant role</p>
-    <p id="neutral-mode" data-css-scheme="" class="${probe}">Empty descendant scheme</p>
+    <p id="neutral-mode" data-css-appearance="" class="${probe}">Empty descendant appearance</p>
     <p id="unknown-theme" data-css-primary="missing" class="${probe}">Unknown descendant role</p>
-    <p id="unknown-mode" data-css-scheme="missing" class="${probe}">Unknown descendant scheme</p>
+    <p id="unknown-mode" data-css-appearance="missing" class="${probe}">Unknown descendant appearance</p>
     <p id="alias" class="night ${probe}">Ignored descendant alias</p>
     <p id="ambiguous" class="night day ${probe}">Ignored descendant aliases</p>
-    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-css-scheme="light">Child target</span></div>
-    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-css-scheme="light">Sibling target</span>
-    <p id="pseudo" data-css-scheme="light" class="opacity:20@dark@::before">Pseudo host</p>
+    <div class="bg-color:[rgb(7_8_9)]@dark@>span"><span id="target" data-css-appearance="light">Child target</span></div>
+    <div class="bg-color:[rgb(9_8_7)]@dark@+span"></div><span id="sibling" data-css-appearance="light">Sibling target</span>
+    <p id="pseudo" data-css-appearance="light" class="opacity:20@dark@::before">Pseudo host</p>
     <p id="repeat" class="opacity:20@dark@dark">Repeated mode</p>
     <p id="contradictory" class="opacity:10@dark@light">Contradictory modes</p>
   </section>
@@ -47,7 +47,7 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   const check = (name: string, actual: unknown, expected: unknown) => results.push({ name, passed: actual === expected, actual, expected });
   const pair = (id: string, color: string, opacity: string) => {
     if (variables) check(`${id}: global color`, style(id).color, color);
-    check(`${id}: global scheme`, style(id).opacity, opacity);
+    check(`${id}: global appearance`, style(id).opacity, opacity);
   };
   for (const id of ["root", "outer", "plain", "point", "legacy-context", "legacy-child", "theme", "theme-child", "mode", "both", "both-child", "neutral-theme", "neutral-mode", "unknown-theme", "unknown-mode", "alias", "ambiguous"]) pair(id, "rgb(0, 255, 255)", "0.2");
   if (variables) {
@@ -74,7 +74,7 @@ function checkBrowser(aliases: boolean, variables: boolean) {
     check(`${name}: removing TeaCSS attribute restores`, style(id).opacity, "1");
   }
   for (const value of ["dark", "", "light", "missing"]) {
-    element("outer").setAttribute("data-css-scheme", value);
+    element("outer").setAttribute("data-css-appearance", value);
     element("outer").setAttribute("data-css-primary", value === "dark" ? "red" : "");
     element("outer").classList.toggle("night");
     pair("plain", "rgb(0, 255, 255)", "0.2");
@@ -84,19 +84,31 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   pair("point", "rgb(0, 255, 255)", "0.2");
   element("outer").append(element("point"));
   pair("point", "rgb(0, 255, 255)", "0.2");
-  root.setAttribute("data-css-scheme", "light");
+  root.setAttribute("data-css-appearance", "light");
   pair("theme-child", "rgb(0, 0, 255)", "0.8");
   check("child condition stops with root light", style("target").backgroundColor, "rgba(0, 0, 0, 0)");
   check("pseudo condition stops with root light", style("pseudo", "::before").opacity, "1");
   root.setAttribute("data-css-primary", "green");
   pair("mode", "rgb(0, 128, 0)", "0.8");
-  root.setAttribute("data-css-scheme", "dark");
+  root.setAttribute("data-css-appearance", "dark");
   pair("point", "rgb(255, 192, 203)", "0.2");
   root.setAttribute("data-css-primary", "blue");
-  root.removeAttribute("data-css-scheme");
+  root.removeAttribute("data-css-appearance");
+  for (const retired of ["dark", "light", "", "unknown"]) {
+    root.setAttribute("data-css-scheme", retired);
+    check(`retired scheme ${JSON.stringify(retired)} does not activate conditions`, style("root").opacity, "1");
+    if (variables) check(`retired scheme ${JSON.stringify(retired)} does not select a palette`, style("root").color, "rgb(0, 0, 255)");
+  }
   root.setAttribute("data-css-mode", "dark");
   pair("root", "rgb(0, 0, 255)", "1");
   if (aliases) {
+    root.classList.add("night");
+    for (const retired of ["dark", "light", "", "unknown"]) {
+      root.setAttribute("data-css-scheme", retired);
+      check(`retired scheme ${JSON.stringify(retired)} does not suppress a dark alias`, style("root").opacity, "0.2");
+      if (variables) check(`retired scheme ${JSON.stringify(retired)} does not suppress an aliased palette`, style("root").color, "rgb(0, 255, 255)");
+    }
+    root.classList.remove("night");
     root.classList.add("day");
     pair("theme-child", "rgb(0, 0, 255)", "0.8");
     root.classList.add("night");
@@ -104,12 +116,12 @@ function checkBrowser(aliases: boolean, variables: boolean) {
     root.classList.remove("day");
     pair("theme-child", "rgb(0, 255, 255)", "0.2");
     for (const invalid of ["", "unknown"]) {
-      root.setAttribute("data-css-scheme", invalid);
+      root.setAttribute("data-css-appearance", invalid);
       pair("point", "rgb(0, 0, 255)", "1");
     }
-    root.setAttribute("data-css-scheme", "light");
+    root.setAttribute("data-css-appearance", "light");
     pair("root", "rgb(0, 0, 255)", "0.8");
-    root.removeAttribute("data-css-scheme");
+    root.removeAttribute("data-css-appearance");
     pair("root", "rgb(0, 255, 255)", "0.2");
     root.classList.remove("night");
   } else {
@@ -122,11 +134,12 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   root.removeAttribute("data-css-primary");
   pair("root", "rgb(0, 0, 0)", "1");
   root.setAttribute("data-css-primary", "blue");
-  root.setAttribute("data-css-scheme", "dark");
+  root.setAttribute("data-css-appearance", "dark");
   pair("root", "rgb(0, 255, 255)", "0.2");
   root.removeAttribute("data-theme");
   root.removeAttribute("data-mode");
   root.removeAttribute("data-css-mode");
+  root.removeAttribute("data-css-scheme");
   const report = { passed: results.every((result) => result.passed), count: results.length, results };
   element("results").textContent = JSON.stringify(report, null, 2);
   return report;
@@ -166,7 +179,7 @@ for (const [path, preflight, aliases, minify] of [
   const variables = !!preflight && path !== "/generation-no-preflight";
   pages.set(
     path,
-    `<!doctype html><html data-css-primary="blue" data-css-scheme="dark"><meta charset="utf-8"><title>TeaCSS global color assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
+    `<!doctype html><html data-css-primary="blue" data-css-appearance="dark"><meta charset="utf-8"><title>TeaCSS global color assertions</title><style>${css}main{padding:24px}#pseudo::before{content:"probe"}#results{white-space:pre-wrap}</style>${markup}<script>window.regionResult=(${checkBrowser.toString()})(${aliases},${variables});</script></html>`,
   );
 }
 const server = Bun.serve({

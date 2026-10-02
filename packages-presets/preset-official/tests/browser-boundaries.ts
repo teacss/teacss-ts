@@ -86,11 +86,11 @@ const markup = `
   <button id="filter-wrapped-option" class="btn" aria-pressed="false">Direct option</button>
   <button id="filter-wrapped-reset" class="btn filter-reset" type="reset">Clear direct options</button>
 </section>
-<section class="filter" data-filter-mode="multiple" data-css-scheme="dark" aria-label="Multiple filter with independent color mode">
+<section class="filter" data-filter-mode="multiple" data-css-appearance="dark" aria-label="Multiple filter with independent color mode">
   <button class="btn" aria-pressed="true">Selected</button>
   <button id="filter-multiple-option" class="btn" aria-pressed="false">Keep visible</button>
 </section>
-<section class="filter" data-filter-mode="single" data-css-scheme="multiple" aria-label="Single filter ignores color mode value">
+<section class="filter" data-filter-mode="single" data-css-appearance="multiple" aria-label="Single filter ignores color mode value">
   <button class="btn" aria-pressed="true">Selected</button>
   <button id="filter-single-option" class="btn" aria-pressed="false">Collapse alternative</button>
 </section>

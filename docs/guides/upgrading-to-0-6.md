@@ -1,8 +1,25 @@
-# 从 TeaCSS 0.5.2 升级到 0.6.3
+# 从 TeaCSS 0.5.2 升级到 0.6.4
 
-本指南对照 0.5.2 与 0.6.3 已实现的接口。升级包含不兼容变更，完成后需要重新生成 CSS 和应用产物。
+本指南对照 0.5.2 与 0.6.4 已实现的接口。升级包含不兼容变更，完成后需要重新生成 CSS 和应用产物。
 
-先确认所需包的 `0.6.3` 已发布，再执行版本安装。仓库中的版本号不代表 npm 发布状态；发布前验证应使用同一版本构建的本地包。
+先确认所需包的 `0.6.4` 已发布，再执行版本安装。仓库中的版本号不代表 npm 发布状态；发布前验证应使用同一版本构建的本地包。
+
+## 从 0.6.3 升级到 0.6.4
+
+将使用中的 TeaCSS 包统一到 `0.6.4`，同步替换以下名称，再重新生成 CSS 与应用产物：
+
+| 0.6.3 | 0.6.4 |
+| --- | --- |
+| `data-css-scheme` | `data-css-appearance` |
+| `dataset.cssScheme` | `dataset.cssAppearance` |
+
+迁移覆盖 html 标记、SSR、客户端控制代码、属性读写、CSS 选择器和测试。旧属性没有
+内置兼容别名或回退。属性取值、仅在 html 生效的边界及 canonical 属性的优先级保持不变；
+`theme.modes`、`defaultMode`、`modeSelectors`、`@dark` / `@light` 和
+`@os-dark` / `@os-light` 的行为也不变。CSS 的 `color-scheme` 与 `appearance`
+属性无需改名。
+
+已经完成 0.6.3 迁移的项目只需处理本节；以下各节供更早版本升级使用。
 
 ## 升级顺序
 
@@ -16,7 +33,7 @@
 
 ## 1. 依赖与入口
 
-将使用中的 TeaCSS 包统一到 `0.6.3`，保留现有包管理器和锁文件。宿主工具不必一起升级，除非适配器兼容范围要求。Node.js 仍要求 `>=22.12.0`。
+将使用中的 TeaCSS 包统一到 `0.6.4`，保留现有包管理器和锁文件。宿主工具不必一起升级，除非适配器兼容范围要求。Node.js 仍要求 `>=22.12.0`。
 
 | 包 | 放置位置与用途 |
 | --- | --- |
@@ -28,8 +45,8 @@
 以已有 Vite 项目为例，在包发布后执行：
 
 ```sh
-npm install --save-dev --save-exact teacss@0.6.3 @teacss/vite@0.6.3
-npm install --save-exact @teacss/classes@0.6.3
+npm install --save-dev --save-exact teacss@0.6.4 @teacss/vite@0.6.4
+npm install --save-exact @teacss/classes@0.6.4
 ```
 
 项目未使用运行时 Classes 时省略第二条。pnpm、Yarn、Bun 使用对应命令。
@@ -40,7 +57,7 @@ npm install --save-exact @teacss/classes@0.6.3
 // 0.5.2
 import { cn, recipe, omitAttributes, type VariantProps } from "teacss";
 
-// 0.6.3
+// 0.6.4
 import { cn, recipe, omitAttributes, type VariantProps } from "@teacss/classes";
 ```
 
@@ -62,7 +79,7 @@ const badge = recipe({
   compoundVariants: [{ active: true, className: "opacity:80" }],
 });
 
-// 0.6.3
+// 0.6.4
 const badge = recipe({
   defaults: "d:inline-flex p:2",
   variants: { active: { true: "font-weight:7x" } },
@@ -77,7 +94,7 @@ const button = recipe({
 button().root({ className: "p:4" });
 ```
 
-| 位置 | 0.6.3 写法 |
+| 位置 | 0.6.4 写法 |
 | --- | --- |
 | recipe 顶层默认样式 | `defaults`；旧 `className` 不再接受。 |
 | 条件样式、初始条件 | `variants`、`defaultVariants` 不变。 |
@@ -123,7 +140,7 @@ Classes 固定使用 Standard + Icons 合并规则，以及 Official 十八个�
 @preset "standard";
 @preset "official";
 
-/* 0.6.3 */
+/* 0.6.4 */
 @presets "standard,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
@@ -148,9 +165,9 @@ Classes 固定使用 Standard + Icons 合并规则，以及 Official 十八个�
 
 ### 同步修改标记和控制代码
 
-| 旧写法 | 0.6.3 写法 |
+| 旧写法 | 0.6.4 写法 |
 | --- | --- |
-| `.dark` / `.light`、`data-css-mode` | html 上的 `data-css-scheme="dark"` / `"light"` |
+| `.dark` / `.light`、`data-css-mode` | html 上的 `data-css-appearance="dark"` / `"light"` |
 | `class="group"` / `class="group/card"` | `data-css-group` / `data-css-group="card"` |
 | `class="peer"` / `class="peer/field"` | `data-css-peer` / `data-css-peer="field"` |
 | `class="theme-ocean"` | 在 CSS 中声明候选，再在 html 选择七个独立角色。 |
@@ -158,7 +175,7 @@ Classes 固定使用 Standard + Icons 合并规则，以及 Official 十八个�
 | `theme.rolePalettes` | 移至 CSS 的七种角色列表，例如 `@primary "red,blue";` |
 
 同步 SSR、客户端状态、CSS 选择器、测试与 `dataset` 读写；模式控制使用
-`dataset.cssScheme`。旧属性无兼容回退或自动 alias。显式 `modeSelectors` 配置
+`dataset.cssAppearance`。旧属性无兼容回退或自动 alias。显式 `modeSelectors` 配置
 仍可用于迁移应用选择器，但只在 html 上判断。
 
 命名 group/peer 仍匹配匿名条件，多个名称用空格分隔。HTML 可写裸属性，JSX 使用
@@ -171,7 +188,7 @@ alias 的主题控制；它们不覆盖、不重置全局配色。需要同页�
 使用独立文档或 iframe。以下假设已声明相应 CSS 候选：
 
 ```html
-<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+<html data-css-primary="blue" data-css-neutral="slate" data-css-appearance="dark">
   <body><p class="text-color:primary-900">全页 blue / slate / dark</p></body>
 </html>
 ```
@@ -268,7 +285,7 @@ Standard 不再默认提供 `background`、`foreground`、`border`、`emphasis`�
 
 普通规则必须是顶层 `property:value`，裸名称只用于注册过的 shortcut。
 
-| 0.5.2 | 0.6.3 |
+| 0.5.2 | 0.6.4 |
 | --- | --- |
 | `divide-x`、`divide-y` | `divide-x-width:1`、`divide-y-width:1` |
 | `space-x-reverse`、`space-y-reverse` | `space-x-reverse:on`、`space-y-reverse:on` |

@@ -26,7 +26,7 @@ describe("preflightTheme", () => {
         modes: { dark: { colors: { blue: { "900": "navy" } }, semanticColors: { only: "white" } } },
       },
     );
-    expect(css).toBe(':where(html){--spacing:4px;--color-blue-900:cyan;--color-ink:var(--color-blue-900);--color-only:initial;}:where(html[data-css-scheme="dark"]){--color-blue-900:navy;--color-only:white;}');
+    expect(css).toBe(':where(html){--spacing:4px;--color-blue-900:cyan;--color-ink:var(--color-blue-900);--color-only:initial;}:where(html[data-css-appearance="dark"]){--color-blue-900:navy;--color-only:white;}');
   });
 
   it("ignores a mode patch whose name is defaultMode", async () => {
@@ -203,7 +203,7 @@ describe("preflightTheme", () => {
     expect(blocks).toHaveLength(3);
     expect(blocks[0]!.roots).toEqual(["html", "html :is(.copy)", 'html :is([data-copy="a,b"])', "html :is(:is(.a,.b))"]);
     expect(blocks[0]!.body).toBe("--spacing:4px;--color-ink:black;--color-extra:initial;");
-    const darkRoot = 'html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.night):not(.day))';
+    const darkRoot = 'html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.night):not(.day))';
     expect(blocks[1]!.roots).toEqual([darkRoot, `${darkRoot} :is(.copy)`, `${darkRoot} :is([data-copy="a,b"])`, `${darkRoot} :is(:is(.a,.b))`]);
     expect(blocks[1]!.body).toBe("--color-ink:white;--color-extra:red;");
     expect(blocks[2]!.body).toBe("--color-extra:green;");

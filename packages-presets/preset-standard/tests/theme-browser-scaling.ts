@@ -35,12 +35,12 @@ function checkScaling(breakpoint: number) {
   root.style.setProperty("--scaling", "0.5");
   sample("explicit factor 0.5", 2);
   root.setAttribute("data-css-primary", "red");
-  root.setAttribute("data-css-scheme", "dark");
+  root.setAttribute("data-css-appearance", "dark");
   sample("root colors preserve distances", 2);
   root.removeAttribute("data-css-primary");
-  root.removeAttribute("data-css-scheme");
+  root.removeAttribute("data-css-appearance");
   element("numeric").setAttribute("data-css-primary", "blue");
-  element("numeric").setAttribute("data-css-scheme", "light");
+  element("numeric").setAttribute("data-css-appearance", "light");
   sample("descendant color markers ignored", 2);
   root.style.setProperty("--spacing", "2px");
   root.style.setProperty("--scaling", "0.25");

@@ -82,7 +82,7 @@ describe("on-demand theme preflight", () => {
       },
     });
     const root = themeRegion(css, "html").body;
-    const dark = themeRegion(css, 'html[data-css-scheme="dark"]').body;
+    const dark = themeRegion(css, 'html[data-css-appearance="dark"]').body;
 
     expect(root.includes("--color-audit-100:#eee")).toEqual(true);
     expect(root.includes("--color-audit-900:#111")).toEqual(true);
@@ -104,7 +104,7 @@ describe("on-demand theme preflight", () => {
     expect(css).not.toContain("--color-green-900:");
     expect(css).not.toContain("--unused:");
     expect(css).not.toContain("--color-blue-500:");
-    expect(themeRegion(css, 'html[data-css-scheme="dark"]').body).toBe("--color-ink:var(--color-blue-900);");
+    expect(themeRegion(css, 'html[data-css-appearance="dark"]').body).toBe("--color-ink:var(--color-blue-900);");
   });
 
   it("isolates references across repeated, cached, empty, and concurrent generations", async () => {

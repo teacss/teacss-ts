@@ -3,7 +3,7 @@
  *
  * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
  * attribute selector (`prefix`):
- *   dark / light       -> root data-css-scheme selectors [OS preference: @os-dark / @os-light]
+ *   dark / light       -> root data-css-appearance selectors [OS preference: @os-dark / @os-light]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)
  *   forced-colors      -> @media (forced-colors: active)
@@ -24,7 +24,7 @@ export { DIRECTIONS, MEDIA_FEATURES } from "./vocabulary";
 export interface MediaConditionOptions {
   /**
    * Optional html aliases for `@dark` / `@light` and their color mappings.
-   * Canonical `data-css-scheme` markers always take precedence. OS preference uses
+   * Canonical `data-css-appearance` markers always take precedence. OS preference uses
    * `@os-dark` / `@os-light`.
    */
   modeSelectors?: ModeSelectors;
@@ -35,7 +35,7 @@ export function modeSelector(mode: string, selectors?: ModeSelectors): string {
   return rootModeSelector(mode, selectors);
 }
 
-/** Create the media-feature and direction resolver, with root scheme selection. */
+/** Create the media-feature and direction resolver, with root appearance selection. */
 export function createMediaConditionResolver(options: MediaConditionOptions = {}): ConditionResolver {
   return (cond: ParsedCondition, context): ResolvedCondition | undefined => {
     if (cond.kind !== "named") return undefined;
@@ -61,5 +61,5 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
   };
 }
 
-/** Default media resolver, using canonical data-css-scheme on html. */
+/** Default media resolver, using canonical data-css-appearance on html. */
 export const mediaConditionResolver: ConditionResolver = createMediaConditionResolver();

@@ -44,7 +44,7 @@ export interface Theme {
   /**
    * Non-default mode color overrides. `theme.colors` and
    * `theme.semanticColors` are the default mode; each entry here (e.g. `dark`)
-   * contributes to the complete mapping for its `data-css-scheme` on html (or a
+   * contributes to the complete mapping for its `data-css-appearance` on html (or a
    * configured `dark`/`light` alias). Only declare values that differ. OS
    * preference uses `@os-dark` / `@os-light`.
    */
@@ -59,7 +59,7 @@ export interface Theme {
 
 export type CustomRule = Rule<Theme>;
 
-/** Optional html selector aliases for `dark` / `light`; canonical `data-css-scheme` takes precedence. */
+/** Optional html selector aliases for `dark` / `light`; canonical `data-css-appearance` takes precedence. */
 export interface ModeSelectors {
   dark?: string;
   light?: string;

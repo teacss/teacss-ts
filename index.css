@@ -40,7 +40,7 @@
   --demo-transparent-text-shadow: 0 1px 2px #ffffff;
 }
 
-:root[data-css-scheme="dark"] {
+:root[data-css-appearance="dark"] {
   color-scheme: dark;
   --teacss-accent: var(--color-primary-900);
   --teacss-accent-hover: var(--color-primary-950);

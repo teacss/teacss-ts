@@ -33,7 +33,7 @@ const component = `<button class="bg-color:primary-200 text-color:primary-950
 </p>`;
 const root = `<html data-css-primary="blue" data-css-neutral="slate"
   data-css-success="green" data-css-warning="yellow"
-  data-css-failure="ruby" data-css-general="cyan" data-css-scheme="dark">`;
+  data-css-failure="ruby" data-css-general="cyan" data-css-appearance="dark">`;
 
 export function ThemeReference() {
   return (

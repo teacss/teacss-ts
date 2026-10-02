@@ -3,11 +3,12 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "./index";
 
 describe("html color context", () => {
-  test("conditions use root scheme selectors without scopes or invalidation helpers", async () => {
+  test("conditions use root appearance selectors without retired attributes or invalidation helpers", async () => {
     const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
     const result = await generator.generate("opacity:40@dark opacity:80@light");
-    expect(result.css).toContain('html[data-css-scheme="dark"]');
-    expect(result.css).toContain('html[data-css-scheme="light"]');
+    expect(result.css).toContain('html[data-css-appearance="dark"]');
+    expect(result.css).toContain('html[data-css-appearance="light"]');
+    expect(result.css).not.toContain("data-css-scheme");
     expect(result.css).not.toContain("data-css-mode");
     expect(result.css).not.toContain("@scope");
     expect(result.css).not.toContain("--T-context-");
@@ -28,7 +29,8 @@ describe("html color context", () => {
   test("root aliases defer to the new canonical attribute only", async () => {
     const generator = await createGenerator({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })] });
     const { css } = await generator.generate("opacity:20@dark");
-    expect(css).toContain(":not([data-css-scheme]):is(.night):not(.day)");
+    expect(css).toContain(":not([data-css-appearance]):is(.night):not(.day)");
+    expect(css).not.toContain("data-css-scheme");
     expect(css).not.toContain("data-css-mode");
   });
 
@@ -90,7 +92,7 @@ describe("html color context", () => {
         },
       });
       const result = await generator.generate(["text-color:$color-primary", String.raw`outline-color:[var(--T-color\\61)]`], { minify: true });
-      expect(result.css).toContain('[data-css-scheme=" ocean \\"blue\\" \\\\61 😀 "]');
+      expect(result.css).toContain('[data-css-appearance=" ocean \\"blue\\" \\\\61 😀 "]');
       expect(result.css).toContain(String.raw`--my-color\\61:red;`);
       expect(result.css).toContain(String.raw`var(--my-color\\61)`);
     }

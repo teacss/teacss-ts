@@ -120,7 +120,7 @@ They cannot both match; no valid explicit root selection means neither matches.
 Descendant scheme/role attributes and mode aliases have no effect.
 
 See [html selection and modeSelectors](setup.md#global-role-palettes-and-color-scheme)
-for canonical `data-css-scheme` priority, invalid values and optional root aliases.
+for canonical `data-css-appearance` priority, invalid values and optional root aliases.
 
 ### Direction and media
 

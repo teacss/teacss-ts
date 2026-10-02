@@ -53,7 +53,7 @@ export async function defaultScalePages(): Promise<Map<string, string>> {
     timing: { DEFAULT: "linear" },
   };
   const classes = "p:DEFAULT m:-DEFAULT blur:DEFAULT backdrop-blur:DEFAULT drop-shadow:DEFAULT transition-timing:DEFAULT animation-timing:DEFAULT";
-  const markup = `<div id="default" class="${classes}">Root</div><div id="local" data-css-primary="red" class="${classes}"><div id="mode-only" data-css-scheme="light" class="${classes}">Global selection</div></div>
+  const markup = `<div id="default" class="${classes}">Root</div><div id="local" data-css-primary="red" class="${classes}"><div id="mode-only" data-css-appearance="light" class="${classes}">Global selection</div></div>
     <div class="space-x:DEFAULT"><span id="space-first">First</span><span>Last</span></div>
     <div class="space-x:-DEFAULT"><span id="negative-first">First</span><span>Last</span></div><pre id="results"></pre>`;
   for (const preflight of [true, "on-demand", false] as const) {

@@ -118,7 +118,7 @@ it("treats context attributes as DOM values across editor features", async () =>
   const { root, service } = await createWorkspace();
   await writeFile(path.join(root, "index.css"), '@presets "@teacss/preset-standard";\n@shortcut card "p:4";\n@source "./src/**/*.{tsx,html}";\n@teacss;\n');
   await service.contextManager.contexts[0].reloadConfig();
-  const code = '<div data-css-primary="card" data-css-scheme="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
+  const code = '<div data-css-primary="card" data-css-appearance="card" data-css-group={active ? "card" : "panel"} data-css-peer="card" className="card" />';
   const doc = makeDoc(root, code);
   const classStart = code.lastIndexOf("card");
   expect((await service.getMatchedPositions(doc)).map((position) => position.text)).toEqual(["card"]);
@@ -135,7 +135,7 @@ it("treats context attributes as DOM values across editor features", async () =>
 
 it("keeps generic data attribute values available while excluding namespaced context values", async () => {
   const { root, service } = await sharedWorkspace();
-  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "focused", "scheme", "group", "peer"]) {
+  for (const name of ["primary", "neutral", "success", "warning", "failure", "general", "focused", "appearance", "group", "peer"]) {
     const code = `<div data-${name}="p:4" data-css-${name}="p:4" className="p:4" />`;
     const doc = makeDoc(root, code);
     const ordinaryStart = code.indexOf("p:4");

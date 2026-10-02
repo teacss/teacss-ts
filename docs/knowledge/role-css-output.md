@@ -3,6 +3,7 @@
 日期：2026-09-28。服务于[0.6.2 提案](../proposals/v0.6.2-role-color-schemes.md)
 与[角色规格](../specs/v0.6.2.1-role-color-schemes.md)。根选择实现与浏览器验收见
 [实施记录](v0.6.2-implementation.md)；下方旧区域数据保留作历史对比。
+模板中的模式属性已同步为 0.6.4 名称；历史测量仍对应当时的原始产物。
 
 ## 1. 列表既是候选范围，也是生成清单
 
@@ -114,7 +115,7 @@ for (const preflight of [true, "on-demand"] as const) {
   --color-focused-900: var(--color-neutral-900);
 }
 
-:where(html[data-css-scheme="dark"]) {
+:where(html[data-css-appearance="dark"]) {
   --color-blue-900: #b4c7ff;
   /* 只声明相对基础表改变的值。 */
 }

@@ -79,7 +79,7 @@ it("keeps theme selectors global when applied from a CSS Module", async () => {
   const code = new MagicString(".panel{ @apply bg-color:red-500; }");
   await transformDirectives(code, generator, {}, "panel.module.css?inline");
   expect(code.toString().includes(":global(:where(html))")).toEqual(true);
-  expect(code.toString().includes('[data-css-scheme="dark"]')).toEqual(true);
+  expect(code.toString().includes('[data-css-appearance="dark"]')).toEqual(true);
   expect(code.toString()).not.toContain("@scope");
   expect(code.toString().startsWith(".panel{")).toEqual(true);
   expect(code.toString().includes(":global(.panel)")).toEqual(false);
@@ -747,7 +747,7 @@ it("keeps mode aliases global while applying a condition to a local CSS Module c
   const generator = await createGenerator({ presets: [presetStandard({ preflight: false, modeSelectors: { dark: ".night", light: ".day" } })] });
   const code = new MagicString(".panel{@apply p:4@dark;}");
   await transformDirectives(code, generator, {}, "panel.module.css");
-  expect(code.toString()).toContain('.panel:global(:is(:root:where(html:is([data-css-scheme="dark"]');
+  expect(code.toString()).toContain('.panel:global(:is(:root:where(html:is([data-css-appearance="dark"]');
   expect(code.toString()).toContain(":is(.night):not(.day)");
   expect(code.toString()).toContain("{padding:calc(var(--spacing)*4)}");
   expect(code.toString()).not.toContain(":global(.panel)");

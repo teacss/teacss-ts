@@ -87,7 +87,7 @@ function browserBenchmark(config: typeof fixture, expectedColor: typeof color, p
     element.setAttribute("data-css-primary", palettes[index]);
   };
   const setMode = (index: number) => {
-    root.setAttribute("data-css-scheme", modes[index]);
+    root.setAttribute("data-css-appearance", modes[index]);
   };
   const install = (local: boolean) => {
     fixtureRoot.innerHTML = document.getElementById(local ? "local" : "flat")!.innerHTML;

@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Implemented contract: **0.6.0**, pre-1.0.
+Implemented contract: **0.6.4**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -188,7 +188,7 @@ own content, colors, accessibility, state and JavaScript behavior. Owned parts
 read their direct component; modifiers use descriptive `--` names and logical
 directions. Install the complete preset to retain prose rules.
 
-Official filter uses `data-filter-mode`; `data-css-scheme` is reserved for Standard.
+Official filter uses `data-filter-mode`; `data-css-appearance` is reserved for Standard.
 Skeleton radius is independent of sibling position. Avatar image/fallback and
 Progress track/fill inherit their root radius; Avatar groups skip `[hidden]`
 children when overlapping, and Breadcrumb suppresses the final visible item's
@@ -268,7 +268,7 @@ need all 12 steps and cannot reference roles directly or transitively, including
 the CSS entry with `resolveEntryConfig()`; no public Theme candidate array exists.
 
 ```html
-<html data-css-primary="blue" data-css-neutral="slate" data-css-scheme="dark">
+<html data-css-primary="blue" data-css-neutral="slate" data-css-appearance="dark">
   <body><p class="text-color:primary-900">Global blue / slate / dark</p></body>
 </html>
 ```
@@ -279,7 +279,7 @@ role values use configured defaults. Focused follows final global neutral at
 every step unless a configured default override or valid focused selection
 replaces it. Runtime root selection changes require no regeneration.
 
-Canonical `data-css-scheme` on html takes priority over configured `modeSelectors`
+Canonical `data-css-appearance` on html takes priority over configured `modeSelectors`
 aliases, including when invalid. When canonical is absent, matching html aliases
 select the mode. An invalid present canonical value, conflicting aliases, or no
 canonical/alias selection use the base table and activate neither `@dark` nor `@light`.

@@ -1,6 +1,6 @@
 # Official numbered typography
 
-Workspace version: 0.6.3. Status: implemented, including the Classes grouping
+Implemented in 0.6.3. Status: implemented, including the Classes grouping
 extension below. Typography CSS was introduced in 0.6.2; npm publication is separate.
 
 ## Contract

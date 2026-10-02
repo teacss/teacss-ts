@@ -118,7 +118,7 @@ describe("@ condition axis — live generator integration", () => {
   }, 1_000);
 
   // Dark mode condition uses only the selected page root.
-  assertRule("text-color:red-500@dark", '.text-color\\:red-500\\@dark:is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *){color:var(--color-red-500);}');
+  assertRule("text-color:red-500@dark", '.text-color\\:red-500\\@dark:is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *){color:var(--color-red-500);}');
 
   // Stacked selector-first normalization: write order does not change output.
   assertRule("text-color:red-500@hover@group-hover", "[data-css-group]:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");

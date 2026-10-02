@@ -1,24 +1,31 @@
-# Upgrade to 0.6.3
+# Upgrade to 0.6.4
 
-Confirm package publication and host compatibility; require Node.js 22.12.0+.
+Confirm package publication; require Node.js 22.12.0+.
 
-## Migration
+## From 0.6.3
 
-- `teacss`/adapters: dev dependencies. Runtime imports/types:
-  application dependency `@teacss/classes`.
+| Old | New |
+| --- | --- |
+| `data-css-scheme` | `data-css-appearance` |
+| `dataset.cssScheme` | `dataset.cssAppearance` |
+
+Use TeaCSS 0.6.4; update html, SSR, controllers, selectors and tests; rebuild.
+No built-in alias/fallback. Values, html-only scope, canonical priority,
+`theme.modes`, `defaultMode`, `modeSelectors`, `@dark` / `@light` and
+`@os-dark` / `@os-light` stay unchanged, as do CSS `color-scheme` and `appearance`.
+
+## Earlier versions
+
+- `teacss`/adapters: dev dependencies; runtime helpers/types: `@teacss/classes`.
 - `@preset` → `@presets`; `theme.rolePalettes` → CSS role lists;
-  `data-css-mode` → `data-css-scheme`. Scheme/roles work only on html.
-  Update SSR/controllers/selectors together; `$scaling:0.5@sm` scales spacing.
-- Recipe definition `className` → `defaults`; caller/compound keeps `className`.
-  `createMerger`/`createReciper` → `cn`/`recipe`; remove merger options and
-  preset `/merge` imports. Keep raw fragments until final merge.
+  `data-css-mode` → `data-css-appearance` on html. `$scaling:0.5@sm` scales spacing.
+- Recipe definition `className` → `defaults`; callers/compounds keep `className`.
+  `createMerger`/`createReciper` → `cn`/`recipe`; remove merger options and preset
+  `/merge` imports. Merge original fragments once.
 
-Details: [setup](setup.md), [Classes](classes.md), [integrations](integrations.md),
-[library runtime](integration-authors.md), [syntax](syntax.md).
+Details: [setup](setup.md), [Classes](classes.md), [syntax](syntax.md).
 
 ## Removed APIs
-
-Update callers directly; no compatibility aliases remain.
 
 | Removed | Replacement |
 | --- | --- |
@@ -29,31 +36,26 @@ Update callers directly; no compatibility aliases remain.
 | Icons processor `meta.icon` | `meta.name` |
 | Standard constants `multiplerKeywords` | `multiplierKeywords` |
 
-Keep `import type { TeacssGenerator }`; replace subclassing with wrappers and
-remove constructor/`instanceof` uses. Await creation before any generator access.
+No compatibility aliases. Keep `import type { TeacssGenerator }`; replace
+subclassing with wrappers, remove constructor/`instanceof` uses and await creation.
 
 ## Typography
 
-With Standard + Official, replace exact same-condition/importance triples
-`font-size:3x letter-spacing:3x line-height:3x` with `text-3x`.
-Compare tracking for size/leading pairs; choose `heading-1x…9x` by the
-[mapping](presets.md#typography). Preserve weight, semantics and wrapping.
-Keep `text-body`/`text-control`; only heading 2x/3x leading follows spacing.
-`cn("text-3x", "heading-5x")` keeps `heading-5x`; conditions/importance apply.
+With Standard + Official, exact same-condition/importance
+`font-size:3x letter-spacing:3x line-height:3x` → `text-3x`.
+For headings and merging, follow [typography](presets.md#typography).
+Keep semantic names, weight and wrapping; heading 2x/3x leading follows spacing.
 
 ## Opt-in commons
 
-Astro/React own recipes, variants, DOM and controllers; share Official CSS tokens.
+Astro/React own recipes, DOM and controllers; share Official CSS.
 
-- Put one `focus-shadow` or `focus-shadow-flat` on the focus owner, avoiding
-  existing native focus owners. `cn` retains both. Set ring color and matching
-  `shadow-outline-offset-color:*` on that element; gap defaults to white.
-  Geometry stays fixed.
+- Choose `focus-shadow` or `focus-shadow-flat` on the focus owner; `cn` retains both.
+  Avoid duplicate native focus. Match `shadow-outline-offset-color:*` to the surface.
 - Exact `d:flex flex-direction:column gap:4 p:4` → `overlay-content`.
-  Native outer: `popover-content p:0 gap:0`; inner: `overlay-content`.
-  Padded Viewport inner: `overlay-content p:0`. Preserve width deduction,
-  scrolling, current/previous panels and HoverCard/grid-menu layouts.
+  Native outer: `popover-content p:0 gap:0`; padded Viewport inner:
+  `overlay-content p:0`. Preserve geometry, scrolling and panel structure.
 
-See [presets](presets.md) for overrides/forced colors. Rebuild; verify Tab,
-pointer input, clipping, scaling, root colors and open/closed DOM in browsers.
-CLI `--check` checks configuration; `cn` does not validate CSS.
+See [presets](presets.md) for defaults and overrides. Verify keyboard/pointer input,
+clipping, scaling, root colors and open/closed DOM. CLI `--check` checks config;
+`cn` does not validate CSS.

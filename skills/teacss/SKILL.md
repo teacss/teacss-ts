@@ -29,7 +29,7 @@ references below; accepted values are prefix-specific.
   `failure` or `general` with a step, e.g. `bg-color:primary-200`. Avoid
   background/hover/foreground aliases, component color tokens and fixed colors.
   Select palettes centrally with root `data-css-<role>`; Official owns structure.
-- Set `data-css-scheme` and the seven role selections only on `<html>`; descendants inherit.
+- Set `data-css-appearance` and the seven role selections only on `<html>`; descendants inherit.
   Use `data-css-group` and `data-css-peer` for relation context.
   Use `d:none!@!lang-zh` for translations. Language conditions match complete root
   `<html lang>` tags ignoring ASCII case; local `lang` only describes text language.
@@ -45,7 +45,7 @@ known/near-known prefixes; unrelated classes are ignored. `cn` does not validate
 
 | Task | Reference |
 | --- | --- |
-| Upgrade to 0.6.3, numbered typography or opt-in commons | [Upgrade checklist](references/upgrading.md) |
+| Upgrade to 0.6.4, numbered typography or opt-in commons | [Upgrade checklist](references/upgrading.md) |
 | Install, CSS entry, global palette selection and scaling | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |

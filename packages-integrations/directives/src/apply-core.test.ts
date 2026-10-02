@@ -121,7 +121,7 @@ test("renderStandaloneApplyUtility splits composed parents only at top-level del
 
 test("CSS Modules keep fixed generated selectors global without mistaking text for the host", () => {
   const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
-  const selectors = [':where([data-css-scheme="dark"],.night,.night *)', String.raw`[data-label=".\-"] .night`, String.raw`.\-suffix`];
+  const selectors = [':where([data-css-appearance="dark"],.night,.night *)', String.raw`[data-label=".\-"] .night`, String.raw`.\-suffix`];
   for (const selector of selectors) {
     const utility = { kind: "standalone" as const, selector, body: "--context:initial;", parent: undefined, noMerge: true };
     const plain = renderStandaloneApplyUtility(host, utility, "panel.css");
@@ -141,9 +141,9 @@ test("globalizing a fixed dependency does not globalize a surrounding apply host
   expect(renderStandaloneApplyUtility(host, { kind: "standalone", selector: ".night", body: "--context:initial;", parent: ".\\-", noMerge: true }, "panel.module.css")).toEqual(".panel{:global(.night){--context:initial}}");
 });
 
-test("CSS Modules keep root scheme aliases global and the apply host local", () => {
+test("CSS Modules keep root appearance aliases global and the apply host local", () => {
   const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
-  const root = 'html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.night):not(.day))';
+  const root = 'html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.night):not(.day))';
   const guard = `:is(:root:where(${root}),:where(${root}) *)`;
   const utility = { kind: "standalone" as const, selector: `.\\-${guard}`, body: "color:red;", parent: undefined, noMerge: false };
   expect(renderStandaloneApplyUtility(host, utility, "panel.module.css")).toEqual(`.panel:global(${guard}){color:red}`);
@@ -152,7 +152,7 @@ test("CSS Modules keep root scheme aliases global and the apply host local", () 
 
 test("root aliases resembling the apply placeholder remain literal selectors", () => {
   const host = { prelude: parse(".panel", { context: "selectorList" }) as SelectorList, selector: ".panel", replacementSelector: ".panel" };
-  const root = String.raw`html:is([data-css-scheme="dark"],:not([data-css-scheme]):is(.\-))`;
+  const root = String.raw`html:is([data-css-appearance="dark"],:not([data-css-appearance]):is(.\-))`;
   const guard = `:is(:root:where(${root}),:where(${root}) *)`;
   const utility = { kind: "standalone" as const, selector: `.\\-${guard}`, body: "color:red;", parent: undefined, noMerge: false };
   expect(renderStandaloneApplyUtility(host, utility, "panel.css")).toEqual(`.panel${guard}{color:red;}`);

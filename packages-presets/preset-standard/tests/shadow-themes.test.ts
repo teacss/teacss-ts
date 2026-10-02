@@ -38,7 +38,7 @@ describe("global shadow templates", () => {
   it("keeps root conditions outside wrappers and preserves local shadow color on pseudo-elements", async () => {
     const tester = await themeTester({ preflight: false, variablePrefix: "app-" });
     const css = (await tester.rule("shadow:variable@dark@[:where(&)]@::before"))!;
-    expect(css).toContain('):is(:root:where(html[data-css-scheme="dark"]),:where(html[data-css-scheme="dark"]) *)::before{');
+    expect(css).toContain('):is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *)::before{');
     expect(css).toContain("0 0 2px var(--app-shadow-color, rgb(var(--color-shadow)))");
     expect(css.match(/:root:where/g)).toHaveLength(1);
     expect(css).not.toContain("@scope");
