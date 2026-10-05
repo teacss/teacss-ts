@@ -438,6 +438,11 @@ The Storybook manager mirrors the ink/gray themes in its separate document.
 Sidebar controls use the theme's gray hover surface; story-type icons keep
 Storybook's built-in colors.
 
+The toolbar selects light/dark appearance and the CSS entry's registered primary
+and neutral palettes. Preview decorators apply the selections to the iframe's
+html element; the initial selection is light / ink / gray. Keep toolbar palette
+items synchronized with `@primary` and `@neutral` in the CSS entry.
+
 See [Authoring a Standard Gallery Page](storybook-gallery.md) for structure,
 generation, and verification.
 

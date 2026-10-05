@@ -107,6 +107,7 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
     },
     toolbar: {
       addons: { hidden: true },
+      "storybook/themes/theme-switcher": { hidden: true },
     },
     theme,
   });

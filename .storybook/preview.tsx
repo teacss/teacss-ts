@@ -2,12 +2,35 @@
 
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { definePreview } from "@storybook/react-vite";
+import { useEffect } from "storybook/preview-api";
 import "../index.css";
 import "./preview.css";
 
 const preview = definePreview({
   addons: [],
-  initialGlobals: { theme: "light" },
+  initialGlobals: { theme: "light", primary: "ink", neutral: "gray" },
+  globalTypes: {
+    theme: {
+      description: "Appearance",
+      toolbar: { title: "light", dynamicTitle: true, items: ["light", "dark"] },
+    },
+    primary: {
+      description: "Primary palette",
+      toolbar: {
+        title: "primary",
+        dynamicTitle: true,
+        items: ["ink", "gray", "gold", "red", "blue"].map((value) => ({ value, title: `primary: ${value}` })),
+      },
+    },
+    neutral: {
+      description: "Neutral palette",
+      toolbar: {
+        title: "neutral",
+        dynamicTitle: true,
+        items: ["gray", "sage", "slate"].map((value) => ({ value, title: `neutral: ${value}` })),
+      },
+    },
+  },
   decorators: [
     withThemeByDataAttribute({
       attributeName: "data-css-appearance",
@@ -18,6 +41,15 @@ const preview = definePreview({
       },
       defaultTheme: "light",
     }),
+    (Story, { globals }) => {
+      const primary = typeof globals.primary === "string" ? globals.primary : "ink";
+      const neutral = typeof globals.neutral === "string" ? globals.neutral : "gray";
+      useEffect(() => {
+        document.documentElement.setAttribute("data-css-primary", primary);
+        document.documentElement.setAttribute("data-css-neutral", neutral);
+      }, [primary, neutral]);
+      return Story();
+    },
   ],
   parameters: {
     layout: "padded",

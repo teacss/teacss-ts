@@ -9,6 +9,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// `dark` comes from the addon-themes toolbar global (set by withThemeByClassName);
+// `dark` comes from the appearance toolbar global;
 // Storybook re-renders the story when it changes, so the palette tracks the toggle.
 export const Palette: Story = { name: "palette", render: (_args, { globals }) => <ColorsPalette dark={globals.theme === "dark"} /> };

@@ -483,10 +483,10 @@ describe("catalogue documentation", () => {
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
 
-  test("Storybook declares the theme global used by its theme switcher", () => {
+  test("Storybook initializes its appearance and palette selectors with the default design", () => {
     const preview = readFileSync(join(ROOT, ".storybook/preview.tsx"), "utf8");
 
-    expect(preview).toContain('initialGlobals: { theme: "light" }');
+    expect(preview).toContain('initialGlobals: { theme: "light", primary: "ink", neutral: "gray" }');
   });
 
   test("package documentation uses the current Storybook groups", () => {
