@@ -1,4 +1,4 @@
-# Upgrade to 0.6.4
+# Upgrade to 0.6.6
 
 Confirm package publication; require Node.js 22.12.0+.
 

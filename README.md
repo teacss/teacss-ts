@@ -124,7 +124,7 @@ come only from `@teacss/classes`.
 - [TeaCSS Skill](skills/teacss/SKILL.md): agent entry point and reference map.
 - [Current v0 contract](docs/proposals/v00-teacss.md): implemented architecture
   and behavior.
-- [Upgrade from 0.5.2 to 0.6.4](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
+- [Upgrade from 0.5.2 to 0.6.6](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.

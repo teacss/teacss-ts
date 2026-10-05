@@ -45,7 +45,7 @@ known/near-known prefixes; unrelated classes are ignored. `cn` does not validate
 
 | Task | Reference |
 | --- | --- |
-| Upgrade to 0.6.4, numbered typography or opt-in commons | [Upgrade checklist](references/upgrading.md) |
+| Upgrade to 0.6.6, numbered typography or opt-in commons | [Upgrade checklist](references/upgrading.md) |
 | Install, CSS entry, global palette selection and scaling | [Setup](references/setup.md) |
 | Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
 | States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |
