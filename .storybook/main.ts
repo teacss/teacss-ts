@@ -1,16 +1,20 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import type { StorybookConfig } from "@storybook/react-vite";
 import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
-import type { StorybookConfig } from "storybook-react-rsbuild";
-import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/standardStorySource";
+import { mergeConfig } from "vite";
+import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/standardStorySource.ts";
 
-const storybookAliases = {
-  "#.storybook/preview$": fileURLToPath(new URL("./preview.tsx", import.meta.url)),
-  "@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)),
-  "@teacss/rule-helpers/constants$": fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts", import.meta.url)),
-  teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts", import.meta.url)),
-};
+const storybookAliases = [
+  // Bun renders these stories for audits and tests, so keep the CSS import
+  // physical there and resolve it to generated utilities only in Vite.
+  { find: /^\.\.\/index\.css$/, replacement: "virtual:teacss.css" },
+  { find: /^#\.storybook\/preview$/, replacement: fileURLToPath(new URL("./preview.tsx", import.meta.url)) },
+  { find: /^@teacss\/classes$/, replacement: fileURLToPath(new URL("../packages-engine/classes/dist/index.js", import.meta.url)) },
+  { find: /^@teacss\/rule-helpers\/constants$/, replacement: fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts", import.meta.url)) },
+  { find: /^teacss$/, replacement: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts", import.meta.url)) },
+];
 
 const standardStoryIndexer: Indexer = {
   test: /\.stories\.tsx$/,
@@ -123,18 +127,19 @@ const config: StorybookConfig = {
     check: false,
   },
 
-  framework: {
-    name: "storybook-react-rsbuild",
-    options: {
-      builder: {
-        // Bun does not keep the Rsbuild HMR socket alive, so cold lazy chunks
-        // leave the manager waiting forever after a story navigation.
-        lazyCompilation: false,
-      },
-    },
-  },
+  framework: "@storybook/react-vite",
 
-  managerHead: (head) => `${head}${legacyStoryRedirectScript}`,
+  managerHead: (head) => `
+    ${head}${legacyStoryRedirectScript}
+    <style>
+      /* Storybook fixes selected rows to white text; ink needs dark text here. */
+      html[data-css-appearance="dark"] .sidebar-item[data-selected="true"],
+      html[data-css-appearance="dark"] .sidebar-item[data-selected="true"] a,
+      html[data-css-appearance="dark"] .sidebar-item[data-selected="true"] svg {
+        color: #111111;
+      }
+    </style>
+  `,
 
   previewHead: (head) => `${head}${legacyStoryRedirectScript}`,
 
@@ -145,29 +150,7 @@ const config: StorybookConfig = {
     ${body}
   `,
 
-  rsbuildFinal: (rsbuildConfig) => {
-    const aliases = rsbuildConfig.resolve?.alias;
-    return {
-      ...rsbuildConfig,
-      output: {
-        ...rsbuildConfig.output,
-        minify: {
-          jsOptions: {
-            minimizerOptions: {
-              // Specimen snippets use React function names as copyable tag names.
-              compress: { keep_fnames: true },
-              mangle: { keep_fnames: true },
-            },
-          },
-        },
-      },
-      resolve: {
-        ...rsbuildConfig.resolve,
-        alias: [...(Array.isArray(aliases) ? aliases : aliases === undefined ? [] : [aliases]), storybookAliases],
-        aliasStrategy: "prefer-alias",
-      },
-    };
-  },
+  viteFinal: (viteConfig) => mergeConfig(viteConfig, { resolve: { alias: storybookAliases } }),
 };
 
 export default config;

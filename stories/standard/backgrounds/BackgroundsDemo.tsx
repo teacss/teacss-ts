@@ -17,11 +17,11 @@ type DynamicBackgroundAssetStyle = Pick<CSSProperties, "backgroundImage">;
 // A small dotted source image used to show repeat behavior. Transparent gaps
 // let the box surface show through.
 const dot = {
-  backgroundImage: "radial-gradient(circle at center, #0f766e 0 6px, transparent 6px)",
+  backgroundImage: "radial-gradient(circle at center, var(--color-primary-900) 0 6px, transparent 6px)",
 } as const;
 // A decorative gradient used where intrinsic image dimensions are not the subject.
-const photo = { backgroundImage: "linear-gradient(135deg,#0f766e,#22d3ee,#facc15)" } as const;
-const intrinsicBackgroundSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" preserveAspectRatio="none"><rect width="120" height="60" fill="#0f172a"/><path fill="#14b8a6" d="M0 0h72v22H0z"/><path fill="#facc15" d="M0 22h38v38H0z"/><circle cx="94" cy="38" r="18" fill="#ec4899"/><path fill="#fff" d="m86 38 8-12 8 12-8 12z"/></svg>')}`;
+const photo = { backgroundImage: "linear-gradient(135deg,var(--color-primary-900),var(--color-neutral-900),var(--color-neutral-950))" } as const;
+const intrinsicBackgroundSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" preserveAspectRatio="none"><rect width="120" height="60" fill="#202020"/><path fill="#646464" d="M0 0h72v22H0z"/><path fill="#d9d9d9" d="M0 22h38v38H0z"/><circle cx="94" cy="38" r="18" fill="#b4b4b4"/><path fill="#fff" d="m86 38 8-12 8 12-8 12z"/></svg>')}`;
 const intrinsicBackgroundImage = `url("${intrinsicBackgroundSourceUrl}")`;
 const intrinsicPhoto = { backgroundImage: intrinsicBackgroundImage } as const;
 
@@ -137,8 +137,7 @@ const backgroundRepeatGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, 
 const backgroundSizeGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-size", (value, className) => backgroundGuidance("background-size", value, className));
 
 const backgroundColorPaletteGroups = groupPaletteRows(backgroundColorGuidanceRows);
-const checkerboardBackground =
-  "linear-gradient(45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(-45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%),linear-gradient(-45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%)";
+const checkerboardBackground = "linear-gradient(45deg,var(--color-neutral-300) 25%,transparent 25%),linear-gradient(-45deg,var(--color-neutral-300) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--color-neutral-300) 75%),linear-gradient(-45deg,transparent 75%,var(--color-neutral-300) 75%)";
 const transparentSampleStyle: DynamicBackgroundAssetStyle = {
   backgroundImage: checkerboardBackground,
 };
@@ -209,7 +208,7 @@ const backgroundColorSamples = [
   { className: "bg-color:blue-500/50", sampleClassName: "bg-color:blue-500/50 text-color:$demo-on-soft-fill|#1e1b4b", children: "50% alpha" },
   {
     className: "bg-color:$surface|white",
-    sampleClassName: "bg-color:$surface|white text-color:#18181b outline:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)]",
+    sampleClassName: "bg-color:$surface|white text-color:neutral-950 outline:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)]",
     children: "var fallback",
   },
   {
@@ -220,7 +219,7 @@ const backgroundColorSamples = [
   },
   {
     className: "bg-color:current",
-    sampleClassName: "bg-color:current text-color:#0f766e",
+    sampleClassName: "bg-color:current text-color:primary-900",
     children: <span className="text-color:white">currentColor</span>,
   },
 ] as const;
@@ -473,7 +472,7 @@ function BackgroundSizeSection({ sampleSurfaceClassName, sampleStyle }: { sample
   return <CoreExampleGroups groups={backgroundSizeExampleGroups} listAttribute="data-bgsize-example-list" renderSamples={(group) => <BackgroundSamples samples={group.samples} sampleSurfaceClassName={sampleSurfaceClassName} sampleStyle={sampleStyle} />} rowAttribute="data-bgsize-example-row" />;
 }
 
-const backgroundClipBoxClassName = "w:[188px] h:[72px] p:[12px] border-width:[8px] border-style:dashed border-color:[rgba(255,255,255,0.5)] text-color:white";
+const backgroundClipBoxClassName = "w:[188px] h:[72px] p:[12px] border-width:[8px] border-style:dashed border-color:primary-100/50 text-color:primary-100";
 const backgroundClipSamples = [
   { className: "bg-clip:border-box", sampleClassName: `bg-clip:border-box ${backgroundClipBoxClassName}` },
   { className: "bg-clip:padding-box", sampleClassName: `bg-clip:padding-box ${backgroundClipBoxClassName}` },
@@ -584,7 +583,7 @@ function BackgroundOriginSection({ sampleSurfaceClassName, sampleStyle }: { samp
 const backgroundImageSamples = [
   { className: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", sampleClassName: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", children: "linear-gradient" },
   { className: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", sampleClassName: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", children: "radial-gradient" },
-  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:teal-500", children: "none" },
+  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:primary-900 text-color:primary-100!", children: "none" },
 ] as const;
 
 const backgroundImageExampleGroups: readonly CoreExampleGroup<BackgroundSample>[] = [
@@ -709,7 +708,7 @@ export function BackgroundColorDemo() {
 export function BackgroundRepeatDemo() {
   return (
     <DemoCanvasWithReference title="background-repeat" intro="Controls how a single source image tiles across the box." examplesNote={backgroundRepeatExamplesNote} reference={<BackgroundRepeatTokenReference />} referenceNote={backgroundRepeatReferenceNote}>
-      <BackgroundRepeatSection sampleSurfaceClassName="w:[220px] h:[64px] bg-size:[28px_28px] text-color:#18181b bg-color:#f8fafc" sampleStyle={dot} />
+      <BackgroundRepeatSection sampleSurfaceClassName="w:[220px] h:[64px] bg-size:[28px_28px] text-color:neutral-950 bg-color:neutral-100" sampleStyle={dot} />
     </DemoCanvasWithReference>
   );
 }
@@ -725,7 +724,7 @@ export function BackgroundPositionDemo() {
 export function BackgroundSizeDemo() {
   return (
     <DemoCanvasWithReference title="background-size" intro="Scales the background image relative to the box." examplesNote={backgroundSizeExamplesNote} reference={<BackgroundSizeTokenReference />} referenceNote={backgroundSizeReferenceNote}>
-      <BackgroundSizeSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:white bg-color:#1e1b4b bg-repeat:no-repeat bg-position:center" sampleStyle={intrinsicPhoto} />
+      <BackgroundSizeSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:neutral-950 bg-color:neutral-200 bg-repeat:no-repeat bg-position:center" sampleStyle={intrinsicPhoto} />
     </DemoCanvasWithReference>
   );
 }
@@ -741,7 +740,7 @@ export function BackgroundClipDemo() {
 export function BackgroundOriginDemo() {
   return (
     <DemoCanvasWithReference title="background-origin" intro="Sets which box edge the background image is positioned from." examplesNote={backgroundOriginExamplesNote} reference={<BackgroundOriginTokenReference />} referenceNote={backgroundOriginReferenceNote}>
-      <BackgroundOriginSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:white p:[16px] border-width:[8px] border-style:dashed border-color:[rgba(255,255,255,0.45)] bg-clip:border-box bg-repeat:no-repeat bg-size:[64px_64px]" sampleStyle={photo} />
+      <BackgroundOriginSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:primary-100 bg-color:primary-900 p:[16px] border-width:[8px] border-style:dashed border-color:primary-100/45 bg-clip:border-box bg-repeat:no-repeat bg-size:[64px_64px]" sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }
@@ -757,7 +756,7 @@ export function BackgroundImageDemo() {
 export function BackgroundAttachmentDemo() {
   return (
     <DemoCanvasWithReference title="background-attachment" intro="Controls whether the background scrolls with content, with the element, or stays fixed." examplesNote={backgroundAttachmentExamplesNote} reference={<BackgroundAttachmentTokenReference />} referenceNote={backgroundAttachmentReferenceNote}>
-      <BackgroundAttachmentSection sampleSurfaceClassName="w:[260px] h:[96px] text-color:white overflow-y:auto bg-size:[260px_auto]" sampleStyle={photo} />
+      <BackgroundAttachmentSection sampleSurfaceClassName="w:[260px] h:[96px] text-color:primary-100 bg-color:primary-900 overflow-y:auto bg-size:[260px_auto]" sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }

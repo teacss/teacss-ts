@@ -1,6 +1,54 @@
 {
   "background-color": [
     {
+      "class": "bg-color:ink-100",
+      "css": "background-color:var(--color-ink-100);"
+    },
+    {
+      "class": "bg-color:ink-150",
+      "css": "background-color:var(--color-ink-150);"
+    },
+    {
+      "class": "bg-color:ink-200",
+      "css": "background-color:var(--color-ink-200);"
+    },
+    {
+      "class": "bg-color:ink-300",
+      "css": "background-color:var(--color-ink-300);"
+    },
+    {
+      "class": "bg-color:ink-400",
+      "css": "background-color:var(--color-ink-400);"
+    },
+    {
+      "class": "bg-color:ink-500",
+      "css": "background-color:var(--color-ink-500);"
+    },
+    {
+      "class": "bg-color:ink-600",
+      "css": "background-color:var(--color-ink-600);"
+    },
+    {
+      "class": "bg-color:ink-700",
+      "css": "background-color:var(--color-ink-700);"
+    },
+    {
+      "class": "bg-color:ink-800",
+      "css": "background-color:var(--color-ink-800);"
+    },
+    {
+      "class": "bg-color:ink-850",
+      "css": "background-color:var(--color-ink-850);"
+    },
+    {
+      "class": "bg-color:ink-900",
+      "css": "background-color:var(--color-ink-900);"
+    },
+    {
+      "class": "bg-color:ink-950",
+      "css": "background-color:var(--color-ink-950);"
+    },
+    {
       "class": "bg-color:gray-100",
       "css": "background-color:var(--color-gray-100);"
     },

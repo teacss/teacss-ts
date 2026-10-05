@@ -1,8 +1,9 @@
 /// <reference path="./global.d.ts" />
 
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
-import { definePreview } from "storybook-react-rsbuild";
+import { definePreview } from "@storybook/react-vite";
 import "../index.css";
+import "./preview.css";
 
 const preview = definePreview({
   addons: [],

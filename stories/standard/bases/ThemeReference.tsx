@@ -45,6 +45,9 @@ export function ThemeReference() {
           color tokens.
         </p>
         <p className="m:0">This keeps component classes stable: changing the role selections updates surfaces, actions, text and states together.</p>
+        <p className="m:0">
+          Primary defaults to {ROLE_DEFAULTS.primary}; neutral defaults to {ROLE_DEFAULTS.neutral}. Ink supplies near-black solid fills in light mode and near-white solid fills in dark mode, while its 900/950 steps provide supporting and high-contrast text.
+        </p>
         <div className="overflow-x:auto">
           <table className="w:100% border-collapse:collapse">
             <caption className="text-align:left font-weight:6x">Seven roles, in display order</caption>

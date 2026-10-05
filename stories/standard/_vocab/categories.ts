@@ -122,7 +122,7 @@ const gradientStopPositionValues = ["0%", "10%", "50%", "100%", "24px", "[24px]"
 const gradientStopAngleValues = ["0%", "10%", "50%", "100%", "0deg", "180deg", "0.5turn", "$position"] as const;
 
 export const categories: Record<string, VocabGroup[]> = {
-  bases: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
+  bases: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:$color-primary-900", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
 
   spacing: [
     { property: "padding", prefixes: ["p"], values: paddingReferenceValues, globals: true },

@@ -35,7 +35,7 @@ test("on-demand role dependencies include configured alternatives without semant
     presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night" } }), ...config.presets!, presetOfficial()],
   });
   const { css } = await generator.generate("outline-color:focused-900@focus-visible");
-  for (const name of ["sage", "neutral", "blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);
+  for (const name of ["gray", "neutral", "blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);
   expect(css).toContain(".night");
   expect(css).not.toContain("--color-focused:");
   expect(css).not.toContain("--color-focused-150:");

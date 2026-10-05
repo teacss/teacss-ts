@@ -9,10 +9,13 @@ Confirm package publication; require Node.js 22.12.0+.
 | `data-css-scheme` | `data-css-appearance` |
 | `dataset.cssScheme` | `dataset.cssAppearance` |
 
-Use TeaCSS 0.6.4; update html, SSR, controllers, selectors and tests; rebuild.
-No built-in alias/fallback. Values, html-only scope, canonical priority,
-`theme.modes`, `defaultMode`, `modeSelectors`, `@dark` / `@light` and
-`@os-dark` / `@os-light` stay unchanged, as do CSS `color-scheme` and `appearance`.
+Update html, SSR, controllers, selectors and tests; rebuild. No built-in alias.
+Attribute values, html scope, priority, mode APIs/conditions and CSS
+`color-scheme`/`appearance` stay unchanged.
+
+Defaults change to primary=ink, neutral=gray; see [steps](standard.md#choosing-a-step).
+To retain gray/sage, register `@primary "gray"; @neutral "sage";` and select
+`data-css-primary="gray" data-css-neutral="sage"` on html. Lists never change defaults.
 
 ## Earlier versions
 

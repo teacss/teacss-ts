@@ -19,6 +19,13 @@
 `@os-dark` / `@os-light` 的行为也不变。CSS 的 `color-scheme` 与 `appearance`
 属性无需改名。
 
+默认配色也已改变：`primary` 从 gray 改为新的内置 ink，`neutral` 从 sage 改为 gray。
+ink 提供完整 12 阶明暗表：灰阶表面、浅色模式近黑／深色模式近白的 800/850 强强调，
+以及 900/950 文本。组件继续消费 primary；现有 200 背景不会因此变成黑底按钮。
+角色缺省不需要候选声明；显式选择仍须注册，列表顺序不改变默认值。
+若要保留 0.6.3 配色，声明 `@primary "gray"; @neutral "sage";`，再设置
+`<html data-css-primary="gray" data-css-neutral="sage">`。已有 gray/sage 选择仍然合法。
+
 已经完成 0.6.3 迁移的项目只需处理本节；以下各节供更早版本升级使用。
 
 ## 升级顺序
@@ -216,8 +223,8 @@ html，在配置的 sm 断点将默认距离减半；无倍率时使用 fallback
 
 | 角色 | 默认色板 | 用途 |
 | --- | --- | --- |
-| `primary` | gray | 重点与主要操作。 |
-| `neutral` | sage | 界面、背景、边框、普通文本。 |
+| `primary` | ink | 重点与主要操作。 |
+| `neutral` | gray | 界面、背景、边框、普通文本。 |
 | `focused` | 当前全局 neutral | 操作焦点。 |
 | `success` | jade | 成功。 |
 | `warning` | amber | 注意。 |

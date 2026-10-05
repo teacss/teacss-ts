@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 type CompositingRow = RuleGuidanceRow;
 type CompositingExampleGroup = CoreExampleGroup<ReactNode>;
 
-const boxClassName = "box-sizing:border-box w:[120px] h:[56px] d:grid place-items:center text-color:white bg-color:teal-700";
+const boxClassName = "box-sizing:border-box w:[120px] h:[56px] d:grid place-items:center text-color:primary-100 bg-color:primary-900";
 const blendStageClassName = "pos:relative w:[148px] h:[80px] overflow:hidden bg-image:[linear-gradient(135deg,#fde68a,#38bdf8)]";
 const blendLayerClassName = "pos:absolute w:[120px] h:[56px] d:grid place-items:center text-color:white";
 const backgroundBlendSwatchClassName = "box-sizing:border-box w:[160px] min-h:[64px] d:grid place-items:center p:2x text-color:white font-family:mono font-size:[12px] text-align:center bg-color:blue-500 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]";

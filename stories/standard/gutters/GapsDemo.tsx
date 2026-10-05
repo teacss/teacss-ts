@@ -88,20 +88,20 @@ const widthTokens = {
 };
 
 const overlapTokens = ["rule-overlap:row-over-column", "rule-overlap:column-over-row"] as const;
-const activeRuleGuide = "rgba(15, 118, 110, 0.62)";
+const activeRuleGuide = "color-mix(in oklab, var(--color-primary-900) 62%, transparent)";
 const inactiveRuleGuide = "transparent";
-const styleRuleGuide = "rgba(15, 118, 110, 0.72)";
-const widthRuleGuide = "rgba(15, 118, 110, 0.72)";
-const visibilityRuleGuide = "rgba(15, 118, 110, 0.72)";
-const normalVisibilityGuide = "rgba(15, 118, 110, 0.42)";
+const styleRuleGuide = "color-mix(in oklab, var(--color-primary-900) 72%, transparent)";
+const widthRuleGuide = "color-mix(in oklab, var(--color-primary-900) 72%, transparent)";
+const visibilityRuleGuide = "color-mix(in oklab, var(--color-primary-900) 72%, transparent)";
+const normalVisibilityGuide = "color-mix(in oklab, var(--color-primary-900) 42%, transparent)";
 const defaultGapRuleGuide = "var(--color-neutral-500, #D9D9D9)";
 const defaultGapRuleLineWidthPx = 1;
 const redRuleGuide = "rgba(220, 38, 38, 0.72)";
 const blueRuleGuide = "rgba(37, 99, 235, 0.72)";
-const variableRuleGuide = "rgba(8, 145, 178, 0.72)";
+const variableRuleGuide = "color-mix(in oklab, var(--color-primary-900) 72%, transparent)";
 const currentRuleGuide = "color-mix(in oklab, currentColor 72%, transparent)";
-const normalBreakGuide = "rgba(15, 118, 110, 0.42)";
-const continuousBreakGuide = "rgba(15, 118, 110, 0.82)";
+const normalBreakGuide = "color-mix(in oklab, var(--color-primary-900) 42%, transparent)";
+const continuousBreakGuide = "color-mix(in oklab, var(--color-primary-900) 82%, transparent)";
 
 type RuleAxis = "rule" | "column" | "row";
 
@@ -749,9 +749,9 @@ function GapBoard({
   token,
   breakPreview,
   colorPreview,
-  columnColor = "#0f766e66",
+  columnColor = "color-mix(in oklab, var(--color-primary-900) 40%, transparent)",
   columnColorAlt,
-  rowColor = "#0f766e66",
+  rowColor = "color-mix(in oklab, var(--color-primary-900) 40%, transparent)",
   rowColorAlt,
   insetPreview,
   junctionColor = "transparent",

@@ -2503,6 +2503,54 @@
   ],
   "border-color": [
     {
+      "class": "border-color:ink-100",
+      "css": "border-color:var(--color-ink-100);"
+    },
+    {
+      "class": "border-color:ink-150",
+      "css": "border-color:var(--color-ink-150);"
+    },
+    {
+      "class": "border-color:ink-200",
+      "css": "border-color:var(--color-ink-200);"
+    },
+    {
+      "class": "border-color:ink-300",
+      "css": "border-color:var(--color-ink-300);"
+    },
+    {
+      "class": "border-color:ink-400",
+      "css": "border-color:var(--color-ink-400);"
+    },
+    {
+      "class": "border-color:ink-500",
+      "css": "border-color:var(--color-ink-500);"
+    },
+    {
+      "class": "border-color:ink-600",
+      "css": "border-color:var(--color-ink-600);"
+    },
+    {
+      "class": "border-color:ink-700",
+      "css": "border-color:var(--color-ink-700);"
+    },
+    {
+      "class": "border-color:ink-800",
+      "css": "border-color:var(--color-ink-800);"
+    },
+    {
+      "class": "border-color:ink-850",
+      "css": "border-color:var(--color-ink-850);"
+    },
+    {
+      "class": "border-color:ink-900",
+      "css": "border-color:var(--color-ink-900);"
+    },
+    {
+      "class": "border-color:ink-950",
+      "css": "border-color:var(--color-ink-950);"
+    },
+    {
       "class": "border-color:gray-100",
       "css": "border-color:var(--color-gray-100);"
     },

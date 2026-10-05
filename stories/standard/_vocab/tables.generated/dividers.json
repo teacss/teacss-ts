@@ -285,6 +285,54 @@
   ],
   "divide-color": [
     {
+      "class": "divide-color:ink-100",
+      "css": "--T-divide-color:var(--color-ink-100);"
+    },
+    {
+      "class": "divide-color:ink-150",
+      "css": "--T-divide-color:var(--color-ink-150);"
+    },
+    {
+      "class": "divide-color:ink-200",
+      "css": "--T-divide-color:var(--color-ink-200);"
+    },
+    {
+      "class": "divide-color:ink-300",
+      "css": "--T-divide-color:var(--color-ink-300);"
+    },
+    {
+      "class": "divide-color:ink-400",
+      "css": "--T-divide-color:var(--color-ink-400);"
+    },
+    {
+      "class": "divide-color:ink-500",
+      "css": "--T-divide-color:var(--color-ink-500);"
+    },
+    {
+      "class": "divide-color:ink-600",
+      "css": "--T-divide-color:var(--color-ink-600);"
+    },
+    {
+      "class": "divide-color:ink-700",
+      "css": "--T-divide-color:var(--color-ink-700);"
+    },
+    {
+      "class": "divide-color:ink-800",
+      "css": "--T-divide-color:var(--color-ink-800);"
+    },
+    {
+      "class": "divide-color:ink-850",
+      "css": "--T-divide-color:var(--color-ink-850);"
+    },
+    {
+      "class": "divide-color:ink-900",
+      "css": "--T-divide-color:var(--color-ink-900);"
+    },
+    {
+      "class": "divide-color:ink-950",
+      "css": "--T-divide-color:var(--color-ink-950);"
+    },
+    {
       "class": "divide-color:gray-100",
       "css": "--T-divide-color:var(--color-gray-100);"
     },
@@ -2141,6 +2189,54 @@
       "css": "--T-divide-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
     },
     {
+      "class": "divide-inline-color:ink-100",
+      "css": "--T-divide-inline-color:var(--color-ink-100);"
+    },
+    {
+      "class": "divide-inline-color:ink-150",
+      "css": "--T-divide-inline-color:var(--color-ink-150);"
+    },
+    {
+      "class": "divide-inline-color:ink-200",
+      "css": "--T-divide-inline-color:var(--color-ink-200);"
+    },
+    {
+      "class": "divide-inline-color:ink-300",
+      "css": "--T-divide-inline-color:var(--color-ink-300);"
+    },
+    {
+      "class": "divide-inline-color:ink-400",
+      "css": "--T-divide-inline-color:var(--color-ink-400);"
+    },
+    {
+      "class": "divide-inline-color:ink-500",
+      "css": "--T-divide-inline-color:var(--color-ink-500);"
+    },
+    {
+      "class": "divide-inline-color:ink-600",
+      "css": "--T-divide-inline-color:var(--color-ink-600);"
+    },
+    {
+      "class": "divide-inline-color:ink-700",
+      "css": "--T-divide-inline-color:var(--color-ink-700);"
+    },
+    {
+      "class": "divide-inline-color:ink-800",
+      "css": "--T-divide-inline-color:var(--color-ink-800);"
+    },
+    {
+      "class": "divide-inline-color:ink-850",
+      "css": "--T-divide-inline-color:var(--color-ink-850);"
+    },
+    {
+      "class": "divide-inline-color:ink-900",
+      "css": "--T-divide-inline-color:var(--color-ink-900);"
+    },
+    {
+      "class": "divide-inline-color:ink-950",
+      "css": "--T-divide-inline-color:var(--color-ink-950);"
+    },
+    {
       "class": "divide-inline-color:gray-100",
       "css": "--T-divide-inline-color:var(--color-gray-100);"
     },
@@ -3995,6 +4091,54 @@
     {
       "class": "divide-inline-color:red-500/50",
       "css": "--T-divide-inline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);"
+    },
+    {
+      "class": "divide-block-color:ink-100",
+      "css": "--T-divide-block-color:var(--color-ink-100);"
+    },
+    {
+      "class": "divide-block-color:ink-150",
+      "css": "--T-divide-block-color:var(--color-ink-150);"
+    },
+    {
+      "class": "divide-block-color:ink-200",
+      "css": "--T-divide-block-color:var(--color-ink-200);"
+    },
+    {
+      "class": "divide-block-color:ink-300",
+      "css": "--T-divide-block-color:var(--color-ink-300);"
+    },
+    {
+      "class": "divide-block-color:ink-400",
+      "css": "--T-divide-block-color:var(--color-ink-400);"
+    },
+    {
+      "class": "divide-block-color:ink-500",
+      "css": "--T-divide-block-color:var(--color-ink-500);"
+    },
+    {
+      "class": "divide-block-color:ink-600",
+      "css": "--T-divide-block-color:var(--color-ink-600);"
+    },
+    {
+      "class": "divide-block-color:ink-700",
+      "css": "--T-divide-block-color:var(--color-ink-700);"
+    },
+    {
+      "class": "divide-block-color:ink-800",
+      "css": "--T-divide-block-color:var(--color-ink-800);"
+    },
+    {
+      "class": "divide-block-color:ink-850",
+      "css": "--T-divide-block-color:var(--color-ink-850);"
+    },
+    {
+      "class": "divide-block-color:ink-900",
+      "css": "--T-divide-block-color:var(--color-ink-900);"
+    },
+    {
+      "class": "divide-block-color:ink-950",
+      "css": "--T-divide-block-color:var(--color-ink-950);"
     },
     {
       "class": "divide-block-color:gray-100",

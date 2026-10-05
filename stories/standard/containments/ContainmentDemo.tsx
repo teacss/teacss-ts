@@ -9,23 +9,23 @@ import type { CSSProperties, ReactNode } from "react";
 import containmentsTable from "../_vocab/tables.generated/containments.json";
 
 const containmentTable = containmentsTable as GeneratedVocabTable;
-const paintBoxClassName = `${ruleFrameClassName} pos:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:[rgb(245_243_255)]`;
-const overflowingChipClassName = "pos:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:white bg-color:teal-700";
+const paintBoxClassName = `${ruleFrameClassName} pos:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:primary-200`;
+const overflowingChipClassName = "pos:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:primary-100 bg-color:primary-900";
 const intrinsicSizeSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
-const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:[rgb(248_250_252)]`;
-const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size d:block max-w:[100%] bg-color:[rgb(204_251_241)] vertical-align:top`;
+const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:neutral-150`;
+const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size d:block max-w:[100%] bg-color:primary-300 vertical-align:top`;
 const intrinsicSizePlaceholderMinHeightClassName = `${intrinsicSizePlaceholderClassName} min-h:[44px]`;
 const intrinsicSizePlaceholderWidthClassName = `${intrinsicSizePlaceholderClassName} w:[180px]`;
 const containSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[158px] min-w:0";
-const containCardClassName = `${ruleFrameClassName} min-h:[58px] min-w:[142px] p:[10px] bg-color:[rgb(245_243_255)]`;
-const containKeywordChipClassName = `${chipClassName} text-color:white bg-color:teal-700`;
+const containCardClassName = `${ruleFrameClassName} min-h:[58px] min-w:[142px] p:[10px] bg-color:primary-200`;
+const containKeywordChipClassName = `${chipClassName} text-color:primary-100 bg-color:primary-900`;
 const contentVisibilitySampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
 const contentVisibilityBoxClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
 const containerTypeSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
 const containerTypeCardClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
 const containerNameSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[390px] min-w:0";
 const containerNameCardClassName = `${frameClassName} box-sizing:border-box min-h:[62px] min-w:[168px] w:100%`;
-const containmentLabelStyle: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
+const containmentLabelStyle: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "var(--color-primary-900)", whiteSpace: "nowrap" };
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -63,8 +63,8 @@ type ContainIntrinsicDemoConfig = {
 const intrinsicSizePreviewCss = `
 [data-contain-intrinsic-stage] {
   background-image:
-    linear-gradient(90deg, color-mix(in oklab, #0f766e 7%, transparent) 1px, transparent 1px),
-    linear-gradient(0deg, color-mix(in oklab, #0f766e 7%, transparent) 1px, transparent 1px);
+    linear-gradient(90deg, color-mix(in oklab, var(--color-primary-900) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(0deg, color-mix(in oklab, var(--color-primary-900) 7%, transparent) 1px, transparent 1px);
   background-size: 16px 16px;
 }
 
@@ -78,7 +78,7 @@ const intrinsicSizePreviewCss = `
 [data-contain-intrinsic-placeholder] {
   box-sizing: border-box;
   min-inline-size: 2px;
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, #0f766e 48%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary-900) 48%, transparent);
 }
 
 [data-contain-intrinsic-axis="height"] [data-contain-intrinsic-placeholder],
@@ -90,8 +90,8 @@ const intrinsicSizePreviewCss = `
   min-inline-size: 86px;
   min-block-size: 38px;
   padding: 7px 9px;
-  color: #0f172a;
-  background: #ffffff;
+  color: var(--color-neutral-950);
+  background: var(--color-neutral-100);
 }
 
 [data-contain-intrinsic-overlay] {
@@ -102,10 +102,10 @@ const intrinsicSizePreviewCss = `
   inline-size: max-content;
   max-inline-size: calc(100% - 12px);
   padding: 3px 6px;
-  border: 1px solid color-mix(in oklab, #0f766e 40%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-primary-900) 40%, transparent);
   border-radius: 4px;
-  background: color-mix(in oklab, #ffffff 88%, #ccfbf1);
-  color: #0f766e;
+  background: var(--color-primary-150);
+  color: var(--color-primary-900);
   font-family: ${ruleMono};
   font-size: 11px;
   font-weight: 700;
@@ -120,9 +120,9 @@ const intrinsicSizePreviewCss = `
   max-inline-size: 100%;
   margin-block-start: 8px;
   padding: 5px 8px;
-  border: 1px dashed color-mix(in oklab, #64748b 46%, transparent);
-  background: color-mix(in oklab, #ffffff 78%, transparent);
-  color: color-mix(in oklab, #0f172a 62%, transparent);
+  border: 1px dashed color-mix(in oklab, var(--color-neutral-900) 46%, transparent);
+  background: color-mix(in oklab, var(--color-neutral-100) 78%, transparent);
+  color: var(--color-neutral-900);
   font-family: ${ruleMono};
   font-size: 11px;
   line-height: 1.3;
@@ -304,7 +304,7 @@ function ContainmentTokenReference({
 
   return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
 }
-const sizeContainBoxClassName = `${ruleFrameClassName} d:inline-block bg-color:[rgb(245_243_255)] vertical-align:top`;
+const sizeContainBoxClassName = `${ruleFrameClassName} d:inline-block bg-color:primary-200 vertical-align:top`;
 
 const containSupportedFormRows: ContainmentReferenceRow[] = [
   {
@@ -449,8 +449,8 @@ const minIntrinsicSizingExampleCss = `
 [data-min-intrinsic-sizing-extrinsic-case] {
   overflow: auto;
   padding: 7px 9px;
-  background: #0f766e;
-  color: #fff;
+  background: var(--color-primary-900);
+  color: var(--color-primary-100);
   font-family: ${ruleMono};
   font-size: 12px;
   line-height: 1.3;
@@ -483,13 +483,13 @@ const interpolateSizeExampleCss = `
 
 [data-interpolate-size-toggle] {
   margin: 0;
-  accent-color: #0f766e;
+  accent-color: var(--color-primary-900);
 }
 
 [data-interpolate-size-label] {
   font-family: ${ruleMono};
   font-size: 12.5px;
-  color: #0f766e;
+  color: var(--color-primary-900);
 }
 
 [data-interpolate-size-panel] {
@@ -787,8 +787,8 @@ export function ContainerTypeDemo() {
               <Sample key="inline-size" label="container-type:inline-size">
                 <div className={`container-type:inline-size ${frameClassName} resize:horizontal overflow:auto w:[420px] min-w:[220px] max-w:[100%]`}>
                   <div className="d:flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
-                    <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item one</span>
-                    <span className={`${chipClassName} bg-color:teal-700 text-color:white`}>item two</span>
+                    <span className={`${chipClassName} bg-color:primary-900 text-color:primary-100`}>item one</span>
+                    <span className={`${chipClassName} bg-color:primary-900 text-color:primary-100`}>item two</span>
                   </div>
                 </div>
               </Sample>,
@@ -858,7 +858,7 @@ export function ContainerNameDemo() {
             note: "container-name:none keeps the container queryable by size, but not targetable by a name.",
             samples: [
               <ContainerNameBox key="none" label="container-name:none" className="container-name:none container-type:inline-size">
-                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>stays green</span>
+                <span className={`${chipClassName} bg-color:neutral-100 text-color:neutral-900 text-color:primary-900@container-sm/sidebar`}>stays muted</span>
               </ContainerNameBox>,
             ],
           },
@@ -867,13 +867,13 @@ export function ContainerNameDemo() {
             note: "Raw identifiers let descendant @container rules target the intended ancestor by name.",
             samples: [
               <ContainerNameBox key="named-sidebar" label="container-name:sidebar" className="container-name:sidebar container-type:inline-size">
-                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>named query turns pink</span>
+                <span className={`${chipClassName} bg-color:neutral-100 text-color:neutral-900 text-color:primary-900@container-sm/sidebar`}>named query emphasizes text</span>
               </ContainerNameBox>,
               <ContainerNameBox key="main" label="container-name:main" className="container-name:main container-type:inline-size">
-                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/main`}>main query turns pink</span>
+                <span className={`${chipClassName} bg-color:neutral-100 text-color:neutral-900 text-color:primary-900@container-sm/main`}>main query emphasizes text</span>
               </ContainerNameBox>,
               <ContainerNameBox key="card" label="container-name:card" className="container-name:card container-type:inline-size">
-                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/card`}>card query turns pink</span>
+                <span className={`${chipClassName} bg-color:neutral-100 text-color:neutral-900 text-color:primary-900@container-sm/card`}>card query emphasizes text</span>
               </ContainerNameBox>,
             ],
           },
@@ -882,10 +882,10 @@ export function ContainerNameDemo() {
             note: "Bracket syntax preserves multi-name values, while variables let projects provide names from component state.",
             samples: [
               <ContainerNameBox key="bracket" label="container-name:[sidebar_card]" className="container-name:[sidebar_card] container-type:inline-size">
-                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>sidebar or card target</span>
+                <span className={`${chipClassName} bg-color:neutral-100 text-color:neutral-900 text-color:primary-900@container-sm/sidebar`}>sidebar or card target</span>
               </ContainerNameBox>,
               <ContainerNameBox key="variable" label="container-name:$x" className="container-name:$x container-type:inline-size" style={{ "--x": "sidebar" } as CSSProperties}>
-                <span className={`${chipClassName} bg-color:white text-color:green-700 text-color:pink-500@container-sm/sidebar`}>name from --x</span>
+                <span className={`${chipClassName} bg-color:neutral-100 text-color:neutral-900 text-color:primary-900@container-sm/sidebar`}>name from --x</span>
               </ContainerNameBox>,
             ],
           },

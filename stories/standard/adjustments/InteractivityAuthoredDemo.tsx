@@ -10,7 +10,7 @@ const mutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,tran
 const rowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:stretch min-w:0";
 const surfaceClassName = `${frameClassName} min-w:[190px] d:grid gap:2x align-content:start`;
 const controlButtonClassName = "appearance:none border-width:1 border-style:solid p-y:2x p-x:[10px] font-family:inherit font-size:[12px] font-weight:[650] line-height:inherit";
-const primaryControlClassName = `${controlButtonClassName} border-color:teal-700 bg-color:teal-700 text-color:white`;
+const primaryControlClassName = `${controlButtonClassName} border-color:primary-900 bg-color:primary-900 text-color:primary-100`;
 const neutralControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_14%,transparent)] bg-color:Canvas text-color:CanvasText`;
 const disabledControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 const editableFrameClassName = `${frameClassName} d:grid gap:[7px] min-w:0`;
@@ -62,9 +62,9 @@ function GesturePad({ className, title, axis }: { className: string; title: stri
       : axis === "y"
         ? "w:2x h:[58px]"
         : axis === "locked"
-          ? "w:[64px] h:[64px] rotate:45 bg-color:[color-mix(in_oklab,#dc2626_12%,transparent)] outline-style:solid outline-width:1 outline-color:red-600"
-          : "w:[76px] h:[42px] rotate:-12 bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline-style:solid outline-width:1 outline-color:teal-700";
-  const lineToneClassName = axis === "locked" || axis === "free" ? "" : "bg-color:[color-mix(in_oklab,#0f766e_15%,transparent)] outline-style:solid outline-width:1 outline-color:teal-700";
+          ? "w:[64px] h:[64px] rotate:45 bg-color:primary-200 outline-style:solid outline-width:1 outline-color:primary-900"
+          : "w:[76px] h:[42px] rotate:-12 bg-color:[color-mix(in_oklab,var(--color-primary-900)_15%,transparent)] outline-style:solid outline-width:1 outline-color:primary-900";
+  const lineToneClassName = axis === "locked" || axis === "free" ? "" : "bg-color:[color-mix(in_oklab,var(--color-primary-900)_15%,transparent)] outline-style:solid outline-width:1 outline-color:primary-900";
   const contentSizeClassName = axis === "x" ? "min-w:[360px] min-h:[104px]" : axis === "y" ? "min-w:[180px] min-h:[280px]" : "min-w:[340px] min-h:[240px]";
 
   return (
@@ -130,11 +130,11 @@ function InterestInvokerSupportNote() {
 function PrintSheet({ className, detail, title }: { className: string; detail: string; title: string }) {
   return (
     <LabeledSample label={className}>
-      <section className={`${className} ${printSheetClassName} bg-color:teal-700 text-color:white`} data-print-preview-sample="">
+      <section className={`${className} ${printSheetClassName} bg-color:primary-900 text-color:primary-100`} data-print-preview-sample="">
         <strong>{title}</strong>
-        <span className="font-size:[12px] text-color:[rgb(255_255_255_/_0.82)]">{detail}</span>
-        <div className="h:[22px] bg-color:[rgb(255_255_255_/_0.28)]" />
-        <span className="font-size:[11px] text-color:[rgb(255_255_255_/_0.82)]">On-screen illustration only</span>
+        <span className="font-size:[12px] text-color:primary-100/82">{detail}</span>
+        <div className="h:[22px] bg-color:primary-100/28" />
+        <span className="font-size:[11px] text-color:primary-100/82">On-screen illustration only</span>
       </section>
     </LabeledSample>
   );
@@ -169,7 +169,7 @@ export function CursorDemo() {
         <Surface className="cursor:col-resize" title="column edge" detail="drag horizontally" sizeClassName="w:[260px]">
           <div className="d:grid grid-columns:[1fr_8px_1fr] gap:2x align-items:stretch">
             <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
-            <span className="bg-color:teal-700" />
+            <span className="bg-color:primary-900" />
             <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
           </div>
         </Surface>
@@ -200,7 +200,7 @@ export function PointerEventsDemo() {
             <button type="button" className={primaryControlClassName} onClick={() => setPassThroughActivations((count) => count + 1)}>
               underlying action
             </button>
-            <div className="pointer-events:none pos:absolute i:[18px] d:grid place-items:center bg-color:[rgb(15_118_110_/_0.15)] border-width:1 border-style:dashed border-color:teal-700 text-color:teal-700 font-weight:[650]">click passes through</div>
+            <div className="pointer-events:none pos:absolute i:[18px] d:grid place-items:center bg-color:primary-200 border-width:1 border-style:dashed border-color:primary-900 text-color:primary-900 font-weight:[650]">click passes through</div>
             <output aria-live="polite" className="pos:absolute i-b:[4px] i-inline:[10px] font-size:[12px]">
               {passThroughActivations} activations
             </output>
@@ -212,7 +212,7 @@ export function PointerEventsDemo() {
           <div className={`${frameClassName} d:grid gap:2x justify-items:start w:[240px] max-w:100%`}>
             <button aria-label="Painted SVG stroke hit target" className="pointer-events:none appearance:none border-width:0 p:0 bg-color:transparent outline-offset:2" data-pointer-stroke-control="" onClick={activateStroke} type="button">
               <svg aria-hidden="true" className="w:[210px] h:[108px]" focusable="false" viewBox="0 0 140 72">
-                <circle className="pointer-events:stroke cursor:pointer" cx="70" cy="36" data-pointer-stroke-target="" fill="transparent" r="23" stroke="#0f766e" strokeWidth="16" />
+                <circle className="pointer-events:stroke cursor:pointer" cx="70" cy="36" data-pointer-stroke-target="" fill="transparent" r="23" stroke="var(--color-primary-900)" strokeWidth="16" />
                 <text className="pointer-events:none" x="70" y="41" textAnchor="middle" fontSize="12" fill="currentColor">
                   click ring
                 </text>
@@ -351,9 +351,9 @@ export function WindowDragDemo() {
       <DemoSection label="window-drag:move" note="A custom title bar can become the drag region.">
         <Surface className="window-drag:move" title="drag region" detail="move the app window" sizeClassName="w:[320px]">
           <div className="d:flex gap:[6px]">
-            <span className="w:[10px] h:[10px] rd:9999px bg-color:red-500" />
-            <span className="w:[10px] h:[10px] rd:9999px bg-color:amber-500" />
-            <span className="w:[10px] h:[10px] rd:9999px bg-color:green-500" />
+            <span className="w:[10px] h:[10px] rd:9999px bg-color:failure-800" />
+            <span className="w:[10px] h:[10px] rd:9999px bg-color:warning-800" />
+            <span className="w:[10px] h:[10px] rd:9999px bg-color:success-800" />
           </div>
         </Surface>
       </DemoSection>
@@ -379,7 +379,7 @@ export function AppearanceDemo() {
       </DemoSection>
       <DemoSection label="appearance:none" note="Removes native chrome so the control can match a custom system.">
         <LabeledSample label="appearance:none">
-          <select aria-label="Custom appearance select" className={`appearance:none ${frameClassName} w:[220px] border-width:2 border-style:solid border-color:teal-700 rd:0`} defaultValue="custom">
+          <select aria-label="Custom appearance select" className={`appearance:none ${frameClassName} w:[220px] border-width:2 border-style:solid border-color:primary-900 rd:0`} defaultValue="custom">
             <option value="custom">custom select</option>
           </select>
         </LabeledSample>
@@ -433,13 +433,13 @@ export function CaretShapeDemo() {
   return (
     <AuthoredInteractivityCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
       <DemoSection label="caret-shape:bar" note="Uses the familiar vertical insertion marker.">
-        <CaretField accessibleLabel="Bar caret field" className="caret-shape:bar caret-color:teal-500" label="bar caret" value="focus to inspect the bar caret" />
+        <CaretField accessibleLabel="Bar caret field" className="caret-shape:bar caret-color:primary-900" label="bar caret" value="focus to inspect the bar caret" />
       </DemoSection>
       <DemoSection label="caret-shape:block" note="Uses a block caret for terminal-like editors.">
-        <CaretField accessibleLabel="Block caret field" className="caret-shape:block caret-color:teal-500" label="block caret" value="focus to inspect the block caret" />
+        <CaretField accessibleLabel="Block caret field" className="caret-shape:block caret-color:primary-900" label="block caret" value="focus to inspect the block caret" />
       </DemoSection>
       <DemoSection label="caret-shape:underscore" note="Uses an underline caret for compact command fields.">
-        <CaretField accessibleLabel="Underscore caret field" className="caret-shape:underscore caret-color:teal-500" label="underscore caret" value="focus to inspect the underscore caret" />
+        <CaretField accessibleLabel="Underscore caret field" className="caret-shape:underscore caret-color:primary-900" label="underscore caret" value="focus to inspect the underscore caret" />
         <BrowserGatedCssNote property="caret-shape" value="block" effect="guaranteed live caret-shape rendering" />
       </DemoSection>
     </AuthoredInteractivityCanvas>
@@ -450,10 +450,10 @@ export function CaretAnimationDemo() {
   return (
     <AuthoredInteractivityCanvas title="caret-animation" intro="Controls whether the insertion caret follows browser-managed animation.">
       <DemoSection label="caret-animation:auto" note="Lets the browser manage the caret blink.">
-        <CaretField accessibleLabel="Automatic caret animation field" className="caret-animation:auto caret-color:teal-500" label="automatic blink" value="focus to inspect browser animation" />
+        <CaretField accessibleLabel="Automatic caret animation field" className="caret-animation:auto caret-color:primary-900" label="automatic blink" value="focus to inspect browser animation" />
       </DemoSection>
       <DemoSection label="caret-animation:manual" note="Keeps the caret available for an editor that controls its own blink state.">
-        <CaretField accessibleLabel="Manual caret animation field" className="caret-animation:manual caret-color:teal-500" label="manual animation" value="focus to inspect the unanimated caret" />
+        <CaretField accessibleLabel="Manual caret animation field" className="caret-animation:manual caret-color:primary-900" label="manual animation" value="focus to inspect the unanimated caret" />
         <BrowserGatedCssNote property="caret-animation" value="manual" effect="guaranteed live caret animation behavior" />
       </DemoSection>
     </AuthoredInteractivityCanvas>

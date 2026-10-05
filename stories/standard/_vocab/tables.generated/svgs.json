@@ -1,6 +1,54 @@
 {
   "fill-color": [
     {
+      "class": "fill-color:ink-100",
+      "css": "fill:var(--color-ink-100);"
+    },
+    {
+      "class": "fill-color:ink-150",
+      "css": "fill:var(--color-ink-150);"
+    },
+    {
+      "class": "fill-color:ink-200",
+      "css": "fill:var(--color-ink-200);"
+    },
+    {
+      "class": "fill-color:ink-300",
+      "css": "fill:var(--color-ink-300);"
+    },
+    {
+      "class": "fill-color:ink-400",
+      "css": "fill:var(--color-ink-400);"
+    },
+    {
+      "class": "fill-color:ink-500",
+      "css": "fill:var(--color-ink-500);"
+    },
+    {
+      "class": "fill-color:ink-600",
+      "css": "fill:var(--color-ink-600);"
+    },
+    {
+      "class": "fill-color:ink-700",
+      "css": "fill:var(--color-ink-700);"
+    },
+    {
+      "class": "fill-color:ink-800",
+      "css": "fill:var(--color-ink-800);"
+    },
+    {
+      "class": "fill-color:ink-850",
+      "css": "fill:var(--color-ink-850);"
+    },
+    {
+      "class": "fill-color:ink-900",
+      "css": "fill:var(--color-ink-900);"
+    },
+    {
+      "class": "fill-color:ink-950",
+      "css": "fill:var(--color-ink-950);"
+    },
+    {
       "class": "fill-color:gray-100",
       "css": "fill:var(--color-gray-100);"
     },
@@ -1970,6 +2018,54 @@
     }
   ],
   "stroke-color": [
+    {
+      "class": "stroke-color:ink-100",
+      "css": "stroke:var(--color-ink-100);"
+    },
+    {
+      "class": "stroke-color:ink-150",
+      "css": "stroke:var(--color-ink-150);"
+    },
+    {
+      "class": "stroke-color:ink-200",
+      "css": "stroke:var(--color-ink-200);"
+    },
+    {
+      "class": "stroke-color:ink-300",
+      "css": "stroke:var(--color-ink-300);"
+    },
+    {
+      "class": "stroke-color:ink-400",
+      "css": "stroke:var(--color-ink-400);"
+    },
+    {
+      "class": "stroke-color:ink-500",
+      "css": "stroke:var(--color-ink-500);"
+    },
+    {
+      "class": "stroke-color:ink-600",
+      "css": "stroke:var(--color-ink-600);"
+    },
+    {
+      "class": "stroke-color:ink-700",
+      "css": "stroke:var(--color-ink-700);"
+    },
+    {
+      "class": "stroke-color:ink-800",
+      "css": "stroke:var(--color-ink-800);"
+    },
+    {
+      "class": "stroke-color:ink-850",
+      "css": "stroke:var(--color-ink-850);"
+    },
+    {
+      "class": "stroke-color:ink-900",
+      "css": "stroke:var(--color-ink-900);"
+    },
+    {
+      "class": "stroke-color:ink-950",
+      "css": "stroke:var(--color-ink-950);"
+    },
     {
       "class": "stroke-color:gray-100",
       "css": "stroke:var(--color-gray-100);"

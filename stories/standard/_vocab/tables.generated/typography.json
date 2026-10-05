@@ -1253,6 +1253,54 @@
   ],
   "text-color": [
     {
+      "class": "text-color:ink-100",
+      "css": "color:var(--color-ink-100);"
+    },
+    {
+      "class": "text-color:ink-150",
+      "css": "color:var(--color-ink-150);"
+    },
+    {
+      "class": "text-color:ink-200",
+      "css": "color:var(--color-ink-200);"
+    },
+    {
+      "class": "text-color:ink-300",
+      "css": "color:var(--color-ink-300);"
+    },
+    {
+      "class": "text-color:ink-400",
+      "css": "color:var(--color-ink-400);"
+    },
+    {
+      "class": "text-color:ink-500",
+      "css": "color:var(--color-ink-500);"
+    },
+    {
+      "class": "text-color:ink-600",
+      "css": "color:var(--color-ink-600);"
+    },
+    {
+      "class": "text-color:ink-700",
+      "css": "color:var(--color-ink-700);"
+    },
+    {
+      "class": "text-color:ink-800",
+      "css": "color:var(--color-ink-800);"
+    },
+    {
+      "class": "text-color:ink-850",
+      "css": "color:var(--color-ink-850);"
+    },
+    {
+      "class": "text-color:ink-900",
+      "css": "color:var(--color-ink-900);"
+    },
+    {
+      "class": "text-color:ink-950",
+      "css": "color:var(--color-ink-950);"
+    },
+    {
       "class": "text-color:gray-100",
       "css": "color:var(--color-gray-100);"
     },

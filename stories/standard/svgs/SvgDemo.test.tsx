@@ -39,8 +39,8 @@ describe("SVG story presentation", () => {
     expect(dashHtml.includes('stroke="currentColor"')).toEqual(true);
     expect(joinHtml.includes('stroke="currentColor"')).toEqual(true);
     expect(markerHtml.includes('stroke="currentColor"')).toEqual(true);
-    expect(paintHtml.includes('fill="#14b8a6"')).toEqual(true);
-    expect(paintHtml.includes('stroke="#fff"')).toEqual(true);
+    expect(paintHtml.includes('fill="var(--color-primary-900)"')).toEqual(true);
+    expect(paintHtml.includes('stroke="var(--color-primary-100)"')).toEqual(true);
   });
 
   it("uses the current Fill and Stroke 3 line-join grammar", () => {

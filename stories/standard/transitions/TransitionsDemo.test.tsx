@@ -45,8 +45,8 @@ describe("basic Transition demos", () => {
     const transitionHtml = renderStoryNode(<TransitionDemo />);
     const propertyHtml = renderStoryNode(<TransitionPropertyDemo />);
 
-    expect(transitionHtml.includes('data-transition-active-class="bg-color:green-600!"')).toEqual(true);
-    expect(propertyHtml.includes('data-transition-active-class="bg-color:pink-500!"')).toEqual(true);
+    expect(transitionHtml.includes('data-transition-active-class="bg-color:primary-850!"')).toEqual(true);
+    expect(propertyHtml.includes('data-transition-active-class="bg-color:primary-850!"')).toEqual(true);
   });
 });
 

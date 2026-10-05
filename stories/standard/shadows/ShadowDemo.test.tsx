@@ -20,10 +20,10 @@ describe("shadow story presentation", () => {
   it("teaches box-shadow as the explicit whole-surface escape", () => {
     const html = renderDemo(BoxShadowDemo);
 
-    expect(html.includes("box-shadow:[0_12px_28px_#0f766e55]")).toEqual(true);
+    expect(html.includes("box-shadow:[0_12px_28px_#00000033]")).toEqual(true);
     expect(html.includes("box-shadow:$boxShadow")).toEqual(true);
     expect(html.includes("box-shadow:initial")).toEqual(true);
-    expect(html.includes("shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:teal-500")).toEqual(true);
+    expect(html.includes("shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:primary-900")).toEqual(true);
     expect(html.includes("box-shadow:1x")).toEqual(false);
     expect(html.includes("box-shadow:none")).toEqual(false);
   });

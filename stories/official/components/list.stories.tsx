@@ -28,7 +28,7 @@ const rows = [
           </li>
           <li className={`list-row ${RULE}`}>
             <span className={`list-media list-media--image ${MEDIA_TONE}`}>
-              <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2394a3b8'/%3E%3C/svg%3E" />
+              <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23b4b4b4'/%3E%3C/svg%3E" />
             </span>
             <div className="list-content">
               <h3 className="list-title">Bo Nguyen</h3>

@@ -1,3 +1,4 @@
+// @teacss-include: this TypeScript helper owns the literal token color utilities.
 export type SyntaxColorRole = "property" | "value" | "bare" | "condition" | "separator" | "combinator" | "important" | "variable" | "bracket" | "group";
 
 export const ROLE_TO_VSCODE_TOKEN: Record<SyntaxColorRole, string> = {
@@ -13,6 +14,7 @@ export const ROLE_TO_VSCODE_TOKEN: Record<SyntaxColorRole, string> = {
   group: "operator.group.teacss",
 };
 
+// Editor syntax colors are independent of the gallery primary/neutral roles.
 // Mirrors the VS Code extension's dark semantic-token palette.
 export const SYNTAX_DARK_COLORS: Record<SyntaxColorRole, string> = {
   property: "#AFCEF6",

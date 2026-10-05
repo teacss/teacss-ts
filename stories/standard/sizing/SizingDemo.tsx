@@ -8,17 +8,17 @@ import { Fragment, type ReactNode } from "react";
 import sizingGeneratedTable from "../_vocab/tables.generated/sizing.json";
 
 const sizingTable = sizingGeneratedTable as GeneratedVocabTable;
-const previewLabelClassName = "max-w:100% min-w:0 font-family:mono font-size:[12.5px] text-color:#0f766e text-align:center white-space:normal overflow-wrap:anywhere";
+const previewLabelClassName = "max-w:100% min-w:0 font-family:mono font-size:[12.5px] text-color:primary-900 text-align:center white-space:normal overflow-wrap:anywhere";
 const sampleRowClassName = "d:grid gap:[10px] align-items:center min-w:0";
 const sampleColumnClassName = "d:grid gap:[6px] justify-items:center min-w:0";
 const horizontalRailClassName = `${ruleFrameClassName} min-h:[38px] p:[6px] d:flex align-items:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
-const horizontalBarClassName = "d:inline-grid align-items:center block-size:[24px] p-inline:[4px] bg-color:#0f766e text-color:#fff font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border-box overflow:hidden";
+const horizontalBarClassName = "d:inline-grid align-items:center block-size:[24px] p-inline:[4px] bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[10px] line-height:1 white-space:nowrap box-sizing:border-box overflow:hidden";
 const verticalRailClassName = `${ruleFrameClassName} inline-size:[74px] block-size:[136px] p:[6px] d:flex align-items:end justify-content:center overflow:hidden bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
-const verticalBarClassName = "d:block inline-size:[42px] bg-color:#0f766e box-sizing:border-box overflow:hidden";
-const clippedFillClassName = "bg-image:[repeating-linear-gradient(180deg,#0f766e_0_10px,#0d9488_10px_20px)]";
+const verticalBarClassName = "d:block inline-size:[42px] bg-color:primary-900 box-sizing:border-box overflow:hidden";
+const clippedFillClassName = "bg-image:[repeating-linear-gradient(180deg,var(--color-primary-900)_0_10px,var(--color-neutral-900)_10px_20px)]";
 const sizingCardsClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,170px),1fr))] gap:[8px] min-w:0";
 const logicalAxisSurfaceClassName = `${ruleFrameClassName} min-h:[118px] p:[12px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
-const logicalAxisTargetClassName = "bg-color:#0f766e text-color:#fff d:grid place-items:center font-family:mono font-size:[10px] box-sizing:border-box";
+const logicalAxisTargetClassName = "bg-color:primary-900 text-color:primary-100 d:grid place-items:center font-family:mono font-size:[10px] box-sizing:border-box";
 
 const sizeContainerScaleValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
 const sizeSpacingScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;

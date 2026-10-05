@@ -80,9 +80,11 @@ for components, imports, and options.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Standard provides seven 12-step roles: primary (gray), neutral (sage), focused
+Standard provides seven 12-step roles: primary (ink), neutral (gray), focused
 (follows neutral), success (jade), warning (amber), failure (red), and general (blue). Declare selectable
 palettes with `@primary "red,blue";`, then select `data-css-primary="red"` on html.
+The built-in `ink` palette combines gray surfaces with near-black light-mode
+and near-white dark-mode emphasis; default roles need no candidate lists.
 `data-css-appearance="dark"` also belongs on html; descendants inherit global colors.
 Set `$scaling:0.5@sm` on html to halve default spacing at the configured `sm` breakpoint.
 Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.

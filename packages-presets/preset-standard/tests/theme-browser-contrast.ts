@@ -26,6 +26,7 @@ function checkContrast() {
       pairs.push([`${role}-900`, background, 4.5], [`${role}-900`, background, 3]);
     }
   }
+  for (const step of ["800", "850"]) pairs.push(["primary-100", `primary-${step}`, 4.5]);
   pairs.push(["primary-900", "primary-150", 4.5]);
   for (const role of ["success", "warning", "failure", "general", "focused"]) pairs.push([`${role}-950`, `${role}-150`, 4.5]);
   for (const background of ["neutral-100", "neutral-150"]) pairs.push(["focused-900", background, 3]);

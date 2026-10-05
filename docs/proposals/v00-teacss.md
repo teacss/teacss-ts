@@ -227,8 +227,8 @@ camelCase icon names resolve. See [Icons](../../packages-presets/preset-icons/RE
 
 | Role | Default palette | Purpose |
 | --- | --- | --- |
-| `primary` | gray | Emphasis and key actions. |
-| `neutral` | sage | Interface surfaces, borders and ordinary text. |
+| `primary` | ink | Emphasis and key actions. |
+| `neutral` | gray | Interface surfaces, borders and ordinary text. |
 | `focused` | resolved neutral | Interaction focus. |
 | `success` | jade | Successful state. |
 | `warning` | amber | Attention. |
@@ -248,6 +248,11 @@ supported by the engine.
 | 800 / 850 | Solid / hovered solid fill. |
 | 900 / 950 | Supporting / high-contrast text. |
 
+`ink` is a built-in 12-step physical palette with complete light/dark tables:
+gray surfaces, near-black light-mode and near-white dark-mode 800/850 emphasis,
+and 900/950 text. Components consume it through the existing `primary` role.
+`gray` and `sage` remain valid physical palettes.
+
 Keep steps unchanged across modes. Prefer 200 backgrounds with 950 text; verify
 800/850 foregrounds for each palette and mode. Inverted 900/100 pairs are also
 used by the component examples. Decorative borders do not guarantee control
@@ -261,6 +266,9 @@ text or another non-color cue.
 same CSS list syntax applies to all seven roles. Lists are the only candidate
 registration interface. Repeated lists union and sort; candidates come from
 Standard's original built-in physical palette catalog, excluding role names.
+Absent role selections use ink/gray defaults without lists. Explicit html
+selection still needs registration, including `@primary "ink";`; lists never
+change defaults.
 Overwriting built-in values preserves their identity. Custom palette names remain
 available to ordinary utilities but cannot be candidates. Effective candidates
 need all 12 steps and cannot reference roles directly or transitively, including

@@ -77,19 +77,19 @@ Logical corners use distinct pairs `ss`, `se`, `es`, `ee` where supported.
 
 ### Semantic roles and custom palettes
 
-Use these roles directly in components:
+Use role steps in components:
 
 | Role | Purpose | Default palette |
 | --- | --- | --- |
-| `primary` | Main actions and emphasis | `gray` |
-| `neutral` | Surfaces, borders, and ordinary text | `sage` |
+| `primary` | Main actions and emphasis | `ink` |
+| `neutral` | Surfaces, borders, and ordinary text | `gray` |
 | `focused` | Keyboard/operation focus | resolved `neutral` |
 | `success` | Successful state | `jade` |
 | `warning` | Warning state | `amber` |
 | `failure` | Error or destructive state | `red` |
 | `general` | Informational state (instead of `info`) | `blue` |
 
-Write `<role>-<step>`; `/50` means 50% opacity (no brackets):
+`<role>-<step>/50` adds 50% opacity; no brackets:
 
 ```txt
 bg-color:primary-200
@@ -97,9 +97,9 @@ text-color:neutral-950
 border-color:neutral-600/50
 ```
 
-**Component convention:** use roles and steps; no background/hover/foreground
-aliases, component color tokens, literals, or physical palettes. Select palettes
-and switch root attributes through [setup](setup.md#global-role-palettes-and-color-scheme).
+No background/hover/foreground aliases, component color tokens, literals or physical
+palettes in components. Configure palettes in
+[setup](setup.md#global-role-palettes-and-color-scheme).
 `transparent` and `current` retain their CSS meaning.
 `focused` selects a color; use `@focus-visible` or `@focus` to select the state.
 
@@ -113,33 +113,33 @@ and switch root attributes through [setup](setup.md#global-role-palettes-and-col
 | `800`, `850` | solid and hovered solid backgrounds |
 | `900`, `950` | low- and high-contrast text |
 
-Prefer `200` backgrounds with `950` text for controls. Check contrast in every
-palette/mode, especially `800`/`850` fills and inverted `900`/`100` pairs;
-white does not suit every fill.
+Prefer `200`/`950` for controls. Check contrast in every palette/mode, especially
+`800`/`850` and `900`/`100`: white text does not suit every fill.
 
 ### Dark mode
 
-Palette values change with mode; keep steps unchanged (`100` surface, `950`
-text). Do not invert steps or add dark color classes to switch modes.
+Modes change values, not steps (`100` surface, `950` text). Do not invert steps
+or add dark color classes.
 
 ### Choosing a family
 
-Choose physical palettes in configuration, not in component classes:
+Configure physical palettes centrally:
 
 ```txt
-neutrals  gray mauve slate sage olive sand
+neutrals  ink gray mauve slate sage olive sand
 accents   tomato red ruby crimson pink plum purple violet iris indigo blue
           cyan teal jade green grass brown bronze gold sky mint lime yellow
           amber orange
 ```
 
-Gray is pure; the other neutral families lean purple, blue, green, lime and
-yellow respectively. `primary` can also use gray, as its default does.
+`ink` has 12 light/dark steps: gray surfaces, near-black/near-white 800/850
+emphasis, and 900/950 text; consume it through `primary`. Gray is pure;
+mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
 
 ### Customization and accepted values
 
-The engine also accepts physical colors, custom palettes, literal CSS and
-variables. Register custom steps and mode overrides centrally:
+The engine accepts physical/custom palettes, CSS literals and variables.
+Register custom steps and modes centrally:
 
 ```css
 @custom { --color-brand-500: #0f766e; }
@@ -147,7 +147,7 @@ variables. Register custom steps and mode overrides centrally:
 ```
 
 `bg-color:brand-500` emits `var(--color-brand-500)`. Role directives require
-**all 12 base steps**; partial palettes cannot be selected. Components use roles.
+**all 12 base steps**; partial palettes cannot be selected.
 
 Unknown families/steps, bare roles (`bg-color:primary`), absent aliases
 (`bg-color:background`), and non-colors (`bg-color:10px`) emit nothing.

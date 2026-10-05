@@ -3,8 +3,8 @@ import { LabeledSample } from "@teacss/storybooks/standard/DemoPrimitives";
 import { type CSSProperties, useId } from "react";
 import { MaskCoreExamples, type MaskExampleGroup, MaskTokenReference } from "./maskingGuidance";
 
-const maskSampleClassName = "box-sizing:border-box w:[140px] h:[140px] bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]";
-const maskBoxModelClassName = "p:6x border-width:8 border-style:dashed border-color:[rgba(255,255,255,0.55)]";
+const maskSampleClassName = "box-sizing:border-box w:[140px] h:[140px] bg-image:[linear-gradient(135deg,var(--color-primary-900),var(--color-neutral-900))]";
+const maskBoxModelClassName = "p:6x border-width:8 border-style:dashed border-color:primary-100/55";
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
 const maskModeTile = "mask-image:[radial-gradient(circle_at_center,white_0_28%,gray_29%_45%,transparent_55%)]";
 const solidMask = "mask-image:[linear-gradient(black,black)] mask-size:100% mask-repeat:no-repeat";
@@ -107,8 +107,8 @@ function SvgMaskTypeSample({ value }: { value: "alpha" | "luminance" }) {
             <rect x="70" width="70" height="140" fill="white" />
           </mask>
           <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#0f766e" />
-            <stop offset="1" stopColor="#ec4899" />
+            <stop stopColor="var(--color-primary-900)" />
+            <stop offset="1" stopColor="var(--color-neutral-900)" />
           </linearGradient>
         </defs>
         <rect width="140" height="140" fill={`url(#${id}-fill)`} mask={`url(#${id})`} />

@@ -19,7 +19,7 @@ type FontSampleRow = {
 
 const fontsTable = fontsGeneratedTable as GeneratedVocabTable;
 const fontSampleClassName = `${ruleFrameClassName} box-sizing:border-box min-w:[180px] max-w:100% m:0 p:2x`;
-const fontSampleTokenClassName = "d:block m-b:1x text-color:teal-700 font-family:mono font-size:[12px] overflow-wrap:anywhere";
+const fontSampleTokenClassName = "d:block m-b:1x text-color:primary-900 font-family:mono font-size:[12px] overflow-wrap:anywhere";
 const fontSampleStatusListClassName = "d:flex flex-wrap:wrap gap:1x m-b:1x";
 const numericComparisonClassName = "d:inline-grid gap:[2px] min-w:[8ch] text-align:right font-family:serif font-size:[22px] line-height:[1.15]";
 const generatedFontCssKeywordSourceHint =

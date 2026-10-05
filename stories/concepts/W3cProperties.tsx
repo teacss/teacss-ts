@@ -37,13 +37,13 @@ const badgeStructureClassName = "d:inline-flex align-items:center min-h:[22px] w
 const plainBadgeClassName = "p-y:[2px] p-x:[7px] border-width:1 border-style:solid font-weight:7x";
 const writingBadgeClassName = "max-w:100%";
 const badgeStatusClassNames: Record<W3cTeaCssCoverage, string> = {
-  supported: "text-color:[#0f766e] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)] border-color:[color-mix(in_oklab,#0f766e_32%,transparent)]",
-  planned: "text-color:[#7c2d12] bg-color:[color-mix(in_oklab,#c2410c_10%,transparent)] border-color:[color-mix(in_oklab,#c2410c_30%,transparent)]",
-  pending: "text-color:[#7c2d12] bg-color:[color-mix(in_oklab,#c2410c_10%,transparent)] border-color:[color-mix(in_oklab,#c2410c_30%,transparent)]",
-  unsupported: "text-color:[#9f1239] bg-color:[color-mix(in_oklab,#be123c_9%,transparent)] border-color:[color-mix(in_oklab,#be123c_28%,transparent)]",
+  supported: "text-color:success-950 bg-color:success-200 border-color:success-500",
+  planned: "text-color:warning-950 bg-color:warning-200 border-color:warning-500",
+  pending: "text-color:warning-950 bg-color:warning-200 border-color:warning-500",
+  unsupported: "text-color:failure-950 bg-color:failure-200 border-color:failure-500",
 };
 const badgeWrapClassName = "group pos:relative d:inline-flex max-w:100% outline-width:0";
-const badgeTriggerClassName = "d:inline-flex max-w:100% cursor:help shadow:[0_0_0_2px_color-mix(in_oklab,var(--teacss-accent,#0f766e)_28%,transparent)]@focus-visible";
+const badgeTriggerClassName = "d:inline-flex max-w:100% cursor:help shadow:[0_0_0_2px_color-mix(in_oklab,var(--color-primary-900)_28%,transparent)]@focus-visible";
 const hovercardClassName =
   "pos:absolute z-index:20 i-t:[calc(100%_+_8px)] i-l:0 d:grid gap:[5px] w:[min(340px,56vw)] min-w:[240px] p-y:[10px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:neutral-100 text-color:neutral-950 shadow:[0_14px_34px_color-mix(in_oklab,black_14%,transparent)] font-size:[12px] line-height:[1.45] white-space:normal opacity:0 vis:hidden pointer-events:none opacity:100@group-hover vis:visible@group-hover opacity:100@group-focus-within vis:visible@group-focus-within";
 const hovercardTitleClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
@@ -51,7 +51,7 @@ const hovercardCopyClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_
 const specStatusClassName =
   "d:inline-flex align-items:center min-h:[22px] p-y:[2px] p-x:[7px] white-space:nowrap font-family:mono font-size:[11px] line-height:[1.3] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-weight:[650]";
 const syntaxListClassName = "d:flex flex-wrap:wrap gap:1x";
-const syntaxClassName = "d:inline-flex align-items:center min-h:[22px] max-w:100% p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,var(--teacss-accent,#0f766e)_11%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] line-height:[1.3] font-weight:[650] overflow-wrap:anywhere white-space:normal";
+const syntaxClassName = "d:inline-flex align-items:center min-h:[22px] max-w:100% p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,var(--color-primary-900)_11%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] line-height:[1.3] font-weight:[650] overflow-wrap:anywhere white-space:normal";
 const syntaxEmptyClassName = "text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
 function moduleId(moduleName: string) {

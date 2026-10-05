@@ -218,7 +218,7 @@ export function TextDecorationStyleDemo() {
         <p className={`decoration-line:underline decoration-style:dotted ${textFrameClassName}`}>dotted underline</p>
       </DemoSection>
       <DemoSection label="decoration-style:wavy" note="A wavy line, often used for spell-check style emphasis.">
-        <p className={`decoration-line:underline decoration-style:wavy decoration-color:pink-500 ${textFrameClassName}`}>wavy underline</p>
+        <p className={`decoration-line:underline decoration-style:wavy decoration-color:primary-900 ${textFrameClassName}`}>wavy underline</p>
       </DemoSection>
       <DemoSection label="decoration-style:double" note="A double line.">
         <p className={`decoration-line:underline decoration-style:double ${textFrameClassName}`}>double underline</p>
@@ -316,22 +316,22 @@ export function TextEmphasisStyleDemo() {
   return (
     <DecorationTextCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography." property="text-emphasis-style" label="text-emphasis-style:" note="Choose fill/open and a mark shape; pair with text-emphasis-color when the marks need their own color.">
       <DemoSection label="text-emphasis-style:filled" note="A solid filled mark over each character.">
-        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:primary-900 ${textFrameClassName}`}>
           日本語の強調表示
         </p>
       </DemoSection>
       <DemoSection label="text-emphasis-style:open" note="A hollow mark over each character.">
-        <p lang="ja" className={`text-emphasis-style:open text-emphasis-color:red-500 ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:open text-emphasis-color:primary-900 ${textFrameClassName}`}>
           日本語の強調表示
         </p>
       </DemoSection>
       <DemoSection label="text-emphasis-style:circle" note="A circle-shaped mark over each character.">
-        <p lang="ja" className={`text-emphasis-style:circle text-emphasis-color:red-500 ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:circle text-emphasis-color:primary-900 ${textFrameClassName}`}>
           日本語の強調表示
         </p>
       </DemoSection>
       <DemoSection label="text-emphasis-style:sesame" note="A sesame-dot mark over each character.">
-        <p lang="ja" className={`text-emphasis-style:sesame text-emphasis-color:red-500 ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:sesame text-emphasis-color:primary-900 ${textFrameClassName}`}>
           日本語の強調表示
         </p>
       </DemoSection>
@@ -375,17 +375,17 @@ export function TextEmphasisPositionDemo() {
   return (
     <DecorationTextCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on." property="text-emphasis-position" label="text-emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently.">
       <DemoSection label="text-emphasis-position:over" note="Places the emphasis marks above the text (the default).">
-        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:primary-900 text-emphasis-position:over ${textFrameClassName}`}>
           強調位置の比較
         </p>
       </DemoSection>
       <DemoSection label="text-emphasis-position:under" note="Places the emphasis marks below the text.">
-        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:under ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:primary-900 text-emphasis-position:under ${textFrameClassName}`}>
           強調位置の比較
         </p>
       </DemoSection>
       <DemoSection label="text-emphasis-position:[over_right]" note="Combines the flow-relative over position with the right side in vertical writing.">
-        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:[over_right] writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
+        <p lang="ja" className={`text-emphasis-style:filled text-emphasis-color:primary-900 text-emphasis-position:[over_right] writing-mode:vertical-rl h:[140px] ${textFrameClassName}`}>
           縦書きの強調位置
         </p>
       </DemoSection>
@@ -464,13 +464,13 @@ export function TextStrokeWidthDemo() {
       note="Stroke width outlines glyphs; keep it small unless the text is large display type."
     >
       <DemoSection label="text-stroke-width:1" note="A thin 1px glyph outline.">
-        <p className={`text-stroke-width:1 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>THIN</p>
+        <p className={`text-stroke-width:1 text-stroke-color:primary-900 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>THIN</p>
       </DemoSection>
       <DemoSection label="text-stroke-width:2" note="A 2px glyph outline.">
-        <p className={`text-stroke-width:2 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>BOLD</p>
+        <p className={`text-stroke-width:2 text-stroke-color:primary-900 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>BOLD</p>
       </DemoSection>
       <DemoSection label="text-stroke-width:4" note="A heavy 4px glyph outline.">
-        <p className={`text-stroke-width:4 text-stroke-color:teal-500 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>HEAVY</p>
+        <p className={`text-stroke-width:4 text-stroke-color:primary-900 font-size:[40px] font-weight:[800] ${textFrameClassName}`}>HEAVY</p>
       </DemoSection>
     </DecorationTextCanvas>
   );

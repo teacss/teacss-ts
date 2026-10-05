@@ -13,9 +13,9 @@ const sampleStackClassName = "d:grid gap:2x min-w:0 max-w:100%";
 const sampleHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:baseline gap:[4px_10px] min-w:0";
 const focusableButtonLayoutClassName = "box-sizing:border-box d:grid place-items:center gap:1x min-w:0 min-h:[44px] p:[7px] border-style:solid font-family:sans font-size:[12px] font-weight:[650] text-align:center cursor:pointer outline-offset:2";
 const focusableCardClassName = `${focusableButtonLayoutClassName} border-width:1 border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:Canvas text-color:CanvasText`;
-const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:2 border-color:[#0f766e] bg-color:Canvas text-color:CanvasText`;
-const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:[#0f766e] text-color:white`;
-const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:[#0f766e] flex-grow:1 flex-shrink:1 flex-basis:[86px]`;
+const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:2 border-color:primary-900 bg-color:Canvas text-color:CanvasText`;
+const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:primary-900 text-color:primary-100`;
+const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:primary-900 flex-grow:1 flex-shrink:1 flex-basis:[86px]`;
 const navigationSourceHint = "nav-up:auto nav-up:[#next_current] nav-right:auto nav-right:[#next_current] nav-down:auto nav-down:[#next_current] nav-left:auto nav-left:[#next_current]";
 const navigationsTable = navigationsGeneratedTable as GeneratedVocabTable;
 
@@ -232,7 +232,7 @@ function SpatialActionPanel({ className, title, caption, scroll = false }: { cla
           second focusable control
         </button>
         {scroll ? (
-          <div className="min-h:[96px] d:grid align-content:end border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,#0f766e_45%,transparent)] p-t:2x">
+          <div className="min-h:[96px] d:grid align-content:end border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,var(--color-primary-900)_45%,transparent)] p-t:2x">
             <span className={mutedTextClassName}>Real overflow gives the browser room to scroll.</span>
           </div>
         ) : null}

@@ -52,9 +52,9 @@
   },
   "inlinedDependencies": {
     "fzf": "0.5.2",
-    "lru-cache": "11.5.2",
+    "lru-cache": "11.5.3",
     "pathe": "2.0.3",
-    "picomatch": "4.0.5",
+    "picomatch": "4.0.7",
     "unplugin-utils": "0.3.2"
   }
 }

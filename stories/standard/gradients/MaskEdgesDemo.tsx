@@ -9,8 +9,8 @@ const previewStage: CSSProperties = {
   height: 112,
   overflow: "hidden",
   outline: "1px solid color-mix(in oklab, currentColor 16%, transparent)",
-  backgroundColor: "#e5e7eb",
-  backgroundImage: "linear-gradient(45deg,#cbd5e1 25%,transparent 25%),linear-gradient(-45deg,#cbd5e1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#cbd5e1 75%),linear-gradient(-45deg,transparent 75%,#cbd5e1 75%)",
+  backgroundColor: "var(--color-neutral-150)",
+  backgroundImage: "linear-gradient(45deg,var(--color-neutral-500) 25%,transparent 25%),linear-gradient(-45deg,var(--color-neutral-500) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--color-neutral-500) 75%),linear-gradient(-45deg,transparent 75%,var(--color-neutral-500) 75%)",
   backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
   backgroundSize: "16px 16px",
 };
@@ -20,10 +20,11 @@ const previewSurface: CSSProperties = {
   placeItems: "center",
   width: "100%",
   height: "100%",
-  color: "white",
-  backgroundImage: "linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.16) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,rgba(255,255,255,.16) 50%,transparent 50.5%),linear-gradient(135deg,#0f766e,#db2777)",
+  color: "var(--color-primary-100)",
+  backgroundImage:
+    "linear-gradient(90deg,transparent 49.5%,color-mix(in oklab,var(--color-primary-100) 16%,transparent) 50%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,color-mix(in oklab,var(--color-primary-100) 16%,transparent) 50%,transparent 50.5%),linear-gradient(135deg,var(--color-primary-900),var(--color-neutral-900))",
 };
-const previewCenter: CSSProperties = { padding: "5px 9px", border: "1px solid rgba(255,255,255,.5)", borderRadius: 999, background: "rgba(15,23,42,.28)", fontSize: 10, fontWeight: 700, letterSpacing: ".12em" };
+const previewCenter: CSSProperties = { padding: "5px 9px", border: "1px solid color-mix(in oklab,var(--color-primary-100) 50%,transparent)", borderRadius: 999, background: "var(--color-primary-900)", fontSize: 10, fontWeight: 700, letterSpacing: ".12em" };
 const edgeMarkerBase: CSSProperties = { position: "absolute", fontSize: 9, fontWeight: 700, letterSpacing: ".12em", opacity: 0.88 };
 const edgeSourceHint =
   "mask-t-1-color:black mask-t-9-color:transparent mask-r-1-color:black mask-r-9-color:transparent mask-b-1-color:black mask-b-1-position:20% mask-b-9-color:transparent mask-b-9-position:80% mask-l-1-color:black mask-l-1-position:4 mask-l-9-color:transparent mask-l-9-position:80% mask-x-1-color:black mask-x-1-position:20% mask-x-9-color:transparent mask-x-9-position:80% mask-y-1-color:black mask-y-1-position:15% mask-y-9-color:transparent mask-y-9-position:85%";

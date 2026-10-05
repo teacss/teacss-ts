@@ -17,36 +17,36 @@ const STORY_BREAKPOINTS = {
   xl: "1440px",
 } as const;
 
-const chipClassName = "font-family:mono font-size:[12px] text-color:teal-700 bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] p-y:[2px] p-x:[7px] white-space:nowrap";
+const chipClassName = "font-family:mono font-size:[12px] text-color:primary-900 bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] p-y:[2px] p-x:[7px] white-space:nowrap";
 const sectionClassName = "d:grid gap:[14px]";
 const sectionHeaderClassName = "d:grid gap:[3px] p-b:2x border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const sectionTitleClassName = "m:0 font-size:[15px] font-weight:6x";
 const sectionIntroClassName = "m:0 max-w:[66ch] font-size:[13px] line-height:[1.6] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
-const pillClassName = "font-family:mono font-size:[12px] font-weight:6x text-color:white bg-color:teal-700 p-y:1x p-x:[10px]";
+const pillClassName = "font-family:mono font-size:[12px] font-weight:6x text-color:primary-100 bg-color:primary-900 p-y:1x p-x:[10px]";
 const responsiveSampleClassName = `${demoLabeledSampleClassName} flex-grow:1 flex-shrink:1 flex-basis:[340px] min-w:0 max-w:100%`;
 const responsiveSampleLabelClassName = `${demoSampleLabelClassName} overflow-wrap:anywhere`;
 const responsiveSurfaceClassName = `${demoFrameClassName} box-sizing:border-box min-w:0 max-w:100% p:4x`;
 const responsiveCodeBlockClassName = "box-sizing:border-box w:100% max-w:100% m:0 p:[14px] overflow-x:auto font-family:mono font-size:[12.5px] line-height:[1.6] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]";
 const breakpointGridClassName = "d:grid grid-columns:[auto_auto_minmax(0,1fr)] gap:[4px_16px] align-items:baseline min-w:0 font-family:mono font-size:[12.5px]";
-const breakpointTokenClassName = "text-color:teal-700";
+const breakpointTokenClassName = "text-color:primary-900";
 const breakpointValueClassName = "min-w:0 text-color:[color-mix(in_oklab,currentColor_56%,transparent)] overflow-wrap:anywhere";
 const activePillsClassName = "d:flex align-items:center flex-wrap:wrap gap:2x";
 const mutedSmallClassName = "font-size:[12.5px] text-color:[color-mix(in_oklab,currentColor_56%,transparent)]";
 const mutedParagraphClassName = `m-t:2x m-x:0 m-b:0 ${mutedSmallClassName}`;
 const responsiveCardClassName = "d:flex flex-direction:column flex-direction:row@md gap:[14px] overflow:hidden border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
-const responsiveMediaClassName = "flex-shrink:0 d:grid place-items:center w:24 h:24 w:32@md h:32@md bg-color:teal-700 text-color:white font-family:mono font-size:[12px]";
+const responsiveMediaClassName = "flex-shrink:0 d:grid place-items:center w:24 h:24 w:32@md h:32@md bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[12px]";
 const responsiveCardCopyClassName = "d:grid align-content:center gap:1x p:5x";
-const rangeBannerClassName = "d:none d:flex@md@max-lg p-y:2x p-x:3x bg-color:[color-mix(in_oklab,#16a34a_85%,transparent)] text-color:white font-family:mono font-size:[12px]";
-const arbitraryBannerClassName = "bg-color:slate-200 bg-color:sky-500@min-[600px] p-y:[10px] p-x:3x font-family:mono font-size:[12px]";
+const rangeBannerClassName = "d:none d:flex@md@max-lg p-y:2x p-x:3x bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[12px]";
+const arbitraryBannerClassName = "bg-color:neutral-200 bg-color:primary-900@min-[600px] text-color:primary-100@min-[600px] p-y:[10px] p-x:3x font-family:mono font-size:[12px]";
 const containerControlsClassName = "d:flex flex-wrap:wrap align-items:center gap:2x m-b:3x";
 const containerButtonClassName =
-  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
+  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:primary-900@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,var(--color-primary-900)_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const queryContainerClassName = "container-type:inline-size box-sizing:border-box max-w:100% overflow:auto p:3x border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const responsiveReferenceClassName = "d:grid gap:6x max-w:[860px] font-family:sans font-size:[14px] line-height:[1.5]";
 const responsiveReferenceStackClassName = "d:grid gap:1x min-w:0";
 const chipRowClassName = "d:flex flex-wrap:wrap gap:2x";
 const introCodeClassName = "font-family:mono";
-const introLinkClassName = "text-color:teal-700";
+const introLinkClassName = "text-color:primary-900";
 
 function Chip({ children }: { children: ReactNode }) {
   return <code className={chipClassName}>{children}</code>;
@@ -117,7 +117,7 @@ function ContainerConditionSample() {
         </div>
         <div data-responsive-container={wide ? "wide" : "compact"} data-responsive-container-wide-class="w:[440px]" className={`${queryContainerClassName} ${wide ? "w:[440px]" : "w:[320px]"}`}>
           <div data-responsive-container-content="" className="d:flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
-            <div className="flex-shrink:0 w:14 h:14 bg-color:teal-700" />
+            <div className="flex-shrink:0 w:14 h:14 bg-color:primary-900" />
             <div className={mutedSmallClassName}>The content stacks below 24rem and becomes a row when this query container reaches 24rem. On a narrow viewport, max-w:100% safely keeps the wide state below the threshold.</div>
           </div>
         </div>
@@ -151,7 +151,7 @@ const responsiveExampleGroups = [
     samples: [
       <ResponsiveLabeledSample key="mobile-first-size" label="w:16 h:16 w:32@md h:32@md w:48@lg h:48@lg">
         <div className={responsiveSurfaceClassName}>
-          <div className="w:16 h:16 w:32@md h:32@md w:48@lg h:48@lg bg-color:teal-700" />
+          <div className="w:16 h:16 w:32@md h:32@md w:48@lg h:48@lg bg-color:primary-900" />
         </div>
       </ResponsiveLabeledSample>,
     ],
@@ -203,9 +203,9 @@ const responsiveExampleGroups = [
     title: "Arbitrary breakpoints",
     note: "Use @min-[...] and @max-[...] for one-off widths without changing the standard breakpoint map.",
     samples: [
-      <ResponsiveLabeledSample key="arbitrary-breakpoint" label="bg-color:slate-200 bg-color:sky-500@min-[600px]">
+      <ResponsiveLabeledSample key="arbitrary-breakpoint" label="bg-color:neutral-200 bg-color:primary-900@min-[600px] text-color:primary-100@min-[600px]">
         <div className={responsiveSurfaceClassName}>
-          <div className={arbitraryBannerClassName}>slate-200 below 600px, sky-500 at &gt;= 600px</div>
+          <div className={arbitraryBannerClassName}>neutral-200 below 600px, primary-900 at &gt;= 600px</div>
         </div>
       </ResponsiveLabeledSample>,
     ],

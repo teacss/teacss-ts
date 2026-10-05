@@ -15,8 +15,8 @@ const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 ou
 const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
 const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
 const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
-const scrollCardClassName = "min-w:[120px] h:[80px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
-const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text-color:#fff bg-color:#0f766e";
+const scrollCardClassName = "min-w:[120px] h:[80px] d:grid place-items:center text-color:primary-100 bg-color:primary-900";
+const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text-color:primary-100 bg-color:primary-900";
 const scrollBoxClassName = "p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0";
 const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
@@ -26,10 +26,10 @@ const scrollablePlatformContentClassName = "h:[200px]";
 const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border-box w:[220px] max-w:100% h:[92px] overflow-y:auto`;
 const scrollbarColorContentClassName = "min-h:[190px] d:grid align-content:start gap:2x";
 const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
-const scrollingLinkClassName = "text-color:#0f766e";
+const scrollingLinkClassName = "text-color:primary-900";
 const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
-  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:teal-700 text-color:white font-family:mono font-size:[22px] font-weight:7x";
+  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
 const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[220px] min-w:0 h:[100px] p:2x`;
@@ -264,8 +264,8 @@ function ScrollbarColorSamples({ samples }: { samples: readonly ScrollbarColorSa
 
 const scrollbarColorSamples = {
   arbitrary: scrollbarColorSample("scrollbar-color:[lab(50%_40_59.5)_transparent]", "arbitrary"),
-  complete: scrollbarColorSample("scrollbar-color:[#0f766e_#ccfbf1]", "thumb + track"),
-  variable: scrollbarColorSample("scrollbar-color:$scrollbar|auto", "var fallback", { "--scrollbar": "#0f766e #ccfbf1" }),
+  complete: scrollbarColorSample("scrollbar-color:[var(--color-primary-900)_var(--color-neutral-200)]", "thumb + track"),
+  variable: scrollbarColorSample("scrollbar-color:$scrollbar|auto", "var fallback", { "--scrollbar": "var(--color-primary-900) var(--color-neutral-200)" }),
 } as const;
 
 const scrollbarColorExampleGroups: readonly CoreExampleGroup<ScrollbarColorSample>[] = [
@@ -844,7 +844,7 @@ function ViewTimelineScene({ subjectClassName, supportProperty, supportValue }: 
         <div className="min-h:[150px] d:grid align-content:center">
           <span className={timelineHintClassName}>Scroll down to bring the timeline subject into view ↓</span>
         </div>
-        <div data-view-timeline-subject="" className={`${subjectClassName} ${ruleFrameClassName} d:flex flex-wrap:wrap align-items:center gap:3x min-w:0 p:3x bg-color:[color-mix(in_oklab,#0f766e_10%,transparent)]`}>
+        <div data-view-timeline-subject="" className={`${subjectClassName} ${ruleFrameClassName} d:flex flex-wrap:wrap align-items:center gap:3x min-w:0 p:3x bg-color:[color-mix(in_oklab,var(--color-primary-900)_10%,transparent)]`}>
           <span data-view-timeline-target="" aria-hidden="true" className={timelineAnimationTargetClassName}>
             ↻
           </span>

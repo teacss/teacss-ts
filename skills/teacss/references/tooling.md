@@ -2,7 +2,7 @@
 
 ## VS Code
 
-Install **TeaCSS** (`yiqilaitech.teacss`). It bundles its language server;
+Install **TeaCSS** (`yiqilaitech.teacss`) in VS Code 1.140+. It bundles its language server;
 the application needs no editor runtime package. Editor features use the active
 [CSS entry](setup.md#entry-discovery), presets, sources, and theme.
 

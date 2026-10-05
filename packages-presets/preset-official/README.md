@@ -13,7 +13,7 @@ no theme tokens. Components use numbered role colors directly:
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-The roles are primary (gray), neutral (sage), focused (follows neutral), success
+The roles are primary (ink), neutral (gray), focused (follows neutral), success
 (jade), warning (amber), failure (red), and general (blue). Declare available
 palettes centrally with `@primary "red,blue";`, then select with
 `data-css-primary="red"`. Components keep their color classes when the theme changes.
@@ -23,6 +23,9 @@ surfaces, 500/600/700 for borders, 800/850 for solid fills, and 900/950 for text
 Do not add background, hover or component color aliases. Prefer 200 with 950
 text; check 800/850 foreground contrast for each selected palette and mode.
 Existing high-contrast inverted specimens use 900/100 directly.
+Default `ink` makes 800/850 fills near-black in light mode and near-white in
+dark mode; 200 remains a subtle surface. Changing the palette does not change
+which step a component uses. Default neutral surfaces and text come from `gray`.
 Focus outlines use `focused-900` with an explicit style and width. A palette
 selection does not trigger focus. A neutral scrim uses `neutral-950/32`; its tint
 follows the palette and mode. Existing spacing/radius/shadow scales are reused.

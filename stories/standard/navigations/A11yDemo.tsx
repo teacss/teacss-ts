@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import adjustmentsTable from "../_vocab/tables.generated/adjustments.json";
 
 const a11yTable = adjustmentsTable as GeneratedVocabTable;
-const forcedColorSampleClassName = "box-sizing:border-box min-w:0 p:3x text-color:white bg-image:[linear-gradient(135deg,#0f766e,#ec4899)] border-width:2 border-style:solid border-color:transparent";
+const forcedColorSampleClassName = "box-sizing:border-box min-w:0 p:3x text-color:primary-100 bg-image:[linear-gradient(135deg,var(--color-primary-900),var(--color-neutral-900))] border-width:2 border-style:solid border-color:transparent";
 
 type A11yExampleGroup = CoreExampleGroup<ReactNode>;
 

@@ -6,8 +6,8 @@ import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenRe
 import { referenceRows, rowsByClassName, rowsByTokenValue } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ReactNode } from "react";
 
-const cellClassName = "border:[1px_solid_rgb(94_234_212)] p-y:[6px] p-x:[10px] bg-color:white";
-const captionClassName = "p:[4px] text-color:gray-900";
+const cellClassName = "border-width:1 border-style:solid border-color:neutral-600 p-y:[6px] p-x:[10px] bg-color:neutral-100";
+const captionClassName = "p:[4px] text-color:neutral-900";
 const tableWidthClassName = "w:[320px]";
 const narrowColumnClassName = "w:[80px]";
 const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;

@@ -11,13 +11,13 @@ import type { CSSProperties, ReactNode } from "react";
 import shadowsGeneratedTable from "../_vocab/tables.generated/shadows.json";
 
 const boxLayoutClassName = "w:[140px] h:[56px] d:grid place-items:center";
-const boxClassName = `${boxLayoutClassName} bg-color:white text-color:gray-950`;
+const boxClassName = `${boxLayoutClassName} bg-color:neutral-100 text-color:neutral-950`;
 const elevatedShadowGridClassName = `${demoSampleGridClassName} gap-column:[72px] gap-row:[64px] p:[32px]`;
 // Shadow outlines draw outside the box, so give them margin to keep the outline off neighbors.
 const shadowOutlineBoxClassName = `${boxClassName} m:[6px]`;
 // Inset shadows read best on a slightly recessed surface.
-const wellBoxClassName = `${boxLayoutClassName} bg-color:gray-150 text-color:gray-950`;
-const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:teal-700";
+const wellBoxClassName = `${boxLayoutClassName} bg-color:neutral-150 text-color:neutral-950`;
+const textBoxClassName = "min-w:[116px] min-h:[56px] d:grid place-items:center font-size:[28px] font-weight:800 text-color:primary-900";
 const shadowsTable = shadowsGeneratedTable as GeneratedVocabTable;
 
 type ShadowSample = {
@@ -324,42 +324,42 @@ const textShadowSamples = [
 ] as const;
 
 const shadowOutlineWidthSamples = [
-  { className: "shadow-outline-width:0", sampleClassName: "shadow-outline-width:0 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:1", sampleClassName: "shadow-outline-width:1 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:2", sampleClassName: "shadow-outline-width:2 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:3", sampleClassName: "shadow-outline-width:3 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:4", sampleClassName: "shadow-outline-width:4 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:5", sampleClassName: "shadow-outline-width:5 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:6", sampleClassName: "shadow-outline-width:6 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:7", sampleClassName: "shadow-outline-width:7 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:8", sampleClassName: "shadow-outline-width:8 shadow-outline-color:teal-500" },
-  { className: "shadow-outline-width:9", sampleClassName: "shadow-outline-width:9 shadow-outline-color:teal-500" },
+  { className: "shadow-outline-width:0", sampleClassName: "shadow-outline-width:0 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:1", sampleClassName: "shadow-outline-width:1 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:2", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:3", sampleClassName: "shadow-outline-width:3 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:4", sampleClassName: "shadow-outline-width:4 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:5", sampleClassName: "shadow-outline-width:5 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:6", sampleClassName: "shadow-outline-width:6 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:7", sampleClassName: "shadow-outline-width:7 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:8", sampleClassName: "shadow-outline-width:8 shadow-outline-color:primary-900" },
+  { className: "shadow-outline-width:9", sampleClassName: "shadow-outline-width:9 shadow-outline-color:primary-900" },
 ] as const;
 
 const insetShadowOutlineWidthSamples = [
-  { className: "inset-shadow-outline-width:0", sampleClassName: "inset-shadow-outline-width:0 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:1", sampleClassName: "inset-shadow-outline-width:1 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:2", sampleClassName: "inset-shadow-outline-width:2 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:3", sampleClassName: "inset-shadow-outline-width:3 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:4", sampleClassName: "inset-shadow-outline-width:4 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:5", sampleClassName: "inset-shadow-outline-width:5 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:6", sampleClassName: "inset-shadow-outline-width:6 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:7", sampleClassName: "inset-shadow-outline-width:7 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:8", sampleClassName: "inset-shadow-outline-width:8 inset-shadow-outline-color:pink-500" },
-  { className: "inset-shadow-outline-width:9", sampleClassName: "inset-shadow-outline-width:9 inset-shadow-outline-color:pink-500" },
+  { className: "inset-shadow-outline-width:0", sampleClassName: "inset-shadow-outline-width:0 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:1", sampleClassName: "inset-shadow-outline-width:1 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:2", sampleClassName: "inset-shadow-outline-width:2 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:3", sampleClassName: "inset-shadow-outline-width:3 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:4", sampleClassName: "inset-shadow-outline-width:4 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:5", sampleClassName: "inset-shadow-outline-width:5 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:6", sampleClassName: "inset-shadow-outline-width:6 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:7", sampleClassName: "inset-shadow-outline-width:7 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:8", sampleClassName: "inset-shadow-outline-width:8 inset-shadow-outline-color:primary-900" },
+  { className: "inset-shadow-outline-width:9", sampleClassName: "inset-shadow-outline-width:9 inset-shadow-outline-color:primary-900" },
 ] as const;
 
 const shadowOutlineOffsetSamples = [
-  { className: "shadow-outline-offset:0", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:0 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:1", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:1 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:2", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:2 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:3", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:3 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:4", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:4 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:5", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:5 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:6", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:6 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:7", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:7 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:8", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:8 shadow-outline-offset-color:amber-400" },
-  { className: "shadow-outline-offset:9", sampleClassName: "shadow-outline-width:2 shadow-outline-color:jade-500 shadow-outline-offset:9 shadow-outline-offset-color:amber-400" },
+  { className: "shadow-outline-offset:0", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:0 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:1", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:1 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:2", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:2 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:3", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:3 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:4", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:4 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:5", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:5 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:6", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:6 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:7", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:7 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:8", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:8 shadow-outline-offset-color:neutral-500" },
+  { className: "shadow-outline-offset:9", sampleClassName: "shadow-outline-width:2 shadow-outline-color:primary-900 shadow-outline-offset:9 shadow-outline-offset-color:neutral-500" },
 ] as const;
 
 // Per-property demos: each renders above its property's reference list,
@@ -375,7 +375,7 @@ export function ShadowDemo() {
     {
       title: "shadow color composition",
       note: "A colored shadow uses shadow-color to tint the themed outer-shadow layer.",
-      samples: [shadowSamplesNode("themed-shadow-composition", [{ className: "shadow:4x shadow-color:teal-700", children: "tinted" }])],
+      samples: [shadowSamplesNode("themed-shadow-composition", [{ className: "shadow:4x shadow-color:primary-900", children: "tinted" }])],
     },
   ];
 
@@ -396,11 +396,11 @@ export function BoxShadowDemo() {
       note: "The direct box-shadow form accepts only a bracketed complete value, a CSS variable, or a CSS-wide keyword. Theme steps stay on shadow: and inset-shadow:.",
       samples: [
         shadowSamplesNode("box-shadow-whole-values", [
-          { className: "box-shadow:[0_12px_28px_#0f766e55]", children: "bracketed" },
+          { className: "box-shadow:[0_12px_28px_#00000033]", children: "bracketed" },
           {
             className: "box-shadow:$boxShadow",
             children: "variable",
-            style: { "--boxShadow": "0 12px 28px rgb(14 116 144 / 0.34)" } as CSSProperties,
+            style: { "--boxShadow": "0 12px 28px color-mix(in oklab, var(--color-primary-900) 34%, transparent)" } as CSSProperties,
           },
           { className: "box-shadow:initial", children: "CSS-wide" },
         ]),
@@ -412,7 +412,7 @@ export function BoxShadowDemo() {
       samples: [
         shadowSamplesNode("box-shadow-composed-slots", [
           {
-            className: "shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:teal-500",
+            className: "shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:primary-900",
             children: "composed slots",
             surfaceClassName: `${boxClassName} m:[8px]`,
           },

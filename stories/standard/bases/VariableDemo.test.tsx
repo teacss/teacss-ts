@@ -8,7 +8,7 @@ describe("VariableDemo", () => {
 
     expect(html.match(/data-variable-scope=""/g)?.length).toEqual(7);
     expect(html.match(/data-variable-consumer=""/g)?.length).toEqual(10);
-    expect(html.includes("$brand:#0f766e")).toEqual(true);
+    expect(html.includes("$brand:$color-primary-900")).toEqual(true);
     expect(html.includes("bg-color:$brand")).toEqual(true);
     expect(html.includes("border-color:$brand")).toEqual(true);
     expect(html.includes("$gap:8rem $x:$gap")).toEqual(true);

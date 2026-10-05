@@ -1,0 +1,39 @@
+import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import config from "../vite.config.ts";
+
+const context = config.plugins
+  .flat()
+  .find((plugin) => plugin.name === "teacss:api")
+  .api.getContext();
+
+describe("Storybook Vite source pipeline", () => {
+  it("emits shared form colors and dynamic animation and typography specimens", async () => {
+    await context.ready;
+    for (const name of ["packages-integrations/storybooks/src/tone.ts", "stories/standard/animations/AnimationTheme.source.ts", "stories/standard/typography/typographyExampleSource.generated.ts"]) {
+      const path = resolve(name);
+      const source = readFileSync(path, "utf8");
+      expect(context.filter(source, path)).toEqual(true);
+      await context.extract(source, path);
+    }
+    const { css } = await context.generator.generate(context.tokens, { preflights: false });
+    const neutralTextRules = css
+      .split("}")
+      .filter((rule) => rule.endsWith("{color:var(--color-neutral-900);"))
+      .join("}");
+    expect(neutralTextRules).toContain(".text-color\\:neutral-900\\@\\:\\:placeholder::placeholder");
+    expect(neutralTextRules).toContain(".text-color\\:neutral-900\\@\\[\\&\\>\\:is\\(input\\,textarea\\)\\]\\@\\:\\:placeholder>:is(input,textarea)::placeholder");
+    expect(css).toContain(".animation\\:bounce-alt{");
+    expect(css).toContain(".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
+    expect(css).toContain(".word-spacing\\:8x{word-spacing:var(--word-spacing-8x);}");
+  });
+
+  it("preserves the CSS entry's teaching and test exclusions", async () => {
+    await context.ready;
+    for (const name of ["packages-integrations/storybooks/src/tone.test.ts", "stories/concepts/syntax/syntax.examples.ts", "stories/concepts/colors/ColorsPalette.tsx", "stories/standard/conditions/ConditionsReference.tsx", "stories/standard/_vocab/categories.ts", "stories/standard/scrolling/scrolling.stories.tsx"]) {
+      expect(context.filter('<div class="p:4" />', resolve(name))).toEqual(false);
+    }
+    expect(context.filter('<div class="p:4" />', resolve("examples/react-vite/src/App.tsx"))).toEqual(false);
+  });
+});

@@ -1,10 +1,10 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { COLOR_ROLES, COLOR_STEPS } from "../../../packages-presets/preset-standard/src/themes/roles";
+import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "../../../packages-presets/preset-standard/src/themes/roles";
 
 const choices = {
-  primary: ["gray", "gold", "red", "blue"],
-  neutral: ["sage", "slate"],
+  primary: ["ink", "gray", "gold", "red", "blue"],
+  neutral: ["gray", "sage", "slate"],
   focused: ["gray", "blue"],
   success: ["jade", "green"],
   warning: ["amber", "yellow"],
@@ -80,7 +80,7 @@ export function ThemePreview() {
           <label key={role} className="d:grid gap:1">
             {role}
             <select aria-label={`${role} palette`} className={`min-h:10 p:2 border-width:1 border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 ${focus}`} value={selected[role]} onChange={(event) => setSelected((current) => ({ ...current, [role]: event.target.value }))}>
-              <option value="">{role === "focused" ? "Follow neutral" : "Default"}</option>
+              <option value="">{role === "focused" ? "Follow neutral" : `Default (${ROLE_DEFAULTS[role]})`}</option>
               {choices[role].map((palette) => (
                 <option key={palette}>{palette}</option>
               ))}

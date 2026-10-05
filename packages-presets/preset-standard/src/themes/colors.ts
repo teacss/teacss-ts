@@ -17,12 +17,28 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  * Use `focused-900` for focus indicators with an explicit outline style and
  * width; verify contrast against the actual background.
  *
- * `150` and `850` are the two half-steps (Radix 2 and 10). Source: Radix UI
+ * `ink` is TeaCSS's achromatic emphasis palette: gray surfaces, near-black
+ * solid fills and text. Its hovered solid fill lightens while keeping contrast.
+ * The other palettes use `150` and `850` for Radix steps 2 and 10. Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
  * UI", light style). Users override or extend the palette through the
  * deep-merged `theme.colors` configuration and may reset a color with `$reset`.
  */
 export const colors = {
+  ink: {
+    "100": "oklch(99.1% 0 0)",
+    "150": "oklch(98.1% 0 0)",
+    "200": "oklch(95.3% 0 0)",
+    "300": "oklch(93% 0 0)",
+    "400": "oklch(90.8% 0 0)",
+    "500": "oklch(88.4% 0 0)",
+    "600": "oklch(85.1% 0 0)",
+    "700": "oklch(79.1% 0 0)",
+    "800": "oklch(24.3% 0 0)",
+    "850": "oklch(31.3% 0 0)",
+    "900": "oklch(24.3% 0 0)",
+    "950": "oklch(17.8% 0 0)",
+  },
   gray: {
     "100": "oklch(99.1% 0 0)",
     "150": "oklch(98.1% 0 0)",

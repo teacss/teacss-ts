@@ -15,12 +15,12 @@ type ContextRow = GeneratedGuidanceRow;
 const contextTable = { ...basesTable, ...publishingTable, ...wrappingTable, ...graphicsTable, ...overflowsTable } as GeneratedVocabTable;
 const alphaShapeMaskUrl = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='black' fill-opacity='.12'/%3E%3Ccircle cx='56' cy='62' r='48' fill='black' fill-opacity='.52'/%3E%3Ccircle cx='76' cy='58' r='31' fill='black'/%3E%3C/svg%3E";
 const photo =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='120' height='60' fill='%23f59e0b'/%3E%3Crect x='120' width='120' height='60' fill='%230ea5e9'/%3E%3Crect y='60' width='120' height='60' fill='%2314b8a6'/%3E%3Crect x='120' y='60' width='120' height='60' fill='%237c3aed'/%3E%3Ccircle cx='24' cy='24' r='13' fill='white'/%3E%3Cpath d='M216 96l-18-10v20z' fill='white'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Crect width='120' height='60' fill='%23b4b4b4'/%3E%3Crect x='120' width='120' height='60' fill='%23202020'/%3E%3Crect y='60' width='120' height='60' fill='%23646464'/%3E%3Crect x='120' y='60' width='120' height='60' fill='%238d8d8d'/%3E%3Ccircle cx='24' cy='24' r='13' fill='white'/%3E%3Cpath d='M216 96l-18-10v20z' fill='white'/%3E%3C/svg%3E";
 const smallPhoto = photo.replace("width='240' height='120'", "width='48' height='24'");
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
 const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x";
-const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
-const mutedTextClassName = "text-color:[#64748b] font-size:[12px] line-height:[1.35]";
+const boxClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px]";
+const mutedTextClassName = "text-color:neutral-900 font-size:[12px] line-height:[1.35]";
 const lineClassName = "d:block h:[9px] bg-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): ContextRow[] {
@@ -232,7 +232,7 @@ function RoundDisplayShell({ className, children }: { className: string; childre
           <span className="h:[7px] w:[82%] bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]" />
           <span className="h:[7px] w:[62%] bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]" />
         </div>
-        <p className="m:0 text-color:[#0f766e] font-size:[12px] line-height:[1.45]">{fallbackNote}</p>
+        <p className="m:0 text-color:primary-900 font-size:[12px] line-height:[1.45]">{fallbackNote}</p>
       </div>
     </LabeledSample>
   );
@@ -251,19 +251,19 @@ function ColumnArticle() {
   return (
     <>
       <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
-        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Lead</strong>
+        <strong className="d:block m-b:[2px] text-color:primary-900 font-size:[11px] font-weight:7x text-transform:uppercase">Lead</strong>
         Opening copy sets the topic and gives the formatter enough text to wrap.
       </p>
       <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
-        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Detail</strong>
+        <strong className="d:block m-b:[2px] text-color:primary-900 font-size:[11px] font-weight:7x text-transform:uppercase">Detail</strong>
         The next block continues in the following column when the class creates one.
       </p>
       <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
-        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Quote</strong>
+        <strong className="d:block m-b:[2px] text-color:primary-900 font-size:[11px] font-weight:7x text-transform:uppercase">Quote</strong>
         Short fragments make the column breaks easy to scan in a compact preview.
       </p>
       <p className="break-inside:avoid m:[0_0_10px] p-y:[7px] p-x:2x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">
-        <strong className="d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase">Note</strong>
+        <strong className="d:block m-b:[2px] text-color:primary-900 font-size:[11px] font-weight:7x text-transform:uppercase">Note</strong>
         Width tokens behave as preferred column measures instead of fixed counts.
       </p>
     </>
@@ -300,7 +300,7 @@ function FragmentationSample({ className, children }: { className: string; child
     return (
       <LabeledSample label={className}>
         <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[318px] min-h:[148px] d:grid gap:2x align-content:start`} data-fragmentation-fallback={className} data-break-mode={breakMode} data-example-mode="ordinary-flow-fallback">
-          <strong className="text-color:[#0f766e]">Ordinary screen flow</strong>
+          <strong className="text-color:primary-900">Ordinary screen flow</strong>
           <p className="m:0 line-height:[1.45]">{children}</p>
           <p className={mutedTextClassName}>The class remains inspectable here, but this screen preview does not draw a page or region break that the browser did not create.</p>
         </article>
@@ -336,14 +336,14 @@ function OverflowSample({ axis, children, className }: { axis: "both" | "inline"
         <div className={`${stageHeightClassName} pos:relative`}>
           <div className={`${className} ${targetHeightClassName} ${targetWidthClassName} pos:relative bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)]`}>
             <div className={`${contentHeightClassName} ${contentWidthClassName} box-sizing:border-box d:grid gap:[6px] p:2x`}>
-              <span className="d:block h:[10px] w:[92%] bg-color:[#14b8a6]" />
-              <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[84%]" : "w:[72%]"} bg-color:[#14b8a6]`} />
-              <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[96%]" : "w:[64%]"} bg-color:[#14b8a6]`} />
+              <span className="d:block h:[10px] w:[92%] bg-color:neutral-900" />
+              <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[84%]" : "w:[72%]"} bg-color:neutral-900`} />
+              <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[96%]" : "w:[64%]"} bg-color:neutral-900`} />
               {hasBlockOverflow ? (
                 <>
-                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[76%]" : "w:[82%]"} bg-color:[#14b8a6]`} />
-                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[88%]" : "w:[70%]"} bg-color:[#14b8a6]`} />
-                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[68%]" : "w:[78%]"} bg-color:[#14b8a6]`} />
+                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[76%]" : "w:[82%]"} bg-color:neutral-900`} />
+                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[88%]" : "w:[70%]"} bg-color:neutral-900`} />
+                  <span className={`d:block h:[10px] ${hasInlineOverflow ? "w:[68%]" : "w:[78%]"} bg-color:neutral-900`} />
                 </>
               ) : null}
             </div>
@@ -636,15 +636,15 @@ function ShapeWrapSample({ className, children }: { className: string; children:
   const shapeKind = className.includes("[circle") ? "circle" : className.includes("border-box") ? "border-box" : "rectangle";
   const contourLabel = shapeKind === "circle" ? "circle float contour" : shapeKind === "border-box" ? "border-box float contour" : "rectangular float contour";
   const shapeClassName = shapeKind === "circle" ? "rd:9999px clip-path:[circle(50%)]" : "";
-  const marginClassName = hasMargin ? "m-e:[28px] shadow:[0_0_0_14px_color-mix(in_oklab,#14b8a6_22%,transparent)]" : "m-e:4x";
+  const marginClassName = hasMargin ? "m-e:[28px] shadow:[0_0_0_14px_color-mix(in_oklab,var(--color-neutral-900)_22%,transparent)]" : "m-e:4x";
   return (
     <LabeledSample label={className}>
       <div data-shape-wrap-sample={className} className={`${frameClassName} max-w:[372px] min-h:[160px] line-height:[1.45]`}>
-        <div className="m-b:2x text-color:[#0f766e] font-size:[12px] font-weight:7x">
-          float contour <span className="text-color:[#64748b] font-weight:normal">sets where wrap text bends</span>
+        <div className="m-b:2x text-color:primary-900 font-size:[12px] font-weight:7x">
+          float contour <span className="text-color:neutral-900 font-weight:normal">sets where wrap text bends</span>
         </div>
         <div
-          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid place-items:center bg-color:[#0f766e] border-width:2 border-style:solid border-color:[color-mix(in_oklab,#0f766e_85%,currentColor)] text-color:white font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
+          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid place-items:center bg-color:primary-900 border-width:2 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_85%,currentColor)] text-color:primary-100 font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
           data-shape-kind={shapeKind}
           data-shape-margin={hasMargin ? "true" : undefined}
           data-shape-target={className}
@@ -654,7 +654,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
         <p className="m:0">
           <strong>{contourLabel}</strong>
           <br />
-          {hasMargin ? <span className="text-color:[#0f766e] font-weight:7x">margin ring </span> : null}
+          {hasMargin ? <span className="text-color:primary-900 font-weight:7x">margin ring </span> : null}
           {children}
         </p>
         <div className="clear:both" />
@@ -667,7 +667,7 @@ function ExclusionSample({ className, children }: { className: string; children:
   return (
     <LabeledSample label={className}>
       <article data-exclusion-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[224px] d:grid gap:2x align-content:start`}>
-        <strong className="text-color:[#0f766e] font-size:[12px]">Ordinary screen flow</strong>
+        <strong className="text-color:primary-900 font-size:[12px]">Ordinary screen flow</strong>
         <div className={`${className} ${boxClassName} min-h:[58px] d:grid place-items:center text-align:center font-size:[11px] font-weight:7x`} data-wrap-flow-target={className}>
           declared exclusion target
         </div>
@@ -682,7 +682,7 @@ function WrapThroughSample({ className, children }: { className: string; childre
   return (
     <LabeledSample label={className}>
       <article data-wrap-through-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[164px] d:grid gap:2x align-content:start`}>
-        <strong className="text-color:[#0f766e] font-size:[12px]">Ordinary descendant flow</strong>
+        <strong className="text-color:primary-900 font-size:[12px]">Ordinary descendant flow</strong>
         <div className={`${className} d:grid gap:2x`} data-wrap-through-target={className}>
           <span className={`${boxClassName} d:block`}>declared wrapping context</span>
           <p className="m:0 line-height:[1.45]">{children}</p>
@@ -697,11 +697,11 @@ function ShapeImageThresholdSample({ className }: { className: string }) {
   return (
     <LabeledSample label={className}>
       <div data-alpha-threshold-sample={className} className={`${frameClassName} line-height:[1.45] max-w:[388px] min-h:[190px]`}>
-        <div className="m-b:2x text-color:[#0f766e] font-size:[12px] font-weight:7x">
-          shape-outside image context <span className="text-color:[#64748b] font-weight:normal">threshold decides which alpha pixels form the contour</span>
+        <div className="m-b:2x text-color:primary-900 font-size:[12px] font-weight:7x">
+          shape-outside image context <span className="text-color:neutral-900 font-weight:normal">threshold decides which alpha pixels form the contour</span>
         </div>
         <div
-          className={`${className} float:left w:[96px] h:[96px] m-b:[10px] m-e:[18px] bg-color:[#14b8a6] bg-size:cover border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_60%,currentColor)]`}
+          className={`${className} float:left w:[96px] h:[96px] m-b:[10px] m-e:[18px] bg-color:neutral-900 bg-size:cover border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_60%,currentColor)]`}
           data-alpha-shape-float={className}
           style={{
             backgroundImage: `url("${alphaShapeMaskUrl}")`,
@@ -714,7 +714,7 @@ function ShapeImageThresholdSample({ className }: { className: string }) {
           Transparent pixels fall away; solid pixels push the wrap contour. Higher thresholds keep only stronger alpha areas.
         </p>
         <div className="clear:both h:2x" />
-        <div className="d:flex justify-content:space-between text-color:[#64748b] font-size:[11px]">
+        <div className="d:flex justify-content:space-between text-color:neutral-900 font-size:[11px]">
           <span>transparent pixels</span>
           <span>solid pixels</span>
         </div>
@@ -998,7 +998,7 @@ export function OverflowAnchorDemo() {
           <LabeledSample label="overflow-anchor:none">
             <div className={`overflow-anchor:none ${frameClassName} d:grid gap:[6px] w:[236px] max-w:100% box-sizing:border-box`} data-overflow-anchor-sample="overflow-anchor:none" data-overflow-anchor-state="none">
               <span className={`${lineClassName} w:[74%]`} />
-              <span className={`${boxClassName} d:block bg-color:[#64748b]`}>opted out</span>
+              <span className={`${boxClassName} d:block bg-color:neutral-900!`}>opted out</span>
               <span className={`${lineClassName} w:[88%]`} />
             </div>
           </LabeledSample>
@@ -1010,7 +1010,7 @@ export function OverflowAnchorDemo() {
 
 function overflowClipMarginGuideClassNames(className: string): string[] {
   const direction = /^overflow-clip-m(?:-(x|y|inline|block|s|e|u|n|t|r|b|l))?:/.exec(className)?.[1] ?? "";
-  const base = "pos:absolute bg-color:[#f59e0b] rd:[2px] opacity:85 pointer-events:none";
+  const base = "pos:absolute bg-color:primary-900 rd:[2px] opacity:85 pointer-events:none";
   const leftSide = `${base} i-t:[6px] i-b:[6px] i-l:[5px] w:[4px]`;
   const rightSide = `${base} i-t:[6px] i-b:[6px] i-r:[5px] w:[4px]`;
   const topSide = `${base} i-t:[5px] i-l:[6px] i-r:[6px] h:[4px]`;
@@ -1042,7 +1042,7 @@ function OverflowClipMarginSample({ className, children = "clipped glow" }: { cl
         {guides.map((guideClassName, index) => (
           <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} className={guideClassName} />
         ))}
-        <div className="w:[116px] h:[24px] d:grid place-items:center bg-color:[#14b8a6] shadow:[0_0_0_12px_color-mix(in_oklab,#14b8a6_35%,transparent)] text-color:white font-size:[11px] font-weight:7x">{children}</div>
+        <div className="w:[116px] h:[24px] d:grid place-items:center bg-color:neutral-900 shadow:[0_0_0_12px_color-mix(in_oklab,var(--color-neutral-900)_35%,transparent)] text-color:primary-100 font-size:[11px] font-weight:7x">{children}</div>
       </div>
     </LabeledSample>
   );
@@ -1263,13 +1263,13 @@ export function BorderBoundaryDemo() {
     >
       <div className={demoSampleGridClassName}>
         <RoundDisplayShell className="border-boundary:none">
-          <span className="border-width:3 border-style:solid border-color:[#0f766e] p:2x">none</span>
+          <span className="border-width:3 border-style:solid border-color:primary-900 p:2x">none</span>
         </RoundDisplayShell>
         <RoundDisplayShell className="border-boundary:parent">
-          <span className="border-width:3 border-style:solid border-color:[#14b8a6] p:2x">parent</span>
+          <span className="border-width:3 border-style:solid border-color:neutral-900 p:2x">parent</span>
         </RoundDisplayShell>
         <RoundDisplayShell className="border-boundary:display">
-          <span className="border-width:3 border-style:solid border-color:[#f59e0b] p:2x">display</span>
+          <span className="border-width:3 border-style:solid border-color:neutral-900 p:2x">display</span>
         </RoundDisplayShell>
       </div>
     </GuidedContextDemo>

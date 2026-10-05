@@ -17,8 +17,8 @@ const BANDS = [
   { label: "Text", span: 2 },
 ] as const;
 
-// Family order exactly as on radix-ui.com/colors.
-const FAMILIES = ["gray", "mauve", "slate", "sage", "olive", "sand", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"];
+// TeaCSS ink precedes the Radix palette family order.
+const FAMILIES = ["ink", "gray", "mauve", "slate", "sage", "olive", "sand", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"];
 
 const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
@@ -107,7 +107,7 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
         title="palette"
         intro={
           <>
-            TeaCSS provides 31 named color families with 12 purpose-oriented steps each. Reuse the same family-step token after any color property prefix, and choose a step by its intended role rather than by memorizing a hex value. Color values follow the{" "}
+            TeaCSS provides {FAMILIES.length} named color families with 12 purpose-oriented steps each. Reuse the same family-step token after any color property prefix, and choose a step by its intended role rather than by memorizing a hex value. Color values follow the{" "}
             <a href="https://www.w3.org/TR/css-color-4/" target="_blank" rel="noreferrer">
               W3C CSS Color specification
             </a>

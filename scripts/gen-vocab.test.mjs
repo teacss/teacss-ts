@@ -119,10 +119,11 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    // Seven roles × twelve steps × twenty-five color prefixes add 2,100 rows.
-    expect(generatedClasses.length).toEqual(23_670);
-    expect(new Set(generatedClasses).size).toEqual(23_106);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("2147589bb78be82617bd183901c6b8b61c46a2e637a546aa88c75cbbe3ef46ee");
+    // Ink adds twelve steps across twenty-seven color prefixes: 324 new rows.
+    // The variable example now references the default primary role.
+    expect(generatedClasses.length).toEqual(23_994);
+    expect(new Set(generatedClasses).size).toEqual(23_430);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("a80308a78cfe3a35f7100ffe18171957951f533e35b5f8c9060cc9a48d6bd78b");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {

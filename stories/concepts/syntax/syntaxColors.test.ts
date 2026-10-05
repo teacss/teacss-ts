@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { SYNTAX_BACKGROUND_CLASS_NAMES, SYNTAX_DARK_COLORS, SYNTAX_LIGHT_COLORS, SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME } from "./syntaxColors";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { presetStandard } from "@teacss/preset-standard";
+import { createContext } from "@teacss/runtime";
+import { ROLE_TO_VSCODE_TOKEN, SYNTAX_BACKGROUND_CLASS_NAMES, SYNTAX_DARK_COLORS, SYNTAX_LIGHT_COLORS, SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "./syntaxColors";
 
 describe("syntax color utilities", () => {
   it("maps every tokenizer role to an explicit TeaCSS text utility", () => {
@@ -49,5 +53,26 @@ describe("syntax color utilities", () => {
     expect(SYNTAX_THEME_CLASS_NAME.includes(`$syntax-bracket-color:${SYNTAX_DARK_COLORS.bracket}@dark`)).toEqual(true);
     expect(SYNTAX_THEME_CLASS_NAME.includes(`$syntax-group-color:${SYNTAX_LIGHT_COLORS.group}`)).toEqual(true);
     expect(SYNTAX_THEME_CLASS_NAME.includes(`$syntax-group-color:${SYNTAX_DARK_COLORS.group}@dark`)).toEqual(true);
+    const extension = JSON.parse(readFileSync(new URL("../../../packages-integrations/vscode/package.json", import.meta.url), "utf8"));
+    const palette = extension.contributes.configurationDefaults["editor.semanticTokenColorCustomizations"];
+    for (const role of Object.keys(ROLE_TO_VSCODE_TOKEN) as SyntaxColorRole[]) {
+      const token = ROLE_TO_VSCODE_TOKEN[role];
+      expect(SYNTAX_LIGHT_COLORS[role]).toEqual(palette["[*Light*]"].rules[token]);
+      expect(SYNTAX_DARK_COLORS[role]).toEqual(palette.rules[token]);
+    }
+  });
+
+  it("emits editor colors from the TypeScript helper through the runtime pipeline", async () => {
+    const path = fileURLToPath(new URL("./syntaxColors.ts", import.meta.url));
+    const source = readFileSync(path, "utf8");
+    const context = createContext({ presets: [presetStandard()] });
+    await context.ready;
+
+    expect(context.filter(source, path)).toEqual(true);
+    await context.extract(source, path);
+    const { css } = await context.generator.generate(context.tokens, { preflights: false });
+    expect(css.includes("--syntax-property-color:#146de0;")).toEqual(true);
+    expect(css.includes("--syntax-property-color:#AFCEF6;")).toEqual(true);
+    expect(css.includes("color:var(--syntax-property-color);")).toEqual(true);
   });
 });

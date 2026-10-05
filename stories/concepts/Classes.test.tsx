@@ -19,9 +19,9 @@ describe("concepts/classes", () => {
     expect(className.includes("gap:2x")).toEqual(false);
     expect(className.includes("p-x:4x")).toEqual(true);
     expect(className.includes("p-x:2x")).toEqual(false);
-    expect(className.includes("bg-color:teal-700")).toEqual(true);
-    expect(className.includes("bg-color:gray-100")).toEqual(false);
-    expect(className.includes("text-color:white")).toEqual(true);
+    expect(className.includes("bg-color:primary-900")).toEqual(true);
+    expect(className.includes("bg-color:neutral-100")).toEqual(false);
+    expect(className.includes("text-color:primary-100")).toEqual(true);
   });
 
   it("renders an inspectable cn result and the combined nine-step usage guide", () => {
@@ -70,16 +70,16 @@ describe("concepts/classes", () => {
     const single = classNameFor(html, "single");
 
     expect(single.includes("d:inline-flex")).toEqual(true);
-    expect(single.includes("bg-color:teal-100")).toEqual(true);
+    expect(single.includes("bg-color:primary-200")).toEqual(true);
     expect(single.includes("font-weight:7x")).toEqual(true);
     expect(single.includes("p-x:3x")).toEqual(true);
     expect(single.includes("p-x:2x")).toEqual(false);
     expect(classNameFor(html, "multi-frame").includes("grid-columns:[auto_minmax(0,1fr)]")).toEqual(true);
-    expect(classNameFor(html, "multi-icon").includes("bg-color:green-100")).toEqual(true);
+    expect(classNameFor(html, "multi-icon").includes("bg-color:success-200")).toEqual(true);
     expect(classNameFor(html, "multi-title").includes("letter-spacing:[0]")).toEqual(true);
     expect(classNameFor(html, "multi-message").includes("letter-spacing:[0]")).toEqual(true);
     expect(classNameFor(html, "multi-frame").includes("letter-spacing:[0]")).toEqual(false);
-    expect(classNameFor(html, "extended-button").includes("bg-color:teal-700")).toEqual(true);
+    expect(classNameFor(html, "extended-button").includes("bg-color:primary-900")).toEqual(true);
     expect(classNameFor(html, "extended-indicator").includes("w:3x")).toEqual(true);
   });
 
@@ -88,12 +88,12 @@ describe("concepts/classes", () => {
     const localFrame = classNameFor(html, "local-frame");
     const siblingTitle = classNameFor(html, "local-sibling-title");
 
-    expect(localFrame.includes("bg-color:green-100")).toEqual(true);
+    expect(localFrame.includes("bg-color:success-200")).toEqual(true);
     expect(localFrame.includes("p:3")).toEqual(true);
     expect(localFrame.includes("p:4")).toEqual(false);
     expect(localFrame.includes("p:2")).toEqual(false);
-    expect(siblingTitle.includes("text-color:green-800")).toEqual(true);
-    expect(siblingTitle.includes("text-color:green-900")).toEqual(false);
+    expect(siblingTitle.includes("text-color:success-950")).toEqual(true);
+    expect(siblingTitle.includes("text-color:success-900")).toEqual(false);
   });
 
   it("renders without inline styles or an internal token panel", () => {

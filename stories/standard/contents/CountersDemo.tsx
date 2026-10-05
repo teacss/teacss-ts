@@ -14,7 +14,7 @@ const compactListClassName = `${listBaseClassName} p-l:[18px]`;
 const counterListClassName = `${frameClassName} m:0 p-l:0 list-style-type:none min-w:[180px]`;
 const textSampleClassName = `${frameClassName} m:0 min-w:[180px]`;
 const pagedMediaClassName = `${textSampleClassName} d:grid gap:1x min-h:[92px]`;
-const markerImageSource = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#0f766e"/><path d="m5.5 10 3 3 6-7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}`;
+const markerImageSource = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#202020"/><path d="m5.5 10 3 3 6-7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')}`;
 const markerImageStyle = { ["--markerImage" as string]: `url("${markerImageSource}")` };
 const countersTable = contentsTable as GeneratedVocabTable;
 

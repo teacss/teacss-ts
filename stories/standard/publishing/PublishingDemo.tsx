@@ -10,13 +10,13 @@ const articleText = "TeaCSS documents long-form layouts with stable, explicit ut
 const publishingTable = publishingGeneratedTable as GeneratedVocabTable;
 const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const articleCardClassName = "break-inside:avoid m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:1x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]";
-const articleKickerClassName = "d:block m-b:[2px] text-color:[#0f766e] font-size:[11px] font-weight:7x letter-spacing:0 text-transform:uppercase";
+const articleKickerClassName = "d:block m-b:[2px] text-color:primary-900 font-size:[11px] font-weight:7x letter-spacing:0 text-transform:uppercase";
 const multiColumnBaseClassName = `${frameClassName} box-sizing:border-box max-w:100% min-w:0 gap-column:4x rule-column:[1px_solid_color-mix(in_oklab,currentColor_16%,transparent)] line-height:[1.42]`;
 const fallbackCardClassName = `${frameClassName} box-sizing:border-box d:grid align-content:start gap:2x w:100% max-w:[360px] min-w:0 m:0`;
-const fallbackEyebrowClassName = "m:0 text-color:[#0f766e] font-size:[11px] font-weight:7x text-transform:uppercase letter-spacing:[0.04em]";
+const fallbackEyebrowClassName = "m:0 text-color:primary-900 font-size:[11px] font-weight:7x text-transform:uppercase letter-spacing:[0.04em]";
 const fallbackTitleClassName = "m:0 font-size:[15px] line-height:[1.3] overflow-wrap:anywhere";
 const fallbackTextClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] overflow-wrap:anywhere";
-const fallbackContentClassName = "m:0 p:2x border-l-width:3 border-l-style:solid border-l-color:[#0f766e] bg-color:[color-mix(in_oklab,#0f766e_8%,transparent)] font-size:[13px] line-height:[1.5] overflow-wrap:anywhere";
+const fallbackContentClassName = "m:0 p:2x border-l-width:3 border-l-style:solid border-l-color:primary-900 bg-color:[color-mix(in_oklab,var(--color-primary-900)_8%,transparent)] font-size:[13px] line-height:[1.5] overflow-wrap:anywhere";
 
 const multiColumnSizeClassNames = {
   narrow: "w:100% max-w:[180px]",
@@ -297,7 +297,7 @@ function ColumnSpanBlock({ className, label, variables }: { className: string; l
   return (
     <LabeledSample label={className}>
       <div className={`columns:3 ${frameClassName} box-sizing:border-box w:100% max-w:[340px] min-w:0 gap-column:[14px] line-height:[1.35]`}>
-        <h3 className={`${className} m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[10px] bg-color:[#0f766e] text-color:white`} style={variables}>
+        <h3 className={`${className} m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[10px] bg-color:primary-900 text-color:primary-100`} style={variables}>
           {label}
         </h3>
         {articleText}
@@ -310,7 +310,7 @@ function BoxDecorationInlineSample({ className, children }: { className: string;
   return (
     <LabeledSample label={className}>
       <div className={`${frameClassName} box-sizing:border-box w:100% max-w:[180px] min-w:0`}>
-        <span className={`${className} p-y:[6px] p-x:[10px] bg-color:[#0f766e] text-color:white line-height:[2.2]`}>{children}</span>
+        <span className={`${className} p-y:[6px] p-x:[10px] bg-color:primary-900 text-color:primary-100 line-height:[2.2]`}>{children}</span>
       </div>
     </LabeledSample>
   );
@@ -379,9 +379,9 @@ function FootnoteFallback({ className, title, detail }: { className: string; tit
     <LabeledSample label={className}>
       <section data-footnote-fallback={className} data-example-mode="ordinary-flow-fallback" className={fallbackCardClassName}>
         <p className={fallbackContentClassName}>
-          Body copy with a footnote call<sup className="text-color:[#0f766e] font-weight:7x">1</sup> in the paragraph.
+          Body copy with a footnote call<sup className="text-color:primary-900 font-weight:7x">1</sup> in the paragraph.
         </p>
-        <aside className={`${className} d:grid gap:1x border-t-width:2 border-t-style:solid border-t-color:[#0f766e] p-t:[7px] font-size:[12px]`} aria-label={title}>
+        <aside className={`${className} d:grid gap:1x border-t-width:2 border-t-style:solid border-t-color:primary-900 p-t:[7px] font-size:[12px]`} aria-label={title}>
           <strong>{title}</strong>
           <span>{detail}</span>
         </aside>

@@ -143,6 +143,21 @@ function checkFocusedDefaults(configured: boolean) {
   };
   for (const mode of ["light", "dark"]) {
     root.setAttribute("data-css-appearance", mode);
+    root.removeAttribute("data-css-primary");
+    root.removeAttribute("data-css-neutral");
+    root.removeAttribute("data-css-focused");
+    check("primary", "ink", mode);
+    for (const id of ["root", "inherited", "nested", "local"]) check(id, "gray", mode);
+    for (const selected of ["gray", "blue", "ink"]) {
+      root.setAttribute("data-css-primary", selected);
+      check("primary", selected, mode);
+    }
+    for (const fallback of ["", "missing", "black", "red"]) {
+      root.setAttribute("data-css-primary", fallback);
+      check("primary", "ink", mode);
+    }
+    root.removeAttribute("data-css-primary");
+    check("primary", "ink", mode);
     root.setAttribute("data-css-neutral", "slate");
     root.removeAttribute("data-css-focused");
     const local = element("local");
@@ -164,6 +179,12 @@ function checkFocusedDefaults(configured: boolean) {
     }
     root.removeAttribute("data-css-focused");
     check("local", "gray", mode);
+    for (const fallback of ["", "missing", "sage"]) {
+      root.setAttribute("data-css-neutral", fallback);
+      check("local", "gray", mode);
+    }
+    root.removeAttribute("data-css-neutral");
+    check("local", "gray", mode);
   }
   return { passed: results.every((result) => result.passed), count: results.length, results };
 }
@@ -173,14 +194,14 @@ export async function focusedDefaultPages(): Promise<Map<string, string>> {
   for (const official of [false, true])
     for (const preflight of [true, "on-demand"] as const)
       for (const configured of [false, true]) {
-        const entry = await resolveEntryConfig(`@presets "standard"; @neutral "slate,blue,gray"; ${configured ? '@focused "blue";' : ""}`, import.meta.dir);
+        const entry = await resolveEntryConfig(`@presets "standard"; @primary "ink,gray,blue"; @neutral "slate,blue,gray"; ${configured ? '@focused "blue";' : ""}`, import.meta.dir);
         const generator = await createGenerator<Theme>({
           ...entry.config,
           presets: [presetStandard({ preflight }) as never, ...(entry.config.presets ?? []), ...(official ? [presetOfficial()] : [])],
           outputToCssLayers: true,
         });
         const token = "text-color:focused-900";
-        const markup = `<p id="root" class="${token}">Root</p><section data-css-neutral="blue"><p id="inherited" class="${token}">Inherited</p><p id="nested" data-css-primary class="${token}">Ignored descendant marker</p></section><p id="local" data-css-neutral="blue" class="${token}">Local selection</p>`;
+        const markup = `<p id="primary" data-css-primary="blue" class="text-color:primary-900">Primary ignores descendant selection</p><p id="root" class="${token}">Root</p><section data-css-neutral="blue"><p id="inherited" class="${token}">Inherited</p><p id="nested" data-css-primary class="${token}">Ignored descendant marker</p></section><p id="local" data-css-neutral="blue" class="${token}">Local selection</p>`;
         const { css } = await generator.generate(markup);
         const optimized = transform({ filename: "focused-default.css", code: Buffer.from(css), minify: true }).code.toString();
         pages.set(`/focused-default-${official ? "official" : "standard"}-${preflight}${configured ? "-configured" : ""}`, `<!doctype html><html><meta charset="utf-8"><style>${optimized}</style><body>${markup}<script>window.regionResult=(${checkFocusedDefaults.toString()})(${configured})</script></body></html>`);

@@ -12,11 +12,11 @@ import type { VocabRow, VocabTable } from "./types";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, minWidth: 0 };
 const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
-const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--teacss-accent, #0f766e)", overflowWrap: "anywhere" };
+const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--color-primary-900)", overflowWrap: "anywhere" };
 const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "border-box" };
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
-const sceneAccentBox: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
+const sceneAccentBox: CSSProperties = { background: "var(--color-primary-900)", color: "var(--color-primary-100)", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
 const representativeExampleLimit = 18;
 const globalKeywordValueSet = new Set(globalKeywordValues);
 const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
@@ -391,7 +391,7 @@ function ExampleScene({ category, property, profile, row, owner, index }: { cate
         style={{
           ...sceneShell,
           minHeight: 112,
-          backgroundImage: "radial-gradient(circle at center, #0f766e 0 10px, transparent 11px), linear-gradient(135deg, color-mix(in oklab, currentColor 9%, transparent), color-mix(in oklab, currentColor 2%, transparent))",
+          backgroundImage: "radial-gradient(circle at center, var(--color-primary-900) 0 10px, transparent 11px), linear-gradient(135deg, color-mix(in oklab, currentColor 9%, transparent), color-mix(in oklab, currentColor 2%, transparent))",
           backgroundSize: "48px 48px, auto",
           backgroundRepeat: "no-repeat",
         }}
@@ -414,7 +414,7 @@ function ExampleScene({ category, property, profile, row, owner, index }: { cate
   if (scene === "motion-state") {
     return (
       <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", placeItems: "center", padding: 12 }}>
-        <div {...attrs} style={{ minWidth: 96, minHeight: 48, display: "grid", placeItems: "center", background: "#0f766e", color: "#fff", fontSize: 12, fontWeight: 650 }}>
+        <div {...attrs} style={{ minWidth: 96, minHeight: 48, display: "grid", placeItems: "center", background: "var(--color-primary-900)", color: "var(--color-primary-100)", fontSize: 12, fontWeight: 650 }}>
           motion state
         </div>
       </div>
@@ -424,7 +424,7 @@ function ExampleScene({ category, property, profile, row, owner, index }: { cate
   if (scene === "control-state") {
     return (
       <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", placeItems: "center", padding: 12 }}>
-        <button {...attrs} type="button" style={{ border: 0, background: "#0f766e", color: "#fff", padding: "8px 10px", font: "inherit", fontSize: 12, fontWeight: 650 }}>
+        <button {...attrs} type="button" style={{ border: 0, background: "var(--color-primary-900)", color: "var(--color-primary-100)", padding: "8px 10px", font: "inherit", fontSize: 12, fontWeight: 650 }}>
           control state
         </button>
       </div>
@@ -435,7 +435,11 @@ function ExampleScene({ category, property, profile, row, owner, index }: { cate
     return (
       <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 5, padding: 8 }}>
         {["up", "current", "right", "left", "next", "down"].map((item) => (
-          <span key={item} {...(item === "current" ? attrs : {})} style={{ display: "grid", placeItems: "center", minHeight: 28, background: item === "current" ? "#0f766e" : "color-mix(in oklab, currentColor 7%, transparent)", color: item === "current" ? "#fff" : undefined, fontSize: 11.5 }}>
+          <span
+            key={item}
+            {...(item === "current" ? attrs : {})}
+            style={{ display: "grid", placeItems: "center", minHeight: 28, background: item === "current" ? "var(--color-primary-900)" : "color-mix(in oklab, currentColor 7%, transparent)", color: item === "current" ? "var(--color-primary-100)" : undefined, fontSize: 11.5 }}
+          >
             {item}
           </span>
         ))}
@@ -527,9 +531,9 @@ function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPre
 }
 
 const tierTone: Record<VocabPageMetadata["tier"], { border: string; background: string; color: string }> = {
-  stable: { border: "color-mix(in oklab, #0f766e 34%, transparent)", background: "color-mix(in oklab, #0f766e 7%, transparent)", color: "#0f766e" },
-  advanced: { border: "color-mix(in oklab, #2563eb 34%, transparent)", background: "color-mix(in oklab, #2563eb 7%, transparent)", color: "#2563eb" },
-  experimental: { border: "color-mix(in oklab, #b45309 38%, transparent)", background: "color-mix(in oklab, #b45309 8%, transparent)", color: "#b45309" },
+  stable: { border: "color-mix(in oklab, var(--color-primary-900) 34%, transparent)", background: "color-mix(in oklab, var(--color-primary-900) 7%, transparent)", color: "var(--color-primary-900)" },
+  advanced: { border: "color-mix(in oklab, var(--color-general-900) 34%, transparent)", background: "color-mix(in oklab, var(--color-general-900) 7%, transparent)", color: "var(--color-general-900)" },
+  experimental: { border: "color-mix(in oklab, var(--color-warning-900) 38%, transparent)", background: "color-mix(in oklab, var(--color-warning-900) 8%, transparent)", color: "var(--color-warning-900)" },
 };
 
 function VocabPageStatus({ property, metadata }: { property: string; metadata: VocabPageMetadata }) {

@@ -5,8 +5,8 @@ const INCOMING = "bg-color:neutral-150 text-color:neutral-950";
 const OUTGOING = "bg-color:primary-900 text-color:primary-100";
 
 /** A data URI rather than a network image, so a specimen renders offline. */
-function portraitDataUri(hue: number): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="hsl(${hue} 38% 62%)"/><circle cx="24" cy="19" r="9" fill="hsl(${hue} 38% 91%)"/><circle cx="24" cy="47" r="15" fill="hsl(${hue} 38% 91%)"/></svg>`;
+function portraitDataUri(shade: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="${shade}"/><circle cx="24" cy="19" r="9" fill="#fcfcfc"/><circle cx="24" cy="47" r="15" fill="#fcfcfc"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -18,7 +18,7 @@ const rows = [
         <ol aria-label="Conversation" className="stack-column plain-list gap:2 w:[26rem] max-w:100%">
           <li className="chat chat--start">
             <div className="chat-media avatar">
-              <img alt="" src={portraitDataUri(210)} />
+              <img alt="" src={portraitDataUri("#646464")} />
             </div>
             <div className="chat-header">
               Ada
@@ -30,7 +30,7 @@ const rows = [
           </li>
           <li className="chat chat--end">
             <div className="chat-media avatar">
-              <img alt="" src={portraitDataUri(20)} />
+              <img alt="" src={portraitDataUri("#b4b4b4")} />
             </div>
             <div className="chat-header">
               You
@@ -66,7 +66,7 @@ const rows = [
       node: (
         <div className="chat chat--start w:[26rem] max-w:100%">
           <div className="chat-media avatar">
-            <img alt="" src={portraitDataUri(150)} />
+            <img alt="" src={portraitDataUri("#8d8d8d")} />
           </div>
           <div className="chat-header">
             Grace

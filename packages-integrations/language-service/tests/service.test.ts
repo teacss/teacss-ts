@@ -749,15 +749,16 @@ it("keeps completion items when one color preview fails to parse", async () => {
   const generator = service.contextManager.contexts[0].generator;
   const originalParseToken = generator.parseToken.bind(generator);
   generator.parseToken = async (raw, alias) => {
-    if (raw === "bg-color:red" && alias === undefined) throw new Error("candidate parse failed");
+    if (raw === "bg-color:blue" && alias === undefined) throw new Error("candidate parse failed");
     return originalParseToken(raw, alias);
   };
-  const code = '<div class="bg-color:" />\n';
+  // Keep the failed candidate inside the completion limit as palettes grow.
+  const code = '<div class="bg-color:b" />\n';
   const doc = makeDoc(root, code);
-  const offset = code.indexOf("bg-color:") + "bg-color:".length;
+  const offset = code.indexOf("bg-color:b") + "bg-color:b".length;
 
   const result = await service.getCompletions(doc, doc.positionAt(offset));
-  const failedItem = result?.items.find(({ label }) => label === "bg-color:red");
+  const failedItem = result?.items.find(({ label }) => label === "bg-color:blue");
   const colorItem = result?.items.find(({ kind }) => kind === CompletionItemKind.Color);
 
   expect(result === null).toEqual(false);

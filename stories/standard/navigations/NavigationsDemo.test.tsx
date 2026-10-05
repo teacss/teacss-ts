@@ -16,7 +16,7 @@ describe("directional navigation teaching", () => {
     expect(html.includes('data-support="browser-gated"')).toEqual(true);
     expect(html.includes("draft CSS directional-focus declaration")).toEqual(true);
     expect(html.includes("legacy CSS declaration")).toEqual(false);
-    expect(explicitCurrentButton.includes("bg-color:[#0f766e]")).toEqual(true);
+    expect(explicitCurrentButton.includes("bg-color:primary-900")).toEqual(true);
     expect(explicitCurrentButton.includes("bg-color:Canvas")).toEqual(false);
   });
 

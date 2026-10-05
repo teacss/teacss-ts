@@ -70,9 +70,9 @@ describe("decoration demos", () => {
     expect(emphasisHtml.includes('data-decorations-core-token="text-emphasis"')).toEqual(false);
     expect(emphasisExamples.includes("text-emphasis:[filled_red]")).toEqual(true);
     expect(emphasisExamples.includes("text-emphasis:$value")).toEqual(true);
-    expect(styleHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
+    expect(styleHtml.includes("text-emphasis-style:filled text-emphasis-color:primary-900")).toEqual(true);
     expect(colorHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500")).toEqual(true);
-    expect(positionHtml.includes("text-emphasis-style:filled text-emphasis-color:red-500 text-emphasis-position:over")).toEqual(true);
+    expect(positionHtml.includes("text-emphasis-style:filled text-emphasis-color:primary-900 text-emphasis-position:over")).toEqual(true);
     expect(skipHtml.includes("text-emphasis-style:dot text-emphasis-skip:spaces")).toEqual(true);
     expect(/[>"'\s]emphasis-(?:style|color|position|skip):/.test(allHtml)).toEqual(false);
   });

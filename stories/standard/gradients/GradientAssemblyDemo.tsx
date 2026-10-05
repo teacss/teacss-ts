@@ -52,7 +52,7 @@ const sharedSampleStyle: CSSProperties = {
 };
 const maskSampleStyle: CSSProperties = {
   ...sampleBaseStyle,
-  background: "linear-gradient(135deg, #0d9488, #db2777)",
+  background: "linear-gradient(135deg, var(--color-primary-900), var(--color-neutral-900))",
 };
 const pages: Record<GradientPage["property"], GradientPage> = {
   "background-gradient": {

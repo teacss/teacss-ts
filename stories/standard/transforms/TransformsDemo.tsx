@@ -12,8 +12,8 @@ const transformsTable = transformsGeneratedTable as GeneratedVocabTable;
 // values side by side. Where it clarifies the effect, a dashed "ghost" marks
 // the element's original (untransformed) footprint behind the transformed box.
 
-const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:#fff font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
-const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:#0f766e`;
+const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:primary-100 font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
+const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:primary-900`;
 const transformStageBaseClassName = "pos:relative d:grid place-items:center min-w:0 max-w:100% outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const transformStageHeightClassNames = { default: "h:[130px]", tall: "h:[180px]", vertical: "h:[190px]", origin: "h:[220px]" } as const;
 const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:100%";
@@ -162,8 +162,8 @@ function PerspectiveSample({ className, label, value }: { className: string; lab
 }
 
 const depthSceneClassName = "pos:relative w:[80px] h:[56px]";
-const depthFrontClassName = `${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[28px] bg-color:#0f766e`;
-const depthBackClassName = `${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[-28px] bg-color:#0ea5e9`;
+const depthFrontClassName = `${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[28px] bg-color:primary-900`;
+const depthBackClassName = `${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[-28px] bg-color:neutral-900`;
 
 function ScaleZSample({ className, label }: { className: string; label: string }) {
   return (
@@ -188,10 +188,10 @@ function TransformStyleDepthSample({ className, label }: { className: string; la
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.default} perspective:300`} data-transform-context="transform-style-depth">
       <p className={transformLabelClassName}>{label}</p>
       <div className={`${depthSceneClassName} rotate-y:35 ${className}`} data-depth-group="">
-        <div className={`${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[36px] bg-color:#0f766e`} data-depth-layer="front">
+        <div className={`${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[36px] bg-color:primary-900`} data-depth-layer="front">
           front
         </div>
-        <div className={`${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[-20px] bg-color:#0ea5e9`} data-depth-layer="back">
+        <div className={`${transformBoxLayoutClassName} pos:absolute i:0 translate-z:[-20px] bg-color:neutral-900`} data-depth-layer="back">
           back
         </div>
       </div>
@@ -209,7 +209,7 @@ function TransformBoxHtmlSample({ value }: { value: keyof typeof transformBoxHtm
   return (
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.tall}`} data-transform-stage="">
       <p className={transformLabelClassName}>{className}</p>
-      <div className={`w:[72px] h:[44px] box-sizing:content-box p:2x border-width:8 border-style:solid border-color:#0ea5e9 bg-color:#0f766e text-color:#fff d:grid place-items:center font-size:[12px] ${className}`} data-transform-target="">
+      <div className={`w:[72px] h:[44px] box-sizing:content-box p:2x border-width:8 border-style:solid border-color:neutral-900 bg-color:primary-900 text-color:primary-100 d:grid place-items:center font-size:[12px] ${className}`} data-transform-target="">
         {value}
       </div>
     </div>
@@ -229,7 +229,7 @@ function TransformBoxSvgSample({ value }: { value: keyof typeof transformBoxSvgC
       <p className={transformLabelClassName}>{className}</p>
       <svg role="img" aria-label={`${value} transform reference box`} className="w:[120px] h:[90px] overflow:visible" viewBox="0 0 120 90">
         <rect x="28" y="20" width="58" height="38" rx="4" fill="none" stroke="currentColor" strokeDasharray="4 3" opacity="0.24" />
-        <rect className={className} x="28" y="20" width="58" height="38" rx="4" fill="#0f766e" stroke="#0ea5e9" strokeWidth="12" />
+        <rect className={className} x="28" y="20" width="58" height="38" rx="4" fill="var(--color-primary-900)" stroke="var(--color-neutral-900)" strokeWidth="12" />
       </svg>
     </div>
   );

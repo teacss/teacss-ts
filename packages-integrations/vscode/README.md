@@ -7,7 +7,7 @@ references, class normalization, and diagnostics for TeaCSS.
 
 ## Setup
 
-The extension requires Visual Studio Code 1.125 or later and a trusted
+The extension requires Visual Studio Code 1.140 or later and a trusted
 workspace. Add a conventional `index.css` or `src/index.css` entry:
 
 ```css

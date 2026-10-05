@@ -3,7 +3,7 @@ import { demoCompactFrameClassName, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
 import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
-const boxClassName = "bg-color:[#0f766e] text-color:white p-y:[6px] p-x:[10px]";
+const boxClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px]";
 const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
 const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll-behavior:contain scrollbar-width:thin`;
@@ -122,7 +122,7 @@ function BoxSizingSample({ className, label }: { className: string; label: strin
         <div className="d:grid gap:2x justify-items:start">
           <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">declared width: 160px</span>
           <span aria-hidden="true" className="w:[160px] h:[5px] rd:[2px] bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]" />
-          <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:[#134e4a]`} data-box-sizing-target={className}>
+          <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:primary-950`} data-box-sizing-target={className}>
             {label}
           </div>
         </div>
@@ -247,7 +247,7 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 ];
 
 const clearSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:100%";
-const clearLineClassName = "m:[8px_0_0] p-y:[6px] p-x:2x bg-color:[color-mix(in_oklab,#0f766e_10%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,#0f766e_42%,transparent)] text-color:[#134e4a] font-weight:[650]";
+const clearLineClassName = "m:[8px_0_0] p-y:[6px] p-x:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_10%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_42%,transparent)] text-color:primary-950 font-weight:[650]";
 
 function ClearToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -491,7 +491,7 @@ function PositionStickySample({ className }: { className: string }) {
         </div>
         <div className="p:2x d:grid gap:[6px]">
           {Array.from({ length: 7 }, (_, i) => (
-            <div key={i} className={`${boxClassName} bg-color:[#2dd4bf]`}>
+            <div key={i} className={`${boxClassName} bg-color:neutral-900!`}>
               row {i + 1}
             </div>
           ))}
@@ -546,7 +546,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 
 const zIndexSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:100%";
 const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box pos:relative isolation:isolate`;
-const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_rgb(15_23_42_/_0.18)] border-width:1 border-style:solid border-color:[rgb(255_255_255_/_0.24)]`;
+const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_color-mix(in_oklab,var(--color-neutral-950)_18%,transparent)] border-width:1 border-style:solid border-color:primary-100/24`;
 
 type ZIndexLayer = {
   className: string;
@@ -576,7 +576,7 @@ function ZIndexStackSample({ layers, variables }: { layers: readonly ZIndexLayer
       <div className={zIndexSurfaceClassName} data-z-index-context="isolated" style={variables}>
         <span className="pos:absolute i-t:3x i-l:3x font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">same stacking context</span>
         <span aria-hidden="true" className="pos:absolute i-t:[42px] i-r:[16px] i-b:[28px] i-l:[16px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_22%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)]" />
-        <span className={`pos:absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:[#64748b] ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
+        <span className={`pos:absolute z-index:auto i-t:[54px] i-l:[20px] bg-color:neutral-900! ${zIndexLayerClassName}`} data-z-index-stack="z-index:auto">
           baseline
         </span>
         {layers.map((layer) => (
@@ -619,9 +619,9 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         node: (
           <ZIndexStackSample
             layers={[
-              { className: "z-index:1", label: "z-index:1", positionClassName: "i-t:[64px] i-l:[88px]", toneClassName: "bg-color:[#14b8a6]" },
-              { className: "z-index:10", label: "z-index:10", positionClassName: "i-t:[82px] i-l:[146px]", toneClassName: "bg-color:[#0f766e]" },
-              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:[#134e4a]" },
+              { className: "z-index:1", label: "z-index:1", positionClassName: "i-t:[64px] i-l:[88px]", toneClassName: "bg-color:neutral-900!" },
+              { className: "z-index:10", label: "z-index:10", positionClassName: "i-t:[82px] i-l:[146px]", toneClassName: "bg-color:primary-900!" },
+              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:primary-950!" },
             ]}
           />
         ),
@@ -637,8 +637,8 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         node: (
           <ZIndexStackSample
             layers={[
-              { className: "z-index:-1", label: "z-index:-1", positionClassName: "i-t:[76px] i-l:[92px]", toneClassName: "bg-color:[#334155]" },
-              { className: "z-index:auto", label: "z-index:auto", positionClassName: "i-t:[96px] i-l:[150px]", toneClassName: "bg-color:[#0f766e]" },
+              { className: "z-index:-1", label: "z-index:-1", positionClassName: "i-t:[76px] i-l:[92px]", toneClassName: "bg-color:neutral-900!" },
+              { className: "z-index:auto", label: "z-index:auto", positionClassName: "i-t:[96px] i-l:[150px]", toneClassName: "bg-color:primary-900!" },
             ]}
           />
         ),
@@ -655,9 +655,9 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
           <ZIndexStackSample
             variables={{ "--layer": 20 } as CSSProperties}
             layers={[
-              { className: "z-index:5", label: "z-index:5", positionClassName: "i-t:[70px] i-l:[92px]", toneClassName: "bg-color:[#0ea5e9]" },
-              { className: "z-index:[5]", label: "z-index:[5]", positionClassName: "i-t:[88px] i-l:[150px]", toneClassName: "bg-color:[#0284c7]" },
-              { className: "z-index:$layer", label: "z-index:$layer", positionClassName: "i-t:[106px] i-l:[208px]", toneClassName: "bg-color:[#0f766e]" },
+              { className: "z-index:5", label: "z-index:5", positionClassName: "i-t:[70px] i-l:[92px]", toneClassName: "bg-color:neutral-900!" },
+              { className: "z-index:[5]", label: "z-index:[5]", positionClassName: "i-t:[88px] i-l:[150px]", toneClassName: "bg-color:neutral-900!" },
+              { className: "z-index:$layer", label: "z-index:$layer", positionClassName: "i-t:[106px] i-l:[208px]", toneClassName: "bg-color:primary-900!" },
             ]}
           />
         ),

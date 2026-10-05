@@ -334,11 +334,25 @@ root override across incompatible dependency majors. Any exceptional allowance
 must identify exact versions and dependency paths and be removed once patched
 releases are available.
 
-Two tooling overrides lift upstream exact pins to patched versions:
-`smol-toml@1.7.1` for Nx's TOML reader and `@vitest/mocker@4.1.11`
-for Storybook's `findMockRedirect` integration. The mocker override crosses a
-major version; keep its Storybook mock-resolution regression and docs build
-green. Remove these overrides when their parents accept patched versions.
+The `smol-toml@1.7.1` override lifts Nx's TOML reader to a patched version.
+Remove it when Nx accepts a patched release.
+
+Storybook uses the official `@storybook/react-vite` framework. Together with
+`@vscode/vsce` 4, this removes the old Rsbuild builder, TypeScript docgen plugin,
+and secretlint CLI dependency paths that brought in `braces`. Keep the
+documentation build and VSIX packaging green when updating these tools.
+`get-intrinsic@1.3.1` keeps VSCE's REST client dependency chain on the current
+patch instead of sharing Nx's exact `1.3.0` pin. Do not force VSCE's other
+transitive dependencies across the major versions accepted by its manifest.
+
+The lockfile resolves Astro's `http-cache-semantics` dependency to 4.3.0 within
+its `^4.2.0` range. The audit no longer reports the versions through 4.2.0 in
+[GHSA-ch52-4w7c-c8xp](https://github.com/advisories/GHSA-ch52-4w7c-c8xp), but the
+advisory has not identified a patched version; do not describe 4.3.0 as a confirmed
+security fix. Astro 7.3.5 uses `storable()` and `timeToLive()` for remote images
+with internally created requests, without calling the affected
+`satisfiesWithoutRevalidation()` / `evaluateRequest()` APIs. Recheck that usage
+when upgrading Astro, and keep the audit free of advisory allowances.
 
 ## Releases
 
@@ -408,19 +422,38 @@ Keep story files declarative. Shared presentation belongs in
 subpaths to show ownership and avoid circular barrel initialization. Story
 tests use `@teacss/storybooks/testing`.
 
+Use the default global roles for gallery design: primary (ink) for emphasis and
+neutral (gray) for surfaces, borders and text. Demo markers, code highlighting
+and shared presentation follow the same roles in light and dark; status examples
+use the default semantic roles. TeaCSS syntax tokens are an editor design: keep
+the Syntax page and shared token references synchronized with the VS Code
+extension's light/dark semantic-token palettes, independent of the gallery
+primary/neutral roles. Keep physical colors when the color itself is the lesson,
+such as palette catalogs, color syntax or hue/saturation filters.
+Self-contained image fixtures and native color-input values use neutral literals
+because they cannot inherit the document's CSS variables. Theme comparisons stay
+inside independent iframe documents so they do not recolor the surrounding site.
+
 See [Authoring a Standard Gallery Page](storybook-gallery.md) for structure,
 generation, and verification.
 
 ## Documentation site
 
-`bun run docs:build` builds the required workspace graph, refreshes and
-audits generated gallery data, and writes `storybook-static/`. Cloudflare
+`bun run docs:build` uses `vite.config.ts` and `@teacss/vite`, builds the
+required workspace graph, refreshes and audits generated gallery data, and
+writes `storybook-static/`. Cloudflare
 Pages deployment is configured in its dashboard.
 
 `bun run docs:start` builds the same dependencies and starts Storybook on
 port 3000. Exact-port mode exits if that port is occupied.
 After adding or removing stories, check `/index.json` and the preview in the
 running dev server. Restart it if its index still references removed files.
+Vite resolves the preview's root `index.css` import to `virtual:teacss.css`;
+Bun can still import stories directly for audits and tests. Shared presentation
+styles live in `.storybook/preview.css`. Keep TeaCSS entry directives in the
+root `index.css`.
+The Vite module pipeline takes its source filters from that entry, including
+plain TypeScript helpers and excluding teaching-only reference fragments.
 
 ## Agent rules
 

@@ -69,9 +69,9 @@ describe("border story presentation", () => {
 
     expect(countOccurrences(borderHtml, 'data-border-example-row=""')).toEqual(5);
     expect(borderHtml.includes("border-width:1 border-style:solid border-color:current")).toEqual(true);
-    expect(borderHtml.includes("border:[2px_solid_#0f766e]")).toEqual(true);
+    expect(borderHtml.includes("border:[2px_solid_currentColor]")).toEqual(true);
     expect(widthHtml.includes("border-width:$lineWidth|3px border-style:solid border-color:neutral-500")).toEqual(true);
-    expect(styleHtml.includes("border-width:1 border-style:$lineStyle|dotted border-color:pink-500")).toEqual(true);
+    expect(styleHtml.includes("border-width:1 border-style:$lineStyle|dotted border-color:primary-900")).toEqual(true);
     expect(colorHtml.includes("border-width:4 border-style:solid border-color:$line|#0f766e")).toEqual(true);
     expect(colorHtml.includes("border-color:blue-500/50")).toEqual(true);
     expect(colorHtml.includes("border-t-color:pink-500")).toEqual(true);
@@ -111,9 +111,9 @@ describe("outline story presentation", () => {
     const offsetHtml = renderDemo(OutlineOffsetDemo);
 
     expect(countOccurrences(outlineHtml, 'data-outline-example-row=""')).toEqual(4);
-    expect(outlineHtml.includes("outline:[2px_solid_#0f766e]")).toEqual(true);
+    expect(outlineHtml.includes("outline:[2px_solid_currentColor]")).toEqual(true);
     expect(widthHtml.includes("outline-style:solid outline-width:$outlineWidth|3px")).toEqual(true);
-    expect(styleHtml.includes("outline-style:$lineStyle|dotted outline-color:pink-500")).toEqual(true);
+    expect(styleHtml.includes("outline-style:$lineStyle|dotted outline-color:neutral-900")).toEqual(true);
     expect(colorHtml.includes("outline-color:$ring|#0f766e")).toEqual(true);
     expect(offsetHtml.includes("outline-offset:$offset|6px")).toEqual(true);
   });

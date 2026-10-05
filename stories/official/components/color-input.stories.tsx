@@ -3,7 +3,7 @@ import { useState } from "react";
 import preview from "#.storybook/preview";
 
 function ColorInputDemo() {
-  const [color, setColor] = useState("#0f766e");
+  const [color, setColor] = useState("#202020");
   return (
     <div className="field">
       <label className={`field-label ${tone.text}`} htmlFor="color-accent">
@@ -29,9 +29,9 @@ const rows = [
       caption: "default · resized · disabled — native focus and unavailable state remain intact",
       node: (
         <>
-          <input aria-label="Default color" className={`color-input ${tone.input}`} defaultValue="#0f766e" type="color" />
-          <input aria-label="Larger color" className={`color-input ${tone.input} w:12 h:12 w:12@sm h:12@sm`} defaultValue="#6d28d9" type="color" />
-          <input aria-label="Unavailable color" className={`color-input ${tone.input}`} defaultValue="#64748b" disabled type="color" />
+          <input aria-label="Default color" className={`color-input ${tone.input}`} defaultValue="#202020" type="color" />
+          <input aria-label="Larger color" className={`color-input ${tone.input} w:12 h:12 w:12@sm h:12@sm`} defaultValue="#646464" type="color" />
+          <input aria-label="Unavailable color" className={`color-input ${tone.input}`} defaultValue="#b4b4b4" disabled type="color" />
         </>
       ),
     },
@@ -42,7 +42,7 @@ const rows = [
       node: (
         <label className={`stack-row gap:3 ${tone.text}`} dir="rtl" lang="ar">
           <span>لون التمييز</span>
-          <input className={`color-input ${tone.input}`} defaultValue="#0f766e" type="color" />
+          <input className={`color-input ${tone.input}`} defaultValue="#202020" type="color" />
         </label>
       ),
     },

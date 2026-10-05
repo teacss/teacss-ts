@@ -41,7 +41,7 @@ describe("ScrollingDemo styling", () => {
     expect(source.includes("style={{")).toEqual(false);
     expect(countOccurrences(html, 'style="')).toEqual(1);
     expect(html.includes('data-inline-style-boundary="css-variable"')).toEqual(true);
-    expect(html.includes("--scrollbar:#0f766e #ccfbf1")).toEqual(true);
+    expect(html.includes("--scrollbar:var(--color-primary-900) var(--color-neutral-200)")).toEqual(true);
   });
 });
 
@@ -55,7 +55,7 @@ describe("ScrollbarColorDemo", () => {
     expect(html.includes(">Complete scrollbar-color value</h3>")).toEqual(true);
     expect(html.includes("scrollbar-color:$scrollbar|auto")).toEqual(true);
     expect(html.includes("scrollbar-color:[lab(50%_40_59.5)_transparent]")).toEqual(true);
-    expect(html.includes("scrollbar-color:[#0f766e_#ccfbf1]")).toEqual(true);
+    expect(html.includes("scrollbar-color:[var(--color-primary-900)_var(--color-neutral-200)]")).toEqual(true);
     expect(html.includes("scrollbar-color:teal-500/50")).toEqual(false);
     expect(html.includes("scrollbar-color:rgb(0,0,0)")).toEqual(false);
     expect(html.includes("scrollbar-color:current")).toEqual(false);

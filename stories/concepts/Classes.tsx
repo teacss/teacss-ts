@@ -10,16 +10,16 @@ type CnDemoOptions = {
   className?: string;
 };
 
-const baseButtonClassName = "box-sizing:border-box d:inline-flex align-items:center justify-content:center gap:2x min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 rd:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] font-weight:7x";
+const baseButtonClassName = "box-sizing:border-box d:inline-flex align-items:center justify-content:center gap:2x min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:neutral-300 rd:2x bg-color:neutral-100 text-color:neutral-900 font-family:inherit font-size:[13px] font-weight:7x";
 
 export function cnDemoClassName({ active, compact, className }: CnDemoOptions): string {
   return cn(
     baseButtonClassName,
     [compact && "gap:1x p-x:2x"],
     {
-      "border-color:teal-700": active,
-      "bg-color:teal-700": active,
-      "text-color:white": active,
+      "border-color:primary-900": active,
+      "bg-color:primary-900": active,
+      "text-color:primary-100": active,
     },
     className,
   );
@@ -29,8 +29,8 @@ const statusRecipe = recipe({
   defaults: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x rd:9999px font-size:[12px]",
   variants: {
     tone: {
-      ready: "bg-color:teal-100 text-color:teal-900",
-      queued: "bg-color:gray-100 text-color:gray-700",
+      ready: "bg-color:primary-200 text-color:primary-950",
+      queued: "bg-color:neutral-100 text-color:neutral-900",
     },
   },
   defaultVariants: {
@@ -55,16 +55,16 @@ const noticeRecipe = recipe({
   variants: {
     tone: {
       neutral: {
-        frame: "border-color:gray-300",
-        icon: "bg-color:gray-100 text-color:gray-800",
-        title: "text-color:gray-900",
-        message: "text-color:gray-700",
+        frame: "border-color:neutral-300",
+        icon: "bg-color:neutral-100 text-color:neutral-900",
+        title: "text-color:neutral-900",
+        message: "text-color:neutral-900",
       },
       success: {
-        frame: "border-color:green-500",
-        icon: "bg-color:green-100 text-color:green-800",
-        title: "text-color:green-800",
-        message: "text-color:green-700",
+        frame: "border-color:success-500",
+        icon: "bg-color:success-200 text-color:success-950",
+        title: "text-color:success-950",
+        message: "text-color:success-900",
       },
     },
     density: {
@@ -89,8 +89,8 @@ const noticeRecipe = recipe({
       tone: "success",
       density: "compact",
       className: {
-        frame: "bg-color:green-100",
-        title: "text-color:green-900",
+        frame: "bg-color:success-200",
+        title: "text-color:success-900",
       },
     },
     {
@@ -103,18 +103,18 @@ const noticeRecipe = recipe({
 
 const actionRecipe = recipe({
   defaults: {
-    button: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:gray-300 rd:2x bg-color:gray-100 text-color:gray-900 font-family:inherit font-size:[13px] cursor:pointer",
-    indicator: "d:block w:2x h:2x rd:9999px bg-color:gray-500",
+    button: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:neutral-300 rd:2x bg-color:neutral-100 text-color:neutral-900 font-family:inherit font-size:[13px] cursor:pointer",
+    indicator: "d:block w:2x h:2x rd:9999px bg-color:neutral-500",
   },
   variants: {
     tone: {
       neutral: {
-        button: "border-color:gray-300 bg-color:gray-100 text-color:gray-900",
-        indicator: "bg-color:gray-500",
+        button: "border-color:neutral-300 bg-color:neutral-100 text-color:neutral-900",
+        indicator: "bg-color:neutral-500",
       },
       accent: {
-        button: "border-color:teal-700 bg-color:teal-700 text-color:white",
-        indicator: "bg-color:white",
+        button: "border-color:primary-900 bg-color:primary-900 text-color:primary-100",
+        indicator: "bg-color:neutral-100",
       },
     },
   },
@@ -164,8 +164,8 @@ const conditionalCnExample = `const className = cn(
   "d:inline-flex gap:2x p-x:3x",
   [compact && "gap:1x p-x:2x"],
   {
-    "bg-color:teal-700": active,
-    "text-color:white": active,
+    "bg-color:primary-900": active,
+    "text-color:primary-100": active,
   },
   callerClassName,
 );`;
@@ -193,7 +193,7 @@ const componentCnExample = `function Button({
     <button
       className={cn(
         "d:inline-flex p:2",
-        active && "bg-color:teal-700 text-color:white",
+        active && "bg-color:primary-900 text-color:primary-100",
         className,
       )}
     />
@@ -207,7 +207,7 @@ const demoCardClassName = "box-sizing:border-box d:grid gap:3x min-w:0 p:4 borde
 const controlRowClassName = "m:0 p:0 d:flex flex-wrap:wrap gap:2x border-width:0";
 const controlButtonClassName =
   "appearance:none min-h:[34px] p-y:1x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_20%,transparent)] rd:2x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
-const selectedControlClassName = "border-color:teal-700 bg-color:teal-700 text-color:white";
+const selectedControlClassName = "border-color:primary-900 bg-color:primary-900 text-color:primary-100";
 const outputClassName = "m:0 p:3x overflow-wrap:anywhere border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_10%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] font-family:mono font-size:[11px] line-height:[1.5]";
 const apiSectionTitleClassName = "m-t:5x m-x:0 m-b:0 p-b:2x border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)] font-size:[20px] font-weight:7x line-height:[1.3]";
 const exampleGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[760px] gap:3x";
@@ -221,8 +221,8 @@ const badge = recipe({
   defaults: "d:inline-flex rd:9999px p-x:2x",
   variants: {
     tone: {
-      ready: "bg-color:teal-100 text-color:teal-900",
-      queued: "bg-color:gray-100 text-color:gray-700",
+      ready: "bg-color:primary-200 text-color:primary-950",
+      queued: "bg-color:neutral-100 text-color:neutral-900",
     },
   },
   compoundVariants: [{
@@ -245,8 +245,8 @@ const definitionExample = `const notice = recipe({
   },
   variants: {
     tone: {
-      neutral: { frame: "border-color:gray-300" },
-      success: { frame: "border-color:green-500" },
+      neutral: { frame: "border-color:neutral-300" },
+      success: { frame: "border-color:success-500" },
     },
     compact: {
       true: { frame: "p:2" },
@@ -260,7 +260,7 @@ const definitionExample = `const notice = recipe({
     {
       tone: "success",
       compact: true,
-      className: { frame: "bg-color:green-100" },
+      className: { frame: "bg-color:success-200" },
     },
     {
       tone: "success",

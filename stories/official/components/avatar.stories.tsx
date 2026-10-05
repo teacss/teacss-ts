@@ -6,8 +6,8 @@ const INITIALS = "bg-color:neutral-150 text-color:neutral-950 text-dense";
 const RING = "border-color:neutral-100";
 
 /** A data URI rather than a network image, so a specimen renders offline. */
-function portraitDataUri(hue: number, height = 48): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 ${height}"><rect width="48" height="${height}" fill="hsl(${hue} 38% 62%)"/><circle cx="24" cy="${Math.round(height * 0.4)}" r="9" fill="hsl(${hue} 38% 91%)"/><circle cx="24" cy="${height}" r="15" fill="hsl(${hue} 38% 91%)"/></svg>`;
+function portraitDataUri(shade: string, height = 48): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 ${height}"><rect width="48" height="${height}" fill="${shade}"/><circle cx="24" cy="${Math.round(height * 0.4)}" r="9" fill="#fcfcfc"/><circle cx="24" cy="${height}" r="15" fill="#fcfcfc"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -18,13 +18,13 @@ const rows = [
       node: (
         <>
           <span className="avatar" role="img" aria-label="Ada Lovelace">
-            <img className="avatar-image" alt="" src={portraitDataUri(210)} />
+            <img className="avatar-image" alt="" src={portraitDataUri("#646464")} />
             <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true" data-avatar-hidden>
               AL
             </span>
           </span>
           <span className="avatar" role="img" aria-label="Grace Hopper">
-            <img className="avatar-image" alt="" data-avatar-hidden src={portraitDataUri(150)} />
+            <img className="avatar-image" alt="" data-avatar-hidden src={portraitDataUri("#8d8d8d")} />
             <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true">
               GH
             </span>
@@ -39,13 +39,13 @@ const rows = [
       node: (
         <>
           <span className="avatar">
-            <img alt="Ada Lovelace" src={portraitDataUri(210)} />
+            <img alt="Ada Lovelace" src={portraitDataUri("#646464")} />
             <span aria-hidden="true" className={`avatar-fallback ${INITIALS}`}>
               AL
             </span>
           </span>
           <span className={`avatar ${INITIALS}`}>
-            <img alt="" data-avatar-hidden src={portraitDataUri(150)} />
+            <img alt="" data-avatar-hidden src={portraitDataUri("#8d8d8d")} />
             <span aria-label="Grace Hopper" className="avatar-fallback" role="img">
               GH
             </span>
@@ -60,9 +60,9 @@ const rows = [
       node: (
         <>
           <span className="avatar">
-            <img alt="A deliberately tall 48×64 source" src={portraitDataUri(280, 64)} />
+            <img alt="A deliberately tall 48×64 source" src={portraitDataUri("#202020", 64)} />
           </span>
-          <img alt="The same source, unclipped" className="w:12 h:16 rd:$radius-4x" src={portraitDataUri(280, 64)} />
+          <img alt="The same source, unclipped" className="w:12 h:16 rd:$radius-4x" src={portraitDataUri("#202020", 64)} />
         </>
       ),
     },
@@ -73,19 +73,19 @@ const rows = [
       node: (
         <div className="stack-row flex-wrap:wrap gap:3">
           <span className="avatar" role="img" aria-label="Round image">
-            <img alt="" className="avatar-image" src={portraitDataUri(210)} />
+            <img alt="" className="avatar-image" src={portraitDataUri("#646464")} />
           </span>
           <span className={`avatar ${INITIALS}`} role="img" aria-label="Round fallback">
             <span className="avatar-fallback">AL</span>
           </span>
           <span className="avatar rd:0" role="img" aria-label="Square image">
-            <img alt="" className="avatar-image" src={portraitDataUri(210)} />
+            <img alt="" className="avatar-image" src={portraitDataUri("#646464")} />
           </span>
           <span className={`avatar rd:0 ${INITIALS}`} role="img" aria-label="Square fallback">
             <span className="avatar-fallback">AL</span>
           </span>
           <span className="avatar rd:4x" role="img" aria-label="Rounded image">
-            <img alt="" className="avatar-image" src={portraitDataUri(210)} />
+            <img alt="" className="avatar-image" src={portraitDataUri("#646464")} />
           </span>
           <span className={`avatar rd:4x ${INITIALS}`} role="img" aria-label="Rounded fallback">
             <span className="avatar-fallback">AL</span>
@@ -100,16 +100,16 @@ const rows = [
       node: (
         <span className="avatar-group">
           <span className="avatar" hidden>
-            <img alt="Hidden contributor" src={portraitDataUri(20)} />
+            <img alt="Hidden contributor" src={portraitDataUri("#b4b4b4")} />
           </span>
           <span className={`avatar ${RING}`}>
-            <img alt="Ada" src={portraitDataUri(210)} />
+            <img alt="Ada" src={portraitDataUri("#646464")} />
           </span>
           <span className={`avatar ${RING}`}>
-            <img alt="Grace" src={portraitDataUri(150)} />
+            <img alt="Grace" src={portraitDataUri("#8d8d8d")} />
           </span>
           <span className={`avatar ${RING}`}>
-            <img alt="Alan" src={portraitDataUri(20)} />
+            <img alt="Alan" src={portraitDataUri("#b4b4b4")} />
           </span>
           <span aria-label="3 more people" className={`avatar ${INITIALS} ${RING}`} role="img">
             +3
@@ -125,13 +125,13 @@ const rows = [
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
         <div className="avatar-group avatar-group--ring shadow-outline-color:neutral-100@[&_>_.avatar]" role="group" aria-label="Project contributors">
           <span className="avatar" hidden>
-            <img alt="Hidden contributor" className="avatar-image" src={portraitDataUri(20)} />
+            <img alt="Hidden contributor" className="avatar-image" src={portraitDataUri("#b4b4b4")} />
           </span>
           <span className="avatar">
-            <img alt="Ada" className="avatar-image" src={portraitDataUri(210)} />
+            <img alt="Ada" className="avatar-image" src={portraitDataUri("#646464")} />
           </span>
           <span className="avatar">
-            <img alt="Grace" className="avatar-image" src={portraitDataUri(150)} />
+            <img alt="Grace" className="avatar-image" src={portraitDataUri("#8d8d8d")} />
           </span>
           <span aria-label="3 more contributors" className={`avatar ${INITIALS}`} role="img">
             +3
@@ -145,10 +145,10 @@ const rows = [
         // biome-ignore lint/a11y/useSemanticElements: This is a named image collection, not a fieldset of form controls.
         <div className="avatar-group avatar-group--ring shadow-outline-color:neutral-100@[&_>_.avatar]" dir="rtl" lang="ar" role="group" aria-label="المساهمون">
           <span className="avatar">
-            <img alt="آدا" className="avatar-image" src={portraitDataUri(210)} />
+            <img alt="آدا" className="avatar-image" src={portraitDataUri("#646464")} />
           </span>
           <span className="avatar">
-            <img alt="غريس" className="avatar-image" src={portraitDataUri(150)} />
+            <img alt="غريس" className="avatar-image" src={portraitDataUri("#8d8d8d")} />
           </span>
           <span aria-label="ثلاثة مساهمين آخرين" className={`avatar ${INITIALS}`} role="img">
             +3
@@ -163,7 +163,7 @@ const rows = [
       node: (
         <div className="stack-row flex-wrap:wrap gap:2 w:[16rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3">
           <span className="avatar">
-            <img alt="" src={portraitDataUri(150)} />
+            <img alt="" src={portraitDataUri("#8d8d8d")} />
           </span>
           <span className="text-caption flex:[1_1_12ch] min-w:0 overflow-wrap:anywhere">grace.hopper@example.com</span>
         </div>

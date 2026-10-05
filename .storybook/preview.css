@@ -1,0 +1,206 @@
+:root {
+  color-scheme: light;
+  --teacss-accent: var(--color-primary-900);
+  --teacss-accent-hover: var(--color-primary-950);
+  --teacss-accent-on-dark: var(--color-primary-900);
+  --teacss-accent-soft: var(--color-primary-150);
+  --code-attribute-color: var(--color-primary-900);
+  --code-comment-color: var(--color-neutral-900);
+  --code-condition-color: var(--color-primary-950);
+  --code-keyword-color: var(--color-primary-900);
+  --code-literal-color: var(--color-neutral-950);
+  --code-property-color: var(--teacss-accent);
+  --code-punctuation-color: var(--color-neutral-900);
+  --code-string-color: var(--color-neutral-950);
+  --demo-checker-color: var(--color-neutral-300);
+  --demo-on-palette-fill: var(--color-neutral-950);
+  --demo-on-soft-fill: var(--color-neutral-950);
+  --demo-transparent-text: var(--color-neutral-950);
+  --demo-transparent-text-shadow: 0 1px 2px var(--color-neutral-100);
+}
+
+:root[data-css-appearance="dark"] {
+  color-scheme: dark;
+  --demo-transparent-text-shadow: 0 1px 3px var(--color-neutral-100), 0 0 2px var(--color-neutral-100);
+}
+
+html,
+body,
+#storybook-root {
+  min-height: 100%;
+}
+
+html,
+body {
+  background: var(--color-neutral-100, #ffffff);
+  color: var(--color-neutral-950, #18181b);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#storybook-root {
+  background: var(--color-neutral-100, #ffffff);
+}
+
+.syntax-comment {
+  color: var(--code-comment-color);
+}
+
+.syntax-key,
+.syntax-property {
+  color: var(--code-property-color);
+}
+
+.syntax-at-rule,
+.syntax-keyword,
+.syntax-selector,
+.syntax-tag {
+  color: var(--code-keyword-color);
+  font-weight: 650;
+}
+
+.syntax-attribute,
+.syntax-command,
+.syntax-function,
+.syntax-package {
+  color: var(--code-attribute-color);
+  font-weight: 650;
+}
+
+.syntax-condition,
+.syntax-flag,
+.syntax-subcommand {
+  color: var(--code-condition-color);
+}
+
+.syntax-literal,
+.syntax-number,
+.syntax-value,
+.syntax-variable {
+  color: var(--code-literal-color);
+}
+
+.syntax-string {
+  color: var(--code-string-color);
+}
+
+.syntax-punctuation {
+  color: var(--code-punctuation-color);
+}
+
+.rg-token {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 2px 5px;
+  margin: -2px -5px;
+  border: 0;
+  appearance: none;
+  font: inherit;
+  color: var(--teacss-accent);
+  background: transparent;
+  cursor: default;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  text-align: start;
+  transition:
+    color 0.1s ease,
+    background 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+.rg-token:hover,
+.rg-token:focus-visible {
+  color: var(--teacss-accent-hover);
+  background: color-mix(in oklab, var(--teacss-accent) 9%, transparent);
+}
+
+.rg-token:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--teacss-accent) 35%, transparent);
+}
+
+@media (forced-colors: active) {
+  .rg-token:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-token {
+    transition: none;
+  }
+}
+
+.rg-card {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  display: none;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  font-size: 12.5px;
+  color: var(--color-neutral-950, #18181b);
+  background: var(--color-neutral-100, #fff);
+  border: 1px solid color-mix(in oklab, currentColor 14%, transparent);
+  padding: 10px 12px;
+  box-shadow: 0 12px 32px color-mix(in oklab, currentColor 18%, transparent);
+}
+
+.rg-card code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.rg-card::after {
+  content: attr(data-explain);
+  display: block;
+  max-width: 48ch;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in oklab, currentColor 10%, transparent);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: normal;
+  color: color-mix(in oklab, currentColor 62%, transparent);
+}
+
+@position-try --rule-token-shift {
+  left: auto;
+  right: 12px;
+  top: calc(anchor(bottom) + 6px);
+  bottom: auto;
+}
+
+@position-try --rule-token-shift-up {
+  left: auto;
+  right: 12px;
+  bottom: calc(anchor(top) + 6px);
+  top: auto;
+}
+
+@supports (anchor-name: --x) and (anchor-scope: --x) and (position-anchor: --x) {
+  .rg-card {
+    position: fixed;
+    left: anchor(left);
+    right: auto;
+    top: calc(anchor(bottom) + 6px);
+    bottom: auto;
+    position-try-fallbacks:
+      flip-inline,
+      flip-block,
+      flip-inline flip-block,
+      --rule-token-shift,
+      --rule-token-shift-up;
+  }
+}
+
+.rg-token[data-open="true"] .rg-card,
+.rg-token:not([data-dismissed="true"]):hover .rg-card,
+.rg-token:not([data-dismissed="true"]):focus .rg-card,
+.rg-token:not([data-dismissed="true"]):focus-visible .rg-card {
+  display: block;
+}

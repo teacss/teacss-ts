@@ -50,6 +50,32 @@ test("candidates use built-in identity and validate effective preflight referenc
   await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-red-900": "" } } })).rejects.toThrow("all 12");
 });
 
+test("ink and gray are independent selectable palettes and lists do not replace defaults", async () => {
+  const config = (await entry('@primary "gray,ink"; @neutral "sage,gray";')).config;
+  const generator = await createGenerator(config);
+  expect(configuredRolePalettes(generator.config)).toEqual([
+    ["primary", "gray"],
+    ["primary", "ink"],
+    ["neutral", "gray"],
+    ["neutral", "sage"],
+  ]);
+  const { css } = await generator.generate("bg-color:primary-800 text-color:neutral-950");
+  const base = css.match(/:where\(html\)\{([^}]*)\}/)?.[1];
+  expect(base).toContain("--color-primary-800:var(--color-ink-800)");
+  expect(base).toContain("--color-neutral-950:var(--color-gray-950)");
+  expect(css).toContain(':where(html[data-css-primary="gray"]){--color-primary-100:var(--color-gray-100)');
+  expect(css).toContain(':where(html[data-css-primary="ink"]){--color-primary-100:var(--color-ink-100)');
+  expect(css).toContain(':where(html[data-css-neutral="sage"]){--color-neutral-100:var(--color-sage-100)');
+  await expect(entry('@primary "black";')).rejects.toThrow("built-in physical palette");
+});
+
+test("ink candidates require complete physical steps without role references in either mode", async () => {
+  const config = (await entry('@primary "ink";')).config;
+  await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-ink-800": "" } } })).rejects.toThrow("all 12");
+  await expect(createGenerator({ ...config, theme: { modes: { dark: { colors: { ink: { 850: "initial" } } } } } })).rejects.toThrow("all 12");
+  await expect(createGenerator({ ...config, theme: { modes: { dark: { colors: { ink: { 800: "var(--color-primary-800)" } } } } } })).rejects.toThrow("references role variable");
+});
+
 test("candidate validation resolves escaped intermediate custom-property names", async () => {
   const config = (await entry('@primary "blue";')).config;
   await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-blue-900": String.raw`var(--bridge\.tone)`, [String.raw`--bridge\.tone`]: "var(--color-primary-900)" } } })).rejects.toThrow("references role variable");

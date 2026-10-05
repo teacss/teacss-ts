@@ -85,7 +85,7 @@ describe("Storybook preview config", () => {
   });
 
   it("keeps shared Storybook focus treatment visible in forced-colour modes", () => {
-    const source = readFileSync("index.css", "utf8");
+    const source = readFileSync(".storybook/preview.css", "utf8");
 
     expect(source).toContain("-webkit-font-smoothing: antialiased");
     expect(source).toContain("-moz-osx-font-smoothing: grayscale");
@@ -97,7 +97,7 @@ describe("Storybook preview config", () => {
   });
 
   it("uses Standard role steps without preview palette overrides", () => {
-    const source = readFileSync("index.css", "utf8");
+    const source = readFileSync(".storybook/preview.css", "utf8");
     expect(source).not.toMatch(/--color-(primary|background|foreground|input):/);
     expect(source).toContain("--teacss-accent: var(--color-primary-900)");
     expect(source).toContain("background: var(--color-neutral-100");
@@ -106,22 +106,22 @@ describe("Storybook preview config", () => {
   it("loads the teacss entry from source while resolving its built runtime dependencies", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('teacss$: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts"');
+    expect(source).toContain('find: /^teacss$/, replacement: fileURLToPath(new URL("../packages-integrations/teacss/src/index.ts"');
     expect(source).not.toContain("@teacss/preset-icons/merge");
     expect(source).not.toContain("@teacss/preset-standard/merge");
-    expect(source).toContain('"@teacss/classes$": fileURLToPath(new URL("../packages-engine/classes/dist/index.js"');
+    expect(source).toContain('find: /^@teacss\\/classes$/, replacement: fileURLToPath(new URL("../packages-engine/classes/dist/index.js"');
   });
 
   it("resolves story constants from source across workspace package rebuilds", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('"@teacss/rule-helpers/constants$": fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts"');
+    expect(source).toContain('find: /^@teacss\\/rule-helpers\\/constants$/, replacement: fileURLToPath(new URL("../packages-engine/rule-helpers/src/constants.ts"');
   });
 
   it("resolves the typed preview used by the structural catalogue stories", () => {
     const source = readFileSync(".storybook/main.ts", "utf8");
 
-    expect(source).toContain('"#.storybook/preview$": fileURLToPath(new URL("./preview.tsx"');
+    expect(source).toContain('find: /^#\\.storybook\\/preview$/, replacement: fileURLToPath(new URL("./preview.tsx"');
   });
 
   it("indexes standard sidebar stories with property-only names", () => {
@@ -154,7 +154,7 @@ describe("Storybook preview config", () => {
     const buildFailure = buildSource.indexOf("if (result.status !== 0)");
     const entryRefresh = buildSource.indexOf("utimesSync(");
 
-    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/rsbuild");
+    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite,@teacss/classes,@teacss/preset-official");
     expect(buildSource).toContain("...process.argv.slice(2)");
     expect(buildSource).toContain("index.css");
     expect(buildFailure > buildStart).toEqual(true);

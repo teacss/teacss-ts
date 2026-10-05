@@ -32,14 +32,14 @@ const dynamicRangeGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(m
 const dynamicRangePanelClassName = "p:3x border border-width:1 border-color:[color-mix(in_oklab,currentColor_16%,transparent)]";
 const dynamicRangeLabelClassName = "d:block m-b:[6px]";
 const dynamicRangeCaptionClassName = "font-size:[13px] line-height:[1.35]";
-const dynamicRangeCodeClassName = "d:block p-y:2x p-x:[10px] white-space:normal bg-color:gray-100 text-color:gray-900 border border-width:1 border-color:gray-300";
+const dynamicRangeCodeClassName = "d:block p-y:2x p-x:[10px] white-space:normal bg-color:neutral-100 text-color:neutral-900 border border-width:1 border-color:neutral-300";
 const viewTransitionSampleStackClassName = "d:grid gap:2x min-w:0 max-w:[360px]";
 const viewTransitionStageClassName = "box-sizing:border-box d:grid align-items:center min-h:[112px] w:100% p:3x overflow:hidden outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const viewTransitionSubjectClassName = "box-sizing:border-box d:grid align-content:center gap:1x min-h:[68px] p-y:2x p-x:3x rd:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,#0f766e_48%,transparent)]";
+const viewTransitionSubjectClassName = "box-sizing:border-box d:grid align-content:center gap:1x min-h:[68px] p-y:2x p-x:3x rd:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,var(--color-primary-900)_48%,transparent)]";
 const viewTransitionDetailClassName = "font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const viewTransitionControlClassName = "d:flex flex-wrap:wrap align-items:center gap:2x";
 const viewTransitionButtonClassName =
-  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:teal-700@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,#0f766e_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
+  "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:primary-900@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,var(--color-primary-900)_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const viewTransitionStatusClassName = "m:0 flex-grow:1 flex-shrink:1 flex-basis:[170px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
 // A real 2×2 PNG checker, so interpolation examples exercise raster scaling
@@ -512,7 +512,7 @@ function ViewTransitionNameSample({ className, detail, label }: { className: str
         <div className={viewTransitionStageClassName}>
           <div
             id={subjectId}
-            className={`${className} ${viewTransitionSubjectClassName} ${active ? "justify-self:end w:2/3 bg-color:pink-100 text-color:pink-900" : "justify-self:start w:1/2 bg-color:teal-100 text-color:teal-900"}`}
+            className={`${className} ${viewTransitionSubjectClassName} ${active ? "justify-self:end w:2/3 bg-color:primary-400 text-color:primary-950" : "justify-self:start w:1/2 bg-color:primary-200 text-color:primary-950"}`}
             data-view-transition-name-sample=""
             data-view-transition-state={active ? "expanded" : "compact"}
           >

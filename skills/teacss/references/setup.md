@@ -126,8 +126,8 @@ CSS lists are the only candidate-registration interface for the
 
 ```css
 @presets "standard,icons,official";
-@primary "gray,red,blue";
-@neutral "sage,slate";
+@primary "ink,gray,red,blue";
+@neutral "gray,sage,slate";
 @focused "gray,blue";
 @success "jade,green";
 @warning "amber,orange";
@@ -136,9 +136,10 @@ CSS lists are the only candidate-registration interface for the
 @teacss;
 ```
 
-Lists union and sort without changing defaults; remove a role's lists to clear
-its choices. Only built-in physical names qualify. Their effective 12 steps must
-not reference roles, directly or transitively, including modes and fallbacks.
+Absent roles default to primary=ink, neutral=gray without lists. Lists union/sort;
+they enable explicit html choices (including ink), never change defaults.
+Removing a role's lists clears its choices. Built-in palettes need 12 steps without
+role references, directly or transitively, including modes and fallbacks.
 `@custom`/`theme.colors` can override values; custom names remain utility-only.
 Programmatic consumers use `resolveEntryConfig()`; no public candidate array exists.
 

@@ -9,7 +9,7 @@ import { isGlobalKeywordValue, referenceRows, rowsByValue, tokenValueFromClassNa
 import { Children, type CSSProperties, Fragment, isValidElement, type ReactNode } from "react";
 import gridsTable from "../_vocab/tables.generated/grids.json";
 
-const boxClassName = "d:inline-block bg-color:teal-700 text-color:white p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
+const boxClassName = "d:inline-block bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] min-w:[18px] text-align:center";
 const implicitTrackFrameClassName = `${frameClassName} overflow:auto`;
 const longBoxClassName = `${boxClassName} max-w:[150px] white-space:normal`;
 const gridTable = gridsTable as GeneratedVocabTable;

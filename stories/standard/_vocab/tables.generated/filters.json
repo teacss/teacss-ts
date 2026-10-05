@@ -1253,6 +1253,54 @@
   ],
   "flood-color": [
     {
+      "class": "flood-color:ink-100",
+      "css": "flood-color:var(--color-ink-100);"
+    },
+    {
+      "class": "flood-color:ink-150",
+      "css": "flood-color:var(--color-ink-150);"
+    },
+    {
+      "class": "flood-color:ink-200",
+      "css": "flood-color:var(--color-ink-200);"
+    },
+    {
+      "class": "flood-color:ink-300",
+      "css": "flood-color:var(--color-ink-300);"
+    },
+    {
+      "class": "flood-color:ink-400",
+      "css": "flood-color:var(--color-ink-400);"
+    },
+    {
+      "class": "flood-color:ink-500",
+      "css": "flood-color:var(--color-ink-500);"
+    },
+    {
+      "class": "flood-color:ink-600",
+      "css": "flood-color:var(--color-ink-600);"
+    },
+    {
+      "class": "flood-color:ink-700",
+      "css": "flood-color:var(--color-ink-700);"
+    },
+    {
+      "class": "flood-color:ink-800",
+      "css": "flood-color:var(--color-ink-800);"
+    },
+    {
+      "class": "flood-color:ink-850",
+      "css": "flood-color:var(--color-ink-850);"
+    },
+    {
+      "class": "flood-color:ink-900",
+      "css": "flood-color:var(--color-ink-900);"
+    },
+    {
+      "class": "flood-color:ink-950",
+      "css": "flood-color:var(--color-ink-950);"
+    },
+    {
       "class": "flood-color:gray-100",
       "css": "flood-color:var(--color-gray-100);"
     },
@@ -3192,6 +3240,54 @@
     }
   ],
   "lighting-color": [
+    {
+      "class": "lighting-color:ink-100",
+      "css": "lighting-color:var(--color-ink-100);"
+    },
+    {
+      "class": "lighting-color:ink-150",
+      "css": "lighting-color:var(--color-ink-150);"
+    },
+    {
+      "class": "lighting-color:ink-200",
+      "css": "lighting-color:var(--color-ink-200);"
+    },
+    {
+      "class": "lighting-color:ink-300",
+      "css": "lighting-color:var(--color-ink-300);"
+    },
+    {
+      "class": "lighting-color:ink-400",
+      "css": "lighting-color:var(--color-ink-400);"
+    },
+    {
+      "class": "lighting-color:ink-500",
+      "css": "lighting-color:var(--color-ink-500);"
+    },
+    {
+      "class": "lighting-color:ink-600",
+      "css": "lighting-color:var(--color-ink-600);"
+    },
+    {
+      "class": "lighting-color:ink-700",
+      "css": "lighting-color:var(--color-ink-700);"
+    },
+    {
+      "class": "lighting-color:ink-800",
+      "css": "lighting-color:var(--color-ink-800);"
+    },
+    {
+      "class": "lighting-color:ink-850",
+      "css": "lighting-color:var(--color-ink-850);"
+    },
+    {
+      "class": "lighting-color:ink-900",
+      "css": "lighting-color:var(--color-ink-900);"
+    },
+    {
+      "class": "lighting-color:ink-950",
+      "css": "lighting-color:var(--color-ink-950);"
+    },
     {
       "class": "lighting-color:gray-100",
       "css": "lighting-color:var(--color-gray-100);"

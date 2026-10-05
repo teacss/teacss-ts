@@ -68,7 +68,7 @@ describe("RuleReferenceSection", () => {
   });
 
   it("guards scoped anchor positioning and honors keyboard dismissal", () => {
-    const css = readFileSync(new URL("../../../../index.css", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../../../../.storybook/preview.css", import.meta.url), "utf8");
 
     expect(css.includes("@supports (anchor-name: --x) and (anchor-scope: --x) and (position-anchor: --x)")).toEqual(true);
     expect(css.includes('.rg-token:not([data-dismissed="true"]):focus .rg-card')).toEqual(true);
