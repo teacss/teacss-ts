@@ -37,17 +37,19 @@ describe("ColorsPalette", () => {
     for (const step of ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"]) expect(html).toContain(`>${step}</div>`);
   });
 
-  it.each([false, true])("renders the registered ink ramp for each appearance (dark=%s)", (dark) => {
-    const html = renderStoryNode(createElement(ColorsPalette, { dark }));
-    const swatches = [...html.matchAll(/<button\b([^>]+)>/g)];
-    const ramp = dark ? modes.dark.colors.ink : colors.ink;
+  for (const family of ["ink", "lime"] as const) {
+    it.each([false, true])(`renders the registered ${family} ramp for each appearance (dark=%s)`, (dark) => {
+      const html = renderStoryNode(createElement(ColorsPalette, { dark }));
+      const swatches = [...html.matchAll(/<button\b([^>]+)>/g)];
+      const ramp = dark ? modes.dark.colors[family] : colors[family];
 
-    for (const step of COLOR_STEPS) {
-      const attributes = swatches.find(([, value]) => value.includes(`data-token="bg-color:ink-${step}"`))?.[1];
-      expect(attributes).toContain(`background:${ramp[step]}`);
-      expect(attributes).not.toContain("background:transparent");
-    }
-  });
+      for (const step of COLOR_STEPS) {
+        const attributes = swatches.find(([, value]) => value.includes(`data-token="bg-color:${family}-${step}"`))?.[1];
+        expect(attributes).toContain(`background:${ramp[step]}`);
+        expect(attributes).not.toContain("background:transparent");
+      }
+    });
+  }
 });
 
 describe("color palette clipboard", () => {

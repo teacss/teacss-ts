@@ -120,6 +120,12 @@ Consume it through `primary`; it adds no role. `gray` and `sage` remain availabl
 Absent role attributes use ink/gray defaults without candidate lists. Explicit
 html selections, including `ink`, still require the corresponding role list.
 
+`lime-800` matches Yiplex's `#BCC837` brand color in both modes. Its warmer
+yellow-green ramp uses a darker `850` hover in light mode and a lighter one in
+dark mode. Bright `800/850` fills need dark text: pair them with `neutral-950`
+in light mode and `neutral-100` in dark mode. Use `lime-900/950` for text on
+subtle surfaces; their values follow the active appearance.
+
 The CSS entry registers the selectable built-in physical palettes:
 
 ```css

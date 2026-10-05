@@ -118,8 +118,9 @@ Prefer `200`/`950` for controls. Check contrast in every palette/mode, especiall
 
 ### Dark mode
 
-Modes change values, not steps (`100` surface, `950` text). Do not invert steps
-or add dark color classes.
+Modes change values, not steps (`100` surface, `950` text). Bright solid fills
+need dark text; lime uses `text-color:neutral-950 text-color:neutral-100@dark`
+with an explicit html `data-css-appearance`.
 
 ### Choosing a family
 
@@ -135,6 +136,8 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
 `ink` has 12 light/dark steps: gray surfaces, near-black/near-white 800/850
 emphasis, and 900/950 text; consume it through `primary`. Gray is pure;
 mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
+
+`lime-800` matches Yiplex's `#BCC837` in both modes; `850` is hover.
 
 ### Customization and accepted values
 
