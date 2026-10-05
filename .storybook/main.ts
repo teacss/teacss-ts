@@ -132,9 +132,16 @@ const config: StorybookConfig = {
   managerHead: (head) => `
     ${head}${legacyStoryRedirectScript}
     <style>
+      /* Sidebar feedback is immediate, including before the manager initializes. */
+      #storybook-sidebar-region button,
+      #storybook-sidebar-region .sidebar-item {
+        transition: none;
+      }
+
       /* Use the same gray hover surface for sidebar rows and controls. */
-      #storybook-sidebar-region button:not(:disabled):not([data-selected="true"]):not(.sidebar-item[data-selected="true"] *):hover {
-        background-color: var(--teacss-manager-hover-bg);
+      #storybook-sidebar-region button:not(:disabled):not([data-selected="true"]):not(.sidebar-item[data-selected="true"] *):is(:hover, :active),
+      #storybook-sidebar-region .sidebar-item:not([data-selected="true"]):hover {
+        background-color: var(--teacss-manager-hover-bg, #efefef);
       }
 
       /* Storybook fixes selected rows to white text; ink needs dark text here. */

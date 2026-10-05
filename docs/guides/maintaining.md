@@ -436,7 +436,9 @@ inside independent iframe documents so they do not recolor the surrounding site.
 
 The Storybook manager mirrors the ink/gray themes in its separate document.
 Sidebar controls use the theme's gray hover surface; story-type icons keep
-Storybook's built-in colors.
+Storybook's built-in colors. Sidebar hover feedback has no transition and uses a
+gray fallback before the manager initializes. The brand logo selects the hosted
+light/dark TeaCSS image with the manager appearance.
 
 The toolbar selects light/dark appearance and the CSS entry's registered primary
 and neutral palettes. Preview decorators apply the selections to the iframe's

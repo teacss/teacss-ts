@@ -21,6 +21,7 @@ const managerThemes = {
   light: create({
     base: "light",
     brandTitle: "css.teasim.com",
+    brandImage: "https://css-buckets.teasim.com/logos/teacss-logo-color-light.webp",
     colorPrimary: "#202020",
     colorSecondary: "#202020",
     appBg: "#fcfcfc",
@@ -50,6 +51,7 @@ const managerThemes = {
   dark: create({
     base: "dark",
     brandTitle: "css.teasim.com",
+    brandImage: "https://css-buckets.teasim.com/logos/teacss-logo-color-dark.webp",
     colorPrimary: "#eeeeee",
     colorSecondary: "#eeeeee",
     appBg: "#111111",
