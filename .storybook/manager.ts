@@ -1,5 +1,8 @@
+import { Moon, Sun } from "lucide-react";
+import { createElement } from "react";
+import { Button } from "storybook/internal/components";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
-import { type API, addons } from "storybook/manager-api";
+import { type API, addons, types, useGlobals } from "storybook/manager-api";
 import { create, type ThemeVars } from "storybook/theming";
 
 type StorybookGlobals = {
@@ -9,6 +12,23 @@ type StorybookGlobals = {
 type GlobalsUpdatedPayload = {
   globals?: StorybookGlobals;
   userGlobals?: StorybookGlobals;
+};
+
+const AppearanceToggle = () => {
+  const [{ theme }, updateGlobals] = useGlobals();
+  const isDark = theme === "dark";
+  const nextAppearance = isDark ? "light" : "dark";
+
+  return createElement(
+    Button,
+    {
+      ariaLabel: `Switch to ${nextAppearance} appearance`,
+      variant: "ghost",
+      padding: "small",
+      onClick: () => updateGlobals({ theme: nextAppearance }),
+    },
+    createElement(isDark ? Moon : Sun, { size: 14, "aria-hidden": true }),
+  );
 };
 
 const fonts = {
@@ -118,6 +138,13 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
 syncManagerTheme();
 
 addons.register("teacss/manager-theme", (api: API) => {
+  addons.add("teacss/appearance-toggle", {
+    title: "Appearance",
+    type: types.TOOL,
+    match: ({ viewMode, tabId }) => (viewMode === "story" || viewMode === "docs") && !tabId,
+    render: AppearanceToggle,
+  });
+
   syncManagerTheme(api.getUserGlobals());
 
   api.on(GLOBALS_UPDATED, (payload?: GlobalsUpdatedPayload) => {

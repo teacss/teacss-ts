@@ -12,7 +12,6 @@ const preview = definePreview({
   globalTypes: {
     theme: {
       description: "Appearance",
-      toolbar: { title: "light", dynamicTitle: true, items: ["light", "dark"] },
     },
     primary: {
       description: "Primary palette",
