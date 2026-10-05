@@ -19,50 +19,48 @@ type GuideSummaryItem = {
   value: ReactNode;
 };
 
-const inlineCodeClassName = "font-family:mono@_code font-size:[12px]@_code bg-color:[color-mix(in_oklab,currentColor_8%,transparent)]@_code p-y:[1px]@_code p-x:[5px]@_code white-space:nowrap@_code";
-const pageClassName = "box-sizing:border-box box-sizing:border-box@_* font-family:sans font-family:mono@_code text-color:neutral-950 line-height:[1.6]";
-const pageWidthClassNames = { default: "max-w:[1040px]", wide: "max-w:[1260px]" } as const;
-const headerClassName = "d:grid gap:3x p-t:0 p-x:0 p-b:[22px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)]";
-const eyebrowClassName = "m:0 font-family:mono font-size:[12px] font-weight:[650] text-color:$teacss-accent";
-const titleClassName = "m:0 font-size:[28px] font-size:[24px]@max-[620px] font-weight:7x letter-spacing:0 line-height:[1.18]";
-const leadClassName = `m:0 max-w:[75ch] font-size:[14px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] ${inlineCodeClassName}`;
+const inlineCodeClassName = "font-family:mono@_code font-size:[0.9em]@_code bg-color:neutral-200@_code p-y:[1px]@_code p-x:[5px]@_code white-space:normal@_code overflow-wrap:anywhere@_code";
+const pageClassName = "box-sizing:border-box box-sizing:border-box@_* w:100% min-w:0 font-family:sans font-family:mono@_code text-color:neutral-950 line-height:[1.7]";
+const headerClassName = "d:grid gap:[16px] p-t:0 p-x:0 p-b:[32px] border-b-width:1 border-b-style:solid border-b-color:neutral-500";
+const eyebrowClassName = "m:0 font-family:mono font-size:[12px] font-weight:[650] text-color:primary-900";
+const titleClassName = "m:0 font-size:[34px] font-size:[28px]@max-[620px] font-weight:7x letter-spacing:0 line-height:[1.2] text-color:primary-950";
+const leadClassName = `m:0 max-w:[70ch] font-size:[16px] line-height:[1.7] text-color:neutral-900 ${inlineCodeClassName}`;
 const strongClassName = "text-color:neutral-950 font-weight:[650]";
-const linkClassName = "text-color:$teacss-accent decoration-thickness:1 underline-offset:2";
-const summaryClassName = "d:grid grid-columns:[minmax(0,1fr)]@max-[860px] gap:[10px] m-t:[2px]";
+const linkClassName = "text-color:primary-900 decoration-line:underline decoration-thickness:1 underline-offset:3";
+const summaryClassName = "d:grid grid-columns:[minmax(0,1fr)]@max-[860px] gap:[24px] m-t:[8px]";
 const summaryColumnClassNames = { adaptive: "grid-columns:[repeat(auto-fit,minmax(145px,1fr))]", four: "grid-columns:[repeat(4,minmax(0,1fr))]" } as const;
-const summaryItemBaseClassName =
-  "min-w:0 border-t-width:3 border-e-width:1 border-b-width:1 border-s-width:1 border-style:solid border-e-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-b-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-s-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p-y:[11px] p-x:3x";
-const summaryAccentClassName = "border-t-color:primary-900";
-const summaryLabelClassName = "d:block m-t:0 m-x:0 m-b:[2px] font-family:mono font-size:[11px] font-weight:[650] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const summaryValueClassName = "d:block m:0 font-size:[13px] font-weight:7x text-color:neutral-950";
-const summaryCopyClassName = `m-t:[3px] m-x:0 m-b:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] ${inlineCodeClassName}`;
-const stepBaseClassName = "d:grid grid-columns:[34px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:[0_16px] gap:[9px]@max-[620px] p-y:[22px] border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
-const stepNumberClassName = "w:[30px] w:[28px]@max-[620px] h:[30px] h:[28px]@max-[620px] d:grid place-items:center font-family:mono font-size:[13px] font-weight:7x text-color:neutral-100 bg-color:neutral-950";
-const stepBodyClassName = "min-w:0 d:grid gap:[10px]";
-const stepTitleClassName = "m-t:[1px] m-x:0 m-b:0 font-size:[17px] font-weight:7x letter-spacing:0 line-height:[1.35]";
-const paragraphClassName = `m:0 max-w:[78ch] font-size:[13.5px] text-color:[color-mix(in_oklab,currentColor_74%,transparent)] ${inlineCodeClassName}`;
-const sectionLabelClassName = "m-t:1x m-x:0 m-b:0 font-family:mono font-size:[11.5px] font-weight:[650] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const codeClassName = "m:0 max-w:100% overflow-x:auto border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 p-y:[13px] p-x:[15px] font-family:mono font-size:[12.5px] line-height:[1.65] white-space:pre";
-const gridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(210px,1fr))] gap:[10px] m:0";
-const cardClassName = "min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p:3x";
-const cardTitleClassName = "m-t:0 m-x:0 m-b:[5px] font-size:[13px] font-weight:7x letter-spacing:0";
-const cardTextClassName = `m:0 font-size:[12.5px] text-color:[color-mix(in_oklab,currentColor_66%,transparent)] ${inlineCodeClassName}`;
-const choiceGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[860px] gap:3x";
-const choiceClassName = "d:grid align-content:start gap:[9px] min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_2.5%,transparent)] p:[13px]";
-const choiceTitleClassName = "m:0 font-size:[13px] font-weight:7x";
-const choiceCopyClassName = `m:0 font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] ${inlineCodeClassName}`;
-const splitClassName = "d:grid grid-columns:[minmax(220px,0.82fr)_minmax(300px,1.18fr)] grid-columns:[minmax(0,1fr)]@max-[860px] gap:4x align-items:start";
-const stackClassName = "d:grid gap:[10px] min-w:0";
+const summaryItemBaseClassName = "min-w:0 border-t-width:1 border-t-style:solid p-t:[16px]";
+const summaryAccentClassName = "border-t-color:neutral-500";
+const summaryLabelClassName = "d:block m-t:0 m-x:0 m-b:[6px] font-family:mono font-size:[12px] font-weight:[650] text-color:neutral-900";
+const summaryValueClassName = "d:block m:0 font-size:[16px] font-weight:7x text-color:primary-950";
+const summaryCopyClassName = `m-t:[8px] m-x:0 m-b:0 font-size:[14px] line-height:[1.65] text-color:neutral-900 ${inlineCodeClassName}`;
+const stepBaseClassName = "d:grid grid-columns:[36px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:[0_20px] gap:[12px]@max-[620px] p-y:[28px] border-t-style:solid border-t-color:neutral-500";
+const stepNumberClassName = "w:[34px] h:[34px] d:grid place-items:center font-family:mono font-size:[14px] font-weight:7x text-color:primary-100 bg-color:primary-900";
+const stepBodyClassName = "min-w:0 d:grid gap:[16px]";
+const stepTitleClassName = "m:0 font-size:[20px] font-weight:7x letter-spacing:0 line-height:[1.35] text-color:primary-950";
+const paragraphClassName = `m:0 max-w:[72ch] font-size:[15px] line-height:[1.7] text-color:neutral-950 ${inlineCodeClassName}`;
+const sectionLabelClassName = "m-t:1x m-x:0 m-b:0 font-family:mono font-size:[12px] font-weight:[650] text-color:neutral-900";
+const codeClassName = "m:0 max-w:100% overflow-x:auto border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950 p:[18px] font-family:mono font-size:[13px] line-height:[1.7] white-space:pre";
+const gridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(230px,1fr))] grid-columns:[minmax(0,1fr)]@max-[620px] gap:[20px] m:0";
+const cardClassName = "min-w:0 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 p:[20px]";
+const cardTitleClassName = "m-t:0 m-x:0 m-b:[8px] font-size:[16px] font-weight:7x letter-spacing:0 text-color:primary-950";
+const cardTextClassName = `m:0 font-size:[14px] line-height:[1.65] text-color:neutral-900 ${inlineCodeClassName}`;
+const choiceGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[860px] gap:[20px]";
+const choiceClassName = "d:grid align-content:start gap:[12px] min-w:0 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 p:[20px]";
+const choiceTitleClassName = "m:0 font-size:[16px] font-weight:7x text-color:primary-950";
+const choiceCopyClassName = `m:0 font-size:[14px] line-height:[1.65] text-color:neutral-900 ${inlineCodeClassName}`;
+const splitClassName = "d:grid grid-columns:[minmax(0,0.85fr)_minmax(0,1.15fr)] grid-columns:[minmax(0,1fr)]@max-[860px] gap:[24px] align-items:start";
+const stackClassName = "d:grid gap:[16px] min-w:0";
 const flowClassName = "d:flex flex-wrap:wrap gap:2x m:0 p:0 list-style-type:none";
-const flowItemClassName = "d:flex align-items:center min-h:[28px] p-y:1x p-x:[9px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-size:[12.5px] font-weight:[650]";
-const listClassName = `m:0 p-s:[18px] d:grid gap:[5px] font-size:[13px] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] ${inlineCodeClassName}`;
-const noteClassName = `m:0 p-y:[10px] p-x:3x border-s-width:3 border-s-style:solid border-s-color:primary-900 bg-color:primary-150 font-size:[13px] text-color:neutral-950 ${inlineCodeClassName}`;
+const flowItemClassName = "d:flex align-items:center min-h:[32px] p-y:1x p-x:[12px] border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 font-size:[13px] font-weight:[650]";
+const listClassName = `m:0 p-s:[20px] d:grid gap:[8px] font-size:[15px] line-height:[1.7] text-color:neutral-950 ${inlineCodeClassName}`;
+const noteClassName = `m:0 p:[16px] border-s-width:2 border-s-style:solid border-s-color:primary-900 bg-color:primary-150 font-size:[15px] line-height:[1.7] text-color:neutral-950 ${inlineCodeClassName}`;
 const tableRegionClassName = "max-w:100% overflow-x:auto outline-offset:3";
-const tableClassName = `w:100% border-collapse:collapse m:0 font-size:[12.5px] text-align:start@_th font-weight:7x@_th text-color:[color-mix(in_oklab,currentColor_82%,transparent)]@_th border-b-width:1@_th border-b-style:solid@_th border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)]@_th p-y:[7px]@_th p-x:2x@_th border-b-width:1@_td border-b-style:solid@_td border-b-color:[color-mix(in_oklab,currentColor_9%,transparent)]@_td p-y:[7px]@_td p-x:2x@_td vertical-align:top@_td ${inlineCodeClassName}`;
+const tableClassName = `w:100% border-collapse:collapse m:0 font-size:[14px] line-height:[1.65] text-align:start@_th font-weight:7x@_th text-color:primary-950@_th border-b-width:1@_th border-b-style:solid@_th border-b-color:neutral-600@_th p-y:[12px]@_th p-x:2x@_th border-b-width:1@_td border-b-style:solid@_td border-b-color:neutral-500@_td p-y:[12px]@_td p-x:2x@_td vertical-align:top@_td ${inlineCodeClassName}`;
 
-export function GuidePage({ children, className, wide = false }: { children: ReactNode; className?: string; wide?: boolean }) {
-  const widthClassName = wide ? pageWidthClassNames.wide : pageWidthClassNames.default;
-  return <div className={className ? `${pageClassName} ${widthClassName} ${className}` : `${pageClassName} ${widthClassName}`}>{children}</div>;
+export function GuidePage({ children, className }: { children: ReactNode; className?: string; wide?: boolean }) {
+  // The site frame owns page width; keep the wide prop accepted by existing guides.
+  return <div className={className ? `${pageClassName} ${className}` : pageClassName}>{children}</div>;
 }
 
 export function GuideHeader({ eyebrow, title, children }: { eyebrow: ReactNode; title: ReactNode; children: ReactNode }) {
@@ -197,7 +195,9 @@ export function GuideStep({ n, title, first = false, children }: { n: number; ti
     <section className={`${stepBaseClassName} ${first ? "border-t-width:0" : "border-t-width:1"}`} data-learning-step="">
       <div className={stepNumberClassName}>{n}</div>
       <div className={stepBodyClassName}>
-        <h3 className={stepTitleClassName}>{title}</h3>
+        <h3 className={stepTitleClassName} data-doc-heading="">
+          {title}
+        </h3>
         {children}
       </div>
     </section>

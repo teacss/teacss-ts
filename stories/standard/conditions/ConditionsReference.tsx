@@ -31,7 +31,7 @@ const outputNoteClassName = "d:block font-family:sans font-size:[11.5px] text-co
 const introCodeClassName = "font-family:mono";
 const introLinkClassName = "text-color:$teacss-accent";
 const learningPathClassName = "d:grid gap:0 min-w:0";
-const learningStepClassName = "d:grid gap:4x min-w:0 p-y:5x p-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
+const learningStepClassName = "d:grid gap:4x min-w:0 p-y:5x p-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-color:neutral-400";
 const learningHeaderClassName = "d:grid grid-columns:[auto_minmax(0,1fr)] gap:3x align-items:start min-w:0";
 const learningNumberClassName =
   "d:inline-flex align-items:center justify-content:center w:[30px] h:[30px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_42%,transparent)] bg-color:[color-mix(in_oklab,var(--color-primary-900)_8%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] font-weight:7x";
@@ -41,7 +41,7 @@ const learningNoteClassName = "m:0 max-w:[72ch] font-size:[12.5px] line-height:[
 const learningContentClassName = "min-w:0";
 const teachingPanelClassName = `${SYNTAX_THEME_CLASS_NAME} box-sizing:border-box d:grid gap:3x min-w:0 max-w:100% p:4x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100`;
 const teachingEyebrowClassName = "m:0 font-family:mono font-size:[10.5px] font-weight:7x letter-spacing:[0.04em] text-color:neutral-950";
-const teachingCopyClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_66%,transparent)] font-family:mono@_code";
+const teachingCopyClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:neutral-900 font-family:mono@_code";
 const anatomyTokenClassName = "d:flex flex-wrap:wrap align-items:baseline min-w:0 max-w:100% p-y:[10px] p-x:3x border-width:1 border-style:solid border-color:neutral-500 bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] font-family:mono font-size:[14px] line-height:[1.7] overflow-wrap:anywhere";
 const anatomyConditionClassName = "d:inline-flex";
 const anatomyLegendClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))] grid-columns:[repeat(2,minmax(0,1fr))]@max-[620px] grid-columns:[minmax(0,1fr)]@max-[390px] gap:2x";

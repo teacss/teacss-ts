@@ -4,16 +4,21 @@ import { Introduce } from "../../../../stories/concepts/Introduce";
 import { Editors } from "../../../../stories/concepts/using/Editors";
 import { Using } from "../../../../stories/concepts/using/Using";
 import { W3cProperties } from "../../../../stories/concepts/W3cProperties";
-import { cssEntryExample, GuideCode, GuideTable } from "./GuideDocs";
+import { cssEntryExample, GuideCode, GuideSummary, GuideTable } from "./GuideDocs";
 
 describe("beginner guide pages", () => {
   it("renders the introduction with shared TeaCSS guide primitives", () => {
     const html = renderToStaticMarkup(<Introduce />);
+    const summaryHtml = renderToStaticMarkup(<GuideSummary ariaLabel="Guide overview" items={[{ label: "Entry", value: "CSS", copy: "Start with a CSS entry." }]} />);
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes("grid-columns:[repeat(4,minmax(0,1fr))]")).toEqual(true);
-    expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[860px]")).toEqual(true);
+    expect(summaryHtml.includes("grid-columns:[repeat(4,minmax(0,1fr))]")).toEqual(true);
+    expect(summaryHtml.includes("grid-columns:[minmax(0,1fr)]@max-[860px]")).toEqual(true);
+    expect(html.includes("max-w:[1040px]")).toEqual(false);
+    expect(html.includes("max-w:[1260px]")).toEqual(false);
+    expect(html.match(/<h1 class="([^"]*)"/)?.[1]?.includes("font-size:[34px]")).toEqual(true);
+    expect(html.match(/<p class="([^"]*)" data-learning-lead=""/)?.[1]?.includes("font-size:[16px]")).toEqual(true);
   });
 
   it("renders installation without guide-specific CSS classes", () => {
@@ -29,6 +34,7 @@ describe("beginner guide pages", () => {
     expect(cssEntryExample.includes("./src/**/*.{ts,tsx,html}")).toEqual(true);
     expect(firstStepClassName.includes("border-t-width:0")).toEqual(true);
     expect(firstStepClassName.includes("border-t-width:1")).toEqual(false);
+    expect(html.match(/<h3 class="[^"]*" data-doc-heading=""/) != null).toEqual(true);
     expect(html.includes('aria-label="TeaCSS build integrations"')).toEqual(true);
   });
 

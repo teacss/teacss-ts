@@ -8,6 +8,7 @@ package follows the workspace version but is not published.
 | Import                                 | Purpose                                                |
 | -------------------------------------- | ------------------------------------------------------ |
 | `@teacss/storybooks`                   | Shortcut specimen presentation.                        |
+| `@teacss/storybooks/site`              | Shared page frame, section links and reading navigation. |
 | `@teacss/storybooks/standard/<module>` | Standard, concepts, and article guides and references. |
 | `@teacss/storybooks/testing`           | Shared server rendering for story tests.               |
 
@@ -19,6 +20,9 @@ package follows the workspace version but is not published.
   snippets.
 - `tone` contains shared numbered role color utilities.
 - `DemoCanvas` and the guide components build Standard and concepts pages.
+- `SiteFrame` supplies page spacing, breadcrumbs and a desktop outline from
+  explicit `data-doc-heading` markers. `StoryLink` uses a decorator-provided
+  Storybook navigation callback and retains an ordinary anchor fallback.
 - `renderDemo` and `renderStoryNode` support static assertions.
 
 Story files use explicit Standard subpaths to keep ownership visible and avoid

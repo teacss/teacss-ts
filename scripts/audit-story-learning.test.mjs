@@ -9,6 +9,26 @@ const completeHtml = `
   </section>
 `;
 
+const iconCollection = {
+  icons: { house: { body: "<path/>" }, check: { body: "<path/>" }, deprecated: { body: "<path/>", hidden: true } },
+  aliases: { home: { parent: "house" }, old: { parent: "deprecated" } },
+};
+
+const completeIconHtml = `
+  <section>
+    <header><h1>lucide</h1><p>Browse the complete icon collection and copy a TeaCSS class to use it in your interface. <a href="https://www.w3.org/TR/css-masking-1/">W3C CSS masks</a></p></header>
+    <div data-icon-catalog="icon:lucide">
+      <input type="search" aria-label="Search icons in lucide" />
+      <p aria-live="polite" aria-atomic="true">3 icons</p>
+      <ul aria-label="lucide icons">
+        <li><button type="button" data-icon-cell="house" aria-label="icon:lucide-house"></button></li>
+        <li><button type="button" data-icon-cell="check" aria-label="icon:lucide-check"></button></li>
+        <li><button type="button" data-icon-cell="home" aria-label="icon:lucide-home — alias of house"></button></li>
+      </ul>
+    </div>
+  </section>
+`;
+
 describe("auditableStandardCategories", () => {
   it("skips vocabulary categories without property pages", () => {
     expect(auditableStandardCategories({ bases: [{ property: "variable" }], themes: [] })).toEqual(["bases"]);
@@ -183,6 +203,51 @@ describe("inspectRenderedStory", () => {
 });
 
 describe("inspectRenderedCompanionStory", () => {
+  const inspectIcons = (html) => inspectRenderedCompanionStory({ displayName: "lucide", html, profile: "icons", iconCollection });
+
+  it("accepts an accessible complete icon resource browser without Core examples", () => {
+    expect(inspectIcons(completeIconHtml)).toEqual([]);
+  });
+
+  it("rejects an icon browser without its collection root", () => {
+    expect(inspectIcons(completeIconHtml.replace('data-icon-catalog="icon:lucide"', ""))).toContain("Icon catalog root is missing");
+  });
+
+  it("rejects missing or unnamed icon search inputs", () => {
+    expect(inspectIcons(completeIconHtml.replace(/<input[^>]*\/>/, ""))).toContain("Accessible icon search is missing");
+    expect(inspectIcons(completeIconHtml.replace('aria-label="Search icons in lucide"', 'aria-label=""'))).toContain("Accessible icon search is missing");
+  });
+
+  it("requires a named icon list and an accurate live count", () => {
+    expect(inspectIcons(completeIconHtml.replace('aria-label="lucide icons"', ""))).toContain("Accessible icon list is missing");
+    expect(inspectIcons(completeIconHtml.replace('aria-live="polite"', ""))).toContain("Live icon count is missing or inaccurate");
+    expect(inspectIcons(completeIconHtml.replace("3 icons", "2 icons"))).toContain("Live icon count is missing or inaccurate");
+  });
+
+  it("rejects missing original icons or aliases even when the displayed count agrees", () => {
+    for (const name of ["check", "home"]) {
+      const missingEntry = completeIconHtml.replace(new RegExp(`<li><button[^>]*data-icon-cell="${name}"[^>]*><\\/button><\\/li>`), "").replace("3 icons", "2 icons");
+      expect(inspectIcons(missingEntry)).toContain("Icon collection or alias coverage is incomplete");
+    }
+  });
+
+  it("does not let duplicated icons substitute for a missing alias", () => {
+    const duplicate = completeIconHtml.replace('data-icon-cell="home" aria-label="icon:lucide-home — alias of house"', 'data-icon-cell="house" aria-label="icon:lucide-house"');
+    expect(inspectIcons(duplicate)).toContain("Icon collection or alias coverage is incomplete");
+  });
+
+  it("requires copy buttons to expose their actual class and alias names", () => {
+    expect(inspectIcons(completeIconHtml.replace('aria-label="icon:lucide-house"', 'aria-label="Copy icon"'))).toContain("Icon class labels are incomplete");
+    expect(inspectIcons(completeIconHtml.replace("icon:lucide-home — alias of house", "icon:lucide-home"))).toContain("Icon class labels are incomplete");
+  });
+
+  it("still checks icon titles, descriptions, learning links, and collection-specific requirements", () => {
+    expect(inspectIcons(completeIconHtml.replace("<h1>lucide</h1>", "<h1>Icons</h1>"))).toContain("title does not match the Storybook sidebar name");
+    expect(inspectIcons(completeIconHtml.replace(/<p>Browse[\s\S]*?<\/p>/, "<p>Short.</p>"))).toContain("description is missing or too short");
+    expect(inspectIcons(completeIconHtml.replace("https://www.w3.org/TR/css-masking-1/", "https://example.com/"))).toContain("W3C learning link is missing");
+    expect(inspectRenderedCompanionStory({ displayName: "lucide", html: completeIconHtml, profile: "icons", iconCollection, minimumMarkers: [{ marker: "data-icon-cell=", count: 4 }] })).toContain("learning categories are incomplete");
+  });
+
   it("accepts a complete concept reference page", () => {
     expect(
       inspectRenderedCompanionStory({

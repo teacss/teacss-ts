@@ -11,22 +11,22 @@ const StandardExamplesContext = createContext<{ sectionHeadingLevel: 2 | 3; supp
 export type DemoAuditMode = "default" | "force-token-reference" | "suppress-token-reference";
 const DemoAuditModeContext = createContext<DemoAuditMode>("default");
 
-const canvasClassName = "d:grid gap:5x text-color:neutral-950 font-family:sans font-size:[14px] line-height:[1.5]";
-const headerClassName = "d:grid gap:1x p-b:4x border-b border-b-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
-const titleClassName = "m:0 font-family:sans font-size:[16px] font-weight:6x letter-spacing:0 text-color:neutral-950";
-const introClassName = "m:0 max-w:[67ch] font-size:[13.5px] line-height:[1.6] text-color:neutral-950";
-const sectionClassName =
-  "d:grid grid-columns:[minmax(220px,0.8fr)_minmax(280px,1.2fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:4x align-items:start min-w:0 p-t:[18px] p-t:0@first m-t:[18px] m-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_10%,transparent)]";
-const sectionInfoClassName = "d:grid align-content:start gap:1x min-w:0";
-const sectionTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
-const sectionSampleClassName = "min-w:0";
-const labelClassName = "font-family:mono font-size:[12.5px] text-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] p-x:2x overflow-wrap:anywhere";
-const noteClassName = "m:0 font-size:[12.5px] line-height:[1.5] text-color:neutral-900";
-const referenceLinkClassName = "text-color:$teacss-accent";
-const collapsibleSummaryClassName = "cursor:pointer text-color:$teacss-accent font-size:[13px] font-weight:7x outline-offset:3 content:normal@::marker";
+const canvasClassName = "d:grid gap:[32px] min-w:0 text-color:neutral-950 font-family:sans font-size:[15px] line-height:[1.65]";
+const headerClassName = "d:grid gap:[16px] p-b:[32px] border-b-width:1 border-b-style:solid border-b-color:neutral-500";
+const titleClassName = "m:0 font-family:sans font-size:[34px] font-size:[28px]@max-[620px] font-weight:7x letter-spacing:0 line-height:[1.2] text-color:primary-950";
+const introClassName = "m:0 max-w:[70ch] font-size:[16px] line-height:[1.7] text-color:neutral-950";
+const sectionClassName = "d:grid grid-columns:[minmax(0,0.7fr)_minmax(0,1.3fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:[24px] align-items:start min-w:0 p-t:[28px] p-t:0@first m-t:[28px] m-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-t-color:neutral-500";
+const sectionInfoClassName = "d:grid align-content:start gap:[12px] min-w:0";
+const sectionTitleClassName = "m:0 font-size:[15px] font-weight:7x line-height:[1.5]";
+const sectionSampleClassName = "min-w:0 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 p:[20px] p:[16px]@max-[620px]";
+const labelClassName = "font-family:mono font-size:[14px] text-color:primary-900 overflow-wrap:anywhere";
+const noteClassName = "m:0 max-w:[42ch] font-size:[14px] line-height:[1.65] text-color:neutral-900";
+const referenceLinkClassName = "text-color:primary-900 decoration-line:underline decoration-thickness:1 underline-offset:3";
+const collapsibleClassName = "min-w:0 p-b:[28px] border-b-width:1 border-b-style:solid border-b-color:neutral-500";
+const collapsibleSummaryClassName = "cursor:pointer text-color:primary-900 text-color:primary-950@hover font-size:[20px] font-weight:7x line-height:[1.4] outline-offset:4 content:normal@::marker";
 const collapsibleTitleClassName = "font-weight:7x";
-const collapsibleNoteClassName = "d:block m-t:1x m-x:0 m-b:0 max-w:[72ch] text-color:neutral-900 font-size:[12.5px] font-weight:normal line-height:[1.45]";
-const collapsibleBodyClassName = "p-t:2x";
+const collapsibleNoteClassName = "d:block m-t:[10px] m-x:0 m-b:0 max-w:[72ch] text-color:neutral-900 font-size:[14px] font-weight:normal line-height:[1.65]";
+const collapsibleBodyClassName = "p-t:[24px]";
 
 export function DemoAuditModeProvider({ mode, children }: { mode: DemoAuditMode; children: ReactNode }) {
   return <DemoAuditModeContext.Provider value={mode}>{children}</DemoAuditModeContext.Provider>;
@@ -120,7 +120,7 @@ export function useStandardExamplesContext() {
 function StandardExamplesContent({ sectionHeadingLevel, suppressInlineReferences, children }: { sectionHeadingLevel: 2 | 3; suppressInlineReferences: boolean; children: ReactNode }) {
   return (
     <StandardExamplesContext.Provider value={{ sectionHeadingLevel, suppressInlineReferences }}>
-      <div className="dc-sections">{children}</div>
+      <div className="dc-sections min-w:0">{children}</div>
     </StandardExamplesContext.Provider>
   );
 }
@@ -131,10 +131,10 @@ export function CoreExamplesSection({ note = "Representative authored examples f
   if (parentContext) return <>{children}</>;
 
   return (
-    <details open data-collapsible-reference="" data-examples-reference="open">
+    <details open className={collapsibleClassName} data-collapsible-reference="" data-examples-reference="open">
       <summary className={collapsibleSummaryClassName}>
         {/* biome-ignore lint/a11y/useSemanticElements: a native h2 cannot share this summary with the sibling note content. */}
-        <span role="heading" aria-level={2} className={collapsibleTitleClassName}>
+        <span role="heading" aria-level={2} className={collapsibleTitleClassName} data-doc-heading="">
           Core examples
         </span>
         <span className={collapsibleNoteClassName}>{note}</span>
@@ -158,10 +158,10 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (
-    <details data-collapsible-reference="" data-token-reference={expanded ? "open" : "collapsed"} onToggle={(event) => setExpanded(event.currentTarget.open)}>
+    <details className={collapsibleClassName} data-collapsible-reference="" data-token-reference={expanded ? "open" : "collapsed"} onToggle={(event) => setExpanded(event.currentTarget.open)}>
       <summary className={collapsibleSummaryClassName}>
         {/* biome-ignore lint/a11y/useSemanticElements: a native h2 cannot share this summary with the sibling note content. */}
-        <span role="heading" aria-level={2} className={collapsibleTitleClassName}>
+        <span role="heading" aria-level={2} className={collapsibleTitleClassName} data-doc-heading="">
           Token reference
         </span>
         <span className={collapsibleNoteClassName}>{note}</span>

@@ -3,9 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DemoAuditModeProvider, DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 
 describe("DemoCanvas", () => {
-  it("uses foreground ink for continuous introductory reading", () => {
+  it("gives the page heading and introduction a readable document hierarchy", () => {
     const html = renderToStaticMarkup(<DemoCanvas title="Article" intro="An explanatory paragraph." />);
-    expect(html.includes('line-height:[1.6] text-color:neutral-950">An explanatory paragraph.')).toEqual(true);
+    const heading = html.match(/<h1 class="([^"]*)"/)?.[1] ?? "";
+    expect(heading.includes("font-size:[34px]")).toEqual(true);
+    expect(heading.includes("font-size:[28px]@max-[620px]")).toEqual(true);
+    expect(html.includes('max-w:[70ch] font-size:[16px] line-height:[1.7] text-color:neutral-950">An explanatory paragraph.')).toEqual(true);
   });
 
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
@@ -17,7 +20,7 @@ describe("DemoCanvas", () => {
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes("grid-columns:[minmax(220px,0.8fr)_minmax(280px,1.2fr)]")).toEqual(true);
+    expect(html.includes("grid-columns:[minmax(0,0.7fr)_minmax(0,1.3fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
     expect(html.includes("border-t-width:0@first")).toEqual(true);
     expect(html.includes("<h1")).toEqual(true);
@@ -39,6 +42,8 @@ describe("DemoCanvas", () => {
     expect(summaries?.[1]?.includes("<p")).toEqual(false);
     expect(summaries?.[0]?.includes('role="heading" aria-level="2"')).toEqual(true);
     expect(summaries?.[1]?.includes('role="heading" aria-level="2"')).toEqual(true);
+    expect(summaries?.[0]?.includes('data-doc-heading=""')).toEqual(true);
+    expect(summaries?.[1]?.includes('data-doc-heading=""')).toEqual(true);
     expect(summaries?.[0]?.includes("content:normal@::marker")).toEqual(true);
     expect(summaries?.[1]?.includes("content:normal@::marker")).toEqual(true);
     expect(summaries?.[0]?.includes("Compare the core examples.")).toEqual(true);

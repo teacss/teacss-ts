@@ -346,7 +346,9 @@ export function Classes() {
         </GuideLead>
       </GuideHeader>
 
-      <h2 className={apiSectionTitleClassName}>Part 1 · cn</h2>
+      <h2 data-doc-heading="" className={apiSectionTitleClassName}>
+        Part 1 · cn
+      </h2>
       <GuideSummary ariaLabel="cn API overview" items={classesSummary} />
 
       <GuideStep n={1} title="Import the shared merger" first>
@@ -392,7 +394,9 @@ export function Classes() {
         </GuideNote>
       </GuideStep>
 
-      <h2 className={apiSectionTitleClassName}>Part 2 · recipe</h2>
+      <h2 data-doc-heading="" className={apiSectionTitleClassName}>
+        Part 2 · recipe
+      </h2>
       <GuideParagraph>
         In TeaCSS, <GuideStrong>recipe</GuideStrong> refers only to typed runtime class composition created with the <GuideStrong>recipe</GuideStrong> helper. Core and preset rules remain utilities.
       </GuideParagraph>

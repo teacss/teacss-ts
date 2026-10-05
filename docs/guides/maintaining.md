@@ -422,6 +422,23 @@ Keep story files declarative. Shared presentation belongs in
 subpaths to show ownership and avoid circular barrel initialization. Story
 tests use `@teacss/storybooks/testing`.
 
+The website keeps Storybook's native sidebar, search, URLs and isolated preview.
+Root labels explain the four sections; the Home toolbar button uses
+`selectStory` to return to the introduction. The preview decorator wraps stories
+in `SiteFrame` with a responsive content width, breadcrumbs, a desktop outline
+and a footer. Mark real documentation headings with `data-doc-heading`; headings
+inside demonstrations must not enter the outline. Concepts also has a sequential
+reading path. `StoryLink` emits `SELECT_STORY` inside the Storybook manager and
+uses a real manager anchor for standalone previews, other embeds and modified
+clicks. Both paths retain the current appearance and palette globals. Outline
+anchors target the preview itself so they cannot replace the manager page.
+
+Concepts has a four-section library entrance and readable guides. Standard keeps
+its example/reference structure. Official gets its visible page title from the
+story context and keeps variants paired with consumer markup. Icons uses its own
+search/count/grid template, with explicit empty and clipboard-failure states.
+Do not expose Official's internal `rows` as a public Controls interface.
+
 Use the default global roles for gallery design: primary (ink) for emphasis and
 neutral (gray) for surfaces, borders and text. Demo markers, code highlighting
 and shared presentation follow the same roles in light and dark; status examples

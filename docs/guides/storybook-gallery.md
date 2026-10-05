@@ -6,6 +6,12 @@ Each `standard/<group>` maps to a key in
 Pages render a title, open **Core examples**, and collapsed **Token reference**.
 Token CSS always comes from `presetStandard`, never handwritten output.
 
+The global `SiteFrame` decorator owns page width, padding and breadcrumbs. The
+shared guide and example templates own their internal rhythm. Mark document
+section headings with `data-doc-heading` for the desktop outline, keeping demo
+headings out. Icons is a searchable catalog with its own audit profile, rather
+than a Core examples / Token reference page.
+
 ## Key files
 
 ```text
@@ -94,9 +100,9 @@ statuses, and the snapshot date before running the coverage test.
   must contain every generated `data-token` row.
 - Match each visible title to its sidebar label. Introductions state the
   learning goal and link to the corresponding W3C material.
-- Concepts such as syntax, palette, condition, and responsive use the same
-  example/reference structure. Task guides use numbered steps and runnable
-  code instead of artificial token tables.
+- Standard condition and responsive pages use the same example/reference
+  structure. Concepts syntax and palette retain their dedicated catalogs;
+  task guides use numbered steps and runnable code instead of token tables.
 
 ## Verify
 

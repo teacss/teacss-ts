@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { icons as brandsIcons } from "@iconify-json/bxl";
+import { icons as carbonIcons } from "@iconify-json/carbon";
+import { icons as cryptocurrencyIcons } from "@iconify-json/cryptocurrency-color";
+import { icons as flagpackIcons } from "@iconify-json/flagpack";
+import { icons as lucideIcons } from "@iconify-json/lucide";
 import { DemoAuditModeProvider } from "@teacss/storybooks/standard/DemoCanvas";
 import { w3cCssPropertyAliases } from "@teacss/storybooks/standard/w3cCssPropertyAliases";
 import { createElement } from "react";
@@ -20,10 +25,9 @@ const companionStories = [
     storyPath: "stories/icons/brands.stories.tsx",
     exportName: "Brands",
     displayName: "brands",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["icon:brands-github", "Filter"],
+    profile: "icons",
+    iconCollection: brandsIcons,
+    requiredText: ["icon:brands-github", "Search icons"],
     minimumMarkers: [{ marker: "data-icon-cell=", count: 200 }],
   },
   {
@@ -44,40 +48,36 @@ const companionStories = [
     storyPath: "stories/icons/lucide.stories.tsx",
     exportName: "Lucide",
     displayName: "lucide",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["icon:lucide-house", "Filter"],
+    profile: "icons",
+    iconCollection: lucideIcons,
+    requiredText: ["icon:lucide-house", "Search icons"],
     minimumMarkers: [{ marker: "data-icon-cell=", count: 1_000 }],
   },
   {
     storyPath: "stories/icons/flagpack.stories.tsx",
     exportName: "Flagpack",
     displayName: "flagpack",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["icon:flagpack-nl", "Filter"],
+    profile: "icons",
+    iconCollection: flagpackIcons,
+    requiredText: ["icon:flagpack-nl", "Search icons"],
     minimumMarkers: [{ marker: "data-icon-cell=", count: 200 }],
   },
   {
     storyPath: "stories/icons/cryptocurrency.stories.tsx",
     exportName: "Cryptocurrency",
     displayName: "crypto",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["icon:crypto-btc", "Filter"],
+    profile: "icons",
+    iconCollection: cryptocurrencyIcons,
+    requiredText: ["icon:crypto-btc", "Search icons"],
     minimumMarkers: [{ marker: "data-icon-cell=", count: 400 }],
   },
   {
     storyPath: "stories/icons/carbon.stories.tsx",
     exportName: "Carbon",
     displayName: "carbon",
-    profile: "reference",
-    requiresExplainedCoreGroups: false,
-    requiresTokenReference: false,
-    requiredText: ["icon:carbon-sun", "Filter"],
+    profile: "icons",
+    iconCollection: carbonIcons,
+    requiredText: ["icon:carbon-sun", "Search icons"],
     minimumMarkers: [{ marker: "data-icon-cell=", count: 2_000 }],
   },
   {
@@ -238,12 +238,55 @@ export function inspectRenderedStory({ property, kind = "direct", displayName, h
   return issues;
 }
 
-export function inspectRenderedCompanionStory({ displayName, html, profile, requiresCoreExamples = true, requiresExplainedCoreGroups = true, requiresTokenReference = true, minimumSections = 0, minimumCodeSamples = 0, minimumMarkers = [], requiredText = [] }) {
+function renderedAttribute(tag, name) {
+  return decodeRenderedHtml(tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? "").trim();
+}
+
+function inspectIconCatalog({ displayName, html, iconCollection }) {
+  const issues = [];
+  const prefix = `icon:${displayName}`;
+  const root = [...html.matchAll(/<[^>]+\sdata-icon-catalog="[^"]*"[^>]*>/g)].some(([tag]) => renderedAttribute(tag, "data-icon-catalog") === prefix);
+  const search = [...html.matchAll(/<input\b[^>]*>/g)].some(([tag]) => renderedAttribute(tag, "type") === "search" && renderedAttribute(tag, "aria-label"));
+  const list = [...html.matchAll(/<ul\b[^>]*>[\s\S]*?<\/ul>/g)].find(([markup]) => renderedAttribute(markup.match(/^<ul\b[^>]*>/)?.[0] ?? "", "aria-label") === `${displayName} icons`)?.[0] ?? "";
+  const cells = [...list.matchAll(/<button\b[^>]*\sdata-icon-cell="[^"]+"[^>]*>/g)].map(([tag]) => ({ name: renderedAttribute(tag, "data-icon-cell"), label: renderedAttribute(tag, "aria-label") }));
+  const hasCount = [...html.matchAll(/<([a-z][\w:-]*)\b(?=[^>]*\saria-live="polite")[^>]*>[\s\S]*?<\/\1>/g)].some(([markup]) => renderedAttribute(markup.match(/^<[^>]+>/)?.[0] ?? "", "aria-atomic") === "true" && textContent(markup) === `${cells.length} icons`);
+
+  if (!root) issues.push("Icon catalog root is missing");
+  if (!search) issues.push("Accessible icon search is missing");
+  if (!list) issues.push("Accessible icon list is missing");
+  if (!hasCount) issues.push("Live icon count is missing or inaccurate");
+
+  if (!iconCollection) {
+    issues.push("Icon source collection is missing");
+    return issues;
+  }
+
+  // Compare against the source dataset, independently of the catalog renderer.
+  // Deprecated hidden icons and aliases of those icons are deliberately absent.
+  const visibleNames = new Set(
+    Object.entries(iconCollection.icons)
+      .filter(([, icon]) => !icon.hidden)
+      .map(([name]) => name),
+  );
+  const expectedLabels = new Map([...visibleNames].map((name) => [name, `${prefix}-${name}`]));
+  for (const [name, alias] of Object.entries(iconCollection.aliases ?? {})) {
+    if (visibleNames.has(alias.parent)) expectedLabels.set(name, `${prefix}-${name} — alias of ${alias.parent}`);
+  }
+  const renderedNames = new Set(cells.map(({ name }) => name));
+  if (cells.length !== expectedLabels.size || renderedNames.size !== expectedLabels.size || [...expectedLabels.keys()].some((name) => !renderedNames.has(name))) issues.push("Icon collection or alias coverage is incomplete");
+  if (cells.some(({ name, label }) => label !== expectedLabels.get(name))) issues.push("Icon class labels are incomplete");
+
+  return issues;
+}
+
+export function inspectRenderedCompanionStory({ displayName, html, profile, iconCollection, requiresCoreExamples = true, requiresExplainedCoreGroups = true, requiresTokenReference = true, minimumSections = 0, minimumCodeSamples = 0, minimumMarkers = [], requiredText = [] }) {
   const issues = [];
 
   if (firstLearningTitle(html) !== displayName) issues.push("title does not match the Storybook sidebar name");
   if (learningDescription(html).length < minimumDescriptionLength) issues.push("description is missing or too short");
   if (!hasW3cLink(html)) issues.push("W3C learning link is missing");
+
+  if (profile === "icons") issues.push(...inspectIconCatalog({ displayName, html, iconCollection }));
 
   if (profile === "reference") {
     if (requiresCoreExamples && !html.includes('data-examples-reference="open"')) issues.push("Core examples section is missing");

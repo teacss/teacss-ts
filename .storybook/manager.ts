@@ -1,8 +1,8 @@
-import { Moon, Sun } from "lucide-react";
+import { House, Moon, Sun } from "lucide-react";
 import { createElement } from "react";
 import { Button } from "storybook/internal/components";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
-import { type API, addons, types, useGlobals } from "storybook/manager-api";
+import { type API, addons, type HashEntry, types, useGlobals, useStorybookApi } from "storybook/manager-api";
 import { create, type ThemeVars } from "storybook/theming";
 
 type StorybookGlobals = {
@@ -12,6 +12,36 @@ type StorybookGlobals = {
 type GlobalsUpdatedPayload = {
   globals?: StorybookGlobals;
   userGlobals?: StorybookGlobals;
+};
+
+const sidebarSections: Record<string, { name: string; purpose: string }> = {
+  concepts: { name: "Concepts", purpose: "Learn" },
+  standard: { name: "Standard", purpose: "Reference" },
+  official: { name: "Official", purpose: "Components" },
+  icons: { name: "Icons", purpose: "Resources" },
+};
+
+const renderSidebarLabel = (item: HashEntry) => {
+  const section = sidebarSections[item.id];
+  if (item.type !== "root" || !section) return item.name;
+
+  return createElement("span", { style: { display: "inline-flex", alignItems: "baseline", gap: 8, letterSpacing: 0, textTransform: "none" } }, createElement("span", { style: { fontSize: 11, fontWeight: 650 } }, section.name), createElement("span", { style: { fontSize: 10, fontWeight: 400 } }, section.purpose));
+};
+
+const IntroductionLink = () => {
+  const api = useStorybookApi();
+
+  return createElement(
+    Button,
+    {
+      ariaLabel: "Go to TeaCSS introduction",
+      tooltip: "TeaCSS introduction",
+      variant: "ghost",
+      padding: "small",
+      onClick: () => api.selectStory("concepts-introduce--introduce-story"),
+    },
+    createElement(House, { size: 14, "aria-hidden": true }),
+  );
 };
 
 const AppearanceToggle = () => {
@@ -131,6 +161,11 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
       addons: { hidden: true },
       "storybook/themes/theme-switcher": { hidden: true },
     },
+    sidebar: {
+      showRoots: true,
+      collapsedRoots: ["standard", "official", "icons"],
+      renderLabel: renderSidebarLabel,
+    },
     theme,
   });
 };
@@ -138,6 +173,13 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
 syncManagerTheme();
 
 addons.register("teacss/manager-theme", (api: API) => {
+  addons.add("teacss/introduction", {
+    title: "Introduction",
+    type: types.TOOL,
+    match: ({ viewMode, tabId }) => (viewMode === "story" || viewMode === "docs") && !tabId,
+    render: IntroductionLink,
+  });
+
   addons.add("teacss/appearance-toggle", {
     title: "Appearance",
     type: types.TOOL,

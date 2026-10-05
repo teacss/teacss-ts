@@ -9,6 +9,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./site": "./src/site/index.ts",
     "./standard": "./src/standard/index.ts",
     "./standard/AnchorPositioningDemos": "./src/standard/AnchorPositioningDemos.tsx",
     "./standard/CodeHighlight": "./src/standard/CodeHighlight.tsx",

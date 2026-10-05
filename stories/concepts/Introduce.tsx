@@ -1,6 +1,8 @@
 // concepts/introduce - README-aligned introduction for TeaCSS.
 
-import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideStrong, GuideSummary, GuideW3cLink, minimalCssEntryExample } from "@teacss/storybooks/standard/GuideDocs";
+import { StoryLink } from "@teacss/storybooks/site";
+import { GuideCard, GuideCode, GuideGrid, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideSectionLabel, GuideSplit, GuideStack, GuideStep, GuideStrong, GuideW3cLink, minimalCssEntryExample } from "@teacss/storybooks/standard/GuideDocs";
+import { LibraryOverview } from "./LibraryOverview";
 
 const principles = [
   ["Predictability over brevity", "A model should be able to infer the emitted CSS from the source token."],
@@ -16,24 +18,25 @@ const appImportExample = 'import "virtual:teacss.css";';
 
 const markupExample = ['<button class="p:4 bg-color:red-500 text-color:white bg-color:red-600@hover">', "  Submit", "</button>", "", '<button class="{p:4;text-color:white;bg-color:red-500}@hover">', "  Submit", "</button>"].join("\n");
 
-const introductionSummary = [
-  { label: "Audience", value: "Large language models", copy: "Design starts with stable output prediction." },
-  { label: "Shape", value: "property:value", copy: "Utilities stay close to ordinary CSS declarations." },
-  { label: "Conditions", value: "@ axis", copy: "State, responsive, relation, and selector logic share one model." },
-  { label: "Tool", value: "teacss", copy: "Use the CLI and add a build adapter for your host." },
-] as const;
-
 export function Introduce() {
   return (
     <GuidePage>
-      <GuideHeader eyebrow="concepts / introduce" title="introduce">
+      <GuideHeader eyebrow="A predictable language for styles" title="introduce">
         <GuideLead>
-          TeaCSS is an <GuideStrong>LLM-friendly atomic CSS toolkit</GuideStrong>. Utility classes read like CSS declarations, so humans can review them and large language models can generate, validate, and reason about them with fewer hidden rules. TeaCSS borrows its declaration-shaped mental model from the{" "}
+          TeaCSS is an <GuideStrong>LLM-friendly atomic CSS toolkit</GuideStrong>. Read a class, predict its CSS, and use the same vocabulary from your first utility to a complete interface. Its declaration-shaped syntax follows the{" "}
           <GuideW3cLink href="https://www.w3.org/TR/css-syntax-3/">W3C CSS Syntax specification</GuideW3cLink>.
         </GuideLead>
+        <div className="d:flex flex-wrap:wrap align-items:center gap:3 m-t:2">
+          <StoryLink storyId="concepts-installation--installation" className="d:inline-flex align-items:center gap:3 p-y:3 p-x:5 rd:3x bg-color:primary-900 text-color:primary-100 bg-color:primary-950@hover decoration-line:none font-size:2x font-weight:6x outline-offset:4">
+            Get started <span aria-hidden="true">→</span>
+          </StoryLink>
+          <StoryLink storyId="concepts-syntax--syntax" className="d:inline-flex align-items:center p-y:3 p-x:5 rd:3x border-width:1 border-color:neutral-500 text-color:neutral-950 bg-color:neutral-150@hover decoration-line:none font-size:2x font-weight:6x outline-offset:4">
+            Read the syntax
+          </StoryLink>
+        </div>
       </GuideHeader>
 
-      <GuideSummary ariaLabel="TeaCSS overview" items={introductionSummary} />
+      <LibraryOverview />
 
       <GuideStep n={1} title="Start from one idea">
         <GuideParagraph>TeaCSS is designed around a simple rule: utility classes should read like CSS declarations. The syntax is explicit enough that output can be inferred from the token instead of from a list of special cases.</GuideParagraph>

@@ -6,6 +6,12 @@ Workspace packages are versioned at 0.6.4; npm publication is separate. The
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
+## Documentation website
+
+| Spec | Status |
+| --- | --- |
+| [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
+
 ## 0.6.3 — completed
 
 | Spec | Status |

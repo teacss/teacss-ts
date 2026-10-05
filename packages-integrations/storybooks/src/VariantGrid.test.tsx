@@ -9,6 +9,6 @@ describe("VariantGrid", () => {
     expect(html.includes(">Skeleton shortcuts</h1>")).toEqual(true);
     expect(html.includes(">placeholder")).toEqual(true);
     expect(html.includes("<h2")).toEqual(true);
-    expect(html.includes("story-visually-hidden")).toEqual(true);
+    expect(html.includes("story-visually-hidden")).toEqual(false);
   });
 });

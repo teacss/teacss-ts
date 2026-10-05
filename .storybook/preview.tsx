@@ -2,7 +2,10 @@
 
 import { withThemeByDataAttribute } from "@storybook/addon-themes";
 import { definePreview } from "@storybook/react-vite";
-import { useEffect } from "storybook/preview-api";
+import { SiteFrame } from "@teacss/storybooks/site";
+import { SELECT_STORY } from "storybook/internal/core-events";
+import { useChannel, useEffect } from "storybook/preview-api";
+import { hasStorybookManager } from "./preview-navigation";
 import "../index.css";
 import "./preview.css";
 
@@ -31,6 +34,15 @@ const preview = definePreview({
     },
   },
   decorators: [
+    (Story, context) => {
+      const emit = useChannel({});
+      const navigate = typeof window !== "undefined" && hasStorybookManager(window) ? (storyId: string) => emit(SELECT_STORY, { storyId }) : undefined;
+      return (
+        <SiteFrame key={context.id} id={context.id} title={context.title} name={context.name} navigate={navigate} globals={context.globals}>
+          <Story />
+        </SiteFrame>
+      );
+    },
     withThemeByDataAttribute({
       attributeName: "data-css-appearance",
       parentSelector: "html",
@@ -51,7 +63,7 @@ const preview = definePreview({
     },
   ],
   parameters: {
-    layout: "padded",
+    layout: "fullscreen",
     actions: {
       argTypesRegex: "^on[A-Z].*",
     },
