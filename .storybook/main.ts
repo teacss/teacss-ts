@@ -132,6 +132,11 @@ const config: StorybookConfig = {
   managerHead: (head) => `
     ${head}${legacyStoryRedirectScript}
     <style>
+      /* Use the same gray hover surface for sidebar rows and controls. */
+      #storybook-sidebar-region button:not(:disabled):not([data-selected="true"]):not(.sidebar-item[data-selected="true"] *):hover {
+        background-color: var(--teacss-manager-hover-bg);
+      }
+
       /* Storybook fixes selected rows to white text; ink needs dark text here. */
       html[data-css-appearance="dark"] .sidebar-item[data-selected="true"],
       html[data-css-appearance="dark"] .sidebar-item[data-selected="true"] a,

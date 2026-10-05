@@ -92,10 +92,11 @@ new MutationObserver(updateDocumentTitle).observe(document.head, {
 });
 updateDocumentTitle();
 
-const resolveTheme = (globals?: StorybookGlobals): ThemeVars => (globals?.theme === "dark" ? managerThemes.dark : managerThemes.light);
-
 const syncManagerTheme = (globals?: StorybookGlobals) => {
-  document.documentElement.setAttribute("data-css-appearance", globals?.theme === "dark" ? "dark" : "light");
+  const appearance = globals?.theme === "dark" ? "dark" : "light";
+  const theme = managerThemes[appearance];
+  document.documentElement.setAttribute("data-css-appearance", appearance);
+  document.documentElement.style.setProperty("--teacss-manager-hover-bg", theme.appHoverBg);
   addons.setConfig({
     layout: {
       navSize: 220,
@@ -107,7 +108,7 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
     toolbar: {
       addons: { hidden: true },
     },
-    theme: resolveTheme(globals),
+    theme,
   });
 };
 

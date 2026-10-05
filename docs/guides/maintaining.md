@@ -434,6 +434,10 @@ Self-contained image fixtures and native color-input values use neutral literals
 because they cannot inherit the document's CSS variables. Theme comparisons stay
 inside independent iframe documents so they do not recolor the surrounding site.
 
+The Storybook manager mirrors the ink/gray themes in its separate document.
+Sidebar controls use the theme's gray hover surface; story-type icons keep
+Storybook's built-in colors.
+
 See [Authoring a Standard Gallery Page](storybook-gallery.md) for structure,
 generation, and verification.
 
