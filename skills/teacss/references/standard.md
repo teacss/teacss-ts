@@ -137,7 +137,7 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
 emphasis, and 900/950 text; consume it through `primary`. Gray is pure;
 mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
 
-`lime-800` matches Yiplex's `#BCC837` in both modes; `850` is hover.
+`lime-800` matches Yiplex's `#C2D435` in both modes; `850` is hover.
 
 ### Customization and accepted values
 
