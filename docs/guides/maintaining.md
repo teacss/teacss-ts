@@ -440,8 +440,9 @@ Storybook's built-in colors. Sidebar hover feedback has no transition and uses a
 gray fallback before the manager initializes. The brand logo selects the hosted
 light/dark TeaCSS image with the manager appearance.
 
-The toolbar's sun/moon button toggles light/dark appearance directly; dropdowns
-select the CSS entry's registered primary and neutral palettes. Preview
+The toolbar's sun/moon button toggles light/dark appearance directly. The
+paintbrush and contrast icons open dropdowns for the CSS entry's registered
+primary and neutral palettes; each menu marks its current selection. Preview
 decorators apply the selections to the iframe's html element; the initial
 selection is light / ink / gray. Keep toolbar palette items synchronized with
 `@primary` and `@neutral` in the CSS entry.

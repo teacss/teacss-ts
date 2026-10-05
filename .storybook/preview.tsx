@@ -16,16 +16,16 @@ const preview = definePreview({
     primary: {
       description: "Primary palette",
       toolbar: {
-        title: "primary",
-        dynamicTitle: true,
+        icon: "paintbrush",
+        dynamicTitle: false,
         items: ["ink", "gray", "gold", "red", "blue"].map((value) => ({ value, title: `primary: ${value}` })),
       },
     },
     neutral: {
       description: "Neutral palette",
       toolbar: {
-        title: "neutral",
-        dynamicTitle: true,
+        icon: "contrast",
+        dynamicTitle: false,
         items: ["gray", "sage", "slate"].map((value) => ({ value, title: `neutral: ${value}` })),
       },
     },
