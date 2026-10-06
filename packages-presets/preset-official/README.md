@@ -1,6 +1,6 @@
 # @teacss/preset-official
 
-An optional catalogue of structural component shortcuts. It lets applications
+An optional catalogue of structural component and background geometry shortcuts. It lets applications
 reuse semantic class names without repeating long utility strings.
 Enable Standard for the seven role palettes, scales and preflight. Official adds
 no theme tokens. Components use numbered role colors directly:
@@ -601,6 +601,125 @@ are important, utilities win with native layers disabled; the shortcut layer
 wins with native layers enabled because important layer priority reverses.
 Repeat the shortcut condition when overriding a conditional declaration.
 
+## Background patterns
+
+The following 12 shortcuts are implemented in source for the next release; they
+are not included in published 0.6.6. Enable `standard,official` and use a complete
+class name directly in HTML. No JavaScript helper or base class is required.
+
+`P` and `N` below describe the primary and second paint, not extra CSS variables.
+Gradient layers are listed from front to back. All measurements are physical,
+fixed pixels; RTL, writing mode, root font size and `--scaling` do not change them.
+
+| Complete class | Geometry and paint | Default `background-size` |
+| --- | --- | --- |
+| `bg-pattern-checkerboard` | Conic checkerboard, alternating P and transparent quarters | `64px 64px` |
+| `bg-pattern-checkerboard-grid` | Two orthogonal 1px P lines at each tile center over an N checkerboard | `32px 32px,32px 32px,64px 64px` |
+| `bg-pattern-crosshatch-art` | Four P hatches at 22.5/67.5/112.5/157.5deg; 1px stroke at 2–3px of each 8px period | Not set |
+| `bg-pattern-diagonal-stripes` | 45deg; 2px transparent, then 2px P, repeating | Not set |
+| `bg-pattern-dense-hatch` | 135deg; 1px P in each 5px period | Not set |
+| `bg-pattern-diagonal` | 45deg; 1px P in each 12px period | Not set |
+| `bg-pattern-dot-grid` | Centred P circle: 1px core, transparent at radius 1.5px | `16px 16px` |
+| `bg-pattern-fine-grain` | P at 25%/25%, N at 75%/75%; both 0.75px cores, transparent at 1.2px | `6px 6px,6px 6px` |
+| `bg-pattern-graph-paper` | Two orthogonal 1px P lines at each tile center | `20px 20px` |
+| `bg-pattern-line-grid` | Horizontal P line at 12–13px of each 24px period, transparent elsewhere | `100% 24px` |
+| `bg-pattern-sparse-grain` | P at 28%/24%: 1px core, transparent at 1.5px; N at 72%/68%: 0.85px core, transparent at 1.3px | `72px 72px,96px 96px` |
+| `bg-pattern-reverse-diagonal` | -45deg; 1px P in each 12px period | Not set |
+
+The grid strokes start halfway through each tile to leave its edges clear.
+A 24px graph-paper override places its 1px lines at 12px. Existing background
+position and arbitrary clipping can still put a line at a container edge.
+
+Each shortcut supplies only `background-image` and, where listed, `background-size`.
+Consumers own the surface color, text color, layout, content and interaction.
+There is no background shorthand, mask, pseudo-element, positioning, isolation
+or extra DOM. Existing repeat, position, origin, clip and attachment still apply.
+No base `bg-pattern`, `bg-pattern--*` modifiers, `bg-pattern:*` rule or legacy
+prefix aliases exist. `letter-grid`, `fading-hatch`, `honeycomb` and
+`concentric-squares` are not members of this catalogue.
+
+### Local paint inputs
+
+Both inputs are optional and use the complete supplied color, including alpha.
+Official adds no mixing or opacity. Their names do not bind them to global
+primary/neutral roles; choose those roles explicitly when desired.
+
+| Input | Expression used directly in each image |
+| --- | --- |
+| P | `var(--bg-pattern-primary-color,currentColor)` |
+| N | `var(--bg-pattern-neutral-color,var(--bg-pattern-primary-color,currentColor))` |
+
+N is used only by checkerboard-grid, fine-grain and sparse-grain. No pattern
+input is declared on `:root`/`html`, registered with `@property`, or cached in an
+inherited intermediate variable. The fallback reads the painted element's text
+color. Use existing variable setters to retain independent text and pattern colors:
+
+```html
+<section class="bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-700 $bg-pattern-neutral-color:$color-neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6">
+  Pattern paint follows the selected role palettes.
+</section>
+```
+
+These setters emit local `--bg-pattern-primary-color:var(--color-primary-700)`
+and `--bg-pattern-neutral-color:var(--color-neutral-500)` declarations. On-demand
+preflight follows their role dependencies; disabled preflight requires the
+application to supply the role variables. Palette and appearance changes update
+the paint through CSS without regenerating the pattern.
+
+Inputs inherit normally. Changing a child's P does not remove inherited N;
+reset N locally to `var(--bg-pattern-primary-color,currentColor)` to follow P.
+Missing inputs use the fallbacks; a defined non-color or empty value can invalidate
+the entire image at computed-value time instead of using its fallback. A transparent
+P can leave an N layer visible; use `bg-image:none` to hide the whole image.
+
+### Size, overrides and switching
+
+`bg-size` changes tile size. For graph-paper, dot-grid, checkerboard,
+checkerboard-grid, fine-grain and sparse-grain it changes the tile period without
+scaling fixed stroke widths or dot radii. Repeating hatches, diagonals and line-grid
+keep their internal gradient periods; changing the tile size can introduce seams.
+For example, a 48px-high line-grid tile still contains two 24px line periods.
+
+```html
+<div class="bg-pattern-graph-paper bg-size:[24px_24px]">24px grid</div>
+<div class="bg-pattern-graph-paper bg-pattern-dot-grid@md">Grid, then dots</div>
+<div class="bg-pattern-graph-paper bg-pattern-diagonal@md bg-size:auto@md">Grid, then diagonal</div>
+<div class="bg-pattern-graph-paper bg-image:none@md bg-size:auto@md">Clear image and size at md</div>
+```
+
+The default `md` starts at 1024px. Image and size override independently:
+`bg-image:none` leaves size intact; the five image-only patterns also leave a
+previous size intact. Supply `bg-size:auto` when switching to their natural image
+size. Match conditions on each reset. `revert-layer` can reveal the shortcut
+again; use explicit `none`/`auto` to remove its effect.
+
+Choose one pattern per state. Multiple pattern classes do not combine image
+layers; class text order is not CSS output order, and `cn` preserves different
+pattern names instead of merging them. Use variants to choose one in a recipe.
+At equal specificity, normal utilities override normal shortcuts. Important beats
+normal; when both are important, utilities win without native layers, while the
+shortcut layer wins with native layers because important layer order reverses.
+
+### Aster migration boundary
+
+Eleven existing Pattern variants can reuse their same-named Official geometry
+while preserving their existing paint: checkerboard, checkerboard-grid,
+crosshatch-art, diagonal-stripes, dense-hatch, diagonal, dot-grid, fine-grain,
+graph-paper, sparse-grain and reverse-diagonal. Preserve both layer colors for
+the three two-paint members. The grid-line phase is intentionally updated:
+checkerboard-grid, graph-paper and letter-grid use the centered lines described
+above; their periods and paint mixtures stay unchanged.
+
+The twelfth eligible variant, Aster `letter-grid`, uses `bg-pattern-graph-paper`
+with `bg-size:[24px_24px,24px_24px]` and its existing local
+`--background-pattern-line` fallback/mixing. This local Aster input does not become
+an Official alias. Aster's honeycomb, concentric-squares, fading-hatch and original
+line-grid remain local: Official line-grid is a new transparent horizontal design,
+without the original 168deg surface gradient. All 16 Aster Pattern variants,
+their defaults, slots, attributes, hidden behavior and caller overrides remain;
+all 20 Gradient variants are outside this migration. This catalogue does not
+provide or migrate framework recipes automatically.
+
 ## Site layout
 
 The `site` family shares a page frame across headers, sections and footers.
@@ -728,6 +847,7 @@ Commons:
 
 ```txt
 accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset focus-shadow focus-shadow-flat
+background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-pattern-crosshatch-art bg-pattern-diagonal-stripes bg-pattern-dense-hatch bg-pattern-diagonal bg-pattern-dot-grid bg-pattern-fine-grain bg-pattern-graph-paper bg-pattern-line-grid bg-pattern-sparse-grain bg-pattern-reverse-diagonal
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
 control       choice-marker control-icon control-disabled field-disabled checkable-base control-base field-base press-scale

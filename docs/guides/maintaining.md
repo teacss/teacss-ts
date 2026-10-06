@@ -56,13 +56,23 @@ content, important text, reserved container names and additive animation merging
 Their reports are `spacing-report.json` and `regressions-report.json` in the same directory.
 
 The same command also runs `check-official-browser.mjs`, reusing
-`fragments-browser.ts`, `popover-browser.ts` and `tabs-browser.ts`. It checks 12 generated-CSS modes
+`fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts` and
+`background-pattern-browser.ts`. It checks 12 generated-CSS modes
 per fixture, real Tab/pointer focus, forced-color outlines, important overrides,
 writing modes, font/scaling changes, native placement and explicit portal/viewport
 ownership. Tabs cover bounded strips, focus scrolling, LTR/RTL and the 767/768px
 breakpoint. Versions, assertions and screenshots remain in
 `.cache/official-browser-checks/`. WebKit forced-color emulation retains computed
 shadows; validate the system outline rather than requiring a shadow reset.
+Background patterns additionally compare all twelve images against independent
+CSS pixels, including DPR 2, and check optional paints, invalid values,
+1023→1024→1023px recovery, separate size/image overrides, selection and native
+Tab/pointer input. Reports record unsupported forced-color capabilities explicitly.
+
+Storybook's four roots default to expanded via `collapsedRoots: []`; only roots
+are expanded. Follow the [gallery verification](storybook-gallery.md#official-pattern-comparisons-and-navigation)
+for both development and static manager/preview checks, including manual collapse
+surviving globals updates and full reload restoring defaults.
 Native fixtures explicitly restore trigger focus on Escape/close because pointer focus
 differs across engines. They are adapter samples, not a framework runtime test.
 
@@ -334,8 +344,13 @@ root override across incompatible dependency majors. Any exceptional allowance
 must identify exact versions and dependency paths and be removed once patched
 releases are available.
 
-The `smol-toml@1.7.1` override lifts Nx's TOML reader to a patched version.
-Remove it when Nx accepts a patched release.
+Nx and `@nx/js` require 23.2.1 or later to fix
+[migration extraction](https://github.com/advisories/GHSA-hrvq-x7jp-36xv).
+The `smol-toml@1.9.0` override fixes
+[quadratic TOML parsing](https://github.com/advisories/GHSA-r4xh-jqrq-34v2);
+Nx 23.2.1 still pins 1.6.1. Remove the override when Nx accepts a patched release.
+The lockfile resolves `source-map-js@1.2.2` within its parents' existing ranges
+to fix [indexed map offsets](https://github.com/advisories/GHSA-68fv-2mgg-jv7q).
 
 Storybook uses the official `@storybook/react-vite` framework. Together with
 `@vscode/vsce` 4, this removes the old Rsbuild builder, TypeScript docgen plugin,

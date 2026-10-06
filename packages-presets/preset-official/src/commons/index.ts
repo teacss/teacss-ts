@@ -1,5 +1,6 @@
 import type { CustomShortcut } from "../types";
 import { accessibilityShortcuts } from "./accessibility";
+import { backgroundPatternShortcuts } from "./background-pattern";
 import { chevronShortcuts } from "./chevron";
 import { contentShortcuts } from "./content";
 import { controlShortcuts } from "./control";
@@ -12,4 +13,18 @@ import { surfaceShortcuts } from "./surface";
 import { transitionShortcuts } from "./transition";
 import { typographyShortcuts } from "./typography";
 
-export const commonsShortcuts: CustomShortcut[] = [...accessibilityShortcuts, ...chevronShortcuts, ...contentShortcuts, ...controlShortcuts, ...layoutShortcuts, ...mediaShortcuts, ...overlayShortcuts, ...resetShortcuts, ...skeletonShortcuts, ...surfaceShortcuts, ...transitionShortcuts, ...typographyShortcuts];
+export const commonsShortcuts: CustomShortcut[] = [
+  ...accessibilityShortcuts,
+  ...backgroundPatternShortcuts,
+  ...chevronShortcuts,
+  ...contentShortcuts,
+  ...controlShortcuts,
+  ...layoutShortcuts,
+  ...mediaShortcuts,
+  ...overlayShortcuts,
+  ...resetShortcuts,
+  ...skeletonShortcuts,
+  ...surfaceShortcuts,
+  ...transitionShortcuts,
+  ...typographyShortcuts,
+];

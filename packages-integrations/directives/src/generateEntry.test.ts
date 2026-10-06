@@ -15,6 +15,22 @@ const ENTRY = `
 `;
 
 describe("generateEntry (e2e)", () => {
+  test("loads Official patterns through the CSS entry for plain HTML without a runtime Classes dependency", async () => {
+    const entry = '@presets "standard,official";\n@teacss;';
+    const { layers, hasPreset, matched } = await generateEntry(entry, {
+      base: here,
+      contents: ['<div class="bg-pattern-graph-paper $bg-pattern-primary-color:$color-primary-700 bg-size:[24px_24px]"></div>', '<div class="bg-pattern-dot-grid@md"></div>'],
+    });
+    expect(hasPreset).toBe(true);
+    expect(matched).toBe(4);
+    expect(layers).toContain("background-image:linear-gradient(to right,transparent 50%,var(--bg-pattern-primary-color,currentColor) 50% calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom,transparent 50%,var(--bg-pattern-primary-color,currentColor) 50% calc(50% + 1px),transparent calc(50% + 1px))");
+    expect(layers).toContain("background-size:20px 20px");
+    expect(layers).toContain("background-size:24px 24px");
+    expect(layers).toContain("background-size:16px 16px");
+    expect(layers).toContain("@media (min-width: 1024px)");
+    expect(layers).toContain("--bg-pattern-primary-color:var(--color-primary-700)");
+  });
+
   test("@custom registers a new color → utility resolves to var, :root emits the value", async () => {
     const { layers, matched, hasTeacss } = await generateEntry(ENTRY, { base: here, contents: ["bg-color:brand-500"] });
     expect(hasTeacss).toBe(true);

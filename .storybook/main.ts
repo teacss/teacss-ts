@@ -4,6 +4,7 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
 import { mergeConfig } from "vite";
+import { version } from "../package.json";
 import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/standardStorySource.ts";
 
 const storybookAliases = [
@@ -132,6 +133,30 @@ const config: StorybookConfig = {
   managerHead: (head) => `
     ${head}${legacyStoryRedirectScript}
     <style>
+      /* Keep Storybook's native brand link and center its workspace version. */
+      #storybook-sidebar-region a[title^="TeaCSS v"] {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        line-height: 1;
+      }
+
+      #storybook-sidebar-region a[title^="TeaCSS v"] img {
+        width: 112px;
+        max-width: 100% !important;
+        max-height: 24px;
+        object-fit: contain;
+      }
+
+      #storybook-sidebar-region a[title^="TeaCSS v"]::after {
+        content: "v${version}";
+        font-size: 10px;
+        font-weight: 400;
+        opacity: 0.7;
+        white-space: nowrap;
+      }
+
       /* Sidebar feedback is immediate, including before the manager initializes. */
       #storybook-sidebar-region button,
       #storybook-sidebar-region .sidebar-item {

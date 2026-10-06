@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Implemented contract: **0.6.4**, pre-1.0.
+Published contract: **0.6.6**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -213,6 +213,11 @@ and tracking with distinct leading at steps 2–5. The 2/3 heading line heights
 derive from `--spacing` using factors 4.5/5.5; other values reference existing
 Standard scales. Conditions and explicit metric utilities compose normally.
 See the [numbered typography specification](../specs/official-typography-scales.md).
+
+The new background-pattern source implementation is tracked separately in the
+[accepted specification](../specs/v02.1-background-pattern-geometry.md) and
+[execution plan](../plans/official-background-patterns.md). Published 0.6.6
+does not include it; availability and consumer migration await the next release.
 
 Icons provides `icon:<collection>-<name>[?mask|?bg|?auto]` with no runtime script.
 Bundled `brands`, `lucide`, `carbon`, `flagpack` and `crypto` load on demand;

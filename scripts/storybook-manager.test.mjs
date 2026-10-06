@@ -3,10 +3,33 @@ import { existsSync, readFileSync } from "node:fs";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 describe("Storybook manager config", () => {
+  it("starts with every native root expanded", () => {
+    const source = readFileSync(".storybook/manager.ts", "utf8");
+
+    expect(/sidebar:\s*\{\s*showRoots:\s*true,\s*collapsedRoots:\s*\[\]/u.test(source)).toEqual(true);
+    expect(source).not.toContain("STORIES_EXPAND_ALL");
+  });
+
   it("uses a compact global sidebar width", () => {
     const source = readFileSync(".storybook/manager.ts", "utf8");
 
     expect(/layout:\s*\{\s*navSize:\s*220\b/.test(source)).toEqual(true);
+  });
+
+  it("keeps native theme logos compact and labels the workspace version", () => {
+    const manager = readFileSync(".storybook/manager.ts", "utf8");
+    const main = readFileSync(".storybook/main.ts", "utf8");
+
+    expect(manager).toContain('import { version } from "../package.json";');
+    expect(main).toContain('import { version } from "../package.json";');
+    expect(manager.match(/brandTitle: `TeaCSS v\$\{version\}`/gu)).toHaveLength(2);
+    for (const appearance of ["light", "dark"]) expect(manager).toContain(`https://css-buckets.teasim.com/logos/teacss-logo-color-${appearance}.webp`);
+    expect(main).toContain('a[title^="TeaCSS v"] img');
+    expect(main).toContain("width: 112px");
+    expect(main).toContain("max-width: 100% !important");
+    expect(main).toMatch(/content: "v\$\{version\}"/u);
+    expect(main).toContain("flex-direction: row");
+    expect(main).toContain("align-items: center");
   });
 
   it("disables the addon panel and its toolbar entry", () => {

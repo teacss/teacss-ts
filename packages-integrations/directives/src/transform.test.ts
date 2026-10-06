@@ -8,6 +8,30 @@ import { transformDirectives } from "./transform";
 
 const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
+it("applies complete background patterns and local role colors without emitted shortcut selectors", async () => {
+  const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: "on-demand" }) as unknown as Preset<Theme>, presetOfficial()] });
+  const code = new MagicString(".paper{@apply bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-800 $bg-pattern-neutral-color:$color-neutral-700;}.dots{@apply bg-pattern-dot-grid@md;}");
+  await transformDirectives(code, generator, {}, "patterns.css");
+  const out = code.toString();
+  expect(out).toContain("background-size:32px 32px,32px 32px,64px 64px");
+  expect(out).toContain("linear-gradient(to right,transparent 50%,var(--bg-pattern-primary-color,currentColor) 50% calc(50% + 1px),transparent calc(50% + 1px))");
+  expect(out).toContain("linear-gradient(to bottom,transparent 50%,var(--bg-pattern-primary-color,currentColor) 50% calc(50% + 1px),transparent calc(50% + 1px))");
+  expect(out).toContain("conic-gradient(var(--bg-pattern-neutral-color,var(--bg-pattern-primary-color,currentColor)) 25%,transparent 0 50%,var(--bg-pattern-neutral-color,var(--bg-pattern-primary-color,currentColor)) 0 75%,transparent 0)");
+  expect(out).toContain("--bg-pattern-primary-color:var(--color-primary-800)");
+  expect(out).toContain("--bg-pattern-neutral-color:var(--color-neutral-700)");
+  expect(out).toContain("--color-primary-800:var(--color-ink-800)");
+  expect(out).toContain("--color-neutral-700:var(--color-gray-700)");
+  expect(out).toContain("@media (min-width: 1024px)");
+  expect(out).toContain(".dots{background-image:radial-gradient(circle,var(--bg-pattern-primary-color,currentColor) 0 1px,transparent 1.5px);background-size:16px 16px;}");
+  expect(out).not.toMatch(/@apply|\.bg-pattern-/u);
+
+  const updated = new MagicString(".paper{@apply bg-pattern-graph-paper;}");
+  await transformDirectives(updated, generator, {}, "patterns.css");
+  expect(updated.toString()).toContain("background-size:20px 20px");
+  expect(updated.toString()).not.toContain("--color-primary-800:");
+  expect(updated.toString()).not.toContain("--color-neutral-700:");
+});
+
 it("applies Official display to the final target and preserves importance", async () => {
   const generator = await createGenerator<Theme>({ presets: [presetStandard() as unknown as Preset<Theme>, presetOfficial()] });
   const code = new MagicString(".panel{ @apply stack-row!@>button; }");

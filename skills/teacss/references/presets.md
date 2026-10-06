@@ -2,231 +2,236 @@
 
 ## Structural shortcuts
 
-Enable Standard utilities, Official structure, and Icons:
-
 ```css
 @presets "standard,icons,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
 
-Pair `presetOfficial()` from `@teacss/preset-official` or `teacss/preset-official`
-with `presetStandard()`. It exports `shortcuts` and `CustomShortcut` and emits
-used classes only. Install the complete preset to retain prose rules.
-
-Commons include `stack-*`, `center-*`, `fill-*`, `scroll-*`, `media-*`,
-`content-*`, and `surface-*`. Surface sets shape, border width and shadow;
-consumers supply color and state.
+Pair `presetOfficial()` (`@teacss/preset-official` or `teacss/preset-official`) with
+`presetStandard()`. Exports: shortcuts/CustomShortcut; used classes only. Install
+complete preset for prose. Commons: stack/center/fill/scroll/media/content/surface.
+Surface supplies shape/border width/shadow; supply color/state.
 
 ### Typography
 
 For N=1…9, `text-Nx` combines `font-size:Nx letter-spacing:Nx line-height:Nx`.
-`heading-Nx` shares size/tracking; its line-height values are `1x`,
+`heading-Nx` shares size/tracking; leading is `1x`,
 `[calc(var(--spacing)*4.5)]`, `[calc(var(--spacing)*5.5)]`, `3x`, `4x`,
-`6x`, `7x`, `8x`, `9x`. Only the two calculated values follow spacing.
-Choose weight and HTML semantics separately; use `heading-4x heading-6x@md`
-for responsive metrics and ordinary utilities for overrides. No implicit breakpoints.
+`6x`, `7x`, `8x`, `9x`. Only the two calculations follow spacing.
+Choose weight/semantics. Responsive: `heading-4x heading-6x@md`; utility overrides,
+no implicit breakpoints.
 
 ### Naming and overrides
 
-- Parts nest inside their block (`card > card-body`); modifiers share the block
-  element (`card card--side`). Use full words: `carousel--vertical`,
-  `tooltip-content--inline-start`, `tooltip-content--inline-end`.
-- Use singular `breadcrumb`. Group names include `avatar-group`, `stat-group`,
-  `kbd-group`, `tab-group`, and `step-group`.
-- Modifier overrides must match specificity:
-  `card card--side flex-direction:column@[.card&]`.
-- Logical directions follow local `dir`.
-- Steps, Timeline and Toolbar direction conditions reach direct parts:
-  `step-group step-group--vertical@md`. Utilities override their static,
-  responsive and root-pseudo rules; Timeline `hr` and group/peer need matching specificity or `!`.
-- Apply [Standard role colors](standard.md#colors) to these structures. Use
-  [component patterns](patterns.md) for palettes, focus, and state examples.
+Direct parts: `card > card-body`; modifiers: `card card--side`. Full words:
+`carousel--vertical`, `tooltip-content--inline-start`, `tooltip-content--inline-end`.
+Singular breadcrumb; groups: avatar-group/stat-group/kbd-group/tab-group/step-group.
+Match specificity:
+`card card--side flex-direction:column@[.card&]`.
+Local dir controls logical directions. Steps/Timeline/Toolbar conditions reach
+direct parts (`step-group step-group--vertical@md`). Utility overrides work except
+Timeline hr/group/peer needs matching specificity or `!`.
+See [role colors](standard.md#colors) and [component patterns](patterns.md).
 
 ### Required structure
 
-Keep these relationships direct so nested components retain their own state:
+Keep parts direct:
 
-| Component | Structure or sizing constraint |
+| Component | Constraint |
 | --- | --- |
 | Dropdown | `dropdown > dropdown-content` |
 | Collapse | `collapse > collapse-title > collapse-icon` |
 | Steps | `step-group > step > step-row > part` |
 | Timeline | `timeline > timeline-item > part` |
-| Filter | `filter > filter-reset`; reads direct states. Use `data-filter-mode="multiple"` for multiple selections; row spacing is `gap-row:2`. |
-| Menu indicator | `menu-action > menu-indicator`; reads its direct state owner. |
-| Table | Pinning follows `table > section > tr > cell`; borders target direct cells. |
-| Chat / swap | Direct media/bubbles and inputs/faces. |
-| Card media | Direct img/video/picture/svg and picture > img; overlay icons keep their sizes. |
-| Tabs | Bounded tab-group; tab-list scrolls internally. Reveal selected tabs. |
-| List / field row | Text uses `overflow-wrap:anywhere`; list items use `flex:[1_1_12ch]`. |
+| Filter | `filter > filter-reset`; direct states, `data-filter-mode="multiple"`, `gap-row:2`. |
+| Menu indicator | `menu-action > menu-indicator`; direct state. |
+| Table | `table > section > tr > cell`; direct pinning/borders. |
+| Chat/swap | Direct media/bubbles, input/faces. |
+| Card media | Direct img/video/picture/svg; picture > img; overlay sizes retained. |
+| Tabs | Bound tab-group, scroll tab-list, reveal selection. |
+| List/field row | `overflow-wrap:anywhere`; list items `flex:[1_1_12ch]`. |
 
 ### Interaction boundaries
 
-Applications supply labels, state, events and keyboard behavior; preserve native
-focus/disabled semantics and [accessibility](design.md#accessibility). Read-only
-fields still submit. Follow [preflight's hiding contract](standard.md#preflight)
-for `hidden`/`until-found`. Hidden Modal/Sheet stops motion immediately;
-removing hidden does not open dialogs.
+Supply labels/state/events/keyboard; retain native focus/disabled semantics
+([accessibility](design.md#accessibility)). Read-only submits.
+[Preflight](standard.md#preflight): hidden/until-found. Hidden Modal/Sheet stops
+motion; removing hidden does not open dialogs.
 
 #### Controls and focus
 
-| Shortcut | Usage |
+| Shortcut | Contract |
 | --- | --- |
-| `focus-ring` | Native 2px focus outline/offset. `focus-ring--flat` uses 0px offset; `focus-ring--inset` uses -2px. Check custom colors in forced colors. |
-| `focus-shadow` / `focus-shadow-flat` | Choose one on the focus element: own `:focus-visible`, 2px ring, 1px/0px gap, elevation preserved; forced colors use `Highlight` outline. Keep a single focus owner. |
-| `focus-proxy` | Outlines direct native-input keyboard focus; included by dropzone, swap, and toggle. |
-| `range` | Keeps native behavior; focus restores opacity and a solid 2px outline/offset. Check color and clipping. |
-| `toggle` | Resize with definite dimensions; retain its query container and zero padding. Supply thumb fill, e.g. `bg-color:current@::before`. A wrapping track reads its direct input's checked, focus and native disabled states. |
-| `color-input` | Styles native color input/swatches. Defaults to 36px below `sm`, 32px above; override both dimensions when resizing. Supply colors, label, and value handling; keep native picker/focus. |
-| `reset-fieldset` | Resets box spacing/borders. Keep native `fieldset`/`legend` semantics and disabled inheritance. |
-| `reset-checkbox` / `reset-radio` | Remove native presentation. Supply labelled checked/focus feedback; restore native marks in forced colors when hiding custom marks. |
-| `floating-label` | Associate it with the input; keep it visible and unscaled, with a matching input background. |
-| Rating | Keep overflow unclipped. Shape `::before` and hide that shape in forced colors. |
-| Custom checkbox/radio | Use `Canvas` surfaces and `CanvasText` marks/borders under `@forced-colors`; retain `forced-color-adjust:auto`. |
+| `focus-ring` | Native 2px outline/offset; `focus-ring--flat`: 0px; `focus-ring--inset`: -2px. |
+| `focus-shadow` / `focus-shadow-flat` | One `:focus-visible` owner; 2px ring, 1px/0px gap, elevation; forced-color Highlight outline. |
+| `focus-proxy` | Direct-input outline; included by dropzone/swap/toggle. |
+| `range` | Native; focus restores opacity and 2px solid outline/offset. |
+| `toggle` | Definite size/query container/zero padding; thumb: `bg-color:current@::before`; direct input drives checked/focus/disabled. |
+| `color-input` | Native picker/swatches: 36px below sm, 32px above; resize both dimensions. |
+| `reset-fieldset` | Box reset, native fieldset/legend/disabled semantics. |
+| `reset-checkbox` / `reset-radio` | Checked/focus feedback; forced colors restore native marks when custom marks hide. |
+| `floating-label` | Associated/visible/unscaled; match input background. |
+| Rating | Unclipped `::before` shape; hide it in forced colors. |
+| Custom checkbox/radio | Forced-color Canvas/CanvasText, `forced-color-adjust:auto`. |
 
-Shadow color defaults to `currentColor`, gap to **white**. Set matching
-`shadow-outline-offset-color:*` on the same element; flat needs none.
-Check contrast/clipping. Geometry is fixed; normal ring and forced outline
-utilities override independently. `cn` keeps both modes; variants select one.
+Check contrast/clipping/forced colors. Shadow: currentColor ring, **white** gap;
+match `shadow-outline-offset-color:*` (flat needs none). Ring/forced outline override
+independently; cn keeps both modes, variants select one.
 
-`input-shell input-shell--grid` takes one direct input/textarea and direct
-`input-affix` parts (`--inline-start`, `--inline-end`, `--block-start`, `--block-end`).
-Inline edges follow RTL. Use a `div` for interactive addons; preserve tab order.
-Override root styles with `p:2@[.input-shell&]`. Grid/edge conditions compose:
-`input-shell--grid@md` with `input-affix--block-start@!sm input-affix--inline-start@sm`.
+`input-shell input-shell--grid`: one direct input/textarea and direct `input-affix`
+parts (`--inline-start`, `--inline-end`, `--block-start`, `--block-end`). Inline edges
+follow RTL. Interactive addons use div; preserve tab order. Override:
+`p:2@[.input-shell&]`. Compose `input-shell--grid@md` with
+`input-affix--block-start@!sm input-affix--inline-start@sm`.
 
-Put `field-error` directly in `.field`, after its source: a direct control or a
-direct `input-shell`, `floating-label` or `field-row` containing a direct control.
-`:user-invalid` or `aria-invalid` reveals it; the direct wrapper may declare ARIA.
-Nested fields, deeper descendants and affix inputs are independent. Supply
-validation and `aria-describedby`; hidden errors reserve space. `vis:hidden`
-suppresses automatic errors; other structures need explicit visibility.
+`field-error` follows a direct control or input-shell/floating-label/field-row
+with a direct control. `:user-invalid`/`aria-invalid` (also on direct wrapper)
+reveals it. Nested/deeper/affix controls are independent. Supply validation/
+aria-describedby; hidden errors reserve space, `vis:hidden` suppresses automation.
+Other structures need explicit visibility.
 
-`select select--customizable` enhances supported single-row pickers outside
-forced colors; `multiple`/`size` remain native. Popup height is capped at 20rem
-and the available anchor area minus 1rem. Give it a label and option values.
-Optional `button > selectedcontent` truncates; verify native reset or omit it.
-
-For sibling checkbox SVG marks, put `data-css-peer` on the actual input and
-`aria-hidden="true"` on the marks. The `checkbox-indicator` and
-`checkbox-indicator-mixed` shortcuts read that input's state.
+`select select--customizable`: supported single-row picker, outside forced colors;
+multiple/size stay native. Popup cap: 20rem/anchor area minus 1rem.
+Optional `button > selectedcontent` truncates; verify reset. Sibling SVG marks:
+input: `data-css-peer`; marks: `aria-hidden="true"`; `checkbox-indicator`/
+`checkbox-indicator-mixed` reads input.
 
 #### Disclosure, overlays, and motion
 
-- `overlay-content`: flex column, `gap:4 p:4`, scaled by `--spacing`.
-  Native outer: `popover-content p:0 gap:0`; inner: `overlay-content`.
-  Padded Viewport inner: `overlay-content p:0`; retain width deduction/scrolling
-  and current/previous layout. Visibility, surface, positioning and focus stay local.
-- `overlay-bounds` supplies viewport and scroll limits, without collision
-  avoidance or focus management. Popover placement modifiers try the requested
-  side, a flip, then `span-all`; the final fallback may overlap the trigger.
-- `dropdown-panel` uses exactly one mode: `dropdown-panel--popover` for native
-  `popover` with fixed position/reset insets and margin, or
-  `dropdown-panel--floating` for `hidden` with no position. Supply placement
-  and runtime behavior. These modifiers do not apply to `dropdown-content`;
-  match `.dropdown-panel` specificity when overriding.
-  Panels/content use a spacing-step-32 minimum inline size, capped by viewport
-  width minus 2rem (128px by default when space permits).
-- Modal padding is `p:4 p:8@sm`, with matching sticky-footer offsets. Supply
-  background colors and wrapping actions. All footer geometry follows spacing;
-  direct padding overrides require matching footer changes. In Sheet, clear
-  footer insets, margins and block-end padding at base and sm for a static footer.
-- `sheet` includes `sheet-motion`, also usable alone for `[open]` transitions
-  without layout. Keep native dialog state; opacity does not hide accessible
-  content. `sheet sheet--safe-area` adds four physical safe-area paddings of
-  at least 2rem without changing logical placement.
-- Put `collapse-marker-reset` / `collapse-chevron` on direct `summary`
-  children. The chevron reads its own details. `collapse-motion` animates native
-  details when supported and motion-safe; do not combine it with
-  `collapse` / `collapse-folds`.
-- `icon-crossfade` supplies motion-safe opacity/filter/scale transitions.
-  Supply size, stacking, states, and labels; hide decorative icons and gate
-  scale poses with `@motion-safe`.
+- `overlay-content`: flex column, scaled `gap:4 p:4`. Native outer:
+  `popover-content p:0 gap:0`; inner: `overlay-content`. Padded Viewport inner:
+  `overlay-content p:0`; retain width deduction/scrolling/current/previous layout.
+- `overlay-bounds`: viewport/scroll limits. Supply positioning/collision/focus.
+  Popover tries requested side, flip, span-all; last fallback may overlap trigger.
+- `dropdown-panel--popover`: native popover/fixed/reset insets and margin;
+  `dropdown-panel--floating`: hidden/no position. Choose one on dropdown-panel;
+  neither modifies dropdown-content. Overrides match root specificity.
+  Panel/content min inline size: spacing 32 (default 128px), capped at viewport minus 2rem.
+- Modal: scaled `p:4 p:8@sm`/sticky-footer offsets. Padding changes require footer
+  changes. Static Sheet footer: clear insets/margins/block-end padding at base/sm.
+- `sheet` includes `sheet-motion`; standalone motion only adds open transitions.
+  Retain native dialog state; opacity does not hide accessible content.
+  `sheet sheet--safe-area`: four physical paddings ≥2rem, same logical placement.
+- Direct summary: `collapse-marker-reset`/`collapse-chevron`; chevron reads own details.
+  Motion-safe `collapse-motion` animates native details; exclude collapse/collapse-folds.
+- `icon-crossfade`: motion-safe opacity/filter/scale. Supply size/stacking/state/labels;
+  hide decoration, gate scale poses with `@motion-safe`.
 
-Timings: checkbox fade 100ms, no delay; swap fade 150ms, rotate/scale 300ms;
-filter fade 150ms, skipped on focus. All respect reduced motion; Swap also removes
-rotate/scale poses. Active/motion conditions compose independently. Keep the
-native input before direct faces: checked shows on; indeterminate shows mixed
-even with active. Nested swaps reset their state.
+Checkbox fade: 100ms/no delay; swap: 150ms fade, 300ms rotate/scale;
+filter: 150ms fade, skipped on focus. Reduced motion clears motion and Swap poses.
+Active/motion conditions compose. Input precedes direct faces: checked shows on,
+indeterminate shows mixed even when active. Nested swaps reset.
 
 #### Navigation and content groups
 
-| Shortcut | Usage |
+| Shortcut | Contract |
 | --- | --- |
-| `stat-group` | Preserves metric widths and scrolls when bounded. Add a name, `tabindex="0"`, and `focus-ring` for keyboard access. |
-| `toolbar` | Horizontal scrolling, nonshrinking `toolbar-group`. `toolbar--vertical` stacks groups and rotates direct separators; groups stay horizontal, nested toolbars independent. Supply colors and toolbar keyboard behavior or named native groups; reveal clipped focus. |
-| `choice-marker` | In-flow icon slot visible under a direct `aria-current="true"` parent. Supply icon, `aria-hidden="true"`, state, and colors. `menu-indicator` is a separate positioned marker. |
-| `avatar-image` | Fills/crops over fallback; set `data-avatar-hidden` on load/error. `avatar-group--ring` adds direct outer rings, colored with `shadow-outline-color:neutral-100@[&_>_.avatar]`; borders remain. Label count avatars. |
-| `progress` | Root `rd:*` controls the native track/fill and a direct `progress-indicator`; the default is a pill, while `rd:0` squares all parts. |
-| `breadcrumb-item` | The separator appears only before a later non-`[hidden]` sibling item; the last visible item has none. |
-| `skeleton` | Default radius is `rd:1x` regardless of siblings; set an explicit root radius to override it. |
-| `calendar-*` | Month geometry only. Use native tables; applications supply state, locale, ARIA, and colors. |
-| `divider--block` | Restores native `hr` auto height; opt into wrapping for long labels. |
-| `hero` | Bounds its grid and wraps long content; bound actions and wrap media rows. |
-| `dock` | Grows above its safe-area minimum when labels wrap; reserve its actual height in page content. |
+| `stat-group` | Bounded scroll, metric widths; name, `tabindex="0"`, `focus-ring`. |
+| `toolbar` | Horizontal scroll/nonshrinking groups. `toolbar--vertical` stacks groups/rotates direct separators; groups stay horizontal, nested toolbars independent. Supply keyboard behavior or named native groups; reveal focus. |
+| `choice-marker` | Direct aria-current=true in-flow icon; supply icon/ARIA; menu-indicator is positioned. |
+| `avatar-image` | Crops over fallback; data-avatar-hidden on load/error. `avatar-group--ring`: direct rings via `shadow-outline-color:neutral-100@[&_>_.avatar]`, borders retained. Label counts. |
+| `progress` | Root `rd:*` shapes native track/fill/direct progress-indicator; pill default, `rd:0` squares all. |
+| `breadcrumb-item` | Separator before later non-hidden sibling; last visible has none. |
+| `skeleton` | `rd:1x` regardless of siblings; root radius overrides. |
+| `calendar-*` | Native table/month geometry; local state/locale/ARIA. |
+| `divider--block` | hr auto height; opt into wrapping. |
+| `hero` | Bounded grid/wrapping; bound actions/wrap media. |
+| `dock` | Wrapping grows safe-area minimum; reserve actual height. |
 
-For disclosure lists, use
-`tree > tree-item > tree-disclosure > tree-summary + tree-branch` as
-`ul > li > details > summary + ul`, with `role="list"`. Add a right-pointing
-`tree-chevron`, `tree-icon`, and `tree-label`; leaves use `tree-row` with
-`tree-spacer`. Supply border colors. Names wrap and chevrons mirror in RTL.
+Disclosure tree: `tree > tree-item > tree-disclosure > tree-summary + tree-branch`
+as `ul > li > details > summary + ul`, `role="list"`. Add right-pointing
+`tree-chevron`, `tree-icon`, `tree-label`; leaves use `tree-row tree-spacer`.
+Supply border colors; names wrap, chevrons mirror in RTL.
 
 ### Site frame
 
-`frame` arranges `frame-side` / `frame-main`; `--frame-offset` defaults to
-`0px`. `site` aligns full-page sections and can compose with hero/navbar/footer.
+`frame`: frame-side/frame-main, `--frame-offset:0px`. Site composes with hero/navbar/footer.
+`site > site-main`: 100svh minimum; direct main fills remainder.
+`site-section > site-content`: aligned rules/content; unpadded wrapper, padded children;
+color pseudo-element borders. Spacing units: site-intro min height 48/gap 5/padding
+6→12@md; site-rule min height 3/bottom border, decorative. `site-grid > site-cell`:
+one column, utility-selected columns, gapless/unspanned shared lines.
+Inherited defaults: `--site-content-width:80rem`,
+`--site-gutter:clamp(1rem, calc(18.75vw - 6rem), 3rem)`, ≤25% per edge.
+In section/content: first grid omits top rule, last overlaps bottom 1px;
+standalone keeps top rule. Supply palette/typography/wrapping.
 
-| Shortcut | Layout contract |
-| --- | --- |
-| `site > site-main` | Minimum site height is `100svh`; direct main fills remaining space. |
-| `site-section > site-content` | Aligned content and page rules. Leave content wrapper unpadded; pad its children. Color `::before`/`::after` borders explicitly. |
-| `site-intro` | Minimum height 48, gap 5, padding 6 → 12 at `md`, in spacing units. |
-| `site-rule` | Empty band with minimum height 3 and bottom border; hide decorative bands from accessibility. |
-| `site-grid > site-cell` | One column by default; utilities choose columns. Keep cells gapless and unspanned for shared lines. |
+## Background patterns
 
-Inherited `--site-content-width` defaults to `80rem`; `--site-gutter` defaults
-to `clamp(1rem, calc(18.75vw - 6rem), 3rem)`, capped at 25% per edge. In a
-section/content pair, a first grid omits its top rule and a last grid overlaps
-the bottom by 1px. Standalone grids retain their top rule. Supply palette,
-typography, and text wrapping.
+Source-only, absent from 0.6.6. Enable standard,official for HTML. Physical px
+ignores RTL/writing-mode/font/scaling. P/N: final primary/second ink with alpha:
+
+```text
+P = var(--bg-pattern-primary-color,currentColor)
+N = var(--bg-pattern-neutral-color,var(--bg-pattern-primary-color,currentColor))
+```
+
+| Complete class | Geometry | Image size |
+| --- | --- | --- |
+| `bg-pattern-checkerboard` | Conic P/transparent quarters | `64px 64px` |
+| `bg-pattern-checkerboard-grid` | Two 1px P lines at 50%–calc(50% + 1px) over N checkerboard | `32px 32px,32px 32px,64px 64px` |
+| `bg-pattern-crosshatch-art` | 22.5/67.5/112.5/157.5deg; P 2–3px each 8px | Unset |
+| `bg-pattern-diagonal-stripes` | 45deg; transparent 2px, P 2px | Unset |
+| `bg-pattern-dense-hatch` | 135deg; P 1px each 5px | Unset |
+| `bg-pattern-diagonal` | 45deg; P 1px each 12px | Unset |
+| `bg-pattern-dot-grid` | Centre P core 1px, transparent at 1.5px | `16px 16px` |
+| `bg-pattern-fine-grain` | P 25%/25%, N 75%/75%; core .75px, transparent at 1.2px | `6px 6px,6px 6px` |
+| `bg-pattern-graph-paper` | Two 1px P lines at 50%–calc(50% + 1px) | `20px 20px` |
+| `bg-pattern-line-grid` | P horizontal 12–13px each 24px | `100% 24px` |
+| `bg-pattern-sparse-grain` | P 28%/24%: core 1px/edge 1.5px; N 72%/68%: .85px/1.3px | `72px 72px,96px 96px` |
+| `bg-pattern-reverse-diagonal` | -45deg; P 1px each 12px | Unset |
+
+Only image/listed size emit. Surface/text/layout/state are local; no shorthand/
+mask/pseudo-element/position/isolation/DOM/root defaults/@property/cached ink.
+No base bg-pattern, bg-pattern--*/bg-pattern:* or old-prefix aliases.
+N is only used by checkerboard-grid/fine-grain/sparse-grain. No mixing/implicit roles:
+
+```html
+<section class="bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-700 $bg-pattern-neutral-color:$color-neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6">Content</section>
+```
+
+On-demand tracks roles; preflight:false needs variables. Inputs inherit:
+child P retains inherited N; reset N to `var(--bg-pattern-primary-color,currentColor)`
+to follow P. Missing/guaranteed-invalid inputs use fallbacks; non-colors/empty tokens
+invalidate image. Transparent is valid: cleared P can leave N. `bg-image:none` hides all.
+
+`bg-size:[24px_24px]` changes tiles, not stroke/radius; graph-paper stays centred.
+Checkerboard-grid keeps its checkerboard; line-grid keeps its 24px period.
+Repeating-gradient periods remain internal. Image/size are separate: none retains size.
+Reset image-only switches: `bg-pattern-graph-paper bg-pattern-diagonal@md bg-size:auto@md`;
+disable: `bg-image:none@md bg-size:auto@md`. Default md: 1024px; restore below md.
+Revert-layer may reveal shortcut. One pattern per state: cn retains names; no layer
+composition/string-order winner. Equal specificity: ordinary utility wins; important
+beats ordinary; both important: utility wins without layers, shortcut with layers.
+[Migration](upgrading.md#background-patterns): Aster paints/phases.
 
 ## Icons
 
-Default entry includes Icons. `@presets "icons";` enables offline `brands`
-(Boxicons Brands), `lucide`, `carbon`, `flagpack` and `crypto`; other collections
-require `presetIcons({ collections })` data.
-
-`icon:<collection>-<icon-name>[?mask|?bg|?auto]`: Brands/Lucide/Carbon use
-text-color masks; Flagpack/crypto use colored backgrounds. Examples:
-`icon:brands-github`, ISO flag `icon:flagpack-jp`, ticker `icon:crypto-0xbtc`.
-
-Case-insensitive kebab/camel names work: `icon:lucide-bar-chart-3` equals
-`icon:lucide-barChart3`; partial `icon:lucide-bar-chart3` emits nothing.
-CSS functions use raw names: `background-image: icon("lucide-sun");`.
+`@presets "icons";`: bundled brands (Boxicons Brands), lucide, carbon, flagpack,
+crypto; others need `presetIcons({ collections })`.
+`icon:<collection>-<icon-name>[?mask|?bg|?auto]`: Brands/Lucide/Carbon text-color masks,
+Flagpack/crypto colored backgrounds. E.g. `icon:brands-github`,
+`icon:flagpack-jp` (ISO), `icon:crypto-0xbtc` (ticker).
+Case-insensitive names: `icon:lucide-bar-chart-3` = `icon:lucide-barChart3`;
+partial `icon:lucide-bar-chart3` fails. CSS: `background-image: icon("lucide-sun");`.
 
 ## Code mockups
 
-`mockup-code > mockup-code-header + mockup-code-body`: header wraps
-`mockup-code-title` / `mockup-code-language` and actions; body scrolls in LTR.
-Direct `pre > code` rows reserve a 3ch `data-prefix` gutter, including empty
-prefixes; direct `pre` under `mockup-code` also works.
-Give body a name and `role="region" tabindex="0"`; keep focus, colors, unique
-IDs and working wrapping actions (e.g. copy).
+`mockup-code > mockup-code-header + mockup-code-body`: wrapped mockup-code-title/
+mockup-code-language/actions,
+LTR scrolling body. Direct pre/code reserves 3ch data-prefix (even empty); direct
+pre also works. Name body, `role="region" tabindex="0"`; preserve focus/colors/
+unique IDs/wrapping actions.
 
 ## Long-form prose
 
-| Shortcut | Presentation |
-| --- | --- |
-| `prose` | Centred 65ch, zero-specificity headings/paragraphs/links/quotes/rules/lists/code/figures/media/captions/tables; heading leading 1.4. |
-| `prose-hans` / `prose-hant` | Independent SC/TC fonts, glyphs, spacing, punctuation, strict breaking, justification, ruby, 36em measure. Set matching `lang`; no text conversion. |
-
-All use `overflow-wrap:anywhere`; consumers supply colors. Utilities override,
-e.g. `font-size:3x@_h1`. Vertical Chinese: `writing-mode:vertical-rl` inside a
-horizontal scroll container; code remains horizontal with physical margins;
-upright digits use `text-combine-upright:all`.
-
-Conditions work (`prose@hover`, `prose@dark`, `prose-hans@md`); pseudo-element
-scopes emit nothing. `data-teacss-article-exclude` blocks descendant prose UI
-styles; descendants cannot reopen the scope, but root font inheritance remains.
-No `not-prose`, size, color or invert variants.
+`prose`: centred 65ch; zero-specificity heading/paragraph/link/quote/rule/list/code/
+figure/media/caption/table styles; heading leading 1.4. `prose-hans`/`prose-hant`:
+SC/TC fonts/glyphs/spacing/punctuation, strict breaking/justification/ruby,
+36em; matching lang, no conversion. All: overflow-wrap:anywhere, local colors.
+Utilities override (`font-size:3x@_h1`). Vertical Chinese: writing-mode:vertical-rl
+in horizontal scroll; code remains horizontal/physical margins; upright digits:
+text-combine-upright:all. Conditions work (`prose@hover`, `prose@dark`, `prose-hans@md`);
+pseudo-element scopes emit nothing. data-teacss-article-exclude blocks descendant
+prose UI; descendants cannot reopen it, root fonts inherit. No not-prose/size/color/invert.

@@ -51,10 +51,191 @@ async function keyboardTo(page, id) {
 }
 const state = (page, id) => page.evaluate((id) => window.focusState(id), id);
 
+async function checkPatternPixels(page, fixture, result, check, label) {
+  for (const name of fixture.patterns) {
+    const actual = await page.locator(`[data-pattern="${name}"]`).screenshot();
+    const reference = await page.locator(`[data-reference="${name}"]`).screenshot();
+    // Decode with the browser rather than adding an image-processing dependency.
+    // References share the engine/DPR and exact physical box dimensions. A two
+    // channel-level tolerance only permits rounding, never shifted geometry.
+    const pixels = await page.evaluate(
+      async ({ actual, reference }) => {
+        const decode = async (png) => {
+          const image = new Image();
+          image.src = `data:image/png;base64,${png}`;
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const context = canvas.getContext("2d");
+          context.drawImage(image, 0, 0);
+          return { width: image.width, height: image.height, data: context.getImageData(0, 0, image.width, image.height).data };
+        };
+        const a = await decode(actual);
+        const b = await decode(reference);
+        let maxDelta = 0;
+        let changedPixels = 0;
+        for (let index = 0; index < a.data.length; index += 4) {
+          const delta = Math.max(...[0, 1, 2, 3].map((channel) => Math.abs(a.data[index + channel] - b.data[index + channel])));
+          maxDelta = Math.max(maxDelta, delta);
+          if (delta > 2) changedPixels++;
+        }
+        return { width: a.width, height: a.height, sameSize: a.width === b.width && a.height === b.height, maxDelta, changedPixels };
+      },
+      { actual: actual.toString("base64"), reference: reference.toString("base64") },
+    );
+    check(`${label}/${name}: rendered geometry matches independent CSS`, pixels.sameSize && pixels.changedPixels === 0, pixels);
+    result.patternPixels.push({ label, name, ...pixels });
+  }
+}
+
+async function checkPatternEdges(page, result, check, label) {
+  for (const [name, tile, vertical] of [
+    ["graph-paper", 20, true],
+    ["graph-paper", 24, true],
+    ["checkerboard-grid", 32, true],
+    ["line-grid", 24, false],
+  ]) {
+    await page.evaluate(
+      ({ name, tile }) => {
+        const sample = document.createElement("div");
+        sample.id = "pattern-edge-probe";
+        sample.className = `bg-pattern-${name}`;
+        sample.style.cssText = `box-sizing:content-box;width:${tile * 2}px;height:${tile * 2}px;border:2px solid rgb(224,224,224);background-color:white;--bg-pattern-primary-color:black;--bg-pattern-neutral-color:transparent`;
+        if (name === "graph-paper") sample.style.backgroundSize = `${tile}px ${tile}px`;
+        document.body.append(sample);
+      },
+      { name, tile },
+    );
+    try {
+      const png = await page.locator("#pattern-edge-probe").screenshot();
+      const pixels = await page.evaluate(
+        async ({ png, tile, vertical }) => {
+          const image = new Image();
+          image.src = `data:image/png;base64,${png}`;
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = image.width;
+          canvas.height = image.height;
+          const context = canvas.getContext("2d");
+          context.drawImage(image, 0, 0);
+          const rgb = (x, y) => [...context.getImageData(x, y, 1, 1).data].slice(0, 3);
+          return {
+            border: rgb(0, 0),
+            inset: [rgb(2, 5), rgb(tile * 2 + 1, 5), rgb(5, 2), rgb(5, tile * 2 + 1)],
+            horizontal: [rgb(5, tile / 2 + 2), rgb(5, tile / 2 + 3)],
+            vertical: vertical ? [rgb(tile / 2 + 2, 5), rgb(tile / 2 + 3, 5)] : [],
+          };
+        },
+        { png: png.toString("base64"), tile, vertical },
+      );
+      // Match the existing pixel comparison's two-channel rounding tolerance.
+      // Adjacent samples still require a full white pixel after the 1px ink.
+      const is = (rgb, expected) => rgb.every((channel) => Math.abs(channel - expected) <= 2);
+      check(`${label}/${name}/${tile}px: frame and inset stay clear of grid ink`, is(pixels.border, 224) && pixels.inset.every((rgb) => is(rgb, 255)), pixels);
+      check(`${label}/${name}/${tile}px: centered strokes stay exactly 1px`, is(pixels.horizontal[0], 0) && is(pixels.horizontal[1], 255) && (!vertical || (is(pixels.vertical[0], 0) && is(pixels.vertical[1], 255))), pixels);
+      result.patternEdges.push({ label, name, tile, ...pixels });
+    } finally {
+      await page.locator("#pattern-edge-probe").evaluate((node) => node.remove());
+    }
+  }
+}
+
+async function checkBackgroundPatterns(browser, page, fixture, result, check) {
+  result.patternPixels = [];
+  result.patternEdges = [];
+  result.patternRoutes = [];
+  check("complete pattern fixture manifest", fixture.patterns.length === 12 && new Set(fixture.patterns).size === 12 && fixture.routes.length === 12);
+  for (const route of fixture.routes) {
+    context = `${result.name} background-pattern ${route}`;
+    await page.setViewportSize({ width: 1023, height: 900 });
+    await page.goto(new URL(route, fixture.url).href);
+    await page.waitForFunction(() => typeof window.checkPatterns === "function");
+    for (const width of [1023, 1024, 1023]) {
+      await page.setViewportSize({ width, height: 900 });
+      const value = await page.evaluate(() => window.checkPatterns());
+      assertBrowserReport(value, `${context}/${width}`);
+      result.assertions += value.count;
+    }
+    await checkPatternPixels(page, fixture, result, check, `dpr1 ${route}`);
+    await checkPatternEdges(page, result, check, route);
+    const light = await page.locator("#role-paints").evaluate((node) => getComputedStyle(node).backgroundImage);
+    await page.evaluate(() => document.documentElement.setAttribute("data-css-appearance", "dark"));
+    const darkChecks = await page.evaluate(() => window.checkPatterns());
+    assertBrowserReport(darkChecks, `${context}/dark`);
+    result.assertions += darkChecks.count;
+    const dark = await page.locator("#role-paints").evaluate((node) => getComputedStyle(node).backgroundImage);
+    check("runtime appearance updates local role paints", light !== dark, { light, dark });
+    await page.evaluate(() => document.documentElement.removeAttribute("data-css-appearance"));
+    await page.locator("#host-link").click();
+    await page.locator("#host-button").click();
+    check("pattern preserves real pointer targets", await page.evaluate(() => ["host-link", "host-button"].every((id) => document.getElementById(id).dataset.clicked === "true")));
+    await page.locator("#select-text").dblclick();
+    const selectedText = await page.evaluate(() => getSelection().toString().trim());
+    check("pattern preserves text selection", selectedText === "Selectable", selectedText);
+    await page.locator("#before-host").focus();
+    for (const id of ["host-link", "host-button", "after-host"]) {
+      await page.keyboard.press("Tab");
+      check(`native Tab reaches ${id}`, await page.evaluate((id) => document.activeElement === document.getElementById(id), id));
+    }
+    await page.emulateMedia({ forcedColors: "active" });
+    const forced = await page.evaluate(() => matchMedia("(forced-colors:active)").matches);
+    await page.locator("#before-host").focus();
+    await page.keyboard.press("Tab");
+    const focus = await page.locator("#host-link").evaluate((node) => ({
+      focused: node === document.activeElement,
+      outline: getComputedStyle(node).outlineStyle,
+      width: getComputedStyle(node).outlineWidth,
+      visible: node.getBoundingClientRect().width > 0,
+      adjust: getComputedStyle(node).getPropertyValue("forced-color-adjust"),
+      supportsAdjust: CSS.supports("forced-color-adjust", "auto"),
+    }));
+    check("forced colors keeps native focus and does not force decorative paints", focus.focused && focus.visible && focus.outline !== "none" && Number.parseFloat(focus.width) > 0 && (focus.supportsAdjust ? focus.adjust === "auto" : focus.adjust === ""), focus);
+    result.patternRoutes.push({ route, widths: [1023, 1024, 1023], forcedColors: forced ? "active and restored" : "not emulated by engine", forcedColorAdjust: focus.supportsAdjust ? focus.adjust : "unsupported by engine" });
+    await page.emulateMedia({ forcedColors: "none" });
+    result.routes.push(`background-pattern ${route}`);
+  }
+  // Fixed geometry is independent of logical flow and TeaCSS spacing scale.
+  await page.goto(new URL(fixture.routes[0], fixture.url).href);
+  for (const sample of [
+    { width: 320, direction: "rtl", flow: "horizontal-tb", font: 32, scaling: 0.5 },
+    { width: 768, direction: "ltr", flow: "vertical-rl", font: 16, scaling: 1 },
+    { width: 1280, direction: "rtl", flow: "vertical-lr", font: 32, scaling: 0.5 },
+  ]) {
+    context = `${result.name} background-pattern fixed geometry ${JSON.stringify(sample)}`;
+    await page.setViewportSize({ width: sample.width, height: 900 });
+    await page.evaluate(({ direction, flow, font, scaling }) => {
+      document.documentElement.style.fontSize = `${font}px`;
+      document.documentElement.style.setProperty("--scaling", String(scaling));
+      for (const swatch of document.querySelectorAll(".swatch")) {
+        swatch.dir = direction;
+        swatch.style.writingMode = flow;
+      }
+    }, sample);
+    const value = await page.evaluate(() => window.checkPatterns());
+    assertBrowserReport(value, context);
+    result.assertions += value.count;
+    await checkPatternPixels(page, fixture, result, check, `flow ${JSON.stringify(sample)}`);
+  }
+  const retina = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+  try {
+    context = `${result.name} background-pattern DPR 2`;
+    await retina.goto(new URL(fixture.routes[0], fixture.url).href);
+    const value = await retina.evaluate(() => window.checkPatterns());
+    assertBrowserReport(value, context);
+    result.assertions += value.count;
+    await checkPatternPixels(retina, fixture, result, check, "dpr2");
+    await retina.locator("#geometry").screenshot({ path: join(output, `${result.name}-background-patterns.png`) });
+  } finally {
+    await retina.close();
+  }
+}
+
 try {
   const fragments = await fixture("fragments");
   const popover = await fixture("popover");
   const tabs = await fixture("tabs");
+  const backgroundPatterns = await fixture("background-pattern");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
     const browser = await engine.launch({ headless: true });
@@ -344,6 +525,7 @@ try {
         }
         result.routes.push(`tabs ${route}`);
       }
+      await checkBackgroundPatterns(browser, page, backgroundPatterns, result, check);
       check("no fixture page errors", errors.length === 0, errors);
       console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed; forced colors: ${result.forcedColors}`);
     } finally {
