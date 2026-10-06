@@ -32,7 +32,7 @@ Accepted values are prefix-specific.
 - Import cn/recipe/types from application dependency @teacss/classes. Base:
   defaults; caller/compound: className. Astro/React own independent recipes/DOM/controllers;
   reuse Official CSS/Standard rules. No shared recipe.
-- Background patterns are source-only until next release; see Presets.
+- Background patterns require 0.6.7+; see Presets.
 
 Diagnose with `unmatched: "error"` or `--unmatched error`: known/near-known prefixes,
 unrelated classes ignored. cn does not validate CSS.
@@ -41,7 +41,7 @@ unrelated classes ignored. cn does not validate CSS.
 
 | Task | Reference |
 | --- | --- |
-| Upgrade 0.6.6/commons/next-release patterns | [Upgrade](references/upgrading.md) |
+| Upgrade 0.6.7/commons/patterns | [Upgrade](references/upgrading.md) |
 | Install/entry/root palettes/scaling | [Setup](references/setup.md) |
 | Tokens/scanning/groups/shortcuts/helpers | [Syntax](references/syntax.md) |
 | States/responsiveness/relations/language | [Conditions](references/conditions.md) |

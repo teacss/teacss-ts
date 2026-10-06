@@ -1,14 +1,27 @@
-# 从 TeaCSS 0.5.2 升级到 0.6.6
+# 从 TeaCSS 0.5.2 升级到 0.6.7
 
-本指南对照 0.5.2 与 0.6.6 已实现的接口。升级包含不兼容变更，完成后需要重新生成 CSS 和应用产物。
+本指南对照 0.5.2 与 0.6.7 已实现的接口。升级包含不兼容变更，完成后需要重新生成 CSS 和应用产物。
 
-先确认所需包的 `0.6.6` 已发布，再执行版本安装。仓库中的版本号不代表 npm 发布状态；发布前验证应使用同一版本构建的本地包。
+先确认所需包的 `0.6.7` 已发布，再执行版本安装。仓库中的版本号不代表 npm 发布状态；发布前验证应使用同一版本构建的本地包。
 
-## 从 0.6.3 升级到 0.6.6
+## 从 0.6.6 升级到 0.6.7
 
-将使用中的 TeaCSS 包统一到 `0.6.6`，同步替换以下名称，再重新生成 CSS 与应用产物：
+将使用中的 TeaCSS 包统一到 `0.6.7` 并重新生成 CSS。Official 新增 12 项
+`bg-pattern-*` 图案，完整清单、颜色输入和尺寸覆盖见
+[背景图案](../../skills/teacss/references/presets.md#background-patterns)。
+无需基础类或 JavaScript，普通 HTML 启用 `standard,official` 即可使用。
 
-| 0.6.3 | 0.6.6 |
+Aster 迁移保留 16 种 Pattern 与 20 种 Gradient；11 项同名图案和 letter-grid
+复用 Official。checkerboard-grid、graph-paper、letter-grid 的网格线移到周期中央，
+避免初始边线与容器边框重叠。颜色比例、24px letter 尺寸、调用方覆盖及四项本地图案
+保留，具体映射见 [Skill 升级说明](../../skills/teacss/references/upgrading.md#background-patterns)。
+消费者迁移和真实包验收状态见[实施计划](../plans/official-background-patterns.md)。
+
+## 从 0.6.3 升级到 0.6.7
+
+将使用中的 TeaCSS 包统一到 `0.6.7`，同步替换以下名称，再重新生成 CSS 与应用产物：
+
+| 0.6.3 | 0.6.7 |
 | --- | --- |
 | `data-css-scheme` | `data-css-appearance` |
 | `dataset.cssScheme` | `dataset.cssAppearance` |
@@ -40,7 +53,7 @@ ink 提供完整 12 阶明暗表：灰阶表面、浅色模式近黑／深色模
 
 ## 1. 依赖与入口
 
-将使用中的 TeaCSS 包统一到 `0.6.6`，保留现有包管理器和锁文件。宿主工具不必一起升级，除非适配器兼容范围要求。Node.js 仍要求 `>=22.12.0`。
+将使用中的 TeaCSS 包统一到 `0.6.7`，保留现有包管理器和锁文件。宿主工具不必一起升级，除非适配器兼容范围要求。Node.js 仍要求 `>=22.12.0`。
 
 | 包 | 放置位置与用途 |
 | --- | --- |
@@ -52,8 +65,8 @@ ink 提供完整 12 阶明暗表：灰阶表面、浅色模式近黑／深色模
 以已有 Vite 项目为例，在包发布后执行：
 
 ```sh
-npm install --save-dev --save-exact teacss@0.6.6 @teacss/vite@0.6.6
-npm install --save-exact @teacss/classes@0.6.6
+npm install --save-dev --save-exact teacss@0.6.7 @teacss/vite@0.6.7
+npm install --save-exact @teacss/classes@0.6.7
 ```
 
 项目未使用运行时 Classes 时省略第二条。pnpm、Yarn、Bun 使用对应命令。
@@ -64,7 +77,7 @@ npm install --save-exact @teacss/classes@0.6.6
 // 0.5.2
 import { cn, recipe, omitAttributes, type VariantProps } from "teacss";
 
-// 0.6.6
+// 0.6.7
 import { cn, recipe, omitAttributes, type VariantProps } from "@teacss/classes";
 ```
 
@@ -86,7 +99,7 @@ const badge = recipe({
   compoundVariants: [{ active: true, className: "opacity:80" }],
 });
 
-// 0.6.6
+// 0.6.7
 const badge = recipe({
   defaults: "d:inline-flex p:2",
   variants: { active: { true: "font-weight:7x" } },
@@ -101,7 +114,7 @@ const button = recipe({
 button().root({ className: "p:4" });
 ```
 
-| 位置 | 0.6.6 写法 |
+| 位置 | 0.6.7 写法 |
 | --- | --- |
 | recipe 顶层默认样式 | `defaults`；旧 `className` 不再接受。 |
 | 条件样式、初始条件 | `variants`、`defaultVariants` 不变。 |
@@ -147,7 +160,7 @@ Classes 固定使用 Standard + Icons 合并规则，以及 Official 十八个�
 @preset "standard";
 @preset "official";
 
-/* 0.6.6 */
+/* 0.6.7 */
 @presets "standard,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
@@ -172,7 +185,7 @@ Classes 固定使用 Standard + Icons 合并规则，以及 Official 十八个�
 
 ### 同步修改标记和控制代码
 
-| 旧写法 | 0.6.6 写法 |
+| 旧写法 | 0.6.7 写法 |
 | --- | --- |
 | `.dark` / `.light`、`data-css-mode` | html 上的 `data-css-appearance="dark"` / `"light"` |
 | `class="group"` / `class="group/card"` | `data-css-group` / `data-css-group="card"` |
@@ -292,7 +305,7 @@ Standard 不再默认提供 `background`、`foreground`、`border`、`emphasis`�
 
 普通规则必须是顶层 `property:value`，裸名称只用于注册过的 shortcut。
 
-| 0.5.2 | 0.6.6 |
+| 0.5.2 | 0.6.7 |
 | --- | --- |
 | `divide-x`、`divide-y` | `divide-x-width:1`、`divide-y-width:1` |
 | `space-x-reverse`、`space-y-reverse` | `space-x-reverse:on`、`space-y-reverse:on` |
