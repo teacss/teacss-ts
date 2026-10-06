@@ -5,4 +5,4 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
-| [Official background patterns](official-background-patterns.md) | In progress; TeaCSS and Storybook gates passed, Aster isolated migration verified. Released consumer acceptance awaits the separate release flow. |
+| [Official background patterns](official-background-patterns.md) | Completed; TeaCSS 0.6.7 published, Storybook verified, and Aster migrated after real published-package consumer acceptance. |
