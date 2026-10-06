@@ -64,7 +64,7 @@ language contract.
 | Preset      | Purpose                                                     |
 | ----------- | ----------------------------------------------------------- |
 | `standard`  | Core utility vocabulary, theme, conditions, and preflight.  |
-| `official`  | Official structural components such as `card` and `stack-row`. |
+| `official`  | Structural components and decorative background patterns. |
 | `icons`     | Icon utilities backed by bundled or configured collections. |
 
 The recommended starting set includes all three. Remove any the project does not use:
@@ -77,6 +77,13 @@ Official does not enable Standard automatically.
 Official adds structural components; Standard supplies the seven role palettes
 and non-color scales. See [Presets](skills/teacss/references/presets.md)
 for components, imports, and options.
+
+The source catalogue also includes twelve opt-in `bg-pattern-*` classes, such as
+`bg-pattern-graph-paper` and `bg-pattern-dot-grid`. They paint transparent images;
+applications supply the surface and the optional primary/neutral ink colors.
+See [background patterns](skills/teacss/references/presets.md#background-patterns)
+for geometry and overrides. This addition awaits the next package release;
+published 0.6.6 does not include it.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 

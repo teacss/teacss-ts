@@ -106,6 +106,29 @@ statuses, and the snapshot date before running the coverage test.
 
 ## Verify
 
+### Official pattern comparisons and navigation
+
+Official pages use the shared CSF factory, `VariantGrid` and `specimenRow`.
+The background-pattern page at `official-commons--background-pattern` compares
+three grids/checkerboards, six line patterns and three dot/grain patterns.
+Set `{ stacked: false }` explicitly for comparison rows; the helper otherwise
+stacks examples with code. Keep preview dimensions consistent, captions outside
+the texture, complete static classes, and native markup in the shared CodePanel.
+Use the existing theme, primary and neutral globals rather than local controls.
+
+Only the four roots—Concepts, Standard, Official and Icons—start expanded,
+through native manager `sidebar.collapsedRoots: []`. Deeper groups keep native
+defaults. Manual collapse of a non-current root survives globals changes;
+current-story ancestors can reopen automatically. A full manager reload restores
+the four defaults. Do not expand every node or manage expansion with DOM scripts.
+
+After source checks, inspect both `docs:start` and the `docs:build` output:
+homepage/deep link, native keyboard search, manual collapse/globals/reload,
+320/768/1280px in light/dark, copied code and focusable content. For patterns,
+resize 1023→1024→1023px to check restoration and separate image/size overrides.
+
+### Source checks
+
 ```sh
 bun run audit:story-structure
 bun run gen:vocab

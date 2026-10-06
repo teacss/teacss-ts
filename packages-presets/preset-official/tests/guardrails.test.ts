@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { createGenerator, type Preset, type StaticShortcut } from "@teacss/core";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { accessibilityShortcuts } from "../src/commons/accessibility";
+import { backgroundPatternShortcuts } from "../src/commons/background-pattern";
 import { chevronShortcuts } from "../src/commons/chevron";
 import { layoutShortcuts } from "../src/commons/layout";
 import { resetShortcuts } from "../src/commons/reset";
@@ -98,6 +99,20 @@ const COMMON_SHORTCUT_NAMES = [
 ] as const;
 
 const REMOVED_TRIANGLE_SHORTCUTS = ["triangle-up", "triangle-down", "triangle-left", "triangle-right"];
+const BACKGROUND_PATTERN_NAMES = [
+  "bg-pattern-checkerboard",
+  "bg-pattern-checkerboard-grid",
+  "bg-pattern-crosshatch-art",
+  "bg-pattern-diagonal-stripes",
+  "bg-pattern-dense-hatch",
+  "bg-pattern-diagonal",
+  "bg-pattern-dot-grid",
+  "bg-pattern-fine-grain",
+  "bg-pattern-graph-paper",
+  "bg-pattern-line-grid",
+  "bg-pattern-sparse-grain",
+  "bg-pattern-reverse-diagonal",
+];
 const REMOVED_BUTTON_MODIFIERS = ["btn-icon", "btn-toggle", "btn-group", "btn-block", "btn-wide", "btn-circle"];
 
 const COMPONENT_MODIFIER_RENAMES = {
@@ -292,6 +307,22 @@ describe("catalogue boundaries", () => {
 });
 
 describe("commons shortcut ownership", () => {
+  test("background patterns admit only the twelve approved image primitives", () => {
+    const patterns = staticShortcutMap(backgroundPatternShortcuts);
+    expect(Object.keys(patterns)).toEqual(BACKGROUND_PATTERN_NAMES);
+    expect(names.filter((name) => name.startsWith("bg-pattern-"))).toEqual(BACKGROUND_PATTERN_NAMES);
+    const imageOnly = ["bg-pattern-crosshatch-art", "bg-pattern-diagonal-stripes", "bg-pattern-dense-hatch", "bg-pattern-diagonal", "bg-pattern-reverse-diagonal"];
+    for (const [name, body] of Object.entries(patterns)) {
+      const leaves = body.split(/\s+/u);
+      expect(leaves).toHaveLength(imageOnly.includes(name) ? 1 : 2);
+      expect(leaves[0]).toMatch(/^bg-image:\[/u);
+      expect(leaves[0]).toContain("var(--bg-pattern-primary-color,currentColor)");
+      if (!imageOnly.includes(name)) expect(leaves[1]).toMatch(/^bg-size:\[/u);
+    }
+    const story = readFileSync(join(STORIES, "commons/background-pattern.stories.tsx"), "utf8");
+    for (const name of BACKGROUND_PATTERN_NAMES) expect(story).toContain(`className={\`${name} `);
+  });
+
   test("the preset owns commons as internal TypeScript source data", () => {
     expect(shortcutPreset.name).toEqual("@teacss/preset-official");
     const files = readdirSync(join(SRC, "commons"));
@@ -440,7 +471,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(69);
+    expect(stories).toHaveLength(70);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
@@ -455,9 +486,10 @@ describe("catalogue documentation", () => {
     const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);
-    expect(commonFiles).toEqual(["accessibility.ts", "chevron.ts", "content.ts", "control.ts", "index.ts", "layout.ts", "media.ts", "overlay.ts", "reset.ts", "skeleton.ts", "surface.ts", "transition.ts", "typography.ts"]);
+    expect(commonFiles).toEqual(["accessibility.ts", "background-pattern.ts", "chevron.ts", "content.ts", "control.ts", "index.ts", "layout.ts", "media.ts", "overlay.ts", "reset.ts", "skeleton.ts", "surface.ts", "transition.ts", "typography.ts"]);
     expect(commonStoryFiles).toEqual([
       "accessibility.stories.tsx",
+      "background-pattern.stories.tsx",
       "chevron.stories.tsx",
       "content.stories.tsx",
       "control.stories.tsx",
@@ -478,7 +510,7 @@ describe("catalogue documentation", () => {
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
     expect(preview).toMatch(/"official",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
-    expect(titles.filter((title) => title === "official/commons")).toHaveLength(12);
+    expect(titles.filter((title) => title === "official/commons")).toHaveLength(13);
     expect(titles.filter((title) => title === "official/components")).toHaveLength(57);
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });

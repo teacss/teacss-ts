@@ -5,8 +5,8 @@ description: "Write, debug, and upgrade TeaCSS projects: utilities, CSS configur
 
 # TeaCSS
 
-Inspect the installed version, CSS entry, presets and markup. Read only relevant
-references below; accepted values are prefix-specific.
+Inspect installed version, CSS entry, presets and markup; read relevant references.
+Accepted values are prefix-specific.
 
 ## Working rules
 
@@ -14,47 +14,43 @@ references below; accepted values are prefix-specific.
 (property:value | keyword)[!](@condition)*
 ```
 
-- Write `property:value` with suffix conditions: `m-t:-2`, `p:4!@hover@md`.
-  Conditions are ordered AND operations. Bare names require registered shortcuts;
-  Standard supplies none.
-- Default to logical properties for text-flow layout; use physical properties for fixed geometry.
-  Keep `s/e/u/n` fixed to `inline-start/inline-end/block-start/block-end`.
-  Use only supported suffixes; see Standard below.
-- Keep complete tokens scan-visible. Use `@safelist` for dynamic candidates,
-  `[CSS_value]` for arbitrary values and `$name|fallback` for supported variables.
-- Start with `@presets "standard,icons,official"`; remove unused presets explicitly.
-  Customize with `@custom`; there is no `teacss.config.*` or `@theme`.
-  Install `teacss`, its `@teacss/*` adapter and host tool as dev dependencies.
-- **Component colors:** use `primary`, `neutral`, `focused`, `success`, `warning`,
-  `failure` or `general` with a step, e.g. `bg-color:primary-200`. Avoid
-  background/hover/foreground aliases, component color tokens and fixed colors.
-  Select palettes centrally with root `data-css-<role>`; Official owns structure.
-- Set `data-css-appearance` and the seven role selections only on `<html>`; descendants inherit.
-  Use `data-css-group` and `data-css-peer` for relation context.
-  Use `d:none!@!lang-zh` for translations. Language conditions match complete root
-  `<html lang>` tags ignoring ASCII case; local `lang` only describes text language.
-- Import `cn`, `recipe` and types from application dependency `@teacss/classes`.
-  Recipe base styles use `defaults`; callers and compounds retain `className`.
-- Reuse CSS through Official shortcuts and Standard rules. Astro and React own
-  independent recipes, variants, DOM and controllers; TeaCSS supplies no common recipe.
+- Use `property:value`, suffix conditions: `m-t:-2`, `p:4!@hover@md`.
+  Conditions are ordered AND. Bare names require registered shortcuts; Standard has none.
+- Text-flow layout uses logical properties, fixed geometry physical ones.
+  Supported `s/e/u/n` mean inline-start/inline-end/block-start/block-end; see Standard.
+- Keep complete tokens scan-visible. Dynamic candidates: `@safelist`;
+  arbitrary values: `[CSS_value]`; supported variables: `$name|fallback`.
+- Start with `@presets "standard,icons,official"`; remove unused presets.
+  Customize: `@custom`, never teacss.config.* or @theme. teacss/adapters/host tool are dev dependencies.
+- Component colors: primary/neutral/focused/success/warning/failure/general plus
+  step (`bg-color:primary-200`); avoid component tokens, fixed colors and
+  background/hover/foreground aliases. Root `data-css-<role>` selects palettes;
+  Official supplies structure.
+- Appearance/seven roles belong on html and inherit. Relations: data-css-group/peer.
+  `d:none!@!lang-zh` handles translations. Language conditions match complete root
+  html lang tags, ASCII case-insensitive; local lang only describes content.
+- Import cn/recipe/types from application dependency @teacss/classes. Base:
+  defaults; caller/compound: className. Astro/React own independent recipes/DOM/controllers;
+  reuse Official CSS/Standard rules. No shared recipe.
+- Background patterns are source-only until next release; see Presets.
 
-Debug emitted CSS with `unmatched: "error"` or CLI `--unmatched error` for
-known/near-known prefixes; unrelated classes are ignored. `cn` does not validate CSS.
+Diagnose with `unmatched: "error"` or `--unmatched error`: known/near-known prefixes,
+unrelated classes ignored. cn does not validate CSS.
 
 ## Read by task
 
 | Task | Reference |
 | --- | --- |
-| Upgrade to 0.6.6, numbered typography or opt-in commons | [Upgrade checklist](references/upgrading.md) |
-| Install, CSS entry, global palette selection and scaling | [Setup](references/setup.md) |
-| Token grammar, scanning, grouping, shortcuts, CSS helpers | [Syntax](references/syntax.md) |
-| States, responsive behavior, DOM context, root language | [Conditions](references/conditions.md) |
-| Directions, color roles, scales, preflight, Tailwind translation | [Standard](references/standard.md) |
-| Exact prefix or accepted value | Search the [property index](references/properties/index.md), then read its page |
-| Gradients, filters, shadows, transforms, animation, SVG | [Composition](references/composition.md) |
-| `cn`, `recipe`, variants, types, extension | [Classes](references/classes.md) |
-| Official structures, text/heading scales, icons, prose | [Presets](references/presets.md) |
-| Vite, Astro, Rsbuild, Bun, PostCSS, Next.js, CLI | [Integrations](references/integrations.md) |
-| Diagnostics, editor, inspector | [Tooling](references/tooling.md) |
-| Build a recipe library, rule, or adapter | [Integration authors](references/integration-authors.md) |
-| Choose styling and compose a component | [Design](references/design.md), then relevant [patterns](references/patterns.md) |
+| Upgrade 0.6.6/commons/next-release patterns | [Upgrade](references/upgrading.md) |
+| Install/entry/root palettes/scaling | [Setup](references/setup.md) |
+| Tokens/scanning/groups/shortcuts/helpers | [Syntax](references/syntax.md) |
+| States/responsiveness/relations/language | [Conditions](references/conditions.md) |
+| Directions/roles/scales/preflight/Tailwind | [Standard](references/standard.md) |
+| Exact prefix/value | [Property index](references/properties/index.md), then its page |
+| Gradients/filters/shadows/transforms/motion/SVG | [Composition](references/composition.md) |
+| cn/recipe/variants/extension | [Classes](references/classes.md) |
+| Official/patterns/typography/icons/prose | [Presets](references/presets.md) |
+| Vite/Astro/Rsbuild/Bun/PostCSS/Next.js/CLI | [Integrations](references/integrations.md) |
+| Diagnostics/editor/inspector | [Tooling](references/tooling.md) |
+| Recipe library/rule/adapter authors | [Integration authors](references/integration-authors.md) |
+| Styling/components | [Design](references/design.md), [patterns](references/patterns.md) |

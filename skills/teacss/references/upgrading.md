@@ -9,13 +9,12 @@ Confirm package publication; require Node.js 22.12.0+.
 | `data-css-scheme` | `data-css-appearance` |
 | `dataset.cssScheme` | `dataset.cssAppearance` |
 
-Update html, SSR, controllers, selectors and tests; rebuild. No built-in alias.
-Attribute values, html scope, priority, mode APIs/conditions and CSS
-`color-scheme`/`appearance` stay unchanged.
+Update html/SSR/controllers/selectors/tests; rebuild. No alias. Values/html scope/
+priority/mode APIs/conditions/CSS color-scheme and appearance stay unchanged.
 
-Defaults change to primary=ink, neutral=gray; see [steps](standard.md#choosing-a-step).
-To retain gray/sage, register `@primary "gray"; @neutral "sage";` and select
-`data-css-primary="gray" data-css-neutral="sage"` on html. Lists never change defaults.
+Defaults: primary=ink, neutral=gray; see [steps](standard.md#choosing-a-step).
+Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
+`data-css-primary="gray" data-css-neutral="sage"` on html. Lists do not change defaults.
 
 ## Earlier versions
 
@@ -39,26 +38,54 @@ Details: [setup](setup.md), [Classes](classes.md), [syntax](syntax.md).
 | Icons processor `meta.icon` | `meta.name` |
 | Standard constants `multiplerKeywords` | `multiplierKeywords` |
 
-No compatibility aliases. Keep `import type { TeacssGenerator }`; replace
-subclassing with wrappers, remove constructor/`instanceof` uses and await creation.
+No aliases. Keep `import type { TeacssGenerator }`; wrap instead of subclassing,
+remove constructor/instanceof uses, await creation.
 
 ## Typography
 
-With Standard + Official, exact same-condition/importance
+Standard + Official: same-condition/importance
 `font-size:3x letter-spacing:3x line-height:3x` → `text-3x`.
-For headings and merging, follow [typography](presets.md#typography).
-Keep semantic names, weight and wrapping; heading 2x/3x leading follows spacing.
+[Typography](presets.md#typography) covers headings/merging. Retain semantics/weight/wrapping; 2x/3x leading follows spacing.
 
 ## Opt-in commons
 
-Astro/React own recipes, DOM and controllers; share Official CSS.
-
-- Choose `focus-shadow` or `focus-shadow-flat` on the focus owner; `cn` retains both.
-  Avoid duplicate native focus. Match `shadow-outline-offset-color:*` to the surface.
+- One focus owner: choose `focus-shadow` or `focus-shadow-flat` (cn keeps both).
+  Avoid duplicate focus; match `shadow-outline-offset-color:*` to surface.
 - Exact `d:flex flex-direction:column gap:4 p:4` → `overlay-content`.
   Native outer: `popover-content p:0 gap:0`; padded Viewport inner:
-  `overlay-content p:0`. Preserve geometry, scrolling and panel structure.
+  `overlay-content p:0`; retain geometry/scrolling/structure.
 
-See [presets](presets.md) for defaults and overrides. Verify keyboard/pointer input,
-clipping, scaling, root colors and open/closed DOM. CLI `--check` checks config;
-`cn` does not validate CSS.
+See [presets](presets.md). Verify keyboard/pointer/clipping/scaling/root colors/
+open-closed DOM. `--check` checks config.
+
+## Background patterns
+
+Source-only; absent from 0.6.6. Check [catalogue](presets.md#background-patterns) support.
+
+Keep Aster's 16 variants/default graph-paper/invalid fallback/slots/attributes/hidden/
+caller overrides/independent recipes. Eleven reuse matching bg-pattern names.
+Final alpha inks: C(x) = `color-mix(in oklab,var(--color-neutral-700) x%,transparent)`;
+P/N = `--bg-pattern-primary-color` / `--bg-pattern-neutral-color`.
+
+| Aster variant | P / N |
+| --- | --- |
+| checkerboard, crosshatch-art | C(40) / unused |
+| diagonal-stripes, dense-hatch | C(45) / unused |
+| diagonal, graph-paper, reverse-diagonal | C(55) / unused |
+| dot-grid | C(70) / unused |
+| checkerboard-grid | C(55) lines / C(40) checkerboard |
+| fine-grain | C(55) first group / C(45) second |
+| sparse-grain | C(65) first group / C(55) second |
+
+Twelfth: letter-grid uses graph-paper/24px/local --background-pattern-line:
+
+```html
+<div class="bg-pattern-graph-paper bg-size:[24px_24px,24px_24px] $bg-pattern-primary-color:[color-mix(in_oklab,var(--background-pattern-line,var(--color-neutral-700))_40%,transparent)]">Content</div>
+```
+
+User-approved: checkerboard-grid/graph-paper/letter-grid lines move to
+50%–calc(50% + 1px), including 24px letter tiles. Other 13 variants keep geometry.
+Retain surface/text/layout; verify rendering/overrides; no duplicate fallback.
+Four stay local: honeycomb/concentric-squares (mask/pseudo-elements), fading-hatch
+(opaque surface overlay), line-grid (168deg surface gradient). Official line-grid
+is new transparent 12–13px/24px geometry. All 20 Gradient variants stay unchanged.

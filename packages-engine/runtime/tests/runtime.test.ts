@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 import { extractorSplit, IGNORE_COMMENT, type SourceCodeTransformer, type UserConfig } from "@teacss/core";
+import { presetOfficial } from "@teacss/preset-official";
+import { presetStandard } from "@teacss/preset-standard";
 import { consola } from "consola";
 import MagicString from "magic-string";
 import { applyTransformerPipeline, applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude, getModuleOutput } from "../src/index";
@@ -4571,6 +4573,39 @@ describe("applyTransformers", () => {
   it("returns undefined when the three-phase pipeline makes no change", async () => {
     expect(await applyTransformerPipeline(ctxWith([]), "a", "a.ts")).toBeUndefined();
   });
+});
+
+it("scans Official patterns from HTML, static recipes and marked distribution files and removes stale output", async () => {
+  const ctx = createContext({ presets: [presetStandard({ preflight: "on-demand" }), presetOfficial()] });
+  await ctx.ready;
+  const sources = [
+    ["card.html", '<div class="bg-pattern-graph-paper $bg-pattern-primary-color:$color-primary-700">content</div>'],
+    ["pattern/index.recipe.ts", '/*! @teacss-include */ export const variants = { checker: "bg-pattern-checkerboard" };'],
+    ["node_modules/pattern/dist/index.js", '/*! @teacss-include */ export const dot = "bg-pattern-dot-grid@md $bg-pattern-neutral-color:$color-neutral-500";'],
+  ];
+  for (const [id, source] of sources) {
+    expect(ctx.filter(source, id)).toBe(true);
+    await ctx.extract(source, id);
+  }
+  expect(ctx.filter('export const dot = "bg-pattern-dot-grid";', "node_modules/pattern/dist/index.js")).toBe(false);
+  const first = (await ctx.generator.generate(ctx.tokens)).css;
+  expect(first).toContain("background-size:20px 20px");
+  expect(first).toContain("background-size:64px 64px");
+  expect(first).toContain("background-size:16px 16px");
+  expect(first).toContain("conic-gradient(var(--bg-pattern-primary-color,currentColor) 25%,transparent 0 50%,var(--bg-pattern-primary-color,currentColor) 0 75%,transparent 0)");
+  expect(first).toContain("@media (min-width: 1024px)");
+  expect(first).toContain("--bg-pattern-primary-color:var(--color-primary-700)");
+  expect(first).toContain("--color-primary-700:var(--color-ink-700)");
+  expect(first).toContain("--color-neutral-500:var(--color-gray-500)");
+
+  await ctx.extract('/*! @teacss-include */ export const variants = { grain: "bg-pattern-sparse-grain" };', sources[1][0]);
+  await ctx.extract("", sources[2][0]);
+  const next = (await ctx.generator.generate(ctx.tokens)).css;
+  expect(next).toContain("background-size:72px 72px,96px 96px");
+  expect(next).not.toContain("conic-gradient");
+  expect(next).not.toContain("background-size:16px 16px");
+  expect(next).not.toContain("--color-neutral-500:");
+  expect(next).toContain("background-size:20px 20px");
 });
 
 it("reloads role-only entry changes and recovers a newly invalid import without changing tokens", async () => {

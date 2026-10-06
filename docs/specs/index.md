@@ -1,8 +1,8 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-Workspace packages are versioned at 0.6.4; npm publication is separate. The
-[0.6.3 to 0.6.4 migration](../guides/upgrading-to-0-6.md#从-063-升级到-064)
+Workspace packages are versioned at 0.6.6; npm publication is separate. The
+[0.6.3 to 0.6.6 migration](../guides/upgrading-to-0-6.md#从-063-升级到-066)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
@@ -11,6 +11,14 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | Spec | Status |
 | --- | --- |
 | [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
+
+## Upcoming — target version unassigned
+
+| Spec | Status |
+| --- | --- |
+| [Official background patterns](v02.1-background-pattern-geometry.md) | Accepted; TeaCSS implementation and Storybook verification passed. Aster migration is isolated; package publication and released consumer acceptance remain pending. |
+
+Track task dependencies and execution in the [background patterns plan](../plans/official-background-patterns.md).
 
 ## 0.6.3 — completed
 

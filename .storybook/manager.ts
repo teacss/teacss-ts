@@ -4,6 +4,7 @@ import { Button } from "storybook/internal/components";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
 import { type API, addons, type HashEntry, types, useGlobals, useStorybookApi } from "storybook/manager-api";
 import { create, type ThemeVars } from "storybook/theming";
+import { version } from "../package.json";
 
 type StorybookGlobals = {
   theme?: unknown;
@@ -70,7 +71,7 @@ const fonts = {
 const managerThemes = {
   light: create({
     base: "light",
-    brandTitle: "css.teasim.com",
+    brandTitle: `TeaCSS v${version}`,
     brandImage: "https://css-buckets.teasim.com/logos/teacss-logo-color-light.webp",
     colorPrimary: "#202020",
     colorSecondary: "#202020",
@@ -100,7 +101,7 @@ const managerThemes = {
   }),
   dark: create({
     base: "dark",
-    brandTitle: "css.teasim.com",
+    brandTitle: `TeaCSS v${version}`,
     brandImage: "https://css-buckets.teasim.com/logos/teacss-logo-color-dark.webp",
     colorPrimary: "#eeeeee",
     colorSecondary: "#eeeeee",
@@ -163,7 +164,7 @@ const syncManagerTheme = (globals?: StorybookGlobals) => {
     },
     sidebar: {
       showRoots: true,
-      collapsedRoots: ["standard", "official", "icons"],
+      collapsedRoots: [],
       renderLabel: renderSidebarLabel,
     },
     theme,
