@@ -133,12 +133,12 @@ const config: StorybookConfig = {
   managerHead: (head) => `
     ${head}${legacyStoryRedirectScript}
     <style>
-      /* Keep Storybook's native brand link, with the workspace version below. */
+      /* Keep Storybook's native brand link and center its workspace version. */
       #storybook-sidebar-region a[title^="TeaCSS v"] {
         display: inline-flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 3px;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
         line-height: 1;
       }
 

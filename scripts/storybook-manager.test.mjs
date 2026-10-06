@@ -28,7 +28,8 @@ describe("Storybook manager config", () => {
     expect(main).toContain("width: 112px");
     expect(main).toContain("max-width: 100% !important");
     expect(main).toMatch(/content: "v\$\{version\}"/u);
-    expect(main).toContain("flex-direction: column");
+    expect(main).toContain("flex-direction: row");
+    expect(main).toContain("align-items: center");
   });
 
   it("disables the addon panel and its toolbar entry", () => {
