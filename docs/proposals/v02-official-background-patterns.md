@@ -1,7 +1,7 @@
 ---
-status: accepted
+status: done
 priority: P2
-target-version: unassigned
+target-version: 0.6.7
 ---
 
 # Official 背景图案：12 项 bg-pattern 公共目录
@@ -11,12 +11,12 @@ target-version: unassigned
 以及使用 mask 的 `honeycomb`、`concentric-squares`，将 `line-grid` 定义为透明底的纯横线。
 当前目录替代此前三项及十四项范围。
 
-**2026-10-06 用户已接受提案及完整落地方案；TeaCSS 实现与 Storybook 验收已通过，尚未发布。**
+**2026-10-06 用户已接受提案及完整落地方案；TeaCSS 实现与 Storybook 验收已通过，npm 与 VS Code 扩展 0.6.7 已发布；Aster 真实 TeaCSS 消费验收及 master 迁移交付已完成。**
 [完整落地方案](../specs/v02.1-background-pattern-geometry.md)已补齐主副墨色接口、
 逐项叶子、代码接入、迁移顺序和验收，并纳入 Storybook 图案展示优化及四个一级目录默认展开。
-新名称已在源码中实现，已发布的 0.6.6 尚不包含它们。
+新名称从已发布的 npm 0.6.7 起可用，0.6.6 不包含它们。
 运行及迁移证据见[实施计划](../plans/official-background-patterns.md)；
-当前发布行为继续以 [v0 契约](v00-teacss.md)为准，目标发布版本尚未指定。
+当前发布行为继续以 [v0 契约](v00-teacss.md)为准；用户授权的目标版本为 0.6.7。
 
 ## 1. 目标与归属
 

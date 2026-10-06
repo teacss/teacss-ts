@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.6.6**, pre-1.0.
+Published contract: **0.6.7**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -214,10 +214,15 @@ derive from `--spacing` using factors 4.5/5.5; other values reference existing
 Standard scales. Conditions and explicit metric utilities compose normally.
 See the [numbered typography specification](../specs/official-typography-scales.md).
 
-The new background-pattern source implementation is tracked separately in the
-[accepted specification](../specs/v02.1-background-pattern-geometry.md) and
-[execution plan](../plans/official-background-patterns.md). Published 0.6.6
-does not include it; availability and consumer migration await the next release.
+Official includes twelve opt-in `bg-pattern-*` shortcuts, published in 0.6.7.
+They set transparent background images and, where needed, fixed pixel sizes;
+applications own the surface, layout, content and interaction. Optional final
+paint inputs are `--bg-pattern-primary-color` and `--bg-pattern-neutral-color`.
+Primary falls back to `currentColor`; neutral falls back to primary, then
+`currentColor`. Grid strokes start at the tile center to leave the initial edges clear.
+See the [catalogue](../../packages-presets/preset-official/README.md#background-patterns)
+for the twelve complete names and exact geometry. Cross-repository consumer
+acceptance is recorded in the [execution plan](../plans/official-background-patterns.md).
 
 Icons provides `icon:<collection>-<name>[?mask|?bg|?auto]` with no runtime script.
 Bundled `brands`, `lucide`, `carbon`, `flagpack` and `crypto` load on demand;
