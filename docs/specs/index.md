@@ -1,7 +1,7 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-Workspace packages are versioned at 0.6.7; npm publication is separate. The
+TeaCSS 0.6.7 is published to npm and VS Code Marketplace. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
@@ -12,11 +12,11 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | --- | --- |
 | [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
 
-## 0.6.7 — release and consumer acceptance in progress
+## 0.6.7 — completed
 
 | Spec | Status |
 | --- | --- |
-| [Official background patterns](v02.1-background-pattern-geometry.md) | Accepted; TeaCSS implementation and Storybook verification passed. Aster migration is isolated; package publication and released consumer acceptance remain pending. |
+| [Official background patterns](v02.1-background-pattern-geometry.md) | Done; TeaCSS 0.6.7 published, Storybook verified, and Aster source merged after real TeaCSS npm/Bun consumer acceptance. A new Teasim package release remains separate. |
 
 Track task dependencies and execution in the [background patterns plan](../plans/official-background-patterns.md).
 

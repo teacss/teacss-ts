@@ -1,7 +1,7 @@
 ---
 source-proposal: v02-official-background-patterns
 source-spec: v02.1-background-pattern-geometry
-status: in-progress
+status: completed
 ---
 
 # Official 背景图案实施计划
@@ -9,7 +9,7 @@ status: in-progress
 计划日期：2026-10-06。唯一行为依据为已接受的
 [实施规格](../specs/v02.1-background-pattern-geometry.md)，方向见
 [提案](../proposals/v02-official-background-patterns.md)。本文只记录执行顺序、依赖和完成证据，
-不重复定义图案 CSS 或扩大已接受范围。实施已开始，完成证据记录在末节。
+不重复定义图案 CSS 或扩大已接受范围。T0–T7 已完成，验收与发布证据记录在末节。
 
 交付包含：12 项 Official 图案、完整名称的两条颜色输入、Storybook 三组图案展示与四根目录默认展开，
 以及 Aster 11 项同名图案加 letter-grid 的迁移和真实包消费验证。
@@ -97,7 +97,7 @@ status: in-progress
 - [x] 功能验证通过后更新当前契约，明确 TeaCSS 能力已实现、消费者迁移及发布的实际状态。
 - [x] 审查最终差异与独立需求核对，修复状态说明、预算及追加相位的集成断言。
 - Git 交付复用 [PR #843](https://github.com/teacss/teacss-ts/pull/843)：完整门槛通过后
-  提交、合并并推送 master；实际 commit 和合并状态记录在 PR，真实发布消费仍待 T7。
+  提交、合并并推送 master；实际 commit 和合并状态记录在 PR，后续真实发布消费已在 T7 完成。
 
 依赖：T4，以及依赖审计独立修复已整合并验证。通过条件：完整 `verify` 与全部验收通过。
 验证：规格 §7 的完整门槛与真实页面场景。不得并行运行共享 dist 的构建/打包检查。
@@ -116,11 +116,11 @@ status: in-progress
 
 ### T7：真实依赖、registry 与发布消费收尾
 
-- [ ] TeaCSS 实际发布包可用后，同步 Astrosim 精确依赖、peers、CLI 模板、accept 固定版本及 lockfile。
-- [ ] 在稳定的 registry 基线上整合验收修改：npm/Bun 提取项目逐项检查 12 个图案的 computed image/size/双色和 letter 覆盖。
-- [ ] 同步 Aster README 并生成 Skill，运行完整 `verify`、`accept` 和包含 Pattern story 的 smoke。
-- [ ] 记录真实 tarball 摘要、包版本、registry 和 CLI 新项目结果；通过后提交、合并和推送消费者仓库。
-- [ ] 两仓库与真实消费验收全部完成后，将规格标记 done；发布按照各仓库独立流程记录。
+- [x] TeaCSS 实际发布包可用后，同步 Astrosim 精确依赖、peers、CLI 模板、accept 固定版本及 lockfile。
+- [x] 在稳定的 registry 基线上整合验收修改：npm/Bun 提取项目逐项检查 12 个图案的 computed image/size/双色和 letter 覆盖。
+- [x] 同步 Aster README 并生成 Skill，运行完整 `verify`、`accept` 和包含 Pattern story 的 smoke。
+- [x] 记录真实 tarball 摘要、包版本、registry 和 CLI 新项目结果；通过后提交、合并和推送消费者仓库。
+- [x] 两仓库与真实消费验收全部完成后，将规格标记 done；发布按照各仓库独立流程记录。
 
 依赖：T5、T6、真实 TeaCSS 发布包及 Astrosim registry 并行工作已整合。
 通过条件：源、dist、registry、独立 npm/Bun 和 CLI 模板均通过；缺失新图案时消费验收会失败。
@@ -144,7 +144,7 @@ Astrosim registry 工作未稳定前，只准备隔离迁移，不改现有未�
 
 每个任务通过后再勾选，附实际 commit、命令/运行场景、结果及失败记录。
 TeaCSS、Storybook、Aster 隔离迁移、真实包消费和发布分别报告状态。
-本次计划交付不改变规格的 accepted 状态，也不将临时 probe 或文档检查当作功能完成。
+规格在 T7 完成后标记 done；临时 probe 或文档检查不作为功能完成依据。
 
 ### 2026-10-06：T0 基线与审计修复
 
@@ -224,9 +224,9 @@ Pattern/Gradient focused tests 33 pass / 570 assertions，构建后的 registry 
 只恢复同一 SHA 的 Official 本地快照，manifest/lock 未改。
 这证明隔离快照接入，不能称为针对已发布 0.6.6 的 `bun run verify`；真实发布包门槛留在 T7。
 
-T7 尚未完成：已发布 TeaCSS 0.6.6 不包含图案，必须通过独立发布流程提供实际新包，
+T6 验收时 T7 尚未完成：已发布 TeaCSS 0.6.6 不包含图案，必须通过独立发布流程提供实际新包，
 再同步稳定 Astrosim 的精确版本、模板、peers、验收版本与 lockfile，完成真实发布消费。
-当前规格维持 accepted，计划维持 in-progress。
+当时规格维持 accepted，计划维持 in-progress；后续真实发布结果见下节。
 
 
 ### 2026-10-06：用户追加的展示与相位修订
@@ -246,3 +246,63 @@ WebKit 黑色通道出现 1 级舍入，沿用既有像素对照的 2 级通道�
 追加修订后的全量验证发现两项 directives/CSS-entry 断言仍期望旧线条相位；
 已改为完整新渐变期望，保留尺寸、角色依赖和选择器检查，重新执行 focused/full 门槛。
 Aster 三项网格采用同一新相位；旧基线未修改，未加位置补偿，其他 13 项 Pattern 及 20 项 Gradient 不变。
+
+
+### 2026-10-06：TeaCSS 0.6.7 实际发布
+
+用户授权发布 0.6.7 并完成 T7。版本准备经 [PR #844](https://github.com/teacss/teacss-ts/pull/844)
+合并，发布固定在 `386f5813c658c7aec06cd331ce56ac0c06783cab`；23 个 versioned manifests、
+22 条 Bun workspace 版本、当前恢复 runbook 与 Skill 均一致，历史快照和版本测试 fixture 保留。
+提交前与发布流程内分别运行完整 `bun run verify`，均为 11,901 pass / 32,129 assertions / 0 failures。
+`bun run release` 原样执行 frozen install、构建/打包门槛及完整三引擎浏览器检查，退出 0。
+Official 每引擎 48 routes / 12,129 assertions，包括全部 12 图案的真实绘制与强制配色恢复。
+
+20 个公共 npm 包均已发布 0.6.7，版本、latest 标签及 registry SHA-512 与保存的 tarball 完全一致。
+VSCE 成功上传 `yiqilaitech.teacss` 0.6.7，Marketplace 公共 gallery API 确认最新版本为 0.6.7。
+初次普通查询受 300 秒旧 CDN 缓存影响；未重发、重打包或覆盖版本，刷新后的真实 npm 安装通过。
+独立 npm 项目安装正式 `teacss` 与 `@teacss/classes` 0.6.7，按文档 CLI 命令生成
+24px 图案与主墨色 CSS，并验证 `cn`/`recipe` 覆盖。发布 tag `v0.6.7` 指向同一固定 commit。
+
+不可变发布记录在 `.cache/releases/0.6.7-386f5813c658-XZuVsk/release.json`，包含 20 个 tarball、
+VSIX、lock 与通用 browser report 的完整性；另保存 Official 三引擎报告、npm/Marketplace
+验证结果和发布日志。完整副本归档到 `/Users/billgo/Codehub/teacss/releases/0.6.7-386f5813c658-XZuVsk`，
+防止工作区 cache 清理遗失证据。此目录为实际上传文件，不是恢复时重新构建的替代包。
+
+`docs:build` 成功并重启开发服务。开发和静态站点实际确认 `TeaCSS v0.6.7` Logo 标签，
+版本位于 Logo 右侧、flex 中央对齐、间距 8px；320px 打开导航与 1280px 页面均无横向溢出，
+四根目录默认展开，静态 preview 生成全部 12 图案。Aster 的真实消费与 Git 交付在 T7 记录中另行判定。
+
+
+### 2026-10-06：T7 真实发布包消费与 Aster 交付完成
+
+Astrosim 在稳定主线 `91081e2923c18d48f7f2f2e7171a85652c3a4188` 上整合迁移，
+保留并行 registry、许可证及 0.4.0 发布记录。源提交
+`af95234c369ca877498af803c091f08063c43443` 经
+[Astrosim PR #6](https://github.com/teasim/astrosim/pull/6) 合并，实际 master 合并 commit 为
+`0f829a5ecb956fc4bc856b92471b58a2c5ca72de`，已推送 origin/master。
+精确依赖、peers、CLI 模板、accept 固定版本、示例、README、生成 Skill 与 lockfile 已同步。
+13 个实际 TeaCSS 依赖均来自 registry 的 0.6.7，下载 URL 和 SHA-512 与 TeaCSS 原发布记录一致，
+没有源码链接、本地 TeaCSS 快照或依赖覆盖。
+
+最终同一提交树的 `bun run verify` 退出 0：4,995 pass / 195,758 assertions / 0 failures（322 files）。
+`bun run accept -- --keep` 完整通过，覆盖实际打包导出、共享 Classes、recipe/类型、Node CLI
+新建与已有项目、Astra-only、明暗两标签页、Shiki、源码缺失及恢复、路由/搜索、Cloudflare Pages、
+Garfish 和 production-only 消费。独立 npm 与 Bun 项目各验收全部 32 个 registry families，
+包含全部 16 项 Pattern 及 6 个覆盖场景的 light/dark computed 样式。
+源、dist、registry、npm-dist、npm-registry、Bun-dist、Bun-registry 七路径各 44 项，
+共 308 项 computed 对照通过；缺失 Official 图案的反向检查明确失败。
+`SMOKE_SCOPE=components SMOKE_STORIES=all bun run smoke` 为 113/113 stories，
+Pattern story 实测 25 slots / 2 scripts，无页面错误或错误 MIME。
+
+两处验收修正保留了原门槛：新增页面通过 Astro 适配器注入 CSS，移除重复的显式入口导入；
+producer 测试保留历史 0.6.6 fixture，使更新到 0.6.7 仍实际覆盖 metadata 刷新。
+固定 16 variants、同一 TeaCSS 0.6.7 工具链、无 preflight/layers 的 CSS 复测为
+10,263 → 8,793 raw bytes、1,690 → 1,656 gzip bytes，与 T6 测量一致。
+
+T7 证据归档在
+`/Users/billgo/Codehub/teasim/releases/background-pattern-consumer-0.6.7-af95234c369c`，
+包含验证/accept/smoke 日志、七路径报告、TeaCSS provenance、锁文件摘要和本地消费者包。
+源补丁 SHA-256 为 `698211f0e26c79cadad5bf27d520ad0bdf269197416319f777e3182b54a2f389`，
+Bun lock SHA-256 为 `856cf254cc995107150a29adc0708cc49069adcddc76d514370c362e88f484a4`。
+归档中的三个 Teasim 0.4.0 tarball 是本次源码构建的未发布候选，不能等同已发布 npm 0.4.0。
+本次授权发布 TeaCSS；Aster 源码迁移与真实 TeaCSS 消费验收已完成，新的 Teasim npm 发布仍按其独立流程处理。
