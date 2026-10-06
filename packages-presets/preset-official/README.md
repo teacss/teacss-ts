@@ -603,8 +603,7 @@ Repeat the shortcut condition when overriding a conditional declaration.
 
 ## Background patterns
 
-The following 12 shortcuts are implemented in source for the next release; they
-are not included in published 0.6.6. Enable `standard,official` and use a complete
+Version 0.6.7 adds the following 12 shortcuts. Enable `standard,official` and use a complete
 class name directly in HTML. No JavaScript helper or base class is required.
 
 `P` and `N` below describe the primary and second paint, not extra CSS variables.

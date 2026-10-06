@@ -159,7 +159,7 @@ standalone keeps top rule. Supply palette/typography/wrapping.
 
 ## Background patterns
 
-Source-only, absent from 0.6.6. Enable standard,official for HTML. Physical px
+Requires 0.6.7+. Enable standard,official for HTML. Physical px
 ignores RTL/writing-mode/font/scaling. P/N: final primary/second ink with alpha:
 
 ```text

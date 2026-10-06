@@ -1,8 +1,8 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-Workspace packages are versioned at 0.6.6; npm publication is separate. The
-[0.6.3 to 0.6.6 migration](../guides/upgrading-to-0-6.md#从-063-升级到-066)
+Workspace packages are versioned at 0.6.7; npm publication is separate. The
+[0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
@@ -12,7 +12,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | --- | --- |
 | [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
 
-## Upcoming — target version unassigned
+## 0.6.7 — release and consumer acceptance in progress
 
 | Spec | Status |
 | --- | --- |

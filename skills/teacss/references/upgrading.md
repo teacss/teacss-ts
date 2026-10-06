@@ -1,4 +1,4 @@
-# Upgrade to 0.6.6
+# Upgrade to 0.6.7
 
 Confirm package publication; require Node.js 22.12.0+.
 
@@ -60,7 +60,7 @@ open-closed DOM. `--check` checks config.
 
 ## Background patterns
 
-Source-only; absent from 0.6.6. Check [catalogue](presets.md#background-patterns) support.
+Requires 0.6.7+. Check [catalogue](presets.md#background-patterns) support.
 
 Keep Aster's 16 variants/default graph-paper/invalid fallback/slots/attributes/hidden/
 caller overrides/independent recipes. Eleven reuse matching bg-pattern names.

@@ -78,12 +78,11 @@ Official adds structural components; Standard supplies the seven role palettes
 and non-color scales. See [Presets](skills/teacss/references/presets.md)
 for components, imports, and options.
 
-The source catalogue also includes twelve opt-in `bg-pattern-*` classes, such as
+Version 0.6.7 adds twelve opt-in `bg-pattern-*` classes, such as
 `bg-pattern-graph-paper` and `bg-pattern-dot-grid`. They paint transparent images;
 applications supply the surface and the optional primary/neutral ink colors.
 See [background patterns](skills/teacss/references/presets.md#background-patterns)
-for geometry and overrides. This addition awaits the next package release;
-published 0.6.6 does not include it.
+for geometry and overrides. Confirm 0.6.7 package availability before upgrading.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
@@ -131,7 +130,7 @@ come only from `@teacss/classes`.
 - [TeaCSS Skill](skills/teacss/SKILL.md): agent entry point and reference map.
 - [Current v0 contract](docs/proposals/v00-teacss.md): implemented architecture
   and behavior.
-- [Upgrade from 0.5.2 to 0.6.6](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
+- [Upgrade from 0.5.2 to 0.6.7](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.
