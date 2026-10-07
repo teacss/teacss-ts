@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.6.7**, pre-1.0.
+Published contract: **0.6.8**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -163,8 +163,10 @@ and the private merge policy. Accepted prefixes/values are documented in the
 - Preflight provides a low-specificity element reset and theme variables while
   preserving native controls, focus and disclosure. `[hidden]` overrides ordinary
   display styles; `until-found` restores native tag display for browser discovery.
-- `preflight: "on-demand"` keeps the reset and emits consumed variable dependencies.
-  `false` disables both; the application then supplies variables and hiding rules.
+- `preflight: "on-demand"` is the default since 0.6.8: it keeps the reset and emits
+  consumed variable dependencies, including every declared role candidate mapping
+  of a used step. `true` emits the full theme and `@custom` table. `false` disables
+  both; the application then supplies variables and hiding rules.
 - Global spacing, radius, typography and shadow scales stay independent of palette
   selection. A scale's `DEFAULT` key uses its unsuffixed variable. Radius utilities
   use `rd:*`.
