@@ -1,8 +1,8 @@
 # Standard on-demand preflight default
 
-Status: implemented and versioned for 0.6.8; npm and Marketplace publication pending.
-Requested on 2026-10-07. The [v0 contract](../proposals/v00-teacss.md) changes
-when a release ships this behavior.
+Status: done; published in TeaCSS 0.6.8 to npm and the VS Code Marketplace.
+Requested and released on 2026-10-07; the [v0 contract](../proposals/v00-teacss.md)
+records the shipped behavior.
 
 ## Contract
 
@@ -39,3 +39,7 @@ browser fixtures read no unreferenced theme variables.
   consume the variables they assert.
 - `bun run verify` passes. The published Skill documents the default, the
   `preflight: true` module and an upgrade note.
+- Release: `bun run release` from merge commit `196d3ffd` reran verify and the
+  three-engine browser matrices, then published 20 npm packages and the
+  Marketplace extension. Each npm package resolves 0.6.8 as `latest` with the
+  recorded SHA-512, and `yiqilaitech.teacss` lists 0.6.8.
