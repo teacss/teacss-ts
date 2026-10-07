@@ -10,7 +10,7 @@ describe("default spacing scaling", () => {
   assertRule("m:-4x", ".m\\:-4x{margin:calc(var(--spacing-4x) * -1);}");
 
   it("scales only the base unit and derives the existing nonlinear named scale", async () => {
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
     const { css } = await generator.generate("");
     expect(css).toContain("--spacing:calc(0.25rem * var(--scaling, 1));");
     expect(css).toContain("--spacing-1x:var(--spacing);");

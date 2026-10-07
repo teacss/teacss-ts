@@ -63,9 +63,9 @@ test("ink and gray are independent selectable palettes and lists do not replace 
   const base = css.match(/:where\(html\)\{([^}]*)\}/)?.[1];
   expect(base).toContain("--color-primary-800:var(--color-ink-800)");
   expect(base).toContain("--color-neutral-950:var(--color-gray-950)");
-  expect(css).toContain(':where(html[data-css-primary="gray"]){--color-primary-100:var(--color-gray-100)');
-  expect(css).toContain(':where(html[data-css-primary="ink"]){--color-primary-100:var(--color-ink-100)');
-  expect(css).toContain(':where(html[data-css-neutral="sage"]){--color-neutral-100:var(--color-sage-100)');
+  expect(css).toContain(':where(html[data-css-primary="gray"]){--color-primary-800:var(--color-gray-800)');
+  expect(css).toContain(':where(html[data-css-primary="ink"]){--color-primary-800:var(--color-ink-800)');
+  expect(css).toContain(':where(html[data-css-neutral="sage"]){--color-neutral-950:var(--color-sage-950)');
   await expect(entry('@primary "black";')).rejects.toThrow("built-in physical palette");
 });
 
@@ -104,7 +104,7 @@ test("programmatic reloads replace complete entry snapshots while reusing unrela
   ] as const) {
     // An entry is a complete replacement, not an overlay on its predecessor.
     await generator.setConfig(mergeConfigs([{ ...snapshot }, extensions]));
-    const result = await generator.generate(["bg-color:primary-900"]);
+    const result = await generator.generate(["bg-color:primary-900", "p:$spacing-probe"]);
     expect(result.matched.has("p:4")).toBe(true);
     expect(result.css.includes('[data-css-primary="red"]')).toBe(palette === "red");
     expect(result.css.includes('[data-css-primary="blue"]')).toBe(palette === "blue");

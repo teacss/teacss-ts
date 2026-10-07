@@ -1,0 +1,38 @@
+# Standard on-demand preflight default
+
+Status: implemented on `master` after the 0.6.7 release, not yet published.
+Requested on 2026-10-07. The [v0 contract](../proposals/v00-teacss.md) changes
+when a release ships this behavior.
+
+## Contract
+
+`presetStandard()` defaults to `preflight: "on-demand"`. The reset is unchanged.
+Theme variables are emitted only when generated utilities, `@apply` output or the
+reset reference them; sans and mono font families stay included. Role candidate
+mappings follow the same consumed dependencies through every candidate and mode.
+
+`preflight: true` keeps the 0.6.7 output: every theme and `@custom` variable.
+`preflight: false` is unchanged. Explicit option values are not reinterpreted.
+
+CSS entries instantiate presets without options. Applications that need the full
+table list a local module in `@presets` that returns
+`presetStandard({ preflight: true })`.
+
+## Compatibility
+
+- Hand-written CSS, inline styles and runtime code that read `var(--…)` directly,
+  without a utility using the same variable, no longer receive that variable.
+- `@custom` variables used only outside utilities are omitted.
+- Each CSS file transformed by `@apply` appends its own variable dependencies,
+  so several files can repeat a small `:where(html)` block.
+
+Storybook keeps the full table through `.storybook/teacss-standard.ts`, because
+its specimens read unscanned variables. Release browser matrices already pass an
+explicit mode for every fixture.
+
+## Verification
+
+- Tests that assert full-table output pin `preflight: true`; entry-based tests
+  consume the variables they assert.
+- `bun run verify` passes. The published Skill documents the default, the
+  `preflight: true` module and an upgrade note.

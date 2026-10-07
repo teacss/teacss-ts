@@ -105,8 +105,7 @@ Conditions produce sibling rules scoped to the host selector. Groups also work:
 }
 ```
 
-With on-demand preflight, `@apply` includes required theme variables without
-extra utility selectors.
+On-demand `@apply` adds required variables, not utility selectors.
 
 Directive-capable [integrations](integrations.md) also resolve `@screen`,
 `theme()`, and `icon()`:

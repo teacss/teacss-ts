@@ -16,7 +16,9 @@ it("preserves large staging and cleanup error lists under Node", async () => {
       minify: true,
     });
     expect(build.success).toEqual(true);
+    // Run outside the repository so context discovery cannot load its CSS entry.
     const child = Bun.spawn(["node", "--input-type=module"], {
+      cwd: directory,
       stdin: new Blob([
         `
         import { createContext, applyTransformerPipeline } from ${JSON.stringify(pathToFileURL(build.outputs[0].path).href)};

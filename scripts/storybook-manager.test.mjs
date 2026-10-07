@@ -103,7 +103,8 @@ describe("Storybook preview config", () => {
     expect(source).not.toContain('@source "!./stories/**/*.stories.tsx";');
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
-    expect(source).toContain('@presets "standard,official";');
+    expect(source).toContain('@presets "./.storybook/teacss-standard.ts,official";');
+    expect(readFileSync(".storybook/teacss-standard.ts", "utf8")).toContain("presetStandard({ preflight: true })");
     expect(source).not.toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 

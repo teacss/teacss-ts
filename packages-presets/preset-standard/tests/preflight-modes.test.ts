@@ -3,10 +3,10 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import { themeBodies, themeRegion, themeRegions } from "./theme-css";
 
-/** Generate just the preflights layer for a token. */
+/** Generate just the full-table preflights layer for a token. */
 async function preflightCss(themeOverride?: object, options?: object) {
   const gen = await createGenerator({
-    presets: [presetStandard(options)],
+    presets: [presetStandard({ preflight: true, ...options })],
     ...(themeOverride ? { theme: themeOverride } : {}),
   });
   const res = await gen.generate("bg:slate-950", { preflights: true, minify: true });

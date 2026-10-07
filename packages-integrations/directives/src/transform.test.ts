@@ -159,7 +159,7 @@ it("resolves theme() inside @apply arbitrary values", async () => {
 });
 
 it("expands group syntax in @apply", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
 
   const atRule = new MagicString(".btn{ @apply {p:4;m:2}@hover; }");
   await transformDirectives(atRule, generator, {}, "test.css");
@@ -430,7 +430,7 @@ it("with throwOnMissing:false, strips an unresolved @apply instead of shipping i
 });
 
 it("removes a host emptied by an unresolved @apply before an adjacent standalone utility", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const code = new MagicString(".btn{@apply not-a-real-token:x;@apply m:2@hover;}");
 
   await transformDirectives(code, generator, { throwOnMissing: false }, "test.css");
@@ -439,7 +439,7 @@ it("removes a host emptied by an unresolved @apply before an adjacent standalone
 });
 
 it("does not leave an extra semicolon between adjacent inline and standalone @apply directives", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const code = new MagicString(".btn{@apply p:4;@apply m:2@hover;}");
 
   await transformDirectives(code, generator, {}, "test.css");
@@ -448,7 +448,7 @@ it("does not leave an extra semicolon between adjacent inline and standalone @ap
 });
 
 it("removes an apply-variable host emptied by a standalone utility", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const code = new MagicString(".btn{--at-apply:m:2@hover;}");
 
   await transformDirectives(code, generator, {}, "test.css");
@@ -457,7 +457,7 @@ it("removes an apply-variable host emptied by a standalone utility", async () =>
 });
 
 it("does not leave an extra semicolon for mixed inline and standalone apply-variable utilities", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const code = new MagicString(".btn{--at-apply:p:4 m:2@hover;}");
 
   await transformDirectives(code, generator, {}, "test.css");
@@ -704,7 +704,7 @@ it("checks apply variables once per rule without direct @apply syntax", async ()
 });
 
 it("processes nested raw functions when another rule contains apply syntax", async () => {
-  const generator = await createGenerator<object>({ presets: [presetStandard()], theme: { colors: { brand: "#abcdef" } } });
+  const generator = await createGenerator<object>({ presets: [presetStandard({ preflight: true })], theme: { colors: { brand: "#abcdef" } } });
   const code = new MagicString('.outer{.nested{color:theme("colors.brand")}}.x{@apply p:4;}');
 
   await transformDirectives(code, generator, {}, "test.css");
@@ -713,7 +713,7 @@ it("processes nested raw functions when another rule contains apply syntax", asy
 });
 
 it("preserves unrelated empty rules when another rule uses @apply", async () => {
-  const generator = await createGenerator<object>({ presets: [presetStandard()] });
+  const generator = await createGenerator<object>({ presets: [presetStandard({ preflight: true })] });
   const code = new MagicString(".keep{}.target{@apply p:4;}.also-empty:is(.a,.b){ }");
 
   await transformDirectives(code, generator, {}, "test.css");

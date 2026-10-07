@@ -55,7 +55,7 @@ test("entry overrides built-in palette values without registering custom candida
   const resolved = await resolveEntryConfig(entry, import.meta.dir);
   expect(resolved.unknown).toEqual([]);
   const generator = await createGenerator(resolved.config);
-  const css = (await generator.generate("bg-color:$color-surface")).css;
+  const css = (await generator.generate("bg-color:$color-surface text-color:red-900")).css;
   expect(css).toContain("--color-primary-150:var(--color-red-150)");
   expect(css).toContain("--color-red-900:#123456");
   expect(css).toContain("--color-surface:var(--color-primary-200)");

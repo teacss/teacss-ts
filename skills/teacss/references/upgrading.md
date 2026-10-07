@@ -1,6 +1,11 @@
 # Upgrade to 0.6.7
 
-Confirm package publication; require Node.js 22.12.0+.
+Confirm publication and [setup](setup.md) requirements.
+
+## After 0.6.7
+
+Standard preflight defaults to `"on-demand"`; restore unused variables read by
+CSS or inline styles with [`preflight: true`](standard.md#preflight).
 
 ## From 0.6.3
 
@@ -24,8 +29,6 @@ Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
 - Recipe definition `className` → `defaults`; callers/compounds keep `className`.
   `createMerger`/`createReciper` → `cn`/`recipe`; remove merger options and preset
   `/merge` imports. Merge original fragments once.
-
-Details: [setup](setup.md), [Classes](classes.md), [syntax](syntax.md).
 
 ## Removed APIs
 

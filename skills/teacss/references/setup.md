@@ -112,8 +112,7 @@ Palette steps: `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`,
 Define application variables in native CSS or with
 [`$name:value`](properties/variable.md).
 
-Structured records such as `--animation-*` report an unknown namespace.
-Declare keyframes in CSS.
+Declare keyframes in CSS; `--animation-*` is unknown.
 
 Mode blocks are color-only; non-color declarations silently emit nothing.
 `data-css-appearance="dark"` selects dark variables and `@dark` conditions.

@@ -30,7 +30,7 @@ test("Standard owns 84 role steps and an empty semantic namespace", () => {
 });
 
 test("default role palettes expose all 12 ink, gray and inherited focus steps in both modes", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const { css } = await generator.generate("");
   const base = css.match(/:where\(html\)\{([^}]*)\}/)?.[1];
   const dark = css.match(/:where\(html\[data-css-appearance="dark"\]\)\{([^}]*)\}/)?.[1];
@@ -75,7 +75,7 @@ test("focus defaults follow neutral selections even without a focused palette li
 test("role output puts state colors after primary and neutral", async () => {
   const order: typeof COLOR_ROLES = ["primary", "neutral", "focused", "success", "warning", "failure", "general"];
   expect(COLOR_ROLES).toEqual(order);
-  const generator = await createGenerator({ presets: [presetStandard()] });
+  const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const { css } = await generator.generate("");
   const positions = order.map((role) => css.indexOf(`--color-${role}-100:`));
   expect(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1]))).toBe(true);

@@ -62,10 +62,11 @@ axis needs its own width. To change axes at a breakpoint, set the old width to
 
 ## Preflight and themes
 
-Preflight emits low-specificity reset rules and theme variables. Set
-`preflight: false` to disable both, or `preflight: "on-demand"` to keep the
-reset while limiting variables to referenced keys (including the reset's sans
-and monospace families).
+Preflight emits low-specificity reset rules and theme variables. The default,
+`preflight: "on-demand"`, limits variables to referenced keys (including the
+reset's sans and monospace families). Set `preflight: true` to emit every theme
+and `@custom` variable for CSS or inline styles that read them directly, or
+`preflight: false` to disable both.
 
 Selecting `@presets "standard"` also normalizes headings, links, lists, media,
 tables, horizontal rules, code typography, and form-control typography. Headings
@@ -98,7 +99,7 @@ or `section` containers for discoverable content:
 <section hidden="until-found">Searchable content</section>
 ```
 
-These rules run in both default and on-demand preflight. With preflight disabled,
+These rules run in both full and on-demand preflight. With preflight disabled,
 the application supplies its own hiding rules.
 
 Native control appearance, focus outlines, disabled state, and disclosure

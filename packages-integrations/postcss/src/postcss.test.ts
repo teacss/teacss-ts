@@ -63,7 +63,7 @@ it("injects generated utilities at the @teacss at-rule", async () => {
 
 it("consumes focused configuration and emits selected focus palettes", async () => {
   const dir = repoTempDir("postcss-focused-");
-  const entry = '@presets "standard"; @focused "blue"; @teacss;';
+  const entry = '@presets "standard"; @focused "blue"; @safelist "outline-color:focused-900"; @teacss;';
   writeFileSync(join(dir, "index.css"), entry);
   const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process(entry, { from: join(dir, "index.css") });
   expect(result.css).not.toContain("@focused");
@@ -1170,7 +1170,8 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
 
   it("keeps canonical host selector spacing for conditioned utilities", async () => {
     const input = ".a, .b{@apply m:2@md;}";
-    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+    const config = { presets: [presetStandard({ preflight: true })] };
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
 
     expect(stripEmpty(postcssResult)).toEqual(directives);
     expect(directives).toContain(".a,.b{");

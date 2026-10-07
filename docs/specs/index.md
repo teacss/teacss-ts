@@ -12,6 +12,12 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | --- | --- |
 | [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
 
+## After 0.6.7 — unreleased
+
+| Spec | Status |
+| --- | --- |
+| [Standard on-demand preflight default](standard-preflight-on-demand-default.md) | Implemented on master; not yet published. |
+
 ## 0.6.7 — completed
 
 | Spec | Status |

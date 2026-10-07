@@ -26,7 +26,7 @@ The default named scales at `--scaling: 1` are:
 | letter spacing (em) | .0025 | 0 | 0 | -.0025 | -.005 | -.00625 | -.0075 | -.01 | -.025 |
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
-Spacing stops being linear after `4x`: `5x` is six base units (`1.5rem` at scaling 1).
+Spacing stops being linear after `4x`: `5x` is six base units.
 The base is `calc(0.25rem * var(--scaling, 1))`. Fixed overrides stay fixed; custom steps can reference that base.
 Set the multiplier on html; see [scaling](setup.md#scale-default-spacing). Radius values multiply
 `--T-radius-factor` (default `1`). The `1c…9c` scale sizes elements, independently
@@ -193,25 +193,24 @@ solid borders.
 - Native appearance, focus, disabled state, and disclosure behavior remain.
   Audio without controls stays hidden.
 - `[hidden]` uses `display:none!important`; case-insensitive `until-found` uses
-  `display:revert!important`. Remove `hidden` to reveal an element with ordinary
-  display styles; explicit `!important` follows the cascade.
-  For discoverable content, use `<section hidden="until-found">…</section>` or
-  a `div`; support depends on the tag and browser.
+  `display:revert!important`. Remove `hidden` to restore ordinary display;
+  explicit `!important` follows the cascade. For discoverable content, put
+  `hidden="until-found"` on a `section` or `div`; support varies by tag and browser.
 
 Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
 `presetStandard()` options:
 
-- `preflight: true` (default): reset + all theme variables;
-- `preflight: "on-demand"`: reset + used variables, including sans/mono;
+- `preflight: "on-demand"` (default after 0.6.7): reset + used variables, with sans/mono;
+- `preflight: true` (0.6.7 default): also unused theme/`@custom` variables;
 - `preflight: false`: neither; supply variables and hiding rules.
 
-CSS entries use defaults; for on-demand, replace `standard` with a local
-module, e.g. `@presets "./teacss-standard.ts,official";`:
+CSS entries use defaults. When CSS or inline styles read variables directly, use
+a local module like `@presets "./teacss-standard.ts,official";`:
 
 ```ts
 import { presetStandard } from "teacss/preset-standard";
-export default presetStandard({ preflight: "on-demand" });
+export default presetStandard({ preflight: true });
 ```
 
 ## Translating Tailwind intent

@@ -74,7 +74,7 @@ export interface PresetStandardOptions extends PresetOptions {
    * Unrelated to the `theme.container` sizing scale (`1c…9c`).
    */
   containers?: Record<string, string>;
-  /** Emit the theme/reset preflight. `"on-demand"` emits vars referenced by utilities or the reset itself. @default true */
+  /** Emit the theme/reset preflight. `"on-demand"` emits vars referenced by utilities or the reset itself; `true` emits every theme var. @default "on-demand" */
   preflight?: boolean | "on-demand";
   /** Namespace for the engine's internal CSS variables. @default "T-" */
   variablePrefix?: string;

@@ -52,7 +52,7 @@ function blocksCommaCssVarFallback(raw: string) {
 export const presetStandard = definePreset<object, PresetStandardOptions>((options: PresetStandardOptions = {}) => {
   const resolvedOptions: PresetStandardOptions = {
     ...options,
-    preflight: options.preflight ?? true,
+    preflight: options.preflight ?? "on-demand",
     variablePrefix: options.variablePrefix ?? "T-",
   };
 
