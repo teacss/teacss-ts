@@ -792,7 +792,59 @@ interface MutableSnapshotOptions {
   ignoreRegExpLastIndex?: boolean;
 }
 
-type MutableValueSnapshot = MutableIdentitySnapshot | MutableObjectSnapshot | MutablePrimitiveSnapshot | MutableRegExpIdentitySnapshot;
+/**
+ * A dense ordinary array whose own properties are exactly its indices (plain
+ * writable, enumerable, configurable data holding primitives) plus a writable
+ * `length`. It records what the generic object snapshot would, without one
+ * nested snapshot per element: shortcut bodies are arrays of class strings.
+ */
+interface MutablePrimitiveArraySnapshot {
+  complete: true;
+  items: unknown[];
+  kind: "primitive-array";
+  value: unknown[];
+}
+
+type MutableValueSnapshot = MutableIdentitySnapshot | MutableObjectSnapshot | MutablePrimitiveArraySnapshot | MutablePrimitiveSnapshot | MutableRegExpIdentitySnapshot;
+
+function isPrimitive(value: unknown): boolean {
+  return value === null || (typeof value !== "object" && typeof value !== "function");
+}
+
+function isPlainIndexDescriptor(descriptor: PropertyDescriptor | undefined): descriptor is PropertyDescriptor & { value: unknown } {
+  return !!descriptor && Object.hasOwn(descriptor, "value") && descriptor.writable === true && descriptor.enumerable === true && descriptor.configurable === true;
+}
+
+function isPlainLengthDescriptor(descriptor: PropertyDescriptor | undefined, length: number): boolean {
+  return !!descriptor && Object.hasOwn(descriptor, "value") && descriptor.value === length && descriptor.writable === true && descriptor.enumerable === false && descriptor.configurable === false;
+}
+
+/**
+ * Read the elements of an ordinary dense array of primitives, or return
+ * undefined when any property differs from that shape. Reads go through
+ * descriptors first so an accessor is never invoked, and each observed read
+ * must agree with its descriptor, as the generic snapshot requires.
+ */
+function readPrimitiveArray(value: unknown[]): unknown[] | undefined {
+  if (Object.getPrototypeOf(value) !== Array.prototype) return undefined;
+  const keys = Reflect.ownKeys(value);
+  const length = keys.length - 1;
+  if (length < 0 || keys[length] !== "length" || !isPlainLengthDescriptor(Object.getOwnPropertyDescriptor(value, "length"), length)) return undefined;
+  const items = new Array<unknown>(length);
+  for (let index = 0; index < length; index++) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, index);
+    if (!isPlainIndexDescriptor(descriptor) || !isPrimitive(descriptor.value)) return undefined;
+    let observed: unknown;
+    try {
+      observed = Reflect.get(value, index);
+    } catch {
+      return undefined;
+    }
+    if (!Object.is(observed, descriptor.value)) return undefined;
+    items[index] = descriptor.value;
+  }
+  return items;
+}
 
 const intrinsicFunctionPrototypes = new Set<object>([Function.prototype, Object.getPrototypeOf(async () => {}), Object.getPrototypeOf(function* () {}), Object.getPrototypeOf(async function* () {})]);
 const standardFunctionKeys = new Set<PropertyKey>(["arguments", "caller", "length", "name", "prototype"]);
@@ -849,6 +901,11 @@ function captureMutableValue(value: unknown, seen = new WeakMap<object, MutableO
   const existing = seen.get(value);
   if (existing) return existing;
 
+  if (Array.isArray(value)) {
+    const items = readPrimitiveArray(value);
+    if (items) return { complete: true, items, kind: "primitive-array", value };
+  }
+
   const prototype = Object.getPrototypeOf(value);
   const regexp = prototype === RegExp.prototype ? (value as RegExp) : undefined;
   const snapshot: MutableObjectSnapshot = {
@@ -898,6 +955,13 @@ function isMutableValueCurrent(value: unknown, snapshot: MutableValueSnapshot, s
   if (snapshot.kind === "identity") return value === snapshot.value && (!snapshot.complete || hasOnlyStandardFunctionKeys(snapshot.value));
   if (snapshot.kind === "regexp-identity") {
     return value === snapshot.value && value instanceof RegExp && isRegExpExecCurrent(value, snapshot.exec) && intrinsicRegExpSource(value) === snapshot.source && intrinsicRegExpFlags(value) === snapshot.flags && (!snapshot.complete || hasOnlyStandardRegExpKeys(value));
+  }
+  if (snapshot.kind === "primitive-array") {
+    if (value !== snapshot.value) return false;
+    const items = readPrimitiveArray(snapshot.value);
+    if (!items || items.length !== snapshot.items.length) return false;
+    for (let index = 0; index < items.length; index++) if (!Object.is(items[index], snapshot.items[index])) return false;
+    return true;
   }
   if (value !== snapshot.value || value === null || (typeof value !== "object" && typeof value !== "function") || Object.getPrototypeOf(value) !== snapshot.prototype) return false;
   if (snapshot.regexpSource !== undefined && (intrinsicRegExpSource(value as RegExp) !== snapshot.regexpSource || intrinsicRegExpFlags(value as RegExp) !== snapshot.regexpFlags)) return false;
@@ -1545,6 +1609,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _indexedShortcutSnapshot?: IndexedRuleSnapshot<Theme>[];
   private _preparedCacheSnapshot?: PreparedCacheSnapshot<Theme>;
   private _preparedConfigMutable = false;
+  private _authorityShortcutSnapshot?: { shortcuts: readonly Rule<Theme>[]; snapshot: IndexedRuleSnapshot<Theme>[] };
   private _preparedCacheReliable = true;
   private _startingGenerationParse = 0;
   private _startingInputCheck: (() => void) | undefined;
@@ -1604,6 +1669,21 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     this.parentOrders.clear();
     this.activatedRules.clear();
     this.cache.clear();
+  }
+
+  /**
+   * Snapshot the shortcut list an expansion is about to read. Each expansion
+   * used to capture the whole list; reusing the last snapshot once it still
+   * validates as current is equivalent, because a current snapshot describes
+   * exactly the state a fresh capture would record.
+   */
+  private currentShortcutSnapshot(config: ResolvedConfig<Theme>): IndexedRuleSnapshot<Theme>[] {
+    const shortcuts = config.shortcuts as unknown as Rule<Theme>[];
+    const cached = this._authorityShortcutSnapshot;
+    if (cached && cached.shortcuts === shortcuts && isRuleSnapshotCurrent(shortcuts, cached.snapshot)) return cached.snapshot;
+    const snapshot = captureRuleSnapshot(shortcuts);
+    this._authorityShortcutSnapshot = { shortcuts, snapshot };
+    return snapshot;
   }
 
   private ensureRuleIndexesCurrent(force = false) {
@@ -3181,7 +3261,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     if (staticHits) {
       for (const hit of staticHits) {
         if (hit.requiresPrefixes && !(inheritedPrefix && hit.requiresPrefixes.includes(inheritedPrefix))) continue;
-        if (authority && !authority.shortcuts) authority.shortcuts = captureRuleSnapshot(config.shortcuts as unknown as Rule<Theme>[]);
+        if (authority && !authority.shortcuts) authority.shortcuts = this.currentShortcutSnapshot(config);
         if (!hit.entry[1]) continue;
         staticHit = hit;
         break;
@@ -3206,7 +3286,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
 
       for (const candidate of unprefixedCandidates) {
-        if (authority && !authority.shortcuts) authority.shortcuts = captureRuleSnapshot(config.shortcuts as unknown as Rule<Theme>[]);
+        if (authority && !authority.shortcuts) authority.shortcuts = this.currentShortcutSnapshot(config);
         if (isString(entry[0])) {
           // The matcher mutated into a name after indexing; the next cache
           // reset re-buckets it. Until then, match it as the string it now is.
