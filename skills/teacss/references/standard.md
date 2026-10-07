@@ -11,8 +11,7 @@ vary by prefix; see [value syntax](syntax.md#tokens-and-values).
 Numeric spacing scales `--spacing`: `p:4` emits `calc(var(--spacing) * 4)`.
 Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
 `p:DEFAULT` reads `var(--spacing)`. Other scales with a configured `DEFAULT`
-also use their unsuffixed variable. Supply these variables yourself when
-preflight is disabled; use brackets for a fixed literal value.
+also use their unsuffixed variable. Use brackets for a fixed literal value.
 
 The default named scales at `--scaling: 1` are:
 
@@ -28,8 +27,7 @@ The default named scales at `--scaling: 1` are:
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
 Spacing stops being linear after `4x`: `5x` is six base units (`1.5rem` at scaling 1).
-The base is `calc(0.25rem * var(--scaling, 1))`; default named steps reference
-`--spacing`. Fixed overrides stay fixed; custom steps can reference that base.
+The base is `calc(0.25rem * var(--scaling, 1))`. Fixed overrides stay fixed; custom steps can reference that base.
 Set the multiplier on html; see [scaling](setup.md#scale-default-spacing). Radius values multiply
 `--T-radius-factor` (default `1`). The `1c…9c` scale sizes elements, independently
 of [breakpoints](conditions.md#responsive-conditions).
@@ -185,7 +183,7 @@ Mode conditions use the global html scheme for every final styled child.
 ## Preflight
 
 The low-specificity reset supplies border-box sizing, zero spacing, and zero-width
-solid borders. Utilities override ordinary reset declarations.
+solid borders.
 
 - Headings inherit size/weight, links inherit color/decoration, and lists lose
   markers. Use Official's `prose` for long-form content. Marker-free lists need
@@ -206,7 +204,15 @@ Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
 - `preflight: true` (default): reset + all theme variables;
 - `preflight: "on-demand"`: reset + used variables, including sans/mono;
-- `preflight: false`: neither; supply application hiding rules.
+- `preflight: false`: neither; supply variables and hiding rules.
+
+CSS entries use defaults; for on-demand, replace `standard` with a local
+module, e.g. `@presets "./teacss-standard.ts,official";`:
+
+```ts
+import { presetStandard } from "teacss/preset-standard";
+export default presetStandard({ preflight: "on-demand" });
+```
 
 ## Translating Tailwind intent
 
