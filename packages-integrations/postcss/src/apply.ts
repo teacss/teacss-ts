@@ -126,5 +126,20 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
   }
 
   const dependencies = await generateApplyPreflights(generator, generated, filename);
-  if (dependencies) root.append(postcss.parse(dependencies));
+  if (dependencies) appendDependencies(root, postcss.parse(dependencies));
+}
+
+/**
+ * Append dependency CSS the way `@teacss/directives` does: after the
+ * stylesheet's own trailing whitespace, on a new line, with the generated
+ * text's whitespace intact. Appending a parsed root would let PostCSS
+ * normalize each node's leading whitespace away.
+ */
+function appendDependencies(root: Root, dependencies: Root) {
+  const nodes = dependencies.nodes.map((node) => ({ before: node.raws.before, node }));
+  if (!nodes.length) return;
+  const trailing = root.raws.after ?? "";
+  for (const { node } of nodes) root.append(node);
+  for (const [index, { before, node }] of nodes.entries()) node.raws.before = index === 0 ? `${trailing}\n` : before;
+  root.raws.after = dependencies.raws.after ?? "";
 }

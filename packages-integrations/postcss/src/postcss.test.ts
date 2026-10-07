@@ -1170,11 +1170,19 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
 
   it("keeps canonical host selector spacing for conditioned utilities", async () => {
     const input = ".a, .b{@apply m:2@md;}";
-    const config = { presets: [presetStandard({ preflight: true })] };
-    const [directives, postcssResult] = await Promise.all([viaDirectives(input, config), viaPostcss(input, config)]);
+    const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
 
     expect(stripEmpty(postcssResult)).toEqual(directives);
     expect(directives).toContain(".a,.b{");
+  });
+
+  it("appends on-demand variable dependencies with the same whitespace", async () => {
+    for (const input of [".a{@apply p:4;}.b{@apply m:2;}", ".a{@apply p:4;}\n", ".a{@apply p:4;}\n\n"]) {
+      const [directives, postcssResult] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+
+      expect(directives).toContain("\n/* layer: preflights */\n:where(html){");
+      expect(postcssResult).toEqual(directives);
+    }
   });
 
   it("preserves multiple parent conditions in declaration order", async () => {
