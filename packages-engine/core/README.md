@@ -67,6 +67,13 @@ With `extendedInfo: true`, `matched` is a `Map`; otherwise it is a `Set`. If
 the option is a runtime boolean, narrow with `matched instanceof Map` before
 reading extended token information.
 
+With `details` enabled (the default in dev), copied utilities carry their rule
+context. Each payload owns one theme snapshot that its utilities share: one
+token's `matched` data, a `parseToken` result, or a preflight's
+`context.generated`. Mutating `context.theme` there never reaches the
+generator or another payload, but it is visible to the other utilities in the
+same payload.
+
 `outputToCssLayers: { allLayers: true }` declares configured and emitted layers
 in cascade order, including unused configured layers. The experimental `scope`
 option accepts a selector or selector list and scopes generated utility

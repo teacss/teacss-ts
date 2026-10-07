@@ -822,14 +822,22 @@ function isPlainLengthDescriptor(descriptor: PropertyDescriptor | undefined, len
 /**
  * Read the elements of an ordinary dense array of primitives, or return
  * undefined when any property differs from that shape. Reads go through
- * descriptors first so an accessor is never invoked, and each observed read
- * must agree with its descriptor, as the generic snapshot requires.
+ * descriptors first so an accessor is never invoked, and each observed read,
+ * `length` included, must agree with its descriptor, as the generic snapshot
+ * requires.
  */
 function readPrimitiveArray(value: unknown[]): unknown[] | undefined {
   if (Object.getPrototypeOf(value) !== Array.prototype) return undefined;
   const keys = Reflect.ownKeys(value);
   const length = keys.length - 1;
   if (length < 0 || keys[length] !== "length" || !isPlainLengthDescriptor(Object.getOwnPropertyDescriptor(value, "length"), length)) return undefined;
+  // A Proxy can report a `length` from its get trap that differs from the
+  // descriptor; the generic snapshot records that as incomplete, so must this.
+  try {
+    if (!Object.is(Reflect.get(value, "length"), length)) return undefined;
+  } catch {
+    return undefined;
+  }
   const items = new Array<unknown>(length);
   for (let index = 0; index < length; index++) {
     const descriptor = Object.getOwnPropertyDescriptor(value, index);
@@ -1609,7 +1617,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _indexedShortcutSnapshot?: IndexedRuleSnapshot<Theme>[];
   private _preparedCacheSnapshot?: PreparedCacheSnapshot<Theme>;
   private _preparedConfigMutable = false;
-  private _authorityShortcutSnapshot?: { shortcuts: readonly Rule<Theme>[]; snapshot: IndexedRuleSnapshot<Theme>[] };
+  private _authorityShortcutSnapshot?: { complete: boolean; shortcuts: readonly Rule<Theme>[]; snapshot: IndexedRuleSnapshot<Theme>[] };
   private _preparedCacheReliable = true;
   private _startingGenerationParse = 0;
   private _startingInputCheck: (() => void) | undefined;
@@ -1674,15 +1682,17 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   /**
    * Snapshot the shortcut list an expansion is about to read. Each expansion
    * used to capture the whole list; reusing the last snapshot once it still
-   * validates as current is equivalent, because a current snapshot describes
-   * exactly the state a fresh capture would record.
+   * validates as current is equivalent, because a complete current snapshot
+   * describes exactly the state a fresh capture would record. An incomplete
+   * snapshot (accessors, Proxies, unreadable observations) can validate while
+   * a fresh capture would record more, so it is never reused.
    */
   private currentShortcutSnapshot(config: ResolvedConfig<Theme>): IndexedRuleSnapshot<Theme>[] {
     const shortcuts = config.shortcuts as unknown as Rule<Theme>[];
     const cached = this._authorityShortcutSnapshot;
-    if (cached && cached.shortcuts === shortcuts && isRuleSnapshotCurrent(shortcuts, cached.snapshot)) return cached.snapshot;
+    if (cached?.complete && cached.shortcuts === shortcuts && isRuleSnapshotCurrent(shortcuts, cached.snapshot)) return cached.snapshot;
     const snapshot = captureRuleSnapshot(shortcuts);
-    this._authorityShortcutSnapshot = { shortcuts, snapshot };
+    this._authorityShortcutSnapshot = { complete: isRuleSnapshotComplete(snapshot), shortcuts, snapshot };
     return snapshot;
   }
 

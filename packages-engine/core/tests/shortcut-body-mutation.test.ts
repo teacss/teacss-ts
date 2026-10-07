@@ -43,3 +43,30 @@ describe("in-place shortcut body mutations", () => {
     expect(await css()).toContain("padding:5px");
   });
 });
+
+describe("shortcut body snapshots", () => {
+  it("treat a body whose observed length disagrees with its descriptor as uncacheable", async () => {
+    let calls = 0;
+    const body = new Proxy(["pad:1"], { get: (target, key, receiver) => (key === "length" ? 2 : Reflect.get(target, key, receiver)) });
+    const generator = await createGenerator();
+    await generator.setConfig({
+      rules: [
+        [
+          /^pad:(\d)$/,
+          ([, n]) => {
+            calls++;
+            return { padding: `${n}px` };
+          },
+        ],
+      ],
+      shortcuts: [["box", body]],
+    });
+
+    expect((await generator.generate("box", { preflights: false, minify: true })).css).toEqual(".box{padding:1px;}");
+    await generator.generate("box", { preflights: false, minify: true });
+
+    // The generic snapshot marks the lying Proxy incomplete, which disables
+    // cross-run caching; the primitive-array fast path must agree.
+    expect(calls).toEqual(2);
+  });
+});
