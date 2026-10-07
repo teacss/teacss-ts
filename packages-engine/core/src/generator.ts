@@ -1155,7 +1155,9 @@ function capturePreparedCacheSnapshot<Theme extends object>(config: ResolvedConf
       case "preflights":
         return captureKnownArrayPreparedField(config, key, ["getCSS", "layer"]);
       case "variants":
-        return captureKnownArrayPreparedField(config, key, ["match", "multiPass", "order"]);
+        // Every public VariantObject field; an omitted one marks Standard's named
+        // variants incomplete and disables prepared caching for setConfig users.
+        return captureKnownArrayPreparedField(config, key, ["autocomplete", "match", "multiPass", "name", "order"]);
       case "outputToCssLayers":
         return captureKnownObjectPreparedField(config, key, ["allLayers", "cssLayerName"]);
       case "shortcuts": {
