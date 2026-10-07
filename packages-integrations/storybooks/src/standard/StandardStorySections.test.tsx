@@ -13,9 +13,9 @@ describe("CoreExampleGroups", () => {
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes("grid-columns:[minmax(168px,0.55fr)_minmax(300px,1.45fr)]")).toEqual(true);
+    expect(html.includes("grid-columns:[minmax(0,0.32fr)_minmax(0,0.68fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
-    expect(html.includes("p-t:0@first")).toEqual(true);
+    expect(html.includes("p-u:0@first")).toEqual(true);
     expect(html.includes("<h3")).toEqual(true);
     expect(html.includes("<h4")).toEqual(false);
   });
@@ -104,10 +104,10 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-group="red"')).toEqual(true);
     expect(html.includes('data-reference-group="blue"')).toEqual(true);
     expect(html.includes('data-token-layout="adaptive"')).toEqual(true);
-    expect(html.includes(">CSS color keywords</p>")).toEqual(true);
+    expect(html.includes(">CSS color keywords</h3>")).toEqual(true);
     expect(html.includes("text-color:aliceblue")).toEqual(true);
-    expect(html.includes(">Supported forms</p>")).toEqual(true);
-    expect(html.includes(">Global keywords</p>")).toEqual(true);
+    expect(html.includes(">Supported forms</h3>")).toEqual(true);
+    expect(html.includes(">Global keywords</h3>")).toEqual(true);
   });
 
   it("uses the public display prefix without creating an alias group", () => {
@@ -156,11 +156,11 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="i-a"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-u"')).toEqual(true);
-    expect(html.includes(">left + right</p>")).toEqual(true);
-    expect(html.includes(">inset-inline</p>")).toEqual(true);
-    expect(html.includes(">inset-inline-start</p>")).toEqual(true);
-    expect(html.includes(">inset-block-start</p>")).toEqual(true);
-    expect(html.includes(">i-x</p>")).toEqual(false);
+    expect(html.includes(">left + right</h4>")).toEqual(true);
+    expect(html.includes(">inset-inline</h4>")).toEqual(true);
+    expect(html.includes(">inset-inline-start</h4>")).toEqual(true);
+    expect(html.includes(">inset-block-start</h4>")).toEqual(true);
+    expect(html.includes(">i-x</h4>")).toEqual(false);
     expect(tokenListCount(html)).toEqual(6);
   });
 });

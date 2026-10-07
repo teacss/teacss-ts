@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { demoExampleRowClassName } from "./DemoCanvas";
 import { type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection } from "./RuleTokenGallery";
 import { referenceRows } from "./tokenReferenceRows";
 
@@ -47,11 +48,10 @@ type TokenReferenceGroupsProps = {
 
 const examplesStackClassName = "d:grid gap:[18px]";
 const exampleListClassName = "d:grid gap:0";
-const exampleRowClassName = "d:grid grid-columns:[minmax(168px,0.55fr)_minmax(300px,1.45fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:4x align-items:start p-y:[14px] p-t:0@first border-t-width:1 border-t-width:0@first border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const exampleInfoClassName = "d:grid align-content:start gap:1x min-w:0";
-const exampleTitleClassName = "m:0 font-size:[12.5px] font-weight:7x";
-const exampleNoteClassName = "m:0 max-w:[58ch] font-size:[12.5px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
-const tokenReferenceTitleClassName = "m-t:0 m-x:0 m-b:2x font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
+const exampleTitleClassName = "m:0 font-size:[16px] font-weight:7x line-height:[1.5] text-color:neutral-950";
+const exampleNoteClassName = "m:0 max-w:[42ch] font-size:[14px] line-height:[1.65] text-color:neutral-900";
+const tokenReferenceTitleClassName = "m:0 m-n:4 font-size:[16px] font-weight:7x text-color:neutral-950";
 
 function dataAttribute(name: DataAttribute) {
   return { [name]: "" };
@@ -79,7 +79,7 @@ export function CoreExampleGroups<TSample, TGroup extends CoreExampleGroup<TSamp
     <section className={examplesStackClassName} aria-label="Examples">
       <div className={exampleListClassName} {...dataAttribute(listAttribute)}>
         {groups.map((group, index) => (
-          <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} className={exampleRowClassName} {...dataAttribute(rowAttribute)}>
+          <article key={typeof group.title === "string" || typeof group.title === "number" ? `${group.title}-${index}` : index} className={demoExampleRowClassName} {...dataAttribute(rowAttribute)}>
             <div className={exampleInfoClassName}>
               <h3 className={exampleTitleClassName}>{group.title}</h3>
               <p className={exampleNoteClassName}>{group.note}</p>

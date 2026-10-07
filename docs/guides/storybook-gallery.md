@@ -3,7 +3,9 @@
 Each `standard/<group>` maps to a key in
 [`categories.ts`](../../stories/standard/_vocab/categories.ts). Every unique
 `property` becomes one Storybook page; several prefixes may share that page.
-Pages render a title, open **Core examples**, and collapsed **Token reference**.
+Pages render a title and learning goal, a property overview, open **Core examples**,
+and collapsed **Token reference**. The overview lists the choice tier, CSS mapping,
+utility prefixes, and available value groups from the generated vocabulary.
 Token CSS always comes from `presetStandard`, never handwritten output.
 
 The global `SiteFrame` decorator owns page width, padding and breadcrumbs. The
@@ -32,7 +34,15 @@ stories/standard/
 
 `categories.ts` owns group, page, and token order. `DemoCanvas` owns page
 structure. `vocabRender.tsx` combines authored examples with generated
-references.
+references. Generated examples sample across value forms and prefixes, including
+scale endpoints, rather than taking the first entries of a long vocabulary.
+Authored and generated examples share the same responsive explanation/sample layout.
+
+Reference groups show their purpose and token counts. References with 48 or more
+tokens provide a labelled search for class names, generated CSS, explanations,
+and group labels. Filtering preserves tooltip IDs; clearing search restores all
+rows. References remain lazy until opened, and the audit provider renders the
+complete unfiltered vocabulary.
 
 ## Add or change a page
 
@@ -126,6 +136,9 @@ After source checks, inspect both `docs:start` and the `docs:build` output:
 homepage/deep link, native keyboard search, manual collapse/globals/reload,
 320/768/1280px in light/dark, copied code and focusable content. For patterns,
 resize 1023→1024→1023px to check restoration and separate image/size overrides.
+For Standard, open a long Token reference, search a prefix and a CSS value,
+check empty results and Clear search, then focus a token and dismiss its CSS
+tooltip with Escape. Check the overview and example rows at 200% zoom and in RTL.
 
 ### Source checks
 

@@ -20,6 +20,9 @@ package follows the workspace version but is not published.
   snippets.
 - `tone` contains shared numbered role color utilities.
 - `DemoCanvas` and the guide components build Standard and concepts pages.
+- Standard property pages put generated overview information after the learning
+  goal, share one explanation/sample layout, and keep complete token references
+  lazy. Large references provide labelled search, counts, and grouped value guidance.
 - `SiteFrame` supplies page spacing, breadcrumbs and a desktop outline from
   explicit `data-doc-heading` markers. `StoryLink` uses a decorator-provided
   Storybook navigation callback and retains an ordinary anchor fallback.

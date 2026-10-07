@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { DemoCanvasWithReference } from "@teacss/storybooks/standard/DemoCanvas";
 import { renderStoryNode } from "@teacss/storybooks/testing";
 import tables from "./tables.generated";
 import type { VocabRow, VocabTable } from "./types";
@@ -10,6 +11,38 @@ function renderProperty(category: string, property: string, table: VocabTable) {
 }
 
 describe("propRender", () => {
+  it("places the property overview after the title in authored pages with their own reference", () => {
+    const render = propRender("layouts", "box-sizing", () => (
+      <DemoCanvasWithReference title="box-sizing" intro="Compare box sizing." reference={<span>Authored reference</span>}>
+        <p>Example</p>
+      </DemoCanvasWithReference>
+    ));
+    const html = renderStoryNode(render({}, { loaded: { standardVocabTable: tables.layouts } }));
+
+    expect(html.indexOf("<h1")).toBeLessThan(html.indexOf('aria-label="Property overview"'));
+    expect(html.indexOf('aria-label="Property overview"')).toBeLessThan(html.indexOf('data-examples-reference="open"'));
+    expect(html.includes('data-vocab-page="box-sizing"')).toEqual(true);
+  });
+
+  it("samples different value forms and prefixes before filling a long generated scale", () => {
+    const rows: VocabRow[] = [
+      ...Array.from({ length: 30 }, (_, index) => ({ class: `w:${index + 1}x`, css: `width:var(--container-${index + 1}x);` })),
+      { class: "min-w:1x", css: "min-width:var(--container-1x);" },
+      { class: "w:auto", css: "width:auto;" },
+      { class: "w:$size", css: "width:var(--size);" },
+      { class: "w:inherit", css: "width:inherit;" },
+    ];
+    const html = renderProperty("sizing", "width", { width: rows });
+    const examples = [...html.matchAll(/data-example-token="([^"]+)"/g)].map((match) => match[1]);
+
+    expect(examples).toHaveLength(18);
+    expect(new Set(examples).size).toEqual(18);
+    expect(examples).toContain("min-w:1x");
+    expect(examples).toContain("w:auto");
+    expect(examples).toContain("w:$size");
+    expect(examples).toContain("w:inherit");
+    expect(examples).toContain("w:30x");
+  });
   it("keeps canonical values in primary examples and excludes compatibility aliases", () => {
     expect(
       directReferenceRows([

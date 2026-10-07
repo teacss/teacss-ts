@@ -20,9 +20,9 @@ describe("DemoCanvas", () => {
 
     expect(html.includes("<style")).toEqual(false);
     expect(html.includes(" style=")).toEqual(false);
-    expect(html.includes("grid-columns:[minmax(0,0.7fr)_minmax(0,1.3fr)]")).toEqual(true);
+    expect(html.includes("grid-columns:[minmax(0,0.32fr)_minmax(0,0.68fr)]")).toEqual(true);
     expect(html.includes("grid-columns:[minmax(0,1fr)]@max-[760px]")).toEqual(true);
-    expect(html.includes("border-t-width:0@first")).toEqual(true);
+    expect(html.includes("border-u-width:0@first")).toEqual(true);
     expect(html.includes("<h1")).toEqual(true);
     expect(html.includes("<h3")).toEqual(true);
     expect(html.includes("text-color:neutral-900")).toEqual(true);

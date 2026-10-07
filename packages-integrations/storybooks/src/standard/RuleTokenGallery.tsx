@@ -1,4 +1,4 @@
-import { isValidElement, type ReactNode, useState } from "react";
+import { isValidElement, type ReactNode, useRef, useState } from "react";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../../../../stories/concepts/syntax/syntaxColors";
 import { formatCss } from "../../../../stories/standard/_vocab/formatCss";
 import { HighlightedCode } from "./CodeHighlight";
@@ -44,26 +44,46 @@ export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 
 export const ruleFrameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 export const rulePreviewRowClassName = "d:flex flex-wrap:wrap gap:2x align-items:start";
 
-const referenceSectionClassName = `${SYNTAX_THEME_CLASS_NAME} d:grid gap:3x p-t:[2px]`;
-const referenceGroupsClassName = "d:grid gap:0";
-const referenceGroupBaseClassName = "d:grid gap:1x align-items:start min-inline-size:0 m:0 p-x:0 p-b:[7px] border-r-width:0 border-b-width:0 border-l-width:0";
+const referenceSectionClassName = `${SYNTAX_THEME_CLASS_NAME} d:grid gap:6 p-t:[2px] min-w:0`;
+const referenceGroupsClassName = "d:grid gap:6";
+const referenceGroupBaseClassName = "d:grid gap:3 align-items:start min-inline-size:0 m:0 p-x:0 p-b:0 border-r-width:0 border-b-width:0 border-l-width:0";
 const referenceGroupClassName = `${referenceGroupBaseClassName} p-t:0 border-t-width:0`;
-const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} p-t:[9px] border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,currentColor_13%,transparent)]`;
+const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} p-t:6 border-t-width:1 border-t-style:solid border-t-color:neutral-400`;
 const referenceGroupHeaderClassName = "d:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";
-const referenceGroupTitleClassName = "m:0 font-family:mono font-size:[12px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
-const referenceSubgroupsClassName = "d:grid gap:2x min-w:0";
-const referenceSubgroupClassName = "d:grid gap:1x min-w:0";
-const referenceSubgroupTitleClassName = "m:0 font-family:mono font-size:[11.5px] font-weight:7x text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
+const referenceGroupTitleClassName = "m:0 font-family:sans font-size:[16px] font-weight:7x line-height:[1.4] text-color:neutral-950";
+const referenceNoteClassName = "m:0 max-w:[72ch] font-family:sans font-size:[13px] line-height:[1.6] text-color:neutral-900";
+const referenceCountClassName = "font-family:sans font-size:[12px] line-height:[1.5] text-color:neutral-900";
+const referenceSubgroupsClassName = "d:grid gap:5 min-w:0";
+const referenceSubgroupClassName = "d:grid gap:2 min-w:0";
+const referenceSubgroupTitleClassName = "m:0 font-family:mono font-size:[13px] font-weight:6x line-height:[1.5] text-color:neutral-950 overflow-wrap:anywhere";
 const referenceTokenListBaseClassName = "rr-token-list gap:[12px_18px] min-w:0 font-family:mono font-size:[12.5px] white-space:normal overflow-wrap:anywhere";
 const referenceFlexibleTokenListClassName = `${referenceTokenListBaseClassName} d:flex flex-wrap:wrap`;
 const referenceAdaptiveTokenListClassName = `${referenceTokenListBaseClassName} d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,13rem),1fr))] white-space:nowrap@_* overflow-wrap:normal@_* word-break:normal@_*`;
 const referenceFixedTokenListClassNames = {
-  3: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(3,max-content)] grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px] grid-columns:[minmax(0,max-content)]@max-[360px]`,
-  6: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(6,max-content)] grid-columns:[repeat(2,minmax(0,max-content))]@max-[720px] grid-columns:[minmax(0,max-content)]@max-[360px]`,
+  3: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px] grid-columns:[minmax(0,1fr)]@max-[360px]`,
+  6: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(6,minmax(0,1fr))] grid-columns:[repeat(3,minmax(0,1fr))]@max-[1100px] grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px] grid-columns:[minmax(0,1fr)]@max-[360px]`,
 } as const;
 const referenceTokenItemClassName = "max-w:100% min-w:0 overflow-wrap:anywhere";
 const guidanceTokenClassName = `rg-token ${referenceTokenItemClassName} anchor-name:--rule-token anchor-scope:--rule-token`;
 const guidanceCardClassName = "rg-card position-anchor:--rule-token";
+const referenceToolbarClassName = "d:grid gap:3 min-w:0";
+const referenceSearchRowClassName = "d:flex flex-wrap:wrap align-items:end gap:3 min-w:0";
+const referenceSearchLabelClassName = "d:grid gap:2 flex-grow:1 flex-basis:[240px] min-w:0 font-family:sans font-size:[13px] font-weight:6x text-color:neutral-950";
+const referenceSearchClassName =
+  "w:100% min-w:0 min-h:[42px] p-block:2 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-family:sans font-size:[14px] font-weight:normal outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
+const referenceClearClassName =
+  "min-h:[42px] p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-family:sans font-size:[13px] cursor:pointer bg-color:neutral-200@hover outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
+const referenceEmptyClassName = "d:grid gap:2 p:5 border-width:1 border-style:solid border-color:neutral-400 bg-color:neutral-150 text-color:neutral-950 font-family:sans";
+const searchableReferenceSize = 48;
+
+const referenceGroupGuidance: Record<string, string> = {
+  "theme-tokens": "Named values follow TeaCSS theme variables and keep shared scales consistent.",
+  "css-color-keywords": "Built-in CSS color names and special values can be used directly.",
+  "css-keywords": "Use these named CSS values to select the property's behavior.",
+  "supported-forms": "These examples show the additional value forms accepted by this property, including variables and bracket syntax where supported.",
+  "global-keywords": "These CSS-wide values inherit or reset the property through the cascade.",
+  "compatibility-aliases": "Alternative public spellings are listed separately from the canonical tokens.",
+};
 
 type SyntaxSegment = {
   text: string;
@@ -251,12 +271,65 @@ function tokenListClassName(adaptiveColumns: boolean | undefined, tokenColumns: 
   return referenceFlexibleTokenListClassName;
 }
 
-function RuleReferenceTokenList({ adaptiveColumns, anchorPrefix, groupIndex, rows, sectionIndex, tokenColumns }: { adaptiveColumns?: boolean; anchorPrefix: string; groupIndex: number; rows: readonly RuleGuidanceRow[]; sectionIndex?: number; tokenColumns?: 3 | 6 }) {
+function rowMatchesSearch(row: RuleGuidanceRow, searchTerms: readonly string[], groupTitle: string, sectionTitle = "") {
+  if (searchTerms.length === 0) return true;
+  const text = `${row.className} ${row.css ?? ""} ${textFromNode(row.guidance) ?? ""} ${groupTitle} ${sectionTitle}`.toLowerCase();
+  return searchTerms.every((term) => text.includes(term));
+}
+
+function referenceRowCounts(group: RuleReferenceGroup, searchTerms: readonly string[]) {
+  const sections = group.sections ?? [{ title: "", rows: group.rows }];
+  return sections.reduce(
+    (counts, section) => ({
+      total: counts.total + section.rows.length,
+      matched: counts.matched + section.rows.filter((row) => rowMatchesSearch(row, searchTerms, group.title, section.title)).length,
+    }),
+    { total: 0, matched: 0 },
+  );
+}
+
+function tokenCountLabel(count: number) {
+  return `${count} ${count === 1 ? "token" : "tokens"}`;
+}
+
+function visibleReferenceTitle(group: RuleReferenceGroup) {
+  if (!group.hideTitle) return true;
+  const family = group.dataValue ?? group.title;
+  return group.rows.some((row) => row.css?.includes(`var(--color-${family}-`));
+}
+
+function guidanceForReferenceGroup(group: RuleReferenceGroup) {
+  const key = group.dataValue ?? group.title.toLowerCase().replaceAll(" ", "-");
+  return referenceGroupGuidance[key];
+}
+
+function RuleReferenceTokenList({
+  adaptiveColumns,
+  anchorPrefix,
+  groupIndex,
+  groupTitle,
+  rows,
+  searchTerms,
+  sectionIndex,
+  sectionTitle,
+  tokenColumns,
+}: {
+  adaptiveColumns?: boolean;
+  anchorPrefix: string;
+  groupIndex: number;
+  groupTitle: string;
+  rows: readonly RuleGuidanceRow[];
+  searchTerms: readonly string[];
+  sectionIndex?: number;
+  sectionTitle?: string;
+  tokenColumns?: 3 | 6;
+}) {
   const anchorPart = sectionIndex == null ? `${groupIndex}` : `${groupIndex}-${sectionIndex}`;
 
   return (
     <div className={tokenListClassName(adaptiveColumns, tokenColumns)} data-token-columns={tokenColumns} data-token-layout={adaptiveColumns ? "adaptive" : undefined}>
       {rows.map((row, rowIndex) => {
+        if (!rowMatchesSearch(row, searchTerms, groupTitle, sectionTitle)) return null;
         const tooltipId = `rr-${anchorPrefix}-${anchorPart}-${rowIndex}`;
 
         if (row.css) return <RuleGuidanceToken key={row.className} row={{ className: row.className, css: row.css }} tooltipId={tooltipId} guidance={row.guidance} />;
@@ -268,28 +341,91 @@ function RuleReferenceTokenList({ adaptiveColumns, anchorPrefix, groupIndex, row
 
 export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute }: { groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
   const examplesContext = useStandardExamplesContext();
+  const [search, setSearch] = useState({ anchorPrefix, query: "" });
+  const searchInput = useRef<HTMLInputElement>(null);
   if (examplesContext?.suppressInlineReferences) return null;
 
+  const query = search.anchorPrefix === anchorPrefix ? search.query : "";
+  const searchTerms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const groupCounts = groups.map((group) => referenceRowCounts(group, searchTerms));
+  const totalCount = groupCounts.reduce((total, group) => total + group.total, 0);
+  const matchedCount = groupCounts.reduce((total, group) => total + group.matched, 0);
+  const searchable = totalCount >= searchableReferenceSize;
+
   return (
-    <section className={referenceSectionClassName} aria-label="Description">
+    <section className={referenceSectionClassName} aria-label="Token reference groups">
+      <div className={referenceToolbarClassName}>
+        {searchable ? (
+          <div className={referenceSearchRowClassName}>
+            <label className={referenceSearchLabelClassName}>
+              Search tokens
+              <input ref={searchInput} type="search" value={query} onChange={(event) => setSearch({ anchorPrefix, query: event.currentTarget.value })} placeholder="Token, CSS property, or value" className={referenceSearchClassName} />
+            </label>
+            {query ? (
+              <button
+                type="button"
+                className={referenceClearClassName}
+                onClick={() => {
+                  searchInput.current?.focus();
+                  setSearch({ anchorPrefix, query: "" });
+                }}
+              >
+                Clear search
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+        <p className={referenceNoteClassName} role="status" aria-live="polite" data-reference-results="">
+          {searchTerms.length ? `${matchedCount} of ${tokenCountLabel(totalCount)} match.` : `${tokenCountLabel(totalCount)}. Focus or hover a token to inspect its generated CSS.`}
+        </p>
+      </div>
+      {searchTerms.length && matchedCount === 0 ? (
+        <div className={referenceEmptyClassName}>
+          <strong>No matching tokens</strong>
+          <p className={referenceNoteClassName}>Try a shorter token, CSS property, or value, or clear the search to show every token.</p>
+        </div>
+      ) : null}
       <div className={referenceGroupsClassName}>
         {groups.map((group, groupIndex) => {
+          const counts = groupCounts[groupIndex];
+          if (searchTerms.length && counts.matched === 0) return null;
           const dataAttributes = groupDataAttribute ? { [groupDataAttribute]: group.dataValue ?? group.title } : { "data-reference-group": group.dataValue ?? group.title };
+          const guidance = guidanceForReferenceGroup(group);
 
           return (
             <fieldset key={`${group.title}-${groupIndex}`} className={groupIndex === 0 ? referenceGroupClassName : separatedReferenceGroupClassName} aria-label={group.title} {...dataAttributes}>
-              <div className={referenceGroupHeaderClassName}>{group.hideTitle ? null : <p className={referenceGroupTitleClassName}>{group.title}</p>}</div>
+              {visibleReferenceTitle(group) ? (
+                <div className={referenceGroupHeaderClassName}>
+                  <h3 className={referenceGroupTitleClassName}>{group.title}</h3>
+                  <span className={referenceCountClassName}>{tokenCountLabel(counts.matched)}</span>
+                </div>
+              ) : null}
+              {guidance ? <p className={referenceNoteClassName}>{guidance}</p> : null}
               {group.sections ? (
                 <div className={referenceSubgroupsClassName}>
-                  {group.sections.map((section, sectionIndex) => (
-                    <div key={`${section.title}-${sectionIndex}`} className={referenceSubgroupClassName} data-reference-subgroup={section.dataValue ?? section.title}>
-                      {section.hideTitle ? null : <p className={referenceSubgroupTitleClassName}>{section.title}</p>}
-                      <RuleReferenceTokenList adaptiveColumns={section.adaptiveColumns ?? group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={section.rows} sectionIndex={sectionIndex} tokenColumns={section.tokenColumns ?? group.tokenColumns} />
-                    </div>
-                  ))}
+                  {group.sections.map((section, sectionIndex) => {
+                    if (searchTerms.length && !section.rows.some((row) => rowMatchesSearch(row, searchTerms, group.title, section.title))) return null;
+
+                    return (
+                      <div key={`${section.title}-${sectionIndex}`} className={referenceSubgroupClassName} data-reference-subgroup={section.dataValue ?? section.title}>
+                        {section.hideTitle ? null : <h4 className={referenceSubgroupTitleClassName}>{section.title}</h4>}
+                        <RuleReferenceTokenList
+                          adaptiveColumns={section.adaptiveColumns ?? group.adaptiveColumns}
+                          anchorPrefix={anchorPrefix}
+                          groupIndex={groupIndex}
+                          groupTitle={group.title}
+                          rows={section.rows}
+                          searchTerms={searchTerms}
+                          sectionIndex={sectionIndex}
+                          sectionTitle={section.title}
+                          tokenColumns={section.tokenColumns ?? group.tokenColumns}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               ) : (
-                <RuleReferenceTokenList adaptiveColumns={group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} rows={group.rows} tokenColumns={group.tokenColumns} />
+                <RuleReferenceTokenList adaptiveColumns={group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} groupTitle={group.title} rows={group.rows} searchTerms={searchTerms} tokenColumns={group.tokenColumns} />
               )}
             </fieldset>
           );

@@ -10,10 +10,10 @@ import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
 import type { VocabRow, VocabTable } from "./types";
 
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
-const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, minWidth: 0 };
-const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
-const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--color-primary-900)", overflowWrap: "anywhere" };
-const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const exampleGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:3 min-w:0";
+const exampleCardClassName = "d:grid gap:2 min-w:0";
+const exampleLabelClassName = "font-family:mono font-size:[13px] text-color:primary-900 overflow-wrap:anywhere";
+const exampleFrameClassName = "min-h:18 d:grid place-items:center p:3 overflow:hidden border-width:1 border-color:neutral-400 rd:2x bg-color:neutral-150";
 const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "border-box" };
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
 const sceneAccentBox: CSSProperties = { background: "var(--color-primary-900)", color: "var(--color-primary-100)", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
@@ -137,8 +137,8 @@ function isSupportedFormRow(row: VocabRow) {
 
 function semanticGroupKey(row: VocabRow): ReferenceGroupKey {
   if (isGlobalKeywordRow(row)) return "global-keywords";
-  if (isSupportedFormRow(row)) return "supported-forms";
   if (isThemeTokenRow(row)) return "theme-tokens";
+  if (isSupportedFormRow(row)) return "supported-forms";
   return "css-keywords";
 }
 
@@ -292,7 +292,38 @@ function exampleCss(owner: string, rows: readonly VocabRow[]) {
 
 function representativeRows(rows: VocabRow[]) {
   if (rows.length <= representativeExampleLimit) return rows;
-  return rows.slice(0, representativeExampleLimit);
+  const forms = new Map<ReferenceGroupKey, Map<string, VocabRow[]>>();
+  for (const row of rows) {
+    const key = semanticGroupKey(row);
+    let prefixes = forms.get(key);
+    if (!prefixes) {
+      prefixes = new Map();
+      forms.set(key, prefixes);
+    }
+    const prefix = tokenPrefix(row.class);
+    const prefixRows = prefixes.get(prefix) ?? [];
+    prefixRows.push(row);
+    prefixes.set(prefix, prefixRows);
+  }
+  // Sample across value forms and prefixes before filling in longer scales.
+  const queues = [...forms.values()].map((prefixes) => {
+    const prefixRows = [...prefixes.values()].map((values) => {
+      const indexes = [...new Set([0, values.length - 1, Math.floor(values.length / 2), ...values.map((_, index) => index)])];
+      return indexes.map((index) => values[index]);
+    });
+    const queue: VocabRow[] = [];
+    for (let index = 0; prefixRows.some((values) => index < values.length); index++) {
+      for (const values of prefixRows) if (values[index]) queue.push(values[index]);
+    }
+    return queue;
+  });
+  const selected: VocabRow[] = [];
+  for (let index = 0; selected.length < representativeExampleLimit && queues.some((values) => index < values.length); index++) {
+    for (const values of queues) {
+      if (values[index] && selected.length < representativeExampleLimit) selected.push(values[index]);
+    }
+  }
+  return selected;
 }
 
 function exampleNote(profile: ReferenceProfile, rows: readonly VocabRow[], previewRows: readonly VocabRow[]) {
@@ -479,28 +510,31 @@ function RuleExamplePreview({ category, property, profile, rows }: { category: s
   if (rows.length === 0) return null;
   const previewRows = representativeRows(rows);
   const owner = exampleOwner(category, property);
-  const note = exampleNote(profile, rows, previewRows);
-  const groups = [
-    {
-      title: "Representative tokens",
-      note,
-      samples: previewRows,
-    },
-  ];
+  const exampleNotes: Record<ReferenceGroupKey, string> = {
+    "theme-tokens": "Compare named values from the theme. These follow the configured scale or palette.",
+    "css-keywords": "Use a CSS keyword to select the behavior directly.",
+    "supported-forms": "Compare numeric values, custom CSS, and variables where this property supports them.",
+    "global-keywords": "Control inheritance and reset behavior with CSS global keywords.",
+  };
+  const groups = referenceGroupDefinitions.flatMap(({ key, title }) => {
+    const samples = previewRows.filter((row) => semanticGroupKey(row) === key);
+    return samples.length ? [{ title, note: exampleNotes[key], samples }] : [];
+  });
 
   return (
     <>
       <style>{exampleCss(owner, previewRows)}</style>
+      <p className="m:0 m-n:6 max-w:[70ch] font-size:[14px] text-color:neutral-900">{exampleNote(profile, rows, previewRows)}</p>
       <CoreExampleGroups
         groups={groups}
         listAttribute="data-generated-example-list"
         renderSamples={(group) => (
-          <div style={exampleGrid} data-generated-example-samples="">
-            {group.samples.map((row, index) => (
-              <div key={row.class} style={exampleCard}>
-                <code style={exampleLabel}>{row.class}</code>
-                <div style={exampleFrame}>
-                  <ExampleScene category={category} property={property} profile={profile} row={row} owner={owner} index={index} />
+          <div className={exampleGridClassName} data-generated-example-samples="">
+            {group.samples.map((row) => (
+              <div key={row.class} className={exampleCardClassName}>
+                <code className={exampleLabelClassName}>{row.class}</code>
+                <div className={exampleFrameClassName}>
+                  <ExampleScene category={category} property={property} profile={profile} row={row} owner={owner} index={previewRows.indexOf(row)} />
                 </div>
               </div>
             ))}
@@ -530,26 +564,44 @@ function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPre
   );
 }
 
-const tierTone: Record<VocabPageMetadata["tier"], { border: string; background: string; color: string }> = {
-  stable: { border: "color-mix(in oklab, var(--color-primary-900) 34%, transparent)", background: "color-mix(in oklab, var(--color-primary-900) 7%, transparent)", color: "var(--color-primary-900)" },
-  advanced: { border: "color-mix(in oklab, var(--color-general-900) 34%, transparent)", background: "color-mix(in oklab, var(--color-general-900) 7%, transparent)", color: "var(--color-general-900)" },
-  experimental: { border: "color-mix(in oklab, var(--color-warning-900) 38%, transparent)", background: "color-mix(in oklab, var(--color-warning-900) 8%, transparent)", color: "var(--color-warning-900)" },
+const tierTone: Record<VocabPageMetadata["tier"], string> = {
+  stable: "bg-color:primary-200 text-color:primary-950",
+  advanced: "bg-color:general-200 text-color:general-950",
+  experimental: "bg-color:warning-200 text-color:warning-950",
 };
 
-function VocabPageStatus({ property, metadata }: { property: string; metadata: VocabPageMetadata }) {
-  const tone = tierTone[metadata.tier];
+function VocabPageStatus({ property, metadata, rows }: { property: string; metadata: VocabPageMetadata; rows: readonly VocabRow[] }) {
   const tierGuidance = metadata.tier === "stable" ? "Recommended default surface." : metadata.tier === "advanced" ? "Use when the stable shorthand is not precise enough." : "TeaCSS experimental surface; expect the authoring contract to change.";
   const experimentalTokenCount = Object.values(metadata.tokenStatuses ?? {}).filter((status) => status.tier === "experimental").length;
+  const prefixes = [...new Set(rows.map((row) => tokenPrefix(row.class)).filter(Boolean))];
+  const valueForms = referenceGroupDefinitions.filter(({ key }) => rows.some((row) => semanticGroupKey(row) === key));
   return (
-    <aside
-      data-vocab-page={property}
-      data-vocab-tier={metadata.tier}
-      data-vocab-kind={metadata.kind}
-      style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 10px", marginBlockEnd: 12, padding: "8px 10px", border: `1px solid ${tone.border}`, background: tone.background, color: "var(--color-neutral-950)", fontSize: 12, lineHeight: 1.45 }}
-    >
-      <strong style={{ color: tone.color, textTransform: "uppercase", letterSpacing: "0.055em", fontSize: 10.5 }}>{metadata.tier}</strong>
-      <code>{metadata.kind === "mixed" ? `mixed (${metadata.kinds.join(" + ")})` : metadata.kind}</code>
-      <span>{tierGuidance}</span>
+    <aside aria-label="Property overview" data-vocab-page={property} data-vocab-tier={metadata.tier} data-vocab-kind={metadata.kind} className="d:grid gap:4 p:5 rd:3x bg-color:neutral-150 text-color:neutral-950 font-size:[14px] line-height:[1.6] min-w:0">
+      <div className="d:flex flex-wrap:wrap align-items:center gap:3">
+        <strong className={`p-inline:2 p-block:1 rd:2x font-size:[12px] font-weight:6x ${tierTone[metadata.tier]}`}>{metadata.tier}</strong>
+        <span>{tierGuidance}</span>
+        <span className="text-color:neutral-900">CSS mapping: {metadata.kind === "mixed" ? metadata.kinds.join(" + ") : metadata.kind}</span>
+      </div>
+      <dl className="m:0 d:grid gap:3 min-w:0">
+        {prefixes.length ? (
+          <div className="d:grid grid-columns:[110px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2 min-w:0">
+            <dt className="font-weight:6x">Utility prefixes</dt>
+            <dd className="m:0 d:flex flex-wrap:wrap gap:2 min-w:0">
+              {prefixes.map((prefix) => (
+                <code key={prefix} className="p-inline:2 rd:1x bg-color:neutral-200 text-color:primary-900 overflow-wrap:anywhere">
+                  {prefix}
+                </code>
+              ))}
+            </dd>
+          </div>
+        ) : null}
+        {valueForms.length ? (
+          <div className="d:grid grid-columns:[110px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:2 min-w:0">
+            <dt className="font-weight:6x">Value groups</dt>
+            <dd className="m:0 text-color:neutral-900">{valueForms.map(({ title }) => title).join(" · ")}</dd>
+          </div>
+        ) : null}
+      </dl>
       {metadata.browserGate ? <span>{metadata.browserGate}</span> : null}
       {experimentalTokenCount > 0 ? (
         <span>
@@ -570,8 +622,7 @@ export function propRender(category: string, property: string, Demo?: ComponentT
     const referenceProfile = referenceProfileFor(property, canonicalRows);
 
     return (
-      <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null}>
-        <VocabPageStatus property={property} metadata={pageMetadata} />
+      <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null} overview={<VocabPageStatus property={property} metadata={pageMetadata} rows={canonicalRows} />}>
         {Demo ? (
           <Demo />
         ) : (

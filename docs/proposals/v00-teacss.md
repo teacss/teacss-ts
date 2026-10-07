@@ -448,3 +448,9 @@ checks. It does not establish rendered or interactive browser behavior.
 Run `bun run docs:build` for Storybook output and use the
 [maintaining guide](../guides/maintaining.md#verification) for focused browser checks
 and release procedures.
+
+Standard Storybook pages lead with a property learning goal and vocabulary
+overview, followed by open core examples and a collapsed, lazy token reference.
+Examples share a responsive explanation/sample layout. References retain the
+complete generated vocabulary, label value groups with counts, and offer search
+for large groups. Filtering keeps token tooltip IDs stable.

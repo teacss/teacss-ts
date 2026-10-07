@@ -27,7 +27,8 @@ describe("basic Transition demos", () => {
     expect(html.match(/data-transition-active-class=/g)?.length).toEqual(29);
     expect(html.match(/>Toggle comparison<\/button>/g)?.length).toEqual(5);
     expect(html.includes("Reset comparison")).toEqual(false);
-    expect(html.includes("@focus-visible")).toEqual(false);
+    const sampleButtons = html.match(/<button(?=[^>]*data-transition-sample="")[^>]*>/g) ?? [];
+    expect(sampleButtons.every((button) => !button.includes("@focus-visible"))).toEqual(true);
     expect(html.includes("transition-duration:0@motion-reduce")).toEqual(true);
     expect(html.includes("transition-delay:0@motion-reduce")).toEqual(true);
     expect(html.includes("style=")).toEqual(false);

@@ -31,7 +31,7 @@ const outputNoteClassName = "d:block font-family:sans font-size:[11.5px] text-co
 const introCodeClassName = "font-family:mono";
 const introLinkClassName = "text-color:$teacss-accent";
 const learningPathClassName = "d:grid gap:0 min-w:0";
-const learningStepClassName = "d:grid gap:4x min-w:0 p-y:5x p-t:0@first border-t-width:1 border-t-width:0@first border-t-style:solid border-color:neutral-400";
+const learningStepClassName = "d:grid gap:4x min-w:0 p-block:6 p-u:0@first border-u-width:1 border-u-width:0@first border-u-style:solid border-color:neutral-400";
 const learningHeaderClassName = "d:grid grid-columns:[auto_minmax(0,1fr)] gap:3x align-items:start min-w:0";
 const learningNumberClassName =
   "d:inline-flex align-items:center justify-content:center w:[30px] h:[30px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_42%,transparent)] bg-color:[color-mix(in_oklab,var(--color-primary-900)_8%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] font-weight:7x";
