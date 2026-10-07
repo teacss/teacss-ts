@@ -201,7 +201,7 @@ Keep brand and motion styles in the application; `reset-*` belongs to Official.
 
 `presetStandard()` options:
 
-- `preflight: "on-demand"` (default after 0.6.7): reset + used variables, with sans/mono;
+- `preflight: "on-demand"` (default since 0.6.8): reset + used variables, with sans/mono;
 - `preflight: true` (0.6.7 default): also unused theme/`@custom` variables;
 - `preflight: false`: neither; supply variables and hiding rules.
 

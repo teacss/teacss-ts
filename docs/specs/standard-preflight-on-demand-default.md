@@ -1,6 +1,6 @@
 # Standard on-demand preflight default
 
-Status: implemented on `master` after the 0.6.7 release, not yet published.
+Status: implemented and versioned for 0.6.8; npm and Marketplace publication pending.
 Requested on 2026-10-07. The [v0 contract](../proposals/v00-teacss.md) changes
 when a release ships this behavior.
 

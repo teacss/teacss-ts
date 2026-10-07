@@ -1,8 +1,8 @@
-# Upgrade to 0.6.7
+# Upgrade to 0.6.8
 
 Confirm publication and [setup](setup.md) requirements.
 
-## After 0.6.7
+## From 0.6.7
 
 Standard preflight defaults to `"on-demand"`; restore unused variables read by
 CSS or inline styles with [`preflight: true`](standard.md#preflight).
