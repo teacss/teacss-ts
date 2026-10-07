@@ -14,11 +14,6 @@ export interface Token {
   text: string;
 }
 
-export interface TokenStyle {
-  color: string;
-  fontStyle?: "italic";
-}
-
 /**
  * One step per meaning, chosen so the set reads as a system rather than as
  * seven arbitrary hues:
@@ -36,14 +31,15 @@ export interface TokenStyle {
  *   because the distinction between a comment and a bracket should not rest
  *   on colour alone.
  */
-export const TOKEN_STYLE: Record<TokenKind, TokenStyle> = {
-  attr: { color: "var(--color-mint-900)" },
-  comment: { color: "var(--color-gray-900)", fontStyle: "italic" },
-  keyword: { color: "var(--color-plum-900)" },
-  punctuation: { color: "var(--color-gray-900)" },
-  tag: { color: "var(--color-iris-900)" },
-  text: { color: "var(--color-gray-950)" },
-  value: { color: "var(--color-brown-900)" },
+export const TOKEN_CLASS: Record<TokenKind, string> = {
+  // Complete static utilities, so on-demand preflight emits each palette step.
+  attr: "text-color:mint-900",
+  comment: "text-color:gray-900 font-style:italic",
+  keyword: "text-color:plum-900",
+  punctuation: "text-color:gray-900",
+  tag: "text-color:iris-900",
+  text: "text-color:gray-950",
+  value: "text-color:brown-900",
 };
 
 const OPEN = /^(?:<\/|<)/u;

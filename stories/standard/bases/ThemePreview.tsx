@@ -22,6 +22,109 @@ const states = [
   { name: "General", text: "You can change these settings later.", colors: "bg-color:general-200 text-color:general-950 border-color:general-500" },
 ];
 
+// Complete static swatch classes: on-demand preflight only emits role steps that a
+// scanned utility uses, so the swatches cannot build `var(--color-${role}-${step})`.
+const ROLE_SWATCHES: Record<(typeof COLOR_ROLES)[number], Record<(typeof COLOR_STEPS)[number], string>> = {
+  primary: {
+    "100": "bg-color:primary-100",
+    "150": "bg-color:primary-150",
+    "200": "bg-color:primary-200",
+    "300": "bg-color:primary-300",
+    "400": "bg-color:primary-400",
+    "500": "bg-color:primary-500",
+    "600": "bg-color:primary-600",
+    "700": "bg-color:primary-700",
+    "800": "bg-color:primary-800",
+    "850": "bg-color:primary-850",
+    "900": "bg-color:primary-900",
+    "950": "bg-color:primary-950",
+  },
+  neutral: {
+    "100": "bg-color:neutral-100",
+    "150": "bg-color:neutral-150",
+    "200": "bg-color:neutral-200",
+    "300": "bg-color:neutral-300",
+    "400": "bg-color:neutral-400",
+    "500": "bg-color:neutral-500",
+    "600": "bg-color:neutral-600",
+    "700": "bg-color:neutral-700",
+    "800": "bg-color:neutral-800",
+    "850": "bg-color:neutral-850",
+    "900": "bg-color:neutral-900",
+    "950": "bg-color:neutral-950",
+  },
+  focused: {
+    "100": "bg-color:focused-100",
+    "150": "bg-color:focused-150",
+    "200": "bg-color:focused-200",
+    "300": "bg-color:focused-300",
+    "400": "bg-color:focused-400",
+    "500": "bg-color:focused-500",
+    "600": "bg-color:focused-600",
+    "700": "bg-color:focused-700",
+    "800": "bg-color:focused-800",
+    "850": "bg-color:focused-850",
+    "900": "bg-color:focused-900",
+    "950": "bg-color:focused-950",
+  },
+  success: {
+    "100": "bg-color:success-100",
+    "150": "bg-color:success-150",
+    "200": "bg-color:success-200",
+    "300": "bg-color:success-300",
+    "400": "bg-color:success-400",
+    "500": "bg-color:success-500",
+    "600": "bg-color:success-600",
+    "700": "bg-color:success-700",
+    "800": "bg-color:success-800",
+    "850": "bg-color:success-850",
+    "900": "bg-color:success-900",
+    "950": "bg-color:success-950",
+  },
+  warning: {
+    "100": "bg-color:warning-100",
+    "150": "bg-color:warning-150",
+    "200": "bg-color:warning-200",
+    "300": "bg-color:warning-300",
+    "400": "bg-color:warning-400",
+    "500": "bg-color:warning-500",
+    "600": "bg-color:warning-600",
+    "700": "bg-color:warning-700",
+    "800": "bg-color:warning-800",
+    "850": "bg-color:warning-850",
+    "900": "bg-color:warning-900",
+    "950": "bg-color:warning-950",
+  },
+  failure: {
+    "100": "bg-color:failure-100",
+    "150": "bg-color:failure-150",
+    "200": "bg-color:failure-200",
+    "300": "bg-color:failure-300",
+    "400": "bg-color:failure-400",
+    "500": "bg-color:failure-500",
+    "600": "bg-color:failure-600",
+    "700": "bg-color:failure-700",
+    "800": "bg-color:failure-800",
+    "850": "bg-color:failure-850",
+    "900": "bg-color:failure-900",
+    "950": "bg-color:failure-950",
+  },
+  general: {
+    "100": "bg-color:general-100",
+    "150": "bg-color:general-150",
+    "200": "bg-color:general-200",
+    "300": "bg-color:general-300",
+    "400": "bg-color:general-400",
+    "500": "bg-color:general-500",
+    "600": "bg-color:general-600",
+    "700": "bg-color:general-700",
+    "800": "bg-color:general-800",
+    "850": "bg-color:general-850",
+    "900": "bg-color:general-900",
+    "950": "bg-color:general-950",
+  },
+};
+
 export const themeEntry = `@presets "standard";
 ${COLOR_ROLES.map((role) => `@${role} "${choices[role].join(",")}";`).join("\n")}
 @teacss;`;
@@ -126,7 +229,7 @@ export function ThemePreview() {
                       <div className="d:grid grid-columns:[repeat(12,minmax(0,1fr))] gap:1">
                         {COLOR_STEPS.map((step) => (
                           <div key={step} className="min-w:0 text-align:center">
-                            <span title={`${role}-${step}`} className="d:block h:7" style={{ backgroundColor: `var(--color-${role}-${step})` }} />
+                            <span title={`${role}-${step}`} className={`d:block h:7 ${ROLE_SWATCHES[role][step]}`} />
                             <span className="font-family:mono font-size:[10px]">{step}</span>
                           </div>
                         ))}

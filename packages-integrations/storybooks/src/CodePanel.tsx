@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactElement, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { TOKEN_STYLE, tokenize } from "./highlight";
+import { TOKEN_CLASS, tokenize } from "./highlight";
 
 export interface CodePanelProps {
   /** The snippet to show, already formatted as the reader should copy it. */
@@ -129,7 +129,7 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
                 </span>
                 <span>
                   {tokenize(line).map((token, position) => (
-                    <span key={position} style={TOKEN_STYLE[token.kind]}>
+                    <span key={position} className={TOKEN_CLASS[token.kind]}>
                       {token.text}
                     </span>
                   ))}

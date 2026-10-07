@@ -26,11 +26,12 @@ table list a local module in `@presets` that returns
 - Each CSS file transformed by `@apply` appends its own variable dependencies,
   so several files can repeat a small `:where(html)` block.
 
-Storybook keeps the full table through `.storybook/teacss-standard.ts`, because
-its specimens read unscanned variables. The release contrast page
-(`theme-browser-contrast.ts`) reads every role and step through inline `var()`
-styles for the same reason and pins `preflight: true`; the other release and
-manual browser fixtures read no unreferenced theme variables.
+Storybook uses the default on-demand table. Its code highlighter and theme
+preview swatches use complete static utilities instead of inline `var()` reads,
+so their palette steps are emitted. The release contrast page
+(`theme-browser-contrast.ts`) measures every role and step through inline
+`var()` styles, so it pins `preflight: true`; the other release and manual
+browser fixtures read no unreferenced theme variables.
 
 ## Verification
 
