@@ -4,8 +4,10 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import { loadCsf } from "storybook/internal/csf-tools";
 import type { Indexer } from "storybook/internal/types";
 import { mergeConfig } from "vite";
-import { version } from "../package.json";
 import { parseDirectStandardStoryExports } from "../stories/standard/_vocab/standardStorySource.ts";
+
+// Node loads this file directly; a named JSON import needs attributes it rejects.
+const { version } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 
 const storybookAliases = [
   // Bun renders these stories for audits and tests, so keep the CSS import
