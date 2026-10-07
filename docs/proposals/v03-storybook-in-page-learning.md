@@ -1,5 +1,5 @@
 ---
-status: draft
+status: accepted
 priority: P1
 ---
 
@@ -9,12 +9,25 @@ priority: P1
 
 - As of: 2026-10-08，TeaCSS 0.6.8 / Storybook 10.6.1。
 - Works now: 四个导航根、现有 story 链接、示例和完整参考已运行；用户已确认整个项目保持现有侧边栏结构，`padding` 等现有叶子是最小导航颗粒度。
-- Next: 审阅本提案的页内学习方案；方向与范围确认后再编写实施规格，先完成代表页面，再推广。
-- Known limits: 本文为提案，交互改造尚未实施；此前浏览器审查为抽样，不能代表全部属性或全部浏览器通过验收。
+- Next: 用户已要求按本方向拆分可落地 specs；五份实施草案见下方，按基础设施、页面样板、分类推广、整站验收推进。
+- Known limits: 方向已确认，规格中的新增交互契约仍为草案，交互改造尚未实施；此前浏览器审查为抽样，不能代表全部属性或全部浏览器通过验收。
 
 本提案承接已实施的 [Storybook 文档网站规格](../specs/storybook-documentation-site.md)。
-已确认的导航约束与下文建议的具体交互分别记录；`draft` 表示后者仍待审阅，
-不撤销已经确认的导航约束，也不把提案内容视为已交付功能。
+`accepted` 记录用户于 2026-10-08 要求进入规格拆分的方向确认，不表示功能已交付，
+也不把规格阶段新增的详细接口视为已经实施。
+
+## Implementation specs
+
+| 顺序 | 规格 | 可验收交付 |
+| --- | --- | --- |
+| 1 | [v03.1 学习基础](../specs/v03.1-storybook-learning-foundation.md) | padding 上跑通共享状态、Controls、Code、重置、分享与真实 CSS |
+| 2 | [v03.2 Standard 页面](../specs/v03.2-standard-learning-page.md) | padding / margin 正式布局、完整参考、token 详情与应用映射 |
+| 3A | [v03.3 上下文示例](../specs/v03.3-standard-contextual-demos.md) | 四个复杂样板与其余 Standard 分类推广 |
+| 3B | [v03.4 其他栏目](../specs/v03.4-storybook-section-experiences.md) | Concepts、Official、Icons 各自样板及全量适配 |
+| 4 | [v03.5 集成验收](../specs/v03.5-storybook-integration-acceptance.md) | 全叶子覆盖、导航对照、浏览器证据与交付门槛 |
+
+3A 与 3B 在共享基础集成后可并行；v03.5 的基线和检查规则从第一步使用，最终门槛在全量适配后完成。
+各规格细化本提案的行为、文件责任、失败处理和验收编号；状态与执行关系汇总在[规格索引](../specs/index.md)。
 
 ## Problem
 
@@ -209,7 +222,7 @@ Args 提供可复现状态，真实演示提供因果关系，消费代码提供
 
 ## Acceptance
 
-以下是后续实施的验收方向，具体用例和覆盖矩阵在规格阶段展开：
+以下是实施的验收方向，具体用例和覆盖矩阵已在上述五份规格草案中展开：
 
 - **导航**：开发与静态产物的 story ID、标题、顺序和可见层级与实施前基线一致；
   不出现新增 Docs、Playground、场景或 token 叶子。原生搜索、旧链接、返回、独立预览和根展开行为可用。
@@ -231,16 +244,16 @@ Args 提供可复现状态，真实演示提供因果关系，消费代码提供
 ## Open questions
 
 导航颗粒度、四个根的范围及旧链接保留已经确认，不再作为待决问题。
-本稿建议的内容顺序、参数交互和推广范围待整体审阅。
-目前没有阻止提案成稿的信息缺口；控件布局细节、各属性的有效场景表、
-Code addon 的接入与性能基线在方向确认后的规格中落实，并以样板验证。
+内容顺序、参数交互和推广范围已进入实施规格；新增的详细契约按整组草案审阅。
+目前没有阻止规格拆分的信息缺口；控件精确排布以样板验证，Code addon 的接入是首个切片必验项，
+全量页面清单和性能基线在实施时采集，不能以草案代替验证结果。
 
 ## References
 
 项目依据：[当前契约](v00-teacss.md)、[已实施的网站规格](../specs/storybook-documentation-site.md)、
 [图库维护规则](../guides/storybook-gallery.md)、[共享呈现包](../../packages-integrations/storybooks/README.md)、
 [根级角色设计](../knowledge/role-schemes-and-density.md)。
-本提案不改写这些文档中的已交付状态；实施获批后先记录未来规格，功能落地后再同步当前契约和维护规则。
+本提案及上述规格不改写这些文档中的已交付状态；功能落地后再同步当前契约和维护规则。
 
 Storybook 官方资料，按 10.6 文档于 2026-10-08 核对：
 
