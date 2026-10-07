@@ -27,8 +27,10 @@ table list a local module in `@presets` that returns
   so several files can repeat a small `:where(html)` block.
 
 Storybook keeps the full table through `.storybook/teacss-standard.ts`, because
-its specimens read unscanned variables. Release browser matrices already pass an
-explicit mode for every fixture.
+its specimens read unscanned variables. The release contrast page
+(`theme-browser-contrast.ts`) reads every role and step through inline `var()`
+styles for the same reason and pins `preflight: true`; the other release and
+manual browser fixtures read no unreferenced theme variables.
 
 ## Verification
 

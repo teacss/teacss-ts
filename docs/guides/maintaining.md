@@ -154,7 +154,7 @@ For display and hidden-state changes, run
 
 | Route | Contract |
 | --- | --- |
-| `/` | Default preflight protects hidden elements. |
+| `/` | Full preflight (`preflight: true`) protects hidden elements. |
 | `/?preflight=on-demand` | On-demand preflight provides the same protection. |
 | `/?preflight=0` | Ordinary component, utility, third-party and inline display styles can override native hiding; the application owns protection. |
 | `/?preflight=0&reset=app` | Application-provided hiding rules restore protection. |
