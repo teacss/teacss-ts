@@ -148,7 +148,7 @@
     },
     "packages-engine/autocomplete": {
       "name": "@teacss/autocomplete",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "fzf": "catalog:",
@@ -157,14 +157,14 @@
     },
     "packages-engine/classes": {
       "name": "@teacss/classes",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "devDependencies": {
         "@teacss/core": "workspace:*",
       },
     },
     "packages-engine/config": {
       "name": "@teacss/config",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "consola": "catalog:",
@@ -174,18 +174,18 @@
     },
     "packages-engine/core": {
       "name": "@teacss/core",
-      "version": "0.6.7",
+      "version": "0.6.8",
     },
     "packages-engine/rule-helpers": {
       "name": "@teacss/rule-helpers",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
       },
     },
     "packages-engine/runtime": {
       "name": "@teacss/runtime",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@jridgewell/remapping": "catalog:",
         "@teacss/config": "workspace:*",
@@ -199,7 +199,7 @@
     },
     "packages-integrations/astro": {
       "name": "@teacss/astro",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/vite": "workspace:*",
@@ -215,7 +215,7 @@
     },
     "packages-integrations/bun": {
       "name": "@teacss/bun",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/directives": "workspace:*",
@@ -230,7 +230,7 @@
     },
     "packages-integrations/cli": {
       "name": "@teacss/cli",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "bin": {
         "teacss": "./bin/teacss.mjs",
       },
@@ -251,7 +251,7 @@
     },
     "packages-integrations/directives": {
       "name": "@teacss/directives",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -269,7 +269,7 @@
     },
     "packages-integrations/inspector": {
       "name": "@teacss/inspector",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "sirv": "^3.0.2",
@@ -289,7 +289,7 @@
     },
     "packages-integrations/language-server": {
       "name": "@teacss/language-server",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "bin": {
         "teacss-language-server": "./bin/teacss-language-server.js",
       },
@@ -312,7 +312,7 @@
     },
     "packages-integrations/language-service": {
       "name": "@teacss/language-service",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@colordx/core": "catalog:",
         "@teacss/config": "workspace:*",
@@ -332,7 +332,7 @@
     },
     "packages-integrations/postcss": {
       "name": "@teacss/postcss",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -355,7 +355,7 @@
     },
     "packages-integrations/rsbuild": {
       "name": "@teacss/rsbuild",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -377,7 +377,7 @@
     },
     "packages-integrations/storybooks": {
       "name": "@teacss/storybooks",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "peerDependencies": {
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
@@ -385,7 +385,7 @@
     },
     "packages-integrations/teacss": {
       "name": "teacss",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "bin": {
         "teacss": "./bin/teacss.mjs",
       },
@@ -399,7 +399,7 @@
     },
     "packages-integrations/vite": {
       "name": "@teacss/vite",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/config": "workspace:*",
         "@teacss/core": "workspace:*",
@@ -417,7 +417,7 @@
     },
     "packages-integrations/vscode": {
       "name": "@teacss/vscode",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "devDependencies": {
         "@teacss/language-server": "workspace:*",
         "@types/node": "^26.6.4",
@@ -428,7 +428,7 @@
     },
     "packages-presets/preset-icons": {
       "name": "@teacss/preset-icons",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@iconify-json/bxl": "catalog:",
         "@iconify-json/carbon": "catalog:",
@@ -445,7 +445,7 @@
     },
     "packages-presets/preset-official": {
       "name": "@teacss/preset-official",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
@@ -456,7 +456,7 @@
     },
     "packages-presets/preset-standard": {
       "name": "@teacss/preset-standard",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "dependencies": {
         "@teacss/core": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",

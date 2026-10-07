@@ -1,7 +1,8 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.6.7 is published to npm and VS Code Marketplace. The
+TeaCSS 0.6.7 is published to npm and VS Code Marketplace. Workspace packages
+are versioned at 0.6.8; its npm publication is separate. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
@@ -12,11 +13,11 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | --- | --- |
 | [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
 
-## After 0.6.7 — unreleased
+## 0.6.8 — release prepared
 
 | Spec | Status |
 | --- | --- |
-| [Standard on-demand preflight default](standard-preflight-on-demand-default.md) | Implemented on master; not yet published. |
+| [Standard on-demand preflight default](standard-preflight-on-demand-default.md) | Implemented and versioned for 0.6.8; npm and Marketplace publication pending. |
 
 ## 0.6.7 — completed
 
