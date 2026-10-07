@@ -52,7 +52,9 @@ function checkContrast() {
 }
 
 export async function contrastPage() {
-  const generator = await createGenerator<Theme>({ presets: [presetStandard() as never] });
+  // Probes read every role and palette step through inline var() styles that
+  // scanning cannot see, so this page needs the full variable table.
+  const generator = await createGenerator<Theme>({ presets: [presetStandard({ preflight: true }) as never] });
   const css = (await generator.generate("")).css;
   return `<!doctype html><html><meta charset="utf-8"><style>${css}</style><body><pre id="results"></pre><script>window.regionResult=(${checkContrast.toString()})();document.getElementById("results").textContent=JSON.stringify(window.regionResult,null,2);</script></body></html>`;
 }
