@@ -7,6 +7,21 @@ import { COLOR_STEPS } from "../../../packages-presets/preset-standard/src/theme
 import { ColorsPalette, createPaletteCopy, type PaletteCopyState } from "./ColorsPalette";
 
 describe("ColorsPalette", () => {
+  it("splits the families into neutral and primary groups under one matrix", () => {
+    const html = renderDemo(ColorsPalette);
+    const neutral = html.indexOf('data-palette-group="neutral"');
+    const primary = html.indexOf('data-palette-group="primary"');
+    expect(neutral).toBeGreaterThan(-1);
+    expect(primary).toBeGreaterThan(neutral);
+    for (const family of ["gray", "mauve", "slate", "sage", "olive", "sand"]) {
+      const at = html.indexOf(`data-token="bg-color:${family}-100"`);
+      expect(at).toBeGreaterThan(neutral);
+      expect(at).toBeLessThan(primary);
+    }
+    for (const family of ["tomato", "blue", "lime", "sky"]) expect(html.indexOf(`data-token="bg-color:${family}-100"`)).toBeGreaterThan(primary);
+    expect((html.match(/role="status"/g) ?? []).length).toEqual(1);
+  });
+
   it("shows the palette matrix by default without example or reference chrome", () => {
     const html = renderDemo(ColorsPalette);
 

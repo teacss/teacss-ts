@@ -128,7 +128,7 @@ export function BrandsPalette({ dark = false }: { dark?: boolean }) {
           </>
         }
       />
-      <PaletteGrid families={BRANDS.map((brand) => brand.name)} label="brand matrix" dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
+      <PaletteGrid groups={[{ families: BRANDS.map((brand) => brand.name) }]} label="brand matrix" dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
       {BRANDS.map((brand) => (
         <section key={brand.name} style={{ display: "grid", gap: 8 }}>
           <h2 style={{ margin: 0, fontSize: 16 }}>
