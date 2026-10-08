@@ -14,7 +14,7 @@ and validate the local candidate packages. Publishing requires a separate explic
 
 | Spec | Status |
 | --- | --- |
-| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Implemented in TeaCSS and versioned 0.7.0, **unpublished**; `verify`, three-engine `check:browser` and a release dry-run passed. Astro, React and website consumer migrations in progress; no release authorized. |
+| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Implemented in TeaCSS and versioned 0.7.0, **unpublished**; `verify`, three-engine `check:browser` and a release dry-run passed. Astro, React and website consumer upgrades follow the published release; no release authorized. |
 
 Track execution in the [Alignment shorthands plan](../plans/standard-alignment-shorthands.md).
 
