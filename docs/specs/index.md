@@ -16,6 +16,8 @@ and validate the local candidate packages. Publishing requires a separate explic
 | --- | --- |
 | [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Accepted; nine prefixes replace full utility names without aliases. Implementation, consumer migration and version bump pending; no release authorized. |
 
+Track execution in the [Alignment shorthands plan](../plans/standard-alignment-shorthands.md).
+
 ## Documentation website
 
 | Spec | Status |

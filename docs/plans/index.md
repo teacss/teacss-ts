@@ -5,4 +5,5 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
+| [Standard Alignment shorthands (0.7.0)](standard-alignment-shorthands.md) | Planned; T0–T8 not started. Version bump to 0.7.0 at T7; no release authorized. |
 | [Official background patterns](official-background-patterns.md) | Completed; TeaCSS 0.6.7 published, Storybook verified, and Aster migrated after real published-package consumer acceptance. |
