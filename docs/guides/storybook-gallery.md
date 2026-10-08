@@ -174,7 +174,8 @@ The shared activity uses `.storybook/learning.css` for private presentation. Kee
 parameters separate from header actions, show the active utility next to its preview,
 and limit computed readouts to the demonstrated properties when a scene specifies them.
 Code tabs own one actual labelled panel and support arrow / Home / End keys; the
-copy toolbar and wrapped listing remain available without a second hide control.
+code content defaults to collapsed. Keep the View code / Hide code disclosure in
+the toolbar, preserve expansion when switching tabs, and allow Copy while collapsed.
 
 ### In-page integration gate
 

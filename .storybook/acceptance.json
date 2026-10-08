@@ -1,7 +1,7 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-08T00:54:32.332Z",
-  "sourceHash": "20070dbdf7f93c0fa6733fd20f69bf714fd04d2501e742b2d4325477d383158a",
+  "time": "2026-10-08T01:04:13.665Z",
+  "sourceHash": "7432de0069ffe7a871ef192d4e14100975055751f9aa8cb7b77153cb5431b87f",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -769,21 +769,19 @@
     ],
     "reruns-3110": [
       {
-        "engine": "firefox",
-        "reason": "The initial development run had a resource request failure; the complete catalog and seven shared checks were rerun.",
-        "originalFailures": [
+        "reason": "Initial assertion checked preview count during scene mounting. The check now waits for one mounted preview; full Firefox rerun passed.",
+        "initialFailures": [
           {
             "engine": "firefox",
-            "id": "standard-svgs--fill-opacity",
-            "error": "standard-svgs--fill-opacity runtime errors\n+ actual - expected\n\n+ [\n+   'NetworkError when attempting to fetch resource.'\n+ ]\n- []\n"
+            "id": "standard-tables--caption-side",
+            "error": "Expected values to be strictly equal:\n\n0 !== 1\n"
           }
         ],
-        "retry": {
-          "time": "2026-10-08T00:45:55.572Z",
-          "pages": 541,
-          "checks": 7,
-          "failures": []
-        }
+        "time": "2026-10-08T01:02:09.352Z",
+        "engine": "firefox",
+        "pages": 541,
+        "sharedChecks": 7,
+        "failures": []
       }
     ],
     "navigation-3110": [
@@ -946,6 +944,7 @@
           "status": "passed",
           "checks": [
             "utility and targeted computed value",
+            "code defaults collapsed and toggles without changing tab state",
             "keyboard code tabs and real panel",
             "copy rejection and retry",
             "manual link selection",
@@ -963,6 +962,7 @@
           "status": "passed",
           "checks": [
             "utility and targeted computed value",
+            "code defaults collapsed and toggles without changing tab state",
             "keyboard code tabs and real panel",
             "copy rejection and retry",
             "manual link selection",
@@ -980,6 +980,7 @@
           "status": "passed",
           "checks": [
             "utility and targeted computed value",
+            "code defaults collapsed and toggles without changing tab state",
             "keyboard code tabs and real panel",
             "copy rejection and retry",
             "manual link selection",
@@ -1154,6 +1155,7 @@
           "status": "passed",
           "checks": [
             "utility and targeted computed value",
+            "code defaults collapsed and toggles without changing tab state",
             "keyboard code tabs and real panel",
             "copy rejection and retry",
             "manual link selection",
@@ -1171,6 +1173,7 @@
           "status": "passed",
           "checks": [
             "utility and targeted computed value",
+            "code defaults collapsed and toggles without changing tab state",
             "keyboard code tabs and real panel",
             "copy rejection and retry",
             "manual link selection",
@@ -1188,6 +1191,7 @@
           "status": "passed",
           "checks": [
             "utility and targeted computed value",
+            "code defaults collapsed and toggles without changing tab state",
             "keyboard code tabs and real panel",
             "copy rejection and retry",
             "manual link selection",
@@ -6473,8 +6477,8 @@
     },
     "contextual-static": {
       "url": "http://localhost:3111/",
-      "commit": "81edeb94acc1cec8e3f3e4694bfd1914d7835c0e",
-      "time": "2026-10-08T00:42:12.014Z",
+      "commit": "7851e68f380e3c7630680611c96fd81984b52b8e",
+      "time": "2026-10-08T01:00:48.534Z",
       "engines": [
         {
           "engine": "chromium",
@@ -7565,13 +7569,13 @@
                 },
                 {
                   "box": 238,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
                 {
                   "box": 440,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 1280,
                   "pageScroll": 1280
                 }
@@ -8507,7 +8511,7 @@
                   "writing": "horizontal-tb",
                   "flexDirection": "column-reverse",
                   "axis": "y",
-                  "movement": -120
+                  "movement": -120.00001525878906
                 },
                 {
                   "direction": "ltr",
@@ -8563,7 +8567,7 @@
                   "writing": "horizontal-tb",
                   "flexDirection": "column-reverse",
                   "axis": "y",
-                  "movement": -120
+                  "movement": -120.00001525878906
                 },
                 {
                   "direction": "rtl",
@@ -10557,8 +10561,8 @@
                   "background": "oklch(0.991 0 0)",
                   "neutralColor": "oklch(99.1% 0 0)",
                   "outerNeutralColor": "oklch(99.1% 0 0)",
-                  "theme": "light",
-                  "neutral": "gray"
+                  "theme": null,
+                  "neutral": null
                 },
                 {
                   "language": "en",

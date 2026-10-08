@@ -34,6 +34,24 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     assert.equal(await workbench.locator("[data-learning-token]").innerText(), "p:4");
     assert.equal(await workbench.locator("[data-learning-measurement] dt").innerText(), "padding");
     assert.equal(await workbench.locator("[data-learning-measurement] dd").innerText(), "16px");
+    const listing = workbench.locator('[aria-label="Code listing"]');
+    const disclosure = workbench.locator("[data-code-disclosure]");
+    assert.equal(await disclosure.getAttribute("aria-expanded"), "false");
+    assert.equal(await listing.isVisible(), false);
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: (value) => {
+            window.collapsedCopy = value;
+            return Promise.resolve();
+          },
+        },
+      }),
+    );
+    await workbench.getByRole("button", { name: "Copy", exact: true }).click();
+    await page.waitForFunction(() => typeof window.collapsedCopy === "string");
+    assert.match(await page.evaluate(() => window.collapsedCopy), /className="p:4"/, "Collapsed code still copies the complete snippet");
     const usage = workbench.getByRole("tab", { name: "Usage code", exact: true });
     const css = workbench.getByRole("tab", { name: "Generated CSS", exact: true });
     assert.equal(await usage.getAttribute("aria-selected"), "true");
@@ -41,11 +59,16 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     await usage.press("ArrowRight");
     assert.equal(await css.evaluate((el) => el === document.activeElement), true);
     assert.equal(await css.getAttribute("aria-selected"), "true");
+    assert.equal(await listing.isVisible(), false, "Switching tabs keeps code collapsed");
+    await disclosure.click();
+    assert.equal(await disclosure.getAttribute("aria-expanded"), "true");
     assert.match(await workbench.getByRole("tabpanel", { name: "Generated CSS", exact: true }).innerText(), /padding/);
     await css.press("Home");
     assert.equal(await usage.evaluate((el) => el === document.activeElement), true);
     assert.match(await workbench.getByRole("tabpanel", { name: "Usage code", exact: true }).innerText(), /className="p:4"/);
-    assert.equal(await workbench.getByRole("button", { name: "Hide code", exact: true }).count(), 0);
+    await disclosure.click();
+    assert.equal(await listing.isVisible(), false);
+    await disclosure.click();
     const value = workbench.getByRole("combobox", { name: "Spacing value", exact: true });
     await value.selectOption("8");
     await waitForValue(target, "padding", "32px");
@@ -92,6 +115,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       for (const id of ["standard-spacing--padding", "standard-spacing--margin", "standard-bases--condition", "official-components--btn", "concepts-classes--classes-story"]) {
         await page.goto(preview(id, "theme:dark;primary:blue;neutral:gray"));
         await page.locator("[data-learning-workbench] [data-learning-preview]").waitFor();
+        await page.locator("[data-learning-code]").getByRole("button", { name: "View code", exact: true }).click();
         await page.waitForFunction(() => document.querySelector('[data-code-presentation="learning"] [aria-label="Code listing"]')?.getBoundingClientRect().height > 50);
         if (width === 320 && id === "standard-spacing--padding") {
           await page.evaluate(() => {
@@ -118,6 +142,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       status: "passed",
       checks: [
         "utility and targeted computed value",
+        "code defaults collapsed and toggles without changing tab state",
         "keyboard code tabs and real panel",
         "copy rejection and retry",
         "manual link selection",

@@ -96,7 +96,8 @@ padding 使用斜纹区分间距与内容，baseline 保持相同 border-box 宽
 物理 / 逻辑规则相关的实测属性，s/e/u/n 映射保持原契约。
 
 代码区域合并为带 Copy 的单一工具栏，提供明确选中态、箭头 / Home / End 操作和真实
-tabpanel；长属性分行、代码软换行与局部滚动保留完整消费内容。分享失败提供可全选的
+tabpanel；代码内容默认收起，由工具栏 View code / Hide code 展开与收起；切换页签保留
+展开状态，收起时仍可 Copy。长属性分行、代码软换行与局部滚动保留完整消费内容。分享失败提供可全选的
 只读链接，成功只在 Clipboard promise 完成后显示。
 
 `check-storybook-polish.mjs` 在开发 / 静态三引擎中验证当前类名、实测值、代码页签键盘

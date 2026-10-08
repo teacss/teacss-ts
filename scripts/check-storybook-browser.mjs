@@ -72,7 +72,11 @@ for (const engine of requestedEngines) {
                     (codes) => codes.join("").length > 0,
                     `${row.id}/${scene.key} code`,
                   );
-                  assert.equal(await page.locator("[data-learning-preview]").count(), 1);
+                  await poll(
+                    () => page.locator("[data-learning-preview]").count(),
+                    (count) => count === 1,
+                    `${row.id}/${scene.key} preview ready`,
+                  );
                 }
               }
               if (row.section === "icons") await page.locator("[data-icon-preview]").waitFor({ timeout: 20000 });
@@ -99,6 +103,7 @@ for (const engine of requestedEngines) {
     }
     await check("padding real effect, code, reset and reference application", async () => {
       await page.goto(previewUrl("standard-spacing--padding"));
+      await page.locator("[data-learning-code]").getByRole("button", { name: "View code", exact: true }).click();
       await poll(
         () => page.locator('[data-learning-code] [aria-label="Code listing"]').evaluate((el) => el.getBoundingClientRect().height),
         (height) => height > 120,

@@ -6,7 +6,7 @@ export interface CodePanelProps {
   code: string;
   /** Start expanded when the snippet is the documentation itself. */
   defaultOpen?: boolean;
-  /** Learning examples use a single toolbar and an always-open listing. */
+  /** Learning examples use a single toolbar with an explicit disclosure. */
   toolbar?: ReactNode;
   presentation?: "default" | "learning";
   listingId?: string;
@@ -85,7 +85,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
   const lines = code.split("\n");
   const fits = fitsTeaser(code);
   const learning = presentation === "learning";
-  const shown = learning || fits || open;
+  const shown = learning ? open : fits || open;
 
   // Animate to content height instead of spending the transition on empty space.
   useLayoutEffect(() => {
@@ -105,7 +105,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [code]);
+  }, [code, shown]);
 
   useEffect(() => {
     copyRequest.current++;
@@ -120,6 +120,11 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
     <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark" data-code-presentation={presentation}>
       <div className="d:flex flex-wrap:wrap align-items:center justify-content:end gap:2 p-t:2 p-x:2">
         {toolbar}
+        {learning && (
+          <button type="button" aria-controls={listing} aria-expanded={open} data-code-disclosure="" className={CONTROL} onClick={() => setOpen(!open)}>
+            {open ? "Hide code" : "View code"}
+          </button>
+        )}
         {copied === "failed" && <span className="font-size:1x line-height:[1.45] text-color:neutral-900">Select the code to copy it manually.</span>}
         <button
           className={`min-w:[4.5rem] ${CONTROL}`}
@@ -150,6 +155,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
           aria-label="Code listing"
           aria-labelledby={labelledBy}
           role={learning ? "tabpanel" : undefined}
+          hidden={learning && !open}
           className={`${LISTING} ${fits ? "" : shown ? "overflow-y:auto max-h:$listing-open" : `overflow-y:hidden ${TEASER}`}`}
           id={listing}
           // Keep clipped lines out of the accessibility tree and tab order.

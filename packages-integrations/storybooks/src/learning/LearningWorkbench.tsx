@@ -229,7 +229,7 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
         </div>
       ) : null}
       <section aria-label="Current usage" data-learning-code="">
-        <CodePanel code={tab === "usage" ? learningCode(definition, args) : learningCss(definition, args)} defaultOpen presentation="learning" toolbar={codeToolbar} listingId={`${codeId}-panel`} labelledBy={`${codeId}-${tab}`} />
+        <CodePanel code={tab === "usage" ? learningCode(definition, args) : learningCss(definition, args)} presentation="learning" toolbar={codeToolbar} listingId={`${codeId}-panel`} labelledBy={`${codeId}-${tab}`} />
       </section>
       {definition.applyToken ? (
         <a href="#token-reference" data-learning-reference="">

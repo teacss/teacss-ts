@@ -269,6 +269,9 @@
   background: var(--color-neutral-100);
   font-size: 12px;
 }
+[data-code-disclosure] {
+  margin-inline-start: auto;
+}
 [data-code-presentation="learning"] [aria-label="Code listing"] {
   padding-block: 12px;
 }
