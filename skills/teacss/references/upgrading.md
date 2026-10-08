@@ -2,7 +2,7 @@
 
 Confirm publication; see [setup](setup.md).
 
-## Next release (unpublished)
+## To 0.7.1 (unpublished)
 
 `icon:brands-*` → `icon:logo-*` (no alias); new `yip` brand palette.
 
