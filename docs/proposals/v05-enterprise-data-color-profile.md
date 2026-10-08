@@ -73,9 +73,14 @@ Official 的 `surface-card/panel/popup/overlay` 保持无色；本提案新增�
 
 **4. 高密度界面的用途表**
 
+12 级在两种模式下合计 23 个不同亮度，已经覆盖数据密集型产品常见的 17 级灰阶；
+不增加阶数，只固定每一级的职责。中性色的 800/850 在界面里不做实色，
+作为第三级文字（占位、图标、辅助数字）使用。
+
 | 用途 | 写法 |
 | --- | --- |
-| 主文字 / 次要 / 禁用 | `neutral-950` / `neutral-900` / `neutral-900/60` |
+| 主文字 / 次要 / 第三级（占位、图标） | `neutral-950` / `neutral-900` / `neutral-800` |
+| 禁用 | `neutral-900/60` |
 | 链接 | `text-color:primary-900`，悬停下划线 |
 | 主按钮 / 按下 | `bg-color:primary-800 text-color:primary-950` / `primary-850` |
 | 次按钮 | `neutral-100` 底、`neutral-950/20` 边、`neutral-950` 字 |
@@ -84,7 +89,7 @@ Official 的 `surface-card/panel/popup/overlay` 保持无色；本提案新增�
 | 表头、工具栏 | `neutral-150`，底边 `neutral-950/12` |
 | 焦点 | `outline-color:focused-900` |
 | 状态 | `<state>-900` 文字，或 `<state>-800` 实色 + `-950` 字（亮色状态）/ `-100` 字 |
-| 图标 | 默认 `neutral-900`，悬停 `neutral-950`，选中 `primary-900` |
+| 图标 | 默认 `neutral-800`，悬停 `neutral-950`，选中 `primary-900` |
 
 选中行是唯一允许的主色淡底，限定为 `primary-800/alpha` 透明度写法，
 Official 审计继续拒绝 150–700 和 950 级。
@@ -94,12 +99,13 @@ Official 审计继续拒绝 150–700 和 950 级。
 在 Standard 主题新增与角色无关的 `chart` 组，用 TeaCSS 自己的色系：
 
 - 分类（qualitative）：从现有色系中按色相间距和色盲模拟选 8 个，各取 900 级（深色模式取 dark 900）；
-  候选：`blue tomato jade amber plum teal brown pink`，规格中实测后定稿。
-  `lime` 不进分类色，避免和界面信号色混淆。
+  排除信号色 `lime`、四个状态色及其相近色相，候选：`indigo teal gold plum sky crimson grass brown`，
+  规格中实测后定稿，避免图表里的一条绿线被读成"成功"。
 - 顺序（sequential）：单色相由同色系 `200 → 950` 两端在 OKLab 中插值；多色相由规格指定 2–3 组锚点。
 - 发散（diverging）：两组，各由两个色系的 900 级夹 `neutral-150` 中点构成。
-- 生成：构建期生成 3–9 步的 `--chart-<scheme>-<n>` 变量，utility 通过现有变量语法引用
-  （`fill:$chart-seq-blue-3`）。不做运行时生成器。
+- 生成：构建期生成 `--chart-<scheme>-<n>` 变量，步数 3–20（地图热力、密度矩阵需要多步），
+  界面内图表推荐 5–7 步；utility 通过现有变量语法引用（`fill:$chart-seq-blue-3`）。
+  不做运行时生成器。
 
 图表色不受"只做标记"约束，也不进入角色；界面组件不得引用 `chart` 变量。
 
