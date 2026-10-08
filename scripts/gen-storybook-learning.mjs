@@ -9,9 +9,6 @@ import { spacingCandidates } from "../stories/standard/_learning/spacing.tsx";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
-// yip and stone joined the palette after the learning examples were chosen;
-// skipping them keeps the existing Standard examples stable.
-const brandStep = /:(?:yip|stone)-\d+$/;
 const rules = {};
 for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates])].sort()) {
   const { css } = await generator.generate(token, { preflights: false });
@@ -26,7 +23,7 @@ for (const category of Object.keys(categories)) {
   const pageOptions = {};
   const pageRules = {};
   for (const [property, rows] of Object.entries(table)) {
-    const eligible = rows.filter((row) => row.role !== "alias" && !brandStep.test(row.class) && ((category === "bases" && property === "variable") || !row.class.includes("$")) && !/:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class));
+    const eligible = rows.filter((row) => row.role !== "alias" && ((category === "bases" && property === "variable") || !row.class.includes("$")) && !/:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class));
     const byPrefix = Map.groupBy(eligible, (row) => row.class.split(":")[0]);
     const candidates = [];
     for (const group of byPrefix.values()) {

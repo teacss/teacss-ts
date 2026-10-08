@@ -19,10 +19,9 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  *
  * `ink` is TeaCSS's achromatic emphasis palette: gray surfaces, near-black
  * solid fills and text. Its hovered solid fill lightens while keeping contrast.
- * `stone` is a near-achromatic paper neutral (chroma at most 0.014, hue 98°).
- * `yip` is Yiplex's lime (hue about 115°) in the standard step layout: the brand
- * lime #BAC836 is the `800` solid with dark text, `850` its pressed state, and
- * olive and moss inks are the `900`/`950` text.
+ * `lime` is Yiplex's brand lime (hue about 115°) in the standard step layout:
+ * #BAC836 is the `800` solid with dark text, `850` its pressed state, and olive
+ * and moss inks are the `900`/`950` text.
  * The other palettes use `150` and `850` for Radix steps 2 and 10. Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
  * UI", light style). Users override or extend the palette through the
@@ -42,20 +41,6 @@ export const colors = {
     "850": "oklch(31.3% 0 0)",
     "900": "oklch(24.3% 0 0)",
     "950": "oklch(17.8% 0 0)",
-  },
-  yip: {
-    "100": "oklch(98.5% 0.015 115)",
-    "150": "oklch(96.2% 0.028 115)",
-    "200": "oklch(94% 0.045 115)",
-    "300": "oklch(91.2% 0.066 115)",
-    "400": "oklch(87.8% 0.086 115)",
-    "500": "oklch(83.8% 0.100 115)",
-    "600": "oklch(79% 0.115 115)",
-    "700": "oklch(72.2% 0.135 115)",
-    "800": "oklch(79.6% 0.163 115.0)",
-    "850": "oklch(76.8% 0.159 115.6)",
-    "900": "oklch(51.7% 0.113 117.7)",
-    "950": "oklch(31.1% 0.034 117.6)",
   },
   gray: {
     "100": "oklch(99.1% 0 0)",
@@ -140,20 +125,6 @@ export const colors = {
     "850": "oklch(60.6% 0.01 106.682)",
     "900": "oklch(49.8% 0.008 106.682)",
     "950": "oklch(24.3% 0.008 96.313)",
-  },
-  stone: {
-    "100": "oklch(98.5% 0.003 98.0)",
-    "150": "oklch(96.5% 0.004 98.0)",
-    "200": "oklch(94.5% 0.005 98.0)",
-    "300": "oklch(92.5% 0.006 98.0)",
-    "400": "oklch(90% 0.006 98.0)",
-    "500": "oklch(87.5% 0.007 98.0)",
-    "600": "oklch(84.5% 0.008 98.0)",
-    "700": "oklch(78.5% 0.009 98.0)",
-    "800": "oklch(64% 0.011 98.0)",
-    "850": "oklch(60.5% 0.011 98.0)",
-    "900": "oklch(46.5% 0.014 98.0)",
-    "950": "oklch(18% 0.008 98.0)",
   },
   tomato: {
     "100": "oklch(99.4% 0.003 22.753)",
@@ -450,18 +421,18 @@ export const colors = {
     "950": "oklch(35% 0.051 181.437)",
   },
   lime: {
-    "100": "oklch(99.2% 0.004 120.669)",
-    "150": "oklch(98.2% 0.01 116.695)",
-    "200": "oklch(95.9% 0.043 119.098)",
-    "300": "oklch(93.2% 0.069 120.38)",
-    "400": "oklch(89.7% 0.087 121.837)",
-    "500": "oklch(85.3% 0.099 123.383)",
-    "600": "oklch(79.5% 0.111 125.306)",
-    "700": "oklch(72.4% 0.135 128.059)",
-    "800": "oklch(88.8% 0.175 126.087)",
-    "850": "oklch(85.9% 0.188 126.735)",
-    "900": "oklch(54.4% 0.111 128.634)",
-    "950": "oklch(35.4% 0.057 121.182)",
+    "100": "oklch(98.5% 0.015 115)",
+    "150": "oklch(96.2% 0.028 115)",
+    "200": "oklch(94% 0.045 115)",
+    "300": "oklch(91.2% 0.066 115)",
+    "400": "oklch(87.8% 0.086 115)",
+    "500": "oklch(83.8% 0.100 115)",
+    "600": "oklch(79% 0.115 115)",
+    "700": "oklch(72.2% 0.135 115)",
+    "800": "oklch(79.6% 0.163 115.0)",
+    "850": "oklch(76.8% 0.159 115.6)",
+    "900": "oklch(51.7% 0.113 117.7)",
+    "950": "oklch(31.1% 0.034 117.6)",
   },
   yellow: {
     "100": "oklch(99.3% 0.005 106.493)",

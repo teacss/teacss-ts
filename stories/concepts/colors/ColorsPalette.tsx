@@ -48,15 +48,15 @@ const PRIMARY_ROLES: StepRoles = {
 };
 
 // Radix palette family order, split by the role that selects each family;
-// Yiplex yip and TeaCSS ink lead the primary families.
+// TeaCSS ink leads the primary families.
 const PALETTE_GROUPS: readonly PaletteGroup[] = [
-  { title: "neutral", note: "Low-chroma surfaces, borders and text; select one with @neutral.", families: ["gray", "mauve", "slate", "sage", "olive", "sand", "stone"], roles: NEUTRAL_ROLES },
+  { title: "neutral", note: "Low-chroma surfaces, borders and text; select one with @neutral.", families: ["gray", "mauve", "slate", "sage", "olive", "sand"], roles: NEUTRAL_ROLES },
   {
     title: "primary",
     note: "Accent families for actions and emphasis; select one with @primary or another color role.",
-    families: ["yip", "ink", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"],
+    families: ["ink", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"],
     roles: PRIMARY_ROLES,
-    rolesNote: "amber, yellow, lime, mint, sky and yip have bright 800/850 fills in both modes, as does ink in dark mode: pair bright fills with dark text, neutral-950 in light mode and neutral-100 in dark mode. Other fills take white text.",
+    rolesNote: "amber, yellow, lime, mint and sky have bright 800/850 fills in both modes, as does ink in dark mode: pair bright fills with dark text, neutral-950 in light mode and neutral-100 in dark mode. Other fills take white text.",
   },
 ];
 const FAMILIES = PALETTE_GROUPS.flatMap((group) => group.families);

@@ -121,12 +121,9 @@ Consume it through `primary`; it adds no role. `gray` and `sage` remain availabl
 Absent role attributes use ink/gray defaults without candidate lists. Explicit
 html selections, including `ink`, still require the corresponding role list.
 
-`yip` is Yiplex's lime in the standard step layout. Its `800` solid is the brand
-lime `#BAC836` (`#C6D43B` in dark mode) and `850` its pressed state; like `lime`,
-these bright fills need dark text in both modes. `900/950` are olive and moss text.
-
-`stone` is a near-achromatic paper neutral (chroma at most `0.014`) in the
-standard step layout; select it through `neutral`.
+`lime` uses Yiplex's brand lime in the standard step layout. Its `800` solid is
+`#BAC836` (`#C6D43B` in dark mode) and `850` its pressed state; these bright fills
+need dark text in both modes. `900/950` are olive and moss text.
 
 The CSS entry registers the selectable built-in physical palettes:
 

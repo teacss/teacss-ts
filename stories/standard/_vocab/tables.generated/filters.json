@@ -1301,54 +1301,6 @@
       "css": "flood-color:var(--color-ink-950);"
     },
     {
-      "class": "flood-color:yip-100",
-      "css": "flood-color:var(--color-yip-100);"
-    },
-    {
-      "class": "flood-color:yip-150",
-      "css": "flood-color:var(--color-yip-150);"
-    },
-    {
-      "class": "flood-color:yip-200",
-      "css": "flood-color:var(--color-yip-200);"
-    },
-    {
-      "class": "flood-color:yip-300",
-      "css": "flood-color:var(--color-yip-300);"
-    },
-    {
-      "class": "flood-color:yip-400",
-      "css": "flood-color:var(--color-yip-400);"
-    },
-    {
-      "class": "flood-color:yip-500",
-      "css": "flood-color:var(--color-yip-500);"
-    },
-    {
-      "class": "flood-color:yip-600",
-      "css": "flood-color:var(--color-yip-600);"
-    },
-    {
-      "class": "flood-color:yip-700",
-      "css": "flood-color:var(--color-yip-700);"
-    },
-    {
-      "class": "flood-color:yip-800",
-      "css": "flood-color:var(--color-yip-800);"
-    },
-    {
-      "class": "flood-color:yip-850",
-      "css": "flood-color:var(--color-yip-850);"
-    },
-    {
-      "class": "flood-color:yip-900",
-      "css": "flood-color:var(--color-yip-900);"
-    },
-    {
-      "class": "flood-color:yip-950",
-      "css": "flood-color:var(--color-yip-950);"
-    },
-    {
       "class": "flood-color:gray-100",
       "css": "flood-color:var(--color-gray-100);"
     },
@@ -1635,54 +1587,6 @@
     {
       "class": "flood-color:sand-950",
       "css": "flood-color:var(--color-sand-950);"
-    },
-    {
-      "class": "flood-color:stone-100",
-      "css": "flood-color:var(--color-stone-100);"
-    },
-    {
-      "class": "flood-color:stone-150",
-      "css": "flood-color:var(--color-stone-150);"
-    },
-    {
-      "class": "flood-color:stone-200",
-      "css": "flood-color:var(--color-stone-200);"
-    },
-    {
-      "class": "flood-color:stone-300",
-      "css": "flood-color:var(--color-stone-300);"
-    },
-    {
-      "class": "flood-color:stone-400",
-      "css": "flood-color:var(--color-stone-400);"
-    },
-    {
-      "class": "flood-color:stone-500",
-      "css": "flood-color:var(--color-stone-500);"
-    },
-    {
-      "class": "flood-color:stone-600",
-      "css": "flood-color:var(--color-stone-600);"
-    },
-    {
-      "class": "flood-color:stone-700",
-      "css": "flood-color:var(--color-stone-700);"
-    },
-    {
-      "class": "flood-color:stone-800",
-      "css": "flood-color:var(--color-stone-800);"
-    },
-    {
-      "class": "flood-color:stone-850",
-      "css": "flood-color:var(--color-stone-850);"
-    },
-    {
-      "class": "flood-color:stone-900",
-      "css": "flood-color:var(--color-stone-900);"
-    },
-    {
-      "class": "flood-color:stone-950",
-      "css": "flood-color:var(--color-stone-950);"
     },
     {
       "class": "flood-color:tomato-100",
@@ -3385,54 +3289,6 @@
       "css": "lighting-color:var(--color-ink-950);"
     },
     {
-      "class": "lighting-color:yip-100",
-      "css": "lighting-color:var(--color-yip-100);"
-    },
-    {
-      "class": "lighting-color:yip-150",
-      "css": "lighting-color:var(--color-yip-150);"
-    },
-    {
-      "class": "lighting-color:yip-200",
-      "css": "lighting-color:var(--color-yip-200);"
-    },
-    {
-      "class": "lighting-color:yip-300",
-      "css": "lighting-color:var(--color-yip-300);"
-    },
-    {
-      "class": "lighting-color:yip-400",
-      "css": "lighting-color:var(--color-yip-400);"
-    },
-    {
-      "class": "lighting-color:yip-500",
-      "css": "lighting-color:var(--color-yip-500);"
-    },
-    {
-      "class": "lighting-color:yip-600",
-      "css": "lighting-color:var(--color-yip-600);"
-    },
-    {
-      "class": "lighting-color:yip-700",
-      "css": "lighting-color:var(--color-yip-700);"
-    },
-    {
-      "class": "lighting-color:yip-800",
-      "css": "lighting-color:var(--color-yip-800);"
-    },
-    {
-      "class": "lighting-color:yip-850",
-      "css": "lighting-color:var(--color-yip-850);"
-    },
-    {
-      "class": "lighting-color:yip-900",
-      "css": "lighting-color:var(--color-yip-900);"
-    },
-    {
-      "class": "lighting-color:yip-950",
-      "css": "lighting-color:var(--color-yip-950);"
-    },
-    {
       "class": "lighting-color:gray-100",
       "css": "lighting-color:var(--color-gray-100);"
     },
@@ -3719,54 +3575,6 @@
     {
       "class": "lighting-color:sand-950",
       "css": "lighting-color:var(--color-sand-950);"
-    },
-    {
-      "class": "lighting-color:stone-100",
-      "css": "lighting-color:var(--color-stone-100);"
-    },
-    {
-      "class": "lighting-color:stone-150",
-      "css": "lighting-color:var(--color-stone-150);"
-    },
-    {
-      "class": "lighting-color:stone-200",
-      "css": "lighting-color:var(--color-stone-200);"
-    },
-    {
-      "class": "lighting-color:stone-300",
-      "css": "lighting-color:var(--color-stone-300);"
-    },
-    {
-      "class": "lighting-color:stone-400",
-      "css": "lighting-color:var(--color-stone-400);"
-    },
-    {
-      "class": "lighting-color:stone-500",
-      "css": "lighting-color:var(--color-stone-500);"
-    },
-    {
-      "class": "lighting-color:stone-600",
-      "css": "lighting-color:var(--color-stone-600);"
-    },
-    {
-      "class": "lighting-color:stone-700",
-      "css": "lighting-color:var(--color-stone-700);"
-    },
-    {
-      "class": "lighting-color:stone-800",
-      "css": "lighting-color:var(--color-stone-800);"
-    },
-    {
-      "class": "lighting-color:stone-850",
-      "css": "lighting-color:var(--color-stone-850);"
-    },
-    {
-      "class": "lighting-color:stone-900",
-      "css": "lighting-color:var(--color-stone-900);"
-    },
-    {
-      "class": "lighting-color:stone-950",
-      "css": "lighting-color:var(--color-stone-950);"
     },
     {
       "class": "lighting-color:tomato-100",

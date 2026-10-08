@@ -111,7 +111,7 @@ palettes in components. Configure palettes in
 | `800`, `850` | solid tag, hover | primary button, hover |
 | `900`, `950` | secondary, body text | link, high-contrast text |
 
-Prefer `200`/`950` for controls. Bright `800`/`850` (amber/yellow/lime/mint/sky/yip;
+Prefer `200`/`950` for controls. Bright `800`/`850` (amber/yellow/lime/mint/sky;
 ink in dark) need `neutral-950`, `neutral-100@dark` text; check every mode.
 
 ### Dark mode
@@ -123,15 +123,15 @@ Modes change values, not steps; do not invert steps or add dark color classes.
 Configure physical palettes centrally:
 
 ```txt
-neutrals  gray mauve slate sage olive sand stone
-accents   yip ink tomato red ruby crimson pink plum purple violet iris indigo blue
+neutrals  gray mauve slate sage olive sand
+accents   ink tomato red ruby crimson pink plum purple violet iris indigo blue
           cyan teal jade green grass brown bronze gold sky mint lime yellow
           amber orange
 ```
 
 `ink` (pure gray, near-black solids) is the default `primary`. Gray is pure;
-mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow; stone is near-neutral paper.
-`yip` (Yiplex lime): `800` is brand #BAC836; standard roles, like lime.
+mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
+`lime` is Yiplex's brand lime: `800` is #BAC836.
 
 ### Customization and accepted values
 
