@@ -1,11 +1,10 @@
 import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
-import { type CSSProperties, useEffect, useState } from "react";
-import { createPaletteCopy, type PaletteCopyState, PaletteGrid, STEPS, toneFor } from "./ColorsPalette";
+import { useEffect, useState } from "react";
+import { createPaletteCopy, type PaletteCopyState, PaletteGrid, type StepRoles, StepRoleTable, toneFor } from "./ColorsPalette";
 
 // Brand palettes are physical palettes whose steps follow their own brand
 // roles instead of the Radix step layout, so they stay out of the palette page.
 
-type StepRoles = Record<(typeof STEPS)[number], string>;
 type Brand = { name: string; owner: string; summary: string; light: StepRoles; dark: StepRoles };
 
 export const BRANDS: readonly Brand[] = [
@@ -77,36 +76,6 @@ export const BRANDS: readonly Brand[] = [
   },
 ];
 
-function StepRoleTable({ brand, dark, foreground, muted, hairline }: { brand: Brand; dark: boolean; foreground: string; muted: string; hairline: string }) {
-  const roles = dark ? brand.dark : brand.light;
-  const cell: CSSProperties = { padding: "6px 10px 6px 0", borderBottom: `1px solid ${hairline}`, textAlign: "left", verticalAlign: "top" };
-  return (
-    <table data-brand-roles={brand.name} style={{ borderCollapse: "collapse", fontSize: 13, color: foreground, width: "100%", maxWidth: 560 }}>
-      <caption style={{ textAlign: "left", fontWeight: 650, padding: "0 0 6px" }}>
-        {brand.name} step roles ({dark ? "dark" : "light"})
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col" style={{ ...cell, color: muted, fontWeight: 500 }}>
-            Step
-          </th>
-          <th scope="col" style={{ ...cell, color: muted, fontWeight: 500 }}>
-            Role
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {STEPS.map((step) => (
-          <tr key={step}>
-            <td style={{ ...cell, fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" }}>{`${brand.name}-${step}`}</td>
-            <td style={cell}>{roles[step]}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 export function BrandsPalette({ dark = false }: { dark?: boolean }) {
   const [copyState, setCopyState] = useState<PaletteCopyState>({ status: "idle", token: "" });
   const [clipboard] = useState(() => createPaletteCopy(setCopyState));
@@ -135,7 +104,7 @@ export function BrandsPalette({ dark = false }: { dark?: boolean }) {
             {brand.name} · {brand.owner}
           </h2>
           <p style={{ margin: 0, maxWidth: "70ch", color: tone.muted, lineHeight: 1.6 }}>{brand.summary}</p>
-          <StepRoleTable brand={brand} dark={dark} foreground={tone.foreground} muted={tone.muted} hairline={tone.hairline} />
+          <StepRoleTable caption={`${brand.name} step roles (${dark ? "dark" : "light"})`} roles={dark ? brand.dark : brand.light} stepLabel={(step) => `${brand.name}-${step}`} tone={tone} data-brand-roles={brand.name} />
         </section>
       ))}
     </section>

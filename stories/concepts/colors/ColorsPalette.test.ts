@@ -7,6 +7,21 @@ import { COLOR_STEPS } from "../../../packages-presets/preset-standard/src/theme
 import { ColorsPalette, createPaletteCopy, type PaletteCopyState } from "./ColorsPalette";
 
 describe("ColorsPalette", () => {
+  it("lists one shared step-role table per group, with the bright-solid families named", () => {
+    const html = renderDemo(ColorsPalette);
+    for (const [group, solid, text] of [
+      ["neutral", "Solid fill: neutral button, tag", "High-contrast text: body, heading"],
+      ["primary", "Brand solid fill: primary button, solid badge", "High-contrast accent text"],
+    ]) {
+      const table = html.slice(html.indexOf(`data-palette-roles="${group}"`));
+      expect(table).toContain(`${group} step roles (light and dark)`);
+      expect(table).toContain(`>${solid}</td>`);
+      expect(table).toContain(`>${text}</td>`);
+      expect((table.slice(0, table.indexOf("</table>")).match(/<tr>/g) ?? []).length).toEqual(13);
+    }
+    expect(html).toContain("amber, yellow, lime, mint and sky have bright 800/850 fills");
+  });
+
   it("splits the families into neutral and primary groups under one matrix", () => {
     const html = renderDemo(ColorsPalette);
     const neutral = html.indexOf('data-palette-group="neutral"');

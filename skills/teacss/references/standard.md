@@ -103,21 +103,20 @@ palettes in components. Configure palettes in
 
 ### Choosing a step
 
-| Steps | Intended use |
-| --- | --- |
-| `100`, `150` | application and subtle backgrounds |
-| `200`, `300`, `400` | normal, hovered, and selected/active UI backgrounds |
-| `500`, `600`, `700` | subtle, normal, and hovered borders |
-| `800`, `850` | solid and hovered solid backgrounds |
-| `900`, `950` | low- and high-contrast text |
+| Steps | Neutral families | Primary families |
+| --- | --- | --- |
+| `100`, `150` | app, card backgrounds | tinted, callout backgrounds |
+| `200`–`400` | element, hover, active fills | badge, soft-button states |
+| `500`–`700` | subtle, element, hovered borders | same, tinted |
+| `800`, `850` | solid tag, hover | primary button, hover |
+| `900`, `950` | secondary, body text | link, high-contrast text |
 
-Prefer `200`/`950` for controls. Check contrast in every palette/mode, especially
-`800`/`850` and `900`/`100`: white text does not suit every fill.
+Prefer `200`/`950` for controls. amber/yellow/lime/mint/sky `800`/`850` need dark
+text (`neutral-950`); other accents take white. Check contrast in every mode.
 
 ### Dark mode
 
-Modes change values, not steps (`100` surface, `950` text). Do not invert steps
-or add dark color classes.
+Modes change values, not steps; do not invert steps or add dark color classes.
 
 ### Choosing a family
 
@@ -131,8 +130,7 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
           amber orange
 ```
 
-`ink` has 12 light/dark steps: near-achromatic paper surfaces, 800/850 solid
-fills, and 900/950 text; consume it through `primary`. Gray is pure;
+`ink` (near-achromatic paper) follows the neutral roles via `primary`. Gray is pure;
 mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
 `yip` (Yiplex): one lime hue; brand anchors 500 (CTA) and 850 (solid moss).
 

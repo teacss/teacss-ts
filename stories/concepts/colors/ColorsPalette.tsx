@@ -17,14 +17,46 @@ const RADIX_BANDS: readonly PaletteBand[] = [
   { label: "Text", span: 2 },
 ];
 
+// Step roles are shared by every family in a group and hold in both appearances.
+const NEUTRAL_ROLES: StepRoles = {
+  "100": "App background",
+  "150": "Subtle background: sidebar, card, striped row",
+  "200": "Element background: input, secondary button",
+  "300": "Hovered element background",
+  "400": "Active / selected element background",
+  "500": "Subtle border: non-interactive divider",
+  "600": "Element border: input, card outline",
+  "700": "Hovered border",
+  "800": "Solid fill: neutral button, tag",
+  "850": "Hovered solid fill",
+  "900": "Low-contrast text: secondary, caption, placeholder",
+  "950": "High-contrast text: body, heading",
+};
+const PRIMARY_ROLES: StepRoles = {
+  "100": "Tinted background",
+  "150": "Subtle tinted background: callout, selected row",
+  "200": "Accent element background: badge, soft button",
+  "300": "Hovered accent background",
+  "400": "Active / pressed accent background",
+  "500": "Subtle accent border",
+  "600": "Accent element border",
+  "700": "Hovered accent border",
+  "800": "Brand solid fill: primary button, solid badge",
+  "850": "Hovered solid fill",
+  "900": "Low-contrast accent text: link, label on a tinted background",
+  "950": "High-contrast accent text",
+};
+
 // Radix palette family order, split by the role that selects each family.
 // Brand palettes such as ink and yip live on concepts/brands.
 const PALETTE_GROUPS: readonly PaletteGroup[] = [
-  { title: "neutral", note: "Low-chroma surfaces, borders and text; select one with @neutral.", families: ["gray", "mauve", "slate", "sage", "olive", "sand"] },
+  { title: "neutral", note: "Low-chroma surfaces, borders and text; select one with @neutral.", families: ["gray", "mauve", "slate", "sage", "olive", "sand"], roles: NEUTRAL_ROLES },
   {
     title: "primary",
     note: "Accent families for actions and emphasis; select one with @primary or another color role.",
     families: ["tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"],
+    roles: PRIMARY_ROLES,
+    rolesNote: "amber, yellow, lime, mint and sky have bright 800/850 fills: pair them with dark text such as neutral-950. The other families take white text.",
   },
 ];
 const FAMILIES = PALETTE_GROUPS.flatMap((group) => group.families);
@@ -34,7 +66,8 @@ const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
 type Ramp = Record<string, string>;
 export type PaletteBand = { label: string; span: number };
-export type PaletteGroup = { title?: string; note?: string; families: readonly string[] };
+export type StepRoles = Record<(typeof STEPS)[number], string>;
+export type PaletteGroup = { title?: string; note?: string; families: readonly string[]; roles?: StepRoles; rolesNote?: string };
 export type Tone = {
   background: string;
   stickyBackground: string;
@@ -148,6 +181,34 @@ export function PaletteGrid({ groups, bands = [], label, dark, tone, copyState, 
   );
 }
 
+/** One step → role table; `stepLabel` names the token shown for each step. */
+export function StepRoleTable({ caption, roles, stepLabel = (step) => step, tone, ...attributes }: { caption: string; roles: StepRoles; stepLabel?: (step: (typeof STEPS)[number]) => string; tone: Tone } & Record<`data-${string}`, string>) {
+  const cell: CSSProperties = { padding: "6px 10px 6px 0", borderBottom: `1px solid ${tone.hairline}`, textAlign: "left", verticalAlign: "top" };
+  return (
+    <table {...attributes} style={{ borderCollapse: "collapse", fontSize: 13, color: tone.foreground, width: "100%", maxWidth: 640 }}>
+      <caption style={{ textAlign: "left", fontWeight: 650, padding: "0 0 6px" }}>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col" style={{ ...cell, color: tone.muted, fontWeight: 500 }}>
+            Step
+          </th>
+          <th scope="col" style={{ ...cell, color: tone.muted, fontWeight: 500 }}>
+            Role
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {STEPS.map((step) => (
+          <tr key={step}>
+            <td style={{ ...cell, fontFamily: mono }}>{stepLabel(step)}</td>
+            <td style={cell}>{roles[step]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function ColorsPalette({ dark = false }: { dark?: boolean }) {
   const [copyState, setCopyState] = useState<PaletteCopyState>({ status: "idle", token: "" });
   const [clipboard] = useState(() => createPaletteCopy(setCopyState));
@@ -169,6 +230,14 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
         }
       />
       <PaletteGrid groups={PALETTE_GROUPS} bands={RADIX_BANDS} label="palette matrix" dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
+      {PALETTE_GROUPS.map((group) =>
+        group.roles && group.title ? (
+          <section key={group.title} style={{ display: "grid", gap: 8 }}>
+            <StepRoleTable caption={`${group.title} step roles (light and dark)`} roles={group.roles} tone={tone} data-palette-roles={group.title} />
+            {group.rolesNote ? <p style={{ margin: 0, maxWidth: "70ch", fontSize: 13, color: tone.muted, lineHeight: 1.6 }}>{group.rolesNote}</p> : null}
+          </section>
+        ) : null,
+      )}
     </section>
   );
 }
