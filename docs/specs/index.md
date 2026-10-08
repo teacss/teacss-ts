@@ -11,6 +11,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | Spec | Status |
 | --- | --- |
 | [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, neutral on the full Radix 12-step layout, signal roles limited to a few forms (brand face, value, selection, focus; state value, soft badge, strong face) in the Blueprint manner, a `000` step per family for text on the brand face, alpha in two places, five measured light-palette adjustments, surface layering, and charts written directly in color families with no `chart` variable group. All additions are backward compatible and target 0.7.2. Implemented; release withheld. |
+| [Dense layout profile](dense-layout-profile.md) | Accepted from [proposal v06](../proposals/v06-enterprise-dense-layout-profile.md): `--scaling` removed (`--spacing` is the only distance knob), Chinese font fallbacks, a type usage table, 4px-grid spacing, controls 36/32/24 with a new `control-compact` common, a 32px default table row, and Official radii at 4/3/8. Targets 0.7.2 with the breaking removal accepted by the user. Not implemented. |
 
 ## 0.7.1 — completed
 
@@ -101,7 +102,7 @@ The following specifications retain their original version and acceptance criter
 | [0.6.1 Standard sizing combinations](standard-sizing.md) | Implemented; six paired sizing groups and Classes coverage verified. |
 | [0.6.1 Official naming and common compositions](official-commons.md) | Implemented in TeaCSS; 22 commons verified. Astrosim is outside this task. |
 | [0.6.2 Root role palette selection](v0.6.2.1-role-color-schemes.md) | Implemented; html-only selection, CSS candidate lists and flat output verified. |
-| [0.6.2 Spacing scaling](v0.6.2.2-spacing-variables.md) | Implemented; scaling chain and responsive boundaries verified. |
+| [0.6.2 Spacing scaling](v0.6.2.2-spacing-variables.md) | Implemented in 0.6.2; superseded by the [dense layout profile](dense-layout-profile.md), which removes `--scaling` in 0.7.2. |
 | [0.6.2 Configuration and root color integration](v0.6.2.3-integration.md) | Implemented; configuration, editor, adapters, documentation and Skills synchronized. |
 | [Official numbered typography](official-typography-scales.md) | Implemented; eighteen text/heading commons with explicit scale references. |
 

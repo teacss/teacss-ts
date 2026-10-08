@@ -171,7 +171,7 @@ Official 审计只守一条：组件写角色，不写色系名。
 - 新增角色，或改变七个角色的默认色板（`ink` 仍是库默认 primary）。
 - 语义别名层：不引入 `text-muted`、`divider` 这类用途级 token 或 shortcut，
   组件继续直接写角色加步级。
-- 控件密度与尺寸，属于布局提案。
+- 控件密度与尺寸，见[排版、间距与尺寸提案](v06-enterprise-dense-layout-profile.md)。
 - `chart` 变量组、图表配色生成脚本或运行时生成器、图表组件：色系直写已经够用。
 
 ## Rationale

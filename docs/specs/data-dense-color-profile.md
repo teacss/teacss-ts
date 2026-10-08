@@ -25,7 +25,7 @@ Radix 的 12 级分区，出场规则沿用 Blueprint，即 neutral 用全部色
 不够聚焦，确认改为形态预算。色板、`000`、层级与矩阵机制不变，改的是用法规则、守门和示例。
 
 包含：用色契约与守门、`000` 级、表面层级约定、图表用色约定、Storybook density 页、
-对比度矩阵、文档与 Skill。不包含：控件密度与尺寸、图表组件、`chart` 变量组或生成脚本、
+对比度矩阵、文档与 Skill。不包含：控件密度与尺寸（见[排版与尺寸规格](dense-layout-profile.md)）、图表组件、`chart` 变量组或生成脚本、
 Official 新增带颜色的结构名（Official 保持无色，见
 [跨框架样式提案](../proposals/v01-official-cross-framework-styles.md)）。
 
