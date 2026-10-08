@@ -30,17 +30,9 @@ function checkContrast() {
   pairs.push(["primary-900", "primary-150", 4.5]);
   for (const role of ["success", "warning", "failure", "general", "focused"]) pairs.push([`${role}-950`, `${role}-150`, 4.5]);
   for (const background of ["neutral-100", "neutral-150"]) pairs.push(["focused-900", background, 3]);
-  for (const step of ["150", "200", "300", "400"]) pairs.push(["lime-950", `lime-${step}`, 4.5]);
-  for (const background of ["neutral-100", "neutral-150", "lime-150"]) pairs.push(["lime-900", background, 4.5]);
   const results = ["light", "dark"].flatMap((mode) => {
     document.documentElement.setAttribute("data-css-appearance", mode);
-    const modePairs: [string, string, number][] = [...pairs];
-    // Lime solids stay bright in both appearances and need dark foregrounds.
-    const solidForegrounds = mode === "dark" ? ["lime-100", "neutral-100"] : ["lime-950", "neutral-950"];
-    for (const foreground of solidForegrounds) {
-      for (const step of ["800", "850"]) modePairs.push([foreground, `lime-${step}`, 4.5]);
-    }
-    return modePairs.map(([foreground, background, minimum]) => {
+    return pairs.map(([foreground, background, minimum]) => {
       const a = luminance(foreground);
       const b = luminance(background);
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

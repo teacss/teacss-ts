@@ -6,9 +6,7 @@ import type { Theme } from "../types";
  * extend or replace these values via the deep-merged `theme.modes` configuration.
  *
  * `ink` keeps gray surfaces and uses near-white solid fills and text; its
- * hovered solid fill darkens. `lime` retains the #c2d435 accent fill with a
- * lighter hover; its solid fills require dark text in both modes.
- * The other palettes use Radix UI dark OKLCH,
+ * hovered solid fill darkens. The other palettes use Radix UI dark OKLCH,
  * as computed and published on
  * supacolors.studio (community system "Radix UI", dark style), aligned
  * step-for-step with the light palette in `colors.ts`.
@@ -409,18 +407,18 @@ export const modes = {
         "950": "oklch(0.93 0.057 168.487)",
       },
       lime: {
-        "100": "oklch(0.18 0.015 116.061)",
-        "150": "oklch(0.208 0.02 116.061)",
-        "200": "oklch(0.266 0.031 116.061)",
-        "300": "oklch(0.317 0.043 116.061)",
-        "400": "oklch(0.363 0.054 116.061)",
-        "500": "oklch(0.412 0.064 116.061)",
-        "600": "oklch(0.464 0.075 116.061)",
-        "700": "oklch(0.524 0.09 116.061)",
-        "800": "oklch(0.82924 0.17367 116.061)",
-        "850": "oklch(0.869 0.168 116.061)",
-        "900": "oklch(0.868 0.147 116.061)",
-        "950": "oklch(0.946 0.074 116.061)",
+        "100": "oklch(0.18 0.014 120.257)",
+        "150": "oklch(0.208 0.019 128.971)",
+        "200": "oklch(0.266 0.034 132.181)",
+        "300": "oklch(0.317 0.047 131.831)",
+        "400": "oklch(0.363 0.058 131.643)",
+        "500": "oklch(0.412 0.069 131.403)",
+        "600": "oklch(0.464 0.08 131.164)",
+        "700": "oklch(0.524 0.095 130.858)",
+        "800": "oklch(0.888 0.175 126.087)",
+        "850": "oklch(0.942 0.175 123.728)",
+        "900": "oklch(0.868 0.156 124.785)",
+        "950": "oklch(0.946 0.082 122.616)",
       },
       yellow: {
         "100": "oklch(0.181 0.013 86.01)",
