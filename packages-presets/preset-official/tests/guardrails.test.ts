@@ -662,6 +662,10 @@ describe("catalogue correctness", () => {
       "avatar-group--ring",
       "toolbar--vertical",
       "sheet--safe-area",
+      "sheet--top",
+      "sheet--right",
+      "sheet--bottom",
+      "sheet--left",
       "dropdown-panel--popover",
       "dropdown-panel--floating",
     ].sort();
@@ -1546,7 +1550,7 @@ describe("catalogue correctness", () => {
     const offenders = Object.entries(shortcuts)
       .filter(([name]) => !COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]))
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
-      .filter(({ name, token }) => COLOUR.test(token) && !(["focus-shadow", "focus-shadow-flat"].includes(name) && token === "outline-color:[Highlight]@focus-visible@forced-colors"));
+      .filter(({ name, token }) => COLOUR.test(token) && !((["focus-shadow", "focus-shadow-flat"].includes(name) && token === "outline-color:[Highlight]@focus-visible@forced-colors") || (name === "focus-shadow-within" && token === "outline-color:[Highlight]@focus-within@forced-colors")));
 
     expect(offenders).toEqual([]);
   });
@@ -1599,9 +1603,9 @@ describe("catalogue correctness", () => {
   });
 
   test("only opt-in shadow focus replaces the native outline, with a system fallback", () => {
-    // Existing controls retain native focus. Only the two explicit modes may
-    // suppress it, on their own focus-visible state, with a replacement ring.
-    const optIn = new Set(["focus-shadow", "focus-shadow-flat"]);
+    // Existing controls retain native focus. Only the three explicit modes may
+    // suppress it, on their own focus state, with a replacement ring.
+    const optIn = new Set(["focus-shadow", "focus-shadow-flat", "focus-shadow-within"]);
     const SUPPRESSES = /^outline(?:-style)?:none!?$/u;
 
     const offenders = Object.entries(shortcuts)
@@ -1611,10 +1615,11 @@ describe("catalogue correctness", () => {
     expect(offenders).toEqual([]);
     for (const name of optIn) {
       const body = shortcuts[name] ?? "";
-      expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual(["outline-style:none@focus-visible"]);
-      expect(body).toContain("shadow-outline-width:2@focus-visible");
-      expect(body).toContain("outline-style:solid@focus-visible@forced-colors");
-      expect(body).toContain("outline-color:[Highlight]@focus-visible@forced-colors");
+      const trigger = name === "focus-shadow-within" ? "focus-within" : "focus-visible";
+      expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual([`outline-style:none@${trigger}`]);
+      expect(body).toContain(`shadow-outline-width:2@${trigger}`);
+      expect(body).toContain(`outline-style:solid@${trigger}@forced-colors`);
+      expect(body).toContain(`outline-color:[Highlight]@${trigger}@forced-colors`);
     }
   });
 
@@ -1643,8 +1648,11 @@ describe("catalogue correctness", () => {
     // and self/nested dir attributes need emitted-CSS and browser regressions.
     const PHYSICAL = /^(?:m|p|i|border|rd)-(?:l|r|tl|tr|bl|br)[:-]|^(?:left|right):|^text-align:(?:left|right)$/u;
 
+    // The four physical sheet edges are fixed viewport geometry by design;
+    // their logical counterparts (`sheet--block-start` etc.) stay logical.
+    const PHYSICAL_SHEETS = new Set(["sheet--top", "sheet--right", "sheet--bottom", "sheet--left"]);
     const offenders = Object.entries(shortcuts)
-      .filter(([name]) => !COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]))
+      .filter(([name]) => !COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]) && !PHYSICAL_SHEETS.has(name))
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
       .filter(({ token }) => PHYSICAL.test(token));
 

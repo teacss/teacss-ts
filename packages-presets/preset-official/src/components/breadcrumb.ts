@@ -21,6 +21,9 @@ export const breadcrumbShortcuts: CustomShortcut[] = [
       "border-e-width:1.5@::after",
       "rotate:45@::after",
       "rotate:-45@[:where(:dir(rtl))]@::after",
+      // Recentre the rotated separator; inline-end is the left border in RTL.
+      "transform:[translate(calc((1.5px_-_var(--spacing)_*_1.5)_/_4),calc((var(--spacing)_*_1.5_-_1.5px)_/_4))]@::after",
+      "transform:[translate(calc((var(--spacing)_*_1.5_-_1.5px)_/_4),calc((var(--spacing)_*_1.5_-_1.5px)_/_4))]@[:where(:dir(rtl))]@::after",
       "d:none@[:where(:not(:has(~.breadcrumb-item:not([hidden]))))]@::after",
     ],
   ],

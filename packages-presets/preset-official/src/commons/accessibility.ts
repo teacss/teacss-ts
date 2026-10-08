@@ -20,6 +20,10 @@ export const accessibilityShortcuts: CustomShortcut[] = [
     ],
   ],
   [
+    "focus-shadow-within",
+    ["outline-style:none@focus-within", "shadow-outline-width:2@focus-within", "shadow-outline-offset:1@focus-within", "outline-width:2@focus-within@forced-colors", "outline-style:solid@focus-within@forced-colors", "outline-offset:1@focus-within@forced-colors", "outline-color:[Highlight]@focus-within@forced-colors"],
+  ],
+  [
     "focus-shadow-flat",
     [
       "outline-style:none@focus-visible",

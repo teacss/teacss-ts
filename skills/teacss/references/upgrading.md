@@ -1,6 +1,11 @@
-# Upgrade to 0.6.8
+# Upgrade to 0.6.9
 
-Confirm publication and [setup](setup.md) requirements.
+Confirm publication; see [setup](setup.md).
+
+## From 0.6.8
+
+Chevrons/breadcrumb separators self-centre; popover placements use `self-`
+keywords, axis-only margins (override: `m-*@[.popover-content&]`). Drop local fixes.
 
 ## From 0.6.7
 
@@ -14,8 +19,7 @@ CSS or inline styles with [`preflight: true`](standard.md#preflight).
 | `data-css-scheme` | `data-css-appearance` |
 | `dataset.cssScheme` | `dataset.cssAppearance` |
 
-Update html/SSR/controllers/selectors/tests; rebuild. No alias. Values/html scope/
-priority/mode APIs/conditions/CSS color-scheme and appearance stay unchanged.
+Update html/SSR/controllers/selectors/tests; rebuild. No alias; only the name changes.
 
 Defaults: primary=ink, neutral=gray; see [steps](standard.md#choosing-a-step).
 Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
@@ -55,8 +59,6 @@ Standard + Official: same-condition/importance
 - One focus owner: choose `focus-shadow` or `focus-shadow-flat` (cn keeps both).
   Avoid duplicate focus; match `shadow-outline-offset-color:*` to surface.
 - Exact `d:flex flex-direction:column gap:4 p:4` → `overlay-content`.
-  Native outer: `popover-content p:0 gap:0`; padded Viewport inner:
-  `overlay-content p:0`; retain geometry/scrolling/structure.
 
 See [presets](presets.md). Verify keyboard/pointer/clipping/scaling/root colors/
 open-closed DOM. `--check` checks config.
