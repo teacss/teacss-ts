@@ -15,8 +15,8 @@ const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 ou
 const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
 const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto ali:start ${scrollFrameClassName}`;
 const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto ali:start ${scrollFrameClassName}`;
-const scrollCardClassName = "min-w:[120px] h:[80px] d:grid pli:center text-color:primary-100 bg-color:primary-900";
-const snapCardClassName = "min-w:[104px] h:[64px] d:grid pli:center text-color:primary-100 bg-color:primary-900";
+const scrollCardClassName = "min-w:[120px] h:[80px] d:grid pli:center text-color:primary-000 bg-color:primary-800";
+const snapCardClassName = "min-w:[104px] h:[64px] d:grid pli:center text-color:primary-000 bg-color:primary-800";
 const scrollBoxClassName = "p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0";
 const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
@@ -29,7 +29,7 @@ const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor
 const scrollingLinkClassName = "text-color:primary-900";
 const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
-  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid pli:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[22px] font-weight:7x";
+  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid pli:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:primary-800 text-color:primary-000 font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
 const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[220px] min-w:0 h:[100px] p:2x`;

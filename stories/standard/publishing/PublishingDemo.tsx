@@ -297,7 +297,7 @@ function ColumnSpanBlock({ className, label, variables }: { className: string; l
   return (
     <LabeledSample label={className}>
       <div className={`columns:3 ${frameClassName} box-sizing:border-box w:100% max-w:[340px] min-w:0 gap-column:[14px] line-height:[1.35]`}>
-        <h3 className={`${className} m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[10px] bg-color:primary-900 text-color:primary-100`} style={variables}>
+        <h3 className={`${className} m-t:0 m-x:0 m-b:2x p-y:[6px] p-x:[10px] bg-color:primary-800 text-color:primary-000`} style={variables}>
           {label}
         </h3>
         {articleText}
@@ -310,7 +310,7 @@ function BoxDecorationInlineSample({ className, children }: { className: string;
   return (
     <LabeledSample label={className}>
       <div className={`${frameClassName} box-sizing:border-box w:100% max-w:[180px] min-w:0`}>
-        <span className={`${className} p-y:[6px] p-x:[10px] bg-color:primary-900 text-color:primary-100 line-height:[2.2]`}>{children}</span>
+        <span className={`${className} p-y:[6px] p-x:[10px] bg-color:primary-800 text-color:primary-000 line-height:[2.2]`}>{children}</span>
       </div>
     </LabeledSample>
   );

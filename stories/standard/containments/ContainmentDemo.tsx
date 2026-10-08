@@ -10,7 +10,7 @@ import containmentsTable from "../_vocab/tables.generated/containments.json";
 
 const containmentTable = containmentsTable as GeneratedVocabTable;
 const paintBoxClassName = `${ruleFrameClassName} pos:relative w:[170px] h:[72px] p:0 overflow:visible bg-color:primary-200`;
-const overflowingChipClassName = "pos:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:primary-100 bg-color:primary-900";
+const overflowingChipClassName = "pos:absolute i-l:[92px] i-t:[18px] w:[110px] p-y:[8px] p-x:[10px] text-color:primary-000 bg-color:primary-800";
 const intrinsicSizeSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
 const intrinsicSizeStageClassName = `${ruleFrameClassName} box-sizing:border-box min-h:[96px] min-w:[168px] p:[10px] overflow:hidden bg-color:neutral-150`;
 const intrinsicSizePlaceholderClassName = `${ruleFrameClassName} contain:size d:block max-w:[100%] bg-color:primary-300 vertical-align:top`;
@@ -18,7 +18,7 @@ const intrinsicSizePlaceholderMinHeightClassName = `${intrinsicSizePlaceholderCl
 const intrinsicSizePlaceholderWidthClassName = `${intrinsicSizePlaceholderClassName} w:[180px]`;
 const containSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[158px] min-w:0";
 const containCardClassName = `${ruleFrameClassName} min-h:[58px] min-w:[142px] p:[10px] bg-color:primary-200`;
-const containKeywordChipClassName = `${chipClassName} text-color:primary-100 bg-color:primary-900`;
+const containKeywordChipClassName = `${chipClassName} text-color:primary-000 bg-color:primary-800`;
 const contentVisibilitySampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
 const contentVisibilityBoxClassName = `${frameClassName} min-h:[62px] min-w:[168px]`;
 const containerTypeSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0";
@@ -787,8 +787,8 @@ export function ContainerTypeDemo() {
               <Sample key="inline-size" label="container-type:inline-size">
                 <div className={`container-type:inline-size ${frameClassName} resize:horizontal overflow:auto w:[420px] min-w:[220px] max-w:[100%]`}>
                   <div className="d:flex flex-direction:column flex-direction:row@container-sm gap:[10px]">
-                    <span className={`${chipClassName} bg-color:primary-900 text-color:primary-100`}>item one</span>
-                    <span className={`${chipClassName} bg-color:primary-900 text-color:primary-100`}>item two</span>
+                    <span className={`${chipClassName} bg-color:primary-800 text-color:primary-000`}>item one</span>
+                    <span className={`${chipClassName} bg-color:primary-800 text-color:primary-000`}>item two</span>
                   </div>
                 </div>
               </Sample>,

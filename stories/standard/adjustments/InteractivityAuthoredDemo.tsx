@@ -10,7 +10,7 @@ const mutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,tran
 const rowClassName = "d:flex flex-wrap:wrap gap:[10px] ali:stretch min-w:0";
 const surfaceClassName = `${frameClassName} min-w:[190px] d:grid gap:2x alc:start`;
 const controlButtonClassName = "appearance:none border-width:1 border-style:solid p-y:2x p-x:[10px] font-family:inherit font-size:[12px] font-weight:[650] line-height:inherit";
-const primaryControlClassName = `${controlButtonClassName} border-color:primary-900 bg-color:primary-900 text-color:primary-100`;
+const primaryControlClassName = `${controlButtonClassName} border-color:primary-800 bg-color:primary-800 text-color:primary-000`;
 const neutralControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_14%,transparent)] bg-color:Canvas text-color:CanvasText`;
 const disabledControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]`;
 const editableFrameClassName = `${frameClassName} d:grid gap:[7px] min-w:0`;
@@ -130,11 +130,11 @@ function InterestInvokerSupportNote() {
 function PrintSheet({ className, detail, title }: { className: string; detail: string; title: string }) {
   return (
     <LabeledSample label={className}>
-      <section className={`${className} ${printSheetClassName} bg-color:primary-900 text-color:primary-100`} data-print-preview-sample="">
+      <section className={`${className} ${printSheetClassName} bg-color:primary-800 text-color:primary-000`} data-print-preview-sample="">
         <strong>{title}</strong>
-        <span className="font-size:[12px] text-color:primary-100/82">{detail}</span>
-        <div className="h:[22px] bg-color:primary-100/28" />
-        <span className="font-size:[11px] text-color:primary-100/82">On-screen illustration only</span>
+        <span className="font-size:[12px] text-color:primary-000/82">{detail}</span>
+        <div className="h:[22px] bg-color:primary-000/28" />
+        <span className="font-size:[11px] text-color:primary-000/82">On-screen illustration only</span>
       </section>
     </LabeledSample>
   );
@@ -169,7 +169,7 @@ export function CursorDemo() {
         <Surface className="cursor:col-resize" title="column edge" detail="drag horizontally" sizeClassName="w:[260px]">
           <div className="d:grid grid-columns:[1fr_8px_1fr] gap:2x ali:stretch">
             <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
-            <span className="bg-color:primary-900" />
+            <span className="bg-color:primary-800" />
             <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
           </div>
         </Surface>

@@ -10,7 +10,7 @@ import type { CSSProperties, ReactNode } from "react";
 import flexboxGeneratedTable from "../_vocab/tables.generated/flexbox.json";
 import guttersGeneratedTable from "../_vocab/tables.generated/gutters.json";
 
-const boxSurfaceClassName = "box-sizing:border-box bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] text-align:center";
+const boxSurfaceClassName = "box-sizing:border-box bg-color:primary-800 text-color:primary-000 p-y:[6px] p-x:[10px] text-align:center";
 const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
 const flexboxTable = flexboxGeneratedTable as GeneratedVocabTable;
 const guttersTable = guttersGeneratedTable as GeneratedVocabTable;

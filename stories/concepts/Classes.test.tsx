@@ -67,9 +67,9 @@ describe("concepts/classes", () => {
     expect(className.includes("gap:2x")).toEqual(false);
     expect(className.includes("p-x:4x")).toEqual(true);
     expect(className.includes("p-x:2x")).toEqual(false);
-    expect(className.includes("bg-color:primary-900")).toEqual(true);
+    expect(className.includes("bg-color:primary-800")).toEqual(true);
     expect(className.includes("bg-color:neutral-100")).toEqual(false);
-    expect(className.includes("text-color:primary-100")).toEqual(true);
+    expect(className.includes("text-color:primary-000")).toEqual(true);
   });
 
   it("renders an inspectable cn result and the combined nine-step usage guide", () => {
@@ -127,7 +127,7 @@ describe("concepts/classes", () => {
     expect(classNameFor(html, "multi-title").includes("letter-spacing:[0]")).toEqual(true);
     expect(classNameFor(html, "multi-message").includes("letter-spacing:[0]")).toEqual(true);
     expect(classNameFor(html, "multi-frame").includes("letter-spacing:[0]")).toEqual(false);
-    expect(classNameFor(html, "extended-button").includes("bg-color:primary-900")).toEqual(true);
+    expect(classNameFor(html, "extended-button").includes("bg-color:primary-800")).toEqual(true);
     expect(classNameFor(html, "extended-indicator").includes("w:3x")).toEqual(true);
   });
 

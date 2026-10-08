@@ -12,7 +12,7 @@ import spacingGeneratedTable from "../_vocab/tables.generated/spacing.json";
 
 const spacingTable = spacingGeneratedTable as GeneratedVocabTable;
 
-const innerClassName = "bg-color:primary-900 text-color:primary-100 p-y:1x p-x:2x";
+const innerClassName = "bg-color:primary-800 text-color:primary-000 p-y:1x p-x:2x";
 const previewSurfaceClassName = `${ruleFrameClassName} p:[14px] overflow:auto`;
 const previewRowClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start min-w:0 max-w:100%";
 const paddingTargetClassName = `${ruleFrameClassName} d:inline-block min-w:[92px] box-sizing:border-box`;
@@ -294,7 +294,7 @@ const insetSamplesClassName = wrappingSamplesClassName;
 const insetSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0 max-w:100%";
 const insetSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x ali:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const insetSurfaceClassName = `${ruleFrameClassName} pos:relative min-h:[112px] p:3x overflow:hidden box-sizing:border-box`;
-const insetTargetClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] min-w:[78px] min-h:[30px] box-sizing:border-box d:grid pli:center font-family:mono font-size:[12px] line-height:[1.2] text-align:center white-space:nowrap";
+const insetTargetClassName = "bg-color:primary-800 text-color:primary-000 p-y:[6px] p-x:[10px] min-w:[78px] min-h:[30px] box-sizing:border-box d:grid pli:center font-family:mono font-size:[12px] line-height:[1.2] text-align:center white-space:nowrap";
 
 function InsetToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;

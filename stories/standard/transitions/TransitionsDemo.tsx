@@ -15,7 +15,7 @@ const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
 const transitionBoxClassName = "appearance:none box-sizing:border-box min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 rd:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce transition-delay:0@motion-reduce";
 const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border-box d:grid alc:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
 const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
-const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:primary-100 bg-color:primary-900`;
+const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:primary-000 bg-color:primary-800`;
 const viewPanelClassName = `${ruleFrameClassName} box-sizing:border-box d:grid alc:start gap:2x w:100% max-w:[360px] min-h:[150px] p:[10px] overflow:hidden`;
 const viewPanelStackClassName = "d:grid gap:2x min-w:0 max-w:100%";
 const viewDetailClassName = "font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
@@ -198,13 +198,13 @@ export function TransitionDemo() {
       guidance={transitionGuidance}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton activeClassName="scale:110" className="transition-property:all transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="scale:110" className="transition-property:all transition-duration:300 text-color:primary-000 bg-color:primary-800">
           scale
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="bg-color:primary-850!" className="transition-property:colors transition-duration:300 bg-color:primary-900 text-color:primary-100">
+        <TransitionSampleButton activeClassName="bg-color:primary-850!" className="transition-property:colors transition-duration:300 bg-color:primary-800 text-color:primary-000">
           color
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition:[opacity_200ms_ease] text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition:[opacity_200ms_ease] text-color:primary-000 bg-color:primary-800">
           shorthand
         </TransitionSampleButton>
       </div>
@@ -223,19 +223,19 @@ export function TransitionPropertyDemo() {
       guidance={transitionPropertyGuidance}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton activeClassName="rotate:12" className="transition-property:none transition-duration:400 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="rotate:12" className="transition-property:none transition-duration:400 text-color:primary-000 bg-color:primary-800">
           snaps
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="rotate:12" className="transition-property:transform transition-duration:400 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="rotate:12" className="transition-property:transform transition-duration:400 text-color:primary-000 bg-color:primary-800">
           transform
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="bg-color:primary-850!" className="transition-property:colors transition-duration:400 bg-color:primary-900 text-color:primary-100">
+        <TransitionSampleButton activeClassName="bg-color:primary-850!" className="transition-property:colors transition-duration:400 bg-color:primary-800 text-color:primary-000">
           colors
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:opacity transition-duration:400 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:opacity transition-duration:400 text-color:primary-000 bg-color:primary-800">
           opacity
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="shadow:4x" className="transition-property:shadow transition-duration:400 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="shadow:4x" className="transition-property:shadow transition-duration:400 text-color:primary-000 bg-color:primary-800">
           shadow
         </TransitionSampleButton>
       </div>
@@ -280,37 +280,37 @@ export function TransitionTimingFunctionDemo() {
       themeTokenValues={motionTimingThemeValues}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:linear text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:linear text-color:primary-000 bg-color:primary-800">
           linear
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease text-color:primary-000 bg-color:primary-800">
           ease
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease-in text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease-in text-color:primary-000 bg-color:primary-800">
           ease-in
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease-out text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease-out text-color:primary-000 bg-color:primary-800">
           ease-out
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease-in-out text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:ease-in-out text-color:primary-000 bg-color:primary-800">
           ease-in-out
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:step-start text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:step-start text-color:primary-000 bg-color:primary-800">
           step-start
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:step-end text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:step-end text-color:primary-000 bg-color:primary-800">
           step-end
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:accelerate text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:accelerate text-color:primary-000 bg-color:primary-800">
           accelerate
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:decelerate text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:decelerate text-color:primary-000 bg-color:primary-800">
           decelerate
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:smooth text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:smooth text-color:primary-000 bg-color:primary-800">
           smooth
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:tooltip text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="translate:[18px_0]" className="transition-property:all transition-duration:700 transition-timing:tooltip text-color:primary-000 bg-color:primary-800">
           tooltip
         </TransitionSampleButton>
       </div>
@@ -329,19 +329,19 @@ export function TransitionDurationDemo() {
       guidance={transitionDurationGuidance}
     >
       <div className={demoRowClassName}>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:75 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:75 text-color:primary-000 bg-color:primary-800">
           75ms
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:150 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:150 text-color:primary-000 bg-color:primary-800">
           150ms
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:300 text-color:primary-000 bg-color:primary-800">
           300ms
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:700 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:700 text-color:primary-000 bg-color:primary-800">
           700ms
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:1000 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-duration:1000 text-color:primary-000 bg-color:primary-800">
           1000ms
         </TransitionSampleButton>
       </div>
@@ -353,19 +353,19 @@ export function TransitionDelayDemo() {
   return (
     <GuidedTransitionDemo title="transition-delay" intro="transition-delay waits before a transition starts." property="transition-delay" label="transition-delay:" note="Delay can create staggered motion, but too much delay makes controls feel unresponsive." guidance={transitionDelayGuidance}>
       <div className={demoRowClassName}>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:75 transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:75 transition-duration:300 text-color:primary-000 bg-color:primary-800">
           delay 75
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:150 transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:150 transition-duration:300 text-color:primary-000 bg-color:primary-800">
           delay 150
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:300 transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:300 transition-duration:300 text-color:primary-000 bg-color:primary-800">
           delay 300
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:700 transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:700 transition-duration:300 text-color:primary-000 bg-color:primary-800">
           delay 700
         </TransitionSampleButton>
-        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:1000 transition-duration:300 text-color:primary-100 bg-color:primary-900">
+        <TransitionSampleButton activeClassName="opacity:50" className="transition-property:all transition-delay:1000 transition-duration:300 text-color:primary-000 bg-color:primary-800">
           delay 1000
         </TransitionSampleButton>
       </div>
@@ -434,14 +434,14 @@ function ViewTransitionPanel({ api = "document", captureKind, children, classNam
 }
 
 function MiniPage({ active }: { active: boolean }) {
-  const railPositionClassName = active ? "grid-column:[2/3] grid-row:[1/2] bg-color:primary-900" : "grid-column:[1/2] grid-row:[1/2] bg-color:[color-mix(in_oklab,currentColor_9%,transparent)]";
+  const railPositionClassName = active ? "grid-column:[2/3] grid-row:[1/2] bg-color:primary-800" : "grid-column:[1/2] grid-row:[1/2] bg-color:[color-mix(in_oklab,currentColor_9%,transparent)]";
   const linesPositionClassName = active ? "grid-column:[1/2] grid-row:[1/2]" : "grid-column:[2/3] grid-row:[1/2]";
 
   return (
     <div className={miniPageClassName} aria-hidden="true">
       <div className={`${railPositionClassName} ${miniPageRailClassName}`} />
       <div className={`${linesPositionClassName} ${miniPageLinesClassName}`}>
-        <span className={`${miniPageLineClassName} ${active ? "bg-color:primary-900" : "bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]"}`} />
+        <span className={`${miniPageLineClassName} ${active ? "bg-color:primary-800" : "bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]"}`} />
         <span className={`${miniPageLineClassName} w:3/4 bg-color:[color-mix(in_oklab,currentColor_12%,transparent)]`} />
         <span className={`${miniPageLineClassName} w:1/2 bg-color:[color-mix(in_oklab,currentColor_10%,transparent)]`} />
       </div>
@@ -510,7 +510,7 @@ export function ViewTransitionGroupDemo() {
         <ViewTransitionPanel captureKind="group" className="view-transition-name:gallery" label="view-transition-group:gallery" parentCapture title="named ancestor group" detail="Each card owns a unique capture name and explicitly chooses the gallery ancestor as its generated parent group.">
           {(active) => (
             <div className="d:grid grid-columns:[repeat(3,minmax(0,1fr))] gap:[6px] min-w:0">
-              <span data-view-transition-child="" className={`view-transition-name:gallery-card view-transition-group:gallery ${groupChildClassName} ${active ? "order:last bg-color:primary-900 text-color:primary-100" : "order:first"}`}>
+              <span data-view-transition-child="" className={`view-transition-name:gallery-card view-transition-group:gallery ${groupChildClassName} ${active ? "order:last bg-color:primary-800 text-color:primary-000" : "order:first"}`}>
                 A
               </span>
               <span className={`view-transition-name:gallery-card-two view-transition-group:gallery ${groupChildClassName} ${active ? "order:first" : "order:0"}`}>B</span>
@@ -552,7 +552,7 @@ export function ViewTransitionClassDemo() {
           title="named capture + two hooks"
           detail="Bracket syntax emits card featured so broad and specific pseudo-element selectors can share the same capture."
         >
-          {(active) => <div className={`d:grid pli:center min-h:[68px] p:[10px] font-weight:7x ${active ? "bg-color:primary-850 text-color:primary-100" : "bg-color:primary-900 text-color:primary-100"}`}>featured card</div>}
+          {(active) => <div className={`d:grid pli:center min-h:[68px] p:[10px] font-weight:7x ${active ? "bg-color:primary-850 text-color:primary-000" : "bg-color:primary-800 text-color:primary-000"}`}>featured card</div>}
         </ViewTransitionPanel>
       </DemoSection>
     </ViewTransitionDemo>

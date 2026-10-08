@@ -72,6 +72,26 @@
       "verification": null
     },
     {
+      "id": "concepts-density--density",
+      "title": "concepts/density",
+      "name": "density",
+      "source": "stories/concepts/density/density.stories.tsx",
+      "section": "concepts",
+      "spec": "v03.4",
+      "status": "adapted",
+      "form": "guide",
+      "reason": "Preserved reading path or complete authored comparison without redundant controls",
+      "defaultArgs": {},
+      "capabilities": {
+        "controls": false,
+        "code": false,
+        "interactions": false
+      },
+      "scenes": [],
+      "retainedContent": "Original examples and full reference remain in the same leaf",
+      "verification": null
+    },
+    {
       "id": "concepts-editors--editors",
       "title": "concepts/editors",
       "name": "editors",

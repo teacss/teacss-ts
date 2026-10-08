@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
 
 const chipClassName = "d:inline-block p-y:2x p-x:3x rd:[6px]";
 const unpaddedChipClassName = "d:inline-block rd:[6px]";
-const valueChipClassName = `${chipClassName} min-w:[128px] text-align:center text-color:primary-100`;
+const valueChipClassName = `${chipClassName} min-w:[128px] text-align:center text-color:primary-000`;
 const whiteChipClassName = `${chipClassName} bg-color:neutral-100 border-width:1 border-style:solid border-color:neutral-200`;
 const brandBorderChipClassName = `${chipClassName} text-color:neutral-900 bg-color:neutral-100 border-width:2 border-style:solid`;
 const variableWrapFrameClassName = `${demoFrameClassName} ${demoWrapRowClassName}`;
@@ -62,7 +62,7 @@ const variableExampleGroups = [
       </LabeledSample>,
       <LabeledSample key="$gap:1rem" label={<VariableToken className="$gap:1rem" />}>
         <div className={`$gap:1rem ${variableWrapFrameClassName}`} data-variable-scope="">
-          <span className={`p:$gap bg-color:primary-900 text-color:primary-100 ${unpaddedChipClassName}`} data-variable-consumer="">
+          <span className={`p:$gap bg-color:primary-800 text-color:primary-000 ${unpaddedChipClassName}`} data-variable-consumer="">
             shared spacing
           </span>
         </div>
@@ -94,21 +94,21 @@ const variableExampleGroups = [
     samples: [
       <LabeledSample key="p:$gap" label={<VariableToken className="p:$gap" />}>
         <div className={`$gap:1rem ${demoFrameClassName}`} data-variable-scope="">
-          <span className={`p:$gap bg-color:primary-900 text-color:primary-100 ${unpaddedChipClassName}`} data-variable-consumer="">
+          <span className={`p:$gap bg-color:primary-800 text-color:primary-000 ${unpaddedChipClassName}`} data-variable-consumer="">
             p:$gap
           </span>
         </div>
       </LabeledSample>,
       <LabeledSample key="m:$gap" label={<VariableToken className="m:$gap" />}>
         <div className={`$gap:1rem ${demoFrameClassName}`} data-variable-scope="">
-          <span className={`m:$gap bg-color:primary-900 text-color:primary-100 ${chipClassName}`} data-variable-consumer="">
+          <span className={`m:$gap bg-color:primary-800 text-color:primary-000 ${chipClassName}`} data-variable-consumer="">
             m:$gap
           </span>
         </div>
       </LabeledSample>,
       <LabeledSample key="w:$gap" label={<VariableToken className="w:$gap" />}>
         <div className={`$gap:8rem ${demoFrameClassName}`} data-variable-scope="">
-          <span className={`w:$gap bg-color:primary-900 ${valueChipClassName}`} data-variable-consumer="">
+          <span className={`w:$gap bg-color:primary-800 ${valueChipClassName}`} data-variable-consumer="">
             w:$gap
           </span>
         </div>
@@ -121,7 +121,7 @@ const variableExampleGroups = [
     samples: [
       <LabeledSample key="$x:$gap" label={<VariableToken className="$x:$gap" />}>
         <div className={`$gap:8rem $x:$gap ${variableWrapFrameClassName}`} data-variable-scope="">
-          <span className={`w:$x bg-color:primary-900 ${valueChipClassName}`} data-variable-consumer="">
+          <span className={`w:$x bg-color:primary-800 ${valueChipClassName}`} data-variable-consumer="">
             w:$x
           </span>
         </div>

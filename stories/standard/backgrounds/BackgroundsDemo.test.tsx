@@ -67,7 +67,7 @@ describe("Background demos", () => {
     const html = renderDemo(BackgroundAttachmentDemo);
 
     expect(countOccurrences(html, 'class="h:[240px] p:2x"')).toEqual(3);
-    expect(html.includes("w:[260px] h:[96px] text-color:primary-100 bg-color:primary-900 overflow-y:auto bg-size:[260px_auto]")).toEqual(true);
+    expect(html.includes("w:[260px] h:[96px] text-color:primary-000 bg-color:primary-800 overflow-y:auto bg-size:[260px_auto]")).toEqual(true);
     expect(html.includes('style="height:240px;padding:8px"')).toEqual(false);
   });
 
@@ -80,7 +80,7 @@ describe("Background demos", () => {
     expect(inlineStyles.some((style) => /(?:background-size|background-position|background-repeat|background-color|text-shadow|width|height|padding|border|box-sizing|overflow-y):/.test(style))).toEqual(false);
     expect(html.includes("bg-size:[28px_28px] text-color:neutral-950 bg-color:neutral-100")).toEqual(true);
     expect(html.includes("w:[188px] h:[72px] p:[12px] border-width:[8px]")).toEqual(true);
-    expect(html.includes("w:[220px] h:[64px] text-color:primary-100 bg-color:primary-900 p:[16px] border-width:[8px]")).toEqual(true);
+    expect(html.includes("w:[220px] h:[64px] text-color:primary-000 bg-color:primary-800 p:[16px] border-width:[8px]")).toEqual(true);
     expect(html.includes("text-shadow:$demo-transparent-text-shadow|none")).toEqual(true);
   });
 

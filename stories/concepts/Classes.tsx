@@ -19,8 +19,8 @@ export function cnDemoClassName({ active, compact, className }: CnDemoOptions): 
     [compact && "gap:1x p-x:2x"],
     {
       "border-color:primary-900": active,
-      "bg-color:primary-900": active,
-      "text-color:primary-100": active,
+      "bg-color:primary-800": active,
+      "text-color:primary-000": active,
     },
     className,
   );
@@ -114,7 +114,7 @@ const actionRecipe = recipe({
         indicator: "bg-color:neutral-500",
       },
       accent: {
-        button: "border-color:primary-900 bg-color:primary-900 text-color:primary-100",
+        button: "border-color:primary-800 bg-color:primary-800 text-color:primary-000",
         indicator: "bg-color:neutral-100",
       },
     },
@@ -165,8 +165,8 @@ const conditionalCnExample = `const className = cn(
   "d:inline-flex gap:2x p-x:3x",
   [compact && "gap:1x p-x:2x"],
   {
-    "bg-color:primary-900": active,
-    "text-color:primary-100": active,
+    "bg-color:primary-800": active,
+    "text-color:primary-000": active,
   },
   callerClassName,
 );`;
@@ -194,7 +194,7 @@ const componentCnExample = `function Button({
     <button
       className={cn(
         "d:inline-flex p:2",
-        active && "bg-color:primary-900 text-color:primary-100",
+        active && "bg-color:primary-800 text-color:primary-000",
         className,
       )}
     />
@@ -208,7 +208,7 @@ const demoCardClassName = "box-sizing:border-box d:grid gap:3x min-w:0 p:4 borde
 const controlRowClassName = "m:0 p:0 d:flex flex-wrap:wrap gap:2x border-width:0";
 const controlButtonClassName =
   "appearance:none min-h:[34px] p-y:1x p-x:3x border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_20%,transparent)] rd:2x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
-const selectedControlClassName = "border-color:primary-900 bg-color:primary-900 text-color:primary-100";
+const selectedControlClassName = "border-color:primary-800 bg-color:primary-800 text-color:primary-000";
 const outputClassName = "m:0 p:3x overflow-wrap:anywhere border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_10%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] font-family:mono font-size:[11px] line-height:[1.5]";
 const apiSectionTitleClassName = "m-t:5x m-x:0 m-b:0 p-b:2x border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)] font-size:[20px] font-weight:7x line-height:[1.3]";
 const exampleGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[760px] gap:3x";
@@ -334,9 +334,9 @@ const className = cn(
   "${baseButtonClassName}",
   [compact && "gap:1x p-x:2x"],
   {
-    "border-color:primary-900": active,
-    "bg-color:primary-900": active,
-    "text-color:primary-100": active,
+    "border-color:primary-800": active,
+    "bg-color:primary-800": active,
+    "text-color:primary-000": active,
   },
   callerClassName,
 );

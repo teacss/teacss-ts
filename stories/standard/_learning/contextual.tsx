@@ -4,7 +4,7 @@ import { specimenCode } from "../../../packages-integrations/storybooks/src/spec
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS } from "../../../packages-presets/preset-standard/src/conditions/vocabulary";
 
 const frame = "box-sizing:border-box min-w:0 max-w:100% p:4 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
-const tile = "box-sizing:border-box d:grid pli:center flex-shrink:0 w:[48px] h:[48px] bg-color:primary-900 text-color:primary-100 rd:2x font-weight:7x";
+const tile = "box-sizing:border-box d:grid pli:center flex-shrink:0 w:[48px] h:[48px] bg-color:primary-800 text-color:primary-000 rd:2x font-weight:7x";
 const stack = "d:grid grid-columns:[minmax(0,1fr)] gap:3 min-w:0";
 const note = "m:0 font-size:[13px] line-height:[1.5] overflow-wrap:anywhere";
 const directions = ["row", "row-reverse", "column", "column-reverse"];
@@ -44,8 +44,8 @@ export const contextualCandidates = [
     "text-color:red-500@>li@hover",
     "bg-color:red-500@group-hover@hover@md",
     languageToken,
-    "bg-color:primary-900@min-[600px]",
-    "text-color:primary-100@min-[600px]",
+    "bg-color:primary-800@min-[600px]",
+    "text-color:primary-000@min-[600px]",
     "container-type:inline-size",
     "w:[320px]",
     "w:[440px]",
@@ -304,7 +304,7 @@ function responsiveMarkup(args: LearningArgs) {
     );
   if (args.scene === "arbitrary")
     return (
-      <div className={`${frame} bg-color:primary-900@min-[600px] text-color:primary-100@min-[600px]`} data-learning-target="">
+      <div className={`${frame} bg-color:primary-800@min-[600px] text-color:primary-000@min-[600px]`} data-learning-target="">
         The viewport condition starts at 600px.
       </div>
     );
@@ -353,7 +353,7 @@ function readResponsive(root: HTMLDivElement) {
 function responsiveTokens(args: LearningArgs) {
   if (args.scene === "container") return ["container-type:inline-size", containerWidthToken(args), "flex-direction:column", "flex-direction:row@container-sm"];
   if (args.scene === "range") return ["d:none", "d:flex@md@max-lg"];
-  if (args.scene === "arbitrary") return ["bg-color:primary-900@min-[600px]", "text-color:primary-100@min-[600px]"];
+  if (args.scene === "arbitrary") return ["bg-color:primary-800@min-[600px]", "text-color:primary-000@min-[600px]"];
   return ["d:flex", "flex-direction:column", `flex-direction:row@${args.breakpoint}`];
 }
 

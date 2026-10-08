@@ -117,7 +117,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
   }, [code]);
 
   return (
-    <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark" data-code-presentation={presentation}>
+    <div className="min-w:0 bg-color:neutral-150" data-code-presentation={presentation}>
       <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p-t:2 p-x:2">
         {toolbar}
         {learning && (

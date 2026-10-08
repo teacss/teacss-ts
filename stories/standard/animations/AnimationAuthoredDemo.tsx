@@ -6,7 +6,7 @@ import { type AnimationExampleGroup, AnimationStoryCanvas, animationGlobalKeywor
 
 const authoredFrameClassName = `${ruleFrameClassName} box-sizing:border-box p:[10px]`;
 const motionLabelClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
-const motionBoxBaseClassName = "d:grid pli:center text-color:primary-100 bg-color:primary-900 font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
+const motionBoxBaseClassName = "d:grid pli:center text-color:primary-000 bg-color:primary-800 font-family:mono font-size:[12px] font-weight:7x animation-play:paused!@motion-reduce";
 const timelineSceneClassName = `${authoredFrameClassName} w:[300px] d:grid gap:[10px]`;
 const timelineHeaderClassName = "d:flex juc:space-between gap:2x";
 const scrollViewportClassName = "h:[164px] overflow-y:auto overscroll-behavior-y:contain d:grid jui:center bg-color:[color-mix(in_oklab,var(--color-primary-900)_8%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";

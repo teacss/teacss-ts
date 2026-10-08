@@ -583,7 +583,7 @@ function BackgroundOriginSection({ sampleSurfaceClassName, sampleStyle }: { samp
 const backgroundImageSamples = [
   { className: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", sampleClassName: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", children: "linear-gradient" },
   { className: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", sampleClassName: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", children: "radial-gradient" },
-  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:primary-900 text-color:primary-100!", children: "none" },
+  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:primary-800 text-color:primary-000!", children: "none" },
 ] as const;
 
 const backgroundImageExampleGroups: readonly CoreExampleGroup<BackgroundSample>[] = [
@@ -740,7 +740,7 @@ export function BackgroundClipDemo() {
 export function BackgroundOriginDemo() {
   return (
     <DemoCanvasWithReference title="background-origin" intro="Sets which box edge the background image is positioned from." examplesNote={backgroundOriginExamplesNote} reference={<BackgroundOriginTokenReference />} referenceNote={backgroundOriginReferenceNote}>
-      <BackgroundOriginSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:primary-100 bg-color:primary-900 p:[16px] border-width:[8px] border-style:dashed border-color:primary-100/45 bg-clip:border-box bg-repeat:no-repeat bg-size:[64px_64px]" sampleStyle={photo} />
+      <BackgroundOriginSection sampleSurfaceClassName="w:[220px] h:[64px] text-color:primary-000 bg-color:primary-800 p:[16px] border-width:[8px] border-style:dashed border-color:primary-100/45 bg-clip:border-box bg-repeat:no-repeat bg-size:[64px_64px]" sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }
@@ -756,7 +756,7 @@ export function BackgroundImageDemo() {
 export function BackgroundAttachmentDemo() {
   return (
     <DemoCanvasWithReference title="background-attachment" intro="Controls whether the background scrolls with content, with the element, or stays fixed." examplesNote={backgroundAttachmentExamplesNote} reference={<BackgroundAttachmentTokenReference />} referenceNote={backgroundAttachmentReferenceNote}>
-      <BackgroundAttachmentSection sampleSurfaceClassName="w:[260px] h:[96px] text-color:primary-100 bg-color:primary-900 overflow-y:auto bg-size:[260px_auto]" sampleStyle={photo} />
+      <BackgroundAttachmentSection sampleSurfaceClassName="w:[260px] h:[96px] text-color:primary-000 bg-color:primary-800 overflow-y:auto bg-size:[260px_auto]" sampleStyle={photo} />
     </DemoCanvasWithReference>
   );
 }

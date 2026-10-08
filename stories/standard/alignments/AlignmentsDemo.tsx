@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import alignmentsGeneratedTable from "../_vocab/tables.generated/alignments.json";
 
 const alignmentsTable = alignmentsGeneratedTable as GeneratedVocabTable;
-const boxSurfaceClassName = "box-sizing:border-box bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] text-align:center";
+const boxSurfaceClassName = "box-sizing:border-box bg-color:primary-800 text-color:primary-000 p-y:[6px] p-x:[10px] text-align:center";
 const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
 const justifyContentOverflowBoxClassName = `d:inline-block min-w:[84px] ${boxSurfaceClassName}`;
 const justifyItemsOverflowBoxClassName = `d:inline-block min-w:[108px] ${boxSurfaceClassName}`;

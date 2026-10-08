@@ -40,9 +40,10 @@ describe("fitsTeaser", () => {
   });
 });
 
-test("uses a darker neutral surface for readable dark-theme code", () => {
+test("uses one sunken neutral step for both appearances", () => {
   const html = renderToStaticMarkup(createElement(CodePanel, { code: "const ready = true;" }));
-  expect(html.includes("bg-color:neutral-150 bg-color:neutral-100@dark")).toEqual(true);
+  expect(html.includes("bg-color:neutral-150")).toEqual(true);
+  expect(html.includes("@dark")).toEqual(false);
 });
 
 test("the listing height transition stops under reduced motion", () => {

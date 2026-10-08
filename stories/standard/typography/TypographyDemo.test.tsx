@@ -167,7 +167,7 @@ describe("typography demos", () => {
     const svgBaselineHtml = renderDemo(DominantBaselineDemo);
 
     expect(verticalAlignHtml.includes('style="')).toEqual(false);
-    expect(verticalAlignHtml.includes("vertical-align:super d:inline-block bg-color:primary-900")).toEqual(true);
+    expect(verticalAlignHtml.includes("vertical-align:super d:inline-block bg-color:primary-800")).toEqual(true);
     expect(svgBaselineHtml.includes('style="')).toEqual(false);
     expect(svgBaselineHtml.includes("dominant-baseline:central font-size:[28px] fill-color:current font-weight:7x")).toEqual(true);
   });
