@@ -3,7 +3,7 @@
 // centre. Large `--scaling` exaggerates any off-centre V to many pixels.
 import { browserStyles } from "./browser-styles";
 
-const BOX = "d:flex justify-content:center align-items:center w:[160px] h:[160px] bg-color:white text-color:black";
+const BOX = "d:flex juc:center ali:center w:[160px] h:[160px] bg-color:white text-color:black";
 const specimens = [
   { id: "chevron-up", markup: `<span data-geometry class="chevron-up ${BOX}"></span>` },
   { id: "chevron-down", markup: `<span data-geometry class="chevron-down ${BOX}"></span>` },

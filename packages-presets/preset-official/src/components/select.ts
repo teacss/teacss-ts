@@ -2,7 +2,7 @@ import type { CustomShortcut } from "../types";
 
 const customizable = "@[select.select&:not([multiple]):not([size])]@supports(appearance:base-select)@!forced-colors";
 
-const optionStyles = ["min-inline-size:0", "min-h:8", "align-items:center", "gap:2", "p-x:2", "p-y:1", "rd:2x", "font-family:inherit", "font-size:3x", "line-height:3x", "white-space:normal", "overflow-wrap:anywhere", "cursor:pointer"];
+const optionStyles = ["min-inline-size:0", "min-h:8", "ali:center", "gap:2", "p-x:2", "p-y:1", "rd:2x", "font-family:inherit", "font-size:3x", "line-height:3x", "white-space:normal", "overflow-wrap:anywhere", "cursor:pointer"];
 const smallOptionStyles = ["min-h:7", "font-size:2x", "line-height:2x"];
 const disabledOptionStyles = ["cursor:not-allowed", "opacity:64"];
 
@@ -55,13 +55,13 @@ export const selectShortcuts: CustomShortcut[] = [
       `bg-image:none${customizable}`,
       `p-e:3${customizable}`,
       `d:flex${customizable}`,
-      `align-items:center${customizable}`,
+      `ali:center${customizable}`,
       `gap:2${customizable}`,
       `d:flex${customizable}@>button`,
       `flex:1${customizable}@>button`,
       `min-inline-size:0${customizable}@>button`,
-      `align-items:center${customizable}@>button`,
-      `justify-content:space-between${customizable}@>button`,
+      `ali:center${customizable}@>button`,
+      `juc:space-between${customizable}@>button`,
       `gap:2${customizable}@>button`,
       `p:0${customizable}@>button`,
       `border-width:0${customizable}@>button`,

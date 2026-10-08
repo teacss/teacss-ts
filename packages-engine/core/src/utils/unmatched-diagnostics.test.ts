@@ -5,7 +5,7 @@ import { diagnoseUnmatchedToken } from "./unmatched-diagnostics";
 const config: Parameters<typeof diagnoseUnmatchedToken>[1] = {
   rulesStaticMap: {
     "flex:1": ["flex:1", [["flex", "1 1 0%"]]],
-    "justify-content:center": ["justify-content:center", [["justify-content", "center"]]],
+    "juc:center": ["juc:center", [["justify-content", "center"]]],
   },
   rulesDynamic: [],
 };

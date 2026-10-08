@@ -41,7 +41,7 @@ test("kbd context wraps its action label without splitting the chord", () => {
 test("phone mockup content remains safely centered and keyboard scrollable", () => {
   const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
   expect(source.includes('aria-label="Phone display content"')).toEqual(true);
-  expect(source.includes("justify-content:safe-center")).toEqual(true);
+  expect(source.includes("juc:safe-center")).toEqual(true);
   expect(source.includes("scroll-y focus-ring focus-ring--inset rd:inherit")).toEqual(true);
 });
 
@@ -233,11 +233,11 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
   if (tokens.has("text-wrap:pretty") && tokens.has("overflow-wrap:anywhere")) uses.push("text-pretty");
 
   if (tokens.has("d:flex") && tokens.has("flex-direction:column")) uses.push("stack-column");
-  else if (tokens.has("d:flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("center-flex");
-  else if (tokens.has("d:flex") && tokens.has("flex-direction:row") && tokens.has("align-items:center")) uses.push("stack-row");
+  else if (tokens.has("d:flex") && tokens.has("ali:center") && tokens.has("juc:center")) uses.push("center-flex");
+  else if (tokens.has("d:flex") && tokens.has("flex-direction:row") && tokens.has("ali:center")) uses.push("stack-row");
 
-  if (tokens.has("d:inline-flex") && tokens.has("align-items:center") && tokens.has("justify-content:center")) uses.push("center-flex-inline");
-  else if (tokens.has("d:inline-flex") && tokens.has("flex-direction:row") && tokens.has("align-items:center")) uses.push("stack-row-inline");
+  if (tokens.has("d:inline-flex") && tokens.has("ali:center") && tokens.has("juc:center")) uses.push("center-flex-inline");
+  else if (tokens.has("d:inline-flex") && tokens.has("flex-direction:row") && tokens.has("ali:center")) uses.push("stack-row-inline");
 
   if (["overflow:hidden", "text-overflow:ellipsis", "white-space:nowrap"].every((token) => tokens.has(token))) uses.push("text-truncate");
   if (tokens.has("text-control") && tokens.has("font-weight:5x")) uses.push("text-label");
@@ -250,11 +250,11 @@ function canonicalCommonsUses(body: string, paragraph = false): string[] {
 }
 
 test("canonical layout suggestions require complete, equally scoped leaves", () => {
-  expect(canonicalCommonsUses("d:flex align-items:center")).toEqual([]);
-  expect(canonicalCommonsUses("d:inline-flex align-items:center")).toEqual([]);
-  expect(canonicalCommonsUses("d:flex flex-direction:row@md align-items:center")).toEqual([]);
-  expect(canonicalCommonsUses("d:flex flex-direction:row align-items:center")).toEqual(["stack-row"]);
-  expect(canonicalCommonsUses("d:inline-flex flex-direction:row align-items:center")).toEqual(["stack-row-inline"]);
+  expect(canonicalCommonsUses("d:flex ali:center")).toEqual([]);
+  expect(canonicalCommonsUses("d:inline-flex ali:center")).toEqual([]);
+  expect(canonicalCommonsUses("d:flex flex-direction:row@md ali:center")).toEqual([]);
+  expect(canonicalCommonsUses("d:flex flex-direction:row ali:center")).toEqual(["stack-row"]);
+  expect(canonicalCommonsUses("d:inline-flex flex-direction:row ali:center")).toEqual(["stack-row-inline"]);
   expect(canonicalCommonsUses("min-inline-size:0 overflow-x:auto overscroll-behavior-x:contain")).toEqual([]);
   expect(canonicalCommonsUses("min-block-size:0 overflow-y:auto overscroll-behavior-y:contain")).toEqual([]);
   expect(canonicalCommonsUses("min-w:0 overflow-x:auto overscroll-behavior-x:contain")).toEqual(["scroll-x"]);
@@ -351,7 +351,7 @@ describe("commons shortcut ownership", () => {
   test("registers stack-row-inline as a documented layout primitive", () => {
     const story = readFileSync(join(STORIES, "commons", "layout.stories.tsx"), "utf8");
 
-    expect(shortcuts["stack-row-inline"]).toBe(`d:inline-flex flex-direction:row align-items:center`);
+    expect(shortcuts["stack-row-inline"]).toBe(`d:inline-flex flex-direction:row ali:center`);
     expect(story).toContain("stack-row-inline");
   });
 
@@ -1002,7 +1002,7 @@ describe("catalogue correctness", () => {
     const story = readFileSync(join(STORIES, "components/range.stories.tsx"), "utf8");
 
     expect(story).toMatch(/defaultValue=\{3\}[^>]*id="range-rating"[^>]*max=\{5\}[^>]*min=\{1\}[^>]*step=\{1\}/u);
-    expect(story.includes(`d:flex w:100% justify-content:space-between \${TICK}`)).toEqual(true);
+    expect(story.includes(`d:flex w:100% juc:space-between \${TICK}`)).toEqual(true);
     expect(story).toContain('<div aria-hidden="true"');
     expect(story.includes("onPointerDown={blockActivation}")).toEqual(true);
   });
@@ -1399,7 +1399,7 @@ describe("catalogue correctness", () => {
   test("every footer navigation landmark has a name", () => {
     const story = readFileSync(join(STORIES, "components/footer.stories.tsx"), "utf8");
     expect(story.includes("grid-auto-flow:column@container-min-[26rem]")).toEqual(true);
-    expect(story.includes("stack-row flex-wrap:wrap justify-content:center max-w:100%")).toEqual(true);
+    expect(story.includes("stack-row flex-wrap:wrap juc:center max-w:100%")).toEqual(true);
     expect(story.includes("p:3@!sm overflow-wrap:anywhere")).toEqual(true);
     const navigationTags = [...story.matchAll(/<nav\b[^>]*>/gu)].map(([tag]) => tag);
 

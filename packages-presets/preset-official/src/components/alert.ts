@@ -5,7 +5,7 @@ export const alertShortcuts: CustomShortcut[] = [
     "alert",
     [
       "d:grid",
-      "align-items:start",
+      "ali:start",
       "min-inline-size:0",
       "w:100%",
       "p:4",
@@ -18,7 +18,7 @@ export const alertShortcuts: CustomShortcut[] = [
       "grid-columns:[max-content_minmax(0,1fr)]@[&:has(>svg)]",
       "grid-columns:[minmax(0,1fr)_auto]@[&:has(>:is(button,a))]",
       "grid-columns:[max-content_minmax(0,1fr)_auto]@[&:has(>svg):has(>:is(button,a))]",
-      "align-self:center@[:where(&)>:is(button,a)]",
+      "als:center@[:where(&)>:is(button,a)]",
       "w:4@[:where(&)>svg]",
       "h:4@[:where(&)>svg]",
       "m-u:1@[:where(&)>svg]",

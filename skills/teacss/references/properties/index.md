@@ -7,9 +7,9 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | CSS property or feature | TeaCSS forms |
 | --- | --- |
 | [`accent-color`](accent-color.md) | `accent-color:` |
-| [`align-content`](align-content.md) | `align-content:` |
-| [`align-items`](align-items.md) | `align-items:` |
-| [`align-self`](align-self.md) | `align-self:` |
+| [`align-content`](align-content.md) | `alc:` |
+| [`align-items`](align-items.md) | `ali:` |
+| [`align-self`](align-self.md) | `als:` |
 | [`alignment-baseline`](alignment-baseline.md) | `alignment-baseline:` |
 | [`anchor-name`](anchor-name.md) | `anchor-name:` |
 | [`anchor-scope`](anchor-scope.md) | `anchor-scope:` |
@@ -213,9 +213,9 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`interpolate-size`](interpolate-size.md) | `interpolate-size:` |
 | [`invert`](invert.md) | `invert:` |
 | [`isolation`](isolation.md) | `isolation:` |
-| [`justify-content`](justify-content.md) | `justify-content:` |
-| [`justify-items`](justify-items.md) | `justify-items:` |
-| [`justify-self`](justify-self.md) | `justify-self:` |
+| [`justify-content`](justify-content.md) | `juc:` |
+| [`justify-items`](justify-items.md) | `jui:` |
+| [`justify-self`](justify-self.md) | `jus:` |
 | [`letter-spacing`](letter-spacing.md) | `letter-spacing:` |
 | [`lighting-color`](lighting-color.md) | `lighting-color:` |
 | [`line-break`](line-break.md) | `line-break:` |
@@ -278,9 +278,9 @@ The `advanced` tier marks uncommon or easy-to-misuse features. For `experimental
 | [`pause-before`](pause-before.md) | `pause-before:` |
 | [`perspective`](perspective.md) | `perspective:` |
 | [`perspective-origin`](perspective-origin.md) | `perspective-origin:` |
-| [`place-content`](place-content.md) | `place-content:` |
-| [`place-items`](place-items.md) | `place-items:` |
-| [`place-self`](place-self.md) | `place-self:` |
+| [`place-content`](place-content.md) | `plc:` |
+| [`place-items`](place-items.md) | `pli:` |
+| [`place-self`](place-self.md) | `pls:` |
 | [`pointer-events`](pointer-events.md) | `pointer-events:` |
 | [`position`](position.md) | `pos:` |
 | [`position-anchor`](position-anchor.md) | `position-anchor:` |

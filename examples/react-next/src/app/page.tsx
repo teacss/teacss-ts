@@ -7,7 +7,7 @@ export default function Page() {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <main className="demo-shell d:grid place-items:center p:6">
+    <main className="demo-shell d:grid pli:center p:6">
       <section className="demo-card max-w:2c">
         <p className="text:sm font-weight:6x text-color:brand-500">React + Next.js</p>
         <h1 className="m-t:2 text:3xl font-weight:8x">TeaCSS from the PostCSS adapter</h1>

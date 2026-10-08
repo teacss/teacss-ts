@@ -5,7 +5,7 @@ export const modalShortcuts: CustomShortcut[] = [
   ["modal-header", ["d:grid", "gap:2", "text-align:start"]],
   ["modal-title", ["heading-inherit", "m:0", "font-size:5x", "line-height:5x", "font-size:4x@sm", "line-height:4x@sm", "font-weight:6x"]],
   ["modal-body", ["stack-column", "gap:3", "min-inline-size:0"]],
-  ["modal-footer", ["stack-column", "flex-wrap:wrap", "align-items:stretch", "gap:2", "pos:sticky", "i-n:-4", "m-n:-4", "p-n:4", "i-n:-8@sm", "m-n:-8@sm", "p-n:8@sm", "flex-direction:row@sm", "justify-content:end@sm", "align-items:center@sm"]],
+  ["modal-footer", ["stack-column", "flex-wrap:wrap", "ali:stretch", "gap:2", "pos:sticky", "i-n:-4", "m-n:-4", "p-n:4", "i-n:-8@sm", "m-n:-8@sm", "p-n:8@sm", "flex-direction:row@sm", "juc:end@sm", "ali:center@sm"]],
   ["modal--backdrop-motion", ["opacity:0@::backdrop", "opacity:100@open@::backdrop", "opacity:0@open@starting@::backdrop", "transition:[opacity_150ms_ease-out]@::backdrop", "transition:none@motion-reduce@::backdrop"]],
   [
     "modal--motion",

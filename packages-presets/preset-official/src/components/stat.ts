@@ -8,6 +8,6 @@ export const statShortcuts: CustomShortcut[] = [
   ["stat-title", ["text-caption", "white-space:nowrap", "grid-column-start:1"]],
   ["stat-value", ["font-size:8x", "line-height:8x", "font-size:7x@sm", "line-height:7x@sm", "font-weight:6x", "font-variant-numeric:tabular-nums", "white-space:nowrap", "grid-column-start:1"]],
   ["stat-description", ["stat-title"]],
-  ["stat-figure", ["grid-row:[1/span_3]", "grid-column-start:2", "place-self:[center_end]"]],
+  ["stat-figure", ["grid-row:[1/span_3]", "grid-column-start:2", "pls:[center_end]"]],
   ["stat-actions", ["stack-row", "gap:2", "grid-column-start:1", "white-space:nowrap"]],
 ];

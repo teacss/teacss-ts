@@ -2,7 +2,7 @@ import type { CustomShortcut } from "../types";
 
 export const calendarShortcuts: CustomShortcut[] = [
   ["calendar", ["d:inline-flex", "flex-direction:column", "gap:3", "p:3", "surface-card"]],
-  ["calendar-header", ["stack-row", "justify-content:space-between", "gap:2"]],
+  ["calendar-header", ["stack-row", "juc:space-between", "gap:2"]],
   ["calendar-grid", ["border-collapse:collapse", "table-layout:fixed"]],
   ["calendar-weekday", ["text-caption", "w:9", "h:8", "w:8@sm", "h:7@sm", "p:0", "font-weight:5x", "text-align:center"]],
   ["calendar-cell", ["p:0", "text-align:center"]],

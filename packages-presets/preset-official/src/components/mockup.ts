@@ -28,7 +28,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "text-align:end@[:where(&)_>_pre[data-prefix]]@::before",
     ],
   ],
-  ["mockup-code-header", ["stack-row", "flex-wrap:wrap", "gap:2", "justify-content:space-between", "flex-shrink:0", "min-inline-size:0", "min-h:10", "border-b-width:1", "p-x:4", "p-y:1.5"]],
+  ["mockup-code-header", ["stack-row", "flex-wrap:wrap", "gap:2", "juc:space-between", "flex-shrink:0", "min-inline-size:0", "min-h:10", "border-b-width:1", "p-x:4", "p-y:1.5"]],
   ["mockup-code-title", ["font-size:2x", "line-height:1.5", "flex:[1_1_12ch]", "content-wrap", "font-weight:5x"]],
   ["mockup-code-language", ["text-caption", "font-family:mono", "flex-shrink:0", "max-w:100%", "overflow-wrap:anywhere", "rd:2x", "p-x:1.5"]],
   ["mockup-code-actions", ["stack-row", "flex-wrap:wrap", "gap:1", "flex-shrink:0", "max-w:100%", "m-s:auto"]],
@@ -57,7 +57,7 @@ export const mockupShortcuts: CustomShortcut[] = [
       "text-align:end@[:where(&)_>_pre]@::before",
     ],
   ],
-  ["mockup-phone", ["d:inline-grid", "justify-items:center", "w:100%", "max-w:462px", "aspect-ratio:[462/978]", "p:1.5", "rd:65px", "border-width:5", "overflow:hidden"]],
+  ["mockup-phone", ["d:inline-grid", "jui:center", "w:100%", "max-w:462px", "aspect-ratio:[462/978]", "p:1.5", "rd:65px", "border-width:5", "overflow:hidden"]],
   ["mockup-phone-camera", ["grid-area:[1/1]", "z-index:1", "w:28%", "h:3.7%", "m-t:3%", "rd:17px"]],
   ["mockup-phone-display", ["grid-area:[1/1]", "w:100%", "h:100%", "overflow:hidden", "rd:54px", "object-fit:cover@[:where(&)_>_img]", "w:100%@[:where(&)_>_img]", "h:100%@[:where(&)_>_img]"]],
 ];

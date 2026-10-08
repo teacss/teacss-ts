@@ -74,22 +74,22 @@ release: withheld
 
 ### T2：Official、Core 与集成消费（A04、A06）
 
-- [ ] 迁移 `preset-official/src/` commons / components 中展开的 Standard utility 及测试期望；
+- [x] 迁移 `preset-official/src/` commons / components 中展开的 Standard utility 及测试期望；
   Official 自身结构类名不变。
-- [ ] 迁移 core、directives、runtime、CLI、adapter 的 `@apply`、safelist、shortcut、
+- [x] 迁移 core、directives、runtime、CLI、adapter 的 `@apply`、safelist、shortcut、
   分组和扫描样例；`examples/` 四个示例、基准与浏览器 fixture 的源码与期望输出。
-- [ ] 不在 Core 添加 Alignment 专用分支。
+- [x] 不在 Core 添加 Alignment 专用分支。
 
 依赖：T1。验证：`bun test packages-presets/preset-official`、相关包测试、
 `bun run check:examples`、`bun run check:packaging`。
 
 ### T3：词汇、语法与编辑器工具（A07、A08）
 
-- [ ] `stories/standard/_vocab/categories.ts` 中 `property` / 页面 key 保持完整属性名，
+- [x] `stories/standard/_vocab/categories.ts` 中 `property` / 页面 key 保持完整属性名，
   `prefixes` 改为新前缀；运行 `gen:vocab`、`gen:syntax`。
-- [ ] autocomplete、language-service、language-server、VS Code、inspector 的候选与测试
+- [x] autocomplete、language-service、language-server、VS Code、inspector 的候选与测试
   改为新前缀，hover / inspection 显示完整 CSS；旧前缀不作为候选。
-- [ ] 更新 `scripts/preset-autocomplete.test.mjs`、`vocab-merge-audit.test.mjs`、
+- [x] 更新 `scripts/preset-autocomplete.test.mjs`、`vocab-merge-audit.test.mjs`、
   `gen-vocab.test.mjs` 的期望。
 
 依赖：T1。T3 独占 `_vocab/` 与生成表；T4 在 T3 合入后再运行 learning / coverage 生成。
@@ -195,7 +195,7 @@ CSS 属性键，由生成器重建时自然区分。
 | `packages-integrations/storybooks` | 15 | 84 | T4 |
 | `skills/teacss` | 13 | 58 | T5；`references/properties/*.md` 文件名保持 CSS 属性名 |
 | `stories/concepts` | 7 | 47 | T4；`classes.rules.generated.json` 由 `gen:learning` 重建 |
-| `packages-engine/core` | 2 | 29 | T2；unmatched 诊断测试用自定义规则，改 token 名、保留 CSS 键，不改 Core 逻辑 |
+| `packages-engine/core` | 2 | 29 | T2；unmatched 诊断测试用自定义规则，改 token 名、保留 CSS 键，不改 Core 逻辑。例外：拼写距离用例 `justify-contnt` 以长名称为测试对象，其自定义规则保留 `justify-content:`，与 Standard 无关 |
 | `packages-integrations/{vscode,language-service}`、`packages-engine/classes` | 3 | 14 | T3（classes README 归 T5） |
 | `examples/*` | 7 | 7 | T2 |
 | `stories/icons` | 1 | 7 | T4 |

@@ -17,7 +17,7 @@ export const toastShortcuts: CustomShortcut[] = [
       "w:auto@[:where(&)]",
       "border-width:0@[:where(&)]",
       "overflow:visible@[:where(&)]",
-      "align-items:end@[:where(&)]",
+      "ali:end@[:where(&)]",
       "i-t:auto@[:where(&)]",
       "i-b:[max(1rem,env(safe-area-inset-bottom))]@[:where(&)]",
     ],
@@ -41,6 +41,6 @@ export const toastShortcuts: CustomShortcut[] = [
     ],
   ],
   ["toast--top", ["i-t:[max(1rem,env(safe-area-inset-top))]", "i-b:auto"]],
-  ["toast--middle", ["i-t:0", "i-b:0", "justify-content:center"]],
+  ["toast--middle", ["i-t:0", "i-b:0", "juc:center"]],
   ["toast--bottom", ["i-t:auto", "i-b:[max(1rem,env(safe-area-inset-bottom))]"]],
 ];

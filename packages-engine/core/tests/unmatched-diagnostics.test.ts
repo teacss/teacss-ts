@@ -5,8 +5,8 @@ import { boundedEditDistance, isTokenShaped, tokenConditionBase } from "../src/u
 const RULES: [string, Record<string, string>][] = [
   ["decoration-line:underline", { "text-decoration-line": "underline" }],
   ["underline-offset:4", { "text-underline-offset": "4px" }],
-  ["align-items:start", { "align-items": "start" }],
-  ["align-items:center", { "align-items": "center" }],
+  ["ali:start", { "align-items": "start" }],
+  ["ali:center", { "align-items": "center" }],
   ["overscroll-behavior:contain", { "overscroll-behavior": "contain" }],
   ["overscroll-behavior-inline:contain", { "overscroll-behavior-inline": "contain" }],
   ["h:0", { height: "0" }],
@@ -108,16 +108,16 @@ describe("generate() diagnostics", () => {
   it("does not suggest internal static values but still diagnoses their direct use", async () => {
     const generator = await createGenerator({
       rules: [
-        ["align-items:center", { "align-items": "center" }],
-        ["align-items:central", { "align-items": "center" }, { internal: true }],
+        ["ali:center", { "align-items": "center" }],
+        ["ali:central", { "align-items": "center" }, { internal: true }],
         ["private:ready", { display: "block" }, { internal: true }],
       ],
       unmatched: "warn",
       warn: false,
     });
-    const result = await generator.generate(["align-items:centrall", "private:ready", "private:readi"], { preflights: false });
+    const result = await generator.generate(["ali:centrall", "private:ready", "private:readi"], { preflights: false });
     expect(result.diagnostics.unmatched).toEqual([
-      { token: "align-items:centrall", suggestions: ["align-items:center"] },
+      { token: "ali:centrall", suggestions: ["ali:center"] },
       { token: "private:ready", suggestions: [] },
       { token: "private:readi", suggestions: [] },
     ]);
@@ -189,8 +189,8 @@ describe("generate() diagnostics", () => {
 
   it("retains importance in spelling suggestions while excluding conditions", async () => {
     const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
-    const result = await generator.generate(["align-items:centerr!@hover"], { preflights: false });
-    expect(result.diagnostics.unmatched).toEqual([{ token: "align-items:centerr!@hover", suggestions: ["align-items:center!"] }]);
+    const result = await generator.generate(["ali:centerr!@hover"], { preflights: false });
+    expect(result.diagnostics.unmatched).toEqual([{ token: "ali:centerr!@hover", suggestions: ["ali:center!"] }]);
   });
 
   it("diagnoses rejected values with frozen global and sticky rule matchers", async () => {
@@ -242,13 +242,13 @@ describe("generate() diagnostics", () => {
 
   it("reports unmatched token-shaped candidates with near-miss suggestions", async () => {
     const generator = await createGenerator({ rules: RULES, unmatched: "warn", warn: false });
-    const result = await generator.generate(["text-decoration-line:underline", "text-underline-offset:4", "align-items:flex-start", "overscroll:contain", "h:0", "card", "active"], { preflights: false });
+    const result = await generator.generate(["text-decoration-line:underline", "text-underline-offset:4", "ali:flex-start", "overscroll:contain", "h:0", "card", "active"], { preflights: false });
 
     const byToken = new Map(result.diagnostics.unmatched.map((entry) => [entry.token, entry.suggestions]));
-    expect([...byToken.keys()].sort()).toEqual(["align-items:flex-start", "overscroll:contain", "text-decoration-line:underline", "text-underline-offset:4"]);
+    expect([...byToken.keys()].sort()).toEqual(["ali:flex-start", "overscroll:contain", "text-decoration-line:underline", "text-underline-offset:4"]);
     expect(byToken.get("text-decoration-line:underline")?.[0]).toEqual("decoration-line:underline");
     expect(byToken.get("text-underline-offset:4")?.[0]).toEqual("underline-offset:4");
-    expect(byToken.get("align-items:flex-start")?.[0]).toEqual("align-items:start");
+    expect(byToken.get("ali:flex-start")?.[0]).toEqual("ali:start");
     expect(byToken.get("overscroll:contain")?.[0]).toEqual("overscroll-behavior:contain");
     expect(byToken.get("overscroll:contain")).toContain("overscroll-behavior-inline:contain");
   });
@@ -275,15 +275,15 @@ describe("generate() diagnostics", () => {
   });
 
   it("keeps diagnostics off the warning path by default and excludes blocklisted tokens", async () => {
-    const generator = await createGenerator({ rules: RULES, blocklist: ["align-items:blocked"], unmatched: "warn", warn: false });
-    const result = await generator.generate(["align-items:blocked", "align-items:startt"], { preflights: false });
+    const generator = await createGenerator({ rules: RULES, blocklist: ["ali:blocked"], unmatched: "warn", warn: false });
+    const result = await generator.generate(["ali:blocked", "ali:startt"], { preflights: false });
 
-    expect(result.diagnostics.unmatched.map((entry) => entry.token)).toEqual(["align-items:startt"]);
+    expect(result.diagnostics.unmatched.map((entry) => entry.token)).toEqual(["ali:startt"]);
   });
 
   it("stays silent and collects nothing under the default off mode", async () => {
     const generator = await createGenerator({ rules: RULES });
-    const result = await generator.generate(["text-decoration-line:underline", "align-items:flex-start"], { preflights: false });
+    const result = await generator.generate(["text-decoration-line:underline", "ali:flex-start"], { preflights: false });
 
     expect(result.diagnostics.unmatched).toEqual([]);
   });
@@ -344,14 +344,14 @@ describe("generate() diagnostics", () => {
 
   it("refreshes suggestions after an in-place rule change on a mutable config", async () => {
     const generator = await createGenerator({ warn: false });
-    await generator.setConfig({ rules: [["align-items:start", { "align-items": "start" }]], unmatched: "warn", warn: false });
-    expect((await generator.generate(["align-items:startt"], { preflights: false })).diagnostics.unmatched[0]?.suggestions).toEqual(["align-items:start"]);
+    await generator.setConfig({ rules: [["ali:start", { "align-items": "start" }]], unmatched: "warn", warn: false });
+    expect((await generator.generate(["ali:startt"], { preflights: false })).diagnostics.unmatched[0]?.suggestions).toEqual(["ali:start"]);
 
     const mutableRules = generator.config.rules as unknown as [string, Record<string, string>][];
     mutableRules.splice(0, mutableRules.length);
-    mutableRules.push(["align-items:center", { "align-items": "center" }]);
-    const refreshed = await generator.generate(["align-items:centerr"], { preflights: false });
-    expect(refreshed.diagnostics.unmatched[0]?.suggestions).toEqual(["align-items:center"]);
+    mutableRules.push(["ali:center", { "align-items": "center" }]);
+    const refreshed = await generator.generate(["ali:centerr"], { preflights: false });
+    expect(refreshed.diagnostics.unmatched[0]?.suggestions).toEqual(["ali:center"]);
   });
 
   it("throws with the full list in error mode", async () => {

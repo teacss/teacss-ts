@@ -8,7 +8,7 @@ export const swapShortcuts: CustomShortcut[] = [
       "focus-proxy",
       "pos:relative",
       "d:inline-grid",
-      "place-content:center",
+      "plc:center",
       "vertical-align:middle",
       "flex-shrink:0",
       "cursor:pointer",

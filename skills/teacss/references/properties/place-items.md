@@ -6,4 +6,4 @@ Controls place items, positioning items or tracks along an alignment axis.
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `place-items:` | named forms `center`, `safe-center`, `start`, `end`, `safe-end`, `baseline`, `stretch`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `place-items:center`, `place-items:[normal_stretch]`, `place-items:$alignment` |
+| `pli:` | named forms `center`, `safe-center`, `start`, `end`, `safe-end`, `baseline`, `stretch`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `pli:center`, `pli:[normal_stretch]`, `pli:$alignment` |

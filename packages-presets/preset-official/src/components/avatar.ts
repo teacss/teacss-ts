@@ -7,7 +7,7 @@ export const avatarShortcuts: CustomShortcut[] = [
       "center-flex-inline",
       "pos:relative",
       "flex-shrink:0",
-      "align-self:center",
+      "als:center",
       "aspect-ratio:square",
       "font-size:1x",
       "font-weight:5x",

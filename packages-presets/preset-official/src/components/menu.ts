@@ -2,8 +2,8 @@ import type { CustomShortcut } from "../types";
 
 export const menuShortcuts: CustomShortcut[] = [
   ["menu", ["plain-list", "text-control", "stack-column", "flex-wrap:wrap", "w:fit", "p:2"]],
-  ["menu--horizontal", ["d:inline-flex@[.menu&]", "flex-direction:row@[.menu&]", "flex-wrap:wrap@[.menu&]", "align-items:start@[.menu&]"]],
-  ["menu-item", ["stack-column", "align-items:stretch", "flex-shrink:0", "min-inline-size:0", "pos:relative"]],
+  ["menu--horizontal", ["d:inline-flex@[.menu&]", "flex-direction:row@[.menu&]", "flex-wrap:wrap@[.menu&]", "ali:start@[.menu&]"]],
+  ["menu-item", ["stack-column", "ali:stretch", "flex-shrink:0", "min-inline-size:0", "pos:relative"]],
   [
     "menu-action",
     [

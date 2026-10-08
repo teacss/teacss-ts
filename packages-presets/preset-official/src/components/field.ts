@@ -5,7 +5,7 @@ const fieldSource = ":not(.field,.field-group)";
 const affixDefaults = { "--teacss-official-affix-area": "auto", "--teacss-official-affix-border-inline": "0px", "--teacss-official-affix-border-block": "0px" };
 
 export const fieldShortcuts: CustomShortcut[] = [
-  ["field", ["stack-column", "align-items:start", "gap:2", "min-inline-size:0"]],
+  ["field", ["stack-column", "ali:start", "gap:2", "min-inline-size:0"]],
   ["field-label", ["text-label"]],
   ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
@@ -49,7 +49,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   ],
   [
     "input-affix",
-    [affixDefaults, "stack-row", "flex-shrink:0", "white-space:nowrap", "align-self:stretch", "p-x:3", "font-size:inherit", "line-height:inherit", "m-s:-3@[&:first-child]", "m-e:3@[&:first-child]", "border-e-width:1@[&:first-child]", "m-s:3@[&:last-child]", "m-e:-3@[&:last-child]", "border-s-width:1@[&:last-child]"],
+    [affixDefaults, "stack-row", "flex-shrink:0", "white-space:nowrap", "als:stretch", "p-x:3", "font-size:inherit", "line-height:inherit", "m-s:-3@[&:first-child]", "m-e:3@[&:first-child]", "border-e-width:1@[&:first-child]", "m-s:3@[&:last-child]", "m-e:-3@[&:last-child]", "border-s-width:1@[&:last-child]"],
   ],
   [
     "input-shell--grid",
@@ -57,7 +57,7 @@ export const fieldShortcuts: CustomShortcut[] = [
       "d:grid@[.input-shell&]",
       "grid-columns:[auto_minmax(0,1fr)_auto]@[.input-shell&]",
       "grid-rows:[auto_auto_auto]@[.input-shell&]",
-      "align-items:stretch@[.input-shell&]",
+      "ali:stretch@[.input-shell&]",
       "gap:0@[.input-shell&]",
       "p:0@[.input-shell&]",
       "block-size:auto@[.input-shell&]",

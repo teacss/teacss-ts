@@ -38,6 +38,6 @@ export const fileInputShortcuts: CustomShortcut[] = [
   ],
   ["dropzone", ["focus-proxy", "pos:relative", "center-grid", "w:100%", "min-h:32", "overflow:hidden", "surface-panel", "border-style:dashed", "p:6", "text-align:center", "cursor:pointer", "border-style:solid@data-dragover", "opacity:64@[&:has(>input:disabled)]", "cursor:not-allowed@[&:has(>input:disabled)]"]],
   ["dropzone-input", ["fill-absolute", "z-index:1", "w:100%", "h:100%", "opacity:0", "cursor:pointer", "cursor:not-allowed@disabled", "cursor:pointer@[&::file-selector-button]", "cursor:not-allowed@disabled@[&::file-selector-button]"]],
-  ["dropzone-content", ["stack-column", "text-body", "align-items:center", "gap:2", "font-weight:5x", "pointer-events:none"]],
+  ["dropzone-content", ["stack-column", "text-body", "ali:center", "gap:2", "font-weight:5x", "pointer-events:none"]],
   ["dropzone-selection", ["max-w:100%", "pointer-events:none", "overflow-wrap:anywhere", "font-size:2x", "line-height:3x", "font-size:1x@sm", "line-height:2x@sm"]],
 ];

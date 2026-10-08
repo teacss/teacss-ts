@@ -7,12 +7,12 @@ import type { CustomShortcut } from "../src/types";
 
 // The approved public contract, independent of the registered source arrays.
 const expectedCommons = {
-  "stack-row": ["d:flex", "flex-direction:row", "align-items:center"],
-  "stack-row-inline": ["d:inline-flex", "flex-direction:row", "align-items:center"],
+  "stack-row": ["d:flex", "flex-direction:row", "ali:center"],
+  "stack-row-inline": ["d:inline-flex", "flex-direction:row", "ali:center"],
   "stack-column": ["d:flex", "flex-direction:column"],
-  "center-flex": ["d:flex", "align-items:center", "justify-content:center"],
-  "center-flex-inline": ["d:inline-flex", "align-items:center", "justify-content:center"],
-  "center-grid": ["d:grid", "place-items:center"],
+  "center-flex": ["d:flex", "ali:center", "juc:center"],
+  "center-flex-inline": ["d:inline-flex", "ali:center", "juc:center"],
+  "center-grid": ["d:grid", "pli:center"],
   "fill-flex": ["flex:1", "min-inline-size:0", "min-block-size:0"],
   "fill-absolute": ["pos:absolute", "i:0"],
   "fill-fixed": ["pos:fixed", "i:0"],

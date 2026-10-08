@@ -1,595 +1,595 @@
 {
   "justify-content": [
     {
-      "class": "justify-content:center",
+      "class": "juc:center",
       "css": "justify-content:center;"
     },
     {
-      "class": "justify-content:safe-center",
+      "class": "juc:safe-center",
       "css": "justify-content:safe center;"
     },
     {
-      "class": "justify-content:start",
+      "class": "juc:start",
       "css": "justify-content:start;"
     },
     {
-      "class": "justify-content:end",
+      "class": "juc:end",
       "css": "justify-content:end;"
     },
     {
-      "class": "justify-content:flex-start",
+      "class": "juc:flex-start",
       "css": "justify-content:flex-start;"
     },
     {
-      "class": "justify-content:flex-end",
+      "class": "juc:flex-end",
       "css": "justify-content:flex-end;"
     },
     {
-      "class": "justify-content:safe-end",
+      "class": "juc:safe-end",
       "css": "justify-content:safe end;"
     },
     {
-      "class": "justify-content:normal",
+      "class": "juc:normal",
       "css": "justify-content:normal;"
     },
     {
-      "class": "justify-content:space-between",
+      "class": "juc:space-between",
       "css": "justify-content:space-between;"
     },
     {
-      "class": "justify-content:space-around",
+      "class": "juc:space-around",
       "css": "justify-content:space-around;"
     },
     {
-      "class": "justify-content:space-evenly",
+      "class": "juc:space-evenly",
       "css": "justify-content:space-evenly;"
     },
     {
-      "class": "justify-content:stretch",
+      "class": "juc:stretch",
       "css": "justify-content:stretch;"
     },
     {
-      "class": "justify-content:[safe_start]",
+      "class": "juc:[safe_start]",
       "css": "justify-content:safe start;"
     },
     {
-      "class": "justify-content:$alignment",
+      "class": "juc:$alignment",
       "css": "justify-content:var(--alignment);"
     },
     {
-      "class": "justify-content:inherit",
+      "class": "juc:inherit",
       "css": "justify-content:inherit;"
     },
     {
-      "class": "justify-content:initial",
+      "class": "juc:initial",
       "css": "justify-content:initial;"
     },
     {
-      "class": "justify-content:revert",
+      "class": "juc:revert",
       "css": "justify-content:revert;"
     },
     {
-      "class": "justify-content:revert-layer",
+      "class": "juc:revert-layer",
       "css": "justify-content:revert-layer;"
     },
     {
-      "class": "justify-content:unset",
+      "class": "juc:unset",
       "css": "justify-content:unset;"
     }
   ],
   "justify-items": [
     {
-      "class": "justify-items:center",
+      "class": "jui:center",
       "css": "justify-items:center;"
     },
     {
-      "class": "justify-items:safe-center",
+      "class": "jui:safe-center",
       "css": "justify-items:safe center;"
     },
     {
-      "class": "justify-items:start",
+      "class": "jui:start",
       "css": "justify-items:start;"
     },
     {
-      "class": "justify-items:end",
+      "class": "jui:end",
       "css": "justify-items:end;"
     },
     {
-      "class": "justify-items:safe-end",
+      "class": "jui:safe-end",
       "css": "justify-items:safe end;"
     },
     {
-      "class": "justify-items:normal",
+      "class": "jui:normal",
       "css": "justify-items:normal;"
     },
     {
-      "class": "justify-items:stretch",
+      "class": "jui:stretch",
       "css": "justify-items:stretch;"
     },
     {
-      "class": "justify-items:[legacy_center]",
+      "class": "jui:[legacy_center]",
       "css": "justify-items:legacy center;"
     },
     {
-      "class": "justify-items:$alignment",
+      "class": "jui:$alignment",
       "css": "justify-items:var(--alignment);"
     },
     {
-      "class": "justify-items:inherit",
+      "class": "jui:inherit",
       "css": "justify-items:inherit;"
     },
     {
-      "class": "justify-items:initial",
+      "class": "jui:initial",
       "css": "justify-items:initial;"
     },
     {
-      "class": "justify-items:revert",
+      "class": "jui:revert",
       "css": "justify-items:revert;"
     },
     {
-      "class": "justify-items:revert-layer",
+      "class": "jui:revert-layer",
       "css": "justify-items:revert-layer;"
     },
     {
-      "class": "justify-items:unset",
+      "class": "jui:unset",
       "css": "justify-items:unset;"
     }
   ],
   "justify-self": [
     {
-      "class": "justify-self:auto",
+      "class": "jus:auto",
       "css": "justify-self:auto;"
     },
     {
-      "class": "justify-self:center",
+      "class": "jus:center",
       "css": "justify-self:center;"
     },
     {
-      "class": "justify-self:safe-center",
+      "class": "jus:safe-center",
       "css": "justify-self:safe center;"
     },
     {
-      "class": "justify-self:start",
+      "class": "jus:start",
       "css": "justify-self:start;"
     },
     {
-      "class": "justify-self:end",
+      "class": "jus:end",
       "css": "justify-self:end;"
     },
     {
-      "class": "justify-self:safe-end",
+      "class": "jus:safe-end",
       "css": "justify-self:safe end;"
     },
     {
-      "class": "justify-self:stretch",
+      "class": "jus:stretch",
       "css": "justify-self:stretch;"
     },
     {
-      "class": "justify-self:[self-start]",
+      "class": "jus:[self-start]",
       "css": "justify-self:self-start;"
     },
     {
-      "class": "justify-self:$alignment",
+      "class": "jus:$alignment",
       "css": "justify-self:var(--alignment);"
     },
     {
-      "class": "justify-self:inherit",
+      "class": "jus:inherit",
       "css": "justify-self:inherit;"
     },
     {
-      "class": "justify-self:initial",
+      "class": "jus:initial",
       "css": "justify-self:initial;"
     },
     {
-      "class": "justify-self:revert",
+      "class": "jus:revert",
       "css": "justify-self:revert;"
     },
     {
-      "class": "justify-self:revert-layer",
+      "class": "jus:revert-layer",
       "css": "justify-self:revert-layer;"
     },
     {
-      "class": "justify-self:unset",
+      "class": "jus:unset",
       "css": "justify-self:unset;"
     }
   ],
   "align-content": [
     {
-      "class": "align-content:center",
+      "class": "alc:center",
       "css": "align-content:center;"
     },
     {
-      "class": "align-content:start",
+      "class": "alc:start",
       "css": "align-content:start;"
     },
     {
-      "class": "align-content:end",
+      "class": "alc:end",
       "css": "align-content:end;"
     },
     {
-      "class": "align-content:flex-start",
+      "class": "alc:flex-start",
       "css": "align-content:flex-start;"
     },
     {
-      "class": "align-content:flex-end",
+      "class": "alc:flex-end",
       "css": "align-content:flex-end;"
     },
     {
-      "class": "align-content:normal",
+      "class": "alc:normal",
       "css": "align-content:normal;"
     },
     {
-      "class": "align-content:space-between",
+      "class": "alc:space-between",
       "css": "align-content:space-between;"
     },
     {
-      "class": "align-content:space-around",
+      "class": "alc:space-around",
       "css": "align-content:space-around;"
     },
     {
-      "class": "align-content:space-evenly",
+      "class": "alc:space-evenly",
       "css": "align-content:space-evenly;"
     },
     {
-      "class": "align-content:baseline",
+      "class": "alc:baseline",
       "css": "align-content:baseline;"
     },
     {
-      "class": "align-content:stretch",
+      "class": "alc:stretch",
       "css": "align-content:stretch;"
     },
     {
-      "class": "align-content:[safe_center]",
+      "class": "alc:[safe_center]",
       "css": "align-content:safe center;"
     },
     {
-      "class": "align-content:$alignment",
+      "class": "alc:$alignment",
       "css": "align-content:var(--alignment);"
     },
     {
-      "class": "align-content:inherit",
+      "class": "alc:inherit",
       "css": "align-content:inherit;"
     },
     {
-      "class": "align-content:initial",
+      "class": "alc:initial",
       "css": "align-content:initial;"
     },
     {
-      "class": "align-content:revert",
+      "class": "alc:revert",
       "css": "align-content:revert;"
     },
     {
-      "class": "align-content:revert-layer",
+      "class": "alc:revert-layer",
       "css": "align-content:revert-layer;"
     },
     {
-      "class": "align-content:unset",
+      "class": "alc:unset",
       "css": "align-content:unset;"
     }
   ],
   "align-items": [
     {
-      "class": "align-items:center",
+      "class": "ali:center",
       "css": "align-items:center;"
     },
     {
-      "class": "align-items:safe-center",
+      "class": "ali:safe-center",
       "css": "align-items:safe center;"
     },
     {
-      "class": "align-items:start",
+      "class": "ali:start",
       "css": "align-items:start;"
     },
     {
-      "class": "align-items:end",
+      "class": "ali:end",
       "css": "align-items:end;"
     },
     {
-      "class": "align-items:flex-start",
+      "class": "ali:flex-start",
       "css": "align-items:flex-start;"
     },
     {
-      "class": "align-items:flex-end",
+      "class": "ali:flex-end",
       "css": "align-items:flex-end;"
     },
     {
-      "class": "align-items:safe-end",
+      "class": "ali:safe-end",
       "css": "align-items:safe end;"
     },
     {
-      "class": "align-items:baseline",
+      "class": "ali:baseline",
       "css": "align-items:baseline;"
     },
     {
-      "class": "align-items:last",
+      "class": "ali:last",
       "css": "align-items:last baseline;"
     },
     {
-      "class": "align-items:stretch",
+      "class": "ali:stretch",
       "css": "align-items:stretch;"
     },
     {
-      "class": "align-items:[unsafe_end]",
+      "class": "ali:[unsafe_end]",
       "css": "align-items:unsafe end;"
     },
     {
-      "class": "align-items:$alignment",
+      "class": "ali:$alignment",
       "css": "align-items:var(--alignment);"
     },
     {
-      "class": "align-items:inherit",
+      "class": "ali:inherit",
       "css": "align-items:inherit;"
     },
     {
-      "class": "align-items:initial",
+      "class": "ali:initial",
       "css": "align-items:initial;"
     },
     {
-      "class": "align-items:revert",
+      "class": "ali:revert",
       "css": "align-items:revert;"
     },
     {
-      "class": "align-items:revert-layer",
+      "class": "ali:revert-layer",
       "css": "align-items:revert-layer;"
     },
     {
-      "class": "align-items:unset",
+      "class": "ali:unset",
       "css": "align-items:unset;"
     }
   ],
   "align-self": [
     {
-      "class": "align-self:auto",
+      "class": "als:auto",
       "css": "align-self:auto;"
     },
     {
-      "class": "align-self:center",
+      "class": "als:center",
       "css": "align-self:center;"
     },
     {
-      "class": "align-self:safe-center",
+      "class": "als:safe-center",
       "css": "align-self:safe center;"
     },
     {
-      "class": "align-self:start",
+      "class": "als:start",
       "css": "align-self:start;"
     },
     {
-      "class": "align-self:end",
+      "class": "als:end",
       "css": "align-self:end;"
     },
     {
-      "class": "align-self:flex-start",
+      "class": "als:flex-start",
       "css": "align-self:flex-start;"
     },
     {
-      "class": "align-self:flex-end",
+      "class": "als:flex-end",
       "css": "align-self:flex-end;"
     },
     {
-      "class": "align-self:safe-end",
+      "class": "als:safe-end",
       "css": "align-self:safe end;"
     },
     {
-      "class": "align-self:baseline",
+      "class": "als:baseline",
       "css": "align-self:baseline;"
     },
     {
-      "class": "align-self:last",
+      "class": "als:last",
       "css": "align-self:last baseline;"
     },
     {
-      "class": "align-self:stretch",
+      "class": "als:stretch",
       "css": "align-self:stretch;"
     },
     {
-      "class": "align-self:[self-start]",
+      "class": "als:[self-start]",
       "css": "align-self:self-start;"
     },
     {
-      "class": "align-self:$alignment",
+      "class": "als:$alignment",
       "css": "align-self:var(--alignment);"
     },
     {
-      "class": "align-self:inherit",
+      "class": "als:inherit",
       "css": "align-self:inherit;"
     },
     {
-      "class": "align-self:initial",
+      "class": "als:initial",
       "css": "align-self:initial;"
     },
     {
-      "class": "align-self:revert",
+      "class": "als:revert",
       "css": "align-self:revert;"
     },
     {
-      "class": "align-self:revert-layer",
+      "class": "als:revert-layer",
       "css": "align-self:revert-layer;"
     },
     {
-      "class": "align-self:unset",
+      "class": "als:unset",
       "css": "align-self:unset;"
     }
   ],
   "place-content": [
     {
-      "class": "place-content:center",
+      "class": "plc:center",
       "css": "place-content:center;"
     },
     {
-      "class": "place-content:safe-center",
+      "class": "plc:safe-center",
       "css": "place-content:safe center;"
     },
     {
-      "class": "place-content:start",
+      "class": "plc:start",
       "css": "place-content:start;"
     },
     {
-      "class": "place-content:end",
+      "class": "plc:end",
       "css": "place-content:end;"
     },
     {
-      "class": "place-content:safe-end",
+      "class": "plc:safe-end",
       "css": "place-content:safe end;"
     },
     {
-      "class": "place-content:space-between",
+      "class": "plc:space-between",
       "css": "place-content:space-between;"
     },
     {
-      "class": "place-content:space-around",
+      "class": "plc:space-around",
       "css": "place-content:space-around;"
     },
     {
-      "class": "place-content:space-evenly",
+      "class": "plc:space-evenly",
       "css": "place-content:space-evenly;"
     },
     {
-      "class": "place-content:stretch",
+      "class": "plc:stretch",
       "css": "place-content:stretch;"
     },
     {
-      "class": "place-content:[center_space-between]",
+      "class": "plc:[center_space-between]",
       "css": "place-content:center space-between;"
     },
     {
-      "class": "place-content:$alignment",
+      "class": "plc:$alignment",
       "css": "place-content:var(--alignment);"
     },
     {
-      "class": "place-content:inherit",
+      "class": "plc:inherit",
       "css": "place-content:inherit;"
     },
     {
-      "class": "place-content:initial",
+      "class": "plc:initial",
       "css": "place-content:initial;"
     },
     {
-      "class": "place-content:revert",
+      "class": "plc:revert",
       "css": "place-content:revert;"
     },
     {
-      "class": "place-content:revert-layer",
+      "class": "plc:revert-layer",
       "css": "place-content:revert-layer;"
     },
     {
-      "class": "place-content:unset",
+      "class": "plc:unset",
       "css": "place-content:unset;"
     }
   ],
   "place-items": [
     {
-      "class": "place-items:center",
+      "class": "pli:center",
       "css": "place-items:center;"
     },
     {
-      "class": "place-items:safe-center",
+      "class": "pli:safe-center",
       "css": "place-items:safe center;"
     },
     {
-      "class": "place-items:start",
+      "class": "pli:start",
       "css": "place-items:start;"
     },
     {
-      "class": "place-items:end",
+      "class": "pli:end",
       "css": "place-items:end;"
     },
     {
-      "class": "place-items:safe-end",
+      "class": "pli:safe-end",
       "css": "place-items:safe end;"
     },
     {
-      "class": "place-items:baseline",
+      "class": "pli:baseline",
       "css": "place-items:baseline;"
     },
     {
-      "class": "place-items:stretch",
+      "class": "pli:stretch",
       "css": "place-items:stretch;"
     },
     {
-      "class": "place-items:[normal_stretch]",
+      "class": "pli:[normal_stretch]",
       "css": "place-items:normal stretch;"
     },
     {
-      "class": "place-items:$alignment",
+      "class": "pli:$alignment",
       "css": "place-items:var(--alignment);"
     },
     {
-      "class": "place-items:inherit",
+      "class": "pli:inherit",
       "css": "place-items:inherit;"
     },
     {
-      "class": "place-items:initial",
+      "class": "pli:initial",
       "css": "place-items:initial;"
     },
     {
-      "class": "place-items:revert",
+      "class": "pli:revert",
       "css": "place-items:revert;"
     },
     {
-      "class": "place-items:revert-layer",
+      "class": "pli:revert-layer",
       "css": "place-items:revert-layer;"
     },
     {
-      "class": "place-items:unset",
+      "class": "pli:unset",
       "css": "place-items:unset;"
     }
   ],
   "place-self": [
     {
-      "class": "place-self:auto",
+      "class": "pls:auto",
       "css": "place-self:auto;"
     },
     {
-      "class": "place-self:center",
+      "class": "pls:center",
       "css": "place-self:center;"
     },
     {
-      "class": "place-self:safe-center",
+      "class": "pls:safe-center",
       "css": "place-self:safe center;"
     },
     {
-      "class": "place-self:start",
+      "class": "pls:start",
       "css": "place-self:start;"
     },
     {
-      "class": "place-self:end",
+      "class": "pls:end",
       "css": "place-self:end;"
     },
     {
-      "class": "place-self:safe-end",
+      "class": "pls:safe-end",
       "css": "place-self:safe end;"
     },
     {
-      "class": "place-self:stretch",
+      "class": "pls:stretch",
       "css": "place-self:stretch;"
     },
     {
-      "class": "place-self:[auto_center]",
+      "class": "pls:[auto_center]",
       "css": "place-self:auto center;"
     },
     {
-      "class": "place-self:$alignment",
+      "class": "pls:$alignment",
       "css": "place-self:var(--alignment);"
     },
     {
-      "class": "place-self:inherit",
+      "class": "pls:inherit",
       "css": "place-self:inherit;"
     },
     {
-      "class": "place-self:initial",
+      "class": "pls:initial",
       "css": "place-self:initial;"
     },
     {
-      "class": "place-self:revert",
+      "class": "pls:revert",
       "css": "place-self:revert;"
     },
     {
-      "class": "place-self:revert-layer",
+      "class": "pls:revert-layer",
       "css": "place-self:revert-layer;"
     },
     {
-      "class": "place-self:unset",
+      "class": "pls:unset",
       "css": "place-self:unset;"
     }
   ]
