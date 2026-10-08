@@ -1,6 +1,6 @@
 # Upgrade to 0.7.0
 
-0.7.0 is unpublished; confirm publication, see [setup](setup.md).
+Confirm publication; see [setup](setup.md).
 
 ## From 0.6.9
 

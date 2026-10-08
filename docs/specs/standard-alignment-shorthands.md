@@ -3,7 +3,7 @@ source: user-request-2026-10-08
 status: accepted
 priority: P1
 target-version: 0.7.0
-release: withheld
+release: published-0.7.0
 ---
 
 # Standard Alignment：唯一缩写语法与 0.7.0 迁移
@@ -284,7 +284,8 @@ Storybook 构建与开发 / 静态检查按 [gallery guide](../guides/storybook-
 
 ## 10. 完成状态与开放事项
 
-- 当前交付：规格及索引，未实施命名替换，未升级工作区版本，未发布。
+- 当前状态（2026-10-08）：TeaCSS 侧已实施并于 `f139b50b` 发布 0.7.0（npm 20 个包与 Marketplace）。
+  配套 astro / react / website 升级在发布后基于已发布包进行（A11 待完成），完成后再将本 spec 标为 `done`。
 - 实施记录应包括修改范围、生成检查、浏览器与消费验证、版本同步结果、最终提交，
   以及明确的未发布状态。全部验收完成后才将本 spec 标为 `done`。
 - 九项名称、单一语法、直接移除旧名、0.7.0 目标及暂停发布均已明确，无需重复确认。

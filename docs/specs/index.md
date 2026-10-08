@@ -1,20 +1,18 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.6.9 is published to npm and VS Code Marketplace. The
+TeaCSS 0.7.0 is published to npm and VS Code Marketplace. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
-## 0.7.0 — versioned, unpublished
+## 0.7.0 — completed
 
-The target version remains unpublished while further changes are considered.
-After implementation and focused checks, synchronize workspace versions to 0.7.0
-and validate the local candidate packages. Publishing requires a separate explicit request.
+TeaCSS 0.7.0 is published from `f139b50b` to npm and the VS Code Marketplace.
 
 | Spec | Status |
 | --- | --- |
-| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Implemented in TeaCSS and versioned 0.7.0, **unpublished**; `verify`, three-engine `check:browser` and a release dry-run passed. Astro, React and website consumer upgrades follow the published release; no release authorized. |
+| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Done in TeaCSS; published in 0.7.0 to npm and Marketplace. Astro, React and website consumer upgrades follow against the published packages. |
 
 Track execution in the [Alignment shorthands plan](../plans/standard-alignment-shorthands.md).
 

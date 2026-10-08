@@ -131,6 +131,7 @@ come only from `@teacss/classes`.
 - [Current v0 contract](docs/proposals/v00-teacss.md): implemented architecture
   and behavior.
 - [Upgrade from 0.5.2 to 0.6.9](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
+- [Upgrade from 0.6.9 to 0.7.0](docs/guides/upgrading-to-0-7.md): alignment utility shorthands.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.

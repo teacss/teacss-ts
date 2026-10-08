@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.6.9**, pre-1.0.
+Published contract: **0.7.0**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -167,6 +167,10 @@ and the private merge policy. Accepted prefixes/values are documented in the
   consumed variable dependencies, including every declared role candidate mapping
   of a used step. `true` emits the full theme and `@custom` table. `false` disables
   both; the application then supplies variables and hiding rules.
+- Since 0.7.0 box alignment has exactly one prefix per property, `ju / al / pl` +
+  `c / i / s`: `juc jui jus`, `alc ali als`, `plc pli pls`. Each emits its full
+  CSS property (`ali:center` → `align-items:center`); the full-name prefixes do
+  not match. `box-shadow:none` is the native reset.
 - Global spacing, radius, typography and shadow scales stay independent of palette
   selection. A scale's `DEFAULT` key uses its unsuffixed variable. Radius utilities
   use `rd:*`.
@@ -380,6 +384,8 @@ cn("text-3x!", "heading-5x");          // "text-3x!"
   important effects defeat covered ordinary effects. Partial coverage keeps both,
   subject to fixed composition rules. Several narrow tokens do not jointly remove
   a broad token. Physical/logical axes remain distinct without element context.
+- `plc`, `pli` and `pls` cover their `alc`/`juc`, `ali`/`jui` and `als`/`jus`
+  pairs; a later single-axis token after a place token is kept.
 - `animation-composition:` is independent of `animation:` and survives either
   argument order, including important animation declarations.
 - The exact bare names `text-1x…9x` and `heading-1x…9x` share one fixed keyword

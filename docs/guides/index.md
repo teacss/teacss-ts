@@ -6,4 +6,4 @@ Operational instructions for maintaining and releasing this repository.
 - [Recovering a partial npm release](npm-release-recovery.md): safely finish an interrupted fixed-version publish.
 - [Authoring Storybook pages](storybook-gallery.md): add or update generated Standard reference pages and demos.
 - [Upgrade from 0.5.2 to 0.6.9](upgrading-to-0-6.md): dependencies, Classes, CSS configuration, global color selection, colors, and verification.
-- [Upgrade from 0.6.9 to 0.7.0](upgrading-to-0-7.md): unpublished; alignment utility prefixes become `juc`/`ali`/`pli` and related shorthands.
+- [Upgrade from 0.6.9 to 0.7.0](upgrading-to-0-7.md): alignment utility prefixes become `juc`/`ali`/`pli` and related shorthands.

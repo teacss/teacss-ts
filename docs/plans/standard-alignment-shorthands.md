@@ -2,7 +2,7 @@
 source-spec: standard-alignment-shorthands
 target-version: 0.7.0
 status: in-progress
-release: withheld
+release: published-0.7.0
 ---
 
 # Standard Alignment 缩写与 0.7.0 实施计划
@@ -247,3 +247,11 @@ CSS 属性键，由生成器重建时自然区分。
 - Storybook 开发服务中九个 Alignment 页面：页头显示“前缀 → 属性”，无旧类名，`center` 示例的
   computed style 正确，原 story ID 可打开。
 - 历史 merge 基线哈希经仅测试用映射比较保持不变。
+
+## 附录 C：0.7.0 发布（2026-10-08）
+
+- 用户明确要求后，从 `f139b50b` 执行 `bun run release`：门禁内 `verify` 与 `check:browser` 通过，
+  20 个 npm 包按依赖顺序发布，`yiqilaitech.teacss` 0.7.0 上传 Marketplace。
+- 注册表核对：20/20 个包的 `0.7.0` integrity 与 `.cache/releases/0.7.0-f139b50b91ef-ANL5ZO/release.json`
+  一致，`latest` 均为 0.7.0（约 3 分钟后全部可见）；Marketplace 版本列表首项为 0.7.0。
+- 发布范围：Alignment 九项缩写，以及此前已合入的 `box-shadow:none` 原生重置。
