@@ -5,5 +5,5 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
-| [Standard Alignment shorthands (0.7.0)](standard-alignment-shorthands.md) | In progress; TeaCSS 0.7.0 published from `f139b50b`. T6 consumer upgrades against the published packages and T8 final record pending. |
+| [Standard Alignment shorthands (0.7.0)](standard-alignment-shorthands.md) | Completed; TeaCSS 0.7.0 published from `f139b50b`, Astro and React upgraded against the published packages. |
 | [Official background patterns](official-background-patterns.md) | Completed; TeaCSS 0.6.7 published, Storybook verified, and Aster migrated after real published-package consumer acceptance. |

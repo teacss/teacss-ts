@@ -1,6 +1,6 @@
 ---
 source: user-request-2026-10-08
-status: accepted
+status: done
 priority: P1
 target-version: 0.7.0
 release: published-0.7.0
@@ -285,8 +285,8 @@ Storybook 构建与开发 / 静态检查按 [gallery guide](../guides/storybook-
 ## 10. 完成状态与开放事项
 
 - 当前状态（2026-10-08）：TeaCSS 侧已实施并于 `f139b50b` 发布 0.7.0（npm 20 个包与 Marketplace）。
-  配套 astro / react 升级在发布后基于已发布包进行（A11 待完成），完成后再将本 spec 标为 `done`；
-  website 由用户自行处理，不计入 A11。
+  配套 astro（`7043c872`）与 react（`4c78fe2`）已基于已发布包完成升级并通过各自检查，A11 完成；
+  website 由用户自行处理，不计入 A11。执行与证据见[实施计划](../plans/standard-alignment-shorthands.md)。
 - 实施记录应包括修改范围、生成检查、浏览器与消费验证、版本同步结果、最终提交，
   以及明确的未发布状态。全部验收完成后才将本 spec 标为 `done`。
 - 九项名称、单一语法、直接移除旧名、0.7.0 目标及暂停发布均已明确，无需重复确认。

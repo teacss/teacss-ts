@@ -12,7 +12,7 @@ TeaCSS 0.7.0 is published from `f139b50b` to npm and the VS Code Marketplace.
 
 | Spec | Status |
 | --- | --- |
-| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Done in TeaCSS; published in 0.7.0 to npm and Marketplace. Astro and React upgrades follow against the published packages; the website update is handled by the user. |
+| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Done; published in 0.7.0 to npm and Marketplace. Astro and React upgraded against the published packages; the website update is handled by the user. |
 
 Track execution in the [Alignment shorthands plan](../plans/standard-alignment-shorthands.md).
 

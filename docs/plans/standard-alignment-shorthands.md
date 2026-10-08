@@ -1,7 +1,7 @@
 ---
 source-spec: standard-alignment-shorthands
 target-version: 0.7.0
-status: in-progress
+status: completed
 release: published-0.7.0
 ---
 
@@ -126,10 +126,10 @@ release: published-0.7.0
 
 ### T6：配套仓库迁移（A11，源码部分）
 
-- [ ] `website`：由用户自行处理（2026-10-08 用户决定），不在本计划执行范围；`brands` 只有 CSS 声明，无需迁移。
-- [ ] `astro`、`react`：各启动独立会话（工作目录分别为该仓库，使用 `teasim-astro` /
+- [x] `website`：由用户自行处理（2026-10-08 用户决定），不在本计划执行范围；`brands` 只有 CSS 声明，无需迁移。
+- [x] `astro`、`react`：各启动独立会话（工作目录分别为该仓库，使用 `teasim-astro` /
   `teasim-react` skill，基于 `master` 的隔离 worktree）自行迁移；本会话不改其源码，只核对结果，见 §4 第 2 项。
-- [ ] 先用本地 TeaCSS 构建（既有本地消费方式）运行各仓库自身检查，确认没有残留的旧前缀。
+- [x] 先用本地 TeaCSS 构建（既有本地消费方式）运行各仓库自身检查，确认没有残留的旧前缀。
 
 依赖：T1、T2（需要新规则和 Official 输出）；可与 T3–T5 并行。最终 0.7.0 消费验收在 T7。
 验证：各仓库 `verify` / `audit` 脚本及旧 token 扫描。
@@ -141,7 +141,7 @@ release: published-0.7.0
   手动更新 `bun.lock` 的 workspace 版本行，更新 `scripts/release-config.test.mjs`
   与恢复指南；`docs/knowledge/` 与 v0 契约 Published 行不改。
 - [x] 使用文档、Skill、spec 索引注明 0.7.0 **未发布**。
-- [ ] `bun run prepare:release` 与打包检查生成本地候选（已完成）；配套仓库以这些本地候选完成消费验收（进行中），
+- [x] `bun run prepare:release` 与打包检查生成本地候选（已完成）；配套仓库以这些本地候选完成消费验收（进行中），
   不从注册表安装。证据归档到配套仓库约定的 releases 目录。
 
 依赖：T1–T6。验证：`git grep -n '0\.6\.9'` 只剩历史记录、`bun test scripts/release-config.test.mjs`、
@@ -149,10 +149,10 @@ release: published-0.7.0
 
 ### T8：最终验收与源码交付
 
-- [ ] 按 maintaining 顺序运行 `docs:build`，然后直接运行 `bun run verify`（不接管道）以及
+- [x] 按 maintaining 顺序运行 `docs:build`，然后直接运行 `bun run verify`（不接管道）以及
   `bun run check:browser`；以日志判断退出状态。
-- [ ] 复核 spec §9 全部适用项，旧 token 只出现在升级映射、拒绝测试与冻结历史证据中。
-- [ ] 写实施记录（修改范围、生成检查、浏览器与消费证据、版本同步、提交、未发布状态），
+- [x] 复核 spec §9 全部适用项，旧 token 只出现在升级映射、拒绝测试与冻结历史证据中。
+- [x] 写实施记录（修改范围、生成检查、浏览器与消费证据、版本同步、提交、未发布状态），
   将 spec 与本计划标为完成；检查差异，提交并推送 TeaCSS `master`。配套仓库的提交与推送
   按其各自规则另行处理。
 
@@ -255,3 +255,15 @@ CSS 属性键，由生成器重建时自然区分。
 - 注册表核对：20/20 个包的 `0.7.0` integrity 与 `.cache/releases/0.7.0-f139b50b91ef-ANL5ZO/release.json`
   一致，`latest` 均为 0.7.0（约 3 分钟后全部可见）；Marketplace 版本列表首项为 0.7.0。
 - 发布范围：Alignment 九项缩写，以及此前已合入的 `box-shadow:none` 原生重置。
+
+## 附录 D：配套升级与完成（2026-10-08）
+
+均基于已发布的 TeaCSS 0.7.0，由用户现有会话在各自仓库完成，本会话只读核对：
+
+| 仓库 | master | 结果 |
+| --- | --- | --- |
+| `astro` | `7043c872`（合并 `e32ee310`） | 227 处 / 112 文件迁移；`verify` 5308 测试、`accept`、三引擎 111/111 story 与行为冒烟通过；残留 3 处为内联 CSS 与迁移说明 |
+| `react` | `4c78fe2` | 193 处 / 92 文件迁移；`verify` 1284 测试、`verify:registry`、`verify:consumers`、三引擎 `verify:browser` 通过；无 utility 残留 |
+
+依赖均解析到注册表的 0.7.0。`website` 由用户自行处理，`brands` 无需迁移，`aider` 无命中。
+新的 Teasim 包发布由用户另行决定。
