@@ -38,7 +38,9 @@ export function inspectOfficialStory(path, source) {
   if (title !== expectedTitle) issues.push(`${path}: title must be ${expectedTitle}`);
   if (exports.length !== 1 || exports[0] !== expectedExport) issues.push(`${path}: export must be ${expectedExport}`);
   if (storyName !== shortcut) issues.push(`${path}: story name must be ${shortcut}`);
-  if (!/component:\s*VariantGrid/u.test(source) || !/args:\s*\{\s*rows(?:\s*,\s*title:\s*"[^"]+")?\s*\}/u.test(source)) issues.push(`${path}: meta must render VariantGrid with rows`);
+  const localGallery = /component:\s*VariantGrid/u.test(source) && /args:\s*\{\s*rows(?:\s*,\s*title:\s*"[^"]+")?\s*\}/u.test(source);
+  const learningGallery = new RegExp(`officialStory\\(\\s*"official-${section}--${shortcut}"\\s*,\\s*rows\\s*,\\s*\\[`, "u").test(source) && /const rows\s*=/u.test(source) && /from "\.\.\/officialLearning"/u.test(source) && !/args:\s*\{\s*rows/u.test(source);
+  if (!localGallery && !learningGallery) issues.push(`${path}: meta must render local VariantGrid rows or an explicit Official learning manifest`);
   return issues;
 }
 

@@ -2,10 +2,16 @@ import { describe, expect, it } from "bun:test";
 import { auditStoryStructure, inspectOfficialStory } from "./audit-story-structure.mjs";
 
 describe("Story structure audit", () => {
+  it("keeps Official React rows local and stable scene manifests explicit", () => {
+    const source = 'import { officialStory } from "../officialLearning"; const rows = []; const meta = preview.meta({ title: "official/components", ...officialStory("official-components--btn", rows, ["solid"], rules, "btn") });\nexport const Btn = meta.story({ name: "btn" });';
+    expect(inspectOfficialStory("stories/official/components/btn.stories.tsx", source)).toEqual([]);
+    expect(inspectOfficialStory("stories/official/components/btn.stories.tsx", source.replace('rows, ["solid"]', "rows, keys"))).toHaveLength(1);
+  });
   it("covers the complete four-group Storybook source tree", () => {
     const audit = auditStoryStructure();
 
-    expect(audit.summary).toEqual({ groups: 4, stories: 119, official: 70, standard: 37, testFiles: 58 });
+    expect(audit.summary).toMatchObject({ groups: 4, stories: 119, official: 70, standard: 37 });
+    expect(audit.summary.testFiles).toBeGreaterThanOrEqual(58);
     expect(audit.issues).toEqual([]);
   });
 

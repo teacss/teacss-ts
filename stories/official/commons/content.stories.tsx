@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-content.json";
 
 const rows = [
   specimenRow("content-wrap", [
@@ -24,5 +26,8 @@ const rows = [
   ]),
 ];
 
-const meta = preview.meta({ title: "official/commons", component: VariantGrid, args: { rows } });
+const meta = preview.meta({
+  title: "official/commons",
+  ...officialStory("official-commons--content", rows, ["content-wrap", "content-inline-bounds"], learningRules, "content"),
+});
 export const Content = meta.story({ name: "content" });

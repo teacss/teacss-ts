@@ -1,5 +1,7 @@
-import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { Canvas, specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-indicator.json";
 
 /** Indicator placement composes one logical inline axis with one block axis. */
 const SURFACE = "d:grid place-items:center max-w:100% overflow-wrap:anywhere text-align:center rd:$radius-6x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
@@ -133,8 +135,13 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-components--indicator",
+    rows,
+    ["indicator-indicator-item", "block-and-inline-modifiers-compose-into-nine-positions-focus-the-diagram-and-use", "inline-placement-changes-at-the-md-breakpoint", "block-placement-changes-at-the-md-breakpoint", "dir-rtl", "plain-utilities-can-override-low-specificity-placement"],
+    learningRules,
+    "indicator",
+  ),
 });
 
 export const Indicator = meta.story({ name: "indicator" });

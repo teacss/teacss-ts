@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { SettingsIcon } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import { blockActivation } from "./interactions";
-import { canvasSpecimen, isBareSnippet, specimenCode } from "./specimen-code";
+import { canvasSpecimen, isBareSnippet, specimenCode, specimenHandler } from "./specimen-code";
 
 function Alert({ children }: { children?: ReactNode; variant?: string }): ReactElement {
   return <div>{children}</div>;
@@ -47,6 +47,20 @@ describe("specimenCode", () => {
 
   test("inlines the shared activation guard instead of leaking a private helper", () => {
     expect(specimenCode(<button onClick={blockActivation} type="button" />)).toBe('<button onClick={(event) => event.preventDefault()} type="button" />');
+  });
+
+  test("keeps registered consumer handlers and required layout context in learning code", () => {
+    const handler = specimenHandler(() => {}, "(event) => event.currentTarget.scrollIntoView()");
+    const code = specimenCode(
+      <div className="d:flex w:40">
+        <button onFocus={handler} type="button">
+          Focus me
+        </button>
+      </div>,
+      { preserveLayout: true },
+    );
+    expect(code).toContain('<div className="d:flex w:40">');
+    expect(code).toContain("onFocus={(event) => event.currentTarget.scrollIntoView()}");
   });
 
   test("omits false native booleans while preserving false ARIA states", () => {

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-tree.json";
 
 const rows = [
   specimenRow("tree", [
@@ -89,5 +91,8 @@ const rows = [
   ]),
 ];
 
-const meta = preview.meta({ title: "official/components", component: VariantGrid, args: { rows } });
+const meta = preview.meta({
+  title: "official/components",
+  ...officialStory("official-components--tree", rows, ["tree", "rtl"], learningRules, "tree"),
+});
 export const Tree = meta.story({ name: "tree" });

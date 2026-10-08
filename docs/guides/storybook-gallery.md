@@ -3,8 +3,8 @@
 Each `standard/<group>` maps to a key in
 [`categories.ts`](../../stories/standard/_vocab/categories.ts). Every unique
 `property` becomes one Storybook page; several prefixes may share that page.
-Pages render a title and learning goal, a property overview, open **Core examples**,
-and collapsed **Token reference**. The overview lists the choice tier, CSS mapping,
+Pages render a title and learning goal, **Try it**, copyable usage/generated CSS,
+**More examples**, a property overview, and collapsed **Token reference**. The overview lists the choice tier, CSS mapping,
 utility prefixes, and available value groups from the generated vocabulary.
 Token CSS always comes from `presetStandard`, never handwritten output.
 
@@ -19,9 +19,16 @@ than a Core examples / Token reference page.
 ```text
 packages-integrations/storybooks/src/standard/
   DemoCanvas.tsx
+  ../learning/
   w3cCssPropertyLinks.generated.ts
 
 stories/standard/
+  _learning/
+    registry.ts
+    spacing.tsx
+    contextual.tsx
+    generated.tsx
+    rules.generated/
   _vocab/
     categories.ts
     tables.generated/
@@ -40,8 +47,9 @@ Authored and generated examples share the same responsive explanation/sample lay
 
 Reference groups show their purpose and token counts. References with 48 or more
 tokens provide a labelled search for class names, generated CSS, explanations,
-and group labels. Filtering preserves tooltip IDs; clearing search restores all
-rows. References remain lazy until opened, and the audit provider renders the
+and group labels. Filtering preserves tooltip IDs and the selected detail; clearing search restores all
+rows. A token button opens persistent class/declaration details. **Apply to example**
+only appears for an explicit supported mapping, and returns focus to the activity. References remain lazy until opened, and the audit provider renders the
 complete unfiltered vocabulary.
 
 ## Add or change a page
@@ -89,7 +97,10 @@ Related generators:
 - `bun run gen:syntax` updates
   `stories/concepts/syntax/segments.generated.json`.
 - `bun run gen:w3c-css` updates local W3C/CSSWG links.
-- `bun run check:generated` checks vocabulary, syntax, and published Skill references.
+- `bun run gen:learning` generates finite Standard/Classes candidates with Core and Standard, plus category-scoped real CSS.
+- `bun run gen:storybook-icons` builds five local icon collections into bounded JSON assets and per-page Official scene CSS. Failed fetches can retry; no generator runs in the browser.
+- `bun run gen:storybook-coverage` records every original leaf and explicit scene. Its ID set must match the fixed navigation baseline.
+- `bun run check:generated` checks all these resources plus vocabulary, syntax, merge data, and published Skill references.
 
 The W3C link map and `stories/concepts/w3cPropertyCoverage.data.ts` form a
 dated snapshot. When refreshing the map, reconcile new properties, URLs,
@@ -106,8 +117,11 @@ statuses, and the snapshot date before running the coverage test.
   `@teacss/storybooks/standard/<module>` entries.
 - Story tests import `renderDemo` or `renderStoryNode` from
   `@teacss/storybooks/testing`, not `react-dom/server`.
-- Keep page order: title, **Core examples**, **Token reference**. References
-  must contain every generated `data-token` row.
+- Keep page order: title/goal, **Try it**, current code, **More examples**, overview, **Token reference**. References must contain every generated `data-token` row.
+- Keep scenarios within the existing leaf; do not create Autodocs or child stories.
+- Learning Args are finite serializable values. Components, rows and React nodes stay local. Use patch or functional updates to avoid losing rapid changes.
+- `.storybook/learning.tsx` owns Storybook hooks. Pure `LearningSession` rendering supports SSR audits without preview hooks. Native Controls and Code are enabled only when the page supplies meaningful content.
+- Generate whole rules (selectors, media/container conditions and keyframes); never substitute handwritten output for the demonstrated TeaCSS property.
 - Match each visible title to its sidebar label. Introductions state the
   learning goal and link to the corresponding W3C material.
 - Standard condition and responsive pages use the same example/reference
@@ -155,3 +169,23 @@ bun run typecheck
 
 Finally run `bun run docs:start` and inspect the affected page on port 3000.
 The command exits if the port is already occupied.
+
+### In-page integration gate
+
+After `docs:build`, serve the fresh `storybook-static/` directory and run:
+
+```sh
+bun run check:storybook-browser http://localhost:3000/
+bun run scripts/check-storybook-contextual.mjs http://localhost:3000/ static chromium,firefox,webkit
+node scripts/check-storybook-sections.mjs http://localhost:3000/ .cache/browser-checks/sections-static.json
+bun scripts/check-storybook-spacing-consumers.mjs
+```
+
+Also run against a fresh `docs:start` development server. The first command checks
+all 541 existing leaves, declared scenes, manager Controls/Code and shared behavior
+in Chromium, Firefox and WebKit. Reports are written to `.cache/browser-checks/`.
+Missing engines or servers fail; browsers are never silently skipped. Run builds
+before the development checks to avoid HMR resetting URL-restored test state.
+Measure before/after performance with `check-storybook-performance.mjs`, passing
+both URLs; inspect real 200% browser zoom separately. See the
+[implementation record](../knowledge/storybook-learning-implementation.md) for evidence.

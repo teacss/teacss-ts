@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-color-input.json";
 
 function ColorInputDemo() {
   const [color, setColor] = useState("#202020");
@@ -49,6 +51,9 @@ const rows = [
   ]),
 ];
 
-const meta = preview.meta({ title: "official/components", component: VariantGrid, args: { rows } });
+const meta = preview.meta({
+  title: "official/components",
+  ...officialStory("official-components--color-input", rows, [null, "sizes-and-disabled", "rtl"], learningRules, "color-input"),
+});
 
 export const ColorInput = meta.story({ name: "color-input" });

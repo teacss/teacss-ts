@@ -1,5 +1,5 @@
 import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { colors } from "../../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../../packages-presets/preset-standard/src/themes/modes";
 
@@ -45,14 +45,35 @@ const rampOf = (family: string, dark: boolean): Ramp => {
   return dark ? ((modes.dark.colors as Record<string, Ramp>)[family] ?? light) : light;
 };
 
-export async function copyToken(text: string, onCopied: (text: string) => void, writeText: (text: string) => Promise<void> | void = (value) => navigator.clipboard?.writeText(value)) {
-  onCopied(text);
-  try {
-    await writeText(text);
-  } catch {}
+export type PaletteCopyState = { status: "idle" | "copying" | "copied" | "failed"; token: string };
+type WriteText = (text: string) => Promise<void> | void;
+
+async function writeClipboard(text: string) {
+  if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+  await navigator.clipboard.writeText(text);
 }
 
-function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; tone: Tone; copiedToken: string; onCopied: (token: string) => void }) {
+/** One palette owns one request sequence, including retries of the same token. */
+export function createPaletteCopy(onChange: (state: PaletteCopyState) => void, writeText: WriteText = writeClipboard) {
+  let request = 0;
+  return {
+    cancel() {
+      request++;
+    },
+    async copy(token: string) {
+      const current = ++request;
+      onChange({ status: "copying", token });
+      try {
+        await writeText(token);
+        if (request === current) onChange({ status: "copied", token });
+      } catch {
+        if (request === current) onChange({ status: "failed", token });
+      }
+    },
+  };
+}
+
+function PaletteGrid({ dark, tone, copyState, onCopy }: { dark: boolean; tone: Tone; copyState: PaletteCopyState; onCopy: (token: string) => void }) {
   const grid: CSSProperties = { display: "grid", gridTemplateColumns: "76px repeat(12, minmax(40px, 1fr))", gap: 4, alignItems: "stretch", minWidth: 620 };
   const bandHead: CSSProperties = { fontFamily: sans, fontSize: 11, fontWeight: 650, color: tone.foreground, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
   const numHead: CSSProperties = { fontFamily: mono, fontSize: 10.5, color: tone.foreground, textAlign: "center", padding: "3px 0 2px" };
@@ -61,9 +82,15 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
 
   return (
     <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label="palette matrix">
-      <span className="story-visually-hidden" aria-live="polite" aria-atomic="true">
-        {copiedToken ? `copied ${copiedToken}` : ""}
-      </span>
+      <div role="status" aria-live="polite" aria-atomic="true" style={{ minHeight: 20, fontSize: 13 }}>
+        {copyState.status === "copying" ? `Copying ${copyState.token}…` : copyState.status === "copied" ? `Copied ${copyState.token}` : copyState.status === "failed" ? "Copy failed. Select the token below and copy it manually." : "Select a swatch to copy its background utility."}
+      </div>
+      {copyState.status === "failed" ? (
+        <label style={{ display: "grid", gap: 6, fontSize: 13 }}>
+          Token to copy manually
+          <input readOnly value={copyState.token} onFocus={(event) => event.currentTarget.select()} style={{ width: "100%", boxSizing: "border-box", padding: 10, color: tone.foreground, background: tone.background, border: `1px solid ${tone.hairline}`, fontFamily: mono }} />
+        </label>
+      ) : null}
       <div style={{ width: "100%", minWidth: 0, overflowX: "auto", overflowY: "hidden", paddingBottom: 1 }}>
         <div style={grid}>
           <div style={famLabel} />
@@ -87,7 +114,7 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
               ...STEPS.map((step) => {
                 const value = ramp[step] ?? "transparent";
                 const cls = `bg-color:${family}-${step}`;
-                return <button key={`${family}-${step}`} type="button" title={`${cls} -> ${value}`} onClick={() => void copyToken(cls, onCopied)} aria-label={`Copy ${cls}`} data-token={cls} style={{ ...swatch, background: value }} />;
+                return <button key={`${family}-${step}`} type="button" title={`${cls} -> ${value}`} onClick={() => onCopy(cls)} aria-busy={copyState.status === "copying" && copyState.token === cls} aria-label={`Copy ${cls}`} data-token={cls} style={{ ...swatch, background: value }} />;
               }),
             ];
           })}
@@ -98,7 +125,9 @@ function PaletteGrid({ dark, tone, copiedToken, onCopied }: { dark: boolean; ton
 }
 
 export function ColorsPalette({ dark = false }: { dark?: boolean }) {
-  const [copiedToken, setCopiedToken] = useState("");
+  const [copyState, setCopyState] = useState<PaletteCopyState>({ status: "idle", token: "" });
+  const [clipboard] = useState(() => createPaletteCopy(setCopyState));
+  useEffect(() => clipboard.cancel, [clipboard]);
   const tone = toneFor(dark);
 
   return (
@@ -115,7 +144,7 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
           </>
         }
       />
-      <PaletteGrid dark={dark} tone={tone} copiedToken={copiedToken} onCopied={setCopiedToken} />
+      <PaletteGrid dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
     </section>
   );
 }

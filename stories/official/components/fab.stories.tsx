@@ -1,7 +1,10 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenHandler, specimenRow, tone } from "@teacss/storybooks";
 import { PencilIcon, PlusIcon, XIcon } from "lucide-react";
+import type { FocusEvent } from "react";
 import { useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-fab.json";
 
 const FRAME = "pos:relative overflow:hidden rd:$radius-6x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 p:4";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm";
@@ -96,7 +99,11 @@ const rows = [
               <button aria-label="New item" className={`btn aspect-ratio:square p-x:0 rd:9999px ${tone.solid}`} type="button">
                 <PlusIcon />
               </button>
-              <button className={`${ACTION} max-w:100cqi ${tone.card}`} onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
+              <button
+                className={`${ACTION} max-w:100cqi ${tone.card}`}
+                onFocus={specimenHandler((event: FocusEvent<HTMLButtonElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }), '(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })')}
+                type="button"
+              >
                 <PencilIcon />
                 Edit draft
               </button>
@@ -110,8 +117,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--fab", rows, [null, "fab-pos-absolute", "fab-hidden", "pointer-events-pass-through-the-action-stack-gaps-focus-the-diagram-and-use-arro"], learningRules, "fab"),
 });
 
 export const Fab = meta.story({ name: "fab" });

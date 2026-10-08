@@ -1,0 +1,17 @@
+{
+  "offset-path:none": "/* layer: utilities */\n.offset-path\\:none{offset-path:none;}",
+  "offset-path:[circle(32px_at_center)]": "/* layer: utilities */\n.offset-path\\:\\[circle\\(32px_at_center\\)\\]{offset-path:circle(32px at center);}",
+  "offset-path:border-box": "/* layer: utilities */\n.offset-path\\:border-box{offset-path:border-box;}",
+  "offset-distance:0": "/* layer: utilities */\n.offset-distance\\:0{offset-distance:0;}",
+  "offset-distance:50%": "/* layer: utilities */\n.offset-distance\\:50\\%{offset-distance:50%;}",
+  "offset-distance:100%": "/* layer: utilities */\n.offset-distance\\:100\\%{offset-distance:100%;}",
+  "offset-rotate:auto": "/* layer: utilities */\n.offset-rotate\\:auto{offset-rotate:auto;}",
+  "offset-rotate:90": "/* layer: utilities */\n.offset-rotate\\:90{offset-rotate:90deg;}",
+  "offset-rotate:[auto_90deg]": "/* layer: utilities */\n.offset-rotate\\:\\[auto_90deg\\]{offset-rotate:auto 90deg;}",
+  "offset-anchor:auto": "/* layer: utilities */\n.offset-anchor\\:auto{offset-anchor:auto;}",
+  "offset-anchor:center": "/* layer: utilities */\n.offset-anchor\\:center{offset-anchor:center;}",
+  "offset-anchor:top-left": "/* layer: utilities */\n.offset-anchor\\:top-left{offset-anchor:top left;}",
+  "offset-position:normal": "/* layer: utilities */\n.offset-position\\:normal{offset-position:normal;}",
+  "offset-position:auto": "/* layer: utilities */\n.offset-position\\:auto{offset-position:auto;}",
+  "offset-position:[16px_16px]": "/* layer: utilities */\n.offset-position\\:\\[16px_16px\\]{offset-position:16px 16px;}"
+}

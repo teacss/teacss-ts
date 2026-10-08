@@ -1,0 +1,23 @@
+{
+  "flex:1": "/* layer: utilities */\n.flex\\:1{flex:1 1 0%;}",
+  "flex:auto": "/* layer: utilities */\n.flex\\:auto{flex:1 1 auto;}",
+  "flex:[2_2_0%]": "/* layer: utilities */\n.flex\\:\\[2_2_0\\%\\]{flex:2 2 0%;}",
+  "flex-direction:row": "/* layer: utilities */\n.flex-direction\\:row{flex-direction:row;}",
+  "flex-direction:column": "/* layer: utilities */\n.flex-direction\\:column{flex-direction:column;}",
+  "flex-direction:column-reverse": "/* layer: utilities */\n.flex-direction\\:column-reverse{flex-direction:column-reverse;}",
+  "flex-wrap:wrap": "/* layer: utilities */\n.flex-wrap\\:wrap{flex-wrap:wrap;}",
+  "flex-wrap:nowrap": "/* layer: utilities */\n.flex-wrap\\:nowrap{flex-wrap:nowrap;}",
+  "flex-wrap:wrap-reverse": "/* layer: utilities */\n.flex-wrap\\:wrap-reverse{flex-wrap:wrap-reverse;}",
+  "flex-basis:auto": "/* layer: utilities */\n.flex-basis\\:auto{flex-basis:auto;}",
+  "flex-basis:8c": "/* layer: utilities */\n.flex-basis\\:8c{flex-basis:var(--container-8c);}",
+  "flex-basis:[10px]": "/* layer: utilities */\n.flex-basis\\:\\[10px\\]{flex-basis:10px;}",
+  "flex-grow:0": "/* layer: utilities */\n.flex-grow\\:0{flex-grow:0;}",
+  "flex-grow:2": "/* layer: utilities */\n.flex-grow\\:2{flex-grow:2;}",
+  "flex-grow:[--factor]": "/* layer: utilities */\n.flex-grow\\:\\[--factor\\]{flex-grow:var(--factor);}",
+  "flex-shrink:0": "/* layer: utilities */\n.flex-shrink\\:0{flex-shrink:0;}",
+  "flex-shrink:2": "/* layer: utilities */\n.flex-shrink\\:2{flex-shrink:2;}",
+  "flex-shrink:[--factor]": "/* layer: utilities */\n.flex-shrink\\:\\[--factor\\]{flex-shrink:var(--factor);}",
+  "order:first": "/* layer: utilities */\n.order\\:first{order:calc(-infinity);}",
+  "order:1": "/* layer: utilities */\n.order\\:1{order:1;}",
+  "order:[3]": "/* layer: utilities */\n.order\\:\\[3\\]{order:3;}"
+}

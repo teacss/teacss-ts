@@ -1,7 +1,9 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { CheckIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-control.json";
 
 /**
  * The control tier is not button-specific: it is a shape, a hit target, an
@@ -138,8 +140,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "press-scale"], learningRules, "control"),
 });
 
 export const Control = meta.story({ name: "control" });

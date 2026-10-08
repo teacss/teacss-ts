@@ -13,10 +13,12 @@ export interface VariantGridProps {
   rows: VariantGridRow[];
   /** Accessible page title for the isolated story canvas. */
   title?: string;
+  /** One active example, supplied by the story's private learning adapter. */
+  workbench?: ReactNode;
 }
 
 /** One labeled section per variant, state, or composition row. */
-export function VariantGrid({ rows, title }: VariantGridProps): ReactElement {
+export function VariantGrid({ rows, title, workbench }: VariantGridProps): ReactElement {
   const page = useSiteContext();
   const pageTitle = title ?? page?.name ?? "Shortcut specimens";
   return (
@@ -32,6 +34,7 @@ export function VariantGrid({ rows, title }: VariantGridProps): ReactElement {
           <span>Live preview + copyable markup</span>
         </div>
       </header>
+      {workbench}
       {rows.map((row) => (
         <section className="d:flex flex-direction:column gap:5 min-w:0" key={row.label}>
           <h2 data-doc-heading="" className="d:flex align-items:center gap:4 m:0 min-w:0 font-size:4x font-weight:6x line-height:[1.4] text-color:neutral-950">

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { SearchIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-field.json";
 
 const ERROR = "text-color:failure-950";
 const START_ADDON = "input-affix input-affix--block-start@!sm input-affix--inline-start@sm";
@@ -274,8 +276,32 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-components--field",
+    rows,
+    [
+      "input-shell-input-shell-grid",
+      "input-affix-block-start-input-affix-block-end",
+      "input-shell-grid-dir-rtl",
+      "field-field-label-input-field-hint",
+      "textarea",
+      "textarea-field-sizing-content",
+      "disabled",
+      "invalid",
+      "field-group-field-legend",
+      "field-error",
+      "field-error-2",
+      "input-shell",
+      "input-affix-input-shell-grid",
+      "disabled-2",
+      "textarea-2",
+      "floating-label",
+      "textarea-autosize",
+      "wrapped-row",
+    ],
+    learningRules,
+    "field",
+  ),
 });
 
 export const Field = meta.story({ name: "field" });

@@ -1,7 +1,9 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { CheckIcon, CircleIcon } from "lucide-react";
 import { useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-transition.json";
 
 const LABEL = `center-flex-inline min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
 const ICON = "icon-crossfade grid-area:[1/1] w:5 h:5";
@@ -40,8 +42,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-commons--transition", rows, [null, "transition-none-transition-all-transition-colors-transition-opacity-transition-s"], learningRules, "transition"),
 });
 
 export const Transition = meta.story({ name: "transition" });

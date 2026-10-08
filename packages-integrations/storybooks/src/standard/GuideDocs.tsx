@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CopyButton } from "../learning/CopyButton";
 import { type CodeLanguage, HighlightedCode } from "./CodeHighlight";
 
 const sourceGlob = "./src/**/*." + "{ts,tsx,html}";
@@ -110,6 +111,9 @@ export function GuideSummary({ ariaLabel, columns = "four", items }: { ariaLabel
 export const GuideCode = ({ children, language = "auto" }: { children: string; language?: CodeLanguage }) => (
   // biome-ignore lint/a11y/noNoninteractiveTabindex: the named scroll region must be keyboard reachable when code overflows.
   <section className={codeClassName} data-learning-code="" aria-label="Code example" tabIndex={0}>
+    <div className="d:flex justify-content:end m-n:2">
+      <CopyButton text={children} label="Copy code" />
+    </div>
     <pre className="m:0 font-family:inherit white-space:inherit">
       <code>
         <HighlightedCode code={children} language={language} />

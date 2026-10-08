@@ -145,35 +145,43 @@ new MutationObserver(updateDocumentTitle).observe(document.head, {
 });
 updateDocumentTitle();
 
+let managerApi: API | undefined;
+
 const syncManagerTheme = (globals?: StorybookGlobals) => {
   const appearance = globals?.theme === "dark" ? "dark" : "light";
   const theme = managerThemes[appearance];
   document.documentElement.setAttribute("data-css-appearance", appearance);
   document.documentElement.style.setProperty("--teacss-manager-hover-bg", theme.appHoverBg);
-  addons.setConfig({
-    layout: {
-      navSize: 220,
-      showPanel: false,
-    },
-    layoutCustomisations: {
-      showPanel: () => false,
-    },
-    toolbar: {
-      addons: { hidden: true },
-      "storybook/themes/theme-switcher": { hidden: true },
-    },
-    sidebar: {
-      showRoots: true,
-      collapsedRoots: [],
-      renderLabel: renderSidebarLabel,
-    },
-    theme,
-  });
+  // setConfig re-emits the initial layout, including showPanel: false.
+  if (managerApi) managerApi.setOptions({ theme });
+  else addons.setConfig({ theme });
 };
 
+addons.setConfig({
+  layout: {
+    navSize: 220,
+    showPanel: false,
+  },
+  layoutCustomisations: {
+    showPanel: (state, defaultValue) => {
+      const capability = managerApi?.getParameters(state.storyId ?? "", "teacssLearning");
+      return capability?.controls || capability?.code || capability?.interactions ? defaultValue : false;
+    },
+  },
+  toolbar: {
+    addons: { hidden: false },
+    "storybook/themes/theme-switcher": { hidden: true },
+  },
+  sidebar: {
+    showRoots: true,
+    collapsedRoots: [],
+    renderLabel: renderSidebarLabel,
+  },
+});
 syncManagerTheme();
 
 addons.register("teacss/manager-theme", (api: API) => {
+  managerApi = api;
   addons.add("teacss/introduction", {
     title: "Introduction",
     type: types.TOOL,

@@ -1,3 +1,4 @@
+import { LearningSession, withLearningResources } from "@teacss/storybooks/learning";
 import { cssLearningDeclarations, explainCssDeclarations } from "@teacss/storybooks/standard/cssValueLearning";
 import { DemoCanvas, RuleReferenceProvider } from "@teacss/storybooks/standard/DemoCanvas";
 import { groupCssBackedPaletteRows } from "@teacss/storybooks/standard/PaletteReference";
@@ -6,6 +7,7 @@ import { type RuleReferenceGroup } from "@teacss/storybooks/standard/RuleTokenGa
 import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "@teacss/storybooks/standard/StandardStorySections";
 import { compatibilityAliasGroup, globalKeywordValues } from "@teacss/storybooks/standard/tokenReferenceRows";
 import type { ComponentType, CSSProperties } from "react";
+import { standardLearningDefinition } from "../_learning/registry";
 import { metadataFor, type VocabPageMetadata } from "./pageMetadata";
 import type { VocabRow, VocabTable } from "./types";
 
@@ -614,14 +616,15 @@ function VocabPageStatus({ property, metadata, rows }: { property: string; metad
 }
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
-  return (_args?: unknown, context?: { loaded?: Record<string, unknown> }) => {
+  return (args?: Record<string, unknown>, context?: { loaded?: Record<string, unknown> }) => {
     const table = context?.loaded?.standardVocabTable as VocabTable | undefined;
     const rows = table?.[property] ?? [];
     const canonicalRows = referenceRowsWithoutDuplicateEscapes(rows.filter((row) => row.role !== "alias"));
     const pageMetadata = metadataFor(category, property);
     const referenceProfile = referenceProfileFor(property, canonicalRows);
 
-    return (
+    const definition = standardLearningDefinition(category, property);
+    const node = (
       <RuleReferenceProvider reference={rows.length > 0 ? () => <GeneratedTokenReference category={category} property={property} rows={rows} /> : null} overview={<VocabPageStatus property={property} metadata={pageMetadata} rows={canonicalRows} />}>
         {Demo ? (
           <Demo />
@@ -631,6 +634,13 @@ export function propRender(category: string, property: string, Demo?: ComponentT
           </DemoCanvas>
         )}
       </RuleReferenceProvider>
+    );
+    return definition ? (
+      <LearningSession definition={withLearningResources(definition, context?.loaded)} args={args}>
+        {node}
+      </LearningSession>
+    ) : (
+      node
     );
   };
 }

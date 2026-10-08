@@ -1,7 +1,9 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { blockActivation, specimenRow, tone } from "@teacss/storybooks";
 import { InboxIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-menu.json";
 
 const PANEL = "max-w:100% overflow-wrap:anywhere border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 rd:$radius-5x";
 const ROW = "white-space:normal flex-wrap:wrap@!sm text-color:neutral-950";
@@ -215,8 +217,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--menu", rows, ["menu-menu-item-menu-action", "menu-horizontal", "menu-label-menu-separator", "menu-submenu", "menu-shortcut", null, "disabled-aria-disabled"], learningRules, "menu"),
 });
 
 export const Menu = meta.story({ name: "menu" });

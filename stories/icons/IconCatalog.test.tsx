@@ -46,7 +46,7 @@ describe("icon catalogs", () => {
     expect(html.includes('viewBox="0 0 24 24"')).toEqual(true);
   });
 
-  it("renders every lucide icon as a copy button carrying the class name", () => {
+  it("renders every lucide icon as a selection button carrying the class name", () => {
     const html = renderStoryNode(<LucideDemo />);
     const entries = collectionEntries(lucide);
 
@@ -93,11 +93,21 @@ describe("icon catalogs", () => {
     expect(html.includes('aria-label="icon:lucide-alarm-check — alias of alarm-clock-check"')).toEqual(true);
   });
 
-  // The class name is a tooltip and an accessible name, never a visible label:
-  // that is what keeps the grid dense.
-  it("shows no class name as visible text", () => {
+  it("keeps the grid dense while showing the selected class and explicit copy action", () => {
     const html = renderStoryNode(<FlagpackDemo />);
+    const grid = html.match(/<ul[^>]*aria-label="flagpack icons"[\s\S]*?<\/ul>/u)?.[0] ?? "";
+    expect(grid).not.toBe("");
+    expect(grid.includes(">icon:flagpack-")).toEqual(false);
+    expect(html).toContain('data-icon-class="">icon:flagpack-nl');
+    expect(html).toContain(">Copy class</button>");
+    expect(html).toContain('aria-pressed="true" data-icon-cell="nl"');
+  });
 
-    expect(html.includes(">icon:flagpack-")).toEqual(false);
+  it("restores an alias selection from Args without changing the complete collection", () => {
+    const html = renderStoryNode(<LucideDemo args={{ scene: "icon", icon: "alarm-check" }} />);
+    expect(html).toContain('data-icon-class="">icon:lucide-alarm-check');
+    expect(html).toContain("Alias of alarm-clock-check");
+    expect((html.match(/data-icon-cell=/g) ?? []).length).toBe(collectionEntries(lucide).length);
+    expect(html).not.toContain("Rule unavailable");
   });
 });

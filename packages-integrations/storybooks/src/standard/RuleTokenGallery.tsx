@@ -1,6 +1,7 @@
-import { isValidElement, type ReactNode, useRef, useState } from "react";
+import { createContext, isValidElement, type ReactNode, useContext, useRef, useState } from "react";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../../../../stories/concepts/syntax/syntaxColors";
 import { formatCss } from "../../../../stories/standard/_vocab/formatCss";
+import { CopyButton, normalizeLearningArgs, useLearning } from "../learning";
 import { HighlightedCode } from "./CodeHighlight";
 import { explainCssDeclarations } from "./cssValueLearning";
 import { useStandardExamplesContext } from "./DemoCanvas";
@@ -75,6 +76,7 @@ const referenceClearClassName =
   "min-h:[42px] p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-family:sans font-size:[13px] cursor:pointer bg-color:neutral-200@hover outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const referenceEmptyClassName = "d:grid gap:2 p:5 border-width:1 border-style:solid border-color:neutral-400 bg-color:neutral-150 text-color:neutral-950 font-family:sans";
 const searchableReferenceSize = 48;
+const TokenSelectionContext = createContext<((row: RuleTokenRow, guidance: ReactNode, target: HTMLButtonElement) => void) | null>(null);
 
 const referenceGroupGuidance: Record<string, string> = {
   "theme-tokens": "Named values follow TeaCSS theme variables and keep shared scales consistent.",
@@ -224,6 +226,7 @@ function tooltipExplanation(css: string, guidance?: ReactNode) {
 }
 
 export function RuleGuidanceToken({ row, tooltipId, guidance }: { row: RuleTokenRow; tooltipId: string; guidance?: ReactNode }) {
+  const selectToken = useContext(TokenSelectionContext);
   const [tooltipState, setTooltipState] = useState<"dismissed" | "idle" | "open">("idle");
   return (
     <button
@@ -235,7 +238,10 @@ export function RuleGuidanceToken({ row, tooltipId, guidance }: { row: RuleToken
       data-dismissed={tooltipState === "dismissed" ? "true" : undefined}
       data-open={tooltipState === "open" ? "true" : undefined}
       onBlur={() => setTooltipState("idle")}
-      onClick={() => setTooltipState("open")}
+      onClick={(event) => {
+        setTooltipState("open");
+        selectToken?.(row, guidance, event.currentTarget);
+      }}
       onFocus={() => setTooltipState("open")}
       onKeyDown={(event) => {
         if (event.key === "Escape") setTooltipState("dismissed");
@@ -341,6 +347,9 @@ function RuleReferenceTokenList({
 
 export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute }: { groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
   const examplesContext = useStandardExamplesContext();
+  const learning = useLearning();
+  const [selected, setSelected] = useState<{ row: RuleTokenRow; guidance: ReactNode } | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const [search, setSearch] = useState({ anchorPrefix, query: "" });
   const searchInput = useRef<HTMLInputElement>(null);
   if (examplesContext?.suppressInlineReferences) return null;
@@ -351,86 +360,144 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
   const totalCount = groupCounts.reduce((total, group) => total + group.total, 0);
   const matchedCount = groupCounts.reduce((total, group) => total + group.matched, 0);
   const searchable = totalCount >= searchableReferenceSize;
+  const selectedGroup = selected ? groups.find((group) => [...group.rows, ...(group.sections?.flatMap((section) => section.rows) ?? [])].some((row) => row.className === selected.row.className)) : undefined;
+  const outsideFilter = selected && !rowMatchesSearch({ ...selected.row, guidance: selected.guidance }, searchTerms, selectedGroup?.title ?? "");
+  const apply = selected ? learning?.definition.applyToken?.(selected.row.className) : null;
 
   return (
-    <section className={referenceSectionClassName} aria-label="Token reference groups">
-      <div className={referenceToolbarClassName}>
-        {searchable ? (
-          <div className={referenceSearchRowClassName}>
-            <label className={referenceSearchLabelClassName}>
-              Search tokens
-              <input ref={searchInput} type="search" value={query} onChange={(event) => setSearch({ anchorPrefix, query: event.currentTarget.value })} placeholder="Token, CSS property, or value" className={referenceSearchClassName} />
-            </label>
-            {query ? (
+    <TokenSelectionContext.Provider
+      value={(row, guidance, target) => {
+        trigger.current = target;
+        setSelected({ row, guidance });
+      }}
+    >
+      <section className={referenceSectionClassName} aria-label="Token reference groups">
+        <div className={referenceToolbarClassName}>
+          {searchable ? (
+            <div className={referenceSearchRowClassName}>
+              <label className={referenceSearchLabelClassName}>
+                Search tokens
+                <input ref={searchInput} type="search" value={query} onChange={(event) => setSearch({ anchorPrefix, query: event.currentTarget.value })} placeholder="Token, CSS property, or value" className={referenceSearchClassName} />
+              </label>
+              {query ? (
+                <button
+                  type="button"
+                  className={referenceClearClassName}
+                  onClick={() => {
+                    searchInput.current?.focus();
+                    setSearch({ anchorPrefix, query: "" });
+                  }}
+                >
+                  Clear search
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+          <p className={referenceNoteClassName} role="status" aria-live="polite" data-reference-results="">
+            {searchTerms.length ? `${matchedCount} of ${tokenCountLabel(totalCount)} match.` : `${tokenCountLabel(totalCount)}. Select a token for details; focus or hover for a quick preview.`}
+          </p>
+        </div>
+        {searchTerms.length && matchedCount === 0 ? (
+          <div className={referenceEmptyClassName}>
+            <strong>No matching tokens</strong>
+            <p className={referenceNoteClassName}>Try a shorter token, CSS property, or value, or clear the search to show every token.</p>
+          </div>
+        ) : null}
+        {selected ? (
+          <section className="d:grid gap:3 p:4 rd:3x border-width:1 border-color:neutral-500 bg-color:neutral-150 min-w:0" aria-label="Selected token details" data-selected-token={selected.row.className}>
+            <div className="d:flex flex-wrap:wrap justify-content:space-between gap:2">
+              <h3 className={referenceSubgroupTitleClassName}>{selected.row.className}</h3>
               <button
                 type="button"
                 className={referenceClearClassName}
                 onClick={() => {
-                  searchInput.current?.focus();
-                  setSearch({ anchorPrefix, query: "" });
+                  setSelected(null);
+                  if (trigger.current?.isConnected) trigger.current.focus();
+                  else searchInput.current?.focus();
                 }}
               >
-                Clear search
+                Close details
               </button>
-            ) : null}
-          </div>
+            </div>
+            {outsideFilter ? <p className={referenceNoteClassName}>Selected token is outside the current filter.</p> : null}
+            <p className={referenceNoteClassName}>{tooltipExplanation(selected.row.css, selected.guidance)}</p>
+            <code className="overflow-wrap:anywhere">{selected.row.className}</code>
+            <div className="d:flex flex-wrap:wrap gap:2">
+              <CopyButton label="Copy class" text={selected.row.className} />
+              <CopyButton label="Copy declarations" text={selected.row.css} />
+            </div>
+            <strong className={referenceSubgroupTitleClassName}>Declarations</strong>
+            {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll and select the generated CSS. */}
+            <pre className="m:0 overflow:auto font-size:[13px]" tabIndex={0}>
+              <code>
+                <HighlightedCode code={selected.row.css} language="css" />
+              </code>
+            </pre>
+            {apply && learning ? (
+              <button
+                type="button"
+                className={referenceClearClassName}
+                onClick={() => {
+                  learning.update(normalizeLearningArgs(learning.definition, apply));
+                  const heading = document.querySelector<HTMLElement>("[data-learning-workbench] h2");
+                  heading?.focus({ preventScroll: true });
+                  heading?.scrollIntoView({ block: "start" });
+                }}
+              >
+                Apply to example
+              </button>
+            ) : (
+              <p className={referenceNoteClassName}>This form is not covered by the current interactive example. You can still inspect and copy it.</p>
+            )}
+          </section>
         ) : null}
-        <p className={referenceNoteClassName} role="status" aria-live="polite" data-reference-results="">
-          {searchTerms.length ? `${matchedCount} of ${tokenCountLabel(totalCount)} match.` : `${tokenCountLabel(totalCount)}. Focus or hover a token to inspect its generated CSS.`}
-        </p>
-      </div>
-      {searchTerms.length && matchedCount === 0 ? (
-        <div className={referenceEmptyClassName}>
-          <strong>No matching tokens</strong>
-          <p className={referenceNoteClassName}>Try a shorter token, CSS property, or value, or clear the search to show every token.</p>
+        <div className={referenceGroupsClassName}>
+          {groups.map((group, groupIndex) => {
+            const counts = groupCounts[groupIndex];
+            if (searchTerms.length && counts.matched === 0) return null;
+            const dataAttributes = groupDataAttribute ? { [groupDataAttribute]: group.dataValue ?? group.title } : { "data-reference-group": group.dataValue ?? group.title };
+            const guidance = guidanceForReferenceGroup(group);
+
+            return (
+              <fieldset key={`${group.title}-${groupIndex}`} className={groupIndex === 0 ? referenceGroupClassName : separatedReferenceGroupClassName} aria-label={group.title} {...dataAttributes}>
+                {visibleReferenceTitle(group) ? (
+                  <div className={referenceGroupHeaderClassName}>
+                    <h3 className={referenceGroupTitleClassName}>{group.title}</h3>
+                    <span className={referenceCountClassName}>{tokenCountLabel(counts.matched)}</span>
+                  </div>
+                ) : null}
+                {guidance ? <p className={referenceNoteClassName}>{guidance}</p> : null}
+                {group.sections ? (
+                  <div className={referenceSubgroupsClassName}>
+                    {group.sections.map((section, sectionIndex) => {
+                      if (searchTerms.length && !section.rows.some((row) => rowMatchesSearch(row, searchTerms, group.title, section.title))) return null;
+
+                      return (
+                        <div key={`${section.title}-${sectionIndex}`} className={referenceSubgroupClassName} data-reference-subgroup={section.dataValue ?? section.title}>
+                          {section.hideTitle ? null : <h4 className={referenceSubgroupTitleClassName}>{section.title}</h4>}
+                          <RuleReferenceTokenList
+                            adaptiveColumns={section.adaptiveColumns ?? group.adaptiveColumns}
+                            anchorPrefix={anchorPrefix}
+                            groupIndex={groupIndex}
+                            groupTitle={group.title}
+                            rows={section.rows}
+                            searchTerms={searchTerms}
+                            sectionIndex={sectionIndex}
+                            sectionTitle={section.title}
+                            tokenColumns={section.tokenColumns ?? group.tokenColumns}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <RuleReferenceTokenList adaptiveColumns={group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} groupTitle={group.title} rows={group.rows} searchTerms={searchTerms} tokenColumns={group.tokenColumns} />
+                )}
+              </fieldset>
+            );
+          })}
         </div>
-      ) : null}
-      <div className={referenceGroupsClassName}>
-        {groups.map((group, groupIndex) => {
-          const counts = groupCounts[groupIndex];
-          if (searchTerms.length && counts.matched === 0) return null;
-          const dataAttributes = groupDataAttribute ? { [groupDataAttribute]: group.dataValue ?? group.title } : { "data-reference-group": group.dataValue ?? group.title };
-          const guidance = guidanceForReferenceGroup(group);
-
-          return (
-            <fieldset key={`${group.title}-${groupIndex}`} className={groupIndex === 0 ? referenceGroupClassName : separatedReferenceGroupClassName} aria-label={group.title} {...dataAttributes}>
-              {visibleReferenceTitle(group) ? (
-                <div className={referenceGroupHeaderClassName}>
-                  <h3 className={referenceGroupTitleClassName}>{group.title}</h3>
-                  <span className={referenceCountClassName}>{tokenCountLabel(counts.matched)}</span>
-                </div>
-              ) : null}
-              {guidance ? <p className={referenceNoteClassName}>{guidance}</p> : null}
-              {group.sections ? (
-                <div className={referenceSubgroupsClassName}>
-                  {group.sections.map((section, sectionIndex) => {
-                    if (searchTerms.length && !section.rows.some((row) => rowMatchesSearch(row, searchTerms, group.title, section.title))) return null;
-
-                    return (
-                      <div key={`${section.title}-${sectionIndex}`} className={referenceSubgroupClassName} data-reference-subgroup={section.dataValue ?? section.title}>
-                        {section.hideTitle ? null : <h4 className={referenceSubgroupTitleClassName}>{section.title}</h4>}
-                        <RuleReferenceTokenList
-                          adaptiveColumns={section.adaptiveColumns ?? group.adaptiveColumns}
-                          anchorPrefix={anchorPrefix}
-                          groupIndex={groupIndex}
-                          groupTitle={group.title}
-                          rows={section.rows}
-                          searchTerms={searchTerms}
-                          sectionIndex={sectionIndex}
-                          sectionTitle={section.title}
-                          tokenColumns={section.tokenColumns ?? group.tokenColumns}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <RuleReferenceTokenList adaptiveColumns={group.adaptiveColumns} anchorPrefix={anchorPrefix} groupIndex={groupIndex} groupTitle={group.title} rows={group.rows} searchTerms={searchTerms} tokenColumns={group.tokenColumns} />
-              )}
-            </fieldset>
-          );
-        })}
-      </div>
-    </section>
+      </section>
+    </TokenSelectionContext.Provider>
   );
 }

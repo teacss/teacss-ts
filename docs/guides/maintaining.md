@@ -448,8 +448,8 @@ uses a real manager anchor for standalone previews, other embeds and modified
 clicks. Both paths retain the current appearance and palette globals. Outline
 anchors target the preview itself so they cannot replace the manager page.
 
-Concepts has a four-section library entrance and readable guides. Standard keeps
-its example/reference structure. Official gets its visible page title from the
+Concepts has a four-section library entrance and readable guides. Standard leads with a finite activity, synchronized Args, native Controls/Code,
+usage/generated CSS and real computed effects, then keeps its full examples/reference. Official gets its visible page title from the
 story context and keeps variants paired with consumer markup. Icons uses its own
 search/count/grid template, with explicit empty and clipboard-failure states.
 Do not expose Official's internal `rows` as a public Controls interface.
@@ -467,6 +467,8 @@ because they cannot inherit the document's CSS variables. Theme comparisons stay
 inside independent iframe documents so they do not recolor the surrounding site.
 
 The Storybook manager mirrors the ink/gray themes in its separate document.
+Panel visibility is opt-in and gated by each page’s Controls/Code capabilities;
+theme updates preserve panel and sidebar preferences.
 Sidebar controls use the theme's gray hover surface; story-type icons keep
 Storybook's built-in colors. Sidebar hover feedback has no transition and uses a
 gray fallback before the manager initializes. The brand logo selects the hosted
@@ -486,7 +488,11 @@ generation, and verification.
 
 `bun run docs:build` uses `vite.config.ts` and `@teacss/vite`, builds the
 required workspace graph, refreshes and audits generated gallery data, and
-writes `storybook-static/`. Cloudflare
+writes `storybook-static/` and checks its navigation against the fixed baseline.
+Run `check:storybook-browser <url>` explicitly, plus the contextual/sections
+checks in the [gallery guide](storybook-gallery.md#in-page-integration-gate), before
+submitting learning changes. This gate is separate from preset `check:browser`
+and from `verify`. Cloudflare
 Pages deployment is configured in its dashboard.
 
 `bun run docs:start` builds the same dependencies and starts Storybook on

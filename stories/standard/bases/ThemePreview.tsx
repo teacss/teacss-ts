@@ -136,12 +136,19 @@ function ThemeFrame({ mode, selected, children, rootClassName = "", width }: { m
     if (!frame || !document) return;
     const styles = [...frame.ownerDocument.querySelectorAll('style, link[rel="stylesheet"]')].map((node) => node.cloneNode(true));
     document.head.append(...styles);
+    let frameId = 0;
+    const measure = () => {
+      const height = `${document.body.scrollHeight + 2}px`;
+      if (frame.style.height !== height) frame.style.height = height;
+    };
     const resize = new ResizeObserver(() => {
-      frame.style.height = `${document.body.scrollHeight + 2}px`;
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(measure);
     });
     resize.observe(document.body);
     return () => {
       resize.disconnect();
+      cancelAnimationFrame(frameId);
       for (const node of styles) node.parentNode?.removeChild(node);
     };
   }, [frame, document]);

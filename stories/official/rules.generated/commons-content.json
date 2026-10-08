@@ -1,0 +1,9 @@
+{
+  "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
+  "content-inline-bounds": "/* layer: shortcuts */\n.content-inline-bounds{min-inline-size:calc(var(--spacing) * 0);max-inline-size:100%;}",
+  "content-wrap": "/* layer: shortcuts */\n.content-wrap{min-inline-size:calc(var(--spacing) * 0);overflow-wrap:anywhere;}",
+  "d:flex": "/* layer: utilities */\n.d\\:flex{display:flex;}",
+  "inline-size:20": "/* layer: utilities */\n.inline-size\\:20{inline-size:calc(var(--spacing) * 20);}",
+  "inline-size:40": "/* layer: utilities */\n.inline-size\\:40{inline-size:calc(var(--spacing) * 40);}",
+  "w:40": "/* layer: utilities */\n.w\\:40{width:calc(var(--spacing) * 40);}"
+}

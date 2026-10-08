@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-radio.json";
 
 const DOT = "text-color:primary-900 bg-color:currentColor@::before bg-color:Canvas@forced-colors@[&:not(input)] border-color:CanvasText@forced-colors@[&:not(input)] bg-color:CanvasText@forced-colors@[&:not(input)]@::before";
 const TICK = "text-color:primary-900 bg-color:currentColor@::after";
@@ -95,8 +97,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--radio", rows, ["radio-bg-color-currentcolor-before", "radio-checkbox", "native-state", null, "field-group"], learningRules, "radio"),
 });
 
 export const Radio = meta.story({ name: "radio" });

@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-navbar.json";
 
 const BAR = "border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950";
 const LINK = "text-color:neutral-900 text-control";
@@ -118,8 +120,13 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-components--navbar",
+    rows,
+    ["named-primary-navigation-regions-stack-below-a-30rem-container-and-balance-horiz", "in-wide-containers-equal-end-regions-keep-the-centre-stable-when-their-content-d", "a-long-brand-truncates-without-displacing-the-centre", "two-regions-split-a-wide-bar-when-no-centre-region-is-present-narrow-containers"],
+    learningRules,
+    "navbar",
+  ),
 });
 
 export const Navbar = meta.story({ name: "navbar" });

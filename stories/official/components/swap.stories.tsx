@@ -1,7 +1,9 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-swap.json";
 
 const SURFACE = "border-width:1 border-color:neutral-500 rd:4x p:3 bg-color:neutral-100 text-color:neutral-950";
 type Tri = "off" | "on" | "mixed";
@@ -135,8 +137,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--swap", rows, ["swap-swap-on-swap-off", "swap-inline", "swap-rotate", "swap-scale", null, null], learningRules, "swap"),
 });
 
 export const Swap = meta.story({ name: "swap" });

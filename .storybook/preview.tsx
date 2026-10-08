@@ -5,6 +5,7 @@ import { definePreview } from "@storybook/react-vite";
 import { SiteFrame } from "@teacss/storybooks/site";
 import { SELECT_STORY } from "storybook/internal/core-events";
 import { useChannel, useEffect } from "storybook/preview-api";
+import { withLearning } from "./learning";
 import { hasStorybookManager } from "./preview-navigation";
 import "../index.css";
 import "./preview.css";
@@ -34,6 +35,7 @@ const preview = definePreview({
     },
   },
   decorators: [
+    withLearning,
     (Story, context) => {
       const emit = useChannel({});
       const navigate = typeof window !== "undefined" && hasStorybookManager(window) ? (storyId: string) => emit(SELECT_STORY, { storyId }) : undefined;
@@ -64,9 +66,8 @@ const preview = definePreview({
   ],
   parameters: {
     layout: "fullscreen",
-    actions: {
-      argTypesRegex: "^on[A-Z].*",
-    },
+    actions: { disable: true },
+    interactions: { disable: true },
     toolbars: {
       position: "right",
     },

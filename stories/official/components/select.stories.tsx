@@ -1,5 +1,8 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { blockActivation, specimenHandler, specimenRow, tone } from "@teacss/storybooks";
+import type { KeyboardEvent } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-select.json";
 
 const rows = [
   specimenRow("customizable native picker", [
@@ -121,9 +124,9 @@ const rows = [
             className={`select ${tone.input} w:[13rem]`}
             defaultValue="locked"
             aria-label="Aria-disabled select"
-            onKeyDown={(event) => {
+            onKeyDown={specimenHandler((event: KeyboardEvent<HTMLSelectElement>) => {
               if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
-            }}
+            }, '(event) => { if (event.key.length === 1 || ["Enter", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.preventDefault(); }')}
             onPointerDown={blockActivation}
           >
             <option value="locked">Locked to this plan</option>
@@ -137,8 +140,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--select", rows, ["select-select-customizable", "select-customizable-rtl", "select", "min-height", "text-overflow-ellipsis", "dir-rtl", "disabled-aria-disabled"], learningRules, "select"),
 });
 
 export const Select = meta.story({ name: "select" });

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useId, useRef } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-overlay.json";
 
 function NativeContent() {
   const id = useId();
@@ -103,8 +105,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-commons--overlay", rows, [null, "overlay-content", "overlay-content-p-0", "overlay-bounds"], learningRules, "overlay"),
 });
 
 export const Overlay = meta.story({ name: "overlay" });

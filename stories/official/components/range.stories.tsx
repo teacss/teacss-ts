@@ -1,5 +1,8 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { blockActivation, specimenHandler, specimenRow, tone } from "@teacss/storybooks";
+import type { KeyboardEvent } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-range.json";
 
 const ACCENT = "accent-color:primary-900";
 const TICK = "text-color:neutral-900 font-size:1x line-height:1x";
@@ -70,9 +73,9 @@ const rows = [
             aria-label="ARIA-disabled range"
             className={`range ${ACCENT} w:[16rem]`}
             defaultValue={30}
-            onKeyDown={(event) => {
+            onKeyDown={specimenHandler((event: KeyboardEvent<HTMLInputElement>) => {
               if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) blockActivation(event);
-            }}
+            }, '(event) => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) event.preventDefault(); }')}
             onPointerDown={blockActivation}
             type="range"
           />
@@ -84,8 +87,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--range", rows, ["range", "constant-target", "accent-color", "range-vertical", "min-max-step", "disabled-aria-disabled"], learningRules, "range"),
 });
 
 export const Range = meta.story({ name: "range" });

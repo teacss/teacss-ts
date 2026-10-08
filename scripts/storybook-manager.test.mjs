@@ -32,12 +32,13 @@ describe("Storybook manager config", () => {
     expect(main).toContain("align-items: center");
   });
 
-  it("disables the addon panel and its toolbar entry", () => {
+  it("keeps the addon panel opt-in and gates it by page capabilities", () => {
     const source = readFileSync(".storybook/manager.ts", "utf8");
 
     expect(/layout:\s*\{\s*navSize:\s*220,\s*showPanel:\s*false/.test(source)).toEqual(true);
-    expect(/layoutCustomisations:\s*\{\s*showPanel:\s*\(\)\s*=>\s*false/.test(source)).toEqual(true);
-    expect(/toolbar:\s*\{\s*addons:\s*\{\s*hidden:\s*true/.test(source)).toEqual(true);
+    expect(source).toContain("managerApi?.getParameters");
+    expect(source).toContain("capability?.controls || capability?.code || capability?.interactions");
+    expect(/toolbar:\s*\{\s*addons:\s*\{\s*hidden:\s*false/.test(source)).toEqual(true);
   });
 
   it("labels the built-in zoom popover for assistive technology", () => {
@@ -170,7 +171,7 @@ describe("Storybook preview config", () => {
     expect(command).toContain("bun run audit:story-structure");
     expect(command).toContain("bun run audit:stories");
     expect(command).toContain("bun run audit:learning");
-    expect(command.endsWith("bunx --bun storybook build --disable-telemetry")).toEqual(true);
+    expect(command).toContain("bunx --bun storybook build --disable-telemetry && bun run audit:storybook-navigation");
   });
 
   it("routes docs package builds through the refresh-aware root build", () => {
@@ -180,7 +181,7 @@ describe("Storybook preview config", () => {
     const buildFailure = buildSource.indexOf("if (result.status !== 0)");
     const entryRefresh = buildSource.indexOf("utimesSync(");
 
-    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite,@teacss/classes,@teacss/preset-official");
+    expect(manifest.scripts["build:docs"]).toEqual("node scripts/build.mjs --projects=@teacss/vite,@teacss/classes,@teacss/preset-official,@teacss/preset-icons");
     expect(buildSource).toContain("...process.argv.slice(2)");
     expect(buildSource).toContain("index.css");
     expect(buildFailure > buildStart).toEqual(true);

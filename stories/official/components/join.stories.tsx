@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-join.json";
 
 /** Join welds visible direct children; no child class is required. */
 const VIEW_OPTIONS = ["Day", "Week", "Month"] as const;
@@ -138,8 +140,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--join", rows, [null, "one-visible-child-keeps-its-complete-radius", "input-and-action-share-one-labelled-control-group", "join-text-join-separator", "join-block", "join-block-md", "direct-child-styling-applies-to-an-input-wrapper"], learningRules, "join"),
 });
 
 export const Join = meta.story({ name: "join" });

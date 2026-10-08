@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { CircleCheckIcon, InfoIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-alert.json";
 
 const INFO = "border-color:general-900 bg-color:neutral-100 text-color:neutral-950";
 const SUCCESS = "border-color:success-900 bg-color:neutral-100 text-color:neutral-950";
@@ -56,8 +58,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--alert", rows, ["alert", "alert-2", "alert-gap-2-p-2-rd-0"], learningRules, "alert"),
 });
 
 export const Alert = meta.story({ name: "alert" });

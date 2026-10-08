@@ -1,0 +1,22 @@
+{
+  "bg-color:neutral-150": "/* layer: utilities */\n.bg-color\\:neutral-150{background-color:var(--color-neutral-150);}",
+  "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
+  "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
+  "flex-wrap:wrap": "/* layer: utilities */\n.flex-wrap\\:wrap{flex-wrap:wrap;}",
+  "flex:[1_1_12ch]": "/* layer: utilities */\n.flex\\:\\[1_1_12ch\\]{flex:1 1 12ch;}",
+  "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
+  "kbd": "/* layer: shortcuts */\n.kbd{padding-left:calc(var(--spacing) * 1.5);padding-right:calc(var(--spacing) * 1.5);height:calc(var(--spacing) * 6);min-width:calc(var(--spacing) * 6);}\n:where(.kbd) svg{width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3);}\n.kbd{display:inline-flex;flex-shrink:0;justify-content:center;align-items:center;gap:calc(var(--spacing) * 1);font-size:var(--font-size-1x);font-weight:var(--font-weight-5x);white-space:nowrap;vertical-align:middle;line-height:var(--line-height-1x);border-radius:var(--radius-2x);}\n@media (min-width: 768px){\n.kbd{height:calc(var(--spacing) * 5);min-width:calc(var(--spacing) * 5);}\n}",
+  "kbd-group": "/* layer: shortcuts */\n.kbd-group{display:inline-flex;flex-direction:row;align-items:center;gap:calc(var(--spacing) * 1);}",
+  "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
+  "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
+  "max-w:[26rem]": "/* layer: utilities */\n.max-w\\:\\[26rem\\]{max-width:26rem;}",
+  "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
+  "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
+  "p:3": "/* layer: utilities */\n.p\\:3{padding:calc(var(--spacing) * 3);}",
+  "rd:$radius-4x": "/* layer: utilities */\n.rd\\:\\$radius-4x{border-radius:var(--radius-4x);}",
+  "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
+  "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
+  "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
+  "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
+  "w:[16rem]": "/* layer: utilities */\n.w\\:\\[16rem\\]{width:16rem;}"
+}

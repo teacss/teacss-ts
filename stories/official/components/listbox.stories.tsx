@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-listbox.json";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
 const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 rd:$radius-5x w:[14rem] max-h:32";
@@ -52,8 +54,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--listbox", rows, [null], learningRules, "listbox"),
 });
 
 export const Listbox = meta.story({ name: "listbox" });

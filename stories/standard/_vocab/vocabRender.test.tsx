@@ -11,7 +11,7 @@ function renderProperty(category: string, property: string, table: VocabTable) {
 }
 
 describe("propRender", () => {
-  it("places the property overview after the title in authored pages with their own reference", () => {
+  it("keeps the activity and authored examples before the deeper property overview", () => {
     const render = propRender("layouts", "box-sizing", () => (
       <DemoCanvasWithReference title="box-sizing" intro="Compare box sizing." reference={<span>Authored reference</span>}>
         <p>Example</p>
@@ -20,7 +20,8 @@ describe("propRender", () => {
     const html = renderStoryNode(render({}, { loaded: { standardVocabTable: tables.layouts } }));
 
     expect(html.indexOf("<h1")).toBeLessThan(html.indexOf('aria-label="Property overview"'));
-    expect(html.indexOf('aria-label="Property overview"')).toBeLessThan(html.indexOf('data-examples-reference="open"'));
+    expect(html.indexOf("data-learning-workbench=")).toBeLessThan(html.indexOf('data-examples-reference="open"'));
+    expect(html.indexOf('data-examples-reference="open"')).toBeLessThan(html.indexOf('aria-label="Property overview"'));
     expect(html.includes('data-vocab-page="box-sizing"')).toEqual(true);
   });
 

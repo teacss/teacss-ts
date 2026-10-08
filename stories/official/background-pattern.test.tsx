@@ -3,10 +3,13 @@ import { createGenerator, type Preset } from "@teacss/core";
 import { presetOfficial } from "@teacss/preset-official";
 import { presetStandard, type Theme } from "@teacss/preset-standard";
 import { renderDemo, renderStoryNode } from "@teacss/storybooks/testing";
-import { Children, isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import type { VariantGridProps } from "../../packages-integrations/storybooks/src/VariantGrid";
 import { BackgroundPattern } from "./commons/background-pattern.stories";
 
-const rows = BackgroundPattern.meta.input.args?.rows ?? [];
+// Rows are private presentation data, never serializable Storybook Args.
+const page = BackgroundPattern.meta.input.render?.({}, {} as never) as ReactElement<VariantGridProps>;
+const rows = page.props.rows;
 const groups = [
   ["graph-paper", "checkerboard", "checkerboard-grid"],
   ["line-grid", "diagonal", "reverse-diagonal", "diagonal-stripes", "dense-hatch", "crosshatch-art"],

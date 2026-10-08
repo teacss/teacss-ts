@@ -1,0 +1,14 @@
+{
+  "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
+  "border-color:neutral-900": "/* layer: utilities */\n.border-color\\:neutral-900{border-color:var(--color-neutral-900);}",
+  "color-input": "/* layer: shortcuts */\n.color-input{padding:calc(var(--spacing) * 1);}\n.color-input::-webkit-color-swatch-wrapper{padding:0;}\n.color-input{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9);min-inline-size:calc(var(--spacing) * 0);box-sizing:border-box;display:inline-block;flex-shrink:0;vertical-align:middle;border-width:1px;border-radius:var(--radius-4x);}\n.color-input::-webkit-color-swatch{border-radius:var(--radius-2x);}\n.color-input::-moz-color-swatch{border-radius:var(--radius-2x);}\n.color-input:disabled,\n.color-input[aria-disabled=\"true\"]{opacity:64%;}\n.color-input{appearance:auto;}\n.color-input:disabled,\n.color-input[aria-disabled=\"true\"]{cursor:not-allowed;}\n.color-input{cursor:pointer;}\n@media (min-width: 768px){\n.color-input{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8);}\n}",
+  "gap:3": "/* layer: utilities */\n.gap\\:3{gap:calc(var(--spacing) * 3);}",
+  "h:12": "/* layer: utilities */\n.h\\:12{height:calc(var(--spacing) * 12);}",
+  "h:12@sm": "/* layer: utilities */\n@media (min-width: 768px){\n.h\\:12\\@sm{height:calc(var(--spacing) * 12);}\n}",
+  "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
+  "text-color:neutral-900@::placeholder": "/* layer: utilities */\n.text-color\\:neutral-900\\@\\:\\:placeholder::placeholder{color:var(--color-neutral-900);}",
+  "text-color:neutral-900@[&>:is(input,textarea)]@::placeholder": "/* layer: utilities */\n.text-color\\:neutral-900\\@\\[\\&\\>\\:is\\(input\\,textarea\\)\\]\\@\\:\\:placeholder>:is(input,textarea)::placeholder{color:var(--color-neutral-900);}",
+  "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
+  "w:12": "/* layer: utilities */\n.w\\:12{width:calc(var(--spacing) * 12);}",
+  "w:12@sm": "/* layer: utilities */\n@media (min-width: 768px){\n.w\\:12\\@sm{width:calc(var(--spacing) * 12);}\n}"
+}

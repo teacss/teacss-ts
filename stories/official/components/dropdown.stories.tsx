@@ -1,6 +1,8 @@
-import { Canvas, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { Canvas, specimenHandler, specimenRow, tone } from "@teacss/storybooks";
 import { type KeyboardEvent, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-dropdown.json";
 
 const PANEL = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500 max-inline-size:100% overflow-wrap:anywhere";
 const ROOT = "dropdown max-w:100% min-inline-size:0";
@@ -50,6 +52,16 @@ function closeDropdownOnEscape(event: KeyboardEvent<HTMLDetailsElement>) {
   details.open = false;
   details.querySelector("summary")?.focus();
 }
+
+specimenHandler(
+  closeDropdownOnEscape,
+  `(event) => {
+  if (event.key !== "Escape" || !event.currentTarget.open) return;
+  event.preventDefault();
+  event.currentTarget.open = false;
+  event.currentTarget.querySelector("summary")?.focus();
+}`,
+);
 
 function LiveDropdown() {
   return (
@@ -192,8 +204,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--dropdown", rows, ["dropdown-panel-dropdown-panel-popover", null, null, "dropdown-end-dropdown-top", "dropdown-content-max-h-8rem", "dropdown-panel", "dropdown-content-defaults-to-start-aligned-below-the-trigger"], learningRules, "dropdown"),
 });
 
 export const Dropdown = meta.story({ name: "dropdown" });

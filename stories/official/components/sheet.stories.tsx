@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useRef } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-sheet.json";
 
 const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 shadow:$shadow-xl bg-color:neutral-950/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100% overflow-wrap:anywhere";
@@ -78,8 +80,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--sheet", rows, [null, null, null, null, null, null], learningRules, "sheet"),
 });
 
 export const Sheet = meta.story({ name: "sheet" });

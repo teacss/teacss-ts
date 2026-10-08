@@ -1,0 +1,18 @@
+{
+  "border-color:neutral-900": "/* layer: utilities */\n.border-color\\:neutral-900{border-color:var(--color-neutral-900);}",
+  "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
+  "center-flex-inline": "/* layer: shortcuts */\n.center-flex-inline{display:inline-flex;justify-content:center;align-items:center;}",
+  "flex-wrap:wrap": "/* layer: utilities */\n.flex-wrap\\:wrap{flex-wrap:wrap;}",
+  "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
+  "min-h:8": "/* layer: utilities */\n.min-h\\:8{min-height:calc(var(--spacing) * 8);}",
+  "p-x:3": "/* layer: utilities */\n.p-x\\:3{padding-left:calc(var(--spacing) * 3);padding-right:calc(var(--spacing) * 3);}",
+  "rd:$radius-4x": "/* layer: utilities */\n.rd\\:\\$radius-4x{border-radius:var(--radius-4x);}",
+  "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
+  "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
+  "transition-all": "/* layer: shortcuts */\n.transition-all{transition-property:all;transition-duration:150ms;transition-timing-function:ease;}\n@media (prefers-reduced-motion: reduce){\n.transition-all{transition:none;}\n}",
+  "transition-colors": "/* layer: shortcuts */\n.transition-colors{transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;transition-duration:150ms;transition-timing-function:ease;}\n@media (prefers-reduced-motion: reduce){\n.transition-colors{transition:none;}\n}",
+  "transition-none": "/* layer: shortcuts */\n.transition-none{transition-property:none;transition-duration:150ms;transition-timing-function:ease;}",
+  "transition-opacity": "/* layer: shortcuts */\n.transition-opacity{transition-property:opacity;transition-duration:150ms;transition-timing-function:ease;}\n@media (prefers-reduced-motion: reduce){\n.transition-opacity{transition:none;}\n}",
+  "transition-shadow": "/* layer: shortcuts */\n.transition-shadow{transition-property:box-shadow;transition-duration:150ms;transition-timing-function:ease;}\n@media (prefers-reduced-motion: reduce){\n.transition-shadow{transition:none;}\n}",
+  "transition-transform": "/* layer: shortcuts */\n.transition-transform{transition-property:transform, translate, scale, rotate;transition-duration:150ms;transition-timing-function:ease;}\n@media (prefers-reduced-motion: reduce){\n.transition-transform{transition:none;}\n}"
+}

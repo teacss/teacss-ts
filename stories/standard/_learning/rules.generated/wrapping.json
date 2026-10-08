@@ -1,0 +1,22 @@
+{
+  "shape-outside:none": "/* layer: utilities */\n.shape-outside\\:none{shape-outside:none;}",
+  "shape-outside:padding-box": "/* layer: utilities */\n.shape-outside\\:padding-box{shape-outside:padding-box;}",
+  "shape-outside:[url(mask.png)]": "/* layer: utilities */\n.shape-outside\\:\\[url\\(mask\\.png\\)\\]{shape-outside:url(mask.png);}",
+  "shape-inside:auto": "/* layer: utilities */\n.shape-inside\\:auto{shape-inside:auto;}",
+  "shape-inside:padding-box": "/* layer: utilities */\n.shape-inside\\:padding-box{shape-inside:padding-box;}",
+  "shape-inside:[url(mask.png)]": "/* layer: utilities */\n.shape-inside\\:\\[url\\(mask\\.png\\)\\]{shape-inside:url(mask.png);}",
+  "shape-margin:8": "/* layer: utilities */\n.shape-margin\\:8{shape-margin:2rem;}",
+  "shape-margin:10%": "/* layer: utilities */\n.shape-margin\\:10\\%{shape-margin:10%;}",
+  "shape-margin:[2px]": "/* layer: utilities */\n.shape-margin\\:\\[2px\\]{shape-margin:2px;}",
+  "shape-image-threshold:0": "/* layer: utilities */\n.shape-image-threshold\\:0{shape-image-threshold:0;}",
+  "shape-image-threshold:1": "/* layer: utilities */\n.shape-image-threshold\\:1{shape-image-threshold:1;}",
+  "shape-image-threshold:50%": "/* layer: utilities */\n.shape-image-threshold\\:50\\%{shape-image-threshold:50%;}",
+  "border-boundary:none": "/* layer: utilities */\n.border-boundary\\:none{border-boundary:none;}",
+  "border-boundary:parent": "/* layer: utilities */\n.border-boundary\\:parent{border-boundary:parent;}",
+  "border-boundary:display": "/* layer: utilities */\n.border-boundary\\:display{border-boundary:display;}",
+  "wrap-flow:auto": "/* layer: utilities */\n.wrap-flow\\:auto{wrap-flow:auto;}",
+  "wrap-flow:minimum": "/* layer: utilities */\n.wrap-flow\\:minimum{wrap-flow:minimum;}",
+  "wrap-flow:[both]": "/* layer: utilities */\n.wrap-flow\\:\\[both\\]{wrap-flow:both;}",
+  "wrap-through:wrap": "/* layer: utilities */\n.wrap-through\\:wrap{wrap-through:wrap;}",
+  "wrap-through:none": "/* layer: utilities */\n.wrap-through\\:none{wrap-through:none;}"
+}

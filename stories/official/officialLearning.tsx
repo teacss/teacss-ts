@@ -1,0 +1,75 @@
+import { type LearningArgs, type LearningDefinition, LearningSession, LearningWorkbench, learningStoryParameters, useLearning } from "@teacss/storybooks/learning";
+import { isValidElement, type ReactNode } from "react";
+import { Specimen, type SpecimenProps } from "../../packages-integrations/storybooks/src/Specimen";
+import { specimenCode } from "../../packages-integrations/storybooks/src/specimen-code";
+import { VariantGrid, type VariantGridRow } from "../../packages-integrations/storybooks/src/VariantGrid";
+
+export function officialSpecimen(node: ReactNode): SpecimenProps | undefined {
+  if (!isValidElement<{ children?: ReactNode }>(node)) return;
+  if (node.type === Specimen) return node.props as SpecimenProps;
+  const children = Array.isArray(node.props.children) ? node.props.children : [node.props.children];
+  return children.map(officialSpecimen).find(Boolean);
+}
+
+export function officialTokens(node: ReactNode): string[] {
+  if (Array.isArray(node)) return node.flatMap(officialTokens);
+  if (!isValidElement<{ className?: string; children?: ReactNode }>(node)) return [];
+  return [...(typeof node.props.className === "string" ? node.props.className.split(/\s+/u).filter(Boolean) : []), ...officialTokens(node.props.children)];
+}
+
+/** A private React component name is not a consumer example. Keep it in the gallery. */
+export function portableOfficialCode(code: string | undefined): string | undefined {
+  if (!code) return;
+  if (/\bon[A-Z]\w*=\{[\w$.]+\}/u.test(code)) return;
+  const componentNames = [...code.matchAll(/<([A-Z][\w]*)\b/gu)].map((match) => match[1]);
+  if (componentNames.some((name) => !name.endsWith("Icon"))) return;
+  const icons = [...new Set(componentNames)];
+  return icons.length ? `import { ${icons.join(", ")} } from "lucide-react";\n\n${code}` : code;
+}
+
+function OfficialContent({ rows, keys, title }: { rows: VariantGridRow[]; keys: readonly (string | null)[]; title: string }) {
+  const session = useLearning();
+  let index = 0;
+  const displayed = rows.map((row) => ({
+    ...row,
+    specimens: row.specimens.map((specimen) => {
+      const key = keys[index++];
+      return session && key === session.args.scene ? (
+        <p key={key} className="m:0 font-size:[14px] text-color:neutral-900">
+          <a href="#learning-example" className="decoration-line:underline">
+            This example is shown in Try it above.
+          </a>
+        </p>
+      ) : (
+        specimen
+      );
+    }),
+  }));
+  return <VariantGrid rows={displayed} title={title} workbench={session ? <LearningWorkbench /> : undefined} />;
+}
+
+/** Explicit scene keys live in each story; rows and React nodes never become Args. */
+export function officialStory(id: string, rows: VariantGridRow[], keys: readonly (string | null)[], rules: Record<string, string>, title: string) {
+  const specimens = rows.flatMap((row) => row.specimens);
+  if (specimens.length !== keys.length) throw new Error(`Official scene manifest is stale: ${id}`);
+  const scenes: LearningDefinition["scenes"] = {};
+  specimens.forEach((node, index) => {
+    const key = keys[index];
+    if (key === null) return;
+    const specimen = officialSpecimen(node);
+    const code = specimen?.code ? portableOfficialCode(specimenCode(specimen.children, { preserveLayout: true })) : undefined;
+    if (!specimen || !code || !key || scenes[key]) throw new Error(`Invalid Official scene ${id}/${key}`);
+    scenes[key] = { label: key.replaceAll("-", " "), note: specimen.caption ?? title, defaults: {}, render: () => specimen.children, tokens: () => [...new Set(officialTokens(specimen.children))], code: () => code };
+  });
+  const defaultScene = Object.keys(scenes)[0];
+  if (!defaultScene) return { parameters: { teacssLearning: { controls: false, code: false, interactions: false }, controls: { disable: true }, docs: { codePanel: false } }, render: () => <VariantGrid rows={rows} title={title} /> };
+  const definition: LearningDefinition = { id, defaultScene, scenes, rules };
+  return {
+    ...learningStoryParameters(definition),
+    render: (args: LearningArgs) => (
+      <LearningSession definition={definition} args={args}>
+        <OfficialContent rows={rows} keys={keys} title={title} />
+      </LearningSession>
+    ),
+  };
+}

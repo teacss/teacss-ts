@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { CheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-badge.json";
 
 const SOFT = "bg-color:success-900/16 text-color:neutral-950 border-color:transparent";
 const rows = [
@@ -73,8 +75,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--badge", rows, ["badge", "badge-link", "the-svg-slot-is-inlined-at-badge-scale", "badge-defaults-to-a-3x-radius-ordinary-utilities-can-choose-a-smaller-radius-or", "flex-shrink-0-white-space-nowrap", "in-a-squeezed-row"], learningRules, "badge"),
 });
 
 export const Badge = meta.story({ name: "badge" });

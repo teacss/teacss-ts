@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { EllipsisIcon, UserIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-list.json";
 
 const SURFACE = "border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950";
 const MEDIA_TONE = "bg-color:neutral-150 text-color:neutral-900 border-color:neutral-500";
@@ -65,8 +67,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--list", rows, ["list-list-row-list-media-list-content-list-title-list-description", "list-col-wrap"], learningRules, "list"),
 });
 
 export const List = meta.story({ name: "list" });

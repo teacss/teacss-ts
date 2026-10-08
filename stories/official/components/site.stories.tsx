@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-site.json";
 
 const LINES = "border-color:neutral-500 border-color:neutral-500@::before border-color:neutral-500@::after";
 const SURFACE = "bg-color:neutral-100 text-color:neutral-950";
@@ -123,8 +125,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--site", rows, ["site-site-main-site-section-site-content", "site-content-width-site-gutter", "site-intro-site-rule"], learningRules, "site"),
 });
 
 export const Site = meta.story({ name: "site" });

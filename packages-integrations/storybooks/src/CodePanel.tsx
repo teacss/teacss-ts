@@ -72,6 +72,9 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
   const listing = useId();
   const body = useRef<HTMLElement>(null);
   const settle = useRef<number>(undefined);
+  const copyRequest = useRef(0);
+  const currentCode = useRef(code);
+  currentCode.current = code;
 
   const lines = code.split("\n");
   const fits = fitsTeaser(code);
@@ -79,10 +82,32 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
 
   // Animate to content height instead of spending the transition on empty space.
   useLayoutEffect(() => {
-    setFull(code.length === 0 ? 0 : (body.current?.scrollHeight ?? 0));
+    const listing = body.current;
+    const content = listing?.firstElementChild;
+    const measure = () => setFull(code.length === 0 ? 0 : (listing?.scrollHeight ?? 0));
+    measure();
+    if (!content) return;
+    // Generated styles and fonts can arrive after the first layout measurement.
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    });
+    observer.observe(content);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [code]);
 
-  useEffect(() => () => window.clearTimeout(settle.current), []);
+  useEffect(() => {
+    copyRequest.current++;
+    setCopied(null);
+    return () => {
+      copyRequest.current++;
+      window.clearTimeout(settle.current);
+    };
+  }, [code]);
 
   return (
     <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark">
@@ -91,7 +116,10 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
         <button
           className={`min-w:[4.5rem] ${CONTROL}`}
           onClick={() => {
+            const request = ++copyRequest.current;
+            setCopied(null);
             void copy(code).then((succeeded) => {
+              if (request !== copyRequest.current || code !== currentCode.current) return;
               setCopied(succeeded ? "copied" : "failed");
               window.clearTimeout(settle.current);
               // Keep failures visible because they contain recovery instructions.

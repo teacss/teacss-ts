@@ -1,6 +1,8 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { blockActivation, specimenRow, tone } from "@teacss/storybooks";
 import { SettingsIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-btn.json";
 
 const rows = [
   specimenRow("btn", [
@@ -86,8 +88,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--btn", rows, ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale"], learningRules, "btn"),
 });
 
 export const Btn = meta.story({ name: "btn" });

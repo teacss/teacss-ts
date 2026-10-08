@@ -5,7 +5,7 @@ const supportStatusClassName =
   "d:inline-flex align-items:center w:max min-h:[22px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] font-family:sans font-size:[11px] font-style:normal font-variant-caps:normal font-weight:7x line-height:[1] letter-spacing:[0.01em] text-color:neutral-950";
 
 function cssSupportResult(property: string, value: string): "supported" | "unsupported" | "unknown" {
-  if (typeof CSS === "undefined") return "unknown";
+  if (typeof CSS === "undefined" || typeof CSS.supports !== "function") return "unknown";
   return CSS.supports(property, value) ? "supported" : "unsupported";
 }
 

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useId } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-meter.json";
 
 function MeterDemo() {
   const labelId = useId();
@@ -32,8 +34,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--meter", rows, [null], learningRules, "meter"),
 });
 
 export const Meter = meta.story({ name: "meter" });

@@ -10,6 +10,7 @@ package follows the workspace version but is not published.
 | `@teacss/storybooks`                   | Shortcut specimen presentation.                        |
 | `@teacss/storybooks/site`              | Shared page frame, section links and reading navigation. |
 | `@teacss/storybooks/standard/<module>` | Standard, concepts, and article guides and references. |
+| `@teacss/storybooks/learning`          | Pure learning state, activity, copy and consumer code. |
 | `@teacss/storybooks/testing`           | Shared server rendering for story tests.               |
 
 ## Main helpers
@@ -20,9 +21,8 @@ package follows the workspace version but is not published.
   snippets.
 - `tone` contains shared numbered role color utilities.
 - `DemoCanvas` and the guide components build Standard and concepts pages.
-- Standard property pages put generated overview information after the learning
-  goal, share one explanation/sample layout, and keep complete token references
-  lazy. Large references provide labelled search, counts, and grouped value guidance.
+- Standard property pages start with a finite learning activity and current usage/CSS,
+  followed by original examples and overview; complete token references remain lazy. Large references provide labelled search, counts, and grouped value guidance.
 - `SiteFrame` supplies page spacing, breadcrumbs and a desktop outline from
   explicit `data-doc-heading` markers. `StoryLink` uses a decorator-provided
   Storybook navigation callback and retains an ordinary anchor fallback.
@@ -31,3 +31,11 @@ package follows the workspace version but is not published.
 Story files use explicit Standard subpaths to keep ownership visible and avoid
 circular barrel initialization. See
 [Story presentation](../../docs/guides/maintaining.md#story-presentation).
+
+
+`LearningSession` renders without Storybook hooks for SSR. The preview bridge owns
+Args synchronization, normalizes finite options and guards old asynchronous replies.
+`LearningWorkbench` reads the same definition for controls, preview and code;
+use patch/functional updates rather than spreading stale Args. `specimenHandler`
+registers a complete consumer expression for private example event handlers.
+Official manifests retain stable scene keys and keep React rows outside Args.

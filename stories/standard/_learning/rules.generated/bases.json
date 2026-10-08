@@ -1,0 +1,8 @@
+{
+  "$gap:1rem": "/* layer: utilities */\n.\\$gap\\:1rem{--gap:1rem;}",
+  "$brand:$color-primary-900": "/* layer: utilities */\n.\\$brand\\:\\$color-primary-900{--brand:var(--color-primary-900);}",
+  "$x:$gap": "/* layer: utilities */\n.\\$x\\:\\$gap{--x:var(--gap);}",
+  "m:$gap": "/* layer: utilities */\n.m\\:\\$gap{margin:var(--gap);}",
+  "p:$gap": "/* layer: utilities */\n.p\\:\\$gap{padding:var(--gap);}",
+  "w:$gap": "/* layer: utilities */\n.w\\:\\$gap{width:var(--gap);}"
+}

@@ -1,7 +1,9 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { blockActivation, specimenRow, tone } from "@teacss/storybooks";
 import { HouseIcon, InboxIcon, SettingsIcon } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-dock.json";
 
 /** Reparents the fixed dock into a specimen frame. */
 const FLATTENED = "pos:static w:[24rem] max-w:100% border-width:1 rd:6x";
@@ -105,8 +107,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--dock", rows, [null, "dock-item-dock-label", "dock-label", "disabled-aria-disabled"], learningRules, "dock"),
 });
 
 export const Dock = meta.story({ name: "dock" });

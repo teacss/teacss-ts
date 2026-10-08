@@ -1,6 +1,9 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenHandler, specimenRow, tone } from "@teacss/storybooks";
 import { TrendingUpIcon } from "lucide-react";
+import type { FocusEvent } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-stat.json";
 
 const BAR = "d:block h:1 rd:$radius-2x bg-color:neutral-500";
 const rows = [
@@ -59,10 +62,18 @@ const rows = [
             <dt className={`stat-title m:0 ${tone.muted}`}>Account balance</dt>
             <dd className="stat-value m:0">$89,400</dd>
             <dd className="stat-actions m:0">
-              <button className="btn p-x:2@!sm bg-color:primary-900 text-color:primary-100 border-color:transparent" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
+              <button
+                className="btn p-x:2@!sm bg-color:primary-900 text-color:primary-100 border-color:transparent"
+                onFocus={specimenHandler((event: FocusEvent<HTMLButtonElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }), '(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })')}
+                type="button"
+              >
                 Add funds
               </button>
-              <button className="btn p-x:2@!sm border-color:neutral-500" onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} type="button">
+              <button
+                className="btn p-x:2@!sm border-color:neutral-500"
+                onFocus={specimenHandler((event: FocusEvent<HTMLButtonElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }), '(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })')}
+                type="button"
+              >
                 Withdraw
               </button>
             </dd>
@@ -145,8 +156,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--stat", rows, ["stat-group-stat-stat-title-stat-value-stat-description", "stat-description", "stat-figure", "stat-actions", "stat-group-stat-group-vertical", "stat-group-horizontal", "stat-figure-2"], learningRules, "stat"),
 });
 
 export const Stat = meta.story({ name: "stat" });

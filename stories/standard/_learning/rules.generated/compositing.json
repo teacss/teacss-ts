@@ -1,0 +1,13 @@
+{
+  "opacity:0": "/* layer: utilities */\n.opacity\\:0{opacity:0%;}",
+  "opacity:50": "/* layer: utilities */\n.opacity\\:50{opacity:50%;}",
+  "opacity:100": "/* layer: utilities */\n.opacity\\:100{opacity:100%;}",
+  "mix-blend-mode:normal": "/* layer: utilities */\n.mix-blend-mode\\:normal{mix-blend-mode:normal;}",
+  "mix-blend-mode:hard-light": "/* layer: utilities */\n.mix-blend-mode\\:hard-light{mix-blend-mode:hard-light;}",
+  "mix-blend-mode:plus-lighter": "/* layer: utilities */\n.mix-blend-mode\\:plus-lighter{mix-blend-mode:plus-lighter;}",
+  "bg-blend-mode:normal": "/* layer: utilities */\n.bg-blend-mode\\:normal{background-blend-mode:normal;}",
+  "bg-blend-mode:hard-light": "/* layer: utilities */\n.bg-blend-mode\\:hard-light{background-blend-mode:hard-light;}",
+  "bg-blend-mode:plus-lighter": "/* layer: utilities */\n.bg-blend-mode\\:plus-lighter{background-blend-mode:plus-lighter;}",
+  "isolation:auto": "/* layer: utilities */\n.isolation\\:auto{isolation:auto;}",
+  "isolation:isolate": "/* layer: utilities */\n.isolation\\:isolate{isolation:isolate;}"
+}

@@ -20,6 +20,13 @@ const EMPTY_ELEMENT = /^<[A-Za-z][\w.]*\s*\/>$/u;
 const PRIVATE_COMPONENT = /^<[A-Z][\w.]*(?:\s[^>]*)?\s*\/>$/u;
 
 const canvasComponents = new WeakSet<object>();
+const handlerSources = new WeakMap<object, string>();
+
+/** Register a complete consumer expression for a specimen's event handler. */
+export function specimenHandler<Handler extends (...args: never[]) => unknown>(handler: Handler, source: string): Handler {
+  handlerSources.set(handler, source);
+  return handler;
+}
 
 const FALSE_NATIVE_PROPS = new Set(["checked", "defaultChecked", "disabled", "hidden", "multiple", "readOnly", "required"]);
 
@@ -88,7 +95,7 @@ function attribute(name: string, value: unknown): string | null {
   if (typeof value === "string") return `${name}="${value}"`;
   if (typeof value === "number") return `${name}={${Number.isInteger(value) ? value : Number(value.toPrecision(4))}}`;
   if (value === blockActivation) return `${name}={(event) => event.preventDefault()}`;
-  if (typeof value === "function") return `${name}={${(value as { name?: string }).name || "() => {}"}}`;
+  if (typeof value === "function") return `${name}={${handlerSources.get(value) ?? ((value as { name?: string }).name || "() => {}")}}`;
   if (isElement(value)) return `${name}={${render(value, 0).join(" ").trim()}}`;
 
   try {
@@ -98,7 +105,7 @@ function attribute(name: string, value: unknown): string | null {
   }
 }
 
-function render(node: ReactNode, depth: number): string[] {
+function render(node: ReactNode, depth: number, preserveLayout = false): string[] {
   const pad = "  ".repeat(depth);
 
   if (node === null || node === undefined || typeof node === "boolean") return [];
@@ -111,17 +118,17 @@ function render(node: ReactNode, depth: number): string[] {
       .map((line) => pad + line);
   }
 
-  if (Array.isArray(node)) return node.flatMap((child) => render(child as ReactNode, depth));
+  if (Array.isArray(node)) return node.flatMap((child) => render(child as ReactNode, depth, preserveLayout));
 
   if (!isElement(node)) return [];
-  if (node.type === Fragment) return render(node.props.children, depth);
-  if (isCanvasComponent(node.type)) return render(node.props.children, depth);
-  if (isCanvas(node, depth)) return render(node.props.children, depth);
+  if (node.type === Fragment) return render(node.props.children, depth, preserveLayout);
+  if (isCanvasComponent(node.type)) return render(node.props.children, depth, preserveLayout);
+  if (!preserveLayout && isCanvas(node, depth)) return render(node.props.children, depth, preserveLayout);
 
   const tag = displayName(node.type);
   const attributes = Object.entries(node.props).flatMap(([name, value]) => attribute(name, value) ?? []);
   const open = attributes.length > 0 ? `<${tag} ${attributes.join(" ")}` : `<${tag}`;
-  const inner = render(node.props.children, depth + 1);
+  const inner = render(node.props.children, depth + 1, preserveLayout);
 
   if (inner.length === 0) return [`${pad}${open} />`];
 
@@ -142,7 +149,7 @@ export function isBareSnippet(code: string | undefined): boolean {
 }
 
 /** The JSX for one specimen, or `undefined` when it has no serializable content. */
-export function specimenCode(node: ReactNode): string | undefined {
-  const lines = render(node, 0);
+export function specimenCode(node: ReactNode, { preserveLayout = false }: { preserveLayout?: boolean } = {}): string | undefined {
+  const lines = render(node, 0, preserveLayout);
   return lines.length > 0 ? lines.join("\n") : undefined;
 }

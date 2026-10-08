@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-avatar.json";
 
 const INITIALS = "bg-color:neutral-150 text-color:neutral-950 text-dense";
 /** The ring in a group is a border WIDTH; its colour is the page behind it. */
@@ -174,8 +176,13 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-components--avatar",
+    rows,
+    ["avatar-image-avatar-fallback", "avatar-avatar-fallback", "overflow-hidden-rd-50-plus-object-fit-cover-on-the-img", "avatar-image-and-avatar-fallback-follow-the-root-default-round-rd-0-square-and-r", "avatar-group", "avatar-group-avatar-group-ring", "avatar-group-ring-rtl", "flex-shrink-0"],
+    learningRules,
+    "avatar",
+  ),
 });
 
 export const Avatar = meta.story({ name: "avatar" });

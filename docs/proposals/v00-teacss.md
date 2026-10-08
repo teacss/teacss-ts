@@ -449,8 +449,13 @@ Run `bun run docs:build` for Storybook output and use the
 [maintaining guide](../guides/maintaining.md#verification) for focused browser checks
 and release procedures.
 
-Standard Storybook pages lead with a property learning goal and vocabulary
-overview, followed by open core examples and a collapsed, lazy token reference.
+Standard Storybook pages lead with a property learning goal, a finite Args-driven
+activity and synchronized usage/generated CSS, followed by preserved examples,
+vocabulary overview and a collapsed, lazy token reference. The existing navigation
+leaf and URL remain stable. Native Controls/Code, reset and share operate within
+the page; root order and sidebar preferences stay native.
 Examples share a responsive explanation/sample layout. References retain the
 complete generated vocabulary, label value groups with counts, and offer search
-for large groups. Filtering keeps token tooltip IDs stable.
+for large groups. Filtering keeps token tooltip IDs and selected details stable. Explicit mappings
+can apply a reference token to the activity. Icons load actual generated CSS for
+the selected icon from bounded local assets, with loading/error/retry feedback.

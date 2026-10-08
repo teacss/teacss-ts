@@ -1,0 +1,7090 @@
+{
+  "bases": {
+    "variable": [
+      {
+        "key": "token-41bd8daa1b",
+        "token": "$gap:1rem"
+      },
+      {
+        "key": "token-0db2848901",
+        "token": "$brand:$color-primary-900"
+      },
+      {
+        "key": "token-b034e59639",
+        "token": "$x:$gap"
+      },
+      {
+        "key": "token-c06d299328",
+        "token": "m:$gap"
+      },
+      {
+        "key": "token-17acfce612",
+        "token": "p:$gap"
+      },
+      {
+        "key": "token-852203489d",
+        "token": "w:$gap"
+      }
+    ]
+  },
+  "spacing": {
+    "padding": [
+      {
+        "key": "token-098a1e1cf9",
+        "token": "p:1x"
+      },
+      {
+        "key": "token-c922bd3406",
+        "token": "p:9x"
+      },
+      {
+        "key": "token-3ec8ad956e",
+        "token": "p:[calc(1rem_+_2px)]"
+      },
+      {
+        "key": "token-97f6df71f7",
+        "token": "p-x:1x"
+      },
+      {
+        "key": "token-c3aba9b3a5",
+        "token": "p-x:7x"
+      },
+      {
+        "key": "token-29d0674f86",
+        "token": "p-x:[2px]"
+      },
+      {
+        "key": "token-704dfca1ea",
+        "token": "p-y:1x"
+      },
+      {
+        "key": "token-968dd65ce0",
+        "token": "p-y:7x"
+      }
+    ],
+    "margin": [
+      {
+        "key": "token-755f8e2491",
+        "token": "m:1x"
+      },
+      {
+        "key": "token-8469bb89f8",
+        "token": "m:6x"
+      },
+      {
+        "key": "token-2f91efd057",
+        "token": "m:auto"
+      },
+      {
+        "key": "token-bf59188239",
+        "token": "m-x:1x"
+      },
+      {
+        "key": "token-419fcf69e9",
+        "token": "m-x:6x"
+      },
+      {
+        "key": "token-b2d8bf838e",
+        "token": "m-x:auto"
+      },
+      {
+        "key": "token-1714f35e08",
+        "token": "m-y:1x"
+      },
+      {
+        "key": "token-f17f51d112",
+        "token": "m-y:6x"
+      }
+    ],
+    "space": [
+      {
+        "key": "token-e8c81896a5",
+        "token": "space-x:1x"
+      },
+      {
+        "key": "token-25746d2d16",
+        "token": "space-x:5x"
+      },
+      {
+        "key": "token-1b86009d41",
+        "token": "space-x:9x"
+      },
+      {
+        "key": "token-50ddbe77ab",
+        "token": "space-y:1x"
+      },
+      {
+        "key": "token-bae1683a71",
+        "token": "space-y:5x"
+      },
+      {
+        "key": "token-e0b368267b",
+        "token": "space-y:9x"
+      },
+      {
+        "key": "token-8606a2e031",
+        "token": "space-inline:1x"
+      },
+      {
+        "key": "token-cac0316fdf",
+        "token": "space-inline:5x"
+      }
+    ],
+    "inset": [
+      {
+        "key": "token-7a00509f35",
+        "token": "i:auto"
+      },
+      {
+        "key": "token-a547ed7637",
+        "token": "i:9x"
+      },
+      {
+        "key": "token-7639c28638",
+        "token": "i:-9x"
+      },
+      {
+        "key": "token-acd1c709e8",
+        "token": "i-x:auto"
+      },
+      {
+        "key": "token-1e54b07377",
+        "token": "i-x:9x"
+      },
+      {
+        "key": "token-9da2ee1c7d",
+        "token": "i-x:-9x"
+      },
+      {
+        "key": "token-24410a82f4",
+        "token": "i-y:auto"
+      },
+      {
+        "key": "token-7ba3fb7014",
+        "token": "i-y:9x"
+      }
+    ]
+  },
+  "sizing": {
+    "width": [
+      {
+        "key": "token-c44b610dca",
+        "token": "w:auto"
+      },
+      {
+        "key": "token-7f26da2322",
+        "token": "w:screen"
+      },
+      {
+        "key": "token-78801ef74c",
+        "token": "w:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-3316998c05",
+        "token": "min-w:auto"
+      },
+      {
+        "key": "token-24cddfe4ab",
+        "token": "min-w:screen"
+      },
+      {
+        "key": "token-1fa98e61c3",
+        "token": "min-w:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-66a967abe2",
+        "token": "max-w:1c"
+      },
+      {
+        "key": "token-786ac9498d",
+        "token": "max-w:dvw"
+      }
+    ],
+    "height": [
+      {
+        "key": "token-611c40282c",
+        "token": "h:auto"
+      },
+      {
+        "key": "token-61ff6ec817",
+        "token": "h:screen"
+      },
+      {
+        "key": "token-7d0d99df2f",
+        "token": "h:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-810c300291",
+        "token": "min-h:auto"
+      },
+      {
+        "key": "token-90a0fe1a6a",
+        "token": "min-h:screen"
+      },
+      {
+        "key": "token-fa281b472d",
+        "token": "min-h:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-d31bf37533",
+        "token": "max-h:1c"
+      },
+      {
+        "key": "token-bc50006b1e",
+        "token": "max-h:dvw"
+      }
+    ],
+    "inline-size": [
+      {
+        "key": "token-c7da3b5ded",
+        "token": "inline-size:auto"
+      },
+      {
+        "key": "token-5a05d94a2a",
+        "token": "inline-size:screen"
+      },
+      {
+        "key": "token-c39fee2a03",
+        "token": "inline-size:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-5848099a13",
+        "token": "min-inline-size:auto"
+      },
+      {
+        "key": "token-5d10f8d0b0",
+        "token": "min-inline-size:screen"
+      },
+      {
+        "key": "token-8f15d2152d",
+        "token": "min-inline-size:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-46c0a467e4",
+        "token": "max-inline-size:1c"
+      },
+      {
+        "key": "token-91995654ad",
+        "token": "max-inline-size:dvw"
+      }
+    ],
+    "block-size": [
+      {
+        "key": "token-edc5205eb9",
+        "token": "block-size:auto"
+      },
+      {
+        "key": "token-b773e3b64e",
+        "token": "block-size:screen"
+      },
+      {
+        "key": "token-23395fe7c2",
+        "token": "block-size:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-8c0e352e40",
+        "token": "min-block-size:auto"
+      },
+      {
+        "key": "token-412e8016c9",
+        "token": "min-block-size:screen"
+      },
+      {
+        "key": "token-a3f4ed4c0d",
+        "token": "min-block-size:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-e28ee88283",
+        "token": "max-block-size:1c"
+      },
+      {
+        "key": "token-9c54862839",
+        "token": "max-block-size:dvw"
+      }
+    ],
+    "dimensions": [
+      {
+        "key": "token-bde4ce5d46",
+        "token": "dimensions:auto"
+      },
+      {
+        "key": "token-757c312b18",
+        "token": "dimensions:screen"
+      },
+      {
+        "key": "token-e91139c656",
+        "token": "dimensions:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-1889f333cb",
+        "token": "min-dimensions:auto"
+      },
+      {
+        "key": "token-5bf22773ad",
+        "token": "min-dimensions:screen"
+      },
+      {
+        "key": "token-0db554d80f",
+        "token": "min-dimensions:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-a6952f5ebd",
+        "token": "max-dimensions:1c"
+      },
+      {
+        "key": "token-e25804b227",
+        "token": "max-dimensions:dvw"
+      }
+    ],
+    "size": [
+      {
+        "key": "token-f87a3b582d",
+        "token": "size:auto"
+      },
+      {
+        "key": "token-07658b96d8",
+        "token": "size:screen"
+      },
+      {
+        "key": "token-ca220c1ce3",
+        "token": "size:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-79f3615c59",
+        "token": "min-size:auto"
+      },
+      {
+        "key": "token-acb18939ba",
+        "token": "min-size:screen"
+      },
+      {
+        "key": "token-459aabd5ed",
+        "token": "min-size:[calc(100%_-_2rem)]"
+      },
+      {
+        "key": "token-c689e9ae43",
+        "token": "max-size:1c"
+      },
+      {
+        "key": "token-ca2040652a",
+        "token": "max-size:dvw"
+      }
+    ]
+  },
+  "layouts": {
+    "display": [
+      {
+        "key": "token-7febd0835c",
+        "token": "d:block"
+      },
+      {
+        "key": "token-afd0885c0d",
+        "token": "d:table-row"
+      },
+      {
+        "key": "token-1e80f2d0ac",
+        "token": "d:[inline_flow-root]"
+      }
+    ],
+    "visibility": [
+      {
+        "key": "token-55d064a733",
+        "token": "vis:visible"
+      },
+      {
+        "key": "token-950b8193e5",
+        "token": "vis:hidden"
+      },
+      {
+        "key": "token-23d1e76793",
+        "token": "vis:collapse"
+      }
+    ],
+    "position": [
+      {
+        "key": "token-4f86ef84c8",
+        "token": "pos:static"
+      },
+      {
+        "key": "token-62001660cc",
+        "token": "pos:absolute"
+      },
+      {
+        "key": "token-0d8348e37c",
+        "token": "pos:sticky"
+      }
+    ],
+    "box-sizing": [
+      {
+        "key": "token-8d574ebea2",
+        "token": "box-sizing:border-box"
+      },
+      {
+        "key": "token-d33c4c49c1",
+        "token": "box-sizing:content-box"
+      }
+    ],
+    "float": [
+      {
+        "key": "token-7be6749fc3",
+        "token": "float:left"
+      },
+      {
+        "key": "token-afe192ae02",
+        "token": "float:inline-start"
+      },
+      {
+        "key": "token-eb60f132ed",
+        "token": "float:none"
+      }
+    ],
+    "clear": [
+      {
+        "key": "token-e72eaac0a8",
+        "token": "clear:left"
+      },
+      {
+        "key": "token-ba41cdbc32",
+        "token": "clear:inline-start"
+      },
+      {
+        "key": "token-828a6d0714",
+        "token": "clear:none"
+      }
+    ],
+    "z-index": [
+      {
+        "key": "token-209962bada",
+        "token": "z-index:auto"
+      },
+      {
+        "key": "token-c4781da042",
+        "token": "z-index:-1"
+      },
+      {
+        "key": "token-62f3c95c90",
+        "token": "z-index:[5]"
+      }
+    ],
+    "anchor-name": [
+      {
+        "key": "token-7c74fac0cc",
+        "token": "anchor-name:none"
+      },
+      {
+        "key": "token-c260e611f7",
+        "token": "anchor-name:--tooltip"
+      },
+      {
+        "key": "token-c1ac19ae2e",
+        "token": "anchor-name:[--anchor,_--tooltip]"
+      }
+    ],
+    "anchor-scope": [
+      {
+        "key": "token-17d8f29585",
+        "token": "anchor-scope:none"
+      },
+      {
+        "key": "token-5c7b2b2ed3",
+        "token": "anchor-scope:--anchor"
+      },
+      {
+        "key": "token-41b7ee1bac",
+        "token": "anchor-scope:[--anchor,_--tooltip]"
+      }
+    ],
+    "position-anchor": [
+      {
+        "key": "token-50e31b6097",
+        "token": "position-anchor:normal"
+      },
+      {
+        "key": "token-fe0e24f71e",
+        "token": "position-anchor:match-parent"
+      },
+      {
+        "key": "token-3ede6165c3",
+        "token": "position-anchor:--tooltip"
+      }
+    ],
+    "position-area": [
+      {
+        "key": "token-0b4db3d3af",
+        "token": "position-area:center"
+      },
+      {
+        "key": "token-3af20e53c8",
+        "token": "position-area:y-start"
+      },
+      {
+        "key": "token-74a7cbf4e9",
+        "token": "position-area:[bottom_right]"
+      }
+    ],
+    "position-visibility": [
+      {
+        "key": "token-a088fc0fcc",
+        "token": "position-vis:always"
+      },
+      {
+        "key": "token-d492e14f84",
+        "token": "position-vis:anchors-valid"
+      },
+      {
+        "key": "token-8840f66b65",
+        "token": "position-vis:[anchor-valid_no-overflow]"
+      }
+    ],
+    "position-try": [
+      {
+        "key": "token-02ca4becb4",
+        "token": "position-try:none"
+      },
+      {
+        "key": "token-e35683d8ae",
+        "token": "position-try:self-x-end"
+      },
+      {
+        "key": "token-d7a38e7bff",
+        "token": "position-try:[most-width_flip-inline,_--fallback]"
+      }
+    ]
+  },
+  "flexbox": {
+    "flex": [
+      {
+        "key": "token-83725d2c6e",
+        "token": "flex:1"
+      },
+      {
+        "key": "token-2100f0a5ea",
+        "token": "flex:auto"
+      },
+      {
+        "key": "token-1b287ac94c",
+        "token": "flex:[2_2_0%]"
+      }
+    ],
+    "flex-direction": [
+      {
+        "key": "token-d5b47d1451",
+        "token": "flex-direction:row"
+      },
+      {
+        "key": "token-0b9369172d",
+        "token": "flex-direction:column"
+      },
+      {
+        "key": "token-cdc1737d3b",
+        "token": "flex-direction:column-reverse"
+      }
+    ],
+    "flex-wrap": [
+      {
+        "key": "token-4d69a74d8b",
+        "token": "flex-wrap:wrap"
+      },
+      {
+        "key": "token-a2bbcca7fc",
+        "token": "flex-wrap:nowrap"
+      },
+      {
+        "key": "token-0f69363e0b",
+        "token": "flex-wrap:wrap-reverse"
+      }
+    ],
+    "flex-basis": [
+      {
+        "key": "token-c3dd7d4657",
+        "token": "flex-basis:auto"
+      },
+      {
+        "key": "token-28388c64e0",
+        "token": "flex-basis:8c"
+      },
+      {
+        "key": "token-e7492d57e3",
+        "token": "flex-basis:[10px]"
+      }
+    ],
+    "flex-grow": [
+      {
+        "key": "token-48957f6233",
+        "token": "flex-grow:0"
+      },
+      {
+        "key": "token-ea8948aa52",
+        "token": "flex-grow:2"
+      },
+      {
+        "key": "token-07700dfef1",
+        "token": "flex-grow:[--factor]"
+      }
+    ],
+    "flex-shrink": [
+      {
+        "key": "token-867764b6d2",
+        "token": "flex-shrink:0"
+      },
+      {
+        "key": "token-180a3563c5",
+        "token": "flex-shrink:2"
+      },
+      {
+        "key": "token-617d41b54c",
+        "token": "flex-shrink:[--factor]"
+      }
+    ],
+    "order": [
+      {
+        "key": "token-dc6aef4493",
+        "token": "order:first"
+      },
+      {
+        "key": "token-c8bd698742",
+        "token": "order:1"
+      },
+      {
+        "key": "token-35a77aebc2",
+        "token": "order:[3]"
+      }
+    ]
+  },
+  "grids": {
+    "grid-areas": [
+      {
+        "key": "token-f7625866c8",
+        "token": "grid-areas:none"
+      },
+      {
+        "key": "token-674c319323",
+        "token": "grid-areas:[quoted:a_a]"
+      }
+    ],
+    "grid-columns": [
+      {
+        "key": "token-7fefd9a977",
+        "token": "grid-columns:none"
+      },
+      {
+        "key": "token-ff50a80c9d",
+        "token": "grid-columns:4"
+      },
+      {
+        "key": "token-fc3ea9fea4",
+        "token": "grid-columns:[1fr_2fr]"
+      }
+    ],
+    "grid-rows": [
+      {
+        "key": "token-d126652e41",
+        "token": "grid-rows:none"
+      },
+      {
+        "key": "token-d8bae5dae1",
+        "token": "grid-rows:4"
+      },
+      {
+        "key": "token-385c4a530f",
+        "token": "grid-rows:[auto_1fr]"
+      }
+    ],
+    "grid-auto-flow": [
+      {
+        "key": "token-7ddc6b84ed",
+        "token": "grid-auto-flow:row"
+      },
+      {
+        "key": "token-dc41fab982",
+        "token": "grid-auto-flow:dense"
+      },
+      {
+        "key": "token-7d4b90de57",
+        "token": "grid-auto-flow:column-dense"
+      }
+    ],
+    "grid-auto-columns": [
+      {
+        "key": "token-d8e98eab06",
+        "token": "grid-auto-columns:auto"
+      },
+      {
+        "key": "token-947dbba06a",
+        "token": "grid-auto-columns:max"
+      },
+      {
+        "key": "token-c4fd10bd6c",
+        "token": "grid-auto-columns:[minmax(0,_1fr)]"
+      }
+    ],
+    "grid-auto-rows": [
+      {
+        "key": "token-d6089e0c8a",
+        "token": "grid-auto-rows:auto"
+      },
+      {
+        "key": "token-6e8b51212d",
+        "token": "grid-auto-rows:max"
+      },
+      {
+        "key": "token-3bfef000dd",
+        "token": "grid-auto-rows:[minmax(0,_1fr)]"
+      }
+    ],
+    "grid-area": [
+      {
+        "key": "token-f5361fa761",
+        "token": "grid-area:[1/1/2/3]"
+      },
+      {
+        "key": "token-f1ac9fc777",
+        "token": "grid-area:[a]"
+      },
+      {
+        "key": "token-8e5ba3da7a",
+        "token": "grid-area:auto"
+      }
+    ],
+    "grid-column": [
+      {
+        "key": "token-8aec2c8c15",
+        "token": "grid-column:[1/3]"
+      },
+      {
+        "key": "token-3dd9d8d5b5",
+        "token": "grid-column:[span_2/auto]"
+      },
+      {
+        "key": "token-60176ab3cc",
+        "token": "grid-column:auto"
+      }
+    ],
+    "grid-column-span": [
+      {
+        "key": "token-a74f429f38",
+        "token": "grid-column-span:1"
+      },
+      {
+        "key": "token-d09769eb10",
+        "token": "grid-column-span:2"
+      },
+      {
+        "key": "token-343c275e59",
+        "token": "grid-column-span:3"
+      }
+    ],
+    "grid-column-start": [
+      {
+        "key": "token-ed778840ac",
+        "token": "grid-column-start:1"
+      },
+      {
+        "key": "token-24c05ab845",
+        "token": "grid-column-start:-1"
+      },
+      {
+        "key": "token-c1e42b99d7",
+        "token": "grid-column-start:[span_2]"
+      }
+    ],
+    "grid-column-end": [
+      {
+        "key": "token-e035575c28",
+        "token": "grid-column-end:1"
+      },
+      {
+        "key": "token-d42692f1d0",
+        "token": "grid-column-end:-1"
+      },
+      {
+        "key": "token-68df70b6dd",
+        "token": "grid-column-end:[span_2]"
+      }
+    ],
+    "grid-row": [
+      {
+        "key": "token-51a018e1fd",
+        "token": "grid-row:[1/3]"
+      },
+      {
+        "key": "token-9e054952df",
+        "token": "grid-row:[span_2/auto]"
+      },
+      {
+        "key": "token-f196c2ca1c",
+        "token": "grid-row:auto"
+      }
+    ],
+    "grid-row-span": [
+      {
+        "key": "token-4574ccb290",
+        "token": "grid-row-span:1"
+      },
+      {
+        "key": "token-4a38fb123b",
+        "token": "grid-row-span:2"
+      },
+      {
+        "key": "token-1744e32994",
+        "token": "grid-row-span:3"
+      }
+    ],
+    "grid-row-start": [
+      {
+        "key": "token-73006c97dd",
+        "token": "grid-row-start:1"
+      },
+      {
+        "key": "token-2501a93269",
+        "token": "grid-row-start:-1"
+      },
+      {
+        "key": "token-37403c8989",
+        "token": "grid-row-start:[span_2]"
+      }
+    ],
+    "grid-row-end": [
+      {
+        "key": "token-5ccfcfca2a",
+        "token": "grid-row-end:1"
+      },
+      {
+        "key": "token-34c108570b",
+        "token": "grid-row-end:-1"
+      },
+      {
+        "key": "token-2b4e53af8a",
+        "token": "grid-row-end:[span_2]"
+      }
+    ]
+  },
+  "alignments": {
+    "justify-content": [
+      {
+        "key": "token-99b9ba53aa",
+        "token": "justify-content:center"
+      },
+      {
+        "key": "token-2bd3ca22b3",
+        "token": "justify-content:safe-end"
+      },
+      {
+        "key": "token-00ebcb5758",
+        "token": "justify-content:[safe_start]"
+      }
+    ],
+    "justify-items": [
+      {
+        "key": "token-7fe18f6172",
+        "token": "justify-items:center"
+      },
+      {
+        "key": "token-0223d930f6",
+        "token": "justify-items:safe-end"
+      },
+      {
+        "key": "token-9a94a7bfd8",
+        "token": "justify-items:[legacy_center]"
+      }
+    ],
+    "justify-self": [
+      {
+        "key": "token-0587fd1047",
+        "token": "justify-self:auto"
+      },
+      {
+        "key": "token-14eba37860",
+        "token": "justify-self:end"
+      },
+      {
+        "key": "token-1563cd5870",
+        "token": "justify-self:[self-start]"
+      }
+    ],
+    "align-content": [
+      {
+        "key": "token-8e65fa825a",
+        "token": "align-content:center"
+      },
+      {
+        "key": "token-31b26c0535",
+        "token": "align-content:space-between"
+      },
+      {
+        "key": "token-6760a8d53f",
+        "token": "align-content:[safe_center]"
+      }
+    ],
+    "align-items": [
+      {
+        "key": "token-4a0b636579",
+        "token": "align-items:center"
+      },
+      {
+        "key": "token-5d02d651d2",
+        "token": "align-items:flex-end"
+      },
+      {
+        "key": "token-d7274bedd3",
+        "token": "align-items:[unsafe_end]"
+      }
+    ],
+    "align-self": [
+      {
+        "key": "token-da91547a40",
+        "token": "align-self:auto"
+      },
+      {
+        "key": "token-6971378e54",
+        "token": "align-self:flex-end"
+      },
+      {
+        "key": "token-273872afbc",
+        "token": "align-self:[self-start]"
+      }
+    ],
+    "place-content": [
+      {
+        "key": "token-9d30f481b9",
+        "token": "place-content:center"
+      },
+      {
+        "key": "token-b0bf33448a",
+        "token": "place-content:space-between"
+      },
+      {
+        "key": "token-cdddf38bb5",
+        "token": "place-content:[center_space-between]"
+      }
+    ],
+    "place-items": [
+      {
+        "key": "token-2c519de4d5",
+        "token": "place-items:center"
+      },
+      {
+        "key": "token-1877571446",
+        "token": "place-items:safe-end"
+      },
+      {
+        "key": "token-18307440ea",
+        "token": "place-items:[normal_stretch]"
+      }
+    ],
+    "place-self": [
+      {
+        "key": "token-b05dce282c",
+        "token": "place-self:auto"
+      },
+      {
+        "key": "token-83d336e331",
+        "token": "place-self:end"
+      },
+      {
+        "key": "token-723c1ab3af",
+        "token": "place-self:[auto_center]"
+      }
+    ]
+  },
+  "gutters": {
+    "gap": [
+      {
+        "key": "token-2ad52ba821",
+        "token": "gap:0"
+      },
+      {
+        "key": "token-2a80fba85f",
+        "token": "gap:5x"
+      },
+      {
+        "key": "token-aa02f440dc",
+        "token": "gap:normal"
+      },
+      {
+        "key": "token-74b02cdba6",
+        "token": "gap-column:0"
+      },
+      {
+        "key": "token-e69c3b54a8",
+        "token": "gap-column:5x"
+      },
+      {
+        "key": "token-c71cc7aa1a",
+        "token": "gap-column:normal"
+      },
+      {
+        "key": "token-778d31f502",
+        "token": "gap-row:0"
+      },
+      {
+        "key": "token-042f36e22f",
+        "token": "gap-row:5x"
+      }
+    ],
+    "rule": [
+      {
+        "key": "token-06b3bfa798",
+        "token": "rule:[2px_solid_red]"
+      },
+      {
+        "key": "token-3a1b118997",
+        "token": "rule:[thin_dashed_currentColor]"
+      },
+      {
+        "key": "token-cfe4db5895",
+        "token": "rule:[repeat(2,_1px_solid_red,_3px_dotted_blue)]"
+      },
+      {
+        "key": "token-82edf55da8",
+        "token": "rule-column:[2px_solid_red]"
+      },
+      {
+        "key": "token-823649bc32",
+        "token": "rule-column:[thin_dashed_currentColor]"
+      },
+      {
+        "key": "token-3d5b33de8a",
+        "token": "rule-column:[repeat(2,_1px_solid_red,_3px_dotted_blue)]"
+      },
+      {
+        "key": "token-630cc66c08",
+        "token": "rule-row:[2px_solid_red]"
+      },
+      {
+        "key": "token-8eaf739719",
+        "token": "rule-row:[thin_dashed_currentColor]"
+      }
+    ],
+    "rule-break": [
+      {
+        "key": "token-a0a7a91bcd",
+        "token": "rule-break:normal"
+      },
+      {
+        "key": "token-57c540c6d0",
+        "token": "rule-break:none"
+      },
+      {
+        "key": "token-906de0fa98",
+        "token": "rule-break:intersection"
+      },
+      {
+        "key": "token-5dcd7b2894",
+        "token": "rule-column-break:normal"
+      },
+      {
+        "key": "token-d4e2ca5e5b",
+        "token": "rule-column-break:none"
+      },
+      {
+        "key": "token-87a9b2ac7d",
+        "token": "rule-column-break:intersection"
+      },
+      {
+        "key": "token-1b46577897",
+        "token": "rule-row-break:normal"
+      },
+      {
+        "key": "token-505e48f5b6",
+        "token": "rule-row-break:none"
+      }
+    ],
+    "rule-color": [
+      {
+        "key": "token-fbffc70169",
+        "token": "rule-color:ink-100"
+      },
+      {
+        "key": "token-bd0e62a13c",
+        "token": "rule-color:teal-900"
+      },
+      {
+        "key": "token-b752150236",
+        "token": "rule-color:[repeat(2,_red,_blue)]"
+      },
+      {
+        "key": "token-e4ba0372b2",
+        "token": "rule-column-color:ink-100"
+      },
+      {
+        "key": "token-7262cd8c55",
+        "token": "rule-column-color:teal-900"
+      },
+      {
+        "key": "token-bb20cae436",
+        "token": "rule-column-color:[repeat(2,_red,_blue)]"
+      },
+      {
+        "key": "token-fc3ec2997c",
+        "token": "rule-row-color:ink-100"
+      },
+      {
+        "key": "token-72eb989590",
+        "token": "rule-row-color:teal-900"
+      }
+    ],
+    "rule-inset": [
+      {
+        "key": "token-ebe6119e84",
+        "token": "rule-inset:0"
+      },
+      {
+        "key": "token-c75a9df190",
+        "token": "rule-inset:[10%]"
+      },
+      {
+        "key": "token-a8325630e2",
+        "token": "rule-inset:overlap-join"
+      },
+      {
+        "key": "token-35aae4af35",
+        "token": "rule-column-inset:0"
+      },
+      {
+        "key": "token-c78e074461",
+        "token": "rule-column-inset:[10%]"
+      },
+      {
+        "key": "token-525f00778c",
+        "token": "rule-column-inset:overlap-join"
+      },
+      {
+        "key": "token-fc387ee60a",
+        "token": "rule-row-inset:0"
+      },
+      {
+        "key": "token-94dea92d56",
+        "token": "rule-row-inset:[10%]"
+      }
+    ],
+    "rule-inset-cap": [
+      {
+        "key": "token-cfdba3c18d",
+        "token": "rule-inset-cap:0"
+      },
+      {
+        "key": "token-9ce70db3a4",
+        "token": "rule-inset-cap:[10%]"
+      },
+      {
+        "key": "token-fa0c5cb7f7",
+        "token": "rule-inset-cap:[2px_4px]"
+      },
+      {
+        "key": "token-8ff21af1ed",
+        "token": "rule-column-inset-cap:0"
+      },
+      {
+        "key": "token-09c5f4210a",
+        "token": "rule-column-inset-cap:[10%]"
+      },
+      {
+        "key": "token-3e932d930a",
+        "token": "rule-column-inset-cap:[2px_4px]"
+      },
+      {
+        "key": "token-00602fcdd9",
+        "token": "rule-row-inset-cap:0"
+      },
+      {
+        "key": "token-3ecc214972",
+        "token": "rule-row-inset-cap:[10%]"
+      }
+    ],
+    "rule-inset-junction": [
+      {
+        "key": "token-a049f575d4",
+        "token": "rule-inset-junction:0"
+      },
+      {
+        "key": "token-212278d299",
+        "token": "rule-inset-junction:[10%]"
+      },
+      {
+        "key": "token-c3ea64d880",
+        "token": "rule-inset-junction:[2px_4px]"
+      },
+      {
+        "key": "token-d07135b9ce",
+        "token": "rule-column-inset-junction:0"
+      },
+      {
+        "key": "token-39fa52bb94",
+        "token": "rule-column-inset-junction:[10%]"
+      },
+      {
+        "key": "token-8c3071a183",
+        "token": "rule-column-inset-junction:[2px_4px]"
+      },
+      {
+        "key": "token-fee8a64b21",
+        "token": "rule-row-inset-junction:0"
+      },
+      {
+        "key": "token-d8b0c94bd1",
+        "token": "rule-row-inset-junction:[10%]"
+      }
+    ],
+    "rule-inset-start": [
+      {
+        "key": "token-fd5236aa2c",
+        "token": "rule-inset-start:0"
+      },
+      {
+        "key": "token-e1f4c3d893",
+        "token": "rule-inset-start:[10%]"
+      },
+      {
+        "key": "token-a0ec494cfa",
+        "token": "rule-inset-start:overlap-join"
+      },
+      {
+        "key": "token-7b352dc655",
+        "token": "rule-column-inset-start:0"
+      },
+      {
+        "key": "token-bb4ee4b63b",
+        "token": "rule-column-inset-start:[10%]"
+      },
+      {
+        "key": "token-bbdf42113d",
+        "token": "rule-column-inset-start:overlap-join"
+      },
+      {
+        "key": "token-62aab05a0a",
+        "token": "rule-row-inset-start:0"
+      },
+      {
+        "key": "token-678c1225a1",
+        "token": "rule-row-inset-start:[10%]"
+      }
+    ],
+    "rule-inset-end": [
+      {
+        "key": "token-d20fe91664",
+        "token": "rule-inset-end:0"
+      },
+      {
+        "key": "token-44a2e0bf60",
+        "token": "rule-inset-end:[10%]"
+      },
+      {
+        "key": "token-abab2c0358",
+        "token": "rule-inset-end:overlap-join"
+      },
+      {
+        "key": "token-e7b3f222c0",
+        "token": "rule-column-inset-end:0"
+      },
+      {
+        "key": "token-334df273fa",
+        "token": "rule-column-inset-end:[10%]"
+      },
+      {
+        "key": "token-8972a1de5d",
+        "token": "rule-column-inset-end:overlap-join"
+      },
+      {
+        "key": "token-61527cbb1d",
+        "token": "rule-row-inset-end:0"
+      },
+      {
+        "key": "token-5cf18113da",
+        "token": "rule-row-inset-end:[10%]"
+      }
+    ],
+    "rule-overlap": [
+      {
+        "key": "token-94ce34dccc",
+        "token": "rule-overlap:row-over-column"
+      },
+      {
+        "key": "token-a05c44d728",
+        "token": "rule-overlap:column-over-row"
+      }
+    ],
+    "rule-style": [
+      {
+        "key": "token-0a7eb94e19",
+        "token": "rule-style:solid"
+      },
+      {
+        "key": "token-7818947807",
+        "token": "rule-style:inset"
+      },
+      {
+        "key": "token-6916841721",
+        "token": "rule-style:[repeat(auto,_solid,_dashed)]"
+      },
+      {
+        "key": "token-c47b0389bc",
+        "token": "rule-column-style:solid"
+      },
+      {
+        "key": "token-8c64511e02",
+        "token": "rule-column-style:inset"
+      },
+      {
+        "key": "token-718483a8be",
+        "token": "rule-column-style:[repeat(auto,_solid,_dashed)]"
+      },
+      {
+        "key": "token-c9c6e8fa36",
+        "token": "rule-row-style:solid"
+      },
+      {
+        "key": "token-6f8068aa3b",
+        "token": "rule-row-style:inset"
+      }
+    ],
+    "rule-visibility-items": [
+      {
+        "key": "token-6ce8832f56",
+        "token": "rule-vis:all"
+      },
+      {
+        "key": "token-41f49af7b5",
+        "token": "rule-vis:between"
+      },
+      {
+        "key": "token-efca45bcb4",
+        "token": "rule-vis:normal"
+      },
+      {
+        "key": "token-b4bc66ee35",
+        "token": "rule-column-vis:all"
+      },
+      {
+        "key": "token-a5ea0703f4",
+        "token": "rule-column-vis:between"
+      },
+      {
+        "key": "token-9b2c029c20",
+        "token": "rule-column-vis:normal"
+      },
+      {
+        "key": "token-4fabad81f9",
+        "token": "rule-row-vis:all"
+      },
+      {
+        "key": "token-e2b81fe179",
+        "token": "rule-row-vis:between"
+      }
+    ],
+    "rule-width": [
+      {
+        "key": "token-151f0cfe2e",
+        "token": "rule-width:thin"
+      },
+      {
+        "key": "token-e8cbc05afd",
+        "token": "rule-width:1"
+      },
+      {
+        "key": "token-d24bf634c9",
+        "token": "rule-width:[repeat(2,_1px,_3px)]"
+      },
+      {
+        "key": "token-5ee6f6ba71",
+        "token": "rule-column-width:thin"
+      },
+      {
+        "key": "token-901f9f0475",
+        "token": "rule-column-width:1"
+      },
+      {
+        "key": "token-bdc06ebd43",
+        "token": "rule-column-width:[repeat(2,_1px,_3px)]"
+      },
+      {
+        "key": "token-c64660ce08",
+        "token": "rule-row-width:thin"
+      },
+      {
+        "key": "token-306e6bfd6a",
+        "token": "rule-row-width:1"
+      }
+    ]
+  },
+  "gradients": {
+    "background-gradient": [
+      {
+        "key": "token-ea637a23c1",
+        "token": "bg-g:linear"
+      },
+      {
+        "key": "token-df27e5c103",
+        "token": "bg-g:repeating-linear"
+      },
+      {
+        "key": "token-7bfab0eda2",
+        "token": "bg-g:repeating-conic"
+      },
+      {
+        "key": "token-c22a1d5e45",
+        "token": "g-to:top"
+      },
+      {
+        "key": "token-79122983a0",
+        "token": "g-to:top-left"
+      },
+      {
+        "key": "token-8013f6bf23",
+        "token": "g-to:bottom-right"
+      },
+      {
+        "key": "token-ec317f50a7",
+        "token": "bg-g-to:top"
+      },
+      {
+        "key": "token-b093bc5c0b",
+        "token": "bg-g-to:top-left"
+      }
+    ],
+    "border-gradient": [
+      {
+        "key": "token-2cacdb5a52",
+        "token": "border-g:linear"
+      },
+      {
+        "key": "token-04551c2263",
+        "token": "border-g:repeating-linear"
+      },
+      {
+        "key": "token-f1fd7a06dd",
+        "token": "border-g:repeating-conic"
+      },
+      {
+        "key": "token-c22a1d5e45",
+        "token": "g-to:top"
+      },
+      {
+        "key": "token-79122983a0",
+        "token": "g-to:top-left"
+      },
+      {
+        "key": "token-8013f6bf23",
+        "token": "g-to:bottom-right"
+      },
+      {
+        "key": "token-84ddeb17f5",
+        "token": "border-g-to:top"
+      },
+      {
+        "key": "token-813c47a49d",
+        "token": "border-g-to:top-left"
+      }
+    ],
+    "mask-gradient": [
+      {
+        "key": "token-1befdcd87a",
+        "token": "mask-g:linear"
+      },
+      {
+        "key": "token-a8bee9b263",
+        "token": "mask-g:radial"
+      },
+      {
+        "key": "token-38c8eb9086",
+        "token": "mask-g:conic"
+      },
+      {
+        "key": "token-ca9359feeb",
+        "token": "mask-g-linear:on"
+      },
+      {
+        "key": "token-e2f63e5610",
+        "token": "mask-g-radial:on"
+      },
+      {
+        "key": "token-8f55f9cbcb",
+        "token": "mask-g-conic:on"
+      },
+      {
+        "key": "token-c22a1d5e45",
+        "token": "g-to:top"
+      },
+      {
+        "key": "token-79122983a0",
+        "token": "g-to:top-left"
+      }
+    ],
+    "mask-edges": [
+      {
+        "key": "token-1ae3443632",
+        "token": "mask-t-1-color:black"
+      },
+      {
+        "key": "token-cfb5598eb2",
+        "token": "mask-t-1-color:transparent"
+      },
+      {
+        "key": "token-ff92ed7bef",
+        "token": "mask-t-9-color:black"
+      },
+      {
+        "key": "token-6197155ecd",
+        "token": "mask-t-9-color:transparent"
+      },
+      {
+        "key": "token-a9bb82332c",
+        "token": "mask-b-1-color:black"
+      },
+      {
+        "key": "token-d462f8696c",
+        "token": "mask-b-1-color:transparent"
+      },
+      {
+        "key": "token-c4293935c9",
+        "token": "mask-b-9-color:black"
+      },
+      {
+        "key": "token-faf1745095",
+        "token": "mask-b-9-color:transparent"
+      }
+    ]
+  },
+  "backgrounds": {
+    "background-color": [
+      {
+        "key": "token-6563fc5aed",
+        "token": "bg-color:ink-100"
+      },
+      {
+        "key": "token-1f7323303e",
+        "token": "bg-color:teal-950"
+      },
+      {
+        "key": "token-3ff1e7a27c",
+        "token": "bg-color:[#abc]/30"
+      }
+    ],
+    "background-image": [
+      {
+        "key": "token-0eae2ea49b",
+        "token": "bg-image:none"
+      },
+      {
+        "key": "token-44b8c798e5",
+        "token": "bg-image:[url(image.svg)]"
+      }
+    ],
+    "background-position": [
+      {
+        "key": "token-01ed4665b9",
+        "token": "bg-position:top"
+      },
+      {
+        "key": "token-8fa72e088e",
+        "token": "bg-position:top-right"
+      },
+      {
+        "key": "token-e61a52b6e1",
+        "token": "bg-position:[25%_75%]"
+      }
+    ],
+    "background-size": [
+      {
+        "key": "token-c5e900436f",
+        "token": "bg-size:auto"
+      },
+      {
+        "key": "token-7b87e16f76",
+        "token": "bg-size:50%"
+      },
+      {
+        "key": "token-f09e682314",
+        "token": "bg-size:[120px_60px]"
+      }
+    ],
+    "background-repeat": [
+      {
+        "key": "token-26d490d2a6",
+        "token": "bg-repeat:repeat"
+      },
+      {
+        "key": "token-089181c973",
+        "token": "bg-repeat:no-repeat"
+      },
+      {
+        "key": "token-d3456d5039",
+        "token": "bg-repeat:[repeat_space]"
+      }
+    ],
+    "background-attachment": [
+      {
+        "key": "token-a7a7d70066",
+        "token": "bg-attachment:fixed"
+      },
+      {
+        "key": "token-d5214022cc",
+        "token": "bg-attachment:scroll"
+      },
+      {
+        "key": "token-c1ead62d83",
+        "token": "bg-attachment:[local]"
+      }
+    ],
+    "background-origin": [
+      {
+        "key": "token-6a5b47c68d",
+        "token": "bg-origin:border-box"
+      },
+      {
+        "key": "token-276b173fa7",
+        "token": "bg-origin:content-box"
+      },
+      {
+        "key": "token-58fef4b5cb",
+        "token": "bg-origin:[content-box]"
+      }
+    ],
+    "background-clip": [
+      {
+        "key": "token-2243a322a3",
+        "token": "bg-clip:border-box"
+      },
+      {
+        "key": "token-f730354af9",
+        "token": "bg-clip:content-box"
+      },
+      {
+        "key": "token-588fabeb12",
+        "token": "bg-clip:[content-box]"
+      }
+    ]
+  },
+  "masking": {
+    "clip-path": [
+      {
+        "key": "token-42df50685e",
+        "token": "clip-path:none"
+      },
+      {
+        "key": "token-d489841d62",
+        "token": "clip-path:[inset(10%)]"
+      },
+      {
+        "key": "token-63ca131760",
+        "token": "clip-path:[polygon(0_0,100%_0,50%_100%)]"
+      }
+    ],
+    "mask-image": [
+      {
+        "key": "token-d397a524fc",
+        "token": "mask-image:none"
+      },
+      {
+        "key": "token-3825c3b399",
+        "token": "mask-image:[url(mask.svg)]"
+      }
+    ],
+    "mask-position": [
+      {
+        "key": "token-a314e67d79",
+        "token": "mask-position:top"
+      },
+      {
+        "key": "token-8596865447",
+        "token": "mask-position:top-right"
+      },
+      {
+        "key": "token-85ed0f9764",
+        "token": "mask-position:[25%_75%]"
+      }
+    ],
+    "mask-size": [
+      {
+        "key": "token-a705b4f368",
+        "token": "mask-size:auto"
+      },
+      {
+        "key": "token-993d14b4d4",
+        "token": "mask-size:50%"
+      },
+      {
+        "key": "token-c6b750d5c0",
+        "token": "mask-size:[120px_60px]"
+      }
+    ],
+    "mask-repeat": [
+      {
+        "key": "token-c935177852",
+        "token": "mask-repeat:repeat"
+      },
+      {
+        "key": "token-201a1bbb56",
+        "token": "mask-repeat:no-repeat"
+      },
+      {
+        "key": "token-73d5f640a8",
+        "token": "mask-repeat:[repeat_space]"
+      }
+    ],
+    "mask-origin": [
+      {
+        "key": "token-f6107c4928",
+        "token": "mask-origin:border-box"
+      },
+      {
+        "key": "token-2599621e4a",
+        "token": "mask-origin:fill-box"
+      },
+      {
+        "key": "token-39d82e0521",
+        "token": "mask-origin:[content-box]"
+      }
+    ],
+    "mask-clip": [
+      {
+        "key": "token-cdebd3c986",
+        "token": "mask-clip:border-box"
+      },
+      {
+        "key": "token-a2f1c28db4",
+        "token": "mask-clip:stroke-box"
+      },
+      {
+        "key": "token-625bd4029c",
+        "token": "mask-clip:[content-box]"
+      }
+    ],
+    "mask-mode": [
+      {
+        "key": "token-b69d765ace",
+        "token": "mask-mode:alpha"
+      },
+      {
+        "key": "token-b1d3c32aa4",
+        "token": "mask-mode:match-source"
+      },
+      {
+        "key": "token-69d05aeebb",
+        "token": "mask-mode:[alpha]"
+      }
+    ],
+    "mask-composite": [
+      {
+        "key": "token-8516be62a1",
+        "token": "mask-composite:add"
+      },
+      {
+        "key": "token-f05b9310a4",
+        "token": "mask-composite:intersect"
+      },
+      {
+        "key": "token-3bb439fe71",
+        "token": "mask-composite:[add,_exclude]"
+      }
+    ],
+    "mask-type": [
+      {
+        "key": "token-4a06505ac7",
+        "token": "mask-type:luminance"
+      },
+      {
+        "key": "token-4088d6ffe6",
+        "token": "mask-type:alpha"
+      },
+      {
+        "key": "token-0e6e102fde",
+        "token": "mask-type:[alpha]"
+      }
+    ]
+  },
+  "borders": {
+    "border": [
+      {
+        "key": "token-41972bb7e1",
+        "token": "border:[1px_solid_red]"
+      },
+      {
+        "key": "token-1afead1ed7",
+        "token": "border-x:[1px_solid_red]"
+      },
+      {
+        "key": "token-c63e1a06b8",
+        "token": "border-y:[1px_solid_red]"
+      },
+      {
+        "key": "token-dc0e7d50b6",
+        "token": "border-inline:[1px_solid_red]"
+      },
+      {
+        "key": "token-7556daa02f",
+        "token": "border-block:[1px_solid_red]"
+      },
+      {
+        "key": "token-e3a261bf70",
+        "token": "border-t:[1px_solid_red]"
+      },
+      {
+        "key": "token-0475b50c8d",
+        "token": "border-r:[1px_solid_red]"
+      },
+      {
+        "key": "token-7fd4194d8e",
+        "token": "border-b:[1px_solid_red]"
+      }
+    ],
+    "border-width": [
+      {
+        "key": "token-ed4d1153cb",
+        "token": "border-width:0"
+      },
+      {
+        "key": "token-3dffa99e63",
+        "token": "border-width:1x"
+      },
+      {
+        "key": "token-4998d06a19",
+        "token": "border-width:[3px]"
+      },
+      {
+        "key": "token-ac0d9d8fcb",
+        "token": "border-t-width:0"
+      },
+      {
+        "key": "token-0b9e8f7f24",
+        "token": "border-t-width:1x"
+      },
+      {
+        "key": "token-dd461fd8f2",
+        "token": "border-t-width:[3px]"
+      },
+      {
+        "key": "token-bdd6ca0b1e",
+        "token": "border-r-width:0"
+      },
+      {
+        "key": "token-5d8ed9ac25",
+        "token": "border-r-width:1x"
+      }
+    ],
+    "border-style": [
+      {
+        "key": "token-5ed175bd8d",
+        "token": "border-style:solid"
+      },
+      {
+        "key": "token-40b2ffc4c4",
+        "token": "border-style:ridge"
+      },
+      {
+        "key": "token-2a3f15d5f3",
+        "token": "border-style:none"
+      },
+      {
+        "key": "token-ced39714ae",
+        "token": "border-t-style:solid"
+      },
+      {
+        "key": "token-5a75cff64c",
+        "token": "border-t-style:ridge"
+      },
+      {
+        "key": "token-eef774797c",
+        "token": "border-t-style:none"
+      },
+      {
+        "key": "token-cb887f2b28",
+        "token": "border-r-style:solid"
+      },
+      {
+        "key": "token-26b30af11a",
+        "token": "border-r-style:ridge"
+      }
+    ],
+    "border-color": [
+      {
+        "key": "token-d4c43cd4ac",
+        "token": "border-color:ink-100"
+      },
+      {
+        "key": "token-8b7ca9c09b",
+        "token": "border-color:teal-850"
+      },
+      {
+        "key": "token-2b2ffcab33",
+        "token": "border-color:red-500/50"
+      },
+      {
+        "key": "token-1577a1b084",
+        "token": "border-t-color:red-500"
+      },
+      {
+        "key": "token-98e7e061e2",
+        "token": "border-t-color:black"
+      },
+      {
+        "key": "token-ac324cc280",
+        "token": "border-t-color:red-500/50"
+      },
+      {
+        "key": "token-83763cada9",
+        "token": "border-r-color:red-500"
+      },
+      {
+        "key": "token-ab4fab0507",
+        "token": "border-r-color:black"
+      }
+    ],
+    "border-shape": [
+      {
+        "key": "token-7de0516387",
+        "token": "border-shape:none"
+      },
+      {
+        "key": "token-78fac1da31",
+        "token": "border-shape:[circle(50%)]"
+      },
+      {
+        "key": "token-9c5eb4ea5b",
+        "token": "border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]"
+      }
+    ],
+    "border-image": [
+      {
+        "key": "token-a93e1917c9",
+        "token": "border-image:[url(star.png)_30_round]"
+      },
+      {
+        "key": "token-f60c37cb08",
+        "token": "border-image:[linear-gradient(red,blue)_1]"
+      }
+    ],
+    "border-image-source": [
+      {
+        "key": "token-68a9eca584",
+        "token": "border-image-source:none"
+      },
+      {
+        "key": "token-057078f98f",
+        "token": "border-image-source:[url(star.png)]"
+      },
+      {
+        "key": "token-0fd4cd9097",
+        "token": "border-image-source:[linear-gradient(red,blue)]"
+      }
+    ],
+    "border-image-slice": [
+      {
+        "key": "token-e514af7d72",
+        "token": "border-image-slice:0"
+      },
+      {
+        "key": "token-86e1a0b4be",
+        "token": "border-image-slice:3"
+      },
+      {
+        "key": "token-7c52d63bde",
+        "token": "border-image-slice:[30_fill]"
+      }
+    ],
+    "border-image-width": [
+      {
+        "key": "token-9272e955c8",
+        "token": "border-image-width:0"
+      },
+      {
+        "key": "token-3b0296cf32",
+        "token": "border-image-width:3"
+      },
+      {
+        "key": "token-d28fbd9530",
+        "token": "border-image-width:[10px]"
+      }
+    ],
+    "border-image-outset": [
+      {
+        "key": "token-b3ace83e54",
+        "token": "border-image-outset:0"
+      },
+      {
+        "key": "token-037459ea16",
+        "token": "border-image-outset:3"
+      },
+      {
+        "key": "token-dfc953a917",
+        "token": "border-image-outset:[7px]"
+      }
+    ],
+    "border-image-repeat": [
+      {
+        "key": "token-b7395abf74",
+        "token": "border-image-repeat:stretch"
+      },
+      {
+        "key": "token-0e1bf99f05",
+        "token": "border-image-repeat:round"
+      },
+      {
+        "key": "token-cc887934ab",
+        "token": "border-image-repeat:[stretch_round]"
+      }
+    ],
+    "border-radius": [
+      {
+        "key": "token-c547ccfe23",
+        "token": "rd:none"
+      },
+      {
+        "key": "token-8d7c016b31",
+        "token": "rd:5x"
+      },
+      {
+        "key": "token-7bbc7534db",
+        "token": "rd:[10px_20px/30px_40px]"
+      },
+      {
+        "key": "token-b000c91af9",
+        "token": "rd-t:none"
+      },
+      {
+        "key": "token-07071d9446",
+        "token": "rd-t:5x"
+      },
+      {
+        "key": "token-4dceea87d1",
+        "token": "rd-t:[10px_20px/30px_40px]"
+      },
+      {
+        "key": "token-7ffe3457c7",
+        "token": "rd-r:none"
+      },
+      {
+        "key": "token-f6e782acc8",
+        "token": "rd-r:5x"
+      }
+    ],
+    "corner": [
+      {
+        "key": "token-dca25fc3c2",
+        "token": "corner:none"
+      },
+      {
+        "key": "token-c746160a84",
+        "token": "corner:round"
+      },
+      {
+        "key": "token-eb57b5bf57",
+        "token": "corner:[12px_superellipse(2)]"
+      },
+      {
+        "key": "token-002cf1442c",
+        "token": "corner-t:none"
+      },
+      {
+        "key": "token-b7c3f3b9da",
+        "token": "corner-t:round"
+      },
+      {
+        "key": "token-2ebe6a2eca",
+        "token": "corner-t:[12px_superellipse(2)]"
+      },
+      {
+        "key": "token-428aa3c4a7",
+        "token": "corner-r:none"
+      },
+      {
+        "key": "token-3ada7716a5",
+        "token": "corner-r:round"
+      }
+    ],
+    "corner-shape": [
+      {
+        "key": "token-274a1e901f",
+        "token": "corner-shape:round"
+      },
+      {
+        "key": "token-2d013657a7",
+        "token": "corner-shape:square"
+      },
+      {
+        "key": "token-ba102fd947",
+        "token": "corner-shape:[superellipse(2)]"
+      },
+      {
+        "key": "token-df7f61da3e",
+        "token": "corner-t-shape:round"
+      },
+      {
+        "key": "token-c776ecf6e0",
+        "token": "corner-t-shape:square"
+      },
+      {
+        "key": "token-0f21eeaf06",
+        "token": "corner-t-shape:[superellipse(2)]"
+      },
+      {
+        "key": "token-41639018b9",
+        "token": "corner-r-shape:round"
+      },
+      {
+        "key": "token-3c656d16e8",
+        "token": "corner-r-shape:square"
+      }
+    ]
+  },
+  "outlines": {
+    "outline": [
+      {
+        "key": "token-2005ced510",
+        "token": "outline:[2px_solid_red]"
+      }
+    ],
+    "outline-width": [
+      {
+        "key": "token-6fbf6f70be",
+        "token": "outline-width:0"
+      },
+      {
+        "key": "token-e693ac595d",
+        "token": "outline-width:5"
+      },
+      {
+        "key": "token-9d86f80082",
+        "token": "outline-width:9"
+      }
+    ],
+    "outline-style": [
+      {
+        "key": "token-950ef27cc7",
+        "token": "outline-style:auto"
+      },
+      {
+        "key": "token-69dbd8e053",
+        "token": "outline-style:double"
+      },
+      {
+        "key": "token-59ab827a56",
+        "token": "outline-style:outset"
+      }
+    ],
+    "outline-color": [
+      {
+        "key": "token-1ea531ce0b",
+        "token": "outline-color:ink-100"
+      },
+      {
+        "key": "token-173dce740d",
+        "token": "outline-color:teal-850"
+      },
+      {
+        "key": "token-279997dc8f",
+        "token": "outline-color:red-500/50"
+      }
+    ],
+    "outline-offset": [
+      {
+        "key": "token-49b99ed3a6",
+        "token": "outline-offset:0"
+      },
+      {
+        "key": "token-3a99675d6b",
+        "token": "outline-offset:5"
+      },
+      {
+        "key": "token-d5c371bd8b",
+        "token": "outline-offset:9"
+      }
+    ]
+  },
+  "dividers": {
+    "divide-width": [
+      {
+        "key": "token-402e092c5d",
+        "token": "divide-x-width:0"
+      },
+      {
+        "key": "token-1ca8391618",
+        "token": "divide-x-width:5"
+      },
+      {
+        "key": "token-9ed799f99a",
+        "token": "divide-x-width:9"
+      },
+      {
+        "key": "token-cd3b692d8d",
+        "token": "divide-y-width:0"
+      },
+      {
+        "key": "token-c6ac086e32",
+        "token": "divide-y-width:5"
+      },
+      {
+        "key": "token-0ebd49b95b",
+        "token": "divide-y-width:9"
+      },
+      {
+        "key": "token-27d1516656",
+        "token": "divide-inline-width:0"
+      },
+      {
+        "key": "token-3fa3f8bf26",
+        "token": "divide-inline-width:5"
+      }
+    ],
+    "divide-style": [
+      {
+        "key": "token-405f926230",
+        "token": "divide-style:solid"
+      },
+      {
+        "key": "token-2f89e8acb1",
+        "token": "divide-style:ridge"
+      },
+      {
+        "key": "token-649b7636e4",
+        "token": "divide-style:none"
+      },
+      {
+        "key": "token-25c0ebe372",
+        "token": "divide-inline-style:solid"
+      },
+      {
+        "key": "token-ec62566a95",
+        "token": "divide-inline-style:ridge"
+      },
+      {
+        "key": "token-3f6ffd840b",
+        "token": "divide-inline-style:none"
+      },
+      {
+        "key": "token-b8358a8568",
+        "token": "divide-block-style:solid"
+      },
+      {
+        "key": "token-e573c964e2",
+        "token": "divide-block-style:ridge"
+      }
+    ],
+    "divide-color": [
+      {
+        "key": "token-c20673d979",
+        "token": "divide-color:ink-100"
+      },
+      {
+        "key": "token-da0ea2b61d",
+        "token": "divide-color:teal-850"
+      },
+      {
+        "key": "token-d7c165ff74",
+        "token": "divide-color:red-500/50"
+      },
+      {
+        "key": "token-650e919ce2",
+        "token": "divide-inline-color:ink-100"
+      },
+      {
+        "key": "token-2b7ad0cb35",
+        "token": "divide-inline-color:teal-850"
+      },
+      {
+        "key": "token-c45053b4b5",
+        "token": "divide-inline-color:red-500/50"
+      },
+      {
+        "key": "token-97c7289686",
+        "token": "divide-block-color:ink-100"
+      },
+      {
+        "key": "token-f1bf201b8e",
+        "token": "divide-block-color:teal-850"
+      }
+    ]
+  },
+  "containments": {
+    "contain": [
+      {
+        "key": "token-0db19356b7",
+        "token": "contain:none"
+      },
+      {
+        "key": "token-f915f858a0",
+        "token": "contain:inline-size"
+      },
+      {
+        "key": "token-76966c5524",
+        "token": "contain:paint"
+      }
+    ],
+    "content-visibility": [
+      {
+        "key": "token-e5b50badaf",
+        "token": "content-vis:visible"
+      },
+      {
+        "key": "token-046e1bceaf",
+        "token": "content-vis:hidden"
+      },
+      {
+        "key": "token-fc09f709c0",
+        "token": "content-vis:auto"
+      }
+    ],
+    "container-type": [
+      {
+        "key": "token-5ae74000c6",
+        "token": "container-type:normal"
+      },
+      {
+        "key": "token-1a391fe526",
+        "token": "container-type:inline-size"
+      },
+      {
+        "key": "token-03e92bb555",
+        "token": "container-type:[inline-size_scroll-state]"
+      }
+    ],
+    "container-name": [
+      {
+        "key": "token-d6ceecacc9",
+        "token": "container-name:none"
+      },
+      {
+        "key": "token-f170785904",
+        "token": "container-name:main"
+      },
+      {
+        "key": "token-cfa218e81f",
+        "token": "container-name:card"
+      }
+    ],
+    "contain-intrinsic-width": [
+      {
+        "key": "token-d02c528749",
+        "token": "contain-intrinsic-w:none"
+      },
+      {
+        "key": "token-9223a47c29",
+        "token": "contain-intrinsic-w:4x"
+      },
+      {
+        "key": "token-0ffe50cab4",
+        "token": "contain-intrinsic-w:[auto_300px]"
+      }
+    ],
+    "contain-intrinsic-height": [
+      {
+        "key": "token-c2cd5b0f18",
+        "token": "contain-intrinsic-h:none"
+      },
+      {
+        "key": "token-950701b343",
+        "token": "contain-intrinsic-h:4x"
+      },
+      {
+        "key": "token-37cacd33b8",
+        "token": "contain-intrinsic-h:[auto_200px]"
+      }
+    ],
+    "contain-intrinsic-block-size": [
+      {
+        "key": "token-7a4e1b8720",
+        "token": "contain-intrinsic-block-size:none"
+      },
+      {
+        "key": "token-463ff21912",
+        "token": "contain-intrinsic-block-size:3x"
+      },
+      {
+        "key": "token-278e9f5657",
+        "token": "contain-intrinsic-block-size:[auto_100px]"
+      }
+    ],
+    "contain-intrinsic-inline-size": [
+      {
+        "key": "token-53988a16a9",
+        "token": "contain-intrinsic-inline-size:none"
+      },
+      {
+        "key": "token-34e048a551",
+        "token": "contain-intrinsic-inline-size:3x"
+      },
+      {
+        "key": "token-7c826a3be7",
+        "token": "contain-intrinsic-inline-size:[auto_50px]"
+      }
+    ],
+    "min-intrinsic-sizing": [
+      {
+        "key": "token-fb9d7de9df",
+        "token": "min-intrinsic-sizing:legacy"
+      },
+      {
+        "key": "token-aee99d7029",
+        "token": "min-intrinsic-sizing:zero-if-extrinsic"
+      },
+      {
+        "key": "token-5ee278fcc1",
+        "token": "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]"
+      }
+    ],
+    "interpolate-size": [
+      {
+        "key": "token-1c04fcbb9e",
+        "token": "interpolate-size:numeric-only"
+      },
+      {
+        "key": "token-1730e8964f",
+        "token": "interpolate-size:allow-keywords"
+      }
+    ]
+  },
+  "tables": {
+    "table-layout": [
+      {
+        "key": "token-3663cf2411",
+        "token": "table-layout:auto"
+      },
+      {
+        "key": "token-3c7a957746",
+        "token": "table-layout:fixed"
+      }
+    ],
+    "border-collapse": [
+      {
+        "key": "token-97a92178cd",
+        "token": "border-collapse:collapse"
+      },
+      {
+        "key": "token-dbafd24d0f",
+        "token": "border-collapse:separate"
+      }
+    ],
+    "border-spacing": [
+      {
+        "key": "token-a2ee3e8ff4",
+        "token": "border-spacing:1x"
+      },
+      {
+        "key": "token-e0b01195f9",
+        "token": "border-spacing:5x"
+      },
+      {
+        "key": "token-62f76e0cc6",
+        "token": "border-spacing:9x"
+      },
+      {
+        "key": "token-2c34507621",
+        "token": "border-spacing-x:1x"
+      },
+      {
+        "key": "token-527528b7d2",
+        "token": "border-spacing-x:5x"
+      },
+      {
+        "key": "token-07aa7c9b6d",
+        "token": "border-spacing-x:9x"
+      },
+      {
+        "key": "token-ee74188282",
+        "token": "border-spacing-y:1x"
+      },
+      {
+        "key": "token-f9e878eaa0",
+        "token": "border-spacing-y:5x"
+      }
+    ],
+    "caption-side": [
+      {
+        "key": "token-43cb0d6fcc",
+        "token": "caption-side:top"
+      },
+      {
+        "key": "token-81227ddadc",
+        "token": "caption-side:inline-start"
+      },
+      {
+        "key": "token-f21a083941",
+        "token": "caption-side:inline-end"
+      }
+    ],
+    "empty-cells": [
+      {
+        "key": "token-45614344ba",
+        "token": "empty-cells:show"
+      },
+      {
+        "key": "token-193620ee63",
+        "token": "empty-cells:hide"
+      }
+    ]
+  },
+  "publishing": {
+    "columns": [
+      {
+        "key": "token-b8e7c16793",
+        "token": "columns:auto"
+      },
+      {
+        "key": "token-6f17d0c2d9",
+        "token": "columns:9"
+      },
+      {
+        "key": "token-037743ba80",
+        "token": "columns:9c"
+      }
+    ],
+    "column-count": [
+      {
+        "key": "token-c8abb9105f",
+        "token": "column-count:auto"
+      },
+      {
+        "key": "token-3a1fa80e40",
+        "token": "column-count:3"
+      },
+      {
+        "key": "token-d93c0d1a3d",
+        "token": "column-count:5"
+      }
+    ],
+    "column-height": [
+      {
+        "key": "token-ae289730fc",
+        "token": "column-height:auto"
+      },
+      {
+        "key": "token-79fd545276",
+        "token": "column-height:1c"
+      },
+      {
+        "key": "token-df5371c1d3",
+        "token": "column-height:[20ch]"
+      }
+    ],
+    "column-width": [
+      {
+        "key": "token-d754b97177",
+        "token": "column-width:auto"
+      },
+      {
+        "key": "token-1876c43ee4",
+        "token": "column-width:1c"
+      },
+      {
+        "key": "token-52f18a9ee5",
+        "token": "column-width:[20ch]"
+      }
+    ],
+    "column-fill": [
+      {
+        "key": "token-1619080929",
+        "token": "column-fill:auto"
+      },
+      {
+        "key": "token-cfe100af1b",
+        "token": "column-fill:balance"
+      },
+      {
+        "key": "token-48199d6f2a",
+        "token": "column-fill:balance-all"
+      }
+    ],
+    "column-wrap": [
+      {
+        "key": "token-9aff853b30",
+        "token": "column-wrap:auto"
+      },
+      {
+        "key": "token-49a81c6083",
+        "token": "column-wrap:nowrap"
+      },
+      {
+        "key": "token-ba738e1a1b",
+        "token": "column-wrap:wrap"
+      }
+    ],
+    "column-span": [
+      {
+        "key": "token-e5760c458c",
+        "token": "column-span:none"
+      },
+      {
+        "key": "token-e6dcb715fb",
+        "token": "column-span:all"
+      }
+    ],
+    "break-before": [
+      {
+        "key": "token-1e156f956a",
+        "token": "break-before:auto"
+      },
+      {
+        "key": "token-5f1fcb363c",
+        "token": "break-before:right"
+      },
+      {
+        "key": "token-68a2d5691b",
+        "token": "break-before:region"
+      }
+    ],
+    "break-after": [
+      {
+        "key": "token-0696627878",
+        "token": "break-after:auto"
+      },
+      {
+        "key": "token-5cb0bb233f",
+        "token": "break-after:right"
+      },
+      {
+        "key": "token-007282cbf5",
+        "token": "break-after:region"
+      }
+    ],
+    "break-inside": [
+      {
+        "key": "token-414001cd90",
+        "token": "break-inside:auto"
+      },
+      {
+        "key": "token-3c03118faa",
+        "token": "break-inside:avoid-page"
+      },
+      {
+        "key": "token-433a6ace0f",
+        "token": "break-inside:avoid-region"
+      }
+    ],
+    "box-decoration-break": [
+      {
+        "key": "token-663aafefee",
+        "token": "box-decoration-break:slice"
+      },
+      {
+        "key": "token-ebb3f51782",
+        "token": "box-decoration-break:clone"
+      }
+    ],
+    "page": [
+      {
+        "key": "token-addc773ed6",
+        "token": "page:auto"
+      },
+      {
+        "key": "token-c69bf92e1d",
+        "token": "page:appendix"
+      },
+      {
+        "key": "token-d9143e1fcf",
+        "token": "page:[narrow]"
+      }
+    ],
+    "orphans": [
+      {
+        "key": "token-5f99cc32bb",
+        "token": "orphans:1"
+      },
+      {
+        "key": "token-fc152837fe",
+        "token": "orphans:2"
+      },
+      {
+        "key": "token-7a6ea3c12d",
+        "token": "orphans:3"
+      }
+    ],
+    "widows": [
+      {
+        "key": "token-1d465362a1",
+        "token": "widows:1"
+      },
+      {
+        "key": "token-c5535ab308",
+        "token": "widows:2"
+      },
+      {
+        "key": "token-d6725d0c4b",
+        "token": "widows:3"
+      }
+    ],
+    "running": [
+      {
+        "key": "token-ed041aff88",
+        "token": "running:none"
+      },
+      {
+        "key": "token-a0d7e3d6f2",
+        "token": "running:chapter"
+      },
+      {
+        "key": "token-5e3ac510fd",
+        "token": "running:--folio"
+      }
+    ],
+    "bookmark-level": [
+      {
+        "key": "token-534611bd63",
+        "token": "bookmark-level:none"
+      },
+      {
+        "key": "token-0e71562f90",
+        "token": "bookmark-level:2"
+      },
+      {
+        "key": "token-a92cbcf919",
+        "token": "bookmark-level:3"
+      }
+    ],
+    "bookmark-label": [
+      {
+        "key": "token-c365a5b53a",
+        "token": "bookmark-label:[content(text)]"
+      },
+      {
+        "key": "token-2ea63e799e",
+        "token": "bookmark-label:[attr(title)]"
+      }
+    ],
+    "bookmark-state": [
+      {
+        "key": "token-0f0cc49366",
+        "token": "bookmark-state:open"
+      },
+      {
+        "key": "token-14e9bd2836",
+        "token": "bookmark-state:closed"
+      }
+    ],
+    "footnote-display": [
+      {
+        "key": "token-ceda0c2f62",
+        "token": "footnote-display:block"
+      },
+      {
+        "key": "token-b3a5ec5bae",
+        "token": "footnote-display:inline"
+      },
+      {
+        "key": "token-e5db8b40c3",
+        "token": "footnote-display:compact"
+      }
+    ],
+    "footnote-policy": [
+      {
+        "key": "token-a421b4108e",
+        "token": "footnote-policy:auto"
+      },
+      {
+        "key": "token-5a8db8736b",
+        "token": "footnote-policy:line"
+      },
+      {
+        "key": "token-9755a215bd",
+        "token": "footnote-policy:block"
+      }
+    ]
+  },
+  "wrapping": {
+    "shape-outside": [
+      {
+        "key": "token-c45b2ddbca",
+        "token": "shape-outside:none"
+      },
+      {
+        "key": "token-1f56449b75",
+        "token": "shape-outside:padding-box"
+      },
+      {
+        "key": "token-a18f6495c1",
+        "token": "shape-outside:[url(mask.png)]"
+      }
+    ],
+    "shape-inside": [
+      {
+        "key": "token-22e6f787d1",
+        "token": "shape-inside:auto"
+      },
+      {
+        "key": "token-75079012ed",
+        "token": "shape-inside:padding-box"
+      },
+      {
+        "key": "token-9275ced211",
+        "token": "shape-inside:[url(mask.png)]"
+      }
+    ],
+    "shape-margin": [
+      {
+        "key": "token-33bd4d9c3f",
+        "token": "shape-margin:8"
+      },
+      {
+        "key": "token-09f7fc102f",
+        "token": "shape-margin:10%"
+      },
+      {
+        "key": "token-f62f81716e",
+        "token": "shape-margin:[2px]"
+      }
+    ],
+    "shape-image-threshold": [
+      {
+        "key": "token-a03ea0a0fd",
+        "token": "shape-image-threshold:0"
+      },
+      {
+        "key": "token-475e0d6a2d",
+        "token": "shape-image-threshold:1"
+      },
+      {
+        "key": "token-c641901dc9",
+        "token": "shape-image-threshold:50%"
+      }
+    ],
+    "border-boundary": [
+      {
+        "key": "token-46ab0fb10d",
+        "token": "border-boundary:none"
+      },
+      {
+        "key": "token-b231e75842",
+        "token": "border-boundary:parent"
+      },
+      {
+        "key": "token-42932654ee",
+        "token": "border-boundary:display"
+      }
+    ],
+    "wrap-flow": [
+      {
+        "key": "token-50bc5efc7d",
+        "token": "wrap-flow:auto"
+      },
+      {
+        "key": "token-3b03994a5e",
+        "token": "wrap-flow:minimum"
+      },
+      {
+        "key": "token-854c1f826f",
+        "token": "wrap-flow:[both]"
+      }
+    ],
+    "wrap-through": [
+      {
+        "key": "token-40f6572394",
+        "token": "wrap-through:wrap"
+      },
+      {
+        "key": "token-1e33462d0d",
+        "token": "wrap-through:none"
+      }
+    ]
+  },
+  "overflows": {
+    "overflow": [
+      {
+        "key": "token-e2c857d54b",
+        "token": "overflow:auto"
+      },
+      {
+        "key": "token-6790a7d912",
+        "token": "overflow:clip"
+      },
+      {
+        "key": "token-fdbb53a057",
+        "token": "overflow:scroll"
+      },
+      {
+        "key": "token-1b1d75452f",
+        "token": "overflow-x:auto"
+      },
+      {
+        "key": "token-4a58791955",
+        "token": "overflow-x:clip"
+      },
+      {
+        "key": "token-c5e9cc2817",
+        "token": "overflow-x:scroll"
+      },
+      {
+        "key": "token-917adb933b",
+        "token": "overflow-y:auto"
+      },
+      {
+        "key": "token-3e3e5d63ac",
+        "token": "overflow-y:clip"
+      }
+    ],
+    "overflow-anchor": [
+      {
+        "key": "token-f0c6901f25",
+        "token": "overflow-anchor:auto"
+      },
+      {
+        "key": "token-2ebb58b764",
+        "token": "overflow-anchor:none"
+      }
+    ],
+    "overflow-clip-margin": [
+      {
+        "key": "token-c27e2ca31e",
+        "token": "overflow-clip-m:0"
+      },
+      {
+        "key": "token-e9997ca711",
+        "token": "overflow-clip-m:content-box"
+      },
+      {
+        "key": "token-a7516759a3",
+        "token": "overflow-clip-m:[content-box_2px]"
+      },
+      {
+        "key": "token-ea97ad2ec8",
+        "token": "overflow-clip-m-x:0"
+      },
+      {
+        "key": "token-02a83e332b",
+        "token": "overflow-clip-m-x:content-box"
+      },
+      {
+        "key": "token-8b244f1659",
+        "token": "overflow-clip-m-x:[content-box_2px]"
+      },
+      {
+        "key": "token-2d04630b9e",
+        "token": "overflow-clip-m-y:0"
+      },
+      {
+        "key": "token-35eeedc426",
+        "token": "overflow-clip-m-y:content-box"
+      }
+    ],
+    "text-overflow": [
+      {
+        "key": "token-edffda823a",
+        "token": "text-overflow:clip"
+      },
+      {
+        "key": "token-9f407bcc58",
+        "token": "text-overflow:ellipsis"
+      }
+    ],
+    "line-clamp": [
+      {
+        "key": "token-c44fe91413",
+        "token": "line-clamp:1"
+      },
+      {
+        "key": "token-ce11df14a9",
+        "token": "line-clamp:5"
+      },
+      {
+        "key": "token-92bc1da2c0",
+        "token": "line-clamp:9"
+      }
+    ]
+  },
+  "scrolling": {
+    "scroll-behavior": [
+      {
+        "key": "token-2ca884f74a",
+        "token": "scroll-behavior:auto"
+      },
+      {
+        "key": "token-d473a9f1b8",
+        "token": "scroll-behavior:smooth"
+      }
+    ],
+    "overscroll-behavior": [
+      {
+        "key": "token-f33fdafbc9",
+        "token": "overscroll-behavior:auto"
+      },
+      {
+        "key": "token-bda6967024",
+        "token": "overscroll-behavior:contain"
+      },
+      {
+        "key": "token-f10e166298",
+        "token": "overscroll-behavior:none"
+      },
+      {
+        "key": "token-9515410729",
+        "token": "overscroll-behavior-x:auto"
+      },
+      {
+        "key": "token-dea3b99224",
+        "token": "overscroll-behavior-x:contain"
+      },
+      {
+        "key": "token-7ebb790ec9",
+        "token": "overscroll-behavior-x:none"
+      },
+      {
+        "key": "token-cb31694d04",
+        "token": "overscroll-behavior-y:auto"
+      },
+      {
+        "key": "token-f85c91c33e",
+        "token": "overscroll-behavior-y:contain"
+      }
+    ],
+    "scroll-margin": [
+      {
+        "key": "token-bcdacaf80b",
+        "token": "scroll-m:1x"
+      },
+      {
+        "key": "token-a708058883",
+        "token": "scroll-m:6x"
+      },
+      {
+        "key": "token-449b2ef924",
+        "token": "scroll-m:[24px]"
+      },
+      {
+        "key": "token-5cbe3ff4cf",
+        "token": "scroll-m-x:1x"
+      },
+      {
+        "key": "token-47038b8e7f",
+        "token": "scroll-m-x:6x"
+      },
+      {
+        "key": "token-7c46ffd7cb",
+        "token": "scroll-m-x:[24px]"
+      },
+      {
+        "key": "token-92d80e02b1",
+        "token": "scroll-m-y:1x"
+      },
+      {
+        "key": "token-710b48f1e4",
+        "token": "scroll-m-y:6x"
+      }
+    ],
+    "scroll-padding": [
+      {
+        "key": "token-ba381fb3ad",
+        "token": "scroll-p:1x"
+      },
+      {
+        "key": "token-8aded9d2c2",
+        "token": "scroll-p:5x"
+      },
+      {
+        "key": "token-bd34c56f78",
+        "token": "scroll-p:9x"
+      },
+      {
+        "key": "token-bdc765c42a",
+        "token": "scroll-p-x:1x"
+      },
+      {
+        "key": "token-3c8d952f72",
+        "token": "scroll-p-x:5x"
+      },
+      {
+        "key": "token-dec25fb96d",
+        "token": "scroll-p-x:9x"
+      },
+      {
+        "key": "token-877ec7ad2a",
+        "token": "scroll-p-y:1x"
+      },
+      {
+        "key": "token-f141a4e856",
+        "token": "scroll-p-y:5x"
+      }
+    ],
+    "scroll-snap-type": [
+      {
+        "key": "token-faad38756c",
+        "token": "scroll-snap-type:none"
+      },
+      {
+        "key": "token-61083580f3",
+        "token": "scroll-snap-type:both-mandatory"
+      },
+      {
+        "key": "token-6c0156d163",
+        "token": "scroll-snap-type:inline-proximity"
+      }
+    ],
+    "scroll-snap-align": [
+      {
+        "key": "token-357bf4c470",
+        "token": "scroll-snap-align:none"
+      },
+      {
+        "key": "token-e0159aec5f",
+        "token": "scroll-snap-align:end"
+      },
+      {
+        "key": "token-e52965d2c9",
+        "token": "scroll-snap-align:center"
+      }
+    ],
+    "scroll-snap-stop": [
+      {
+        "key": "token-41984b2b34",
+        "token": "scroll-snap-stop:normal"
+      },
+      {
+        "key": "token-fbf9b28c40",
+        "token": "scroll-snap-stop:always"
+      }
+    ],
+    "scroll-marker-group": [
+      {
+        "key": "token-0f35a3cee9",
+        "token": "scroll-marker-group:none"
+      },
+      {
+        "key": "token-e7519c77b5",
+        "token": "scroll-marker-group:links"
+      },
+      {
+        "key": "token-3cfe68af9f",
+        "token": "scroll-marker-group:[before_tabs]"
+      }
+    ],
+    "scroll-target-group": [
+      {
+        "key": "token-bde89d4261",
+        "token": "scroll-target-group:auto"
+      },
+      {
+        "key": "token-85cdc0098e",
+        "token": "scroll-target-group:none"
+      }
+    ],
+    "scroll-initial-target": [
+      {
+        "key": "token-751c47c111",
+        "token": "scroll-initial-target:none"
+      },
+      {
+        "key": "token-d5b3115d74",
+        "token": "scroll-initial-target:nearest"
+      }
+    ],
+    "scroll-timeline-name": [
+      {
+        "key": "token-a272e79e87",
+        "token": "scroll-timeline-name:none"
+      },
+      {
+        "key": "token-fd73c416e4",
+        "token": "scroll-timeline-name:--reveal"
+      },
+      {
+        "key": "token-a7b7b23137",
+        "token": "scroll-timeline-name:--page"
+      }
+    ],
+    "scroll-timeline-axis": [
+      {
+        "key": "token-337d5bb784",
+        "token": "scroll-timeline-axis:block"
+      },
+      {
+        "key": "token-9ea1563269",
+        "token": "scroll-timeline-axis:x"
+      },
+      {
+        "key": "token-99670bd582",
+        "token": "scroll-timeline-axis:y"
+      }
+    ],
+    "view-timeline-name": [
+      {
+        "key": "token-5ded031f9c",
+        "token": "view-timeline-name:none"
+      },
+      {
+        "key": "token-dc828e9658",
+        "token": "view-timeline-name:--reveal"
+      },
+      {
+        "key": "token-08059694ce",
+        "token": "view-timeline-name:--page"
+      }
+    ],
+    "view-timeline-axis": [
+      {
+        "key": "token-a4156c3d32",
+        "token": "view-timeline-axis:block"
+      },
+      {
+        "key": "token-51b6fe60fe",
+        "token": "view-timeline-axis:x"
+      },
+      {
+        "key": "token-112206e20e",
+        "token": "view-timeline-axis:y"
+      }
+    ],
+    "view-timeline-inset": [
+      {
+        "key": "token-89017dccd3",
+        "token": "view-timeline-inset:auto"
+      },
+      {
+        "key": "token-1317704281",
+        "token": "view-timeline-inset:[10%]"
+      },
+      {
+        "key": "token-a5677e89b6",
+        "token": "view-timeline-inset:[auto_20%]"
+      }
+    ],
+    "timeline-scope": [
+      {
+        "key": "token-bf79d4ce17",
+        "token": "timeline-scope:none"
+      },
+      {
+        "key": "token-86cf3f986b",
+        "token": "timeline-scope:--page"
+      },
+      {
+        "key": "token-37e31c3cd3",
+        "token": "timeline-scope:[--reveal,--page]"
+      }
+    ]
+  },
+  "scrollbars": {
+    "scrollbar-width": [
+      {
+        "key": "token-7ba0bfe08f",
+        "token": "scrollbar-width:auto"
+      },
+      {
+        "key": "token-49b0a2f21c",
+        "token": "scrollbar-width:thin"
+      },
+      {
+        "key": "token-d23c07fd1e",
+        "token": "scrollbar-width:none"
+      }
+    ],
+    "scrollbar-color": [
+      {
+        "key": "token-d1451ed21f",
+        "token": "scrollbar-color:auto"
+      },
+      {
+        "key": "token-aa9081b48f",
+        "token": "scrollbar-color:[red_blue]"
+      }
+    ],
+    "scrollbar-thumb": [
+      {
+        "key": "token-52def8fb8f",
+        "token": "scrollbar-thumb:ink-100"
+      },
+      {
+        "key": "token-2e0af49cfa",
+        "token": "scrollbar-thumb:teal-850"
+      },
+      {
+        "key": "token-5e8101f322",
+        "token": "scrollbar-thumb:red-500/50"
+      }
+    ],
+    "scrollbar-track": [
+      {
+        "key": "token-fcbb97a79a",
+        "token": "scrollbar-track:ink-100"
+      },
+      {
+        "key": "token-37ed6cbf15",
+        "token": "scrollbar-track:teal-850"
+      },
+      {
+        "key": "token-7393ddfb31",
+        "token": "scrollbar-track:red-500/50"
+      }
+    ],
+    "scrollbar-gutter": [
+      {
+        "key": "token-2dcb1384be",
+        "token": "scrollbar-gutter:auto"
+      },
+      {
+        "key": "token-2b46d5b690",
+        "token": "scrollbar-gutter:stable"
+      },
+      {
+        "key": "token-eac0bfdbdb",
+        "token": "scrollbar-gutter:[stable_both-edges]"
+      }
+    ]
+  },
+  "fonts": {
+    "font-family": [
+      {
+        "key": "token-858375c387",
+        "token": "font-family:sans"
+      },
+      {
+        "key": "token-79faa77a80",
+        "token": "font-family:system-ui"
+      },
+      {
+        "key": "token-a892784bc3",
+        "token": "font-family:[Inter]"
+      }
+    ],
+    "font-size": [
+      {
+        "key": "token-fbf78bb288",
+        "token": "font-size:1x"
+      },
+      {
+        "key": "token-a0303ab065",
+        "token": "font-size:medium"
+      },
+      {
+        "key": "token-3643637e0b",
+        "token": "font-size:[20px]"
+      }
+    ],
+    "font-size-adjust": [
+      {
+        "key": "token-55e5d63726",
+        "token": "font-size-adjust:none"
+      },
+      {
+        "key": "token-48c9562d05",
+        "token": "font-size-adjust:0.6"
+      },
+      {
+        "key": "token-8a5442ca4d",
+        "token": "font-size-adjust:[ex-height_0.5]"
+      }
+    ],
+    "font-weight": [
+      {
+        "key": "token-5e4711b867",
+        "token": "font-weight:1x"
+      },
+      {
+        "key": "token-1085c6ed25",
+        "token": "font-weight:8x"
+      },
+      {
+        "key": "token-616bbde669",
+        "token": "font-weight:[350]"
+      }
+    ],
+    "font-style": [
+      {
+        "key": "token-8a93fffec0",
+        "token": "font-style:normal"
+      },
+      {
+        "key": "token-2a4d01b6f8",
+        "token": "font-style:oblique"
+      },
+      {
+        "key": "token-d8b33f341c",
+        "token": "font-style:[oblique_14deg]"
+      }
+    ],
+    "font-stretch": [
+      {
+        "key": "token-3f6c3adeab",
+        "token": "font-stretch:normal"
+      },
+      {
+        "key": "token-d58e75ffe0",
+        "token": "font-stretch:semi-expanded"
+      },
+      {
+        "key": "token-d22af88ba5",
+        "token": "font-stretch:[75%]"
+      }
+    ],
+    "font-smoothing": [
+      {
+        "key": "token-c4d9ea5a34",
+        "token": "font-smoothing:antialiased"
+      },
+      {
+        "key": "token-1ac29eeabb",
+        "token": "font-smoothing:subpixel-antialiased"
+      }
+    ],
+    "font-kerning": [
+      {
+        "key": "token-6bea19e091",
+        "token": "font-kerning:auto"
+      },
+      {
+        "key": "token-0496489b88",
+        "token": "font-kerning:none"
+      },
+      {
+        "key": "token-ada7310a17",
+        "token": "font-kerning:[auto]"
+      }
+    ],
+    "font-optical-sizing": [
+      {
+        "key": "token-54262b24c6",
+        "token": "font-optical-sizing:auto"
+      },
+      {
+        "key": "token-d506ab009a",
+        "token": "font-optical-sizing:none"
+      },
+      {
+        "key": "token-326b7c318e",
+        "token": "font-optical-sizing:[none]"
+      }
+    ],
+    "font-feature-settings": [
+      {
+        "key": "token-ec824ab5f0",
+        "token": "font-feature:normal"
+      },
+      {
+        "key": "token-cc59a5b7ab",
+        "token": "font-feature:[\"smcp\"]"
+      },
+      {
+        "key": "token-509dc909c7",
+        "token": "font-feature:[\"tnum\"]"
+      }
+    ],
+    "font-variation-settings": [
+      {
+        "key": "token-cb9d0e1ce1",
+        "token": "font-variation:normal"
+      },
+      {
+        "key": "token-799085c709",
+        "token": "font-variation:[\"wght\"_300]"
+      },
+      {
+        "key": "token-71d311768b",
+        "token": "font-variation:[\"opsz\"_48]"
+      }
+    ],
+    "font-variant-numeric": [
+      {
+        "key": "token-10ff30ab4c",
+        "token": "font-variant-numeric:normal"
+      },
+      {
+        "key": "token-cd5f70dcae",
+        "token": "font-variant-numeric:proportional-nums"
+      },
+      {
+        "key": "token-3d70426fee",
+        "token": "font-variant-numeric:[lining-nums_tabular-nums]"
+      }
+    ],
+    "font-variant-caps": [
+      {
+        "key": "token-e8492a4e75",
+        "token": "font-variant-caps:normal"
+      },
+      {
+        "key": "token-5baa75b978",
+        "token": "font-variant-caps:all-petite-caps"
+      },
+      {
+        "key": "token-a7bd16e6ca",
+        "token": "font-variant-caps:[all-small-caps]"
+      }
+    ],
+    "font-variant-ligatures": [
+      {
+        "key": "token-a2a6e436d4",
+        "token": "font-variant-ligatures:normal"
+      },
+      {
+        "key": "token-0abad07569",
+        "token": "font-variant-ligatures:no-discretionary-ligatures"
+      },
+      {
+        "key": "token-a2e65e7217",
+        "token": "font-variant-ligatures:[common-ligatures_no-contextual]"
+      }
+    ],
+    "font-variant-east-asian": [
+      {
+        "key": "token-0026d679b7",
+        "token": "font-variant-east-asian:normal"
+      },
+      {
+        "key": "token-7e88204f02",
+        "token": "font-variant-east-asian:simplified"
+      },
+      {
+        "key": "token-a0253fa3c2",
+        "token": "font-variant-east-asian:[jis83_full-width]"
+      }
+    ],
+    "font-variant-alternates": [
+      {
+        "key": "token-509a343454",
+        "token": "font-variant-alternates:normal"
+      },
+      {
+        "key": "token-d33fbd7c51",
+        "token": "font-variant-alternates:historical-forms"
+      },
+      {
+        "key": "token-bcbb0c92cc",
+        "token": "font-variant-alternates:[styleset(my-set)]"
+      }
+    ],
+    "font-variant-position": [
+      {
+        "key": "token-833ce7d601",
+        "token": "font-variant-position:normal"
+      },
+      {
+        "key": "token-c70d9292eb",
+        "token": "font-variant-position:super"
+      },
+      {
+        "key": "token-fc03fe0410",
+        "token": "font-variant-position:[sub]"
+      }
+    ],
+    "font-variant-emoji": [
+      {
+        "key": "token-7a6e7777b8",
+        "token": "font-variant-emoji:normal"
+      },
+      {
+        "key": "token-0980b03b5f",
+        "token": "font-variant-emoji:emoji"
+      },
+      {
+        "key": "token-1bb70315eb",
+        "token": "font-variant-emoji:unicode"
+      }
+    ],
+    "font-synthesis-weight": [
+      {
+        "key": "token-0ad481da40",
+        "token": "font-synthesis-weight:auto"
+      },
+      {
+        "key": "token-ea42730e02",
+        "token": "font-synthesis-weight:none"
+      }
+    ],
+    "font-synthesis-style": [
+      {
+        "key": "token-2aa77dee21",
+        "token": "font-synthesis-style:auto"
+      },
+      {
+        "key": "token-62773a86a4",
+        "token": "font-synthesis-style:none"
+      },
+      {
+        "key": "token-be3cf0b98e",
+        "token": "font-synthesis-style:oblique-only"
+      }
+    ],
+    "font-synthesis-small-caps": [
+      {
+        "key": "token-c8786a411d",
+        "token": "font-synthesis-small-caps:auto"
+      },
+      {
+        "key": "token-0440191ebd",
+        "token": "font-synthesis-small-caps:none"
+      }
+    ],
+    "font-language-override": [
+      {
+        "key": "token-fda67f5142",
+        "token": "font-language-override:normal"
+      },
+      {
+        "key": "token-17cbd69686",
+        "token": "font-language-override:[\"SRB\"]"
+      }
+    ],
+    "font-palette": [
+      {
+        "key": "token-8bce9943c4",
+        "token": "font-palette:normal"
+      },
+      {
+        "key": "token-f919b1aaf2",
+        "token": "font-palette:dark"
+      },
+      {
+        "key": "token-399a9d7c28",
+        "token": "font-palette:[palette-mix(in_oklab,normal_40%,dark)]"
+      }
+    ]
+  },
+  "typography": {
+    "text-align": [
+      {
+        "key": "token-0deeda8007",
+        "token": "text-align:left"
+      },
+      {
+        "key": "token-1b2b228de7",
+        "token": "text-align:start"
+      },
+      {
+        "key": "token-c1ce397153",
+        "token": "text-align:[center]"
+      }
+    ],
+    "text-align-last": [
+      {
+        "key": "token-22fc7bd3a4",
+        "token": "text-align-last:auto"
+      },
+      {
+        "key": "token-a483574495",
+        "token": "text-align-last:right"
+      },
+      {
+        "key": "token-2b4c43d41c",
+        "token": "text-align-last:[center]"
+      }
+    ],
+    "text-align-all": [
+      {
+        "key": "token-6dd5197ef9",
+        "token": "text-align-all:start"
+      },
+      {
+        "key": "token-ba71f14e63",
+        "token": "text-align-all:center"
+      },
+      {
+        "key": "token-77cd4f12ac",
+        "token": "text-align-all:[center]"
+      }
+    ],
+    "text-group-align": [
+      {
+        "key": "token-ad1a98ef27",
+        "token": "text-group-align:none"
+      },
+      {
+        "key": "token-d051cdc71a",
+        "token": "text-group-align:left"
+      },
+      {
+        "key": "token-693d1a631c",
+        "token": "text-group-align:[end]"
+      }
+    ],
+    "text-justify": [
+      {
+        "key": "token-197334f3a3",
+        "token": "text-justify:auto"
+      },
+      {
+        "key": "token-0f8e7030f2",
+        "token": "text-justify:inter-character"
+      },
+      {
+        "key": "token-5c058dd8ea",
+        "token": "text-justify:[auto]"
+      }
+    ],
+    "text-indent": [
+      {
+        "key": "token-d2b4d2cf00",
+        "token": "text-indent:px"
+      },
+      {
+        "key": "token-56e0db5f19",
+        "token": "text-indent:50%"
+      },
+      {
+        "key": "token-ac24745eee",
+        "token": "text-indent:[2em_each-line]"
+      }
+    ],
+    "line-height": [
+      {
+        "key": "token-d80a3bfda7",
+        "token": "line-height:1"
+      },
+      {
+        "key": "token-7acc826280",
+        "token": "line-height:6x"
+      },
+      {
+        "key": "token-712e41a424",
+        "token": "line-height:[1.4]"
+      }
+    ],
+    "initial-letter": [
+      {
+        "key": "token-7a34751179",
+        "token": "initial-letter:normal"
+      },
+      {
+        "key": "token-aeca641cb9",
+        "token": "initial-letter:2"
+      },
+      {
+        "key": "token-75d60e03ba",
+        "token": "initial-letter:[2_1]"
+      }
+    ],
+    "initial-letter-align": [
+      {
+        "key": "token-44bdbae409",
+        "token": "initial-letter-align:alphabetic"
+      },
+      {
+        "key": "token-b6694c673e",
+        "token": "initial-letter-align:leading"
+      },
+      {
+        "key": "token-5a3282604a",
+        "token": "initial-letter-align:[border-box_ideographic]"
+      }
+    ],
+    "initial-letter-wrap": [
+      {
+        "key": "token-f5f2da1ab3",
+        "token": "initial-letter-wrap:none"
+      },
+      {
+        "key": "token-22dd9f20cd",
+        "token": "initial-letter-wrap:grid"
+      },
+      {
+        "key": "token-84743cae47",
+        "token": "initial-letter-wrap:[0.1em]"
+      }
+    ],
+    "text-box-trim": [
+      {
+        "key": "token-a4378390f4",
+        "token": "text-box-trim:none"
+      },
+      {
+        "key": "token-e505da7d5c",
+        "token": "text-box-trim:trim-end"
+      },
+      {
+        "key": "token-65f393b70c",
+        "token": "text-box-trim:[trim-start]"
+      }
+    ],
+    "text-box-edge": [
+      {
+        "key": "token-6f535abc7f",
+        "token": "text-box-edge:auto"
+      },
+      {
+        "key": "token-2f3918da8f",
+        "token": "text-box-edge:ideographic"
+      },
+      {
+        "key": "token-f49e8f3cde",
+        "token": "text-box-edge:[cap_alphabetic]"
+      }
+    ],
+    "text-wrap": [
+      {
+        "key": "token-1a0445f0c0",
+        "token": "text-wrap:wrap"
+      },
+      {
+        "key": "token-9157898de5",
+        "token": "text-wrap:pretty"
+      },
+      {
+        "key": "token-4bbfea6707",
+        "token": "text-wrap:[balance]"
+      }
+    ],
+    "text-wrap-mode": [
+      {
+        "key": "token-e7d8a8304b",
+        "token": "text-wrap-mode:wrap"
+      },
+      {
+        "key": "token-812e37995e",
+        "token": "text-wrap-mode:nowrap"
+      },
+      {
+        "key": "token-c711f1be38",
+        "token": "text-wrap-mode:[nowrap]"
+      }
+    ],
+    "text-wrap-style": [
+      {
+        "key": "token-4313aab02b",
+        "token": "text-wrap-style:auto"
+      },
+      {
+        "key": "token-2a54496877",
+        "token": "text-wrap-style:pretty"
+      },
+      {
+        "key": "token-3be8cba949",
+        "token": "text-wrap-style:[pretty]"
+      }
+    ],
+    "white-space": [
+      {
+        "key": "token-386c1b6106",
+        "token": "white-space:normal"
+      },
+      {
+        "key": "token-b8057fd439",
+        "token": "white-space:pre-line"
+      },
+      {
+        "key": "token-c640f63d71",
+        "token": "white-space:[pre]"
+      }
+    ],
+    "white-space-collapse": [
+      {
+        "key": "token-6d9bccd4b4",
+        "token": "white-space-collapse:collapse"
+      },
+      {
+        "key": "token-663669797d",
+        "token": "white-space-collapse:preserve-breaks"
+      },
+      {
+        "key": "token-e1db4e4ebf",
+        "token": "white-space-collapse:[preserve]"
+      }
+    ],
+    "white-space-trim": [
+      {
+        "key": "token-671d2089c1",
+        "token": "white-space-trim:none"
+      },
+      {
+        "key": "token-22b9d33489",
+        "token": "white-space-trim:discard-after"
+      },
+      {
+        "key": "token-0d40334e98",
+        "token": "white-space-trim:[discard-before_discard-after]"
+      }
+    ],
+    "wrap-before": [
+      {
+        "key": "token-263ac1706e",
+        "token": "wrap-before:auto"
+      },
+      {
+        "key": "token-308f2d37cf",
+        "token": "wrap-before:avoid-flex"
+      },
+      {
+        "key": "token-8c48a3b0d7",
+        "token": "wrap-before:[avoid-flex]"
+      }
+    ],
+    "wrap-after": [
+      {
+        "key": "token-a6ab32a8d3",
+        "token": "wrap-after:auto"
+      },
+      {
+        "key": "token-d897f0fffe",
+        "token": "wrap-after:avoid-flex"
+      },
+      {
+        "key": "token-46f8c0b40d",
+        "token": "wrap-after:[avoid-flex]"
+      }
+    ],
+    "wrap-inside": [
+      {
+        "key": "token-ed046f919e",
+        "token": "wrap-inside:auto"
+      },
+      {
+        "key": "token-0504045579",
+        "token": "wrap-inside:avoid"
+      },
+      {
+        "key": "token-617d3ca3a4",
+        "token": "wrap-inside:[avoid]"
+      }
+    ],
+    "line-break": [
+      {
+        "key": "token-8328f0ad11",
+        "token": "line-break:auto"
+      },
+      {
+        "key": "token-16bc991efc",
+        "token": "line-break:strict"
+      },
+      {
+        "key": "token-70fec80e55",
+        "token": "line-break:[strict]"
+      }
+    ],
+    "overflow-wrap": [
+      {
+        "key": "token-46edd3b79c",
+        "token": "overflow-wrap:normal"
+      },
+      {
+        "key": "token-408df8584c",
+        "token": "overflow-wrap:anywhere"
+      },
+      {
+        "key": "token-b7bb06ab7e",
+        "token": "overflow-wrap:[anywhere]"
+      }
+    ],
+    "word-break": [
+      {
+        "key": "token-0684918a61",
+        "token": "word-break:normal"
+      },
+      {
+        "key": "token-3dd02bd46e",
+        "token": "word-break:auto-phrase"
+      },
+      {
+        "key": "token-de9af59b4d",
+        "token": "word-break:[break-all]"
+      }
+    ],
+    "text-color": [
+      {
+        "key": "token-0d039cee3c",
+        "token": "text-color:ink-100"
+      },
+      {
+        "key": "token-acb778a89c",
+        "token": "text-color:teal-850"
+      },
+      {
+        "key": "token-eba6a04837",
+        "token": "text-color:red-500/50"
+      }
+    ],
+    "text-transform": [
+      {
+        "key": "token-bed1130437",
+        "token": "text-transform:none"
+      },
+      {
+        "key": "token-116e592ee6",
+        "token": "text-transform:full-width"
+      },
+      {
+        "key": "token-3eb85425fe",
+        "token": "text-transform:[uppercase_full-width]"
+      }
+    ],
+    "text-autospace": [
+      {
+        "key": "token-b777050aa3",
+        "token": "text-autospace:normal"
+      },
+      {
+        "key": "token-65e0f36031",
+        "token": "text-autospace:ideograph-numeric"
+      },
+      {
+        "key": "token-a236130b67",
+        "token": "text-autospace:[ideograph-alpha_ideograph-numeric_replace]"
+      }
+    ],
+    "text-spacing": [
+      {
+        "key": "token-eeb4605216",
+        "token": "text-spacing:none"
+      },
+      {
+        "key": "token-320bde057e",
+        "token": "text-spacing:trim-all"
+      },
+      {
+        "key": "token-7863be15de",
+        "token": "text-spacing:[trim-both_ideograph-alpha]"
+      }
+    ],
+    "text-spacing-trim": [
+      {
+        "key": "token-03ad867e79",
+        "token": "text-spacing-trim:space-all"
+      },
+      {
+        "key": "token-a5370ef81d",
+        "token": "text-spacing-trim:trim-both"
+      },
+      {
+        "key": "token-a4e3dc7134",
+        "token": "text-spacing-trim:[trim-start]"
+      }
+    ],
+    "letter-spacing": [
+      {
+        "key": "token-afa07e1e8d",
+        "token": "letter-spacing:1x"
+      },
+      {
+        "key": "token-06192b4d2e",
+        "token": "letter-spacing:tighter"
+      },
+      {
+        "key": "token-2842cfb382",
+        "token": "letter-spacing:[0.1em]"
+      }
+    ],
+    "word-spacing": [
+      {
+        "key": "token-d5bb1055d6",
+        "token": "word-spacing:1x"
+      },
+      {
+        "key": "token-63d5b76ba6",
+        "token": "word-spacing:9x"
+      },
+      {
+        "key": "token-38e2f348d0",
+        "token": "word-spacing:[0.1em]"
+      }
+    ],
+    "word-space-transform": [
+      {
+        "key": "token-d9435d441c",
+        "token": "word-space-transform:none"
+      },
+      {
+        "key": "token-0890129fbd",
+        "token": "word-space-transform:ideographic-space"
+      },
+      {
+        "key": "token-9595899ea0",
+        "token": "word-space-transform:[ideographic-space_auto-phrase]"
+      }
+    ],
+    "tab-size": [
+      {
+        "key": "token-fcae840a91",
+        "token": "tab-size:0"
+      },
+      {
+        "key": "token-bbb02e6d57",
+        "token": "tab-size:8"
+      },
+      {
+        "key": "token-26bde69b56",
+        "token": "tab-size:[4]"
+      }
+    ],
+    "hyphens": [
+      {
+        "key": "token-f7f5066ef7",
+        "token": "hyphens:none"
+      },
+      {
+        "key": "token-f618c0c306",
+        "token": "hyphens:auto"
+      },
+      {
+        "key": "token-be09066a71",
+        "token": "hyphens:[manual]"
+      }
+    ],
+    "hyphenate-character": [
+      {
+        "key": "token-b16c7d36f0",
+        "token": "hyphenate-character:auto"
+      }
+    ],
+    "hyphenate-limit-zone": [
+      {
+        "key": "token-99583f30bf",
+        "token": "hyphenate-limit-zone:0"
+      },
+      {
+        "key": "token-da35bb3d4d",
+        "token": "hyphenate-limit-zone:25%"
+      },
+      {
+        "key": "token-5dea5003eb",
+        "token": "hyphenate-limit-zone:[4em]"
+      }
+    ],
+    "hyphenate-limit-chars": [
+      {
+        "key": "token-a90f6ae7d8",
+        "token": "hyphenate-limit-chars:auto"
+      },
+      {
+        "key": "token-ea2a93f987",
+        "token": "hyphenate-limit-chars:2"
+      },
+      {
+        "key": "token-0dd8fda8f3",
+        "token": "hyphenate-limit-chars:[auto_3_4]"
+      }
+    ],
+    "hyphenate-limit-lines": [
+      {
+        "key": "token-1a7bc84232",
+        "token": "hyphenate-limit-lines:no-limit"
+      },
+      {
+        "key": "token-a5bc82f211",
+        "token": "hyphenate-limit-lines:1"
+      },
+      {
+        "key": "token-384dd68815",
+        "token": "hyphenate-limit-lines:2"
+      }
+    ],
+    "hyphenate-limit-last": [
+      {
+        "key": "token-13423bf279",
+        "token": "hyphenate-limit-last:none"
+      },
+      {
+        "key": "token-b8284173ea",
+        "token": "hyphenate-limit-last:page"
+      },
+      {
+        "key": "token-d295e1bdc6",
+        "token": "hyphenate-limit-last:[spread]"
+      }
+    ],
+    "vertical-align": [
+      {
+        "key": "token-ffc3989cf6",
+        "token": "vertical-align:baseline"
+      },
+      {
+        "key": "token-0475b09b9b",
+        "token": "vertical-align:top"
+      },
+      {
+        "key": "token-19eb6643ac",
+        "token": "vertical-align:[middle]"
+      }
+    ],
+    "line-grid": [
+      {
+        "key": "token-bafe2dd409",
+        "token": "line-grid:match-parent"
+      },
+      {
+        "key": "token-da1caef17e",
+        "token": "line-grid:create"
+      },
+      {
+        "key": "token-db7cb52b6c",
+        "token": "line-grid:[create]"
+      }
+    ],
+    "line-snap": [
+      {
+        "key": "token-6654543e61",
+        "token": "line-snap:none"
+      },
+      {
+        "key": "token-ff126a1cc2",
+        "token": "line-snap:contain"
+      },
+      {
+        "key": "token-432ceae3cb",
+        "token": "line-snap:[baseline]"
+      }
+    ],
+    "line-fit-edge": [
+      {
+        "key": "token-5f15be296c",
+        "token": "line-fit-edge:leading"
+      },
+      {
+        "key": "token-fd0f7b664f",
+        "token": "line-fit-edge:ideographic"
+      },
+      {
+        "key": "token-03132878df",
+        "token": "line-fit-edge:[cap_alphabetic]"
+      }
+    ],
+    "line-padding": [
+      {
+        "key": "token-ffc7312c75",
+        "token": "line-padding:0"
+      },
+      {
+        "key": "token-1e69a01e01",
+        "token": "line-padding:0.5em"
+      },
+      {
+        "key": "token-9563e81465",
+        "token": "line-padding:[0.5em]"
+      }
+    ],
+    "line-height-step": [
+      {
+        "key": "token-77ae50c6c0",
+        "token": "line-height-step:0"
+      },
+      {
+        "key": "token-1b52b708f0",
+        "token": "line-height-step:24px"
+      },
+      {
+        "key": "token-e47e1df0f7",
+        "token": "line-height-step:[calc(1lh+4px)]"
+      }
+    ],
+    "box-snap": [
+      {
+        "key": "token-3bbdd235aa",
+        "token": "box-snap:none"
+      },
+      {
+        "key": "token-5113f56e6f",
+        "token": "box-snap:center"
+      },
+      {
+        "key": "token-f8d5054f8d",
+        "token": "box-snap:[baseline]"
+      }
+    ],
+    "baseline-source": [
+      {
+        "key": "token-65c3252c08",
+        "token": "baseline-source:auto"
+      },
+      {
+        "key": "token-44cd17b281",
+        "token": "baseline-source:last"
+      },
+      {
+        "key": "token-95be5c15f3",
+        "token": "baseline-source:[first]"
+      }
+    ],
+    "baseline-shift": [
+      {
+        "key": "token-7bf163abb1",
+        "token": "baseline-shift:sub"
+      },
+      {
+        "key": "token-578c680b17",
+        "token": "baseline-shift:bottom"
+      },
+      {
+        "key": "token-f00ef15b49",
+        "token": "baseline-shift:[10px]"
+      }
+    ],
+    "dominant-baseline": [
+      {
+        "key": "token-f10ee6fbd0",
+        "token": "dominant-baseline:auto"
+      },
+      {
+        "key": "token-e28653e50f",
+        "token": "dominant-baseline:central"
+      },
+      {
+        "key": "token-993fbf2a2c",
+        "token": "dominant-baseline:[central]"
+      }
+    ],
+    "alignment-baseline": [
+      {
+        "key": "token-eb73d8e909",
+        "token": "alignment-baseline:baseline"
+      },
+      {
+        "key": "token-9d87ddd4ef",
+        "token": "alignment-baseline:middle"
+      },
+      {
+        "key": "token-82e6dce387",
+        "token": "alignment-baseline:[text-before-edge]"
+      }
+    ],
+    "block-step": [
+      {
+        "key": "token-ac78ed9b80",
+        "token": "block-step:[24px_padding-box_start_nearest]"
+      }
+    ],
+    "block-step-size": [
+      {
+        "key": "token-1888b6cc9b",
+        "token": "block-step-size:none"
+      },
+      {
+        "key": "token-de8ec5c931",
+        "token": "block-step-size:6"
+      },
+      {
+        "key": "token-2544e42165",
+        "token": "block-step-size:[calc(1lh+4px)]"
+      }
+    ],
+    "block-step-insert": [
+      {
+        "key": "token-995bfc015a",
+        "token": "block-step-insert:margin-box"
+      },
+      {
+        "key": "token-55cba0f52c",
+        "token": "block-step-insert:content-box"
+      },
+      {
+        "key": "token-21c95b5e16",
+        "token": "block-step-insert:[padding-box]"
+      }
+    ],
+    "block-step-align": [
+      {
+        "key": "token-cccf364d31",
+        "token": "block-step-align:auto"
+      },
+      {
+        "key": "token-20f36fbbe8",
+        "token": "block-step-align:start"
+      },
+      {
+        "key": "token-ee5be9f842",
+        "token": "block-step-align:[center]"
+      }
+    ],
+    "block-step-round": [
+      {
+        "key": "token-ed1034959b",
+        "token": "block-step-round:up"
+      },
+      {
+        "key": "token-19a6ff5b78",
+        "token": "block-step-round:nearest"
+      },
+      {
+        "key": "token-b870a7ee68",
+        "token": "block-step-round:[nearest]"
+      }
+    ],
+    "inline-sizing": [
+      {
+        "key": "token-c20adbdcb8",
+        "token": "inline-sizing:normal"
+      },
+      {
+        "key": "token-e0e64a8046",
+        "token": "inline-sizing:stretch"
+      },
+      {
+        "key": "token-3bb3ea7d4c",
+        "token": "inline-sizing:[stretch]"
+      }
+    ],
+    "writing-mode": [
+      {
+        "key": "token-61a89c2ba9",
+        "token": "writing-mode:horizontal-tb"
+      },
+      {
+        "key": "token-50248c59a1",
+        "token": "writing-mode:sideways-rl"
+      },
+      {
+        "key": "token-a1b0afb65d",
+        "token": "writing-mode:[vertical-rl]"
+      }
+    ],
+    "direction": [
+      {
+        "key": "token-6e4c67e3c0",
+        "token": "direction:ltr"
+      },
+      {
+        "key": "token-e2bd13fd5d",
+        "token": "direction:rtl"
+      },
+      {
+        "key": "token-71d4bdba70",
+        "token": "direction:[rtl]"
+      }
+    ],
+    "unicode-bidi": [
+      {
+        "key": "token-fc737eda78",
+        "token": "unicode-bidi:normal"
+      },
+      {
+        "key": "token-86a3a9ed2a",
+        "token": "unicode-bidi:bidi-override"
+      },
+      {
+        "key": "token-b4c91ffc85",
+        "token": "unicode-bidi:[isolate]"
+      }
+    ],
+    "text-orientation": [
+      {
+        "key": "token-48abeeb335",
+        "token": "text-orientation:mixed"
+      },
+      {
+        "key": "token-c4ad773587",
+        "token": "text-orientation:sideways"
+      },
+      {
+        "key": "token-3bf81c5676",
+        "token": "text-orientation:[upright]"
+      }
+    ],
+    "text-combine-upright": [
+      {
+        "key": "token-d4f1d358d9",
+        "token": "text-combine-upright:none"
+      },
+      {
+        "key": "token-580903a26e",
+        "token": "text-combine-upright:digits"
+      },
+      {
+        "key": "token-fdf1d2015b",
+        "token": "text-combine-upright:[digits_2]"
+      }
+    ],
+    "ruby-position": [
+      {
+        "key": "token-005299c563",
+        "token": "ruby-position:alternate"
+      },
+      {
+        "key": "token-808db58ea9",
+        "token": "ruby-position:under"
+      },
+      {
+        "key": "token-8bd0e0035b",
+        "token": "ruby-position:[alternate_under]"
+      }
+    ],
+    "ruby-align": [
+      {
+        "key": "token-77395da7f5",
+        "token": "ruby-align:start"
+      },
+      {
+        "key": "token-aa4f7b823c",
+        "token": "ruby-align:space-between"
+      },
+      {
+        "key": "token-062892120b",
+        "token": "ruby-align:[center]"
+      }
+    ],
+    "ruby-merge": [
+      {
+        "key": "token-df55029809",
+        "token": "ruby-merge:separate"
+      },
+      {
+        "key": "token-c78b18c4d9",
+        "token": "ruby-merge:auto"
+      },
+      {
+        "key": "token-108f190ae2",
+        "token": "ruby-merge:[merge]"
+      }
+    ],
+    "ruby-overhang": [
+      {
+        "key": "token-47687b2804",
+        "token": "ruby-overhang:auto"
+      },
+      {
+        "key": "token-fd73e999dc",
+        "token": "ruby-overhang:none"
+      },
+      {
+        "key": "token-ae1548074f",
+        "token": "ruby-overhang:[auto]"
+      }
+    ]
+  },
+  "decorations": {
+    "text-decoration-line": [
+      {
+        "key": "token-4555b79094",
+        "token": "decoration-line:underline"
+      },
+      {
+        "key": "token-8f22bdd69a",
+        "token": "decoration-line:spelling-error"
+      },
+      {
+        "key": "token-3be1069401",
+        "token": "decoration-line:[underline_overline]"
+      }
+    ],
+    "text-decoration-color": [
+      {
+        "key": "token-0a095bd196",
+        "token": "decoration-color:ink-100"
+      },
+      {
+        "key": "token-12e6fc2993",
+        "token": "decoration-color:teal-850"
+      },
+      {
+        "key": "token-d729b58b56",
+        "token": "decoration-color:red-500/50"
+      }
+    ],
+    "text-decoration-style": [
+      {
+        "key": "token-1d659a5bab",
+        "token": "decoration-style:solid"
+      },
+      {
+        "key": "token-e62b425042",
+        "token": "decoration-style:dashed"
+      },
+      {
+        "key": "token-bbb2933b48",
+        "token": "decoration-style:[wavy]"
+      }
+    ],
+    "text-decoration-thickness": [
+      {
+        "key": "token-fb6ef42a11",
+        "token": "decoration-thickness:auto"
+      },
+      {
+        "key": "token-043875f716",
+        "token": "decoration-thickness:4"
+      },
+      {
+        "key": "token-526700b3c5",
+        "token": "decoration-thickness:[3px]"
+      }
+    ],
+    "text-decoration-skip-ink": [
+      {
+        "key": "token-cc204d1698",
+        "token": "decoration-skip-ink:auto"
+      },
+      {
+        "key": "token-c2e04aa3a5",
+        "token": "decoration-skip-ink:all"
+      },
+      {
+        "key": "token-d94768fd0a",
+        "token": "decoration-skip-ink:[auto]"
+      }
+    ],
+    "text-decoration-skip-box": [
+      {
+        "key": "token-7b1be4105c",
+        "token": "decoration-skip-box:none"
+      },
+      {
+        "key": "token-3c88a0638e",
+        "token": "decoration-skip-box:all"
+      },
+      {
+        "key": "token-da0bea1747",
+        "token": "decoration-skip-box:[all]"
+      }
+    ],
+    "text-decoration-skip-self": [
+      {
+        "key": "token-d55b027131",
+        "token": "decoration-skip-self:auto"
+      },
+      {
+        "key": "token-6fbfbb9298",
+        "token": "decoration-skip-self:skip-overline"
+      },
+      {
+        "key": "token-07120fb60a",
+        "token": "decoration-skip-self:[skip-underline_skip-overline]"
+      }
+    ],
+    "text-decoration-skip-spaces": [
+      {
+        "key": "token-43f4f6aa09",
+        "token": "decoration-skip-spaces:none"
+      },
+      {
+        "key": "token-cbd9e63f31",
+        "token": "decoration-skip-spaces:start"
+      },
+      {
+        "key": "token-af12c18c98",
+        "token": "decoration-skip-spaces:[start_end]"
+      }
+    ],
+    "text-underline-offset": [
+      {
+        "key": "token-9f50db712a",
+        "token": "underline-offset:auto"
+      },
+      {
+        "key": "token-275393fc6c",
+        "token": "underline-offset:4"
+      },
+      {
+        "key": "token-8855e08c45",
+        "token": "underline-offset:[3px]"
+      }
+    ],
+    "text-underline-position": [
+      {
+        "key": "token-b856f37401",
+        "token": "underline-position:auto"
+      },
+      {
+        "key": "token-6957185caa",
+        "token": "underline-position:left"
+      },
+      {
+        "key": "token-e3f47560e3",
+        "token": "underline-position:[under_left]"
+      }
+    ],
+    "text-emphasis": [
+      {
+        "key": "token-a6af3035c5",
+        "token": "text-emphasis:none"
+      },
+      {
+        "key": "token-1bf8cede2e",
+        "token": "text-emphasis:circle"
+      },
+      {
+        "key": "token-4b9fa9be25",
+        "token": "text-emphasis:[filled_red]"
+      }
+    ],
+    "text-emphasis-style": [
+      {
+        "key": "token-4bbe766fa9",
+        "token": "text-emphasis-style:none"
+      },
+      {
+        "key": "token-77e2a71c78",
+        "token": "text-emphasis-style:circle"
+      },
+      {
+        "key": "token-3ac6dfc235",
+        "token": "text-emphasis-style:[filled_dot]"
+      }
+    ],
+    "text-emphasis-color": [
+      {
+        "key": "token-bc68306b05",
+        "token": "text-emphasis-color:ink-100"
+      },
+      {
+        "key": "token-3c8223d0a7",
+        "token": "text-emphasis-color:teal-850"
+      },
+      {
+        "key": "token-8fc34b9e0e",
+        "token": "text-emphasis-color:red-500/50"
+      }
+    ],
+    "text-emphasis-position": [
+      {
+        "key": "token-ec38ba9c9a",
+        "token": "text-emphasis-position:over"
+      },
+      {
+        "key": "token-f5ffcf5e44",
+        "token": "text-emphasis-position:under"
+      },
+      {
+        "key": "token-1ed4168ad5",
+        "token": "text-emphasis-position:[over_right]"
+      }
+    ],
+    "text-emphasis-skip": [
+      {
+        "key": "token-1de3cf33bc",
+        "token": "text-emphasis-skip:spaces"
+      },
+      {
+        "key": "token-e687817315",
+        "token": "text-emphasis-skip:symbols"
+      },
+      {
+        "key": "token-a7221b8cd3",
+        "token": "text-emphasis-skip:[spaces_punctuation]"
+      }
+    ],
+    "text-stroke": [
+      {
+        "key": "token-d4c5516891",
+        "token": "text-stroke:[1px_currentColor]"
+      },
+      {
+        "key": "token-bd944eae87",
+        "token": "text-stroke:[2px_red]"
+      }
+    ],
+    "text-stroke-width": [
+      {
+        "key": "token-1c8fff7b89",
+        "token": "text-stroke-width:0"
+      },
+      {
+        "key": "token-14c7a78c6c",
+        "token": "text-stroke-width:5"
+      },
+      {
+        "key": "token-7c10873da0",
+        "token": "text-stroke-width:[thin]"
+      }
+    ],
+    "text-stroke-color": [
+      {
+        "key": "token-8d7a04e3f8",
+        "token": "text-stroke-color:ink-100"
+      },
+      {
+        "key": "token-06d9684616",
+        "token": "text-stroke-color:teal-850"
+      },
+      {
+        "key": "token-1810ad8156",
+        "token": "text-stroke-color:red-500/50"
+      }
+    ]
+  },
+  "contents": {
+    "content": [
+      {
+        "key": "token-aeaf441215",
+        "token": "content:normal"
+      },
+      {
+        "key": "token-f2c80a4a9e",
+        "token": "content:no-open-quote"
+      },
+      {
+        "key": "token-f406c0ca38",
+        "token": "content:[attr(data-label)]"
+      }
+    ],
+    "quotes": [
+      {
+        "key": "token-77332f037b",
+        "token": "quotes:none"
+      },
+      {
+        "key": "token-7d957ae85b",
+        "token": "quotes:auto"
+      }
+    ],
+    "string-set": [
+      {
+        "key": "token-2aa0a2a911",
+        "token": "string-set:none"
+      },
+      {
+        "key": "token-7c2ab1dad1",
+        "token": "string-set:[heading_content(text)]"
+      },
+      {
+        "key": "token-41825feb78",
+        "token": "string-set:[chapter_'_'counter(chapter)]"
+      }
+    ],
+    "list-style-type": [
+      {
+        "key": "token-d1e8e1fab8",
+        "token": "list-style-type:none"
+      },
+      {
+        "key": "token-7fd8ae4216",
+        "token": "list-style-type:lower-greek"
+      },
+      {
+        "key": "token-0d660b3138",
+        "token": "list-style-type:[katakana]"
+      }
+    ],
+    "list-style-position": [
+      {
+        "key": "token-f42aa987ca",
+        "token": "list-style-position:inside"
+      },
+      {
+        "key": "token-79f46fdb56",
+        "token": "list-style-position:outside"
+      },
+      {
+        "key": "token-7cabe9e3eb",
+        "token": "list-style-position:[inside]"
+      }
+    ],
+    "list-style-image": [
+      {
+        "key": "token-c43adfee8c",
+        "token": "list-style-image:none"
+      },
+      {
+        "key": "token-90b69c5b39",
+        "token": "list-style-image:[url(checkmark.png)]"
+      }
+    ],
+    "marker-side": [
+      {
+        "key": "token-0a35f2c26a",
+        "token": "marker-side:match-self"
+      },
+      {
+        "key": "token-cca599ffd6",
+        "token": "marker-side:match-parent"
+      },
+      {
+        "key": "token-0028a57beb",
+        "token": "marker-side:[match-parent]"
+      }
+    ],
+    "counter-increment": [
+      {
+        "key": "token-3ad752e262",
+        "token": "counter-increment:none"
+      },
+      {
+        "key": "token-6264693b14",
+        "token": "counter-increment:section"
+      },
+      {
+        "key": "token-d19dd8c26c",
+        "token": "counter-increment:[section_2]"
+      }
+    ],
+    "counter-reset": [
+      {
+        "key": "token-8ff3fb014b",
+        "token": "counter-reset:none"
+      },
+      {
+        "key": "token-c0dd19d6f6",
+        "token": "counter-reset:section"
+      },
+      {
+        "key": "token-9e95115908",
+        "token": "counter-reset:[section_4]"
+      }
+    ],
+    "counter-set": [
+      {
+        "key": "token-db1377b4c6",
+        "token": "counter-set:none"
+      },
+      {
+        "key": "token-00ccc38b91",
+        "token": "counter-set:section"
+      },
+      {
+        "key": "token-8dc0725a0c",
+        "token": "counter-set:[section_9]"
+      }
+    ]
+  },
+  "speech": {
+    "speak": [
+      {
+        "key": "token-56f4d5edb6",
+        "token": "speak:auto"
+      },
+      {
+        "key": "token-d76a841a6d",
+        "token": "speak:never"
+      },
+      {
+        "key": "token-852d69a4d0",
+        "token": "speak:always"
+      }
+    ],
+    "voice-family": [
+      {
+        "key": "token-fdb5ba5f54",
+        "token": "voice-family:preserve"
+      },
+      {
+        "key": "token-b7e244abf8",
+        "token": "voice-family:neutral"
+      },
+      {
+        "key": "token-192c41855c",
+        "token": "voice-family:[announcer,_old_male]"
+      }
+    ],
+    "voice-rate": [
+      {
+        "key": "token-5f116b3386",
+        "token": "voice-rate:normal"
+      },
+      {
+        "key": "token-78f7f9dc83",
+        "token": "voice-rate:fast"
+      },
+      {
+        "key": "token-1105443be8",
+        "token": "voice-rate:[fast_120%]"
+      }
+    ],
+    "voice-pitch": [
+      {
+        "key": "token-72aa1898ca",
+        "token": "voice-pitch:x-low"
+      },
+      {
+        "key": "token-b66242aaf2",
+        "token": "voice-pitch:x-high"
+      },
+      {
+        "key": "token-3bb3ca6f47",
+        "token": "voice-pitch:[200Hz_absolute]"
+      }
+    ],
+    "voice-range": [
+      {
+        "key": "token-596decabcc",
+        "token": "voice-range:x-low"
+      },
+      {
+        "key": "token-5a06f6d426",
+        "token": "voice-range:x-high"
+      },
+      {
+        "key": "token-fa9886840d",
+        "token": "voice-range:[200Hz_absolute]"
+      }
+    ],
+    "voice-volume": [
+      {
+        "key": "token-b1e8d5bb3d",
+        "token": "voice-volume:silent"
+      },
+      {
+        "key": "token-47b811434a",
+        "token": "voice-volume:loud"
+      },
+      {
+        "key": "token-f2034ccf8a",
+        "token": "voice-volume:[soft_-3dB]"
+      }
+    ],
+    "voice-stress": [
+      {
+        "key": "token-49fc603132",
+        "token": "voice-stress:normal"
+      },
+      {
+        "key": "token-4f4092435f",
+        "token": "voice-stress:moderate"
+      },
+      {
+        "key": "token-02859377bb",
+        "token": "voice-stress:reduced"
+      }
+    ],
+    "voice-balance": [
+      {
+        "key": "token-af34edd2fe",
+        "token": "voice-balance:left"
+      },
+      {
+        "key": "token-37d2d0d05a",
+        "token": "voice-balance:rightwards"
+      },
+      {
+        "key": "token-b1711e24e8",
+        "token": "voice-balance:50"
+      }
+    ],
+    "voice-duration": [
+      {
+        "key": "token-a18cbd8693",
+        "token": "voice-duration:auto"
+      },
+      {
+        "key": "token-820df51695",
+        "token": "voice-duration:500"
+      },
+      {
+        "key": "token-82df7eff95",
+        "token": "voice-duration:1.25s"
+      }
+    ],
+    "pause-before": [
+      {
+        "key": "token-8a5bfd831e",
+        "token": "pause-before:none"
+      },
+      {
+        "key": "token-f3db8a56ad",
+        "token": "pause-before:strong"
+      },
+      {
+        "key": "token-4b6c44357b",
+        "token": "pause-before:1s"
+      }
+    ],
+    "pause-after": [
+      {
+        "key": "token-a5b7529c31",
+        "token": "pause-after:none"
+      },
+      {
+        "key": "token-be6367fb8d",
+        "token": "pause-after:strong"
+      },
+      {
+        "key": "token-ed97f219ad",
+        "token": "pause-after:1s"
+      }
+    ],
+    "rest-before": [
+      {
+        "key": "token-952ade98cd",
+        "token": "rest-before:none"
+      },
+      {
+        "key": "token-d2dee14ec9",
+        "token": "rest-before:strong"
+      },
+      {
+        "key": "token-3f1fcf1644",
+        "token": "rest-before:1s"
+      }
+    ],
+    "rest-after": [
+      {
+        "key": "token-49f8bafa81",
+        "token": "rest-after:none"
+      },
+      {
+        "key": "token-a0335d4172",
+        "token": "rest-after:strong"
+      },
+      {
+        "key": "token-73b5279109",
+        "token": "rest-after:1s"
+      }
+    ],
+    "cue-before": [
+      {
+        "key": "token-a6a9f4f418",
+        "token": "cue-before:none"
+      },
+      {
+        "key": "token-2dea88c7d8",
+        "token": "cue-before:url(#chime)"
+      },
+      {
+        "key": "token-a1a7d390a8",
+        "token": "cue-before:[url(#chime)_-3dB]"
+      }
+    ],
+    "cue-after": [
+      {
+        "key": "token-bc89937828",
+        "token": "cue-after:none"
+      },
+      {
+        "key": "token-e29a97e2d9",
+        "token": "cue-after:url(#chime)"
+      },
+      {
+        "key": "token-b848bcc18f",
+        "token": "cue-after:[url(#chime)_+3dB]"
+      }
+    ]
+  },
+  "shadows": {
+    "shadow": [
+      {
+        "key": "token-3ca07d5e36",
+        "token": "shadow:none"
+      },
+      {
+        "key": "token-57f985d5f8",
+        "token": "shadow:4x"
+      },
+      {
+        "key": "token-f45ab82d00",
+        "token": "shadow:[0_6px_18px_#0003]"
+      }
+    ],
+    "shadow-color": [
+      {
+        "key": "token-5da455226e",
+        "token": "shadow-color:ink-100"
+      },
+      {
+        "key": "token-8c955e5b25",
+        "token": "shadow-color:teal-850"
+      },
+      {
+        "key": "token-da4d12685e",
+        "token": "shadow-color:red-500/50"
+      }
+    ],
+    "shadow-outline-width": [
+      {
+        "key": "token-6c5c9fcc6e",
+        "token": "shadow-outline-width:0"
+      },
+      {
+        "key": "token-ef76e46695",
+        "token": "shadow-outline-width:5"
+      },
+      {
+        "key": "token-4c0f58058c",
+        "token": "shadow-outline-width:9"
+      }
+    ],
+    "shadow-outline-color": [
+      {
+        "key": "token-8e02e26cac",
+        "token": "shadow-outline-color:ink-100"
+      },
+      {
+        "key": "token-cc9245d926",
+        "token": "shadow-outline-color:teal-850"
+      },
+      {
+        "key": "token-f06fdc700d",
+        "token": "shadow-outline-color:red-500/50"
+      }
+    ],
+    "shadow-outline-offset": [
+      {
+        "key": "token-59604b34ac",
+        "token": "shadow-outline-offset:0"
+      },
+      {
+        "key": "token-57f7b14ba4",
+        "token": "shadow-outline-offset:5"
+      },
+      {
+        "key": "token-45622e947e",
+        "token": "shadow-outline-offset:9"
+      }
+    ],
+    "shadow-outline-offset-color": [
+      {
+        "key": "token-b79d2fdced",
+        "token": "shadow-outline-offset-color:ink-100"
+      },
+      {
+        "key": "token-19740a0307",
+        "token": "shadow-outline-offset-color:teal-850"
+      },
+      {
+        "key": "token-9b6e0867c5",
+        "token": "shadow-outline-offset-color:red-500/50"
+      }
+    ],
+    "inset-shadow": [
+      {
+        "key": "token-e8e90a63e8",
+        "token": "inset-shadow:none"
+      },
+      {
+        "key": "token-e43d851eff",
+        "token": "inset-shadow:2x"
+      },
+      {
+        "key": "token-9781fe4442",
+        "token": "inset-shadow:[inset_0_2px_4px_#0003]"
+      }
+    ],
+    "inset-shadow-color": [
+      {
+        "key": "token-89ceaf198e",
+        "token": "inset-shadow-color:ink-100"
+      },
+      {
+        "key": "token-716ef85640",
+        "token": "inset-shadow-color:teal-850"
+      },
+      {
+        "key": "token-cffa1afe81",
+        "token": "inset-shadow-color:red-500/50"
+      }
+    ],
+    "inset-shadow-outline-width": [
+      {
+        "key": "token-3824e2d7d6",
+        "token": "inset-shadow-outline-width:0"
+      },
+      {
+        "key": "token-2ceb24ba7f",
+        "token": "inset-shadow-outline-width:5"
+      },
+      {
+        "key": "token-c8de71eba2",
+        "token": "inset-shadow-outline-width:9"
+      }
+    ],
+    "inset-shadow-outline-color": [
+      {
+        "key": "token-c74d8d9ba3",
+        "token": "inset-shadow-outline-color:ink-100"
+      },
+      {
+        "key": "token-b2ea485317",
+        "token": "inset-shadow-outline-color:teal-850"
+      },
+      {
+        "key": "token-62516ca93e",
+        "token": "inset-shadow-outline-color:red-500/50"
+      }
+    ],
+    "text-shadow": [
+      {
+        "key": "token-7ca871c70f",
+        "token": "text-shadow:none"
+      },
+      {
+        "key": "token-ebc6cdcaa2",
+        "token": "text-shadow:4x"
+      },
+      {
+        "key": "token-66b5f32d20",
+        "token": "text-shadow:[0_1px_2px_3px_red_inset]"
+      }
+    ],
+    "text-shadow-color": [
+      {
+        "key": "token-aa155e28c9",
+        "token": "text-shadow-color:ink-100"
+      },
+      {
+        "key": "token-55c31c35df",
+        "token": "text-shadow-color:teal-850"
+      },
+      {
+        "key": "token-9f447c3c1e",
+        "token": "text-shadow-color:red-500/50"
+      }
+    ],
+    "box-shadow": [
+      {
+        "key": "token-5a5c414f87",
+        "token": "box-shadow:[0_1px_2px_red]"
+      }
+    ]
+  },
+  "graphics": {
+    "aspect-ratio": [
+      {
+        "key": "token-23648e0581",
+        "token": "aspect-ratio:auto"
+      },
+      {
+        "key": "token-65b3725282",
+        "token": "aspect-ratio:video"
+      },
+      {
+        "key": "token-c6f6e6f06f",
+        "token": "aspect-ratio:[auto_16/9]"
+      }
+    ],
+    "object-fit": [
+      {
+        "key": "token-ee0911b99a",
+        "token": "object-fit:contain"
+      },
+      {
+        "key": "token-efdb1cfd10",
+        "token": "object-fit:none"
+      },
+      {
+        "key": "token-4223773f6d",
+        "token": "object-fit:[scale-down]"
+      }
+    ],
+    "object-position": [
+      {
+        "key": "token-0b0d6cdfb7",
+        "token": "object-position:top"
+      },
+      {
+        "key": "token-b980923a96",
+        "token": "object-position:top-left"
+      },
+      {
+        "key": "token-18a0761b99",
+        "token": "object-position:[25%_75%]"
+      }
+    ],
+    "will-change": [
+      {
+        "key": "token-d15ed5317f",
+        "token": "will-change:auto"
+      },
+      {
+        "key": "token-1da1deb5b7",
+        "token": "will-change:contents"
+      },
+      {
+        "key": "token-7d627178f6",
+        "token": "will-change:[transform,opacity]"
+      }
+    ],
+    "dynamic-range-limit": [
+      {
+        "key": "token-d19fa3423b",
+        "token": "dynamic-range-limit:standard"
+      },
+      {
+        "key": "token-bf81a5f035",
+        "token": "dynamic-range-limit:constrained"
+      },
+      {
+        "key": "token-809a0aa5f9",
+        "token": "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"
+      }
+    ],
+    "text-rendering": [
+      {
+        "key": "token-10af737aa5",
+        "token": "text-rendering:auto"
+      },
+      {
+        "key": "token-9cf9c90a09",
+        "token": "text-rendering:optimizeLegibility"
+      },
+      {
+        "key": "token-6367464681",
+        "token": "text-rendering:geometricPrecision"
+      }
+    ],
+    "image-rendering": [
+      {
+        "key": "token-85e721da0b",
+        "token": "image-rendering:auto"
+      },
+      {
+        "key": "token-f6714f54cd",
+        "token": "image-rendering:pixelated"
+      },
+      {
+        "key": "token-216e06c65c",
+        "token": "image-rendering:high-quality"
+      }
+    ],
+    "image-resolution": [
+      {
+        "key": "token-af3f775e5f",
+        "token": "image-resolution:from-image"
+      },
+      {
+        "key": "token-3ab2f5fad3",
+        "token": "image-resolution:2dppx"
+      },
+      {
+        "key": "token-87ee064bed",
+        "token": "image-resolution:300dpi"
+      }
+    ]
+  },
+  "svgs": {
+    "fill-color": [
+      {
+        "key": "token-789924af8b",
+        "token": "fill-color:ink-100"
+      },
+      {
+        "key": "token-272e662f58",
+        "token": "fill-color:teal-850"
+      },
+      {
+        "key": "token-a510b80d78",
+        "token": "fill-color:red-500/50"
+      }
+    ],
+    "fill-opacity": [
+      {
+        "key": "token-eef1cf2e39",
+        "token": "fill-opacity:0"
+      },
+      {
+        "key": "token-a41736b317",
+        "token": "fill-opacity:50"
+      },
+      {
+        "key": "token-6c73df3db5",
+        "token": "fill-opacity:100"
+      }
+    ],
+    "fill-rule": [
+      {
+        "key": "token-b303ebeb58",
+        "token": "fill-rule:nonzero"
+      },
+      {
+        "key": "token-c2a381adc1",
+        "token": "fill-rule:evenodd"
+      }
+    ],
+    "stroke-color": [
+      {
+        "key": "token-3802d6dbf3",
+        "token": "stroke-color:ink-100"
+      },
+      {
+        "key": "token-0499ffdd67",
+        "token": "stroke-color:teal-850"
+      },
+      {
+        "key": "token-fa96361787",
+        "token": "stroke-color:red-500/50"
+      }
+    ],
+    "stroke-width": [
+      {
+        "key": "token-b23147ecc4",
+        "token": "stroke-width:0"
+      },
+      {
+        "key": "token-9f5073a0f5",
+        "token": "stroke-width:6"
+      },
+      {
+        "key": "token-2be135fc65",
+        "token": "stroke-width:[2px,_10%]"
+      }
+    ],
+    "stroke-opacity": [
+      {
+        "key": "token-f6c5f6a923",
+        "token": "stroke-opacity:0"
+      },
+      {
+        "key": "token-f6a3e65aa0",
+        "token": "stroke-opacity:50"
+      },
+      {
+        "key": "token-68a241568f",
+        "token": "stroke-opacity:100"
+      }
+    ],
+    "stroke-dasharray": [
+      {
+        "key": "token-635553d526",
+        "token": "stroke-dasharray:none"
+      },
+      {
+        "key": "token-3a08d9dcd8",
+        "token": "stroke-dasharray:5"
+      },
+      {
+        "key": "token-ef63066538",
+        "token": "stroke-dasharray:[4px_2px]"
+      }
+    ],
+    "stroke-dashoffset": [
+      {
+        "key": "token-b24abc1f43",
+        "token": "stroke-dashoffset:0"
+      },
+      {
+        "key": "token-8b885d351f",
+        "token": "stroke-dashoffset:5"
+      },
+      {
+        "key": "token-bbe9a6b17e",
+        "token": "stroke-dashoffset:[2px]"
+      }
+    ],
+    "stroke-linecap": [
+      {
+        "key": "token-fc88d9edaf",
+        "token": "stroke-linecap:butt"
+      },
+      {
+        "key": "token-e6984c3d01",
+        "token": "stroke-linecap:round"
+      },
+      {
+        "key": "token-734bacb8f5",
+        "token": "stroke-linecap:square"
+      }
+    ],
+    "stroke-linejoin": [
+      {
+        "key": "token-b11471fecf",
+        "token": "stroke-linejoin:miter"
+      },
+      {
+        "key": "token-f8024bd424",
+        "token": "stroke-linejoin:crop"
+      },
+      {
+        "key": "token-67b9f72b10",
+        "token": "stroke-linejoin:[miter_round]"
+      }
+    ],
+    "stroke-miterlimit": [
+      {
+        "key": "token-e74e080e29",
+        "token": "stroke-miterlimit:1"
+      },
+      {
+        "key": "token-474a7da81b",
+        "token": "stroke-miterlimit:4"
+      },
+      {
+        "key": "token-8e34c538e3",
+        "token": "stroke-miterlimit:10"
+      }
+    ],
+    "clip-rule": [
+      {
+        "key": "token-2a5332509f",
+        "token": "clip-rule:nonzero"
+      },
+      {
+        "key": "token-0d7689b9c2",
+        "token": "clip-rule:evenodd"
+      }
+    ],
+    "paint-order": [
+      {
+        "key": "token-99115f2f21",
+        "token": "paint-order:normal"
+      },
+      {
+        "key": "token-4845078723",
+        "token": "paint-order:stroke"
+      },
+      {
+        "key": "token-2e211623b6",
+        "token": "paint-order:markers"
+      }
+    ],
+    "marker-start": [
+      {
+        "key": "token-a1247f4a45",
+        "token": "marker-start:none"
+      },
+      {
+        "key": "token-6dfa03b4d3",
+        "token": "marker-start:url(#arrow-start)"
+      },
+      {
+        "key": "token-bbf14806e8",
+        "token": "marker-start:[url(#arrow-start)]"
+      }
+    ],
+    "marker-mid": [
+      {
+        "key": "token-c3e7976664",
+        "token": "marker-mid:none"
+      },
+      {
+        "key": "token-2a4406b24b",
+        "token": "marker-mid:url(#marker-dot)"
+      },
+      {
+        "key": "token-1a14accdb0",
+        "token": "marker-mid:[url(#marker-dot)]"
+      }
+    ],
+    "marker-end": [
+      {
+        "key": "token-2baf9f26b4",
+        "token": "marker-end:none"
+      },
+      {
+        "key": "token-35e120315c",
+        "token": "marker-end:url(#arrow-end)"
+      },
+      {
+        "key": "token-6d308563b9",
+        "token": "marker-end:[url(#arrow-end)]"
+      }
+    ]
+  },
+  "filters": {
+    "blur": [
+      {
+        "key": "token-d6fca60c01",
+        "token": "blur:none"
+      },
+      {
+        "key": "token-5bdb5d10c8",
+        "token": "blur:3x"
+      },
+      {
+        "key": "token-7eedb85e6b",
+        "token": "blur:6x"
+      }
+    ],
+    "brightness": [
+      {
+        "key": "token-a082c88049",
+        "token": "brightness:0"
+      },
+      {
+        "key": "token-c9c26d5811",
+        "token": "brightness:70"
+      },
+      {
+        "key": "token-c64a7ffb3c",
+        "token": "brightness:200"
+      }
+    ],
+    "contrast": [
+      {
+        "key": "token-67106546f1",
+        "token": "contrast:0"
+      },
+      {
+        "key": "token-a24f155db3",
+        "token": "contrast:70"
+      },
+      {
+        "key": "token-973056ff35",
+        "token": "contrast:200"
+      }
+    ],
+    "grayscale": [
+      {
+        "key": "token-24352df5e6",
+        "token": "grayscale:0"
+      },
+      {
+        "key": "token-7a3914e788",
+        "token": "grayscale:70"
+      },
+      {
+        "key": "token-91b89e7f72",
+        "token": "grayscale:200"
+      }
+    ],
+    "invert": [
+      {
+        "key": "token-1fa0061fca",
+        "token": "invert:0"
+      },
+      {
+        "key": "token-6937e75958",
+        "token": "invert:70"
+      },
+      {
+        "key": "token-eecffea723",
+        "token": "invert:200"
+      }
+    ],
+    "filter-opacity": [
+      {
+        "key": "token-ed502e7cba",
+        "token": "filter-opacity:0"
+      },
+      {
+        "key": "token-02e0d0356e",
+        "token": "filter-opacity:70"
+      },
+      {
+        "key": "token-4b13544d39",
+        "token": "filter-opacity:200"
+      }
+    ],
+    "saturate": [
+      {
+        "key": "token-b141d1e0e0",
+        "token": "saturate:0"
+      },
+      {
+        "key": "token-a5ada4d1f6",
+        "token": "saturate:70"
+      },
+      {
+        "key": "token-a58343ad45",
+        "token": "saturate:200"
+      }
+    ],
+    "sepia": [
+      {
+        "key": "token-fdeda88459",
+        "token": "sepia:0"
+      },
+      {
+        "key": "token-84ca803b05",
+        "token": "sepia:70"
+      },
+      {
+        "key": "token-14f8c46a37",
+        "token": "sepia:200"
+      }
+    ],
+    "hue-rotate": [
+      {
+        "key": "token-c545466a90",
+        "token": "hue-rotate:0"
+      },
+      {
+        "key": "token-3971b58ab1",
+        "token": "hue-rotate:90"
+      },
+      {
+        "key": "token-13a943ba68",
+        "token": "hue-rotate:270"
+      }
+    ],
+    "drop-shadow": [
+      {
+        "key": "token-53200b5efa",
+        "token": "drop-shadow:none"
+      },
+      {
+        "key": "token-7031e0df3a",
+        "token": "drop-shadow:3x"
+      },
+      {
+        "key": "token-765f2c9688",
+        "token": "drop-shadow:5x"
+      }
+    ],
+    "filter": [
+      {
+        "key": "token-a8c3af5c3a",
+        "token": "filter:none"
+      }
+    ],
+    "backdrop-blur": [
+      {
+        "key": "token-fa898055e5",
+        "token": "backdrop-blur:none"
+      },
+      {
+        "key": "token-066cbc05c4",
+        "token": "backdrop-blur:3x"
+      },
+      {
+        "key": "token-fcd0c3aab7",
+        "token": "backdrop-blur:6x"
+      }
+    ],
+    "backdrop-brightness": [
+      {
+        "key": "token-b8de29c931",
+        "token": "backdrop-brightness:0"
+      },
+      {
+        "key": "token-3b78b25054",
+        "token": "backdrop-brightness:70"
+      },
+      {
+        "key": "token-7679f6e928",
+        "token": "backdrop-brightness:200"
+      }
+    ],
+    "backdrop-contrast": [
+      {
+        "key": "token-0b757b6e9a",
+        "token": "backdrop-contrast:0"
+      },
+      {
+        "key": "token-0c073331a0",
+        "token": "backdrop-contrast:70"
+      },
+      {
+        "key": "token-c195b020a9",
+        "token": "backdrop-contrast:200"
+      }
+    ],
+    "backdrop-grayscale": [
+      {
+        "key": "token-a332db2bf2",
+        "token": "backdrop-grayscale:0"
+      },
+      {
+        "key": "token-10fd24fa51",
+        "token": "backdrop-grayscale:70"
+      },
+      {
+        "key": "token-f795841bbb",
+        "token": "backdrop-grayscale:200"
+      }
+    ],
+    "backdrop-invert": [
+      {
+        "key": "token-fda249bc40",
+        "token": "backdrop-invert:0"
+      },
+      {
+        "key": "token-fed2196967",
+        "token": "backdrop-invert:70"
+      },
+      {
+        "key": "token-596997b72e",
+        "token": "backdrop-invert:200"
+      }
+    ],
+    "backdrop-saturate": [
+      {
+        "key": "token-915ddd8703",
+        "token": "backdrop-saturate:0"
+      },
+      {
+        "key": "token-4157908aab",
+        "token": "backdrop-saturate:70"
+      },
+      {
+        "key": "token-b7223644c1",
+        "token": "backdrop-saturate:200"
+      }
+    ],
+    "backdrop-sepia": [
+      {
+        "key": "token-0e1219dc80",
+        "token": "backdrop-sepia:0"
+      },
+      {
+        "key": "token-24b16bfde5",
+        "token": "backdrop-sepia:70"
+      },
+      {
+        "key": "token-ccf9ce19af",
+        "token": "backdrop-sepia:200"
+      }
+    ],
+    "backdrop-hue-rotate": [
+      {
+        "key": "token-5979a93e6e",
+        "token": "backdrop-hue-rotate:0"
+      },
+      {
+        "key": "token-82424df511",
+        "token": "backdrop-hue-rotate:90"
+      },
+      {
+        "key": "token-4f7c6d0654",
+        "token": "backdrop-hue-rotate:270"
+      }
+    ],
+    "backdrop-opacity": [
+      {
+        "key": "token-033b355836",
+        "token": "backdrop-opacity:0"
+      },
+      {
+        "key": "token-3fc85b3d73",
+        "token": "backdrop-opacity:70"
+      },
+      {
+        "key": "token-a078004d50",
+        "token": "backdrop-opacity:200"
+      }
+    ],
+    "backdrop-filter": [
+      {
+        "key": "token-a286546d5c",
+        "token": "backdrop-filter:none"
+      }
+    ],
+    "color-interpolation-filters": [
+      {
+        "key": "token-02a4d5552d",
+        "token": "color-interpolation-filters:auto"
+      },
+      {
+        "key": "token-397294cc1c",
+        "token": "color-interpolation-filters:sRGB"
+      },
+      {
+        "key": "token-d10c1f5eca",
+        "token": "color-interpolation-filters:linearRGB"
+      }
+    ],
+    "flood-color": [
+      {
+        "key": "token-57a6427c53",
+        "token": "flood-color:ink-100"
+      },
+      {
+        "key": "token-1e20bfa239",
+        "token": "flood-color:teal-850"
+      },
+      {
+        "key": "token-4d652ca28e",
+        "token": "flood-color:red-500/50"
+      }
+    ],
+    "flood-opacity": [
+      {
+        "key": "token-5faf0ac0c8",
+        "token": "flood-opacity:0"
+      },
+      {
+        "key": "token-af19cb1bd4",
+        "token": "flood-opacity:50"
+      },
+      {
+        "key": "token-6b4f886d4c",
+        "token": "flood-opacity:100"
+      }
+    ],
+    "lighting-color": [
+      {
+        "key": "token-1053d8a3b8",
+        "token": "lighting-color:ink-100"
+      },
+      {
+        "key": "token-968b346fb5",
+        "token": "lighting-color:teal-850"
+      },
+      {
+        "key": "token-abd43ecce6",
+        "token": "lighting-color:red-500/50"
+      }
+    ]
+  },
+  "compositing": {
+    "opacity": [
+      {
+        "key": "token-b53823ac50",
+        "token": "opacity:0"
+      },
+      {
+        "key": "token-993352a201",
+        "token": "opacity:50"
+      },
+      {
+        "key": "token-2588281ab3",
+        "token": "opacity:100"
+      }
+    ],
+    "mix-blend-mode": [
+      {
+        "key": "token-a8c846b281",
+        "token": "mix-blend-mode:normal"
+      },
+      {
+        "key": "token-556d7930b7",
+        "token": "mix-blend-mode:hard-light"
+      },
+      {
+        "key": "token-c2aef1f554",
+        "token": "mix-blend-mode:plus-lighter"
+      }
+    ],
+    "background-blend-mode": [
+      {
+        "key": "token-cc98ef4a86",
+        "token": "bg-blend-mode:normal"
+      },
+      {
+        "key": "token-6ac77c2d54",
+        "token": "bg-blend-mode:hard-light"
+      },
+      {
+        "key": "token-181d1f4c82",
+        "token": "bg-blend-mode:plus-lighter"
+      }
+    ],
+    "isolation": [
+      {
+        "key": "token-721147ee2a",
+        "token": "isolation:auto"
+      },
+      {
+        "key": "token-9a9857cb6f",
+        "token": "isolation:isolate"
+      }
+    ]
+  },
+  "transforms": {
+    "transform": [
+      {
+        "key": "token-1c661b2fb7",
+        "token": "transform:none"
+      },
+      {
+        "key": "token-41c34a6222",
+        "token": "transform:[translateX(6px)_rotate(12deg)_scale(1.1)]"
+      }
+    ],
+    "transform-origin": [
+      {
+        "key": "token-5d7a9fa851",
+        "token": "transform-origin:top"
+      },
+      {
+        "key": "token-d684e06350",
+        "token": "transform-origin:top-left"
+      },
+      {
+        "key": "token-411f589f88",
+        "token": "transform-origin:[20%_30%]"
+      }
+    ],
+    "transform-box": [
+      {
+        "key": "token-6d6840de94",
+        "token": "transform-box:border-box"
+      },
+      {
+        "key": "token-73967ffdfa",
+        "token": "transform-box:stroke-box"
+      },
+      {
+        "key": "token-b17376c1fd",
+        "token": "transform-box:[fill-box]"
+      }
+    ],
+    "transform-style": [
+      {
+        "key": "token-6e2e692663",
+        "token": "transform-style:flat"
+      },
+      {
+        "key": "token-debce9db2c",
+        "token": "transform-style:preserve-3d"
+      },
+      {
+        "key": "token-8a11542344",
+        "token": "transform-style:[preserve-3d]"
+      }
+    ],
+    "translate": [
+      {
+        "key": "token-d8d958d2ba",
+        "token": "translate:none"
+      },
+      {
+        "key": "token-c3d3344026",
+        "token": "translate:1/2"
+      },
+      {
+        "key": "token-8977f562bc",
+        "token": "translate:[8px_4px_2px]"
+      }
+    ],
+    "translate-x": [
+      {
+        "key": "token-f26882d319",
+        "token": "translate-x:1"
+      },
+      {
+        "key": "token-ab6dd2be41",
+        "token": "translate-x:8"
+      },
+      {
+        "key": "token-e5eec2164c",
+        "token": "translate-x:[12px]"
+      }
+    ],
+    "translate-y": [
+      {
+        "key": "token-af9980043a",
+        "token": "translate-y:1"
+      },
+      {
+        "key": "token-ad68fd35d2",
+        "token": "translate-y:8"
+      },
+      {
+        "key": "token-16bc1d2daa",
+        "token": "translate-y:[12px]"
+      }
+    ],
+    "translate-z": [
+      {
+        "key": "token-f5d2c87d5e",
+        "token": "translate-z:1"
+      },
+      {
+        "key": "token-0bd752592c",
+        "token": "translate-z:8"
+      },
+      {
+        "key": "token-86bdd6ca17",
+        "token": "translate-z:[-12px]"
+      }
+    ],
+    "scale": [
+      {
+        "key": "token-07e373e8d3",
+        "token": "scale:none"
+      },
+      {
+        "key": "token-20cfe7217e",
+        "token": "scale:150"
+      },
+      {
+        "key": "token-2bb6d508eb",
+        "token": "scale:[1.25_0.75_1]"
+      }
+    ],
+    "scale-x": [
+      {
+        "key": "token-54240a9abf",
+        "token": "scale-x:50"
+      },
+      {
+        "key": "token-d4b3a15ef1",
+        "token": "scale-x:100"
+      },
+      {
+        "key": "token-a63d040c32",
+        "token": "scale-x:[1.25]"
+      }
+    ],
+    "scale-y": [
+      {
+        "key": "token-f5ed2b4c70",
+        "token": "scale-y:50"
+      },
+      {
+        "key": "token-282feaad20",
+        "token": "scale-y:100"
+      },
+      {
+        "key": "token-28a88612d8",
+        "token": "scale-y:[1.25]"
+      }
+    ],
+    "scale-z": [
+      {
+        "key": "token-6cfb46bffc",
+        "token": "scale-z:50"
+      },
+      {
+        "key": "token-7ac5a51d92",
+        "token": "scale-z:100"
+      },
+      {
+        "key": "token-87e4e3357c",
+        "token": "scale-z:[1.25]"
+      }
+    ],
+    "rotate": [
+      {
+        "key": "token-99c55dd964",
+        "token": "rotate:none"
+      },
+      {
+        "key": "token-2cf6bf171f",
+        "token": "rotate:-45"
+      },
+      {
+        "key": "token-f058186049",
+        "token": "rotate:[1_0_0_45deg]"
+      }
+    ],
+    "rotate-x": [
+      {
+        "key": "token-6aa5b71512",
+        "token": "rotate-x:45"
+      },
+      {
+        "key": "token-655158f78f",
+        "token": "rotate-x:180"
+      },
+      {
+        "key": "token-961e70ba5e",
+        "token": "rotate-x:[0.5turn]"
+      }
+    ],
+    "rotate-y": [
+      {
+        "key": "token-5dfe7f1db6",
+        "token": "rotate-y:45"
+      },
+      {
+        "key": "token-72555e9745",
+        "token": "rotate-y:180"
+      },
+      {
+        "key": "token-d2908c8019",
+        "token": "rotate-y:[0.5turn]"
+      }
+    ],
+    "rotate-z": [
+      {
+        "key": "token-a4bd35a68b",
+        "token": "rotate-z:45"
+      },
+      {
+        "key": "token-8a0ea850ef",
+        "token": "rotate-z:180"
+      },
+      {
+        "key": "token-86e0266c96",
+        "token": "rotate-z:[0.5turn]"
+      }
+    ],
+    "skew": [
+      {
+        "key": "token-67bd35813d",
+        "token": "skew:3"
+      },
+      {
+        "key": "token-c6f037eddb",
+        "token": "skew:12"
+      },
+      {
+        "key": "token-9b829306fa",
+        "token": "skew:[12deg_6deg]"
+      }
+    ],
+    "skew-x": [
+      {
+        "key": "token-598f4fd5ce",
+        "token": "skew-x:3"
+      },
+      {
+        "key": "token-ff43ccb3fc",
+        "token": "skew-x:12"
+      },
+      {
+        "key": "token-f80462c4b3",
+        "token": "skew-x:[0.5turn]"
+      }
+    ],
+    "skew-y": [
+      {
+        "key": "token-7644146b0b",
+        "token": "skew-y:3"
+      },
+      {
+        "key": "token-14dd6c49c7",
+        "token": "skew-y:12"
+      },
+      {
+        "key": "token-ce4d70662d",
+        "token": "skew-y:[0.5turn]"
+      }
+    ],
+    "perspective": [
+      {
+        "key": "token-9a6aeaf370",
+        "token": "perspective:none"
+      },
+      {
+        "key": "token-b2a20e227a",
+        "token": "perspective:1.5"
+      },
+      {
+        "key": "token-f95a485c96",
+        "token": "perspective:[calc(100px_+_1rem)]"
+      }
+    ],
+    "perspective-origin": [
+      {
+        "key": "token-7899361ae3",
+        "token": "perspective-origin:top"
+      },
+      {
+        "key": "token-134c40bb75",
+        "token": "perspective-origin:top-left"
+      },
+      {
+        "key": "token-41595106a2",
+        "token": "perspective-origin:[20%_30%]"
+      }
+    ],
+    "backface-visibility": [
+      {
+        "key": "token-d19f930ff6",
+        "token": "backface-vis:visible"
+      },
+      {
+        "key": "token-a90d76969a",
+        "token": "backface-vis:hidden"
+      },
+      {
+        "key": "token-9d09d58191",
+        "token": "backface-vis:[visible]"
+      }
+    ],
+    "zoom": [
+      {
+        "key": "token-0bcf9670a7",
+        "token": "zoom:0.5"
+      },
+      {
+        "key": "token-486fd6a56f",
+        "token": "zoom:50%"
+      },
+      {
+        "key": "token-a459e7d1ec",
+        "token": "zoom:[calc(1_+_0.25)]"
+      }
+    ]
+  },
+  "motions": {
+    "offset-path": [
+      {
+        "key": "token-403b58e458",
+        "token": "offset-path:none"
+      },
+      {
+        "key": "token-c5fdc4ed71",
+        "token": "offset-path:[circle(32px_at_center)]"
+      },
+      {
+        "key": "token-5aff143c17",
+        "token": "offset-path:border-box"
+      }
+    ],
+    "offset-distance": [
+      {
+        "key": "token-e7ab82d4b2",
+        "token": "offset-distance:0"
+      },
+      {
+        "key": "token-578ccc6092",
+        "token": "offset-distance:50%"
+      },
+      {
+        "key": "token-96bf0b76ae",
+        "token": "offset-distance:100%"
+      }
+    ],
+    "offset-rotate": [
+      {
+        "key": "token-d40dbba2dc",
+        "token": "offset-rotate:auto"
+      },
+      {
+        "key": "token-910716add3",
+        "token": "offset-rotate:90"
+      },
+      {
+        "key": "token-bc409193c2",
+        "token": "offset-rotate:[auto_90deg]"
+      }
+    ],
+    "offset-anchor": [
+      {
+        "key": "token-e96594d2e2",
+        "token": "offset-anchor:auto"
+      },
+      {
+        "key": "token-7513dbd8b1",
+        "token": "offset-anchor:center"
+      },
+      {
+        "key": "token-10d2ae2dee",
+        "token": "offset-anchor:top-left"
+      }
+    ],
+    "offset-position": [
+      {
+        "key": "token-53b6dc6f0d",
+        "token": "offset-position:normal"
+      },
+      {
+        "key": "token-f55621ee4b",
+        "token": "offset-position:auto"
+      },
+      {
+        "key": "token-db109558d7",
+        "token": "offset-position:[16px_16px]"
+      }
+    ]
+  },
+  "transitions": {
+    "transition": [
+      {
+        "key": "token-2aef64b4c8",
+        "token": "transition:none"
+      },
+      {
+        "key": "token-3a3dfa1f25",
+        "token": "transition:[opacity_200ms_ease]"
+      }
+    ],
+    "transition-property": [
+      {
+        "key": "token-d3156213fa",
+        "token": "transition-property:none"
+      },
+      {
+        "key": "token-23db0edb4e",
+        "token": "transition-property:opacity"
+      },
+      {
+        "key": "token-56c45e7995",
+        "token": "transition-property:[color,_opacity]"
+      }
+    ],
+    "transition-duration": [
+      {
+        "key": "token-d536521e9d",
+        "token": "transition-duration:0"
+      },
+      {
+        "key": "token-c80b4ddb59",
+        "token": "transition-duration:300"
+      },
+      {
+        "key": "token-a1066da2eb",
+        "token": "transition-duration:[250ms]"
+      }
+    ],
+    "transition-timing-function": [
+      {
+        "key": "token-50809cb3ec",
+        "token": "transition-timing:linear"
+      },
+      {
+        "key": "token-14ce170dc4",
+        "token": "transition-timing:step-end"
+      },
+      {
+        "key": "token-6aee49efca",
+        "token": "transition-timing:[steps(4,end)]"
+      }
+    ],
+    "transition-delay": [
+      {
+        "key": "token-d96617e9fc",
+        "token": "transition-delay:0"
+      },
+      {
+        "key": "token-a2df86348c",
+        "token": "transition-delay:200"
+      },
+      {
+        "key": "token-07ac5285e8",
+        "token": "transition-delay:[calc(1s_-_200ms)]"
+      }
+    ],
+    "transition-behavior": [
+      {
+        "key": "token-078a602cf8",
+        "token": "transition-behavior:normal"
+      },
+      {
+        "key": "token-2129a8011d",
+        "token": "transition-behavior:allow-discrete"
+      },
+      {
+        "key": "token-af52bb242d",
+        "token": "transition-behavior:[normal,_allow-discrete]"
+      }
+    ],
+    "view-transition-name": [
+      {
+        "key": "token-32a795f686",
+        "token": "view-transition-name:none"
+      },
+      {
+        "key": "token-9c3654881e",
+        "token": "view-transition-name:match-element"
+      },
+      {
+        "key": "token-32bd0a8a42",
+        "token": "view-transition-name:[hero-card]"
+      }
+    ],
+    "view-transition-class": [
+      {
+        "key": "token-ea20de2398",
+        "token": "view-transition-class:none"
+      },
+      {
+        "key": "token-2a8bf0c805",
+        "token": "view-transition-class:card"
+      },
+      {
+        "key": "token-ba5c0348ed",
+        "token": "view-transition-class:[card_featured]"
+      }
+    ],
+    "view-transition-group": [
+      {
+        "key": "token-18df35e54a",
+        "token": "view-transition-group:normal"
+      },
+      {
+        "key": "token-84c8137755",
+        "token": "view-transition-group:nearest"
+      },
+      {
+        "key": "token-fa6d94656a",
+        "token": "view-transition-group:[gallery]"
+      }
+    ],
+    "view-transition-scope": [
+      {
+        "key": "token-baab23ca76",
+        "token": "view-transition-scope:none"
+      },
+      {
+        "key": "token-4ddf5decaa",
+        "token": "view-transition-scope:all"
+      },
+      {
+        "key": "token-c80653dc79",
+        "token": "view-transition-scope:[none]"
+      }
+    ]
+  },
+  "animations": {
+    "animation": [
+      {
+        "key": "token-0f62e80d21",
+        "token": "animation:none"
+      },
+      {
+        "key": "token-43587a47f1",
+        "token": "animation:bounce-in-left"
+      },
+      {
+        "key": "token-7ce4e3f2e3",
+        "token": "animation:[fade-in_1s_ease-in]"
+      }
+    ],
+    "animation-name": [
+      {
+        "key": "token-06d580c227",
+        "token": "animation-name:none"
+      },
+      {
+        "key": "token-32ae342515",
+        "token": "animation-name:bounce-in-right"
+      },
+      {
+        "key": "token-35edb17563",
+        "token": "animation-name:[slide-in,_fade-out]"
+      }
+    ],
+    "animation-duration": [
+      {
+        "key": "token-969e79a91f",
+        "token": "animation-duration:auto"
+      },
+      {
+        "key": "token-fae5b533c3",
+        "token": "animation-duration:500"
+      },
+      {
+        "key": "token-c5673016c8",
+        "token": "animation-duration:[2s]"
+      }
+    ],
+    "animation-timing-function": [
+      {
+        "key": "token-7df5953554",
+        "token": "animation-timing:linear"
+      },
+      {
+        "key": "token-bf67126a37",
+        "token": "animation-timing:step-end"
+      },
+      {
+        "key": "token-fbed6e849b",
+        "token": "animation-timing:[steps(4,end)]"
+      }
+    ],
+    "animation-delay": [
+      {
+        "key": "token-8716aee567",
+        "token": "animation-delay:0"
+      },
+      {
+        "key": "token-70c3a29365",
+        "token": "animation-delay:500"
+      },
+      {
+        "key": "token-073166ed82",
+        "token": "animation-delay:[calc(1s_-_200ms)]"
+      }
+    ],
+    "animation-iteration-count": [
+      {
+        "key": "token-923bb30f1a",
+        "token": "animation-iteration:infinite"
+      },
+      {
+        "key": "token-6fbe70ad92",
+        "token": "animation-iteration:2"
+      },
+      {
+        "key": "token-dcc75f2b39",
+        "token": "animation-iteration:[2,_infinite]"
+      }
+    ],
+    "animation-direction": [
+      {
+        "key": "token-1c512bfe45",
+        "token": "animation-direction:normal"
+      },
+      {
+        "key": "token-7f02be1c00",
+        "token": "animation-direction:alternate"
+      },
+      {
+        "key": "token-52d03f6f50",
+        "token": "animation-direction:[normal,_reverse]"
+      }
+    ],
+    "animation-fill-mode": [
+      {
+        "key": "token-6b160b91bc",
+        "token": "animation-fill:none"
+      },
+      {
+        "key": "token-1b6c679f84",
+        "token": "animation-fill:backwards"
+      },
+      {
+        "key": "token-8bf1af261e",
+        "token": "animation-fill:[none,_both]"
+      }
+    ],
+    "animation-play-state": [
+      {
+        "key": "token-a8bbfaeb0d",
+        "token": "animation-play:paused"
+      },
+      {
+        "key": "token-5c704235cd",
+        "token": "animation-play:running"
+      },
+      {
+        "key": "token-15b3c2c00e",
+        "token": "animation-play:[running,_paused]"
+      }
+    ],
+    "animation-composition": [
+      {
+        "key": "token-75910caeb5",
+        "token": "animation-composition:replace"
+      },
+      {
+        "key": "token-4bfbf269b6",
+        "token": "animation-composition:accumulate"
+      },
+      {
+        "key": "token-970c748a5c",
+        "token": "animation-composition:[replace,_add]"
+      }
+    ],
+    "animation-timeline": [
+      {
+        "key": "token-91d2068c08",
+        "token": "animation-timeline:auto"
+      },
+      {
+        "key": "token-cdacd410cb",
+        "token": "animation-timeline:--reveal"
+      },
+      {
+        "key": "token-023ebebe51",
+        "token": "animation-timeline:[view()]"
+      }
+    ],
+    "animation-range-start": [
+      {
+        "key": "token-cb67615f84",
+        "token": "animation-range-start:normal"
+      },
+      {
+        "key": "token-7870517e25",
+        "token": "animation-range-start:entry-crossing"
+      },
+      {
+        "key": "token-45c19789e6",
+        "token": "animation-range-start:[entry_20%]"
+      }
+    ],
+    "animation-range-end": [
+      {
+        "key": "token-232e85a344",
+        "token": "animation-range-end:normal"
+      },
+      {
+        "key": "token-1092686fd7",
+        "token": "animation-range-end:entry-crossing"
+      },
+      {
+        "key": "token-5d8a4f7663",
+        "token": "animation-range-end:[exit_80%]"
+      }
+    ]
+  },
+  "adjustments": {
+    "cursor": [
+      {
+        "key": "token-2250973fc2",
+        "token": "cursor:auto"
+      },
+      {
+        "key": "token-36049fe93b",
+        "token": "cursor:grabbing"
+      },
+      {
+        "key": "token-a5404256ef",
+        "token": "cursor:[url(cursor.svg)_4_12,_pointer]"
+      }
+    ],
+    "pointer-events": [
+      {
+        "key": "token-cf54c6d8e2",
+        "token": "pointer-events:auto"
+      },
+      {
+        "key": "token-f5d6c9226f",
+        "token": "pointer-events:painted"
+      },
+      {
+        "key": "token-082641462a",
+        "token": "pointer-events:[visiblePainted]"
+      }
+    ],
+    "user-select": [
+      {
+        "key": "token-26c7ba9125",
+        "token": "user-select:auto"
+      },
+      {
+        "key": "token-85b80a9fcb",
+        "token": "user-select:contain"
+      },
+      {
+        "key": "token-f48f12839f",
+        "token": "user-select:[contain]"
+      }
+    ],
+    "touch-action": [
+      {
+        "key": "token-097f649548",
+        "token": "touch-action:auto"
+      },
+      {
+        "key": "token-1b6806c265",
+        "token": "touch-action:pan-right"
+      },
+      {
+        "key": "token-55b0a3974d",
+        "token": "touch-action:[pan-x_pinch-zoom]"
+      }
+    ],
+    "resize": [
+      {
+        "key": "token-7121411484",
+        "token": "resize:none"
+      },
+      {
+        "key": "token-44a8109c57",
+        "token": "resize:vertical"
+      },
+      {
+        "key": "token-0f7f4da917",
+        "token": "resize:[block]"
+      }
+    ],
+    "interactivity": [
+      {
+        "key": "token-62f1f8c33a",
+        "token": "interactivity:auto"
+      },
+      {
+        "key": "token-5b90b84605",
+        "token": "interactivity:inert"
+      },
+      {
+        "key": "token-d243d4201a",
+        "token": "interactivity:[inert]"
+      }
+    ],
+    "interest-delay-start": [
+      {
+        "key": "token-3d3901c696",
+        "token": "interest-delay-start:normal"
+      },
+      {
+        "key": "token-6b3c702b2d",
+        "token": "interest-delay-start:200"
+      },
+      {
+        "key": "token-e925b9d6e3",
+        "token": "interest-delay-start:[0.4s]"
+      }
+    ],
+    "interest-delay-end": [
+      {
+        "key": "token-737bc2e395",
+        "token": "interest-delay-end:normal"
+      },
+      {
+        "key": "token-2d74b6549e",
+        "token": "interest-delay-end:200"
+      },
+      {
+        "key": "token-894883d5d1",
+        "token": "interest-delay-end:[0.4s]"
+      }
+    ],
+    "window-drag": [
+      {
+        "key": "token-2ccd726c01",
+        "token": "window-drag:none"
+      },
+      {
+        "key": "token-2dbc20e1d4",
+        "token": "window-drag:move"
+      },
+      {
+        "key": "token-d99df42cd0",
+        "token": "window-drag:[move]"
+      }
+    ],
+    "appearance": [
+      {
+        "key": "token-24d1650fbd",
+        "token": "appearance:none"
+      },
+      {
+        "key": "token-643a6ba3e8",
+        "token": "appearance:textarea"
+      },
+      {
+        "key": "token-0753f0fd23",
+        "token": "appearance:[base-select]"
+      }
+    ],
+    "field-sizing": [
+      {
+        "key": "token-fedeaf1f32",
+        "token": "field-sizing:fixed"
+      },
+      {
+        "key": "token-98ee184a74",
+        "token": "field-sizing:content"
+      },
+      {
+        "key": "token-68deb02a88",
+        "token": "field-sizing:[content]"
+      }
+    ],
+    "accent-color": [
+      {
+        "key": "token-032281e016",
+        "token": "accent-color:auto"
+      },
+      {
+        "key": "token-24a5795f5b",
+        "token": "accent-color:teal-800"
+      },
+      {
+        "key": "token-82cee0c593",
+        "token": "accent-color:red-500/50"
+      }
+    ],
+    "caret-color": [
+      {
+        "key": "token-fee57b8d3e",
+        "token": "caret-color:auto"
+      },
+      {
+        "key": "token-690ecf6b48",
+        "token": "caret-color:teal-850"
+      },
+      {
+        "key": "token-68b9b0b38c",
+        "token": "caret-color:[black_white]"
+      }
+    ],
+    "caret-shape": [
+      {
+        "key": "token-4f7a000835",
+        "token": "caret-shape:auto"
+      },
+      {
+        "key": "token-86e29870a5",
+        "token": "caret-shape:block"
+      },
+      {
+        "key": "token-e127b9fa6b",
+        "token": "caret-shape:[bar]"
+      }
+    ],
+    "caret-animation": [
+      {
+        "key": "token-381d558cbf",
+        "token": "caret-animation:auto"
+      },
+      {
+        "key": "token-e340034386",
+        "token": "caret-animation:manual"
+      },
+      {
+        "key": "token-1c249c943d",
+        "token": "caret-animation:[manual]"
+      }
+    ],
+    "color-scheme": [
+      {
+        "key": "token-94d47da13f",
+        "token": "color-scheme:normal"
+      },
+      {
+        "key": "token-23f80d5255",
+        "token": "color-scheme:dark-light"
+      },
+      {
+        "key": "token-3c6bd5bd54",
+        "token": "color-scheme:[light_dark_only]"
+      }
+    ],
+    "forced-color-adjust": [
+      {
+        "key": "token-e9bfb18dfe",
+        "token": "forced-color-adjust:auto"
+      },
+      {
+        "key": "token-65e75fa456",
+        "token": "forced-color-adjust:preserve-parent-color"
+      },
+      {
+        "key": "token-0a7cfb87d5",
+        "token": "forced-color-adjust:[preserve-parent-color]"
+      }
+    ],
+    "print-color-adjust": [
+      {
+        "key": "token-90f528caef",
+        "token": "print-color-adjust:economy"
+      },
+      {
+        "key": "token-eea6957cae",
+        "token": "print-color-adjust:exact"
+      },
+      {
+        "key": "token-a3c32df93c",
+        "token": "print-color-adjust:[exact]"
+      }
+    ]
+  },
+  "navigations": {
+    "reading-flow": [
+      {
+        "key": "token-1e7aa7eb29",
+        "token": "reading-flow:normal"
+      },
+      {
+        "key": "token-47db315968",
+        "token": "reading-flow:flex-flow"
+      },
+      {
+        "key": "token-44f97baf46",
+        "token": "reading-flow:grid-order"
+      }
+    ],
+    "reading-order": [
+      {
+        "key": "token-6392693ebd",
+        "token": "reading-order:-1"
+      },
+      {
+        "key": "token-a030b014d9",
+        "token": "reading-order:1"
+      },
+      {
+        "key": "token-1c62ad8efa",
+        "token": "reading-order:2"
+      }
+    ],
+    "nav-up": [
+      {
+        "key": "token-cddaef25f6",
+        "token": "nav-up:auto"
+      },
+      {
+        "key": "token-5135f9d955",
+        "token": "nav-up:[#next_current]"
+      }
+    ],
+    "nav-right": [
+      {
+        "key": "token-c830b56660",
+        "token": "nav-right:auto"
+      },
+      {
+        "key": "token-c937a33116",
+        "token": "nav-right:[#next_current]"
+      }
+    ],
+    "nav-down": [
+      {
+        "key": "token-dd3953c6da",
+        "token": "nav-down:auto"
+      },
+      {
+        "key": "token-d3de20b3b3",
+        "token": "nav-down:[#next_current]"
+      }
+    ],
+    "nav-left": [
+      {
+        "key": "token-1c87b7f72e",
+        "token": "nav-left:auto"
+      },
+      {
+        "key": "token-2917bdf70c",
+        "token": "nav-left:[#next_current]"
+      }
+    ],
+    "spatial-navigation-contain": [
+      {
+        "key": "token-4416e9d89f",
+        "token": "spatial-nav-contain:auto"
+      },
+      {
+        "key": "token-1306ff75a1",
+        "token": "spatial-nav-contain:contain"
+      }
+    ],
+    "spatial-navigation-action": [
+      {
+        "key": "token-767a4e65ee",
+        "token": "spatial-nav-action:auto"
+      },
+      {
+        "key": "token-a7f8a99496",
+        "token": "spatial-nav-action:focus"
+      },
+      {
+        "key": "token-ab7dd16f10",
+        "token": "spatial-nav-action:scroll"
+      }
+    ],
+    "spatial-navigation-function": [
+      {
+        "key": "token-a45061e04b",
+        "token": "spatial-nav-function:normal"
+      },
+      {
+        "key": "token-b02e51eb3d",
+        "token": "spatial-nav-function:grid"
+      }
+    ]
+  }
+}

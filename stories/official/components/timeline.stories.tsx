@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { CircleCheckIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-timeline.json";
 
 const RULE = "bg-color:neutral-500";
 const MUTED = "text-caption text-color:neutral-900";
@@ -112,8 +114,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--timeline", rows, ["timeline-timeline-item-timeline-start-timeline-middle-timeline-end", "timeline-vertical", "timeline-box"], learningRules, "timeline"),
 });
 
 export const Timeline = meta.story({ name: "timeline" });

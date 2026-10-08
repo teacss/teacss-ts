@@ -1,0 +1,20 @@
+{
+  "bg-color:neutral-150": "/* layer: utilities */\n.bg-color\\:neutral-150{background-color:var(--color-neutral-150);}",
+  "border-color:neutral-900": "/* layer: utilities */\n.border-color\\:neutral-900{border-color:var(--color-neutral-900);}",
+  "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
+  "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
+  "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
+  "min-h:8": "/* layer: utilities */\n.min-h\\:8{min-height:calc(var(--spacing) * 8);}",
+  "outline-style:solid@forced-colors": "/* layer: utilities */\n@media (forced-colors: active){\n.outline-style\\:solid\\@forced-colors{outline-style:solid;}\n}",
+  "outline-width:1@forced-colors": "/* layer: utilities */\n@media (forced-colors: active){\n.outline-width\\:1\\@forced-colors{outline-width:1px;}\n}",
+  "p-x:3": "/* layer: utilities */\n.p-x\\:3{padding-left:calc(var(--spacing) * 3);padding-right:calc(var(--spacing) * 3);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
+  "skeleton": "/* layer: properties */\n@property --T-shadow{syntax:\"*\";inherits:false;}\n@property --T-shadow-color{syntax:\"*\";inherits:false;}\n/* layer: shortcuts */\n.skeleton:empty{height:var(--spacing-3x);display:block;}\n.skeleton > *,\n.skeleton::after,\n.skeleton::before{visibility:hidden !important;}\n.skeleton{box-decoration-break:clone !important;}\n.skeleton:where([data-inline-skeleton]){font-family:var(--font-family-sans);line-height:1;}\n.skeleton{color:transparent !important;background-clip:border-box !important;background-image:none !important;border-style:none !important;border-radius:var(--radius-1x);--T-shadow:0 0 var(--T-shadow-color, rgb(0 0 0 / 0)) !important;box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000) !important;animation:\"skeleton\" 1000ms ease-in-out infinite alternate-reverse !important;}\n@keyframes skeleton{from{background-color:var(--color-neutral-200)}to{background-color:var(--color-neutral-300)}}\n.skeleton{cursor:default !important;pointer-events:none !important;user-select:none !important;}\n@media (prefers-reduced-motion: reduce){\n.skeleton{animation:none !important;}\n}",
+  "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
+  "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
+  "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
+  "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
+  "w:100%": "/* layer: utilities */\n.w\\:100\\%{width:100%;}",
+  "w:[12rem]": "/* layer: utilities */\n.w\\:\\[12rem\\]{width:12rem;}",
+  "w:[24rem]": "/* layer: utilities */\n.w\\:\\[24rem\\]{width:24rem;}"
+}

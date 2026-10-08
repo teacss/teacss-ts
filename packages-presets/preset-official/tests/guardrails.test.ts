@@ -270,7 +270,8 @@ describe("catalogue boundaries", () => {
   test("sizes stay consumer-owned instead of registered or catalogued variants", () => {
     const sizeShortcuts = names.filter((name) => /-(?:xs|sm|md|lg|xl)$/u.test(name));
     const stories = storySources();
-    const staleStoryClasses = stories.flatMap((source) => [...source.matchAll(/(?<![$@])\b(?!radius-)([\w-]+-(?:xs|sm|md|lg|xl))\b/gu)].map((match) => match[1]));
+    // Scene identities are metadata, not consumer class names.
+    const staleStoryClasses = stories.flatMap((source) => [...source.slice(0, source.indexOf("const meta =")).matchAll(/(?<![$@])\b(?!radius-)([\w-]+-(?:xs|sm|md|lg|xl))\b/gu)].map((match) => match[1]));
     const preservedStorySizes = stories.flatMap((source) => [...source.matchAll(/storySize|story-sizes|specimenRow\("size"/gu)].map((match) => match[0]));
 
     expect(sizeShortcuts).toEqual([]);
@@ -473,7 +474,8 @@ describe("catalogue documentation", () => {
 
     expect(stories).toHaveLength(70);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
-    expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && source.includes("args: { rows") && source.includes("meta.story({"))).toBe(true);
+    expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && /officialStory\(\s*"official-[^"]+",\s*rows,/u.test(source) && source.includes("meta.story({"))).toBe(true);
+    expect(stories.every((source) => !source.includes("args: { rows"))).toBe(true);
     expect(stories.every((source) => !source.includes("StoryObj") && !source.includes("satisfies Meta") && !source.includes("export default meta"))).toBe(true);
   });
 
@@ -1024,7 +1026,8 @@ describe("catalogue correctness", () => {
     expect(story.match(/<dl aria-label=/gu)?.length).toEqual(8);
     expect(story.match(/tabIndex=\{0\}/gu)?.length).toEqual(8);
     expect(story.match(/btn p-x:2@!sm/gu)?.length).toEqual(2);
-    expect(story.match(/scrollIntoView\(\{ block: "nearest", inline: "nearest" \}\)/gu)?.length).toEqual(2);
+    // Two live handlers plus their two portable consumer-code expressions.
+    expect(story.match(/scrollIntoView\(\{ block: "nearest", inline: "nearest" \}\)/gu)?.length).toEqual(4);
   });
 
   test("step specimens expose consumer-ready markup", () => {

@@ -1,0 +1,16 @@
+{
+  "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
+  "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
+  "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
+  "tree": "/* layer: shortcuts */\n.tree{padding:0;margin:0;width:100%;min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:column;gap:0;list-style-type:none;}",
+  "tree-branch": "/* layer: shortcuts */\n.tree-branch{padding:0;padding-inline-start:calc(var(--spacing) * 3);margin:0;margin-inline-start:calc(var(--spacing) * 2);min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:column;gap:0;list-style-type:none;border-inline-start-width:1px;}",
+  "tree-chevron": "/* layer: shortcuts */\n.tree-chevron{width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5);flex-shrink:0;}\ndetails:not([open]) > summary.tree-summary > .tree-chevron:dir(rtl){rotate:180deg;}\ndetails[open] > summary.tree-summary > .tree-chevron{rotate:90deg;}\n.tree-chevron{pointer-events:none;}\n@media (prefers-reduced-motion: no-preference){\n.tree-chevron{transition-property:transform, translate, scale, rotate;transition-duration:150ms;transition-timing-function:ease;}\n}\n@media (prefers-reduced-motion: reduce){@media (prefers-reduced-motion: no-preference){\n.tree-chevron{transition:none;}\n}}",
+  "tree-disclosure": "/* layer: shortcuts */\n.tree-disclosure{min-inline-size:calc(var(--spacing) * 0);}\n.tree-disclosure:not([open]) > *:not(summary){display:none;}",
+  "tree-icon": "/* layer: shortcuts */\n.tree-icon{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);flex-shrink:0;pointer-events:none;}",
+  "tree-item": "/* layer: shortcuts */\n.tree-item{min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:column;gap:0;}",
+  "tree-label": "/* layer: shortcuts */\n.tree-label{min-inline-size:calc(var(--spacing) * 0);overflow-wrap:anywhere;}",
+  "tree-row": "/* layer: shortcuts */\n.tree-row{padding-left:calc(var(--spacing) * 1.5);padding-right:calc(var(--spacing) * 1.5);padding-top:calc(var(--spacing) * 0.5);padding-bottom:calc(var(--spacing) * 0.5);min-height:calc(var(--spacing) * 6);min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:row;align-items:center;gap:calc(var(--spacing) * 2);border-radius:var(--radius-3x);}",
+  "tree-spacer": "/* layer: shortcuts */\n.tree-spacer{width:calc(var(--spacing) * 3.5);flex-shrink:0;}",
+  "tree-summary": "/* layer: shortcuts */\n.tree-summary{padding-left:calc(var(--spacing) * 1.5);padding-right:calc(var(--spacing) * 1.5);padding-top:calc(var(--spacing) * 0.5);padding-bottom:calc(var(--spacing) * 0.5);min-height:calc(var(--spacing) * 6);min-inline-size:calc(var(--spacing) * 0);display:flex;}\n.tree-summary::-webkit-details-marker{display:none;}\n.tree-summary{flex-direction:row;align-items:center;gap:calc(var(--spacing) * 2);list-style-type:none;border-radius:var(--radius-3x);}\n.tree-summary:focus-visible{outline-style:auto;outline-width:2px;outline-offset:2px;}\n.tree-summary{cursor:pointer;}",
+  "w:[22rem]": "/* layer: utilities */\n.w\\:\\[22rem\\]{width:22rem;}"
+}

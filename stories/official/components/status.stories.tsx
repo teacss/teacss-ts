@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-status.json";
 
 const LABEL = "text-caption text-color:neutral-900";
 const DOT = "status bg-color:CanvasText@forced-colors";
@@ -80,8 +82,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--status", rows, [null, "status-without-a-tone", "status-inline", null, "status-overlay"], learningRules, "status"),
 });
 
 export const Status = meta.story({ name: "status" });

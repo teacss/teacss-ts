@@ -1,4 +1,5 @@
 import { createContext, type ReactNode, useContext, useState } from "react";
+import { LearningWorkbench, useLearning } from "../learning";
 import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 // Shared Storybook chrome is authored with TeaCSS utilities so the docs UI
@@ -52,6 +53,8 @@ export function PropertyIntro({ title, intro, overview }: { title: ReactNode; in
 }
 
 export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; inlineExamples?: boolean; children?: ReactNode }) {
+  const session = useLearning();
+  const learning = session?.definition.id.startsWith("standard-") ? session : undefined;
   const ruleReference = useContext(RuleReferenceContext);
   const ruleReferenceContent = ruleReference?.content;
   let renderedRuleReference: ReactNode = null;
@@ -62,7 +65,8 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
 
   return (
     <section className={canvasClassName}>
-      <PropertyIntro title={title} intro={intro} overview={ruleReference?.overview} />
+      <PropertyIntro title={title} intro={learning ? (typeof intro === "string" ? (intro.split(". ")[0].length >= 40 ? intro.split(". ")[0] + "." : intro) : intro) : intro} overview={learning ? undefined : ruleReference?.overview} />
+      {learning ? <LearningWorkbench /> : null}
       {children == null ? null : inlineExamples ? (
         <StandardExamplesContent sectionHeadingLevel={2} suppressInlineReferences={Boolean(ruleReferenceContent)}>
           {children}
@@ -72,6 +76,7 @@ export function DemoCanvas({ title, intro, examplesNote, inlineExamples = false,
           {children}
         </CoreExamplesSection>
       )}
+      {learning && ruleReference?.overview ? <aside>{ruleReference.overview}</aside> : null}
       {renderedRuleReference}
     </section>
   );
@@ -124,8 +129,23 @@ function StandardExamplesContent({ sectionHeadingLevel, suppressInlineReferences
 
 export function CoreExamplesSection({ note = "Compare the main ways to use this property. Each sample applies the TeaCSS class shown beside it.", suppressInlineReferences = false, children }: { note?: ReactNode; suppressInlineReferences?: boolean; children: ReactNode }) {
   const parentContext = useContext(StandardExamplesContext);
+  const session = useLearning();
+  const learning = session?.definition.id.startsWith("standard-") ? session : undefined;
 
   if (parentContext) return <>{children}</>;
+
+  if (learning)
+    return (
+      <section className="d:grid gap:4 min-w:0" data-examples-reference="open">
+        <h2 className={sectionTitleClassName} data-doc-heading="" id="more-examples">
+          More examples
+        </h2>
+        <p className={introClassName}>{note}</p>
+        <StandardExamplesContent sectionHeadingLevel={3} suppressInlineReferences={suppressInlineReferences}>
+          {children}
+        </StandardExamplesContent>
+      </section>
+    );
 
   return (
     <details open className={collapsibleClassName} data-collapsible-reference="" data-examples-reference="open">
@@ -155,7 +175,7 @@ export function TokenReferenceSection({ note = "Look up theme tokens, CSS keywor
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (
-    <details className={collapsibleClassName} data-collapsible-reference="" data-token-reference={expanded ? "open" : "collapsed"} onToggle={(event) => setExpanded(event.currentTarget.open)}>
+    <details id="token-reference" className={collapsibleClassName} data-collapsible-reference="" data-token-reference={expanded ? "open" : "collapsed"} onToggle={(event) => setExpanded(event.currentTarget.open)}>
       <summary className={collapsibleSummaryClassName}>
         {/* biome-ignore lint/a11y/useSemanticElements: a native h2 cannot share this summary with the sibling note content. */}
         <span role="heading" aria-level={2} className={collapsibleTitleClassName} data-doc-heading="">

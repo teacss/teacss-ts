@@ -1,0 +1,23 @@
+{
+  "reading-flow:normal": "/* layer: utilities */\n.reading-flow\\:normal{reading-flow:normal;}",
+  "reading-flow:flex-flow": "/* layer: utilities */\n.reading-flow\\:flex-flow{reading-flow:flex-flow;}",
+  "reading-flow:grid-order": "/* layer: utilities */\n.reading-flow\\:grid-order{reading-flow:grid-order;}",
+  "reading-order:-1": "/* layer: utilities */\n.reading-order\\:-1{reading-order:-1;}",
+  "reading-order:1": "/* layer: utilities */\n.reading-order\\:1{reading-order:1;}",
+  "reading-order:2": "/* layer: utilities */\n.reading-order\\:2{reading-order:2;}",
+  "nav-up:auto": "/* layer: utilities */\n.nav-up\\:auto{nav-up:auto;}",
+  "nav-up:[#next_current]": "/* layer: utilities */\n.nav-up\\:\\[\\#next_current\\]{nav-up:#next current;}",
+  "nav-right:auto": "/* layer: utilities */\n.nav-right\\:auto{nav-right:auto;}",
+  "nav-right:[#next_current]": "/* layer: utilities */\n.nav-right\\:\\[\\#next_current\\]{nav-right:#next current;}",
+  "nav-down:auto": "/* layer: utilities */\n.nav-down\\:auto{nav-down:auto;}",
+  "nav-down:[#next_current]": "/* layer: utilities */\n.nav-down\\:\\[\\#next_current\\]{nav-down:#next current;}",
+  "nav-left:auto": "/* layer: utilities */\n.nav-left\\:auto{nav-left:auto;}",
+  "nav-left:[#next_current]": "/* layer: utilities */\n.nav-left\\:\\[\\#next_current\\]{nav-left:#next current;}",
+  "spatial-nav-contain:auto": "/* layer: utilities */\n.spatial-nav-contain\\:auto{spatial-navigation-contain:auto;}",
+  "spatial-nav-contain:contain": "/* layer: utilities */\n.spatial-nav-contain\\:contain{spatial-navigation-contain:contain;}",
+  "spatial-nav-action:auto": "/* layer: utilities */\n.spatial-nav-action\\:auto{spatial-navigation-action:auto;}",
+  "spatial-nav-action:focus": "/* layer: utilities */\n.spatial-nav-action\\:focus{spatial-navigation-action:focus;}",
+  "spatial-nav-action:scroll": "/* layer: utilities */\n.spatial-nav-action\\:scroll{spatial-navigation-action:scroll;}",
+  "spatial-nav-function:normal": "/* layer: utilities */\n.spatial-nav-function\\:normal{spatial-navigation-function:normal;}",
+  "spatial-nav-function:grid": "/* layer: utilities */\n.spatial-nav-function\\:grid{spatial-navigation-function:grid;}"
+}

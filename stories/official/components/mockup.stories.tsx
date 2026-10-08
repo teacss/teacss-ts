@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-mockup.json";
 
 const CODE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const HEADER = "border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
@@ -117,8 +119,19 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-components--mockup",
+    rows,
+    [
+      "a-compact-file-header-with-line-numbers-kept-in-a-shared-aligned-gutter",
+      "prompts-and-plain-output-share-one-gutter-the-header-is-optional-focus-the-regio",
+      "long-lines-scroll-horizontally-while-highlights-remain-full-width",
+      "the-camera-and-display-share-one-grid-cell-focus-the-screen-and-use-arrow-keys-i",
+      "without-a-camera-fill-the-notch-remains-transparent",
+    ],
+    learningRules,
+    "mockup",
+  ),
 });
 
 export const Mockup = meta.story({ name: "mockup" });

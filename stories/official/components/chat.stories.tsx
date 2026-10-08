@@ -1,5 +1,7 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-chat.json";
 
 const INCOMING = "bg-color:neutral-150 text-color:neutral-950";
 const OUTGOING = "bg-color:primary-900 text-color:primary-100";
@@ -131,8 +133,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--chat", rows, ["chat-chat-start-chat-chat-end", "chat-start-squares-the-bubble-s-block-end-start-corner-chat-end-squares-its-bloc", "chat-media", "chat-header-chat-footer", "min-w-10-max-w-90-min-h-8", "chat-bubble-pos-relative"], learningRules, "chat"),
 });
 
 export const Chat = meta.story({ name: "chat" });

@@ -1,6 +1,8 @@
-import { canvasSpecimen, specimenRow, VariantGrid } from "@teacss/storybooks";
+import { canvasSpecimen, specimenRow } from "@teacss/storybooks";
 import type { ReactNode } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-layout.json";
 
 /**
  * Layout primitives carry no colour at all, so every specimen here paints its
@@ -110,8 +112,13 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-commons--layout",
+    rows,
+    ["stack-row-stack-row-inline-stack-column-center-flex-center-flex-inline", "scroll-x", "scroll-y", "center-grid-fill-flex-fill-absolute-and-fill-fixed-express-distinct-layout-mecha", "scroll-inline-and-scroll-block-follow-the-element-s-writing-mode"],
+    learningRules,
+    "layout",
+  ),
 });
 
 export const Layout = meta.story({ name: "layout" });

@@ -1,0 +1,15 @@
+{
+  "outline:[2px_solid_red]": "/* layer: utilities */\n.outline\\:\\[2px_solid_red\\]{outline:2px solid red;}",
+  "outline-width:0": "/* layer: utilities */\n.outline-width\\:0{outline-width:0px;}",
+  "outline-width:5": "/* layer: utilities */\n.outline-width\\:5{outline-width:5px;}",
+  "outline-width:9": "/* layer: utilities */\n.outline-width\\:9{outline-width:9px;}",
+  "outline-style:auto": "/* layer: utilities */\n.outline-style\\:auto{outline-style:auto;}",
+  "outline-style:double": "/* layer: utilities */\n.outline-style\\:double{outline-style:double;}",
+  "outline-style:outset": "/* layer: utilities */\n.outline-style\\:outset{outline-style:outset;}",
+  "outline-color:ink-100": "/* layer: utilities */\n.outline-color\\:ink-100{outline-color:var(--color-ink-100);}",
+  "outline-color:teal-850": "/* layer: utilities */\n.outline-color\\:teal-850{outline-color:var(--color-teal-850);}",
+  "outline-color:red-500/50": "/* layer: utilities */\n.outline-color\\:red-500\\/50{outline-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);}",
+  "outline-offset:0": "/* layer: utilities */\n.outline-offset\\:0{outline-offset:0px;}",
+  "outline-offset:5": "/* layer: utilities */\n.outline-offset\\:5{outline-offset:5px;}",
+  "outline-offset:9": "/* layer: utilities */\n.outline-offset\\:9{outline-offset:9px;}"
+}

@@ -1,9 +1,10 @@
 import { icons } from "@iconify-json/flagpack";
 import { IconCatalog } from "./IconCatalog";
 
-export function FlagpackDemo() {
+export function FlagpackDemo({ args }: { args?: Record<string, unknown> } = {}) {
   return (
     <IconCatalog
+      args={args}
       collection={icons}
       prefix="icon:flagpack"
       title="flagpack"

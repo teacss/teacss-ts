@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useId, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-calendar.json";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const DAY = "calendar-day scroll-m:1 border-color:transparent border-color:current@aria-pressed decoration-line:underline@aria-pressed@forced-colors bg-color:neutral-150@hover text-color:neutral-950";
@@ -84,5 +86,8 @@ const rows = [
   specimenRow("calendar", [{ caption: "calendar · calendar-header · calendar-grid · calendar-weekday · calendar-cell · calendar-day — Month geometry, not a date-picker runtime. This native table uses ordinary buttons, not an ARIA grid.", node: <CalendarDemo /> }]),
   specimenRow("RTL", [{ caption: "The table follows document direction; date state and theme remain consumer-owned.", node: <CalendarDemo rtl /> }]),
 ];
-const meta = preview.meta({ title: "official/components", component: VariantGrid, args: { rows } });
+const meta = preview.meta({
+  title: "official/components",
+  ...officialStory("official-components--calendar", rows, [null, null], learningRules, "calendar"),
+});
 export const Calendar = meta.story({ name: "calendar" });

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-filter.json";
 
 /** Radio chips use their accessible name as visible generated content. */
 const CHIP = "btn appearance:none content:[attr(aria-label)]@::after decoration-line:underline@checked@::after border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 bg-color:primary-900@checked border-color:transparent@checked text-color:primary-100@checked";
@@ -137,8 +139,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--filter", rows, ["filter-filter-reset", null, "focus-guard", "form-filter-input-type-reset", "checkbox-filter", "wrapped-options-remain-an-ordinary-chip-row"], learningRules, "filter"),
 });
 
 export const Filter = meta.story({ name: "filter" });

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { LoaderCircleIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-loading.json";
 
 const rows = [
   specimenRow("loading", [
@@ -64,8 +66,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--loading", rows, ["loading-shell-loading", "muted-tone", "btn-loading", "inline-loading-aligns-with-surrounding-text", "loading-w-12"], learningRules, "loading"),
 });
 
 export const Loading = meta.story({ name: "loading" });

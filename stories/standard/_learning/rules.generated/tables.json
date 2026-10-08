@@ -1,0 +1,19 @@
+{
+  "table-layout:auto": "/* layer: utilities */\n.table-layout\\:auto{table-layout:auto;}",
+  "table-layout:fixed": "/* layer: utilities */\n.table-layout\\:fixed{table-layout:fixed;}",
+  "border-collapse:collapse": "/* layer: utilities */\n.border-collapse\\:collapse{border-collapse:collapse;}",
+  "border-collapse:separate": "/* layer: utilities */\n.border-collapse\\:separate{border-collapse:separate;}",
+  "border-spacing:1x": "/* layer: utilities */\n.border-spacing\\:1x{border-spacing:var(--spacing-1x);}",
+  "border-spacing:5x": "/* layer: utilities */\n.border-spacing\\:5x{border-spacing:var(--spacing-5x);}",
+  "border-spacing:9x": "/* layer: utilities */\n.border-spacing\\:9x{border-spacing:var(--spacing-9x);}",
+  "border-spacing-x:1x": "/* layer: properties */\n@property --T-bsp-x{syntax:\"*\";inherits:false;}\n@property --T-bsp-y{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.border-spacing-x\\:1x{--T-bsp-x:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}",
+  "border-spacing-x:5x": "/* layer: properties */\n@property --T-bsp-x{syntax:\"*\";inherits:false;}\n@property --T-bsp-y{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.border-spacing-x\\:5x{--T-bsp-x:var(--spacing-5x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}",
+  "border-spacing-x:9x": "/* layer: properties */\n@property --T-bsp-x{syntax:\"*\";inherits:false;}\n@property --T-bsp-y{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.border-spacing-x\\:9x{--T-bsp-x:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}",
+  "border-spacing-y:1x": "/* layer: properties */\n@property --T-bsp-x{syntax:\"*\";inherits:false;}\n@property --T-bsp-y{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.border-spacing-y\\:1x{--T-bsp-y:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}",
+  "border-spacing-y:5x": "/* layer: properties */\n@property --T-bsp-x{syntax:\"*\";inherits:false;}\n@property --T-bsp-y{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.border-spacing-y\\:5x{--T-bsp-y:var(--spacing-5x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}",
+  "caption-side:top": "/* layer: utilities */\n.caption-side\\:top{caption-side:top;}",
+  "caption-side:inline-start": "/* layer: utilities */\n.caption-side\\:inline-start{caption-side:inline-start;}",
+  "caption-side:inline-end": "/* layer: utilities */\n.caption-side\\:inline-end{caption-side:inline-end;}",
+  "empty-cells:show": "/* layer: utilities */\n.empty-cells\\:show{empty-cells:show;}",
+  "empty-cells:hide": "/* layer: utilities */\n.empty-cells\\:hide{empty-cells:hide;}"
+}

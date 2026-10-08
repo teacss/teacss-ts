@@ -1,5 +1,7 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-card.json";
 
 const CARD = "card container-type:inline-size";
 const HEADER = "card-header p-x:3 p-x:6@container-min-[20rem] grid-columns:[minmax(0,1fr)] grid-columns:[minmax(0,1fr)_auto]@container-min-[20rem]";
@@ -130,8 +132,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--card", rows, ["card-card-header-card-title-card-description-card-action-card-body-card-footer", "card-title-on-the-heading-itself", "card-title-on-a-wrapper", "card-card-body", "card-media", "card-overlay", "card-side", "card-p-0-rd-0"], learningRules, "card"),
 });
 
 export const Card = meta.story({ name: "card" });

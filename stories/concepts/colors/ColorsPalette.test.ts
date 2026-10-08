@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { colors } from "../../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../../packages-presets/preset-standard/src/themes/modes";
 import { COLOR_STEPS } from "../../../packages-presets/preset-standard/src/themes/roles";
-import { ColorsPalette, copyToken } from "./ColorsPalette";
+import { ColorsPalette, createPaletteCopy, type PaletteCopyState } from "./ColorsPalette";
 
 describe("ColorsPalette", () => {
   it("shows the palette matrix by default without example or reference chrome", () => {
@@ -53,19 +53,85 @@ describe("ColorsPalette", () => {
 });
 
 describe("color palette clipboard", () => {
-  it("keeps copied feedback when the clipboard promise is rejected", async () => {
-    let copied = "";
+  it("reports success only after the clipboard write resolves", async () => {
+    const states: PaletteCopyState[] = [];
+    let finish!: () => void;
+    const copy = createPaletteCopy(
+      (state) => states.push(state),
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const pending = copy.copy("bg-color:red-500");
+    expect(states).toEqual([{ status: "copying", token: "bg-color:red-500" }]);
+    finish();
+    await pending;
+    expect(states.at(-1)).toEqual({ status: "copied", token: "bg-color:red-500" });
+  });
 
-    await copyToken(
-      "bg-color:red-500",
-      (token) => {
-        copied = token;
-      },
+  it("reports failure and retains the token when writing is rejected", async () => {
+    const states: PaletteCopyState[] = [];
+    const copy = createPaletteCopy(
+      (state) => states.push(state),
       async () => {
         throw new Error("clipboard denied");
       },
     );
+    await copy.copy("bg-color:red-500");
+    expect(states).toEqual([
+      { status: "copying", token: "bg-color:red-500" },
+      { status: "failed", token: "bg-color:red-500" },
+    ]);
+  });
 
-    expect(copied).toEqual("bg-color:red-500");
+  it("reports failure when the Clipboard API is unavailable", async () => {
+    const states: PaletteCopyState[] = [];
+    // bun:test has no browser Clipboard implementation; exercise the real default writer.
+    expect(globalThis.navigator?.clipboard).toBeUndefined();
+    await createPaletteCopy((state) => states.push(state)).copy("bg-color:ink-900");
+    expect(states.at(-1)).toEqual({ status: "failed", token: "bg-color:ink-900" });
+  });
+
+  it("lets a repeated token retry succeed and ignores an older completed request", async () => {
+    const states: PaletteCopyState[] = [];
+    const finish: (() => void)[] = [];
+    const copy = createPaletteCopy(
+      (state) => states.push(state),
+      () =>
+        new Promise<void>((resolve) => {
+          finish.push(resolve);
+        }),
+    );
+    const first = copy.copy("bg-color:red-500");
+    const second = copy.copy("bg-color:blue-500");
+    finish[1]();
+    await second;
+    finish[0]();
+    await first;
+    expect(states.at(-1)).toEqual({ status: "copied", token: "bg-color:blue-500" });
+    expect(states.filter((state) => state.status === "copied")).toHaveLength(1);
+    const retry = copy.copy("bg-color:blue-500");
+    expect(states.at(-1)?.status).toBe("copying");
+    finish[2]();
+    await retry;
+    expect(states.at(-1)).toEqual({ status: "copied", token: "bg-color:blue-500" });
+  });
+
+  it("does not announce completion after the palette unmounts", async () => {
+    const states: PaletteCopyState[] = [];
+    let finish!: () => void;
+    const copy = createPaletteCopy(
+      (state) => states.push(state),
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const pending = copy.copy("bg-color:red-500");
+    copy.cancel();
+    finish();
+    await pending;
+    expect(states).toEqual([{ status: "copying", token: "bg-color:red-500" }]);
   });
 });

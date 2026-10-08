@@ -36,6 +36,8 @@ describe("beginner guide pages", () => {
     expect(firstStepClassName.includes("border-t-width:1")).toEqual(false);
     expect(html.match(/<h3 class="[^"]*" data-doc-heading=""/) != null).toEqual(true);
     expect(html.includes('aria-label="TeaCSS build integrations"')).toEqual(true);
+    expect(html).toContain(">Copy code</button>");
+    expect(html).not.toContain('inert=""');
   });
 
   it("renders editor guidance without guide-specific CSS classes", () => {

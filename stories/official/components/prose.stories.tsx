@@ -1,7 +1,9 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
 import { ProseChineseDemo } from "../_prose/ProseChineseDemo";
 import { ProseDemo } from "../_prose/ProseDemo";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-prose.json";
 
 const rows = [
   specimenRow("prose", [
@@ -67,8 +69,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows, title: "prose" },
+  ...officialStory("official-components--prose", rows, ["prose", null, null, null], learningRules, "prose"),
 });
 
 export const Prose = meta.story({ name: "prose" });

@@ -1,5 +1,7 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-surface.json";
 
 const rows = [
   specimenRow("surfaces", [
@@ -17,5 +19,8 @@ const rows = [
   ]),
 ];
 
-const meta = preview.meta({ title: "official/commons", component: VariantGrid, args: { rows } });
+const meta = preview.meta({
+  title: "official/commons",
+  ...officialStory("official-commons--surface", rows, ["surfaces"], learningRules, "surface"),
+});
 export const Surface = meta.story({ name: "surface" });

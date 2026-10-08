@@ -1,6 +1,8 @@
-import { blockActivation, specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { blockActivation, specimenRow, tone } from "@teacss/storybooks";
 import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef, useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-tabs.json";
 
 const ACTIVE = "text-color:neutral-950 border-b-width:2 border-color:primary-900";
 const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 m-t:3 overflow-wrap:anywhere p:2@!sm";
@@ -125,8 +127,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--tabs", rows, [null, null, "disabled-aria-disabled"], learningRules, "tabs"),
 });
 
 export const Tabs = meta.story({ name: "tabs" });

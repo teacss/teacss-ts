@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { Fragment } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-otp.json";
 
 const DIGITS = ["4", "2", "0", "7", "1", "3"] as const;
 const GROUP = "m:0 p:0 border-width:0 min-w:0 max-w:100%";
@@ -101,8 +103,19 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-components--otp",
+    rows,
+    [
+      "a-named-verification-code-group-with-width-adaptive-cells-and-a-separator",
+      "native-input-values-remain-centred-and-selectable",
+      "joined-cells-use-consumer-owned-corners-and-border-overlap",
+      "one-time-codes-stay-left-to-right-inside-a-right-to-left-context",
+      "tabular-figures-keep-changing-digits-on-a-stable-width",
+    ],
+    learningRules,
+    "otp",
+  ),
 });
 
 export const Otp = meta.story({ name: "otp" });

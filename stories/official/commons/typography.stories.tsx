@@ -1,5 +1,7 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-typography.json";
 
 /**
  * Numbered scales pair size, leading and tracking without built-in breakpoints
@@ -159,8 +161,13 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory(
+    "official-commons--typography",
+    rows,
+    [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "text-body-text-control-text-dense-text-caption", "text-label", "text-balance", "text-pretty", "text-eyebrow", "text-description", "text-field", "plain-list", "heading-inherit", "text-truncate"],
+    learningRules,
+    "typography",
+  ),
 });
 
 export const Typography = meta.story({ name: "typography" });

@@ -1,6 +1,8 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import { InboxIcon } from "lucide-react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-empty.json";
 
 const rows = [
   specimenRow("empty", [
@@ -28,8 +30,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--empty", rows, ["empty-empty-header-empty-media-empty-title-empty-description-empty-content"], learningRules, "empty"),
 });
 
 export const Empty = meta.story({ name: "empty" });

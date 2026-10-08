@@ -115,7 +115,7 @@ const config: StorybookConfig = {
 
   staticDirs: [{ from: "../stories/standard/fonts/fixtures/licenses", to: "/font-fixture-licenses" }],
 
-  addons: ["@storybook/addon-themes"],
+  addons: ["@storybook/addon-themes", "@storybook/addon-docs"],
 
   experimental_indexers: experimentalIndexers,
 

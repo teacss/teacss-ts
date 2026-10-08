@@ -34,7 +34,8 @@
     "./standard/viewTransitions": "./src/standard/viewTransitions.ts",
     "./standard/w3cCssPropertyAliases": "./src/standard/w3cCssPropertyAliases.ts",
     "./standard/w3cCssPropertyLinks.generated": "./src/standard/w3cCssPropertyLinks.generated.ts",
-    "./testing": "./src/testing.ts"
+    "./testing": "./src/testing.ts",
+    "./learning": "./src/learning/index.ts"
   },
   "peerDependencies": {
     "react": "^19.2.8",

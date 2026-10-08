@@ -1,5 +1,7 @@
-import { specimenRow, tone, VariantGrid } from "@teacss/storybooks";
+import { specimenRow, tone } from "@teacss/storybooks";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/commons-accessibility.json";
 
 const FRAME = `stack-row gap:2 min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
 
@@ -85,8 +87,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-commons--accessibility", rows, ["focus-ring", "focus-ring-focus-ring-flat", "focus-ring-focus-ring-inset", "focus-ring-focused-900", "focus-shadow", "focus-shadow-flat", "focus-proxy", "sr-only-sr-visible"], learningRules, "accessibility"),
 });
 
 export const Accessibility = meta.story({ name: "accessibility" });

@@ -1,8 +1,9 @@
 // concepts/classes - guide and interactive examples for TeaCSS class composition.
 
 import { cn, recipe } from "@teacss/classes";
+import { type LearningArgs, type LearningDefinition, LearningSession, LearningWorkbench, useLearning } from "@teacss/storybooks/learning";
 import { GuideCode, GuideHeader, GuideLead, GuideNote, GuidePage, GuideParagraph, GuideStep, GuideStrong, GuideSummary, GuideW3cLink } from "@teacss/storybooks/standard/GuideDocs";
-import { useState } from "react";
+import rules from "./classes.rules.generated.json";
 
 type CnDemoOptions = {
   active: boolean;
@@ -317,14 +318,90 @@ const base = recipe({ defaults: "p:2" });
 const child = recipe({ extend: base, defaults: "p:4" });
 child(); // "p:4"`;
 
-export function Classes() {
-  const [active, setActive] = useState(false);
-  const [compact, setCompact] = useState(false);
-  const previewClassName = cnDemoClassName({
-    active,
-    compact,
-    className: "p-x:4x",
-  });
+export function cnLearningTokens(args: LearningArgs) {
+  return cnDemoClassName({ active: args.active === true, compact: args.compact === true, className: "p-x:4x" }).split(" ");
+}
+
+export const cnLearningCandidates = [...new Set([false, true].flatMap((active) => [false, true].flatMap((compact) => cnLearningTokens({ active, compact }))))];
+
+export function cnLearningCode(args: LearningArgs) {
+  return `import { cn } from "@teacss/classes";
+
+const active = ${args.active === true};
+const compact = ${args.compact === true};
+const callerClassName = "p-x:4x";
+const className = cn(
+  "${baseButtonClassName}",
+  [compact && "gap:1x p-x:2x"],
+  {
+    "border-color:primary-900": active,
+    "bg-color:primary-900": active,
+    "text-color:primary-100": active,
+  },
+  callerClassName,
+);
+
+<div className={className}>Composed class preview</div>`;
+}
+
+function CnPreview({ args }: { args: LearningArgs }) {
+  const previewClassName = cnLearningTokens(args).join(" ");
+  return (
+    <div className={demoCardClassName}>
+      <div className={previewClassName} data-cn-example="interactive" data-learning-target="">
+        Composed class preview
+      </div>
+      <p className={outputClassName}>
+        <code data-cn-output="">{previewClassName}</code>
+      </p>
+    </div>
+  );
+}
+
+export const classesLearning: LearningDefinition = {
+  id: "concepts-classes--classes-story",
+  defaultScene: "cn",
+  rules,
+  scenes: {
+    cn: {
+      label: "Conditional classes",
+      note: "Change Active and Compact to inspect the merged result. The caller's p-x:4x stays last, so it overrides either horizontal padding choice. cn merges tokens; the build generates their CSS.",
+      defaults: { active: false, compact: false },
+      parameters: {
+        active: { label: "Active", options: [false, true] },
+        compact: { label: "Compact", options: [false, true] },
+      },
+      render: (args) => <CnPreview args={args} />,
+      tokens: cnLearningTokens,
+      code: cnLearningCode,
+    },
+  },
+};
+
+function CnControls() {
+  const session = useLearning();
+  if (!session) return null;
+  const { args, update } = session;
+  return (
+    <fieldset className={controlRowClassName} aria-label="Class composition choices">
+      {(["active", "compact"] as const).map((key) => (
+        <button key={key} type="button" aria-pressed={args[key] === true} className={cn(controlButtonClassName, args[key] === true && selectedControlClassName)} onClick={() => update((current) => ({ ...current, [key]: current[key] !== true }))}>
+          {key === "active" ? "Active" : "Compact"}
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
+export function Classes({ args = {} }: { args?: Record<string, unknown> }) {
+  return (
+    <LearningSession definition={classesLearning} args={args}>
+      <ClassesGuide />
+    </LearningSession>
+  );
+}
+
+function ClassesGuide() {
   const status = statusRecipe({
     tone: "ready",
     className: "p-x:3x",
@@ -361,22 +438,7 @@ export function Classes() {
           Use strings for fixed classes, nested arrays for grouped inputs, and objects whose truthy values include their keys. Put a caller's <code>className</code> last when it should have the final override opportunity.
         </GuideParagraph>
         <GuideCode language="ts">{conditionalCnExample}</GuideCode>
-        <div className={demoCardClassName}>
-          <fieldset className={controlRowClassName} aria-label="Class composition choices">
-            <button type="button" aria-pressed={active} className={cn(controlButtonClassName, active && selectedControlClassName)} onClick={() => setActive((value) => !value)}>
-              Active
-            </button>
-            <button type="button" aria-pressed={compact} className={cn(controlButtonClassName, compact && selectedControlClassName)} onClick={() => setCompact((value) => !value)}>
-              Compact
-            </button>
-          </fieldset>
-          <div className={previewClassName} data-cn-example="interactive">
-            Composed class preview
-          </div>
-          <p className={outputClassName} aria-live="polite">
-            <code data-cn-output="">{previewClassName}</code>
-          </p>
-        </div>
+        <LearningWorkbench parameterControls={<CnControls />} />
       </GuideStep>
 
       <GuideStep n={3} title="Keep condition sequences separate">

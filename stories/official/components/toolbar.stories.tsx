@@ -1,6 +1,8 @@
-import { specimenRow, VariantGrid } from "@teacss/storybooks";
+import { specimenRow } from "@teacss/storybooks";
 import { useState } from "react";
 import preview from "#.storybook/preview";
+import { officialStory } from "../officialLearning";
+import learningRules from "../rules.generated/components-toolbar.json";
 
 const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const CONTROL = `btn ${SURFACE} bg-color:neutral-150@aria-pressed decoration-line:underline@aria-pressed p-x:1@max-sm`;
@@ -73,8 +75,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  component: VariantGrid,
-  args: { rows },
+  ...officialStory("official-components--toolbar", rows, [null, null, null, null, null], learningRules, "toolbar"),
 });
 
 export const Toolbar = meta.story({ name: "toolbar" });

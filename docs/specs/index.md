@@ -12,20 +12,22 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | --- | --- |
 | [Storybook documentation website](storybook-documentation-site.md) | Done; four content templates, native navigation, responsive layouts and globals verified. |
 
-### In-page learning — implementation drafts
+### In-page learning — completed
 
 The [v03 proposal](../proposals/v03-storybook-in-page-learning.md) records the agreed
 direction: keep every existing sidebar leaf, including `padding`, and improve
 usage, effects and reference within that page. The following specifications
-define the implementation contracts; all are drafts and none is implemented yet.
+define the implementation contracts; all are implemented. See the
+[implementation and acceptance record](../knowledge/storybook-learning-implementation.md)
+for all 541 leaves, 752 scenes and development / static three-engine evidence.
 
 | Spec | Deliverable | Dependencies | Status |
 | --- | --- | --- | --- |
-| [v03.1 Learning foundation](v03.1-storybook-learning-foundation.md) | Stable navigation; padding slice with Args, Controls, Code, reset, sharing and real CSS | Baseline collection begins here | Draft |
-| [v03.2 Standard learning page](v03.2-standard-learning-page.md) | Padding / margin layout, persistent token details and explicit apply mappings | v03.1 integrated and verified | Draft |
-| [v03.3 Contextual Standard demos](v03.3-standard-contextual-demos.md) | Flex, conditions, responsive and animation examples; Standard category rollout | v03.1 + v03.2; samples before rollout | Draft |
-| [v03.4 Section experiences](v03.4-storybook-section-experiences.md) | Concepts guides, Official specimens and Icons selection; full section rollout | v03.1 + v03.2; may run beside v03.3 | Draft |
-| [v03.5 Integration acceptance](v03.5-storybook-integration-acceptance.md) | Complete leaf manifest, browser checks, navigation comparison and delivery evidence | Baseline rules apply from v03.1; final gate follows v03.1–v03.4 | Draft |
+| [v03.1 Learning foundation](v03.1-storybook-learning-foundation.md) | Stable navigation; padding slice with Args, Controls, Code, reset, sharing and real CSS | Baseline collection begins here | Done |
+| [v03.2 Standard learning page](v03.2-standard-learning-page.md) | Padding / margin layout, persistent token details and explicit apply mappings | v03.1 integrated and verified | Done |
+| [v03.3 Contextual Standard demos](v03.3-standard-contextual-demos.md) | Flex, conditions, responsive and animation examples; Standard category rollout | v03.1 + v03.2; samples before rollout | Done |
+| [v03.4 Section experiences](v03.4-storybook-section-experiences.md) | Concepts guides, Official specimens and Icons selection; full section rollout | v03.1 + v03.2; may run beside v03.3 | Done |
+| [v03.5 Integration acceptance](v03.5-storybook-integration-acceptance.md) | Complete leaf manifest, browser checks, navigation comparison and delivery evidence | Baseline rules apply from v03.1; final gate follows v03.1–v03.4 | Done |
 
 Execute v03.1 → v03.2 → v03.3 / v03.4 → final v03.5 acceptance. Each spec includes
 file ownership, verifiable slices, failure behavior and acceptance cases. Keep one
