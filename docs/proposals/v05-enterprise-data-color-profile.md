@@ -10,7 +10,7 @@ priority: P1
 - As of：2026-10-08，TeaCSS 0.7.1。方向与信号色已确认，未实施。
 - Works now：七个角色、12 级色板、`<role>-<step>/alpha` 写法、Official 无色结构、
   "primary 只做标记"的用色纪律（0.7.1）、品牌青柠已是 `lime`。
-- Next：实施规格；规格中用浏览器矩阵实测开放问题里的具体数值。
+- Next：按[实施规格](../specs/data-dense-color-profile.md)实施；数值由规格 §9 的矩阵实测定稿。
 - Known limits：没有数据可视化色板；没有高密度界面的层级与选中态约定。
 
 ## Problem
