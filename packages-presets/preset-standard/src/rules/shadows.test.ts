@@ -139,7 +139,8 @@ describe("shadow-color: (color escape)", () => {
 
 describe("box-shadow: (complete surface escape)", () => {
   assertRule("box-shadow:1x", "");
-  assertRule("box-shadow:none", "");
+  assertRule("box-shadow:none", ".box-shadow\\:none{box-shadow:none;}");
+  assertRule("box-shadow:none!@hover", ".box-shadow\\:none\\!\\@hover:hover{box-shadow:none !important;}");
   assertRule("box-shadow:[none]", ".box-shadow\\:\\[none\\]{box-shadow:none;}");
   assertRule("box-shadow:[0_1px_2px_red]", ".box-shadow\\:\\[0_1px_2px_red\\]{box-shadow:0 1px 2px red;}");
   assertRule("box-shadow:$value", ".box-shadow\\:\\$value{box-shadow:var(--value);}");
@@ -158,6 +159,18 @@ describe("box-shadow: (complete surface escape)", () => {
   assertMerge(["box-shadow:inherit", "shadow-outline-width:2"], "shadow-outline-width:2");
   assertMerge(["inset-shadow-outline-width:2", "box-shadow:[none]"], "box-shadow:[none]");
   assertMerge(["box-shadow:[none]", "inset-shadow-outline-width:2"], "inset-shadow-outline-width:2");
+
+  assertMerge(["shadow:2x", "inset-shadow:2x", "shadow-outline-width:2", "inset-shadow-outline-width:2", "box-shadow:none"], "box-shadow:none");
+  assertMerge(["box-shadow:none", "shadow:2x"], "shadow:2x");
+  assertMerge(["box-shadow:none", "inset-shadow:2x"], "inset-shadow:2x");
+  assertMerge(["box-shadow:none", "shadow-outline-width:2"], "shadow-outline-width:2");
+  assertMerge(["box-shadow:none", "inset-shadow-outline-width:2"], "inset-shadow-outline-width:2");
+  assertMerge(["shadow:2x!", "box-shadow:none"], "shadow:2x!");
+  assertMerge(["box-shadow:none!", "shadow:2x"], "box-shadow:none!");
+  assertMerge(["shadow:2x!", "box-shadow:none!"], "box-shadow:none!");
+  assertMerge(["box-shadow:none!", "shadow:2x!"], "shadow:2x!");
+  assertMerge(["shadow:2x", "box-shadow:none@hover"], "shadow:2x box-shadow:none@hover");
+  assertMerge(["shadow:2x@hover", "box-shadow:none@hover"], "box-shadow:none@hover");
 });
 
 describe("removed abbreviated inset shadow and shadow-outline spellings", () => {

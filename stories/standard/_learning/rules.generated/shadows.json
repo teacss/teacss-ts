@@ -35,5 +35,6 @@
   "text-shadow-color:ink-100": "/* layer: utilities */\n.text-shadow-color\\:ink-100{--T-text-shadow-color:var(--color-ink-100);}",
   "text-shadow-color:teal-850": "/* layer: utilities */\n.text-shadow-color\\:teal-850{--T-text-shadow-color:var(--color-teal-850);}",
   "text-shadow-color:red-500/50": "/* layer: utilities */\n.text-shadow-color\\:red-500\\/50{--T-text-shadow-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);}",
+  "box-shadow:none": "/* layer: utilities */\n.box-shadow\\:none{box-shadow:none;}",
   "box-shadow:[0_1px_2px_red]": "/* layer: utilities */\n.box-shadow\\:\\[0_1px_2px_red\\]{box-shadow:0 1px 2px red;}"
 }

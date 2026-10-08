@@ -17,15 +17,17 @@ describe("shadow story presentation", () => {
     expect(html.includes("gap-column:[72px] gap-row:[64px] p:[32px]")).toEqual(true);
   });
 
-  it("teaches box-shadow as the explicit whole-surface escape", () => {
+  it("teaches box-shadow as a whole-surface value or reset", () => {
     const html = renderDemo(BoxShadowDemo);
 
     expect(html.includes("box-shadow:[0_12px_28px_#00000033]")).toEqual(true);
     expect(html.includes("box-shadow:$boxShadow")).toEqual(true);
     expect(html.includes("box-shadow:initial")).toEqual(true);
+    expect(html.includes("box-shadow:none")).toEqual(true);
+    expect(html.includes("clear the complete surface, including shadow outlines")).toEqual(true);
+    expect(html.includes("shadow:none and inset-shadow:none clear only their respective slots")).toEqual(true);
     expect(html.includes("shadow:3x inset-shadow:1x shadow-outline-width:2 shadow-outline-color:primary-900")).toEqual(true);
     expect(html.includes("box-shadow:1x")).toEqual(false);
-    expect(html.includes("box-shadow:none")).toEqual(false);
   });
 
   it("describes the supported box-shadow shorthand and draft longhands accurately", () => {
@@ -47,6 +49,7 @@ describe("shadow story presentation", () => {
     expect(offset?.syntax).toEqual([]);
     expect(color?.syntax).toEqual([]);
     expect(shorthand?.note.includes("whole-surface escape")).toEqual(true);
+    expect(shorthand?.note.includes("`box-shadow:none`")).toEqual(true);
     expect(offset?.note.includes("Use `shadow:` with a complete value today")).toEqual(true);
   });
 });

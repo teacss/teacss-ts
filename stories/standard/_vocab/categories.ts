@@ -667,7 +667,7 @@ export const categories: Record<string, VocabGroup[]> = {
       globals: true,
     },
     { property: "text-shadow-color", prefixes: ["text-shadow-color"], values: colorValues, kind: "composer" },
-    { property: "box-shadow", prefixes: ["box-shadow"], values: ["[0_1px_2px_red]", "$boxShadow"], kind: "shorthand", globals: true },
+    { property: "box-shadow", prefixes: ["box-shadow"], values: ["none", "[0_1px_2px_red]", "$boxShadow"], kind: "shorthand", globals: true },
   ],
 
   graphics: [

@@ -311,7 +311,9 @@ compiled classes. Kept unknown classes are escaped back into the original JS quo
   these scale variables when preflight is disabled.
 - Named shadows use global templates and support local color overrides.
   `shadow:$shadow-card` reads a complete raw variable without recoloring;
-  `box-shadow:[…]` replaces the whole composed surface.
+  `box-shadow:[…]` replaces the whole composed surface. `box-shadow:none`
+  clears that surface, including shadow outlines, when it wins the cascade;
+  `shadow:none` and `inset-shadow:none` clear only their respective slots.
 - Named animations quote their decoded CSS names to avoid shorthand keyword
   ambiguity. Numeric zero iteration counts remain zero. `animation:spin` rotates
   at `1s linear infinite`; `animation:spinner` fades a spinner leaf from opacity

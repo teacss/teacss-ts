@@ -75,6 +75,7 @@ describe("preset-standard autocomplete", () => {
     expect(await autocomplete.suggest("space-block-r")).toEqual(["space-block-reverse:on"]);
     expect(await autocomplete.suggest("space-x:rev")).toEqual([]);
     expect(await autocomplete.suggest("line-height:none")).toEqual([]);
+    expect(await autocomplete.suggest("box-shadow:n")).toEqual(["box-shadow:none"]);
     expect(await autocomplete.suggest("all:")).toEqual([]);
     expect(await autocomplete.suggest("hover:")).toEqual([]);
   });

@@ -5288,6 +5288,10 @@
     ],
     "box-shadow": [
       {
+        "key": "token-f8ada6901b",
+        "token": "box-shadow:none"
+      },
+      {
         "key": "token-5a5c414f87",
         "token": "box-shadow:[0_1px_2px_red]"
       }

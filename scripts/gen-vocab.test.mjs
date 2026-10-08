@@ -119,11 +119,10 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    // Ink adds twelve steps across twenty-seven color prefixes: 324 new rows.
-    // The variable example now references the default primary role.
-    expect(generatedClasses.length).toEqual(23_994);
-    expect(new Set(generatedClasses).size).toEqual(23_430);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("a80308a78cfe3a35f7100ffe18171957951f533e35b5f8c9060cc9a48d6bd78b");
+    // Includes the native box-shadow:none reset alongside the whole-property forms.
+    expect(generatedClasses.length).toEqual(23_995);
+    expect(new Set(generatedClasses).size).toEqual(23_431);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("b60f2fc65447044a3a47cc10a4846289301422318d532720f33ed3b648a42425");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {
@@ -437,7 +436,7 @@ describe("gen-vocab script", () => {
     expect(metadata.shadows.shadow.kind).toEqual("composer");
     expect(metadata.shadows["inset-shadow"].kind).toEqual("composer");
     expect(metadata.shadows["box-shadow"].kind).toEqual("shorthand");
-    expect(tables.shadows["box-shadow"].map((row) => row.class)).toEqual(["box-shadow:[0_1px_2px_red]", "box-shadow:$boxShadow", "box-shadow:inherit", "box-shadow:initial", "box-shadow:revert", "box-shadow:revert-layer", "box-shadow:unset"]);
+    expect(tables.shadows["box-shadow"].map((row) => row.class)).toEqual(["box-shadow:none", "box-shadow:[0_1px_2px_red]", "box-shadow:$boxShadow", "box-shadow:inherit", "box-shadow:initial", "box-shadow:revert", "box-shadow:revert-layer", "box-shadow:unset"]);
     expect(metadata.shadows["text-shadow"].kind).toEqual("mixed");
     expect(tables.shadows["text-shadow"].find((row) => row.class === "text-shadow:[0_1px_2px_3px_red_inset]")).toEqual({
       class: "text-shadow:[0_1px_2px_3px_red_inset]",

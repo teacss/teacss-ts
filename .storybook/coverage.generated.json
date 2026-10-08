@@ -22583,7 +22583,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-5a5c414f87"
+        "choice": "token-f8ada6901b"
       },
       "capabilities": {
         "controls": true,
@@ -22595,12 +22595,13 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-5a5c414f87"
+            "choice": "token-f8ada6901b"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
+                "token-f8ada6901b",
                 "token-5a5c414f87"
               ]
             }

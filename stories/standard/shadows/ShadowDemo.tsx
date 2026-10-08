@@ -229,7 +229,7 @@ function ShadowDemoCanvas({ title, intro, examplesNote, groups }: { title: strin
   const isComposedShadowValue = title === "shadow" || title === "inset-shadow" || title === "text-shadow";
   const referenceNote =
     title === "box-shadow"
-      ? "Complete bracketed values, CSS variables, and CSS-wide keywords for the native box-shadow surface."
+      ? "The none reset, complete bracketed values, CSS variables, and CSS-wide keywords for the native box-shadow surface."
       : shadowColorTarget(title)
         ? `Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for ${title}.`
         : isComposedShadowValue
@@ -251,6 +251,7 @@ function shadowGuidance(property: string, value: string) {
   if (colorTarget) return shadowColorGuidance(colorTarget, value);
 
   if (property === "box-shadow") {
+    if (value === "none") return "Clears the complete box-shadow surface, including outer shadows, inset shadows, and shadow outlines, when this declaration wins the cascade.";
     if (value.startsWith("[")) return "Writes a complete arbitrary box-shadow value directly, outside TeaCSS's composed shadow slots.";
     if (value.startsWith("$")) return "Reads the complete native box-shadow value from a CSS variable, outside TeaCSS's composed shadow slots.";
   }
@@ -393,9 +394,10 @@ export function BoxShadowDemo() {
   const groups: readonly CoreExampleGroup<ShadowExampleSample>[] = [
     {
       title: "complete native surface",
-      note: "The direct box-shadow form accepts only a bracketed complete value, a CSS variable, or a CSS-wide keyword. Theme steps stay on shadow: and inset-shadow:.",
+      note: "Use box-shadow:none to clear the complete surface, including shadow outlines. Complete bracketed values, CSS variables, and CSS-wide keywords replace that same surface. Theme steps stay on shadow: and inset-shadow:.",
       samples: [
         shadowSamplesNode("box-shadow-whole-values", [
+          { className: "box-shadow:none", children: "none" },
           { className: "box-shadow:[0_12px_28px_#00000033]", children: "bracketed" },
           {
             className: "box-shadow:$boxShadow",
@@ -408,7 +410,7 @@ export function BoxShadowDemo() {
     },
     {
       title: "whole surface versus composed slots",
-      note: "box-shadow: owns the complete native property. The shadow:, inset-shadow:, and outline utilities instead own separate slots that intentionally coexist in one generated stack.",
+      note: "box-shadow: owns the complete native property. The shadow:, inset-shadow:, and shadow-outline utilities own separate slots that coexist in one generated stack. shadow:none and inset-shadow:none clear only their respective slots.",
       samples: [
         shadowSamplesNode("box-shadow-composed-slots", [
           {
@@ -424,7 +426,7 @@ export function BoxShadowDemo() {
   return (
     <ShadowDemoCanvas
       title="box-shadow"
-      intro="box-shadow: is the explicit whole-surface escape for the native CSS property. It accepts only complete bracketed values, CSS variables, and CSS-wide keywords, and it replaces the composed shadow surface as one unit. Use the shadow slot utilities when independent outer, inset, and outline layers should coexist."
+      intro="box-shadow: controls the complete native CSS property. Use box-shadow:none to clear all box-shadow layers, or supply a complete bracketed value, CSS variable, or CSS-wide keyword. Use the shadow slot utilities when independent outer, inset, and shadow-outline layers should coexist."
       examplesNote="Examples contrast accepted whole-property inputs with TeaCSS's independently composed shadow slots."
       groups={groups}
     />

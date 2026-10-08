@@ -9,10 +9,12 @@ See [shadow composition](../composition.md#shadows) before combining this form w
 
 | Form | Accepted values | Examples |
 | --- | --- | --- |
-| `box-shadow:` | arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `box-shadow:[none]`, `box-shadow:[0_6px_18px_#0003]`, `box-shadow:$shadow`, `box-shadow:inherit` |
+| `box-shadow:` | `none`; arbitrary `[value]`; variable `$name` / `$name\|fallback`; CSS-wide keywords | `box-shadow:none`, `box-shadow:[0_6px_18px_#0003]`, `box-shadow:$shadow`, `box-shadow:inherit` |
 
 ## Notes
 
-- This is a complete-property escape hatch, not a theme scale. Bare values such
-  as `box-shadow:none` and `box-shadow:2x` are unmatched; use
-  `box-shadow:[none]` or the composed `shadow:` utilities instead.
+- `box-shadow:none` emits native `box-shadow: none`, clearing the complete
+  composed surface when it wins the cascade. `shadow:none` and
+  `inset-shadow:none` clear only their respective slots.
+- Theme steps such as `box-shadow:2x` are unmatched; use the composed `shadow:`
+  or `inset-shadow:` utilities for theme values.

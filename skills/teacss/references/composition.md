@@ -63,9 +63,9 @@ inset-shadow:2x inset-shadow-color:neutral-500
 text-shadow:4x text-shadow-color:neutral-500
 ```
 
-`shadow:none` / `inset-shadow:none` clear only their slot. Bracketed values
-such as `shadow:[…]` supply custom layers. `box-shadow:[…]` or `box-shadow:$value`
-replaces the complete composed surface.
+`shadow:none` / `inset-shadow:none` clear one slot; `shadow:[…]` sets it.
+`box-shadow:none` clears the surface; `box-shadow:[…]` / `box-shadow:$value`
+replaces it, subject to the CSS cascade.
 
 Named shadows select global templates; color utilities override colors locally
 without inheritance. Role selection never changes template geometry. Explicit

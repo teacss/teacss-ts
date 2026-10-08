@@ -159,9 +159,9 @@ export function createShadowRules(): Rule<Theme>[] {
     [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$insetShadow", "inset-shadow:[]"] }],
     [/^inset-shadow-color:(.+)$/, shadowColorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
-    // Complete box-shadow surface. Theme-looking bare values stay unmatched so
+    // Complete box-shadow surface, including the native none reset. Theme-looking bare values stay unmatched so
     // they cannot be confused with the composed shadow slots.
-    [/^box-shadow:(.+)$/, ([, value]) => ({ "box-shadow": h.bracket.cssvar.global(value) }), { autocomplete: ["box-shadow:[]", "box-shadow:<cssvar>"] }],
+    [/^box-shadow:(.+)$/, ([, value]) => ({ "box-shadow": value === "none" ? "none" : h.bracket.cssvar.global(value) }), { autocomplete: ["box-shadow:none", "box-shadow:[]", "box-shadow:<cssvar>"] }],
 
     // ── shadow-outline width/color/offset (box-shadow composition) ────────────────────
     ...shadowOutlineRules(),

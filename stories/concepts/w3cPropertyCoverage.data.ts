@@ -1375,7 +1375,7 @@ export const rawW3cPropertyCoverageGroups = [
         "syntax": [
           "box-shadow:"
         ],
-        "note": "Supported as an explicit whole-surface escape for the native CSS `box-shadow` property. TeaCSS accepts only a complete bracketed value, a CSS variable, or a CSS-wide keyword on this spelling, so a bare theme-looking value cannot be confused with the separate composed shadow slots. Use `shadow:`, `inset-shadow:`, and the shadow-outline utilities when independently owned layers should coexist; use `box-shadow:` when one class should own and replace the complete native surface. The five CSS Borders 4 shadow longhands remain planned until their draft behavior is mature enough to expose predictably."
+        "note": "Supported as an explicit whole-surface escape for the native CSS `box-shadow` property. TeaCSS accepts `none`, a complete bracketed value, a CSS variable, or a CSS-wide keyword on this spelling. `box-shadow:none` clears the complete surface, including shadow outlines, when it wins the cascade. Theme steps belong to `shadow:` and `inset-shadow:`; their `none` values clear only the respective slot. Use those utilities and shadow outlines when independently owned layers should coexist. The five CSS Borders 4 shadow longhands remain planned until their draft behavior is mature enough to expose predictably."
       },
       {
         "property": "box-shadow-blur",

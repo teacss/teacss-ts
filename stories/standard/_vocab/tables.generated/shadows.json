@@ -11703,6 +11703,10 @@
   ],
   "box-shadow": [
     {
+      "class": "box-shadow:none",
+      "css": "box-shadow:none;"
+    },
+    {
       "class": "box-shadow:[0_1px_2px_red]",
       "css": "box-shadow:0 1px 2px red;"
     },
