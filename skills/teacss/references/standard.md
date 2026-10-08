@@ -75,47 +75,47 @@ Logical corners use distinct pairs `ss`, `se`, `es`, `ee` where supported.
 
 ### Semantic roles and custom palettes
 
-Use role steps in components:
+Role steps in components:
 
-| Role | Purpose | Default palette |
+| Role | Purpose | Default |
 | --- | --- | --- |
-| `primary` | Main actions and emphasis | `ink` |
-| `neutral` | Surfaces, borders, and ordinary text | `gray` |
-| `focused` | Keyboard/operation focus | resolved `neutral` |
+| `primary` | Signal: actions, selection | `ink` |
+| `neutral` | Structure: surfaces, borders, text | `gray` |
+| `focused` | Focus ring | `neutral` |
 | `success` | Successful state | `jade` |
 | `warning` | Warning state | `amber` |
 | `failure` | Error or destructive state | `red` |
-| `general` | Informational state (instead of `info`) | `blue` |
+| `general` | Informational state | `blue` |
 
-`<role>-<step>/50` adds 50% opacity; no brackets:
+`<role>-<step>/50` adds 50% opacity:
 
 ```txt
 bg-color:primary-800
-text-color:neutral-950
 border-color:neutral-600/50
 ```
 
-No background/hover/foreground aliases, component color tokens, literals or physical
-palettes in components. Configure palettes in
-[setup](setup.md#global-role-palettes-and-color-scheme).
-`transparent` and `current` retain their CSS meaning.
-`focused` selects a color; use `@focus-visible` or `@focus` to select the state.
+No color aliases, component tokens, literals or physical palettes in components;
+configure palettes in [setup](setup.md#global-role-palettes-and-color-scheme).
+`transparent`/`current` keep their CSS meaning; `focused` is a color, `@focus-visible` the state.
 
 ### Choosing a step
 
-Radix layout, shared by every role:
+Neutral builds structure on the Radix layout: `100`/`150` backgrounds,
+`200`–`400` element/hover/pressed, `500`–`700` borders, `800`/`850` tertiary,
+`900`/`950` text. Signal roles appear only as:
 
-| Steps | Use |
+| Form | Write |
 | --- | --- |
-| `100`, `150` | app background / subtle: card, sidebar, striped row |
-| `200`–`400` | component background / hovered / pressed or selected |
-| `500`–`700` | subtle / interactive / strong, hovered border |
-| `800`, `850` | solid: primary button / hovered solid |
-| `900`, `950` | low-contrast text: link, caption / high-contrast |
-| `000` | text on `800`/`850` |
+| primary brand face: the one primary button | `800` + `000`, `850` hovered |
+| primary value: link, icon, indicator, checked fill | `900`, mark `neutral-100` |
+| primary selection: row, chip, current nav | `200`, text `950` |
+| state value: text, icon, validation border | `900` |
+| state soft badge, callout | `200` + `950` |
+| state strong: destructive button, badge | `900` + `neutral-100`, `950` hovered |
 
-`800`+`000` is 3:1; `950`+`neutral-100` 4.5:1; soft badge `200`+`950`. One step
-serves both modes. Charts use families, not roles.
+Hover is neutral; only selection is primary. No tinted panels or colored
+borders. `900` + `neutral-100` is 4.5:1 for every family; `800` + `000` is 3:1.
+One step serves both modes. Charts use families.
 
 ### Choosing a family
 
@@ -128,7 +128,6 @@ accents   ink tomato red ruby crimson pink plum purple violet iris indigo blue
           amber orange
 ```
 
-Gray is pure; mauve/slate/sage/olive/sand: purple/blue/green/lime/yellow.
 `lime` is Yiplex's brand lime: `800` is #BAC836.
 
 ### Customization and accepted values

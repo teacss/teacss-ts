@@ -81,7 +81,7 @@ const rows = [
             <pre className={GUTTER} data-prefix="2">
               <code>Generating utilities for the application, documentation, and component previews…</code>
             </pre>
-            <pre className="bg-color:failure-100 text-color:failure-950" data-prefix="3">
+            <pre className="bg-color:failure-200 text-color:failure-950" data-prefix="3">
               <code>Error: entry.css was not found.</code>
             </pre>
           </section>

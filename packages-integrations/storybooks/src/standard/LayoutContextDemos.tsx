@@ -1042,7 +1042,7 @@ function OverflowClipMarginSample({ className, children = "clipped glow" }: { cl
         {guides.map((guideClassName, index) => (
           <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} className={guideClassName} />
         ))}
-        <div className="w:[116px] h:[24px] d:grid pli:center bg-color:neutral-900 shadow:[0_0_0_12px_color-mix(in_oklab,var(--color-neutral-900)_35%,transparent)] text-color:primary-100 font-size:[11px] font-weight:7x">{children}</div>
+        <div className="w:[116px] h:[24px] d:grid pli:center bg-color:neutral-900 shadow:[0_0_0_12px_color-mix(in_oklab,var(--color-neutral-900)_35%,transparent)] text-color:neutral-100 font-size:[11px] font-weight:7x">{children}</div>
       </div>
     </LabeledSample>
   );

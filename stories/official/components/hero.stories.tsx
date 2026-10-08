@@ -15,7 +15,7 @@ const rows = [
       node: (
         <section aria-labelledby="hero-title" className={`hero ${BAND} w:[36rem] max-w:100%`}>
           <div className="hero-content p:2@!sm flex-direction:column text-align:center">
-            <span aria-hidden="true" className="hero-decoration w:[12rem] h:[12rem] rd:50% bg-color:general-900/16" />
+            <span aria-hidden="true" className="hero-decoration w:[12rem] h:[12rem] rd:50% bg-color:primary-200" />
             <h3 className="m:0 font-size:5x line-height:5x font-weight:7x" id="hero-title">
               Structural hero
             </h3>

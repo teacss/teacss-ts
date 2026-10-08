@@ -14,17 +14,21 @@ describe("DensityPage", () => {
 
   it("shows every layer and row state from the profile", () => {
     for (const layer of ["page", "toolbar", "panel", "sunken", "overlay"]) expect(html).toContain(`data-density-layer="${layer}"`);
-    for (const row of ["default", "striped", "selected", "current"]) expect(html).toContain(`data-density-row="${row}"`);
+    for (const row of ["default", "striped", "selected"]) expect(html).toContain(`data-density-row="${row}"`);
+    expect(html).not.toContain("primary-300");
+    expect(html).not.toContain("primary-400");
     expect(html).toContain("bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000");
-    expect(html).toContain("bg-color:failure-950 brightness:110@hover text-color:neutral-100");
+    expect(html).toContain("bg-color:primary-900 bg-color:primary-950@hover text-color:neutral-100");
+    expect(html).toContain("bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100");
+    expect((html.match(/bg-color:primary-800 /g) ?? []).length).toEqual(1);
     expect(html).toContain('aria-label="Filter assets"');
     expect(html).toContain("border-color:neutral-600 border-color:neutral-700@hover");
     expect(html).toContain("bg-color:neutral-100 shadow:4x");
     expect(html).toContain("bg-color:primary-200");
-    expect(html).toContain("bg-color:primary-400");
+    expect(html).toContain("bg-color:neutral-300@hover");
     for (const state of ["success", "warning", "failure", "general"]) {
       expect(html).toContain(`bg-color:${state}-200 text-color:${state}-950`);
-      expect(html).toContain(`bg-color:${state}-950 text-color:neutral-100`);
+      expect(html).toContain(`bg-color:${state}-900 text-color:neutral-100`);
     }
   });
 

@@ -68,7 +68,7 @@ export const button = recipe({
       primary: "bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000",
       subtle: "bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950",
       ghost: "bg-color:transparent bg-color:neutral-200@hover text-color:neutral-950",
-      danger: "bg-color:failure-200 bg-color:failure-300@hover text-color:failure-950",
+      danger: "bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100",
     },
     size: {
       sm: "min-block-size:8 p-block:1 p-inline:3 font-size:2x",

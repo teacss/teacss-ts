@@ -546,7 +546,7 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 
 const zIndexSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:100%";
 const zIndexSurfaceClassName = `${demoCompactFrameClassName} min-h:[156px] p:3x overflow:hidden box-sizing:border-box pos:relative isolation:isolate`;
-const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_color-mix(in_oklab,var(--color-neutral-950)_18%,transparent)] border-width:1 border-style:solid border-color:primary-100/24`;
+const zIndexLayerClassName = `${boxClassName} min-w:[78px] text-align:center shadow:[0_10px_22px_color-mix(in_oklab,var(--color-neutral-950)_18%,transparent)] border-width:1 border-style:solid border-color:neutral-100/24`;
 
 type ZIndexLayer = {
   className: string;

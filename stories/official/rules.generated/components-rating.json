@@ -6,7 +6,7 @@
   "h:auto": "/* layer: utilities */\n.h\\:auto{height:auto;}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "rating": "/* layer: shortcuts */\n:where(.rating) > *{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6);}\n.rating{display:inline-flex;flex-direction:row;}\n:where(.rating) > *{flex-shrink:0;}\n.rating{align-items:center;gap:calc(var(--spacing) * 0.5);vertical-align:middle;}\n.rating > *{opacity:80%;}\n:where(.rating) > :focus-visible,\n:where(.rating) > :has(~:checked,~[aria-checked=true],~[aria-current=true]),\n:where(.rating) > :is(:checked,[aria-checked=true],[aria-current=true]){opacity:100%;}\n:where(.rating) > *{transition-property:opacity;transition-duration:150ms;transition-timing-function:ease-out;}\n:where(.rating) > input{appearance:none;cursor:pointer;}\n@media (forced-colors: active){\n.rating > *{opacity:100%;}\n:where(.rating) > input{appearance:auto;}\n}\n@media (prefers-reduced-motion: reduce){\n:where(.rating) > *{transition:none;}\n}",
-  "text-color:warning-950": "/* layer: utilities */\n.text-color\\:warning-950{color:var(--color-warning-950);}",
+  "text-color:warning-900": "/* layer: utilities */\n.text-color\\:warning-900{color:var(--color-warning-900);}",
   "w:100%": "/* layer: utilities */\n.w\\:100\\%{width:100%;}",
   "w:[12rem]": "/* layer: utilities */\n.w\\:\\[12rem\\]{width:12rem;}",
   "w:[clamp(24px,calc((100cqi_-_0.5rem)/5),1.5rem)]": "/* layer: utilities */\n.w\\:\\[clamp\\(24px\\,calc\\(\\(100cqi_-_0\\.5rem\\)\\/5\\)\\,1\\.5rem\\)\\]{width:clamp(24px,calc((100cqi - 0.5rem) / 5),1.5rem);}",

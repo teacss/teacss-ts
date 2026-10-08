@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-field.json";
 
-const ERROR = "text-color:failure-950";
+const ERROR = "text-color:failure-900";
 const START_ADDON = "input-affix input-affix--block-start@!sm input-affix--inline-start@sm";
 const END_ADDON = "input-affix input-affix--block-end@!sm input-affix--inline-end@sm";
 const rows = [

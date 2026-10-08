@@ -46,7 +46,7 @@ function LiveModal() {
             <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:failure-950 text-color:neutral-100 brightness:110@hover border-color:transparent`} type="submit" value="delete">
+            <button className={`${ACTION} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`} type="submit" value="delete">
               Delete workspace
             </button>
           </div>
@@ -86,7 +86,7 @@ const rows = [
               <button className={`${ACTION} border-color:neutral-500`} formNoValidate type="submit" value="cancel">
                 Cancel
               </button>
-              <button className={`${ACTION} bg-color:failure-950 text-color:neutral-100 brightness:110@hover border-color:transparent`} type="submit" value="delete">
+              <button className={`${ACTION} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`} type="submit" value="delete">
                 Delete workspace
               </button>
             </div>

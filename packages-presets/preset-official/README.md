@@ -18,12 +18,14 @@ The roles are primary (ink), neutral (gray), focused (follows neutral), success
 palettes centrally with `@primary "red,blue";`, then select with
 `data-css-primary="red"`. Components keep their color classes when the theme changes.
 
-Use 100/150 for page/subtle surfaces, 200/300/400 for normal/hover/active UI
-surfaces, 500/600/700 for borders, 800/850 for solid fills, and 900/950 for text.
-Text on 800/850 solids is `000`, each family's Radix contrast color, so one
-class works for every palette and mode. Do not add background, hover or component
-color aliases. Prefer 200 with 950 text; where body-size solid text needs 4.5:1,
-use 950 with `neutral-100`.
+Neutral uses every step: 100/150 for page and subtle surfaces, 200/300/400 for
+element, hover and pressed, 500/600/700 for borders, 800/850 for tertiary text,
+900/950 for text. Primary appears as the brand face (800 with `000` text, 850
+hovered, the one primary button), the value (900 for links, icons, indicators
+and checked fills, with `neutral-100` marks) and selection (200 with 950 text).
+States appear as the value (900), the soft badge (200 with 950 text) and the
+strong face (900 with `neutral-100`, 950 hovered). Hover is neutral; only
+selection is primary. Do not add background, hover or component color aliases.
 Default `ink` makes 800/850 fills near-black in light mode and near-white in
 dark mode; 200 remains a subtle surface. Changing the palette does not change
 which step a component uses. Default neutral surfaces and text come from `gray`.

@@ -14,12 +14,13 @@ const FOCUS = "outline-style:solid@focus-visible outline-width:2@focus-visible o
 const BUTTON = `d:inline-flex ali:center gap:1 min-h:8 p-x:3 rd:1x border-width:1 border-style:solid font-size:2x font-weight:5x cursor:pointer ${FOCUS}`;
 const PRIMARY_BUTTON = `${BUTTON} bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000 border-color:transparent`;
 const SECONDARY_BUTTON = `${BUTTON} bg-color:neutral-100 bg-color:neutral-150@hover text-color:neutral-950 border-color:neutral-600`;
-const DANGER_BUTTON = `${BUTTON} bg-color:failure-950 brightness:110@hover text-color:neutral-100 border-color:transparent`;
+const STANDARD_BUTTON = `${BUTTON} bg-color:primary-900 bg-color:primary-950@hover text-color:neutral-100 border-color:transparent`;
+const DANGER_BUTTON = `${BUTTON} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`;
 const DISABLED_BUTTON = `${BUTTON} bg-color:neutral-200 text-color:neutral-900/60 border-color:transparent cursor:not-allowed`;
 const LINK = `text-color:primary-900 decoration-line:underline@hover ${FOCUS}`;
 const CELL = "p-y:2 p-x:3 text-align:start border-b-width:1 border-b-color:neutral-500";
 const NUMBER = `${CELL} text-align:end font-variant-numeric:tabular-nums`;
-const ROW = "bg-color:primary-300@hover";
+const ROW = "bg-color:neutral-300@hover";
 const SOFT = {
   success: "bg-color:success-200 text-color:success-950",
   warning: "bg-color:warning-200 text-color:warning-950",
@@ -30,10 +31,10 @@ const LABEL = "d:grid gap:1 font-size:1x text-color:neutral-900";
 const INPUT = `min-h:8 p-x:2 rd:1x bg-color:neutral-100 border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover text-color:neutral-950 font-size:2x text-color:neutral-800@::placeholder ${FOCUS}`;
 const OVERLAY = "d:grid gap:1 p:3 bg-color:neutral-100 shadow:4x rd:2x font-size:2x";
 const SOLID = {
-  success: "bg-color:success-950 text-color:neutral-100",
-  warning: "bg-color:warning-950 text-color:neutral-100",
-  failure: "bg-color:failure-950 text-color:neutral-100",
-  general: "bg-color:general-950 text-color:neutral-100",
+  success: "bg-color:success-900 text-color:neutral-100",
+  warning: "bg-color:warning-900 text-color:neutral-100",
+  failure: "bg-color:failure-900 text-color:neutral-100",
+  general: "bg-color:general-900 text-color:neutral-100",
 } as const;
 const BADGE = "d:inline-flex ali:center p-x:2 rd:1x font-size:1x font-weight:5x";
 
@@ -42,7 +43,7 @@ const rows: { asset: string; city: string; area: string; yield: string; state: S
   { asset: "Harbour Point", city: "Shenzhen", area: "18,400", yield: "5.2%", state: "success", label: "Leased", row: ROW, note: "default" },
   { asset: "North Gate Park", city: "Suzhou", area: "9,850", yield: "4.1%", state: "warning", label: "Renewal due", row: `bg-color:neutral-150 ${ROW}`, note: "striped" },
   { asset: "Riverside Tower", city: "Hangzhou", area: "26,300", yield: "6.0%", state: "general", label: "Under review", row: "bg-color:primary-200", note: "selected" },
-  { asset: "East Logistics", city: "Ningbo", area: "41,700", yield: "3.4%", state: "failure", label: "Vacant", row: "bg-color:primary-400", note: "current" },
+  { asset: "East Logistics", city: "Ningbo", area: "41,700", yield: "3.4%", state: "failure", label: "Vacant", row: `bg-color:neutral-150 ${ROW}`, note: "striped" },
 ];
 
 // Charts write palette families, never roles: data colors carry no interface
@@ -132,7 +133,7 @@ export function DensityPage() {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.asset} className={row.row} data-density-row={row.note} aria-selected={row.note === "selected" ? true : undefined} aria-current={row.note === "current" ? true : undefined}>
+                  <tr key={row.asset} className={row.row} data-density-row={row.note} aria-selected={row.note === "selected" ? true : undefined}>
                     <td className={CELL}>
                       <a className={LINK} href="#density-assets">
                         {row.asset}
@@ -149,7 +150,7 @@ export function DensityPage() {
               </tbody>
             </table>
           </div>
-          <p className="m:0 font-size:1x text-color:neutral-800">Rows: default, striped, selected (primary 200), current (primary 400); hover any row for primary 300.</p>
+          <p className="m:0 font-size:1x text-color:neutral-800">Rows: default, striped, selected (primary 200). Hover is structure (neutral 300); a selected row keeps its tint. The keyboard-current row takes the focus ring, like any control.</p>
           <div className={OVERLAY} data-density-layer="overlay" role="note" aria-label="Overlay layer example">
             <strong className="font-weight:6x">Riverside Tower</strong>
             <span className="text-color:neutral-900">Overlays stay on neutral-100 and rise with a shadow, without a colored border.</span>
@@ -160,7 +161,7 @@ export function DensityPage() {
           <div className={PANEL} data-density-layer="panel">
             <h3 className={HEADING}>Actions</h3>
             <div className="d:flex flex-wrap:wrap gap:2">
-              <button type="button" className={PRIMARY_BUTTON}>
+              <button type="button" className={STANDARD_BUTTON}>
                 Approve
               </button>
               <button type="button" className={SECONDARY_BUTTON}>
@@ -173,7 +174,7 @@ export function DensityPage() {
                 Disabled
               </button>
             </div>
-            <p className="m:0 font-size:1x text-color:neutral-800">Primary: 800 with 000 text, 850 on hover. Delete uses the high-contrast pair, 950 with neutral-100, for 4.5:1 at body size.</p>
+            <p className="m:0 font-size:1x text-color:neutral-800">The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.</p>
           </div>
 
           <div className={PANEL} data-density-layer="panel">
@@ -192,7 +193,7 @@ export function DensityPage() {
                 </span>
               ))}
             </div>
-            <p className="m:0 font-size:1x text-color:neutral-800">Soft badges: 200 with 950 text. Solid badges: 950 with neutral-100.</p>
+            <p className="m:0 font-size:1x text-color:neutral-800">Soft badges: 200 with 950 text. Strong badges: 900 with neutral-100.</p>
           </div>
 
           <div className={PANEL} data-density-layer="panel">

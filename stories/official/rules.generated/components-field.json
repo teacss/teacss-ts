@@ -38,7 +38,7 @@
   "resize:vertical": "/* layer: utilities */\n.resize\\:vertical{resize:vertical;}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
-  "text-color:failure-950": "/* layer: utilities */\n.text-color\\:failure-950{color:var(--color-failure-950);}",
+  "text-color:failure-900": "/* layer: utilities */\n.text-color\\:failure-900{color:var(--color-failure-900);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-900@::placeholder": "/* layer: utilities */\n.text-color\\:neutral-900\\@\\:\\:placeholder::placeholder{color:var(--color-neutral-900);}",
   "text-color:neutral-900@[&>:is(input,textarea)]@::placeholder": "/* layer: utilities */\n.text-color\\:neutral-900\\@\\[\\&\\>\\:is\\(input\\,textarea\\)\\]\\@\\:\\:placeholder>:is(input,textarea)::placeholder{color:var(--color-neutral-900);}",

@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-badge.json";
 
-const SOFT = "bg-color:success-900/16 text-color:neutral-950 border-color:transparent";
+const SOFT = "bg-color:success-200 text-color:success-950 border-color:transparent";
 const rows = [
   specimenRow("badge", [
     {

@@ -120,13 +120,16 @@ and flipping with `ink`. A family without `000` resolves `<family>-000` to white
 Official adds structure without background/hover/foreground color aliases.
 
 Each use writes one step for both modes; when a pair misses contrast, the palette
-changes, not the class. Solids with `000` reach Radix's 3:1; body-size solid text
-that needs 4.5:1 uses `950` with `neutral-100`, and soft badges use `200` with
-`950`. Data-dense screens keep structure in `neutral` (page `150`, panels `100`
-without borders), the signal in `primary` (selected, hovered and current rows on
-`200`/`300`/`400`), state in the four state roles, and use alpha only for disabled
-text (`neutral-900/60`) and scrims. Charts write palette families directly, such
-as `fill-color:indigo-900`, never roles.
+changes, not the class. Neutral builds structure with every step: page `150`,
+panels `100` without borders, hover `300`, borders `500`–`700`. Signal roles
+appear only in a few forms. Primary: the brand face (`800` + `000`, one button
+per view), the value (`900` for links, icons, indicators and checked fills, with
+`neutral-100` marks), and selection (`200`, text `950`). States: the value
+(`900` for text, icons and validation borders), the soft badge (`200` + `950`),
+and the strong face (`900` + `neutral-100`, `950` hovered). `900` + `neutral-100`
+reaches 4.5:1 for every family; `800` + `000` reaches Radix's 3:1. Alpha serves
+only disabled text (`neutral-900/60`) and scrims. Charts write palette families
+directly, such as `fill-color:indigo-900`, never roles.
 
 `ink` is a complete 12-step physical palette in both modes: gray surfaces,
 near-black light-mode and near-white dark-mode 800/850 fills, and 900/950 text.

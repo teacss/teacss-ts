@@ -51,10 +51,10 @@ export async function contrastPage() {
   return `<!doctype html><html><meta charset="utf-8"><style>${css}</style><body><pre id="results"></pre><script>window.regionResult=(${checkContrast.toString()})();document.getElementById("results").textContent=JSON.stringify(window.regionResult,null,2);</script></body></html>`;
 }
 
-// Data-dense color profile (docs/specs/data-dense-color-profile.md §2.3, §2.5, §9):
-// one markup for both modes, so every usage pair must pass in light and dark,
-// for a dark primary (ink), the bright brand primary (lime), the four state
-// defaults, and every built-in family.
+// Data-dense color profile (docs/specs/data-dense-color-profile.md §2.2–2.5, §9):
+// one markup for both modes, so every form of the vocabulary must pass in
+// light and dark, for a dark primary (ink), the bright brand primary (lime),
+// the four state defaults, and every built-in family as a candidate.
 function checkDenseContrast(families: string[]) {
   const root = document.documentElement;
   const probe = document.createElement("span");
@@ -80,36 +80,47 @@ function checkDenseContrast(families: string[]) {
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     results.push({ name: `${label}: ${foreground} / ${background}`, passed: ratio >= minimum, ratio: Math.round(ratio * 100) / 100, minimum });
   };
-  // A text/background pair for every row of the usage table (§2.5).
-  const usage = (label: string, role: string) => {
+  // The value: 900 text, icons and lines on the structure surfaces.
+  const value = (label: string, role: string) => {
     for (const ground of ["neutral-100", "neutral-150"]) {
-      for (const text of ["neutral-950", "neutral-900", `${role}-900`, `${role}-950`]) check(label, text, ground, 4.5);
+      for (const text of ["neutral-950", "neutral-900", `${role}-900`]) check(label, text, ground, 4.5);
       check(label, "neutral-800", ground, 3);
+      check(label, `${role}-900`, ground, 3);
       check(label, "focused-900", ground, 3);
     }
-    for (const solid of [`${role}-800`, `${role}-850`]) check(label, `${role}-000`, solid, 3);
+  };
+  // The standard face: 900 under neutral-100, 950 when hovered; the soft tint: 950 on 200.
+  const faces = (label: string, role: string) => {
+    check(label, "neutral-100", `${role}-900`, 4.5);
     check(label, "neutral-100", `${role}-950`, 4.5);
     check(label, `${role}-950`, `${role}-200`, 4.5);
-    for (const tint of ["200", "300", "400"]) check(label, "neutral-950", `${role}-${tint}`, 4.5);
-    check(label, "neutral-900", `${role}-200`, 4.5);
   };
   for (const mode of ["light", "dark"]) {
     root.setAttribute("data-css-appearance", mode);
     for (const primary of ["ink", "lime"]) {
       root.setAttribute("data-css-primary", primary);
       root.setAttribute("data-css-focused", primary);
-      usage(`${mode} primary=${primary}`, "primary");
-      // Current navigation item: primary text on the primary element background.
-      check(`${mode} primary=${primary}`, "primary-900", "primary-200", 4.5);
+      const label = `${mode} primary=${primary}`;
+      value(label, "primary");
+      faces(label, "primary");
+      // The brand face: 000 on 800, 850 when hovered (Radix step 9 level).
+      for (const solid of ["primary-800", "primary-850"]) check(label, "primary-000", solid, 3);
+      // Selection: content keeps its neutral text on the primary tint.
+      for (const text of ["neutral-950", "neutral-900"]) check(label, text, "primary-200", 4.5);
     }
     root.removeAttribute("data-css-primary");
     root.removeAttribute("data-css-focused");
-    for (const state of ["success", "warning", "failure", "general"]) usage(`${mode} ${state}`, state);
+    for (const state of ["success", "warning", "failure", "general"]) {
+      value(`${mode} ${state}`, state);
+      faces(`${mode} ${state}`, state);
+    }
     for (const family of families) {
-      for (const ground of ["gray-100", "gray-150"]) check(`${mode} family`, `${family}-900`, ground, 4.5);
-      check(`${mode} family`, `${family}-000`, `${family}-800`, 3);
-      check(`${mode} family`, "gray-100", `${family}-950`, 4.5);
-      check(`${mode} family`, `${family}-950`, `${family}-200`, 4.5);
+      const label = `${mode} family`;
+      for (const ground of ["gray-100", "gray-150"]) check(label, `${family}-900`, ground, 4.5);
+      check(label, "gray-100", `${family}-900`, 4.5);
+      check(label, "gray-100", `${family}-950`, 4.5);
+      check(label, `${family}-950`, `${family}-200`, 4.5);
+      check(label, `${family}-000`, `${family}-800`, 3);
     }
   }
   probe.remove();

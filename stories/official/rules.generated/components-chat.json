@@ -1,7 +1,7 @@
 {
   "avatar": "/* layer: shortcuts */\n.avatar{width:calc(var(--spacing) * 8);}\n:where(.avatar) img{width:100%;height:100%;}\n.avatar{overflow:hidden;}\n:where(.avatar) img{display:block;}\n.avatar{display:inline-flex;}\n:where(.avatar) img[data-avatar-hidden]{display:none;}\n.avatar{position:relative;}\n:where(.avatar) img{position:relative;z-index:1;}\n.avatar{flex-shrink:0;justify-content:center;align-items:center;align-self:center;font-size:var(--font-size-1x);font-weight:var(--font-weight-5x);border-radius:50%;}\n:where(.avatar) img{object-fit:cover;}\n.avatar{aspect-ratio:1/1;}\n@media (min-width: 768px){\n.avatar{width:calc(var(--spacing) * 7);}\n}",
   "bg-color:neutral-150": "/* layer: utilities */\n.bg-color\\:neutral-150{background-color:var(--color-neutral-150);}",
-  "bg-color:primary-800": "/* layer: utilities */\n.bg-color\\:primary-800{background-color:var(--color-primary-800);}",
+  "bg-color:primary-900": "/* layer: utilities */\n.bg-color\\:primary-900{background-color:var(--color-primary-900);}",
   "bg-color:success-900": "/* layer: utilities */\n.bg-color\\:success-900{background-color:var(--color-success-900);}",
   "chat": "/* layer: shortcuts */\n.chat{padding-top:calc(var(--spacing) * 1);padding-bottom:calc(var(--spacing) * 1);display:grid;grid-auto-rows:min-content;}\n.chat:has(>.chat-media){column-gap:calc(var(--spacing) * 3);}",
   "chat--end": "/* layer: shortcuts */\n.chat--end{grid-template-columns:minmax(0,1fr);}\n.chat--end:has(>.chat-media){grid-template-columns:minmax(0,1fr) auto;}\n:where(.chat--end)>.chat-media{grid-column-start:2;}\n:where(.chat--end):has(>.chat-media)>*:not(.chat-media){grid-column-start:1;}\n.chat--end{place-items:end;}\n:where(.chat--end)>.chat-bubble{border-end-end-radius:0;}",
@@ -18,9 +18,9 @@
   "pos:absolute": "/* layer: utilities */\n.pos\\:absolute{position:absolute;}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
   "status": "/* layer: shortcuts */\n.status{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);display:inline-block;flex-shrink:0;vertical-align:middle;border-radius:9999px;}",
+  "text-color:neutral-100": "/* layer: utilities */\n.text-color\\:neutral-100{color:var(--color-neutral-100);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}",
   "w:[24rem]": "/* layer: utilities */\n.w\\:\\[24rem\\]{width:24rem;}",
   "w:[26rem]": "/* layer: utilities */\n.w\\:\\[26rem\\]{width:26rem;}"
 }

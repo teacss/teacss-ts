@@ -1,7 +1,6 @@
 {
-  "bg-color:primary-800": "/* layer: utilities */\n.bg-color\\:primary-800{background-color:var(--color-primary-800);}",
+  "bg-color:primary-200": "/* layer: utilities */\n.bg-color\\:primary-200{background-color:var(--color-primary-200);}",
   "bg-color:transparent": "/* layer: utilities */\n.bg-color\\:transparent{background-color:transparent;}",
-  "border-color:primary-800": "/* layer: utilities */\n.border-color\\:primary-800{border-color:var(--color-primary-800);}",
   "border-color:transparent": "/* layer: utilities */\n.border-color\\:transparent{border-color:transparent;}",
   "decoration-line:underline@aria-[current=page]": "/* layer: utilities */\n.decoration-line\\:underline\\@aria-\\[current\\=page\\][aria-current=\"page\"]{text-decoration-line:underline;}",
   "pagination": "/* layer: shortcuts */\n.pagination{width:100%;min-inline-size:calc(var(--spacing) * 0);display:flex;justify-content:center;}",
@@ -12,5 +11,5 @@
   "pagination-list": "/* layer: shortcuts */\n.pagination-list{padding:0;margin:0;max-width:100%;min-inline-size:calc(var(--spacing) * 0);display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(var(--spacing) * 1);list-style-type:none;}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}"
+  "text-color:primary-950": "/* layer: utilities */\n.text-color\\:primary-950{color:var(--color-primary-950);}"
 }

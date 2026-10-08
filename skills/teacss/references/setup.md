@@ -136,12 +136,12 @@ CSS lists are the only candidate-registration interface for the
 @teacss;
 ```
 
-Absent roles default to primary=ink, neutral=gray without lists. Lists union/sort;
-they enable explicit html choices (including ink), never change defaults.
+Absent roles default to ink/gray without lists. Lists union and sort; they enable
+explicit html choices (including ink), never change defaults.
 Removing a role's lists clears its choices. Built-in palettes need 12 steps without
-role references, directly or transitively, including modes and fallbacks.
-`@custom`/`theme.colors` can override values; custom names remain utility-only.
-Programmatic consumers use `resolveEntryConfig()`; no public candidate array exists.
+role references, including modes and fallbacks.
+`@custom`/`theme.colors` override values; custom names are utility-only.
+Programmatic consumers use `resolveEntryConfig()`.
 
 ```html
 <html data-css-primary="blue" data-css-neutral="slate" data-css-appearance="dark">

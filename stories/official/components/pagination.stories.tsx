@@ -5,7 +5,7 @@ import learningRules from "../rules.generated/components-pagination.json";
 
 const LINK = "pagination-link";
 const PAGE = `${LINK} ${tone.text} border-color:transparent bg-color:transparent`;
-const CURRENT = `${LINK} border-color:primary-800 bg-color:primary-800 text-color:primary-000 decoration-line:underline@aria-[current=page]`;
+const CURRENT = `${LINK} border-color:transparent bg-color:primary-200 text-color:primary-950 decoration-line:underline@aria-[current=page]`;
 
 const rows = [
   specimenRow("pagination", [
