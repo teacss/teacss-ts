@@ -1,7 +1,8 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.6.8 is published to npm and VS Code Marketplace. The
+TeaCSS 0.6.8 is published to npm and VS Code Marketplace. Workspace packages
+are versioned at 0.6.9; its npm publication is separate. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
@@ -35,11 +36,11 @@ owner for shared presentation / Storybook configuration while the Standard and
 other-section branches run in parallel. Sample pages passing is not full rollout
 completion; the v03.5 manifest must account for every existing leaf.
 
-## 0.6.9 — implemented, release pending
+## 0.6.9 — release prepared
 
 | Spec | Status |
 | --- | --- |
-| [Official geometry fixes and structure families](v04.1-official-geometry-and-structure.md) | Implemented; generation tests and three-engine painted-geometry and placement checks pass. |
+| [Official geometry fixes and structure families](v04.1-official-geometry-and-structure.md) | Implemented and versioned for 0.6.9; npm and Marketplace publication pending. |
 
 ## 0.6.8 — completed
 
