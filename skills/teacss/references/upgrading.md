@@ -2,6 +2,10 @@
 
 Confirm publication; see [setup](setup.md).
 
+## Next release (unpublished)
+
+`icon:brands-*` → `icon:logo-*` (no alias); new `yip` brand palette.
+
 ## From 0.6.9
 
 Rename classes, `@apply`, recipes, safelists; no alias, same CSS:

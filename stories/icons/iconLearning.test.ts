@@ -25,7 +25,7 @@ describe("icon in-page learning", () => {
     for (const [collection, name] of [
       ["lucide", "house"],
       ["carbon", "sun"],
-      ["brands", "github"],
+      ["logo", "github"],
     ])
       expect(await loadIconRule(collection, name)).toContain("mask");
     for (const [collection, name] of [

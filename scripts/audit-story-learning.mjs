@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { icons as brandsIcons } from "@iconify-json/bxl";
+import { icons as logoIcons } from "@iconify-json/bxl";
 import { icons as carbonIcons } from "@iconify-json/carbon";
 import { icons as cryptocurrencyIcons } from "@iconify-json/cryptocurrency-color";
 import { icons as flagpackIcons } from "@iconify-json/flagpack";
@@ -22,12 +22,12 @@ const colorReferenceHeadings = ["Theme tokens", "CSS color keywords", "Supported
 
 const companionStories = [
   {
-    storyPath: "stories/icons/brands.stories.tsx",
-    exportName: "Brands",
-    displayName: "brands",
+    storyPath: "stories/icons/logo.stories.tsx",
+    exportName: "Logo",
+    displayName: "logo",
     profile: "icons",
-    iconCollection: brandsIcons,
-    requiredText: ["icon:brands-github", "Search icons"],
+    iconCollection: logoIcons,
+    requiredText: ["icon:logo-github", "Search icons"],
     minimumMarkers: [{ marker: "data-icon-cell=", count: 200 }],
   },
   {

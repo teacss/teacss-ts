@@ -208,10 +208,10 @@ beats ordinary; both important: utility wins without layers, shortcut with layer
 
 ## Icons
 
-`@presets "icons";`: bundled brands (Boxicons Brands), lucide, carbon, flagpack,
+`@presets "icons";`: bundled logo (Boxicons Brands), lucide, carbon, flagpack,
 crypto; others need `presetIcons({ collections })`.
-`icon:<collection>-<icon-name>[?mask|?bg|?auto]`: Brands/Lucide/Carbon text-color masks,
-Flagpack/crypto colored backgrounds. E.g. `icon:brands-github`,
+`icon:<collection>-<icon-name>[?mask|?bg|?auto]`: Logo/Lucide/Carbon text-color masks,
+Flagpack/crypto colored backgrounds. E.g. `icon:logo-github`,
 `icon:flagpack-jp` (ISO), `icon:crypto-0xbtc` (ticker).
 Case-insensitive names: `icon:lucide-bar-chart-3` = `icon:lucide-barChart3`;
 partial `icon:lucide-bar-chart3` fails. CSS: `background-image: icon("lucide-sun");`.

@@ -198,7 +198,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   });
 
   await run("Icons: complete catalogs and actual generated modes", async () => {
-    const ids = { lucide: "lucide", carbon: "carbon", brands: "brands", flagpack: "flagpack", crypto: "cryptocurrency" };
+    const ids = { lucide: "lucide", carbon: "carbon", logo: "logo", flagpack: "flagpack", crypto: "cryptocurrency" };
     for (const [collection, entry] of Object.entries(manifest.collections)) {
       const start = Date.now();
       await open(`icons-${collection}--${ids[collection]}`);

@@ -19172,1199 +19172,1199 @@
         }
       }
     },
-    "brands": {
+    "logo": {
       "defaultIcon": "github",
       "count": 297,
       "entries": {
         "500px": {
-          "chunk": "brands-000",
-          "token": "icon:brands-500px"
+          "chunk": "logo-000",
+          "token": "icon:logo-500px"
         },
         "99designs": {
-          "chunk": "brands-000",
-          "token": "icon:brands-99designs"
+          "chunk": "logo-000",
+          "token": "icon:logo-99designs"
         },
         "adobe": {
-          "chunk": "brands-000",
-          "token": "icon:brands-adobe"
+          "chunk": "logo-000",
+          "token": "icon:logo-adobe"
         },
         "airbnb": {
-          "chunk": "brands-000",
-          "token": "icon:brands-airbnb"
+          "chunk": "logo-000",
+          "token": "icon:logo-airbnb"
         },
         "algolia": {
-          "chunk": "brands-000",
-          "token": "icon:brands-algolia"
+          "chunk": "logo-000",
+          "token": "icon:logo-algolia"
         },
         "amazon": {
-          "chunk": "brands-000",
-          "token": "icon:brands-amazon"
+          "chunk": "logo-000",
+          "token": "icon:logo-amazon"
         },
         "amex": {
-          "chunk": "brands-000",
-          "token": "icon:brands-amex"
+          "chunk": "logo-000",
+          "token": "icon:logo-amex"
         },
         "android": {
-          "chunk": "brands-000",
-          "token": "icon:brands-android"
+          "chunk": "logo-000",
+          "token": "icon:logo-android"
         },
         "angular": {
-          "chunk": "brands-000",
-          "token": "icon:brands-angular"
+          "chunk": "logo-000",
+          "token": "icon:logo-angular"
         },
         "anthropic": {
-          "chunk": "brands-000",
-          "token": "icon:brands-anthropic"
+          "chunk": "logo-000",
+          "token": "icon:logo-anthropic"
         },
         "apple": {
-          "chunk": "brands-000",
-          "token": "icon:brands-apple"
+          "chunk": "logo-000",
+          "token": "icon:logo-apple"
         },
         "apple-music": {
-          "chunk": "brands-000",
-          "token": "icon:brands-apple-music"
+          "chunk": "logo-000",
+          "token": "icon:logo-apple-music"
         },
         "arc-browser": {
-          "chunk": "brands-000",
-          "token": "icon:brands-arc-browser"
+          "chunk": "logo-000",
+          "token": "icon:logo-arc-browser"
         },
         "artstation": {
-          "chunk": "brands-000",
-          "token": "icon:brands-artstation"
+          "chunk": "logo-000",
+          "token": "icon:logo-artstation"
         },
         "asana": {
-          "chunk": "brands-000",
-          "token": "icon:brands-asana"
+          "chunk": "logo-000",
+          "token": "icon:logo-asana"
         },
         "atlassian": {
-          "chunk": "brands-000",
-          "token": "icon:brands-atlassian"
+          "chunk": "logo-000",
+          "token": "icon:logo-atlassian"
         },
         "atom-editor": {
-          "chunk": "brands-000",
-          "token": "icon:brands-atom-editor"
+          "chunk": "logo-000",
+          "token": "icon:logo-atom-editor"
         },
         "audible": {
-          "chunk": "brands-000",
-          "token": "icon:brands-audible"
+          "chunk": "logo-000",
+          "token": "icon:logo-audible"
         },
         "auth0": {
-          "chunk": "brands-000",
-          "token": "icon:brands-auth0"
+          "chunk": "logo-000",
+          "token": "icon:logo-auth0"
         },
         "autodesk": {
-          "chunk": "brands-000",
-          "token": "icon:brands-autodesk"
+          "chunk": "logo-000",
+          "token": "icon:logo-autodesk"
         },
         "aws": {
-          "chunk": "brands-000",
-          "token": "icon:brands-aws"
+          "chunk": "logo-000",
+          "token": "icon:logo-aws"
         },
         "baidu": {
-          "chunk": "brands-000",
-          "token": "icon:brands-baidu"
+          "chunk": "logo-000",
+          "token": "icon:logo-baidu"
         },
         "bash": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bash"
+          "chunk": "logo-000",
+          "token": "icon:logo-bash"
         },
         "behance": {
-          "chunk": "brands-000",
-          "token": "icon:brands-behance"
+          "chunk": "logo-000",
+          "token": "icon:logo-behance"
         },
         "better-auth": {
-          "chunk": "brands-000",
-          "token": "icon:brands-better-auth"
+          "chunk": "logo-000",
+          "token": "icon:logo-better-auth"
         },
         "bing": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bing"
+          "chunk": "logo-000",
+          "token": "icon:logo-bing"
         },
         "bitcoin": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bitcoin",
+          "chunk": "logo-000",
+          "token": "icon:logo-bitcoin",
           "aliasOf": "bitcoin-logo"
         },
         "bitcoin-logo": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bitcoin-logo"
+          "chunk": "logo-000",
+          "token": "icon:logo-bitcoin-logo"
         },
         "blender": {
-          "chunk": "brands-000",
-          "token": "icon:brands-blender"
+          "chunk": "logo-000",
+          "token": "icon:logo-blender"
         },
         "blogger": {
-          "chunk": "brands-000",
-          "token": "icon:brands-blogger"
+          "chunk": "logo-000",
+          "token": "icon:logo-blogger"
         },
         "bluesky": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bluesky"
+          "chunk": "logo-000",
+          "token": "icon:logo-bluesky"
         },
         "bolt-b": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bolt-b"
+          "chunk": "logo-000",
+          "token": "icon:logo-bolt-b"
         },
         "bootstrap": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bootstrap"
+          "chunk": "logo-000",
+          "token": "icon:logo-bootstrap"
         },
         "boxicons": {
-          "chunk": "brands-000",
-          "token": "icon:brands-boxicons"
+          "chunk": "logo-000",
+          "token": "icon:logo-boxicons"
         },
         "brave-browser": {
-          "chunk": "brands-000",
-          "token": "icon:brands-brave-browser"
+          "chunk": "logo-000",
+          "token": "icon:logo-brave-browser"
         },
         "bun": {
-          "chunk": "brands-000",
-          "token": "icon:brands-bun"
+          "chunk": "logo-000",
+          "token": "icon:logo-bun"
         },
         "buy-me-a-coffee": {
-          "chunk": "brands-000",
-          "token": "icon:brands-buy-me-a-coffee"
+          "chunk": "logo-000",
+          "token": "icon:logo-buy-me-a-coffee"
         },
         "c": {
-          "chunk": "brands-000",
-          "token": "icon:brands-c"
+          "chunk": "logo-000",
+          "token": "icon:logo-c"
         },
         "c-plus-plus": {
-          "chunk": "brands-000",
-          "token": "icon:brands-c-plus-plus"
+          "chunk": "logo-000",
+          "token": "icon:logo-c-plus-plus"
         },
         "c-sharp": {
-          "chunk": "brands-000",
-          "token": "icon:brands-c-sharp"
+          "chunk": "logo-000",
+          "token": "icon:logo-c-sharp"
         },
         "canva": {
-          "chunk": "brands-000",
-          "token": "icon:brands-canva"
+          "chunk": "logo-000",
+          "token": "icon:logo-canva"
         },
         "chess-com": {
-          "chunk": "brands-000",
-          "token": "icon:brands-chess-com"
+          "chunk": "logo-000",
+          "token": "icon:logo-chess-com"
         },
         "chrome": {
-          "chunk": "brands-000",
-          "token": "icon:brands-chrome"
+          "chunk": "logo-000",
+          "token": "icon:logo-chrome"
         },
         "claude-ai": {
-          "chunk": "brands-000",
-          "token": "icon:brands-claude-ai"
+          "chunk": "logo-000",
+          "token": "icon:logo-claude-ai"
         },
         "clerk": {
-          "chunk": "brands-000",
-          "token": "icon:brands-clerk"
+          "chunk": "logo-000",
+          "token": "icon:logo-clerk"
         },
         "cloudflare": {
-          "chunk": "brands-000",
-          "token": "icon:brands-cloudflare"
+          "chunk": "logo-000",
+          "token": "icon:logo-cloudflare"
         },
         "codepen": {
-          "chunk": "brands-000",
-          "token": "icon:brands-codepen"
+          "chunk": "logo-000",
+          "token": "icon:logo-codepen"
         },
         "convex": {
-          "chunk": "brands-000",
-          "token": "icon:brands-convex"
+          "chunk": "logo-000",
+          "token": "icon:logo-convex"
         },
         "creative-commons": {
-          "chunk": "brands-000",
-          "token": "icon:brands-creative-commons"
+          "chunk": "logo-000",
+          "token": "icon:logo-creative-commons"
         },
         "crunchyroll": {
-          "chunk": "brands-000",
-          "token": "icon:brands-crunchyroll"
+          "chunk": "logo-000",
+          "token": "icon:logo-crunchyroll"
         },
         "css3": {
-          "chunk": "brands-000",
-          "token": "icon:brands-css3"
+          "chunk": "logo-000",
+          "token": "icon:logo-css3"
         },
         "cursor-ai": {
-          "chunk": "brands-000",
-          "token": "icon:brands-cursor-ai"
+          "chunk": "logo-000",
+          "token": "icon:logo-cursor-ai"
         },
         "dailymotion": {
-          "chunk": "brands-000",
-          "token": "icon:brands-dailymotion"
+          "chunk": "logo-000",
+          "token": "icon:logo-dailymotion"
         },
         "deepmind": {
-          "chunk": "brands-000",
-          "token": "icon:brands-deepmind"
+          "chunk": "logo-000",
+          "token": "icon:logo-deepmind"
         },
         "deepseek": {
-          "chunk": "brands-000",
-          "token": "icon:brands-deepseek"
+          "chunk": "logo-000",
+          "token": "icon:logo-deepseek"
         },
         "deezer": {
-          "chunk": "brands-000",
-          "token": "icon:brands-deezer"
+          "chunk": "logo-000",
+          "token": "icon:logo-deezer"
         },
         "deno": {
-          "chunk": "brands-000",
-          "token": "icon:brands-deno"
+          "chunk": "logo-000",
+          "token": "icon:logo-deno"
         },
         "dev-to": {
-          "chunk": "brands-000",
-          "token": "icon:brands-dev-to"
+          "chunk": "logo-000",
+          "token": "icon:logo-dev-to"
         },
         "deviantart": {
-          "chunk": "brands-000",
-          "token": "icon:brands-deviantart"
+          "chunk": "logo-000",
+          "token": "icon:logo-deviantart"
         },
         "devpost": {
-          "chunk": "brands-000",
-          "token": "icon:brands-devpost"
+          "chunk": "logo-000",
+          "token": "icon:logo-devpost"
         },
         "digg": {
-          "chunk": "brands-000",
-          "token": "icon:brands-digg"
+          "chunk": "logo-000",
+          "token": "icon:logo-digg"
         },
         "digitalocean": {
-          "chunk": "brands-000",
-          "token": "icon:brands-digitalocean"
+          "chunk": "logo-000",
+          "token": "icon:logo-digitalocean"
         },
         "discord": {
-          "chunk": "brands-000",
-          "token": "icon:brands-discord"
+          "chunk": "logo-000",
+          "token": "icon:logo-discord"
         },
         "discord-alt": {
-          "chunk": "brands-000",
-          "token": "icon:brands-discord-alt"
+          "chunk": "logo-000",
+          "token": "icon:logo-discord-alt"
         },
         "discourse": {
-          "chunk": "brands-001",
-          "token": "icon:brands-discourse"
+          "chunk": "logo-001",
+          "token": "icon:logo-discourse"
         },
         "discover": {
-          "chunk": "brands-001",
-          "token": "icon:brands-discover"
+          "chunk": "logo-001",
+          "token": "icon:logo-discover"
         },
         "django": {
-          "chunk": "brands-001",
-          "token": "icon:brands-django"
+          "chunk": "logo-001",
+          "token": "icon:logo-django"
         },
         "docker": {
-          "chunk": "brands-001",
-          "token": "icon:brands-docker"
+          "chunk": "logo-001",
+          "token": "icon:logo-docker"
         },
         "dot-env": {
-          "chunk": "brands-001",
-          "token": "icon:brands-dot-env"
+          "chunk": "logo-001",
+          "token": "icon:logo-dot-env"
         },
         "dribbble": {
-          "chunk": "brands-001",
-          "token": "icon:brands-dribbble"
+          "chunk": "logo-001",
+          "token": "icon:logo-dribbble"
         },
         "drizzle-orm": {
-          "chunk": "brands-001",
-          "token": "icon:brands-drizzle-orm"
+          "chunk": "logo-001",
+          "token": "icon:logo-drizzle-orm"
         },
         "dropbox": {
-          "chunk": "brands-001",
-          "token": "icon:brands-dropbox"
+          "chunk": "logo-001",
+          "token": "icon:logo-dropbox"
         },
         "ebay": {
-          "chunk": "brands-001",
-          "token": "icon:brands-ebay"
+          "chunk": "logo-001",
+          "token": "icon:logo-ebay"
         },
         "edge": {
-          "chunk": "brands-001",
-          "token": "icon:brands-edge"
+          "chunk": "logo-001",
+          "token": "icon:logo-edge"
         },
         "ember-js": {
-          "chunk": "brands-001",
-          "token": "icon:brands-ember-js"
+          "chunk": "logo-001",
+          "token": "icon:logo-ember-js"
         },
         "etsy": {
-          "chunk": "brands-001",
-          "token": "icon:brands-etsy"
+          "chunk": "logo-001",
+          "token": "icon:logo-etsy"
         },
         "expo": {
-          "chunk": "brands-001",
-          "token": "icon:brands-expo"
+          "chunk": "logo-001",
+          "token": "icon:logo-expo"
         },
         "express-js": {
-          "chunk": "brands-001",
-          "token": "icon:brands-express-js"
+          "chunk": "logo-001",
+          "token": "icon:logo-express-js"
         },
         "facebook": {
-          "chunk": "brands-001",
-          "token": "icon:brands-facebook"
+          "chunk": "logo-001",
+          "token": "icon:logo-facebook"
         },
         "facebook-circle": {
-          "chunk": "brands-001",
-          "token": "icon:brands-facebook-circle"
+          "chunk": "logo-001",
+          "token": "icon:logo-facebook-circle"
         },
         "facebook-square": {
-          "chunk": "brands-001",
-          "token": "icon:brands-facebook-square"
+          "chunk": "logo-001",
+          "token": "icon:logo-facebook-square"
         },
         "fastapi": {
-          "chunk": "brands-001",
-          "token": "icon:brands-fastapi"
+          "chunk": "logo-001",
+          "token": "icon:logo-fastapi"
         },
         "fastify": {
-          "chunk": "brands-001",
-          "token": "icon:brands-fastify"
+          "chunk": "logo-001",
+          "token": "icon:logo-fastify"
         },
         "figma": {
-          "chunk": "brands-001",
-          "token": "icon:brands-figma"
+          "chunk": "logo-001",
+          "token": "icon:logo-figma"
         },
         "figma-alt": {
-          "chunk": "brands-001",
-          "token": "icon:brands-figma-alt"
+          "chunk": "logo-001",
+          "token": "icon:logo-figma-alt"
         },
         "firebase": {
-          "chunk": "brands-001",
-          "token": "icon:brands-firebase"
+          "chunk": "logo-001",
+          "token": "icon:logo-firebase"
         },
         "firefox": {
-          "chunk": "brands-001",
-          "token": "icon:brands-firefox"
+          "chunk": "logo-001",
+          "token": "icon:logo-firefox"
         },
         "fiverr": {
-          "chunk": "brands-001",
-          "token": "icon:brands-fiverr"
+          "chunk": "logo-001",
+          "token": "icon:logo-fiverr"
         },
         "flask": {
-          "chunk": "brands-001",
-          "token": "icon:brands-flask"
+          "chunk": "logo-001",
+          "token": "icon:logo-flask"
         },
         "flask-old": {
-          "chunk": "brands-001",
-          "token": "icon:brands-flask-old"
+          "chunk": "logo-001",
+          "token": "icon:logo-flask-old"
         },
         "flickr": {
-          "chunk": "brands-001",
-          "token": "icon:brands-flickr"
+          "chunk": "logo-001",
+          "token": "icon:logo-flickr"
         },
         "flickr-square": {
-          "chunk": "brands-001",
-          "token": "icon:brands-flickr-square"
+          "chunk": "logo-001",
+          "token": "icon:logo-flickr-square"
         },
         "flutter": {
-          "chunk": "brands-001",
-          "token": "icon:brands-flutter"
+          "chunk": "logo-001",
+          "token": "icon:logo-flutter"
         },
         "foursquare": {
-          "chunk": "brands-001",
-          "token": "icon:brands-foursquare"
+          "chunk": "logo-001",
+          "token": "icon:logo-foursquare"
         },
         "framer": {
-          "chunk": "brands-001",
-          "token": "icon:brands-framer"
+          "chunk": "logo-001",
+          "token": "icon:logo-framer"
         },
         "gatsby-js": {
-          "chunk": "brands-001",
-          "token": "icon:brands-gatsby-js"
+          "chunk": "logo-001",
+          "token": "icon:logo-gatsby-js"
         },
         "gemini": {
-          "chunk": "brands-001",
-          "token": "icon:brands-gemini"
+          "chunk": "logo-001",
+          "token": "icon:logo-gemini"
         },
         "git": {
-          "chunk": "brands-001",
-          "token": "icon:brands-git"
+          "chunk": "logo-001",
+          "token": "icon:logo-git"
         },
         "github": {
-          "chunk": "brands-001",
-          "token": "icon:brands-github"
+          "chunk": "logo-001",
+          "token": "icon:logo-github"
         },
         "github-copilot": {
-          "chunk": "brands-001",
-          "token": "icon:brands-github-copilot"
+          "chunk": "logo-001",
+          "token": "icon:logo-github-copilot"
         },
         "gitlab": {
-          "chunk": "brands-001",
-          "token": "icon:brands-gitlab"
+          "chunk": "logo-001",
+          "token": "icon:logo-gitlab"
         },
         "gmail": {
-          "chunk": "brands-001",
-          "token": "icon:brands-gmail"
+          "chunk": "logo-001",
+          "token": "icon:logo-gmail"
         },
         "go-lang": {
-          "chunk": "brands-001",
-          "token": "icon:brands-go-lang"
+          "chunk": "logo-001",
+          "token": "icon:logo-go-lang"
         },
         "google": {
-          "chunk": "brands-001",
-          "token": "icon:brands-google"
+          "chunk": "logo-001",
+          "token": "icon:logo-google"
         },
         "google-antigravity": {
-          "chunk": "brands-001",
-          "token": "icon:brands-google-antigravity"
+          "chunk": "logo-001",
+          "token": "icon:logo-google-antigravity"
         },
         "google-cloud": {
-          "chunk": "brands-001",
-          "token": "icon:brands-google-cloud"
+          "chunk": "logo-001",
+          "token": "icon:logo-google-cloud"
         },
         "google-pay": {
-          "chunk": "brands-001",
-          "token": "icon:brands-google-pay"
+          "chunk": "logo-001",
+          "token": "icon:logo-google-pay"
         },
         "graphql": {
-          "chunk": "brands-001",
-          "token": "icon:brands-graphql"
+          "chunk": "logo-001",
+          "token": "icon:logo-graphql"
         },
         "grok": {
-          "chunk": "brands-001",
-          "token": "icon:brands-grok"
+          "chunk": "logo-001",
+          "token": "icon:logo-grok"
         },
         "groq-ai": {
-          "chunk": "brands-001",
-          "token": "icon:brands-groq-ai"
+          "chunk": "logo-001",
+          "token": "icon:logo-groq-ai"
         },
         "gsap": {
-          "chunk": "brands-001",
-          "token": "icon:brands-gsap"
+          "chunk": "logo-001",
+          "token": "icon:logo-gsap"
         },
         "gumroad": {
-          "chunk": "brands-001",
-          "token": "icon:brands-gumroad"
+          "chunk": "logo-001",
+          "token": "icon:logo-gumroad"
         },
         "hashnode": {
-          "chunk": "brands-001",
-          "token": "icon:brands-hashnode"
+          "chunk": "logo-001",
+          "token": "icon:logo-hashnode"
         },
         "hcaptcha": {
-          "chunk": "brands-001",
-          "token": "icon:brands-hcaptcha"
+          "chunk": "logo-001",
+          "token": "icon:logo-hcaptcha"
         },
         "heroku": {
-          "chunk": "brands-001",
-          "token": "icon:brands-heroku"
+          "chunk": "logo-001",
+          "token": "icon:logo-heroku"
         },
         "hono-js": {
-          "chunk": "brands-001",
-          "token": "icon:brands-hono-js"
+          "chunk": "logo-001",
+          "token": "icon:logo-hono-js"
         },
         "html5": {
-          "chunk": "brands-001",
-          "token": "icon:brands-html5"
+          "chunk": "logo-001",
+          "token": "icon:logo-html5"
         },
         "hugo": {
-          "chunk": "brands-001",
-          "token": "icon:brands-hugo"
+          "chunk": "logo-001",
+          "token": "icon:logo-hugo"
         },
         "ibm": {
-          "chunk": "brands-001",
-          "token": "icon:brands-ibm"
+          "chunk": "logo-001",
+          "token": "icon:logo-ibm"
         },
         "imdb": {
-          "chunk": "brands-001",
-          "token": "icon:brands-imdb"
+          "chunk": "logo-001",
+          "token": "icon:logo-imdb"
         },
         "instagram": {
-          "chunk": "brands-001",
-          "token": "icon:brands-instagram"
+          "chunk": "logo-001",
+          "token": "icon:logo-instagram"
         },
         "instagram-alt": {
-          "chunk": "brands-001",
-          "token": "icon:brands-instagram-alt"
+          "chunk": "logo-001",
+          "token": "icon:logo-instagram-alt"
         },
         "intercom": {
-          "chunk": "brands-001",
-          "token": "icon:brands-intercom"
+          "chunk": "logo-001",
+          "token": "icon:logo-intercom"
         },
         "internet-explorer": {
-          "chunk": "brands-001",
-          "token": "icon:brands-internet-explorer"
+          "chunk": "logo-001",
+          "token": "icon:logo-internet-explorer"
         },
         "invision": {
-          "chunk": "brands-001",
-          "token": "icon:brands-invision"
+          "chunk": "logo-001",
+          "token": "icon:logo-invision"
         },
         "java": {
-          "chunk": "brands-001",
-          "token": "icon:brands-java"
+          "chunk": "logo-001",
+          "token": "icon:logo-java"
         },
         "javascript": {
-          "chunk": "brands-001",
-          "token": "icon:brands-javascript"
+          "chunk": "logo-001",
+          "token": "icon:logo-javascript"
         },
         "joomla": {
-          "chunk": "brands-001",
-          "token": "icon:brands-joomla"
+          "chunk": "logo-001",
+          "token": "icon:logo-joomla"
         },
         "jquery": {
-          "chunk": "brands-002",
-          "token": "icon:brands-jquery"
+          "chunk": "logo-002",
+          "token": "icon:logo-jquery"
         },
         "jsfiddle": {
-          "chunk": "brands-002",
-          "token": "icon:brands-jsfiddle"
+          "chunk": "logo-002",
+          "token": "icon:logo-jsfiddle"
         },
         "jwt": {
-          "chunk": "brands-002",
-          "token": "icon:brands-jwt"
+          "chunk": "logo-002",
+          "token": "icon:logo-jwt"
         },
         "kick": {
-          "chunk": "brands-002",
-          "token": "icon:brands-kick"
+          "chunk": "logo-002",
+          "token": "icon:logo-kick"
         },
         "kickstarter": {
-          "chunk": "brands-002",
-          "token": "icon:brands-kickstarter"
+          "chunk": "logo-002",
+          "token": "icon:logo-kickstarter"
         },
         "kotlin": {
-          "chunk": "brands-002",
-          "token": "icon:brands-kotlin"
+          "chunk": "logo-002",
+          "token": "icon:logo-kotlin"
         },
         "kubernetes": {
-          "chunk": "brands-002",
-          "token": "icon:brands-kubernetes"
+          "chunk": "logo-002",
+          "token": "icon:logo-kubernetes"
         },
         "laravel": {
-          "chunk": "brands-002",
-          "token": "icon:brands-laravel"
+          "chunk": "logo-002",
+          "token": "icon:logo-laravel"
         },
         "leetcode": {
-          "chunk": "brands-002",
-          "token": "icon:brands-leetcode"
+          "chunk": "logo-002",
+          "token": "icon:logo-leetcode"
         },
         "lemon-squeezy": {
-          "chunk": "brands-002",
-          "token": "icon:brands-lemon-squeezy"
+          "chunk": "logo-002",
+          "token": "icon:logo-lemon-squeezy"
         },
         "less": {
-          "chunk": "brands-002",
-          "token": "icon:brands-less"
+          "chunk": "logo-002",
+          "token": "icon:logo-less"
         },
         "letterboxd": {
-          "chunk": "brands-002",
-          "token": "icon:brands-letterboxd"
+          "chunk": "logo-002",
+          "token": "icon:logo-letterboxd"
         },
         "lichess": {
-          "chunk": "brands-002",
-          "token": "icon:brands-lichess"
+          "chunk": "logo-002",
+          "token": "icon:logo-lichess"
         },
         "line-chat": {
-          "chunk": "brands-002",
-          "token": "icon:brands-line-chat"
+          "chunk": "logo-002",
+          "token": "icon:logo-line-chat"
         },
         "linear-app": {
-          "chunk": "brands-002",
-          "token": "icon:brands-linear-app"
+          "chunk": "logo-002",
+          "token": "icon:logo-linear-app"
         },
         "linkedin": {
-          "chunk": "brands-002",
-          "token": "icon:brands-linkedin"
+          "chunk": "logo-002",
+          "token": "icon:logo-linkedin"
         },
         "linkedin-square": {
-          "chunk": "brands-002",
-          "token": "icon:brands-linkedin-square"
+          "chunk": "logo-002",
+          "token": "icon:logo-linkedin-square"
         },
         "linktree": {
-          "chunk": "brands-002",
-          "token": "icon:brands-linktree"
+          "chunk": "logo-002",
+          "token": "icon:logo-linktree"
         },
         "loom": {
-          "chunk": "brands-002",
-          "token": "icon:brands-loom"
+          "chunk": "logo-002",
+          "token": "icon:logo-loom"
         },
         "lottie-files": {
-          "chunk": "brands-002",
-          "token": "icon:brands-lottie-files"
+          "chunk": "logo-002",
+          "token": "icon:logo-lottie-files"
         },
         "lottie-lab": {
-          "chunk": "brands-002",
-          "token": "icon:brands-lottie-lab"
+          "chunk": "logo-002",
+          "token": "icon:logo-lottie-lab"
         },
         "lovable": {
-          "chunk": "brands-002",
-          "token": "icon:brands-lovable"
+          "chunk": "logo-002",
+          "token": "icon:logo-lovable"
         },
         "lyft": {
-          "chunk": "brands-002",
-          "token": "icon:brands-lyft"
+          "chunk": "logo-002",
+          "token": "icon:logo-lyft"
         },
         "magento": {
-          "chunk": "brands-002",
-          "token": "icon:brands-magento"
+          "chunk": "logo-002",
+          "token": "icon:logo-magento"
         },
         "mailchimp": {
-          "chunk": "brands-002",
-          "token": "icon:brands-mailchimp"
+          "chunk": "logo-002",
+          "token": "icon:logo-mailchimp"
         },
         "markdown": {
-          "chunk": "brands-002",
-          "token": "icon:brands-markdown"
+          "chunk": "logo-002",
+          "token": "icon:logo-markdown"
         },
         "mastercard": {
-          "chunk": "brands-002",
-          "token": "icon:brands-mastercard"
+          "chunk": "logo-002",
+          "token": "icon:logo-mastercard"
         },
         "mastodon": {
-          "chunk": "brands-002",
-          "token": "icon:brands-mastodon"
+          "chunk": "logo-002",
+          "token": "icon:logo-mastodon"
         },
         "mcp": {
-          "chunk": "brands-002",
-          "token": "icon:brands-mcp"
+          "chunk": "logo-002",
+          "token": "icon:logo-mcp"
         },
         "medium": {
-          "chunk": "brands-002",
-          "token": "icon:brands-medium"
+          "chunk": "logo-002",
+          "token": "icon:logo-medium"
         },
         "medium-old": {
-          "chunk": "brands-002",
-          "token": "icon:brands-medium-old"
+          "chunk": "logo-002",
+          "token": "icon:logo-medium-old"
         },
         "medium-square": {
-          "chunk": "brands-002",
-          "token": "icon:brands-medium-square"
+          "chunk": "logo-002",
+          "token": "icon:logo-medium-square"
         },
         "messenger": {
-          "chunk": "brands-002",
-          "token": "icon:brands-messenger"
+          "chunk": "logo-002",
+          "token": "icon:logo-messenger"
         },
         "meta": {
-          "chunk": "brands-002",
-          "token": "icon:brands-meta"
+          "chunk": "logo-002",
+          "token": "icon:logo-meta"
         },
         "microsoft": {
-          "chunk": "brands-002",
-          "token": "icon:brands-microsoft"
+          "chunk": "logo-002",
+          "token": "icon:logo-microsoft"
         },
         "microsoft-teams": {
-          "chunk": "brands-002",
-          "token": "icon:brands-microsoft-teams"
+          "chunk": "logo-002",
+          "token": "icon:logo-microsoft-teams"
         },
         "microsoft-windows": {
-          "chunk": "brands-002",
-          "token": "icon:brands-microsoft-windows"
+          "chunk": "logo-002",
+          "token": "icon:logo-microsoft-windows"
         },
         "midjourney": {
-          "chunk": "brands-002",
-          "token": "icon:brands-midjourney"
+          "chunk": "logo-002",
+          "token": "icon:logo-midjourney"
         },
         "mongodb": {
-          "chunk": "brands-002",
-          "token": "icon:brands-mongodb"
+          "chunk": "logo-002",
+          "token": "icon:logo-mongodb"
         },
         "motion-js": {
-          "chunk": "brands-002",
-          "token": "icon:brands-motion-js"
+          "chunk": "logo-002",
+          "token": "icon:logo-motion-js"
         },
         "mozilla": {
-          "chunk": "brands-002",
-          "token": "icon:brands-mozilla"
+          "chunk": "logo-002",
+          "token": "icon:logo-mozilla"
         },
         "my-sql": {
-          "chunk": "brands-002",
-          "token": "icon:brands-my-sql"
+          "chunk": "logo-002",
+          "token": "icon:logo-my-sql"
         },
         "neon-tech": {
-          "chunk": "brands-002",
-          "token": "icon:brands-neon-tech"
+          "chunk": "logo-002",
+          "token": "icon:logo-neon-tech"
         },
         "neovim": {
-          "chunk": "brands-002",
-          "token": "icon:brands-neovim"
+          "chunk": "logo-002",
+          "token": "icon:logo-neovim"
         },
         "nest-js": {
-          "chunk": "brands-002",
-          "token": "icon:brands-nest-js"
+          "chunk": "logo-002",
+          "token": "icon:logo-nest-js"
         },
         "netlify": {
-          "chunk": "brands-002",
-          "token": "icon:brands-netlify"
+          "chunk": "logo-002",
+          "token": "icon:logo-netlify"
         },
         "next-js": {
-          "chunk": "brands-002",
-          "token": "icon:brands-next-js"
+          "chunk": "logo-002",
+          "token": "icon:logo-next-js"
         },
         "nodejs": {
-          "chunk": "brands-002",
-          "token": "icon:brands-nodejs"
+          "chunk": "logo-002",
+          "token": "icon:logo-nodejs"
         },
         "notion": {
-          "chunk": "brands-002",
-          "token": "icon:brands-notion"
+          "chunk": "logo-002",
+          "token": "icon:logo-notion"
         },
         "npm": {
-          "chunk": "brands-002",
-          "token": "icon:brands-npm"
+          "chunk": "logo-002",
+          "token": "icon:logo-npm"
         },
         "nuxt-js": {
-          "chunk": "brands-002",
-          "token": "icon:brands-nuxt-js"
+          "chunk": "logo-002",
+          "token": "icon:logo-nuxt-js"
         },
         "ok-ru": {
-          "chunk": "brands-002",
-          "token": "icon:brands-ok-ru"
+          "chunk": "logo-002",
+          "token": "icon:logo-ok-ru"
         },
         "ollama": {
-          "chunk": "brands-002",
-          "token": "icon:brands-ollama"
+          "chunk": "logo-002",
+          "token": "icon:logo-ollama"
         },
         "openai": {
-          "chunk": "brands-002",
-          "token": "icon:brands-openai"
+          "chunk": "logo-002",
+          "token": "icon:logo-openai"
         },
         "opensea": {
-          "chunk": "brands-002",
-          "token": "icon:brands-opensea"
+          "chunk": "logo-002",
+          "token": "icon:logo-opensea"
         },
         "opera": {
-          "chunk": "brands-002",
-          "token": "icon:brands-opera"
+          "chunk": "logo-002",
+          "token": "icon:logo-opera"
         },
         "paddle-p": {
-          "chunk": "brands-002",
-          "token": "icon:brands-paddle-p"
+          "chunk": "logo-002",
+          "token": "icon:logo-paddle-p"
         },
         "paper-design": {
-          "chunk": "brands-002",
-          "token": "icon:brands-paper-design"
+          "chunk": "logo-002",
+          "token": "icon:logo-paper-design"
         },
         "patreon": {
-          "chunk": "brands-002",
-          "token": "icon:brands-patreon"
+          "chunk": "logo-002",
+          "token": "icon:logo-patreon"
         },
         "payload-cms": {
-          "chunk": "brands-002",
-          "token": "icon:brands-payload-cms"
+          "chunk": "logo-002",
+          "token": "icon:logo-payload-cms"
         },
         "paypal": {
-          "chunk": "brands-002",
-          "token": "icon:brands-paypal"
+          "chunk": "logo-002",
+          "token": "icon:logo-paypal"
         },
         "periscope": {
-          "chunk": "brands-002",
-          "token": "icon:brands-periscope"
+          "chunk": "logo-002",
+          "token": "icon:logo-periscope"
         },
         "perplexity-ai": {
-          "chunk": "brands-002",
-          "token": "icon:brands-perplexity-ai"
+          "chunk": "logo-002",
+          "token": "icon:logo-perplexity-ai"
         },
         "php": {
-          "chunk": "brands-002",
-          "token": "icon:brands-php"
+          "chunk": "logo-002",
+          "token": "icon:logo-php"
         },
         "pinterest": {
-          "chunk": "brands-003",
-          "token": "icon:brands-pinterest"
+          "chunk": "logo-003",
+          "token": "icon:logo-pinterest"
         },
         "pinterest-alt": {
-          "chunk": "brands-003",
-          "token": "icon:brands-pinterest-alt"
+          "chunk": "logo-003",
+          "token": "icon:logo-pinterest-alt"
         },
         "planetscale": {
-          "chunk": "brands-003",
-          "token": "icon:brands-planetscale"
+          "chunk": "logo-003",
+          "token": "icon:logo-planetscale"
         },
         "play-store": {
-          "chunk": "brands-003",
-          "token": "icon:brands-play-store"
+          "chunk": "logo-003",
+          "token": "icon:logo-play-store"
         },
         "playstation": {
-          "chunk": "brands-003",
-          "token": "icon:brands-playstation"
+          "chunk": "logo-003",
+          "token": "icon:logo-playstation"
         },
         "pocket": {
-          "chunk": "brands-003",
-          "token": "icon:brands-pocket"
+          "chunk": "logo-003",
+          "token": "icon:logo-pocket"
         },
         "polar": {
-          "chunk": "brands-003",
-          "token": "icon:brands-polar"
+          "chunk": "logo-003",
+          "token": "icon:logo-polar"
         },
         "postgresql": {
-          "chunk": "brands-003",
-          "token": "icon:brands-postgresql"
+          "chunk": "logo-003",
+          "token": "icon:logo-postgresql"
         },
         "prisma-orm": {
-          "chunk": "brands-003",
-          "token": "icon:brands-prisma-orm"
+          "chunk": "logo-003",
+          "token": "icon:logo-prisma-orm"
         },
         "product-hunt": {
-          "chunk": "brands-003",
-          "token": "icon:brands-product-hunt"
+          "chunk": "logo-003",
+          "token": "icon:logo-product-hunt"
         },
         "python": {
-          "chunk": "brands-003",
-          "token": "icon:brands-python"
+          "chunk": "logo-003",
+          "token": "icon:logo-python"
         },
         "qdrant": {
-          "chunk": "brands-003",
-          "token": "icon:brands-qdrant"
+          "chunk": "logo-003",
+          "token": "icon:logo-qdrant"
         },
         "qq": {
-          "chunk": "brands-003",
-          "token": "icon:brands-qq"
+          "chunk": "logo-003",
+          "token": "icon:logo-qq"
         },
         "quora": {
-          "chunk": "brands-003",
-          "token": "icon:brands-quora"
+          "chunk": "logo-003",
+          "token": "icon:logo-quora"
         },
         "radix-ui": {
-          "chunk": "brands-003",
-          "token": "icon:brands-radix-ui"
+          "chunk": "logo-003",
+          "token": "icon:logo-radix-ui"
         },
         "railway": {
-          "chunk": "brands-003",
-          "token": "icon:brands-railway"
+          "chunk": "logo-003",
+          "token": "icon:logo-railway"
         },
         "rasberry-pi": {
-          "chunk": "brands-003",
-          "token": "icon:brands-rasberry-pi"
+          "chunk": "logo-003",
+          "token": "icon:logo-rasberry-pi"
         },
         "react": {
-          "chunk": "brands-003",
-          "token": "icon:brands-react"
+          "chunk": "logo-003",
+          "token": "icon:logo-react"
         },
         "react-query": {
-          "chunk": "brands-003",
-          "token": "icon:brands-react-query"
+          "chunk": "logo-003",
+          "token": "icon:logo-react-query"
         },
         "react-router": {
-          "chunk": "brands-003",
-          "token": "icon:brands-react-router"
+          "chunk": "logo-003",
+          "token": "icon:logo-react-router"
         },
         "redbubble": {
-          "chunk": "brands-003",
-          "token": "icon:brands-redbubble"
+          "chunk": "logo-003",
+          "token": "icon:logo-redbubble"
         },
         "reddit": {
-          "chunk": "brands-003",
-          "token": "icon:brands-reddit"
+          "chunk": "logo-003",
+          "token": "icon:logo-reddit"
         },
         "redux": {
-          "chunk": "brands-003",
-          "token": "icon:brands-redux"
+          "chunk": "logo-003",
+          "token": "icon:logo-redux"
         },
         "remix-js": {
-          "chunk": "brands-003",
-          "token": "icon:brands-remix-js"
+          "chunk": "logo-003",
+          "token": "icon:logo-remix-js"
         },
         "replit": {
-          "chunk": "brands-003",
-          "token": "icon:brands-replit"
+          "chunk": "logo-003",
+          "token": "icon:logo-replit"
         },
         "resend": {
-          "chunk": "brands-003",
-          "token": "icon:brands-resend"
+          "chunk": "logo-003",
+          "token": "icon:logo-resend"
         },
         "roblox": {
-          "chunk": "brands-003",
-          "token": "icon:brands-roblox"
+          "chunk": "logo-003",
+          "token": "icon:logo-roblox"
         },
         "sanity": {
-          "chunk": "brands-003",
-          "token": "icon:brands-sanity"
+          "chunk": "logo-003",
+          "token": "icon:logo-sanity"
         },
         "sass": {
-          "chunk": "brands-003",
-          "token": "icon:brands-sass"
+          "chunk": "logo-003",
+          "token": "icon:logo-sass"
         },
         "sentry": {
-          "chunk": "brands-003",
-          "token": "icon:brands-sentry"
+          "chunk": "logo-003",
+          "token": "icon:logo-sentry"
         },
         "shadcn-ui": {
-          "chunk": "brands-003",
-          "token": "icon:brands-shadcn-ui"
+          "chunk": "logo-003",
+          "token": "icon:logo-shadcn-ui"
         },
         "shopify": {
-          "chunk": "brands-003",
-          "token": "icon:brands-shopify"
+          "chunk": "logo-003",
+          "token": "icon:logo-shopify"
         },
         "sketch": {
-          "chunk": "brands-003",
-          "token": "icon:brands-sketch"
+          "chunk": "logo-003",
+          "token": "icon:logo-sketch"
         },
         "skype": {
-          "chunk": "brands-003",
-          "token": "icon:brands-skype"
+          "chunk": "logo-003",
+          "token": "icon:logo-skype"
         },
         "slack": {
-          "chunk": "brands-003",
-          "token": "icon:brands-slack"
+          "chunk": "logo-003",
+          "token": "icon:logo-slack"
         },
         "slack-old": {
-          "chunk": "brands-003",
-          "token": "icon:brands-slack-old"
+          "chunk": "logo-003",
+          "token": "icon:logo-slack-old"
         },
         "snapchat": {
-          "chunk": "brands-003",
-          "token": "icon:brands-snapchat"
+          "chunk": "logo-003",
+          "token": "icon:logo-snapchat"
         },
         "socket-io": {
-          "chunk": "brands-003",
-          "token": "icon:brands-socket-io"
+          "chunk": "logo-003",
+          "token": "icon:logo-socket-io"
         },
         "soundcloud": {
-          "chunk": "brands-003",
-          "token": "icon:brands-soundcloud"
+          "chunk": "logo-003",
+          "token": "icon:logo-soundcloud"
         },
         "spotify": {
-          "chunk": "brands-003",
-          "token": "icon:brands-spotify"
+          "chunk": "logo-003",
+          "token": "icon:logo-spotify"
         },
         "spring-boot": {
-          "chunk": "brands-003",
-          "token": "icon:brands-spring-boot"
+          "chunk": "logo-003",
+          "token": "icon:logo-spring-boot"
         },
         "squarespace": {
-          "chunk": "brands-003",
-          "token": "icon:brands-squarespace"
+          "chunk": "logo-003",
+          "token": "icon:logo-squarespace"
         },
         "sst": {
-          "chunk": "brands-003",
-          "token": "icon:brands-sst"
+          "chunk": "logo-003",
+          "token": "icon:logo-sst"
         },
         "stack-overflow": {
-          "chunk": "brands-003",
-          "token": "icon:brands-stack-overflow"
+          "chunk": "logo-003",
+          "token": "icon:logo-stack-overflow"
         },
         "stackblitz": {
-          "chunk": "brands-003",
-          "token": "icon:brands-stackblitz"
+          "chunk": "logo-003",
+          "token": "icon:logo-stackblitz"
         },
         "steam": {
-          "chunk": "brands-003",
-          "token": "icon:brands-steam"
+          "chunk": "logo-003",
+          "token": "icon:logo-steam"
         },
         "stripe": {
-          "chunk": "brands-003",
-          "token": "icon:brands-stripe"
+          "chunk": "logo-003",
+          "token": "icon:logo-stripe"
         },
         "supabase": {
-          "chunk": "brands-003",
-          "token": "icon:brands-supabase"
+          "chunk": "logo-003",
+          "token": "icon:logo-supabase"
         },
         "svelte": {
-          "chunk": "brands-003",
-          "token": "icon:brands-svelte"
+          "chunk": "logo-003",
+          "token": "icon:logo-svelte"
         },
         "tailwind-css": {
-          "chunk": "brands-003",
-          "token": "icon:brands-tailwind-css"
+          "chunk": "logo-003",
+          "token": "icon:logo-tailwind-css"
         },
         "telegram": {
-          "chunk": "brands-003",
-          "token": "icon:brands-telegram"
+          "chunk": "logo-003",
+          "token": "icon:logo-telegram"
         },
         "terraform": {
-          "chunk": "brands-003",
-          "token": "icon:brands-terraform"
+          "chunk": "logo-003",
+          "token": "icon:logo-terraform"
         },
         "threads": {
-          "chunk": "brands-003",
-          "token": "icon:brands-threads"
+          "chunk": "logo-003",
+          "token": "icon:logo-threads"
         },
         "three-js": {
-          "chunk": "brands-003",
-          "token": "icon:brands-three-js"
+          "chunk": "logo-003",
+          "token": "icon:logo-three-js"
         },
         "tiktok": {
-          "chunk": "brands-003",
-          "token": "icon:brands-tiktok"
+          "chunk": "logo-003",
+          "token": "icon:logo-tiktok"
         },
         "trello": {
-          "chunk": "brands-003",
-          "token": "icon:brands-trello"
+          "chunk": "logo-003",
+          "token": "icon:logo-trello"
         },
         "trip-advisor": {
-          "chunk": "brands-003",
-          "token": "icon:brands-trip-advisor"
+          "chunk": "logo-003",
+          "token": "icon:logo-trip-advisor"
         },
         "trpc": {
-          "chunk": "brands-003",
-          "token": "icon:brands-trpc"
+          "chunk": "logo-003",
+          "token": "icon:logo-trpc"
         },
         "trustpilot": {
-          "chunk": "brands-003",
-          "token": "icon:brands-trustpilot"
+          "chunk": "logo-003",
+          "token": "icon:logo-trustpilot"
         },
         "tumblr": {
-          "chunk": "brands-003",
-          "token": "icon:brands-tumblr"
+          "chunk": "logo-003",
+          "token": "icon:logo-tumblr"
         },
         "tux": {
-          "chunk": "brands-003",
-          "token": "icon:brands-tux"
+          "chunk": "logo-003",
+          "token": "icon:logo-tux"
         },
         "twitch": {
-          "chunk": "brands-003",
-          "token": "icon:brands-twitch"
+          "chunk": "logo-003",
+          "token": "icon:logo-twitch"
         },
         "twitter": {
-          "chunk": "brands-003",
-          "token": "icon:brands-twitter"
+          "chunk": "logo-003",
+          "token": "icon:logo-twitter"
         },
         "twitter-x": {
-          "chunk": "brands-003",
-          "token": "icon:brands-twitter-x"
+          "chunk": "logo-003",
+          "token": "icon:logo-twitter-x"
         },
         "typescript": {
-          "chunk": "brands-004",
-          "token": "icon:brands-typescript"
+          "chunk": "logo-004",
+          "token": "icon:logo-typescript"
         },
         "uber": {
-          "chunk": "brands-004",
-          "token": "icon:brands-uber"
+          "chunk": "logo-004",
+          "token": "icon:logo-uber"
         },
         "ubuntu": {
-          "chunk": "brands-004",
-          "token": "icon:brands-ubuntu"
+          "chunk": "logo-004",
+          "token": "icon:logo-ubuntu"
         },
         "udacity": {
-          "chunk": "brands-004",
-          "token": "icon:brands-udacity"
+          "chunk": "logo-004",
+          "token": "icon:logo-udacity"
         },
         "union-pay": {
-          "chunk": "brands-004",
-          "token": "icon:brands-union-pay"
+          "chunk": "logo-004",
+          "token": "icon:logo-union-pay"
         },
         "unity": {
-          "chunk": "brands-004",
-          "token": "icon:brands-unity"
+          "chunk": "logo-004",
+          "token": "icon:logo-unity"
         },
         "unsplash": {
-          "chunk": "brands-004",
-          "token": "icon:brands-unsplash"
+          "chunk": "logo-004",
+          "token": "icon:logo-unsplash"
         },
         "upi": {
-          "chunk": "brands-004",
-          "token": "icon:brands-upi"
+          "chunk": "logo-004",
+          "token": "icon:logo-upi"
         },
         "upwork": {
-          "chunk": "brands-004",
-          "token": "icon:brands-upwork"
+          "chunk": "logo-004",
+          "token": "icon:logo-upwork"
         },
         "v0": {
-          "chunk": "brands-004",
-          "token": "icon:brands-v0"
+          "chunk": "logo-004",
+          "token": "icon:logo-v0"
         },
         "venmo": {
-          "chunk": "brands-004",
-          "token": "icon:brands-venmo"
+          "chunk": "logo-004",
+          "token": "icon:logo-venmo"
         },
         "vercel": {
-          "chunk": "brands-004",
-          "token": "icon:brands-vercel"
+          "chunk": "logo-004",
+          "token": "icon:logo-vercel"
         },
         "vimeo": {
-          "chunk": "brands-004",
-          "token": "icon:brands-vimeo"
+          "chunk": "logo-004",
+          "token": "icon:logo-vimeo"
         },
         "visa": {
-          "chunk": "brands-004",
-          "token": "icon:brands-visa"
+          "chunk": "logo-004",
+          "token": "icon:logo-visa"
         },
         "visual-studio": {
-          "chunk": "brands-004",
-          "token": "icon:brands-visual-studio"
+          "chunk": "logo-004",
+          "token": "icon:logo-visual-studio"
         },
         "vite-js": {
-          "chunk": "brands-004",
-          "token": "icon:brands-vite-js"
+          "chunk": "logo-004",
+          "token": "icon:logo-vite-js"
         },
         "vk": {
-          "chunk": "brands-004",
-          "token": "icon:brands-vk"
+          "chunk": "logo-004",
+          "token": "icon:logo-vk"
         },
         "vuejs": {
-          "chunk": "brands-004",
-          "token": "icon:brands-vuejs"
+          "chunk": "logo-004",
+          "token": "icon:logo-vuejs"
         },
         "waze": {
-          "chunk": "brands-004",
-          "token": "icon:brands-waze"
+          "chunk": "logo-004",
+          "token": "icon:logo-waze"
         },
         "web-components": {
-          "chunk": "brands-004",
-          "token": "icon:brands-web-components"
+          "chunk": "logo-004",
+          "token": "icon:logo-web-components"
         },
         "webflow": {
-          "chunk": "brands-004",
-          "token": "icon:brands-webflow"
+          "chunk": "logo-004",
+          "token": "icon:logo-webflow"
         },
         "wechat": {
-          "chunk": "brands-004",
-          "token": "icon:brands-wechat"
+          "chunk": "logo-004",
+          "token": "icon:logo-wechat"
         },
         "weibo": {
-          "chunk": "brands-004",
-          "token": "icon:brands-weibo"
+          "chunk": "logo-004",
+          "token": "icon:logo-weibo"
         },
         "whatsapp": {
-          "chunk": "brands-004",
-          "token": "icon:brands-whatsapp"
+          "chunk": "logo-004",
+          "token": "icon:logo-whatsapp"
         },
         "whatsapp-square": {
-          "chunk": "brands-004",
-          "token": "icon:brands-whatsapp-square"
+          "chunk": "logo-004",
+          "token": "icon:logo-whatsapp-square"
         },
         "wikipedia": {
-          "chunk": "brands-004",
-          "token": "icon:brands-wikipedia"
+          "chunk": "logo-004",
+          "token": "icon:logo-wikipedia"
         },
         "windows": {
-          "chunk": "brands-004",
-          "token": "icon:brands-windows",
+          "chunk": "logo-004",
+          "token": "icon:logo-windows",
           "aliasOf": "microsoft-windows"
         },
         "windsurf": {
-          "chunk": "brands-004",
-          "token": "icon:brands-windsurf"
+          "chunk": "logo-004",
+          "token": "icon:logo-windsurf"
         },
         "wix": {
-          "chunk": "brands-004",
-          "token": "icon:brands-wix"
+          "chunk": "logo-004",
+          "token": "icon:logo-wix"
         },
         "wordpress": {
-          "chunk": "brands-004",
-          "token": "icon:brands-wordpress"
+          "chunk": "logo-004",
+          "token": "icon:logo-wordpress"
         },
         "work-os": {
-          "chunk": "brands-004",
-          "token": "icon:brands-work-os"
+          "chunk": "logo-004",
+          "token": "icon:logo-work-os"
         },
         "xai": {
-          "chunk": "brands-004",
-          "token": "icon:brands-xai"
+          "chunk": "logo-004",
+          "token": "icon:logo-xai"
         },
         "xbox": {
-          "chunk": "brands-004",
-          "token": "icon:brands-xbox"
+          "chunk": "logo-004",
+          "token": "icon:logo-xbox"
         },
         "xing": {
-          "chunk": "brands-004",
-          "token": "icon:brands-xing"
+          "chunk": "logo-004",
+          "token": "icon:logo-xing"
         },
         "yahoo": {
-          "chunk": "brands-004",
-          "token": "icon:brands-yahoo"
+          "chunk": "logo-004",
+          "token": "icon:logo-yahoo"
         },
         "yarn": {
-          "chunk": "brands-004",
-          "token": "icon:brands-yarn"
+          "chunk": "logo-004",
+          "token": "icon:logo-yarn"
         },
         "yelp": {
-          "chunk": "brands-004",
-          "token": "icon:brands-yelp"
+          "chunk": "logo-004",
+          "token": "icon:logo-yelp"
         },
         "youtube": {
-          "chunk": "brands-004",
-          "token": "icon:brands-youtube"
+          "chunk": "logo-004",
+          "token": "icon:logo-youtube"
         },
         "youtube-music": {
-          "chunk": "brands-004",
-          "token": "icon:brands-youtube-music"
+          "chunk": "logo-004",
+          "token": "icon:logo-youtube-music"
         },
         "zen-browser": {
-          "chunk": "brands-004",
-          "token": "icon:brands-zen-browser"
+          "chunk": "logo-004",
+          "token": "icon:logo-zen-browser"
         },
         "zoom-workplace": {
-          "chunk": "brands-004",
-          "token": "icon:brands-zoom-workplace"
+          "chunk": "logo-004",
+          "token": "icon:logo-zoom-workplace"
         }
       }
     },
@@ -23705,30 +23705,30 @@
       "count": 24,
       "bytes": 17857
     },
-    "brands-000": {
-      "path": "chunks/brands-000.json",
+    "logo-000": {
+      "path": "chunks/logo-000.json",
       "count": 64,
-      "bytes": 83993
+      "bytes": 83737
     },
-    "brands-001": {
-      "path": "chunks/brands-001.json",
+    "logo-001": {
+      "path": "chunks/logo-001.json",
       "count": 64,
-      "bytes": 86635
+      "bytes": 86379
     },
-    "brands-002": {
-      "path": "chunks/brands-002.json",
+    "logo-002": {
+      "path": "chunks/logo-002.json",
       "count": 64,
-      "bytes": 84648
+      "bytes": 84392
     },
-    "brands-003": {
-      "path": "chunks/brands-003.json",
+    "logo-003": {
+      "path": "chunks/logo-003.json",
       "count": 64,
-      "bytes": 80487
+      "bytes": 80231
     },
-    "brands-004": {
-      "path": "chunks/brands-004.json",
+    "logo-004": {
+      "path": "chunks/logo-004.json",
       "count": 41,
-      "bytes": 54359
+      "bytes": 54195
     },
     "flagpack-000": {
       "path": "chunks/flagpack-000.json",

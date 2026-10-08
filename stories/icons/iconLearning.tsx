@@ -1,7 +1,7 @@
 import { type LearningDefinition, learningStoryParameters } from "@teacss/storybooks/learning";
 import { iconRulesManifest } from "./rules.generated/loader.generated";
 
-const storyIds: Record<string, string> = { lucide: "icons-lucide--lucide", carbon: "icons-carbon--carbon", brands: "icons-brands--brands", flagpack: "icons-flagpack--flagpack", crypto: "icons-crypto--cryptocurrency" };
+const storyIds: Record<string, string> = { lucide: "icons-lucide--lucide", carbon: "icons-carbon--carbon", logo: "icons-logo--logo", flagpack: "icons-flagpack--flagpack", crypto: "icons-crypto--cryptocurrency" };
 const definitions = new Map<string, LearningDefinition>();
 
 export function iconUsageCode(collection: string, name: string) {

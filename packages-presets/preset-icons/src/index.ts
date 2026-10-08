@@ -15,7 +15,7 @@ export * from "./core";
  * <div class="icon:lucide-alarm-clock"></div>
  * <div class="icon:lucide-house font-size:3x"></div>
  * <button class="icon:lucide-sun icon:lucide-moon@dark"></button>
- * <span class="icon:brands-github"></span>
+ * <span class="icon:logo-github"></span>
  * ```
  *
  */
