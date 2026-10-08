@@ -124,8 +124,8 @@ Configure physical palettes centrally:
 
 ```txt
 neutrals  gray mauve slate sage olive sand
-accents   ink tomato red ruby crimson pink plum purple violet iris indigo blue
-          cyan teal jade green grass brown bronze gold sky mint lime yip yellow
+accents   yip ink tomato red ruby crimson pink plum purple violet iris indigo blue
+          cyan teal jade green grass brown bronze gold sky mint lime yellow
           amber orange
 ```
 
