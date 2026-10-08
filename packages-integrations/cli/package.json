@@ -1,6 +1,6 @@
 {
   "name": "@teacss/cli",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Command-line interface for TeaCSS — scan content and generate CSS, with watch mode.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",

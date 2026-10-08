@@ -1,9 +1,21 @@
-# 从 TeaCSS 0.6.9 升级到 0.7.0
+# 从 TeaCSS 0.6.9 升级到 0.7.1
 
 TeaCSS 0.7.0 已发布到 npm 和 VS Code Marketplace。将使用中的 TeaCSS 包统一到 `0.7.0`，
 迁移下列类名后重新生成 CSS。本版还新增 `box-shadow:none` 原生重置。
 
 从更早版本升级时，先按 [0.6 升级指南](upgrading-to-0-6.md) 升到 0.6.9。
+从 0.6.9 升级时，先完成下方“Alignment 前缀改为缩写”，再处理 0.7.1 的两项变化。
+
+## 从 0.7.0 升级到 0.7.1
+
+将使用中的 TeaCSS 包统一到 `0.7.1` 并重新生成 CSS。
+
+- 内置的 Boxicons Brands 图标集改名为 `logo`：`icon:brands-github` 改为
+  `icon:logo-github`。旧名称不再识别，也没有别名；替换 HTML、`@apply`、recipe 和
+  safelist 中的 `icon:brands-*`。
+- `lime` 改用 Yiplex 品牌青柠：`800` 为 `#BAC836`（深色模式 `#C6D43B`），`850`
+  为按下态，`900/950` 为橄榄与苔墨文字。类名不变，颜色变化后请检查使用 `lime`
+  的界面；`800/850` 仍是亮色实色，需要深色文字。
 
 ## Alignment 前缀改为缩写
 

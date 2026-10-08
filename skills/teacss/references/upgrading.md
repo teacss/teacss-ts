@@ -1,8 +1,8 @@
-# Upgrade to 0.7.0
+# Upgrade to 0.7.1
 
 Confirm publication; see [setup](setup.md).
 
-## To 0.7.1 (unpublished)
+## From 0.7.0
 
 `icon:brands-*` → `icon:logo-*` (no alias); `lime` adopts Yiplex's brand lime.
 
