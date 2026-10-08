@@ -15,7 +15,7 @@ describe("DensityPage", () => {
   it("shows every layer and row state from the profile", () => {
     for (const layer of ["page", "toolbar", "panel", "sunken", "overlay"]) expect(html).toContain(`data-density-layer="${layer}"`);
     for (const row of ["default", "striped", "selected"]) expect(html).toContain(`data-density-row="${row}"`);
-    expect(html).not.toContain("primary-300");
+    expect(html).toContain("bg-color:primary-200 bg-color:primary-300@hover");
     expect(html).not.toContain("primary-400");
     expect(html).toContain("bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000");
     expect(html).toContain("bg-color:primary-900 bg-color:primary-950@hover text-color:neutral-100");

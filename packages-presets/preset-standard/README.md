@@ -124,7 +124,7 @@ changes, not the class. Neutral builds structure with every step: page `150`,
 panels `100` without borders, hover `300`, borders `500`–`700`. Signal roles
 appear only in a few forms. Primary: the brand face (`800` + `000`, one button
 per view), the value (`900` for links, icons, indicators and checked fills, with
-`neutral-100` marks), and selection (`200`, text `950`). States: the value
+`neutral-100` marks), and selection (`200`, `300` hovered, text `950`). States: the value
 (`900` for text, icons and validation borders), the soft badge (`200` + `950`),
 and the strong face (`900` + `neutral-100`, `950` hovered). `900` + `neutral-100`
 reaches 4.5:1 for every family; `800` + `000` reaches Radix's 3:1. Alpha serves

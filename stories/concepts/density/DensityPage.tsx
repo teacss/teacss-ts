@@ -42,7 +42,7 @@ type State = keyof typeof SOFT;
 const rows: { asset: string; city: string; area: string; yield: string; state: State; label: string; row: string; note: string }[] = [
   { asset: "Harbour Point", city: "Shenzhen", area: "18,400", yield: "5.2%", state: "success", label: "Leased", row: ROW, note: "default" },
   { asset: "North Gate Park", city: "Suzhou", area: "9,850", yield: "4.1%", state: "warning", label: "Renewal due", row: `bg-color:neutral-150 ${ROW}`, note: "striped" },
-  { asset: "Riverside Tower", city: "Hangzhou", area: "26,300", yield: "6.0%", state: "general", label: "Under review", row: "bg-color:primary-200", note: "selected" },
+  { asset: "Riverside Tower", city: "Hangzhou", area: "26,300", yield: "6.0%", state: "general", label: "Under review", row: "bg-color:primary-200 bg-color:primary-300@hover", note: "selected" },
   { asset: "East Logistics", city: "Ningbo", area: "41,700", yield: "3.4%", state: "failure", label: "Vacant", row: `bg-color:neutral-150 ${ROW}`, note: "striped" },
 ];
 
@@ -150,7 +150,7 @@ export function DensityPage() {
               </tbody>
             </table>
           </div>
-          <p className="m:0 font-size:1x text-color:neutral-800">Rows: default, striped, selected (primary 200). Hover is structure (neutral 300); a selected row keeps its tint. The keyboard-current row takes the focus ring, like any control.</p>
+          <p className="m:0 font-size:1x text-color:neutral-800">Rows: default, striped, selected (primary 200). Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The keyboard-current row takes the focus ring, like any control.</p>
           <div className={OVERLAY} data-density-layer="overlay" role="note" aria-label="Overlay layer example">
             <strong className="font-weight:6x">Riverside Tower</strong>
             <span className="text-color:neutral-900">Overlays stay on neutral-100 and rise with a shadow, without a colored border.</span>

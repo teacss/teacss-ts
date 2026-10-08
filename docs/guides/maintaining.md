@@ -108,7 +108,7 @@ of adding a second audit system.
 Before expanding `skills/`, run `bun test scripts/teacss-skill-references.test.mjs`.
 It checks runnable examples, self-contained links (including the published
 entry pages and heading anchors) and budgets: primary references
-under 100,000 bytes, each under 18,000; entry under 5,000; property references under
+under 150,000 bytes (raised from 100,000 on 2026-10-09), each under 18,000; entry under 5,000; property references under
 350,000 total and 45,000 each. Measure proposed additions and remove duplicate
 explanations with room for the change, not one word at a time after a full build.
 Preserve useful examples and contracts; moving text within primary references

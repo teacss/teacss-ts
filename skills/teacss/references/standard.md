@@ -108,7 +108,7 @@ Neutral builds structure on the Radix layout: `100`/`150` backgrounds,
 | --- | --- |
 | primary brand face: the one primary button | `800` + `000`, `850` hovered |
 | primary value: link, icon, indicator, checked fill | `900`, mark `neutral-100` |
-| primary selection: row, chip, current nav | `200`, text `950` |
+| primary selection: row, chip, current nav | `200`, `300` hovered, text `950` |
 | state value: text, icon, validation border | `900` |
 | state soft badge, callout | `200` + `950` |
 | state strong: destructive button, badge | `900` + `neutral-100`, `950` hovered |

@@ -7,7 +7,7 @@ import { COLOR_STEPS, ROLE_DEFAULTS } from "../packages-presets/preset-standard/
 // profile (docs/specs/data-dense-color-profile.md §2.1–2.3): components write
 // roles, never palette names, and each signal role appears only in its
 // allowed forms. Neutral builds structure with every step; primary has the
-// brand face (800/850 + 000), the value (900), selection (200, 950 on it)
+// brand face (800/850 + 000), the value (900), selection (200, 300 hovered, 950 on it)
 // and the standard face hover (950); states have the value (900), the soft
 // tint (200 + 950) and the standard face (900 + neutral-100, 950 hovered).
 const roots = ["stories/official", "packages-integrations/storybooks/src"];
@@ -15,7 +15,7 @@ const families = Object.keys(colors)
   .filter((name) => !Object.hasOwn(ROLE_DEFAULTS, name))
   .join("|");
 const allowedSteps = {
-  primary: ["000", "200", "800", "850", "900", "950"],
+  primary: ["000", "200", "300", "800", "850", "900", "950"],
   success: ["200", "900", "950"],
   warning: ["200", "900", "950"],
   failure: ["200", "900", "950"],
@@ -74,11 +74,11 @@ describe("Official color discipline", () => {
   });
 
   it("rejects excluded steps in every token form and allows the vocabulary", () => {
-    const sample = "bg-color:primary-100 border-color:primary-500 bg-color:primary-300@hover text-color:success-000 bg-color:failure-800 $color-warning-150 var(--color-general-400) outline-color:focused-500";
+    const sample = "bg-color:primary-100 border-color:primary-500 bg-color:primary-400@hover text-color:success-000 bg-color:failure-800 $color-warning-150 var(--color-general-400) outline-color:focused-500";
     const findings = excludedSteps.flatMap(([, pattern]) => [...sample.matchAll(pattern)].map((match) => match[0]));
-    expect(findings).toEqual(["bg-color:primary-100", "border-color:primary-500", "bg-color:primary-300", "text-color:success-000", "$color-warning-150", "bg-color:failure-800", "--color-general-400", "outline-color:focused-500"]);
+    expect(findings).toEqual(["bg-color:primary-100", "border-color:primary-500", "bg-color:primary-400", "text-color:success-000", "$color-warning-150", "bg-color:failure-800", "--color-general-400", "outline-color:focused-500"]);
     const allowed =
-      "bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover text-color:primary-900 bg-color:primary-200 text-color:primary-950 bg-color:failure-900 text-color:neutral-100 bg-color:failure-950@hover bg-color:warning-200 text-color:warning-950 outline-color:focused-900 bg-color:neutral-400";
+      "bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover text-color:primary-900 bg-color:primary-200 bg-color:primary-300@hover text-color:primary-950 bg-color:failure-900 text-color:neutral-100 bg-color:failure-950@hover bg-color:warning-200 text-color:warning-950 outline-color:focused-900 bg-color:neutral-400";
     expect(excludedSteps.flatMap(([, pattern]) => [...allowed.matchAll(pattern)])).toEqual([]);
   });
 

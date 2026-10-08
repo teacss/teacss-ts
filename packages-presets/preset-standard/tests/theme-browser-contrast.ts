@@ -106,7 +106,7 @@ function checkDenseContrast(families: string[]) {
       // The brand face: 000 on 800, 850 when hovered (Radix step 9 level).
       for (const solid of ["primary-800", "primary-850"]) check(label, "primary-000", solid, 3);
       // Selection: content keeps its neutral text on the primary tint.
-      for (const text of ["neutral-950", "neutral-900"]) check(label, text, "primary-200", 4.5);
+      for (const tint of ["primary-200", "primary-300"]) for (const text of ["neutral-950", "neutral-900"]) check(label, text, tint, 4.5);
     }
     root.removeAttribute("data-css-primary");
     root.removeAttribute("data-css-focused");

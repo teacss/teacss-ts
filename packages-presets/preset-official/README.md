@@ -22,7 +22,7 @@ Neutral uses every step: 100/150 for page and subtle surfaces, 200/300/400 for
 element, hover and pressed, 500/600/700 for borders, 800/850 for tertiary text,
 900/950 for text. Primary appears as the brand face (800 with `000` text, 850
 hovered, the one primary button), the value (900 for links, icons, indicators
-and checked fills, with `neutral-100` marks) and selection (200 with 950 text).
+and checked fills, with `neutral-100` marks) and selection (200, 300 hovered, with 950 text).
 States appear as the value (900), the soft badge (200 with 950 text) and the
 strong face (900 with `neutral-100`, 950 hovered). Hover is neutral; only
 selection is primary. Do not add background, hover or component color aliases.
