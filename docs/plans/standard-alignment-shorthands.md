@@ -136,12 +136,12 @@ release: withheld
 
 ### T7：升版 0.7.0 与本地候选（A12）
 
-- [ ] 在 T1–T6 的针对性检查全部通过后，依 [版本流程](../guides/maintaining.md#releases)
+- [x] 在 T1–T6 的针对性检查全部通过后，依 [版本流程](../guides/maintaining.md#releases)
   把根与所有已有版本字段的 manifest（含 VS Code 扩展）从精确的 `0.6.9` 改为 `0.7.0`；
   手动更新 `bun.lock` 的 workspace 版本行，更新 `scripts/release-config.test.mjs`
   与恢复指南；`docs/knowledge/` 与 v0 契约 Published 行不改。
-- [ ] 使用文档、Skill、spec 索引注明 0.7.0 **未发布**。
-- [ ] `bun run prepare:release` 与打包检查生成本地候选；配套仓库以这些本地候选完成消费验收，
+- [x] 使用文档、Skill、spec 索引注明 0.7.0 **未发布**。
+- [ ] `bun run prepare:release` 与打包检查生成本地候选（已完成）；配套仓库以这些本地候选完成消费验收（进行中），
   不从注册表安装。证据归档到配套仓库约定的 releases 目录。
 
 依赖：T1–T6。验证：`git grep -n '0\.6\.9'` 只剩历史记录、`bun test scripts/release-config.test.mjs`、
@@ -232,3 +232,13 @@ CSS 属性键，由生成器重建时自然区分。
 7. `gen:storybook-icons` → icons / official `rules.generated`。
 8. `gen:storybook-coverage`：`.storybook/acceptance.json` 与导航基线 → `coverage.generated.json`。
 9. `bun run check:generated`。
+
+## 附录 B：TeaCSS 侧验收（2026-10-08）
+
+- 任务分支提交 `682c4312`…`0a10cd37`；版本号 0.7.0，**未发布**。
+- `bun run release --dry-run` 于 `0a10cd37` 通过：完整 `verify`（12098 个测试）、
+  `check:browser` 在 Chromium 153 / Firefox 155 / WebKit 26.6 上全部通过；打包 20 个 npm tarball 与 VSIX，
+  未登录、未上传。候选包复制到 `/Users/billgo/Codehub/teacss/releases/teacss-0.7.0-candidate-0a10cd37fa60/`。
+- Storybook 开发服务中九个 Alignment 页面：页头显示“前缀 → 属性”，无旧类名，`center` 示例的
+  computed style 正确，原 story ID 可打开。
+- 历史 merge 基线哈希经仅测试用映射比较保持不变。
