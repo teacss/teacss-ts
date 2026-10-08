@@ -10,7 +10,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 
 | Spec | Status |
 | --- | --- |
-| [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, a color budget per role, one solid pair for every primary in both modes, alpha in three places, five measured light-palette adjustments, surface layering, and charts written directly in color families with no `chart` variable group. All additions are backward compatible and target 0.7.2. Not implemented. |
+| [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, every role on the full Radix 12-step layout, a `000` step per family for text on solids (Radix's contrast color), alpha in two places, five measured light-palette adjustments, surface layering, and charts written directly in color families with no `chart` variable group. All additions are backward compatible and target 0.7.2. Not implemented. |
 
 ## 0.7.1 — completed
 
