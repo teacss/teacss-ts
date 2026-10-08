@@ -17,10 +17,8 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  * Use `focused-900` for focus indicators with an explicit outline style and
  * width; verify contrast against the actual background.
  *
- * `ink` is Yiplex's warm paper neutral (hue about 106° rising to 128° in the
- * inks): paper grounds and hairlines at `100`–`400`, neutral strokes at
- * `500`–`700`, olive-gray text at `800`, a dark neutral solid at `850` and
- * publishing ink at `900`/`950`.
+ * `ink` is TeaCSS's achromatic emphasis palette: gray surfaces, near-black
+ * solid fills and text. Its hovered solid fill lightens while keeping contrast.
  * `yip` is the Yiplex brand palette: one lime hue (about 122.5°) from tinted
  * grounds to moss ink, with the brand lime anchor at `500` and the solid moss
  * anchor at `850`.
@@ -31,18 +29,18 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  */
 export const colors = {
   ink: {
-    "100": "oklch(98.2% 0.008 106.5)",
-    "150": "oklch(96.3% 0.010 106.5)",
-    "200": "oklch(94.2% 0.011 106.2)",
-    "300": "oklch(91.4% 0.014 105.2)",
-    "400": "oklch(86.5% 0.016 102.8)",
-    "500": "oklch(77.5% 0.025 106.0)",
-    "600": "oklch(68.5% 0.032 108.0)",
-    "700": "oklch(61.2% 0.042 121.8)",
-    "800": "oklch(50.5% 0.038 123.6)",
-    "850": "oklch(36% 0.032 125.0)",
-    "900": "oklch(21.8% 0.026 126.2)",
-    "950": "oklch(19.2% 0.023 127.8)",
+    "100": "oklch(99.1% 0 0)",
+    "150": "oklch(98.1% 0 0)",
+    "200": "oklch(95.3% 0 0)",
+    "300": "oklch(93% 0 0)",
+    "400": "oklch(90.8% 0 0)",
+    "500": "oklch(88.4% 0 0)",
+    "600": "oklch(85.1% 0 0)",
+    "700": "oklch(79.1% 0 0)",
+    "800": "oklch(24.3% 0 0)",
+    "850": "oklch(31.3% 0 0)",
+    "900": "oklch(24.3% 0 0)",
+    "950": "oklch(17.8% 0 0)",
   },
   yip: {
     "100": "oklch(98.5% 0.015 122.5)",

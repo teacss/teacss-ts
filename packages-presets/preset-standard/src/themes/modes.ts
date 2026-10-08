@@ -5,8 +5,8 @@ import type { Theme } from "../types";
  * (light) mode; `dark` provides the full dark ramp for every palette. Users
  * extend or replace these values via the deep-merged `theme.modes` configuration.
  *
- * `ink` inverts to carbon paper grounds with warm light text; its `850`
- * solid is a light neutral. `yip` inverts to carbon grounds with an
+ * `ink` keeps gray surfaces and uses near-white solid fills and text; its
+ * hovered solid fill darkens. `yip` inverts to carbon grounds with an
  * anti-halation lime anchor at `500` and a bright reversed solid at `850`.
  * The other palettes use Radix UI dark OKLCH,
  * as computed and published on
@@ -17,18 +17,18 @@ export const modes = {
   dark: {
     colors: {
       ink: {
-        "100": "oklch(0.142 0.016 128.5)",
-        "150": "oklch(0.178 0.021 127.2)",
-        "200": "oklch(0.220 0.022 126.5)",
-        "300": "oklch(0.280 0.025 125.0)",
-        "400": "oklch(0.350 0.030 124.0)",
-        "500": "oklch(0.480 0.032 123.0)",
-        "600": "oklch(0.580 0.035 122.0)",
-        "700": "oklch(0.680 0.035 122.0)",
-        "800": "oklch(0.780 0.025 120.0)",
-        "850": "oklch(0.860 0.020 119.0)",
-        "900": "oklch(0.935 0.015 118.5)",
-        "950": "oklch(0.965 0.012 118.0)",
+        "100": "oklch(0.178 0 0)",
+        "150": "oklch(0.213 0 0)",
+        "200": "oklch(0.254 0 0)",
+        "300": "oklch(0.283 0 0)",
+        "400": "oklch(0.313 0 0)",
+        "500": "oklch(0.349 0 0)",
+        "600": "oklch(0.402 0 0)",
+        "700": "oklch(0.488 0 0)",
+        "800": "oklch(0.949 0 0)",
+        "850": "oklch(0.908 0 0)",
+        "900": "oklch(0.949 0 0)",
+        "950": "oklch(0.991 0 0)",
       },
       yip: {
         "100": "oklch(0.142 0.016 128.5)",
