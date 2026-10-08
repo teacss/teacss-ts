@@ -19,7 +19,7 @@ describe("ColorsPalette", () => {
       expect(table).toContain(`>${text}</td>`);
       expect((table.slice(0, table.indexOf("</table>")).match(/<tr>/g) ?? []).length).toEqual(13);
     }
-    expect(html).toContain("amber, yellow, lime, mint and sky have bright 800/850 fills");
+    expect(html).toContain("amber, yellow, lime, mint and sky have bright 800/850 fills in both modes, as do ink and yip in dark mode");
   });
 
   it("splits the families into neutral and primary groups under one matrix", () => {
@@ -33,7 +33,7 @@ describe("ColorsPalette", () => {
       expect(at).toBeGreaterThan(neutral);
       expect(at).toBeLessThan(primary);
     }
-    for (const family of ["tomato", "blue", "lime", "sky"]) expect(html.indexOf(`data-token="bg-color:${family}-100"`)).toBeGreaterThan(primary);
+    for (const family of ["ink", "tomato", "blue", "lime", "yip", "sky"]) expect(html.indexOf(`data-token="bg-color:${family}-100"`)).toBeGreaterThan(primary);
     expect((html.match(/role="status"/g) ?? []).length).toEqual(1);
   });
 
@@ -49,14 +49,14 @@ describe("ColorsPalette", () => {
     expect(html.includes("Palette matrix")).toEqual(false);
     expect(html.includes("Every named family is shown in source order.")).toEqual(false);
     expect(html.includes('aria-live="polite"')).toEqual(true);
-    expect((html.match(/data-token="/g) ?? []).length).toEqual(372);
+    expect((html.match(/data-token="/g) ?? []).length).toEqual(396);
   });
 
   it.each([false, true])("keeps every swatch named without repeating labels over the colors (dark=%s)", (dark) => {
     const html = renderStoryNode(createElement(ColorsPalette, { dark }));
     const swatches = [...html.matchAll(/<button\b([^>]+)>(.*?)<\/button>/g)];
 
-    expect(swatches).toHaveLength(372);
+    expect(swatches).toHaveLength(396);
     for (const [, attributes, content] of swatches) {
       const token = attributes.match(/data-token="([^"]+)"/)?.[1];
       expect(attributes).toContain('type="button"');
@@ -67,7 +67,7 @@ describe("ColorsPalette", () => {
     for (const step of ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"]) expect(html).toContain(`>${step}</div>`);
   });
 
-  for (const family of ["lime"] as const) {
+  for (const family of ["ink", "lime", "yip"] as const) {
     it.each([false, true])(`renders the registered ${family} ramp for each appearance (dark=%s)`, (dark) => {
       const html = renderStoryNode(createElement(ColorsPalette, { dark }));
       const swatches = [...html.matchAll(/<button\b([^>]+)>/g)];

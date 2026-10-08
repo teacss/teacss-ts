@@ -11,8 +11,6 @@ export const lineWidthKeywords = ["thin", "medium", "thick"] as const;
 // colors
 export const primaryColors = ["ink", "gold", "bronze", "brown", "yellow", "amber", "orange", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "lime", "mint", "sky"] as const;
 export const neutralColors = ["gray", "mauve", "slate", "sage", "olive", "sand"] as const;
-// Brand palettes: physical palettes whose steps follow brand roles, not the Radix layout.
-export const brandColors = ["ink", "yip"] as const;
 export const primaryColorValues = ["gray", ...primaryColors] as const;
 export const neutralColorValues = ["auto", ...neutralColors] as const;
 
