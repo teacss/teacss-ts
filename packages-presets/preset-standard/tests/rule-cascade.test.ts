@@ -2,18 +2,18 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "./testers";
 
 describe("shorthand values precede every form of their component overrides", () => {
-  assertRule(["place-content:center", "justify-content:space-between"], ".place-content\\:center{place-content:center;}.justify-content\\:space-between{justify-content:space-between;}");
-  assertRule(["place-content:$base", "justify-content:space-between"], ".place-content\\:\\$base{place-content:var(--base);}.justify-content\\:space-between{justify-content:space-between;}");
-  assertRule(["place-content:initial", "justify-content:$detail"], ".place-content\\:initial{place-content:initial;}.justify-content\\:\\$detail{justify-content:var(--detail);}");
-  assertRule(["place-content:center", "justify-content:initial"], ".place-content\\:center{place-content:center;}.justify-content\\:initial{justify-content:initial;}");
-  assertRule(["place-items:center", "align-items:stretch"], ".place-items\\:center{place-items:center;}.align-items\\:stretch{align-items:stretch;}");
-  assertRule(["place-items:$base", "align-items:stretch"], ".place-items\\:\\$base{place-items:var(--base);}.align-items\\:stretch{align-items:stretch;}");
-  assertRule(["place-items:initial", "align-items:$detail"], ".place-items\\:initial{place-items:initial;}.align-items\\:\\$detail{align-items:var(--detail);}");
-  assertRule(["place-items:center", "align-items:initial"], ".place-items\\:center{place-items:center;}.align-items\\:initial{align-items:initial;}");
-  assertRule(["place-self:center", "align-self:stretch"], ".place-self\\:center{place-self:center;}.align-self\\:stretch{align-self:stretch;}");
-  assertRule(["place-self:$base", "align-self:stretch"], ".place-self\\:\\$base{place-self:var(--base);}.align-self\\:stretch{align-self:stretch;}");
-  assertRule(["place-self:initial", "align-self:$detail"], ".place-self\\:initial{place-self:initial;}.align-self\\:\\$detail{align-self:var(--detail);}");
-  assertRule(["place-self:center", "align-self:initial"], ".place-self\\:center{place-self:center;}.align-self\\:initial{align-self:initial;}");
+  assertRule(["plc:center", "juc:space-between"], ".plc\\:center{place-content:center;}.juc\\:space-between{justify-content:space-between;}");
+  assertRule(["plc:$base", "juc:space-between"], ".plc\\:\\$base{place-content:var(--base);}.juc\\:space-between{justify-content:space-between;}");
+  assertRule(["plc:initial", "juc:$detail"], ".plc\\:initial{place-content:initial;}.juc\\:\\$detail{justify-content:var(--detail);}");
+  assertRule(["plc:center", "juc:initial"], ".plc\\:center{place-content:center;}.juc\\:initial{justify-content:initial;}");
+  assertRule(["pli:center", "ali:stretch"], ".pli\\:center{place-items:center;}.ali\\:stretch{align-items:stretch;}");
+  assertRule(["pli:$base", "ali:stretch"], ".pli\\:\\$base{place-items:var(--base);}.ali\\:stretch{align-items:stretch;}");
+  assertRule(["pli:initial", "ali:$detail"], ".pli\\:initial{place-items:initial;}.ali\\:\\$detail{align-items:var(--detail);}");
+  assertRule(["pli:center", "ali:initial"], ".pli\\:center{place-items:center;}.ali\\:initial{align-items:initial;}");
+  assertRule(["pls:center", "als:stretch"], ".pls\\:center{place-self:center;}.als\\:stretch{align-self:stretch;}");
+  assertRule(["pls:$base", "als:stretch"], ".pls\\:\\$base{place-self:var(--base);}.als\\:stretch{align-self:stretch;}");
+  assertRule(["pls:initial", "als:$detail"], ".pls\\:initial{place-self:initial;}.als\\:\\$detail{align-self:var(--detail);}");
+  assertRule(["pls:center", "als:initial"], ".pls\\:center{place-self:center;}.als\\:initial{align-self:initial;}");
   assertRule(["gap:4", "gap-column:normal"], ".gap\\:4{gap:calc(var(--spacing) * 4);}.gap-column\\:normal{column-gap:normal;}");
   assertRule(["gap:$base", "gap-column:normal"], ".gap\\:\\$base{gap:var(--base);}.gap-column\\:normal{column-gap:normal;}");
   assertRule(["gap:initial", "gap-column:$detail"], ".gap\\:initial{gap:initial;}.gap-column\\:\\$detail{column-gap:var(--detail);}");
@@ -127,8 +127,8 @@ describe("shorthand values precede every form of their component overrides", () 
 describe("canonical cascade order is independent of input order", () => {
   assertRule(["gap:4", "gap-column:normal"], ".gap\\:4{gap:calc(var(--spacing) * 4);}.gap-column\\:normal{column-gap:normal;}");
   assertRule(["gap-column:normal", "gap:4"], ".gap\\:4{gap:calc(var(--spacing) * 4);}.gap-column\\:normal{column-gap:normal;}");
-  assertRule(["place-items:center", "align-items:stretch"], ".place-items\\:center{place-items:center;}.align-items\\:stretch{align-items:stretch;}");
-  assertRule(["align-items:stretch", "place-items:center"], ".place-items\\:center{place-items:center;}.align-items\\:stretch{align-items:stretch;}");
+  assertRule(["pli:center", "ali:stretch"], ".pli\\:center{place-items:center;}.ali\\:stretch{align-items:stretch;}");
+  assertRule(["ali:stretch", "pli:center"], ".pli\\:center{place-items:center;}.ali\\:stretch{align-items:stretch;}");
   assertRule(["columns:3", "column-count:auto"], ".columns\\:3{columns:3;}.column-count\\:auto{column-count:auto;}");
   assertRule(["column-count:auto", "columns:3"], ".columns\\:3{columns:3;}.column-count\\:auto{column-count:auto;}");
   assertRule(["line-clamp:3", "overflow:visible", "d:block"], ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}.overflow\\:visible{overflow:visible;}.d\\:block{display:block;}");
@@ -141,15 +141,15 @@ describe("canonical cascade order is independent of input order", () => {
   assertRule(["corner-shape:round", "corner:[20px_bevel]"], ".corner\\:\\[20px_bevel\\]{corner:20px bevel;}.corner-shape\\:round{corner-shape:round;}");
   assertRule(["gap:4!@hover", "gap-column:normal!@hover"], ".gap\\:4\\!\\@hover:hover{gap:calc(var(--spacing) * 4) !important;}.gap-column\\:normal\\!\\@hover:hover{column-gap:normal !important;}");
   assertRule(["gap-column:normal!@hover", "gap:4!@hover"], ".gap\\:4\\!\\@hover:hover{gap:calc(var(--spacing) * 4) !important;}.gap-column\\:normal\\!\\@hover:hover{column-gap:normal !important;}");
-  assertRule(["place-items:$base!@focus", "align-items:initial!@focus"], ".place-items\\:\\$base\\!\\@focus:focus{place-items:var(--base) !important;}.align-items\\:initial\\!\\@focus:focus{align-items:initial !important;}");
-  assertRule(["align-items:initial!@focus", "place-items:$base!@focus"], ".place-items\\:\\$base\\!\\@focus:focus{place-items:var(--base) !important;}.align-items\\:initial\\!\\@focus:focus{align-items:initial !important;}");
+  assertRule(["pli:$base!@focus", "ali:initial!@focus"], ".pli\\:\\$base\\!\\@focus:focus{place-items:var(--base) !important;}.ali\\:initial\\!\\@focus:focus{align-items:initial !important;}");
+  assertRule(["ali:initial!@focus", "pli:$base!@focus"], ".pli\\:\\$base\\!\\@focus:focus{place-items:var(--base) !important;}.ali\\:initial\\!\\@focus:focus{align-items:initial !important;}");
 });
 
 describe("Classes keeps component overrides and removes fully covered earlier values", () => {
   assertMerge(["gap:4", "gap-column:normal"], "gap:4 gap-column:normal");
   assertMerge(["gap-column:normal", "gap:4"], "gap:4");
-  assertMerge(["place-items:center", "align-items:stretch"], "place-items:center align-items:stretch");
-  assertMerge(["align-items:stretch", "place-items:center"], "place-items:center");
+  assertMerge(["pli:center", "ali:stretch"], "pli:center ali:stretch");
+  assertMerge(["ali:stretch", "pli:center"], "pli:center");
   assertMerge(["columns:3", "column-count:auto"], "columns:3 column-count:auto");
   assertMerge(["column-count:auto", "columns:3"], "columns:3");
   assertMerge(["overflow:[hidden]", "overflow-x:scroll"], "overflow:[hidden] overflow-x:scroll");

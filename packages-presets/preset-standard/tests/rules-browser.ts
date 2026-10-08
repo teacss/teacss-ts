@@ -8,8 +8,8 @@ import { presetStandard } from "../src";
 
 type Probe = readonly [id: string, tokens: string, properties: Record<string, string>];
 const probes: Probe[] = [
-  ["place-items", "place-items:center align-items:stretch", { "align-items": "stretch", "justify-items": "center" }],
-  ["place-content", "place-content:center justify-content:space-between", { "align-content": "center", "justify-content": "space-between" }],
+  ["place-items", "pli:center ali:stretch", { "align-items": "stretch", "justify-items": "center" }],
+  ["place-content", "plc:center juc:space-between", { "align-content": "center", "justify-content": "space-between" }],
   ["gap", "gap:4 gap-column:normal", { "column-gap": "normal", "row-gap": "16px" }],
   ["gap-reversed", "gap-column:normal gap:4", { "column-gap": "16px", "row-gap": "16px" }],
   ["gap-variable", "gap:$gap gap-column:normal", { "column-gap": "normal", "row-gap": "12px" }],

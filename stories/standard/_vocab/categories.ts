@@ -192,15 +192,15 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   alignments: [
-    { property: "justify-content", prefixes: ["justify-content"], values: [...c.justifyContentValues, "[safe_start]", "$alignment"], globals: true },
-    { property: "justify-items", prefixes: ["justify-items"], values: [...c.justifyItemsValues, "[legacy_center]", "$alignment"], globals: true },
-    { property: "justify-self", prefixes: ["justify-self"], values: [...c.justifySelfValues, "[self-start]", "$alignment"], globals: true },
-    { property: "align-content", prefixes: ["align-content"], values: [...c.alignContentValues, "[safe_center]", "$alignment"], globals: true },
-    { property: "align-items", prefixes: ["align-items"], values: [...c.alignItemsValues, "[unsafe_end]", "$alignment"], globals: true },
-    { property: "align-self", prefixes: ["align-self"], values: [...c.alignSelfValues, "[self-start]", "$alignment"], globals: true },
-    { property: "place-content", prefixes: ["place-content"], values: [...c.placeContentValues, "[center_space-between]", "$alignment"], globals: true },
-    { property: "place-items", prefixes: ["place-items"], values: [...c.placeItemsValues, "[normal_stretch]", "$alignment"], globals: true },
-    { property: "place-self", prefixes: ["place-self"], values: [...c.placeSelfValues, "[auto_center]", "$alignment"], globals: true },
+    { property: "justify-content", prefixes: ["juc"], values: [...c.justifyContentValues, "[safe_start]", "$alignment"], globals: true },
+    { property: "justify-items", prefixes: ["jui"], values: [...c.justifyItemsValues, "[legacy_center]", "$alignment"], globals: true },
+    { property: "justify-self", prefixes: ["jus"], values: [...c.justifySelfValues, "[self-start]", "$alignment"], globals: true },
+    { property: "align-content", prefixes: ["alc"], values: [...c.alignContentValues, "[safe_center]", "$alignment"], globals: true },
+    { property: "align-items", prefixes: ["ali"], values: [...c.alignItemsValues, "[unsafe_end]", "$alignment"], globals: true },
+    { property: "align-self", prefixes: ["als"], values: [...c.alignSelfValues, "[self-start]", "$alignment"], globals: true },
+    { property: "place-content", prefixes: ["plc"], values: [...c.placeContentValues, "[center_space-between]", "$alignment"], globals: true },
+    { property: "place-items", prefixes: ["pli"], values: [...c.placeItemsValues, "[normal_stretch]", "$alignment"], globals: true },
+    { property: "place-self", prefixes: ["pls"], values: [...c.placeSelfValues, "[auto_center]", "$alignment"], globals: true },
   ],
 
   gutters: [

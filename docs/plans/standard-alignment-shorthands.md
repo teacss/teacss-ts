@@ -1,7 +1,7 @@
 ---
 source-spec: standard-alignment-shorthands
 target-version: 0.7.0
-status: planned
+status: in-progress
 release: withheld
 ---
 
@@ -44,28 +44,28 @@ release: withheld
 
 ### T0：清点与分类
 
-- [ ] 在当前 HEAD 列出全部旧 token 命中，按 utility 输入 / CSS 属性与 CSSOM / story ID 与
+- [x] 在当前 HEAD 列出全部旧 token 命中，按 utility 输入 / CSS 属性与 CSSOM / story ID 与
   页面 key / W3C 链接 / 冻结历史证据（`docs/knowledge/`、历史 merge 基线、已发布记录）分类。
-- [ ] 同样清点 §4 确认的四个配套仓库，记录每个仓库的实施 HEAD；
+- [x] 同样清点 §4 确认的四个配套仓库，记录每个仓库的实施 HEAD；
   `astro` 基于 `master` 在独立 worktree 中迁移，不改动其未提交工作。
-- [ ] 列出 spec §8 的七个生成命令各自读取哪些源，作为后续重建顺序依据。
+- [x] 列出 spec §8 的七个生成命令各自读取哪些源，作为后续重建顺序依据。
 
 依赖：无。验证：`git grep -nE '(justify|align|place)-(content|items|self):'`，
-清单保存为本计划附录或实施记录；spec §8 第 1 步出口。
+清单见附录 A；spec §8 第 1 步出口。
 
 ### T1：规则、合并与直接测试（A01–A05）
 
-- [ ] 先在 `alignments.test.ts` 和 `tests/rule-cascade.test.ts` 写九个新前缀的直接
+- [x] 先在 `alignments.test.ts` 和 `tests/rule-cascade.test.ts` 写九个新前缀的直接
   `assertRule` / `assertMatched` 正向用例与旧前缀拒绝用例，覆盖普通值、五个全局值、任意值、
   变量、important 和条件；确认测试先失败。
-- [ ] 改 `preset-standard/src/rules/alignments.ts`：九组规则使用新前缀并显式传 `property`，
+- [x] 改 `preset-standard/src/rules/alignments.ts`：九组规则使用新前缀并显式传 `property`，
   保留现有 place → content 单属性的注册顺序和 `flexboxAlignMap` / `flexboxPlaceMap`。
   常量导出名不变。
-- [ ] 改 `src/merge-policy.ts`：新键绑定完整 CSS atom（如 `ali: ["align-items"]`），
+- [x] 改 `src/merge-policy.ts`：新键绑定完整 CSS atom（如 `ali: ["align-items"]`），
   不能保留 `sameAtom`；place 三项保持双 atom。运行 `gen:merge` 重建 Classes 策略与 manifest。
-- [ ] 补齐 spec §4 的 `cn` / `recipe` 断言（三组、反向、important、条件、未知旧字符串边界）；
+- [x] 补齐 spec §4 的 `cn` / `recipe` 断言（三组、反向、important、条件、未知旧字符串边界）；
   历史 merge 基线保持原样，比较时用仅测试用的映射。
-- [ ] 重建 engine / preset dist，避免后续子进程测试读到旧产物。
+- [x] 重建 engine / preset dist，避免后续子进程测试读到旧产物。
 
 依赖：T0。验证：`bun test packages-presets/preset-standard`、
 `bun test packages-engine/classes`、`bun run gen:merge --check`。
@@ -126,9 +126,9 @@ release: withheld
 
 ### T6：配套仓库迁移（A11，源码部分）
 
-- [ ] `react`、`website`、`brands`：由本会话迁移直接类名、recipe、模板、生成资料、文档与测试。
-- [ ] `astro`：启动独立会话（工作目录 `astro`，使用 `teasim-astro` skill，基于 `master` 的隔离
-  worktree）自行迁移；本会话核对其结果，见 §4 第 2 项。
+- [ ] `website`、`brands`：由本会话迁移直接类名、recipe、模板、生成资料、文档与测试。
+- [ ] `astro`、`react`：各启动独立会话（工作目录分别为该仓库，使用 `teasim-astro` /
+  `teasim-react` skill，基于 `master` 的隔离 worktree）自行迁移；本会话不改其源码，只核对结果，见 §4 第 2 项。
 - [ ] 先用本地 TeaCSS 构建（既有本地消费方式）运行各仓库自身检查，确认没有残留的旧前缀。
 
 依赖：T1、T2（需要新规则和 Official 输出）；可与 T3–T5 并行。最终 0.7.0 消费验收在 T7。
@@ -168,9 +168,61 @@ T7、T8 串行收尾。
 
 1. **配套仓库范围（2026-10-08 用户确认）**：`astro`、`react`、`website`、`brands` 全部迁移；
    `aider` 无命中，只记录扫描结果。未完成验证的仓库在交付记录中标为未完成，不宣称跨仓完成。
-2. **`astro` 基线与执行方（用户确认）**：基于其 `master` 在独立 worktree 中迁移；实施时重新记录 HEAD。迁移由以 `astro` 为工作目录的独立会话
-   使用 `teasim-astro` skill 自行完成；本会话提供九项映射、本地 TeaCSS 构建 / 0.7.0 候选，
-   并核对其提交、检查结果与旧 token 扫描，不直接改 `astro` 源码。
+2. **`astro` / `react` 基线与执行方（用户确认）**：两者都基于各自 `master` 的独立 worktree，
+   实施时重新记录 HEAD。迁移分别由以该仓库为工作目录、使用 `teasim-astro` / `teasim-react` skill
+   的独立会话自行完成；本会话提供九项映射、本地 TeaCSS 构建 / 0.7.0 候选，并核对其提交、
+   检查结果与旧 token 扫描，不直接改这两个仓库的源码。
 3. 合并策略：`sameAtom` 会把新键推断为 `ali` 等 atom，破坏 place 覆盖；T1 的直接断言是唯一防线。
 4. Skill 字节预算接近上限，T5 可能需要精简已有段落。
 5. 0.7.0 后续需求未定；若在本计划执行中加入，T7 升版前重新确认范围。
+
+## 附录 A：T0 清点结果（2026-10-08）
+
+基线：TeaCSS `07097150`；`astro` `d2c2b784`、`react` `20a558c`、`website` `4a28e98`、
+`brands` `7c3d3fa`、`aider` `02f1c27`，均为干净的 `master`。分类脚本按 token 前后文区分
+“带空格的 CSS 声明”、“生成 CSS 中的声明”和其余 utility 候选；utility 候选仍包含生成表里的
+CSS 属性键，由生成器重建时自然区分。
+
+### TeaCSS（215 个文件；utility 候选 1994、生成 CSS 声明 178、CSS 声明 24）
+
+| 区域 | 文件 | utility 候选 | 归属 |
+| --- | --- | --- | --- |
+| `stories/standard` | 40 | 927 | T4；`_vocab/` 生成表与 `_learning/` 生成物由 T3 / T4 重建 |
+| `packages-presets/preset-standard` | 6 | 293 | T1（规则、直接测试、`rule-cascade`、`rules-browser`、e2e、README 归 T5） |
+| `stories/official` | 70 | 278 | T4 |
+| `packages-presets/preset-official` | 40 | 116 | T2（README 归 T5） |
+| `.storybook/acceptance.json` | 1 | 96 | T4（`gen:storybook-coverage` 的输入） |
+| `packages-integrations/storybooks` | 15 | 84 | T4 |
+| `skills/teacss` | 13 | 58 | T5；`references/properties/*.md` 文件名保持 CSS 属性名 |
+| `stories/concepts` | 7 | 47 | T4；`classes.rules.generated.json` 由 `gen:learning` 重建 |
+| `packages-engine/core` | 2 | 29 | T2；unmatched 诊断测试用自定义规则，改 token 名、保留 CSS 键，不改 Core 逻辑 |
+| `packages-integrations/{vscode,language-service}`、`packages-engine/classes` | 3 | 14 | T3（classes README 归 T5） |
+| `examples/*` | 7 | 7 | T2 |
+| `stories/icons` | 1 | 7 | T4 |
+| `docs/specs`、`docs/proposals` | 5 | 38 | 保留：已完成规格与提案是历史记录，本 spec 的映射表保留 |
+
+保持不变：`.storybook/learning.css`、`.storybook/main.ts`、`packages-integrations/inspector/client/styles.css`
+等普通 CSS 声明，以及 `scripts/storybook-manager.test.mjs` 中对 `align-items: center` 的 CSS 断言。
+生成 CSS 期望只改选择器，声明保留完整属性名。
+
+### 配套仓库
+
+| 仓库 | utility 候选 / CSS 声明 | 主要区域 | 执行方 |
+| --- | --- | --- | --- |
+| `astro` | 230 / 27 | `packages/aster` 47 文件、`packages/astra` 56、`stories/astro` 1 | 独立会话（`teasim-astro`） |
+| `react` | 193 / 2 | `packages/elements` 42、`hooks` 42、`stories` 5、`blocks` 2、`icons` 1 | 独立会话（`teasim-react`） |
+| `website` | 57 / 7 | `src/content` 2、`src/components` 7、`scripts/data` 1、`src/layouts` 1；依赖仍为 0.6.6，迁移时一并改用 0.7.0 本地候选 | 本会话 |
+| `brands` | 0 / 19 | 只有 CSS 声明，无 utility 需要迁移；T6 只复核 | 本会话 |
+| `aider` | 0 / 0 | 无命中 | — |
+
+### 生成顺序
+
+1. `gen:merge`：`preset-standard/src/merge-policy.ts` → Classes `generated/merge-policy.{ts,manifest.json}`。
+2. 重建 preset / engine dist。
+3. `gen:vocab`：`_vocab/categories.ts` → `_vocab/tables.generated/*`、`categoryOrder.generated.ts`。
+4. `gen:syntax` → `stories/concepts/syntax/segments.generated.json`。
+5. `gen:skill` → `skills/teacss/references/properties/`。
+6. `gen:learning`：`categories.ts` → `_learning/*.generated*`、`concepts/classes.rules.generated.json`。
+7. `gen:storybook-icons` → icons / official `rules.generated`。
+8. `gen:storybook-coverage`：`.storybook/acceptance.json` 与导航基线 → `coverage.generated.json`。
+9. `bun run check:generated`。

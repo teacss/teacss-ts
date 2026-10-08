@@ -6,27 +6,28 @@ import type { Theme } from "../types";
 
 /**
  * Box-alignment utilities (CSS Box Alignment module), shared by flex and grid:
- * `justify-content/items/self`, `align-content/items/self`, `place-content/items/self`.
+ * `juc/jui/jus` (justify-*), `alc/ali/als` (align-*) and `plc/pli/pls` (place-*), each
+ * generating the full CSS property for content / items / self.
  */
 export const alignments: Rule<Theme>[] = [
-  ...makeGlobalRules("place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
-  makeGlobalValueRule(/^place-content:(.+)$/, "place-content", ["place-content:[]", "place-content:<cssvar>"]),
-  ...makeGlobalRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
-  makeGlobalValueRule(/^justify-content:(.+)$/, "justify-content", ["justify-content:[]", "justify-content:<cssvar>"]),
-  ...makeGlobalRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
-  makeGlobalValueRule(/^align-content:(.+)$/, "align-content", ["align-content:[]", "align-content:<cssvar>"]),
+  ...makeGlobalRules("plc", constants.placeContentValues, { property: "place-content", valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^plc:(.+)$/, "place-content", ["plc:[]", "plc:<cssvar>"]),
+  ...makeGlobalRules("juc", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^juc:(.+)$/, "justify-content", ["juc:[]", "juc:<cssvar>"]),
+  ...makeGlobalRules("alc", constants.alignContentValues, { property: "align-content", valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^alc:(.+)$/, "align-content", ["alc:[]", "alc:<cssvar>"]),
 
-  ...makeGlobalRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
-  makeGlobalValueRule(/^place-items:(.+)$/, "place-items", ["place-items:[]", "place-items:<cssvar>"]),
-  ...makeGlobalRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  makeGlobalValueRule(/^justify-items:(.+)$/, "justify-items", ["justify-items:[]", "justify-items:<cssvar>"]),
-  ...makeGlobalRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
-  makeGlobalValueRule(/^align-items:(.+)$/, "align-items", ["align-items:[]", "align-items:<cssvar>"]),
+  ...makeGlobalRules("pli", constants.placeItemsValues, { property: "place-items", valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^pli:(.+)$/, "place-items", ["pli:[]", "pli:<cssvar>"]),
+  ...makeGlobalRules("jui", constants.justifyItemsValues, { property: "justify-items", valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^jui:(.+)$/, "justify-items", ["jui:[]", "jui:<cssvar>"]),
+  ...makeGlobalRules("ali", constants.alignItemsValues, { property: "align-items", valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^ali:(.+)$/, "align-items", ["ali:[]", "ali:<cssvar>"]),
 
-  ...makeGlobalRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
-  makeGlobalValueRule(/^place-self:(.+)$/, "place-self", ["place-self:[]", "place-self:<cssvar>"]),
-  ...makeGlobalRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
-  makeGlobalValueRule(/^justify-self:(.+)$/, "justify-self", ["justify-self:[]", "justify-self:<cssvar>"]),
-  ...makeGlobalRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
-  makeGlobalValueRule(/^align-self:(.+)$/, "align-self", ["align-self:[]", "align-self:<cssvar>"]),
+  ...makeGlobalRules("pls", constants.placeSelfValues, { property: "place-self", valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^pls:(.+)$/, "place-self", ["pls:[]", "pls:<cssvar>"]),
+  ...makeGlobalRules("jus", constants.justifySelfValues, { property: "justify-self", valueMap: flexboxPlaceMap }),
+  makeGlobalValueRule(/^jus:(.+)$/, "justify-self", ["jus:[]", "jus:<cssvar>"]),
+  ...makeGlobalRules("als", constants.alignSelfValues, { property: "align-self", valueMap: flexboxAlignMap }),
+  makeGlobalValueRule(/^als:(.+)$/, "align-self", ["als:[]", "als:<cssvar>"]),
 ];

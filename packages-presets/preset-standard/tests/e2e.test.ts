@@ -193,10 +193,10 @@ describe("unmatched diagnostics against the real vocabulary", () => {
 
   test("a real near-miss is still reported", async () => {
     const gen = await createGenerator({ presets: [presetStandard()], unmatched: "warn", warn: false });
-    const result = await gen.generate(["justify-contnt:center", "letter-spacng:1x"], { preflights: false });
+    const result = await gen.generate(["ali:centr", "letter-spacng:1x"], { preflights: false });
     const byToken = new Map(result.diagnostics.unmatched.map((entry) => [entry.token, entry.suggestions]));
 
-    expect(byToken.get("justify-contnt:center")?.[0]).toEqual("justify-content:center");
+    expect(byToken.get("ali:centr")?.[0]).toEqual("ali:center");
     expect(byToken.get("letter-spacng:1x")?.[0]).toEqual("letter-spacing:1x");
   });
 });

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { equalRows, finalizerFlags, importantRows, prefixes, rows } from "../../../packages-engine/classes/src/generated/merge-policy";
 import { compiledPairVerdict, compileMergePolicy, runtimeMergePolicy } from "../../../scripts/lib/merge-policy";
-import { migrateMergePrefix } from "../../../scripts/lib/v061-merge-migration.mjs";
+import { historicalAlignmentPrefix, migrateMergePrefix } from "../../../scripts/lib/v061-merge-migration.mjs";
 import { type PairVerdict, standardMergeDescriptors, standardPairVerdict } from "../src/merge-policy";
 import baseline from "./fixtures/merge-policy-baseline.json";
 import fixture from "./fixtures/merge-policy-v061.json";
@@ -81,10 +81,14 @@ describe("fixed merge policy", () => {
 
   test("all 0.6.1 descriptors and pair cases retain their pinned policy after the composition correction", () => {
     expect(fullPolicy.descriptors.length).toBe(fixture.descriptorCount);
-    const descriptors = fullPolicy.descriptors.map(({ prefix, keyword, grouped, atoms, resolverKind }) => ({ prefix, keyword, grouped, atoms: historicalAnimationAtoms(prefix, atoms), resolverKind }));
+    // Project 0.7.0 alignment shorthands back to their pinned names and order.
+    const projected = fullPolicy.descriptors
+      .map((entry) => ({ entry, historical: historicalAlignmentPrefix(entry.prefix) }))
+      .sort((a, b) => (a.historical < b.historical ? -1 : a.historical > b.historical ? 1 : 0));
+    const descriptors = projected.map(({ entry: { prefix, keyword, grouped, atoms, resolverKind }, historical }) => ({ prefix: historical, keyword, grouped, atoms: historicalAnimationAtoms(prefix, atoms), resolverKind }));
     expect(hash(JSON.stringify(descriptors))).toBe(fixture.descriptorHash);
     expect(descriptors.map((entry) => entry.prefix)).toEqual(fixture.prefixes);
-    const runtimeIds = descriptors.map((entry) => policy.prefixes.indexOf(entry.prefix));
+    const runtimeIds = projected.map(({ entry }) => policy.prefixes.indexOf(entry.prefix));
     const matrix = new Uint8Array(fixture.pairCases);
     let offset = 0;
     for (let a = 0; a < descriptors.length; a++) {

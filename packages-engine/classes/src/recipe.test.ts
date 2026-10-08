@@ -2255,3 +2255,17 @@ describe("recipe fixed-engine fragments", () => {
     expect(reads).toEqual(1);
   });
 });
+
+describe("alignment shorthand recipe overrides", () => {
+  it("lets place prefixes replace single-axis defaults and keeps independent axes", () => {
+    const stack = testReciper({
+      defaults: "d:flex ali:start juc:start",
+      variants: { layout: { centered: "pli:center", spread: "juc:space-between" } },
+    });
+
+    expect(stack({ layout: "centered" })).toBe("d:flex juc:start pli:center");
+    expect(stack({ layout: "spread" })).toBe("d:flex ali:start juc:space-between");
+    expect(stack({ layout: "centered", className: "ali:end" })).toBe("d:flex juc:start pli:center ali:end");
+    expect(stack({ layout: "spread", className: "plc:center" })).toBe("d:flex ali:start plc:center");
+  });
+});

@@ -1,201 +1,312 @@
 import { describe } from "bun:test";
-import { assertMerge, assertRule } from "../../tests/testers";
+import { assertMatched, assertMerge, assertRule } from "../../tests/testers";
 
-describe("justify-content (justify-content)", () => {
+describe("juc (justify-content)", () => {
   assertRule("justify-c:center", "");
 
-  assertRule("justify-content:center", ".justify-content\\:center{justify-content:center;}");
-  assertRule("justify-content:safe-center", ".justify-content\\:safe-center{justify-content:safe center;}");
-  assertRule("justify-content:start", ".justify-content\\:start{justify-content:start;}");
-  assertRule("justify-content:end", ".justify-content\\:end{justify-content:end;}");
-  assertRule("justify-content:flex-start", ".justify-content\\:flex-start{justify-content:flex-start;}");
-  assertRule("justify-content:flex-end", ".justify-content\\:flex-end{justify-content:flex-end;}");
-  assertRule("justify-content:safe-end", ".justify-content\\:safe-end{justify-content:safe end;}");
-  assertRule("justify-content:normal", ".justify-content\\:normal{justify-content:normal;}");
-  assertRule("justify-content:between", "");
-  assertRule("justify-content:around", "");
-  assertRule("justify-content:evenly", "");
-  assertRule("justify-content:space-between", ".justify-content\\:space-between{justify-content:space-between;}");
-  assertRule("justify-content:space-around", ".justify-content\\:space-around{justify-content:space-around;}");
-  assertRule("justify-content:space-evenly", ".justify-content\\:space-evenly{justify-content:space-evenly;}");
-  assertRule("justify-content:stretch", ".justify-content\\:stretch{justify-content:stretch;}");
-  assertRule("justify-content:[safe_start]", ".justify-content\\:\\[safe_start\\]{justify-content:safe start;}");
-  assertRule("justify-content:baseline", "");
-  assertRule("justify-content:inherit", ".justify-content\\:inherit{justify-content:inherit;}");
+  assertRule("juc:center", ".juc\\:center{justify-content:center;}");
+  assertRule("juc:safe-center", ".juc\\:safe-center{justify-content:safe center;}");
+  assertRule("juc:start", ".juc\\:start{justify-content:start;}");
+  assertRule("juc:end", ".juc\\:end{justify-content:end;}");
+  assertRule("juc:flex-start", ".juc\\:flex-start{justify-content:flex-start;}");
+  assertRule("juc:flex-end", ".juc\\:flex-end{justify-content:flex-end;}");
+  assertRule("juc:safe-end", ".juc\\:safe-end{justify-content:safe end;}");
+  assertRule("juc:normal", ".juc\\:normal{justify-content:normal;}");
+  assertRule("juc:between", "");
+  assertRule("juc:around", "");
+  assertRule("juc:evenly", "");
+  assertRule("juc:space-between", ".juc\\:space-between{justify-content:space-between;}");
+  assertRule("juc:space-around", ".juc\\:space-around{justify-content:space-around;}");
+  assertRule("juc:space-evenly", ".juc\\:space-evenly{justify-content:space-evenly;}");
+  assertRule("juc:stretch", ".juc\\:stretch{justify-content:stretch;}");
+  assertRule("juc:[safe_start]", ".juc\\:\\[safe_start\\]{justify-content:safe start;}");
+  assertRule("juc:baseline", "");
+  assertRule("juc:inherit", ".juc\\:inherit{justify-content:inherit;}");
 
-  assertMerge(["justify-content:center", "justify-content:start"], "justify-content:start");
+  assertMerge(["juc:center", "juc:start"], "juc:start");
 });
 
-describe("justify-items (justify-items)", () => {
+describe("jui (justify-items)", () => {
   assertRule("justify-i:center", "");
 
-  assertRule("justify-items:center", ".justify-items\\:center{justify-items:center;}");
-  assertRule("justify-items:safe-center", ".justify-items\\:safe-center{justify-items:safe center;}");
-  assertRule("justify-items:start", ".justify-items\\:start{justify-items:start;}");
-  assertRule("justify-items:end", ".justify-items\\:end{justify-items:end;}");
-  assertRule("justify-items:safe-end", ".justify-items\\:safe-end{justify-items:safe end;}");
-  assertRule("justify-items:normal", ".justify-items\\:normal{justify-items:normal;}");
-  assertRule("justify-items:stretch", ".justify-items\\:stretch{justify-items:stretch;}");
-  assertRule("justify-items:$alignment", ".justify-items\\:\\$alignment{justify-items:var(--alignment);}");
-  assertRule("justify-items:inherit", ".justify-items\\:inherit{justify-items:inherit;}");
+  assertRule("jui:center", ".jui\\:center{justify-items:center;}");
+  assertRule("jui:safe-center", ".jui\\:safe-center{justify-items:safe center;}");
+  assertRule("jui:start", ".jui\\:start{justify-items:start;}");
+  assertRule("jui:end", ".jui\\:end{justify-items:end;}");
+  assertRule("jui:safe-end", ".jui\\:safe-end{justify-items:safe end;}");
+  assertRule("jui:normal", ".jui\\:normal{justify-items:normal;}");
+  assertRule("jui:stretch", ".jui\\:stretch{justify-items:stretch;}");
+  assertRule("jui:$alignment", ".jui\\:\\$alignment{justify-items:var(--alignment);}");
+  assertRule("jui:inherit", ".jui\\:inherit{justify-items:inherit;}");
 
-  assertMerge(["justify-items:center", "justify-items:start"], "justify-items:start");
+  assertMerge(["jui:center", "jui:start"], "jui:start");
 });
 
-describe("justify-self (justify-self)", () => {
+describe("jus (justify-self)", () => {
   assertRule("justify-s:center", "");
 
-  assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
-  assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
-  assertRule("justify-self:safe-center", ".justify-self\\:safe-center{justify-self:safe center;}");
-  assertRule("justify-self:start", ".justify-self\\:start{justify-self:start;}");
-  assertRule("justify-self:end", ".justify-self\\:end{justify-self:end;}");
-  assertRule("justify-self:safe-end", ".justify-self\\:safe-end{justify-self:safe end;}");
-  assertRule("justify-self:stretch", ".justify-self\\:stretch{justify-self:stretch;}");
-  assertRule("justify-self:[self-start]", ".justify-self\\:\\[self-start\\]{justify-self:self-start;}");
-  assertRule("justify-self:inherit", ".justify-self\\:inherit{justify-self:inherit;}");
+  assertRule("jus:auto", ".jus\\:auto{justify-self:auto;}");
+  assertRule("jus:center", ".jus\\:center{justify-self:center;}");
+  assertRule("jus:safe-center", ".jus\\:safe-center{justify-self:safe center;}");
+  assertRule("jus:start", ".jus\\:start{justify-self:start;}");
+  assertRule("jus:end", ".jus\\:end{justify-self:end;}");
+  assertRule("jus:safe-end", ".jus\\:safe-end{justify-self:safe end;}");
+  assertRule("jus:stretch", ".jus\\:stretch{justify-self:stretch;}");
+  assertRule("jus:[self-start]", ".jus\\:\\[self-start\\]{justify-self:self-start;}");
+  assertRule("jus:inherit", ".jus\\:inherit{justify-self:inherit;}");
 
-  assertMerge(["justify-self:center", "justify-self:start"], "justify-self:start");
+  assertMerge(["jus:center", "jus:start"], "jus:start");
 });
 
-describe("align-content (align-content)", () => {
+describe("alc (align-content)", () => {
   assertRule("align-c:center", "");
 
-  assertRule("align-content:center", ".align-content\\:center{align-content:center;}");
-  assertRule("align-content:start", ".align-content\\:start{align-content:start;}");
-  assertRule("align-content:end", ".align-content\\:end{align-content:end;}");
-  assertRule("align-content:flex-start", ".align-content\\:flex-start{align-content:flex-start;}");
-  assertRule("align-content:flex-end", ".align-content\\:flex-end{align-content:flex-end;}");
-  assertRule("align-content:normal", ".align-content\\:normal{align-content:normal;}");
-  assertRule("align-content:between", "");
-  assertRule("align-content:around", "");
-  assertRule("align-content:evenly", "");
-  assertRule("align-content:space-between", ".align-content\\:space-between{align-content:space-between;}");
-  assertRule("align-content:space-around", ".align-content\\:space-around{align-content:space-around;}");
-  assertRule("align-content:space-evenly", ".align-content\\:space-evenly{align-content:space-evenly;}");
-  assertRule("align-content:baseline", ".align-content\\:baseline{align-content:baseline;}");
-  assertRule("align-content:stretch", ".align-content\\:stretch{align-content:stretch;}");
-  assertRule("align-content:$alignment", ".align-content\\:\\$alignment{align-content:var(--alignment);}");
-  assertRule("align-content:inherit", ".align-content\\:inherit{align-content:inherit;}");
+  assertRule("alc:center", ".alc\\:center{align-content:center;}");
+  assertRule("alc:start", ".alc\\:start{align-content:start;}");
+  assertRule("alc:end", ".alc\\:end{align-content:end;}");
+  assertRule("alc:flex-start", ".alc\\:flex-start{align-content:flex-start;}");
+  assertRule("alc:flex-end", ".alc\\:flex-end{align-content:flex-end;}");
+  assertRule("alc:normal", ".alc\\:normal{align-content:normal;}");
+  assertRule("alc:between", "");
+  assertRule("alc:around", "");
+  assertRule("alc:evenly", "");
+  assertRule("alc:space-between", ".alc\\:space-between{align-content:space-between;}");
+  assertRule("alc:space-around", ".alc\\:space-around{align-content:space-around;}");
+  assertRule("alc:space-evenly", ".alc\\:space-evenly{align-content:space-evenly;}");
+  assertRule("alc:baseline", ".alc\\:baseline{align-content:baseline;}");
+  assertRule("alc:stretch", ".alc\\:stretch{align-content:stretch;}");
+  assertRule("alc:$alignment", ".alc\\:\\$alignment{align-content:var(--alignment);}");
+  assertRule("alc:inherit", ".alc\\:inherit{align-content:inherit;}");
 
-  assertMerge(["align-content:center", "align-content:start"], "align-content:start");
+  assertMerge(["alc:center", "alc:start"], "alc:start");
 });
 
-describe("align-items (align-items)", () => {
+describe("ali (align-items)", () => {
   assertRule("align-i:center", "");
 
-  assertRule("align-items:center", ".align-items\\:center{align-items:center;}");
-  assertRule("align-items:safe-center", ".align-items\\:safe-center{align-items:safe center;}");
-  assertRule("align-items:start", ".align-items\\:start{align-items:start;}");
-  assertRule("align-items:end", ".align-items\\:end{align-items:end;}");
-  assertRule("align-items:flex-start", ".align-items\\:flex-start{align-items:flex-start;}");
-  assertRule("align-items:flex-end", ".align-items\\:flex-end{align-items:flex-end;}");
-  assertRule("align-items:safe-end", ".align-items\\:safe-end{align-items:safe end;}");
-  assertRule("align-items:baseline", ".align-items\\:baseline{align-items:baseline;}");
-  assertRule("align-items:last", ".align-items\\:last{align-items:last baseline;}");
-  assertRule("align-items:stretch", ".align-items\\:stretch{align-items:stretch;}");
-  assertRule("align-items:[unsafe_end]", ".align-items\\:\\[unsafe_end\\]{align-items:unsafe end;}");
-  assertRule("align-items:inherit", ".align-items\\:inherit{align-items:inherit;}");
+  assertRule("ali:center", ".ali\\:center{align-items:center;}");
+  assertRule("ali:safe-center", ".ali\\:safe-center{align-items:safe center;}");
+  assertRule("ali:start", ".ali\\:start{align-items:start;}");
+  assertRule("ali:end", ".ali\\:end{align-items:end;}");
+  assertRule("ali:flex-start", ".ali\\:flex-start{align-items:flex-start;}");
+  assertRule("ali:flex-end", ".ali\\:flex-end{align-items:flex-end;}");
+  assertRule("ali:safe-end", ".ali\\:safe-end{align-items:safe end;}");
+  assertRule("ali:baseline", ".ali\\:baseline{align-items:baseline;}");
+  assertRule("ali:last", ".ali\\:last{align-items:last baseline;}");
+  assertRule("ali:stretch", ".ali\\:stretch{align-items:stretch;}");
+  assertRule("ali:[unsafe_end]", ".ali\\:\\[unsafe_end\\]{align-items:unsafe end;}");
+  assertRule("ali:inherit", ".ali\\:inherit{align-items:inherit;}");
 
   assertRule("items:center", "");
 
-  assertMerge(["align-items:center", "align-items:start"], "align-items:start");
+  assertMerge(["ali:center", "ali:start"], "ali:start");
 });
 
-describe("align-self (align-self)", () => {
+describe("als (align-self)", () => {
   assertRule("align-s:center", "");
 
-  assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
-  assertRule("align-self:center", ".align-self\\:center{align-self:center;}");
-  assertRule("align-self:safe-center", ".align-self\\:safe-center{align-self:safe center;}");
-  assertRule("align-self:start", ".align-self\\:start{align-self:start;}");
-  assertRule("align-self:end", ".align-self\\:end{align-self:end;}");
-  assertRule("align-self:flex-start", ".align-self\\:flex-start{align-self:flex-start;}");
-  assertRule("align-self:flex-end", ".align-self\\:flex-end{align-self:flex-end;}");
-  assertRule("align-self:safe-end", ".align-self\\:safe-end{align-self:safe end;}");
-  assertRule("align-self:baseline", ".align-self\\:baseline{align-self:baseline;}");
-  assertRule("align-self:last", ".align-self\\:last{align-self:last baseline;}");
-  assertRule("align-self:stretch", ".align-self\\:stretch{align-self:stretch;}");
-  assertRule("align-self:$alignment", ".align-self\\:\\$alignment{align-self:var(--alignment);}");
-  assertRule("align-self:inherit", ".align-self\\:inherit{align-self:inherit;}");
+  assertRule("als:auto", ".als\\:auto{align-self:auto;}");
+  assertRule("als:center", ".als\\:center{align-self:center;}");
+  assertRule("als:safe-center", ".als\\:safe-center{align-self:safe center;}");
+  assertRule("als:start", ".als\\:start{align-self:start;}");
+  assertRule("als:end", ".als\\:end{align-self:end;}");
+  assertRule("als:flex-start", ".als\\:flex-start{align-self:flex-start;}");
+  assertRule("als:flex-end", ".als\\:flex-end{align-self:flex-end;}");
+  assertRule("als:safe-end", ".als\\:safe-end{align-self:safe end;}");
+  assertRule("als:baseline", ".als\\:baseline{align-self:baseline;}");
+  assertRule("als:last", ".als\\:last{align-self:last baseline;}");
+  assertRule("als:stretch", ".als\\:stretch{align-self:stretch;}");
+  assertRule("als:$alignment", ".als\\:\\$alignment{align-self:var(--alignment);}");
+  assertRule("als:inherit", ".als\\:inherit{align-self:inherit;}");
 
   assertRule("self:end", "");
 
-  assertMerge(["align-self:center", "align-self:start"], "align-self:start");
+  assertMerge(["als:center", "als:start"], "als:start");
 });
 
-describe("place-content (place-content)", () => {
+describe("plc (place-content)", () => {
   assertRule("place-c:center", "");
 
-  assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
-  assertRule("place-content:safe-center", ".place-content\\:safe-center{place-content:safe center;}");
-  assertRule("place-content:start", ".place-content\\:start{place-content:start;}");
-  assertRule("place-content:end", ".place-content\\:end{place-content:end;}");
-  assertRule("place-content:safe-end", ".place-content\\:safe-end{place-content:safe end;}");
-  assertRule("place-content:between", "");
-  assertRule("place-content:around", "");
-  assertRule("place-content:evenly", "");
-  assertRule("place-content:space-between", ".place-content\\:space-between{place-content:space-between;}");
-  assertRule("place-content:space-around", ".place-content\\:space-around{place-content:space-around;}");
-  assertRule("place-content:space-evenly", ".place-content\\:space-evenly{place-content:space-evenly;}");
-  assertRule("place-content:stretch", ".place-content\\:stretch{place-content:stretch;}");
-  assertRule("place-content:[center_space-between]", ".place-content\\:\\[center_space-between\\]{place-content:center space-between;}");
-  assertRule("place-content:baseline", "");
-  assertRule("place-content:inherit", ".place-content\\:inherit{place-content:inherit;}");
+  assertRule("plc:center", ".plc\\:center{place-content:center;}");
+  assertRule("plc:safe-center", ".plc\\:safe-center{place-content:safe center;}");
+  assertRule("plc:start", ".plc\\:start{place-content:start;}");
+  assertRule("plc:end", ".plc\\:end{place-content:end;}");
+  assertRule("plc:safe-end", ".plc\\:safe-end{place-content:safe end;}");
+  assertRule("plc:between", "");
+  assertRule("plc:around", "");
+  assertRule("plc:evenly", "");
+  assertRule("plc:space-between", ".plc\\:space-between{place-content:space-between;}");
+  assertRule("plc:space-around", ".plc\\:space-around{place-content:space-around;}");
+  assertRule("plc:space-evenly", ".plc\\:space-evenly{place-content:space-evenly;}");
+  assertRule("plc:stretch", ".plc\\:stretch{place-content:stretch;}");
+  assertRule("plc:[center_space-between]", ".plc\\:\\[center_space-between\\]{place-content:center space-between;}");
+  assertRule("plc:baseline", "");
+  assertRule("plc:inherit", ".plc\\:inherit{place-content:inherit;}");
 
-  assertMerge(["place-content:center", "align-content:start"], "place-content:center align-content:start");
-  assertMerge(["align-content:start", "place-content:center"], "place-content:center");
-  assertMerge(["place-content:center", "justify-content:start"], "place-content:center justify-content:start");
-  assertMerge(["justify-content:start", "place-content:center"], "place-content:center");
-  assertMerge(["place-content:center", "place-content:start"], "place-content:start");
-  assertMerge(["place-content:center!", "align-content:start"], "place-content:center!");
-  assertMerge(["align-content:start", "place-content:center!"], "place-content:center!");
-  assertMerge(["place-content:center@hover", "align-content:start"], "place-content:center@hover align-content:start");
-  assertMerge(["place-content:center@hover", "align-content:start@hover"], "place-content:center@hover align-content:start@hover");
+  assertMerge(["plc:center", "alc:start"], "plc:center alc:start");
+  assertMerge(["alc:start", "plc:center"], "plc:center");
+  assertMerge(["plc:center", "juc:start"], "plc:center juc:start");
+  assertMerge(["juc:start", "plc:center"], "plc:center");
+  assertMerge(["plc:center", "plc:start"], "plc:start");
+  assertMerge(["plc:center!", "alc:start"], "plc:center!");
+  assertMerge(["alc:start", "plc:center!"], "plc:center!");
+  assertMerge(["plc:center@hover", "alc:start"], "plc:center@hover alc:start");
+  assertMerge(["plc:center@hover", "alc:start@hover"], "plc:center@hover alc:start@hover");
 });
 
-describe("place-items (place-items)", () => {
+describe("pli (place-items)", () => {
   assertRule("place-i:center", "");
-  assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
-  assertRule("place-items:safe-center", ".place-items\\:safe-center{place-items:safe center;}");
-  assertRule("place-items:start", ".place-items\\:start{place-items:start;}");
-  assertRule("place-items:end", ".place-items\\:end{place-items:end;}");
-  assertRule("place-items:safe-end", ".place-items\\:safe-end{place-items:safe end;}");
-  assertRule("place-items:baseline", ".place-items\\:baseline{place-items:baseline;}");
-  assertRule("place-items:stretch", ".place-items\\:stretch{place-items:stretch;}");
-  assertRule("place-items:$alignment", ".place-items\\:\\$alignment{place-items:var(--alignment);}");
-  assertRule("place-items:inherit", ".place-items\\:inherit{place-items:inherit;}");
+  assertRule("pli:center", ".pli\\:center{place-items:center;}");
+  assertRule("pli:safe-center", ".pli\\:safe-center{place-items:safe center;}");
+  assertRule("pli:start", ".pli\\:start{place-items:start;}");
+  assertRule("pli:end", ".pli\\:end{place-items:end;}");
+  assertRule("pli:safe-end", ".pli\\:safe-end{place-items:safe end;}");
+  assertRule("pli:baseline", ".pli\\:baseline{place-items:baseline;}");
+  assertRule("pli:stretch", ".pli\\:stretch{place-items:stretch;}");
+  assertRule("pli:$alignment", ".pli\\:\\$alignment{place-items:var(--alignment);}");
+  assertRule("pli:inherit", ".pli\\:inherit{place-items:inherit;}");
 
-  assertMerge(["place-items:center", "align-items:start"], "place-items:center align-items:start");
-  assertMerge(["align-items:start", "place-items:center"], "place-items:center");
-  assertMerge(["place-items:center", "justify-items:start"], "place-items:center justify-items:start");
-  assertMerge(["justify-items:start", "place-items:center"], "place-items:center");
-  assertMerge(["place-items:center", "place-items:start"], "place-items:start");
-  assertMerge(["place-items:center!", "align-items:start"], "place-items:center!");
-  assertMerge(["align-items:start", "place-items:center!"], "place-items:center!");
-  assertMerge(["place-items:center@hover", "align-items:start"], "place-items:center@hover align-items:start");
-  assertMerge(["place-items:center@hover", "align-items:start@hover"], "place-items:center@hover align-items:start@hover");
+  assertMerge(["pli:center", "ali:start"], "pli:center ali:start");
+  assertMerge(["ali:start", "pli:center"], "pli:center");
+  assertMerge(["pli:center", "jui:start"], "pli:center jui:start");
+  assertMerge(["jui:start", "pli:center"], "pli:center");
+  assertMerge(["pli:center", "pli:start"], "pli:start");
+  assertMerge(["pli:center!", "ali:start"], "pli:center!");
+  assertMerge(["ali:start", "pli:center!"], "pli:center!");
+  assertMerge(["pli:center@hover", "ali:start"], "pli:center@hover ali:start");
+  assertMerge(["pli:center@hover", "ali:start@hover"], "pli:center@hover ali:start@hover");
 });
 
-describe("place-self (place-self)", () => {
+describe("pls (place-self)", () => {
   assertRule("place-s:center", "");
-  assertRule("place-self:auto", ".place-self\\:auto{place-self:auto;}");
-  assertRule("place-self:center", ".place-self\\:center{place-self:center;}");
-  assertRule("place-self:safe-center", ".place-self\\:safe-center{place-self:safe center;}");
-  assertRule("place-self:start", ".place-self\\:start{place-self:start;}");
-  assertRule("place-self:end", ".place-self\\:end{place-self:end;}");
-  assertRule("place-self:safe-end", ".place-self\\:safe-end{place-self:safe end;}");
-  assertRule("place-self:stretch", ".place-self\\:stretch{place-self:stretch;}");
-  assertRule("place-self:[auto_center]", ".place-self\\:\\[auto_center\\]{place-self:auto center;}");
-  assertRule("place-self:inherit", ".place-self\\:inherit{place-self:inherit;}");
+  assertRule("pls:auto", ".pls\\:auto{place-self:auto;}");
+  assertRule("pls:center", ".pls\\:center{place-self:center;}");
+  assertRule("pls:safe-center", ".pls\\:safe-center{place-self:safe center;}");
+  assertRule("pls:start", ".pls\\:start{place-self:start;}");
+  assertRule("pls:end", ".pls\\:end{place-self:end;}");
+  assertRule("pls:safe-end", ".pls\\:safe-end{place-self:safe end;}");
+  assertRule("pls:stretch", ".pls\\:stretch{place-self:stretch;}");
+  assertRule("pls:[auto_center]", ".pls\\:\\[auto_center\\]{place-self:auto center;}");
+  assertRule("pls:inherit", ".pls\\:inherit{place-self:inherit;}");
 
-  assertMerge(["place-self:center", "align-self:start"], "place-self:center align-self:start");
-  assertMerge(["align-self:start", "place-self:center"], "place-self:center");
-  assertMerge(["place-self:center", "justify-self:start"], "place-self:center justify-self:start");
-  assertMerge(["justify-self:start", "place-self:center"], "place-self:center");
-  assertMerge(["place-self:center", "place-self:start"], "place-self:start");
-  assertMerge(["place-self:center!", "align-self:start"], "place-self:center!");
-  assertMerge(["align-self:start", "place-self:center!"], "place-self:center!");
-  assertMerge(["place-self:center@hover", "align-self:start"], "place-self:center@hover align-self:start");
-  assertMerge(["place-self:center@hover", "align-self:start@hover"], "place-self:center@hover align-self:start@hover");
+  assertMerge(["pls:center", "als:start"], "pls:center als:start");
+  assertMerge(["als:start", "pls:center"], "pls:center");
+  assertMerge(["pls:center", "jus:start"], "pls:center jus:start");
+  assertMerge(["jus:start", "pls:center"], "pls:center");
+  assertMerge(["pls:center", "pls:start"], "pls:start");
+  assertMerge(["pls:center!", "als:start"], "pls:center!");
+  assertMerge(["als:start", "pls:center!"], "pls:center!");
+  assertMerge(["pls:center@hover", "als:start"], "pls:center@hover als:start");
+  assertMerge(["pls:center@hover", "als:start@hover"], "pls:center@hover als:start@hover");
+});
+
+describe("removed full alignment prefixes", () => {
+  assertRule("justify-content:center", "");
+  assertRule("justify-content:inherit", "");
+  assertRule("justify-content:initial", "");
+  assertRule("justify-content:unset", "");
+  assertRule("justify-content:revert", "");
+  assertRule("justify-content:revert-layer", "");
+  assertRule("justify-content:[center]", "");
+  assertRule("justify-content:$alignment", "");
+  assertRule("justify-content:center!", "");
+  assertRule("justify-content:center@hover", "");
+  assertRule("justify-content:center!@md", "");
+  assertMatched("justify-content:center juc:center", ["juc:center"]);
+  assertRule("justify-items:center", "");
+  assertRule("justify-items:inherit", "");
+  assertRule("justify-items:initial", "");
+  assertRule("justify-items:unset", "");
+  assertRule("justify-items:revert", "");
+  assertRule("justify-items:revert-layer", "");
+  assertRule("justify-items:[center]", "");
+  assertRule("justify-items:$alignment", "");
+  assertRule("justify-items:center!", "");
+  assertRule("justify-items:center@hover", "");
+  assertRule("justify-items:center!@md", "");
+  assertMatched("justify-items:center jui:center", ["jui:center"]);
+  assertRule("justify-self:center", "");
+  assertRule("justify-self:inherit", "");
+  assertRule("justify-self:initial", "");
+  assertRule("justify-self:unset", "");
+  assertRule("justify-self:revert", "");
+  assertRule("justify-self:revert-layer", "");
+  assertRule("justify-self:[center]", "");
+  assertRule("justify-self:$alignment", "");
+  assertRule("justify-self:center!", "");
+  assertRule("justify-self:center@hover", "");
+  assertRule("justify-self:center!@md", "");
+  assertMatched("justify-self:center jus:center", ["jus:center"]);
+  assertRule("align-content:center", "");
+  assertRule("align-content:inherit", "");
+  assertRule("align-content:initial", "");
+  assertRule("align-content:unset", "");
+  assertRule("align-content:revert", "");
+  assertRule("align-content:revert-layer", "");
+  assertRule("align-content:[center]", "");
+  assertRule("align-content:$alignment", "");
+  assertRule("align-content:center!", "");
+  assertRule("align-content:center@hover", "");
+  assertRule("align-content:center!@md", "");
+  assertMatched("align-content:center alc:center", ["alc:center"]);
+  assertRule("align-items:center", "");
+  assertRule("align-items:inherit", "");
+  assertRule("align-items:initial", "");
+  assertRule("align-items:unset", "");
+  assertRule("align-items:revert", "");
+  assertRule("align-items:revert-layer", "");
+  assertRule("align-items:[center]", "");
+  assertRule("align-items:$alignment", "");
+  assertRule("align-items:center!", "");
+  assertRule("align-items:center@hover", "");
+  assertRule("align-items:center!@md", "");
+  assertMatched("align-items:center ali:center", ["ali:center"]);
+  assertRule("align-self:center", "");
+  assertRule("align-self:inherit", "");
+  assertRule("align-self:initial", "");
+  assertRule("align-self:unset", "");
+  assertRule("align-self:revert", "");
+  assertRule("align-self:revert-layer", "");
+  assertRule("align-self:[center]", "");
+  assertRule("align-self:$alignment", "");
+  assertRule("align-self:center!", "");
+  assertRule("align-self:center@hover", "");
+  assertRule("align-self:center!@md", "");
+  assertMatched("align-self:center als:center", ["als:center"]);
+  assertRule("place-content:center", "");
+  assertRule("place-content:inherit", "");
+  assertRule("place-content:initial", "");
+  assertRule("place-content:unset", "");
+  assertRule("place-content:revert", "");
+  assertRule("place-content:revert-layer", "");
+  assertRule("place-content:[center]", "");
+  assertRule("place-content:$alignment", "");
+  assertRule("place-content:center!", "");
+  assertRule("place-content:center@hover", "");
+  assertRule("place-content:center!@md", "");
+  assertMatched("place-content:center plc:center", ["plc:center"]);
+  assertRule("place-items:center", "");
+  assertRule("place-items:inherit", "");
+  assertRule("place-items:initial", "");
+  assertRule("place-items:unset", "");
+  assertRule("place-items:revert", "");
+  assertRule("place-items:revert-layer", "");
+  assertRule("place-items:[center]", "");
+  assertRule("place-items:$alignment", "");
+  assertRule("place-items:center!", "");
+  assertRule("place-items:center@hover", "");
+  assertRule("place-items:center!@md", "");
+  assertMatched("place-items:center pli:center", ["pli:center"]);
+  assertRule("place-self:center", "");
+  assertRule("place-self:inherit", "");
+  assertRule("place-self:initial", "");
+  assertRule("place-self:unset", "");
+  assertRule("place-self:revert", "");
+  assertRule("place-self:revert-layer", "");
+  assertRule("place-self:[center]", "");
+  assertRule("place-self:$alignment", "");
+  assertRule("place-self:center!", "");
+  assertRule("place-self:center@hover", "");
+  assertRule("place-self:center!@md", "");
+  assertMatched("place-self:center pls:center", ["pls:center"]);
 });

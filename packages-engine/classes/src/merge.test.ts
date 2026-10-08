@@ -518,3 +518,38 @@ describe("class-value input", () => {
     expect(fallbackReads).toEqual(0);
   });
 });
+
+describe("alignment shorthands", () => {
+  const groups = [
+    { place: "plc", align: "alc", justify: "juc" },
+    { place: "pli", align: "ali", justify: "jui" },
+    { place: "pls", align: "als", justify: "jus" },
+  ];
+
+  for (const { place, align, justify } of groups) {
+    it(`${place} covers ${align} and ${justify} but not the reverse`, () => {
+      expect(cn(`${align}:center`, `${align}:start`)).toBe(`${align}:start`);
+      expect(cn(`${place}:center`, `${align}:start`)).toBe(`${place}:center ${align}:start`);
+      expect(cn(`${place}:center`, `${justify}:start`)).toBe(`${place}:center ${justify}:start`);
+      expect(cn(`${align}:start`, `${place}:center`)).toBe(`${place}:center`);
+      expect(cn(`${justify}:start`, `${place}:center`)).toBe(`${place}:center`);
+      expect(cn(`${align}:start`, `${justify}:end`)).toBe(`${align}:start ${justify}:end`);
+    });
+
+    it(`${place} keeps importance and condition domains`, () => {
+      expect(cn(`${place}:center!`, `${align}:start`)).toBe(`${place}:center!`);
+      expect(cn(`${align}:start!`, `${place}:center`)).toBe(`${align}:start! ${place}:center`);
+      expect(cn(`${place}:center@hover`, `${align}:start`)).toBe(`${place}:center@hover ${align}:start`);
+      expect(cn(`${place}:center@hover`, `${align}:start@hover`)).toBe(`${place}:center@hover ${align}:start@hover`);
+      expect(cn(`${align}:start@hover`, `${place}:center@hover`)).toBe(`${place}:center@hover`);
+      expect(cn(`${align}:start@md`, `${place}:center@hover`)).toBe(`${align}:start@md ${place}:center@hover`);
+    });
+  }
+
+  it("treats removed full prefixes as unknown declarations", () => {
+    expect(cn("align-items:center", "align-items:start")).toBe("align-items:start");
+    expect(cn("align-items:center", "ali:start")).toBe("align-items:center ali:start");
+    expect(cn("place-items:center", "ali:start")).toBe("place-items:center ali:start");
+    expect(cn("ali:start", "place-items:center")).toBe("ali:start place-items:center");
+  });
+});
