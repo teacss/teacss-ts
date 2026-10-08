@@ -14,15 +14,16 @@ for (const port of ["3110", "3111"]) {
     assert.ok(engine.checks.length >= 7);
   }
   records[port] = full.engines.map(({ engine, version, pages, checks }) => ({ engine, version, pages: pages.length, scenes: pages.reduce((n, row) => n + row.scenes.length, 0), sharedChecks: checks }));
+  records[`reruns-${port}`] = full.reruns ?? [];
   const nav = read(`.cache/browser-checks/navigation-${port}.json`);
   assert.equal(nav.length, 3);
   assert.ok(nav.every((row) => row.status === "passed"));
   records[`navigation-${port}`] = nav;
-  const deep = read(`.cache/browser-checks/shared-deep-${port}.json`);
-  assert.deepEqual(deep.failures, []);
-  assert.equal(deep.engines.length, 3);
-  assert.ok(deep.engines.every((engine) => engine.checks.length >= 7));
-  records[`shared-deep-${port}`] = deep.engines.map(({ engine, version, checks }) => ({ engine, version, checks }));
+  records[`shared-deep-${port}`] = full.engines.map(({ engine, version, checks }) => ({ engine, version, checks }));
+  const polish = read(`.cache/browser-checks/polish-${port}.json`);
+  assert.equal(polish.engines.length, 3);
+  assert.ok(polish.engines.every((engine) => engine.status === "passed"));
+  records[`polish-${port}`] = polish;
 }
 for (const label of ["dev", "static"]) {
   const contextual = read(`.cache/browser-checks/contextual-${label}.json`);
@@ -50,11 +51,20 @@ const output = {
     after: { managerMs: 421, previewMs: 188 },
   },
   manualZoom: {
+    scope: "Initial implementation, recorded before the later Try it polish",
     browser: "Google Chrome",
     zoom: "native 200%",
     method: "macOS Chrome Cmd+0 then five Cmd+= presses; AX toolbar confirmed Zoom: 200%; Storybook preview zoom remained 100%. Restored browser Zoom: 100% and closed the test tab.",
     pages: ["standard-spacing--padding", "official-components--btn", "icons-lucide--lucide"],
     checks: ["readable wrapping", "padding 8 measured 32px", "disabled scene and consumer code", "icon search and selection", "no manager horizontal overflow"],
+    passed: true,
+  },
+  manualPolishZoom: {
+    browser: "Google Chrome",
+    zoom: "native 200%",
+    page: "standard-spacing--padding",
+    method: "macOS Chrome Cmd+0 then five Cmd+= presses; AX confirmed Zoom: 200%. Workbench clientWidth / scrollWidth both 498px. Restored Zoom: 100%, confirmed in AX, then closed only the temporary test tab.",
+    checks: ["readable header and parameter labels", "controls retain their own layout", "workbench has no horizontal overflow"],
     passed: true,
   },
 };

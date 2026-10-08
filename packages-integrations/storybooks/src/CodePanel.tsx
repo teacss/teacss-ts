@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactElement, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactElement, type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { TOKEN_CLASS, tokenize } from "./highlight";
 
 export interface CodePanelProps {
@@ -6,6 +6,11 @@ export interface CodePanelProps {
   code: string;
   /** Start expanded when the snippet is the documentation itself. */
   defaultOpen?: boolean;
+  /** Learning examples use a single toolbar and an always-open listing. */
+  toolbar?: ReactNode;
+  presentation?: "default" | "learning";
+  listingId?: string;
+  labelledBy?: string;
 }
 
 // A border-only hover keeps the control distinct from the panel in both themes.
@@ -65,11 +70,12 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactElement {
+export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "default", listingId, labelledBy }: CodePanelProps): ReactElement {
   const [open, setOpen] = useState(defaultOpen);
   const [copied, setCopied] = useState<"copied" | "failed" | null>(null);
   const [full, setFull] = useState(0);
-  const listing = useId();
+  const generatedId = useId();
+  const listing = listingId ?? generatedId;
   const body = useRef<HTMLElement>(null);
   const settle = useRef<number>(undefined);
   const copyRequest = useRef(0);
@@ -78,7 +84,8 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
 
   const lines = code.split("\n");
   const fits = fitsTeaser(code);
-  const shown = fits || open;
+  const learning = presentation === "learning";
+  const shown = learning || fits || open;
 
   // Animate to content height instead of spending the transition on empty space.
   useLayoutEffect(() => {
@@ -110,8 +117,9 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
   }, [code]);
 
   return (
-    <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark">
+    <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark" data-code-presentation={presentation}>
       <div className="d:flex flex-wrap:wrap align-items:center justify-content:end gap:2 p-t:2 p-x:2">
+        {toolbar}
         {copied === "failed" && <span className="font-size:1x line-height:[1.45] text-color:neutral-900">Select the code to copy it manually.</span>}
         <button
           className={`min-w:[4.5rem] ${CONTROL}`}
@@ -140,12 +148,14 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
       <div className="pos:relative min-w:0">
         <section
           aria-label="Code listing"
+          aria-labelledby={labelledBy}
+          role={learning ? "tabpanel" : undefined}
           className={`${LISTING} ${fits ? "" : shown ? "overflow-y:auto max-h:$listing-open" : `overflow-y:hidden ${TEASER}`}`}
           id={listing}
           // Keep clipped lines out of the accessibility tree and tab order.
           inert={!shown}
           ref={body}
-          style={{ "--listing-open": `min(30rem, ${full}px)` } as CSSProperties}
+          style={{ "--listing-open": `min(${learning ? "20rem" : "30rem"}, ${full}px)` } as CSSProperties}
           // Keep horizontal scrolling keyboard-accessible across browsers.
           tabIndex={shown ? 0 : undefined}
         >
@@ -168,7 +178,7 @@ export function CodePanel({ code, defaultOpen = false }: CodePanelProps): ReactE
           </pre>
         </section>
 
-        {!fits && (
+        {!fits && !learning && (
           <>
             <span aria-hidden="true" className={`pos:absolute i:0 pointer-events:none transition-property:[opacity] transition-duration:200 transition-timing:ease-in-out ${VEIL} ${open ? "opacity:0" : "opacity:100"}`} data-code-veil={!open} />
 

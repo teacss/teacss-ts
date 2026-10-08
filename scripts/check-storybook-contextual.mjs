@@ -177,7 +177,7 @@ for (const engine of requested) {
       equal("Real hover changes subject color", (await target().evaluate((el) => getComputedStyle(el).color)) !== base, true);
       await select("Condition state", "focus-visible");
       await page.getByRole("button", { name: "Use Tab to focus this button", exact: true }).waitFor();
-      await page.getByRole("button", { name: "Share example", exact: true }).focus();
+      await page.getByRole("combobox", { name: "Condition state", exact: true }).focus();
       await page.keyboard.press("Tab");
       equal("Real Tab produces native focus-visible", await target().evaluate((el) => el.matches(":focus-visible")), true);
       await select("Scenario", "target-hover");

@@ -1,7 +1,7 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-08T00:26:04.786Z",
-  "sourceHash": "fa77f9404b869b159e33b4331eae5262fcd533bae2cd8d9cee5a761791d074f9",
+  "time": "2026-10-08T00:54:32.332Z",
+  "sourceHash": "20070dbdf7f93c0fa6733fd20f69bf714fd04d2501e742b2d4325477d383158a",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -767,6 +767,25 @@
         ]
       }
     ],
+    "reruns-3110": [
+      {
+        "engine": "firefox",
+        "reason": "The initial development run had a resource request failure; the complete catalog and seven shared checks were rerun.",
+        "originalFailures": [
+          {
+            "engine": "firefox",
+            "id": "standard-svgs--fill-opacity",
+            "error": "standard-svgs--fill-opacity runtime errors\n+ actual - expected\n\n+ [\n+   'NetworkError when attempting to fetch resource.'\n+ ]\n- []\n"
+          }
+        ],
+        "retry": {
+          "time": "2026-10-08T00:45:55.572Z",
+          "pages": 541,
+          "checks": 7,
+          "failures": []
+        }
+      }
+    ],
     "navigation-3110": [
       {
         "engine": "chromium",
@@ -918,6 +937,63 @@
         ]
       }
     ],
+    "polish-3110": {
+      "url": "http://localhost:3110/",
+      "engines": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "status": "passed",
+          "checks": [
+            "utility and targeted computed value",
+            "keyboard code tabs and real panel",
+            "copy rejection and retry",
+            "manual link selection",
+            "reset including unchanged defaults",
+            "computed color follows globals",
+            "physical edge",
+            "logical RTL and writing mode",
+            "390/320 dark blue palette across five pages",
+            "code copy failure toolbar at 320px"
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "status": "passed",
+          "checks": [
+            "utility and targeted computed value",
+            "keyboard code tabs and real panel",
+            "copy rejection and retry",
+            "manual link selection",
+            "reset including unchanged defaults",
+            "computed color follows globals",
+            "physical edge",
+            "logical RTL and writing mode",
+            "390/320 dark blue palette across five pages",
+            "code copy failure toolbar at 320px"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "status": "passed",
+          "checks": [
+            "utility and targeted computed value",
+            "keyboard code tabs and real panel",
+            "copy rejection and retry",
+            "manual link selection",
+            "reset including unchanged defaults",
+            "computed color follows globals",
+            "physical edge",
+            "logical RTL and writing mode",
+            "390/320 dark blue palette across five pages",
+            "code copy failure toolbar at 320px"
+          ]
+        }
+      ]
+    },
+    "reruns-3111": [],
     "navigation-3111": [
       {
         "engine": "chromium",
@@ -1069,10 +1145,66 @@
         ]
       }
     ],
+    "polish-3111": {
+      "url": "http://localhost:3111/",
+      "engines": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "status": "passed",
+          "checks": [
+            "utility and targeted computed value",
+            "keyboard code tabs and real panel",
+            "copy rejection and retry",
+            "manual link selection",
+            "reset including unchanged defaults",
+            "computed color follows globals",
+            "physical edge",
+            "logical RTL and writing mode",
+            "390/320 dark blue palette across five pages",
+            "code copy failure toolbar at 320px"
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "status": "passed",
+          "checks": [
+            "utility and targeted computed value",
+            "keyboard code tabs and real panel",
+            "copy rejection and retry",
+            "manual link selection",
+            "reset including unchanged defaults",
+            "computed color follows globals",
+            "physical edge",
+            "logical RTL and writing mode",
+            "390/320 dark blue palette across five pages",
+            "code copy failure toolbar at 320px"
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "status": "passed",
+          "checks": [
+            "utility and targeted computed value",
+            "keyboard code tabs and real panel",
+            "copy rejection and retry",
+            "manual link selection",
+            "reset including unchanged defaults",
+            "computed color follows globals",
+            "physical edge",
+            "logical RTL and writing mode",
+            "390/320 dark blue palette across five pages",
+            "code copy failure toolbar at 320px"
+          ]
+        }
+      ]
+    },
     "contextual-dev": {
       "url": "http://localhost:3110/",
-      "commit": "2be12ba3e379cc083e6aa02bf1dce4922e42c1a5",
-      "time": "2026-10-08T00:10:39.976Z",
+      "commit": "81edeb94acc1cec8e3f3e4694bfd1914d7835c0e",
+      "time": "2026-10-08T00:41:49.381Z",
       "engines": [
         {
           "engine": "chromium",
@@ -2162,14 +2294,14 @@
                   "pageScroll": 1280
                 },
                 {
-                  "box": 246,
+                  "box": 238,
                   "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
                 {
                   "box": 440,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 212.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 1280,
                   "pageScroll": 1280
                 }
@@ -3817,8 +3949,8 @@
                   "pageScroll": 1280
                 },
                 {
-                  "box": 246,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 212.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "box": 238,
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -5460,8 +5592,8 @@
                   "pageScroll": 1280
                 },
                 {
-                  "box": 246,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "box": 238,
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -6033,7 +6165,7 @@
     },
     "sections-dev": {
       "url": "http://localhost:3110/",
-      "time": "2026-10-08T00:05:59.282Z",
+      "time": "2026-10-08T00:39:15.023Z",
       "passed": true,
       "engines": [
         {
@@ -6112,27 +6244,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 431
+              "ms": 706
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 455
+              "ms": 786
             },
             {
               "collection": "brands",
               "phase": "first-page-and-rule",
-              "ms": 163
+              "ms": 1186
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 168
+              "ms": 274
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 207
+              "ms": 374
             }
           ]
         },
@@ -6212,27 +6344,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 604
+              "ms": 2249
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 639
+              "ms": 2397
             },
             {
               "collection": "brands",
               "phase": "first-page-and-rule",
-              "ms": 251
+              "ms": 1156
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 369
+              "ms": 1415
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 365
+              "ms": 1472
             }
           ]
         },
@@ -6312,27 +6444,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 633
+              "ms": 1025
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 746
+              "ms": 997
             },
             {
               "collection": "brands",
               "phase": "first-page-and-rule",
-              "ms": 217
+              "ms": 379
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 273
+              "ms": 506
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 298
+              "ms": 581
             }
           ]
         }
@@ -6341,8 +6473,8 @@
     },
     "contextual-static": {
       "url": "http://localhost:3111/",
-      "commit": "2be12ba3e379cc083e6aa02bf1dce4922e42c1a5",
-      "time": "2026-10-08T00:10:19.799Z",
+      "commit": "81edeb94acc1cec8e3f3e4694bfd1914d7835c0e",
+      "time": "2026-10-08T00:42:12.014Z",
       "engines": [
         {
           "engine": "chromium",
@@ -7432,14 +7564,14 @@
                   "pageScroll": 1280
                 },
                 {
-                  "box": 246,
+                  "box": 238,
                   "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
                 {
                   "box": 440,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 1280,
                   "pageScroll": 1280
                 }
@@ -9087,8 +9219,8 @@
                   "pageScroll": 1280
                 },
                 {
-                  "box": 246,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 212.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "box": 238,
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -10425,8 +10557,8 @@
                   "background": "oklch(0.991 0 0)",
                   "neutralColor": "oklch(99.1% 0 0)",
                   "outerNeutralColor": "oklch(99.1% 0 0)",
-                  "theme": null,
-                  "neutral": null
+                  "theme": "light",
+                  "neutral": "gray"
                 },
                 {
                   "language": "en",
@@ -10730,14 +10862,14 @@
                   "pageScroll": 1280
                 },
                 {
-                  "box": 246,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "box": 238,
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 204.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
                 {
                   "box": 440,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 212.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 1280,
                   "pageScroll": 1280
                 }
@@ -11303,7 +11435,7 @@
     },
     "sections-static": {
       "url": "http://localhost:3111/",
-      "time": "2026-10-08T00:06:05.418Z",
+      "time": "2026-10-08T00:40:29.376Z",
       "passed": true,
       "engines": [
         {
@@ -11382,27 +11514,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 318
+              "ms": 360
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 342
+              "ms": 382
             },
             {
               "collection": "brands",
               "phase": "first-page-and-rule",
-              "ms": 166
+              "ms": 197
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 144
+              "ms": 170
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 146
+              "ms": 156
             }
           ]
         },
@@ -11482,27 +11614,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 407
+              "ms": 493
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 563
+              "ms": 522
             },
             {
               "collection": "brands",
               "phase": "first-page-and-rule",
-              "ms": 243
+              "ms": 226
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 314
+              "ms": 276
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 243
+              "ms": 259
             }
           ]
         },
@@ -11582,27 +11714,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 667
+              "ms": 817
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 788
+              "ms": 899
             },
             {
               "collection": "brands",
               "phase": "first-page-and-rule",
-              "ms": 230
+              "ms": 310
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 291
+              "ms": 352
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 279
+              "ms": 407
             }
           ]
         }
@@ -11619,7 +11751,7 @@
       "value": {
         "padding": "32px",
         "offset": 0,
-        "right": 1080
+        "right": 1056
       }
     },
     {
@@ -11629,8 +11761,8 @@
       "status": "passed",
       "value": {
         "padding": "0px",
-        "offset": 265.59375,
-        "right": 265.609375
+        "offset": 260.796875,
+        "right": 260.8125
       }
     },
     {
@@ -11641,7 +11773,7 @@
       "value": {
         "padding": "32px",
         "offset": 0,
-        "right": 1080
+        "right": 1056
       }
     },
     {
@@ -11651,8 +11783,8 @@
       "status": "passed",
       "value": {
         "padding": "0px",
-        "offset": 265.6000061035156,
-        "right": 265.6000061035156
+        "offset": 260.79998779296875,
+        "right": 260.79998779296875
       }
     },
     {
@@ -11663,7 +11795,7 @@
       "value": {
         "padding": "32px",
         "offset": 0,
-        "right": 1080
+        "right": 1056
       }
     },
     {
@@ -11673,8 +11805,8 @@
       "status": "passed",
       "value": {
         "padding": "0px",
-        "offset": 265.59375,
-        "right": 265.609375
+        "offset": 260.796875,
+        "right": 260.8125
       }
     }
   ],
@@ -11748,6 +11880,7 @@
     }
   },
   "manualZoom": {
+    "scope": "Initial implementation, recorded before the later Try it polish",
     "browser": "Google Chrome",
     "zoom": "native 200%",
     "method": "macOS Chrome Cmd+0 then five Cmd+= presses; AX toolbar confirmed Zoom: 200%; Storybook preview zoom remained 100%. Restored browser Zoom: 100% and closed the test tab.",
@@ -11762,6 +11895,18 @@
       "disabled scene and consumer code",
       "icon search and selection",
       "no manager horizontal overflow"
+    ],
+    "passed": true
+  },
+  "manualPolishZoom": {
+    "browser": "Google Chrome",
+    "zoom": "native 200%",
+    "page": "standard-spacing--padding",
+    "method": "macOS Chrome Cmd+0 then five Cmd+= presses; AX confirmed Zoom: 200%. Workbench clientWidth / scrollWidth both 498px. Restored Zoom: 100%, confirmed in AX, then closed only the temporary test tab.",
+    "checks": [
+      "readable header and parameter labels",
+      "controls retain their own layout",
+      "workbench has no horizontal overflow"
     ],
     "passed": true
   }

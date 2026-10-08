@@ -170,6 +170,12 @@ bun run typecheck
 Finally run `bun run docs:start` and inspect the affected page on port 3000.
 The command exits if the port is already occupied.
 
+The shared activity uses `.storybook/learning.css` for private presentation. Keep
+parameters separate from header actions, show the active utility next to its preview,
+and limit computed readouts to the demonstrated properties when a scene specifies them.
+Code tabs own one actual labelled panel and support arrow / Home / End keys; the
+copy toolbar and wrapped listing remain available without a second hide control.
+
 ### In-page integration gate
 
 After `docs:build`, serve the fresh `storybook-static/` directory and run:
@@ -178,13 +184,16 @@ After `docs:build`, serve the fresh `storybook-static/` directory and run:
 bun run check:storybook-browser http://localhost:3000/
 bun run scripts/check-storybook-contextual.mjs http://localhost:3000/ static chromium,firefox,webkit
 node scripts/check-storybook-sections.mjs http://localhost:3000/ .cache/browser-checks/sections-static.json
+node scripts/check-storybook-polish.mjs http://localhost:3000/
 bun scripts/check-storybook-spacing-consumers.mjs
 ```
 
 Also run against a fresh `docs:start` development server. The first command checks
 all 541 existing leaves, declared scenes, manager Controls/Code and shared behavior
 in Chromium, Firefox and WebKit. Reports are written to `.cache/browser-checks/`.
-Missing engines or servers fail; browsers are never silently skipped. Run builds
+Missing engines or servers fail; browsers are never silently skipped. An explicit
+`--engines=firefox` (or comma-separated subset) writes a separate report for a full
+engine rerun; retain the original failure when combining acceptance evidence. Run builds
 before the development checks to avoid HMR resetting URL-restored test state.
 Measure before/after performance with `check-storybook-performance.mjs`, passing
 both URLs; inspect real 200% browser zoom separately. See the

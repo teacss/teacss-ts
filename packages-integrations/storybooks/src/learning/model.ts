@@ -13,6 +13,7 @@ export type LearningScene = {
   baseline?: (args: LearningArgs, definition?: LearningDefinition) => ReactNode;
   tokens: (args: LearningArgs) => readonly string[];
   code?: (args: LearningArgs) => string;
+  properties?: (args: LearningArgs) => readonly string[];
 };
 export type LearningDefinition = {
   id: string;
@@ -53,7 +54,7 @@ function consumerNode(node: ReactNode): ReactNode {
 export function learningCode(definition: LearningDefinition, input: Record<string, unknown>) {
   const args = normalizeLearningArgs(definition, input);
   const scene = definition.scenes[String(args.scene)];
-  return scene.code?.(args) ?? specimenCode(consumerNode(scene.render(args, definition))) ?? "";
+  return scene.code?.(args) ?? specimenCode(consumerNode(scene.render(args, definition)), { wrapAttributes: true }) ?? "";
 }
 
 export function learningCss(definition: LearningDefinition, input: Record<string, unknown>) {

@@ -34,7 +34,12 @@ async function poll(fn, predicate, label) {
 const report = { commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), dirty: true, url: base.href, time: new Date().toISOString(), navigation: index.entries ? Object.keys(index.entries).length : 0, engines: [], failures: [] };
 mkdirSync(".cache/browser-checks", { recursive: true });
 const started = Date.now();
-for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
+const browserTypes = { chromium, firefox, webkit };
+const engineOption = process.argv.find((value) => value.startsWith("--engines="));
+const requestedEngines = engineOption ? engineOption.slice("--engines=".length).split(",") : Object.keys(browserTypes);
+for (const engine of requestedEngines) assert.ok(browserTypes[engine], `Unknown browser ${engine}`);
+for (const engine of requestedEngines) {
+  const type = browserTypes[engine];
   const browser = await type.launch();
   const result = { engine, version: browser.version(), pages: [], checks: [], timings: [] };
   report.engines.push(result);
@@ -256,7 +261,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
   console.log(`${engine}: ${result.pages.length} leaves, ${result.checks.length} deep checks; cumulative failures ${report.failures.length}`);
 }
 report.milliseconds = Date.now() - started;
-const path = `.cache/browser-checks/${process.argv.includes("--deep-only") ? "shared-deep" : "storybook"}-${base.port || "default"}.json`;
+const path = `.cache/browser-checks/${process.argv.includes("--deep-only") ? "shared-deep" : "storybook"}-${base.port || "default"}${engineOption ? `-${requestedEngines.join("-")}` : ""}.json`;
 writeFileSync(path, JSON.stringify(report, null, 2) + "\n");
 console.log(`Storybook evidence: ${path}`);
 if (report.failures.length) {

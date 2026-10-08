@@ -105,7 +105,7 @@ function attribute(name: string, value: unknown): string | null {
   }
 }
 
-function render(node: ReactNode, depth: number, preserveLayout = false): string[] {
+function render(node: ReactNode, depth: number, preserveLayout = false, wrapAttributes = false): string[] {
   const pad = "  ".repeat(depth);
 
   if (node === null || node === undefined || typeof node === "boolean") return [];
@@ -118,17 +118,22 @@ function render(node: ReactNode, depth: number, preserveLayout = false): string[
       .map((line) => pad + line);
   }
 
-  if (Array.isArray(node)) return node.flatMap((child) => render(child as ReactNode, depth, preserveLayout));
+  if (Array.isArray(node)) return node.flatMap((child) => render(child as ReactNode, depth, preserveLayout, wrapAttributes));
 
   if (!isElement(node)) return [];
-  if (node.type === Fragment) return render(node.props.children, depth, preserveLayout);
-  if (isCanvasComponent(node.type)) return render(node.props.children, depth, preserveLayout);
-  if (!preserveLayout && isCanvas(node, depth)) return render(node.props.children, depth, preserveLayout);
+  if (node.type === Fragment) return render(node.props.children, depth, preserveLayout, wrapAttributes);
+  if (isCanvasComponent(node.type)) return render(node.props.children, depth, preserveLayout, wrapAttributes);
+  if (!preserveLayout && isCanvas(node, depth)) return render(node.props.children, depth, preserveLayout, wrapAttributes);
 
   const tag = displayName(node.type);
   const attributes = Object.entries(node.props).flatMap(([name, value]) => attribute(name, value) ?? []);
   const open = attributes.length > 0 ? `<${tag} ${attributes.join(" ")}` : `<${tag}`;
-  const inner = render(node.props.children, depth + 1, preserveLayout);
+  const inner = render(node.props.children, depth + 1, preserveLayout, wrapAttributes);
+
+  if (wrapAttributes && pad.length + open.length > INLINE_LIMIT) {
+    const opening = [`${pad}<${tag}`, ...attributes.map((value) => `${pad}  ${value}`), `${pad}${inner.length ? ">" : "/>"}`];
+    return inner.length ? [...opening, ...inner, `${pad}</${tag}>`] : opening;
+  }
 
   if (inner.length === 0) return [`${pad}${open} />`];
 
@@ -149,7 +154,7 @@ export function isBareSnippet(code: string | undefined): boolean {
 }
 
 /** The JSX for one specimen, or `undefined` when it has no serializable content. */
-export function specimenCode(node: ReactNode, { preserveLayout = false }: { preserveLayout?: boolean } = {}): string | undefined {
-  const lines = render(node, 0, preserveLayout);
+export function specimenCode(node: ReactNode, { preserveLayout = false, wrapAttributes = false }: { preserveLayout?: boolean; wrapAttributes?: boolean } = {}): string | undefined {
+  const lines = render(node, 0, preserveLayout, wrapAttributes);
   return lines.length > 0 ? lines.join("\n") : undefined;
 }

@@ -9,6 +9,7 @@ import { withLearning } from "./learning";
 import { hasStorybookManager } from "./preview-navigation";
 import "../index.css";
 import "./preview.css";
+import "./learning.css";
 
 const preview = definePreview({
   addons: [],

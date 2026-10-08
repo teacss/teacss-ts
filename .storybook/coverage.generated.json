@@ -27887,15 +27887,6 @@
             "writingMode": "horizontal-tb"
           },
           "parameters": {
-            "value": {
-              "label": "Spacing value",
-              "options": [
-                0,
-                2,
-                4,
-                8
-              ]
-            },
             "edge": {
               "label": "Logical edge",
               "options": [
@@ -27905,6 +27896,15 @@
                 "e",
                 "u",
                 "n"
+              ]
+            },
+            "value": {
+              "label": "Spacing value",
+              "options": [
+                0,
+                2,
+                4,
+                8
               ]
             },
             "direction": {
@@ -27986,15 +27986,6 @@
             "value": 4
           },
           "parameters": {
-            "value": {
-              "label": "Spacing value",
-              "options": [
-                0,
-                2,
-                4,
-                8
-              ]
-            },
             "edge": {
               "label": "Physical edge",
               "options": [
@@ -28002,6 +27993,15 @@
                 "r",
                 "b",
                 "l"
+              ]
+            },
+            "value": {
+              "label": "Spacing value",
+              "options": [
+                0,
+                2,
+                4,
+                8
               ]
             }
           },
@@ -28017,15 +28017,6 @@
             "writingMode": "horizontal-tb"
           },
           "parameters": {
-            "value": {
-              "label": "Spacing value",
-              "options": [
-                0,
-                2,
-                4,
-                8
-              ]
-            },
             "edge": {
               "label": "Logical edge",
               "options": [
@@ -28035,6 +28026,15 @@
                 "e",
                 "u",
                 "n"
+              ]
+            },
+            "value": {
+              "label": "Spacing value",
+              "options": [
+                0,
+                2,
+                4,
+                8
               ]
             },
             "direction": {

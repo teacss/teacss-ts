@@ -39,6 +39,8 @@ bun run scripts/check-storybook-contextual.mjs http://localhost:3110 dev chromiu
 bun run scripts/check-storybook-contextual.mjs http://localhost:3111 static chromium,firefox,webkit
 node scripts/check-storybook-sections.mjs http://localhost:3110 .cache/browser-checks/sections-dev.json
 node scripts/check-storybook-sections.mjs http://localhost:3111 .cache/browser-checks/sections-static.json
+node scripts/check-storybook-polish.mjs http://localhost:3110
+node scripts/check-storybook-polish.mjs http://localhost:3111
 bun run scripts/check-storybook-spacing-consumers.mjs
 node scripts/finalize-storybook-evidence.mjs
 bun run gen:storybook-coverage
@@ -85,3 +87,24 @@ CLI 的具体参数以脚本文件为准。临时完整报告在 `.cache/browser
 最终 verify 包含 11,945 个测试、37,753 次断言，0 失败；lint、类型、构建、打包与示例检查同时通过。
 共享深度检查在最终代码高度测量修复后再次通过，覆盖初次生成样式到达后的展开代码可读高度。
 本轮交付为 master 源码与 Storybook 静态产物；不执行 npm 或 Marketplace 发布。
+
+## Try it 细节完善
+
+根据 padding 页的浏览器批注，统一共享活动的控件、预览、结果与代码层级：
+Reset / Share 移至标题操作区；参数保留清晰标签和原生选择语义；预览直接显示当前类名。
+padding 使用斜纹区分间距与内容，baseline 保持相同 border-box 宽度；结果仅显示当前
+物理 / 逻辑规则相关的实测属性，s/e/u/n 映射保持原契约。
+
+代码区域合并为带 Copy 的单一工具栏，提供明确选中态、箭头 / Home / End 操作和真实
+tabpanel；长属性分行、代码软换行与局部滚动保留完整消费内容。分享失败提供可全选的
+只读链接，成功只在 Clipboard promise 完成后显示。
+
+`check-storybook-polish.mjs` 在开发 / 静态三引擎中验证当前类名、实测值、代码页签键盘
+操作、复制失败重试、Reset、逻辑边 / RTL / writing-mode，以及五个代表页在 320 / 390px
+下的深色 blue 配色布局。重复 Reset 会重新绑定测量目标；主题属性实际写入后重新测量，
+避免显示重置前或切换配色前的读数。320px 下代码复制失败的恢复提示和按钮也保持可见。
+全量页面、原有上下文 / 栏目检查与最小消费文档同步复测；最后的读数和工具栏修复由
+专用 polish 检查在开发 / 静态各三引擎复验。开发环境 Firefox 首轮发生一次资源请求
+NetworkError，完整重跑 541 页和七组共享检查通过；首次失败与重跑记录一并保留在证据中。
+本轮另以 Chrome 原生 200% 检查 padding 标题、参数及模块宽度，随后恢复 100% 并关闭测试标签。
+私有样式位于 `.storybook/learning.css`，没有新增导航叶子或 TeaCSS 公共规则。
