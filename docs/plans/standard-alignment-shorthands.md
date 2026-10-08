@@ -175,6 +175,12 @@ T7、T8 串行收尾。
 3. 合并策略：`sameAtom` 会把新键推断为 `ali` 等 atom，破坏 place 覆盖；T1 的直接断言是唯一防线。
 4. Skill 字节预算接近上限，T5 可能需要精简已有段落。
 5. 0.7.0 后续需求未定；若在本计划执行中加入，T7 升版前重新确认范围。
+6. **执行顺序调整（2026-10-08）**：T7 的升版与本地候选提前到 T6 的配套迁移之前，
+   astro / react 会话直接以 0.7.0 候选包迁移并验收，避免先接本地构建、升版后再验一次。
+   候选包来自 `bun run release --dry-run`（只打包，不登录、不上传）。
+7. **website 依赖链**：`website` 页面使用 `@teasim/aster` / `@teasim/astra` 0.3.0，其中仍是旧前缀；
+   TeaCSS 文档数据由 `scripts/teacss-standard-docs.mjs sync <teacss-ts> <storybook index>` 生成。
+   website 的 0.7.0 验收依赖 astro 会话产出的本地候选包，在其完成后进行。
 
 ## 附录 A：T0 清点结果（2026-10-08）
 
