@@ -56,8 +56,8 @@ content, important text, reserved container names and additive animation merging
 Their reports are `spacing-report.json` and `regressions-report.json` in the same directory.
 
 The same command also runs `check-official-browser.mjs`, reusing
-`fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts` and
-`background-pattern-browser.ts`. It checks 12 generated-CSS modes
+`fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,
+`background-pattern-browser.ts` and `geometry-browser.ts`. It checks 12 generated-CSS modes
 per fixture, real Tab/pointer focus, forced-color outlines, important overrides,
 writing modes, font/scaling changes, native placement and explicit portal/viewport
 ownership. Tabs cover bounded strips, focus scrolling, LTR/RTL and the 767/768px
@@ -68,6 +68,12 @@ Background patterns additionally compare all twelve images against independent
 CSS pixels, including DPR 2, and check optional paints, invalid values,
 1023→1024→1023px recovery, separate size/image overrides, selection and native
 Tab/pointer input. Reports record unsupported forced-color capabilities explicitly.
+Geometry screenshots each chevron direction, an open-rotated chevron and LTR/RTL
+breadcrumb separators at `--scaling:6`, requiring painted ink bounds within 1px
+of their square's centre. Popover placement opens all twelve modifiers in LTR,
+document RTL and popover-only RTL (an LTR root, which only `self-` keywords follow),
+in layered and unlayered output, at 1280×900 with a transform-free anchor and a
+shortened panel, then checks the side, the 8px gap and flush start/end edges.
 
 Storybook's four roots default to expanded via `collapsedRoots: []`; only roots
 are expanded. Follow the [gallery verification](storybook-gallery.md#official-pattern-comparisons-and-navigation)

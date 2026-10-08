@@ -51,6 +51,89 @@ async function keyboardTo(page, id) {
 }
 const state = (page, id) => page.evaluate((id) => window.focusState(id), id);
 
+// Painted ink bounds of one rotated mark, relative to its square's centre.
+async function checkMarkGeometry(page, fixture, result, check) {
+  for (const route of fixture.routes) {
+    context = `${result.name} geometry ${route}`;
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(new URL(route, fixture.url).href);
+    for (const id of fixture.specimens) {
+      const png = (await page.locator(`[data-geometry="${id}"]`).screenshot()).toString("base64");
+      const offset = await page.evaluate(async (png) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        context.drawImage(image, 0, 0);
+        const { data } = context.getImageData(0, 0, image.width, image.height);
+        let [left, top, right, bottom] = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, Number.NEGATIVE_INFINITY];
+        for (let y = 0; y < image.height; y++) {
+          for (let x = 0; x < image.width; x++) {
+            const i = (y * image.width + x) * 4;
+            if ((data[i] + data[i + 1] + data[i + 2]) / 3 > 128) continue;
+            left = Math.min(left, x);
+            top = Math.min(top, y);
+            right = Math.max(right, x + 1);
+            bottom = Math.max(bottom, y + 1);
+          }
+        }
+        return { dx: (left + right) / 2 - image.width / 2, dy: (top + bottom) / 2 - image.height / 2, ink: right > left, width: image.width };
+      }, png);
+      check(`${id}: painted mark centred`, offset.ink && Math.abs(offset.dx) <= 1 && Math.abs(offset.dy) <= 1, offset);
+    }
+    result.routes.push(`geometry ${route}`);
+  }
+}
+
+// Placement side, gap and flush edge of every popover modifier in LTR and RTL.
+async function checkPopoverPlacement(page, fixture, result, check) {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // `local-rtl` keeps an LTR document and sets dir only on the popover: its
+  // containing block (the root) is then LTR, which only `self-` keywords follow.
+  for (const mode of ["layers=0&minify=0", "layers=1&minify=1"]) {
+    for (const placement of fixture.placements) {
+      for (const direction of ["ltr", "rtl", "local-rtl"]) {
+        context = `${result.name} popover placement ${mode} ${placement} ${direction}`;
+        await page.goto(new URL(`?preflight=true&${mode}&placement=${placement}&dir=${direction === "rtl" ? "rtl" : "ltr"}`, fixture.url).href);
+        if (direction === "local-rtl") await page.evaluate(() => document.getElementById("panel").setAttribute("dir", "rtl"));
+        // These pages are collision fixtures: shorten the panel so every side fits,
+        // and place the anchor without a transform, which engines treat differently.
+        await page.addStyleTag({ content: "#trigger{transform:none!important;top:400px!important;left:600px!important}#panel p{display:none}" });
+        await page.locator("#trigger").click();
+        await page.waitForFunction(() => document.getElementById("panel").matches(":popover-open"));
+        const { trigger, panel } = await page.evaluate(() => {
+          const box = (id) => {
+            const { left, right, top, bottom } = document.getElementById(id).getBoundingClientRect();
+            return { left, right, top, bottom };
+          };
+          return { trigger: box("trigger"), panel: box("panel") };
+        });
+        const rtl = direction !== "ltr";
+        const inlineStart = (rect) => (rtl ? rect.right : rect.left);
+        const inlineEnd = (rect) => (rtl ? rect.left : rect.right);
+        const toward = rtl ? -1 : 1;
+        const near = (a, b) => Math.abs(a - b) <= 1.5;
+        const [side, align] = placement.split(/-(?=(?:inline|block)-)/u).length === 2 ? [placement.replace(/-(?:inline|block)-(?:start|end)$/u, ""), placement.match(/(?:inline|block)-(?:start|end)$/u)[0]] : [placement, undefined];
+        const facts = { trigger, panel };
+        if (side === "block-start") check("above the anchor with the 8px gap", near(panel.bottom, trigger.top - 8), facts);
+        if (side === "block-end") check("below the anchor with the 8px gap", near(panel.top, trigger.bottom + 8), facts);
+        if (side === "inline-end") check("on the inline-end side with the 8px gap", near(inlineStart(panel), inlineEnd(trigger) + 8 * toward), facts);
+        if (side === "inline-start") check("on the inline-start side with the 8px gap", near(inlineEnd(panel), inlineStart(trigger) - 8 * toward), facts);
+        if (!align && side.startsWith("block")) check("centred on the anchor", near((panel.left + panel.right) / 2, (trigger.left + trigger.right) / 2), facts);
+        if (!align && side.startsWith("inline")) check("centred on the anchor", near((panel.top + panel.bottom) / 2, (trigger.top + trigger.bottom) / 2), facts);
+        if (align === "inline-start") check("flush with the anchor's inline-start edge", near(inlineStart(panel), inlineStart(trigger)), facts);
+        if (align === "inline-end") check("flush with the anchor's inline-end edge", near(inlineEnd(panel), inlineEnd(trigger)), facts);
+        if (align === "block-start") check("flush with the anchor's top edge", near(panel.top, trigger.top), facts);
+        if (align === "block-end") check("flush with the anchor's bottom edge", near(panel.bottom, trigger.bottom), facts);
+      }
+    }
+  }
+  result.routes.push("popover placement");
+}
+
 async function checkPatternPixels(page, fixture, result, check, label) {
   for (const name of fixture.patterns) {
     const actual = await page.locator(`[data-pattern="${name}"]`).screenshot();
@@ -236,6 +319,7 @@ try {
   const popover = await fixture("popover");
   const tabs = await fixture("tabs");
   const backgroundPatterns = await fixture("background-pattern");
+  const geometry = await fixture("geometry");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
     const browser = await engine.launch({ headless: true });
@@ -526,6 +610,8 @@ try {
         result.routes.push(`tabs ${route}`);
       }
       await checkBackgroundPatterns(browser, page, backgroundPatterns, result, check);
+      await checkMarkGeometry(page, geometry, result, check);
+      await checkPopoverPlacement(page, popover, result, check);
       check("no fixture page errors", errors.length === 0, errors);
       console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed; forced colors: ${result.forcedColors}`);
     } finally {

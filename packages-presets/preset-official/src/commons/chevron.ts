@@ -15,6 +15,9 @@ const chevronBase = [
   "border-r-width:2@::after",
   "border-b-width:2@::after",
   "border-color:current@::after",
+  // The V sits (s - b) / (2√2) toward its point; `transform` composes after
+  // `rotate`, so this local-frame shift recentres every direction and rotation.
+  "transform:[translate(calc((2px_-_var(--spacing)_*_2)_/_4),calc((2px_-_var(--spacing)_*_2)_/_4))]@::after",
 ];
 
 export const chevronShortcuts: CustomShortcut[] = [

@@ -190,8 +190,11 @@ and forced-colors mode. These classes do not suppress native focus.
 
 `focus-shadow` and `focus-shadow-flat` are independent opt-in modes for the
 actual focused element: a fixed 2px shadow ring with a 1px or 0px gap, only on
-`:focus-visible`. They compose with elevation and restore a solid system
-`Highlight` outline in forced colors. Select one mode; `cn` retains both names.
+`:focus-visible`. `focus-shadow-within` draws the 1px-gap ring on a wrapper whenever
+focus is anywhere inside it, for example a field shell around its input. It also
+follows pointer focus, and the inner control keeps its own native outline unless
+you remove it. They compose with elevation and restore a solid system
+`Highlight` outline in forced colors. Select one mode; `cn` retains all three names.
 Keep existing components' native focus owner unless explicitly replacing it.
 The ring defaults to `currentColor`; the gap defaults to **white**. Set matching
 surface color on the same element for spaced rings, especially on dark surfaces.
@@ -200,6 +203,7 @@ Geometry does not scale with `--spacing`; clipping remains consumer-owned.
 ```html
 <button class="btn focus-shadow shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100">Save</button>
 <input aria-label="Search" class="field-base focus-shadow-flat shadow-outline-color:focused-900">
+<label class="focus-shadow-within shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100">Search <input class="outline-style:none" type="search"></label>
 ```
 
 Standard geometry utilities override normal and forced-colors declarations
@@ -207,7 +211,9 @@ separately; choose matching overrides for both when changing ring dimensions.
 
 `collapse-marker-reset` removes summary markers without adding spacing.
 `collapse-chevron` adds a CSS chevron to the summary, reading only its direct
-`details[open]` owner. `collapse-motion` belongs on native `details`: it animates
+`details[open]` owner. Every `chevron-*` shifts its rotated mark in its own frame so
+the visible V stays centred in all four directions and through the open rotation;
+the shift scales with `--spacing`. Overriding `transform` on `::after` removes it. `collapse-motion` belongs on native `details`: it animates
 `::details-content` only with height-interpolation support and no reduced-motion
 preference. Keep bodies in ordinary native flow. Do not combine it with the
 grid-based `collapse` or the immediate `collapse-folds` hiding contract.
@@ -319,6 +325,7 @@ Match the `.avatar-group` condition when overriding the modifier's child rules.
 
 `breadcrumb-item` draws a separator only when a later non-`[hidden]` sibling
 item exists. The final visible item has no trailing separator in LTR or RTL.
+The rotated separator is shifted to its visual centre, mirrored in RTL.
 
 ### Toolbar structure
 
@@ -368,6 +375,10 @@ Use native dialog state; setting opacity does not make closed content inert.
 `sheet sheet--safe-area` opts into physical four-edge `max(2rem, env(...))`
 padding. It preserves logical placement and requires the base on the same element.
 Override its padding with matching `.sheet` specificity if needed.
+`sheet--top`, `sheet--right`, `sheet--bottom` and `sheet--left` place a sheet on a
+fixed viewport edge with the same size, border and motion as the logical sides in
+LTR horizontal text, but never mirror with direction. Use the logical sides for
+text-flow placement.
 
 ```txt
 block             card
@@ -390,6 +401,12 @@ belong to atomic utilities; they are not abbreviations for component names.
 Popover placement modifiers try the requested side, its axis flip, then
 `span-all` when neither side fits. The final fallback uses the full anchor grid
 while preserving viewport caps and scrolling; it may overlap the trigger.
+Placements resolve with `self-` keywords against the popover's own direction, so
+start and end follow RTL even though a top-layer popover's containing block is the
+root. Each modifier keeps the 2-step gap on its placement axis and sets the cross
+axis margin to 0, so `*-start`/`*-end` placements align flush with the anchor edge.
+These margins match `.popover-content` specificity, above the base and the UA
+popover margin; override them the same way, for example `m-block:4@[.popover-content&]`.
 
 `modal` bounds its grid column and wraps long text. Padding is `p:4` below sm,
 `p:8` from sm; the sticky footer follows the same spacing scale for padding,
@@ -845,7 +862,7 @@ or direction changes remain consumer-owned.
 Commons:
 
 ```txt
-accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset focus-shadow focus-shadow-flat
+accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset focus-shadow focus-shadow-flat focus-shadow-within
 background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-pattern-crosshatch-art bg-pattern-diagonal-stripes bg-pattern-dense-hatch bg-pattern-diagonal bg-pattern-dot-grid bg-pattern-fine-grain bg-pattern-graph-paper bg-pattern-line-grid bg-pattern-sparse-grain bg-pattern-reverse-diagonal
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
@@ -917,7 +934,7 @@ radio         radio
 range         range range--vertical
 rating        rating
 select        select select--customizable
-sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start
+sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start sheet--top sheet--right sheet--bottom sheet--left
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
 stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-description stat-figure stat-actions
 status        status

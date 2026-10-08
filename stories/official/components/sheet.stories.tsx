@@ -7,7 +7,7 @@ import learningRules from "../rules.generated/components-sheet.json";
 const SURFACE = "border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 shadow:$shadow-xl bg-color:neutral-950/32@::backdrop backdrop-filter:[blur(4px)]@::backdrop";
 const ACTION = "btn white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-y:2 max-w:100% overflow-wrap:anywhere";
 
-function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start"; safeArea?: boolean }) {
+function SheetDemo({ label, side, safeArea = false }: { label: string; side: "sheet--block-start" | "sheet--inline-end" | "sheet--block-end" | "sheet--inline-start" | "sheet--top" | "sheet--right" | "sheet--bottom" | "sheet--left"; safeArea?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = `sheet-${side}${safeArea ? "-safe" : ""}-title`;
@@ -75,12 +75,18 @@ const rows = [
     { caption: "sheet · sheet--block-end", node: <SheetDemo label="block end" side="sheet--block-end" /> },
     { caption: "sheet · sheet--inline-start", node: <SheetDemo label="inline start" side="sheet--inline-start" /> },
   ]),
+  specimenRow("physical side", [
+    { caption: "sheet · sheet--top — Fixed viewport edge; never mirrors with direction.", node: <SheetDemo label="top" side="sheet--top" /> },
+    { caption: "sheet · sheet--right", node: <SheetDemo label="right" side="sheet--right" /> },
+    { caption: "sheet · sheet--bottom", node: <SheetDemo label="bottom" side="sheet--bottom" /> },
+    { caption: "sheet · sheet--left", node: <SheetDemo label="left" side="sheet--left" /> },
+  ]),
   specimenRow("safe area", [{ caption: "sheet · sheet--inline-end · sheet--safe-area — RTL placement with physical device-safe padding on all four edges, minimum 2rem.", node: <SheetDemo label="safe area" side="sheet--inline-end" safeArea /> }]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--sheet", rows, [null, null, null, null, null, null], learningRules, "sheet"),
+  ...officialStory("official-components--sheet", rows, [null, null, null, null, null, null, null, null, null, null], learningRules, "sheet"),
 });
 
 export const Sheet = meta.story({ name: "sheet" });

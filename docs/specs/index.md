@@ -35,6 +35,12 @@ owner for shared presentation / Storybook configuration while the Standard and
 other-section branches run in parallel. Sample pages passing is not full rollout
 completion; the v03.5 manifest must account for every existing leaf.
 
+## 0.6.9 — implemented, release pending
+
+| Spec | Status |
+| --- | --- |
+| [Official geometry fixes and structure families](v04.1-official-geometry-and-structure.md) | Implemented; generation tests and three-engine painted-geometry and placement checks pass. |
+
 ## 0.6.8 — completed
 
 | Spec | Status |

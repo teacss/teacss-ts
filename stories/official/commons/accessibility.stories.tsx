@@ -57,6 +57,15 @@ const rows = [
         </button>
       ),
     },
+    {
+      caption: "focus-shadow-within — The same ring on a wrapper whenever focus is anywhere inside it, such as a field shell around its input.",
+      node: (
+        <label className={`focus-shadow-within d:flex gap:2 align-items:center rd:4x border-width:1 border-color:neutral-500 shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100 bg-color:neutral-100 p-x:3 p-y:1`}>
+          <span>Search</span>
+          <input className="min-w:0 flex:1 border-width:0 bg-color:transparent outline-style:none" type="search" />
+        </label>
+      ),
+    },
   ]),
   specimenRow("focus-proxy", [
     {
@@ -87,7 +96,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--accessibility", rows, ["focus-ring", "focus-ring-focus-ring-flat", "focus-ring-focus-ring-inset", "focus-ring-focused-900", "focus-shadow", "focus-shadow-flat", "focus-proxy", "sr-only-sr-visible"], learningRules, "accessibility"),
+  ...officialStory("official-commons--accessibility", rows, ["focus-ring", "focus-ring-focus-ring-flat", "focus-ring-focus-ring-inset", "focus-ring-focused-900", "focus-shadow", "focus-shadow-flat", "focus-shadow-within", "focus-proxy", "sr-only-sr-visible"], learningRules, "accessibility"),
 });
 
 export const Accessibility = meta.story({ name: "accessibility" });

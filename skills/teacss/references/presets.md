@@ -64,7 +64,7 @@ motion; removing hidden does not open dialogs.
 | Shortcut | Contract |
 | --- | --- |
 | `focus-ring` | Native 2px outline/offset; `focus-ring--flat`: 0px; `focus-ring--inset`: -2px. |
-| `focus-shadow` / `focus-shadow-flat` | One `:focus-visible` owner; 2px ring, 1px/0px gap, elevation; forced-color Highlight outline. |
+| `focus-shadow` / `focus-shadow-flat` | One `:focus-visible` owner; 2px ring, 1px/0px gap, elevation; forced-color Highlight outline. 0.6.9+ `focus-shadow-within`: `:focus-within`. |
 | `focus-proxy` | Direct-input outline; included by dropzone/swap/toggle. |
 | `range` | Native; focus restores opacity and 2px solid outline/offset. |
 | `toggle` | Definite size/query container/zero padding; thumb: `bg-color:current@::before`; direct input drives checked/focus/disabled. |
@@ -107,12 +107,12 @@ input: `data-css-peer`; marks: `aria-hidden="true"`; `checkbox-indicator`/
 - `dropdown-panel--popover`: native popover/fixed/reset insets and margin;
   `dropdown-panel--floating`: hidden/no position. Choose one on dropdown-panel;
   neither modifies dropdown-content. Overrides match root specificity.
-  Panel/content min inline size: spacing 32 (default 128px), capped at viewport minus 2rem.
-- Modal: scaled `p:4 p:8@sm`/sticky-footer offsets. Padding changes require footer
-  changes. Static Sheet footer: clear insets/margins/block-end padding at base/sm.
+  Min inline size: spacing 32 (128px), ≤ viewport − 2rem.
+- Modal: scaled `p:4 p:8@sm`/sticky-footer offsets; change them together. Static Sheet footer: clear insets/margins/block-end padding at base/sm.
 - `sheet` includes `sheet-motion`; standalone motion only adds open transitions.
   Retain native dialog state; opacity does not hide accessible content.
   `sheet sheet--safe-area`: four physical paddings ≥2rem, same logical placement.
+  0.6.9+ `sheet--top/right/bottom/left`: physical.
 - Direct summary: `collapse-marker-reset`/`collapse-chevron`; chevron reads own details.
   Motion-safe `collapse-motion` animates native details; exclude collapse/collapse-folds.
 - `icon-crossfade`: motion-safe opacity/filter/scale. Supply size/stacking/state/labels;
