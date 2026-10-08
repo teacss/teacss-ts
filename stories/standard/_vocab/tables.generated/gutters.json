@@ -727,6 +727,54 @@
       "css": "rule-color:var(--color-sand-950);"
     },
     {
+      "class": "rule-color:stone-100",
+      "css": "rule-color:var(--color-stone-100);"
+    },
+    {
+      "class": "rule-color:stone-150",
+      "css": "rule-color:var(--color-stone-150);"
+    },
+    {
+      "class": "rule-color:stone-200",
+      "css": "rule-color:var(--color-stone-200);"
+    },
+    {
+      "class": "rule-color:stone-300",
+      "css": "rule-color:var(--color-stone-300);"
+    },
+    {
+      "class": "rule-color:stone-400",
+      "css": "rule-color:var(--color-stone-400);"
+    },
+    {
+      "class": "rule-color:stone-500",
+      "css": "rule-color:var(--color-stone-500);"
+    },
+    {
+      "class": "rule-color:stone-600",
+      "css": "rule-color:var(--color-stone-600);"
+    },
+    {
+      "class": "rule-color:stone-700",
+      "css": "rule-color:var(--color-stone-700);"
+    },
+    {
+      "class": "rule-color:stone-800",
+      "css": "rule-color:var(--color-stone-800);"
+    },
+    {
+      "class": "rule-color:stone-850",
+      "css": "rule-color:var(--color-stone-850);"
+    },
+    {
+      "class": "rule-color:stone-900",
+      "css": "rule-color:var(--color-stone-900);"
+    },
+    {
+      "class": "rule-color:stone-950",
+      "css": "rule-color:var(--color-stone-950);"
+    },
+    {
       "class": "rule-color:tomato-100",
       "css": "rule-color:var(--color-tomato-100);"
     },
@@ -2711,6 +2759,54 @@
       "css": "column-rule-color:var(--color-sand-950);"
     },
     {
+      "class": "rule-column-color:stone-100",
+      "css": "column-rule-color:var(--color-stone-100);"
+    },
+    {
+      "class": "rule-column-color:stone-150",
+      "css": "column-rule-color:var(--color-stone-150);"
+    },
+    {
+      "class": "rule-column-color:stone-200",
+      "css": "column-rule-color:var(--color-stone-200);"
+    },
+    {
+      "class": "rule-column-color:stone-300",
+      "css": "column-rule-color:var(--color-stone-300);"
+    },
+    {
+      "class": "rule-column-color:stone-400",
+      "css": "column-rule-color:var(--color-stone-400);"
+    },
+    {
+      "class": "rule-column-color:stone-500",
+      "css": "column-rule-color:var(--color-stone-500);"
+    },
+    {
+      "class": "rule-column-color:stone-600",
+      "css": "column-rule-color:var(--color-stone-600);"
+    },
+    {
+      "class": "rule-column-color:stone-700",
+      "css": "column-rule-color:var(--color-stone-700);"
+    },
+    {
+      "class": "rule-column-color:stone-800",
+      "css": "column-rule-color:var(--color-stone-800);"
+    },
+    {
+      "class": "rule-column-color:stone-850",
+      "css": "column-rule-color:var(--color-stone-850);"
+    },
+    {
+      "class": "rule-column-color:stone-900",
+      "css": "column-rule-color:var(--color-stone-900);"
+    },
+    {
+      "class": "rule-column-color:stone-950",
+      "css": "column-rule-color:var(--color-stone-950);"
+    },
+    {
       "class": "rule-column-color:tomato-100",
       "css": "column-rule-color:var(--color-tomato-100);"
     },
@@ -4693,6 +4789,54 @@
     {
       "class": "rule-row-color:sand-950",
       "css": "row-rule-color:var(--color-sand-950);"
+    },
+    {
+      "class": "rule-row-color:stone-100",
+      "css": "row-rule-color:var(--color-stone-100);"
+    },
+    {
+      "class": "rule-row-color:stone-150",
+      "css": "row-rule-color:var(--color-stone-150);"
+    },
+    {
+      "class": "rule-row-color:stone-200",
+      "css": "row-rule-color:var(--color-stone-200);"
+    },
+    {
+      "class": "rule-row-color:stone-300",
+      "css": "row-rule-color:var(--color-stone-300);"
+    },
+    {
+      "class": "rule-row-color:stone-400",
+      "css": "row-rule-color:var(--color-stone-400);"
+    },
+    {
+      "class": "rule-row-color:stone-500",
+      "css": "row-rule-color:var(--color-stone-500);"
+    },
+    {
+      "class": "rule-row-color:stone-600",
+      "css": "row-rule-color:var(--color-stone-600);"
+    },
+    {
+      "class": "rule-row-color:stone-700",
+      "css": "row-rule-color:var(--color-stone-700);"
+    },
+    {
+      "class": "rule-row-color:stone-800",
+      "css": "row-rule-color:var(--color-stone-800);"
+    },
+    {
+      "class": "rule-row-color:stone-850",
+      "css": "row-rule-color:var(--color-stone-850);"
+    },
+    {
+      "class": "rule-row-color:stone-900",
+      "css": "row-rule-color:var(--color-stone-900);"
+    },
+    {
+      "class": "rule-row-color:stone-950",
+      "css": "row-rule-color:var(--color-stone-950);"
     },
     {
       "class": "rule-row-color:tomato-100",

@@ -1101,6 +1101,54 @@
       "css": "accent-color:var(--color-sand-950);"
     },
     {
+      "class": "accent-color:stone-100",
+      "css": "accent-color:var(--color-stone-100);"
+    },
+    {
+      "class": "accent-color:stone-150",
+      "css": "accent-color:var(--color-stone-150);"
+    },
+    {
+      "class": "accent-color:stone-200",
+      "css": "accent-color:var(--color-stone-200);"
+    },
+    {
+      "class": "accent-color:stone-300",
+      "css": "accent-color:var(--color-stone-300);"
+    },
+    {
+      "class": "accent-color:stone-400",
+      "css": "accent-color:var(--color-stone-400);"
+    },
+    {
+      "class": "accent-color:stone-500",
+      "css": "accent-color:var(--color-stone-500);"
+    },
+    {
+      "class": "accent-color:stone-600",
+      "css": "accent-color:var(--color-stone-600);"
+    },
+    {
+      "class": "accent-color:stone-700",
+      "css": "accent-color:var(--color-stone-700);"
+    },
+    {
+      "class": "accent-color:stone-800",
+      "css": "accent-color:var(--color-stone-800);"
+    },
+    {
+      "class": "accent-color:stone-850",
+      "css": "accent-color:var(--color-stone-850);"
+    },
+    {
+      "class": "accent-color:stone-900",
+      "css": "accent-color:var(--color-stone-900);"
+    },
+    {
+      "class": "accent-color:stone-950",
+      "css": "accent-color:var(--color-stone-950);"
+    },
+    {
       "class": "accent-color:tomato-100",
       "css": "accent-color:var(--color-tomato-100);"
     },
@@ -3077,6 +3125,54 @@
     {
       "class": "caret-color:sand-950",
       "css": "caret-color:var(--color-sand-950);"
+    },
+    {
+      "class": "caret-color:stone-100",
+      "css": "caret-color:var(--color-stone-100);"
+    },
+    {
+      "class": "caret-color:stone-150",
+      "css": "caret-color:var(--color-stone-150);"
+    },
+    {
+      "class": "caret-color:stone-200",
+      "css": "caret-color:var(--color-stone-200);"
+    },
+    {
+      "class": "caret-color:stone-300",
+      "css": "caret-color:var(--color-stone-300);"
+    },
+    {
+      "class": "caret-color:stone-400",
+      "css": "caret-color:var(--color-stone-400);"
+    },
+    {
+      "class": "caret-color:stone-500",
+      "css": "caret-color:var(--color-stone-500);"
+    },
+    {
+      "class": "caret-color:stone-600",
+      "css": "caret-color:var(--color-stone-600);"
+    },
+    {
+      "class": "caret-color:stone-700",
+      "css": "caret-color:var(--color-stone-700);"
+    },
+    {
+      "class": "caret-color:stone-800",
+      "css": "caret-color:var(--color-stone-800);"
+    },
+    {
+      "class": "caret-color:stone-850",
+      "css": "caret-color:var(--color-stone-850);"
+    },
+    {
+      "class": "caret-color:stone-900",
+      "css": "caret-color:var(--color-stone-900);"
+    },
+    {
+      "class": "caret-color:stone-950",
+      "css": "caret-color:var(--color-stone-950);"
     },
     {
       "class": "caret-color:tomato-100",

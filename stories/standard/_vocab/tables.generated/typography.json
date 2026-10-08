@@ -1637,6 +1637,54 @@
       "css": "color:var(--color-sand-950);"
     },
     {
+      "class": "text-color:stone-100",
+      "css": "color:var(--color-stone-100);"
+    },
+    {
+      "class": "text-color:stone-150",
+      "css": "color:var(--color-stone-150);"
+    },
+    {
+      "class": "text-color:stone-200",
+      "css": "color:var(--color-stone-200);"
+    },
+    {
+      "class": "text-color:stone-300",
+      "css": "color:var(--color-stone-300);"
+    },
+    {
+      "class": "text-color:stone-400",
+      "css": "color:var(--color-stone-400);"
+    },
+    {
+      "class": "text-color:stone-500",
+      "css": "color:var(--color-stone-500);"
+    },
+    {
+      "class": "text-color:stone-600",
+      "css": "color:var(--color-stone-600);"
+    },
+    {
+      "class": "text-color:stone-700",
+      "css": "color:var(--color-stone-700);"
+    },
+    {
+      "class": "text-color:stone-800",
+      "css": "color:var(--color-stone-800);"
+    },
+    {
+      "class": "text-color:stone-850",
+      "css": "color:var(--color-stone-850);"
+    },
+    {
+      "class": "text-color:stone-900",
+      "css": "color:var(--color-stone-900);"
+    },
+    {
+      "class": "text-color:stone-950",
+      "css": "color:var(--color-stone-950);"
+    },
+    {
       "class": "text-color:tomato-100",
       "css": "color:var(--color-tomato-100);"
     },

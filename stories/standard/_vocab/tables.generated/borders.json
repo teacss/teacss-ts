@@ -2887,6 +2887,54 @@
       "css": "border-color:var(--color-sand-950);"
     },
     {
+      "class": "border-color:stone-100",
+      "css": "border-color:var(--color-stone-100);"
+    },
+    {
+      "class": "border-color:stone-150",
+      "css": "border-color:var(--color-stone-150);"
+    },
+    {
+      "class": "border-color:stone-200",
+      "css": "border-color:var(--color-stone-200);"
+    },
+    {
+      "class": "border-color:stone-300",
+      "css": "border-color:var(--color-stone-300);"
+    },
+    {
+      "class": "border-color:stone-400",
+      "css": "border-color:var(--color-stone-400);"
+    },
+    {
+      "class": "border-color:stone-500",
+      "css": "border-color:var(--color-stone-500);"
+    },
+    {
+      "class": "border-color:stone-600",
+      "css": "border-color:var(--color-stone-600);"
+    },
+    {
+      "class": "border-color:stone-700",
+      "css": "border-color:var(--color-stone-700);"
+    },
+    {
+      "class": "border-color:stone-800",
+      "css": "border-color:var(--color-stone-800);"
+    },
+    {
+      "class": "border-color:stone-850",
+      "css": "border-color:var(--color-stone-850);"
+    },
+    {
+      "class": "border-color:stone-900",
+      "css": "border-color:var(--color-stone-900);"
+    },
+    {
+      "class": "border-color:stone-950",
+      "css": "border-color:var(--color-stone-950);"
+    },
+    {
       "class": "border-color:tomato-100",
       "css": "border-color:var(--color-tomato-100);"
     },

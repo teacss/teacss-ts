@@ -119,10 +119,10 @@ describe("gen-vocab script", () => {
 
     expect(embeddedGlobals).toEqual([]);
     expect(mismatchedGlobals).toEqual([]);
-    // Includes the native box-shadow:none reset and the yip palette steps.
-    expect(generatedClasses.length).toEqual(24_319);
-    expect(new Set(generatedClasses).size).toEqual(23_755);
-    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("059ca33903f56d052728f38d89dbc7cee7d78318a40d0d758e1320b69bc6449f");
+    // Includes the native box-shadow:none reset and the yip and stone palette steps.
+    expect(generatedClasses.length).toEqual(24_643);
+    expect(new Set(generatedClasses).size).toEqual(24_079);
+    expect(createHash("sha256").update(generatedClasses.toSorted().join("\0")).digest("hex")).toEqual("6177ea35cfaacf2a967ec623525eee3d476cefaa9879fe71c6214a1be8652628");
   });
 
   it("keeps removed preset shortcuts out of property vocabulary", () => {

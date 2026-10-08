@@ -24,7 +24,7 @@ assertRule("bg-color:primary-13", "");
 assertRule("bg-color:gold", ".bg-color\\:gold{background-color:gold;}");
 
 test("Standard owns 84 role steps and an empty semantic namespace", () => {
-  expect(Object.keys(theme.colors)).toHaveLength(40);
+  expect(Object.keys(theme.colors)).toHaveLength(41);
   expect(theme.semanticColors).toEqual({});
   for (const role of COLOR_ROLES) for (const step of COLOR_STEPS) expect((theme.colors as Record<string, Record<string, string>>)[role][step]).toBe(`var(--color-${ROLE_DEFAULTS[role]}-${step})`);
 });

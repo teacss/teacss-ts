@@ -519,6 +519,54 @@
       "css": "outline-color:var(--color-sand-950);"
     },
     {
+      "class": "outline-color:stone-100",
+      "css": "outline-color:var(--color-stone-100);"
+    },
+    {
+      "class": "outline-color:stone-150",
+      "css": "outline-color:var(--color-stone-150);"
+    },
+    {
+      "class": "outline-color:stone-200",
+      "css": "outline-color:var(--color-stone-200);"
+    },
+    {
+      "class": "outline-color:stone-300",
+      "css": "outline-color:var(--color-stone-300);"
+    },
+    {
+      "class": "outline-color:stone-400",
+      "css": "outline-color:var(--color-stone-400);"
+    },
+    {
+      "class": "outline-color:stone-500",
+      "css": "outline-color:var(--color-stone-500);"
+    },
+    {
+      "class": "outline-color:stone-600",
+      "css": "outline-color:var(--color-stone-600);"
+    },
+    {
+      "class": "outline-color:stone-700",
+      "css": "outline-color:var(--color-stone-700);"
+    },
+    {
+      "class": "outline-color:stone-800",
+      "css": "outline-color:var(--color-stone-800);"
+    },
+    {
+      "class": "outline-color:stone-850",
+      "css": "outline-color:var(--color-stone-850);"
+    },
+    {
+      "class": "outline-color:stone-900",
+      "css": "outline-color:var(--color-stone-900);"
+    },
+    {
+      "class": "outline-color:stone-950",
+      "css": "outline-color:var(--color-stone-950);"
+    },
+    {
       "class": "outline-color:tomato-100",
       "css": "outline-color:var(--color-tomato-100);"
     },

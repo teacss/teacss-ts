@@ -125,6 +125,9 @@ html selections, including `ink`, still require the corresponding role list.
 lime `#BAC836` (`#C6D43B` in dark mode) and `850` its pressed state; like `lime`,
 these bright fills need dark text in both modes. `900/950` are olive and moss text.
 
+`stone` is a near-achromatic paper neutral (chroma at most `0.014`) in the
+standard step layout; select it through `neutral`.
+
 The CSS entry registers the selectable built-in physical palettes:
 
 ```css

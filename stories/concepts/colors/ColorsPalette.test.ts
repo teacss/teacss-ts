@@ -28,7 +28,7 @@ describe("ColorsPalette", () => {
     const primary = html.indexOf('data-palette-group="primary"');
     expect(neutral).toBeGreaterThan(-1);
     expect(primary).toBeGreaterThan(neutral);
-    for (const family of ["gray", "mauve", "slate", "sage", "olive", "sand"]) {
+    for (const family of ["gray", "mauve", "slate", "sage", "olive", "sand", "stone"]) {
       const at = html.indexOf(`data-token="bg-color:${family}-100"`);
       expect(at).toBeGreaterThan(neutral);
       expect(at).toBeLessThan(primary);
@@ -49,14 +49,14 @@ describe("ColorsPalette", () => {
     expect(html.includes("Palette matrix")).toEqual(false);
     expect(html.includes("Every named family is shown in source order.")).toEqual(false);
     expect(html.includes('aria-live="polite"')).toEqual(true);
-    expect((html.match(/data-token="/g) ?? []).length).toEqual(396);
+    expect((html.match(/data-token="/g) ?? []).length).toEqual(408);
   });
 
   it.each([false, true])("keeps every swatch named without repeating labels over the colors (dark=%s)", (dark) => {
     const html = renderStoryNode(createElement(ColorsPalette, { dark }));
     const swatches = [...html.matchAll(/<button\b([^>]+)>(.*?)<\/button>/g)];
 
-    expect(swatches).toHaveLength(396);
+    expect(swatches).toHaveLength(408);
     for (const [, attributes, content] of swatches) {
       const token = attributes.match(/data-token="([^"]+)"/)?.[1];
       expect(attributes).toContain('type="button"');

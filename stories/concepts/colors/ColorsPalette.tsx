@@ -50,7 +50,7 @@ const PRIMARY_ROLES: StepRoles = {
 // Radix palette family order, split by the role that selects each family;
 // Yiplex yip and TeaCSS ink lead the primary families.
 const PALETTE_GROUPS: readonly PaletteGroup[] = [
-  { title: "neutral", note: "Low-chroma surfaces, borders and text; select one with @neutral.", families: ["gray", "mauve", "slate", "sage", "olive", "sand"], roles: NEUTRAL_ROLES },
+  { title: "neutral", note: "Low-chroma surfaces, borders and text; select one with @neutral.", families: ["gray", "mauve", "slate", "sage", "olive", "sand", "stone"], roles: NEUTRAL_ROLES },
   {
     title: "primary",
     note: "Accent families for actions and emphasis; select one with @primary or another color role.",

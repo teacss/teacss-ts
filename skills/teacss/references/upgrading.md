@@ -4,7 +4,7 @@ Confirm publication; see [setup](setup.md).
 
 ## To 0.7.1 (unpublished)
 
-`icon:brands-*` → `icon:logo-*` (no alias); new `yip` palette.
+`icon:brands-*` → `icon:logo-*` (no alias); new `yip`, `stone`.
 
 ## From 0.6.9
 

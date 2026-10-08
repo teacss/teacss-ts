@@ -19,6 +19,7 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  *
  * `ink` is TeaCSS's achromatic emphasis palette: gray surfaces, near-black
  * solid fills and text. Its hovered solid fill lightens while keeping contrast.
+ * `stone` is a near-achromatic paper neutral (chroma at most 0.014, hue 98°).
  * `yip` is Yiplex's lime (hue about 115°) in the standard step layout: the brand
  * lime #BAC836 is the `800` solid with dark text, `850` its pressed state, and
  * olive and moss inks are the `900`/`950` text.
@@ -139,6 +140,20 @@ export const colors = {
     "850": "oklch(60.6% 0.01 106.682)",
     "900": "oklch(49.8% 0.008 106.682)",
     "950": "oklch(24.3% 0.008 96.313)",
+  },
+  stone: {
+    "100": "oklch(98.5% 0.003 98.0)",
+    "150": "oklch(96.5% 0.004 98.0)",
+    "200": "oklch(94.5% 0.005 98.0)",
+    "300": "oklch(91.5% 0.006 98.0)",
+    "400": "oklch(86.5% 0.007 98.0)",
+    "500": "oklch(77.5% 0.009 98.0)",
+    "600": "oklch(68.5% 0.010 98.0)",
+    "700": "oklch(58.5% 0.012 98.0)",
+    "800": "oklch(46.5% 0.014 98.0)",
+    "850": "oklch(32% 0.014 98.0)",
+    "900": "oklch(22% 0.012 98.0)",
+    "950": "oklch(18% 0.008 98.0)",
   },
   tomato: {
     "100": "oklch(99.4% 0.003 22.753)",

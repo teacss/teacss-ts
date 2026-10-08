@@ -9,9 +9,9 @@ import { spacingCandidates } from "../stories/standard/_learning/spacing.tsx";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
-// yip joined the palette after the learning examples were chosen; skipping it
-// keeps the existing Standard examples stable.
-const brandStep = /:yip-\d+$/;
+// yip and stone joined the palette after the learning examples were chosen;
+// skipping them keeps the existing Standard examples stable.
+const brandStep = /:(?:yip|stone)-\d+$/;
 const rules = {};
 for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates])].sort()) {
   const { css } = await generator.generate(token, { preflights: false });

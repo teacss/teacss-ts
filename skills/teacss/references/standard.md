@@ -123,14 +123,14 @@ Modes change values, not steps; do not invert steps or add dark color classes.
 Configure physical palettes centrally:
 
 ```txt
-neutrals  gray mauve slate sage olive sand
+neutrals  gray mauve slate sage olive sand stone
 accents   yip ink tomato red ruby crimson pink plum purple violet iris indigo blue
           cyan teal jade green grass brown bronze gold sky mint lime yellow
           amber orange
 ```
 
 `ink` (pure gray, near-black solids) is the default `primary`. Gray is pure;
-mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
+mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow; stone is near-neutral paper.
 `yip` (Yiplex lime): `800` is brand #BAC836; standard roles, like lime.
 
 ### Customization and accepted values
