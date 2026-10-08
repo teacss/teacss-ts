@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.7.0**, pre-1.0.
+Published contract: **0.7.1**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -171,6 +171,8 @@ and the private merge policy. Accepted prefixes/values are documented in the
   `c / i / s`: `juc jui jus`, `alc ali als`, `plc pli pls`. Each emits its full
   CSS property (`ali:center` → `align-items:center`); the full-name prefixes do
   not match. `box-shadow:none` is the native reset.
+- Since 0.7.1 `lime` is the Yiplex brand lime in the standard step layout:
+  `800` is `#BAC836` (`#C6D43B` dark), a bright fill that takes dark text.
 - Global spacing, radius, typography and shadow scales stay independent of palette
   selection. A scale's `DEFAULT` key uses its unsuffixed variable. Radius utilities
   use `rd:*`.
@@ -239,7 +241,7 @@ for the twelve complete names and exact geometry. Cross-repository consumer
 acceptance is recorded in the [execution plan](../plans/official-background-patterns.md).
 
 Icons provides `icon:<collection>-<name>[?mask|?bg|?auto]` with no runtime script.
-Bundled `brands`, `lucide`, `carbon`, `flagpack` and `crypto` load on demand;
+Bundled `logo` (Boxicons Brands), `lucide`, `carbon`, `flagpack` and `crypto` load on demand;
 other collections require programmatic configuration. Kebab-case and corresponding
 camelCase icon names resolve. See [Icons](../../packages-presets/preset-icons/README.md).
 
