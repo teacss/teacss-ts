@@ -4,7 +4,7 @@ import { specimenCode } from "../../../packages-integrations/storybooks/src/spec
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS } from "../../../packages-presets/preset-standard/src/conditions/vocabulary";
 
 const frame = "box-sizing:border-box min-w:0 max-w:100% p:4 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
-const tile = "box-sizing:border-box d:grid place-items:center flex-shrink:0 w:[48px] h:[48px] bg-color:primary-900 text-color:primary-100 rd:2x font-weight:7x";
+const tile = "box-sizing:border-box d:grid pli:center flex-shrink:0 w:[48px] h:[48px] bg-color:primary-900 text-color:primary-100 rd:2x font-weight:7x";
 const stack = "d:grid grid-columns:[minmax(0,1fr)] gap:3 min-w:0";
 const note = "m:0 font-size:[13px] line-height:[1.5] overflow-wrap:anywhere";
 const directions = ["row", "row-reverse", "column", "column-reverse"];
@@ -359,7 +359,7 @@ function responsiveTokens(args: LearningArgs) {
 
 function animationMarkup(args: LearningArgs, baseline = false) {
   return (
-    <div className={`${frame} d:grid place-items:center min-h:[96px]`}>
+    <div className={`${frame} d:grid pli:center min-h:[96px]`}>
       <div data-learning-target={baseline ? undefined : ""} data-learning-motion="" className={`${tile} ${motion} ${baseline ? "animation-duration:1000" : durationToken(args)}${args.animationPaused ? " animation-play:paused!" : ""}`}>
         ↗
       </div>

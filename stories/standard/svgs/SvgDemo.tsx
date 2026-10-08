@@ -28,7 +28,7 @@ type SvgColorTarget = "fill" | "stroke";
 
 const svgTable = svgsTable as GeneratedVocabTable;
 const svgViewportClassName = "d:block w:[92px] h:[92px] overflow:visible";
-const sampleSurfaceClassName = `${ruleFrameClassName} box-sizing:border-box w:[116px] min-h:[112px] d:grid place-items:center p:[10px]`;
+const sampleSurfaceClassName = `${ruleFrameClassName} box-sizing:border-box w:[116px] min-h:[112px] d:grid pli:center p:[10px]`;
 const openLine = "M16 46 L76 46";
 const cornerPath = "M16 72 L46 16 L76 72";
 const nestedPath = "M46 8 L82 78 L10 78 Z M46 34 L64 66 L28 66 Z";

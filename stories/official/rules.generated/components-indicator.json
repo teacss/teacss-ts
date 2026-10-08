@@ -42,7 +42,7 @@
   "p-x:14": "/* layer: utilities */\n.p-x\\:14{padding-left:calc(var(--spacing) * 14);padding-right:calc(var(--spacing) * 14);}",
   "p-x:2": "/* layer: utilities */\n.p-x\\:2{padding-left:calc(var(--spacing) * 2);padding-right:calc(var(--spacing) * 2);}",
   "p-y:4": "/* layer: utilities */\n.p-y\\:4{padding-top:calc(var(--spacing) * 4);padding-bottom:calc(var(--spacing) * 4);}",
-  "place-items:center": "/* layer: utilities */\n.place-items\\:center{place-items:center;}",
+  "pli:center": "/* layer: utilities */\n.pli\\:center{place-items:center;}",
   "rd:$radius-6x": "/* layer: utilities */\n.rd\\:\\$radius-6x{border-radius:var(--radius-6x);}",
   "scroll-x": "/* layer: shortcuts */\n.scroll-x{min-width:calc(var(--spacing) * 0);overflow-x:auto;overscroll-behavior-x:contain;}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",

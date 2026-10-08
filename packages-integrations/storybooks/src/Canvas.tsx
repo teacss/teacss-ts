@@ -5,7 +5,7 @@ export interface CanvasProps {
   children?: ReactNode;
   /**
    * The reserved box and how the anchor sits in it, as TeaCSS utilities —
-   * `w:`/`h:` for the room, `flex-direction:`/`justify-content:`/`align-items:`
+   * `w:`/`h:` for the room, `flex-direction:`/`juc:`/`ali:`
    * for the placement. `d:flex` is already applied.
    */
   className?: string;

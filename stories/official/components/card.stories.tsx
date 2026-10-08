@@ -19,7 +19,7 @@ const rows = [
             <p className={`card-description text-caption ${tone.muted}`}>Manage how this project is configured.</p>
             <button
               aria-label="More project actions"
-              className={`card-action grid-column-start:1 grid-column-start:2@container-min-[20rem] grid-row-start:auto grid-row-start:1@container-min-[20rem] grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem] justify-self:start justify-self:end@container-min-[20rem] btn aspect-ratio:square p-x:0 ${tone.outline}`}
+              className={`card-action grid-column-start:1 grid-column-start:2@container-min-[20rem] grid-row-start:auto grid-row-start:1@container-min-[20rem] grid-row-end:auto grid-row-end:[span_2]@container-min-[20rem] jus:start jus:end@container-min-[20rem] btn aspect-ratio:square p-x:0 ${tone.outline}`}
               type="button"
             >
               <span aria-hidden="true">…</span>

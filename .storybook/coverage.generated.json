@@ -10674,7 +10674,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-8e65fa825a"
+        "choice": "token-fb25a62d01"
       },
       "capabilities": {
         "controls": true,
@@ -10686,15 +10686,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-8e65fa825a"
+            "choice": "token-fb25a62d01"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-8e65fa825a",
-                "token-31b26c0535",
-                "token-6760a8d53f"
+                "token-fb25a62d01",
+                "token-6f1f61c419",
+                "token-4f475e1adf"
               ]
             }
           },
@@ -10716,7 +10716,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-4a0b636579"
+        "choice": "token-8fe70d49ef"
       },
       "capabilities": {
         "controls": true,
@@ -10728,15 +10728,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-4a0b636579"
+            "choice": "token-8fe70d49ef"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-4a0b636579",
-                "token-5d02d651d2",
-                "token-d7274bedd3"
+                "token-8fe70d49ef",
+                "token-24bcc38c2a",
+                "token-edb21ef680"
               ]
             }
           },
@@ -10758,7 +10758,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-da91547a40"
+        "choice": "token-b876f1dbdd"
       },
       "capabilities": {
         "controls": true,
@@ -10770,15 +10770,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-da91547a40"
+            "choice": "token-b876f1dbdd"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-da91547a40",
-                "token-6971378e54",
-                "token-273872afbc"
+                "token-b876f1dbdd",
+                "token-4763a45bd0",
+                "token-21cfe61023"
               ]
             }
           },
@@ -10800,7 +10800,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-99b9ba53aa"
+        "choice": "token-3c9e96529d"
       },
       "capabilities": {
         "controls": true,
@@ -10812,15 +10812,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-99b9ba53aa"
+            "choice": "token-3c9e96529d"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-99b9ba53aa",
-                "token-2bd3ca22b3",
-                "token-00ebcb5758"
+                "token-3c9e96529d",
+                "token-d5d21f9a88",
+                "token-7401923c97"
               ]
             }
           },
@@ -10842,7 +10842,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-7fe18f6172"
+        "choice": "token-2a8309ce84"
       },
       "capabilities": {
         "controls": true,
@@ -10854,15 +10854,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-7fe18f6172"
+            "choice": "token-2a8309ce84"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-7fe18f6172",
-                "token-0223d930f6",
-                "token-9a94a7bfd8"
+                "token-2a8309ce84",
+                "token-020f6be013",
+                "token-69ff356549"
               ]
             }
           },
@@ -10884,7 +10884,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-0587fd1047"
+        "choice": "token-0fc5843fb6"
       },
       "capabilities": {
         "controls": true,
@@ -10896,15 +10896,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-0587fd1047"
+            "choice": "token-0fc5843fb6"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-0587fd1047",
-                "token-14eba37860",
-                "token-1563cd5870"
+                "token-0fc5843fb6",
+                "token-4a2507495d",
+                "token-f7986a2539"
               ]
             }
           },
@@ -10926,7 +10926,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-9d30f481b9"
+        "choice": "token-aa334ac43b"
       },
       "capabilities": {
         "controls": true,
@@ -10938,15 +10938,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-9d30f481b9"
+            "choice": "token-aa334ac43b"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-9d30f481b9",
-                "token-b0bf33448a",
-                "token-cdddf38bb5"
+                "token-aa334ac43b",
+                "token-f965900e7f",
+                "token-c3a901d59b"
               ]
             }
           },
@@ -10968,7 +10968,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-2c519de4d5"
+        "choice": "token-7c5b258f37"
       },
       "capabilities": {
         "controls": true,
@@ -10980,15 +10980,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-2c519de4d5"
+            "choice": "token-7c5b258f37"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-2c519de4d5",
-                "token-1877571446",
-                "token-18307440ea"
+                "token-7c5b258f37",
+                "token-11279fd598",
+                "token-edeff4e920"
               ]
             }
           },
@@ -11010,7 +11010,7 @@
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
         "scene": "values",
-        "choice": "token-b05dce282c"
+        "choice": "token-aecef353cf"
       },
       "capabilities": {
         "controls": true,
@@ -11022,15 +11022,15 @@
           "key": "values",
           "defaults": {
             "scene": "values",
-            "choice": "token-b05dce282c"
+            "choice": "token-aecef353cf"
           },
           "parameters": {
             "choice": {
               "label": "Example value",
               "options": [
-                "token-b05dce282c",
-                "token-83d336e331",
-                "token-723c1ab3af"
+                "token-aecef353cf",
+                "token-66dd8b0fd3",
+                "token-2e1a878336"
               ]
             }
           },

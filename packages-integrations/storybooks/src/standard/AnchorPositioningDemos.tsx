@@ -4,11 +4,11 @@ import { PositioningCanvas } from "./PositioningGuidance";
 import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 import { BrowserGatedCssNote } from "./SupportNotes";
 
-const anchorSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:100%";
+const anchorSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start min-w:0 max-w:100%";
 const anchorSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[280px] min-w:0 max-w:100%";
-const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
-const anchorSurfaceClassName = `${demoCompactFrameClassName} pos:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border-box d:grid place-items:center`;
-const anchorTargetClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] min-w:[116px] min-h:[34px] d:grid place-items:center text-align:center box-sizing:border-box";
+const anchorSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x ali:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
+const anchorSurfaceClassName = `${demoCompactFrameClassName} pos:relative min-h:[148px] p:[14px] overflow:hidden box-sizing:border-box d:grid pli:center`;
+const anchorTargetClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] min-w:[116px] min-h:[34px] d:grid pli:center text-align:center box-sizing:border-box";
 const anchorCalloutClassName = "pos:absolute min-w:[104px] bg-color:neutral-900 text-color:primary-100 p-y:[6px] p-x:[10px] shadow:[0_8px_18px_color-mix(in_oklab,var(--color-neutral-950)_16%,transparent)] text-align:center box-sizing:border-box";
 const anchorMutedTargetClassName = `${anchorTargetClassName} bg-color:neutral-200! text-color:neutral-900!`;
 
@@ -85,7 +85,7 @@ function AnchorNameGlobalKeywordsSample() {
   return (
     <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div className={`${anchorSurfaceClassName} min-h:[104px] d:flex flex-wrap:wrap gap:[8px] align-content:center justify-content:start`}>
+      <div className={`${anchorSurfaceClassName} min-h:[104px] d:flex flex-wrap:wrap gap:[8px] alc:center juc:start`}>
         <span className={`anchor-name:inherit ${anchorTargetClassName}`}>inherit</span>
         <span className={`anchor-name:initial ${anchorTargetClassName}`}>initial</span>
         <span className={`anchor-name:revert ${anchorTargetClassName}`}>revert</span>
@@ -158,9 +158,9 @@ export function AnchorNameDemo() {
 }
 
 const anchorScopeSurfaceClassName = `${demoCompactFrameClassName} min-h:[148px] p:[12px] overflow:auto box-sizing:border-box d:grid gap:[10px]`;
-const anchorScopeBoundaryClassName = "border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_28%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p:[10px] min-h:[104px] d:grid gap:[8px] align-content:start";
+const anchorScopeBoundaryClassName = "border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_28%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] p:[10px] min-h:[104px] d:grid gap:[8px] alc:start";
 const anchorScopeCaptionClassName = "m:0 font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
-const anchorScopeTargetsClassName = "d:flex flex-wrap:wrap gap:[8px] align-items:center";
+const anchorScopeTargetsClassName = "d:flex flex-wrap:wrap gap:[8px] ali:center";
 const anchorScopeTargetClassName = `${anchorTargetClassName} min-w:[116px] min-h:[30px]`;
 const anchorScopeHintClassName = "m:0 font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
@@ -189,7 +189,7 @@ function AnchorScopeGlobalKeywordsSample() {
   return (
     <div className={anchorSampleClassName}>
       <AnchorTokenRow tokens={tokens} />
-      <div className={`${anchorScopeSurfaceClassName} min-h:[108px] d:flex flex-wrap:wrap gap:[8px] align-content:center align-items:center`}>
+      <div className={`${anchorScopeSurfaceClassName} min-h:[108px] d:flex flex-wrap:wrap gap:[8px] alc:center ali:center`}>
         <span className={`anchor-scope:inherit ${anchorScopeTargetClassName}`}>inherit</span>
         <span className={`anchor-scope:initial ${anchorScopeTargetClassName}`}>initial</span>
         <span className={`anchor-scope:revert ${anchorScopeTargetClassName}`}>revert</span>
@@ -299,14 +299,14 @@ export function AnchorScopeDemo() {
   );
 }
 
-const anchorDemoGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap:[10px] align-items:start min-w:0";
+const anchorDemoGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap:[10px] ali:start min-w:0";
 const anchorDemoSampleClassName = "d:grid gap:[6px] min-w:0 max-w:100%";
-const anchorDemoSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:all min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
-const anchorDemoTargetClassName = "d:grid place-items:center min-w:[78px] min-h:[34px] p-y:[6px] p-x:[10px] bg-color:primary-900 text-color:primary-100 text-align:center box-sizing:border-box font-size:[12px] font-weight:[650]";
-const anchorDemoPanelLayoutClassName = "d:grid place-items:center p-y:[7px] p-x:[10px] text-align:center box-sizing:border-box font-size:[12px] font-weight:[650] shadow:[0_10px_22px_color-mix(in_oklab,black_16%,transparent)]";
+const anchorDemoSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:all min-w:0 min-h:[164px] d:grid pli:center overflow:hidden box-sizing:border-box`;
+const anchorDemoTargetClassName = "d:grid pli:center min-w:[78px] min-h:[34px] p-y:[6px] p-x:[10px] bg-color:primary-900 text-color:primary-100 text-align:center box-sizing:border-box font-size:[12px] font-weight:[650]";
+const anchorDemoPanelLayoutClassName = "d:grid pli:center p-y:[7px] p-x:[10px] text-align:center box-sizing:border-box font-size:[12px] font-weight:[650] shadow:[0_10px_22px_color-mix(in_oklab,black_16%,transparent)]";
 const anchorDemoPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[104px] max-w:[142px] min-h:[38px] bg-color:neutral-900 text-color:primary-100`;
 const anchorDemoGuideClassName = "pos:absolute i-t:2x i-l:2x m:0 max-w:[calc(100%_-_16px)] font-size:[11.5px] line-height:[1.35] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
-const anchorReferenceSurfaceClassName = `${demoCompactFrameClassName} min-w:0 min-h:[92px] d:flex flex-wrap:wrap gap:2x align-content:center align-items:center box-sizing:border-box`;
+const anchorReferenceSurfaceClassName = `${demoCompactFrameClassName} min-w:0 min-h:[92px] d:flex flex-wrap:wrap gap:2x alc:center ali:center box-sizing:border-box`;
 const anchorReferenceChipClassName = "min-w:0 max-w:100% p-y:[6px] p-x:[9px] bg-color:[color-mix(in_oklab,currentColor_8%,transparent)] text-color:[color-mix(in_oklab,currentColor_72%,transparent)] font-family:mono font-size:[11.5px] overflow-wrap:anywhere";
 const anchorReferenceNoteClassName = "m:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
@@ -414,7 +414,7 @@ export function PositionAnchorDemo() {
 }
 
 const positionAreaGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap:[10px] min-w:0";
-const positionAreaSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
+const positionAreaSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid pli:center overflow:hidden box-sizing:border-box`;
 const positionAreaAnchorClassName = `${anchorDemoTargetClassName} anchor-name:--anchor bg-color:primary-950! z-index:1`;
 const positionAreaPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[82px] max-w:[112px] min-h:[38px] bg-color:neutral-900 text-color:primary-100 z-index:2`;
 function PositionAreaLiveSample({ token }: { token: string }) {
@@ -557,7 +557,7 @@ export function PositionAreaDemo() {
   );
 }
 
-const positionVisibilitySurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:all min-w:0 min-h:[172px] d:grid place-items:center overflow:hidden box-sizing:border-box`;
+const positionVisibilitySurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:all min-w:0 min-h:[172px] d:grid pli:center overflow:hidden box-sizing:border-box`;
 const positionVisibilityPanelClassName = `${anchorDemoPanelLayoutClassName} w:[122px] min-w:0 min-h:[54px] bg-color:neutral-100 text-color:neutral-950 border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_60%,currentColor)]`;
 const positionVisibilityStatusClassName = "d:grid gap:[3px] min-w:0 p-y:[7px] p-x:[9px] border-l-width:3 border-l-style:solid border-l-color:$teacss-accent bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] font-size:[11.5px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 

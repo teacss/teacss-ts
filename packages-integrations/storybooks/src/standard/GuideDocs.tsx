@@ -36,7 +36,7 @@ const summaryLabelClassName = "d:block m-t:0 m-x:0 m-b:[6px] font-family:mono fo
 const summaryValueClassName = "d:block m:0 font-size:[16px] font-weight:7x text-color:primary-950";
 const summaryCopyClassName = `m-t:[8px] m-x:0 m-b:0 font-size:[14px] line-height:[1.65] text-color:neutral-900 ${inlineCodeClassName}`;
 const stepBaseClassName = "d:grid grid-columns:[36px_minmax(0,1fr)] grid-columns:[minmax(0,1fr)]@max-[620px] gap:[0_20px] gap:[12px]@max-[620px] p-y:[28px] border-t-style:solid border-t-color:neutral-500";
-const stepNumberClassName = "w:[34px] h:[34px] d:grid place-items:center font-family:mono font-size:[14px] font-weight:7x text-color:primary-100 bg-color:primary-900";
+const stepNumberClassName = "w:[34px] h:[34px] d:grid pli:center font-family:mono font-size:[14px] font-weight:7x text-color:primary-100 bg-color:primary-900";
 const stepBodyClassName = "min-w:0 d:grid gap:[16px]";
 const stepTitleClassName = "m:0 font-size:[20px] font-weight:7x letter-spacing:0 line-height:[1.35] text-color:primary-950";
 const paragraphClassName = `m:0 max-w:[72ch] font-size:[15px] line-height:[1.7] text-color:neutral-950 ${inlineCodeClassName}`;
@@ -47,13 +47,13 @@ const cardClassName = "min-w:0 border-width:1 border-style:solid border-color:ne
 const cardTitleClassName = "m-t:0 m-x:0 m-b:[8px] font-size:[16px] font-weight:7x letter-spacing:0 text-color:primary-950";
 const cardTextClassName = `m:0 font-size:[14px] line-height:[1.65] text-color:neutral-900 ${inlineCodeClassName}`;
 const choiceGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[860px] gap:[20px]";
-const choiceClassName = "d:grid align-content:start gap:[12px] min-w:0 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 p:[20px]";
+const choiceClassName = "d:grid alc:start gap:[12px] min-w:0 border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 p:[20px]";
 const choiceTitleClassName = "m:0 font-size:[16px] font-weight:7x text-color:primary-950";
 const choiceCopyClassName = `m:0 font-size:[14px] line-height:[1.65] text-color:neutral-900 ${inlineCodeClassName}`;
-const splitClassName = "d:grid grid-columns:[minmax(0,0.85fr)_minmax(0,1.15fr)] grid-columns:[minmax(0,1fr)]@max-[860px] gap:[24px] align-items:start";
+const splitClassName = "d:grid grid-columns:[minmax(0,0.85fr)_minmax(0,1.15fr)] grid-columns:[minmax(0,1fr)]@max-[860px] gap:[24px] ali:start";
 const stackClassName = "d:grid gap:[16px] min-w:0";
 const flowClassName = "d:flex flex-wrap:wrap gap:2x m:0 p:0 list-style-type:none";
-const flowItemClassName = "d:flex align-items:center min-h:[32px] p-y:1x p-x:[12px] border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 font-size:[13px] font-weight:[650]";
+const flowItemClassName = "d:flex ali:center min-h:[32px] p-y:1x p-x:[12px] border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-150 font-size:[13px] font-weight:[650]";
 const listClassName = `m:0 p-s:[20px] d:grid gap:[8px] font-size:[15px] line-height:[1.7] text-color:neutral-950 ${inlineCodeClassName}`;
 const noteClassName = `m:0 p:[16px] border-s-width:2 border-s-style:solid border-s-color:primary-900 bg-color:primary-150 font-size:[15px] line-height:[1.7] text-color:neutral-950 ${inlineCodeClassName}`;
 const tableRegionClassName = "max-w:100% overflow-x:auto outline-offset:3";
@@ -111,7 +111,7 @@ export function GuideSummary({ ariaLabel, columns = "four", items }: { ariaLabel
 export const GuideCode = ({ children, language = "auto" }: { children: string; language?: CodeLanguage }) => (
   // biome-ignore lint/a11y/noNoninteractiveTabindex: the named scroll region must be keyboard reachable when code overflows.
   <section className={codeClassName} data-learning-code="" aria-label="Code example" tabIndex={0}>
-    <div className="d:flex justify-content:end m-n:2">
+    <div className="d:flex juc:end m-n:2">
       <CopyButton text={children} label="Copy code" />
     </div>
     <pre className="m:0 font-family:inherit white-space:inherit">

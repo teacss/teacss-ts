@@ -14,16 +14,16 @@ const statusLabels: Record<W3cTeaCssCoverage, string> = {
 const statusOrder: W3cTeaCssCoverage[] = ["supported", "planned", "unsupported", "pending"];
 const toolbarClassName = "d:grid gap:3x p-t:4x";
 const sourceClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const legendClassName = "d:flex flex-wrap:wrap gap:[7px] align-items:center";
+const legendClassName = "d:flex flex-wrap:wrap gap:[7px] ali:center";
 const indexClassName = "d:flex flex-wrap:wrap gap:[6px] p-t:[14px] border-t-width:1 border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_12%,transparent)]";
 const indexLinkClassName =
-  "d:inline-flex gap:[5px] align-items:center min-h:[26px] p-y:[3px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-color:$teacss-accent@hover bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:[color-mix(in_oklab,currentColor_76%,transparent)] text-color:$teacss-accent@hover font-family:mono font-size:[11px] line-height:[1.3] decoration-line:none";
+  "d:inline-flex gap:[5px] ali:center min-h:[26px] p-y:[3px] p-x:[7px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] border-color:$teacss-accent@hover bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:[color-mix(in_oklab,currentColor_76%,transparent)] text-color:$teacss-accent@hover font-family:mono font-size:[11px] line-height:[1.3] decoration-line:none";
 const indexCountClassName = "text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const matrixClassName = "d:grid gap:[22px] m-t:5x";
 const groupClassName = "d:grid gap:[9px] scroll-m-t:5x";
-const groupHeadClassName = "d:flex flex-direction:column@max-[720px] gap:3x align-items:end align-items:start@max-[720px] justify-content:space-between p-t:[17px] border-t-width:1 border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_18%,transparent)]";
+const groupHeadClassName = "d:flex flex-direction:column@max-[720px] gap:3x ali:end ali:start@max-[720px] juc:space-between p-t:[17px] border-t-width:1 border-t-style:solid border-t-color:[color-mix(in_oklab,currentColor_18%,transparent)]";
 const groupTitleClassName = "m:0 font-family:mono font-size:[15px] font-weight:7x letter-spacing:0";
-const groupMetaClassName = "d:flex flex-wrap:wrap justify-content:end justify-content:start@max-[720px] gap:[6px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] font-family:mono font-size:[11px]";
+const groupMetaClassName = "d:flex flex-wrap:wrap juc:end juc:start@max-[720px] gap:[6px] text-color:[color-mix(in_oklab,currentColor_62%,transparent)] font-family:mono font-size:[11px]";
 const tableWrapClassName = "overflow:visible border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_1.5%,transparent)]";
 const tableClassName = "w:100% table-layout:fixed border-collapse:collapse font-size:[12px] line-height:[1.45]";
 const tableHeaderClassName =
@@ -33,7 +33,7 @@ const propertyColumnClassName = "w:[34%]";
 const teacssColumnClassName = "w:[48%]";
 const statusColumnClassName = "w:[18%]";
 const propertyLinkClassName = "text-color:$teacss-accent decoration-thickness:1 underline-offset:2 font-family:mono font-size:[12px]";
-const badgeStructureClassName = "d:inline-flex align-items:center min-h:[22px] white-space:nowrap font-size:[11px] line-height:[1.3]";
+const badgeStructureClassName = "d:inline-flex ali:center min-h:[22px] white-space:nowrap font-size:[11px] line-height:[1.3]";
 const plainBadgeClassName = "p-y:[2px] p-x:[7px] border-width:1 border-style:solid font-weight:7x";
 const writingBadgeClassName = "max-w:100%";
 const badgeStatusClassNames: Record<W3cTeaCssCoverage, string> = {
@@ -49,9 +49,9 @@ const hovercardClassName =
 const hovercardTitleClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
 const hovercardCopyClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_72%,transparent)] overflow-wrap:anywhere";
 const specStatusClassName =
-  "d:inline-flex align-items:center min-h:[22px] p-y:[2px] p-x:[7px] white-space:nowrap font-family:mono font-size:[11px] line-height:[1.3] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-weight:[650]";
+  "d:inline-flex ali:center min-h:[22px] p-y:[2px] p-x:[7px] white-space:nowrap font-family:mono font-size:[11px] line-height:[1.3] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-weight:[650]";
 const syntaxListClassName = "d:flex flex-wrap:wrap gap:1x";
-const syntaxClassName = "d:inline-flex align-items:center min-h:[22px] max-w:100% p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,var(--color-primary-900)_11%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] line-height:[1.3] font-weight:[650] overflow-wrap:anywhere white-space:normal";
+const syntaxClassName = "d:inline-flex ali:center min-h:[22px] max-w:100% p-y:[2px] p-x:[7px] bg-color:[color-mix(in_oklab,var(--color-primary-900)_11%,transparent)] text-color:$teacss-accent font-family:mono font-size:[11px] line-height:[1.3] font-weight:[650] overflow-wrap:anywhere white-space:normal";
 const syntaxEmptyClassName = "text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 
 function moduleId(moduleName: string) {

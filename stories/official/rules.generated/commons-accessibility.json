@@ -1,5 +1,5 @@
 {
-  "align-items:center": "/* layer: utilities */\n.align-items\\:center{align-items:center;}",
+  "ali:center": "/* layer: utilities */\n.ali\\:center{align-items:center;}",
   "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
   "bg-color:transparent": "/* layer: utilities */\n.bg-color\\:transparent{background-color:transparent;}",
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",

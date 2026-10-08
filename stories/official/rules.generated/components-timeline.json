@@ -12,7 +12,7 @@
   "grid-rows:[auto_auto_auto]@container-max-[18rem]": "/* layer: utilities */\n@container (max-width: 18rem){\n.grid-rows\\:\\[auto_auto_auto\\]\\@container-max-\\[18rem\\]{grid-template-rows:auto auto auto;}\n}",
   "h:5": "/* layer: utilities */\n.h\\:5{height:calc(var(--spacing) * 5);}",
   "h:[24px]@container-max-[18rem]": "/* layer: utilities */\n@container (max-width: 18rem){\n.h\\:\\[24px\\]\\@container-max-\\[18rem\\]{height:24px;}\n}",
-  "justify-self:start@container-max-[18rem]": "/* layer: utilities */\n@container (max-width: 18rem){\n.justify-self\\:start\\@container-max-\\[18rem\\]{justify-self:start;}\n}",
+  "jus:start@container-max-[18rem]": "/* layer: utilities */\n@container (max-width: 18rem){\n.jus\\:start\\@container-max-\\[18rem\\]{justify-self:start;}\n}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "max-w:[24rem]": "/* layer: utilities */\n.max-w\\:\\[24rem\\]{max-width:24rem;}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",

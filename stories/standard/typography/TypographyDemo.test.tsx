@@ -112,7 +112,7 @@ describe("typography demos", () => {
 
     expect(html.includes('style="')).toEqual(false);
     expect(html.includes("white-space:nowrap overflow:hidden w:[180px] max-w:100%")).toEqual(true);
-    expect(html.includes("d:flex flex-wrap:wrap gap:3x align-items:start")).toEqual(true);
+    expect(html.includes("d:flex flex-wrap:wrap gap:3x ali:start")).toEqual(true);
     expect(html.includes('class="min-w:0 max-w:100%"><div class="d:flex flex-wrap:wrap')).toEqual(true);
   });
 

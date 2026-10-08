@@ -9,7 +9,7 @@ const ROOT = "dropdown max-w:100% min-inline-size:0";
 const TRIGGER = "btn max-w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm overflow-wrap:anywhere";
 const POPOVER_PANEL = "bg-color:neutral-100 text-color:neutral-950 border-color:neutral-500";
 const SLOT = "flex-direction:column w:[17rem] h:[14rem]";
-const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start justify-content:start border-color:transparent text-color:neutral-950";
+const ITEM = "btn w:100% min-inline-size:0 white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm text-align:start juc:start border-color:transparent text-color:neutral-950";
 
 function FloatingPanel() {
   const [open, setOpen] = useState(false);
@@ -65,7 +65,7 @@ specimenHandler(
 
 function LiveDropdown() {
   return (
-    <Canvas className={`${SLOT} justify-content:start`}>
+    <Canvas className={`${SLOT} juc:start`}>
       <details className={ROOT} onKeyDown={closeDropdownOnEscape}>
         <summary className={`${TRIGGER} ${tone.outline}`}>Project actions</summary>
         <div className={`dropdown-content stack-column gap:1 ${PANEL}`}>
@@ -115,7 +115,7 @@ const rows = [
       caption: "dropdown--end · dropdown--top — logical placement modifiers",
       node: (
         <>
-          <Canvas className={`${SLOT} justify-content:start`}>
+          <Canvas className={`${SLOT} juc:start`}>
             <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
               <summary className={`${TRIGGER} ${tone.outline} w:100%`}>default</summary>
               <div className={`dropdown-content ${PANEL}`}>
@@ -125,7 +125,7 @@ const rows = [
               </div>
             </details>
           </Canvas>
-          <Canvas className={`${SLOT} justify-content:start`}>
+          <Canvas className={`${SLOT} juc:start`}>
             <details className={`${ROOT} dropdown--end`} onKeyDown={closeDropdownOnEscape} open>
               <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--end</summary>
               <div className={`dropdown-content ${PANEL}`}>
@@ -135,7 +135,7 @@ const rows = [
               </div>
             </details>
           </Canvas>
-          <Canvas className={`${SLOT} justify-content:end`}>
+          <Canvas className={`${SLOT} juc:end`}>
             <details className={`${ROOT} dropdown--top`} onKeyDown={closeDropdownOnEscape} open>
               <summary className={`${TRIGGER} ${tone.outline} w:100%`}>dropdown--top</summary>
               <div className={`dropdown-content ${PANEL}`}>
@@ -153,7 +153,7 @@ const rows = [
     {
       caption: "dropdown-content max-h:[8rem] — contained panel scrolling",
       node: (
-        <Canvas className={`${SLOT} justify-content:start`}>
+        <Canvas className={`${SLOT} juc:start`}>
           <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
             <summary className={`${TRIGGER} ${tone.outline}`}>Choose a branch</summary>
             <div className={`dropdown-content stack-column gap:1 ${PANEL} max-h:[8rem]`}>
@@ -187,7 +187,7 @@ const rows = [
     {
       caption: "dropdown-content defaults to start-aligned below the trigger",
       node: (
-        <Canvas className={`${SLOT} justify-content:start`}>
+        <Canvas className={`${SLOT} juc:start`}>
           <details className={ROOT} onKeyDown={closeDropdownOnEscape} open>
             <summary className={`${TRIGGER} ${tone.outline}`}>Bare</summary>
             <div className={`dropdown-content ${PANEL}`}>

@@ -416,7 +416,7 @@ function GridRowScalePreview() {
           <p className={`${demoSampleLabelClassName} m-b:[6px] font-family:mono`}>{className}</p>
           <div className={`d:grid ${className} grid-auto-flow:column gap:1x h:[120px]`}>
             {Array.from({ length: index + 1 }, (_, i) => (
-              <span key={i} className={`${boxClassName} min-w:0 p:[0_6px] d:grid place-items:center`}>
+              <span key={i} className={`${boxClassName} min-w:0 p:[0_6px] d:grid pli:center`}>
                 {i + 1}
               </span>
             ))}
@@ -933,12 +933,12 @@ export function GridRowStartDemo() {
     >
       <DemoSection label="grid-row-start:1  (… end:4)" note="Starting at line 1, the item begins in the top row and fills the full height.">
         <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:1 grid-row-end:4 ${boxClassName} d:grid place-items:center`}>start 1</span>
+          <span className={`grid-row-start:1 grid-row-end:4 ${boxClassName} d:grid pli:center`}>start 1</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row-start:2  (… end:4)" note="Starting at line 2 begins the item one row down, leaving the top row empty.">
         <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:2 grid-row-end:4 ${boxClassName} d:grid place-items:center`}>start 2</span>
+          <span className={`grid-row-start:2 grid-row-end:4 ${boxClassName} d:grid pli:center`}>start 2</span>
         </div>
       </DemoSection>
     </GridCanvas>
@@ -959,12 +959,12 @@ export function GridRowEndDemo() {
     >
       <DemoSection label="grid-row-start:1  grid-row-end:2" note="Ending at line 2 stops the item after the top row.">
         <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:1 grid-row-end:2 ${boxClassName} d:grid place-items:center`}>end 2</span>
+          <span className={`grid-row-start:1 grid-row-end:2 ${boxClassName} d:grid pli:center`}>end 2</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-row-start:1  grid-row-end:-1" note="Line -1 is the last line, so the item stretches across every row.">
         <div className={`d:grid grid-rows:3 gap:2x ${frameClassName} h:[150px]`}>
-          <span className={`grid-row-start:1 grid-row-end:-1 ${boxClassName} d:grid place-items:center`}>end -1 (full)</span>
+          <span className={`grid-row-start:1 grid-row-end:-1 ${boxClassName} d:grid pli:center`}>end -1 (full)</span>
         </div>
       </DemoSection>
     </GridCanvas>

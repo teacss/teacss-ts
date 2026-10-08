@@ -1,5 +1,5 @@
 {
-  "align-items:center": "/* layer: utilities */\n.align-items\\:center{align-items:center;}",
+  "ali:center": "/* layer: utilities */\n.ali\\:center{align-items:center;}",
   "bg-color:failure-100": "/* layer: utilities */\n.bg-color\\:failure-100{background-color:var(--color-failure-100);}",
   "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
   "bg-color:neutral-150": "/* layer: utilities */\n.bg-color\\:neutral-150{background-color:var(--color-neutral-150);}",
@@ -16,7 +16,7 @@
   "h:100%": "/* layer: utilities */\n.h\\:100\\%{height:100%;}",
   "h:auto": "/* layer: utilities */\n.h\\:auto{height:auto;}",
   "h:auto@sm": "/* layer: utilities */\n@media (min-width: 768px){\n.h\\:auto\\@sm{height:auto;}\n}",
-  "justify-content:safe-center": "/* layer: utilities */\n.justify-content\\:safe-center{justify-content:safe center;}",
+  "juc:safe-center": "/* layer: utilities */\n.juc\\:safe-center{justify-content:safe center;}",
   "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "max-w:[14rem]": "/* layer: utilities */\n.max-w\\:\\[14rem\\]{max-width:14rem;}",

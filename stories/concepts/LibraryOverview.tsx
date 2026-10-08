@@ -6,7 +6,7 @@ const sectionIcons = { concepts: BookOpen, standard: Braces, official: Layers, i
 export function LibraryOverview() {
   return (
     <section aria-label="Explore the library" className="d:grid gap:5 p-y:8">
-      <div className="d:flex flex-wrap:wrap align-items:baseline justify-content:space-between gap:3">
+      <div className="d:flex flex-wrap:wrap ali:baseline juc:space-between gap:3">
         <h2 data-doc-heading="" className="m:0 font-size:5x font-weight:6x letter-spacing:[-0.02em]">
           Explore the library
         </h2>
@@ -21,8 +21,8 @@ export function LibraryOverview() {
               storyId={section.id === "concepts" ? "concepts-syntax--syntax" : section.storyId}
               className="d:grid gap:5 p:6 min-w:0 rd:3x border-width:1 border-color:neutral-400 bg-color:neutral-100 text-color:neutral-950 decoration-line:none bg-color:neutral-150@hover border-color:neutral-700@hover outline-offset:4"
             >
-              <div className="d:flex align-items:center justify-content:space-between gap:3">
-                <span className="d:grid place-items:center w:10 h:10 rd:3x bg-color:primary-150 text-color:primary-950">
+              <div className="d:flex ali:center juc:space-between gap:3">
+                <span className="d:grid pli:center w:10 h:10 rd:3x bg-color:primary-150 text-color:primary-950">
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <ArrowUpRight size={17} aria-hidden="true" className="text-color:neutral-900" />

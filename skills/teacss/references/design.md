@@ -54,7 +54,7 @@ spacing and radius use different scales.
 ## Layout
 
 Use [Official structures](presets.md#structural-shortcuts) when enabled, or
-compose utilities. `align-items:baseline` aligns mixed type; grid aligns across
+compose utilities. `ali:baseline` aligns mixed type; grid aligns across
 rows: `d:grid grid-columns:[repeat(auto-fit,_minmax(min(100%,16rem),_1fr))] gap:4`.
 
 - Shell: `w:100% max-w:6c m-x:auto p-x:4 p-x:6@md`. `1c…9c` are width caps,

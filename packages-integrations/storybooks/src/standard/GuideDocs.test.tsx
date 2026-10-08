@@ -65,7 +65,7 @@ describe("beginner guide pages", () => {
     expect(html.includes('data-coverage-property-link=""')).toEqual(true);
     expect(/class="[^"]*border-b-width:1[^"]*border-b-width:0/.test(html)).toEqual(false);
     expect(directRow.includes('data-relation="direct"')).toEqual(true);
-    expect(directRow.includes(">align-content:</code>")).toEqual(true);
+    expect(directRow.includes(">alc:</code>")).toEqual(true);
     expect(directRow.includes(">Direct<")).toEqual(false);
     expect(directRow.includes('aria-describedby="coverage-note-supported-align-content"')).toEqual(true);
     expect(directRow.includes("aria-label=")).toEqual(false);

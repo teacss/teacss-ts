@@ -15,7 +15,7 @@
   "focus-ring": "/* layer: shortcuts */\n.focus-ring:focus-visible{outline-style:auto;outline-width:2px;outline-offset:2px;}",
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
   "gap:3": "/* layer: utilities */\n.gap\\:3{gap:calc(var(--spacing) * 3);}",
-  "justify-content:space-between": "/* layer: utilities */\n.justify-content\\:space-between{justify-content:space-between;}",
+  "juc:space-between": "/* layer: utilities */\n.juc\\:space-between{justify-content:space-between;}",
   "m-t:3": "/* layer: utilities */\n.m-t\\:3{margin-top:calc(var(--spacing) * 3);}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "p-e:10": "/* layer: utilities */\n.p-e\\:10{padding-inline-end:calc(var(--spacing) * 10);}",

@@ -74,16 +74,16 @@ const rows = [
   ]),
   specimenRow("inline placement", [
     {
-      caption: "align-items:start · align-items:center · default end — Inline-axis placement uses ordinary utilities",
+      caption: "ali:start · ali:center · default end — Inline-axis placement uses ordinary utilities",
       node: (
         <>
           <div className={VIEWPORT}>
-            <div className="toast pos:absolute align-items:start">
+            <div className="toast pos:absolute ali:start">
               <span className={CHIP}>start</span>
             </div>
           </div>
           <div className={VIEWPORT}>
-            <div className="toast pos:absolute align-items:center">
+            <div className="toast pos:absolute ali:center">
               <span className={CHIP}>center</span>
             </div>
           </div>

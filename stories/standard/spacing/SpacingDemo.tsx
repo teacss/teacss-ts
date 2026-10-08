@@ -14,7 +14,7 @@ const spacingTable = spacingGeneratedTable as GeneratedVocabTable;
 
 const innerClassName = "bg-color:primary-900 text-color:primary-100 p-y:1x p-x:2x";
 const previewSurfaceClassName = `${ruleFrameClassName} p:[14px] overflow:auto`;
-const previewRowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:100%";
+const previewRowClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start min-w:0 max-w:100%";
 const paddingTargetClassName = `${ruleFrameClassName} d:inline-block min-w:[92px] box-sizing:border-box`;
 const paddingScaleTargetClassName = `${ruleFrameClassName} d:inline-block min-w:[92px] box-sizing:content-box`;
 const verticalPaddingTargetClassName = `${paddingTargetClassName} writing-mode:vertical-rl`;
@@ -22,10 +22,10 @@ const paddingContentClassName = `${innerClassName} d:block min-w:[54px] min-h:[2
 const directionLabelClassName = "m-t:0 m-x:0 m-b:[6px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-family:mono font-size:[12px]";
 const spacingSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[190px] min-w:0 max-w:100%";
 const spacingSampleLabelClassName = `${demoSampleLabelClassName} overflow-wrap:anywhere`;
-const paddingSampleFrameClassName = `${previewSurfaceClassName} min-h:[76px] d:grid align-items:center justify-items:start`;
+const paddingSampleFrameClassName = `${previewSurfaceClassName} min-h:[76px] d:grid ali:center jui:start`;
 const marginSampleFrameClassName = `${ruleFrameClassName} p:[14px] min-h:[84px] overflow:hidden d:block`;
-const marginSampleTargetClassName = `${innerClassName} min-h:[32px] box-sizing:border-box d:flex align-items:center justify-content:center font-family:mono font-size:[12px] line-height:[1.2] white-space:nowrap`;
-const wrappingSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:100%";
+const marginSampleTargetClassName = `${innerClassName} min-h:[32px] box-sizing:border-box d:flex ali:center juc:center font-family:mono font-size:[12px] line-height:[1.2] white-space:nowrap`;
+const wrappingSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start min-w:0 max-w:100%";
 const fourColumnSamplesClassName = "d:grid grid-columns:[repeat(4,minmax(0,1fr))] grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))]@max-[760px] gap:2x min-w:0 max-w:100%";
 const containedSamplesClassName = "min-w:0 max-w:100%";
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
@@ -292,9 +292,9 @@ function SpacingExamplesSection({
 
 const insetSamplesClassName = wrappingSamplesClassName;
 const insetSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0 max-w:100%";
-const insetSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x align-items:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
+const insetSampleLabelClassName = "m:0 d:flex flex-wrap:wrap gap:1x ali:center font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const insetSurfaceClassName = `${ruleFrameClassName} pos:relative min-h:[112px] p:3x overflow:hidden box-sizing:border-box`;
-const insetTargetClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] min-w:[78px] min-h:[30px] box-sizing:border-box d:grid place-items:center font-family:mono font-size:[12px] line-height:[1.2] text-align:center white-space:nowrap";
+const insetTargetClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px] min-w:[78px] min-h:[30px] box-sizing:border-box d:grid pli:center font-family:mono font-size:[12px] line-height:[1.2] text-align:center white-space:nowrap";
 
 function InsetToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -951,7 +951,7 @@ export function MarginDemo() {
   );
 }
 
-const childSpacingSamplesClassName = "d:flex flex-wrap:wrap gap:3x align-items:start min-w:0 max-w:100%";
+const childSpacingSamplesClassName = "d:flex flex-wrap:wrap gap:3x ali:start min-w:0 max-w:100%";
 const childSpacingSampleClassName = "flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0 max-w:100%";
 const childSpacingSurfaceClassName = `${ruleFrameClassName} box-sizing:border-box min-w:0 max-w:100% overflow:auto`;
 

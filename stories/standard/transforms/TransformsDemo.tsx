@@ -12,15 +12,15 @@ const transformsTable = transformsGeneratedTable as GeneratedVocabTable;
 // values side by side. Where it clarifies the effect, a dashed "ghost" marks
 // the element's original (untransformed) footprint behind the transformed box.
 
-const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid place-items:center text-color:primary-100 font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
+const transformBoxLayoutClassName = "w:[80px] h:[56px] d:grid pli:center text-color:primary-100 font-size:[12px] font-weight:[650] text-align:center box-sizing:border-box";
 const transformBoxClassName = `${transformBoxLayoutClassName} bg-color:primary-900`;
-const transformStageBaseClassName = "pos:relative d:grid place-items:center min-w:0 max-w:100% outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const transformStageBaseClassName = "pos:relative d:grid pli:center min-w:0 max-w:100% outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const transformStageHeightClassNames = { default: "h:[130px]", tall: "h:[180px]", vertical: "h:[190px]", origin: "h:[220px]" } as const;
 const transformRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap:3x min-w:0 max-w:100%";
 const transformWideRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap:3x min-w:0 max-w:100%";
 const transformGhostClassName = "pos:absolute w:[80px] h:[56px] border-width:1 border-style:dashed border-color:[color-mix(in_oklab,currentColor_35%,transparent)] pointer-events:none";
 const transformLabelClassName = "pos:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
-const transformParentClassName = "w:100% h:100% d:grid place-items:center min-w:0";
+const transformParentClassName = "w:100% h:100% d:grid pli:center min-w:0";
 
 type TransformStageHeight = keyof typeof transformStageHeightClassNames;
 
@@ -209,7 +209,7 @@ function TransformBoxHtmlSample({ value }: { value: keyof typeof transformBoxHtm
   return (
     <div className={`${transformStageBaseClassName} ${transformStageHeightClassNames.tall}`} data-transform-stage="">
       <p className={transformLabelClassName}>{className}</p>
-      <div className={`w:[72px] h:[44px] box-sizing:content-box p:2x border-width:8 border-style:solid border-color:neutral-900 bg-color:primary-900 text-color:primary-100 d:grid place-items:center font-size:[12px] ${className}`} data-transform-target="">
+      <div className={`w:[72px] h:[44px] box-sizing:content-box p:2x border-width:8 border-style:solid border-color:neutral-900 bg-color:primary-900 text-color:primary-100 d:grid pli:center font-size:[12px] ${className}`} data-transform-target="">
         {value}
       </div>
     </div>

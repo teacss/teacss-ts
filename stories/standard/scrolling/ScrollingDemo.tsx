@@ -13,10 +13,10 @@ import scrollingGeneratedTable from "../_vocab/tables.generated/scrolling.json";
 const scrollingTable = { ...scrollingGeneratedTable, ...scrollbarsTable } as GeneratedVocabTable;
 const scrollFrameClassName = "gap:3x p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] w:100% max-w:[360px] min-w:0 box-sizing:border-box";
 const horizontalScrollerClassName = `d:flex overflow-x:auto ${scrollFrameClassName}`;
-const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
-const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto align-items:start ${scrollFrameClassName}`;
-const scrollCardClassName = "min-w:[120px] h:[80px] d:grid place-items:center text-color:primary-100 bg-color:primary-900";
-const snapCardClassName = "min-w:[104px] h:[64px] d:grid place-items:center text-color:primary-100 bg-color:primary-900";
+const verticalScrollerClassName = `d:grid h:[170px] overflow-x:hidden overflow-y:auto ali:start ${scrollFrameClassName}`;
+const compactVerticalScrollerClassName = `d:grid h:[120px] overflow-x:hidden overflow-y:auto ali:start ${scrollFrameClassName}`;
+const scrollCardClassName = "min-w:[120px] h:[80px] d:grid pli:center text-color:primary-100 bg-color:primary-900";
+const snapCardClassName = "min-w:[104px] h:[64px] d:grid pli:center text-color:primary-100 bg-color:primary-900";
 const scrollBoxClassName = "p:2x outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const scrollSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[220px] min-w:0";
 const scrollSampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
@@ -24,12 +24,12 @@ const scrollbarSampleClassName = `${scrollBoxClassName} box-sizing:border-box ma
 const scrollablePlatformSampleClassName = `${scrollbarSampleClassName} w:[220px]`;
 const scrollablePlatformContentClassName = "h:[200px]";
 const scrollbarColorSampleClassName = `${scrollBoxClassName} box-sizing:border-box w:[220px] max-w:100% h:[92px] overflow-y:auto`;
-const scrollbarColorContentClassName = "min-h:[190px] d:grid align-content:start gap:2x";
+const scrollbarColorContentClassName = "min-h:[190px] d:grid alc:start gap:2x";
 const scrollbarMutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)]";
 const scrollingLinkClassName = "text-color:primary-900";
 const localScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[360px] min-w:0 p:2x`;
 const timelineAnimationTargetClassName =
-  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid place-items:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[22px] font-weight:7x";
+  "animation:spin animation-name:spin animation-duration:1000 animation-timing:linear animation-fill:both animation-timeline:--reveal animation-play:paused@motion-reduce d:grid pli:center w:[56px] h:[56px] flex-grow:0 flex-shrink:0 flex-basis:[56px] rd:9999px bg-color:primary-900 text-color:primary-100 font-family:mono font-size:[22px] font-weight:7x";
 const timelineHintClassName = "m:0 text-color:[color-mix(in_oklab,currentColor_68%,transparent)] font-size:[12px] line-height:[1.45] overflow-wrap:anywhere";
 const verticalTimelineScrollerClassName = `${localScrollerClassName} h:[190px] overflow-x:hidden overflow-y:auto`;
 const overscrollAxisScrollerClassName = `${ruleFrameClassName} box-sizing:border-box w:100% max-w:[220px] min-w:0 h:[100px] p:2x`;
@@ -571,15 +571,15 @@ export function OverscrollBehaviorDemo() {
       <DemoSection label="Both axes" note="overscroll-behavior:* writes the overscroll-behavior shorthand for both physical axes. This nested example gives the browser a real parent scroller to chain to.">
         <p className={timelineHintClassName}>Scroll the inner panel to its edge, then keep scrolling. overscroll-behavior:contain keeps that gesture from moving the outer scroller.</p>
         <section data-overscroll-outer="" className={`${localScrollerClassName} h:[220px] overflow-y:auto d:grid gap:3x`} aria-label="Outer scroll container">
-          <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content before the nested panel</div>
+          <div className="min-h:[120px] d:grid alc:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content before the nested panel</div>
           <section data-overscroll-inner="" className={`overscroll-behavior:contain ${ruleFrameClassName} box-sizing:border-box h:[120px] min-w:0 overflow-y:auto p:2x`} aria-label="Contained inner scroll container">
             <div className="min-h:[320px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
               <strong>Inner scroll starts here</strong>
-              <span className="align-self:center">Keep scrolling inside this panel.</span>
+              <span className="als:center">Keep scrolling inside this panel.</span>
               <strong>Inner scroll ends here</strong>
             </div>
           </section>
-          <div className="min-h:[120px] d:grid align-content:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content after the nested panel</div>
+          <div className="min-h:[120px] d:grid alc:center p:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)]">Outer content after the nested panel</div>
         </section>
       </DemoSection>
       <DemoSection label="Physical axes" note="overscroll-behavior-x/y:* target the physical horizontal and vertical overscroll properties.">
@@ -841,16 +841,16 @@ function ViewTimelineScene({ subjectClassName, supportProperty, supportValue }: 
     <>
       <p className={timelineHintClassName}>Scroll this local panel. The arrow rotates as its subject crosses the scrollport, so the named view timeline is the animation&apos;s actual progress source.</p>
       <section data-view-timeline-scroller="" className={verticalTimelineScrollerClassName} aria-label="Local view-timeline scroller">
-        <div className="min-h:[150px] d:grid align-content:center">
+        <div className="min-h:[150px] d:grid alc:center">
           <span className={timelineHintClassName}>Scroll down to bring the timeline subject into view ↓</span>
         </div>
-        <div data-view-timeline-subject="" className={`${subjectClassName} ${ruleFrameClassName} d:flex flex-wrap:wrap align-items:center gap:3x min-w:0 p:3x bg-color:[color-mix(in_oklab,var(--color-primary-900)_10%,transparent)]`}>
+        <div data-view-timeline-subject="" className={`${subjectClassName} ${ruleFrameClassName} d:flex flex-wrap:wrap ali:center gap:3x min-w:0 p:3x bg-color:[color-mix(in_oklab,var(--color-primary-900)_10%,transparent)]`}>
           <span data-view-timeline-target="" aria-hidden="true" className={timelineAnimationTargetClassName}>
             ↻
           </span>
           <strong className="flex-grow:1 flex-shrink:1 flex-basis:[150px] min-w:0 overflow-wrap:anywhere">View-timeline subject and animated target</strong>
         </div>
-        <div className="min-h:[200px] d:grid align-content:end p-b:3x">
+        <div className="min-h:[200px] d:grid alc:end p-b:3x">
           <span className={timelineHintClassName}>Keep scrolling to drive the subject through its full view range.</span>
         </div>
       </section>
@@ -864,7 +864,7 @@ export function ScrollTimelineAxisDemo() {
     <ScrollingCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks." property="scroll-timeline-axis" label="scroll-timeline-axis:" note="Timeline axis values decide which scroll direction drives the scroll-progress timeline.">
       <p className={timelineHintClassName}>Scroll sideways inside this panel. The sticky arrow rotates as inline-axis scroll progress changes.</p>
       <section data-scroll-timeline-axis-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:inline ${localScrollerClassName} h:[120px] overflow-x:auto overflow-y:hidden`} aria-label="scroll-timeline-axis:inline local scroller">
-        <div data-scroll-timeline-axis-content="" className="w:[600px] min-h:[96px] d:flex align-items:center gap:4x">
+        <div data-scroll-timeline-axis-content="" className="w:[600px] min-h:[96px] d:flex ali:center gap:4x">
           <span data-scroll-timeline-axis-target="" aria-hidden="true" className={`${timelineAnimationTargetClassName} pos:sticky i-l:2x`}>
             ↻
           </span>
@@ -915,7 +915,7 @@ export function TimelineScopeDemo() {
         <section data-timeline-scope-scroller="" className={`scroll-timeline-name:--reveal scroll-timeline-axis:block ${ruleFrameClassName} box-sizing:border-box h:[140px] min-w:0 overflow-y:auto p:2x`} aria-label="Scoped named timeline source">
           <div className="min-h:[360px] d:grid grid-rows:[auto_1fr_auto] gap:3x">
             <strong>Scroll source starts here</strong>
-            <span className="align-self:center">Scroll this sibling panel to rotate the target above.</span>
+            <span className="als:center">Scroll this sibling panel to rotate the target above.</span>
             <strong>Scroll source ends here</strong>
           </div>
         </section>

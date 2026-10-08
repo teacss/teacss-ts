@@ -34,7 +34,7 @@ separate. Use `multiplierKeywords` for the numbered scale.
 ## Application shortcuts
 
 ```css
-@shortcut stack-row "d:flex flex-direction:row align-items:center";
+@shortcut stack-row "d:flex flex-direction:row ali:center";
 @shortcut text-truncate "overflow:hidden text-overflow:ellipsis white-space:nowrap";
 ```
 

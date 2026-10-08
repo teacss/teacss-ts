@@ -141,7 +141,7 @@
   "p:4": "/* layer: utilities */\n.p\\:4{padding:calc(var(--spacing) * 4);}",
   "p:6": "/* layer: utilities */\n.p\\:6{padding:calc(var(--spacing) * 6);}",
   "p:8": "/* layer: utilities */\n.p\\:8{padding:calc(var(--spacing) * 8);}",
-  "place-items:center": "/* layer: utilities */\n.place-items\\:center{place-items:center;}",
+  "pli:center": "/* layer: utilities */\n.pli\\:center{place-items:center;}",
   "rd:2x": "/* layer: utilities */\n.rd\\:2x{border-radius:var(--radius-2x);}",
   "text-color:neutral-100@group-data-active": "/* layer: utilities */\n[data-css-group][data-active] .text-color\\:neutral-100\\@group-data-active{color:var(--color-neutral-100);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",

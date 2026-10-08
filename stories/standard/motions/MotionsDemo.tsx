@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import motionsGeneratedTable from "../_vocab/tables.generated/motions.json";
 
 const motionsTable = motionsGeneratedTable as GeneratedVocabTable;
-const motionStageClassName = "pos:relative d:grid place-items:center min-w:0 max-w:100% h:[132px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const motionCanvasClassName = "pos:relative d:grid place-items:center w:[calc(100%_-_32px)] h:[72px] m-t:[20px]";
+const motionStageClassName = "pos:relative d:grid pli:center min-w:0 max-w:100% h:[132px] outline:[1px_solid_color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const motionCanvasClassName = "pos:relative d:grid pli:center w:[calc(100%_-_32px)] h:[72px] m-t:[20px]";
 const motionRowClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:3x min-w:0 max-w:100%";
 const motionLabelClassName = "pos:absolute i-t:[6px] i-l:2x m:0 max-w:[calc(100%_-_16px)] font-family:mono font-size:[11px] line-height:[1.25] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const motionDotClassName = "pos:relative z-index:1 w:[16px] h:[16px] bg-color:primary-900 rd:100%";

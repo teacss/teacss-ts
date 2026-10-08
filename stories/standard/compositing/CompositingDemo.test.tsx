@@ -11,8 +11,8 @@ describe("Compositing demos", () => {
     expect(html.match(/data-isolation-blender=""/g)?.length).toEqual(2);
     expect(html.includes("isolation:auto")).toEqual(true);
     expect(html.includes("isolation:isolate")).toEqual(true);
-    expect(html.includes("align-content:space-between")).toEqual(true);
-    expect(html.includes("align-content:between")).toEqual(false);
+    expect(html.includes("alc:space-between")).toEqual(true);
+    expect(html.includes("alc:between")).toEqual(false);
     expect(html.match(/data-isolation-blender="" class="[^"]*mix-blend-mode:multiply/g)?.length).toEqual(2);
     expect(html.includes("auto lets the descendant blend with the scene behind the group")).toEqual(true);
     expect(html.includes("isolate keeps that descendant blend inside the group")).toEqual(true);

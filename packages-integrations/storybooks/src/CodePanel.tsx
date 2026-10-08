@@ -118,7 +118,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
 
   return (
     <div className="min-w:0 bg-color:neutral-150 bg-color:neutral-100@dark" data-code-presentation={presentation}>
-      <div className="d:flex flex-wrap:wrap align-items:center justify-content:end gap:2 p-t:2 p-x:2">
+      <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p-t:2 p-x:2">
         {toolbar}
         {learning && (
           <button type="button" aria-controls={listing} aria-expanded={open} data-code-disclosure="" className={CONTROL} onClick={() => setOpen(!open)}>
@@ -188,7 +188,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
           <>
             <span aria-hidden="true" className={`pos:absolute i:0 pointer-events:none transition-property:[opacity] transition-duration:200 transition-timing:ease-in-out ${VEIL} ${open ? "opacity:0" : "opacity:100"}`} data-code-veil={!open} />
 
-            <div className="pos:absolute i-b:0 i-x:0 d:flex align-items:end justify-content:center p-y:3 pointer-events:none">
+            <div className="pos:absolute i-b:0 i-x:0 d:flex ali:end juc:center p-y:3 pointer-events:none">
               <button aria-controls={listing} aria-expanded={open} className={`pointer-events:auto ${CONTROL}`} onClick={() => setOpen(!open)} type="button">
                 {open ? "Hide code" : "View code"}
               </button>

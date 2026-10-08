@@ -17,7 +17,7 @@ merged string and accepts a caller override:
 import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 const badge = recipe({
-  defaults: "d:inline-flex align-items:center p-x:2",
+  defaults: "d:inline-flex ali:center p-x:2",
   variants: {
     tone: {
       neutral: "bg-color:neutral-200 text-color:neutral-950",
@@ -44,7 +44,7 @@ call.
 ```ts
 const button = recipe({
   defaults: {
-    container: "d:inline-flex align-items:center p:2",
+    container: "d:inline-flex ali:center p:2",
     icon: "inline-size:4x",
   },
   variants: {

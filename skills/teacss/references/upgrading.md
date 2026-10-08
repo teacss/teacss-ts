@@ -2,6 +2,11 @@
 
 Confirm publication; see [setup](setup.md).
 
+## To 0.7.0 (unpublished)
+
+Rename classes, `@apply`, recipes, safelists; no alias, same CSS:
+`justify-content/items/self` → `juc/jui/jus`; `align-*` → `alc/ali/als`; `place-*` → `plc/pli/pls`.
+
 ## From 0.6.8
 
 Chevrons/breadcrumb separators self-centre; popover placements use `self-`
@@ -19,7 +24,7 @@ CSS or inline styles with [`preflight: true`](standard.md#preflight).
 | `data-css-scheme` | `data-css-appearance` |
 | `dataset.cssScheme` | `dataset.cssAppearance` |
 
-Update html/SSR/controllers/selectors/tests; rebuild. No alias; only the name changes.
+Update html/SSR/controllers/selectors/tests; rebuild. No alias.
 
 Defaults: primary=ink, neutral=gray; see [steps](standard.md#choosing-a-step).
 Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
@@ -27,7 +32,6 @@ Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
 
 ## Earlier versions
 
-- `teacss`/adapters: dev dependencies; runtime helpers/types: `@teacss/classes`.
 - `@preset` → `@presets`; `theme.rolePalettes` → CSS role lists;
   `data-css-mode` → `data-css-appearance` on html. `$scaling:0.5@sm` scales spacing.
 - Recipe definition `className` → `defaults`; callers/compounds keep `className`.

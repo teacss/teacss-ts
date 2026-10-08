@@ -9,7 +9,7 @@ import { compatibilityAliasGroup, isGlobalKeywordValue, referenceRows, rowsByVal
 import type { CSSProperties, ReactNode } from "react";
 import backgroundsGeneratedTable from "../_vocab/tables.generated/backgrounds.json";
 
-const swatchClassName = "box-sizing:border-box d:grid place-items:center font-family:mono";
+const swatchClassName = "box-sizing:border-box d:grid pli:center font-family:mono";
 const backgroundsTable = backgroundsGeneratedTable as GeneratedVocabTable;
 
 type DynamicBackgroundAssetStyle = Pick<CSSProperties, "backgroundImage">;

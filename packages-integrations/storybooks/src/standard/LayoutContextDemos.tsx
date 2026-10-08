@@ -220,7 +220,7 @@ function RoundDisplayShell({ className, children }: { className: string; childre
   return (
     <LabeledSample label={className}>
       <div
-        className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[260px] min-h:[176px] d:grid gap:2x align-content:start`}
+        className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[260px] min-h:[176px] d:grid gap:2x alc:start`}
         data-boundary-target={isBoundarySample ? className : undefined}
         data-inside-shape-target={isBoundarySample ? undefined : className}
         data-layout-fallback={className}
@@ -299,7 +299,7 @@ function FragmentationSample({ className, children }: { className: string; child
   if (!usesLiveColumnFragmentation(className)) {
     return (
       <LabeledSample label={className}>
-        <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[318px] min-h:[148px] d:grid gap:2x align-content:start`} data-fragmentation-fallback={className} data-break-mode={breakMode} data-example-mode="ordinary-flow-fallback">
+        <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[318px] min-h:[148px] d:grid gap:2x alc:start`} data-fragmentation-fallback={className} data-break-mode={breakMode} data-example-mode="ordinary-flow-fallback">
           <strong className="text-color:primary-900">Ordinary screen flow</strong>
           <p className="m:0 line-height:[1.45]">{children}</p>
           <p className={mutedTextClassName}>The class remains inspectable here, but this screen preview does not draw a page or region break that the browser did not create.</p>
@@ -311,7 +311,7 @@ function FragmentationSample({ className, children }: { className: string; child
     <LabeledSample label={className}>
       <div className={`columns:2 column-fill:auto h:[190px] w:[318px] max-w:100% box-sizing:border-box gap-column:2x ${frameClassName} line-height:[1.4]`} data-fragmentation-sample={className} data-break-mode={breakMode} data-fragmentation-context="columns">
         <p className="m:[0_0_8px]">Lead copy occupies the first column before the target.</p>
-        <article className={`${className} ${boxClassName} break-inside:avoid m-b:2x min-h:[76px] d:grid gap:1x align-content:start`}>
+        <article className={`${className} ${boxClassName} break-inside:avoid m-b:2x min-h:[76px] d:grid gap:1x alc:start`}>
           <strong>target</strong>
           <span>{children}</span>
         </article>
@@ -619,8 +619,8 @@ const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = conte
 function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[240px] min-h:[164px] d:grid gap:2x align-content:start`} data-page-fallback={className} data-example-mode="ordinary-flow-fallback">
-        <div className="d:flex justify-content:space-between gap:2x p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_16%,transparent)] font-size:[11px] text-transform:uppercase">
+      <article className={`${className} ${frameClassName} box-sizing:border-box max-w:100% w:[240px] min-h:[164px] d:grid gap:2x alc:start`} data-page-fallback={className} data-example-mode="ordinary-flow-fallback">
+        <div className="d:flex juc:space-between gap:2x p-b:[6px] border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_16%,transparent)] font-size:[11px] text-transform:uppercase">
           <span>{label}</span>
           <span>screen flow</span>
         </div>
@@ -644,7 +644,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
           float contour <span className="text-color:neutral-900 font-weight:normal">sets where wrap text bends</span>
         </div>
         <div
-          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid place-items:center bg-color:primary-900 border-width:2 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_85%,currentColor)] text-color:primary-100 font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
+          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid pli:center bg-color:primary-900 border-width:2 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_85%,currentColor)] text-color:primary-100 font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
           data-shape-kind={shapeKind}
           data-shape-margin={hasMargin ? "true" : undefined}
           data-shape-target={className}
@@ -666,9 +666,9 @@ function ShapeWrapSample({ className, children }: { className: string; children:
 function ExclusionSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <article data-exclusion-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[224px] d:grid gap:2x align-content:start`}>
+      <article data-exclusion-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[224px] d:grid gap:2x alc:start`}>
         <strong className="text-color:primary-900 font-size:[12px]">Ordinary screen flow</strong>
-        <div className={`${className} ${boxClassName} min-h:[58px] d:grid place-items:center text-align:center font-size:[11px] font-weight:7x`} data-wrap-flow-target={className}>
+        <div className={`${className} ${boxClassName} min-h:[58px] d:grid pli:center text-align:center font-size:[11px] font-weight:7x`} data-wrap-flow-target={className}>
           declared exclusion target
         </div>
         <p className="m:0 max-w:[300px] line-height:[1.45]">{children}</p>
@@ -681,7 +681,7 @@ function ExclusionSample({ className, children }: { className: string; children:
 function WrapThroughSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <article data-wrap-through-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[164px] d:grid gap:2x align-content:start`}>
+      <article data-wrap-through-sample={className} data-example-mode="ordinary-flow-fallback" className={`${frameClassName} box-sizing:border-box max-w:100% w:[340px] min-h:[164px] d:grid gap:2x alc:start`}>
         <strong className="text-color:primary-900 font-size:[12px]">Ordinary descendant flow</strong>
         <div className={`${className} d:grid gap:2x`} data-wrap-through-target={className}>
           <span className={`${boxClassName} d:block`}>declared wrapping context</span>
@@ -714,7 +714,7 @@ function ShapeImageThresholdSample({ className }: { className: string }) {
           Transparent pixels fall away; solid pixels push the wrap contour. Higher thresholds keep only stronger alpha areas.
         </p>
         <div className="clear:both h:2x" />
-        <div className="d:flex justify-content:space-between text-color:neutral-900 font-size:[11px]">
+        <div className="d:flex juc:space-between text-color:neutral-900 font-size:[11px]">
           <span>transparent pixels</span>
           <span>solid pixels</span>
         </div>
@@ -1038,11 +1038,11 @@ function OverflowClipMarginSample({ className, children = "clipped glow" }: { cl
   const guides = overflowClipMarginGuideClassNames(className);
   return (
     <LabeledSample label={className}>
-      <div className={`overflow:clip ${className} ${frameClassName} box-sizing:border-box w:[150px] h:[74px] d:grid place-items:center pos:relative`} data-overflow-clip-margin-sample={className}>
+      <div className={`overflow:clip ${className} ${frameClassName} box-sizing:border-box w:[150px] h:[74px] d:grid pli:center pos:relative`} data-overflow-clip-margin-sample={className}>
         {guides.map((guideClassName, index) => (
           <span aria-hidden key={`${className}-${index}`} data-overflow-clip-margin-guide={className} className={guideClassName} />
         ))}
-        <div className="w:[116px] h:[24px] d:grid place-items:center bg-color:neutral-900 shadow:[0_0_0_12px_color-mix(in_oklab,var(--color-neutral-900)_35%,transparent)] text-color:primary-100 font-size:[11px] font-weight:7x">{children}</div>
+        <div className="w:[116px] h:[24px] d:grid pli:center bg-color:neutral-900 shadow:[0_0_0_12px_color-mix(in_oklab,var(--color-neutral-900)_35%,transparent)] text-color:primary-100 font-size:[11px] font-weight:7x">{children}</div>
       </div>
     </LabeledSample>
   );
@@ -1175,18 +1175,18 @@ export function AspectRatioDemo() {
     <GuidedContextDemo title="aspect-ratio" intro="Gives an element a preferred width-to-height ratio even before content has loaded." note="Aspect ratio is excellent for reserving media space and preventing layout shift." rows={rows}>
       <div className={demoSampleGridClassName}>
         <LabeledSample label="aspect-ratio:auto">
-          <div className={`aspect-ratio:auto ${boxClassName} w:[96px] d:grid place-items:center`}>auto</div>
+          <div className={`aspect-ratio:auto ${boxClassName} w:[96px] d:grid pli:center`}>auto</div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:square">
-          <div className={`aspect-ratio:square ${boxClassName} w:[96px] d:grid place-items:center`}>1:1</div>
+          <div className={`aspect-ratio:square ${boxClassName} w:[96px] d:grid pli:center`}>1:1</div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:16/9">
-          <div className={`aspect-ratio:16/9 ${boxClassName} box-sizing:border-box w:[160px] max-w:100% d:grid place-items:center`} data-aspect-ratio-example="16/9">
+          <div className={`aspect-ratio:16/9 ${boxClassName} box-sizing:border-box w:[160px] max-w:100% d:grid pli:center`} data-aspect-ratio-example="16/9">
             160 × 90
           </div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:video">
-          <div className={`aspect-ratio:video ${boxClassName} w:[128px] d:grid place-items:center`}>16:9</div>
+          <div className={`aspect-ratio:video ${boxClassName} w:[128px] d:grid pli:center`}>16:9</div>
         </LabeledSample>
         <LabeledSample label="aspect-ratio:[auto_16/9]">
           <figure className="m:0 text-align:center">

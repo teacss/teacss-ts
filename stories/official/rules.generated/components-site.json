@@ -2,7 +2,7 @@
   "$site-content-width:[24rem]": "/* layer: utilities */\n.\\$site-content-width\\:\\[24rem\\]{--site-content-width:24rem;}",
   "$site-gutter:1rem": "/* layer: utilities */\n.\\$site-gutter\\:1rem{--site-gutter:1rem;}",
   "$site-gutter:[min(1rem,4cqi)]": "/* layer: utilities */\n.\\$site-gutter\\:\\[min\\(1rem\\,4cqi\\)\\]{--site-gutter:min(1rem,4cqi);}",
-  "align-items:center": "/* layer: utilities */\n.align-items\\:center{align-items:center;}",
+  "ali:center": "/* layer: utilities */\n.ali\\:center{align-items:center;}",
   "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
   "border-color:neutral-500@::after": "/* layer: utilities */\n.border-color\\:neutral-500\\@\\:\\:after::after{border-color:var(--color-neutral-500);}",

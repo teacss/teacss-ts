@@ -7,8 +7,8 @@ import { AdjustmentGeneratedCanvas } from "./InteractivityDemo";
 const outlineClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 const frameClassName = `${outlineClassName} box-sizing:border-box p:[10px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]`;
 const mutedTextClassName = "text-color:[color-mix(in_oklab,currentColor_58%,transparent)] font-size:[12px]";
-const rowClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:stretch min-w:0";
-const surfaceClassName = `${frameClassName} min-w:[190px] d:grid gap:2x align-content:start`;
+const rowClassName = "d:flex flex-wrap:wrap gap:[10px] ali:stretch min-w:0";
+const surfaceClassName = `${frameClassName} min-w:[190px] d:grid gap:2x alc:start`;
 const controlButtonClassName = "appearance:none border-width:1 border-style:solid p-y:2x p-x:[10px] font-family:inherit font-size:[12px] font-weight:[650] line-height:inherit";
 const primaryControlClassName = `${controlButtonClassName} border-color:primary-900 bg-color:primary-900 text-color:primary-100`;
 const neutralControlClassName = `${controlButtonClassName} border-color:[color-mix(in_oklab,currentColor_14%,transparent)] bg-color:Canvas text-color:CanvasText`;
@@ -17,7 +17,7 @@ const editableFrameClassName = `${frameClassName} d:grid gap:[7px] min-w:0`;
 const editableInputClassName = "box-sizing:border-box min-w:0 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_16%,transparent)] p-y:2x p-x:[10px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit";
 const appearanceControlClassName = "box-sizing:border-box w:[220px] max-w:100% font-family:inherit font-size:inherit line-height:inherit";
 const gesturePadClassName = `${frameClassName} box-sizing:border-box w:[210px] h:[132px] overflow:auto`;
-const gestureContentBaseClassName = "box-sizing:border-box d:grid gap:2x place-items:center p:3x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const gestureContentBaseClassName = "box-sizing:border-box d:grid gap:2x pli:center p:3x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const gestureLineBaseClassName = "d:block rd:9999px";
 const resizeBoxClassName = `${frameClassName} box-sizing:border-box w:[190px] h:[74px] min-w:[120px] min-h:[54px] font-family:inherit font-size:inherit font-weight:inherit line-height:inherit`;
 const caretPreviewClassName = `${frameClassName} w:[210px] d:grid gap:2x`;
@@ -167,7 +167,7 @@ export function CursorDemo() {
       </DemoSection>
       <DemoSection label="cursor:col-resize" note="Resize cursors communicate the axis before the user drags a splitter.">
         <Surface className="cursor:col-resize" title="column edge" detail="drag horizontally" sizeClassName="w:[260px]">
-          <div className="d:grid grid-columns:[1fr_8px_1fr] gap:2x align-items:stretch">
+          <div className="d:grid grid-columns:[1fr_8px_1fr] gap:2x ali:stretch">
             <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
             <span className="bg-color:primary-900" />
             <span className="min-h:[56px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)]" />
@@ -196,11 +196,11 @@ export function PointerEventsDemo() {
       </DemoSection>
       <DemoSection label="pointer-events:none" note="The overlay is visually present, but the click passes through to the control below.">
         <LabeledSample label="pointer-events:none">
-          <div className={`${frameClassName} pos:relative w:[300px] min-h:[116px] d:grid place-items:center`}>
+          <div className={`${frameClassName} pos:relative w:[300px] min-h:[116px] d:grid pli:center`}>
             <button type="button" className={primaryControlClassName} onClick={() => setPassThroughActivations((count) => count + 1)}>
               underlying action
             </button>
-            <div className="pointer-events:none pos:absolute i:[18px] d:grid place-items:center bg-color:primary-200 border-width:1 border-style:dashed border-color:primary-900 text-color:primary-900 font-weight:[650]">click passes through</div>
+            <div className="pointer-events:none pos:absolute i:[18px] d:grid pli:center bg-color:primary-200 border-width:1 border-style:dashed border-color:primary-900 text-color:primary-900 font-weight:[650]">click passes through</div>
             <output aria-live="polite" className="pos:absolute i-b:[4px] i-inline:[10px] font-size:[12px]">
               {passThroughActivations} activations
             </output>
@@ -209,7 +209,7 @@ export function PointerEventsDemo() {
       </DemoSection>
       <DemoSection label="pointer-events:stroke" note="SVG can target painted geometry such as a stroke instead of the whole box; the counter changes only when the painted ring is hit.">
         <LabeledSample label="pointer-events:stroke">
-          <div className={`${frameClassName} d:grid gap:2x justify-items:start w:[240px] max-w:100%`}>
+          <div className={`${frameClassName} d:grid gap:2x jui:start w:[240px] max-w:100%`}>
             <button aria-label="Painted SVG stroke hit target" className="pointer-events:none appearance:none border-width:0 p:0 bg-color:transparent outline-offset:2" data-pointer-stroke-control="" onClick={activateStroke} type="button">
               <svg aria-hidden="true" className="w:[210px] h:[108px]" focusable="false" viewBox="0 0 140 72">
                 <circle className="pointer-events:stroke cursor:pointer" cx="70" cy="36" data-pointer-stroke-target="" fill="transparent" r="23" stroke="var(--color-primary-900)" strokeWidth="16" />
@@ -406,7 +406,7 @@ export function AppearanceDemo() {
       </DemoSection>
       <DemoSection label="appearance:checkbox" note="Native checkbox styling remains available when the semantic control is still useful.">
         <LabeledSample label="appearance:checkbox">
-          <label className={`${frameClassName} d:flex gap:2x align-items:center w:[220px]`}>
+          <label className={`${frameClassName} d:flex gap:2x ali:center w:[220px]`}>
             <input className="appearance:checkbox" type="checkbox" defaultChecked /> native checkbox
           </label>
         </LabeledSample>
@@ -422,7 +422,7 @@ export function FieldSizingDemo() {
         <EditableField className="field-sizing:fixed" label="fixed control" value="short" />
       </DemoSection>
       <DemoSection label="field-sizing:content" note="Lets supported controls shrink-wrap their value instead of stretching to the fixed comparison width.">
-        <EditableField className="field-sizing:content" inputClassName="justify-self:start max-w:100%" label="content-sized control" value="short" sizeClassName="w:max max-w:100% justify-self:start" />
+        <EditableField className="field-sizing:content" inputClassName="jus:start max-w:100%" label="content-sized control" value="short" sizeClassName="w:max max-w:100% jus:start" />
         <BrowserGatedCssNote property="field-sizing" value="content" effect="guaranteed content-sized form controls in every browser" />
       </DemoSection>
     </AuthoredInteractivityCanvas>

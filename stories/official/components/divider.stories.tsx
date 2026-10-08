@@ -55,7 +55,7 @@ const rows = [
       ),
     },
     {
-      caption: "align-self:stretch fills the cross axis; divider--block resets the native hr height so vertical rules can stretch",
+      caption: "als:stretch fills the cross axis; divider--block resets the native hr height so vertical rules can stretch",
       node: (
         <div className="stack-row gap:2 w:[22rem] max-w:100%">
           <div className={`${TILE} flex:1`}>content</div>

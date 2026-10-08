@@ -44,7 +44,7 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
   return (
     <SiteContext.Provider value={{ name, navigate, globals }}>
       <div className="box-sizing:border-box max-w:[1320px] m-x:auto p-x:5 p-x:8@sm p-x:10@lg p-t:6 p-b:10 text-color:neutral-950 font-family:sans" data-site-section={section.id}>
-        <nav aria-label="Breadcrumb" className="d:flex flex-wrap:wrap align-items:center gap:2 m-b:8 font-size:1x line-height:[1.5]">
+        <nav aria-label="Breadcrumb" className="d:flex flex-wrap:wrap ali:center gap:2 m-b:8 font-size:1x line-height:[1.5]">
           <StoryLink storyId={siteSections[0].storyId} className={quietLink}>
             Library
           </StoryLink>
@@ -64,7 +64,7 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
           ) : null}
         </nav>
 
-        <div className={`d:grid gap:10 align-items:start ${outline.length > 1 ? "grid-columns:[minmax(0,1fr)_168px]@min-[1100px]" : ""}`}>
+        <div className={`d:grid gap:10 ali:start ${outline.length > 1 ? "grid-columns:[minmax(0,1fr)_168px]@min-[1100px]" : ""}`}>
           <main className="min-w:0" ref={content}>
             {children}
             {previous || next ? (
@@ -101,7 +101,7 @@ export function SiteFrame({ id, title, name, navigate, globals, children }: { id
           ) : null}
         </div>
 
-        <footer className="d:flex flex-wrap:wrap align-items:center justify-content:space-between gap:3 m-t:12 p-t:5 border-t-width:1 border-color:neutral-400 text-color:neutral-900 font-size:1x line-height:[1.5]">
+        <footer className="d:flex flex-wrap:wrap ali:center juc:space-between gap:3 m-t:12 p-t:5 border-t-width:1 border-color:neutral-400 text-color:neutral-900 font-size:1x line-height:[1.5]">
           <span>TeaCSS · A predictable language for styles.</span>
           <a href="https://github.com/teacss/teacss-ts" target="_blank" rel="noreferrer" className={quietLink}>
             Source on GitHub ↗

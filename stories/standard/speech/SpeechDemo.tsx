@@ -10,10 +10,10 @@ import speechGeneratedTable from "../_vocab/tables.generated/speech.json";
 const speechTable = speechGeneratedTable as GeneratedVocabTable;
 
 const sampleGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(150px,1fr))] gap:[10px]";
-const sampleCardClassName = `${demoFrameClassName} d:grid gap:2x align-content:start min-h:[90px]`;
+const sampleCardClassName = `${demoFrameClassName} d:grid gap:2x alc:start min-h:[90px]`;
 const pillClassName = "d:inline-block rd:[6px] p-x:[10px] p-y:2x bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_14%,transparent)]";
 const auralRailClassName = `${demoFrameClassName} box-sizing:border-box d:grid grid-columns:[repeat(7,minmax(88px,1fr))] gap:2x w:100% max-w:100% min-w:0 overflow-x:auto`;
-const auralCellClassName = "d:grid place-items:center min-h:[58px] rd:2x p-x:[10px] p-y:2x text-align:center font-size:[12px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_14%,transparent)]";
+const auralCellClassName = "d:grid pli:center min-h:[58px] rd:2x p-x:[10px] p-y:2x text-align:center font-size:[12px] bg-color:[color-mix(in_oklab,currentColor_7%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_14%,transparent)]";
 const examplesStackClassName = "d:grid gap:3x min-w:0";
 
 type SpeechExampleSample = {

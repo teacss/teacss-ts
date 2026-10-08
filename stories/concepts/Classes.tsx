@@ -11,7 +11,7 @@ type CnDemoOptions = {
   className?: string;
 };
 
-const baseButtonClassName = "box-sizing:border-box d:inline-flex align-items:center justify-content:center gap:2x min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:neutral-300 rd:2x bg-color:neutral-100 text-color:neutral-900 font-family:inherit font-size:[13px] font-weight:7x";
+const baseButtonClassName = "box-sizing:border-box d:inline-flex ali:center juc:center gap:2x min-h:[40px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:neutral-300 rd:2x bg-color:neutral-100 text-color:neutral-900 font-family:inherit font-size:[13px] font-weight:7x";
 
 export function cnDemoClassName({ active, compact, className }: CnDemoOptions): string {
   return cn(
@@ -27,7 +27,7 @@ export function cnDemoClassName({ active, compact, className }: CnDemoOptions): 
 }
 
 const statusRecipe = recipe({
-  defaults: "d:inline-flex align-items:center gap:1x p-y:1x p-x:2x rd:9999px font-size:[12px]",
+  defaults: "d:inline-flex ali:center gap:1x p-y:1x p-x:2x rd:9999px font-size:[12px]",
   variants: {
     tone: {
       ready: "bg-color:primary-200 text-color:primary-950",
@@ -47,8 +47,8 @@ const statusRecipe = recipe({
 
 const noticeRecipe = recipe({
   defaults: {
-    frame: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] align-items:start gap:3x p:4 border-width:1 border-style:solid rd:2x",
-    icon: "d:grid place-items:center w:[36px] h:[36px] rd:9999px font-size:[15px] font-weight:7x",
+    frame: "box-sizing:border-box d:grid grid-columns:[auto_minmax(0,1fr)] ali:start gap:3x p:4 border-width:1 border-style:solid rd:2x",
+    icon: "d:grid pli:center w:[36px] h:[36px] rd:9999px font-size:[15px] font-weight:7x",
     content: "d:grid gap:1x min-w:0",
     title: "m:0 font-size:[14px] font-weight:7x",
     message: "m:0 font-size:[12.5px] line-height:[1.5]",
@@ -104,7 +104,7 @@ const noticeRecipe = recipe({
 
 const actionRecipe = recipe({
   defaults: {
-    button: "appearance:none d:inline-flex align-items:center justify-content:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:neutral-300 rd:2x bg-color:neutral-100 text-color:neutral-900 font-family:inherit font-size:[13px] cursor:pointer",
+    button: "appearance:none d:inline-flex ali:center juc:center gap:2x min-h:[38px] p-y:2x p-x:3x border-width:1 border-style:solid border-color:neutral-300 rd:2x bg-color:neutral-100 text-color:neutral-900 font-family:inherit font-size:[13px] cursor:pointer",
     indicator: "d:block w:2x h:2x rd:9999px bg-color:neutral-500",
   },
   variants: {
@@ -212,7 +212,7 @@ const selectedControlClassName = "border-color:primary-900 bg-color:primary-900 
 const outputClassName = "m:0 p:3x overflow-wrap:anywhere border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_10%,transparent)] bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] font-family:mono font-size:[11px] line-height:[1.5]";
 const apiSectionTitleClassName = "m-t:5x m-x:0 m-b:0 p-b:2x border-b-width:1 border-b-style:solid border-b-color:[color-mix(in_oklab,currentColor_18%,transparent)] font-size:[20px] font-weight:7x line-height:[1.3]";
 const exampleGridClassName = "d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[760px] gap:3x";
-const exampleCardClassName = "box-sizing:border-box d:grid align-content:start gap:3x min-w:0 p:4 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:2x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const exampleCardClassName = "box-sizing:border-box d:grid alc:start gap:3x min-w:0 p:4 border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_12%,transparent)] rd:2x bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const exampleLabelClassName = "m:0 font-family:mono font-size:[11px] font-weight:7x text-color:$teacss-accent";
 const exampleNoteClassName = "m:0 font-size:[12px] line-height:[1.5] text-color:[color-mix(in_oklab,currentColor_60%,transparent)]";
 

@@ -9,7 +9,7 @@ import { loadIconRule } from "./rules.generated/loader.generated";
 export { collectionEntries } from "./iconEntries";
 
 const cellClassName =
-  "d:grid place-items:center min-h:[56px] p:3x rd:2x border-width:1 border-style:solid text-color:neutral-950 cursor:pointer appearance:none border-color:neutral-600@hover bg-color:neutral-200@hover outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
+  "d:grid pli:center min-h:[56px] p:3x rd:2x border-width:1 border-style:solid text-color:neutral-950 cursor:pointer appearance:none border-color:neutral-600@hover bg-color:neutral-200@hover outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const searchClassName =
   "w:100% min-w:0 min-h:[42px] p-block:2x p-inline:3x rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-size:[14px] outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const controlClassName =
@@ -64,8 +64,8 @@ function IconDetails({ collection, entry }: { collection: string; entry: IconEnt
   }, [collection, entry.name, attempt]);
   return (
     <section id="selected-icon" tabIndex={-1} aria-label="Selected icon" className="d:grid gap:3 min-w:0 p:4 border-width:1 border-color:neutral-400 rd:3x">
-      <div className="d:flex flex-wrap:wrap align-items:center gap:4">
-        <div className="d:grid place-items:center min-w:[80px] min-h:[80px] bg-color:neutral-150 rd:2x" aria-busy={!rule && !failed}>
+      <div className="d:flex flex-wrap:wrap ali:center gap:4">
+        <div className="d:grid pli:center min-w:[80px] min-h:[80px] bg-color:neutral-150 rd:2x" aria-busy={!rule && !failed}>
           {rule ? (
             <>
               <style data-icon-preview-css={token}>{rule}</style>
@@ -143,7 +143,7 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
       <PropertyIntro title={title} intro={intro} />
       <div className="d:grid gap:5x w:100%" data-icon-catalog={prefix}>
         <section aria-label="Icon search and selection tools" className="d:grid gap:3x p:4x rd:3x border-width:1 border-style:solid border-color:neutral-400 bg-color:neutral-150">
-          <div className="d:flex flex-wrap:wrap align-items:end gap:3x">
+          <div className="d:flex flex-wrap:wrap ali:end gap:3x">
             <label className="d:grid gap:2x flex:1 min-w:[min(240px,100%)] font-size:[13px] font-weight:6x text-color:neutral-950">
               Search icons
               <input ref={search} type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} placeholder="Search by name…" aria-label={`Search icons in ${title}`} className={searchClassName} />
@@ -162,7 +162,7 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
               <p className="m:0 overflow-wrap:anywhere user-select:text">{shareUrl}</p>
             </details>
           ) : null}
-          <div className="d:flex flex-wrap:wrap align-items:center justify-content:space-between gap:2x">
+          <div className="d:flex flex-wrap:wrap ali:center juc:space-between gap:2x">
             <p className={summaryClassName}>Select an icon to inspect its class, effect and usage code.</p>
             <p className="m:0 font-family:mono font-size:[12px] text-color:neutral-950" aria-live="polite" aria-atomic="true">
               {visible.length === entries.length ? `${entries.length} icons` : `${visible.length} of ${entries.length} icons`}
@@ -183,7 +183,7 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
         </p>
         <IconDetails key={selected.name} collection={prefix.slice("icon:".length)} entry={selected} />
         {visible.length === 0 ? (
-          <div className="d:grid justify-items:center gap:3x p-block:10x p-inline:4x border-width:1 border-style:dashed border-color:neutral-500 rd:3x text-align:center">
+          <div className="d:grid jui:center gap:3x p-block:10x p-inline:4x border-width:1 border-style:dashed border-color:neutral-500 rd:3x text-align:center">
             <p className="m:0 font-size:[16px] font-weight:6x text-color:neutral-950">No matching icons</p>
             <p className={summaryClassName}>No icon name contains “{query.trim()}”. Try a shorter name or clear the search.</p>
             <button type="button" onClick={clear} className={controlClassName}>

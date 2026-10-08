@@ -103,7 +103,7 @@ describe("FlexWrapDemo", () => {
     expect(html.includes('data-flex-wrap-sample="flex-wrap:wrap"')).toEqual(true);
     expect(html.includes('data-flex-wrap-sample="flex-wrap:wrap-reverse"')).toEqual(true);
     expect(html.includes("box-sizing:border-box min-w:0 max-w:100%")).toEqual(true);
-    expect(html.includes("align-content:start overflow:hidden")).toEqual(true);
+    expect(html.includes("alc:start overflow:hidden")).toEqual(true);
     expect(html.includes("flex-shrink:0 min-w:[48px]")).toEqual(true);
     expect(html.includes("d:flex flex-nowrap")).toEqual(false);
     expect(html.includes("d:flex flex-wrap-reverse")).toEqual(false);

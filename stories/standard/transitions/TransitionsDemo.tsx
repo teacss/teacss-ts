@@ -13,21 +13,21 @@ import transitionsTable from "../_vocab/tables.generated/transitions.json";
 const transitionTable = transitionsTable as GeneratedVocabTable;
 const demoRowClassName = `${rulePreviewRowClassName} gap:3x`;
 const transitionBoxClassName = "appearance:none box-sizing:border-box min-w:[128px] p-y:[10px] p-x:[14px] border-width:0 rd:[6px] cursor:pointer text-align:center font-family:inherit font-size:inherit line-height:inherit outline-offset:3 transition-duration:0@motion-reduce transition-delay:0@motion-reduce";
-const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border-box d:grid align-content:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
+const behaviorTriggerClassName = `${ruleFrameClassName} group appearance:none box-sizing:border-box d:grid alc:start gap:2x min-w:[176px] min-h:[112px] p:3x border-width:0 outline-offset:3 cursor:pointer font-family:inherit font-size:inherit line-height:inherit text-align:left text-color:inherit`;
 const behaviorHintClassName = "font-size:[12px] line-height:[1.4] text-color:[color-mix(in_oklab,currentColor_68%,transparent)]";
 const behaviorStateClassName = `${transitionBoxClassName} transition-property:all transition-duration:500 opacity:0@group-hover opacity:0@group-focus-within d:none@group-hover d:none@group-focus-within text-color:primary-100 bg-color:primary-900`;
-const viewPanelClassName = `${ruleFrameClassName} box-sizing:border-box d:grid align-content:start gap:2x w:100% max-w:[360px] min-h:[150px] p:[10px] overflow:hidden`;
+const viewPanelClassName = `${ruleFrameClassName} box-sizing:border-box d:grid alc:start gap:2x w:100% max-w:[360px] min-h:[150px] p:[10px] overflow:hidden`;
 const viewPanelStackClassName = "d:grid gap:2x min-w:0 max-w:100%";
 const viewDetailClassName = "font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const viewControlRowClassName = "d:flex flex-wrap:wrap align-items:center gap:2x max-w:[360px]";
+const viewControlRowClassName = "d:flex flex-wrap:wrap ali:center gap:2x max-w:[360px]";
 const viewButtonClassName =
   "appearance:none min-h:[38px] p-y:[7px] p-x:[11px] border-width:1 border-style:solid border-color:[color-mix(in_oklab,currentColor_22%,transparent)] border-color:primary-900@hover rd:2x bg-color:[color-mix(in_oklab,currentColor_5%,transparent)] bg-color:[color-mix(in_oklab,var(--color-primary-900)_12%,transparent)]@hover text-color:inherit font-family:inherit font-size:[12px] font-weight:7x cursor:pointer outline-offset:3";
 const viewStatusClassName = "m:0 flex-grow:1 flex-shrink:1 flex-basis:[180px] font-size:[11.5px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
-const miniPageClassName = "d:grid grid-columns:[80px_minmax(0,1fr)] grid-columns:[64px_minmax(0,1fr)]@max-[480px] gap:2x align-items:stretch min-w:0";
+const miniPageClassName = "d:grid grid-columns:[80px_minmax(0,1fr)] grid-columns:[64px_minmax(0,1fr)]@max-[480px] gap:2x ali:stretch min-w:0";
 const miniPageRailClassName = "min-h:[62px] rd:1x";
-const miniPageLinesClassName = "d:grid align-content:center gap:[5px] min-w:0";
+const miniPageLinesClassName = "d:grid alc:center gap:[5px] min-w:0";
 const miniPageLineClassName = "d:block h:[8px] rd:9999px";
-const groupChildClassName = "d:grid place-items:center min-h:[62px] p:2x rd:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,var(--color-primary-900)_48%,transparent)] font-size:[12px] font-weight:7x text-align:center";
+const groupChildClassName = "d:grid pli:center min-h:[62px] p:2x rd:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,var(--color-primary-900)_48%,transparent)] font-size:[12px] font-weight:7x text-align:center";
 
 function transitionGuidance(value: string) {
   const supported = supportedValueGuidance("transition", value);
@@ -484,7 +484,7 @@ export function ViewTransitionGroupDemo() {
       <DemoSection label="view-transition-group:normal" note="The parent and child are both captured, but normal adds no nesting container, so the generated groups stay flat.">
         <ViewTransitionPanel captureKind="group" className="view-transition-name:group-normal-parent view-transition-group:normal" label="view-transition-group:normal" parentCapture title="flat capture tree" detail="Both names are real captures; normal does not make the parent group contain the child group.">
           {(active) => (
-            <div data-view-transition-child="" className={`view-transition-name:group-normal-child ${groupChildClassName} ${active ? "justify-self:end w:2/3 bg-color:[color-mix(in_oklab,var(--color-primary-900)_18%,transparent)]" : "justify-self:start w:1/2"}`}>
+            <div data-view-transition-child="" className={`view-transition-name:group-normal-child ${groupChildClassName} ${active ? "jus:end w:2/3 bg-color:[color-mix(in_oklab,var(--color-primary-900)_18%,transparent)]" : "jus:start w:1/2"}`}>
               named child
             </div>
           )}
@@ -500,7 +500,7 @@ export function ViewTransitionGroupDemo() {
           detail="The child's generated group nests under this parent's generated group when the browser supports View Transitions Level 2."
         >
           {(active) => (
-            <div data-view-transition-child="" className={`view-transition-name:group-contain-child ${groupChildClassName} ${active ? "justify-self:end w:2/3 bg-color:[color-mix(in_oklab,var(--color-primary-900)_18%,transparent)]" : "justify-self:start w:1/2"}`}>
+            <div data-view-transition-child="" className={`view-transition-name:group-contain-child ${groupChildClassName} ${active ? "jus:end w:2/3 bg-color:[color-mix(in_oklab,var(--color-primary-900)_18%,transparent)]" : "jus:start w:1/2"}`}>
               contained child
             </div>
           )}
@@ -514,7 +514,7 @@ export function ViewTransitionGroupDemo() {
                 A
               </span>
               <span className={`view-transition-name:gallery-card-two view-transition-group:gallery ${groupChildClassName} ${active ? "order:first" : "order:0"}`}>B</span>
-              <span className="view-transition-name:gallery-card-three view-transition-group:gallery order:0 d:grid place-items:center min-h:[62px] p:2x rd:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,var(--color-primary-900)_48%,transparent)] font-size:[12px] font-weight:7x text-align:center">
+              <span className="view-transition-name:gallery-card-three view-transition-group:gallery order:0 d:grid pli:center min-h:[62px] p:2x rd:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_14%,transparent)] outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,var(--color-primary-900)_48%,transparent)] font-size:[12px] font-weight:7x text-align:center">
                 C
               </span>
             </div>
@@ -552,7 +552,7 @@ export function ViewTransitionClassDemo() {
           title="named capture + two hooks"
           detail="Bracket syntax emits card featured so broad and specific pseudo-element selectors can share the same capture."
         >
-          {(active) => <div className={`d:grid place-items:center min-h:[68px] p:[10px] font-weight:7x ${active ? "bg-color:primary-850 text-color:primary-100" : "bg-color:primary-900 text-color:primary-100"}`}>featured card</div>}
+          {(active) => <div className={`d:grid pli:center min-h:[68px] p:[10px] font-weight:7x ${active ? "bg-color:primary-850 text-color:primary-100" : "bg-color:primary-900 text-color:primary-100"}`}>featured card</div>}
         </ViewTransitionPanel>
       </DemoSection>
     </ViewTransitionDemo>

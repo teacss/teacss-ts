@@ -15,7 +15,7 @@ const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const exampleGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap:3 min-w:0";
 const exampleCardClassName = "d:grid gap:2 min-w:0";
 const exampleLabelClassName = "font-family:mono font-size:[13px] text-color:primary-900 overflow-wrap:anywhere";
-const exampleFrameClassName = "min-h:18 d:grid place-items:center p:3 overflow:hidden border-width:1 border-color:neutral-400 rd:2x bg-color:neutral-150";
+const exampleFrameClassName = "min-h:18 d:grid pli:center p:3 overflow:hidden border-width:1 border-color:neutral-400 rd:2x bg-color:neutral-150";
 const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "border-box" };
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
 const sceneAccentBox: CSSProperties = { background: "var(--color-primary-900)", color: "var(--color-primary-100)", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
@@ -579,7 +579,7 @@ function VocabPageStatus({ property, metadata, rows }: { property: string; metad
   const valueForms = referenceGroupDefinitions.filter(({ key }) => rows.some((row) => semanticGroupKey(row) === key));
   return (
     <aside aria-label="Property overview" data-vocab-page={property} data-vocab-tier={metadata.tier} data-vocab-kind={metadata.kind} className="d:grid gap:4 p:5 rd:3x bg-color:neutral-150 text-color:neutral-950 font-size:[14px] line-height:[1.6] min-w:0">
-      <div className="d:flex flex-wrap:wrap align-items:center gap:3">
+      <div className="d:flex flex-wrap:wrap ali:center gap:3">
         <strong className={`p-inline:2 p-block:1 rd:2x font-size:[12px] font-weight:6x ${tierTone[metadata.tier]}`}>{metadata.tier}</strong>
         <span>{tierGuidance}</span>
         <span className="text-color:neutral-900">CSS mapping: {metadata.kind === "mixed" ? metadata.kinds.join(" + ") : metadata.kind}</span>

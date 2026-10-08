@@ -220,7 +220,7 @@ Preserve CSS intent and breakpoint widths; names and scales differ.
 | Tailwind habit | TeaCSS form |
 | --- | --- |
 | `flex`, `grid`, `block`, `inline-block`, `hidden` | `d:flex`, `d:grid`, `d:block`, `d:inline-block`, `d:none` |
-| `items-center`, `justify-between` | `align-items:center`, `justify-content:space-between` (full CSS values) |
+| `items-center`, `justify-between` | `ali:center`, `juc:space-between` (full CSS values) |
 | `text-sm`, `text-base`, `text-lg` | `font-size:2x`, `font-size:3x`, `font-size:4x` |
 | `font-semibold`, `font-bold` | `font-weight:600`, `font-weight:700` (no `semibold` name) |
 | `text-center` | `text-align:center` |

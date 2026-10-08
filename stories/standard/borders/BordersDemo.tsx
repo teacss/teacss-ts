@@ -15,7 +15,7 @@ import dividersTable from "../_vocab/tables.generated/dividers.json";
 import outlinesTable from "../_vocab/tables.generated/outlines.json";
 
 const boxClassName = "d:inline-block p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-const borderImageBoxClassName = "box-sizing:border-box d:grid place-items:center p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
+const borderImageBoxClassName = "box-sizing:border-box d:grid pli:center p-y:[10px] p-x:[14px] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 const borderImageGradientSourceClassName = "border-image-source:[linear-gradient(45deg,#0f766e,#ec4899)]";
 const outlineBoxClassName = "box-sizing:border-box min-w:[96px] m:[10px] text-align:center border:[1px_solid_color-mix(in_oklab,currentColor_18%,transparent)] rd:[6px]";
 const surfaceClassName = "bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
@@ -864,7 +864,7 @@ function BorderImageRepeatTokenReference() {
 
 const borderImageRepeatSourceUrl = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 90 90"><path fill="#202020" d="M0 0h30v30H0z"/><path fill="#202020" d="M30 0h30v30H30z"/><circle fill="#fff" cx="45" cy="15" r="6"/><path fill="#b4b4b4" d="M60 0h30v30H60z"/><path fill="#202020" d="M60 30h30v30H60z"/><path fill="#fff" d="m75 36 7 9-7 9-7-9z"/><path fill="#3a3a3a" d="M60 60h30v30H60z"/><path fill="#202020" d="M30 60h30v30H30z"/><path fill="#fff" d="M36 69h18v12H36z"/><path fill="#8d8d8d" d="M0 60h30v30H0z"/><path fill="#202020" d="M0 30h30v30H0z"/><path fill="#fff" d="m6 45 9-7 9 7-9 7z"/></svg>')}`;
 const borderImageRepeatAssetStyle = { borderImageSource: `url("${borderImageRepeatSourceUrl}")` } as const;
-const borderImageRepeatFixtureClassName = "box-sizing:border-box w:[220px] h:[96px] d:grid place-items:center border-width:14 border-style:solid border-image-slice:30";
+const borderImageRepeatFixtureClassName = "box-sizing:border-box w:[220px] h:[96px] d:grid pli:center border-width:14 border-style:solid border-image-slice:30";
 const borderImageRepeatSamples = [
   { className: "border-image-repeat:stretch", sampleClassName: "border-image-repeat:stretch", children: "stretch" },
   { className: "border-image-repeat:repeat", sampleClassName: "border-image-repeat:repeat", children: "repeat" },
@@ -1083,7 +1083,7 @@ export function CornerDemo() {
 }
 
 export function BorderShapeDemo() {
-  const sampleClassName = `${boxClassName} w:[112px] h:[112px] d:grid place-items:center text-align:center`;
+  const sampleClassName = `${boxClassName} w:[112px] h:[112px] d:grid pli:center text-align:center`;
   return (
     <BorderCanvas title="border-shape" intro="Draws the border along one or two CSS basic-shape paths." property="border-shape" label="border-shape:" note="border-shape changes the whole border path. When it is not none, CSS Borders 4 says border-radius and corner-shape are ignored for painting that border.">
       <DemoSection label="border-shape:[circle(50%)]" note="One basic shape paints the border as a stroked path.">
@@ -1464,15 +1464,15 @@ export function BorderImageSourceDemo() {
     const previewClassName = source === "gradient" ? "bg-image:[linear-gradient(red,blue)]" : "border:[1px_dashed_currentColor] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
 
     return (
-      <div className="d:flex flex-wrap:wrap align-items:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
-        <div className="d:grid gap:2x justify-items:center">
-          <div className={`d:grid place-items:center w:[120px] h:[64px] rd:1x ${previewClassName}`}>{source === "none" ? "none" : null}</div>
+      <div className="d:flex flex-wrap:wrap ali:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
+        <div className="d:grid gap:2x jui:center">
+          <div className={`d:grid pli:center w:[120px] h:[64px] rd:1x ${previewClassName}`}>{source === "none" ? "none" : null}</div>
           <span className="font-size:[12px] opacity:70">border-image-source</span>
         </div>
         <span aria-hidden="true" className="font-size:[24px] opacity:50">
           →
         </span>
-        <div className="d:grid gap:2x justify-items:center">
+        <div className="d:grid gap:2x jui:center">
           <div className={`${borderImageBoxClassName} w:[240px] h:[104px] border-width:14 border-style:solid border-color:neutral-900 border-image-slice:1 ${className}`} data-border-image-source-box="">
             {children}
           </div>
@@ -1511,15 +1511,15 @@ export function BorderImageSliceDemo() {
 
   function SliceSample({ className, children, result }: { className: string; children: ReactNode; result: ReactNode }) {
     return (
-      <div className="d:flex flex-wrap:wrap align-items:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
-        <div className="d:grid gap:2x justify-items:center">
+      <div className="d:flex flex-wrap:wrap ali:center gap:5x p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
+        <div className="d:grid gap:2x jui:center">
           <img src={nineSliceSourceUrl} alt="90 by 90 source split into nine colored regions" width={90} height={90} className="d:block" />
           <span className="font-size:[12px] opacity:70">90×90 source · cut at 30</span>
         </div>
         <span aria-hidden="true" className="font-size:[24px] opacity:50">
           →
         </span>
-        <div className="d:grid gap:2x justify-items:center">
+        <div className="d:grid gap:2x jui:center">
           <div className={`${borderImageBoxClassName} w:[240px] h:[126px] border-width:18 border-style:solid ${className}`} style={dynamicAssetStyle} data-border-image-slice-box="" data-dynamic-asset-style="">
             {children}
           </div>
@@ -1556,7 +1556,7 @@ export function BorderImageSliceDemo() {
 export function BorderImageWidthDemo() {
   function WidthSample({ className, children }: { className: string; children: ReactNode }) {
     return (
-      <div className="d:inline-grid gap:[10px] justify-items:center p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
+      <div className="d:inline-grid gap:[10px] jui:center p:5x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
         <div className="pos:relative">
           <div className={`${borderImageBoxClassName} w:[220px] h:[104px] border-width:8 border-style:solid ${borderImageGradientSourceClassName} border-image-slice:1 ${className}`} data-border-image-width-box="">
             {children}
@@ -1591,7 +1591,7 @@ export function BorderImageWidthDemo() {
 export function BorderImageOutsetDemo() {
   function OutsetSample({ className, children }: { className: string; children: ReactNode }) {
     return (
-      <div className="d:inline-grid gap:[10px] justify-items:center p:6x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
+      <div className="d:inline-grid gap:[10px] jui:center p:6x bg-color:[color-mix(in_oklab,currentColor_4%,transparent)] rd:2x">
         <div className="pos:relative">
           <div className={`${borderImageBoxClassName} w:[184px] h:[76px] border-width:8 border-style:solid ${borderImageGradientSourceClassName} border-image-slice:1 ${className}`} data-border-image-outset-box="">
             {children}

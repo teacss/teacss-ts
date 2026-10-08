@@ -10,12 +10,12 @@ import navigationsGeneratedTable from "../_vocab/tables.generated/navigations.js
 const frameClassName = "box-sizing:border-box min-w:0 max-w:100% outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:[10px]";
 const mutedTextClassName = "m:0 min-w:0 font-size:[12px] line-height:[1.45] text-color:[color-mix(in_oklab,currentColor_62%,transparent)]";
 const sampleStackClassName = "d:grid gap:2x min-w:0 max-w:100%";
-const sampleHeaderClassName = "d:flex flex-wrap:wrap justify-content:space-between align-items:baseline gap:[4px_10px] min-w:0";
-const focusableButtonLayoutClassName = "box-sizing:border-box d:grid place-items:center gap:1x min-w:0 min-h:[44px] p:[7px] border-style:solid font-family:sans font-size:[12px] font-weight:[650] text-align:center cursor:pointer outline-offset:2";
+const sampleHeaderClassName = "d:flex flex-wrap:wrap juc:space-between ali:baseline gap:[4px_10px] min-w:0";
+const focusableButtonLayoutClassName = "box-sizing:border-box d:grid pli:center gap:1x min-w:0 min-h:[44px] p:[7px] border-style:solid font-family:sans font-size:[12px] font-weight:[650] text-align:center cursor:pointer outline-offset:2";
 const focusableCardClassName = `${focusableButtonLayoutClassName} border-width:1 border-color:[color-mix(in_oklab,currentColor_18%,transparent)] bg-color:Canvas text-color:CanvasText`;
 const explicitTargetClassName = `${focusableButtonLayoutClassName} border-width:2 border-color:primary-900 bg-color:Canvas text-color:CanvasText`;
 const currentButtonClassName = `${focusableButtonLayoutClassName} border-width:0 bg-color:primary-900 text-color:primary-100`;
-const readingCardClassName = `${focusableCardClassName} align-content:center border-l-width:4 border-l-color:primary-900 flex-grow:1 flex-shrink:1 flex-basis:[86px]`;
+const readingCardClassName = `${focusableCardClassName} alc:center border-l-width:4 border-l-color:primary-900 flex-grow:1 flex-shrink:1 flex-basis:[86px]`;
 const navigationSourceHint = "nav-up:auto nav-up:[#next_current] nav-right:auto nav-right:[#next_current] nav-down:auto nav-down:[#next_current] nav-left:auto nav-left:[#next_current]";
 const navigationsTable = navigationsGeneratedTable as GeneratedVocabTable;
 
@@ -120,7 +120,7 @@ function ReadingOrderBoard({ className, highlight }: { className: string; highli
   return (
     <LabeledSample label={className} className="flex-grow:1 flex-shrink:1 flex-basis:[360px] min-w:0 max-w:100%">
       <div className={`reading-flow:source-order ${frameClassName} d:grid gap:2x w:100% max-w:[420px]`}>
-        <div className="d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[420px] gap:2x align-items:stretch min-w:0">
+        <div className="d:grid grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[420px] gap:2x ali:stretch min-w:0">
           <ReadingCard label="A" detail="DOM first" />
           <button type="button" className={`${className} ${readingCardClassName}`}>
             <strong>{highlight}</strong>
@@ -232,7 +232,7 @@ function SpatialActionPanel({ className, title, caption, scroll = false }: { cla
           second focusable control
         </button>
         {scroll ? (
-          <div className="min-h:[96px] d:grid align-content:end border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,var(--color-primary-900)_45%,transparent)] p-t:2x">
+          <div className="min-h:[96px] d:grid alc:end border-t-width:1 border-t-style:dashed border-t-color:[color-mix(in_oklab,var(--color-primary-900)_45%,transparent)] p-t:2x">
             <span className={mutedTextClassName}>Real overflow gives the browser room to scroll.</span>
           </div>
         ) : null}

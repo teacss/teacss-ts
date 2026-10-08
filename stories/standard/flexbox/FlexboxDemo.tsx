@@ -15,7 +15,7 @@ const boxClassName = `d:inline-block min-w:[18px] ${boxSurfaceClassName}`;
 const flexboxTable = flexboxGeneratedTable as GeneratedVocabTable;
 const guttersTable = guttersGeneratedTable as GeneratedVocabTable;
 const flexboxSampleStackClassName = "d:grid gap:[10px] min-w:0 max-w:100%";
-const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start min-w:0 max-w:100%";
+const flexboxSamplesClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start min-w:0 max-w:100%";
 const flexDirectionSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[260px] min-w:0 max-w:100%";
 const flexWideSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[300px] min-w:0 max-w:100%";
 const flexExtraWideSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[320px] min-w:0 max-w:100%";
@@ -284,8 +284,8 @@ function DemoBox({ children, className }: { children: ReactNode; className?: str
 
 const gapCardGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap:[10px] min-w:0 max-w:100%";
 const gapCardClassName = "d:grid gap:[6px] min-w:0 max-w:100%";
-const gapFlexPreviewClassName = `${flexboxFrameClassName} min-h:[62px] flex-wrap:wrap align-items:center overflow:hidden`;
-const gapGridPreviewClassName = `${flexboxFrameClassName} min-h:[96px] align-items:center overflow:hidden`;
+const gapFlexPreviewClassName = `${flexboxFrameClassName} min-h:[62px] flex-wrap:wrap ali:center overflow:hidden`;
+const gapGridPreviewClassName = `${flexboxFrameClassName} min-h:[96px] ali:center overflow:hidden`;
 
 function GapPreviewCard({ className, label, mode = "flex", variables }: { className: string; label: string; mode?: "flex" | "grid"; variables?: CSSProperties }) {
   return (
@@ -304,7 +304,7 @@ function FlexDirectionSample({ className, dir, label, vertical = false }: { clas
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div dir={dir} className={`${className} ${flexboxFrameClassName} ${vertical ? "min-h:[128px] align-items:stretch" : "min-h:[78px] align-items:center"} gap:[8px] overflow:auto`} data-flex-direction-sample={label}>
+      <div dir={dir} className={`${className} ${flexboxFrameClassName} ${vertical ? "min-h:[128px] ali:stretch" : "min-h:[78px] ali:center"} gap:[8px] overflow:auto`} data-flex-direction-sample={label}>
         <Boxes />
       </div>
     </div>
@@ -317,7 +317,7 @@ function FlexWrapSample({ className, label }: { className: string; label: string
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`${className} ${flexboxFrameClassName} w:[min(100%,220px)] min-h:[96px] align-content:start overflow:hidden`} data-flex-wrap-sample={label}>
+      <div className={`${className} ${flexboxFrameClassName} w:[min(100%,220px)] min-h:[96px] alc:start overflow:hidden`} data-flex-wrap-sample={label}>
         <Boxes n={5} className="d:inline-block flex-shrink:0 min-w:[48px]" />
       </div>
     </div>
@@ -330,7 +330,7 @@ function OrderSample({ children, label, variables }: { children: ReactNode; labe
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex gap:2x ${flexboxFrameClassName} min-h:[78px] align-items:center flex-wrap:wrap overflow:hidden`} data-order-sample={label} style={variables}>
+      <div className={`d:flex gap:2x ${flexboxFrameClassName} min-h:[78px] ali:center flex-wrap:wrap overflow:hidden`} data-order-sample={label} style={variables}>
         {children}
       </div>
     </div>
@@ -343,7 +343,7 @@ function FlexBasisSample({ children, label, layoutClassName = "w:[min(100%,360px
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex flex-wrap:wrap gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] align-items:center overflow:auto`} data-flex-basis-sample={label} style={variables}>
+      <div className={`d:flex flex-wrap:wrap gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] ali:center overflow:auto`} data-flex-basis-sample={label} style={variables}>
         {children}
       </div>
     </div>
@@ -356,7 +356,7 @@ function FlexGrowSample({ children, label, layoutClassName = "w:[min(100%,340px)
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] align-items:center overflow:hidden`} data-flex-grow-sample={label} style={variables}>
+      <div className={`d:flex gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] ali:center overflow:hidden`} data-flex-grow-sample={label} style={variables}>
         {children}
       </div>
     </div>
@@ -369,7 +369,7 @@ function FlexShrinkSample({ children, label, layoutClassName = "w:[min(100%,220p
       <p className={demoSampleLabelClassName}>
         <TokenLabel>{label}</TokenLabel>
       </p>
-      <div className={`d:flex gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] align-items:center overflow:hidden`} data-flex-shrink-sample={label} style={variables}>
+      <div className={`d:flex gap:2x ${flexboxFrameClassName} ${layoutClassName} min-h:[78px] ali:center overflow:hidden`} data-flex-shrink-sample={label} style={variables}>
         {children}
       </div>
     </div>

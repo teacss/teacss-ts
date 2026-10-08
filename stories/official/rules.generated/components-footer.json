@@ -9,7 +9,7 @@
   "footer-title": "/* layer: shortcuts */\n.footer-title{margin:0;max-width:100%;font-size:var(--font-size-3x);font-weight:var(--font-weight-5x);overflow-wrap:anywhere;line-height:var(--line-height-3x);text-wrap:balance;}",
   "gap:4": "/* layer: utilities */\n.gap\\:4{gap:calc(var(--spacing) * 4);}",
   "grid-auto-flow:column@container-min-[26rem]": "/* layer: utilities */\n@container (min-width: 26rem){\n.grid-auto-flow\\:column\\@container-min-\\[26rem\\]{grid-auto-flow:column;}\n}",
-  "justify-content:center": "/* layer: utilities */\n.justify-content\\:center{justify-content:center;}",
+  "juc:center": "/* layer: utilities */\n.juc\\:center{justify-content:center;}",
   "m:0": "/* layer: utilities */\n.m\\:0{margin:0;}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",

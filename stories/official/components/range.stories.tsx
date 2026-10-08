@@ -51,7 +51,7 @@ const rows = [
             Rating
           </label>
           <input className={`range ${ACCENT}`} defaultValue={3} id="range-rating" max={5} min={1} step={1} type="range" />
-          <div aria-hidden="true" className={`d:flex w:100% justify-content:space-between ${TICK}`}>
+          <div aria-hidden="true" className={`d:flex w:100% juc:space-between ${TICK}`}>
             <span>1</span>
             <span>2</span>
             <span>3</span>

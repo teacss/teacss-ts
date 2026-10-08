@@ -4,7 +4,7 @@ import { PositioningCanvas } from "./PositioningGuidance";
 import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
 const boxClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px]";
-const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] align-items:start";
+const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start";
 const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll-behavior:contain scrollbar-width:thin`;
 const mutedLabelClassName = "d:block m-b:[6px] font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]";
@@ -50,7 +50,7 @@ function DisplayNoneSample({ className }: { className: string }) {
       <p className={sampleLabelClassName}>
         <DisplayToken className={className} />
       </p>
-      <div className={`${surfaceClassName} min-h:[74px] p:3x d:flex gap:2x align-items:center`}>
+      <div className={`${surfaceClassName} min-h:[74px] p:3x d:flex gap:2x ali:center`}>
         <span className={boxClassName}>before</span>
         <span className={`${className} ${boxClassName}`} data-display-target={className}>
           removed
@@ -70,7 +70,7 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
         key: "display-containers",
         node: (
           <div className={samplesClassName}>
-            <DisplayContainerSample className="d:flex" layoutClassName="gap:2x align-items:center">
+            <DisplayContainerSample className="d:flex" layoutClassName="gap:2x ali:center">
               <span className={boxClassName}>a</span>
               <span className={boxClassName}>b</span>
             </DisplayContainerSample>
@@ -119,7 +119,7 @@ function BoxSizingSample({ className, label }: { className: string; label: strin
         <BoxSizingToken className={className} />
       </p>
       <div className={`${surfaceClassName} min-h:[128px] p:[14px]`}>
-        <div className="d:grid gap:2x justify-items:start">
+        <div className="d:grid gap:2x jui:start">
           <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">declared width: 160px</span>
           <span aria-hidden="true" className="w:[160px] h:[5px] rd:[2px] bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]" />
           <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:primary-950`} data-box-sizing-target={className}>
@@ -360,7 +360,7 @@ function VisibilityInlineSample({ className, target = "target" }: { className: s
       <p className={sampleLabelClassName}>
         <VisibilityToken className={className} />
       </p>
-      <div className={`${surfaceClassName} min-h:[74px] p:3x d:flex gap:2x align-items:center`}>
+      <div className={`${surfaceClassName} min-h:[74px] p:3x d:flex gap:2x ali:center`}>
         <span className={boxClassName}>before</span>
         <span className={`${className} ${boxClassName}`} data-visibility-target={className}>
           {target}
@@ -420,7 +420,7 @@ const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 ];
 
 const positionSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[230px] min-w:0 max-w:100%";
-const positionSampleLabelClassName = `${sampleLabelClassName} d:flex flex-wrap:wrap gap:1x align-items:center`;
+const positionSampleLabelClassName = `${sampleLabelClassName} d:flex flex-wrap:wrap gap:1x ali:center`;
 const positionSurfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:hidden`;
 
 function PositionToken({ className }: { className: string }) {
@@ -441,7 +441,7 @@ function PositionFlowSample({ className, label }: { className: string; label: st
   return (
     <div className={positionSampleClassName}>
       <PositionTokenRow tokens={[className, "i-t:1x", "i-l:2x"]} />
-      <div className={`${positionSurfaceClassName} min-h:[86px] p:3x d:flex gap:2x align-items:center`}>
+      <div className={`${positionSurfaceClassName} min-h:[86px] p:3x d:flex gap:2x ali:center`}>
         <span className={`${boxClassName} opacity:52`}>before</span>
         <span className={`${className} i-t:1x i-l:2x ${boxClassName}`} data-position-flow={className}>
           {label}
@@ -595,7 +595,7 @@ function ZIndexCascadeSample() {
   return (
     <div className={zIndexSampleClassName}>
       <ZIndexTokenRow tokens={tokens} />
-      <div className={`${demoCompactFrameClassName} min-h:[156px] p:3x d:grid gap:2x align-content:start overflow:auto`}>
+      <div className={`${demoCompactFrameClassName} min-h:[156px] p:3x d:grid gap:2x alc:start overflow:auto`}>
         <p className="m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)]">Cascade keywords resolve from this parent or the cascade. They do not imply a different painted overlap by themselves.</p>
         <div className="z-index:12 d:flex flex-wrap:wrap gap:2x">
           {tokens.map((token) => (

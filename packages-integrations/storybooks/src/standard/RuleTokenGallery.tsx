@@ -43,14 +43,14 @@ export type RuleReferenceGroup = {
 
 export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 export const ruleFrameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)]";
-export const rulePreviewRowClassName = "d:flex flex-wrap:wrap gap:2x align-items:start";
+export const rulePreviewRowClassName = "d:flex flex-wrap:wrap gap:2x ali:start";
 
 const referenceSectionClassName = `${SYNTAX_THEME_CLASS_NAME} d:grid gap:6 p-t:[2px] min-w:0`;
 const referenceGroupsClassName = "d:grid gap:6";
-const referenceGroupBaseClassName = "d:grid gap:3 align-items:start min-inline-size:0 m:0 p-x:0 p-b:0 border-r-width:0 border-b-width:0 border-l-width:0";
+const referenceGroupBaseClassName = "d:grid gap:3 ali:start min-inline-size:0 m:0 p-x:0 p-b:0 border-r-width:0 border-b-width:0 border-l-width:0";
 const referenceGroupClassName = `${referenceGroupBaseClassName} p-t:0 border-t-width:0`;
 const separatedReferenceGroupClassName = `${referenceGroupBaseClassName} p-t:6 border-t-width:1 border-t-style:solid border-t-color:neutral-400`;
-const referenceGroupHeaderClassName = "d:flex flex-wrap:wrap align-items:center gap:[6px_10px] min-w:0";
+const referenceGroupHeaderClassName = "d:flex flex-wrap:wrap ali:center gap:[6px_10px] min-w:0";
 const referenceGroupTitleClassName = "m:0 font-family:sans font-size:[16px] font-weight:7x line-height:[1.4] text-color:neutral-950";
 const referenceNoteClassName = "m:0 max-w:[72ch] font-family:sans font-size:[13px] line-height:[1.6] text-color:neutral-900";
 const referenceCountClassName = "font-family:sans font-size:[12px] line-height:[1.5] text-color:neutral-900";
@@ -61,14 +61,14 @@ const referenceTokenListBaseClassName = "rr-token-list gap:[12px_18px] min-w:0 f
 const referenceFlexibleTokenListClassName = `${referenceTokenListBaseClassName} d:flex flex-wrap:wrap`;
 const referenceAdaptiveTokenListClassName = `${referenceTokenListBaseClassName} d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,13rem),1fr))] white-space:nowrap@_* overflow-wrap:normal@_* word-break:normal@_*`;
 const referenceFixedTokenListClassNames = {
-  3: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px] grid-columns:[minmax(0,1fr)]@max-[360px]`,
-  6: `${referenceTokenListBaseClassName} d:grid align-items:center grid-columns:[repeat(6,minmax(0,1fr))] grid-columns:[repeat(3,minmax(0,1fr))]@max-[1100px] grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px] grid-columns:[minmax(0,1fr)]@max-[360px]`,
+  3: `${referenceTokenListBaseClassName} d:grid ali:center grid-columns:[repeat(3,minmax(0,1fr))] grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px] grid-columns:[minmax(0,1fr)]@max-[360px]`,
+  6: `${referenceTokenListBaseClassName} d:grid ali:center grid-columns:[repeat(6,minmax(0,1fr))] grid-columns:[repeat(3,minmax(0,1fr))]@max-[1100px] grid-columns:[repeat(2,minmax(0,1fr))]@max-[720px] grid-columns:[minmax(0,1fr)]@max-[360px]`,
 } as const;
 const referenceTokenItemClassName = "max-w:100% min-w:0 overflow-wrap:anywhere";
 const guidanceTokenClassName = `rg-token ${referenceTokenItemClassName} anchor-name:--rule-token anchor-scope:--rule-token`;
 const guidanceCardClassName = "rg-card position-anchor:--rule-token";
 const referenceToolbarClassName = "d:grid gap:3 min-w:0";
-const referenceSearchRowClassName = "d:flex flex-wrap:wrap align-items:end gap:3 min-w:0";
+const referenceSearchRowClassName = "d:flex flex-wrap:wrap ali:end gap:3 min-w:0";
 const referenceSearchLabelClassName = "d:grid gap:2 flex-grow:1 flex-basis:[240px] min-w:0 font-family:sans font-size:[13px] font-weight:6x text-color:neutral-950";
 const referenceSearchClassName =
   "w:100% min-w:0 min-h:[42px] p-block:2 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-family:sans font-size:[14px] font-weight:normal outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
@@ -405,7 +405,7 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
         ) : null}
         {selected ? (
           <section className="d:grid gap:3 p:4 rd:3x border-width:1 border-color:neutral-500 bg-color:neutral-150 min-w:0" aria-label="Selected token details" data-selected-token={selected.row.className}>
-            <div className="d:flex flex-wrap:wrap justify-content:space-between gap:2">
+            <div className="d:flex flex-wrap:wrap juc:space-between gap:2">
               <h3 className={referenceSubgroupTitleClassName}>{selected.row.className}</h3>
               <button
                 type="button"

@@ -568,14 +568,14 @@ ordered list markers and link underlines after Standard's preflight.
 
 ## Layout, media, content and surfaces
 
-Layout follows text flow: `stack-row` is `d:flex flex-direction:row align-items:center`,
+Layout follows text flow: `stack-row` is `d:flex flex-direction:row ali:center`,
 `stack-column` is `d:flex flex-direction:column`, and `stack-row-inline` uses
 `d:inline-flex` with the same row and alignment. Flex row/column follow the
-container's writing mode. Add `flex-wrap:wrap`, `justify-content:space-between`
+container's writing mode. Add `flex-wrap:wrap`, `juc:space-between`
 and `gap:` explicitly when needed.
 
-`center-flex` and `center-flex-inline` set both `align-items:center` and
-`justify-content:center`; `center-grid` sets `d:grid place-items:center`.
+`center-flex` and `center-flex-inline` set both `ali:center` and
+`juc:center`; `center-grid` sets `d:grid pli:center`.
 These combinations align content within existing space; they do not establish
 container dimensions. The `-inline` endings describe the outer display type.
 

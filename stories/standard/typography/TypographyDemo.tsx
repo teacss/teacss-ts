@@ -582,7 +582,7 @@ export function OverflowWrapDemo() {
           {longWord}
         </TextSample>
       </div>
-      <div data-min-content-comparison="overflow-wrap" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[480px] gap:3x align-items:start min-w:0 max-w:100%">
+      <div data-min-content-comparison="overflow-wrap" className="d:grid grid-columns:[repeat(2,minmax(0,1fr))] grid-columns:[minmax(0,1fr)]@max-[480px] gap:3x ali:start min-w:0 max-w:100%">
         <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word" layoutClassName="w:min max-w:[160px]">
           {longWord}
         </TextSample>

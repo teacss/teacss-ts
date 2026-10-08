@@ -39,7 +39,7 @@ function CarouselDemo({ vertical = false, dir, trackDir }: { vertical?: boolean;
       <button
         aria-controls={trackId}
         aria-label="Previous slide"
-        className={`carousel-control ${vertical ? "carousel-control--top" : `carousel-control--start ${INLINE_CONTROL} justify-self:[self-start] ${nestedDirection ? "grid-column:2@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
+        className={`carousel-control ${vertical ? "carousel-control--top" : `carousel-control--start ${INLINE_CONTROL} jus:[self-start] ${nestedDirection ? "grid-column:2@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
         dir={trackDir}
         onClick={() => scroll(-1)}
         type="button"
@@ -56,7 +56,7 @@ function CarouselDemo({ vertical = false, dir, trackDir }: { vertical?: boolean;
       <button
         aria-controls={trackId}
         aria-label="Next slide"
-        className={`carousel-control ${vertical ? "carousel-control--bottom" : `carousel-control--end ${INLINE_CONTROL} justify-self:[self-end] ${nestedDirection ? "grid-column:1@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
+        className={`carousel-control ${vertical ? "carousel-control--bottom" : `carousel-control--end ${INLINE_CONTROL} jus:[self-end] ${nestedDirection ? "grid-column:1@container-max-[18rem]" : ""}`} btn aspect-ratio:square p-x:0 ${tone.outline}`}
         dir={trackDir}
         onClick={() => scroll(1)}
         type="button"

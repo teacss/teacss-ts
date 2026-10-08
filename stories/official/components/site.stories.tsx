@@ -28,7 +28,7 @@ const rows = [
             <section aria-labelledby="site-welcome" className={`site-section ${LINES}`}>
               <div className={`site-content ${LINES}`}>
                 <div className="hero p:6 p-x:1@container-max-[18rem]">
-                  <div className="stack-column align-items:center gap:5 text-align:center w:100% max-w:[32rem] min-inline-size:0">
+                  <div className="stack-column ali:center gap:5 text-align:center w:100% max-w:[32rem] min-inline-size:0">
                     <p className="m:0 text-caption text-color:neutral-900">A shared foundation</p>
                     <h2 className="m:0 font-size:3x line-height:1.5 font-size:4x@container-min-[10rem] font-size:6x@container-min-[18rem] font-weight:6x overflow-wrap:anywhere" id="site-welcome">
                       Space to build something lasting.

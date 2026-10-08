@@ -57,7 +57,7 @@ import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 export const button = recipe({
   defaults: [
-    "d:inline-flex align-items:center justify-content:center gap:2 rd:4x font-weight:5x text-wrap:nowrap",
+    "d:inline-flex ali:center juc:center gap:2 rd:4x font-weight:5x text-wrap:nowrap",
     "transition-property:colors transition-duration:150 transition-timing:smooth",
     "transition-property:none@motion-reduce",
     "outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900",
@@ -125,7 +125,7 @@ and associate it with the field when invalid.
                 shadow:2x">
   <h3 class="font-size:4x line-height:4x font-weight:6x">Title</h3>
   <p class="font-size:3x line-height:3x max-w:[65ch]">Body copy.</p>
-  <footer class="d:flex flex-direction:row align-items:center gap:2 justify-content:end">
+  <footer class="d:flex flex-direction:row ali:center gap:2 juc:end">
     <button type="button" class="rd:4x p-inline:3 p-block:1 min-block-size:8">Cancel</button>
   </footer>
 </article>
@@ -146,7 +146,7 @@ navigable card, use a link that excludes buttons and other interactive controls.
       Delete project
     </h2>
     <p id="delete-description" class="font-size:3x line-height:3x text-color:neutral-900">This cannot be undone.</p>
-    <form method="dialog" class="d:flex justify-content:end">
+    <form method="dialog" class="d:flex juc:end">
       <button autofocus value="cancel">Cancel</button>
     </form>
   </div>
@@ -161,7 +161,7 @@ focus return. This example focuses Cancel; wire the destructive action separatel
 
 ```html
 <div class="d:flex flex-direction:column p:1 rd:5x bg-color:neutral-150 shadow:4x border-width:1 border-color:neutral-500">
-  <button type="button" class="d:flex flex-direction:row align-items:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:9 rd:4x text-align:start
+  <button type="button" class="d:flex flex-direction:row ali:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:9 rd:4x text-align:start
                  bg-color:neutral-200@hover
                  outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:[-2px] outline-color:focused-900
                  transition-property:colors transition-duration:75 transition-property:none@motion-reduce">
@@ -200,14 +200,14 @@ spacing before type size.
 ## Status and empty states
 
 ```html
-<span class="d:inline-flex align-items:center justify-content:center gap:1 h:6 p-x:2 rd:9999px font-size:1x font-weight:5x
+<span class="d:inline-flex ali:center juc:center gap:1 h:6 p-x:2 rd:9999px font-size:1x font-weight:5x
              bg-color:success-200 text-color:success-950">
   Active
 </span>
 ```
 
 Keep the status word visible. For an empty state, use
-`d:flex flex-direction:column align-items:center justify-content:center gap:4 p:8x text-align:center`
+`d:flex flex-direction:column ali:center juc:center gap:4 p:8x text-align:center`
 and constrain explanatory text with `max-w:[42ch] text-wrap:pretty`. Name what
 is missing and offer an action. Loading placeholders should resemble the content
 being loaded.
