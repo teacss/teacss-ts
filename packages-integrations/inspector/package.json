@@ -1,6 +1,6 @@
 {
   "name": "@teacss/inspector",
-  "version": "0.6.9",
+  "version": "0.7.0",
   "description": "The inspector UI for TeaCSS — browse generated CSS, modules, and a live REPL.",
   "homepage": "https://css.teasim.com",
   "funding": "https://github.com/sponsors/billgo",

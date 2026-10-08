@@ -1,8 +1,8 @@
-# Upgrade to 0.6.9
+# Upgrade to 0.7.0
 
-Confirm publication; see [setup](setup.md).
+0.7.0 is unpublished; confirm publication, see [setup](setup.md).
 
-## To 0.7.0 (unpublished)
+## From 0.6.9
 
 Rename classes, `@apply`, recipes, safelists; no alias, same CSS:
 `justify-content/items/self` → `juc/jui/jus`; `align-*` → `alc/ali/als`; `place-*` → `plc/pli/pls`.
