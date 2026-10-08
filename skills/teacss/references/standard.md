@@ -125,6 +125,7 @@ Configure physical palettes centrally:
 
 ```txt
 neutrals  ink gray mauve slate sage olive sand
+brand     yip
 accents   tomato red ruby crimson pink plum purple violet iris indigo blue
           cyan teal jade green grass brown bronze gold sky mint lime yellow
           amber orange
@@ -133,6 +134,8 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
 `ink` has 12 light/dark steps: gray surfaces, near-black/near-white 800/850
 emphasis, and 900/950 text; consume it through `primary`. Gray is pure;
 mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
+`yip` (Yiplex) is not Radix-shaped: paper 100–300, lime 400–600 (500 brand),
+olive text 700/800, moss solids/ink 850–950; dark inverts. Select it via `primary`.
 
 ### Customization and accepted values
 

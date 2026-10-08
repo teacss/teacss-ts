@@ -7,15 +7,15 @@ import { modes } from "../../../packages-presets/preset-standard/src/themes/mode
 // 12-step row, rendered from the palette source. Light/dark is driven by the
 // Storybook theme toolbar and passed in as `dark`.
 
-const STEPS = ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"] as const;
+export const STEPS = ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"] as const;
 
-const BANDS = [
+const RADIX_BANDS: readonly PaletteBand[] = [
   { label: "Backgrounds", span: 2 },
   { label: "Interactive", span: 3 },
   { label: "Borders", span: 3 },
   { label: "Solid", span: 2 },
   { label: "Text", span: 2 },
-] as const;
+];
 
 // TeaCSS ink precedes the Radix palette family order.
 const FAMILIES = ["ink", "gray", "mauve", "slate", "sage", "olive", "sand", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"];
@@ -24,7 +24,8 @@ const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
 type Ramp = Record<string, string>;
-type Tone = {
+export type PaletteBand = { label: string; span: number };
+export type Tone = {
   background: string;
   stickyBackground: string;
   foreground: string;
@@ -32,7 +33,7 @@ type Tone = {
   hairline: string;
 };
 
-const toneFor = (dark: boolean): Tone => ({
+export const toneFor = (dark: boolean): Tone => ({
   background: dark ? "#0a0a0b" : "#fff",
   stickyBackground: dark ? "#0a0a0b" : "#fff",
   foreground: dark ? "#ededee" : "#18181b",
@@ -73,7 +74,8 @@ export function createPaletteCopy(onChange: (state: PaletteCopyState) => void, w
   };
 }
 
-function PaletteGrid({ dark, tone, copyState, onCopy }: { dark: boolean; tone: Tone; copyState: PaletteCopyState; onCopy: (token: string) => void }) {
+/** A family × step swatch matrix; `bands` labels step groups when the families share their role layout. */
+export function PaletteGrid({ families, bands = [], label, dark, tone, copyState, onCopy }: { families: readonly string[]; bands?: readonly PaletteBand[]; label: string; dark: boolean; tone: Tone; copyState: PaletteCopyState; onCopy: (token: string) => void }) {
   const grid: CSSProperties = { display: "grid", gridTemplateColumns: "76px repeat(12, minmax(40px, 1fr))", gap: 4, alignItems: "stretch", minWidth: 620 };
   const bandHead: CSSProperties = { fontFamily: sans, fontSize: 11, fontWeight: 650, color: tone.foreground, padding: "0 0 5px", borderBottom: `1px solid ${tone.hairline}` };
   const numHead: CSSProperties = { fontFamily: mono, fontSize: 10.5, color: tone.foreground, textAlign: "center", padding: "3px 0 2px" };
@@ -81,7 +83,7 @@ function PaletteGrid({ dark, tone, copyState, onCopy }: { dark: boolean; tone: T
   const swatch: CSSProperties = { minHeight: 34, border: `1px solid ${tone.hairline}`, padding: 0, cursor: "copy" };
 
   return (
-    <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label="palette matrix">
+    <section style={{ display: "grid", gap: 10, minWidth: 0 }} aria-label={label}>
       <div role="status" aria-live="polite" aria-atomic="true" style={{ minHeight: 20, fontSize: 13 }}>
         {copyState.status === "copying" ? `Copying ${copyState.token}…` : copyState.status === "copied" ? `Copied ${copyState.token}` : copyState.status === "failed" ? "Copy failed. Select the token below and copy it manually." : "Select a swatch to copy its background utility."}
       </div>
@@ -93,8 +95,8 @@ function PaletteGrid({ dark, tone, copyState, onCopy }: { dark: boolean; tone: T
       ) : null}
       <div style={{ width: "100%", minWidth: 0, overflowX: "auto", overflowY: "hidden", paddingBottom: 1 }}>
         <div style={grid}>
-          <div style={famLabel} />
-          {BANDS.map((band) => (
+          {bands.length ? <div style={famLabel} /> : null}
+          {bands.map((band) => (
             <div key={band.label} style={{ ...bandHead, gridColumn: `span ${band.span}` }}>
               {band.label}
             </div>
@@ -105,7 +107,7 @@ function PaletteGrid({ dark, tone, copyState, onCopy }: { dark: boolean; tone: T
               {step}
             </div>
           ))}
-          {FAMILIES.flatMap((family) => {
+          {families.flatMap((family) => {
             const ramp = rampOf(family, dark);
             return [
               <div key={`${family}-label`} style={famLabel}>
@@ -144,7 +146,7 @@ export function ColorsPalette({ dark = false }: { dark?: boolean }) {
           </>
         }
       />
-      <PaletteGrid dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
+      <PaletteGrid families={FAMILIES} bands={RADIX_BANDS} label="palette matrix" dark={dark} tone={tone} copyState={copyState} onCopy={(token) => void clipboard.copy(token)} />
     </section>
   );
 }

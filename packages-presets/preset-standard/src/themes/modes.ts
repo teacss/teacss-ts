@@ -6,7 +6,9 @@ import type { Theme } from "../types";
  * extend or replace these values via the deep-merged `theme.modes` configuration.
  *
  * `ink` keeps gray surfaces and uses near-white solid fills and text; its
- * hovered solid fill darkens. The other palettes use Radix UI dark OKLCH,
+ * hovered solid fill darkens. `yip` inverts to carbon surfaces with a
+ * glare-calibrated lime anchor at `500` and bright reversed solids and text.
+ * The other palettes use Radix UI dark OKLCH,
  * as computed and published on
  * supacolors.studio (community system "Radix UI", dark style), aligned
  * step-for-step with the light palette in `colors.ts`.
@@ -27,6 +29,20 @@ export const modes = {
         "850": "oklch(0.908 0 0)",
         "900": "oklch(0.949 0 0)",
         "950": "oklch(0.991 0 0)",
+      },
+      yip: {
+        "100": "oklch(0.145 0.012 124.0)",
+        "150": "oklch(0.186 0.018 126.8)",
+        "200": "oklch(0.245 0.027 127.1)",
+        "300": "oklch(0.315 0.045 125.6)",
+        "400": "oklch(0.405 0.075 126.0)",
+        "500": "oklch(0.812 0.168 121.2)",
+        "600": "oklch(0.582 0.125 125.2)",
+        "700": "oklch(0.728 0.145 122.9)",
+        "800": "oklch(0.815 0.128 121.7)",
+        "850": "oklch(0.882 0.118 119.5)",
+        "900": "oklch(0.938 0.052 116.8)",
+        "950": "oklch(0.975 0.024 112.5)",
       },
       gray: {
         "100": "oklch(0.178 0 0)",

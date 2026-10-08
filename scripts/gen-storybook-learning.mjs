@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
+import { brandColors } from "@teacss/preset-standard/constants";
 import { cnLearningCandidates } from "../stories/concepts/Classes.tsx";
 import { contextualCandidates } from "../stories/standard/_learning/contextual.tsx";
 import { generatedSceneCandidates } from "../stories/standard/_learning/generated.tsx";
@@ -9,6 +10,8 @@ import { spacingCandidates } from "../stories/standard/_learning/spacing.tsx";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
+// Brand palettes are shown on concepts/brands; Standard pages keep standard-palette examples.
+const brandStep = new RegExp(`:(?:${brandColors.join("|")})-\\d+$`);
 const rules = {};
 for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates])].sort()) {
   const { css } = await generator.generate(token, { preflights: false });
@@ -23,7 +26,7 @@ for (const category of Object.keys(categories)) {
   const pageOptions = {};
   const pageRules = {};
   for (const [property, rows] of Object.entries(table)) {
-    const eligible = rows.filter((row) => row.role !== "alias" && ((category === "bases" && property === "variable") || !row.class.includes("$")) && !/:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class));
+    const eligible = rows.filter((row) => row.role !== "alias" && !brandStep.test(row.class) && ((category === "bases" && property === "variable") || !row.class.includes("$")) && !/:(?:inherit|initial|unset|revert|revert-layer)$/.test(row.class));
     const byPrefix = Map.groupBy(eligible, (row) => row.class.split(":")[0]);
     const candidates = [];
     for (const group of byPrefix.values()) {

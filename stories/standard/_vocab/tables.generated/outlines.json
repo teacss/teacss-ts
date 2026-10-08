@@ -183,6 +183,54 @@
       "css": "outline-color:var(--color-ink-950);"
     },
     {
+      "class": "outline-color:yip-100",
+      "css": "outline-color:var(--color-yip-100);"
+    },
+    {
+      "class": "outline-color:yip-150",
+      "css": "outline-color:var(--color-yip-150);"
+    },
+    {
+      "class": "outline-color:yip-200",
+      "css": "outline-color:var(--color-yip-200);"
+    },
+    {
+      "class": "outline-color:yip-300",
+      "css": "outline-color:var(--color-yip-300);"
+    },
+    {
+      "class": "outline-color:yip-400",
+      "css": "outline-color:var(--color-yip-400);"
+    },
+    {
+      "class": "outline-color:yip-500",
+      "css": "outline-color:var(--color-yip-500);"
+    },
+    {
+      "class": "outline-color:yip-600",
+      "css": "outline-color:var(--color-yip-600);"
+    },
+    {
+      "class": "outline-color:yip-700",
+      "css": "outline-color:var(--color-yip-700);"
+    },
+    {
+      "class": "outline-color:yip-800",
+      "css": "outline-color:var(--color-yip-800);"
+    },
+    {
+      "class": "outline-color:yip-850",
+      "css": "outline-color:var(--color-yip-850);"
+    },
+    {
+      "class": "outline-color:yip-900",
+      "css": "outline-color:var(--color-yip-900);"
+    },
+    {
+      "class": "outline-color:yip-950",
+      "css": "outline-color:var(--color-yip-950);"
+    },
+    {
       "class": "outline-color:gray-100",
       "css": "outline-color:var(--color-gray-100);"
     },

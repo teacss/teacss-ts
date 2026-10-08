@@ -136,6 +136,18 @@ const companionStories = [
       { marker: "data-token=", count: 372 },
     ],
   },
+  {
+    storyPath: "stories/concepts/colors/brands.stories.tsx",
+    exportName: "Brands",
+    displayName: "brands",
+    profile: "reference",
+    requiresCoreExamples: false,
+    requiresTokenReference: false,
+    minimumMarkers: [
+      { marker: 'aria-label="brand matrix"', count: 1 },
+      { marker: "data-brand-roles=", count: 1 },
+    ],
+  },
   { storyPath: "stories/concepts/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
   {
     storyPath: "stories/concepts/classes.stories.tsx",

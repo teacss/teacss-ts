@@ -1,6 +1,7 @@
 {
   "commit": "2be12ba3",
   "entries": [
+    ["concepts-brands--brands", "story", "concepts/brands", "brands"],
     ["concepts-classes--classes-story", "story", "concepts/classes", "classes"],
     ["concepts-coverage--coverage", "story", "concepts/coverage", "coverage"],
     ["concepts-editors--editors", "story", "concepts/editors", "editors"],

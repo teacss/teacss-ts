@@ -391,6 +391,54 @@
       "css": "rule-color:var(--color-ink-950);"
     },
     {
+      "class": "rule-color:yip-100",
+      "css": "rule-color:var(--color-yip-100);"
+    },
+    {
+      "class": "rule-color:yip-150",
+      "css": "rule-color:var(--color-yip-150);"
+    },
+    {
+      "class": "rule-color:yip-200",
+      "css": "rule-color:var(--color-yip-200);"
+    },
+    {
+      "class": "rule-color:yip-300",
+      "css": "rule-color:var(--color-yip-300);"
+    },
+    {
+      "class": "rule-color:yip-400",
+      "css": "rule-color:var(--color-yip-400);"
+    },
+    {
+      "class": "rule-color:yip-500",
+      "css": "rule-color:var(--color-yip-500);"
+    },
+    {
+      "class": "rule-color:yip-600",
+      "css": "rule-color:var(--color-yip-600);"
+    },
+    {
+      "class": "rule-color:yip-700",
+      "css": "rule-color:var(--color-yip-700);"
+    },
+    {
+      "class": "rule-color:yip-800",
+      "css": "rule-color:var(--color-yip-800);"
+    },
+    {
+      "class": "rule-color:yip-850",
+      "css": "rule-color:var(--color-yip-850);"
+    },
+    {
+      "class": "rule-color:yip-900",
+      "css": "rule-color:var(--color-yip-900);"
+    },
+    {
+      "class": "rule-color:yip-950",
+      "css": "rule-color:var(--color-yip-950);"
+    },
+    {
       "class": "rule-color:gray-100",
       "css": "rule-color:var(--color-gray-100);"
     },
@@ -2327,6 +2375,54 @@
       "css": "column-rule-color:var(--color-ink-950);"
     },
     {
+      "class": "rule-column-color:yip-100",
+      "css": "column-rule-color:var(--color-yip-100);"
+    },
+    {
+      "class": "rule-column-color:yip-150",
+      "css": "column-rule-color:var(--color-yip-150);"
+    },
+    {
+      "class": "rule-column-color:yip-200",
+      "css": "column-rule-color:var(--color-yip-200);"
+    },
+    {
+      "class": "rule-column-color:yip-300",
+      "css": "column-rule-color:var(--color-yip-300);"
+    },
+    {
+      "class": "rule-column-color:yip-400",
+      "css": "column-rule-color:var(--color-yip-400);"
+    },
+    {
+      "class": "rule-column-color:yip-500",
+      "css": "column-rule-color:var(--color-yip-500);"
+    },
+    {
+      "class": "rule-column-color:yip-600",
+      "css": "column-rule-color:var(--color-yip-600);"
+    },
+    {
+      "class": "rule-column-color:yip-700",
+      "css": "column-rule-color:var(--color-yip-700);"
+    },
+    {
+      "class": "rule-column-color:yip-800",
+      "css": "column-rule-color:var(--color-yip-800);"
+    },
+    {
+      "class": "rule-column-color:yip-850",
+      "css": "column-rule-color:var(--color-yip-850);"
+    },
+    {
+      "class": "rule-column-color:yip-900",
+      "css": "column-rule-color:var(--color-yip-900);"
+    },
+    {
+      "class": "rule-column-color:yip-950",
+      "css": "column-rule-color:var(--color-yip-950);"
+    },
+    {
       "class": "rule-column-color:gray-100",
       "css": "column-rule-color:var(--color-gray-100);"
     },
@@ -4261,6 +4357,54 @@
     {
       "class": "rule-row-color:ink-950",
       "css": "row-rule-color:var(--color-ink-950);"
+    },
+    {
+      "class": "rule-row-color:yip-100",
+      "css": "row-rule-color:var(--color-yip-100);"
+    },
+    {
+      "class": "rule-row-color:yip-150",
+      "css": "row-rule-color:var(--color-yip-150);"
+    },
+    {
+      "class": "rule-row-color:yip-200",
+      "css": "row-rule-color:var(--color-yip-200);"
+    },
+    {
+      "class": "rule-row-color:yip-300",
+      "css": "row-rule-color:var(--color-yip-300);"
+    },
+    {
+      "class": "rule-row-color:yip-400",
+      "css": "row-rule-color:var(--color-yip-400);"
+    },
+    {
+      "class": "rule-row-color:yip-500",
+      "css": "row-rule-color:var(--color-yip-500);"
+    },
+    {
+      "class": "rule-row-color:yip-600",
+      "css": "row-rule-color:var(--color-yip-600);"
+    },
+    {
+      "class": "rule-row-color:yip-700",
+      "css": "row-rule-color:var(--color-yip-700);"
+    },
+    {
+      "class": "rule-row-color:yip-800",
+      "css": "row-rule-color:var(--color-yip-800);"
+    },
+    {
+      "class": "rule-row-color:yip-850",
+      "css": "row-rule-color:var(--color-yip-850);"
+    },
+    {
+      "class": "rule-row-color:yip-900",
+      "css": "row-rule-color:var(--color-yip-900);"
+    },
+    {
+      "class": "rule-row-color:yip-950",
+      "css": "row-rule-color:var(--color-yip-950);"
     },
     {
       "class": "rule-row-color:gray-100",
