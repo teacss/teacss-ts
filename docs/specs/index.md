@@ -1,17 +1,21 @@
 # Implementation specs
 
 The 0.6.3 specifications below are implemented and verified in TeaCSS.
-TeaCSS 0.7.1 is published to npm and VS Code Marketplace. The
+TeaCSS 0.7.2 is published to npm and VS Code Marketplace. The
 [0.6.3 to 0.6.7 migration](../guides/upgrading-to-0-6.md#从-063-升级到-067)
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
-## 0.7.2 — implemented, versioned, publication pending
+## 0.7.2 — completed
+
+TeaCSS 0.7.2 is published from `654a4a24` to npm and the VS Code Marketplace. It adds the
+data-dense color and layout profiles and removes `--scaling`; see the
+[upgrade guide](../guides/upgrading-to-0-7.md#从-071-升级到-072).
 
 | Spec | Status |
 | --- | --- |
-| [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, neutral on the full Radix 12-step layout, signal roles limited to a few forms (brand face, value, selection, focus; state value, soft badge, strong face) in the Blueprint manner, a `000` step per family for text on the brand face, alpha in two places, five measured light-palette adjustments, surface layering, and charts written directly in color families with no `chart` variable group. All additions are backward compatible and target 0.7.2. Implemented and versioned; publication pending. |
-| [Dense layout profile](dense-layout-profile.md) | Accepted from [proposal v06](../proposals/v06-enterprise-dense-layout-profile.md): `--scaling` removed (`--spacing` is the only distance knob), Chinese font fallbacks, a type usage table, 4px-grid spacing, controls 36/32/24 with six `--compact` Official modifiers, a 32px default table row, and Official radii at 4/3/8. Targets 0.7.2 with the breaking removal accepted by the user. Implemented and versioned; publication pending. |
+| [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, neutral on the full Radix 12-step layout, signal roles limited to a few forms (brand face, value, selection, focus; state value, soft badge, strong face) in the Blueprint manner, a `000` step per family for text on the brand face, alpha in two places, five measured light-palette adjustments, surface layering, and charts written directly in color families with no `chart` variable group. All additions are backward compatible and target 0.7.2. Done; published in 0.7.2. |
+| [Dense layout profile](dense-layout-profile.md) | Accepted from [proposal v06](../proposals/v06-enterprise-dense-layout-profile.md): `--scaling` removed (`--spacing` is the only distance knob), Chinese font fallbacks, a type usage table, 4px-grid spacing, controls 36/32/24 with six `--compact` Official modifiers, a 32px default table row, and Official radii at 4/3/8. Targets 0.7.2 with the breaking removal accepted by the user. Done; published in 0.7.2. |
 
 ## 0.7.1 — completed
 

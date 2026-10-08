@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.7.1**, pre-1.0.
+Published contract: **0.7.2**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -173,6 +173,12 @@ and the private merge policy. Accepted prefixes/values are documented in the
   not match. `box-shadow:none` is the native reset.
 - Since 0.7.1 `lime` is the Yiplex brand lime in the standard step layout:
   `800` is `#BAC836` (`#C6D43B` dark), a bright fill that takes dark text.
+- Since 0.7.2 every palette has a `000` step, Radix's contrast color for text on
+  `800`/`850`: white, the light `950` for sky/mint/lime/yellow/amber in both modes,
+  and ink's mode-flipping `100`. A family without `000` resolves to white; role
+  variables carry the same fallback. `--spacing` defaults to `0.25rem` and
+  `--scaling` no longer exists. Standard `sans`/`mono` add simplified Chinese
+  fallbacks after IBM Plex.
 - Global spacing, radius, typography and shadow scales stay independent of palette
   selection. A scale's `DEFAULT` key uses its unsuffixed variable. Radius utilities
   use `rd:*`.
@@ -266,22 +272,33 @@ configuration; new background/hover/foreground aliases and component color token
 are not part of the component guidance. Existing application variables remain
 supported by the engine.
 
-| Steps | Palette use |
-| --- | --- |
-| 100 / 150 | Page / subtle surface. |
-| 200 / 300 / 400 | Normal / hovered / selected UI background. |
-| 500 / 600 / 700 | Subtle / normal / hovered border. |
-| 800 / 850 | Solid / hovered solid fill. |
-| 900 / 950 | Supporting / high-contrast text. |
+Neutral builds structure with every step: 100/150 page and subtle surfaces,
+200/300/400 element, hover and pressed backgrounds, 500/600/700 borders, 800/850
+tertiary text and icons, 900/950 text. Signal roles appear only in fixed forms:
+
+| Role | Form | Steps |
+| --- | --- | --- |
+| primary | Brand face (one primary button per view) | `800` + `000` text, `850` hovered |
+| primary | Value: link, icon, indicator, checked fill, progress | `900`, marks `neutral-100` |
+| primary | Selection: row, chip, current page | `200`, `300` hovered, text `950` |
+| focused | Focus ring | `900` |
+| state | Value: text, icon, validation border | `900` |
+| state | Soft badge, callout | `200` + `950` |
+| state | Strong face: destructive button, badge | `900` + `neutral-100`, `950` hovered |
+
+Hover is neutral; only selection is primary. `900` + `neutral-100` reaches 4.5:1
+for every family in both modes; `800` + `000` reaches Radix's 3:1. Light
+`yellow orange amber blue cyan` 900, dark `jade blue` 850 and `orange` 800 were
+darkened in 0.7.2 to meet these pairs.
 
 `ink` is a built-in 12-step physical palette with complete light/dark tables:
 gray surfaces, near-black light-mode and near-white dark-mode 800/850 emphasis,
 and 900/950 text. Components consume it through the existing `primary` role.
 `gray` and `sage` remain valid physical palettes.
 
-Keep steps unchanged across modes. Prefer 200 backgrounds with 950 text; verify
-800/850 foregrounds for each palette and mode. Inverted 900/100 pairs are also
-used by the component examples. Decorative borders do not guarantee control
+Keep steps unchanged across modes: one step serves both appearances, and a pair
+that misses contrast changes the palette, not the class. Charts write palette
+families directly, never roles. Decorative borders do not guarantee control
 contrast; focus indicators use `focused-900` with explicit outline style/width.
 Selecting a focused palette does not focus an element. State color accompanies
 text or another non-color cue.
@@ -334,14 +351,14 @@ mode; disabling preflight leaves root mode conditions usable and variables absen
 
 ### Default spacing chain
 
-`--spacing` defaults to `calc(0.25rem * var(--scaling, 1))`. Named steps `1x…9x`
+`--spacing` defaults to `0.25rem` and is the only distance knob. Named steps `1x…9x`
 reference that base using multipliers `1,2,3,4,6,8,10,12,16`; `1x` directly uses
 `var(--spacing)`. Numeric rules keep their existing base-unit expressions.
-`$scaling:0.5@sm` on html halves default distances at the configured breakpoint.
-There is no emitted scaling default, new directive, density attribute or solver.
+`$spacing:0.125rem@sm` on html halves default distances at the configured breakpoint;
+browser zoom and the root font size scale every rem value. `--scaling` was removed
+in 0.7.2. There is no density attribute or solver: density uses explicit classes.
 
-A root `--spacing` override replaces the default base formula and updates default
-named steps. Explicit named overrides are final values. Fixed lengths, custom
+A root `--spacing` override updates default named steps. Explicit named overrides are final values. Fixed lengths, custom
 values without a base reference and other scales do not automatically scale.
 CSS resolves custom-property references where declared; changing only a descendant
 multiplier does not recompute inherited root spacing. Existing declaration points
@@ -350,6 +367,13 @@ and CSS overrides retain their normal semantics.
 Text size and line height remain independent of spacing. Official buttons and fields
 use minimum sizes and padding so their content can grow when spacing shrinks;
 fixed geometry and explicit application size overrides retain their own constraints.
+
+Since 0.7.2 Official controls are 36px below `sm` and 32px from `sm`; `btn--compact`,
+`input--compact`, `input-shell--compact`, `select--compact`, `tab--compact` and
+`pagination-link--compact` make 24px controls with 14/20 text. `table` rows are
+32px (14/20 text, 6px/12px cell padding, 12px header). Official radii follow three
+classes: controls, tabs and join corners `rd:2x`, small parts `rd:1x`, surfaces
+`rd:4x`; `tab-list` is `rd:3x`. `--T-radius-factor` scales every radius.
 
 ### Group and peer
 

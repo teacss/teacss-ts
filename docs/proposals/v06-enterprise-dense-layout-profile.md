@@ -7,11 +7,11 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，TeaCSS 0.7.1（0.7.2 内容已实现，发布暂缓）。
+- As of：2026-10-09，TeaCSS 0.7.2，已发布到 npm 与 VS Code Marketplace。
 - Works now：`--spacing` 是唯一的距离旋钮，`--scaling` 已移除；Standard 字体栈含简体中文回退；
   Official `table` 默认一行 32；六个 `--compact` 修饰符给出 24 像素控件；Official 圆角按控件 4、
   小件 3、面 8；density 页按此重写，三引擎实测行、控件、圆角与中文行一致。
-- Next：随 0.7.2 发布记录 v0 契约；发布需用户另行要求。
+- Next：teasim-astro 与 teasim-react 升级到 0.7.2。
 - Known limits：表格单元格默认可换行，窄屏长文本会撑高行；`heading-5x/6x` 的 26 与 30 行高不在
   4 像素网格上，未观察到问题，维持不改。
 

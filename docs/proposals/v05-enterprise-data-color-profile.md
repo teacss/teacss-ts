@@ -7,12 +7,12 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，TeaCSS 0.7.1（0.7.2 内容已实现，发布暂缓）。第二次修订：角色不再 12 级全开，
+- As of：2026-10-09，TeaCSS 0.7.2，已发布到 npm 与 VS Code Marketplace。第二次修订：角色不再 12 级全开，
   改为形态预算。
 - Works now：neutral 按 Radix 12 级做结构；primary 只有品牌面、值、选中、焦点四种形态，
   状态色只有字与线、软标、强标三种；`000` 只服务品牌面；守门按角色白名单；
   concepts/density 页与 Official 按此迁移；一个色号两种模式共用，色板按对比度调整。
-- Next：随 0.7.2 发布记录 v0 契约；发布需用户另行要求。
+- Next：teasim-astro 与 teasim-react 升级到 0.7.2。
 - Known limits：品牌面 800 + `000` 按 Radix 只保证 3:1，`lime` 7:1、`ink` 16:1；
   `cyan grass orange teal green` 的深色 850 叠白字低于 3:1，但本方案已不在任何形态里使用 850 承载文字。
 

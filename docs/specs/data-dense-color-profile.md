@@ -1,9 +1,9 @@
 ---
 source: v05-enterprise-data-color-profile
-status: accepted
+status: done
 priority: P1
 target-version: 0.7.2
-release: versioned, publication pending
+release: published 0.7.2
 ---
 
 # 数据密集型界面的用色契约
