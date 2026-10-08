@@ -134,7 +134,7 @@ accents   tomato red ruby crimson pink plum purple violet iris indigo blue
 `ink` has 12 light/dark steps: gray surfaces, near-black/near-white 800/850
 emphasis, and 900/950 text; consume it through `primary`. Gray is pure;
 mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
-`yip` (Yiplex) uses brand roles: 100–300 paper, 500 lime, 700–950 text/solids.
+`yip` (Yiplex): one lime hue; brand anchors 500 (CTA) and 850 (solid moss).
 
 ### Customization and accepted values
 
