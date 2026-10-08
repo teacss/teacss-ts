@@ -96,26 +96,95 @@ border-color:neutral-600/50
 
 No color aliases, component tokens, literals or physical palettes in components;
 configure palettes in [setup](setup.md#global-role-palettes-and-color-scheme).
-`transparent`/`current` keep their CSS meaning; `focused` is a color, `@focus-visible` the state.
+`transparent` and `current` keep their CSS meaning. `focused` selects a color;
+`@focus-visible` or `@focus` selects the state.
 
 ### Choosing a step
 
-Neutral builds structure on the Radix layout: `100`/`150` backgrounds,
-`200`–`400` element/hover/pressed, `500`–`700` borders, `800`/`850` tertiary,
-`900`/`950` text. Signal roles appear only as:
+Structure is `neutral`, the signal is `primary`, state is the four state roles.
+Other families enter only through root role lists or charts. Steps follow the
+Radix Colors scale; where color may appear follows Blueprint: neutral uses every
+step, signal roles appear only in fixed forms.
 
-| Form | Write |
+**Neutral: every step builds structure.**
+
+| Steps | Use |
 | --- | --- |
-| primary brand face: the one primary button | `800` + `000`, `850` hovered |
-| primary value: link, icon, indicator, checked fill | `900`, mark `neutral-100` |
-| primary selection: row, chip, current nav | `200`, `300` hovered, text `950` |
-| state value: text, icon, validation border | `900` |
-| state soft badge, callout | `200` + `950` |
-| state strong: destructive button, badge | `900` + `neutral-100`, `950` hovered |
+| `100` / `150` | panel, table, form, overlay / page, header, toolbar, sunken area |
+| `200` / `300` / `400` | control background / hovered / pressed |
+| `500` / `600` / `700` | divider / control border / hovered control border |
+| `800` / `850` | tertiary text: placeholder, icon, helper figure |
+| `900` / `950` | secondary text / body and headings |
 
-Hover is neutral; only selection is primary. No tinted panels or colored
-borders. `900` + `neutral-100` is 4.5:1 for every family; `800` + `000` is 3:1.
-One step serves both modes. Charts use families.
+**Primary: four forms.**
+
+| Form | Write | Where |
+| --- | --- | --- |
+| Brand face | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` | the primary button; one per view |
+| Value | `primary-900`; marks on it `neutral-100` | link, icon, tab indicator, checked checkbox/switch/radio fill, progress, meter, key figure |
+| Selection | `bg-color:primary-200`, `primary-300` hovered; text `neutral-950`, or `primary-950` on chips | selected row/cell, selected chip, current page, current nav item |
+| Focus | `outline-color:focused-900` | keyboard focus, including the current table row |
+
+**States (`success` `warning` `failure` `general`): three forms.**
+
+| Form | Write | Where |
+| --- | --- | --- |
+| Value | `<state>-900` | status text, icon, validation border, callout bar, rating, delta |
+| Soft | `bg-color:<state>-200 text-color:<state>-950` | status badge, callout, error line |
+| Strong | `bg-color:<state>-900 text-color:neutral-100 bg-color:<state>-950@hover` | destructive button, emphatic badge |
+
+Allowed steps: primary `000 200 300 800 850 900 950`; each state `200 900 950`;
+`focused-900`; neutral all. Rules:
+
+- Hover is structure (`neutral-300` rows, `neutral-200`–`400` controls); only
+  selection is primary. A selected row deepens from `200` to `300` on hover.
+- No tinted panels, no colored borders except `900` lines, no state `800` solids.
+- Two faces only: the brand face (`800` + `000`) and the standard face
+  (`900` + `neutral-100`) for every other colored surface carrying text or marks.
+- Alpha only where the backdrop varies: disabled text `neutral-900/60`, scrim
+  `neutral-950/32`.
+
+| Pair | Guarantee in both modes |
+| --- | --- |
+| `900`, `950` text on `neutral-100`/`150` | ≥ 4.5:1 for every family |
+| `neutral-100` on `900` or `950` | ≥ 4.5:1 for every family |
+| `950` on `200` | ≥ 4.5:1 for every family |
+| `neutral-950`/`900` on `primary-200`/`300` | ≥ 4.5:1 |
+| `000` on `800`/`850` (brand face) | ≥ 3:1 (Radix step 9); lime 7:1, ink 16:1 |
+| `900` lines, `neutral-800` icons, `focused-900` | ≥ 3:1 |
+
+`000` is each family's Radix contrast color: white, the light `950` for
+sky/mint/lime/yellow/amber in both modes, and ink's mode-flipping `100`. A
+family without `000` resolves `<family>-000` to white; declare one with
+`@custom { --color-brand-000: #111; }`. Use it only on the brand face.
+
+### Surfaces
+
+| Layer | Write |
+| --- | --- |
+| Page | `bg-color:neutral-150` |
+| Panel, table, form | `bg-color:neutral-100`, no border; corners with `rd:*` |
+| Sunken (code, read-only) | `bg-color:neutral-150` |
+| Overlay | `bg-color:neutral-100 shadow:4x`, no colored border |
+| Header, toolbar | `bg-color:neutral-150 border-b-width:1 border-b-color:neutral-500` |
+| Row | `bg-color:neutral-300@hover`; selected `bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover` |
+
+Panels rise by lightness, not borders. Sparse pages may keep bordered cards
+(`border-color:neutral-500`).
+
+### Dark mode
+
+Modes change values, not steps: one step serves both appearances. Do not invert
+steps or add dark color classes; if a pair misses contrast, the palette changes.
+
+### Charts
+
+Charts write families, never roles, so a series never reads as a signal or a
+state: `fill-color:indigo-900`, `stroke-color:teal-900`. Avoid `lime` and the
+state defaults `jade amber red blue`. Categorical: `indigo teal gold plum sky
+crimson grass brown` at `900`. Sequential: one family, `300` → `900`. Diverging:
+two families' `900` around `neutral-150`. Chart libraries read
+`var(--color-<family>-<step>)`.
 
 ### Choosing a family
 
@@ -128,6 +197,7 @@ accents   ink tomato red ruby crimson pink plum purple violet iris indigo blue
           amber orange
 ```
 
+Gray is pure; mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
 `lime` is Yiplex's brand lime: `800` is #BAC836.
 
 ### Customization and accepted values

@@ -7,6 +7,18 @@ Confirm publication; see [setup](setup.md).
 Text on `800`/`850`: `<role>-000`. Darker light 900 (yellow orange amber blue
 cyan), dark 850 (jade blue) and orange 800.
 
+Signal roles now use [fixed forms](standard.md#choosing-a-step). Migrate:
+
+| Before | After |
+| --- | --- |
+| `primary-900` solid + `primary-100` text | brand face `primary-800` + `primary-000`, or `primary-900` + `neutral-100` |
+| checked, progress, meter on `primary-800` | `primary-900`, marks `neutral-100` |
+| primary `100`/`150`/`400`–`700` | neutral structure, or selection `200`/`300` |
+| state `800`/`850` solid, `950` solid | `<state>-900` + `neutral-100`, `950` hovered |
+| state `100`/`150`/`/16` tint | `<state>-200` + `<state>-950` |
+| state `600` border, `950` hint text | `<state>-900` |
+| row hover `primary-300` | `neutral-300`; selected rows `primary-200`/`300` |
+
 ## From 0.7.0
 
 `icon:brands-*` → `icon:logo-*` (no alias); `lime` adopts Yiplex's brand lime.

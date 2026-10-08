@@ -22,11 +22,11 @@ Accepted values are prefix-specific.
   arbitrary values: `[CSS_value]`; supported variables: `$name|fallback`.
 - Start with `@presets "standard,icons,official"`; remove unused presets.
   Customize: `@custom`, never teacss.config.* or @theme. teacss/adapters/host tool are dev dependencies.
-- Component colors: primary/neutral/focused/success/warning/failure/general plus
-  step (`bg-color:primary-800`), Radix layout; `000` is text on `800`/`850`
-  solids. Avoid component tokens, fixed colors and
-  background/hover/foreground aliases. Root `data-css-<role>` selects palettes;
-  Official supplies structure.
+- Component colors: role plus step (`bg-color:primary-800`). Neutral is structure
+  (all steps); primary and the four states appear only in fixed forms (brand face
+  `800`+`000`, value `900`, selection `200`/`300`, soft `200`+`950`, strong
+  `900`+`neutral-100`); see Standard colors. Avoid component tokens, fixed colors,
+  aliases. Root `data-css-<role>` selects palettes; Official supplies structure.
 - Appearance/seven roles belong on html and inherit. Relations: data-css-group/peer.
   `d:none!@!lang-zh` handles translations. Language conditions match complete root
   html lang tags, ASCII case-insensitive; local lang only describes content.

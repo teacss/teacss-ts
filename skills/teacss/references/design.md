@@ -5,21 +5,25 @@ and [patterns](patterns.md). Apply approved renames to owned call sites without 
 
 ## Color
 
-Choose a [role and palette step](standard.md#colors), then apply states with
-suffix conditions. Keep component classes stable when changing the site's palette.
+Write [role steps](standard.md#choosing-a-step) and apply states with suffix
+conditions; component classes stay unchanged when the site's palette changes.
+Neutral builds structure, primary marks the signal, the four state roles mark
+state, each only in its allowed forms.
 
 | Role | Example |
 | --- | --- |
-| Page | `bg-color:neutral-100 text-color:neutral-950` |
-| Panel | `bg-color:neutral-150 border-color:neutral-500` |
-| Control | `bg-color:neutral-200 border-color:neutral-600` |
-| Secondary text | `text-color:neutral-900` |
+| Page | `bg-color:neutral-150 text-color:neutral-950` |
+| Panel | `bg-color:neutral-100 rd:4x` (no border; a lighter surface rises) |
+| Control | `bg-color:neutral-100 border-color:neutral-600 border-color:neutral-700@hover` |
+| Secondary / tertiary text | `text-color:neutral-900` / `text-color:neutral-800` |
 | Interactive fill | `bg-color:neutral-200 bg-color:neutral-300@hover bg-color:neutral-400@active` |
+| Primary action | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` |
+| Selected | `bg-color:primary-200 bg-color:primary-300@hover` |
 | Status | `bg-color:failure-200 text-color:failure-950`, plus text that names the status. |
+| Destructive | `bg-color:failure-900 text-color:neutral-100 bg-color:failure-950@hover` |
 | Scrim | `bg-color:neutral-950/32`; tint follows palette and mode. |
 
-Check contrast in every enabled palette/mode. Prefer explicit text colors over
-parent opacity, which fades the whole subtree.
+Prefer explicit text colors over parent opacity, which fades the whole subtree.
 For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 `bg-color:neutral-150@transparency-reduce backdrop-blur:none@transparency-reduce`.
 

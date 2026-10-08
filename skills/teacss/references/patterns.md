@@ -104,11 +104,11 @@ Use `<button type="button">` for actions or `type="submit"` for form submission.
            border-width:1 border-color:neutral-600 border-color:neutral-700@hover
            border-color:focused-900@focus-visible
            shadow-outline-width:2@focus-visible shadow-outline-color:focused-900/30
-           border-color:failure-600@user-invalid
+           border-color:failure-900@user-invalid
            text-color:neutral-900@::placeholder
            transition-property:colors transition-duration:150"
   />
-  <p id="email-hint" class="font-size:1x text-color:neutral-900 text-color:failure-950@peer-user-invalid">
+  <p id="email-hint" class="font-size:1x text-color:neutral-900 text-color:failure-900@peer-user-invalid">
     We only use this for sign-in.
   </p>
 </div>
@@ -186,7 +186,8 @@ menu-item semantics, arrow navigation, dismissal, and focus return. Display
     </tr>
   </thead>
   <tbody class="divide-y-width:1 divide-color:neutral-500">
-    <tr class="bg-color:neutral-200@hover transition-property:colors transition-duration:75">
+    <tr class="bg-color:neutral-300@hover bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover
+               transition-property:colors transition-duration:75">
       <td class="p-y:2 p-x:3 overflow:hidden text-overflow:ellipsis white-space:nowrap max-w:[32ch]">Invoice</td>
       <td class="p-y:2 p-x:3 text-align:end font-variant-numeric:tabular-nums">1,240.00</td>
     </tr>
