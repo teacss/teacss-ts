@@ -23,8 +23,8 @@ Accepted values are prefix-specific.
 - Start with `@presets "standard,icons,official"`; remove unused presets.
   Customize: `@custom`, never teacss.config.* or @theme. teacss/adapters/host tool are dev dependencies.
 - Component colors: primary/neutral/focused/success/warning/failure/general plus
-  step (`bg-color:primary-900`). Primary marks only (`800`–`900` solids, `100`
-  text on them, `900` links); the rest stays neutral. Avoid component tokens, fixed colors and
+  step (`bg-color:primary-800`); Radix layout: `100`–`400` backgrounds, `500`–`700`
+  borders, `800`/`850` solids, `900`/`950` text. Avoid component tokens, fixed colors and
   background/hover/foreground aliases. Root `data-css-<role>` selects palettes;
   Official supplies structure.
 - Appearance/seven roles belong on html and inherit. Relations: data-css-group/peer.

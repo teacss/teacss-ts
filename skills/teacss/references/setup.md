@@ -36,7 +36,7 @@ import "virtual:teacss.css";
 ```
 
 ```html
-<button class="p:4 bg-color:primary-900 text-color:primary-100 bg-color:primary-850@hover">
+<button class="p:4 bg-color:primary-800 text-color:primary-100 bg-color:primary-850@hover">
   Submit
 </button>
 ```

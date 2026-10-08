@@ -90,7 +90,7 @@ Use role steps in components:
 `<role>-<step>/50` adds 50% opacity; no brackets:
 
 ```txt
-bg-color:primary-900
+bg-color:primary-800
 text-color:neutral-950
 border-color:neutral-600/50
 ```
@@ -103,16 +103,18 @@ palettes in components. Configure palettes in
 
 ### Choosing a step
 
-| Steps | Neutral | Primary |
-| --- | --- | --- |
-| `100`, `150` | app, card backgrounds | `100`: text on solids |
-| `200`–`400` | element, hover, active fills | use neutral |
-| `500`–`700` | subtle, element, hovered borders | use neutral |
-| `800`, `850` | solid tag, hover | primary button, hover |
-| `900`, `950` | secondary, body text | `900`: link, mark |
+Radix layout, shared by every role:
 
-Prefer `200`/`950` for controls. Bright `800`/`850` (amber/yellow/lime/mint/sky;
-ink in dark) need `neutral-950`, `neutral-100@dark` text; check every mode.
+| Steps | Use |
+| --- | --- |
+| `100`, `150` | app background / subtle: card, sidebar, striped row |
+| `200`–`400` | component background / hovered / pressed or selected |
+| `500`–`700` | subtle / interactive / strong, hovered border |
+| `800`, `850` | solid: primary button / hovered solid |
+| `900`, `950` | low-contrast text: link, caption / high-contrast |
+
+Most `800`/`850` take white text; amber/yellow/lime/mint/sky (ink in dark) take
+dark text. `900`/`950` suit `100`/`150` backgrounds.
 
 ### Dark mode
 

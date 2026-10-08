@@ -8,12 +8,20 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  * utilities such as `bg-color:red-500`. This is the default light ramp;
  * dark-mode overrides live in `modes.ts`.
  *
- *   100,150           Backgrounds          (app bg / subtle bg)
- *   200,300,400       Interactive          (UI element / hovered / active-selected)
- *   500,600,700       Borders & separators (subtle / UI / hovered)
- *   800,850           Solid colors         (brand fill / hovered solid)
- *   900,950           Accessible text      (low-contrast / high-contrast)
+ * The layout is Radix's twelve-step scale
+ * (radix-ui.com/colors/docs/palette-composition/understanding-the-scale):
  *
+ *   100,150           Backgrounds           (app background / subtle background:
+ *                                            card, sidebar, striped row, code block)
+ *   200,300,400       Component backgrounds (normal / hovered / pressed or selected)
+ *   500,600,700       Borders               (subtle, non-interactive / interactive
+ *                                            element / strong border, hovered border)
+ *   800,850           Solid backgrounds     (highest chroma / hovered solid)
+ *   900,950           Text                  (low-contrast / high-contrast)
+ *
+ * Most `800` solids are designed for white foreground text; sky, mint, lime,
+ * yellow and amber are designed for dark text on `800`/`850`, as is `ink` in
+ * dark mode. `900`/`950` text is designed for `100`/`150` backgrounds.
  * Use `focused-900` for focus indicators with an explicit outline style and
  * width; verify contrast against the actual background.
  *
