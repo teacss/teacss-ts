@@ -35,7 +35,7 @@ const rows = [
               </a>
             </div>
             <div className={END}>
-              <a className={`${ACTION} bg-color:primary-900 text-color:primary-100 border-color:transparent`} href="#navbar-sign-in">
+              <a className={`${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`} href="#navbar-sign-in">
                 Sign in
               </a>
             </div>

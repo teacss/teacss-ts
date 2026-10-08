@@ -43,8 +43,10 @@ bunx --no-install playwright install chromium firefox webkit
 bun run check:browser
 ```
 
-This reuses `theme-browser.ts`: all 71 routes in Chromium, Firefox and WebKit,
-including 767↔768px and 899↔900px scaling transitions. It fails on missing or
+This reuses `theme-browser.ts`: all 72 routes in Chromium, Firefox and WebKit,
+including 767↔768px and 899↔900px scaling transitions and `/contrast-dense`, the
+data-dense color profile's usage pairs for `ink`, `lime`, the state defaults and
+every family in both modes. It fails on missing or
 failed assertions and writes engine versions and counts to
 `.cache/browser-checks/report.json`. The release command runs this gate after
 `verify`; ordinary `verify` does not require installed browsers.

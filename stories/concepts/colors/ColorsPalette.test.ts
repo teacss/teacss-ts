@@ -3,15 +3,15 @@ import { renderDemo, renderStoryNode } from "@teacss/storybooks/testing";
 import { createElement } from "react";
 import { colors } from "../../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../../packages-presets/preset-standard/src/themes/modes";
-import { COLOR_STEPS } from "../../../packages-presets/preset-standard/src/themes/roles";
+import { SCALE_STEPS } from "../../../packages-presets/preset-standard/src/themes/roles";
 import { ColorsPalette, createPaletteCopy, type PaletteCopyState } from "./ColorsPalette";
 
 describe("ColorsPalette", () => {
   it("lists one shared step-role table per group, with the bright-solid families named", () => {
     const html = renderDemo(ColorsPalette);
     for (const [group, solid, text] of [
-      ["neutral", "Solid fill: neutral button, tag", "High-contrast text: body, heading"],
-      ["primary", "Brand solid fill: primary button, solid badge", "High-contrast accent text"],
+      ["neutral", "Solid background: neutral button, tag", "High-contrast text: body, heading"],
+      ["primary", "Solid background: primary button; highest chroma", "High-contrast text"],
     ]) {
       const table = html.slice(html.indexOf(`data-palette-roles="${group}"`));
       expect(table).toContain(`${group} step roles (light and dark)`);
@@ -19,7 +19,7 @@ describe("ColorsPalette", () => {
       expect(table).toContain(`>${text}</td>`);
       expect((table.slice(0, table.indexOf("</table>")).match(/<tr>/g) ?? []).length).toEqual(13);
     }
-    expect(html).toContain("amber, yellow, lime, mint and sky have bright 800/850 fills in both modes, as does ink in dark mode");
+    expect(html).toContain("amber, yellow, lime, mint and sky are designed for dark text on 800/850, as is ink in dark mode");
   });
 
   it("splits the families into neutral and primary groups under one matrix", () => {
@@ -73,7 +73,8 @@ describe("ColorsPalette", () => {
       const swatches = [...html.matchAll(/<button\b([^>]+)>/g)];
       const ramp = dark ? modes.dark.colors[family] : colors[family];
 
-      for (const step of COLOR_STEPS) {
+      expect(swatches.some(([, value]) => value.includes(`data-token="bg-color:${family}-000"`))).toEqual(false);
+      for (const step of SCALE_STEPS) {
         const attributes = swatches.find(([, value]) => value.includes(`data-token="bg-color:${family}-${step}"`))?.[1];
         expect(attributes).toContain(`background:${ramp[step]}`);
         expect(attributes).not.toContain("background:transparent");

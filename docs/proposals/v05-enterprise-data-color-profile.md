@@ -7,11 +7,13 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，TeaCSS 0.7.1。方向、信号色与 Radix 12 级全用已确认，未实施。
-- Works now：七个角色、12 级色板、`<role>-<step>/alpha` 写法、Official 无色结构、
-  "primary 只做标记"的用色纪律（0.7.1）、品牌青柠已是 `lime`。
-- Next：按[实施规格](../specs/data-dense-color-profile.md)实施；数值由规格 §9 的矩阵实测定稿。
-- Known limits：没有实色上的文字级 `000`；没有图表用色的约定；没有高密度界面的层级与选中态约定。
+- As of：2026-10-09，TeaCSS 0.7.1（0.7.2 内容已实现，发布暂缓）。
+- Works now：七个角色按 Radix 12 级全用，加 `000` 实色文字级（`primary-000`、`lime-000`）；
+  一个色号两种模式共用，五个浅色 900、`jade/blue` 深色 850 与 `orange` 800 已按对比度调整；
+  守门只禁色系名；concepts/density 页用同一份标记演示 `ink` 与 `lime`；Official 实色迁移为 800 + `000`。
+- Next：随 0.7.2 发布记录 v0 契约；发布需用户另行要求。
+- Known limits：实色 800 + `000` 按 Radix 只保证 3:1，`jade red blue` 约 3.1–3.9；
+  `cyan grass orange teal green` 的深色 850 叠白字低于 3:1，未调整。
 
 ## Problem
 

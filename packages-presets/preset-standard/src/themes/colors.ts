@@ -1,5 +1,5 @@
 import type { Theme } from "../types";
-import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
+import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS, roleStepValue } from "./roles";
 
 /**
  * Named color palette. Each color has a 12-step `100…950` scale whose step
@@ -21,7 +21,10 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  *
  * Most `800` solids are designed for white foreground text; sky, mint, lime,
  * yellow and amber are designed for dark text on `800`/`850`, as is `ink` in
- * dark mode. `900`/`950` text is designed for `100`/`150` backgrounds.
+ * dark mode. Each family's `000` step is that text color (Radix's contrast
+ * color): white, the family's light `950` for the bright five in both modes,
+ * and `ink`'s mode-flipping `100`. `900`/`950` text is designed for `100`/`150`
+ * backgrounds.
  * Use `focused-900` for focus indicators with an explicit outline style and
  * width; verify contrast against the actual background.
  *
@@ -37,6 +40,7 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  */
 export const colors = {
   ink: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.1% 0 0)",
     "150": "oklch(98.1% 0 0)",
     "200": "oklch(95.3% 0 0)",
@@ -51,6 +55,7 @@ export const colors = {
     "950": "oklch(17.8% 0 0)",
   },
   gray: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.1% 0 0)",
     "150": "oklch(98.1% 0 0)",
     "200": "oklch(95.3% 0 0)",
@@ -65,6 +70,7 @@ export const colors = {
     "950": "oklch(24.3% 0 0)",
   },
   mauve: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.2% 0.002 321.133)",
     "150": "oklch(98.3% 0.003 311.22)",
     "200": "oklch(95.6% 0.006 314.236)",
@@ -79,6 +85,7 @@ export const colors = {
     "950": "oklch(24.5% 0.013 298.045)",
   },
   slate: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.1% 0.001 286.373)",
     "150": "oklch(98.2% 0.003 286.345)",
     "200": "oklch(95.6% 0.004 281.883)",
@@ -93,6 +100,7 @@ export const colors = {
     "950": "oklch(24.1% 0.01 249.517)",
   },
   sage: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.2% 0.003 160.4)",
     "150": "oklch(98.1% 0.003 171.196)",
     "200": "oklch(95.5% 0.003 170.383)",
@@ -107,6 +115,7 @@ export const colors = {
     "950": "oklch(24% 0.012 166.782)",
   },
   olive: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.3% 0.002 149.084)",
     "150": "oklch(98.3% 0.003 144.76)",
     "200": "oklch(95.6% 0.004 141.138)",
@@ -121,6 +130,7 @@ export const colors = {
     "950": "oklch(24.2% 0.011 138.234)",
   },
   sand: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.001 106.42)",
     "150": "oklch(98.2% 0.001 106.427)",
     "200": "oklch(95.6% 0.002 97.614)",
@@ -135,6 +145,7 @@ export const colors = {
     "950": "oklch(24.3% 0.008 96.313)",
   },
   tomato: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.003 22.753)",
     "150": "oklch(98.4% 0.007 31.019)",
     "200": "oklch(95.4% 0.022 30.883)",
@@ -149,6 +160,7 @@ export const colors = {
     "950": "oklch(34.6% 0.08 30.526)",
   },
   red: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.003 22.753)",
     "150": "oklch(98.3% 0.008 16.025)",
     "200": "oklch(95.6% 0.021 16.228)",
@@ -163,6 +175,7 @@ export const colors = {
     "950": "oklch(33.9% 0.109 16.681)",
   },
   ruby: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.003 356.308)",
     "150": "oklch(98.3% 0.008 8.411)",
     "200": "oklch(95.4% 0.022 8.563)",
@@ -177,6 +190,7 @@ export const colors = {
     "950": "oklch(34.1% 0.11 10.038)",
   },
   crimson: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.003 356.308)",
     "150": "oklch(98.2% 0.008 357.234)",
     "200": "oklch(95.4% 0.026 356.273)",
@@ -191,6 +205,7 @@ export const colors = {
     "950": "oklch(34.1% 0.113 356.827)",
   },
   pink: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.004 336.251)",
     "150": "oklch(98.3% 0.009 339.969)",
     "200": "oklch(95.4% 0.027 340.644)",
@@ -205,6 +220,7 @@ export const colors = {
     "950": "oklch(35% 0.129 345.455)",
   },
   plum: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.3% 0.005 316.868)",
     "150": "oklch(98.3% 0.009 325.993)",
     "200": "oklch(95.7% 0.027 325.49)",
@@ -219,6 +235,7 @@ export const colors = {
     "950": "oklch(33.8% 0.125 321.406)",
   },
   purple: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.3% 0.004 325.351)",
     "150": "oklch(98.2% 0.009 313.124)",
     "200": "oklch(95.9% 0.024 313.268)",
@@ -233,6 +250,7 @@ export const colors = {
     "950": "oklch(32.2% 0.11 303.797)",
   },
   violet: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.2% 0.003 308.031)",
     "150": "oklch(98.3% 0.009 295.038)",
     "200": "oklch(96.3% 0.019 296.582)",
@@ -247,6 +265,7 @@ export const colors = {
     "950": "oklch(31.3% 0.098 286.759)",
   },
   iris: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.003 286.353)",
     "150": "oklch(98.1% 0.009 284.099)",
     "200": "oklch(96.1% 0.018 283.804)",
@@ -261,6 +280,7 @@ export const colors = {
     "950": "oklch(31.5% 0.099 277.363)",
   },
   indigo: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.001 286.373)",
     "150": "oklch(98.3% 0.008 271.377)",
     "200": "oklch(96.1% 0.017 268.546)",
@@ -275,6 +295,7 @@ export const colors = {
     "950": "oklch(31.3% 0.086 268.562)",
   },
   blue: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.3% 0.003 247.644)",
     "150": "oklch(98.2% 0.01 243.258)",
     "200": "oklch(96% 0.02 236.713)",
@@ -285,10 +306,11 @@ export const colors = {
     "700": "oklch(73.5% 0.121 242.995)",
     "800": "oklch(64.9% 0.193 251.813)",
     "850": "oklch(62.1% 0.184 251.917)",
-    "900": "oklch(55.8% 0.189 253.01)",
+    "900": "oklch(55.1% 0.189 253.01)",
     "950": "oklch(32.4% 0.097 258.956)",
   },
   cyan: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.2% 0.004 219.247)",
     "150": "oklch(98% 0.009 202.888)",
     "200": "oklch(95.8% 0.026 203.61)",
@@ -299,10 +321,11 @@ export const colors = {
     "700": "oklch(72.7% 0.11 211.673)",
     "800": "oklch(66.1% 0.122 221.491)",
     "850": "oklch(62.7% 0.114 221.315)",
-    "900": "oklch(54% 0.127 223.718)",
+    "900": "oklch(53.4% 0.127 223.718)",
     "950": "oklch(33.2% 0.053 218.573)",
   },
   teal: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.005 177.549)",
     "150": "oklch(98.1% 0.009 179.002)",
     "200": "oklch(96.1% 0.027 180.319)",
@@ -317,6 +340,7 @@ export const colors = {
     "950": "oklch(32.7% 0.05 185.019)",
   },
   jade: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.5% 0.004 172.633)",
     "150": "oklch(98.2% 0.009 160.303)",
     "200": "oklch(96% 0.022 161.885)",
@@ -331,6 +355,7 @@ export const colors = {
     "950": "oklch(32.6% 0.041 169.781)",
   },
   green: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.004 159.055)",
     "150": "oklch(98.2% 0.009 155.308)",
     "200": "oklch(95.9% 0.023 156.379)",
@@ -345,6 +370,7 @@ export const colors = {
     "950": "oklch(32.2% 0.047 164.616)",
   },
   grass: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.005 146.387)",
     "150": "oklch(98.2% 0.009 145.931)",
     "200": "oklch(96.1% 0.023 145.272)",
@@ -359,6 +385,7 @@ export const colors = {
     "950": "oklch(32.7% 0.053 148.585)",
   },
   brown: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.002 63.24)",
     "150": "oklch(98.3% 0.006 65.735)",
     "200": "oklch(95.4% 0.013 67.815)",
@@ -373,6 +400,7 @@ export const colors = {
     "950": "oklch(33.2% 0.018 46.975)",
   },
   bronze: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.2% 0.001 15.916)",
     "150": "oklch(98.1% 0.007 42.988)",
     "200": "oklch(95.3% 0.01 44.264)",
@@ -387,6 +415,7 @@ export const colors = {
     "950": "oklch(32.9% 0.029 35.241)",
   },
   gold: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.4% 0.001 106.42)",
     "150": "oklch(98.1% 0.009 97.335)",
     "200": "oklch(95.3% 0.012 94.694)",
@@ -401,6 +430,7 @@ export const colors = {
     "950": "oklch(33.2% 0.019 81.666)",
   },
   sky: {
+    "000": "oklch(35.1% 0.057 241.61)",
     "100": "oklch(99.3% 0.005 211.912)",
     "150": "oklch(98% 0.01 217.67)",
     "200": "oklch(96.1% 0.024 219.583)",
@@ -415,6 +445,7 @@ export const colors = {
     "950": "oklch(35.1% 0.057 241.61)",
   },
   mint: {
+    "000": "oklch(35% 0.051 181.437)",
     "100": "oklch(99.3% 0.005 183.684)",
     "150": "oklch(98.2% 0.01 178.659)",
     "200": "oklch(96% 0.03 179.573)",
@@ -429,6 +460,7 @@ export const colors = {
     "950": "oklch(35% 0.051 181.437)",
   },
   lime: {
+    "000": "oklch(31.1% 0.034 117.6)",
     "100": "oklch(98.5% 0.015 115)",
     "150": "oklch(96.2% 0.028 115)",
     "200": "oklch(94% 0.045 115)",
@@ -443,6 +475,7 @@ export const colors = {
     "950": "oklch(31.1% 0.034 117.6)",
   },
   yellow: {
+    "000": "oklch(35.8% 0.046 86.635)",
     "100": "oklch(99.3% 0.005 106.493)",
     "150": "oklch(98.8% 0.025 102.915)",
     "200": "oklch(97.4% 0.084 104.359)",
@@ -453,10 +486,11 @@ export const colors = {
     "700": "oklch(76.6% 0.137 89.846)",
     "800": "oklch(92.7% 0.209 102.143)",
     "850": "oklch(89.7% 0.185 97.531)",
-    "900": "oklch(57.4% 0.136 81.691)",
+    "900": "oklch(55.4% 0.136 81.691)",
     "950": "oklch(35.8% 0.046 86.635)",
   },
   amber: {
+    "000": "oklch(35.2% 0.049 53.737)",
     "100": "oklch(99.4% 0.003 84.624)",
     "150": "oklch(98.6% 0.024 100.258)",
     "200": "oklch(96.9% 0.069 100.36)",
@@ -467,10 +501,11 @@ export const colors = {
     "700": "oklch(75.8% 0.14 76.701)",
     "800": "oklch(85.6% 0.178 81.37)",
     "850": "oklch(83.1% 0.168 80.938)",
-    "900": "oklch(56.9% 0.144 67.281)",
+    "900": "oklch(55.9% 0.144 67.281)",
     "950": "oklch(35.2% 0.049 53.737)",
   },
   orange: {
+    "000": "oklch(100% 0 0)",
     "100": "oklch(99.2% 0.003 40.728)",
     "150": "oklch(97.9% 0.015 70.826)",
     "200": "oklch(95.8% 0.037 78.115)",
@@ -479,10 +514,10 @@ export const colors = {
     "500": "oklch(85.7% 0.11 64.427)",
     "600": "oklch(80.5% 0.113 59.882)",
     "700": "oklch(74.5% 0.132 54.819)",
-    "800": "oklch(68.9% 0.191 44.802)",
+    "800": "oklch(68.3% 0.191 44.802)",
     "850": "oklch(66.2% 0.194 43.486)",
-    "900": "oklch(59.2% 0.186 46.954)",
+    "900": "oklch(56.8% 0.186 46.954)",
     "950": "oklch(35% 0.069 40.823)",
   },
-  ...Object.fromEntries(COLOR_ROLES.map((role) => [role, Object.fromEntries(COLOR_STEPS.map((step) => [step, `var(--color-${ROLE_DEFAULTS[role]}-${step})`]))])),
+  ...Object.fromEntries(COLOR_ROLES.map((role) => [role, Object.fromEntries(COLOR_STEPS.map((step) => [step, roleStepValue(ROLE_DEFAULTS[role], step)]))])),
 } satisfies Theme["colors"];

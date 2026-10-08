@@ -765,6 +765,10 @@
       "css": "accent-color:var(--color-ink-950);"
     },
     {
+      "class": "accent-color:ink-000",
+      "css": "accent-color:var(--color-ink-000);"
+    },
+    {
       "class": "accent-color:gray-100",
       "css": "accent-color:var(--color-gray-100);"
     },
@@ -811,6 +815,10 @@
     {
       "class": "accent-color:gray-950",
       "css": "accent-color:var(--color-gray-950);"
+    },
+    {
+      "class": "accent-color:gray-000",
+      "css": "accent-color:var(--color-gray-000);"
     },
     {
       "class": "accent-color:mauve-100",
@@ -861,6 +869,10 @@
       "css": "accent-color:var(--color-mauve-950);"
     },
     {
+      "class": "accent-color:mauve-000",
+      "css": "accent-color:var(--color-mauve-000);"
+    },
+    {
       "class": "accent-color:slate-100",
       "css": "accent-color:var(--color-slate-100);"
     },
@@ -907,6 +919,10 @@
     {
       "class": "accent-color:slate-950",
       "css": "accent-color:var(--color-slate-950);"
+    },
+    {
+      "class": "accent-color:slate-000",
+      "css": "accent-color:var(--color-slate-000);"
     },
     {
       "class": "accent-color:sage-100",
@@ -957,6 +973,10 @@
       "css": "accent-color:var(--color-sage-950);"
     },
     {
+      "class": "accent-color:sage-000",
+      "css": "accent-color:var(--color-sage-000);"
+    },
+    {
       "class": "accent-color:olive-100",
       "css": "accent-color:var(--color-olive-100);"
     },
@@ -1003,6 +1023,10 @@
     {
       "class": "accent-color:olive-950",
       "css": "accent-color:var(--color-olive-950);"
+    },
+    {
+      "class": "accent-color:olive-000",
+      "css": "accent-color:var(--color-olive-000);"
     },
     {
       "class": "accent-color:sand-100",
@@ -1053,6 +1077,10 @@
       "css": "accent-color:var(--color-sand-950);"
     },
     {
+      "class": "accent-color:sand-000",
+      "css": "accent-color:var(--color-sand-000);"
+    },
+    {
       "class": "accent-color:tomato-100",
       "css": "accent-color:var(--color-tomato-100);"
     },
@@ -1099,6 +1127,10 @@
     {
       "class": "accent-color:tomato-950",
       "css": "accent-color:var(--color-tomato-950);"
+    },
+    {
+      "class": "accent-color:tomato-000",
+      "css": "accent-color:var(--color-tomato-000);"
     },
     {
       "class": "accent-color:red-100",
@@ -1149,6 +1181,10 @@
       "css": "accent-color:var(--color-red-950);"
     },
     {
+      "class": "accent-color:red-000",
+      "css": "accent-color:var(--color-red-000);"
+    },
+    {
       "class": "accent-color:ruby-100",
       "css": "accent-color:var(--color-ruby-100);"
     },
@@ -1195,6 +1231,10 @@
     {
       "class": "accent-color:ruby-950",
       "css": "accent-color:var(--color-ruby-950);"
+    },
+    {
+      "class": "accent-color:ruby-000",
+      "css": "accent-color:var(--color-ruby-000);"
     },
     {
       "class": "accent-color:crimson-100",
@@ -1245,6 +1285,10 @@
       "css": "accent-color:var(--color-crimson-950);"
     },
     {
+      "class": "accent-color:crimson-000",
+      "css": "accent-color:var(--color-crimson-000);"
+    },
+    {
       "class": "accent-color:pink-100",
       "css": "accent-color:var(--color-pink-100);"
     },
@@ -1291,6 +1335,10 @@
     {
       "class": "accent-color:pink-950",
       "css": "accent-color:var(--color-pink-950);"
+    },
+    {
+      "class": "accent-color:pink-000",
+      "css": "accent-color:var(--color-pink-000);"
     },
     {
       "class": "accent-color:plum-100",
@@ -1341,6 +1389,10 @@
       "css": "accent-color:var(--color-plum-950);"
     },
     {
+      "class": "accent-color:plum-000",
+      "css": "accent-color:var(--color-plum-000);"
+    },
+    {
       "class": "accent-color:purple-100",
       "css": "accent-color:var(--color-purple-100);"
     },
@@ -1387,6 +1439,10 @@
     {
       "class": "accent-color:purple-950",
       "css": "accent-color:var(--color-purple-950);"
+    },
+    {
+      "class": "accent-color:purple-000",
+      "css": "accent-color:var(--color-purple-000);"
     },
     {
       "class": "accent-color:violet-100",
@@ -1437,6 +1493,10 @@
       "css": "accent-color:var(--color-violet-950);"
     },
     {
+      "class": "accent-color:violet-000",
+      "css": "accent-color:var(--color-violet-000);"
+    },
+    {
       "class": "accent-color:iris-100",
       "css": "accent-color:var(--color-iris-100);"
     },
@@ -1483,6 +1543,10 @@
     {
       "class": "accent-color:iris-950",
       "css": "accent-color:var(--color-iris-950);"
+    },
+    {
+      "class": "accent-color:iris-000",
+      "css": "accent-color:var(--color-iris-000);"
     },
     {
       "class": "accent-color:indigo-100",
@@ -1533,6 +1597,10 @@
       "css": "accent-color:var(--color-indigo-950);"
     },
     {
+      "class": "accent-color:indigo-000",
+      "css": "accent-color:var(--color-indigo-000);"
+    },
+    {
       "class": "accent-color:blue-100",
       "css": "accent-color:var(--color-blue-100);"
     },
@@ -1579,6 +1647,10 @@
     {
       "class": "accent-color:blue-950",
       "css": "accent-color:var(--color-blue-950);"
+    },
+    {
+      "class": "accent-color:blue-000",
+      "css": "accent-color:var(--color-blue-000);"
     },
     {
       "class": "accent-color:cyan-100",
@@ -1629,6 +1701,10 @@
       "css": "accent-color:var(--color-cyan-950);"
     },
     {
+      "class": "accent-color:cyan-000",
+      "css": "accent-color:var(--color-cyan-000);"
+    },
+    {
       "class": "accent-color:teal-100",
       "css": "accent-color:var(--color-teal-100);"
     },
@@ -1675,6 +1751,10 @@
     {
       "class": "accent-color:teal-950",
       "css": "accent-color:var(--color-teal-950);"
+    },
+    {
+      "class": "accent-color:teal-000",
+      "css": "accent-color:var(--color-teal-000);"
     },
     {
       "class": "accent-color:jade-100",
@@ -1725,6 +1805,10 @@
       "css": "accent-color:var(--color-jade-950);"
     },
     {
+      "class": "accent-color:jade-000",
+      "css": "accent-color:var(--color-jade-000);"
+    },
+    {
       "class": "accent-color:green-100",
       "css": "accent-color:var(--color-green-100);"
     },
@@ -1771,6 +1855,10 @@
     {
       "class": "accent-color:green-950",
       "css": "accent-color:var(--color-green-950);"
+    },
+    {
+      "class": "accent-color:green-000",
+      "css": "accent-color:var(--color-green-000);"
     },
     {
       "class": "accent-color:grass-100",
@@ -1821,6 +1909,10 @@
       "css": "accent-color:var(--color-grass-950);"
     },
     {
+      "class": "accent-color:grass-000",
+      "css": "accent-color:var(--color-grass-000);"
+    },
+    {
       "class": "accent-color:brown-100",
       "css": "accent-color:var(--color-brown-100);"
     },
@@ -1867,6 +1959,10 @@
     {
       "class": "accent-color:brown-950",
       "css": "accent-color:var(--color-brown-950);"
+    },
+    {
+      "class": "accent-color:brown-000",
+      "css": "accent-color:var(--color-brown-000);"
     },
     {
       "class": "accent-color:bronze-100",
@@ -1917,6 +2013,10 @@
       "css": "accent-color:var(--color-bronze-950);"
     },
     {
+      "class": "accent-color:bronze-000",
+      "css": "accent-color:var(--color-bronze-000);"
+    },
+    {
       "class": "accent-color:gold-100",
       "css": "accent-color:var(--color-gold-100);"
     },
@@ -1963,6 +2063,10 @@
     {
       "class": "accent-color:gold-950",
       "css": "accent-color:var(--color-gold-950);"
+    },
+    {
+      "class": "accent-color:gold-000",
+      "css": "accent-color:var(--color-gold-000);"
     },
     {
       "class": "accent-color:sky-100",
@@ -2013,6 +2117,10 @@
       "css": "accent-color:var(--color-sky-950);"
     },
     {
+      "class": "accent-color:sky-000",
+      "css": "accent-color:var(--color-sky-000);"
+    },
+    {
       "class": "accent-color:mint-100",
       "css": "accent-color:var(--color-mint-100);"
     },
@@ -2059,6 +2167,10 @@
     {
       "class": "accent-color:mint-950",
       "css": "accent-color:var(--color-mint-950);"
+    },
+    {
+      "class": "accent-color:mint-000",
+      "css": "accent-color:var(--color-mint-000);"
     },
     {
       "class": "accent-color:lime-100",
@@ -2109,6 +2221,10 @@
       "css": "accent-color:var(--color-lime-950);"
     },
     {
+      "class": "accent-color:lime-000",
+      "css": "accent-color:var(--color-lime-000);"
+    },
+    {
       "class": "accent-color:yellow-100",
       "css": "accent-color:var(--color-yellow-100);"
     },
@@ -2155,6 +2271,10 @@
     {
       "class": "accent-color:yellow-950",
       "css": "accent-color:var(--color-yellow-950);"
+    },
+    {
+      "class": "accent-color:yellow-000",
+      "css": "accent-color:var(--color-yellow-000);"
     },
     {
       "class": "accent-color:amber-100",
@@ -2205,6 +2325,10 @@
       "css": "accent-color:var(--color-amber-950);"
     },
     {
+      "class": "accent-color:amber-000",
+      "css": "accent-color:var(--color-amber-000);"
+    },
+    {
       "class": "accent-color:orange-100",
       "css": "accent-color:var(--color-orange-100);"
     },
@@ -2251,6 +2375,10 @@
     {
       "class": "accent-color:orange-950",
       "css": "accent-color:var(--color-orange-950);"
+    },
+    {
+      "class": "accent-color:orange-000",
+      "css": "accent-color:var(--color-orange-000);"
     },
     {
       "class": "accent-color:primary-100",
@@ -2301,6 +2429,10 @@
       "css": "accent-color:var(--color-primary-950);"
     },
     {
+      "class": "accent-color:primary-000",
+      "css": "accent-color:var(--color-primary-000);"
+    },
+    {
       "class": "accent-color:neutral-100",
       "css": "accent-color:var(--color-neutral-100);"
     },
@@ -2347,6 +2479,10 @@
     {
       "class": "accent-color:neutral-950",
       "css": "accent-color:var(--color-neutral-950);"
+    },
+    {
+      "class": "accent-color:neutral-000",
+      "css": "accent-color:var(--color-neutral-000);"
     },
     {
       "class": "accent-color:focused-100",
@@ -2397,6 +2533,10 @@
       "css": "accent-color:var(--color-focused-950);"
     },
     {
+      "class": "accent-color:focused-000",
+      "css": "accent-color:var(--color-focused-000);"
+    },
+    {
       "class": "accent-color:success-100",
       "css": "accent-color:var(--color-success-100);"
     },
@@ -2443,6 +2583,10 @@
     {
       "class": "accent-color:success-950",
       "css": "accent-color:var(--color-success-950);"
+    },
+    {
+      "class": "accent-color:success-000",
+      "css": "accent-color:var(--color-success-000);"
     },
     {
       "class": "accent-color:warning-100",
@@ -2493,6 +2637,10 @@
       "css": "accent-color:var(--color-warning-950);"
     },
     {
+      "class": "accent-color:warning-000",
+      "css": "accent-color:var(--color-warning-000);"
+    },
+    {
       "class": "accent-color:failure-100",
       "css": "accent-color:var(--color-failure-100);"
     },
@@ -2541,6 +2689,10 @@
       "css": "accent-color:var(--color-failure-950);"
     },
     {
+      "class": "accent-color:failure-000",
+      "css": "accent-color:var(--color-failure-000);"
+    },
+    {
       "class": "accent-color:general-100",
       "css": "accent-color:var(--color-general-100);"
     },
@@ -2587,6 +2739,10 @@
     {
       "class": "accent-color:general-950",
       "css": "accent-color:var(--color-general-950);"
+    },
+    {
+      "class": "accent-color:general-000",
+      "css": "accent-color:var(--color-general-000);"
     },
     {
       "class": "accent-color:transparent",
@@ -2695,6 +2851,10 @@
       "css": "caret-color:var(--color-ink-950);"
     },
     {
+      "class": "caret-color:ink-000",
+      "css": "caret-color:var(--color-ink-000);"
+    },
+    {
       "class": "caret-color:gray-100",
       "css": "caret-color:var(--color-gray-100);"
     },
@@ -2741,6 +2901,10 @@
     {
       "class": "caret-color:gray-950",
       "css": "caret-color:var(--color-gray-950);"
+    },
+    {
+      "class": "caret-color:gray-000",
+      "css": "caret-color:var(--color-gray-000);"
     },
     {
       "class": "caret-color:mauve-100",
@@ -2791,6 +2955,10 @@
       "css": "caret-color:var(--color-mauve-950);"
     },
     {
+      "class": "caret-color:mauve-000",
+      "css": "caret-color:var(--color-mauve-000);"
+    },
+    {
       "class": "caret-color:slate-100",
       "css": "caret-color:var(--color-slate-100);"
     },
@@ -2837,6 +3005,10 @@
     {
       "class": "caret-color:slate-950",
       "css": "caret-color:var(--color-slate-950);"
+    },
+    {
+      "class": "caret-color:slate-000",
+      "css": "caret-color:var(--color-slate-000);"
     },
     {
       "class": "caret-color:sage-100",
@@ -2887,6 +3059,10 @@
       "css": "caret-color:var(--color-sage-950);"
     },
     {
+      "class": "caret-color:sage-000",
+      "css": "caret-color:var(--color-sage-000);"
+    },
+    {
       "class": "caret-color:olive-100",
       "css": "caret-color:var(--color-olive-100);"
     },
@@ -2933,6 +3109,10 @@
     {
       "class": "caret-color:olive-950",
       "css": "caret-color:var(--color-olive-950);"
+    },
+    {
+      "class": "caret-color:olive-000",
+      "css": "caret-color:var(--color-olive-000);"
     },
     {
       "class": "caret-color:sand-100",
@@ -2983,6 +3163,10 @@
       "css": "caret-color:var(--color-sand-950);"
     },
     {
+      "class": "caret-color:sand-000",
+      "css": "caret-color:var(--color-sand-000);"
+    },
+    {
       "class": "caret-color:tomato-100",
       "css": "caret-color:var(--color-tomato-100);"
     },
@@ -3029,6 +3213,10 @@
     {
       "class": "caret-color:tomato-950",
       "css": "caret-color:var(--color-tomato-950);"
+    },
+    {
+      "class": "caret-color:tomato-000",
+      "css": "caret-color:var(--color-tomato-000);"
     },
     {
       "class": "caret-color:red-100",
@@ -3079,6 +3267,10 @@
       "css": "caret-color:var(--color-red-950);"
     },
     {
+      "class": "caret-color:red-000",
+      "css": "caret-color:var(--color-red-000);"
+    },
+    {
       "class": "caret-color:ruby-100",
       "css": "caret-color:var(--color-ruby-100);"
     },
@@ -3125,6 +3317,10 @@
     {
       "class": "caret-color:ruby-950",
       "css": "caret-color:var(--color-ruby-950);"
+    },
+    {
+      "class": "caret-color:ruby-000",
+      "css": "caret-color:var(--color-ruby-000);"
     },
     {
       "class": "caret-color:crimson-100",
@@ -3175,6 +3371,10 @@
       "css": "caret-color:var(--color-crimson-950);"
     },
     {
+      "class": "caret-color:crimson-000",
+      "css": "caret-color:var(--color-crimson-000);"
+    },
+    {
       "class": "caret-color:pink-100",
       "css": "caret-color:var(--color-pink-100);"
     },
@@ -3221,6 +3421,10 @@
     {
       "class": "caret-color:pink-950",
       "css": "caret-color:var(--color-pink-950);"
+    },
+    {
+      "class": "caret-color:pink-000",
+      "css": "caret-color:var(--color-pink-000);"
     },
     {
       "class": "caret-color:plum-100",
@@ -3271,6 +3475,10 @@
       "css": "caret-color:var(--color-plum-950);"
     },
     {
+      "class": "caret-color:plum-000",
+      "css": "caret-color:var(--color-plum-000);"
+    },
+    {
       "class": "caret-color:purple-100",
       "css": "caret-color:var(--color-purple-100);"
     },
@@ -3317,6 +3525,10 @@
     {
       "class": "caret-color:purple-950",
       "css": "caret-color:var(--color-purple-950);"
+    },
+    {
+      "class": "caret-color:purple-000",
+      "css": "caret-color:var(--color-purple-000);"
     },
     {
       "class": "caret-color:violet-100",
@@ -3367,6 +3579,10 @@
       "css": "caret-color:var(--color-violet-950);"
     },
     {
+      "class": "caret-color:violet-000",
+      "css": "caret-color:var(--color-violet-000);"
+    },
+    {
       "class": "caret-color:iris-100",
       "css": "caret-color:var(--color-iris-100);"
     },
@@ -3413,6 +3629,10 @@
     {
       "class": "caret-color:iris-950",
       "css": "caret-color:var(--color-iris-950);"
+    },
+    {
+      "class": "caret-color:iris-000",
+      "css": "caret-color:var(--color-iris-000);"
     },
     {
       "class": "caret-color:indigo-100",
@@ -3463,6 +3683,10 @@
       "css": "caret-color:var(--color-indigo-950);"
     },
     {
+      "class": "caret-color:indigo-000",
+      "css": "caret-color:var(--color-indigo-000);"
+    },
+    {
       "class": "caret-color:blue-100",
       "css": "caret-color:var(--color-blue-100);"
     },
@@ -3509,6 +3733,10 @@
     {
       "class": "caret-color:blue-950",
       "css": "caret-color:var(--color-blue-950);"
+    },
+    {
+      "class": "caret-color:blue-000",
+      "css": "caret-color:var(--color-blue-000);"
     },
     {
       "class": "caret-color:cyan-100",
@@ -3559,6 +3787,10 @@
       "css": "caret-color:var(--color-cyan-950);"
     },
     {
+      "class": "caret-color:cyan-000",
+      "css": "caret-color:var(--color-cyan-000);"
+    },
+    {
       "class": "caret-color:teal-100",
       "css": "caret-color:var(--color-teal-100);"
     },
@@ -3605,6 +3837,10 @@
     {
       "class": "caret-color:teal-950",
       "css": "caret-color:var(--color-teal-950);"
+    },
+    {
+      "class": "caret-color:teal-000",
+      "css": "caret-color:var(--color-teal-000);"
     },
     {
       "class": "caret-color:jade-100",
@@ -3655,6 +3891,10 @@
       "css": "caret-color:var(--color-jade-950);"
     },
     {
+      "class": "caret-color:jade-000",
+      "css": "caret-color:var(--color-jade-000);"
+    },
+    {
       "class": "caret-color:green-100",
       "css": "caret-color:var(--color-green-100);"
     },
@@ -3701,6 +3941,10 @@
     {
       "class": "caret-color:green-950",
       "css": "caret-color:var(--color-green-950);"
+    },
+    {
+      "class": "caret-color:green-000",
+      "css": "caret-color:var(--color-green-000);"
     },
     {
       "class": "caret-color:grass-100",
@@ -3751,6 +3995,10 @@
       "css": "caret-color:var(--color-grass-950);"
     },
     {
+      "class": "caret-color:grass-000",
+      "css": "caret-color:var(--color-grass-000);"
+    },
+    {
       "class": "caret-color:brown-100",
       "css": "caret-color:var(--color-brown-100);"
     },
@@ -3797,6 +4045,10 @@
     {
       "class": "caret-color:brown-950",
       "css": "caret-color:var(--color-brown-950);"
+    },
+    {
+      "class": "caret-color:brown-000",
+      "css": "caret-color:var(--color-brown-000);"
     },
     {
       "class": "caret-color:bronze-100",
@@ -3847,6 +4099,10 @@
       "css": "caret-color:var(--color-bronze-950);"
     },
     {
+      "class": "caret-color:bronze-000",
+      "css": "caret-color:var(--color-bronze-000);"
+    },
+    {
       "class": "caret-color:gold-100",
       "css": "caret-color:var(--color-gold-100);"
     },
@@ -3893,6 +4149,10 @@
     {
       "class": "caret-color:gold-950",
       "css": "caret-color:var(--color-gold-950);"
+    },
+    {
+      "class": "caret-color:gold-000",
+      "css": "caret-color:var(--color-gold-000);"
     },
     {
       "class": "caret-color:sky-100",
@@ -3943,6 +4203,10 @@
       "css": "caret-color:var(--color-sky-950);"
     },
     {
+      "class": "caret-color:sky-000",
+      "css": "caret-color:var(--color-sky-000);"
+    },
+    {
       "class": "caret-color:mint-100",
       "css": "caret-color:var(--color-mint-100);"
     },
@@ -3989,6 +4253,10 @@
     {
       "class": "caret-color:mint-950",
       "css": "caret-color:var(--color-mint-950);"
+    },
+    {
+      "class": "caret-color:mint-000",
+      "css": "caret-color:var(--color-mint-000);"
     },
     {
       "class": "caret-color:lime-100",
@@ -4039,6 +4307,10 @@
       "css": "caret-color:var(--color-lime-950);"
     },
     {
+      "class": "caret-color:lime-000",
+      "css": "caret-color:var(--color-lime-000);"
+    },
+    {
       "class": "caret-color:yellow-100",
       "css": "caret-color:var(--color-yellow-100);"
     },
@@ -4085,6 +4357,10 @@
     {
       "class": "caret-color:yellow-950",
       "css": "caret-color:var(--color-yellow-950);"
+    },
+    {
+      "class": "caret-color:yellow-000",
+      "css": "caret-color:var(--color-yellow-000);"
     },
     {
       "class": "caret-color:amber-100",
@@ -4135,6 +4411,10 @@
       "css": "caret-color:var(--color-amber-950);"
     },
     {
+      "class": "caret-color:amber-000",
+      "css": "caret-color:var(--color-amber-000);"
+    },
+    {
       "class": "caret-color:orange-100",
       "css": "caret-color:var(--color-orange-100);"
     },
@@ -4181,6 +4461,10 @@
     {
       "class": "caret-color:orange-950",
       "css": "caret-color:var(--color-orange-950);"
+    },
+    {
+      "class": "caret-color:orange-000",
+      "css": "caret-color:var(--color-orange-000);"
     },
     {
       "class": "caret-color:primary-100",
@@ -4231,6 +4515,10 @@
       "css": "caret-color:var(--color-primary-950);"
     },
     {
+      "class": "caret-color:primary-000",
+      "css": "caret-color:var(--color-primary-000);"
+    },
+    {
       "class": "caret-color:neutral-100",
       "css": "caret-color:var(--color-neutral-100);"
     },
@@ -4277,6 +4565,10 @@
     {
       "class": "caret-color:neutral-950",
       "css": "caret-color:var(--color-neutral-950);"
+    },
+    {
+      "class": "caret-color:neutral-000",
+      "css": "caret-color:var(--color-neutral-000);"
     },
     {
       "class": "caret-color:focused-100",
@@ -4327,6 +4619,10 @@
       "css": "caret-color:var(--color-focused-950);"
     },
     {
+      "class": "caret-color:focused-000",
+      "css": "caret-color:var(--color-focused-000);"
+    },
+    {
       "class": "caret-color:success-100",
       "css": "caret-color:var(--color-success-100);"
     },
@@ -4373,6 +4669,10 @@
     {
       "class": "caret-color:success-950",
       "css": "caret-color:var(--color-success-950);"
+    },
+    {
+      "class": "caret-color:success-000",
+      "css": "caret-color:var(--color-success-000);"
     },
     {
       "class": "caret-color:warning-100",
@@ -4423,6 +4723,10 @@
       "css": "caret-color:var(--color-warning-950);"
     },
     {
+      "class": "caret-color:warning-000",
+      "css": "caret-color:var(--color-warning-000);"
+    },
+    {
       "class": "caret-color:failure-100",
       "css": "caret-color:var(--color-failure-100);"
     },
@@ -4471,6 +4775,10 @@
       "css": "caret-color:var(--color-failure-950);"
     },
     {
+      "class": "caret-color:failure-000",
+      "css": "caret-color:var(--color-failure-000);"
+    },
+    {
       "class": "caret-color:general-100",
       "css": "caret-color:var(--color-general-100);"
     },
@@ -4517,6 +4825,10 @@
     {
       "class": "caret-color:general-950",
       "css": "caret-color:var(--color-general-950);"
+    },
+    {
+      "class": "caret-color:general-000",
+      "css": "caret-color:var(--color-general-000);"
     },
     {
       "class": "caret-color:transparent",

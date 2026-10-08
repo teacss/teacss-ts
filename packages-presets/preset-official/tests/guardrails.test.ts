@@ -1273,7 +1273,7 @@ describe("catalogue correctness", () => {
     expect(story.includes("bg-color:Canvas@[&::-webkit-progress-bar]@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:CanvasText@[&::-webkit-progress-value]@forced-colors")).toEqual(true);
     expect(story.includes("bg-color:CanvasText@[&::-moz-progress-bar]@forced-colors")).toEqual(true);
-    expect(story.includes("progress-indicator--indeterminate bg-color:primary-900 bg-color:CanvasText@forced-colors")).toEqual(true);
+    expect(story.includes("progress-indicator--indeterminate bg-color:primary-800 bg-color:CanvasText@forced-colors")).toEqual(true);
   });
 
   test("status examples pair coloured marks with visible state text", () => {

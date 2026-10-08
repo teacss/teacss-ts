@@ -56,7 +56,7 @@ const PALETTE_GROUPS: readonly PaletteGroup[] = [
     note: "Accent families for actions and emphasis; select one with @primary or another color role.",
     families: ["ink", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"],
     roles: PRIMARY_ROLES,
-    rolesNote: "Most 800/850 solids are designed for white text; amber, yellow, lime, mint and sky are designed for dark text on 800/850, as is ink in dark mode. 900/950 text is designed for 100/150 backgrounds.",
+    rolesNote: "Most 800/850 solids are designed for white text; amber, yellow, lime, mint and sky are designed for dark text on 800/850, as is ink in dark mode; each family's 000 step is that text color. 900/950 text is designed for 100/150 backgrounds.",
   },
 ];
 const FAMILIES = PALETTE_GROUPS.flatMap((group) => group.families);

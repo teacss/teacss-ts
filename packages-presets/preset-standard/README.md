@@ -110,12 +110,23 @@ Standard does not register those classes.
 
 ### Global role palettes and color scheme
 
-Standard has seven 12-step roles: primary → ink, neutral → gray, focused →
+Standard has seven roles: primary → ink, neutral → gray, focused →
 neutral, success → jade, warning → amber, failure → red, and general → blue.
-Use numbered roles directly, such as `bg-color:primary-800 text-color:primary-100`;
+Use numbered roles directly, such as `bg-color:primary-800 text-color:primary-000`;
 steps follow Radix's layout: `100`–`400` backgrounds, `500`–`700` borders,
-`800`/`850` solids, `900`/`950` text.
+`800`/`850` solids, `900`/`950` text. `000` is the text on `800`/`850`, Radix's
+contrast color: white for most families, dark for `sky mint lime yellow amber`,
+and flipping with `ink`. A family without `000` resolves `<family>-000` to white.
 Official adds structure without background/hover/foreground color aliases.
+
+Each use writes one step for both modes; when a pair misses contrast, the palette
+changes, not the class. Solids with `000` reach Radix's 3:1; body-size solid text
+that needs 4.5:1 uses `950` with `neutral-100`, and soft badges use `200` with
+`950`. Data-dense screens keep structure in `neutral` (page `150`, panels `100`
+without borders), the signal in `primary` (selected, hovered and current rows on
+`200`/`300`/`400`), state in the four state roles, and use alpha only for disabled
+text (`neutral-900/60`) and scrims. Charts write palette families directly, such
+as `fill-color:indigo-900`, never roles.
 
 `ink` is a complete 12-step physical palette in both modes: gray surfaces,
 near-black light-mode and near-white dark-mode 800/850 fills, and 900/950 text.
@@ -124,8 +135,8 @@ Absent role attributes use ink/gray defaults without candidate lists. Explicit
 html selections, including `ink`, still require the corresponding role list.
 
 `lime` uses Yiplex's brand lime in the standard step layout. Its `800` solid is
-`#BAC836` (`#C6D43B` in dark mode) and `850` its pressed state; these bright fills
-need dark text in both modes. `900/950` are olive and moss text.
+`#BAC836` (`#C6D43B` in dark mode) with `850` on hover; `lime-000` is the dark
+moss text for both modes. `900/950` are olive and moss text.
 
 The CSS entry registers the selectable built-in physical palettes:
 

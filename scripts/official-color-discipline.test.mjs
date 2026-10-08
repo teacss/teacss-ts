@@ -1,11 +1,21 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
+import { colors } from "../packages-presets/preset-standard/src/themes/colors.ts";
+import { COLOR_STEPS, ROLE_DEFAULTS } from "../packages-presets/preset-standard/src/themes/roles.ts";
 
-// Official specimens and the Storybook shell show TeaCSS's editorial default:
-// the primary role only marks (800–900 solids, 100 on them, 900 links), and
-// surfaces, borders and text stay neutral, whatever palette primary selects.
+// Official specimens and the Storybook shell follow the data-dense color
+// profile (docs/specs/data-dense-color-profile.md §2.1): components write
+// roles, never palette names, so changing a root role list restyles them.
+// Every role may use all thirteen steps (`000` plus the Radix twelve).
 const roots = ["stories/official", "packages-integrations/storybooks/src"];
-const tinted = /(?<![\w-])(?:[a-z-]+:|\$color-|--color-)primary-(?:150|200|300|400|500|600|700|950)(?![\d])/g;
+const families = Object.keys(colors)
+  .filter((name) => !Object.hasOwn(ROLE_DEFAULTS, name))
+  .join("|");
+
+// Syntax highlighting colors data (token kinds), like a chart; it is not interface color.
+const familyNameAllowed = new Set(["packages-integrations/storybooks/src/highlight.ts"]);
+
+const familyName = new RegExp(`(?<![\\w-])(?:[a-z-]+:|\\$color-|--color-)(?:${families})-(?:${COLOR_STEPS.join("|")})(?![\\d])`, "g");
 
 function sources() {
   const files = [];
@@ -18,26 +28,32 @@ function sources() {
   return files.sort();
 }
 
+function scan(pattern, skip = new Set()) {
+  const findings = [];
+  for (const file of sources()) {
+    if (skip.has(file)) continue;
+    readFileSync(file, "utf8")
+      .split("\n")
+      .forEach((line, index) => {
+        for (const match of line.matchAll(pattern)) findings.push(`${file}:${index + 1} ${match[0]}`);
+      });
+  }
+  return findings;
+}
+
 describe("Official color discipline", () => {
   it("scans the Official stories and the Storybook shell", () => {
     expect(sources().length > 100).toEqual(true);
   });
 
-  it("keeps primary to marks: no tinted surfaces, borders or text", () => {
-    const findings = [];
-    for (const file of sources()) {
-      readFileSync(file, "utf8")
-        .split("\n")
-        .forEach((line, index) => {
-          for (const match of line.matchAll(tinted)) findings.push(`${file}:${index + 1} ${match[0]}`);
-        });
-    }
-    expect(findings).toEqual([]);
+  it("writes roles instead of palette names", () => {
+    expect(scan(familyName, familyNameAllowed)).toEqual([]);
   });
 
-  it("rejects tinted primary steps in every token form", () => {
-    const sample = "bg-color:primary-200 text-color:primary-950@hover $bg-pattern-primary-color:$color-primary-700 var(--color-primary-150)";
-    expect([...sample.matchAll(tinted)].map((match) => match[0])).toEqual(["bg-color:primary-200", "text-color:primary-950", "$color-primary-700", "--color-primary-150"]);
-    expect([..."bg-color:primary-900 text-color:primary-100 bg-color:primary-850@hover".matchAll(tinted)]).toEqual([]);
+  it("rejects palette names in every token form and allows every role step", () => {
+    const sample = "bg-color:lime-800 text-color:lime-000 $color-blue-900 var(--color-red-200) border-color:jade-500/50";
+    expect([...sample.matchAll(familyName)].map((match) => match[0])).toEqual(["bg-color:lime-800", "text-color:lime-000", "$color-blue-900", "--color-red-200", "border-color:jade-500"]);
+    const allowed = COLOR_STEPS.map((step) => `bg-color:primary-${step} text-color:failure-${step} border-color:neutral-${step}`).join(" ");
+    expect([...allowed.matchAll(familyName)]).toEqual([]);
   });
 });

@@ -6,7 +6,7 @@ import learningRules from "../rules.generated/components-toggle.json";
 
 const TRACK = "border-color:neutral-900 bg-color:neutral-150";
 const KNOB = "text-color:neutral-950 bg-color:currentColor@::before";
-const ON = "bg-color:primary-900@checked border-color:transparent@checked text-color:primary-100@checked";
+const ON = "bg-color:primary-800@checked border-color:transparent@checked text-color:primary-000@checked";
 
 function AriaSwitch() {
   const [checked, setChecked] = useState(true);

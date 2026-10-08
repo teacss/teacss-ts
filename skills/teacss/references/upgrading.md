@@ -2,6 +2,11 @@
 
 Confirm publication; see [setup](setup.md).
 
+## From 0.7.1
+
+Text on `800`/`850`: `<role>-000`. Darker light 900 (yellow orange amber blue
+cyan), dark 850 (jade blue) and orange 800.
+
 ## From 0.7.0
 
 `icon:brands-*` → `icon:logo-*` (no alias); `lime` adopts Yiplex's brand lime.

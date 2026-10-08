@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../src/index";
@@ -23,21 +23,22 @@ assertRule("bg-color:primary", "");
 assertRule("bg-color:primary-13", "");
 assertRule("bg-color:gold", ".bg-color\\:gold{background-color:gold;}");
 
-test("Standard owns 84 role steps and an empty semantic namespace", () => {
+test("Standard owns 91 role steps and an empty semantic namespace", () => {
   expect(Object.keys(theme.colors)).toHaveLength(39);
   expect(theme.semanticColors).toEqual({});
-  for (const role of COLOR_ROLES) for (const step of COLOR_STEPS) expect((theme.colors as Record<string, Record<string, string>>)[role][step]).toBe(`var(--color-${ROLE_DEFAULTS[role]}-${step})`);
+  for (const role of COLOR_ROLES) for (const step of COLOR_STEPS) expect((theme.colors as Record<string, Record<string, string>>)[role][step]).toBe(step === "000" ? `var(--color-${ROLE_DEFAULTS[role]}-000, white)` : `var(--color-${ROLE_DEFAULTS[role]}-${step})`);
 });
 
-test("default role palettes expose all 12 ink, gray and inherited focus steps in both modes", async () => {
+test("default role palettes expose all 13 ink, gray and inherited focus steps in both modes", async () => {
   const generator = await createGenerator({ presets: [presetStandard({ preflight: true })] });
   const { css } = await generator.generate("");
   const base = css.match(/:where\(html\)\{([^}]*)\}/)?.[1];
   const dark = css.match(/:where\(html\[data-css-appearance="dark"\]\)\{([^}]*)\}/)?.[1];
   for (const step of COLOR_STEPS) {
-    expect(base).toContain(`--color-primary-${step}:var(--color-ink-${step})`);
-    expect(base).toContain(`--color-neutral-${step}:var(--color-gray-${step})`);
-    expect(base).toContain(`--color-focused-${step}:var(--color-neutral-${step})`);
+    const fallback = step === "000" ? ", white" : "";
+    expect(base).toContain(`--color-primary-${step}:var(--color-ink-${step}${fallback})`);
+    expect(base).toContain(`--color-neutral-${step}:var(--color-gray-${step}${fallback})`);
+    expect(base).toContain(`--color-focused-${step}:var(--color-neutral-${step}${fallback})`);
     expect(base).toContain(`--color-ink-${step}:${theme.colors.ink[step]}`);
     expect(dark).toContain(`--color-ink-${step}:${theme.modes.dark.colors.ink[step]}`);
   }
@@ -134,4 +135,52 @@ test("CSS list replacement retains independent prepared snapshots and failed upd
   expect((await gen.generate("bg-color:primary-150")).css).toContain("--color-primary-150:var(--color-blue-150)");
   await gen.setConfig(await roleConfig(""));
   expect((await gen.generate("bg-color:primary-150")).css).not.toContain("--color-primary-150:var(--color-blue-150)");
+});
+
+describe("000: text on solids (Radix contrast color)", () => {
+  test("every built-in family declares 000; bright families use dark text in both modes, ink flips", () => {
+    const families = Object.keys(theme.colors).filter((name) => !Object.hasOwn(ROLE_DEFAULTS, name));
+    expect(families).toHaveLength(32);
+    for (const name of families) expect((theme.colors as Record<string, Record<string, string>>)[name]["000"]).toBeString();
+    for (const name of ["sky", "mint", "lime", "yellow", "amber"] as const) {
+      expect(theme.colors[name]["000"]).toBe(theme.colors[name]["950"]);
+      expect((theme.modes.dark.colors as Record<string, Record<string, string>>)[name]["000"]).toBeUndefined();
+    }
+    for (const name of ["red", "jade", "blue", "gray"] as const) expect(theme.colors[name]["000"]).toBe("oklch(100% 0 0)");
+    expect(theme.colors.ink["000"]).toBe("oklch(100% 0 0)");
+    expect(theme.modes.dark.colors.ink["000"]).toBe(theme.modes.dark.colors.ink["100"]);
+  });
+
+  test("family and role 000 resolve like any step, with opacity", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: false })] });
+    const { css } = await generator.generate("text-color:lime-000 text-color:primary-000 text-color:failure-000/50", { preflights: false });
+    expect(css).toContain("color:var(--color-lime-000)");
+    expect(css).toContain("color:var(--color-primary-000)");
+    expect(css).toContain("color-mix(in oklab, var(--color-failure-000) 50%, transparent)");
+  });
+
+  test("a family without 000 falls back to white; other missing steps still emit nothing", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: false })], theme: { colors: { brand: { "800": "#0f766e" } } } });
+    const { css } = await generator.generate("text-color:brand-000 text-color:brand-900", { preflights: false });
+    expect(css).toContain("color:var(--color-brand-000, white)");
+    expect(css).not.toContain("brand-900");
+  });
+
+  test("role candidates carry 000 with the white fallback", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: true })], theme: {} });
+    const entry = await resolveEntryConfig('@presets "standard"; @primary "lime,ink";', import.meta.dir);
+    const scoped = await createGenerator<Theme>({ ...entry.config, presets: [presetStandard({ preflight: true }) as never, ...(entry.config.presets ?? [])] });
+    const { css } = await scoped.generate("");
+    expect(css).toContain("--color-primary-000:var(--color-lime-000, white)");
+    expect(css).toContain(`--color-lime-000:${theme.colors.lime["000"]}`);
+    expect((await generator.generate("")).css).toContain("--color-primary-000:var(--color-ink-000, white)");
+  });
+
+  test("on-demand emits 000 only when referenced", async () => {
+    const generator = await createGenerator({ presets: [presetStandard({ preflight: "on-demand" })] });
+    expect((await generator.generate("bg-color:primary-800")).css).not.toContain("-000");
+    const { css } = await generator.generate("bg-color:primary-800 text-color:primary-000");
+    expect(css).toContain("--color-primary-000:var(--color-ink-000, white)");
+    expect(css).toContain(`--color-ink-000:${theme.colors.ink["000"]}`);
+  });
 });

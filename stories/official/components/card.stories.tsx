@@ -30,7 +30,7 @@ const rows = [
             <button className={`${ACTION} border-color:neutral-500`} type="button">
               Cancel
             </button>
-            <button className={`${ACTION} bg-color:primary-900 text-color:primary-100 border-color:transparent`} type="button">
+            <button className={`${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`} type="button">
               Save
             </button>
           </div>

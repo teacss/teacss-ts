@@ -65,7 +65,7 @@ export const button = recipe({
   ].join(" "),
   variants: {
     tone: {
-      primary: "bg-color:primary-800 bg-color:primary-850@hover text-color:primary-100",
+      primary: "bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000",
       subtle: "bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950",
       ghost: "bg-color:transparent bg-color:neutral-200@hover text-color:neutral-950",
       danger: "bg-color:failure-200 bg-color:failure-300@hover text-color:failure-950",

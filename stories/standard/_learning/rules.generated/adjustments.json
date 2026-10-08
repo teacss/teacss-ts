@@ -33,7 +33,7 @@
   "field-sizing:content": "/* layer: utilities */\n.field-sizing\\:content{field-sizing:content;}",
   "field-sizing:[content]": "/* layer: utilities */\n.field-sizing\\:\\[content\\]{field-sizing:content;}",
   "accent-color:auto": "/* layer: utilities */\n.accent-color\\:auto{accent-color:auto;}",
-  "accent-color:teal-800": "/* layer: utilities */\n.accent-color\\:teal-800{accent-color:var(--color-teal-800);}",
+  "accent-color:teal-850": "/* layer: utilities */\n.accent-color\\:teal-850{accent-color:var(--color-teal-850);}",
   "accent-color:red-500/50": "/* layer: utilities */\n.accent-color\\:red-500\\/50{accent-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);}",
   "caret-color:auto": "/* layer: utilities */\n.caret-color\\:auto{caret-color:auto;}",
   "caret-color:teal-850": "/* layer: utilities */\n.caret-color\\:teal-850{caret-color:var(--color-teal-850);}",

@@ -136,6 +136,19 @@ const companionStories = [
       { marker: "data-token=", count: 372 },
     ],
   },
+  {
+    storyPath: "stories/concepts/density/density.stories.tsx",
+    exportName: "Density",
+    displayName: "density",
+    profile: "reference",
+    requiresCoreExamples: false,
+    requiresTokenReference: false,
+    minimumMarkers: [
+      { marker: 'data-density-layer="panel"', count: 5 },
+      { marker: "data-density-row=", count: 4 },
+      { marker: "data-chart=", count: 1 },
+    ],
+  },
   { storyPath: "stories/concepts/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
   {
     storyPath: "stories/concepts/classes.stories.tsx",

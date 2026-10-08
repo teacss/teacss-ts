@@ -13,6 +13,7 @@ export const conceptReadingOrder = [
   { id: "concepts-introduce--introduce-story", title: "introduce" },
   { id: "concepts-syntax--syntax", title: "syntax" },
   { id: "concepts-palette--palette", title: "palette" },
+  { id: "concepts-density--density", title: "density" },
   { id: "concepts-coverage--coverage", title: "coverage" },
   { id: "concepts-installation--installation", title: "installation" },
   { id: "concepts-editors--editors", title: "editors" },

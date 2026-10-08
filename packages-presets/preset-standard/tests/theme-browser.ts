@@ -3,8 +3,8 @@ import { createGenerator } from "@teacss/core";
 import { transform } from "lightningcss";
 import { resolveEntryConfig } from "../../../packages-engine/config/src/resolveEntryConfig";
 import { presetStandard, type Theme } from "../src";
-import { COLOR_STEPS } from "../src/role-palettes";
-import { contrastPage } from "./theme-browser-contrast";
+import { SCALE_STEPS } from "../src/themes/roles";
+import { contrastPage, denseContrastPage } from "./theme-browser-contrast";
 import { defaultScalePages } from "./theme-browser-defaults";
 import { literalNamePages } from "./theme-browser-names";
 import { focusedDefaultPages, rolePalettePages } from "./theme-browser-roles";
@@ -145,7 +145,7 @@ function checkBrowser(aliases: boolean, variables: boolean) {
   return report;
 }
 
-const palette = (value: string) => Object.fromEntries(COLOR_STEPS.map((step) => [step, value]));
+const palette = (value: string) => Object.fromEntries(SCALE_STEPS.map((step) => [step, value]));
 const theme: Theme = {
   colors: { primary: palette("black"), blue: palette("blue"), green: palette("green"), red: palette("black") },
   semanticColors: { primary: "var(--color-primary-900)", only: "var(--color-primary-150)" },
@@ -156,6 +156,7 @@ const theme: Theme = {
 const entry = await resolveEntryConfig('@presets "standard"; @primary "blue,green,red";', import.meta.dir);
 const pages = await literalNamePages();
 pages.set("/contrast", await contrastPage());
+pages.set("/contrast-dense", await denseContrastPage());
 for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages()), ...(await focusedDefaultPages()), ...(await scalingPages())]) pages.set(path, html);
 for (const [path, preflight, aliases, minify] of [
   ["/", true, true, false],

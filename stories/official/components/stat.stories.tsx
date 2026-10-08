@@ -63,7 +63,7 @@ const rows = [
             <dd className="stat-value m:0">$89,400</dd>
             <dd className="stat-actions m:0">
               <button
-                className="btn p-x:2@!sm bg-color:primary-900 text-color:primary-100 border-color:transparent"
+                className="btn p-x:2@!sm bg-color:primary-800 text-color:primary-000 border-color:transparent"
                 onFocus={specimenHandler((event: FocusEvent<HTMLButtonElement>) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" }), '(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })')}
                 type="button"
               >

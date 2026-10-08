@@ -6,7 +6,7 @@ Enable Standard for the seven role palettes, scales and preflight. Official adds
 no theme tokens. Components use numbered role colors directly:
 
 ```html
-<button class="btn bg-color:primary-900 text-color:primary-100 bg-color:primary-850@hover focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
+<button class="btn bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
   Save changes
 </button>
 ```
@@ -20,9 +20,10 @@ palettes centrally with `@primary "red,blue";`, then select with
 
 Use 100/150 for page/subtle surfaces, 200/300/400 for normal/hover/active UI
 surfaces, 500/600/700 for borders, 800/850 for solid fills, and 900/950 for text.
-Do not add background, hover or component color aliases. Prefer 200 with 950
-text; check 800/850 foreground contrast for each selected palette and mode.
-Existing high-contrast inverted specimens use 900/100 directly.
+Text on 800/850 solids is `000`, each family's Radix contrast color, so one
+class works for every palette and mode. Do not add background, hover or component
+color aliases. Prefer 200 with 950 text; where body-size solid text needs 4.5:1,
+use 950 with `neutral-100`.
 Default `ink` makes 800/850 fills near-black in light mode and near-white in
 dark mode; 200 remains a subtle surface. Changing the palette does not change
 which step a component uses. Default neutral surfaces and text come from `gray`.

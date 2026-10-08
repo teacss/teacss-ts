@@ -6,7 +6,7 @@ import learningRules from "../rules.generated/components-hero.json";
 /** Hero siblings share one grid cell; content remains in normal flow. */
 const BAND = "border-width:1 border-color:neutral-500 rd:6x overflow:hidden bg-color:neutral-150 text-color:neutral-950";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-x:2@!sm";
-const CTA = `${ACTION} bg-color:primary-900 text-color:primary-100 border-color:transparent`;
+const CTA = `${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`;
 
 const rows = [
   specimenRow("hero · hero-content", [

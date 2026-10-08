@@ -112,13 +112,10 @@ Radix layout, shared by every role:
 | `500`–`700` | subtle / interactive / strong, hovered border |
 | `800`, `850` | solid: primary button / hovered solid |
 | `900`, `950` | low-contrast text: link, caption / high-contrast |
+| `000` | text on `800`/`850` |
 
-Most `800`/`850` take white text; amber/yellow/lime/mint/sky (ink in dark) take
-dark text. `900`/`950` suit `100`/`150` backgrounds.
-
-### Dark mode
-
-Modes change values, not steps; do not invert steps or add dark color classes.
+`800`+`000` is 3:1; `950`+`neutral-100` 4.5:1; soft badge `200`+`950`. One step
+serves both modes. Charts use families, not roles.
 
 ### Choosing a family
 
@@ -131,8 +128,7 @@ accents   ink tomato red ruby crimson pink plum purple violet iris indigo blue
           amber orange
 ```
 
-`ink` (pure gray, near-black solids) is the default `primary`. Gray is pure;
-mauve/slate/sage/olive/sand lean purple/blue/green/lime/yellow.
+Gray is pure; mauve/slate/sage/olive/sand: purple/blue/green/lime/yellow.
 `lime` is Yiplex's brand lime: `800` is #BAC836.
 
 ### Customization and accepted values
@@ -255,7 +251,7 @@ These valid tokens can differ from familiar conventions:
   `line-height:4x`, or `line-height:1.5rem`.
 - `@sm` starts at `768px`; `@md` starts at `1024px`. Use `@min-[768px]` when
   translating an exact viewport threshold.
-- Color steps are `100 150 200 300 400 500 600 700 800 850 900 950`;
+- Color steps are `000 100 150 200 300 400 500 600 700 800 850 900 950`;
   `gray-50`, `red-250`, and other steps do not match.
 - `w:full`, `rd:full`, and `transition:full` do not match; replace them
   with `w:100%`, `rd:100%`, or

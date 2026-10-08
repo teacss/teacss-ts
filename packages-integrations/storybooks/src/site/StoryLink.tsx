@@ -3,7 +3,7 @@ import { type SiteGlobals, useSiteContext } from "./context";
 
 const supportedGlobals = {
   theme: ["light", "dark"],
-  primary: ["ink", "gray", "gold", "red", "blue"],
+  primary: ["ink", "lime", "gray", "gold", "red", "blue"],
   neutral: ["gray", "sage", "slate"],
 };
 

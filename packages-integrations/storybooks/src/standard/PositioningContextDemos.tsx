@@ -3,7 +3,7 @@ import { demoCompactFrameClassName, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
 import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 
-const boxClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px]";
+const boxClassName = "bg-color:primary-800 text-color:primary-000 p-y:[6px] p-x:[10px]";
 const samplesClassName = "d:flex flex-wrap:wrap gap:[10px] ali:start";
 const sampleLabelClassName = "m:0 font-size:[12px] text-color:[color-mix(in_oklab,currentColor_58%,transparent)] overflow-wrap:anywhere";
 const surfaceClassName = `${demoCompactFrameClassName} box-sizing:border-box overflow:auto overscroll-behavior:contain scrollbar-width:thin`;
@@ -620,8 +620,8 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
           <ZIndexStackSample
             layers={[
               { className: "z-index:1", label: "z-index:1", positionClassName: "i-t:[64px] i-l:[88px]", toneClassName: "bg-color:neutral-900!" },
-              { className: "z-index:10", label: "z-index:10", positionClassName: "i-t:[82px] i-l:[146px]", toneClassName: "bg-color:primary-900!" },
-              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:primary-900!" },
+              { className: "z-index:10", label: "z-index:10", positionClassName: "i-t:[82px] i-l:[146px]", toneClassName: "bg-color:primary-800!" },
+              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:primary-800!" },
             ]}
           />
         ),
@@ -638,7 +638,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
           <ZIndexStackSample
             layers={[
               { className: "z-index:-1", label: "z-index:-1", positionClassName: "i-t:[76px] i-l:[92px]", toneClassName: "bg-color:neutral-900!" },
-              { className: "z-index:auto", label: "z-index:auto", positionClassName: "i-t:[96px] i-l:[150px]", toneClassName: "bg-color:primary-900!" },
+              { className: "z-index:auto", label: "z-index:auto", positionClassName: "i-t:[96px] i-l:[150px]", toneClassName: "bg-color:primary-800!" },
             ]}
           />
         ),
@@ -657,7 +657,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
             layers={[
               { className: "z-index:5", label: "z-index:5", positionClassName: "i-t:[70px] i-l:[92px]", toneClassName: "bg-color:neutral-900!" },
               { className: "z-index:[5]", label: "z-index:[5]", positionClassName: "i-t:[88px] i-l:[150px]", toneClassName: "bg-color:neutral-900!" },
-              { className: "z-index:$layer", label: "z-index:$layer", positionClassName: "i-t:[106px] i-l:[208px]", toneClassName: "bg-color:primary-900!" },
+              { className: "z-index:$layer", label: "z-index:$layer", positionClassName: "i-t:[106px] i-l:[208px]", toneClassName: "bg-color:primary-800!" },
             ]}
           />
         ),

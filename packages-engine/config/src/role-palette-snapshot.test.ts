@@ -48,6 +48,9 @@ test("candidates use built-in identity and validate effective preflight referenc
   await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-red-900": "var(--intermediate)", "--intermediate": "var(--unknown,var(--color-primary-900))" } } })).rejects.toThrow("references role variable");
   await expect(createGenerator({ ...config, theme: { defaultMode: "dark", modes: { dark: { colors: { red: { 900: "var(--color-primary-900)" } } } } } })).resolves.toBeDefined();
   await expect(createGenerator({ ...config, theme: { preflightBase: { "--color-red-900": "" } } })).rejects.toThrow("all 12");
+  // `000` is optional, but a declared one may not cycle back through its role.
+  await expect(createGenerator({ ...config, theme: { colors: { red: { "000": "var(--color-primary-000)" } } } })).rejects.toThrow("references role variable");
+  await expect(createGenerator({ ...config, theme: { modes: { dark: { colors: { red: { "000": "var(--color-primary-000)" } } } } } })).rejects.toThrow("references role variable");
 });
 
 test("ink and gray are independent selectable palettes and lists do not replace defaults", async () => {

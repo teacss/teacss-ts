@@ -1,7 +1,7 @@
 {
   "aspect-ratio:square": "/* layer: utilities */\n.aspect-ratio\\:square{aspect-ratio:1/1;}",
   "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
-  "bg-color:primary-900": "/* layer: utilities */\n.bg-color\\:primary-900{background-color:var(--color-primary-900);}",
+  "bg-color:primary-800": "/* layer: utilities */\n.bg-color\\:primary-800{background-color:var(--color-primary-800);}",
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
   "border-color:transparent": "/* layer: utilities */\n.border-color\\:transparent{border-color:transparent;}",
   "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
@@ -29,7 +29,7 @@
   "scroll-x": "/* layer: shortcuts */\n.scroll-x{min-width:calc(var(--spacing) * 0);overflow-x:auto;overscroll-behavior-x:contain;}",
   "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-100": "/* layer: utilities */\n.text-color\\:primary-100{color:var(--color-primary-100);}",
+  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}",
   "w:100%": "/* layer: utilities */\n.w\\:100\\%{width:100%;}",
   "w:[18rem]": "/* layer: utilities */\n.w\\:\\[18rem\\]{width:18rem;}",
   "w:[22rem]": "/* layer: utilities */\n.w\\:\\[22rem\\]{width:22rem;}",

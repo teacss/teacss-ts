@@ -86,14 +86,15 @@ for geometry and overrides. Confirm 0.6.7 package availability before upgrading.
 
 Primary creates emphasis. Neutral builds the interface. Semantic colors communicate state.
 
-Standard provides seven 12-step roles: primary (ink), neutral (gray), focused
+Standard provides seven roles on Radix's 12-step layout: primary (ink), neutral (gray), focused
 (follows neutral), success (jade), warning (amber), failure (red), and general (blue). Declare selectable
 palettes with `@primary "red,blue";`, then select `data-css-primary="red"` on html.
 The built-in `ink` palette combines gray surfaces with near-black light-mode
 and near-white dark-mode emphasis; default roles need no candidate lists.
 `data-css-appearance="dark"` also belongs on html; descendants inherit global colors.
 Set `$scaling:0.5@sm` on html to halve default spacing at the configured `sm` breakpoint.
-Use numbered roles directly, such as `bg-color:primary-900 text-color:primary-100`.
+Use numbered roles directly, such as `bg-color:primary-800 text-color:primary-000`;
+`000` is the text on `800`/`850` solids for every palette and mode.
 See [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
 Standard includes a default element reset for headings, links, lists, media,
@@ -116,7 +117,7 @@ cn("p:2 d:flex", "p:4"); // "d:flex p:4"
 
 const badge = recipe({
   defaults: "d:inline-flex p:2",
-  variants: { tone: { accent: "bg-color:primary-900 text-color:primary-100" } },
+  variants: { tone: { accent: "bg-color:primary-800 text-color:primary-000" } },
 });
 ```
 

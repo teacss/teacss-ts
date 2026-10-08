@@ -1,11 +1,11 @@
 {
   "aspect-ratio:square": "/* layer: utilities */\n.aspect-ratio\\:square{aspect-ratio:1/1;}",
-  "bg-color:primary-900": "/* layer: utilities */\n.bg-color\\:primary-900{background-color:var(--color-primary-900);}",
+  "bg-color:primary-800": "/* layer: utilities */\n.bg-color\\:primary-800{background-color:var(--color-primary-800);}",
   "border-color:neutral-900": "/* layer: utilities */\n.border-color\\:neutral-900{border-color:var(--color-neutral-900);}",
   "border-color:transparent": "/* layer: utilities */\n.border-color\\:transparent{border-color:transparent;}",
   "btn": "/* layer: shortcuts */\n.btn{padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 1);}\n:where(.btn) :where(svg){width:calc(var(--spacing) * 4.5);height:calc(var(--spacing) * 4.5);}\n.btn{block-size:auto;min-block-size:calc(var(--spacing) * 9);display:inline-flex;}\n:where(.btn) svg{flex-shrink:0;}\n.btn{flex-shrink:0;justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);font-size:var(--font-size-3x);font-weight:var(--font-weight-5x);white-space:nowrap;line-height:var(--line-height-3x);text-decoration-line:none;border-width:1px;border-radius:var(--radius-4x);}\n.btn:disabled,\n.btn[aria-disabled=\"true\"]{opacity:64%;}\n.btn{cursor:pointer;}\n.btn:disabled,\n:where(.btn) svg{pointer-events:none;}\n@media (min-width: 768px){\n:where(.btn) :where(svg){width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);}\n.btn{min-block-size:calc(var(--spacing) * 8);font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n}",
   "p-x:0": "/* layer: utilities */\n.p-x\\:0{padding-left:0;padding-right:0;}",
   "press-scale": "/* layer: shortcuts */\n.press-scale:active{scale:96%;}\n.press-scale{transition-property:scale;transition-duration:150ms;transition-timing-function:ease-out;}\n@media (prefers-reduced-motion: reduce){\n.press-scale:active{scale:none;}\n.press-scale{transition:none;}\n}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-100": "/* layer: utilities */\n.text-color\\:primary-100{color:var(--color-primary-100);}"
+  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}"
 }

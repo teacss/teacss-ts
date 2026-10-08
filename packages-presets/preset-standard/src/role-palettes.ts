@@ -3,7 +3,7 @@ import { decodeCssIdentifier, getOwn } from "@teacss/rule-helpers";
 import { extractCssVariableReferences, rewriteInternalVariableName, rewriteInternalVariableReferences } from "./postprocessors/theme-variable-usage";
 import { themeVariables } from "./theme-variables";
 import { colors } from "./themes/colors";
-import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./themes/roles";
+import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS, roleStepValue, SCALE_STEPS } from "./themes/roles";
 import type { ColorRole, PresetStandardOptions, Theme } from "./types";
 
 export { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./themes/roles";
@@ -19,7 +19,7 @@ type CandidateConfig = Pick<ResolvedConfig<Theme>, "theme">;
 type Candidates = Readonly<Partial<Record<ColorRole, readonly string[]>>>;
 
 export function roleEntries(role: ColorRole, palette: string): [string, string][] {
-  return COLOR_STEPS.map((step) => [`--color-${role}-${step}`, `var(--color-${palette}-${step})`]);
+  return COLOR_STEPS.map((step) => [`--color-${role}-${step}`, roleStepValue(palette, step)]);
 }
 
 export function configuredRolePalettes(config: CandidateConfig): [ColorRole, string][] {
@@ -44,8 +44,10 @@ export function validateRolePalettes(config: CandidateConfig, options: PresetSta
     const prefix = options.variablePrefix ?? "T-";
     const values = Object.fromEntries(Object.entries(rawValues).map(([key, value]) => [decodeCssIdentifier(rewriteInternalVariableName(key, prefix)), rewriteInternalVariableReferences(String(value), prefix)]));
     for (const [role, palette] of candidates) {
-      const pending: string[] = COLOR_STEPS.map((step) => `--color-${palette}-${step}`);
+      const pending: string[] = SCALE_STEPS.map((step) => `--color-${palette}-${step}`);
       if (pending.some((key) => typeof values[key] !== "string" || !values[key].trim() || values[key] === "initial")) throw new TypeError(`@${role}: ${palette} must provide all 12 steps in ${modeName}`);
+      // `000` is optional (it falls back to white) but must not reference a role either.
+      if (typeof values[`--color-${palette}-000`] === "string") pending.push(`--color-${palette}-000`);
       const visited = new Set<string>();
       for (let index = 0; index < pending.length; index++) {
         const key = pending[index];

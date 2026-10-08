@@ -16,7 +16,7 @@ export interface ThemeAnimation {
 }
 
 export interface Theme {
-  /** Named color palette; each color is a 12-step `100...950` scale. */
+  /** Named color palette; each color is a 12-step `100...950` scale plus an optional `000` (text on `800`/`850`, defaulting to white). */
   colors?: ColorPalette;
   /** Application semantic colors. Presets supply an empty namespace. */
   semanticColors?: SemanticColors;

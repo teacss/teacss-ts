@@ -36,7 +36,7 @@ import "virtual:teacss.css";
 ```
 
 ```html
-<button class="p:4 bg-color:primary-800 text-color:primary-100 bg-color:primary-850@hover">
+<button class="p:4 bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover">
   Submit
 </button>
 ```
@@ -107,8 +107,8 @@ Standard scalar namespaces:
 --blur-<name>            --drop-shadow-<name>    --timing-<name>
 ```
 
-Palette steps: `100`, `150`, `200`, `300`, `400`, `500`, `600`, `700`, `800`,
-`850`, `900`, `950`. Other numeric steps and unknown namespaces do not register.
+Palette steps: `000` (optional, else white), `100`…`950` as in
+[Standard](standard.md#choosing-a-step). Other steps and namespaces do not register.
 Define application variables in native CSS or with
 [`$name:value`](properties/variable.md).
 
@@ -125,9 +125,10 @@ CSS lists are the only candidate-registration interface for the
 
 ```css
 @presets "standard,icons,official";
-@primary "ink,gray,red,blue";
+/* data-dense: lime signal, gray structure, four states */
+@primary "lime,ink";
 @neutral "gray,sage,slate";
-@focused "gray,blue";
+@focused "lime,gray";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";

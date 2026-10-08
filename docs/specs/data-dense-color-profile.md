@@ -32,8 +32,9 @@ Official 新增带颜色的结构名（Official 保持无色，见
 界面组件、故事、文档示例和 Skill 一律写 `<role>-<step>`：`primary-800`、`neutral-950`、
 `failure-900`。色系名只出现在三处：根配置列表（`@primary "lime"`）、图表（§4）和 palette 页。
 审计规则：Official 故事与 Storybook 外壳中不得出现 `<family>-<step>` 形式的类名
-（`family` 为 32 个色系名之一），`neutral-*` 等角色除外；density 页的图表示例是唯一例外，
-以 `data-chart` 容器标记，审计只在该容器内放行色系名。
+（`family` 为 32 个色系名之一），`neutral-*` 等角色除外。代码高亮按 token 种类着色，属于数据色，
+`packages-integrations/storybooks/src/highlight.ts` 整文件放行。density 页位于 `stories/concepts/`，
+不在审计范围内；它的图表示例以 `data-chart` 容器标记，由页面自身的测试保证色系名只出现在该容器内。
 0.7.1 的 `scripts/official-color-discipline.test.mjs` 对 primary 级数的限制退役，
 改为只守这条规则。
 
@@ -71,21 +72,22 @@ contrast color 对应（用户 2026-10-09 定名）。它是普通的级：`lime
 | `ink` | 浅色 `white`，深色为 `ink` 深色表的 100 值 | 随模式翻转（它的 800 随模式翻转） |
 | 其余 26 个色系 | `white` | 两种模式同一值（Radix 第 9 级两种模式同一色） |
 
-`COLOR_STEPS` 变为 13 项，`000` 居首；`theme.modes` 可按色系覆盖；`$reset` 一并清除。
-用户自定义色系的 12 个色阶仍必须齐全，`000` 可省略，缺省为 `white`。
-只按明度排序的消费者（palette 页的色阶格、图表顺序方案、Skill 的级表）从 100 起，
-`000` 单独展示；审计与补全把它当作普通级。
+`COLOR_STEPS` 变为 13 项，`000` 居首，`SCALE_STEPS` 是其余 12 级；`@custom --color-<name>-000`
+可声明；`theme.modes` 可按色系覆盖。色系缺少 `000` 时，`<family>-000` 解析为
+`var(--color-<family>-000, white)`，角色变量同样带 `white` 回退，变量表里不额外生成值。
+只展示色阶的地方（palette 页、ThemePreview、图表顺序方案）按 `SCALE_STEPS` 列 12 级，
+不列 `000`（用户 2026-10-09 决定）；审计、补全与词汇表把它当作普通级。
 
 2026-10-09 Chromium 实测（`000` 叠在 800 / 850 上，两种模式）：
 
 | 色系 | 浅色 800 / 850 | 深色 800 / 850 |
 | --- | --- | --- |
-| `ink` | 15.88 / 12.68 | 16.28 / 14.30 |
-| `lime` | 7.06 / 6.41 | 待测（深色 800 比浅色更亮，预期 ≥ 7） |
-| `amber` | 6.97 / 6.65 | 待测 |
-| `jade` | 3.11 / 3.49 | 同浅色（800 两种模式同值） |
-| `red` | 3.84 / 4.28 | 同浅色 |
-| `blue` | 3.20 / 3.60 | 同浅色 |
+| `ink` | 16.29 / 13.01 | 16.28 / 14.30 |
+| `lime` | 7.06 / 6.41 | 7.98 / 9.01 |
+| `amber` | 6.97 / 6.65 | 6.97 / 8.39 |
+| `jade` | 3.15 / 3.54 | 3.15 / 3.09（850 已按 §2.6 调整） |
+| `red` | 3.91 / 4.36 | 3.91 / 3.32 |
+| `blue` | 3.26 / 3.67 | 3.26 / 3.08（850 已按 §2.6 调整） |
 
 Radix 第 9 级只保证 3:1，矩阵按此断言。`lime` 与 `ink` 实际过 4.5，四个状态色默认色系中
 `jade red blue` 的白字只有 3.1–3.8。
@@ -145,8 +147,22 @@ Radix 第 9 级只保证 3:1，矩阵按此断言。`lime` 与 `ink` 实际过 4
 | `blue` | `oklch(55.8% 0.189 253.01)` | 4.59 | 4.47 | 同上 |
 | `cyan` | `oklch(54% 0.127 223.718)` | 4.58 | 4.46 | 同上 |
 
-`amber` 与 `blue` 是 `warning` 与 `general` 的默认色系，改动影响所有用户，作为补丁级视觉变更
-记入升级说明。其余色系、其余级与所有深色值不动。
+实施值（只降明度，彩度与色相不变，在 `neutral-150` 上均为 4.56–4.58）：`yellow` 55.4%、
+`orange` 56.8%、`amber` 55.9%、`blue` 55.1%、`cyan` 53.4%。
+
+`000` 叠在深色 850 上的矩阵另有两处不过 3:1：`jade` 2.74、`blue` 2.79，它们是 `success` 与
+`general` 的默认色系，属于 §9 C04 的必测对。两者的深色 850 降明度到 `0.646` 与 `0.662`，
+仍比各自的深色 800 亮，保持 Radix "深色悬停变亮"的方向，实测 3.09 与 3.08。
+
+三引擎复核时 WebKit 测得白字叠 `orange-800` 为 2.99（Chromium、Firefox 取整为 3.0x），
+`orange-800` 两种模式由 68.9% 降到 68.3%，实测 3.06。
+
+全色系 C05 只断言 800。另有五个色系的深色 850 叠白字不过 3:1：`cyan` 2.59、`grass` 2.62、
+`orange` 2.62、`teal` 2.64、`green` 2.76。修正它们需要让悬停比静止色更暗，改变 Radix 的方向，
+本规格不改；需要时另行提案。
+
+`amber` 与 `blue` 是 `warning` 与 `general` 的默认色系，`jade` 是 `success` 的默认色系，
+改动影响所有用户，作为补丁级视觉变更记入升级说明。其余色系、其余级与其余深色值不动。
 
 ## 3. 表面层级约定
 
@@ -184,7 +200,9 @@ Official 不新增带颜色的名称，层级组合由消费端 recipe 承担，
   用同一组页面底、面板、表格（含斑马行、选中行、悬停行、焦点行）、表单、工具栏、主按钮与
   状态徽标，按 §2–§3 书写，并提供 primary 切换预览（`ink` 与 `lime` 两档，同一份标记）。
   附一个 `data-chart` 容器内只写色系的小型图表或图例示例（分类一行、顺序一行、发散一行）。
-- palette 页每个色系的色阶格前增加 `000` 格，可复制 `<family>-000`。
+- palette 页不列 `000`（用户 2026-10-09 决定），只在角色说明里写明实色上的文字用 `000`。
+- Storybook 的 primary 工具栏与 `index.css` 的 `@primary` 列表加入 `lime`，`@focused` 加入 `lime`，
+  density 页因此能用同一份标记预览两种主色。
 - 注册点同 brands 页先例：`.storybook/preview.tsx` 排序、`navigation-baseline.json`、
   `navigation.ts`、`audit-story-learning.mjs`、`audit-story-structure.test.mjs` 计数、`index.css`
   的 `@source` 排除。
@@ -197,7 +215,7 @@ Official 不新增带颜色的名称，层级组合由消费端 recipe 承担，
   `skills/teacss/references/standard.md` Choosing a step 的 Primary 列改为与 Neutral 同表，
   删除 "Bright 800/850 need neutral-950, neutral-100@dark text" 一句（两个色号写法，与本规格相悖），
   改为 `text-color:primary-000`；Standard README 的 `lime` 段落（"need dark text in both modes"）
-  改为其 `000` 为深色。palette 故事的级说明已与 2.2 一致，只加 `000` 格。
+  改为其 `000` 为深色。palette 故事的级说明已与 2.2 一致。
 - Skill：`standard.md` 加一段图表用色与 `000`；`setup.md` 增加企业配置档示例；
   `patterns.md` 的按钮示例改为 `primary-800` + `primary-000`；`upgrading.md` 记录
   `000` 与五个浅色 900 值的变更。主参考总量须保持在 100,000 字节以内，新增内容需等量精简。
@@ -208,20 +226,20 @@ Official 不新增带颜色的名称，层级组合由消费端 recipe 承担，
 | 范围 | 入口 |
 | --- | --- |
 | `000` 级 | `packages-presets/preset-standard/src/themes/colors.ts`、`modes.ts`（`ink` 深色覆盖）、`roles.ts`（`COLOR_STEPS`）、`role-palettes.ts`（角色解析）、`preflights/theme.ts`（变量输出与 on-demand 依赖）、`types.ts` |
-| 色板 | `colors.ts` 的 `yellow/orange/amber/blue/cyan` 浅色 900；对应 Storybook palette 快照 |
+| 色板 | `colors.ts` 的 `yellow/orange/amber/blue/cyan` 浅色 900 与 `orange` 800，`modes.ts` 的 `jade/blue` 深色 850 与 `orange` 800 |
 | 守门 | `scripts/official-color-discipline.test.mjs`（只守色系名，`data-chart` 例外） |
 | 对比度矩阵 | `packages-presets/preset-standard/tests/theme-browser-contrast.ts`：2.5 全部用途对，`primary` 以 `ink` 与 `lime` 各跑一轮，四个状态色默认色系一轮，两种模式同一写法；全色系 900/950 文字与 `000` 断言 |
 | 词汇 | `stories/standard/_vocab/categories.ts`、`gen-vocab`、`preset-autocomplete.test.mjs`（`<role>-000`） |
-| Storybook | `stories/concepts/density/`、`stories/concepts/colors/ColorsPalette.tsx` `000` 格、注册点 |
+| Storybook | `stories/concepts/density/`、注册点、primary 工具栏；Official 与外壳的实色写法迁移为 `primary-800` + `primary-000` |
 | 文档与 Skill | §6 所列文件 |
 
 ## 8. 实施顺序
 
 | 步骤 | 交付 | 验证出口 | 发布 |
 | --- | --- | --- | --- |
-| 1. `000`、色板与守门 | `000` 级、变量、角色解析、词汇；§2.6 五处浅色 900；discipline 测试改为只守色系名 | Standard 测试、`check:generated`、补全测试、palette 快照 | 0.7.2 |
+| 1. `000`、色板与守门 | `000` 级、变量、角色解析、词汇；§2.6 色板值；discipline 测试改为只守色系名 | Standard 测试、`check:generated`、补全测试 | 0.7.2 |
 | 2. 矩阵 | 对比度矩阵加入 2.5 用途对（ink、lime、状态色）与全色系断言 | 矩阵三引擎通过 | 0.7.2 |
-| 3. density 页与文档 | density 页（含图表示例）、palette `000` 格、README、Skill、色板文档对齐 | Storybook 审计、Skill 预算、浏览器检查 | 0.7.2 |
+| 3. density 页与文档 | density 页（含图表示例）、README、Skill、色板文档对齐 | Storybook 审计、Skill 预算、浏览器检查 | 0.7.2 |
 | 4. 层级与选中实测 | 在 density 页按三引擎、两种模式测 200/300/400 选中态与层级差 | 记录数值；层级不足记为色板调整项 | 随 3 |
 | 5. v0 契约与升级说明 | 契约记录 `000`、层级与角色/色系边界；升级说明 | 链接检查 | 0.7.2 |
 
@@ -237,17 +255,31 @@ Official 不新增带颜色的名称，层级组合由消费端 recipe 承担，
 | C04 | 对比度矩阵，四个状态色默认 | `<state>-900` 在 100/150 上 ≥ 4.5；`<state>-950` 在 200 上 ≥ 4.5；`000` 叠 800/850 ≥ 3；`neutral-100` 叠 950 ≥ 4.5 |
 | C05 | 全色系断言 | 32 个色系两种模式：900 在 `neutral-100/150` 上 ≥ 4.5；950 在 200 上 ≥ 4.5；`000` 叠 800 ≥ 3；`neutral-100` 叠 950 ≥ 4.5 |
 | C06 | density 页三引擎 | 选中 200、悬停 300、焦点 400 在 100/150 斑马行上可区分；层级可辨；记录实测值 |
-| C07 | density 页图表示例 | 只写色系，不写角色；不含 `lime` 与 `jade amber red blue`；深色模式随色系翻转 |
-| C08 | `000` 级实现 | 32 个色系都有值；`COLOR_STEPS` 13 项且 `000` 居首；色阶格与图表顺序从 100 起；`ink` 深色翻转；自定义色系缺省为 `white`；`$reset` 清除；on-demand 只在引用时输出；补全列出 `<role>-000` |
+| C07 | density 页图表示例 | 只写色系，不写角色（发散方案的中点 `neutral-150` 除外，见 §4）；不含 `lime` 与 `jade amber red blue`；深色模式随色系翻转 |
+| C08 | `000` 级实现 | 32 个色系都有值；`COLOR_STEPS` 13 项且 `000` 居首；palette 与 ThemePreview 只列 12 级；`ink` 深色翻转；缺少 `000` 的色系解析为 `white` 回退；`@custom` 可声明；on-demand 只在引用时输出；词汇表列出 `<family>-000` |
 | C09 | 文档 | 12 级分区表、`000`、企业配置档示例、层级表、透明度两处、图表约定、色板值变更均有记录，链接检查通过；Skill 预算内 |
 
 ## 10. 完成状态与开放事项
 
-- 当前：规格已接受，未实施；§2.3 与 §2.6 的数值为 2026-10-09 Chromium 实测（含 900/950 在 200/300/400 上、
-  `neutral-100` 在 950 上的全色系两种模式），待三引擎复核，
-  亮色系深色模式的 `000` 对比度待测。
-- 由实测定稿：§2.6 五处的最终色值；选中态三级在斑马行上的区分度。
-- 已定：`000` 命名；自定义色系的 `000` 缺省为 `white`。
+- 当前（2026-10-09）：步骤 1–4 已实现；`bun run verify` 通过，`check:browser` 三引擎通过
+  （Standard 72 路由 9,406 项，含 `/contrast-dense` 564 项，比值不取整比较；Official 61 路由
+  12,357 项；Chromium 153.0.8010.12、Firefox 155.0、WebKit 26.6）。独立代理审查的五项应修问题已修复：
+  `000` 引用角色的循环校验、Skill 级列表、矩阵取整与当前导航项、density 页表单与浮层、企业配置档示例。步骤 5 的 v0 契约按惯例在 0.7.2 发布时记录，
+  升级说明已写入 Skill。
+- C06 实测（相邻底色的亮度比；Chromium 值，Firefox 与 WebKit 相差不超过 0.014）：
+
+  | 对比 | 浅色 ink | 浅色 lime | 深色 ink | 深色 lime |
+  | --- | --- | --- | --- | --- |
+  | 面板 100 / 页面底 150 | 1.026 | 1.026 | 1.074 | 1.074 |
+  | 选中 200 / 行 100 | 1.121 | 1.155 | 1.187 | 1.138 |
+  | 选中 200 / 斑马 150 | 1.092 | 1.125 | 1.105 | 1.059 |
+  | 悬停 300 / 选中 200 | 1.066 | 1.082 | 1.105 | 1.185 |
+  | 当前 400 / 悬停 300 | 1.077 | 1.112 | 1.106 | 1.211 |
+
+  各级都可分辨，最弱的是深色 lime 选中行压在斑马行上（1.059）与浅色面板对页面底（1.026），
+  都与 Radix 第 1/2、3/4 级的设计间距一致，不改色板。`ink` 的 200–400 是灰阶，选中行无色相。
+- 已定：`000` 命名；缺少 `000` 的色系回退为 `white`；palette 页不列 `000`。
+- 未处理：五个色系深色 850 叠白字低于 3:1（§2.6），不在必测范围。
 
 ## 附录 A：图表推荐配色（文档用，不进入代码）
 

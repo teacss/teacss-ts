@@ -19,7 +19,7 @@ const photo =
 const smallPhoto = photo.replace("width='240' height='120'", "width='48' height='24'");
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
 const frameClassName = "outline-style:solid outline-width:1 outline-color:[color-mix(in_oklab,currentColor_13%,transparent)] bg-color:[color-mix(in_oklab,currentColor_3%,transparent)] p:2x";
-const boxClassName = "bg-color:primary-900 text-color:primary-100 p-y:[6px] p-x:[10px]";
+const boxClassName = "bg-color:primary-800 text-color:primary-000 p-y:[6px] p-x:[10px]";
 const mutedTextClassName = "text-color:neutral-900 font-size:[12px] line-height:[1.35]";
 const lineClassName = "d:block h:[9px] bg-color:[color-mix(in_oklab,currentColor_13%,transparent)]";
 
@@ -644,7 +644,7 @@ function ShapeWrapSample({ className, children }: { className: string; children:
           float contour <span className="text-color:neutral-900 font-weight:normal">sets where wrap text bends</span>
         </div>
         <div
-          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid pli:center bg-color:primary-900 border-width:2 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_85%,currentColor)] text-color:primary-100 font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
+          className={`${className} ${shapeClassName} ${marginClassName} float:left box-sizing:border-box w:[92px] h:[92px] m-b:[10px] p:2x d:grid pli:center bg-color:primary-800 border-width:2 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_85%,currentColor)] text-color:primary-000 font-size:[11px] font-weight:7x line-height:[1.15] text-align:center`}
           data-shape-kind={shapeKind}
           data-shape-margin={hasMargin ? "true" : undefined}
           data-shape-target={className}
@@ -1010,7 +1010,7 @@ export function OverflowAnchorDemo() {
 
 function overflowClipMarginGuideClassNames(className: string): string[] {
   const direction = /^overflow-clip-m(?:-(x|y|inline|block|s|e|u|n|t|r|b|l))?:/.exec(className)?.[1] ?? "";
-  const base = "pos:absolute bg-color:primary-900 rd:[2px] opacity:85 pointer-events:none";
+  const base = "pos:absolute bg-color:primary-800 rd:[2px] opacity:85 pointer-events:none";
   const leftSide = `${base} i-t:[6px] i-b:[6px] i-l:[5px] w:[4px]`;
   const rightSide = `${base} i-t:[6px] i-b:[6px] i-r:[5px] w:[4px]`;
   const topSide = `${base} i-t:[5px] i-l:[6px] i-r:[6px] h:[4px]`;

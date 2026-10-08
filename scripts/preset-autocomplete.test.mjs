@@ -34,6 +34,8 @@ describe("preset-standard autocomplete", () => {
     expect(autocomplete.errorCache.size).toEqual(0);
     expect((await autocomplete.suggest("animation-duration:")).includes("animation-duration:100ms")).toEqual(true);
     expect((await autocomplete.suggest("font-size:")).includes("font-size:1x")).toEqual(true);
+    expect((await autocomplete.suggest("text-color:primary-0")).includes("text-color:primary-000")).toEqual(true);
+    expect((await autocomplete.suggest("text-color:lime-0")).includes("text-color:lime-000")).toEqual(true);
     expect(await autocomplete.suggest("corner-shape:$")).toEqual(["corner-shape:$"]);
     expect(await autocomplete.suggest("grid-area:[")).toEqual(["grid-area:[1_/_3]"]);
     expect(await autocomplete.suggest("hsta")).toEqual([]);

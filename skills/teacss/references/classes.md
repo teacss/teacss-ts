@@ -16,7 +16,7 @@ cn("d:flex p:2", "p:4"); // "d:flex p:4"
 const className = cn(
   "d:inline-flex gap:2x p-x:3x",
   compact && "gap:1x p-x:2x",
-  { "bg-color:primary-800 text-color:primary-100": active },
+  { "bg-color:primary-800 text-color:primary-000": active },
   callerClassName,
 );
 ```

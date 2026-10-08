@@ -2,6 +2,7 @@ import type { RuleContext } from "@teacss/core";
 import { cssNamedColors, getOwn, h } from "@teacss/rule-helpers";
 import { isCssColorValue } from "@teacss/rule-helpers/css-value-syntax";
 import { applyOpacity, isValidOpacityModifier, splitOpacity } from "@teacss/rule-helpers/value-resolvers";
+import { DEFAULT_CONTRAST_STEP } from "../themes/roles";
 import type { Theme } from "../types";
 
 /**
@@ -56,7 +57,9 @@ function resolveColor(color: string, theme: Theme, extraKeywords?: ReadonlySet<s
     const family = getOwn(colors, name);
     if (family != null && typeof family === "object") {
       const step = color.slice(dash + 1);
-      return getOwn(family as Record<string, unknown>, step) != null ? `var(--color-${name}-${step})` : undefined;
+      if (getOwn(family as Record<string, unknown>, step) != null) return `var(--color-${name}-${step})`;
+      // `000` is the text color on `800`/`850` solids; families that omit it default to white.
+      return step === "000" ? `var(--color-${name}-000, ${DEFAULT_CONTRAST_STEP})` : undefined;
     }
   }
   // Raw CSS value: a complete standard <color> only — named or system keyword,

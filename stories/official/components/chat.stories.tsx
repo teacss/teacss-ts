@@ -4,7 +4,7 @@ import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-chat.json";
 
 const INCOMING = "bg-color:neutral-150 text-color:neutral-950";
-const OUTGOING = "bg-color:primary-900 text-color:primary-100";
+const OUTGOING = "bg-color:primary-800 text-color:primary-000";
 
 /** A data URI rather than a network image, so a specimen renders offline. */
 function portraitDataUri(shade: string): string {

@@ -23,7 +23,7 @@ const preview = definePreview({
       toolbar: {
         icon: "paintbrush",
         dynamicTitle: false,
-        items: ["ink", "gray", "gold", "red", "blue"].map((value) => ({ value, title: `primary: ${value}` })),
+        items: ["ink", "lime", "gray", "gold", "red", "blue"].map((value) => ({ value, title: `primary: ${value}` })),
       },
     },
     neutral: {
@@ -84,7 +84,7 @@ const preview = definePreview({
         // biome-ignore format: keep each top-level group paired with its nested order.
         order: [
           "concepts",
-          ["introduce", "syntax", "palette", "coverage", "installation", "editors", "preflights", "classes"],
+          ["introduce", "syntax", "palette", "density", "coverage", "installation", "editors", "preflights", "classes"],
           "standard",
           [
             // gen:vocab standard categories:start

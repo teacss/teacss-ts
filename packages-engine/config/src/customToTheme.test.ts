@@ -14,6 +14,11 @@ describe("customToTheme — base namespaces", () => {
     expect(theme).toEqual({ colors: { brand: { "500": "#0f766e" } } });
     expect(unknown).toEqual([]);
   });
+  test("000 (text on solids) is a color step", () => {
+    const { theme, unknown } = customToTheme(base([{ property: "--color-brand-000", value: "#111" }]), KEYS);
+    expect(theme).toEqual({ colors: { brand: { "000": "#111" } } });
+    expect(unknown).toEqual([]);
+  });
   test("bare prefix → DEFAULT (--spacing)", () => {
     expect(customToTheme(base([{ property: "--spacing", value: "0.25rem" }]), KEYS).theme).toEqual({ spacing: { DEFAULT: "0.25rem" } });
   });

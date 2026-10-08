@@ -1,7 +1,7 @@
 {
   "bg-color:neutral-100": "/* layer: utilities */\n.bg-color\\:neutral-100{background-color:var(--color-neutral-100);}",
   "bg-color:neutral-500": "/* layer: utilities */\n.bg-color\\:neutral-500{background-color:var(--color-neutral-500);}",
-  "bg-color:primary-900": "/* layer: utilities */\n.bg-color\\:primary-900{background-color:var(--color-primary-900);}",
+  "bg-color:primary-800": "/* layer: utilities */\n.bg-color\\:primary-800{background-color:var(--color-primary-800);}",
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
   "border-color:transparent": "/* layer: utilities */\n.border-color\\:transparent{border-color:transparent;}",
   "btn": "/* layer: shortcuts */\n.btn{padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 1);}\n:where(.btn) :where(svg){width:calc(var(--spacing) * 4.5);height:calc(var(--spacing) * 4.5);}\n.btn{block-size:auto;min-block-size:calc(var(--spacing) * 9);display:inline-flex;}\n:where(.btn) svg{flex-shrink:0;}\n.btn{flex-shrink:0;justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);font-size:var(--font-size-3x);font-weight:var(--font-weight-5x);white-space:nowrap;line-height:var(--line-height-3x);text-decoration-line:none;border-width:1px;border-radius:var(--radius-4x);}\n.btn:disabled,\n.btn[aria-disabled=\"true\"]{opacity:64%;}\n.btn{cursor:pointer;}\n.btn:disabled,\n:where(.btn) svg{pointer-events:none;}\n@media (min-width: 768px){\n:where(.btn) :where(svg){width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);}\n.btn{min-block-size:calc(var(--spacing) * 8);font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n}",
@@ -24,7 +24,7 @@
   "stat-value": "/* layer: shortcuts */\n.stat-value{grid-column-start:1;font-variant-numeric:tabular-nums;font-size:var(--font-size-8x);font-weight:var(--font-weight-6x);white-space:nowrap;line-height:var(--line-height-8x);}\n@media (min-width: 768px){\n.stat-value{font-size:var(--font-size-7x);line-height:var(--line-height-7x);}\n}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-100": "/* layer: utilities */\n.text-color\\:primary-100{color:var(--color-primary-100);}",
+  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}",
   "text-color:primary-900": "/* layer: utilities */\n.text-color\\:primary-900{color:var(--color-primary-900);}",
   "w:8": "/* layer: utilities */\n.w\\:8{width:calc(var(--spacing) * 8);}",
   "w:[19rem]": "/* layer: utilities */\n.w\\:\\[19rem\\]{width:19rem;}"

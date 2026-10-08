@@ -1,11 +1,11 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "../../../packages-presets/preset-standard/src/themes/roles";
+import { COLOR_ROLES, ROLE_DEFAULTS, SCALE_STEPS } from "../../../packages-presets/preset-standard/src/themes/roles";
 
 const choices = {
-  primary: ["ink", "gray", "gold", "red", "blue"],
+  primary: ["ink", "lime", "gray", "gold", "red", "blue"],
   neutral: ["gray", "sage", "slate"],
-  focused: ["gray", "blue"],
+  focused: ["gray", "blue", "lime"],
   success: ["jade", "green"],
   warning: ["amber", "yellow"],
   failure: ["red", "ruby"],
@@ -24,7 +24,7 @@ const states = [
 
 // Complete static swatch classes: on-demand preflight only emits role steps that a
 // scanned utility uses, so the swatches cannot build `var(--color-${role}-${step})`.
-const ROLE_SWATCHES: Record<(typeof COLOR_ROLES)[number], Record<(typeof COLOR_STEPS)[number], string>> = {
+const ROLE_SWATCHES: Record<(typeof COLOR_ROLES)[number], Record<(typeof SCALE_STEPS)[number], string>> = {
   primary: {
     "100": "bg-color:primary-100",
     "150": "bg-color:primary-150",
@@ -234,7 +234,7 @@ export function ThemePreview() {
                     <div key={role}>
                       <strong>{role}</strong>
                       <div className="d:grid grid-columns:[repeat(12,minmax(0,1fr))] gap:1">
-                        {COLOR_STEPS.map((step) => (
+                        {SCALE_STEPS.map((step) => (
                           <div key={step} className="min-w:0 text-align:center">
                             <span title={`${role}-${step}`} className={`d:block h:7 ${ROLE_SWATCHES[role][step]}`} />
                             <span className="font-family:mono font-size:[10px]">{step}</span>

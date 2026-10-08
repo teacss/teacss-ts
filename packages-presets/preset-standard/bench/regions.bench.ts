@@ -8,7 +8,7 @@ import { gzipSync } from "node:zlib";
 import { createGenerator } from "@teacss/core";
 import { resolveEntryConfig } from "../../../packages-engine/config/src/resolveEntryConfig";
 import { type Theme } from "../src";
-import { COLOR_STEPS } from "../src/role-palettes";
+import { SCALE_STEPS } from "../src/themes/roles";
 
 const palettes = ["gray", "red", "blue", "green"];
 const serve = Bun.argv.includes("--serve");
@@ -18,11 +18,11 @@ function color(theme: number, mode: number, variable: number): string {
   return `rgb(${(theme * 47 + mode * 31 + variable * 7) % 256}, ${(theme * 29 + mode * 59 + variable * 11) % 256}, ${(theme * 71 + mode * 17 + variable * 13) % 256})`;
 }
 
-const physical = (mode: number) => Object.fromEntries(Array.from({ length: fixture.palettes }, (_, index) => [palettes[index], Object.fromEntries(COLOR_STEPS.map((step, i) => [step, color(index + 1, mode, i)]))]));
+const physical = (mode: number) => Object.fromEntries(Array.from({ length: fixture.palettes }, (_, index) => [palettes[index], Object.fromEntries(SCALE_STEPS.map((step, i) => [step, color(index + 1, mode, i)]))]));
 const theme: Theme = {
   defaultMode: "light",
-  colors: { ...physical(0), primary: Object.fromEntries(COLOR_STEPS.map((step) => [step, `var(--color-gray-${step})`])) },
-  semanticColors: Object.fromEntries(Array.from({ length: fixture.variables }, (_, index) => [`slot${index}`, `var(--color-primary-${COLOR_STEPS[index % 12]})`])),
+  colors: { ...physical(0), primary: Object.fromEntries(SCALE_STEPS.map((step) => [step, `var(--color-gray-${step})`])) },
+  semanticColors: Object.fromEntries(Array.from({ length: fixture.variables }, (_, index) => [`slot${index}`, `var(--color-primary-${SCALE_STEPS[index % 12]})`])),
   modes: { dark: { colors: physical(1) }, contrast: { colors: physical(2) } },
 };
 const utilities = (index: number) => `text-color:$color-slot${index % fixture.variables} bg-color:$color-slot${(index + 1) % fixture.variables} outline-color:$color-slot${(index + 2) % fixture.variables} opacity:40@dark opacity:80@light`;
