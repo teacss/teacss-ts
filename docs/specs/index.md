@@ -10,7 +10,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 
 | Spec | Status |
 | --- | --- |
-| [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, a color budget per role, two solid pairs by palette lightness, alpha in three places, surface layering, and a `chart` variable group. All additions are backward compatible and target 0.7.2. Not implemented. |
+| [Data-dense color profile](data-dense-color-profile.md) | Accepted from [proposal v05](../proposals/v05-enterprise-data-color-profile.md): role-only usage, a color budget per role, two solid pairs by palette lightness, alpha in three places, surface layering, and charts written directly in color families with no `chart` variable group. All additions are backward compatible and target 0.7.2. Not implemented. |
 
 ## 0.7.1 — completed
 

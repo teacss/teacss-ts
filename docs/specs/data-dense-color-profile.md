@@ -6,7 +6,7 @@ target-version: 0.7.2
 release: withheld
 ---
 
-# 数据密集型界面的用色契约与 chart 色板
+# 数据密集型界面的用色契约
 
 来源：[提案 v05](../proposals/v05-enterprise-data-color-profile.md)，方向与信号色于
 2026-10-08 确认。本规格把提案的七条原则写成可验证的契约。全部内容都是向后兼容的新增，
@@ -15,22 +15,23 @@ release: withheld
 ## 1. 目标与范围
 
 给高信息密度的企业界面一套固定的用色规则：界面只有一个信号色和四个状态色，
-框架靠中性色的明度分层，透明度只用于叠在变化底色上的三处，数据可视化有独立色板。
-不改任何色系的数值，不加阶，不加角色，不引入语义别名层。
+框架靠中性色的明度分层，透明度只用于叠在变化底色上的三处，图表直接写色系而不经过角色。
+不改任何色系的数值，不加阶，不加角色，不加变量组，不引入语义别名层。
 
-包含：用色契约与守门、表面层级约定、`chart` 变量组、Storybook density 页与 palette
-chart 分区、对比度矩阵、文档与 Skill。不包含：控件密度与尺寸、图表组件、运行时生成器、
-Official 新增带颜色的结构名（Official 保持无色，见
+包含：用色契约与守门、表面层级约定、图表用色约定、Storybook density 页、对比度矩阵、
+文档与 Skill。不包含：控件密度与尺寸、图表组件、`chart` 变量组或生成脚本（用户 2026-10-09
+决定：图表直接用色系，不单独生成变量）、Official 新增带颜色的结构名（Official 保持无色，见
 [跨框架样式提案](../proposals/v01-official-cross-framework-styles.md)）。
 
 ## 2. 用色契约
 
-### 2.1 组件只写角色
+### 2.1 界面只写角色，图表只写色系
 
-组件、故事、文档示例和 Skill 一律写 `<role>-<step>`：`primary-800`、`neutral-950`、
-`failure-900`。色系名只出现在根配置列表（`@primary "lime"`）、`chart` 变量定义和
-palette 页。审计规则：Official 故事与 Storybook 外壳中不得出现 `<family>-<step>` 形式的
-类名（`family` 为 32 个色系名之一），`neutral-*` 等角色除外。
+界面组件、故事、文档示例和 Skill 一律写 `<role>-<step>`：`primary-800`、`neutral-950`、
+`failure-900`。色系名只出现在三处：根配置列表（`@primary "lime"`）、图表（§4）和 palette 页。
+审计规则：Official 故事与 Storybook 外壳中不得出现 `<family>-<step>` 形式的类名
+（`family` 为 32 个色系名之一），`neutral-*` 等角色除外；density 页的图表示例是唯一例外，
+以 `data-chart` 容器标记，审计只在该容器内放行色系名。
 
 ### 2.2 颜色预算
 
@@ -68,7 +69,7 @@ palette 页。审计规则：Official 故事与 Storybook 外壳中不得出现 
 | 遮罩 | `neutral-950/32` | 现有约定 |
 
 分割线、边框、表头底边用固定级（`neutral-500/600/700`），不迁移现有 `neutral-500`。
-两档透明度的最终数值由 §9 的矩阵在三引擎实测后定稿，本规格给出的是起点。
+两档透明度两种模式共用，最终数值由 §9 的矩阵在三引擎实测后定稿，本规格给出的是起点。
 
 ### 2.5 高密度界面用途表
 
@@ -88,76 +89,64 @@ palette 页。审计规则：Official 故事与 Storybook 外壳中不得出现 
 
 ## 3. 表面层级约定
 
-| 层 | 浅色 | 深色 |
-| --- | --- | --- |
-| 页面底 | `neutral-150` | `neutral-200` |
-| 面板、表格、表单 | `neutral-100` | `neutral-150` |
-| 下沉区 | `neutral-150` | `neutral-100` |
-| 浮层 | `neutral-100` + `shadow:4x` | `neutral-200` + `shadow:4x` |
+每层一个色号，两种模式共用；模式切换由色板的浅色表与深色表负责（用户 2026-10-09 决定：
+深色不对就调色板，不在用法里换色号）。
+
+| 层 | 写法 |
+| --- | --- |
+| 页面底 | `neutral-150` |
+| 面板、表格、表单 | `neutral-100` |
+| 下沉区 | `neutral-150` |
+| 浮层 | `neutral-100` + `shadow:4x` |
 
 面板靠明度浮出，不加边框；`surface-card/panel/popup/overlay` 保持现状，
 高密度界面不使用 `surface-card/panel` 的边框，用 `rd:*` 加上表背景。
 Official 不新增带颜色的名称，层级组合由消费端 recipe 承担，TeaCSS 在 density 页演示。
-深色页面底取 200 还是 150 由 §9 实测后定稿。
+若 §9 实测发现深色下 150 与 100 拉不开，记录为 gray 深色值的调整项，另行提案，本规格不改数值。
 
-## 4. chart 变量组
+## 4. 图表用色约定
 
-### 4.1 名称与值
+图表不经过角色，直接写色系：`fill-color:indigo-900`、`stroke-color:teal-900`、
+`bg-color:indigo-300`。色系变量 `--color-<family>-<step>` 已按模式翻转，深色模式下不需要
+任何额外写法；图表库需要原始色值时读取同名变量。不新增变量组、生成脚本或运行时生成器。
 
-Standard 主题新增 `chart` 组，经 `theme-variables.ts` 扁平化为 `--chart-<scheme>-<n>`：
-
-| 方案 | 变量 | 值来源 |
+| 方案 | 写法 | 约束 |
 | --- | --- | --- |
-| 分类 `cat` | `--chart-cat-1` … `-8` | 引用色系变量 `var(--color-<family>-900)`，深色模式随色系自动翻转 |
-| 顺序单色相 `seq-<family>` | `--chart-seq-<family>-1` … `-N` | 同色系 200 → 950 在 OKLab 中插值，按模式各算一套 |
-| 顺序多色相 `seq-<name>` | 同上 | 规格附录 A 的 2–3 组锚点 |
-| 发散 `div-<name>` | `--chart-div-<name>-1` … `-N` | 两个色系的 900 级夹 `neutral-150` 中点，按模式各算一套 |
+| 分类 | 不同色系各取 900 级 | 排除 `lime` 与状态默认色系 `jade amber red blue`；推荐顺序见附录 A |
+| 顺序 | 同一色系从浅到深取级，如 `indigo-300 → indigo-900` | 每级一步，步数由产品按级数选；更多步用 `/alpha` 或 `[value]` |
+| 发散 | 两个色系的 900 级夹 `neutral-150`，如 `indigo-900 → neutral-150 → crimson-900` | 两端色系取自分类推荐表 |
 
-- 分类色系：从提案候选 `indigo teal gold plum sky crimson grass brown` 中按 OKLab 色相
-  间距和色盲模拟（deuteranopia、protanopia）选 8 个并排序，排除 `lime` 与四个状态色默认色系。
-  最终列表写入附录 A，由脚本 `scripts/gen-chart.mjs` 生成并由 `check:generated` 守护。
-- 步数：生成器接受 3–20，默认 7；内置变量只预生成 3、5、7、9 四档，
-  更多步数由产品在 `@custom` 中声明或在规格扩展后新增，避免变量表膨胀。
-- 顺序单色相默认提供 `blue teal indigo plum amber`（排除 `lime` 和状态默认色系中的 `red/jade`
-  以外的色系可在后续扩展），多色相与发散各两组，见附录 A。
-
-### 4.2 消费与输出
-
-- 引用用现有变量语法：`fill:$chart-cat-1`、`bg-color:$chart-seq-blue-3`、
-  `stroke:$chart-div-temp-5`，解析为 `var(--chart-…)`。
-- `preflight: "on-demand"` 下，被引用的 `--chart-*` 与其依赖的 `--color-*` 一并输出；
-  `preflight: true` 输出全部；`false` 不输出。
-- `gen:vocab` 把 `chart` 变量登记为变量词汇（与 `$shadow-*` 同类），补全与语言服务能列出。
-- 界面组件不得引用 `chart` 变量；2.2 的守门规则同时拒绝 Official 故事中的 `$chart-`。
+图表色不受 2.2 的级数限制；界面组件不得写色系名（2.1）。推荐顺序只写在文档与 density
+页，不进入代码。
 
 ## 5. Storybook
 
 - concepts 下新增 `density` 页（story ID `concepts-density--density`，排在 `palette` 之后）：
   用同一组页面底、面板、表格（含斑马行、选中行、焦点行）、表单、工具栏，
   按 §2–§3 书写，并提供 primary 切换预览（`ink` 与 `lime` 两档）。
-  页面注明深色主色与亮色主色的实色对差异。
-- palette 页新增 chart 分区：分类色一行，顺序与发散各若干行，色块可复制变量名。
+  页面注明深色主色与亮色主色的实色对差异，并附一个 `data-chart` 容器内只写色系的
+  小型图表或图例示例（分类一行、顺序一行、发散一行）。
 - 注册点同 brands 页先例：`.storybook/preview.tsx` 排序、`navigation-baseline.json`、
   `navigation.ts`、`audit-story-learning.mjs`、`audit-story-structure.test.mjs` 计数、`index.css`
   的 `@source` 排除。
 
 ## 6. 文档与 Skill
 
-- README、Standard README、Official README：用色预算、实色对、透明度三处、层级表。
-- Skill：`standard.md` 的 Choosing a step 改为 2.2 的预算表；`setup.md` 增加企业配置档
-  示例；`patterns.md` 的按钮示例按 2.3 分两组给出；`upgrading.md` 记录 `chart` 变量。
+- README、Standard README、Official README：用色预算、实色对、透明度三处、层级表、
+  图表直接写色系的约定。
+- Skill：`standard.md` 的 Choosing a step 改为 2.2 的预算表并加一段图表用色；`setup.md`
+  增加企业配置档示例；`patterns.md` 的按钮示例按 2.3 分两组给出。
   主参考总量须保持在 100,000 字节以内，新增内容需等量精简。
-- v0 契约在实现后记录 `chart` 组、层级约定与实色对规则。
+- v0 契约在实现后记录层级约定、实色对规则与"界面写角色、图表写色系"的边界。
 
 ## 7. 文件责任
 
 | 范围 | 入口 |
 | --- | --- |
-| 守门 | `scripts/official-color-discipline.test.mjs`（五角色、950 仅文字、色系名、`$chart-`） |
+| 守门 | `scripts/official-color-discipline.test.mjs`（五角色、950 仅文字、色系名、`data-chart` 例外） |
 | 对比度矩阵 | `packages-presets/preset-standard/tests/theme-browser-contrast.ts`：加入 2.5 全部用途对，`primary` 以 `ink` 与 `lime` 各跑一轮 |
-| chart 生成 | `scripts/gen-chart.mjs`、`packages-presets/preset-standard/src/themes/chart.ts`（生成物）、`theme-variables.ts`、`preflights/theme.ts` 的 on-demand 依赖 |
-| 词汇 | `stories/standard/_vocab/categories.ts`、`gen-vocab` 的 `solidText` 元数据、`preset-autocomplete.test.mjs` |
-| Storybook | `stories/concepts/density/`、`stories/concepts/colors/ColorsPalette.tsx` chart 分区、注册点 |
+| 词汇 | `gen-vocab` 的 `solidText` 元数据、`preset-autocomplete.test.mjs` |
+| Storybook | `stories/concepts/density/`、注册点 |
 | 文档与 Skill | §6 所列文件 |
 
 ## 8. 实施顺序
@@ -165,10 +154,9 @@ Standard 主题新增 `chart` 组，经 `theme-variables.ts` 扁平化为 `--cha
 | 步骤 | 交付 | 验证出口 | 发布 |
 | --- | --- | --- | --- |
 | 1. 守门与矩阵 | 扩展 discipline 测试；对比度矩阵加入用途对（ink、lime 两轮） | 现有故事通过；矩阵三引擎通过 | 0.7.2 |
-| 2. density 页与文档 | density 页、README、Skill、实色对说明 | Storybook 审计、Skill 预算、浏览器检查 | 0.7.2 |
-| 3. 透明度与层级实测 | 在 density 页按三引擎测 `/16 /24` 与深色页面底 | 记录数值，更新本规格 §2.4、§3 | 随 2 |
-| 4. chart 生成 | `gen-chart.mjs`、`chart.ts`、theme 变量、on-demand 依赖、词汇与补全 | `check:generated`、Standard 测试、on-demand 输出测试 | 0.7.2 |
-| 5. palette chart 分区与 v0 契约 | Storybook、契约、升级说明 | 审计与链接检查 | 0.7.2 |
+| 2. density 页与文档 | density 页（含图表示例）、README、Skill、实色对说明、图表约定 | Storybook 审计、Skill 预算、浏览器检查 | 0.7.2 |
+| 3. 透明度与层级实测 | 在 density 页按三引擎、两种模式测 `/16 /24` 与层级差 | 记录数值，更新本规格 §2.4；层级不足记为色板调整项 | 随 2 |
+| 4. v0 契约与升级说明 | 契约记录层级、实色对与角色/色系边界 | 链接检查 | 0.7.2 |
 
 全部步骤完成并通过针对性检查后升版 0.7.2；发布仍需用户另行明确要求。
 
@@ -176,27 +164,25 @@ Standard 主题新增 `chart` 组，经 `theme-variables.ts` 扁平化为 `--cha
 
 | ID | 场景 | 结果 |
 | --- | --- | --- |
-| C01 | Official 故事与外壳扫描 | 无色系名类名；primary 与状态色无 150–700；950 只在 `text-color:`；无 `$chart-` |
+| C01 | Official 故事与外壳扫描 | 无色系名类名（`data-chart` 容器内除外）；primary 与状态色无 150–700；950 只在 `text-color:` |
 | C02 | 对比度矩阵，primary = ink | 2.5 全部用途对在浅色与深色下文字 ≥ 4.5:1、图标与焦点 ≥ 3:1 |
 | C03 | 对比度矩阵，primary = lime | 同上；实色对为 800 + 950 |
-| C04 | density 页三引擎 | 选中行 `/16` 与焦点行 `/24` 在 100、150 底上可区分；深色页面底与面板层级可辨；记录实测值 |
-| C05 | `chart` 变量 | 四档步数变量存在；分类色 8 个且色相间距与色盲模拟记录在附录 A；深色模式分类色随色系翻转 |
-| C06 | on-demand 输出 | 只引用 `$chart-cat-1` 时输出该变量及其 `--color-*` 依赖，不输出其他 chart 变量 |
-| C07 | 词汇与补全 | `$chart-*` 可补全；`check:generated` 通过；Skill 预算内 |
-| C08 | 文档 | 实色对两组说明、企业配置档示例、层级表、透明度三处均有记录，链接检查通过 |
+| C04 | density 页三引擎 | 选中行 `/16` 与焦点行 `/24` 在 100、150 底上、两种模式下可区分；页面底与面板两种模式下层级可辨，否则记录为色板调整项；记录实测值 |
+| C05 | density 页图表示例 | 只写色系，不写角色；不含 `lime` 与 `jade amber red blue`；深色模式随色系翻转 |
+| C06 | 词汇与 Skill | `solidText` 元数据生成；`check:generated` 通过；Skill 预算内 |
+| C07 | 文档 | 实色对两组说明、企业配置档示例、层级表、透明度三处、图表约定均有记录，链接检查通过 |
 
 ## 10. 完成状态与开放事项
 
 - 当前：规格已接受，未实施。
-- 由实测定稿：选中与焦点行透明度；深色页面底 200 或 150；分类色 8 个的最终顺序。
+- 由实测定稿：选中与焦点行透明度（两种模式共用一档）。
+- 可能的后续：深色 gray 150/100 层级不足时的色板调整，另行提案。
+- 由文档编写时定稿：附录 A 分类色的推荐顺序。
 
-## 附录 A：chart 方案锚点（待生成脚本定稿）
+## 附录 A：图表推荐配色（文档用，不进入代码）
 
-| 方案 | 锚点 |
+| 方案 | 推荐 |
 | --- | --- |
-| `cat` | 候选 `indigo teal gold plum sky crimson grass brown`，各 900 级，顺序由色相间距与色盲模拟决定 |
-| `seq-<family>` | `<family>-200 → <family>-950` |
-| `seq-warm` | `amber-200 → tomato-800 → plum-950` |
-| `seq-cool` | `sky-200 → blue-800 → indigo-950` |
-| `div-temp` | `blue-900 → neutral-150 → tomato-900` |
-| `div-growth` | `plum-900 → neutral-150 → teal-900` |
+| 分类 | `indigo teal gold plum sky crimson grass brown` 各 900 级；顺序按 OKLab 色相间距与色盲模拟（deuteranopia、protanopia）排定并在文档中说明 |
+| 顺序 | `indigo-300 → indigo-900`；其他色系同理 |
+| 发散 | `indigo-900 → neutral-150 → crimson-900`；`plum-900 → neutral-150 → teal-900` |
