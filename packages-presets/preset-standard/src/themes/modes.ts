@@ -6,8 +6,8 @@ import type { Theme } from "../types";
  * extend or replace these values via the deep-merged `theme.modes` configuration.
  *
  * `ink` keeps gray surfaces and uses near-white solid fills and text; its
- * hovered solid fill darkens. `yip` inverts to carbon grounds with an
- * anti-halation lime anchor at `500` and a bright reversed solid at `850`.
+ * hovered solid fill darkens. `yip` keeps a bright lime `800`
+ * solid with dark text on carbon grounds.
  * The other palettes use Radix UI dark OKLCH,
  * as computed and published on
  * supacolors.studio (community system "Radix UI", dark style), aligned
@@ -31,18 +31,18 @@ export const modes = {
         "950": "oklch(0.991 0 0)",
       },
       yip: {
-        "100": "oklch(0.142 0.016 128.5)",
-        "150": "oklch(0.178 0.021 127.2)",
-        "200": "oklch(0.235 0.032 126.0)",
-        "300": "oklch(0.312 0.046 125.0)",
-        "400": "oklch(0.408 0.075 124.0)",
-        "500": "oklch(0.812 0.165 122.5)",
-        "600": "oklch(0.595 0.128 123.0)",
-        "700": "oklch(0.725 0.138 122.0)",
-        "800": "oklch(0.818 0.102 121.5)",
-        "850": "oklch(0.882 0.082 120.5)",
-        "900": "oklch(0.938 0.035 119.5)",
-        "950": "oklch(0.985 0.014 118.0)",
+        "100": "oklch(0.142 0.016 118)",
+        "150": "oklch(0.178 0.021 118)",
+        "200": "oklch(0.235 0.032 117)",
+        "300": "oklch(0.290 0.045 116)",
+        "400": "oklch(0.340 0.058 116)",
+        "500": "oklch(0.395 0.072 115.5)",
+        "600": "oklch(0.460 0.088 115)",
+        "700": "oklch(0.540 0.110 115)",
+        "800": "oklch(0.833 0.169 114.7)",
+        "850": "oklch(0.870 0.150 115)",
+        "900": "oklch(0.828 0.129 116.1)",
+        "950": "oklch(0.947 0.045 116.7)",
       },
       gray: {
         "100": "oklch(0.178 0 0)",

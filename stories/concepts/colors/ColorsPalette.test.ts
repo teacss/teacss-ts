@@ -19,7 +19,7 @@ describe("ColorsPalette", () => {
       expect(table).toContain(`>${text}</td>`);
       expect((table.slice(0, table.indexOf("</table>")).match(/<tr>/g) ?? []).length).toEqual(13);
     }
-    expect(html).toContain("amber, yellow, lime, mint and sky have bright 800/850 fills in both modes, as do ink and yip in dark mode");
+    expect(html).toContain("amber, yellow, lime, mint, sky and yip have bright 800/850 fills in both modes, as does ink in dark mode");
   });
 
   it("splits the families into neutral and primary groups under one matrix", () => {

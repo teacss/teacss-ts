@@ -19,9 +19,9 @@ import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "./roles";
  *
  * `ink` is TeaCSS's achromatic emphasis palette: gray surfaces, near-black
  * solid fills and text. Its hovered solid fill lightens while keeping contrast.
- * `yip` is the Yiplex brand palette: one lime hue (about 122.5°) from tinted
- * grounds to moss ink, with the brand lime anchor at `500` and the solid moss
- * anchor at `850`.
+ * `yip` is Yiplex's lime (hue about 115°) in the standard step layout: the brand
+ * lime #BAC836 is the `800` solid with dark text, `850` its pressed state, and
+ * olive and moss inks are the `900`/`950` text.
  * The other palettes use `150` and `850` for Radix steps 2 and 10. Source: Radix UI
  * palette in OKLCH, as published on supacolors.studio (community system "Radix
  * UI", light style). Users override or extend the palette through the
@@ -43,18 +43,18 @@ export const colors = {
     "950": "oklch(17.8% 0 0)",
   },
   yip: {
-    "100": "oklch(98.5% 0.015 122.5)",
-    "150": "oklch(96.2% 0.028 122.5)",
-    "200": "oklch(91.5% 0.052 122.5)",
-    "300": "oklch(85.8% 0.088 122.5)",
-    "400": "oklch(81.2% 0.132 122.5)",
-    "500": "oklch(77.8% 0.162 122.5)",
-    "600": "oklch(72.5% 0.155 122.5)",
-    "700": "oklch(61.5% 0.112 122.5)",
-    "800": "oklch(48.5% 0.078 122.5)",
-    "850": "oklch(26.8% 0.035 125.4)",
-    "900": "oklch(21.8% 0.028 126.2)",
-    "950": "oklch(18.2% 0.024 127.8)",
+    "100": "oklch(98.5% 0.015 115)",
+    "150": "oklch(96.2% 0.028 115)",
+    "200": "oklch(94% 0.045 115)",
+    "300": "oklch(91.2% 0.066 115)",
+    "400": "oklch(87.8% 0.086 115)",
+    "500": "oklch(83.8% 0.100 115)",
+    "600": "oklch(79% 0.115 115)",
+    "700": "oklch(72.2% 0.135 115)",
+    "800": "oklch(79.6% 0.163 115.0)",
+    "850": "oklch(76.8% 0.159 115.6)",
+    "900": "oklch(51.7% 0.113 117.7)",
+    "950": "oklch(31.1% 0.034 117.6)",
   },
   gray: {
     "100": "oklch(99.1% 0 0)",

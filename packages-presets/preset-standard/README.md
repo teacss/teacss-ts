@@ -121,11 +121,9 @@ Consume it through `primary`; it adds no role. `gray` and `sage` remain availabl
 Absent role attributes use ink/gray defaults without candidate lists. Explicit
 html selections, including `ink`, still require the corresponding role list.
 
-`yip` is the Yiplex brand palette in both modes: one lime hue from tinted
-grounds (`100–150`) through interactive fills (`200–400`) to strokes (`600–700`)
-and text (`900–950`). Two brand anchors replace the usual roles: `500` is the lime
-CTA in both modes, and `850` is the solid moss anchor in light mode and a bright
-reversed solid in dark mode. Like `ink`, select it through `primary`.
+`yip` is Yiplex's lime in the standard step layout. Its `800` solid is the brand
+lime `#BAC836` (`#C6D43B` in dark mode) and `850` its pressed state; like `lime`,
+these bright fills need dark text in both modes. `900/950` are olive and moss text.
 
 The CSS entry registers the selectable built-in physical palettes:
 

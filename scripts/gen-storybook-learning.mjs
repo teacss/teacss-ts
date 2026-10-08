@@ -9,8 +9,8 @@ import { spacingCandidates } from "../stories/standard/_learning/spacing.tsx";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
-// yip follows Yiplex brand roles, so Standard learning examples stay on the
-// Radix-shaped families and ink.
+// yip joined the palette after the learning examples were chosen; skipping it
+// keeps the existing Standard examples stable.
 const brandStep = /:yip-\d+$/;
 const rules = {};
 for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates])].sort()) {
