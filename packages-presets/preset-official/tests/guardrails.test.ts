@@ -668,6 +668,12 @@ describe("catalogue correctness", () => {
       "sheet--left",
       "dropdown-panel--popover",
       "dropdown-panel--floating",
+      "btn--compact",
+      "input--compact",
+      "input-shell--compact",
+      "select--compact",
+      "tab--compact",
+      "pagination-link--compact",
     ].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -815,7 +821,7 @@ describe("catalogue correctness", () => {
     const separator = story.match(/const RULE = "([^"]+)";/u)?.[1]?.split(" ");
 
     expect(separator).toEqual(["border-t-width:1", "border-color:neutral-500", "rd-t:0"]);
-    expect(shortcuts["list-row"]?.includes("rd:4x")).toEqual(true);
+    expect(shortcuts["list-row"]?.includes("rd:2x")).toEqual(true);
   });
 
   test("navigation menus expose current pages and valid decorative separators", () => {

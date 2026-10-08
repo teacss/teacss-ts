@@ -57,7 +57,7 @@ import { recipe, type ClassProp, type VariantProps } from "@teacss/classes";
 
 export const button = recipe({
   defaults: [
-    "d:inline-flex ali:center juc:center gap:2 rd:4x font-weight:5x text-wrap:nowrap",
+    "d:inline-flex ali:center juc:center gap:2 rd:2x font-weight:5x text-wrap:nowrap",
     "transition-property:colors transition-duration:150 transition-timing:smooth",
     "transition-property:none@motion-reduce",
     "outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900",
@@ -71,9 +71,9 @@ export const button = recipe({
       danger: "bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100",
     },
     size: {
-      sm: "min-block-size:8 p-block:1 p-inline:3 font-size:2x",
-      md: "min-block-size:9 p-block:1 p-inline:4 font-size:2x",
-      lg: "min-block-size:11 p-block:1 p-inline:5 font-size:3x",
+      compact: "min-block-size:6 p-block:0 p-inline:2 font-size:2x line-height:2x",
+      md: "min-block-size:8 p-block:1 p-inline:3 font-size:2x line-height:2x",
+      touch: "min-block-size:9 p-block:1 p-inline:3 font-size:3x line-height:3x",
     },
   },
   defaultVariants: { tone: "primary", size: "md" },
@@ -99,7 +99,7 @@ Use `<button type="button">` for actions or `type="submit"` for form submission.
     autocomplete="email"
     aria-describedby="email-hint"
     data-css-peer
-    class="w:100% min-block-size:9 p-block:1 p-inline:3 rd:4x font-size:3x
+    class="w:100% min-block-size:9 p-block:1 p-inline:3 rd:2x font-size:3x
            bg-color:neutral-150 text-color:neutral-950
            border-width:1 border-color:neutral-600 border-color:neutral-700@hover
            border-color:focused-900@focus-visible
@@ -126,7 +126,7 @@ and associate it with the field when invalid.
   <h3 class="font-size:4x line-height:4x font-weight:6x">Title</h3>
   <p class="font-size:3x line-height:3x max-w:[65ch]">Body copy.</p>
   <footer class="d:flex flex-direction:row ali:center gap:2 juc:end">
-    <button type="button" class="rd:4x p-inline:3 p-block:1 min-block-size:8">Cancel</button>
+    <button type="button" class="rd:2x p-inline:3 p-block:1 min-block-size:8">Cancel</button>
   </footer>
 </article>
 ```
@@ -160,8 +160,8 @@ focus return. This example focuses Cancel; wire the destructive action separatel
 ## Menu
 
 ```html
-<div class="d:flex flex-direction:column p:1 rd:5x bg-color:neutral-150 shadow:4x border-width:1 border-color:neutral-500">
-  <button type="button" class="d:flex flex-direction:row ali:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:9 rd:4x text-align:start
+<div class="d:flex flex-direction:column p:1 rd:4x bg-color:neutral-100 shadow:4x border-width:1 border-color:neutral-500">
+  <button type="button" class="d:flex flex-direction:row ali:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:9 rd:1x text-align:start
                  bg-color:neutral-200@hover
                  outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:[-2px] outline-color:focused-900
                  transition-property:colors transition-duration:75 transition-property:none@motion-reduce">
@@ -178,25 +178,26 @@ menu-item semantics, arrow navigation, dismissal, and focus return. Display
 ## Table
 
 ```html
-<table class="w:100% font-size:2x">
+<table class="w:100% font-size:2x line-height:2x">
   <thead class="pos:sticky i-u:0 bg-color:neutral-150 z-index:10">
-    <tr class="text-color:neutral-900">
-      <th class="p-y:2 p-x:3 font-weight:5x text-align:start">Name</th>
-      <th class="p-y:2 p-x:3 font-weight:5x text-align:end">Amount</th>
+    <tr class="text-caption text-color:neutral-900">
+      <th class="p-y:1.5 p-x:3 font-weight:5x text-align:start">Name</th>
+      <th class="p-y:1.5 p-x:3 font-weight:5x text-align:end">Amount</th>
     </tr>
   </thead>
   <tbody class="divide-y-width:1 divide-color:neutral-500">
     <tr class="bg-color:neutral-300@hover bg-color:primary-200@aria-selected bg-color:primary-300@aria-selected@hover
                transition-property:colors transition-duration:75">
-      <td class="p-y:2 p-x:3 overflow:hidden text-overflow:ellipsis white-space:nowrap max-w:[32ch]">Invoice</td>
-      <td class="p-y:2 p-x:3 text-align:end font-variant-numeric:tabular-nums">1,240.00</td>
+      <td class="p-y:1.5 p-x:3 overflow:hidden text-overflow:ellipsis white-space:nowrap max-w:[32ch]">Invoice</td>
+      <td class="p-y:1.5 p-x:3 text-align:end font-variant-numeric:tabular-nums">1,240.00</td>
     </tr>
   </tbody>
 </table>
 ```
 
-Align numbers with tabular figures and end alignment. In dense tables, reduce
-spacing before type size.
+Rows are 32px: 20px leading plus 6px block padding. Cells holding a 24px compact
+control use `p-y:1`. Align numbers with tabular figures and end alignment; with
+Official enabled, `table table-row table-numeric` supplies the same geometry.
 
 ## Status and empty states
 

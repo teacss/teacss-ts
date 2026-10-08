@@ -13,7 +13,7 @@ Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
 `p:DEFAULT` reads `var(--spacing)`. Other scales with a configured `DEFAULT`
 also use their unsuffixed variable. Use brackets for a fixed literal value.
 
-The default named scales at `--scaling: 1` are:
+The default named scales at the default `--spacing: 0.25rem` are:
 
 | Scale | `1x` / `1c` | `2x` / `2c` | `3x` / `3c` | `4x` / `4c` | `5x` / `5c` | `6x` / `6c` | `7x` / `7c` | `8x` / `8c` | `9x` / `9c` |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,9 +27,10 @@ The default named scales at `--scaling: 1` are:
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
 Spacing stops being linear after `4x`: `5x` is six base units.
-The base is `calc(0.25rem * var(--scaling, 1))`. Fixed overrides stay fixed; custom steps can reference that base.
-Set the multiplier on html; see [scaling](setup.md#scale-default-spacing). Radius values multiply
-`--T-radius-factor` (default `1`). The `1c…9c` scale sizes elements, independently
+The base is `--spacing: 0.25rem`, the only distance knob; override it on html
+(see [root distances](setup.md#root-distances-and-size)). Fixed overrides stay fixed;
+custom steps can reference the base. Radius values multiply `--T-radius-factor`
+(default `1`), the only shape knob. The `1c…9c` scale sizes elements, independently
 of [breakpoints](conditions.md#responsive-conditions).
 
 Numeric values are prefix-specific:
@@ -44,6 +45,45 @@ Numeric values are prefix-specific:
 
 Where supported, CSS-wide keywords are `inherit`, `initial`, `revert`,
 `revert-layer`, and `unset`.
+
+## Density
+
+Data-dense screens keep every scale and fix the combinations; every row, control
+and gap is a multiple of 4px (1px lines excluded). Density is an explicit class,
+never a multiplier, so one table can be compact inside a comfortable page.
+
+| Use | Write | Desktop (≥ `sm`) |
+| --- | --- | --- |
+| Controls, lists | `text-control` | 14 / 20 |
+| Table cells | Official `table` (`font-size:2x line-height:2x`) | 14 / 20 |
+| Paragraphs | `text-body` | 14 / 24 |
+| Labels, captions, table headers | `text-caption` | 12 / 20 |
+| Badges, kbd | `text-dense` | 12 / 16 |
+| Page / panel title | `heading-5x` / `heading-3x`, `font-weight:6x` | 20 / 26, 16 / 22 |
+| Key figure | `heading-6x font-variant-numeric:tabular-nums` | 24 / 30 |
+
+| Spacing | Write | px |
+| --- | --- | --- |
+| Panel padding / gap between panels | `p:4` / `gap:4` | 16 |
+| Page padding | `p:6` | 24 |
+| Table cell / with a compact control | `p-y:1.5 p-x:3` / `p-y:1 p-x:3` | 6·12 / 4·12 |
+| Toolbar | `p:1 gap:2` around 32px controls | 40 high |
+| Field label to control / between fields | `gap:1` / `gap:3` | 4 / 12 |
+
+Numeric `5` is 20px; named `5x` is 24px. Prefer numeric steps here.
+
+| Size | Write | px |
+| --- | --- | --- |
+| Control: touch / default / compact | `btn`, `input`, `select`, `tab`; add `btn--compact` etc. | 36 / 32 / 24 |
+| Table row | Official `table`: 20 leading + 6 padding | 32 + 1px line |
+| Icon: in control / in badge / standalone tool | `w:4` / `w:3` / `w:5` | 16 / 12 / 20 |
+| Sidebar / filter rail | `w:1c` / `w:2c` | 256 / 320 |
+
+Radii follow three classes: controls `rd:2x` (4px), small parts such as badges,
+kbd, checkboxes, tabs and menu items `rd:1x` (3px), surfaces such as cards,
+panels and popovers `rd:4x` (8px). Change the look with `--T-radius-factor`, not
+by changing steps. Dense panels use `d:grid alc:start` so stretched siblings do
+not stretch their rows.
 
 ## Directions
 

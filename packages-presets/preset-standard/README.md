@@ -198,27 +198,29 @@ Global `@custom` sets scales and colors; `@custom dark` changes colors only.
 Whole-theme variants and role scheme blocks are unsupported. Color selection
 never resets inherited spacing or changes radius/shadow geometry.
 
-### Spacing scaling
+### Root distances
 
-The default chain is `--scaling → --spacing → default 1x…9x`:
+`--spacing` is the only distance knob; default named steps derive from it:
 
 ```css
---spacing: calc(0.25rem * var(--scaling, 1));
+--spacing: 0.25rem;
 --spacing-1x: var(--spacing);
 --spacing-5x: calc(var(--spacing) * 6);
 ```
 
-Set the existing variable utility on html, such as `$scaling:0.5@sm`, to halve
-numeric and default named spacing at the configured `sm` breakpoint (768px by
-default). Named multipliers remain `1,2,3,4,6,8,10,12,16`. Only the base formula
-reads scaling; no extra multiplier or default `--scaling` declaration is emitted.
+Override it on html, such as `$spacing:0.125rem@sm`, to change numeric and
+default named spacing; named multipliers remain `1,2,3,4,6,8,10,12,16`. For a
+whole-page size change use browser zoom or the root font size: every scale is
+rem-based. `--scaling` was removed in 0.7.2 for that reason. Explicit named
+overrides remain final values; reference `--spacing` to make a custom step follow.
+Variables resolve where declared, so a descendant-only override does not
+recompute inherited root spacing. `--T-radius-factor` (default `1`) is the only
+shape knob. Data-dense screens use explicit density classes, not multipliers;
+see the Skill's density rules.
 
-A root override of `--spacing` replaces the base formula and also changes default
-named steps. Explicit named overrides remain final values; reference `--spacing`
-to make a custom step follow the chain. Fixed lengths and unrelated scales are
-unchanged. Variables resolve where declared, so a descendant-only scaling change
-does not recompute inherited root spacing. Existing `preflightRoot` follows normal
-CSS re-declaration semantics. No density configuration or additional rule is needed.
+The default `sans` stack is IBM Plex Sans followed by PingFang SC, Hiragino Sans GB,
+Microsoft YaHei, Source Han Sans SC and Noto Sans CJK SC; `mono` ends with PingFang SC,
+Microsoft YaHei and Noto Sans CJK SC before `monospace`.
 
 ### Relationship markers
 

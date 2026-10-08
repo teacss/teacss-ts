@@ -52,7 +52,7 @@ describe("Official numbered typography", () => {
     for (const unused of [".text-2x", ".heading-3x", "--font-size-2x:", "--line-height-2x:", "--letter-spacing-2x:"]) expect(css).not.toContain(unused);
     const heading = await generator.generate("heading-2x");
     expect(declarations(heading.getLayer("shortcuts") ?? "")).toContainEqual(["line-height", "calc(var(--spacing)*4.5)", false]);
-    expect(heading.css).toContain("--spacing:calc(0.25rem * var(--scaling, 1))");
+    expect(heading.css).toContain("--spacing:0.25rem");
     expect(heading.css).not.toContain("--line-height-2x:");
   });
 

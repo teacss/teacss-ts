@@ -23,9 +23,9 @@ export async function browserStyles(markup: string) {
       return pages.get(key) ?? pages.values().next().value!;
     },
     // A consumer disabling preflight supplies spacing itself. Other modes use
-    // the generated root declaration, so this fixture tests --scaling directly.
+    // the generated root declaration, which checks override inline on html.
     baseline(query: URLSearchParams) {
-      return query.get("preflight") === "false" ? "html{--spacing:calc(.25rem * var(--scaling,1))}" : "";
+      return query.get("preflight") === "false" ? "html{--spacing:.25rem}" : "";
     },
   };
 }

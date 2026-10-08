@@ -19,6 +19,21 @@ Signal roles now use [fixed forms](standard.md#choosing-a-step). Migrate:
 | state `600` border, `950` hint text | `<state>-900` |
 | row hover `primary-300` | `neutral-300`; selected rows `primary-200`/`300` |
 
+Layout follows the [density rules](standard.md#density):
+
+| Before | After |
+| --- | --- |
+| `$scaling:0.5@sm` | `$spacing:0.125rem@sm`, the root font size, or browser zoom |
+| `--spacing` `calc(0.25rem * var(--scaling, 1))` | `0.25rem` |
+| Official `table` row 49px (24 leading, 12 padding) | 32px (20 leading, 6 padding) |
+| Official control radius 8px; surfaces 12–16px | controls, tabs, join 4px; small parts 3px; surfaces 8px; tab-list 6px |
+| badge, tree-row 6px; checkbox, kbd, menu, listbox, select option 4px | 3px |
+| tab-content 6px | 8px |
+| Official `table` header 14px, cell inline padding 16px | header 12px (`text-caption`), padding 12px |
+| `table-caption` 14/24, 16px above | 12/20, 12px above |
+| no compact controls | `btn--compact`, `input--compact`, `input-shell--compact`, `select--compact`, `tab--compact`, `pagination-link--compact` (24px) |
+| sans/mono without Chinese fallbacks | PingFang SC … Noto Sans CJK SC after IBM Plex |
+
 ## From 0.7.0
 
 `icon:brands-*` → `icon:logo-*` (no alias); `lime` adopts Yiplex's brand lime.

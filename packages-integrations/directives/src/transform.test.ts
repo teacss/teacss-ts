@@ -54,7 +54,7 @@ it("applies opt-in focus and overlay groups to consumer selectors", async () => 
   expect(out.indexOf("outline-style:solid")).toBeGreaterThan(out.indexOf("outline-style:none"));
   expect(out.indexOf("padding:0")).toBeGreaterThan(out.indexOf("padding:calc(var(--spacing) * 4)"));
   expect(out).toContain("padding:0");
-  expect(out).toContain("--spacing:calc(0.25rem * var(--scaling, 1))");
+  expect(out).toContain("--spacing:0.25rem");
   expect(out).not.toMatch(/@apply|\.focus-shadow|\.overlay-content/u);
 });
 
@@ -63,14 +63,14 @@ it("carries on-demand preflight dependencies with applied CSS without extra util
   const code = new MagicString(".panel{ @apply p:4 bg-color:red-500; }");
   await transformDirectives(code, generator, {}, "panel.css");
   const out = code.toString();
-  expect(out.includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
+  expect(out.includes("--spacing:0.25rem")).toEqual(true);
   expect(out.includes("--color-red-500:")).toEqual(true);
   expect(out.includes(".p\\:4")).toEqual(false);
   expect(out.includes("box-sizing:border-box")).toEqual(false);
 
   const updated = new MagicString(".panel{ @apply m:2; }");
   await transformDirectives(updated, generator, {}, "panel.css");
-  expect(updated.toString().includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
+  expect(updated.toString().includes("--spacing:0.25rem")).toEqual(true);
   expect(updated.toString().includes("--color-red-500:")).toEqual(false);
 
   const removed = new MagicString(".panel{ color:inherit; }");
@@ -83,7 +83,7 @@ it("collects nested and custom-property apply dependencies once per stylesheet",
   const code = new MagicString("@media (width > 20rem){.panel{ @apply {p:4;m:2}@hover; & .child{ --at-apply:bg-color:red-500; } }}");
   await transformDirectives(code, generator, {}, "panel.css");
   const out = code.toString();
-  expect(out.includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
+  expect(out.includes("--spacing:0.25rem")).toEqual(true);
   expect(out.includes("--color-red-500:")).toEqual(true);
   // The root base carries spacing once; modes only override changed colors.
   expect(out.match(/--spacing:/g)?.length).toEqual(1);

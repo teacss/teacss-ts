@@ -11,7 +11,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "pos:relative",
       "isolation:isolate",
-      "rd:5x",
+      "rd:4x",
       "transition:[grid-template-rows_200ms_ease-out]",
       "transition:none@motion-reduce",
       "grid-rows:[max-content_1fr]@open",

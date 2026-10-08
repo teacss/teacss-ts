@@ -8,7 +8,6 @@ import { contrastPage, denseContrastPage } from "./theme-browser-contrast";
 import { defaultScalePages } from "./theme-browser-defaults";
 import { literalNamePages } from "./theme-browser-names";
 import { focusedDefaultPages, rolePalettePages } from "./theme-browser-roles";
-import { scalingPages } from "./theme-browser-scaling";
 
 const probe = "text-color:$color-primary outline-color:$color-only|red opacity:20@dark opacity:80@light";
 const markup = `<main>
@@ -157,7 +156,7 @@ const entry = await resolveEntryConfig('@presets "standard"; @primary "blue,gree
 const pages = await literalNamePages();
 pages.set("/contrast", await contrastPage());
 pages.set("/contrast-dense", await denseContrastPage());
-for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages()), ...(await focusedDefaultPages()), ...(await scalingPages())]) pages.set(path, html);
+for (const [path, html] of [...(await defaultScalePages()), ...(await rolePalettePages()), ...(await focusedDefaultPages())]) pages.set(path, html);
 for (const [path, preflight, aliases, minify] of [
   ["/", true, true, false],
   ["/on-demand", "on-demand", true, false],

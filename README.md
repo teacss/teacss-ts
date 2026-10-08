@@ -92,7 +92,7 @@ palettes with `@primary "red,blue";`, then select `data-css-primary="red"` on ht
 The built-in `ink` palette combines gray surfaces with near-black light-mode
 and near-white dark-mode emphasis; default roles need no candidate lists.
 `data-css-appearance="dark"` also belongs on html; descendants inherit global colors.
-Set `$scaling:0.5@sm` on html to halve default spacing at the configured `sm` breakpoint.
+Override `--spacing` (default `0.25rem`) on html, such as `$spacing:0.125rem@sm`, to change default distances; browser zoom and the root font size scale everything.
 Use numbered roles directly, such as `bg-color:primary-800 text-color:primary-000`;
 `000` is the text on `800`/`850` solids for every palette and mode.
 See [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).

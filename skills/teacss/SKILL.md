@@ -43,7 +43,7 @@ unrelated classes ignored. cn does not validate CSS.
 | Task | Reference |
 | --- | --- |
 | Upgrade 0.7.1/commons/patterns | [Upgrade](references/upgrading.md) |
-| Install/entry/root palettes/scaling | [Setup](references/setup.md) |
+| Install/entry/root palettes/distances | [Setup](references/setup.md) |
 | Tokens/scanning/groups/shortcuts/helpers | [Syntax](references/syntax.md) |
 | States/responsiveness/relations/language | [Conditions](references/conditions.md) |
 | Directions/roles/scales/preflight/Tailwind | [Standard](references/standard.md) |

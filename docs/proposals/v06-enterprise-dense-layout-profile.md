@@ -7,14 +7,13 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，TeaCSS 0.7.1。方向与四项决定已确认：移除 `--scaling`、圆角保留 factor 并把
-  Official 默认收到 4 像素、中文按一等公民处理、表格默认行高 32；未实施，目标 0.7.2。
-- Works now：与 Radix Themes 同款的字号、行高、字距、间距与圆角刻度；Official 的 `text-1x…9x`、
-  `heading-1x…9x` 与语义文字；控件 32（桌面）与 36（触屏）两档；`--spacing` 与 `--radius-factor`
-  两个根旋钮；`prose-hans` / `prose-hant` 长文排版。
-- Next：按[实施规格](../specs/dense-layout-profile.md)实施。
-- Known limits：表格默认一行 49 像素；没有紧凑控件；控件圆角 8 像素；Standard 字体栈没有中文回退；
-  `--scaling` 与浏览器缩放重复；density 页的行高不在网格上。
+- As of：2026-10-09，TeaCSS 0.7.1（0.7.2 内容已实现，发布暂缓）。
+- Works now：`--spacing` 是唯一的距离旋钮，`--scaling` 已移除；Standard 字体栈含简体中文回退；
+  Official `table` 默认一行 32；六个 `--compact` 修饰符给出 24 像素控件；Official 圆角按控件 4、
+  小件 3、面 8；density 页按此重写，三引擎实测行、控件、圆角与中文行一致。
+- Next：随 0.7.2 发布记录 v0 契约；发布需用户另行要求。
+- Known limits：表格单元格默认可换行，窄屏长文本会撑高行；`heading-5x/6x` 的 26 与 30 行高不在
+  4 像素网格上，未观察到问题，维持不改。
 
 ## Problem
 
@@ -41,7 +40,7 @@ priority: P1
 | 刻度不变 | 字号、行高、字距、间距、圆角五张刻度保持 Radix 的值，只固定组合 | 已有的 token 不动，组件不改名 |
 | 节奏在网格上 | 行、控件、内距、间隙全部是 4 的倍数，1 像素线不计 | 表格、表单、工具栏并排时上下对齐 |
 | 密度是档位，不是乘数 | 默认 32、紧凑 24、触屏 36 三个固定档，靠类切换，可以分区域 | 一个舒适页面里能嵌一张紧凑表 |
-| 旋钮只留必要的 | 整体缩放交给浏览器与根字号，`--spacing` 是距离的唯一根变量，`--radius-factor` 是形状的唯一根变量 | 少一个旋钮就少一种互相抵消的调法 |
+| 旋钮只留必要的 | 整体缩放交给浏览器与根字号，`--spacing` 是距离的唯一根变量，`--T-radius-factor` 是形状的唯一根变量 | 少一个旋钮就少一种互相抵消的调法 |
 | 中文是默认，不是例外 | 字体栈、行高按中文可读选，不靠语言条件补救 | 密集的中文表格不需要额外类 |
 
 Radix 给的是刻度与"每个组件分 size 1–4"的做法；Blueprint 给的是 10 像素网格、30 像素控件、
@@ -81,7 +80,7 @@ Source Han Sans SC、Noto Sans CJK SC）。字距不改：Radix 的字距在 36 
 | 项 | 写法 | 像素 |
 | --- | --- | --- |
 | 控件默认 / 触屏 | Official 现状 `min-h:8` / `min-h:9@!sm` | 32 / 36 |
-| 控件紧凑 | 新增 Official 公共件 `control-compact`：`min-h:6 p-x:2 p-y:0` | 24 |
+| 控件紧凑 | 新增 Official 修饰符 `btn--compact`、`input--compact`、`select--compact`、`tab--compact`、`pagination-link--compact` 等 | 24 |
 | 表格行 | Official `table` 改为 `line-height:2x p-y:1.5 p-x:3` | 32，另加 1 像素线 |
 | 行内放紧凑控件 | 单元格 `p-y:1` | 24 + 8 = 32 |
 | 徽标 / 图标 | 现状 | 18（桌面）/ 16、12，独立工具图标 20 |
@@ -89,12 +88,12 @@ Source Han Sans SC、Noto Sans CJK SC）。字距不改：Radix 的字距在 36 
 
 **5. 圆角：factor 保留，Official 默认收紧**
 
-`--radius-factor` 仍是消费端唯一的形状旋钮，默认 1。Official 自己的配方按三类选级：
+`--T-radius-factor` 仍是消费端唯一的形状旋钮，默认 1。Official 自己的配方按三类选级：
 控件 `rd:2x`（4 像素）、小件 `rd:1x`（3 像素）、面 `rd:4x`（8 像素）。刻度与文档里的像素值不变。
 
 **6. 密度分区靠类，不靠乘数**
 
-紧凑是显式的类（`control-compact`、单元格 `p-y:1`），所以可以只给一张表、一个工具栏。
+紧凑是显式的类（`btn--compact` 等修饰符、单元格 `p-y:1`），所以可以只给一张表、一个工具栏。
 没有 density 属性、没有求解器。
 
 ## Scope
@@ -102,8 +101,8 @@ Source Han Sans SC、Noto Sans CJK SC）。字距不改：Radix 的字距在 36 
 包含：
 
 - Standard：`spacing.DEFAULT` 改为 `0.25rem`；`sans` 与 `mono` 字体栈补中文；移除 scaling 夹具与路由；
-  修正 Skill 里 `--radius-factor` 的公开名。
-- Official：`table` 默认行 32；新增 `control-compact`；按三类收紧全部圆角配方。
+  在文档里写明 `--T-radius-factor` 是唯一的形状旋钮。
+- Official：`table` 默认行 32；新增六个 `--compact` 修饰符；按三类收紧全部圆角配方。
 - Storybook：density 页按本提案重写行、工具栏、紧凑控件、中文样本；三引擎量行高与控件高。
 - 文档与 Skill：排版用途表、间距与尺寸档位、圆角三类、`--scaling` 移除的升级说明。
 - 版本：0.7.2，与[用色提案](v05-enterprise-data-color-profile.md)同一个版本。
@@ -129,6 +128,6 @@ Source Han Sans SC、Noto Sans CJK SC）。字距不改：Radix 的字距在 36 
 
 ## Open questions
 
-1. `control-compact` 在触屏（768 以下）是否也用 24，还是回到 28。规格按 24 书写，density 页在 767 实测。
+1. 紧凑控件在触屏（768 以下）是否也用 24，还是回到 28。已定：24（2026-10-09 在 767 实测）。规格按 24 书写，density 页在 767 实测。
 2. `heading-5x` 的 26 与 `heading-6x` 的 30 不在网格上，标题与面板内距叠加后是否影响对齐；
    density 页实测后决定是否在用途表里改用 `line-height:3x`（24）与 `6x`（30）以外的组合。

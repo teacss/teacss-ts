@@ -264,9 +264,9 @@ export function SpacingPreview() {
           </button>
         ))}
       </div>
-      <p className="m:0">The document below uses $scaling:0.5@sm on html. At 768px, numeric padding and named gaps both halve; below 768px they return to their defaults.</p>
+      <p className="m:0">The document below uses $spacing:0.125rem@sm on html. At 768px, numeric padding and named gaps both halve; below 768px they return to their defaults. For a whole-page size change, prefer browser zoom or the root font size.</p>
       <div className="overflow-x:auto">
-        <ThemeFrame mode="light" selected={defaults} rootClassName="$scaling:0.5@sm" width={width}>
+        <ThemeFrame mode="light" selected={defaults} rootClassName="$spacing:0.125rem@sm" width={width}>
           <div className="d:flex gap:5x p:4 bg-color:neutral-150">
             <div className="p:4 bg-color:primary-200">p:4</div>
             <div className="p:4x bg-color:primary-200">p:4x · gap:5x</div>

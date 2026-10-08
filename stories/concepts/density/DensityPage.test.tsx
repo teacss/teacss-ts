@@ -22,6 +22,11 @@ describe("DensityPage", () => {
     expect(html).toContain("bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100");
     expect((html.match(/bg-color:primary-800 /g) ?? []).length).toEqual(1);
     expect(html).toContain('aria-label="Filter assets"');
+    expect(html).toContain('class="table border-color:neutral-500');
+    expect(html).toContain("btn--compact");
+    expect(html).toContain("p-y:1@[:where(&amp;)&gt;td]");
+    expect(html).toContain('lang="zh-CN"');
+    expect(html).not.toMatch(/\brd:[0-9]x\b[^"]*"[^>]*class="[^"]*\bbtn\b/);
     expect(html).toContain("border-color:neutral-600 border-color:neutral-700@hover");
     expect(html).toContain("bg-color:neutral-100 shadow:4x");
     expect(html).toContain("bg-color:primary-200");

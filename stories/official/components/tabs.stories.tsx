@@ -123,11 +123,26 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("compact", [
+    {
+      caption: "tab--compact — 24px tabs for panel headers",
+      node: (
+        <div aria-label="Compact view" className="tab-list" role="tablist">
+          <button aria-selected="true" className={`tab tab--compact ${ACTIVE}`} role="tab" type="button">
+            Table
+          </button>
+          <button aria-selected="false" className={`tab tab--compact ${tone.muted}`} role="tab" tabIndex={-1} type="button">
+            Chart
+          </button>
+        </div>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--tabs", rows, [null, null, "disabled-aria-disabled"], learningRules, "tabs"),
+  ...officialStory("official-components--tabs", rows, [null, null, "disabled-aria-disabled", "compact"], learningRules, "tabs"),
 });
 
 export const Tabs = meta.story({ name: "tabs" });

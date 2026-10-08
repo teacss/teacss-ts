@@ -100,11 +100,11 @@ export async function checkStateSizing() {
     for (const fontSize of [16, 32]) {
       doc.documentElement.style.fontSize = `${fontSize}px`;
       for (const scaling of [0.5, 0.9, 1]) {
-        doc.documentElement.style.setProperty("--scaling", String(scaling));
+        doc.documentElement.style.setProperty("--spacing", `${0.25 * scaling}rem`);
         for (const direction of ["ltr", "rtl"]) {
           doc.documentElement.dir = direction;
           await nextFrame();
-          const label = `${width}px/${fontSize}px/scaling-${scaling}/${direction}`;
+          const label = `${width}px/${fontSize}px/spacing-${0.25 * scaling}rem/${direction}`;
           for (const id of ["density-input", "density-textarea", "density-button", "density-select", "density-file", "density-shell-input", "density-grid-input", "density-nested-input"]) {
             const control = item(id);
             const value = computed(control);
@@ -133,7 +133,7 @@ export async function checkStateSizing() {
       }
     }
   }
-  doc.documentElement.style.removeProperty("--scaling");
+  doc.documentElement.style.removeProperty("--spacing");
   item("density-controls").hidden = true;
 
   for (const width of [120, 320, 1024]) {

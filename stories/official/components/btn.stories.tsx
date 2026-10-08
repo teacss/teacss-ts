@@ -84,11 +84,26 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("compact", [
+    {
+      caption: "btn--compact — 24px for table rows and toolbars; 14/20 text at every width",
+      node: (
+        <span className="d:inline-flex gap:2 ali:center">
+          <button className={`btn btn--compact ${tone.solid}`} type="button">
+            Approve
+          </button>
+          <button className={`btn btn--compact ${tone.outline}`} type="button">
+            Edit
+          </button>
+        </span>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--btn", rows, ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale"], learningRules, "btn"),
+  ...officialStory("official-components--btn", rows, ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale", "compact"], learningRules, "btn"),
 });
 
 export const Btn = meta.story({ name: "btn" });

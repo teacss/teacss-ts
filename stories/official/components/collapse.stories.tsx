@@ -30,7 +30,7 @@ const rows = [
     {
       caption: "collapse-motion · collapse-marker-reset · collapse-chevron — native disclosure without prescribed spacing; reduced motion stays instant",
       node: (
-        <details className={`collapse-motion ${SURFACE} rd:5x w:[22rem] max-w:100%`}>
+        <details className={`collapse-motion ${SURFACE} w:[22rem] max-w:100%`}>
           <summary className="collapse-marker-reset collapse-chevron focus-ring stack-row juc:space-between gap:3 p:4 cursor:pointer">Native height animation</summary>
           <div className={`p:4 ${BODY}`}>
             <p>Use these fragments without the grid-based collapse class.</p>
@@ -76,7 +76,7 @@ const rows = [
     {
       caption: "collapse-folds — a fold-without-motion contract hides every non-summary child while the details element is closed",
       node: (
-        <details className={`collapse-folds ${SURFACE} rd:5x w:[22rem] max-w:100%`}>
+        <details className={`collapse-folds ${SURFACE} w:[22rem] max-w:100%`}>
           <summary className="collapse-title">Static disclosure</summary>
           <div className={`p:4 ${BODY}`}>This body appears immediately with no grid transition.</div>
         </details>
@@ -113,7 +113,7 @@ const rows = [
   ]),
   specimenRow("override", [
     {
-      caption: "collapse rd:0 — the base uses rd:5x and an unconditional utility can still square it",
+      caption: "collapse rd:0 — the base uses rd:4x and an unconditional utility can still square it",
       node: (
         <details className={`collapse rd:0 ${SURFACE} w:[22rem] max-w:100%`} open>
           <summary className="collapse-title p:3 p-e:10">

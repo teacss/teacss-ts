@@ -130,7 +130,7 @@ export function ThemeReference() {
       <section className={section}>
         <h3 className="m:0 font-weight:6x">Scale page distances</h3>
         <pre className={code}>
-          <code>{'<html class="$scaling:0.5@sm">'}</code>
+          <code>{'<html class="$spacing:0.125rem@sm">'}</code>
         </pre>
         <SpacingPreview />
       </section>

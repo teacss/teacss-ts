@@ -289,7 +289,7 @@ async function checkBackgroundPatterns(browser, page, fixture, result, check) {
     await page.setViewportSize({ width: sample.width, height: 900 });
     await page.evaluate(({ direction, flow, font, scaling }) => {
       document.documentElement.style.fontSize = `${font}px`;
-      document.documentElement.style.setProperty("--scaling", String(scaling));
+      document.documentElement.style.setProperty("--spacing", `${0.25 * scaling}rem`);
       for (const swatch of document.querySelectorAll(".swatch")) {
         swatch.dir = direction;
         swatch.style.writingMode = flow;
@@ -351,7 +351,7 @@ try {
             await page.evaluate(
               ({ font, scaling, flow }) => {
                 document.documentElement.style.fontSize = `${font}px`;
-                document.documentElement.style.setProperty("--scaling", scaling);
+                document.documentElement.style.setProperty("--spacing", `${0.25 * scaling}rem`);
                 document.getElementById("shadow-examples").style.writingMode = flow;
                 document.getElementById("shadow-examples").dir = scaling === 0.5 || (font === 32 && scaling === 2) ? "rtl" : "ltr";
               },
@@ -377,7 +377,7 @@ try {
         }
         await page.evaluate(() => {
           document.documentElement.style.fontSize = "16px";
-          document.documentElement.style.setProperty("--scaling", 1);
+          document.documentElement.style.setProperty("--spacing", "0.25rem");
           document.getElementById("shadow-examples").style.writingMode = "horizontal-tb";
         });
         await keyboardTo(page, "shadow-child");
@@ -466,7 +466,7 @@ try {
               await page.evaluate(
                 ({ font, scaling }) => {
                   document.documentElement.style.fontSize = `${font}px`;
-                  document.documentElement.style.setProperty("--scaling", scaling);
+                  document.documentElement.style.setProperty("--spacing", `${0.25 * scaling}rem`);
                   document.documentElement.dir = scaling === 0.5 ? "rtl" : "ltr";
                   document.getElementById("native-content").style.writingMode = font === 16 ? (scaling === 2 ? "vertical-rl" : "horizontal-tb") : scaling === 0.5 ? "vertical-rl" : "vertical-lr";
                 },
@@ -480,7 +480,7 @@ try {
         }
         await page.evaluate(() => {
           document.documentElement.style.fontSize = "16px";
-          document.documentElement.style.setProperty("--scaling", 1);
+          document.documentElement.style.setProperty("--spacing", "0.25rem");
           document.getElementById("native-content").style.writingMode = "horizontal-tb";
         });
         await page.locator("#trigger").click();

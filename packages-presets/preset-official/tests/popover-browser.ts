@@ -37,7 +37,10 @@ function checkContent(layers: boolean) {
   const style = (id: string) => getComputedStyle(node(id));
   const near = (a: number, b: number) => Math.abs(a - b) < 0.1;
   const spacing = Number.parseFloat(style("native-content").paddingTop);
-  const expected = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * Number(getComputedStyle(document.documentElement).getPropertyValue("--scaling") || 1);
+  const rootStyle = getComputedStyle(document.documentElement);
+  const base = rootStyle.getPropertyValue("--spacing").trim() || "0.25rem";
+  // p:4 / gap:4 are four spacing units; --spacing is a rem (or px) length on html.
+  const expected = 4 * (base.endsWith("rem") ? Number.parseFloat(base) * Number.parseFloat(rootStyle.fontSize) : Number.parseFloat(base));
   check("native column and scaled padding/gap", style("native-content").display === "flex" && style("native-content").flexDirection === "column" && near(spacing, expected) && near(Number.parseFloat(style("native-content").gap), expected), style("native-content").cssText);
   if (node("panel").matches(":popover-open")) {
     const [first, second] = [...node("native-content").children].map((child) => child.getBoundingClientRect());

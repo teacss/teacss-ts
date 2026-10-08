@@ -60,14 +60,14 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   it("keeps on-demand apply dependencies in entry and later CSS modules", async () => {
     const run = harness(pluginTeacss({ config: { presets: [presetStandard({ preflight: "on-demand" })] }, contents: ['<div class="panel" />'], optimize: false }));
     const entry = text(await run("@teacss; .panel{ @apply p:4; }", "/proj/index.css"));
-    expect(entry.includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
+    expect(entry.includes("--spacing:0.25rem")).toEqual(true);
     expect(entry.includes(".p\\:4")).toEqual(false);
 
     const module = text(await run(".panel{ @apply bg-color:red-500; }", "/proj/panel.css"));
     expect(module.includes("--color-red-500:")).toEqual(true);
     expect(module.includes(".bg-color\\:red-500")).toEqual(false);
     const updated = text(await run(".panel{ @apply p:2; }", "/proj/panel.css"));
-    expect(updated.includes("--spacing:calc(0.25rem * var(--scaling, 1))")).toEqual(true);
+    expect(updated.includes("--spacing:0.25rem")).toEqual(true);
     expect(updated.includes("--color-red-500:")).toEqual(false);
   });
 

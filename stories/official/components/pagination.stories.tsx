@@ -50,11 +50,32 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("compact", [
+    {
+      caption: "pagination-link--compact — 24px page links under a dense table",
+      node: (
+        <nav aria-label="Compact result pages" className="pagination">
+          <ul className="pagination-list">
+            <li className="pagination-item">
+              <a aria-current="page" className={`${CURRENT} pagination-link--compact`} href="#pagination-compact-1">
+                1
+              </a>
+            </li>
+            <li className="pagination-item">
+              <a className={`${PAGE} pagination-link--compact`} href="#pagination-compact-2">
+                2
+              </a>
+            </li>
+          </ul>
+        </nav>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--pagination", rows, ["pagination-pagination-list-pagination-item-pagination-link-pagination-ellipsis-p"], learningRules, "pagination"),
+  ...officialStory("official-components--pagination", rows, ["pagination-pagination-list-pagination-item-pagination-link-pagination-ellipsis-p", "compact"], learningRules, "pagination"),
 });
 
 export const Pagination = meta.story({ name: "pagination" });

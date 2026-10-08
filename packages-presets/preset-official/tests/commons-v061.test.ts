@@ -25,8 +25,8 @@ const expectedCommons = {
   "media-fluid": ["d:block", "inline-size:100%", "block-size:auto"],
   "content-wrap": ["min-inline-size:0", "overflow-wrap:anywhere"],
   "content-inline-bounds": ["min-inline-size:0", "max-inline-size:100%"],
-  "surface-card": ["rd:6x", "border-width:1"],
-  "surface-panel": ["rd:5x", "border-width:1"],
+  "surface-card": ["rd:4x", "border-width:1"],
+  "surface-panel": ["rd:4x", "border-width:1"],
   "surface-popup": ["rd:4x", "border-width:1", "shadow:4x"],
   "surface-overlay": ["border-width:1", "shadow:5x"],
 };
@@ -51,8 +51,8 @@ const expectedDeclarations: Record<string, Record<string, string>> = {
   "media-fluid": { display: "block", "inline-size": "100%", "block-size": "auto" },
   "content-wrap": { "min-inline-size": zero, "overflow-wrap": "anywhere" },
   "content-inline-bounds": { "min-inline-size": zero, "max-inline-size": "100%" },
-  "surface-card": { "border-radius": "var(--radius-6x)", "border-width": "1px" },
-  "surface-panel": { "border-radius": "var(--radius-5x)", "border-width": "1px" },
+  "surface-card": { "border-radius": "var(--radius-4x)", "border-width": "1px" },
+  "surface-panel": { "border-radius": "var(--radius-4x)", "border-width": "1px" },
 };
 
 function declarationList(css: string): [string, string, boolean][] {

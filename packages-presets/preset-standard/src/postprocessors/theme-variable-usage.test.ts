@@ -3,10 +3,11 @@ import { createGenerator } from "@teacss/core";
 import { themeBodies } from "../../tests/theme-css";
 import { presetStandard } from "../index";
 import { resetPreflightCSS } from "../preflights/reset";
+import { fontFamily } from "../themes/typography";
 import { extractCssVariableReferences, rewriteCssVariableReferences } from "./theme-variable-usage";
 
-const defaultSansDeclaration = "--font-family-sans:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';";
-const defaultMonoDeclaration = "--font-family-mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;";
+const defaultSansDeclaration = `--font-family-sans:${fontFamily.sans};`;
+const defaultMonoDeclaration = `--font-family-mono:${fontFamily.mono};`;
 
 function themePreflightCSS(css: string | undefined): string {
   return css?.startsWith(resetPreflightCSS) ? css.slice(resetPreflightCSS.length) : (css ?? "");

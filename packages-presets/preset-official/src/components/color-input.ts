@@ -15,7 +15,7 @@ export const colorInputShortcuts: CustomShortcut[] = [
       "w:8@sm",
       "h:8@sm",
       "p:1",
-      "rd:4x",
+      "rd:2x",
       "border-width:1",
       "vertical-align:middle",
       "cursor:pointer",

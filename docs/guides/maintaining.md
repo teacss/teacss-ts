@@ -43,8 +43,8 @@ bunx --no-install playwright install chromium firefox webkit
 bun run check:browser
 ```
 
-This reuses `theme-browser.ts`: all 72 routes in Chromium, Firefox and WebKit,
-including 767↔768px and 899↔900px scaling transitions and `/contrast-dense`, the
+This reuses `theme-browser.ts`: all routes in Chromium, Firefox and WebKit,
+including `/contrast-dense`, the
 data-dense color profile's usage pairs for `ink`, `lime`, the state defaults and
 every family in both modes. It fails on missing or
 failed assertions and writes engine versions and counts to
@@ -61,7 +61,7 @@ The same command also runs `check-official-browser.mjs`, reusing
 `fragments-browser.ts`, `popover-browser.ts`, `tabs-browser.ts`,
 `background-pattern-browser.ts` and `geometry-browser.ts`. It checks 12 generated-CSS modes
 per fixture, real Tab/pointer focus, forced-color outlines, important overrides,
-writing modes, font/scaling changes, native placement and explicit portal/viewport
+writing modes, root font and `--spacing` changes, native placement and explicit portal/viewport
 ownership. Tabs cover bounded strips, focus scrolling, LTR/RTL and the 767/768px
 breakpoint. Versions, assertions and screenshots remain in
 `.cache/official-browser-checks/`. WebKit forced-color emulation retains computed
@@ -71,7 +71,7 @@ CSS pixels, including DPR 2, and check optional paints, invalid values,
 1023→1024→1023px recovery, separate size/image overrides, selection and native
 Tab/pointer input. Reports record unsupported forced-color capabilities explicitly.
 Geometry screenshots each chevron direction, an open-rotated chevron and LTR/RTL
-breadcrumb separators at `--scaling:6`, requiring painted ink bounds within 1px
+breadcrumb separators at `--spacing:1.5rem`, requiring painted ink bounds within 1px
 of their square's centre. Popover placement opens all twelve modifiers in LTR,
 document RTL and popover-only RTL (an LTR root, which only `self-` keywords follow),
 in layered and unlayered output, at 1280×900 with a transform-free anchor and a
@@ -154,7 +154,7 @@ The main fixture also measures dropdown caps and modal/sheet footer geometry
 across viewport sizes, root font sizes, spacing scales and LTR/RTL, and checks
 native disabled fieldset/legend behavior on wrapped toggles.
 It checks text controls and plain, grid and nested input shells at 320/768px,
-root font sizes 16/32px and scaling .5/.9/1, including unchanged default heights.
+root font sizes 16/32px and `--spacing` .125/.225/.25rem, including unchanged default heights.
 
 For display and hidden-state changes, run
 `bun packages-presets/preset-official/tests/hidden-browser.ts` and inspect
@@ -199,8 +199,9 @@ with the same LightningCSS version as build adapters and inspect
 `window.regionResult` in Chromium, Firefox and WebKit.
 
 The DEFAULT-scale routes retain explicit custom-value and disabled-preflight
-coverage. Scaling routes additionally inspect `--scaling → --spacing → default
-1x…9x`, numeric and negative values, fixed overrides, and root breakpoint changes.
+coverage. `--scaling` and its routes were removed in 0.7.2; `--spacing` is the only
+distance knob; Standard unit tests assert that a responsive html override sits
+after the zero-specificity default, and Official fixtures drive `--spacing` directly.
 Record exact routes, viewport transitions, engine versions and results after
 running the fixtures; starting their servers does not establish passing checks.
 

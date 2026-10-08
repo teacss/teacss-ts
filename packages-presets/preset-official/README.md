@@ -224,8 +224,12 @@ grid-based `collapse` or the immediate `collapse-folds` hiding contract.
 Text controls (`btn`, `input`, `file-input`, and `input-shell`) use responsive
 minimum block sizes, with padding that leaves room for their text. At the default
 root font and spacing, the single-line baseline remains 36px below `sm` and 32px
-from `sm`. Reducing root `--scaling` reduces spacing while content can keep the
-control taller than that minimum; font size and line height do not shrink.
+from `sm`. `btn--compact`, `input--compact`, `input-shell--compact`,
+`select--compact`, `tab--compact` and `pagination-link--compact` make controls
+24px with 14/20 text at every width (`input-shell--compact` is not for
+`input-shell--grid`), for table rows and toolbars. Reducing
+root `--spacing` reduces spacing while content can keep the control taller than
+that minimum; font size and line height do not shrink.
 `textarea` retains its 20-unit minimum. If an explicit height should be smaller
 than a component's density floor, override `min-block-size:` as well and retain
 enough space for its text.
@@ -495,6 +499,8 @@ filters do not drive its collapsing or reset visibility. Checkboxes (or
 `menu-indicator` directly inside its `menu-action`; only that action's
 `aria-checked="true"` reveals the marker, not another ancestor's state.
 
+`table` sets 14/20 text, 6px block and 12px inline cell padding and 12px header
+text: a 32px row plus the row line. Cells holding a compact control use `p-y:1`.
 Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
 `table-row` draws borders on its direct cells; nested tables keep their own
 pinning and row separators. Base table typography still flows into content.
@@ -602,10 +608,15 @@ cannot overflow. Combine them when both behaviors are needed.
 
 | Surface | Exact composition |
 | --- | --- |
-| `surface-card` | `rd:6x border-width:1` |
-| `surface-panel` | `rd:5x border-width:1` |
+| `surface-card` | `rd:4x border-width:1` |
+| `surface-panel` | `rd:4x border-width:1` |
 | `surface-popup` | `rd:4x border-width:1 shadow:4x` |
 | `surface-overlay` | `border-width:1 shadow:5x` |
+
+Official radii follow three classes: controls, tabs and joined groups `rd:2x`
+(4px); small parts such as badges, kbd, checkboxes, menu and tree items `rd:1x`
+(3px); surfaces `rd:4x` (8px). `tab-list` is `rd:3x` so 4px tabs inset by 2px
+stay concentric. `--T-radius-factor` scales all of them together.
 
 Surfaces do not add colors, padding or layout. Card and panel do not clear an
 existing shadow; overlay does not choose a radius. Border style comes from
@@ -628,7 +639,7 @@ class name directly in HTML. No JavaScript helper or base class is required.
 
 `P` and `N` below describe the primary and second paint, not extra CSS variables.
 Gradient layers are listed from front to back. All measurements are physical,
-fixed pixels; RTL, writing mode, root font size and `--scaling` do not change them.
+fixed pixels; RTL, writing mode, root font size and `--spacing` do not change them.
 
 | Complete class | Geometry and paint | Default `background-size` |
 | --- | --- | --- |
@@ -897,7 +908,7 @@ alert         alert alert-title alert-description
 avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
 badge         badge badge--link
 breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
-btn           btn
+btn           btn btn--compact
 calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
 carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom
@@ -911,7 +922,7 @@ dropzone      dropzone dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
 color-input   color-input
-field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
+field         field field-label field-hint input textarea field-group field-legend field-row field-error input--compact input-shell input-shell--grid input-shell--compact input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
 file-input    file-input
 filter        filter filter-reset
 footer        footer footer--center footer-title
@@ -930,13 +941,13 @@ modal         modal modal-header modal-title modal-body modal-footer modal--moti
 popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
-pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
+pagination    pagination pagination-list pagination-item pagination-link pagination-link--compact pagination-ellipsis pagination-ellipsis-label
 prose         prose prose-hans prose-hant
 progress      progress progress-indicator progress-indicator--indeterminate
 radio         radio
 range         range range--vertical
 rating        rating
-select        select select--customizable
+select        select select--customizable select--compact
 sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start sheet--top sheet--right sheet--bottom sheet--left
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
 stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-description stat-figure stat-actions
@@ -944,7 +955,7 @@ status        status
 steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale
 table         table-scroll table table-row table-body table-footer table-numeric table-caption table--pin-rows table--pin-cols
-tabs          tab-group tab-list tab-list--vertical tab tab-content
+tabs          tab-group tab-list tab-list--vertical tab tab--compact tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
 toggle        toggle

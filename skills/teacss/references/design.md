@@ -29,7 +29,8 @@ For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 
 ## Typography
 
-- Prefer [Official text/heading scales](presets.md#typography) when their metrics fit.
+- Use the [density table](standard.md#density) for data-dense screens; otherwise
+  prefer [Official text/heading scales](presets.md#typography) when their metrics fit.
   Named/`x` line heights are lengths; bare numbers are multipliers.
 - Preflight resets headings; HTML levels express meaning.
 - Prose: `max-w:[65ch]`; headings: `text-wrap:balance`; paragraphs: `text-wrap:pretty`.
@@ -44,8 +45,8 @@ For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 ## Surfaces
 
 Concentric corners follow **outer radius = inner radius + inset**. At default
-16px root size/radius factor 1, an `rd:4x` (8px) control inside `p:4` (16px)
-matches an `rd:8x` (24px) container. Include borders and changed theme values;
+16px root size/radius factor 1, an `rd:2x` (4px) control inside a `p:1` (4px)
+toolbar matches an `rd:4x` (8px) container. Include borders and changed theme values;
 spacing and radius use different scales.
 
 - Use `rd:100%` on squares for circles, `rd:9999px` for pills.

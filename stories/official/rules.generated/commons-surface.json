@@ -5,9 +5,9 @@
   "gap:4": "/* layer: utilities */\n.gap\\:4{gap:calc(var(--spacing) * 4);}",
   "p:4": "/* layer: utilities */\n.p\\:4{padding:calc(var(--spacing) * 4);}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
-  "surface-card": "/* layer: shortcuts */\n.surface-card{border-width:1px;border-radius:var(--radius-6x);}",
+  "surface-card": "/* layer: shortcuts */\n.surface-card{border-width:1px;border-radius:var(--radius-4x);}",
   "surface-overlay": "/* layer: properties */\n@property --T-shadow{syntax:\"*\";inherits:false;}\n@property --T-shadow-color{syntax:\"*\";inherits:false;}\n/* layer: shortcuts */\n.surface-overlay{border-width:1px;--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.2));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}",
-  "surface-panel": "/* layer: shortcuts */\n.surface-panel{border-width:1px;border-radius:var(--radius-5x);}",
+  "surface-panel": "/* layer: shortcuts */\n.surface-panel{border-width:1px;border-radius:var(--radius-4x);}",
   "surface-popup": "/* layer: properties */\n@property --T-shadow{syntax:\"*\";inherits:false;}\n@property --T-shadow-color{syntax:\"*\";inherits:false;}\n/* layer: shortcuts */\n.surface-popup{border-width:1px;border-radius:var(--radius-4x);--T-shadow:0 8px 40px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 12px 32px -16px var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}"
 }

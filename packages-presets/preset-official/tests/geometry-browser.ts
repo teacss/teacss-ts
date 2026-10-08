@@ -1,6 +1,6 @@
 // Run with Bun. Each specimen centres one rotated mark in a fixed square; the
 // runner screenshots it and compares the painted ink bounds with the square's
-// centre. Large `--scaling` exaggerates any off-centre V to many pixels.
+// centre. A large `--spacing` exaggerates any off-centre V to many pixels.
 import { browserStyles } from "./browser-styles";
 
 const BOX = "d:flex juc:center ali:center w:[160px] h:[160px] bg-color:white text-color:black";
@@ -25,7 +25,7 @@ const server = Bun.serve({
     return new Response(
       `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rotated mark geometry fixture</title><style>${pages.css(query)}${pages.baseline(query)}
-html{--scaling:6}body{margin:0;display:flex;flex-wrap:wrap;gap:16px;padding:16px;background:white}section{display:contents}ol{margin:0;padding:0}
+html{--spacing:1.5rem}body{margin:0;display:flex;flex-wrap:wrap;gap:16px;padding:16px;background:white}section{display:contents}ol{margin:0;padding:0}
 </style>${markup}`,
       { headers: { "content-type": "text/html; charset=utf-8" } },
     );

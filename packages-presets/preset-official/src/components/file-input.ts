@@ -13,7 +13,7 @@ export const fileInputShortcuts: CustomShortcut[] = [
       "block-size:auto",
       "min-block-size:9",
       "min-block-size:8@sm",
-      "rd:4x",
+      "rd:2x",
       "border-width:1",
       "p-s:0",
       "p-e:3",

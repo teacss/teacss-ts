@@ -41,9 +41,9 @@ describe("Official in-page learning", () => {
     expect(scenes).toBeGreaterThan(250);
   });
 
-  it("keeps the nine button specimens without duplicating the active DOM", () => {
+  it("keeps the ten button specimens without duplicating the active DOM", () => {
     const definition = Btn.meta.input.parameters?.learning as LearningDefinition;
-    expect(Object.keys(definition.scenes)).toEqual(["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale"]);
+    expect(Object.keys(definition.scenes)).toEqual(["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale", "compact"]);
     const page = Btn.meta.input.render?.({ scene: "disabled" }, {} as never);
     const html = renderStoryNode(page);
     expect(html.match(/>Disabled<\/button>/gu)).toHaveLength(1);

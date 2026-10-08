@@ -165,15 +165,17 @@ are invalid. OS conditions are independent.
 using html selections. Whole themes, role scheme blocks and `data-css-theme`
 are unsupported.
 
-### Scale default spacing
+### Root distances and size
 
-Set `$scaling:0.5@sm` on html to halve default distances at `sm` (default 768px).
-The chain is `--scaling → --spacing → spacing 1x…9x`, with fallback multiplier 1.
-Root `--spacing` replaces the base formula; custom named values remain final.
-Descendant-only multiplier changes do not recompute inherited root values.
-Default font sizes stay unchanged: controls need content-driven sizing, such as
-`min-block-size:9 p-block:1`, so reduced spacing cannot force text into a fixed height.
-See [scales and overrides](standard.md#values).
+Every scale is rem-based, so browser zoom and the root font size already scale
+the whole page. To change distances only, override `--spacing` (default
+`0.25rem`) on html, e.g. `$spacing:0.1875rem` or `$spacing:0.125rem@sm`; numeric
+and default named spacing follow, custom named values stay final. Variables
+resolve where declared, so a descendant-only override does not recompute
+inherited values. `--T-radius-factor` scales every radius the same way. Font sizes
+do not follow spacing: controls size from content (`min-block-size:8 p-block:1`),
+so smaller spacing never forces text into a fixed height. See
+[scales](standard.md#values) and [density](standard.md#density).
 
 ### Root language
 

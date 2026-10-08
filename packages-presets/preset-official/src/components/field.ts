@@ -9,6 +9,7 @@ export const fieldShortcuts: CustomShortcut[] = [
   ["field-label", ["text-label"]],
   ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
+  ["input--compact", ["min-block-size:6", "min-block-size:6@sm", "p-inline:2", "p-block:0", "font-size:2x", "line-height:2x"]],
   ["textarea", ["field-base", "min-block-size:20", "min-block-size:20@sm", "p-block:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
   ["field-legend", ["text-control", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
@@ -45,6 +46,23 @@ export const fieldShortcuts: CustomShortcut[] = [
       "line-height:inherit@[:where(&)_>_:is(input,textarea)]",
       "opacity:64@[&:has(>input:disabled,>textarea:disabled)]",
       "cursor:not-allowed@[&:has(>input:disabled,>textarea:disabled)]",
+    ],
+  ],
+  // Not for input-shell--grid, whose stacked addons own their own padding.
+  [
+    "input-shell--compact",
+    [
+      "min-block-size:6",
+      "min-block-size:6@sm",
+      "p-inline:2",
+      "p-block:0",
+      "font-size:2x",
+      "line-height:2x",
+      "p-x:2@[:where(&)>.input-affix]",
+      "m-s:-2@[:where(&)>.input-affix:first-child]",
+      "m-e:2@[:where(&)>.input-affix:first-child]",
+      "m-s:2@[:where(&)>.input-affix:last-child]",
+      "m-e:-2@[:where(&)>.input-affix:last-child]",
     ],
   ],
   [

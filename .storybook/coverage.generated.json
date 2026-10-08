@@ -7189,6 +7189,14 @@
           },
           "parameters": {},
           "label": "press scale"
+        },
+        {
+          "key": "compact",
+          "defaults": {
+            "scene": "compact"
+          },
+          "parameters": {},
+          "label": "compact"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -7970,6 +7978,14 @@
           },
           "parameters": {},
           "label": "wrapped row"
+        },
+        {
+          "key": "compact",
+          "defaults": {
+            "scene": "compact"
+          },
+          "parameters": {},
+          "label": "compact"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -8930,6 +8946,14 @@
           },
           "parameters": {},
           "label": "pagination pagination list pagination item pagination link pagination ellipsis p"
+        },
+        {
+          "key": "compact",
+          "defaults": {
+            "scene": "compact"
+          },
+          "parameters": {},
+          "label": "compact"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -9288,6 +9312,14 @@
           },
           "parameters": {},
           "label": "disabled aria disabled"
+        },
+        {
+          "key": "compact",
+          "defaults": {
+            "scene": "compact"
+          },
+          "parameters": {},
+          "label": "compact"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -9677,6 +9709,14 @@
           },
           "parameters": {},
           "label": "disabled aria disabled"
+        },
+        {
+          "key": "compact",
+          "defaults": {
+            "scene": "compact"
+          },
+          "parameters": {},
+          "label": "compact"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",

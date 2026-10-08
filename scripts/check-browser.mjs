@@ -72,18 +72,6 @@ async function run(name, resultKey) {
             assertions = await page.evaluate(() => window.runSpacingHoverChecks(false));
             assertBrowserReport(assertions, `${engine.name()} ${route} unhovered`);
           }
-          if (route.startsWith("/scaling-")) {
-            // Both the standard 768px and customized 900px breakpoint, then restoration.
-            for (const width of [767, 768, 899, 900, 767]) {
-              context = `${engine.name()} ${route} at ${width}px`;
-              await page.setViewportSize({ width, height: 900 });
-              assertions = await page.evaluate(async () => {
-                await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-                return window.checkScalingViewport();
-              });
-              assertBrowserReport(assertions, `${engine.name()} ${route} at ${width}px`);
-            }
-          }
           if (pageErrors.length) throw new Error(`${engine.name()} ${route}: ${pageErrors.join("; ")}`);
           result.routes.push({ route, assertions: assertions.count });
           result.assertions += assertions.count;
