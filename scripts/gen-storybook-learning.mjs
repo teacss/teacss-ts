@@ -10,8 +10,9 @@ import { spacingCandidates } from "../stories/standard/_learning/spacing.tsx";
 import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
-// Brand palettes are shown on concepts/brands; Standard pages keep standard-palette examples.
-const brandStep = new RegExp(`:(?:${brandColors.join("|")})-\\d+$`);
+// Brand palettes are shown on concepts/brands, so Standard pages skip them in
+// examples; ink stays because it is the default primary palette.
+const brandStep = new RegExp(`:(?:${brandColors.filter((name) => name !== "ink").join("|")})-\\d+$`);
 const rules = {};
 for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates])].sort()) {
   const { css } = await generator.generate(token, { preflights: false });

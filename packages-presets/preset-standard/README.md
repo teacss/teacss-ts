@@ -115,9 +115,11 @@ neutral, success → jade, warning → amber, failure → red, and general → b
 Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.
 Official adds structure without background/hover/foreground color aliases.
 
-`ink` is a complete 12-step physical palette in both modes: gray surfaces,
-near-black light-mode and near-white dark-mode 800/850 fills, and 900/950 text.
-Consume it through `primary`; it adds no role. `gray` and `sage` remain available.
+`ink` is Yiplex's warm paper neutral, a complete 12-step palette in both modes:
+paper grounds and hairlines at `100–400`, neutral strokes at `500–700`, olive-gray
+text at `800`, a neutral solid at `850` and publishing ink at `900/950`; dark mode
+inverts to carbon grounds and warm light text. Consume it through `primary`; it
+adds no role. `gray` and `sage` remain available.
 Absent role attributes use ink/gray defaults without candidate lists. Explicit
 html selections, including `ink`, still require the corresponding role list.
 

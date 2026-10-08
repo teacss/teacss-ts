@@ -17,8 +17,8 @@ const RADIX_BANDS: readonly PaletteBand[] = [
   { label: "Text", span: 2 },
 ];
 
-// TeaCSS ink precedes the Radix palette family order.
-const FAMILIES = ["ink", "gray", "mauve", "slate", "sage", "olive", "sand", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"];
+// Radix palette family order; brand palettes such as ink and yip live on concepts/brands.
+const FAMILIES = ["gray", "mauve", "slate", "sage", "olive", "sand", "tomato", "red", "ruby", "crimson", "pink", "plum", "purple", "violet", "iris", "indigo", "blue", "cyan", "teal", "jade", "green", "grass", "bronze", "gold", "brown", "orange", "amber", "yellow", "lime", "mint", "sky"];
 
 const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
