@@ -126,7 +126,7 @@ release: published-0.7.0
 
 ### T6：配套仓库迁移（A11，源码部分）
 
-- [ ] `website`、`brands`：由本会话迁移直接类名、recipe、模板、生成资料、文档与测试。
+- [ ] `website`：由用户自行处理（2026-10-08 用户决定），不在本计划执行范围；`brands` 只有 CSS 声明，无需迁移。
 - [ ] `astro`、`react`：各启动独立会话（工作目录分别为该仓库，使用 `teasim-astro` /
   `teasim-react` skill，基于 `master` 的隔离 worktree）自行迁移；本会话不改其源码，只核对结果，见 §4 第 2 项。
 - [ ] 先用本地 TeaCSS 构建（既有本地消费方式）运行各仓库自身检查，确认没有残留的旧前缀。
