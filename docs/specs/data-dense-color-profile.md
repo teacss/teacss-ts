@@ -2,16 +2,15 @@
 source: v05-enterprise-data-color-profile
 status: accepted
 priority: P1
-target-version: 0.8.0
+target-version: 0.7.2
 release: withheld
 ---
 
 # 数据密集型界面的用色契约与 chart 色板
 
 来源：[提案 v05](../proposals/v05-enterprise-data-color-profile.md)，方向与信号色于
-2026-10-08 确认。本规格把提案的七条原则写成可验证的契约，分两期：第一期是文档、
-Storybook 与守门（不改 CSS 输出，可随 0.7.x 发布）；第二期是 `chart` 变量组（新增输出，
-目标 0.8.0）。`accepted` 表示契约已确认，不表示已实现。编写时基线 `bc7577f8`，根版本 0.7.1。
+2026-10-08 确认。本规格把提案的七条原则写成可验证的契约。全部内容都是向后兼容的新增，
+目标版本 0.7.2（用户 2026-10-09 决定：无破坏性更新，不升 0.8.0）。`accepted` 表示契约已确认，不表示已实现。编写时基线 `bc7577f8`，根版本 0.7.1。
 
 ## 1. 目标与范围
 
@@ -101,7 +100,7 @@ palette 页。审计规则：Official 故事与 Storybook 外壳中不得出现 
 Official 不新增带颜色的名称，层级组合由消费端 recipe 承担，TeaCSS 在 density 页演示。
 深色页面底取 200 还是 150 由 §9 实测后定稿。
 
-## 4. chart 变量组（第二期，0.8.0）
+## 4. chart 变量组
 
 ### 4.1 名称与值
 
@@ -165,14 +164,13 @@ Standard 主题新增 `chart` 组，经 `theme-variables.ts` 扁平化为 `--cha
 
 | 步骤 | 交付 | 验证出口 | 发布 |
 | --- | --- | --- | --- |
-| 1. 守门与矩阵 | 扩展 discipline 测试；对比度矩阵加入用途对（ink、lime 两轮） | 现有故事通过；矩阵三引擎通过 | 0.7.x |
-| 2. density 页与文档 | density 页、README、Skill、实色对说明 | Storybook 审计、Skill 预算、浏览器检查 | 0.7.x |
+| 1. 守门与矩阵 | 扩展 discipline 测试；对比度矩阵加入用途对（ink、lime 两轮） | 现有故事通过；矩阵三引擎通过 | 0.7.2 |
+| 2. density 页与文档 | density 页、README、Skill、实色对说明 | Storybook 审计、Skill 预算、浏览器检查 | 0.7.2 |
 | 3. 透明度与层级实测 | 在 density 页按三引擎测 `/16 /24` 与深色页面底 | 记录数值，更新本规格 §2.4、§3 | 随 2 |
-| 4. chart 生成 | `gen-chart.mjs`、`chart.ts`、theme 变量、on-demand 依赖、词汇与补全 | `check:generated`、Standard 测试、on-demand 输出测试 | 0.8.0 |
-| 5. palette chart 分区与 v0 契约 | Storybook、契约、升级说明 | 审计与链接检查 | 0.8.0 |
+| 4. chart 生成 | `gen-chart.mjs`、`chart.ts`、theme 变量、on-demand 依赖、词汇与补全 | `check:generated`、Standard 测试、on-demand 输出测试 | 0.7.2 |
+| 5. palette chart 分区与 v0 契约 | Storybook、契约、升级说明 | 审计与链接检查 | 0.7.2 |
 
-步骤 1–3 不改 CSS 输出，可先合入 master 并随 0.7.x 发布；步骤 4 起升版 0.8.0。
-发布仍需用户另行明确要求。
+全部步骤完成并通过针对性检查后升版 0.7.2；发布仍需用户另行明确要求。
 
 ## 9. 验收矩阵
 
@@ -191,7 +189,6 @@ Standard 主题新增 `chart` 组，经 `theme-variables.ts` 扁平化为 `--cha
 
 - 当前：规格已接受，未实施。
 - 由实测定稿：选中与焦点行透明度；深色页面底 200 或 150；分类色 8 个的最终顺序。
-- 由用户决定：步骤 1–3 是否随下一个 0.7.x 发布，还是与 chart 一起等 0.8.0。
 
 ## 附录 A：chart 方案锚点（待生成脚本定稿）
 

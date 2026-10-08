@@ -134,8 +134,7 @@ Official 审计继续拒绝 primary 的 150–700 和 950 级。
 - Standard：`chart` 变量组及生成脚本、词汇、补全和 `check:generated` 覆盖。
 - Official：无边框的明度分层 `surface-*` 变体（或现有名称的组合约定）。
 - 守门：Official 审计放行 `primary-800/<alpha>`，其余不变；矩阵断言。
-- 版本：`chart` 变量与新 `surface-*` 名称是向后兼容的新增，目标 0.8.0；
-  文档、用途表和配置建议可随 0.7.x 先发。
+- 版本：全部内容向后兼容，目标 0.7.2。
 
 不包含：
 
