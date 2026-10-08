@@ -1,6 +1,6 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.6.8**, pre-1.0.
+Published contract: **0.6.9**, pre-1.0.
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -194,7 +194,9 @@ Official filter uses `data-filter-mode`; `data-css-appearance` is reserved for S
 Skeleton radius is independent of sibling position. Avatar image/fallback and
 Progress track/fill inherit their root radius; Avatar groups skip `[hidden]`
 children when overlapping, and Breadcrumb suppresses the final visible item's
-separator. Sibling checkbox marks read `data-css-peer` on their native input.
+separator. Rotated `chevron-*` marks and Breadcrumb separators are shifted in their
+own frame so the painted mark is centred, scaled with `--spacing` and mirrored in
+RTL. Sibling checkbox marks read `data-css-peer` on their native input.
 The [Official reference](../../packages-presets/preset-official/README.md) defines
 each component's required markup, modifiers and interaction limits.
 
@@ -204,7 +206,13 @@ provides no cross-framework recipe. The opt-in `focus-shadow` / `focus-shadow-fl
 modes use only own-element `:focus-visible`, preserve elevation and restore a
 system `Highlight` outline in forced colors. Their 2px rings and 1px/0px gaps are
 fixed geometry; spaced mode's white fallback requires an explicit matching gap
-color on nonwhite surfaces. Existing native focus defaults remain unchanged.
+color on nonwhite surfaces. `focus-shadow-within` applies the 1px-gap ring on
+`:focus-within`, including pointer focus. Existing native focus defaults remain unchanged.
+Popover placement modifiers resolve `self-` position-area keywords against the
+popover's own direction and keep margin only on the placement axis, so start/end
+placements align flush with the anchor; their margins use `.popover-content`
+specificity. `sheet--top/right/bottom/left` are physical viewport edges that never
+mirror; the logical sheet sides follow writing direction.
 `overlay-content` supplies only flex column, gap 4 and padding 4 from `--spacing`.
 Use it on inner content with one padding owner; existing Popover/Dropdown
 visibility, positioning and runtime contracts remain independent.
