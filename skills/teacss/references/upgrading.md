@@ -1,4 +1,4 @@
-# Upgrade to 0.7.1
+# Upgrade to 0.7.2
 
 Confirm publication; see [setup](setup.md).
 

@@ -3,7 +3,7 @@ source: v06-enterprise-dense-layout-profile
 status: accepted
 priority: P1
 target-version: 0.7.2
-release: withheld
+release: versioned, publication pending
 ---
 
 # 数据密集型界面的排版、间距与尺寸契约
