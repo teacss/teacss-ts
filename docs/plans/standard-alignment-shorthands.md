@@ -97,15 +97,15 @@ release: withheld
 
 ### T4：Storybook 页面、外壳与浏览器验收（A09、A10）
 
-- [ ] 迁移 `stories/` 全目录（Official、Standard、concepts、icons）、`.storybook/`、
+- [x] 迁移 `stories/` 全目录（Official、Standard、concepts、icons）、`.storybook/`、
   `packages-integrations/storybooks/src/` 的实际类名，包括 `specimen-code.ts` 的分类正则
   与 code serializer 的布局剥离逻辑。
-- [ ] 逐个处理 §1 列出的 `${property}:` 拼装路径，改用显式前缀来源；九个页面展示
+- [x] 逐个处理 §1 列出的 `${property}:` 拼装路径，改用显式前缀来源；九个页面展示
   `ali → align-items` 说明，story ID 不变。
-- [ ] `w3cPropertyCoverage.data.ts` 的语法示例与说明改为新前缀，链接与分类保留。
-- [ ] 运行 `gen:learning`、`gen:storybook-icons`、`gen:storybook-coverage`；
+- [x] `w3cPropertyCoverage.data.ts` 的语法示例与说明改为新前缀，链接与分类保留。
+- [x] 运行 `gen:learning`、`gen:storybook-icons`、`gen:storybook-coverage`；
   更新 `.storybook/acceptance.json` 及 `scripts/storybook-manager.test.mjs` 中属于 utility 的项。
-- [ ] 按 [gallery guide](../guides/storybook-gallery.md) 做开发 / 静态检查：九个页面及受影响
+- [x] 按 [gallery guide](../guides/storybook-gallery.md) 做开发 / 静态检查：九个页面及受影响
   外壳的 Try it、示例、Token reference、生成 CSS、computed style、Copy、Reset、Share；
   旧 story URL 可打开。运行 `rules-browser.ts` 等既有 fixture，在 Chromium / Firefox / WebKit
   中检查 flex / grid、RTL、竖排与条件状态。
@@ -115,11 +115,11 @@ release: withheld
 
 ### T5：文档、Skill 与升级说明（A08）
 
-- [ ] 更新 README、相关包 README、使用指南；新增 0.6 → 0.7 升级说明（九项映射、
+- [x] 更新 README、相关包 README、使用指南；新增 0.6 → 0.7 升级说明（九项映射、
   未发布状态），并在发布 Skill 的升级指南中给出自包含映射。
-- [ ] 更新 `skills/teacss/` 正文与属性参考，运行 `gen:skill`。主参考有 100,000 字节上限且
+- [x] 更新 `skills/teacss/` 正文与属性参考，运行 `gen:skill`。主参考有 100,000 字节上限且
   已接近满额，新增内容需等量精简。
-- [ ] v0 契约保持 0.6.9 已发布事实，不写入 0.7.0 行为。
+- [x] v0 契约保持 0.6.9 已发布事实，不写入 0.7.0 行为。
 
 依赖：T1（可与 T4 并行，文件不重叠）。验证：`gen:skill --check`、
 `scripts/teacss-skill-references.test.mjs`、文档链接与索引检查。

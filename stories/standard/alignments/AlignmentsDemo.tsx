@@ -96,9 +96,9 @@ function AlignmentCanvas({ property, intro, note, children = null, exampleGroups
       anchorPrefix={`alignments-${property}`}
       exampleGroups={exampleGroups}
       guidance={(value) => alignmentGuidance(property, value)}
-      intro={intro}
+      intro={`Class prefix ${alignmentPrefix(property)} → ${property}. ${intro}`}
       label={`${alignmentPrefix(property)}:`}
-      note={`Class prefix ${alignmentPrefix(property)} → CSS property ${property}. ${note} CSS-wide keywords are included; hover any token for details.`}
+      note={`${note} CSS-wide keywords are included; hover any token for details.`}
       property={property}
       referenceNote={`CSS box-alignment keywords and global keywords for ${property}.`}
       table={alignmentsTable}
