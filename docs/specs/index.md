@@ -6,6 +6,16 @@ TeaCSS 0.6.9 is published to npm and VS Code Marketplace. The
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
+## 0.7.0 — accepted, not implemented
+
+The target version remains unpublished while further changes are considered.
+After implementation and focused checks, synchronize workspace versions to 0.7.0
+and validate the local candidate packages. Publishing requires a separate explicit request.
+
+| Spec | Status |
+| --- | --- |
+| [Standard Alignment canonical shorthands](standard-alignment-shorthands.md) | Accepted; nine prefixes replace full utility names without aliases. Implementation, consumer migration and version bump pending; no release authorized. |
+
 ## Documentation website
 
 | Spec | Status |
