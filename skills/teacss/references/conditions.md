@@ -3,10 +3,10 @@
 Append conditions to a complete utility or registered shortcut:
 
 ```txt
-bg-color:primary-300@hover
+bg-color:primary-850@hover
 p:4@md
 popup-surface@focus
-bg-color:primary-300@group-hover@hover@md
+bg-color:primary-850@group-hover@hover@md
 ```
 
 - Chains mean AND: every suffix must match.

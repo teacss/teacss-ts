@@ -821,7 +821,7 @@ describe("catalogue correctness", () => {
   test("navigation menus expose current pages and valid decorative separators", () => {
     const story = readFileSync(join(STORIES, "components/menu.stories.tsx"), "utf8");
 
-    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:primary-150 text-color:neutral-950 font-weight:5x";');
+    expect(story).toContain('const SELECTED = "white-space:normal flex-wrap:wrap@!sm bg-color:neutral-200 text-color:primary-900 font-weight:5x";');
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-drafts"/u);
     expect(story).toMatch(/<a aria-current="page"[^>]*href="#menu-overview"/u);
     expect(story).not.toMatch(/<ul[^>]*>[\s\S]*?<hr className=\{`menu-separator/u);

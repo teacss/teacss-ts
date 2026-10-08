@@ -415,7 +415,7 @@ export function PositionAnchorDemo() {
 
 const positionAreaGridClassName = "d:grid grid-columns:[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap:[10px] min-w:0";
 const positionAreaSurfaceClassName = `${demoCompactFrameClassName} pos:relative anchor-scope:--anchor min-w:0 min-h:[164px] d:grid pli:center overflow:hidden box-sizing:border-box`;
-const positionAreaAnchorClassName = `${anchorDemoTargetClassName} anchor-name:--anchor bg-color:primary-950! z-index:1`;
+const positionAreaAnchorClassName = `${anchorDemoTargetClassName} anchor-name:--anchor bg-color:primary-900! z-index:1`;
 const positionAreaPanelClassName = `${anchorDemoPanelLayoutClassName} min-w:[82px] max-w:[112px] min-h:[38px] bg-color:neutral-900 text-color:primary-100 z-index:2`;
 function PositionAreaLiveSample({ token }: { token: string }) {
   return (

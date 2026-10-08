@@ -188,7 +188,7 @@ No base bg-pattern, bg-pattern--*/bg-pattern:* or old-prefix aliases.
 N is only used by checkerboard-grid/fine-grain/sparse-grain. No mixing/implicit roles:
 
 ```html
-<section class="bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-700 $bg-pattern-neutral-color:$color-neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6">Content</section>
+<section class="bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-900 $bg-pattern-neutral-color:$color-neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6">Content</section>
 ```
 
 On-demand tracks roles; preflight:false needs variables. Inputs inherit:

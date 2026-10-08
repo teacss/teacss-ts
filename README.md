@@ -93,7 +93,7 @@ The built-in `ink` palette combines gray surfaces with near-black light-mode
 and near-white dark-mode emphasis; default roles need no candidate lists.
 `data-css-appearance="dark"` also belongs on html; descendants inherit global colors.
 Set `$scaling:0.5@sm` on html to halve default spacing at the configured `sm` breakpoint.
-Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.
+Use numbered roles directly, such as `bg-color:primary-900 text-color:primary-100`.
 See [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
 Standard includes a default element reset for headings, links, lists, media,
@@ -116,7 +116,7 @@ cn("p:2 d:flex", "p:4"); // "d:flex p:4"
 
 const badge = recipe({
   defaults: "d:inline-flex p:2",
-  variants: { tone: { accent: "bg-color:primary-200 text-color:primary-950" } },
+  variants: { tone: { accent: "bg-color:primary-900 text-color:primary-100" } },
 });
 ```
 

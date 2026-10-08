@@ -15,7 +15,7 @@ test("pagination retains a current-page marker when forced colors erase surfaces
   const current = html.match(/<a aria-current="page"[^>]*>1<\/a>/)?.[0];
   const ordinary = html.match(/<a[^>]*>2<\/a>/)?.[0];
 
-  expect(current).toContain("bg-color:primary-200");
+  expect(current).toContain("bg-color:primary-900");
   expect(current).toContain("decoration-line:underline@aria-[current=page]");
   expect(current).not.toContain("bg-color:transparent");
   expect(ordinary).toContain("bg-color:transparent");

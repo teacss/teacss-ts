@@ -112,7 +112,7 @@ Standard does not register those classes.
 
 Standard has seven 12-step roles: primary → ink, neutral → gray, focused →
 neutral, success → jade, warning → amber, failure → red, and general → blue.
-Use numbered roles directly, such as `bg-color:primary-200 text-color:primary-950`.
+Use numbered roles directly, such as `bg-color:primary-900 text-color:primary-100`.
 Official adds structure without background/hover/foreground color aliases.
 
 `ink` is a complete 12-step physical palette in both modes: gray surfaces,

@@ -65,7 +65,7 @@ describe("background pattern gallery", () => {
   test("keeps overrides, breakpoint recovery and content in usable copy examples", async () => {
     const snippets = rows.slice(3).flatMap((row) => examples(row.specimens));
     const markup = snippets.join("\n");
-    expect(markup).toContain("$bg-pattern-primary-color:$color-primary-700 $bg-pattern-neutral-color:$color-neutral-500");
+    expect(markup).toContain("$bg-pattern-primary-color:$color-primary-900 $bg-pattern-neutral-color:$color-neutral-500");
     expect(markup).toContain("bg-size:[24px_24px]");
     expect(markup).toContain("bg-pattern-dot-grid@md");
     expect(markup).toContain("bg-pattern-diagonal@md bg-size:auto@md");

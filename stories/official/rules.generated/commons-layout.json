@@ -1,5 +1,5 @@
 {
-  "bg-color:primary-200": "/* layer: utilities */\n.bg-color\\:primary-200{background-color:var(--color-primary-200);}",
+  "bg-color:neutral-200": "/* layer: utilities */\n.bg-color\\:neutral-200{background-color:var(--color-neutral-200);}",
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
   "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
   "center-flex": "/* layer: shortcuts */\n.center-flex{display:flex;justify-content:center;align-items:center;}",

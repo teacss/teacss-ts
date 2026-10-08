@@ -122,7 +122,7 @@ function BoxSizingSample({ className, label }: { className: string; label: strin
         <div className="d:grid gap:2x jui:start">
           <span className="font-size:[11.5px] text-color:[color-mix(in_oklab,currentColor_55%,transparent)]">declared width: 160px</span>
           <span aria-hidden="true" className="w:[160px] h:[5px] rd:[2px] bg-color:[color-mix(in_oklab,currentColor_16%,transparent)]" />
-          <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:primary-950`} data-box-sizing-target={className}>
+          <div className={`${className} ${boxClassName} w:[160px] p:4x border-width:4 border-style:solid border-color:primary-900`} data-box-sizing-target={className}>
             {label}
           </div>
         </div>
@@ -247,7 +247,7 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
 ];
 
 const clearSampleClassName = "d:grid gap:[6px] flex-grow:1 flex-shrink:1 flex-basis:[245px] min-w:0 max-w:100%";
-const clearLineClassName = "m:[8px_0_0] p-y:[6px] p-x:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_10%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_42%,transparent)] text-color:primary-950 font-weight:[650]";
+const clearLineClassName = "m:[8px_0_0] p-y:[6px] p-x:2x bg-color:[color-mix(in_oklab,var(--color-primary-900)_10%,transparent)] border-width:1 border-style:solid border-color:[color-mix(in_oklab,var(--color-primary-900)_42%,transparent)] text-color:neutral-950 font-weight:[650]";
 
 function ClearToken({ className }: { className: string }) {
   return <TokenLabel>{className}</TokenLabel>;
@@ -621,7 +621,7 @@ const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
             layers={[
               { className: "z-index:1", label: "z-index:1", positionClassName: "i-t:[64px] i-l:[88px]", toneClassName: "bg-color:neutral-900!" },
               { className: "z-index:10", label: "z-index:10", positionClassName: "i-t:[82px] i-l:[146px]", toneClassName: "bg-color:primary-900!" },
-              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:primary-950!" },
+              { className: "z-index:100", label: "z-index:100", positionClassName: "i-t:[100px] i-l:[204px]", toneClassName: "bg-color:primary-900!" },
             ]}
           />
         ),

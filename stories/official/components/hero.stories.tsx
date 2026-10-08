@@ -57,13 +57,13 @@ const rows = [
         <>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`} id="hero-directions">
             <div className="hero-content p:2@!sm flex-direction:column text-align:center">
-              <span className="center-flex w:16 max-w:100% h:16 rd:6x bg-color:primary-150 text-caption">art</span>
+              <span className="center-flex w:16 max-w:100% h:16 rd:6x bg-color:neutral-200 text-caption">art</span>
               <p className="text-description">flex-direction:column</p>
             </div>
           </div>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`}>
             <div className="hero-content flex-wrap:wrap p:2@!sm">
-              <span className="center-flex flex-shrink:0 w:16 max-w:100% h:16 rd:6x bg-color:primary-150 text-caption">art</span>
+              <span className="center-flex flex-shrink:0 w:16 max-w:100% h:16 rd:6x bg-color:neutral-200 text-caption">art</span>
               <p className="text-description">a wrapping row</p>
             </div>
           </div>

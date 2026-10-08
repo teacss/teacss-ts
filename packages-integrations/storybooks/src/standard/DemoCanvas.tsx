@@ -14,7 +14,7 @@ const DemoAuditModeContext = createContext<DemoAuditMode>("default");
 
 const canvasClassName = "d:grid gap:[32px] min-w:0 text-color:neutral-950 font-family:sans font-size:[15px] line-height:[1.65]";
 const headerClassName = "d:grid gap:4 p-b:6 border-n-width:1 border-n-style:solid border-n-color:neutral-400";
-const titleClassName = "m:0 font-family:sans font-size:[34px] font-size:[28px]@max-[620px] font-weight:7x letter-spacing:0 line-height:[1.2] text-color:primary-950 overflow-wrap:anywhere";
+const titleClassName = "m:0 font-family:sans font-size:[34px] font-size:[28px]@max-[620px] font-weight:7x letter-spacing:0 line-height:[1.2] text-color:neutral-950 overflow-wrap:anywhere";
 const introClassName = "m:0 max-w:[70ch] font-size:[16px] line-height:[1.7] text-color:neutral-950";
 export const demoExampleRowClassName = "d:grid grid-columns:[minmax(0,0.32fr)_minmax(0,0.68fr)] grid-columns:[minmax(0,1fr)]@max-[760px] gap:6 ali:start min-w:0 p-block:6 p-u:0@first border-u-width:1 border-u-width:0@first border-u-style:solid border-u-color:neutral-400";
 const sectionInfoClassName = "d:grid alc:start gap:[12px] min-w:0";
@@ -24,7 +24,7 @@ const labelClassName = "font-family:mono font-size:[14px] text-color:primary-900
 const noteClassName = "m:0 max-w:[42ch] font-size:[14px] line-height:[1.65] text-color:neutral-900";
 const referenceLinkClassName = "text-color:primary-900 decoration-line:underline decoration-thickness:1 underline-offset:3";
 const collapsibleClassName = "min-w:0";
-const collapsibleSummaryClassName = "cursor:pointer p:5 rd:3x border-width:1 border-color:neutral-400 bg-color:neutral-150 bg-color:neutral-200@hover text-color:primary-950 font-size:[20px] font-weight:7x line-height:[1.4] outline-offset:4 outline-color:focused-900@focus-visible content:normal@::marker";
+const collapsibleSummaryClassName = "cursor:pointer p:5 rd:3x border-width:1 border-color:neutral-400 bg-color:neutral-150 bg-color:neutral-200@hover text-color:neutral-950 font-size:[20px] font-weight:7x line-height:[1.4] outline-offset:4 outline-color:focused-900@focus-visible content:normal@::marker";
 const collapsibleTitleClassName = "font-weight:7x";
 const collapsibleNoteClassName = "d:block m-u:2 max-w:[72ch] text-color:neutral-900 font-size:[14px] font-weight:normal line-height:[1.65]";
 const collapsibleBodyClassName = "p-t:[24px]";

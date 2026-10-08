@@ -35,7 +35,7 @@ text after failed decoding; raw custom-variable values retain underscores.
 Append conditions to the complete token:
 
 ```txt
-bg-color:primary-300@hover
+bg-color:primary-850@hover
 p:4@md
 content:empty@::before
 ```
@@ -48,8 +48,8 @@ states, selectors, media, and responsive queries.
 Separate group members with `;` to share conditions:
 
 ```txt
-{bg-color:primary-200;text-color:primary-950;p:4}@hover
-→ bg-color:primary-200@hover text-color:primary-950@hover p:4@hover
+{bg-color:primary-900;text-color:primary-100;p:4}@hover
+→ bg-color:primary-900@hover text-color:primary-100@hover p:4@hover
 ```
 
 Nested groups append outer conditions after inner ones:
@@ -84,7 +84,7 @@ See [setup](setup.md#css-entry) for presets, sources, palette lists, custom valu
 and import resolution. Safelists use the same token/group grammar:
 
 ```css
-@safelist "bg-color:primary-200 {p:4;m:2}@hover";
+@safelist "bg-color:primary-900 {p:4;m:2}@hover";
 ```
 
 Quoted whitespace-separated lists accumulate; their tokens must still match.
@@ -93,7 +93,7 @@ Quoted whitespace-separated lists accumulate; their tokens must still match.
 
 ```css
 .button {
-  @apply d:inline-flex p:4 bg-color:primary-200 bg-color:primary-300@hover;
+  @apply d:inline-flex p:4 bg-color:primary-900 text-color:primary-100 bg-color:primary-850@hover;
 }
 ```
 
@@ -164,7 +164,7 @@ Standard enables compile-class by default: `:css:` becomes one generated
 `css-*` shortcut in supported integrations.
 
 ```html
-<div class=":css: d:flex p:4 bg-color:primary-200"></div>
+<div class=":css: d:flex p:4 bg-color:primary-900 text-color:primary-100"></div>
 ```
 
 Vite (including Astro) transforms loaded modules. CLI transforms scanned input;

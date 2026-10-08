@@ -6,7 +6,7 @@ Enable Standard for the seven role palettes, scales and preflight. Official adds
 no theme tokens. Components use numbered role colors directly:
 
 ```html
-<button class="btn bg-color:primary-200 text-color:primary-950 bg-color:primary-300@hover bg-color:primary-400@active focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
+<button class="btn bg-color:primary-900 text-color:primary-100 bg-color:primary-850@hover focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
   Save changes
 </button>
 ```
@@ -671,12 +671,12 @@ inherited intermediate variable. The fallback reads the painted element's text
 color. Use existing variable setters to retain independent text and pattern colors:
 
 ```html
-<section class="bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-700 $bg-pattern-neutral-color:$color-neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6">
+<section class="bg-pattern-checkerboard-grid $bg-pattern-primary-color:$color-primary-900 $bg-pattern-neutral-color:$color-neutral-500 bg-color:neutral-100 text-color:neutral-950 p:6">
   Pattern paint follows the selected role palettes.
 </section>
 ```
 
-These setters emit local `--bg-pattern-primary-color:var(--color-primary-700)`
+These setters emit local `--bg-pattern-primary-color:var(--color-primary-900)`
 and `--bg-pattern-neutral-color:var(--color-neutral-500)` declarations. On-demand
 preflight follows their role dependencies; disabled preflight requires the
 application to supply the role variables. Palette and appearance changes update

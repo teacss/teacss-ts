@@ -22,7 +22,7 @@ export function Specimen({ caption, children, code, framed = false }: SpecimenPr
       <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% overflow:hidden rd:$radius-6x border-width:1 border-color:neutral-500 bg-color:neutral-100" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
         {value && (
           <p className={`d:flex flex-wrap:wrap gap:1 ali:baseline m:0 min-w:0 ${carded ? "border-b-width:1 border-color:neutral-500 p-y:2.5 p-x:[min(1rem,4%)]" : ""}`}>
-            <span className={`rd:$radius-2x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere ${carded ? "bg-color:primary-150" : "bg-color:neutral-150"}`}>{value}</span>
+            <span className={`rd:$radius-2x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere ${carded ? "bg-color:neutral-200" : "bg-color:neutral-150"}`}>{value}</span>
             {description && <span className="text-color:neutral-900 font-size:2x line-height:2x overflow-wrap:anywhere">{description}</span>}
           </p>
         )}

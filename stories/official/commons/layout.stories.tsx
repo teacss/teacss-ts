@@ -90,7 +90,7 @@ const rows = [
         <div className={`stack-row gap:2 ${FRAME}`}>
           <div className="center-grid fill-flex min-h:12 border-width:1 border-color:neutral-500">center-grid · fill-flex</div>
           <div className="pos:relative w:12 h:12 border-width:1 border-color:neutral-500">
-            <span className="fill-absolute bg-color:primary-200">fill-absolute</span>
+            <span className="fill-absolute bg-color:neutral-200">fill-absolute</span>
           </div>
           <span className="d:none fill-fixed">fill-fixed</span>
         </div>
