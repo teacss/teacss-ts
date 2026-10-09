@@ -76,4 +76,39 @@ describe("documentation site navigation", () => {
     expect(html).toContain("← editors");
     expect(html).not.toContain(">Next</span>");
   });
+
+  it("provides a focus-only skip link to the page's focusable main", () => {
+    const html = renderStoryNode(
+      <SiteFrame id="standard-spacing--padding" title="standard/spacing" name="padding">
+        <h1>padding</h1>
+      </SiteFrame>,
+    );
+    expect(html).toContain('href="#doc-main-standard-spacing--padding" target="_self"');
+    expect(html).toContain("translate-y:0@focus");
+    expect(html).toContain('id="doc-main-standard-spacing--padding" tabindex="-1"');
+    expect(html.indexOf("Skip to content")).toBeLessThan(html.indexOf('aria-label="Breadcrumb"'));
+  });
+
+  it("keeps report backing flat and follows the existing globals", () => {
+    const html = renderStoryNode(
+      <SiteFrame id="concepts-report--report" title="concepts/report" name="report" globals={{ theme: "dark", primary: "lime" }}>
+        <article data-report="">Report</article>
+      </SiteFrame>,
+    );
+    const shell = html.match(/<div class="([^"]*)" data-site-section="concepts"/)?.[1] ?? "";
+    expect(shell).toContain("bg-color:neutral-100");
+    expect(shell).not.toMatch(/neutral-150|rd:|compact|shadow:|primary/);
+    expect(html).not.toContain("data-css-appearance");
+    const href = html.match(/href="([^"]+)" target="_top"/)?.[1]?.replaceAll("&amp;", "&");
+    expect(new URL(href ?? "", "https://example.com/library/").searchParams.get("globals")).toBe("theme:dark;primary:lime");
+  });
+
+  it("passes unknown roots through without adding site chrome", () => {
+    const html = renderStoryNode(
+      <SiteFrame id="custom--example" title="custom/example" name="example">
+        <div>Standalone</div>
+      </SiteFrame>,
+    );
+    expect(html).toBe("<div>Standalone</div>");
+  });
 });
