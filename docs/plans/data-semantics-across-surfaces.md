@@ -1,7 +1,7 @@
 ---
 source-spec: data-semantics-across-surfaces
 target-version: 待定
-status: planned
+status: implementing
 ---
 
 # 三面一数据实施计划
@@ -36,13 +36,13 @@ status: planned
     语言服务的语义着色；`<name>` 为角色时覆盖默认映射，`focused` 可绑 `primary`/`neutral`，其它角色目标与互指报环；
     spec §7 引擎测试三组全部通过（DS00b），含角色四例。同一任务删除 `@focused` 列表（spec §3.5）：列表指令减为六个，
     `@focused` 报已删除，focused 不再有候选块；config、preset-standard、preset-official 与三个集成的测试改写（DS00c）。
-  - Verify：`bun test packages-engine/config packages-presets/preset-standard packages-presets/preset-official packages-integrations/postcss packages-integrations/rsbuild packages-integrations/language-service`；
+  - Verify：`bun test packages-engine/config packages-presets/preset-standard packages-presets/preset-official packages-integrations/directives packages-integrations/postcss packages-integrations/rsbuild packages-integrations/language-service`；
     `bun run check:generated`。
   - Scope：spec §9 "语句"一行。
 
 - [ ] T2 纪律测试先行
   - Depends on：无
-  - Acceptance：`scripts/story-surface-discipline.test.mjs` 按 spec §7 写好；对现状运行报出 density 页的 8 处色系名
+  - Acceptance：`scripts/story-surface-discipline.test.mjs` 按 spec §7 写好；对现状运行报出 density 页的 8 个色系、17 个完整颜色类名 token
     （预期失败）；自检样例通过；report 目录不存在时跳过报告页规则而不报错。
   - Verify：`bun test scripts/story-surface-discipline.test.mjs`。
 
@@ -52,7 +52,7 @@ status: planned
     density 页图表常量改为含义名，资产表加类别列，面板文字改写；T2 的测试对 density 页转绿；
     切换 primary 与模式，图表面板颜色只随模式变。`index.css` 的 `@focused` 列表改为 `@custom focused "primary";`，
     `.storybook/preview.tsx` 去掉 focused 全局，`ThemeReference.tsx` 的说明改写；切换 primary 时焦点环跟着变。
-  - Verify：`bun test stories scripts/story-surface-discipline.test.mjs`；`bun run check-demo-classes`（按仓库脚本名）；
+  - Verify：`bun test stories scripts/story-surface-discipline.test.mjs`；`bun run scripts/check-demo-classes.mjs`；
     `bun run gen:learning` 后 `bun run audit:learning`。
   - Scope：`index.css`、`stories/concepts/density/DensityPage.tsx`、`stories/concepts/data/portfolio.ts`。
 
@@ -87,7 +87,7 @@ status: planned
     提案 Status、三个索引更新；v0 契约记录语句与使用约定。
   - Verify：`bun run verify`（裸命令，不接 `tail`）；`bun run check:browser`。
 
-T1 与 T2 改不同文件，可并行。T6 可与 T3 至 T5 并行。
+按已批准的交付顺序串行执行；每个单元通过相关检查后进入下一单元。
 
 ## 3. 风险
 
@@ -105,4 +105,5 @@ T1 与 T2 改不同文件，可并行。T6 可与 T3 至 T5 并行。
 
 ## 4. 执行记录
 
-无。
+- 2026-10-10：基线 `20e75920`；452 个配置、角色及语言服务测试通过。按步字典退路与 Skill 链接检查通过；coverage manifest 过期，先重新生成。
+- 决策与验证证据追加在 [决策日志](data-semantics-decisions.tsv)。

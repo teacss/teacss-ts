@@ -6162,7 +6162,7 @@
       "form": "interactive",
       "reason": "Finite examples within the existing leaf",
       "defaultArgs": {
-        "scene": "focus-ring"
+        "scene": "look-ring"
       },
       "capabilities": {
         "controls": false,
@@ -6171,68 +6171,68 @@
       },
       "scenes": [
         {
-          "key": "focus-ring",
+          "key": "look-ring",
           "defaults": {
-            "scene": "focus-ring"
+            "scene": "look-ring"
           },
           "parameters": {},
-          "label": "focus ring"
+          "label": "look ring"
         },
         {
-          "key": "focus-ring-focus-ring-flat",
+          "key": "look-ring-flat",
           "defaults": {
-            "scene": "focus-ring-focus-ring-flat"
+            "scene": "look-ring-flat"
           },
           "parameters": {},
-          "label": "focus ring focus ring flat"
+          "label": "look ring flat"
         },
         {
-          "key": "focus-ring-focus-ring-inset",
+          "key": "look-ring-inset",
           "defaults": {
-            "scene": "focus-ring-focus-ring-inset"
+            "scene": "look-ring-inset"
           },
           "parameters": {},
-          "label": "focus ring focus ring inset"
+          "label": "look ring inset"
         },
         {
-          "key": "focus-ring-focused-900",
+          "key": "look-ring-focused-900",
           "defaults": {
-            "scene": "focus-ring-focused-900"
+            "scene": "look-ring-focused-900"
           },
           "parameters": {},
-          "label": "focus ring focused 900"
+          "label": "look ring focused 900"
         },
         {
-          "key": "focus-shadow",
+          "key": "look-ring-shadow",
           "defaults": {
-            "scene": "focus-shadow"
+            "scene": "look-ring-shadow"
           },
           "parameters": {},
-          "label": "focus shadow"
+          "label": "look ring shadow"
         },
         {
-          "key": "focus-shadow-flat",
+          "key": "look-ring-shadow-flat",
           "defaults": {
-            "scene": "focus-shadow-flat"
+            "scene": "look-ring-shadow-flat"
           },
           "parameters": {},
-          "label": "focus shadow flat"
+          "label": "look ring shadow flat"
         },
         {
-          "key": "focus-shadow-within",
+          "key": "look-ring-shadow-within",
           "defaults": {
-            "scene": "focus-shadow-within"
+            "scene": "look-ring-shadow-within"
           },
           "parameters": {},
-          "label": "focus shadow within"
+          "label": "look ring shadow within"
         },
         {
-          "key": "focus-proxy",
+          "key": "focus-on-a-wrapper",
           "defaults": {
-            "scene": "focus-proxy"
+            "scene": "focus-on-a-wrapper"
           },
           "parameters": {},
-          "label": "focus proxy"
+          "label": "focus on a wrapper"
         },
         {
           "key": "sr-only-sr-visible",
@@ -6394,14 +6394,6 @@
           },
           "parameters": {},
           "label": "field base select"
-        },
-        {
-          "key": "press-scale",
-          "defaults": {
-            "scene": "press-scale"
-          },
-          "parameters": {},
-          "label": "press scale"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -6465,6 +6457,69 @@
           },
           "parameters": {},
           "label": "scroll inline and scroll block follow the element s writing mode"
+        }
+      ],
+      "retainedContent": "Original examples and full reference remain in the same leaf",
+      "verification": null
+    },
+    {
+      "id": "official-commons--look",
+      "title": "official/commons",
+      "name": "look",
+      "source": "stories/official/commons/look.stories.tsx",
+      "section": "official",
+      "spec": "v03.4",
+      "status": "adapted",
+      "form": "interactive",
+      "reason": "Finite examples within the existing leaf",
+      "defaultArgs": {
+        "scene": "look-dimmed-disabled"
+      },
+      "capabilities": {
+        "controls": false,
+        "code": true,
+        "interactions": false
+      },
+      "scenes": [
+        {
+          "key": "look-dimmed-disabled",
+          "defaults": {
+            "scene": "look-dimmed-disabled"
+          },
+          "parameters": {},
+          "label": "look dimmed disabled"
+        },
+        {
+          "key": "look-pressed-active",
+          "defaults": {
+            "scene": "look-pressed-active"
+          },
+          "parameters": {},
+          "label": "look pressed active"
+        },
+        {
+          "key": "look-faded",
+          "defaults": {
+            "scene": "look-faded"
+          },
+          "parameters": {},
+          "label": "look faded"
+        },
+        {
+          "key": "component-state-looks",
+          "defaults": {
+            "scene": "component-state-looks"
+          },
+          "parameters": {},
+          "label": "component state looks"
+        },
+        {
+          "key": "breadcrumb-link-current",
+          "defaults": {
+            "scene": "breadcrumb-link-current"
+          },
+          "parameters": {},
+          "label": "breadcrumb link current"
         }
       ],
       "retainedContent": "Original examples and full reference remain in the same leaf",
@@ -7183,12 +7238,12 @@
           "label": "aria disabled"
         },
         {
-          "key": "press-scale",
+          "key": "look-pressed",
           "defaults": {
-            "scene": "press-scale"
+            "scene": "look-pressed"
           },
           "parameters": {},
-          "label": "press scale"
+          "label": "look pressed"
         },
         {
           "key": "compact",
@@ -7906,6 +7961,14 @@
           },
           "parameters": {},
           "label": "field group field legend"
+        },
+        {
+          "key": "field-group-inline",
+          "defaults": {
+            "scene": "field-group-inline"
+          },
+          "parameters": {},
+          "label": "field group inline"
         },
         {
           "key": "field-error",
@@ -9662,6 +9725,14 @@
           },
           "parameters": {},
           "label": "table scroll table table row table body table footer table caption table numeric"
+        },
+        {
+          "key": "compact-table-sort",
+          "defaults": {
+            "scene": "compact-table-sort"
+          },
+          "parameters": {},
+          "label": "compact table sort"
         },
         {
           "key": "table-pin-rows",
