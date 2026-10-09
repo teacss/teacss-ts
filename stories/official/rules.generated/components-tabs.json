@@ -4,7 +4,7 @@
   "border-color:neutral-500": "/* layer: utilities */\n.border-color\\:neutral-500{border-color:var(--color-neutral-500);}",
   "border-color:primary-900": "/* layer: utilities */\n.border-color\\:primary-900{border-color:var(--color-primary-900);}",
   "border-width:1": "/* layer: utilities */\n.border-width\\:1{border-width:1px;}",
-  "compact": "/* layer: shortcuts */\n.compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);--teacss-official-row-p-block:calc(var(--spacing) * 0.5);}",
+  "compact": "/* layer: shortcuts */\n.compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);}",
   "flex-wrap:wrap": "/* layer: utilities */\n.flex-wrap\\:wrap{flex-wrap:wrap;}",
   "m-t:3": "/* layer: utilities */\n.m-t\\:3{margin-top:calc(var(--spacing) * 3);}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",

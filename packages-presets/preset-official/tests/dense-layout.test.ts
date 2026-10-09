@@ -8,11 +8,12 @@ const generator = await createGenerator<Theme>({ presets: [presetStandard({ pref
 const shortcuts = new Map<string, string[]>(officialShortcuts.flatMap((entry) => (typeof entry[0] === "string" && Array.isArray(entry[1]) ? [[entry[0], entry[1].filter((token): token is string => typeof token === "string")]] : [])));
 
 describe("dense layout geometry", () => {
-  it("defaults table cells to a 32px row: 20px leading and 6px block padding", () => {
+  it("floors table cells at a 32px row plus its line, with 4px block padding", () => {
     const table = shortcuts.get("table") ?? [];
     expect(table).toContain("font-size:2x");
     expect(table).toContain("line-height:2x");
-    expect(table).toContain("p-y:[var(--teacss-official-row-p-block,calc(var(--spacing)*1.5))]@[:where(&)_:is(th,td)]");
+    expect(table).toContain("p-y:1@[:where(&)_:is(th,td)]");
+    expect(table).toContain("h:[calc(var(--spacing)*8_+_1px)]@[:where(&)_:is(th,td)]");
     expect(table).toContain("p-x:3@[:where(&)_:is(th,td)]");
     expect(table).toContain("font-size:1x@[:where(&)_thead_th]");
   });
@@ -45,7 +46,7 @@ describe("dense layout geometry", () => {
   it("sets 24px controls with 14/20 text through the compact context", async () => {
     const { css } = await generator.generate("compact", { preflights: false, minify: true });
     expect(css).toBe(
-      ".compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);--teacss-official-row-p-block:calc(var(--spacing) * 0.5);}",
+      ".compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);}",
     );
   });
 

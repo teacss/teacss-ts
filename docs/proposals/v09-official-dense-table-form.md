@@ -34,7 +34,7 @@ Official 的骨架已经是密集企业软件的骨架（32px 控件、32px 行�
 
 ## Proposed direction
 
-**1. 行高读密度变量。** 单元格块向内距改读 `--teacss-official-row-p-block`，默认 6px；`compact` 把它设为
+**1. 行高读密度变量（2026-10-09 已撤回，见规格 §9：行保持 32px，`compact` 只管控件）。** 单元格块向内距改读 `--teacss-official-row-p-block`，默认 6px；`compact` 把它设为
 2px。`table compact` 的文字行 24 加 1px 线；放 24px 控件的单元格写 `p-y:0`，与 v06 在 32px 行里写
 `p-y:1` 同一套路。表头同行高。
 

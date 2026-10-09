@@ -62,7 +62,7 @@ const rows = [
   ]),
   specimenRow("compact · table-sort", [
     {
-      caption: "compact — 24px rows (20px leading, 2px padding); a cell holding a 24px control writes p-y:0. table-sort reserves the chevron slot; the consumer attaches table-sort--ascending@aria-[sort=ascending] and table-sort--descending@aria-[sort=descending]",
+      caption: "compact — rows stay 32px and the controls inside become 24px, leaving 4px above and below; put it on the table or on one cell. table-sort reserves the chevron slot; the consumer attaches table-sort--ascending@aria-[sort=ascending] and table-sort--descending@aria-[sort=descending]",
       node: (
         <table className={`table compact ${FRAME} w:[30rem]`}>
           <thead>
@@ -87,7 +87,7 @@ const rows = [
                 <td className={SEPARATOR}>{row.name}</td>
                 <td className={SEPARATOR}>{row.plan}</td>
                 <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
-                <td className={`p-y:0 ${SEPARATOR}`}>
+                <td className={SEPARATOR}>
                   <button className={`btn ${tone.outline}`} type="button">
                     Edit
                   </button>

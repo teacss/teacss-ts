@@ -150,11 +150,19 @@ async function checkDensity(page, fixture, result, check) {
       const affix = await page.evaluate(() => getComputedStyle(document.querySelector('[data-density="input-shell-container"] .input-affix')).marginInlineStart);
       check("compact affix cancels the 8px shell padding", affix === "-8px", affix);
       const rows = await page.evaluate(() => {
-        const height = (selector) => document.querySelector(selector).getBoundingClientRect().height;
-        return { text: height('[data-table="default"] tbody tr'), compactHead: height('[data-table="compact"] thead tr'), compactText: height('[data-table="compact"] tbody tr:first-child'), compactControl: height('[data-table="compact"] tbody tr:last-child') };
+        const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+        const gap = (selector) => {
+          const row = box(`${selector}`);
+          const button = box(`${selector} .btn`);
+          return { row: row.height, button: button.height, top: button.top - row.top, bottom: row.bottom - button.bottom };
+        };
+        return { text: box('[data-table="default"] tbody tr').height, compactHead: box('[data-table="compact"] thead tr').height, compactText: box('[data-table="compact"] tbody tr:first-child').height, compactControl: gap('[data-table="compact"] tbody tr:last-child'), cellControl: gap('[data-table="cell"] tbody tr') };
       });
-      check("default table row is 32px plus its line", Math.abs(rows.text - 33) < 0.5, rows);
-      for (const [name, value] of Object.entries(rows)) if (name !== "text") check(`compact table ${name} is 24px plus its line`, Math.abs(value - 25) < 0.5, rows);
+      for (const name of ["text", "compactHead", "compactText"]) check(`table ${name} row is 32px plus its line`, Math.abs(rows[name] - 33) < 0.5, rows);
+      for (const name of ["compactControl", "cellControl"]) {
+        const { row, button, top, bottom } = rows[name];
+        check(`${name}: 24px control in a 32px row with room above and below`, Math.abs(row - 33) < 0.5 && Math.abs(button - 24) < 0.5 && top >= 3.5 && bottom >= 3.5, rows);
+      }
       const form = await page.evaluate(() => {
         const labels = [...document.querySelectorAll('[data-form="inline"] .field-label')].map((el) => el.getBoundingClientRect());
         const inputs = [...document.querySelectorAll('[data-form="inline"] .input')].map((el) => el.getBoundingClientRect());

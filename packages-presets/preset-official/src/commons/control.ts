@@ -38,7 +38,6 @@ export const controlShortcuts: CustomShortcut[] = [
         [`${control}-gap`]: "calc(var(--spacing) * 1.5)",
         [`${control}-font-size`]: "var(--font-size-2x)",
         [`${control}-line-height`]: "var(--line-height-2x)",
-        "--teacss-official-row-p-block": "calc(var(--spacing) * 0.5)",
       },
     ],
   ],

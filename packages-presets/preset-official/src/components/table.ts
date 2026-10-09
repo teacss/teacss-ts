@@ -13,8 +13,10 @@ export const tableShortcuts: CustomShortcut[] = [
       "border-spacing:0",
       "text-align:start",
       "vertical-align:middle@[:where(&)_:is(th,td)]",
-      // Row density: 6px by default, 2px inside `compact` (24px rows plus the line).
-      "p-y:[var(--teacss-official-row-p-block,calc(var(--spacing)*1.5))]@[:where(&)_:is(th,td)]",
+      // A 32px row plus its 1px line, whatever the cell holds: text centres in
+      // the floor, and a 24px control (compact) keeps 4px above and below.
+      "p-y:1@[:where(&)_:is(th,td)]",
+      "h:[calc(var(--spacing)*8_+_1px)]@[:where(&)_:is(th,td)]",
       "p-x:3@[:where(&)_:is(th,td)]",
       "text-align:start@[:where(&)_:is(th,td)]",
       "white-space:nowrap@[:where(&)_th]",

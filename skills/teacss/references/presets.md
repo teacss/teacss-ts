@@ -80,7 +80,7 @@ Keep parts direct:
 | Timeline | `timeline > timeline-item > part` |
 | Filter | `filter > filter-reset`; direct states, `data-filter-mode="multiple"`, `gap-row:2`. |
 | Menu indicator | `menu-action > menu-indicator`; reveal with your trigger. |
-| Table | `table > section > tr > cell`; direct pinning/borders. Rows 32px, 24px inside `compact` (control cells `p-y:0`). `table-sort` header + `table-sort--ascending/--descending@aria-[sort=…]`; selected row is color; editable cell `look-ring-inset@focus-within`. |
+| Table | `table > section > tr > cell`; direct pinning/borders. Rows 32px; `compact` on the table or a cell makes its controls 24px. `table-sort` header + `table-sort--ascending/--descending@aria-[sort=…]`; selected row is color; editable cell `look-ring-inset@focus-within`. |
 | Chat/swap | Direct media/bubbles, input/faces. |
 | Card media | Direct img/video/picture/svg; picture > img; overlay sizes retained. |
 | Tabs | Bound tab-group, scroll tab-list, reveal selection. |
@@ -99,7 +99,7 @@ motion; removing hidden does not open dialogs.
 | --- | --- |
 | `look-ring@focus-visible` | Native 2px outline; one owner per control. Wrapper: `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]` (dropzone/swap/toggle compose it). |
 | `look-ring-shadow@focus-visible` | 2px ring, 1px gap, elevation; `@focus-within` on a shell. |
-| `compact` | 24px controls and 24px table rows, 14/20 text; set on a table/toolbar or one control. |
+| `compact` | 24px controls, 14/20 text; set on a table/toolbar/cell or one control. Table rows stay 32px. |
 | `field-group--inline` | Label-left form: labels size column 1 and align to the control; hints/errors in column 2; `field` becomes `display:contents`. |
 | Floating surfaces | `dropdown-panel`/`popover-content` compose `surface-popup`, `modal`/`sheet` `surface-overlay`, `tooltip-content` adds `shadow:4x`; dark mode tints outer shadows via `--shadow-ambient`. |
 | `range` | Native; focus restores opacity and 2px solid outline/offset. |

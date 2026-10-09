@@ -52,8 +52,9 @@ Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`l
 
 密集表格与表单（v09）：
 
-- `compact` 现在也压表格行：单元格块向内距读 `--teacss-official-row-p-block`，`compact` 内为 2px，
-  文字行 24 加 1px 线；放 24px 控件的单元格写 `p-y:0`（32px 行里写 `p-y:1` 的同一套路）。
+- 表格行保持 32px 加行线：单元格内距改为 4px，并有 32 加 1px 的最小高度，文字在其中居中。
+  `table compact`（或单元格上的 `compact`）把行里的控件变成 24px，上下各留 4px，不用再写 `p-y:1`。
+  覆盖过单元格 `p-y` 的项目，行高仍由最小高度兜底。
 - 浮层有了层级：`modal`、`sheet` 组合 `surface-overlay`，`dropdown-panel`、`popover-content` 组合 `surface-popup`，
   `tooltip-content` 加 `shadow:4x`。边框保留。这是视觉变化，不改类名。
 - 深色模式阴影：Standard 的外阴影每层颜色外包一层 `var(--shadow-ambient, …)`，浅色不设该变量，计算值不变；

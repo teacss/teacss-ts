@@ -526,10 +526,10 @@ filters do not drive its collapsing or reset visibility. Checkboxes (or
 `menu-indicator` directly inside its `menu-action`; only that action's
 `aria-checked="true"` reveals the marker, not another ancestor's state.
 
-`table` sets 14/20 text, 12px inline cell padding and 12px header text. Cell
-block padding reads `--teacss-official-row-p-block`: 6px by default for a 32px
-row plus the row line, 2px inside `compact` for a 24px row. A 32px row holding a
-24px control uses `p-y:1` on that cell; a compact row holding one uses `p-y:0`.
+`table` sets 14/20 text, 4px block and 12px inline cell padding and 12px header
+text, and floors every cell at a 32px row plus the row line. Rows stay one step
+taller than the controls in them: `compact` on the table, or on one cell, makes
+its controls 24px with 4px above and below, and text rows match their height.
 `table-sort` is a sortable header: it reserves the inline end for a 12px chevron
 at 40% opacity, and the consumer attaches the direction looks to the state it
 exposes: `table-sort table-sort--ascending@aria-[sort=ascending]

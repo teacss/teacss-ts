@@ -158,4 +158,10 @@ Standard 的 `shadow:<key>` 改为引用 preflight 变量 `--shadow-<key>`（与
     新增 `preflightBase` 字段，由主题 preflight 按模式输出。inset 与 text 阴影不变。
   - `compact` 的表头与行同高（25），按规格的"是"实现。
   - `field-group--inline` 的列距用 `gap-column:4`（规格写的 `gap-x` 不是 Standard 名字）。
+- 2026-10-09 修订（用户在 Storybook 中发现）：§1 的 24px 行取消。`compact` 表格里 24px 按钮放进 25px 行，
+  上方留白 0、按钮边框与行线贴合，看起来撑破了行。用户决定行保持 32px，`compact` 只管控件。
+  实现改为：单元格 `p-y:1`（4px）加最小高度 `h:[calc(var(--spacing)*8_+_1px)]`（单元格是 border-box，
+  32 加行线），删除 `--teacss-official-row-p-block`。结果：纯文字行与放 24px 控件的行都是 33；
+  按钮上 4、下 5；`compact` 加在表格或单个单元格上都成立，不再需要 `p-y:1` 或 `p-y:0`。
+  没有行线的末行也是 33。浏览器矩阵的密度轮改为断言这些值，三引擎通过（79 路由、12,799 断言）。
 - 开放：`toast` 安全区值是否进 Standard 命名值；`@in-[attr]`。

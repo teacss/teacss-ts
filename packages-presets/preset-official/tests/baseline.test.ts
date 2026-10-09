@@ -71,9 +71,9 @@ const changed = new Set<string>([
   "pagination-link",
   "select",
   "tab",
-  // v09 §1: table cells read the row density property; compact sets it.
+  // v09 §1: cells floor at 32px plus the line with 4px padding, so text rows
+  // and 24px-control rows are equally tall.
   "table",
-  "compact",
   // v09 §2: floating surfaces compose their elevation (modal and sheet are listed above).
   "dropdown-panel",
   "dropdown-content",
