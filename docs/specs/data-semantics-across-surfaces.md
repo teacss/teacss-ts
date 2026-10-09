@@ -1,6 +1,6 @@
 ---
 source: v11-data-semantics-across-surfaces
-status: draft
+status: accepted
 priority: P1
 target-version: 待定
 ---
@@ -10,7 +10,7 @@ target-version: 待定
 来源：[提案 v11](../proposals/v11-data-semantics-across-surfaces.md)，方向 2026-10-10 确认，同日第二次修订改为别名语句。
 编写时基线 `8df7e647`，根版本 0.7.2。本规格在 [data-dense 用色规格](data-dense-color-profile.md)之上增加三条契约，
 不改其色板、形态预算与层级约定；[dense layout 规格](dense-layout-profile.md)的密度档位原样沿用。
-草案：§11 的开放问题定稿前不实施 T4 以后的任务。
+2026-10-10 开放问题 1 至 4 由用户答复（§11），规格转为 accepted；版本待定。
 
 ## 1. 目标与范围
 
@@ -32,11 +32,11 @@ Storybook 活样本（§6）、守门（§7）与文档（§8）。
 | --- | --- | --- |
 | M1 | 状态是需要动作或判断的事。只用四个状态角色的已有形态（字与线 `900`，软标 `200` + `950`，强标 `900` + `neutral-100`），并且必须有文字 | 评审 |
 | M2 | 类别是名义分组。用字典里的含义名，顺序固定，三面同一个名字 | §7 纪律测试：标记里不出现色系名 |
-| M3 | 度量用一个含义名的顺序阶（`300 → 900`）；方向用一对含义名夹 `neutral-150`。一个色系在同一产品里只担任一种含义 | 字典文件评审 |
+| M3 | 度量用一个含义名的顺序阶（`300 → 900`）；方向用站点字典里的一对含义名夹 `neutral-150`，不借用状态角色，TeaCSS 不规定色系。一个色系在同一产品里只担任一种含义 | 字典文件评审 |
 | M4 | 应用组件只写含义名与角色；32 个色系名只出现在字典里。这把 v05 的"组件写角色不写色系名"扩展到应用 | §7 纪律测试 |
 | M5 | 一个含义在三个面上是同一个名字，解析到同一个 `--color-<family>-<step>` | §7 浏览器一轮 |
 
-方向对的色系由开放问题 1 决定；在此之前字典示例只含类别与顺序阶。
+方向对的色系由站点定；示例字典里的一对只示范写法。
 
 ## 3. 别名语句：`@custom <name> "<family>";`
 
@@ -113,24 +113,23 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 | 状态色与状态文字 | 四个状态角色的三种形态 | 同 | 同 | 评审 |
 | 数字：`font-variant-numeric:tabular-nums`、`text-align:end`、单位在表头 | 同 | 同 | 同 | 评审 |
 | 负数写法、系列顺序、图例顺序 | 应用约定 | 同 | 同 | 应用的事，TeaCSS 只在文档里要求"三面同一个写法" |
-| 模式 | 浅或深 | 浅或深 | 只浅（开放问题 4） | §7 浏览器一轮 |
+| 模式 | 浅或深 | 浅或深 | 浅或深，同其它页面 | §7 浏览器一轮（两种模式） |
 | 信号色 `primary` | 可操作、选中、当前 | 同 | 不出现 | §7 纪律测试 |
 | 面的层级 | `neutral-150` 页面底、`neutral-100` 面板，无边框 | 同 | 一页一面 `neutral-100`，节与节用留白和 `divide-color:neutral-500` | 评审 |
 | 密度 | `table` 32 行，局部 `compact` | 同 | `table` 32 行，不用 `compact` | §7 纪律测试 |
 | 控件 | 全部 | 全部 | 无：`btn`、`input`、`select`、`tab`、`pagination`、`toolbar` 不出现 | §7 纪律测试 |
-| 文字 | `text-control` / `text-body` / `text-caption`，标题 `heading-5x` / `heading-3x` | 同 | 正文 `prose-hans`；数据表在 prose 块外用 `table`；KPI `heading-6x tabular-nums` | 评审 |
+| 文字 | `text-control` / `text-body` / `text-caption`，标题 `heading-5x` / `heading-3x` | 同 | 同其它页面；长文用现有的 `prose-hans`；数据表在 prose 块外用 `table`；KPI `heading-6x tabular-nums` | 评审 |
 | 图 | 图例可用 | 图例可用 | 每个系列直接标注在图上，图例可省 | 评审 |
 
 ## 5. 报告面规则
 
-- R1 路由：报告路由在 html 上写 `data-css-appearance="light"`（待开放问题 4）；系统深色偏好不影响它，
-  这由已发布的"canonical `data-css-appearance` 优先、OS 条件独立"保证。
+- R1 模式：与其它页面相同，不写 `data-css-appearance`，不加装饰器；下载或导出的报告另行设计，不在本规格内。
 - R2 标记：不出现 `primary-*`、控件类、`compact`、`@dark`、`@light`，不出现色系名。
 - R3 面：`bg-color:neutral-100 text-color:neutral-950`，`max-w:5c m-x:auto p:6`（768 像素），节间 `gap:6`，
   节与节之间 `border-u-width:1 border-color:neutral-500`。不用 `surface-*`、不用阴影。
 - R4 状态：软标形态（`<state>-200` + `<state>-950`）加文字，与工作台同一组类。
 - R5 图：每个系列在图上直接标注名字与值；图例若存在，顺序与字典顺序一致。
-- R6 字体：正文 `prose-hans`；是否用 `classic` 衬线待开放问题 4，若用则先补中文衬线回退再启用。
+- R6 字体：与其它页面相同；长文用现有的 `prose-hans`，不引入衬线。
 
 ## 6. Storybook
 
@@ -145,15 +144,14 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   @custom occupancy "sky";
   ```
 
-  类别各用 900；顺序阶 `occupancy` 用 `300 500 700 800 900`。方向对待开放问题 1 后补入。
+  类别各用 900；顺序阶 `occupancy` 用 `300 500 700 800 900`；方向对 `@custom up "teal"; @custom down "plum";`
+  只示范写法，站点自定，不借用状态角色。
 - `concepts/density` 页：图表面板的 `CATEGORICAL`、`SEQUENTIAL`、`DIVERGING` 改为含义名；资产行加"类别"列，
   用 `status` 圆点承载类别色；面板文字改为"图表写字典，字典写色系"。页面其余部分不变。
 - 共用数据：资产行、类别与出租率数据抽到 `stories/concepts/data/portfolio.ts`，两页同一个模块。
 - 新增 `concepts/report` 页（story ID `concepts-report--report`，排在 `density` 之后）：一页报告，含标题、
   摘要段落（`prose-hans`）、三个 KPI（`heading-6x tabular-nums`）、同一张资产表（`table`，类别圆点与状态软标）、
-  一个按类别分组的条形图例与一个出租率顺序阶，全部按 §4、§5 书写。工具栏切换 primary 或模式，报告页不应变化
-  （模式见开放问题 4：若"只浅"成立，报告页在深色全局下仍以浅色呈现的做法在 T4 决定，候选是故事装饰器在 html 写
-  `data-css-appearance="light"` 并在卸载时恢复）。页面本身无圆角；表与图的框遵守 v10 的三类（面 `rd:4x`）。
+  一个按类别分组的条形图例与一个出租率顺序阶，全部按 §4、§5 书写。工具栏切换 primary 时报告页的数据色不变，模式随全局。页面本身无圆角；表与图的框遵守 v10 的三类（面 `rd:4x`）。
 - 注册点同 density 页先例：`.storybook/preview.tsx` 排序、`navigation-baseline.json`、`navigation.ts`、
   `audit-story-learning.mjs`、`audit-story-structure.test.mjs` 计数、`index.css` 的 `@source` 排除。
 - focused 迁移：`index.css` 的 `@focused` 列表改为 `@custom focused "primary";`，工具栏切换 primary 时焦点环跟着走；
@@ -189,8 +187,6 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 **浏览器一轮**，沿用 `check:browser` 的矩阵机制（v05 §6 先例）：
 
 - 同一含义同一值：density 页与 report 页里带同一含义类（如 `office-900`）的元素，计算后的颜色相等；浅色与深色各一次。
-- 报告只浅（待开放问题 4）：模拟 `prefers-color-scheme: dark`，报告路由 html 带 `data-css-appearance="light"`，
-  `bg-color:neutral-100` 的计算值等于浅色表的 gray 100。
 - 字典翻转：深色模式下 `office-900` 的计算值等于 `--color-indigo-900` 的深色值。
 - 焦点组合：v05 §6 用 `data-css-focused` 覆盖的 ink / lime 焦点环对比度组合，改由 `@custom focused "primary"` 的路由承载，
   html 切 primary，断言 `focused-900` 的计算值随之变化且两种模式下 ≥ 3:1。
@@ -230,7 +226,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 | DS00c | `@focused` 删除 | `@focused` 报已删除；输出无 `data-css-focused` 块；迁移后的测试与矩阵全绿；升级指南有替换表 |
 | DS01 | 纪律测试 | 两页零违规；自检样例通过；对改造前的 density 页运行报出 8 处色系名（预期失败） |
 | DS02 | 同一含义同一值 | 浏览器一轮，两页、两种模式，计算颜色相等 |
-| DS03 | 报告只浅 | 系统深色偏好下报告路由为浅色表（待开放问题 4） |
+| DS03 | 模式跟随全局 | 报告页在浅色与深色下各渲染一次，含义色随字典翻转，页面不写 `data-css-appearance` |
 | DS04 | Storybook 目检 | density 页图表面板与资产表类别列、report 页整页；切换 primary 两页数据色不变 |
 | DS05 | Skill | 预算测试与链接检查通过 |
 | DS06 | 门禁 | `bun run verify` 退出码 0；`bun run check:browser` 三引擎通过 |
@@ -239,10 +235,10 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 
 与提案相同，定稿后在此记录决定：
 
-1. 方向对用一对含义名还是状态色；用含义名时绑哪两个色系（候选 `crimson` 负 / `grass` 正，或 v05 附录 A 的 `plum` / `teal`）。
-2. 状态与类别的边界：空置、装修中、处置中。
-3. 字典放资管系统仓库还是 Teasim 的可 `@import` 片段。
-4. 报告面只浅色是否成立；正文是否用 `classic` 衬线。
+1. 已定（2026-10-10）：方向色不借用状态色，站点字典自定一对含义名；TeaCSS 不规定色系（M3）。
+2. 已定（2026-10-10）：需要动作或判断的才是状态；空置、装修中、处置中是类别（M1、M2）。
+3. 已定（2026-10-10）：字典放资管系统自己的仓库；Teasim 不引入字典，只守七个角色。
+4. 已定（2026-10-10）：报告面不限制模式，与其它页面一样不单独处理模式与字体（§4、§5）；下载的报告另行设计，不在本规格内。
 5. 版本：本规格含一条新语句和一处删除（`@focused` 列表），是破坏性变更。
 6. 语句细节按建议书写，可改：关键字 `@custom`；别名之后允许按步与按模式覆盖单步，后声明者胜。
 7. 已定（2026-10-10）：focused 只有一个值，由站点在 `@custom focused` 里选固定色板或跟随 `primary` / `neutral`；
@@ -258,4 +254,6 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   生成 html 选择器。第四次修订：focused 单值，`@focused` 列表与 `data-css-focused` 删除（§3.5）。迁移面实测：
   `@focused` 在 20 个文件出现 29 次（入口、config 与 preset 测试、两份浏览器矩阵、Standard README、三个集成的测试、
   `ThemeReference`、Skill `setup.md` 与文档），`data-css-focused` 在 5 个文件。用户同日补充：四个状态角色与 focused 的默认值不变，语句只在写了时覆盖（§3.2）。
+  同日开放问题 1 至 4 答复后转为 accepted：方向色归站点字典，报告面不单独处理模式与字体，R1 与 R6 相应改写，
+  "报告只浅"的浏览器断言与装饰器删除。
   T1 未执行。

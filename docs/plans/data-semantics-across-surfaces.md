@@ -7,8 +7,7 @@ status: planned
 # 三面一数据实施计划
 
 计划日期：2026-10-10，同日按第二次修订改写。唯一行为依据为[规格](../specs/data-semantics-across-surfaces.md)（下称 spec）。
-在 v10（`55f60bb1`）之后执行；全程不发布、不改版本号。规格为草案：T1 至 T3 不依赖开放问题，可以先做；
-T4 起需要开放问题 1 与 4 的答案。
+在 v10（`55f60bb1`）之后执行；全程不发布、不改版本号。规格已于同日 accepted（开放问题 1 至 4 答复），任务按序执行。
 
 ## 1. 规划时基线
 
@@ -58,9 +57,9 @@ T4 起需要开放问题 1 与 4 的答案。
   - Scope：`index.css`、`stories/concepts/density/DensityPage.tsx`、`stories/concepts/data/portfolio.ts`。
 
 - [ ] T4 report 页
-  - Depends on：T3；开放问题 1（方向对）、4（只浅与衬线）
+  - Depends on：T3
   - Acceptance：`stories/concepts/report/ReportPage.tsx` 与 `report.stories.tsx` 按 spec §4 至 §6；注册点六处；
-    T2 的报告页规则转绿；开放问题 1 定了再补方向对的 KPI 变动色；开放问题 4 定了再加只浅的装饰器。
+    T2 的报告页规则转绿；KPI 变动色用示例字典的 `up` / `down`，不用状态色；页面不写 `data-css-appearance`，模式随全局。
   - Verify：`bun test stories scripts/story-surface-discipline.test.mjs`；`bun run audit:story-structure`；
     `bun run docs:build` 后 `bun run audit:storybook-navigation`。
   - Scope：`stories/concepts/report/`、`.storybook/preview.tsx`、`.storybook/navigation-baseline.json`、
@@ -68,7 +67,7 @@ T4 起需要开放问题 1 与 4 的答案。
 
 - [ ] T5 浏览器一轮
   - Depends on：T4
-  - Acceptance：spec §7 四项断言（同一含义同一值、报告只浅、字典翻转、焦点组合）加入 `check:browser` 的矩阵；
+  - Acceptance：spec §7 三项断言（同一含义同一值、字典翻转、焦点组合）加入 `check:browser` 的矩阵，两种模式各一次；
     `theme-browser-roles.ts` 与 `theme-browser-contrast.ts` 里用 `data-css-focused` 的路由改为 `@custom focused "primary"`
     的路由；三引擎通过。
   - Verify：`bun run check:browser`。
@@ -99,8 +98,6 @@ T1 与 T2 改不同文件，可并行。T6 可与 T3 至 T5 并行。
 - 角色绑定与列表并存时，默认块与候选块的顺序决定层叠；现有 `roleBlocks` 已在默认之后输出，T1 用
   `@custom success "green"` 加 `@success "jade"` 的用例守住。`focused → primary` 的引用链要通过 `validateRolePalettes`
   的"候选不得引用角色变量"检查：默认映射不是候选，不在该检查内，T1 以用例证实。
-- 报告页"只浅"的装饰器会在 html 上写 `data-css-appearance`，与 Storybook 工具栏全局冲突；卸载时必须恢复，
-  否则污染其它故事。若冲突难处理，改为只在浏览器矩阵的独立路由上验证只浅，Storybook 页跟随全局并在说明里写明。
 - 新增 concepts 页会改变导航基线与 learning 计数；按 density 页先例更新六个注册点。
 - 纪律测试对色系名的匹配要带边界（`-<step>` 或 `:<family>-`），否则 `sky` 会误报 `skyline` 之类的英文。
 - 删除 `@focused` 会让还写着它的消费者入口在升级后构建失败：Teasim 的 astro / react 按既定方式在 TeaCSS 发布后
