@@ -34,18 +34,18 @@ const rows = [
   ]),
   specimenRow("checkbox-control", [
     {
-      caption: "checkbox-control · checkbox-indicator · checkbox-indicator-mixed — sibling SVG marks for unchecked, checked and mixed states",
+      caption: "checkbox-control · checkbox-indicator · checkbox-indicator-mixed — sibling SVG marks hidden by default; the peer input reveals them with opacity:100@peer-checked and opacity:100@peer-indeterminate",
       node: (
         <>
           <span className="checkbox-control">
             <input aria-label="Overlay unchecked" className={`checkbox ${tone.inputBare}`} data-css-peer="" type="checkbox" />
-            <CheckIcon aria-hidden="true" className="checkbox-indicator text-color:primary-900" />
-            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed text-color:primary-900" />
+            <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
+            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
           </span>
           <span className="checkbox-control">
             <input aria-label="Overlay checked" className={`checkbox ${tone.inputBare}`} data-css-peer="" defaultChecked type="checkbox" />
-            <CheckIcon aria-hidden="true" className="checkbox-indicator text-color:primary-900" />
-            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed text-color:primary-900" />
+            <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
+            <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
           </span>
         </>
       ),
@@ -61,8 +61,8 @@ const rows = [
             <Indeterminate className={`checkbox ${tone.inputBare} ${TICK}`} />
             <span className="checkbox-control">
               <Indeterminate className={`checkbox ${tone.inputBare}`} data-css-peer="" />
-              <CheckIcon aria-hidden="true" className="checkbox-indicator text-color:primary-900" />
-              <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed text-color:primary-900" />
+              <CheckIcon aria-hidden="true" className="checkbox-indicator opacity:100@peer-checked d:none@peer-indeterminate text-color:primary-900" />
+              <MinusIcon aria-hidden="true" className="checkbox-indicator-mixed opacity:100@peer-indeterminate text-color:primary-900" />
             </span>
           </>
         ),

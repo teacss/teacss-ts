@@ -6,7 +6,7 @@ Enable Standard for the seven role palettes, scales and preflight. Official adds
 no theme tokens. Components use numbered role colors directly:
 
 ```html
-<button class="btn bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover focus-ring outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
+<button class="btn bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover look-ring@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible">
   Save changes
 </button>
 ```
@@ -185,29 +185,47 @@ applications supply labels, value handling, border/background colors and a text
 value when needed. Dimensions can be overridden, including the `sm` rules.
 It is not a JavaScript color picker or a replacement for `input`.
 
-`focus-ring` preserves a native keyboard-focus outline with a 2px width and
-offset. Use `focus-ring focus-ring--flat` for zero offset or
-`focus-ring focus-ring--inset` for -2px. No palette is supplied; custom outline
-colors/styles remain consumer-owned and must be checked against adjacent colors
-and forced-colors mode. These classes do not suppress native focus.
+### State looks
 
-`focus-shadow` and `focus-shadow-flat` are independent opt-in modes for the
-actual focused element: a fixed 2px shadow ring with a 1px or 0px gap, only on
-`:focus-visible`. `focus-shadow-within` draws the 1px-gap ring on a wrapper whenever
-focus is anywhere inside it, for example a field shell around its input. It also
-follows pointer focus, and the inner control keeps its own native outline unless
-you remove it. They compose with elevation and restore a solid system
-`Highlight` outline in forced colors. Select one mode; `cn` retains all three names.
-Keep existing components' native focus owner unless explicitly replacing it.
-The ring defaults to `currentColor`; the gap defaults to **white**. Set matching
-surface color on the same element for spaced rings, especially on dark surfaces.
-Geometry does not scale with `--spacing`; clipping remains consumer-owned.
+A look is how an element appears in one state, with no trigger. Append the
+trigger your markup exposes: a native pseudo-class, an ARIA state or a framework
+data attribute. Looks carry only motion and forced-colors guards; transitions,
+pointer and cursor policy stay on the base.
+
+| Look | Expands to |
+| --- | --- |
+| `look-dimmed` | `opacity:64` |
+| `look-pressed` | `scale:96`, `scale:none` under reduced motion |
+| `look-faded` / `look-faded-down` | `opacity:0` / plus `translate-y:2` |
+| `look-shown` | `visibility:visible`, `opacity:100`, `pointer-events:auto` |
+| `look-offscreen-block-start` / `-block-end` | `translate-y:-100%` / `100%` |
+| `look-offscreen-inline-start` / `-inline-end` | `translate-x:-100%` / `100%`, mirrored in RTL |
+| `look-ring` / `look-ring-flat` / `look-ring-inset` | native `outline-style:auto`, 2px width, 2px / 0px / -2px offset |
+| `look-ring-shadow` / `look-ring-shadow-flat` | 2px shadow ring with a 1px / 0px gap, native outline removed, solid `Highlight` outline in forced colors |
 
 ```html
-<button class="btn focus-shadow shadow:1x shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100">Save</button>
-<input aria-label="Search" class="field-base focus-shadow-flat shadow-outline-color:focused-900">
-<label class="focus-shadow-within shadow-outline-color:focused-900 shadow-outline-offset-color:neutral-100">Search <input class="outline-style:none" type="search"></label>
+<button class="btn look-ring@focus-visible">Native disabled and focus</button>
+<button class="btn look-dimmed@data-disabled" data-disabled>Framework state</button>
+<label class="input-shell look-ring-shadow@focus-within shadow-outline-color:focused-900">Search <input type="search"></label>
+<label class="look-ring@[&:has(>:is(input,textarea,select):focus-visible)]"><input class="sr-only" type="checkbox">Wrapper ring</label>
 ```
+
+Components compose the looks with their own native state, so native markup
+needs nothing extra: `control-base`, `field-base` and `checkable-base` dim on
+`:disabled` and `[aria-disabled]`, and `dropzone`, `swap` and `toggle` ring
+their wrapper when the direct native input has keyboard focus. Components with a
+state of their own name it `component--state`: `checkbox--checked`,
+`checkbox--mixed`, `radio--checked`, `toggle--checked`, `collapse--open`,
+`collapse-content--open`, `collapse-icon--open`, `collapse-chevron--open`,
+`tree-chevron--open`, `breadcrumb-link--current`, `dock-item--current`,
+`dropzone--active`, `filter-choice--collapsed` and `toast--shown`. A framework
+attaches them to its own attribute, for example `radio radio--checked@data-checked`.
+Across elements, use Standard relation conditions:
+`collapse-content--open@in-data-open`, `opacity:100@peer-checked`.
+
+The ring defaults to `currentColor` and the shadow ring's gap to **white**; set a
+matching surface color on the same element for spaced rings. Colors stay
+consumer-owned and must be checked against adjacent colors and forced colors.
 
 Standard geometry utilities override normal and forced-colors declarations
 separately; choose matching overrides for both when changing ring dimensions.
@@ -224,10 +242,12 @@ grid-based `collapse` or the immediate `collapse-folds` hiding contract.
 Text controls (`btn`, `input`, `file-input`, and `input-shell`) use responsive
 minimum block sizes, with padding that leaves room for their text. At the default
 root font and spacing, the single-line baseline remains 36px below `sm` and 32px
-from `sm`. `btn--compact`, `input--compact`, `input-shell--compact`,
-`select--compact`, `tab--compact` and `pagination-link--compact` make controls
-24px with 14/20 text at every width (`input-shell--compact` is not for
-`input-shell--grid`), for table rows and toolbars. Reducing
+from `sm`. `compact` makes every control inside it 24px with 14/20 text at every
+width: set it on a table, a toolbar or a single control. It sets
+`--teacss-official-control-*` properties that `btn`, `input`, `input-shell` and
+its affixes, `select`, `tab` and `pagination-link` read; non-portalled popups
+inside a compact region follow too. An ordinary utility such as `min-h:8`
+restores one control. Reducing
 root `--spacing` reduces spacing while content can keep the control taller than
 that minimum; font size and line height do not shrink.
 `textarea` retains its 20-unit minimum. If an explicit height should be smaller
@@ -314,9 +334,10 @@ this is why the enhancement is opt-in. See the
 ### Avatar parts and groups
 
 `avatar-image` explicitly supplies image fill, cover cropping, foreground layering,
-inherited radius and `data-avatar-hidden` presentation. Existing `avatar img`
-styling remains supported. Image loading/error detection and accessible names
-belong to the consumer; `avatar-fallback` uses the same hiding attribute. For
+and inherited radius. Existing `avatar img` styling remains supported. Hiding a
+loading or failed image is the consumer's trigger, typically the native `hidden`
+attribute; image loading/error detection and accessible names belong to the
+consumer, and `avatar-fallback` hides the same way. For
 one outer `role="img"` label, use empty image alt text and hide fallback text
 from assistive technology to avoid duplicate names.
 Both image and fallback inherit the `avatar` radius, including `rd:0` and `rd:4x`.
@@ -528,10 +549,11 @@ remain application-owned, and native inputs retain their browser fallback.
 Directional decorations and motion resolve RTL from the element's own
 direction, including a self `dir` attribute and nested direction overrides.
 
-`focus-proxy` gives a wrapper a native-style outline when a directly owned
-`input`, `textarea`, or `select` matches `:focus-visible`. Use it when the native
-control is visually hidden; `dropzone`, `swap`, and `toggle` include it. It does not hide
-the input, provide a label, or forward focus from a nested component. A wrapping
+A wrapper shows the ring when its direct native `input`, `textarea` or
+`select` has keyboard focus: `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]`.
+Use it when the native control is visually hidden; `dropzone`, `swap` and
+`toggle` compose it. It does not hide the input, provide a label or forward focus
+from a nested component. A wrapping
 toggle label keeps its native input directly inside the track so keyboard
 focus outlines the visible control rather than the zero-sized input. Its checked
 appearance also reads only a direct input, never a nested component's selection.
@@ -870,25 +892,25 @@ direction and palette remain consumer-owned.
 
 `stat-group` columns retain their content width to prevent adjacent metrics from
 overlapping. Constrain the group to enable scrolling; supply an accessible name,
-`tabindex="0"` and `focus-ring` for keyboard access. Colors and responsive text
+`tabindex="0"` and `look-ring@focus-visible` for keyboard access. Colors and responsive text
 or direction changes remain consumer-owned.
 
 Commons:
 
 ```txt
-accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-ring--inset focus-shadow focus-shadow-flat focus-shadow-within
+accessibility  sr-only sr-visible
 background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-pattern-crosshatch-art bg-pattern-diagonal-stripes bg-pattern-dense-hatch bg-pattern-diagonal bg-pattern-dot-grid bg-pattern-fine-grain bg-pattern-graph-paper bg-pattern-line-grid bg-pattern-sparse-grain bg-pattern-reverse-diagonal
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
-control       choice-marker control-icon checkable-base control-base field-base
-look          look-dimmed look-pressed look-faded look-faded-down
+control       choice-marker control-icon checkable-base control-base field-base compact
+look          look-dimmed look-pressed look-faded look-faded-down look-shown look-offscreen-block-start look-offscreen-block-end look-offscreen-inline-start look-offscreen-inline-end look-ring look-ring-flat look-ring-inset look-ring-shadow look-ring-shadow-flat
 layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
 media         media-cover media-contain media-fluid
 overlay       overlay-bounds overlay-content
 reset         reset-fieldset reset-heading reset-list reset-button reset-select reset-textarea reset-input reset-checkbox reset-radio
 skeleton      skeleton
 surface       surface-card surface-panel surface-popup surface-overlay
-transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-transform
+transition    icon-crossfade transition-none transition-all transition-colors transition-opacity transition-shadow transition-overlay transition-transform
 typography    text-1x text-2x text-3x text-4x text-5x text-6x text-7x text-8x text-9x heading-1x heading-2x heading-3x heading-4x heading-5x heading-6x heading-7x heading-8x heading-9x text-control text-label text-dense text-body text-description text-caption text-balance text-pretty text-eyebrow text-field plain-list heading-inherit text-truncate
 ```
 
@@ -908,24 +930,24 @@ Long divider labels can opt into `white-space:normal overflow-wrap:anywhere`.
 alert         alert alert-title alert-description
 avatar        avatar avatar-image avatar-fallback avatar-group avatar-group--ring
 badge         badge badge--link
-breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-current
-btn           btn btn--compact
+breadcrumb    breadcrumb breadcrumb-list breadcrumb-item breadcrumb-link breadcrumb-link--current breadcrumb-current
+btn           btn
 calendar      calendar calendar-header calendar-grid calendar-weekday calendar-cell calendar-day
 card          card card-header card-body card-footer card-title card-description card-action card-media card-overlay card--side
-carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end carousel-control--top carousel-control--bottom
+carousel      carousel-root carousel carousel--vertical carousel-item carousel-control carousel-control--start carousel-control--end
 chat          chat chat--start chat--end chat-media chat-header chat-footer chat-bubble
-checkbox      checkbox checkbox-control checkbox-indicator checkbox-indicator-mixed
-collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion
+checkbox      checkbox checkbox--checked checkbox--mixed checkbox-control checkbox-indicator checkbox-indicator-mixed
+collapse      collapse collapse-title collapse-icon collapse-content collapse-folds collapse-marker-reset collapse-chevron collapse-motion collapse--open collapse-content--open collapse-icon--open collapse-chevron--open
 divider       divider divider--block
-dock          dock dock-item dock-label
+dock          dock dock-item dock-item--current dock-label
 dropdown      dropdown dropdown-panel dropdown-panel--popover dropdown-panel--floating dropdown-content dropdown--end dropdown--top
-dropzone      dropzone dropzone-input dropzone-content dropzone-selection
+dropzone      dropzone dropzone--active dropzone-input dropzone-content dropzone-selection
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
 color-input   color-input
-field         field field-label field-hint input textarea field-group field-legend field-row field-error input--compact input-shell input-shell--grid input-shell--compact input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
+field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
 file-input    file-input
-filter        filter filter-reset
+filter        filter filter-reset filter-choice--collapsed
 footer        footer footer--center footer-title
 frame         frame frame-side frame-main
 hero          hero hero-content hero-actions hero-decoration
@@ -942,13 +964,13 @@ modal         modal modal-header modal-title modal-body modal-footer modal--moti
 popover       popover popover-content popover-header popover-title popover-description popover-content--block-start popover-content--block-start-inline-start popover-content--block-start-inline-end popover-content--inline-end popover-content--inline-end-block-start popover-content--inline-end-block-end popover-content--block-end popover-content--block-end-inline-start popover-content--block-end-inline-end popover-content--inline-start popover-content--inline-start-block-start popover-content--inline-start-block-end
 navbar        navbar navbar-brand navbar-start navbar-center navbar-end
 otp           otp otp-slot otp-separator
-pagination    pagination pagination-list pagination-item pagination-link pagination-link--compact pagination-ellipsis pagination-ellipsis-label
+pagination    pagination pagination-list pagination-item pagination-link pagination-ellipsis pagination-ellipsis-label
 prose         prose prose-hans prose-hant
 progress      progress progress-indicator progress-indicator--indeterminate
-radio         radio
+radio         radio radio--checked
 range         range range--vertical
 rating        rating
-select        select select--customizable select--compact
+select        select select--customizable
 sheet         sheet sheet-motion sheet--safe-area sheet--block-start sheet--inline-end sheet--block-end sheet--inline-start sheet--top sheet--right sheet--bottom sheet--left
 site          site site-main site-section site-content site-intro site-grid site-cell site-rule
 stat          stat-group stat-group--vertical stat-group--horizontal stat stat-title stat-value stat-description stat-figure stat-actions
@@ -956,13 +978,13 @@ status        status
 steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale
 table         table-scroll table table-row table-body table-footer table-numeric table-caption table--pin-rows table--pin-cols
-tabs          tab-group tab-list tab-list--vertical tab tab--compact tab-content
+tabs          tab-group tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
-toast         toast toast-list toast-motion toast--top toast--middle toast--bottom
-toggle        toggle
+toast         toast toast-list toast-motion toast--shown
+toggle        toggle toggle--checked
 toolbar       toolbar toolbar-group toolbar-separator toolbar--vertical
 tooltip       tooltip tooltip-content tooltip-content--top tooltip-content--bottom tooltip-content--inline-start tooltip-content--inline-end tooltip-content--motion
-tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-spacer tree-icon tree-label
+tree          tree tree-item tree-disclosure tree-summary tree-branch tree-row tree-chevron tree-chevron--open tree-spacer tree-icon tree-label
 ```
 
 The TypeScript authoring sources live in `src/commons` and `src/components`.

@@ -40,6 +40,24 @@ function FadeDemo() {
   );
 }
 
+const MARK = `${tone.inputBare}`;
+
+function DrawerDemo() {
+  const [closed, setClosed] = useState(false);
+  return (
+    <span className="stack-column gap:2">
+      <button className={CONTROL} onClick={() => setClosed(!closed)} type="button">
+        {closed ? "Open drawer" : "Close drawer"}
+      </button>
+      <span className="pos:relative d:block w:[16rem] h:20 overflow:hidden rd:2x border-width:1 border-color:neutral-500">
+        <span className={`pos:absolute i-t:0 i-e:0 h:100% w:1/2 p:2 bg-color:neutral-200 transition-overlay look-offscreen-inline-end@data-closed look-faded@data-closed`} data-closed={closed ? "" : undefined}>
+          Drawer
+        </span>
+      </span>
+    </span>
+  );
+}
+
 const rows = [
   specimenRow("look-dimmed", [
     {
@@ -75,11 +93,38 @@ const rows = [
       node: <span className={`look-faded p:2 rd:2x border-width:1 ${tone.outline}`}>look-faded (invisible)</span>,
     },
   ]),
+  specimenRow("overlay looks", [
+    {
+      caption: "transition-overlay · look-offscreen-inline-end · look-faded on a framework attribute; look-offscreen-block-start, look-offscreen-block-end and look-offscreen-inline-start cover the other edges, inline looks mirror in RTL, and look-shown reveals a hidden popup",
+      node: <DrawerDemo />,
+    },
+  ]),
+  specimenRow("component state looks", [
+    {
+      caption: "checkbox--checked · checkbox--mixed · radio--checked · toggle--checked on a framework data attribute; each component composes the same look with its native state",
+      node: (
+        <span className="stack-row flex-wrap:wrap gap:3 ali:center">
+          <span aria-hidden="true" className={`checkbox checkbox--checked@data-checked ${MARK}`} data-checked="" />
+          <span aria-hidden="true" className={`checkbox checkbox--mixed@data-indeterminate ${MARK}`} data-indeterminate="" />
+          <span aria-hidden="true" className={`radio radio--checked@data-checked ${MARK}`} data-checked="" />
+          <span aria-hidden="true" className={`toggle toggle--checked@data-checked ${MARK}`} data-checked="" />
+        </span>
+      ),
+    },
+    {
+      caption: "breadcrumb-link--current@aria-[current=page] — the current link's look, attached to the attribute the markup exposes",
+      node: (
+        <a aria-current="page" className="breadcrumb-link breadcrumb-link--current@aria-[current=page]" href="#look-current">
+          Current page
+        </a>
+      ),
+    },
+  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--look", rows, ["look-dimmed-disabled", null, "look-pressed-active", null, "look-faded"], learningRules, "look"),
+  ...officialStory("official-commons--look", rows, ["look-dimmed-disabled", null, "look-pressed-active", null, "look-faded", null, "component-state-looks", "breadcrumb-link-current"], learningRules, "look"),
 });
 
 export const Look = meta.story({ name: "look" });

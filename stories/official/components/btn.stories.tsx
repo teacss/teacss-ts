@@ -86,13 +86,13 @@ const rows = [
   ]),
   specimenRow("compact", [
     {
-      caption: "btn--compact — 24px for table rows and toolbars; 14/20 text at every width",
+      caption: "compact — 24px controls with 14/20 text at every width; set it on a toolbar or table and every control inside follows",
       node: (
-        <span className="d:inline-flex gap:2 ali:center">
-          <button className={`btn btn--compact ${tone.solid}`} type="button">
+        <span className="compact d:inline-flex gap:2 ali:center">
+          <button className={`btn ${tone.solid}`} type="button">
             Approve
           </button>
-          <button className={`btn btn--compact ${tone.outline}`} type="button">
+          <button className={`btn ${tone.outline}`} type="button">
             Edit
           </button>
         </span>

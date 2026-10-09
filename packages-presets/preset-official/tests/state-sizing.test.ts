@@ -10,8 +10,8 @@ describe("Official state and sizing contracts", () => {
     for (const name of ["input", "btn", "file-input"]) {
       const { css } = await generator.generate(name, { preflights: false });
       expect(css).toContain("block-size:auto;");
-      expect(css).toContain("min-block-size:calc(var(--spacing) * 9);");
-      expect(css).toContain("min-block-size:calc(var(--spacing) * 8);");
+      expect(css).toMatch(/min-block-size:(?:var\(--teacss-official-control-size,)?calc\(var\(--spacing\) \* 9\)\)?;/u);
+      expect(css).toMatch(/min-block-size:(?:var\(--teacss-official-control-size,)?calc\(var\(--spacing\) \* 8\)\)?;/u);
       expect(css).not.toMatch(new RegExp(`\\.${name}\\{(?:[^}]*;)?height:`, "u"));
     }
     const { css } = await generator.generate("input-shell", { preflights: false });

@@ -1,12 +1,16 @@
+import { nativeFocusProxy } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const toggleShortcuts: CustomShortcut[] = [
+  // Container width minus the thumb and both fixed edge gaps; ordinary w/h
+  // utilities can resize the track without changing its checked geometry.
+  ["toggle--checked", ["translate:[calc(100cqw_-_100%_-_0.25rem)_0]@::before", "translate:[calc(-100cqw_+_100%_+_0.25rem)_0]@[&:dir(rtl)]@::before"]],
   [
     "toggle",
     [
       "checkable-base",
-      "focus-proxy",
-      "opacity:64@[&:has(>input:disabled)]",
+      ...nativeFocusProxy,
+      "look-dimmed@[&:has(>input:disabled)]",
       "cursor:not-allowed@[&:has(>input:disabled)]",
       "w:10.5",
       "h:6",
@@ -23,10 +27,7 @@ export const toggleShortcuts: CustomShortcut[] = [
       "h:[calc(100%_-_0.25rem)]@::before",
       "aspect-ratio:square@::before",
       "rd:9999px@::before",
-      // Container width minus the thumb and both fixed edge gaps; ordinary w/h
-      // utilities can resize the track without changing its checked geometry.
-      "translate:[calc(100cqw_-_100%_-_0.25rem)_0]@[&:is(:checked,[aria-checked=true],:has(>input:checked))]@::before",
-      "translate:[calc(-100cqw_+_100%_+_0.25rem)_0]@[&:is(:checked,[aria-checked=true],:has(>input:checked)):dir(rtl)]@::before",
+      "toggle--checked@[&:is(:checked,[aria-checked=true],:has(>input:checked))]",
       "transition:[translate_150ms_ease-out]@::before",
       "transition:none@motion-reduce@::before",
       "border-width:1@forced-colors@::before",

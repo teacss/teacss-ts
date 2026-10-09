@@ -1,6 +1,6 @@
 ---
 source: v08-official-looks-modifiers-density
-status: accepted
+status: done
 priority: P1
 target-version: 待定
 ---
@@ -211,6 +211,27 @@ Official 内部自定义属性，前缀 `--teacss-official-control-`：`size`、
 
 ## 10. 完成状态与开放事项
 
-- 2026-10-09：契约已确认，未实现，待 v07 完成后开始。
+- 2026-10-09：已实现，未发布，版本待定。`bun run verify` 通过（12,142 测试）；`bun run check:browser`
+  三引擎通过（Official 77 路由、12,661 断言，其中新增 16 个密度路由；Chromium 153.0.8010.12、Firefox 155.0、
+  WebKit 26.6），既有检查数不变。字节夹具 `tests/fixtures/shortcut-baseline.json`（基线 `d7d18031`）由
+  `tests/baseline.test.ts` 逐名比较，删除、改变、新增三张清单各自注明规格条目。
+- 与本规格的偏差，均为实现时按证据调整：
+  - `modal`、`sheet` 保留 `d:grid` / `d:flex`，只用 `d:none@[dialog&:not([open])]` 隐藏关闭的原生 dialog，
+    而不是把显示切换整个移给使用方：框架 `div` 不再被藏住，原生 dialog 也不需要额外 token。
+  - `toggle`、`dropzone`、`input-shell` 的 `:has(>input:disabled)` 保留为组件内原生组合，改写为 `look-dimmed`。
+  - `toast` 新增组件外观 `toast--shown`（含 `translate:none`），因为 `look-shown` 不能带 `translate`，
+    否则会破坏 tooltip 定位。tooltip 保留原生 `@open` 组合，删除 `[data-open]` 一份。
+  - sheet 的 `translate-*:0@open` 未改为 `translate:none@open`，保持逐字节；物理 `right` / `left` 保留不镜像的
+    原始 translate，逻辑 inline 两向由 `look-offscreen-inline-*` 组合（RTL 起始规则选择器顺序变化，匹配与特异性相同）。
+  - `avatar` 根上的 `img[data-avatar-hidden]` 规则也删除，`data-avatar-hidden` 整体移除，改用原生 `hidden`。
+  - `swap-on/off` 未改：它由兄弟原生 input 驱动，`swap--active` 已是无触发器路径，没有重复数值可去。
+  - `rating` 与 `pagination-link` 之外未新增 `rating--active`；`breadcrumb-link--current`、`dock-item--current` 按规格不在组件内组合。
+  - 修饰符纪律测试按可执行的规则实现：禁止颜色角色；禁止 v08 交给使用方的运行时状态属性
+    （`data-open`、`data-state` 等），保留 `data-prefix`、`data-filter-mode` 这类配置与内容属性；
+    小修饰符须属于位置家族。组件对原生状态的组合（如 `sheet--*` 的 `@open`）是允许的。
+  - `compact` 只把 `btn` 的 gap 交给密度变量；`input-shell`、`tab` 的 gap 与旧紧凑形态一致保持字面值。
+  - 密度浏览器检查只在开启 preflight 的路由上量高度：不开 preflight 时原生 input 沿用 UA 度量，
+    v08 前后都是 46px（375 宽），与本次改动无关。
+- 开放：`pagination-link` 紧凑内距已归一为 8px；`toast` 安全区值是否进 Standard 命名值；`@in-[attr]`。
 - 开放：`pagination-link` 紧凑内距归一；`toast` 安全区值是否进 Standard 命名值；
   Standard 是否新增 `@in-[attr]`，等消费端证据。

@@ -1,32 +1,14 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { presetOfficial, shortcuts } from "../src/index";
-import baseline from "./fixtures/shortcut-baseline.json";
+import { presetOfficial } from "../src/index";
 
-// docs/specs/official-state-looks.md §6: recomposing Official from the
-// looks keeps every surviving shortcut's CSS byte-identical to the baseline
-// in tests/fixtures/shortcut-baseline.json.
+// docs/specs/official-state-looks.md §6: each look's own output and how a
+// consumer trigger wraps it. Byte identity of the rest lives in baseline.test.ts.
 const generatorPromise = createGenerator({ presets: [presetStandard(), presetOfficial()] } as never);
 const css = async (input: string) => (await (await generatorPromise).generate(input, { preflights: false, minify: true })).css;
-const removed = new Set(["control-disabled", "field-disabled", "press-scale"]);
 
 describe("Official state looks", () => {
-  it("keeps every surviving shortcut byte-identical to the baseline", async () => {
-    const changed: string[] = [];
-    for (const [name, expected] of Object.entries(baseline as Record<string, string>)) {
-      if (removed.has(name)) continue;
-      if ((await css(name)) !== expected) changed.push(name);
-    }
-    expect(changed).toEqual([]);
-  });
-
-  it("adds only the looks to the registry", () => {
-    const before = new Set(Object.keys(baseline));
-    const added = shortcuts.flatMap(([name]) => (typeof name === "string" && !before.has(name) ? [name] : []));
-    expect(added).toEqual(["look-dimmed", "look-pressed", "look-faded", "look-faded-down"]);
-  });
-
   it("expands each look", async () => {
     expect(await css("look-dimmed")).toEqual(".look-dimmed{opacity:64%;}");
     expect(await css("look-faded")).toEqual(".look-faded{opacity:0%;}");

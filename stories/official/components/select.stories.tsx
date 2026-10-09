@@ -138,9 +138,9 @@ const rows = [
   ]),
   specimenRow("compact", [
     {
-      caption: "select--compact — a 24px select for filter rows and table cells",
+      caption: "compact — a 24px select for filter rows and table cells",
       node: (
-        <select aria-label="Compact status filter" className={`select select--compact ${tone.input} w:[12rem]`} defaultValue="all">
+        <select aria-label="Compact status filter" className={`select compact ${tone.input} w:[12rem]`} defaultValue="all">
           <option value="all">All statuses</option>
           <option value="leased">Leased</option>
           <option value="vacant">Vacant</option>

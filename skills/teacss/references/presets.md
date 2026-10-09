@@ -44,9 +44,24 @@ A look is one state's appearance with no trigger; append yours:
 | `look-dimmed` | `opacity:64` |
 | `look-pressed` | `scale:96 scale:none@motion-reduce` |
 | `look-faded` / `look-faded-down` | `opacity:0` / plus `translate-y:2` |
+| `look-shown` | `vis:visible opacity:100 pointer-events:auto` |
+| `look-offscreen-{block,inline}-{start,end}` | `translate-*:±100%`; inline mirrors in RTL |
+| `look-ring` / `-flat` / `-inset` | native auto outline, 2px, offset 2/0/-2px |
+| `look-ring-shadow` / `-flat` | 2px shadow ring, 1/0px gap, forced-color Highlight outline |
 
-Looks carry only motion/forced-colors guards; keep transitions, pointer and
-cursor policy on the base. Native disabled = `look-dimmed@disabled
+Looks carry only motion/forced-colors guards and targets (`@::after`, `@[&:dir(rtl)]`);
+keep transitions, pointer and cursor policy on the base. Component states are
+`component--state` looks the component composes natively: `checkbox--checked`,
+`checkbox--mixed`, `radio--checked`, `toggle--checked`, `collapse--open`,
+`collapse-content--open`, `collapse-icon--open`, `collapse-chevron--open`,
+`tree-chevron--open`, `breadcrumb-link--current`, `dock-item--current`,
+`dropzone--active`, `filter-choice--collapsed`, `toast--shown`. Frameworks write
+`radio--checked@data-checked`; across elements use `@in-data-open`, `@peer-checked`,
+`@group-aria-[checked=true]`. Official never presets `data-*` state, so add
+`toast--shown@data-open`, `look-shown@data-open` (tooltip), `opacity:100@peer-checked`
+(checkbox-indicator), `opacity:100@in-aria-[checked=true]` (menu-indicator, choice-marker),
+`hidden` (avatar parts) and `decoration-line:underline@hover` (breadcrumb-link) yourself.
+`modal`/`sheet` hide only a closed native `dialog`. Native disabled = `look-dimmed@disabled
 pointer-events:none@disabled look-dimmed@aria-disabled` (fields: `cursor:not-allowed`
 instead of the pointer rule). Press = `transition-property:[scale]
 transition-duration:150 transition-timing:ease-out transition:none@motion-reduce
@@ -64,7 +79,7 @@ Keep parts direct:
 | Steps | `step-group > step > step-row > part` |
 | Timeline | `timeline > timeline-item > part` |
 | Filter | `filter > filter-reset`; direct states, `data-filter-mode="multiple"`, `gap-row:2`. |
-| Menu indicator | `menu-action > menu-indicator`; direct state. |
+| Menu indicator | `menu-action > menu-indicator`; reveal with your trigger. |
 | Table | `table > section > tr > cell`; direct pinning/borders. |
 | Chat/swap | Direct media/bubbles, input/faces. |
 | Card media | Direct img/video/picture/svg; picture > img; overlay sizes retained. |
@@ -82,9 +97,9 @@ motion; removing hidden does not open dialogs.
 
 | Shortcut | Contract |
 | --- | --- |
-| `focus-ring` | Native 2px outline/offset; `focus-ring--flat`: 0px; `focus-ring--inset`: -2px. |
-| `focus-shadow` / `focus-shadow-flat` | One `:focus-visible` owner; 2px ring, 1px/0px gap, elevation; forced-color Highlight outline. 0.6.9+ `focus-shadow-within`: `:focus-within`. |
-| `focus-proxy` | Direct-input outline; included by dropzone/swap/toggle. |
+| `look-ring@focus-visible` | Native 2px outline; one owner per control. Wrapper: `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]` (dropzone/swap/toggle compose it). |
+| `look-ring-shadow@focus-visible` | 2px ring, 1px gap, elevation; `@focus-within` on a shell. |
+| `compact` | 24px controls, 14/20 text; set on a table/toolbar or one control. |
 | `range` | Native; focus restores opacity and 2px solid outline/offset. |
 | `toggle` | Definite size/query container/zero padding; thumb: `bg-color:current@::before`; direct input drives checked/focus/disabled. |
 | `color-input` | Native picker/swatches: 36px below sm, 32px above; resize both dimensions. |
@@ -146,10 +161,10 @@ indeterminate shows mixed even when active. Nested swaps reset.
 
 | Shortcut | Contract |
 | --- | --- |
-| `stat-group` | Bounded scroll, metric widths; name, `tabindex="0"`, `focus-ring`. |
+| `stat-group` | Bounded scroll, metric widths; name, `tabindex="0"`, `look-ring@focus-visible`. |
 | `toolbar` | Horizontal scroll/nonshrinking groups. `toolbar--vertical` stacks groups/rotates direct separators; groups stay horizontal, nested toolbars independent. Supply keyboard behavior or named native groups; reveal focus. |
-| `choice-marker` | Direct aria-current=true in-flow icon; supply icon/ARIA; menu-indicator is positioned. |
-| `avatar-image` | Crops over fallback; data-avatar-hidden on load/error. `avatar-group--ring`: direct rings via `shadow-outline-color:neutral-100@[&_>_.avatar]`, borders retained. Label counts. |
+| `choice-marker` | Hidden in-flow icon; reveal with your trigger; menu-indicator is positioned. |
+| `avatar-image` | Crops over fallback; `hidden` on load/error. `avatar-group--ring`: direct rings via `shadow-outline-color:neutral-100@[&_>_.avatar]`, borders retained. Label counts. |
 | `progress` | Root `rd:*` shapes native track/fill/direct progress-indicator; pill default, `rd:0` squares all. |
 | `breadcrumb-item` | Separator before later non-hidden sibling; last visible has none. |
 | `skeleton` | `rd:1x` regardless of siblings; root radius overrides. |

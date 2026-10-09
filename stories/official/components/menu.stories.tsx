@@ -49,7 +49,7 @@ function MenuCheckboxDemo() {
           tabIndex={activeIndex === index ? 0 : -1}
           type="button"
         >
-          <span aria-hidden="true" className="menu-indicator">
+          <span aria-hidden="true" className="menu-indicator opacity:100@in-aria-[checked=true]">
             ✓
           </span>
           {label}

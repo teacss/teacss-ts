@@ -29,11 +29,11 @@ function DockedDemo() {
   return (
     <div className="pos:relative contain:layout overflow:hidden w:[20rem] max-w:100% h:[15rem] border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named page specimen must remain keyboard-scrollable. */}
-      <section aria-label="Dock page content" className="scroll-y focus-ring h:100%" ref={contentRef} tabIndex={0}>
+      <section aria-label="Dock page content" className="scroll-y look-ring@focus-visible h:100%" ref={contentRef} tabIndex={0}>
         <p className="text-description p:4 m:0">Page content scrolls with space reserved for the bar; the bar stays at the bottom edge.</p>
       </section>
       <nav aria-label="Primary" className={`dock ${tone.card} border-t-width:1`} ref={dockRef}>
-        <a aria-current="page" className={`dock-item ${tone.accent}`} href="#dock-home">
+        <a aria-current="page" className={`dock-item dock-item--current@aria-[current=page] ${tone.accent}`} href="#dock-home">
           <HouseIcon />
           <span className="dock-label">Home</span>
         </a>
@@ -59,10 +59,10 @@ const rows = [
   ]),
   specimenRow("dock-item · dock-label", [
     {
-      caption: "dock-item · dock-label — equal-width links with a current-page state",
+      caption: "dock-item · dock-label — equal-width links; dock-item--current@aria-[current=page] marks the current page",
       node: (
         <nav aria-label="Dock anatomy" className={`dock ${tone.card} ${FLATTENED}`}>
-          <a aria-current="page" className={`dock-item ${tone.accent}`} href="#dock-home">
+          <a aria-current="page" className={`dock-item dock-item--current@aria-[current=page] ${tone.accent}`} href="#dock-home">
             <HouseIcon />
             <span className="dock-label">Home</span>
           </a>

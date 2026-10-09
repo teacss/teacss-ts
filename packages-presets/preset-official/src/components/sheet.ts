@@ -1,10 +1,13 @@
 import type { CustomShortcut } from "../types";
 
 export const sheetShortcuts: CustomShortcut[] = [
-  ["sheet", ["d:none", "d:flex@open", "pos:fixed", "m:0", "max-w:none", "max-h:none", "flex-direction:column", "gap:8", "scroll-y", "border-width:1", "p:8", "sheet-motion"]],
-  ["sheet-motion", ["look-faded", "opacity:100@open", "look-faded@open@starting", "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,display_150ms_allow-discrete,overlay_150ms_allow-discrete]", "transition-duration:200@open", "transition:none@motion-reduce", "transition:none@[[hidden]]"]],
+  ["sheet", ["stack-column", "d:none@[dialog&:not([open])]", "pos:fixed", "m:0", "max-w:none", "max-h:none", "gap:8", "scroll-y", "border-width:1", "p:8", "sheet-motion"]],
+  ["sheet-motion", ["look-faded", "opacity:100@open", "look-faded@open@starting", "transition-overlay", "transition-duration:200@open", "transition:none@[[hidden]]"]],
   ["sheet--safe-area", ["p-t:[max(2rem,env(safe-area-inset-top))]@[.sheet&]", "p-r:[max(2rem,env(safe-area-inset-right))]@[.sheet&]", "p-b:[max(2rem,env(safe-area-inset-bottom))]@[.sheet&]", "p-l:[max(2rem,env(safe-area-inset-left))]@[.sheet&]"]],
-  ["sheet--block-start", ["i-u:0", "i-e:0", "i-n:auto", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:0", "border-e-width:0", "border-n-width:1", "border-s-width:0", "translate-y:-100%", "translate-y:0@open", "translate-y:-100%@open@starting", "p-u:[max(2rem,env(safe-area-inset-top))]"]],
+  [
+    "sheet--block-start",
+    ["i-u:0", "i-e:0", "i-n:auto", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:0", "border-e-width:0", "border-n-width:1", "border-s-width:0", "look-offscreen-block-start", "translate-y:0@open", "look-offscreen-block-start@open@starting", "p-u:[max(2rem,env(safe-area-inset-top))]"],
+  ],
   [
     "sheet--inline-end",
     [
@@ -18,16 +21,14 @@ export const sheetShortcuts: CustomShortcut[] = [
       "border-e-width:0",
       "border-n-width:0",
       "border-s-width:1",
-      "translate-x:100%",
-      "translate-x:-100%@[&:where(:dir(rtl))]",
+      "look-offscreen-inline-end",
       "translate-x:0@open",
-      "translate-x:100%@open@starting",
-      "translate-x:-100%@open@starting@[&:where(:dir(rtl))]",
+      "look-offscreen-inline-end@open@starting",
       "p-u:[max(2rem,env(safe-area-inset-top))]",
       "p-n:[max(2rem,env(safe-area-inset-bottom))]",
     ],
   ],
-  ["sheet--block-end", ["i-u:auto", "i-e:0", "i-n:0", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:1", "border-e-width:0", "border-n-width:0", "border-s-width:0", "translate-y:100%", "translate-y:0@open", "translate-y:100%@open@starting", "p-n:[max(2rem,env(safe-area-inset-bottom))]"]],
+  ["sheet--block-end", ["i-u:auto", "i-e:0", "i-n:0", "i-s:0", "w:100%", "h:auto", "max-h:85dvh", "border-u-width:1", "border-e-width:0", "border-n-width:0", "border-s-width:0", "look-offscreen-block-end", "translate-y:0@open", "look-offscreen-block-end@open@starting", "p-n:[max(2rem,env(safe-area-inset-bottom))]"]],
   [
     "sheet--inline-start",
     [
@@ -41,17 +42,15 @@ export const sheetShortcuts: CustomShortcut[] = [
       "border-e-width:1",
       "border-n-width:0",
       "border-s-width:0",
-      "translate-x:-100%",
-      "translate-x:100%@[&:where(:dir(rtl))]",
+      "look-offscreen-inline-start",
       "translate-x:0@open",
-      "translate-x:-100%@open@starting",
-      "translate-x:100%@open@starting@[&:where(:dir(rtl))]",
+      "look-offscreen-inline-start@open@starting",
       "p-u:[max(2rem,env(safe-area-inset-top))]",
       "p-n:[max(2rem,env(safe-area-inset-bottom))]",
     ],
   ],
   // Physical edges for fixed viewport geometry; they never mirror with direction.
-  ["sheet--top", ["i-t:0", "i-r:0", "i-b:auto", "i-l:0", "w:100%", "h:auto", "max-h:85dvh", "border-t-width:0", "border-r-width:0", "border-b-width:1", "border-l-width:0", "translate-y:-100%", "translate-y:0@open", "translate-y:-100%@open@starting", "p-t:[max(2rem,env(safe-area-inset-top))]"]],
+  ["sheet--top", ["i-t:0", "i-r:0", "i-b:auto", "i-l:0", "w:100%", "h:auto", "max-h:85dvh", "border-t-width:0", "border-r-width:0", "border-b-width:1", "border-l-width:0", "look-offscreen-block-start", "translate-y:0@open", "look-offscreen-block-start@open@starting", "p-t:[max(2rem,env(safe-area-inset-top))]"]],
   [
     "sheet--right",
     [
@@ -72,7 +71,7 @@ export const sheetShortcuts: CustomShortcut[] = [
       "p-b:[max(2rem,env(safe-area-inset-bottom))]",
     ],
   ],
-  ["sheet--bottom", ["i-t:auto", "i-r:0", "i-b:0", "i-l:0", "w:100%", "h:auto", "max-h:85dvh", "border-t-width:1", "border-r-width:0", "border-b-width:0", "border-l-width:0", "translate-y:100%", "translate-y:0@open", "translate-y:100%@open@starting", "p-b:[max(2rem,env(safe-area-inset-bottom))]"]],
+  ["sheet--bottom", ["i-t:auto", "i-r:0", "i-b:0", "i-l:0", "w:100%", "h:auto", "max-h:85dvh", "border-t-width:1", "border-r-width:0", "border-b-width:0", "border-l-width:0", "look-offscreen-block-end", "translate-y:0@open", "look-offscreen-block-end@open@starting", "p-b:[max(2rem,env(safe-area-inset-bottom))]"]],
   [
     "sheet--left",
     [

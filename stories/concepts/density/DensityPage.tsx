@@ -11,7 +11,7 @@ const SUNKEN = "p:3 bg-color:neutral-150 rd:2x font-family:mono text-caption tex
 const TOOLBAR = "d:flex flex-wrap:wrap ali:center gap:2 p:1 bg-color:neutral-150 border-b-width:1 border-b-color:neutral-500";
 const HEADING = "m:0 heading-3x font-weight:6x";
 const FOCUS = "outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 outline-color:focused-900@focus-visible";
-// Geometry comes from Official: btn and input are 32px (36px on touch), btn--compact 24px.
+// Geometry comes from Official: btn and input are 32px (36px on touch); inside `compact` they are 24px.
 const BUTTON = `btn ${FOCUS}`;
 const PRIMARY_BUTTON = `${BUTTON} bg-color:primary-800 bg-color:primary-850@hover text-color:primary-000 border-color:transparent`;
 const SECONDARY_BUTTON = `${BUTTON} bg-color:neutral-100 bg-color:neutral-150@hover text-color:neutral-950 border-color:neutral-600`;
@@ -89,7 +89,7 @@ export function DensityPage() {
         <div className={TOOLBAR} data-density-layer="toolbar">
           <strong className="p-x:2 text-control font-weight:6x">Portfolio</strong>
           <span className="flex:1" />
-          <button type="button" className={`${SECONDARY_BUTTON} btn--compact`}>
+          <button type="button" className={`${SECONDARY_BUTTON} compact`}>
             Columns
           </button>
           <button type="button" className={SECONDARY_BUTTON}>
@@ -116,7 +116,7 @@ export function DensityPage() {
             </button>
           </form>
           <div className="overflow-x:auto">
-            <table className={TABLE}>
+            <table className={`${TABLE} compact`}>
               <thead>
                 <tr className="table-row bg-color:neutral-150 text-color:neutral-900">
                   <th scope="col">Asset</th>
@@ -149,7 +149,7 @@ export function DensityPage() {
                     </td>
                     <td>
                       {row.action ? (
-                        <button type="button" className={`${SECONDARY_BUTTON} btn--compact`}>
+                        <button type="button" className={SECONDARY_BUTTON}>
                           Open
                         </button>
                       ) : null}
@@ -159,7 +159,9 @@ export function DensityPage() {
               </tbody>
             </table>
           </div>
-          <p className="m:0 text-caption text-color:neutral-800">Rows are 32px: 20px leading and 6px padding. The selected row holds a 24px btn--compact with 4px padding, still 32px. Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The last row is Chinese at the same height.</p>
+          <p className="m:0 text-caption text-color:neutral-800">
+            Rows are 32px: 20px leading and 6px padding. The table is compact, so the selected row's button is 24px with 4px padding, still 32px. Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The last row is Chinese at the same height.
+          </p>
           <div className={OVERLAY} data-density-layer="overlay" role="note" aria-label="Overlay layer example">
             <strong className="font-weight:6x">Riverside Tower</strong>
             <span className="text-color:neutral-900">Overlays stay on neutral-100 and rise with a shadow, without a colored border.</span>

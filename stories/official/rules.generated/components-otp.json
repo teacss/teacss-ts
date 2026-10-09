@@ -17,7 +17,7 @@
   "min-w:[24px]": "/* layer: utilities */\n.min-w\\:\\[24px\\]{min-width:24px;}",
   "otp": "/* layer: shortcuts */\n.otp{max-width:100%;display:inline-flex;position:relative;flex-direction:row;align-items:center;gap:calc(var(--spacing) * 2);direction:ltr;}",
   "otp-separator": "/* layer: shortcuts */\n.otp-separator{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 9);display:inline-flex;flex-shrink:0;justify-content:center;align-items:center;}\n@media (min-width: 768px){\n.otp-separator{height:calc(var(--spacing) * 8);}\n}",
-  "otp-slot": "/* layer: shortcuts */\n.otp-slot{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9);box-sizing:border-box;display:inline-flex;position:relative;}\n.otp-slot[data-active]{z-index:1;}\n.otp-slot{flex-shrink:0;justify-content:center;align-items:center;font-variant-numeric:tabular-nums;font-size:var(--font-size-4x);line-height:var(--line-height-3x);text-align:center;border-width:1px;border-radius:var(--radius-2x);}\n@media (min-width: 768px){\n.otp-slot{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8);font-size:var(--font-size-3x);}\n}",
+  "otp-slot": "/* layer: shortcuts */\n.otp-slot{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9);box-sizing:border-box;display:inline-flex;position:relative;flex-shrink:0;justify-content:center;align-items:center;font-variant-numeric:tabular-nums;font-size:var(--font-size-4x);line-height:var(--line-height-3x);text-align:center;border-width:1px;border-radius:var(--radius-2x);}\n@media (min-width: 768px){\n.otp-slot{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8);font-size:var(--font-size-3x);}\n}",
   "p:0": "/* layer: utilities */\n.p\\:0{padding:0;}",
   "rd-e:0": "/* layer: utilities */\n.rd-e\\:0{border-start-end-radius:0;border-end-end-radius:0;}",
   "rd-s:0": "/* layer: utilities */\n.rd-s\\:0{border-start-start-radius:0;border-end-start-radius:0;}",
@@ -32,5 +32,6 @@
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
   "w:7": "/* layer: utilities */\n.w\\:7{width:calc(var(--spacing) * 7);}",
   "w:8@sm": "/* layer: utilities */\n@media (min-width: 768px){\n.w\\:8\\@sm{width:calc(var(--spacing) * 8);}\n}",
-  "w:[0.5rem]": "/* layer: utilities */\n.w\\:\\[0\\.5rem\\]{width:0.5rem;}"
+  "w:[0.5rem]": "/* layer: utilities */\n.w\\:\\[0\\.5rem\\]{width:0.5rem;}",
+  "z-index:1@data-active": "/* layer: utilities */\n.z-index\\:1\\@data-active[data-active]{z-index:1;}"
 }

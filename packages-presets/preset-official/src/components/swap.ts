@@ -1,3 +1,4 @@
+import { nativeFocusProxy } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const swapShortcuts: CustomShortcut[] = [
@@ -5,7 +6,7 @@ export const swapShortcuts: CustomShortcut[] = [
     "swap",
     [
       { "--teacss-official-swap-on-rotate": "initial", "--teacss-official-swap-off-rotate": "initial", "--teacss-official-swap-on-scale": "initial", "--teacss-official-swap-off-scale": "initial" },
-      "focus-proxy",
+      ...nativeFocusProxy,
       "pos:relative",
       "d:inline-grid",
       "plc:center",

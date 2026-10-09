@@ -1,0 +1,19 @@
+// Component state looks: a component's own state appearance, named
+// `component--state` and attached by the consumer to its trigger
+// (docs/specs/official-looks-modifiers-density.md §2.2).
+export const componentLooks = [
+  "breadcrumb-link--current",
+  "checkbox--checked",
+  "checkbox--mixed",
+  "collapse--open",
+  "collapse-content--open",
+  "collapse-icon--open",
+  "collapse-chevron--open",
+  "dock-item--current",
+  "dropzone--active",
+  "filter-choice--collapsed",
+  "radio--checked",
+  "toast--shown",
+  "toggle--checked",
+  "tree-chevron--open",
+];

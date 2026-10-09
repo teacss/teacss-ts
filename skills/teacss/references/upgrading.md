@@ -31,7 +31,7 @@ Layout follows the [density rules](standard.md#density):
 | tab-content 6px | 8px |
 | Official `table` header 14px, cell inline padding 16px | header 12px (`text-caption`), padding 12px |
 | `table-caption` 14/24, 16px above | 12/20, 12px above |
-| no compact controls | `btn--compact`, `input--compact`, `input-shell--compact`, `select--compact`, `tab--compact`, `pagination-link--compact` (24px) |
+| `btn--compact`, `input--compact`, `input-shell--compact`, `select--compact`, `tab--compact`, `pagination-link--compact` | `compact` on the control or a container (24px) |
 | sans/mono without Chinese fallbacks | PingFang SC … Noto Sans CJK SC after IBM Plex |
 
 ## From 0.7.0
@@ -96,7 +96,7 @@ Standard + Official: same-condition/importance
 
 ## Opt-in commons
 
-- One focus owner: choose `focus-shadow` or `focus-shadow-flat` (cn keeps both).
+- One focus owner: choose `look-ring-shadow@focus-visible` or `look-ring-shadow-flat@focus-visible`.
   Avoid duplicate focus; match `shadow-outline-offset-color:*` to surface.
 - Exact `d:flex flex-direction:column gap:4 p:4` → `overlay-content`.
 

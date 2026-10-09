@@ -89,6 +89,32 @@ async function checkMarkGeometry(page, fixture, result, check) {
 }
 
 // Placement side, gap and flush edge of every popover modifier in LTR and RTL.
+// Controls are 36px below sm and 32px from sm, and 24px wherever `compact`
+// applies, on the control itself or on any ancestor.
+// Without preflight a native input keeps UA metrics (46px at 375 wide before and
+// after v08), so the 36/32/24 contract is measured on the preflight routes.
+async function checkDensity(page, fixture, result, check) {
+  for (const route of fixture.routes.filter((route) => !route.includes("preflight=false"))) {
+    for (const [width, base] of [
+      [375, 36],
+      [1280, 32],
+    ]) {
+      context = `${result.name} density ${width} ${route}`;
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(new URL(route, fixture.url).href);
+      for (const { id, compact } of fixture.specimens) {
+        const name = id.slice(0, id.lastIndexOf("-"));
+        const height = await page.evaluate(([id, name]) => document.querySelector(`[data-density="${id}"] .${name}`).getBoundingClientRect().height, [id, name]);
+        check(`${id}: border-box height`, Math.abs(height - (compact ? 24 : base)) < 0.5, height);
+      }
+      const affix = await page.evaluate(() => getComputedStyle(document.querySelector('[data-density="input-shell-container"] .input-affix')).marginInlineStart);
+      check("compact affix cancels the 8px shell padding", affix === "-8px", affix);
+      result.routes.push(`density ${width} ${route}`);
+    }
+  }
+  await page.setViewportSize({ width: 767, height: 900 });
+}
+
 async function checkPopoverPlacement(page, fixture, result, check) {
   await page.setViewportSize({ width: 1280, height: 900 });
   // `local-rtl` keeps an LTR document and sets dir only on the popover: its
@@ -320,6 +346,7 @@ try {
   const tabs = await fixture("tabs");
   const backgroundPatterns = await fixture("background-pattern");
   const geometry = await fixture("geometry");
+  const density = await fixture("density");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
     const browser = await engine.launch({ headless: true });
@@ -611,6 +638,7 @@ try {
       }
       await checkBackgroundPatterns(browser, page, backgroundPatterns, result, check);
       await checkMarkGeometry(page, geometry, result, check);
+      await checkDensity(page, density, result, check);
       await checkPopoverPlacement(page, popover, result, check);
       check("no fixture page errors", errors.length === 0, errors);
       console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed; forced colors: ${result.forcedColors}`);

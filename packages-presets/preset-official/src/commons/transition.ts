@@ -7,5 +7,8 @@ export const transitionShortcuts: CustomShortcut[] = [
   ["transition-colors", ["transition-property:colors", "transition-timing:ease", "transition-duration:150", "transition:none@motion-reduce"]],
   ["transition-opacity", ["transition-property:opacity", "transition-timing:ease", "transition-duration:150", "transition:none@motion-reduce"]],
   ["transition-shadow", ["transition-property:shadow", "transition-timing:ease", "transition-duration:150", "transition:none@motion-reduce"]],
+  // Overlay enter/leave: opacity and translate, with display and overlay kept
+  // discrete so a closing dialog stays painted until the fade ends.
+  ["transition-overlay", ["transition:[opacity_150ms_ease-out,translate_150ms_ease-out,display_150ms_allow-discrete,overlay_150ms_allow-discrete]", "transition:none@motion-reduce"]],
   ["transition-transform", ["transition-property:transform", "transition-timing:ease", "transition-duration:150", "transition:none@motion-reduce"]],
 ];

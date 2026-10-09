@@ -17,36 +17,37 @@ describe("dense layout geometry", () => {
     expect(table).toContain("font-size:1x@[:where(&)_thead_th]");
   });
 
-  const pairs = [
-    ["btn", "btn--compact"],
-    ["input", "input--compact"],
-    ["input-shell", "input-shell--compact"],
-    ["select", "select--compact"],
-    ["tab", "tab--compact"],
-    ["pagination-link", "pagination-link--compact"],
-  ] as const;
-
-  for (const [base, modifier] of pairs) {
-    it(`${modifier} overrides every geometry property ${base} sets, in every media bucket`, async () => {
-      const { css } = await generator.generate(`${base} ${modifier}`, { preflights: false });
-      const losers: string[] = [];
-      css.split(/@media[^{]*\{/).forEach((bucket, index) => {
-        const rules = [...bucket.matchAll(/\.([a-z-]+)\{([^}]*)\}/g)].map((match) => ({
-          name: match[1],
-          props: match[2]
-            .split(";")
-            .filter(Boolean)
-            .map((declaration) => declaration.split(":")[0]),
-          at: match.index ?? 0,
-        }));
-        for (const rule of rules.filter((candidate) => candidate.name === modifier)) {
-          for (const prop of rule.props) if (rules.some((other) => other.name === base && other.at > rule.at && other.props.includes(prop))) losers.push(`${index}:${prop}`);
+  // Density is context (docs/specs/official-looks-modifiers-density.md §5):
+  // every density-sensitive declaration of a control reads a control property,
+  // so a `compact` ancestor or the control itself switches all of them.
+  // Gap is density-driven on btn only: the shell and tab gaps never changed when compact.
+  const densityProperties = /^(?:min-block-size|min-height|height|min-width|padding-inline|padding-block|padding-inline-start|padding-left|padding-right|padding-top|padding-bottom|font-size|line-height)$/u;
+  for (const control of ["btn", "input", "input-shell", "select", "tab", "pagination-link"]) {
+    it(`${control} reads every density-sensitive declaration from the control properties, in every media bucket`, async () => {
+      const { css } = await generator.generate(control, { preflights: false });
+      const literal: string[] = [];
+      for (const rule of css.matchAll(new RegExp(`\\.${control}\\{([^}]*)\\}`, "gu"))) {
+        for (const declaration of (rule[1] ?? "").split(";").filter(Boolean)) {
+          const [property, ...value] = declaration.split(":");
+          if (densityProperties.test(property ?? "") && !value.join(":").includes("var(--teacss-official-control-")) literal.push(declaration);
         }
-      });
-      expect(losers).toEqual([]);
-      expect(css).toMatch(/(min-block-size|min-height|height):calc\(var\(--spacing\) \* 6\)/);
+      }
+      expect(literal).toEqual([]);
+      expect(css).toMatch(/(?:min-block-size|min-height|height):var\(--teacss-official-control-size,calc\(var\(--spacing\) \* 9\)\)/u);
     });
   }
+
+  it("narrows the button gap with density", async () => {
+    const { css } = await generator.generate("btn", { preflights: false });
+    expect(css).toContain("gap:var(--teacss-official-control-gap,calc(var(--spacing) * 2))");
+  });
+
+  it("sets 24px controls with 14/20 text through the compact context", async () => {
+    const { css } = await generator.generate("compact", { preflights: false, minify: true });
+    expect(css).toBe(
+      ".compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);}",
+    );
+  });
 
   it("groups Official radii into controls (2x), small parts (1x) and surfaces (4x)", () => {
     const radius = (name: string) => (shortcuts.get(name) ?? []).find((token) => /^rd:\dx$/.test(token));
@@ -60,13 +61,11 @@ describe("dense layout geometry", () => {
     for (const name of ["surface-card", "surface-panel", "surface-popup", "tab-content", "popover-content"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:4x" });
   });
 
-  it("pulls input-affix to the compact shell's 8px padding", async () => {
-    const { css } = await generator.generate("input-shell input-shell--compact input-affix", { preflights: false });
-    const at = (needle: string) => css.indexOf(needle);
-    expect(css).toContain(":where(.input-shell--compact)>.input-affix:first-child{margin-inline-start:calc(var(--spacing) * -2);margin-inline-end:calc(var(--spacing) * 2);}");
-    expect(css).toContain(":where(.input-shell--compact)>.input-affix:last-child{margin-inline-start:calc(var(--spacing) * 2);margin-inline-end:calc(var(--spacing) * -2);}");
-    // Equal specificity (0,2,0); the compact rules must come later.
-    expect(at(":where(.input-shell--compact)>.input-affix:first-child")).toBeGreaterThan(at("\n.input-affix:first-child{"));
+  it("pulls input-affix by the same inline padding the shell uses", async () => {
+    const { css } = await generator.generate("input-affix", { preflights: false });
+    const inset = "var(--teacss-official-control-p-inline,calc(var(--spacing) * 3))";
+    expect(css).toContain(`.input-affix:first-child{margin-inline-start:calc(${inset} * -1);margin-inline-end:${inset};}`);
+    expect(css).toContain(`.input-affix:last-child{margin-inline-start:${inset};margin-inline-end:calc(${inset} * -1);}`);
   });
 
   it("scales every radius through the --T-radius-factor root knob", async () => {

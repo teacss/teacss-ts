@@ -1,7 +1,7 @@
 ---
 source-spec: official-looks-modifiers-density
 target-version: 待定
-status: planned
+status: completed
 ---
 
 # Official 外观、修饰符与密度实施计划
@@ -27,28 +27,28 @@ status: planned
 
 ## 2. 任务
 
-- [ ] T0 冻结基线夹具
+- [x] T0 冻结基线夹具
   - Depends on：v07 完成
   - Acceptance：spec §7 列出的名字在基线上的最小化 CSS 写入 `tests/fixtures/looks-modifiers-baseline.json`；
     八个 `sheet--*` 另存一份，供 `translate:none` 差异白名单比较。
   - Verify：生成脚本两次输出相同。
   - Scope：`tests/fixtures/`、生成脚本。
 
-- [ ] T1 规则与纪律测试
+- [x] T1 规则与纪律测试
   - Depends on：T0
   - Acceptance：外观纪律测试放宽为守卫加目标放行并覆盖 `组件--状态` 名单；新增修饰符纪律测试（spec §4）；
     删除名断言 22 个；先对基线运行，记录基线上会失败的条目作为工作清单。
   - Verify：`bun test scripts/official-look-discipline.test.mjs scripts/official-modifier-discipline.test.mjs`
   - Scope：两个测试文件、白名单。
 
-- [ ] T2 焦点外观（W1）
+- [x] T2 焦点外观（W1）
   - Depends on：T1
   - Acceptance：五个 `look-ring*` 注册；七个焦点名删除；`range`、`calendar-day`、`mockup-code-body` 等内部
     引用改为 `look-ring@focus-visible` 组合，输出与夹具相同。
   - Verify：`bun test packages-presets/preset-official`
   - Scope：`accessibility.ts` 及引用组件。
 
-- [ ] T3 组件级状态外观与预置触发器删除（W2）
+- [x] T3 组件级状态外观与预置触发器删除（W2）
   - Depends on：T1
   - Acceptance：spec §2.2 全部外观注册并在组件内组合原生触发器；§2.3 的 token 删除；`collapse` 的 `data-open`
     一套删除；`swap` 改由 `swap--active` 组合；夹具逐名相同。
@@ -57,7 +57,7 @@ status: planned
     breadcrumb、dock、control.ts。
   - Checkpoint：任一组件不等价先核对改写，不改夹具。
 
-- [ ] T4 显示切换、动效与 sheet（W3）
+- [x] T4 显示切换、动效与 sheet（W3）
   - Depends on：T1
   - Acceptance：`transition-overlay` 注册；`modal`、`sheet` 移出显示切换；`toast-motion`、`tooltip-content--motion`
     改为无触发器；四个 `look-offscreen-*` 注册，八个 `sheet--*` 组合；`modal--motion`、`sheet-motion` 重组；
@@ -65,34 +65,34 @@ status: planned
   - Verify：`bun test packages-presets/preset-official`；T7 的浏览器实测确认 sheet 位移。
   - Scope：modal、sheet、toast、tooltip、transition.ts、look.ts。
 
-- [ ] T5 小修饰符删除（W4）
+- [x] T5 小修饰符删除（W4）
   - Depends on：T1
   - Acceptance：五个小修饰符删除；修饰符纪律测试通过；位置家族白名单完整。
   - Verify：纪律测试。
   - Scope：carousel.ts、toast.ts、白名单。
 
-- [ ] T6 `compact` 上下文（W5）
+- [x] T6 `compact` 上下文（W5）
   - Depends on：T1
   - Acceptance：六个控件几何按 spec §5.1 改为变量；`compact` 注册；六个 `--compact` 删除；
     `DensityPage` 与样本改用 `compact`；默认档生成 CSS 的字面值改为 `var()`，不比夹具，比浏览器实测。
   - Verify：T7 的三档高度实测。
   - Scope：control.ts、field.ts、select.ts、tabs.ts、pagination.ts、look.ts 或新 `density.ts`、DensityPage。
 
-- [ ] T7 浏览器实测
+- [x] T7 浏览器实测
   - Depends on：T2、T3、T4、T5、T6
   - Acceptance：`check:official-browser` 新增 spec §7 的轮次并三引擎通过；`check:browser` 通过；
     结果与引擎版本写入本文 §4。
   - Verify：各包 `bun run build` 后运行两条命令。
   - Scope：`scripts/check-official-browser.mjs` 新增检查。
 
-- [ ] T8 Storybook、README、Skill、升级指南
+- [x] T8 Storybook、README、Skill、升级指南
   - Depends on：T2 至 T6
   - Acceptance：spec §8 全部项；`check-demo-classes`、`audit-story-learning.mjs`、Skill 预算测试通过；
     生成物重新生成。
   - Verify：`bun run verify` 的相应阶段；`storybook-verify` 预览目检紧凑表格、焦点环、modal、toast。
   - Scope：stories、README、skills、docs/guides。
 
-- [ ] T9 全量门禁与状态更新
+- [x] T9 全量门禁与状态更新
   - Depends on：T7、T8
   - Acceptance：`bun run verify` 退出码 0（从日志确认）；spec §10、本文 §4、提案 Status、三个索引更新。
   - Verify：`bun run verify`（裸命令）。
@@ -111,4 +111,16 @@ T2、T3、T4、T5、T6 互不依赖，可并行，分别改不同文件；T3 与
 
 ## 4. 执行记录
 
-待填写。
+2026-10-09，在 v07（`d7d18031`）之后顺序执行，未并行委派：五个工作包都改 `stories/official`
+与 Official 测试，分开写会冲突。
+
+- T0：夹具在 `d7d18031` 重新生成（422 个名字）；`tests/baseline.test.ts` 取代 v07 的逐名比较，
+  用删除、改变、新增三张注明规格条目的清单。
+- T1：`official-look-discipline.test.mjs` 放宽为守卫加目标；新增 `official-modifier-discipline.test.mjs`
+  与共享名单 `official-look-names.mjs`。
+- T2–T6：见规格 §10 的完成状态与偏差。重组部分（checkbox、radio、toggle、两个 chevron、filter、
+  `modal--motion`、`sheet-motion`、四个 block 方向 sheet）逐字节相同。
+- T7：新增 `tests/density-browser.ts` 与 `check-official-browser.mjs` 的 `checkDensity`；三引擎通过。
+- T8：README（State looks 节、密度段、目录）、Skill（`presets.md`、`standard.md`、`upgrading.md`）、
+  升级指南"下一版本"节、基准 `bench/cross-framework.bench.ts`。
+- T9：`bun run verify` 退出码 0（12,142 测试），`bun run check:browser` 退出码 0。

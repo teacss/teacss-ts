@@ -27,7 +27,7 @@ function LiveToast() {
       </span>
       <div className="toast" hidden={!shown}>
         <ul className="toast-list">
-          <li className="toast-motion" data-state={shown ? "open" : undefined}>
+          <li className="toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting" data-state={shown ? "open" : undefined}>
             <div className={`alert ${tone.card}`}>
               <span aria-hidden="true">{TOAST_MESSAGE}</span>
               <button className={`btn ${tone.outline}`} onClick={dismiss} type="button">
@@ -44,28 +44,28 @@ function LiveToast() {
 const rows = [
   specimenRow("live", [
     {
-      caption: "toast · toast-list · toast-motion — A stable live region announces a notification whose dismiss action stays outside it",
+      caption: "toast · toast-list · toast-motion · toast--shown — the consumer attaches toast--shown and look-faded-down@…@starting to its own open attribute; a stable live region announces the notification",
       node: <LiveToast />,
     },
   ]),
   specimenRow("block placement", [
     {
-      caption: "toast--top · toast--middle · toast--bottom — Block-axis placement within the viewport",
+      caption: "toast — bottom by default; place it with inset utilities, e.g. i-t:[max(1rem,env(safe-area-inset-top))] i-b:auto for the top edge",
       node: (
         <>
           <div className={VIEWPORT}>
-            <div className="toast toast--top pos:absolute">
-              <span className={CHIP}>toast--top</span>
+            <div className="toast i-t:[max(1rem,env(safe-area-inset-top))] i-b:auto pos:absolute">
+              <span className={CHIP}>top</span>
             </div>
           </div>
           <div className={VIEWPORT}>
-            <div className="toast toast--middle pos:absolute">
-              <span className={CHIP}>toast--middle</span>
+            <div className="toast i-t:0 i-b:0 juc:center pos:absolute">
+              <span className={CHIP}>middle</span>
             </div>
           </div>
           <div className={VIEWPORT}>
-            <div className="toast toast--bottom pos:absolute">
-              <span className={CHIP}>toast--bottom</span>
+            <div className="toast pos:absolute">
+              <span className={CHIP}>bottom (default)</span>
             </div>
           </div>
         </>
@@ -101,12 +101,12 @@ const rows = [
       caption: "toast-list — Multiple notifications in a viewport-capped scrolling list",
       node: (
         <div className={VIEWPORT}>
-          <div className="toast toast--bottom pos:absolute">
+          <div className="toast pos:absolute">
             <ul className="toast-list">
-              <li className={`${CHIP} toast-motion`} data-state="open">
+              <li className={`${CHIP} toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting`} data-state="open">
                 Message sent
               </li>
-              <li className={`${CHIP} toast-motion`} data-state="open">
+              <li className={`${CHIP} toast-motion toast--shown@data-[state=open] look-faded-down@data-[state=open]@starting`} data-state="open">
                 New mail arrived
               </li>
             </ul>

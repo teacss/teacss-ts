@@ -9,8 +9,10 @@ const generator = await createGenerator<Theme>({
 
 test("sheet combines geometry and motion while stopping transitions when hidden", async () => {
   const { css } = await generator.generate("sheet", { preflights: false });
-  expect(css).toContain(".sheet[open]{display:flex;}");
-  expect(css).toContain(".sheet{display:none;");
+  // Only a closed native dialog hides; a framework sheet without [open] stays laid out.
+  expect(css).toContain("dialog.sheet:not([open]){display:none;}");
+  expect(css).toMatch(/\.sheet\{[^}]*display:flex;/);
+  expect(css).not.toContain(".sheet[open]{display:flex;}");
   expect(css).toContain("padding:calc(var(--spacing) * 8)");
   expect(css).toContain("position:fixed;flex-direction:column");
   expect(css).toMatch(/\.sheet\{[^}]*overflow-y:auto;/);

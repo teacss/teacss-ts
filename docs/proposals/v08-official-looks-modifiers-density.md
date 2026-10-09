@@ -7,12 +7,11 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，25 条清点结论、修饰符分界、`focus-proxy` 处置、`modal`/`sheet` 显示切换外移、
-  `--compact` 改为上下文，全部在对话中确认；[规格](../specs/official-looks-modifiers-density.md)已接受，
-  未实现。依赖 [v07](v07-official-state-looks.md) 先落地。基线 `37e8634d`，根版本 0.7.2。
+- As of：2026-10-09，已实现，未发布，版本待定。[规格](../specs/official-looks-modifiers-density.md)完成，
+  偏差记录在规格 §10。
 - Works now：v07 的原型已证明 shortcut 内可嵌套 `shortcut@条件`；本提案的原型证明变量驱动的控件几何、
   对象体的上下文类、Standard 的 `@in-data-*`、`@group-aria-[…]`、`@peer-data-*` 关系条件都能编译。
-- Next：按[计划](../plans/official-looks-modifiers-density.md)分七个工作包实现；版本由用户决定。
+- Next：用户定版本后发布；teasim 会话迁移消费端（astro 用到 sheet 方向、`focus-ring--inset`、`join--block` 等，react 有大量 `@data-*` 可改用外观）。
 - Known limits：祖先的原生 `[open]` 没有 `@in-open` 形式（`open` 是主体别名，不是关系状态），
   使用方写任意选择器 `@[[open]_&]`；子元素方向的触发器只能写进 `:has()`。
 

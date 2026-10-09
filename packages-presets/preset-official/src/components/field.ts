@@ -1,4 +1,8 @@
+import { controlInline } from "../commons/control";
 import type { CustomShortcut } from "../types";
+
+// An affix cancels the shell's inline padding, so it follows the control density.
+const affixInset = "var(--teacss-official-control-p-inline,calc(var(--spacing)*3))";
 
 const invalid = ":is(:user-invalid,[aria-invalid]:not([aria-invalid=false]))";
 const fieldSource = ":not(.field,.field-group)";
@@ -9,7 +13,6 @@ export const fieldShortcuts: CustomShortcut[] = [
   ["field-label", ["text-label"]],
   ["field-hint", ["text-dense", "line-height:3x", "line-height:2x@sm", "m:0"]],
   ["input", ["field-base"]],
-  ["input--compact", ["min-block-size:6", "min-block-size:6@sm", "p-inline:2", "p-block:0", "font-size:2x", "line-height:2x"]],
   ["textarea", ["field-base", "min-block-size:20", "min-block-size:20@sm", "p-block:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
   ["field-legend", ["text-control", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
@@ -44,30 +47,28 @@ export const fieldShortcuts: CustomShortcut[] = [
       "font-family:inherit@[:where(&)_>_:is(input,textarea)]",
       "font-size:inherit@[:where(&)_>_:is(input,textarea)]",
       "line-height:inherit@[:where(&)_>_:is(input,textarea)]",
-      "opacity:64@[&:has(>input:disabled,>textarea:disabled)]",
+      "look-dimmed@[&:has(>input:disabled,>textarea:disabled)]",
       "cursor:not-allowed@[&:has(>input:disabled,>textarea:disabled)]",
-    ],
-  ],
-  // Not for input-shell--grid, whose stacked addons own their own padding.
-  [
-    "input-shell--compact",
-    [
-      "min-block-size:6",
-      "min-block-size:6@sm",
-      "p-inline:2",
-      "p-block:0",
-      "font-size:2x",
-      "line-height:2x",
-      "p-x:2@[:where(&)>.input-affix]",
-      "m-s:-2@[:where(&)>.input-affix:first-child]",
-      "m-e:2@[:where(&)>.input-affix:first-child]",
-      "m-s:2@[:where(&)>.input-affix:last-child]",
-      "m-e:-2@[:where(&)>.input-affix:last-child]",
     ],
   ],
   [
     "input-affix",
-    [affixDefaults, "stack-row", "flex-shrink:0", "white-space:nowrap", "als:stretch", "p-x:3", "font-size:inherit", "line-height:inherit", "m-s:-3@[&:first-child]", "m-e:3@[&:first-child]", "border-e-width:1@[&:first-child]", "m-s:3@[&:last-child]", "m-e:-3@[&:last-child]", "border-s-width:1@[&:last-child]"],
+    [
+      affixDefaults,
+      "stack-row",
+      "flex-shrink:0",
+      "white-space:nowrap",
+      "als:stretch",
+      controlInline("p-x", 3),
+      "font-size:inherit",
+      "line-height:inherit",
+      `m-s:[calc(${affixInset}*-1)]@[&:first-child]`,
+      `m-e:[${affixInset}]@[&:first-child]`,
+      "border-e-width:1@[&:first-child]",
+      `m-s:[${affixInset}]@[&:last-child]`,
+      `m-e:[calc(${affixInset}*-1)]@[&:last-child]`,
+      "border-s-width:1@[&:last-child]",
+    ],
   ],
   [
     "input-shell--grid",

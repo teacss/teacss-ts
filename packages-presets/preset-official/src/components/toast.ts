@@ -23,22 +23,8 @@ export const toastShortcuts: CustomShortcut[] = [
     ],
   ],
   ["toast-list", ["plain-list", "stack-column", "gap:3", "w:100%", "max-w:[min(22.5rem,calc(100vw_-_2rem))]", "max-h:[calc(100dvh_-_4rem)]", "overflow-y:auto", "overscroll-behavior:contain", "pointer-events:auto"]],
-  [
-    "toast-motion",
-    [
-      "vis:hidden",
-      "look-faded-down",
-      "pointer-events:none",
-      "vis:visible@data-[state=open]",
-      "opacity:100@data-[state=open]",
-      "translate:none@data-[state=open]",
-      "pointer-events:auto@data-[state=open]",
-      "look-faded-down@data-[state=open]@starting",
-      "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,visibility_150ms_ease-out]",
-      "transition:none@motion-reduce",
-    ],
-  ],
-  ["toast--top", ["i-t:[max(1rem,env(safe-area-inset-top))]", "i-b:auto"]],
-  ["toast--middle", ["i-t:0", "i-b:0", "juc:center"]],
-  ["toast--bottom", ["i-t:auto", "i-b:[max(1rem,env(safe-area-inset-bottom))]"]],
+  // Toasts have no native open state: the consumer attaches toast--shown and the
+  // start/end looks to its own trigger (`toast--shown@data-open`).
+  ["toast--shown", ["vis:visible", "opacity:100", "translate:none", "pointer-events:auto"]],
+  ["toast-motion", ["vis:hidden", "look-faded-down", "pointer-events:none", "transition:[opacity_150ms_ease-out,translate_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"]],
 ];

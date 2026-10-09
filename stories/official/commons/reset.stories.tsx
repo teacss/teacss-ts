@@ -6,7 +6,7 @@ import learningRules from "../rules.generated/commons-reset.json";
 
 const BOX = `min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
 const CHOICE = "pos:relative d:inline-flex w:5 h:5 flex-shrink:0";
-const INPUT = "focus-ring d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors";
+const INPUT = "look-ring@focus-visible d:block w:5 h:5 m:0 border-width:1 border-style:solid border-color:neutral-900 bg-color:neutral-100 border-color:primary-900@checked bg-color:primary-900@checked border-color:neutral-500@disabled bg-color:neutral-150@disabled appearance:auto@forced-colors";
 const MARK = "pos:absolute i:0 m:auto pointer-events:none opacity:0 opacity:100@peer-checked d:none@forced-colors";
 
 const rows = [

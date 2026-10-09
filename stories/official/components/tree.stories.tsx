@@ -62,7 +62,7 @@ const rows = [
   ]),
   specimenRow("direction", [
     {
-      caption: "tree-chevron · tree-icon · tree-label · tree-row · tree-spacer — Logical indentation and independent disclosure state in RTL.",
+      caption: "tree-chevron · tree-icon · tree-label · tree-row · tree-spacer — Logical indentation and independent disclosure state in RTL; the chevron composes tree-chevron--open with details[open].",
       node: (
         // biome-ignore lint/a11y/noRedundantRoles: Preserve Safari list semantics after removing list markers.
         <ul className={`tree ${tone.text} w:[22rem] max-w:100%`} dir="rtl" lang="ar" aria-label="ملفات المشروع" role="list">

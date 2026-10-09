@@ -23,7 +23,7 @@ const rows = [
                     —
                   </span>
                 ) : null}
-                <input aria-label={`Digit ${index + 1}`} autoComplete={index === 0 ? "one-time-code" : "off"} className={`${CELL} w:7 h:7 w:8@sm h:8@sm ${tone.input}`} data-active={index === 3 ? "" : undefined} defaultValue={digit} inputMode="numeric" maxLength={1} />
+                <input aria-label={`Digit ${index + 1}`} autoComplete={index === 0 ? "one-time-code" : "off"} className={`${CELL} w:7 h:7 w:8@sm h:8@sm ${tone.input} z-index:1@data-active`} data-active={index === 3 ? "" : undefined} defaultValue={digit} inputMode="numeric" maxLength={1} />
               </Fragment>
             ))}
           </div>

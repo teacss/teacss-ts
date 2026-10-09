@@ -125,13 +125,13 @@ const rows = [
   ]),
   specimenRow("compact", [
     {
-      caption: "tab--compact — 24px tabs for panel headers",
+      caption: "compact — 24px tabs for panel headers",
       node: (
         <div aria-label="Compact view" className="tab-list" role="tablist">
-          <button aria-selected="true" className={`tab tab--compact ${ACTIVE}`} role="tab" type="button">
+          <button aria-selected="true" className={`tab compact ${ACTIVE}`} role="tab" type="button">
             Table
           </button>
-          <button aria-selected="false" className={`tab tab--compact ${tone.muted}`} role="tab" tabIndex={-1} type="button">
+          <button aria-selected="false" className={`tab compact ${tone.muted}`} role="tab" tabIndex={-1} type="button">
             Chart
           </button>
         </div>

@@ -16,12 +16,12 @@ const rows = [
         <nav aria-label="Breadcrumb" className="breadcrumb">
           <ol className="breadcrumb-list">
             <li className={ITEM}>
-              <a className="breadcrumb-link" href="#crumb-home">
+              <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-home">
                 Home
               </a>
             </li>
             <li className={ITEM}>
-              <a className="breadcrumb-link" href="#crumb-documents">
+              <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-documents">
                 Documents
               </a>
             </li>
@@ -43,7 +43,7 @@ const rows = [
           <nav aria-label="Breadcrumb with hidden tail" className="breadcrumb">
             <ol className="breadcrumb-list">
               <li className={ITEM}>
-                <a className="breadcrumb-link" href="#crumb-hidden-tail-home">
+                <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-hidden-tail-home">
                   Home
                 </a>
               </li>
@@ -60,7 +60,7 @@ const rows = [
           <nav aria-label="Breadcrumb with hidden middle" className="breadcrumb">
             <ol className="breadcrumb-list">
               <li className={ITEM}>
-                <a className="breadcrumb-link" href="#crumb-hidden-middle-home">
+                <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-hidden-middle-home">
                   Home
                 </a>
               </li>
@@ -86,7 +86,7 @@ const rows = [
           <nav aria-label="Breadcrumb, left to right" className="breadcrumb" dir="ltr">
             <ol className="breadcrumb-list">
               <li className={ITEM}>
-                <a className="breadcrumb-link" href="#crumb-ltr">
+                <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-ltr">
                   Home
                 </a>
               </li>
@@ -100,7 +100,7 @@ const rows = [
           <nav aria-label="Breadcrumb, right to left" className="breadcrumb" dir="rtl">
             <ol className="breadcrumb-list" lang="ar">
               <li className={ITEM}>
-                <a className="breadcrumb-link" href="#crumb-rtl">
+                <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-rtl">
                   الرئيسية
                 </a>
               </li>
@@ -122,7 +122,7 @@ const rows = [
         <nav aria-label="Breadcrumb with icons" className="breadcrumb">
           <ol className="breadcrumb-list">
             <li className={ITEM}>
-              <a className="breadcrumb-link" href="#crumb-icon-home">
+              <a className="breadcrumb-link decoration-line:underline@hover" href="#crumb-icon-home">
                 <FolderIcon className="w:4 h:4 flex-shrink:0" />
                 Home
               </a>
@@ -145,7 +145,7 @@ const rows = [
           <ol className="breadcrumb-list">
             {["Home", "Workspaces", "Engineering", "Design system", "Components"].map((crumb) => (
               <li className={ITEM} key={crumb}>
-                <a className="breadcrumb-link" href={`#crumb-${crumb.toLowerCase().replace(" ", "-")}`}>
+                <a className="breadcrumb-link decoration-line:underline@hover" href={`#crumb-${crumb.toLowerCase().replace(" ", "-")}`}>
                   {crumb}
                 </a>
               </li>

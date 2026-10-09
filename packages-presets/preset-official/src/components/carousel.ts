@@ -8,6 +8,4 @@ export const carouselShortcuts: CustomShortcut[] = [
   ["carousel-control", ["pos:absolute"]],
   ["carousel-control--start", ["i-y:0", "m-y:auto", "i-s:1", "i-s:-12@md"]],
   ["carousel-control--end", ["i-y:0", "m-y:auto", "i-e:1", "i-e:-12@md"]],
-  ["carousel-control--top", ["i-x:0", "m-x:auto", "i-t:-12"]],
-  ["carousel-control--bottom", ["i-x:0", "m-x:auto", "i-b:-12"]],
 ];

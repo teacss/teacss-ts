@@ -26,8 +26,8 @@ export const dockShortcuts: CustomShortcut[] = [
       "w:5@[:where(&)>svg]",
       "h:5@[:where(&)>svg]",
       "flex-shrink:0@[:where(&)>svg]",
-      "font-weight:5x@aria-[current=page]",
     ],
   ],
+  ["dock-item--current", ["font-weight:5x"]],
   ["dock-label", ["text-caption", "max-w:100%", "overflow-wrap:anywhere", "text-align:center"]],
 ];

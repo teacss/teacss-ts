@@ -74,7 +74,7 @@ Numeric `5` is 20px; named `5x` is 24px. Prefer numeric steps here.
 
 | Size | Write | px |
 | --- | --- | --- |
-| Control: touch / default / compact | `btn`, `input`, `select`, `tab`; add `btn--compact` etc. | 36 / 32 / 24 |
+| Control: touch / default / compact | `btn`, `input`, `select`, `tab`; `compact` on a container or control | 36 / 32 / 24 |
 | Table row | Official `table`: 20 leading + 6 padding | 32 + 1px line |
 | Icon: in control / in badge / standalone tool | `w:4` / `w:3` / `w:5` | 16 / 12 / 20 |
 | Sidebar / filter rail | `w:1c` / `w:2c` | 256 / 320 |

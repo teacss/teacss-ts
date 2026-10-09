@@ -11,7 +11,7 @@ function DropzoneDemo() {
   const [fileName, setFileName] = useState<string | null>(null);
 
   return (
-    <label className={`dropzone border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 w:[24rem] max-w:100%`}>
+    <label className={`dropzone dropzone--active@data-dragover border-color:neutral-900 bg-color:neutral-100 text-color:neutral-950 w:[24rem] max-w:100%`}>
       <input className="dropzone-input" onChange={(event) => setFileName(event.currentTarget.files?.[0]?.name ?? null)} type="file" />
       <span className="dropzone-content">
         <CloudUploadIcon aria-hidden="true" className="w:6 h:6" />
@@ -43,7 +43,7 @@ const rows = [
   ]),
   specimenRow("dropzone", [
     {
-      caption: "dropzone · dropzone-input · dropzone-content — visible text labels the native picker",
+      caption: "dropzone · dropzone-input · dropzone-content — visible text labels the native picker; dropzone--active@data-dragover marks a drag in progress",
       node: <DropzoneDemo />,
     },
     {

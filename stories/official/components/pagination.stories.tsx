@@ -52,17 +52,17 @@ const rows = [
   ]),
   specimenRow("compact", [
     {
-      caption: "pagination-link--compact — 24px page links under a dense table",
+      caption: "compact — 24px page links under a dense table",
       node: (
         <nav aria-label="Compact result pages" className="pagination">
           <ul className="pagination-list">
             <li className="pagination-item">
-              <a aria-current="page" className={`${CURRENT} pagination-link--compact`} href="#pagination-compact-1">
+              <a aria-current="page" className={`${CURRENT} compact`} href="#pagination-compact-1">
                 1
               </a>
             </li>
             <li className="pagination-item">
-              <a className={`${PAGE} pagination-link--compact`} href="#pagination-compact-2">
+              <a className={`${PAGE} compact`} href="#pagination-compact-2">
                 2
               </a>
             </li>

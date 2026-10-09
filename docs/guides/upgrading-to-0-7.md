@@ -21,6 +21,35 @@ Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`l
 `control-base`、`field-base`、`checkable-base` 及使用它们的组件禁用外观不变，生成的 CSS 逐字节相同。
 框架组件库（如 Base UI 的 `data-disabled`）可以改写为 `look-dimmed@data-disabled`，不必再抄 `opacity:64`。
 
+同一版本还把焦点环、组件状态、显示切换与密度按同一规则整理：Official 只描述样子，触发条件由使用方写。
+以下名字删除，没有别名：
+
+| 删除 | 替代写法 |
+| --- | --- |
+| `focus-ring`（含 `--flat`、`--inset`） | `look-ring@focus-visible`、`look-ring-flat@focus-visible`、`look-ring-inset@focus-visible` |
+| `focus-shadow`、`focus-shadow-flat`、`focus-shadow-within` | `look-ring-shadow@focus-visible`、`look-ring-shadow-flat@focus-visible`、`look-ring-shadow@focus-within` |
+| `focus-proxy` | `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]`（`dropzone`、`swap`、`toggle` 已内置） |
+| `btn--compact` 等六个 `--compact` | 在控件或容器上加 `compact`，容器内全部控件变为 24px |
+| `toast--top`、`toast--middle`、`toast--bottom` | 默认在底部；顶部 `i-t:[max(1rem,env(safe-area-inset-top))] i-b:auto`，居中 `i-t:0 i-b:0 juc:center` |
+| `carousel-control--top`、`carousel-control--bottom` | `i-x:0 m-x:auto i-t:-12`、`i-x:0 m-x:auto i-b:-12` |
+
+以下组件不再预置触发器，按需自己写：
+
+| 组件 | 现在要写 |
+| --- | --- |
+| `toast-motion` | `toast--shown@<打开条件>`，进场 `look-faded-down@<打开条件>@starting`（原来固定为 `data-state=open`） |
+| `tooltip-content--motion` | 原生 `[open]` 已内置；框架写 `look-shown@data-open` |
+| `collapse` 系列的 `data-open` | `collapse--open@data-open`、`collapse-content--open@in-data-open`、`collapse-icon--open@in-data-open` |
+| `checkbox-indicator`、`checkbox-indicator-mixed` | `opacity:100@peer-checked d:none@peer-indeterminate`、`opacity:100@peer-indeterminate` |
+| `menu-indicator`、`choice-marker` | `opacity:100@in-aria-[checked=true]`、`opacity:100@in-aria-[current=true]` |
+| `breadcrumb-link` | 当前页 `breadcrumb-link--current@aria-[current=page]`，悬停下划线 `decoration-line:underline@hover` |
+| `dock-item` | `dock-item--current@aria-[current=page]` |
+| `avatar`、`avatar-image`、`avatar-fallback` | 用原生 `hidden` 属性代替 `data-avatar-hidden` |
+| `otp-slot`、`dropzone` | `z-index:1@data-active`、`dropzone--active@data-dragover` |
+
+`modal` 与 `sheet` 只在原生 `dialog` 关闭时隐藏，框架渲染的 `div` 弹层不再被 `d:none` 藏住。
+`checkbox`、`radio`、`toggle` 的原生与 ARIA 选中态不变；框架可写 `radio--checked@data-checked` 等。
+
 ## 从 0.7.1 升级到 0.7.2
 
 将使用中的 TeaCSS 包统一到 `0.7.2` 并重新生成 CSS。本版有一项破坏性变更和若干默认外观变化。

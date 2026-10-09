@@ -167,8 +167,8 @@ describe("component selector behavior", () => {
     expect(await declarations("filter-reset", "visibility")).toEqual([".filter:not(:has(>:is(:checked,[aria-pressed=true]):not(.filter-reset)))>.filter-reset:not(:focus-visible){visibility:hidden}"]);
   });
 
-  it("reads a menu indicator's checked state from its owning action", async () => {
-    expect(await declarations("menu-indicator", "opacity")).toEqual([".menu-indicator{opacity:0%}", ":where(.menu-action[aria-checked=true])>.menu-indicator{opacity:100%}"]);
+  it("hides a menu indicator until the consumer's checked trigger reveals it", async () => {
+    expect(await declarations("menu-indicator", "opacity")).toEqual([".menu-indicator{opacity:0%}"]);
   });
 
   it("preserves the frame layout and sticky side offset after renaming", async () => {
@@ -260,7 +260,7 @@ describe("component selector behavior", () => {
       ".sheet--inline-end:where(:dir(rtl)){--T-translate-x:-100%}",
       ".sheet--inline-end[open]{--T-translate-x:calc(var(--spacing) * 0)}",
       "@starting-style .sheet--inline-end[open]{--T-translate-x:100%}",
-      "@starting-style .sheet--inline-end[open]:where(:dir(rtl)){--T-translate-x:-100%}",
+      "@starting-style .sheet--inline-end:where(:dir(rtl))[open]{--T-translate-x:-100%}",
     ]);
   });
 
@@ -270,7 +270,7 @@ describe("component selector behavior", () => {
       ".sheet--inline-start:where(:dir(rtl)){--T-translate-x:100%}",
       ".sheet--inline-start[open]{--T-translate-x:calc(var(--spacing) * 0)}",
       "@starting-style .sheet--inline-start[open]{--T-translate-x:-100%}",
-      "@starting-style .sheet--inline-start[open]:where(:dir(rtl)){--T-translate-x:100%}",
+      "@starting-style .sheet--inline-start:where(:dir(rtl))[open]{--T-translate-x:100%}",
     ]);
   });
 
@@ -282,8 +282,8 @@ describe("component selector behavior", () => {
     expect(await declarations("indicator-item--start", "--T-translate-x")).toEqual([".indicator-item--start{--T-translate-x:-50%}", ".indicator-item--start:where(:dir(rtl)){--T-translate-x:50%}"]);
   });
 
-  it("rotates collapse icons only for their owning root's open state", async () => {
-    expect(await declarations("collapse-icon", "rotate")).toEqual([".collapse[data-open]>.collapse-title>.collapse-icon,.collapse[open]>.collapse-title>.collapse-icon{rotate:180deg}"]);
+  it("rotates collapse icons only for their owning root's native open state", async () => {
+    expect(await declarations("collapse-icon", "rotate")).toEqual([".collapse[open]>.collapse-title>.collapse-icon{rotate:180deg}"]);
   });
 
   it("limits dropdown alignment modifiers to directly owned content", async () => {

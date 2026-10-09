@@ -16,17 +16,17 @@ function portraitDataUri(shade: string, height = 48): string {
 const rows = [
   specimenRow("explicit image part", [
     {
-      caption: "avatar-image · avatar-fallback — Explicit image geometry; the consumer controls data-avatar-hidden after load or failure.",
+      caption: "avatar-image · avatar-fallback — Explicit image geometry; the consumer sets the native hidden attribute after load or failure.",
       node: (
         <>
           <span className="avatar" role="img" aria-label="Ada Lovelace">
             <img className="avatar-image" alt="" src={portraitDataUri("#646464")} />
-            <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true" data-avatar-hidden>
+            <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true" hidden>
               AL
             </span>
           </span>
           <span className="avatar" role="img" aria-label="Grace Hopper">
-            <img className="avatar-image" alt="" data-avatar-hidden src={portraitDataUri("#8d8d8d")} />
+            <img className="avatar-image" alt="" hidden src={portraitDataUri("#8d8d8d")} />
             <span className={`avatar-fallback ${INITIALS}`} aria-hidden="true">
               GH
             </span>
@@ -37,7 +37,7 @@ const rows = [
   ]),
   specimenRow("avatar", [
     {
-      caption: "avatar · avatar-fallback — the image is layered over a centred fallback; data-avatar-hidden can switch either part without collapsing the avatar",
+      caption: "avatar · avatar-fallback — the image is layered over a centred fallback; the hidden attribute can switch either part without collapsing the avatar",
       node: (
         <>
           <span className="avatar">
@@ -47,7 +47,7 @@ const rows = [
             </span>
           </span>
           <span className={`avatar ${INITIALS}`}>
-            <img alt="" data-avatar-hidden src={portraitDataUri("#8d8d8d")} />
+            <img alt="" hidden src={portraitDataUri("#8d8d8d")} />
             <span aria-label="Grace Hopper" className="avatar-fallback" role="img">
               GH
             </span>

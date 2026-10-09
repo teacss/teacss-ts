@@ -33,13 +33,13 @@ function ChoiceMarkerDemo() {
     <fieldset aria-label="Language choice" className="reset-fieldset stack-row flex-wrap:wrap max-w:100% gap:2">
       <button aria-current={current === "English" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("English")} type="button">
         English{" "}
-        <span aria-hidden="true" className="choice-marker">
+        <span aria-hidden="true" className="choice-marker opacity:100@in-aria-[current=true]">
           <CheckIcon className="w:4 h:4" />
         </span>
       </button>
       <button aria-current={current === "中文" ? "true" : undefined} className={`${CONTROL} ${tone.outline}`} onClick={() => setCurrent("中文")} type="button">
         中文{" "}
-        <span aria-hidden="true" className="choice-marker">
+        <span aria-hidden="true" className="choice-marker opacity:100@in-aria-[current=true]">
           <CheckIcon className="w:4 h:4" />
         </span>
       </button>
@@ -47,7 +47,7 @@ function ChoiceMarkerDemo() {
   );
 }
 const rows = [
-  specimenRow("choice-marker", [{ caption: "A reserved in-flow mark; only the direct parent's aria-current=true reveals it. Choice state and icon remain consumer-owned.", node: <ChoiceMarkerDemo /> }]),
+  specimenRow("choice-marker", [{ caption: "A reserved in-flow mark, hidden by default; the consumer reveals it with its own trigger, here opacity:100@in-aria-[current=true]. Choice state and icon remain consumer-owned.", node: <ChoiceMarkerDemo /> }]),
   specimenRow("control-base on any element", [
     {
       caption: "control-base — the same structure on an anchor and a span; utilities supply the box size",

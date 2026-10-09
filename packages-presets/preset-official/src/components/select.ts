@@ -1,4 +1,4 @@
-import { nativeFieldDisabled } from "../commons/control";
+import { controlBlock, controlInline, controlSize, controlText, nativeFieldDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 const customizable = "@[select.select&:not([multiple]):not([size])]@supports(appearance:base-select)@!forced-colors";
@@ -11,19 +11,19 @@ export const selectShortcuts: CustomShortcut[] = [
   [
     "select",
     [
-      "text-field",
+      ...controlText,
+      "font-family:inherit",
       ...nativeFieldDisabled,
       "box-sizing:border-box",
       "d:block",
       "w:100%",
       "min-inline-size:0",
-      "min-h:9",
-      "min-h:8@sm",
+      ...controlSize("min-h", 9, 8),
       "rd:2x",
       "border-width:1",
-      "p-s:3",
+      controlInline("p-s", 3),
       "p-e:10",
-      "p-y:1",
+      controlBlock("p-y", 1),
       "appearance:none",
       "cursor:pointer",
       "white-space:nowrap",
@@ -48,7 +48,6 @@ export const selectShortcuts: CustomShortcut[] = [
       "p-e:3@[[size]]",
     ],
   ],
-  ["select--compact", ["min-h:6", "min-h:6@sm", "p-s:2", "p-y:0", "font-size:2x", "line-height:2x"]],
   [
     "select--customizable",
     [

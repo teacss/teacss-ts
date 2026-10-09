@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-collapse.json";
 
-/** Collapse supports native open and component-managed data-open state. */
+/** Collapse composes native open; component-managed state attaches the open looks to its own trigger. */
 const SURFACE = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950";
 const BODY = "text-caption text-color:neutral-900";
 
@@ -13,13 +13,13 @@ function DataOpenCollapse() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={`collapse ${SURFACE} w:[22rem] max-w:100%`} data-open={open ? "" : undefined}>
+    <div className={`collapse collapse--open@data-open ${SURFACE} w:[22rem] max-w:100%`} data-open={open ? "" : undefined}>
       <button aria-controls={contentId} aria-expanded={open} className="collapse-title" onClick={() => setOpen((was) => !was)} type="button">
         Billing details
-        <span aria-hidden="true" className="collapse-icon chevron-down" />
+        <span aria-hidden="true" className="collapse-icon collapse-icon--open@in-data-open chevron-down" />
       </button>
-      <div className={`collapse-content ${BODY}`} id={contentId}>
-        The data-open attribute controls visibility and motion.
+      <div className={`collapse-content collapse-content--open@in-data-open ${BODY}`} id={contentId}>
+        collapse--open@data-open, collapse-content--open@in-data-open and collapse-icon--open@in-data-open follow the attribute.
       </div>
     </div>
   );
@@ -31,11 +31,11 @@ const rows = [
       caption: "collapse-motion · collapse-marker-reset · collapse-chevron — native disclosure without prescribed spacing; reduced motion stays instant",
       node: (
         <details className={`collapse-motion ${SURFACE} w:[22rem] max-w:100%`}>
-          <summary className="collapse-marker-reset collapse-chevron focus-ring stack-row juc:space-between gap:3 p:4 cursor:pointer">Native height animation</summary>
+          <summary className="collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 p:4 cursor:pointer">Native height animation</summary>
           <div className={`p:4 ${BODY}`}>
             <p>Use these fragments without the grid-based collapse class.</p>
             <details className="collapse-motion m-t:3">
-              <summary className="collapse-marker-reset collapse-chevron focus-ring stack-row juc:space-between gap:3 cursor:pointer">Independent nested disclosure</summary>
+              <summary className="collapse-marker-reset collapse-chevron look-ring@focus-visible stack-row juc:space-between gap:3 cursor:pointer">Independent nested disclosure</summary>
               <p className="p-y:3">Only this summary responds to this details element.</p>
             </details>
           </div>
@@ -68,7 +68,7 @@ const rows = [
   ]),
   specimenRow("data-open", [
     {
-      caption: "[data-open] — component-managed state uses the same structure and transition",
+      caption: "[data-open] — the open looks on a framework attribute; native details compose them with [open], and collapse-chevron--open does the same for collapse-chevron",
       node: <DataOpenCollapse />,
     },
   ]),

@@ -10,8 +10,8 @@ test("avatar-image exposes the image layer without owning tone or loading logic"
   expect(matched.has("avatar-image")).toEqual(true);
   expect(css.includes("object-fit:cover")).toEqual(true);
   expect(css.includes("z-index:1")).toEqual(true);
-  expect(css.includes(".avatar-image[data-avatar-hidden]")).toEqual(true);
-  expect(css.includes("display:none")).toEqual(true);
+  // Hiding a failed or loading image is the consumer's trigger, e.g. the native hidden attribute.
+  expect(css.includes("data-avatar-hidden")).toEqual(false);
   expect(css.includes("border-radius:inherit")).toEqual(true);
   expect(css.includes("outline-color:")).toEqual(false);
 });
@@ -28,7 +28,7 @@ test("ring groups opt in without changing legacy border groups", async () => {
   const legacy = await generator.generate("avatar-group avatar", { preflights: false });
   expect(legacy.css.includes("border-width:2px")).toEqual(true);
   expect(legacy.css.includes("object-fit:cover")).toEqual(true);
-  expect(legacy.css.includes("img[data-avatar-hidden]")).toEqual(true);
+  expect(legacy.css.includes("data-avatar-hidden")).toEqual(false);
 });
 
 test("ring color is supplied on the direct avatar rather than inherited from the group", async () => {

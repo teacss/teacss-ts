@@ -1,6 +1,12 @@
 import type { CustomShortcut } from "../types";
 
 export const collapseShortcuts: CustomShortcut[] = [
+  // Open looks: the collapse composes them with native details[open]; a
+  // framework attaches its own (`collapse--open@data-open`).
+  ["collapse--open", ["grid-rows:[max-content_1fr]"]],
+  ["collapse-content--open", ["vis:visible", "p-b:4"]],
+  ["collapse-icon--open", ["rotate:180"]],
+  ["collapse-chevron--open", ["rotate:225@::after"]],
   [
     "collapse",
     [
@@ -14,8 +20,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "rd:4x",
       "transition:[grid-template-rows_200ms_ease-out]",
       "transition:none@motion-reduce",
-      "grid-rows:[max-content_1fr]@open",
-      "grid-rows:[max-content_1fr]@data-open",
+      "collapse--open@open",
       "overflow:hidden@[&::details-content]",
       "transition:[content-visibility_200ms_allow-discrete]@[&::details-content]",
       "transition:none@motion-reduce@[&::details-content]",
@@ -23,7 +28,7 @@ export const collapseShortcuts: CustomShortcut[] = [
   ],
   ["collapse-title", ["stack-row", "collapse-marker-reset", "gap:2", "w:100%", "min-inline-size:0", "min-h:[1lh]", "grid-row-start:1", "grid-column-start:1", "p:4", "p-e:12", "pos:relative", "text-align:start", "cursor:pointer"]],
   ["collapse-marker-reset", ["list-style-type:none", "d:none@[&::-webkit-details-marker]"]],
-  ["collapse-chevron", ["chevron-down", "rotate:225@[details[open]_>_summary&]@::after"]],
+  ["collapse-chevron", ["chevron-down", "collapse-chevron--open@[details[open]_>_summary&]"]],
   [
     "collapse-motion",
     [
@@ -34,25 +39,7 @@ export const collapseShortcuts: CustomShortcut[] = [
       "h:auto@[details&[open]::details-content]@supports(interpolate-size:allow-keywords)@motion-safe",
     ],
   ],
-  ["collapse-icon", ["pos:absolute", "i-e:4", "center-flex-inline", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "rotate:180@[.collapse[open]_>_.collapse-title_>_&]", "rotate:180@[.collapse[data-open]_>_.collapse-title_>_&]"]],
+  ["collapse-icon", ["pos:absolute", "i-e:4", "center-flex-inline", "w:4", "h:4", "flex-shrink:0", "pointer-events:none", "transition-transform", "transition:none@motion-reduce", "collapse-icon--open@[.collapse[open]_>_.collapse-title_>_&]"]],
   ["collapse-folds", ["d:none@[&:not([open])_>_*:not(summary)]"]],
-  [
-    "collapse-content",
-    [
-      "grid-row-start:2",
-      "grid-column-start:1",
-      "min-h:0",
-      "min-inline-size:0",
-      "overflow:hidden",
-      "vis:hidden",
-      "p-x:4",
-      "p-b:0",
-      "vis:visible@[[open]_>_&]",
-      "vis:visible@[[data-open]_>_&]",
-      "p-b:4@[[open]_>_&]",
-      "p-b:4@[[data-open]_>_&]",
-      "transition:[padding_150ms_ease-out,visibility_200ms_ease-out]",
-      "transition:none@motion-reduce",
-    ],
-  ],
+  ["collapse-content", ["grid-row-start:2", "grid-column-start:1", "min-h:0", "min-inline-size:0", "overflow:hidden", "vis:hidden", "p-x:4", "p-b:0", "collapse-content--open@[[open]_>_&]", "transition:[padding_150ms_ease-out,visibility_200ms_ease-out]", "transition:none@motion-reduce"]],
 ];

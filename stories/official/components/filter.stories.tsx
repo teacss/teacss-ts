@@ -39,7 +39,7 @@ function ButtonFilter() {
 const rows = [
   specimenRow("filter", [
     {
-      caption: "filter · filter-reset — single-choice radio filter",
+      caption: "filter · filter-reset — single-choice radio filter; unchosen options collapse with filter-choice--collapsed",
       node: (
         <fieldset className={GROUP}>
           <legend className="sr-only">Framework radio filter</legend>

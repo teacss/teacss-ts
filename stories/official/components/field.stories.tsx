@@ -274,11 +274,11 @@ const rows = [
   ]),
   specimenRow("compact", [
     {
-      caption: "input--compact · input-shell--compact — 24px fields for filter rows and table cells",
+      caption: "compact — 24px fields for filter rows and table cells; the shell's affix follows the same padding",
       node: (
         <span className="d:grid gap:2 w:[16rem] max-w:100%">
-          <input aria-label="Compact city filter" className={`input input--compact ${tone.input}`} placeholder="City" />
-          <span className={`input-shell input-shell--compact ${tone.input}`}>
+          <input aria-label="Compact city filter" className={`input compact ${tone.input}`} placeholder="City" />
+          <span className={`input-shell compact ${tone.input}`}>
             <span className={tone.muted}>m²</span>
             <input aria-label="Compact minimum area" placeholder="Minimum area" />
           </span>

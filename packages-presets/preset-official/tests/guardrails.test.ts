@@ -42,7 +42,7 @@ test("phone mockup content remains safely centered and keyboard scrollable", () 
   const source = readFileSync(join(STORIES, "components/mockup.stories.tsx"), "utf8");
   expect(source.includes('aria-label="Phone display content"')).toEqual(true);
   expect(source.includes("juc:safe-center")).toEqual(true);
-  expect(source.includes("scroll-y focus-ring focus-ring--inset rd:inherit")).toEqual(true);
+  expect(source.includes("scroll-y look-ring-inset@focus-visible rd:inherit")).toEqual(true);
 });
 
 test("Arabic specimens declare language independently of direction", () => {
@@ -121,8 +121,6 @@ const COMPONENT_MODIFIER_RENAMES = {
   "carousel-vertical": "carousel--vertical",
   "carousel-control-start": "carousel-control--start",
   "carousel-control-end": "carousel-control--end",
-  "carousel-control-top": "carousel-control--top",
-  "carousel-control-bottom": "carousel-control--bottom",
   "chat-start": "chat--start",
   "chat-end": "chat--end",
   "divider-block": "divider--block",
@@ -169,9 +167,6 @@ const COMPONENT_MODIFIER_RENAMES = {
   "table-pin-cols": "table--pin-cols",
   "tab-list-vertical": "tab-list--vertical",
   "timeline-vertical": "timeline--vertical",
-  "toast-top": "toast--top",
-  "toast-middle": "toast--middle",
-  "toast-bottom": "toast--bottom",
   "tooltip-top": "tooltip-content--top",
   "tooltip-bottom": "tooltip-content--bottom",
   "tooltip-inline-start": "tooltip-content--inline-start",
@@ -652,8 +647,6 @@ describe("catalogue correctness", () => {
     const generator = await createGenerator(libraryConfig as never);
     const modifiers = [
       ...Object.values(COMPONENT_MODIFIER_RENAMES),
-      "focus-ring--flat",
-      "focus-ring--inset",
       "input-shell--grid",
       "input-affix--inline-start",
       "input-affix--inline-end",
@@ -669,12 +662,21 @@ describe("catalogue correctness", () => {
       "sheet--left",
       "dropdown-panel--popover",
       "dropdown-panel--floating",
-      "btn--compact",
-      "input--compact",
-      "input-shell--compact",
-      "select--compact",
-      "tab--compact",
-      "pagination-link--compact",
+      // v08 §2.2: component state looks.
+      "breadcrumb-link--current",
+      "checkbox--checked",
+      "checkbox--mixed",
+      "collapse--open",
+      "collapse-content--open",
+      "collapse-icon--open",
+      "collapse-chevron--open",
+      "dock-item--current",
+      "dropzone--active",
+      "filter-choice--collapsed",
+      "radio--checked",
+      "toast--shown",
+      "toggle--checked",
+      "tree-chevron--open",
     ].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";
@@ -1083,7 +1085,7 @@ describe("catalogue correctness", () => {
 
   test("enabled dropzone uses a control boundary instead of a decorative line", () => {
     const story = readFileSync(join(STORIES, "components/file-input.stories.tsx"), "utf8");
-    expect(story.includes("dropzone border-color:neutral-900 bg-color:neutral-100")).toEqual(true);
+    expect(story.includes("dropzone dropzone--active@data-dragover border-color:neutral-900 bg-color:neutral-100")).toEqual(true);
   });
 
   test("swap faces stay out of the accessibility tree", () => {
@@ -1190,8 +1192,8 @@ describe("catalogue correctness", () => {
     const transition = /transition:\[([^\]]+)\]/u.exec(body)?.[1] ?? "";
 
     expect(body).toContain("vis:hidden");
-    expect(body).toContain("vis:visible@open");
-    expect(body).toContain("vis:visible@[[data-open]]");
+    expect(body).toContain("look-shown@open");
+    expect(body).not.toContain("data-open");
     expect(transition).toContain("visibility_150ms_ease-out");
   });
 
@@ -1217,8 +1219,9 @@ describe("catalogue correctness", () => {
 
     expect(body).toContain("vis:hidden");
     expect(body).toContain("pointer-events:none");
-    expect(body).toContain("vis:visible@data-[state=open]");
-    expect(body).toContain("pointer-events:auto@data-[state=open]");
+    // No native open state: the consumer attaches toast--shown to its trigger.
+    expect(body).not.toContain("@data-");
+    expect(shortcuts["toast--shown"]).toBe("vis:visible opacity:100 translate:none pointer-events:auto");
     expect(transition).toContain("visibility_150ms_ease-out");
   });
 
@@ -1359,7 +1362,7 @@ describe("catalogue correctness", () => {
     expect(story).toContain("hidden={!shown}");
     expect(story.includes("max-w:100% white-space:normal h:auto h:auto@sm")).toEqual(true);
     expect(story.includes('aria-label="FAB pointer interaction diagram"')).toEqual(true);
-    expect(story.includes("scroll-x w:100% max-w:100% container-type:inline-size focus-ring")).toEqual(true);
+    expect(story.includes("scroll-x w:100% max-w:100% container-type:inline-size look-ring@focus-visible")).toEqual(true);
     expect(story.includes("max-w:100cqi")).toEqual(true);
     expect(story.includes('scrollIntoView({ block: "nearest", inline: "nearest" })')).toEqual(true);
   });
@@ -1471,15 +1474,15 @@ describe("catalogue correctness", () => {
   test("vertical prose has an explicitly named keyboard scroll region", () => {
     const story = readFileSync(join(STORIES, "_prose/ProseChineseDemo.tsx"), "utf8");
     expect(story.includes(`aria-label={\`Vertical \${script} Chinese passage\`}`)).toEqual(true);
-    expect(story.includes("overflow-x:auto focus-ring`} tabIndex={0}")).toEqual(true);
+    expect(story.includes("overflow-x:auto look-ring@focus-visible`} tabIndex={0}")).toEqual(true);
     expect(story.includes('<section dir="rtl" aria-label=')).toEqual(true);
     expect(story.includes('<article dir="ltr" lang=')).toEqual(true);
   });
 
   test("horizontal step specimens expose keyboard scrolling at large text sizes", () => {
     const story = readFileSync(join(STORIES, "components/steps.stories.tsx"), "utf8");
-    expect(story.includes('aria-label="Checkout steps" className="step-group focus-ring" tabIndex={0}')).toEqual(true);
-    expect(story.includes('aria-label="Step connector example" className="step-group focus-ring" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Checkout steps" className="step-group look-ring@focus-visible" tabIndex={0}')).toEqual(true);
+    expect(story.includes('aria-label="Step connector example" className="step-group look-ring@focus-visible" tabIndex={0}')).toEqual(true);
   });
 
   test("chat conversation specimens expose list semantics", () => {
@@ -1493,7 +1496,7 @@ describe("catalogue correctness", () => {
   test("custom collapses associate their trigger, panel and state icon", async () => {
     const { createGenerator } = await import("teacss/core");
     const generator = await createGenerator(libraryConfig as never);
-    const generated = await generator.generate(new Set(["collapse-icon"]), { preflights: false });
+    const generated = await generator.generate(new Set(["collapse-icon", "collapse-icon--open@data-open"]), { preflights: false });
     const css = generated.getLayers() ?? "";
     const story = readFileSync(join(STORIES, "components/collapse.stories.tsx"), "utf8");
     const readme = readFileSync(join(ROOT, "packages-presets/preset-official/README.md"), "utf8");
@@ -1504,7 +1507,8 @@ describe("catalogue correctness", () => {
     expect(story).toContain('className="collapse-icon chevron-down"');
     expect(icon).toContain("transition:none@motion-reduce");
     expect(css).toContain(".collapse[open] > .collapse-title > .collapse-icon");
-    expect(css).toContain(".collapse[data-open] > .collapse-title > .collapse-icon");
+    expect(css).toContain(".collapse-icon--open\\@data-open[data-open]");
+    expect(icon).not.toContain("data-open");
     expect(readme).toMatch(/collapse\s+collapse collapse-title collapse-icon collapse-content collapse-folds/u);
   });
 
@@ -1557,7 +1561,7 @@ describe("catalogue correctness", () => {
     const offenders = Object.entries(shortcuts)
       .filter(([name]) => !COMMON_SHORTCUT_NAMES.includes(name as (typeof COMMON_SHORTCUT_NAMES)[number]))
       .flatMap(([name, body]) => body.split(/\s+/u).map((token) => ({ name, token })))
-      .filter(({ name, token }) => COLOUR.test(token) && !((["focus-shadow", "focus-shadow-flat"].includes(name) && token === "outline-color:[Highlight]@focus-visible@forced-colors") || (name === "focus-shadow-within" && token === "outline-color:[Highlight]@focus-within@forced-colors")));
+      .filter(({ name, token }) => COLOUR.test(token) && !(["look-ring-shadow", "look-ring-shadow-flat"].includes(name) && token === "outline-color:[Highlight]@forced-colors"));
 
     expect(offenders).toEqual([]);
   });
@@ -1610,9 +1614,10 @@ describe("catalogue correctness", () => {
   });
 
   test("only opt-in shadow focus replaces the native outline, with a system fallback", () => {
-    // Existing controls retain native focus. Only the three explicit modes may
-    // suppress it, on their own focus state, with a replacement ring.
-    const optIn = new Set(["focus-shadow", "focus-shadow-flat", "focus-shadow-within"]);
+    // Existing controls retain native focus. Only the two shadow-ring looks may
+    // suppress it; the consumer supplies the focus trigger, and forced colors
+    // restore a system outline.
+    const optIn = new Set(["look-ring-shadow", "look-ring-shadow-flat"]);
     const SUPPRESSES = /^outline(?:-style)?:none!?$/u;
 
     const offenders = Object.entries(shortcuts)
@@ -1622,11 +1627,10 @@ describe("catalogue correctness", () => {
     expect(offenders).toEqual([]);
     for (const name of optIn) {
       const body = shortcuts[name] ?? "";
-      const trigger = name === "focus-shadow-within" ? "focus-within" : "focus-visible";
-      expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual([`outline-style:none@${trigger}`]);
-      expect(body).toContain(`shadow-outline-width:2@${trigger}`);
-      expect(body).toContain(`outline-style:solid@${trigger}@forced-colors`);
-      expect(body).toContain(`outline-color:[Highlight]@${trigger}@forced-colors`);
+      expect(body.split(/\s+/u).filter((token) => SUPPRESSES.test(token.split("@")[0] ?? ""))).toEqual(["outline-style:none"]);
+      expect(body).toContain("shadow-outline-width:2");
+      expect(body).toContain("outline-style:solid@forced-colors");
+      expect(body).toContain("outline-color:[Highlight]@forced-colors");
     }
   });
 
