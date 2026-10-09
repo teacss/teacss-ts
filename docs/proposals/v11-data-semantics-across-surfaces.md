@@ -108,7 +108,7 @@ focused 仍跟随 neutral，primary、neutral 仍是 ink、gray；语句只在�
 - 列表形式的别名与 html 上的切换（`@custom office "indigo,sky"`、`data-css-office`）：别名是固定绑定，
   运行时换色直接覆盖输出的变量。
 - 改动其余六个 `@<role>` 列表：它们原样保留。把角色名做成列表里的可选项不在本提案内。
-- 改变任何角色的默认色板：`ROLE_DEFAULTS`（ink、gray、跟随 neutral、jade、amber、red、blue）不动，语句只在写了时覆盖。
+- 改变库的默认色板：`ROLE_DEFAULTS`（ink、gray、跟随 neutral、jade、amber、red、blue）不动；站点写了语句才覆盖自己的那个角色。
 - 不动产字典的内容进 TeaCSS 公共包：示例只用于教学，内容归应用入口。
 - `classic` 衬线栈的中文回退：报告正文是否用衬线待定（开放问题 4），定了再作为单独小项。
 
@@ -128,6 +128,12 @@ focused 仍跟随 neutral，primary、neutral 仍是 ink、gray；语句只在�
 - 备选 A（只写文档）解决不了"两页各画各的"；备选 C（`@series` 之类的数据角色进根配置）要动词汇、补全与按需输出，
   并与 v05 冲突。别名语句取了 C 的"名字进代码"而没有取它的运行时切换。
 - 打印出局之后，"第二通道"只剩直接标注：它不依赖打印，是报告图的编辑规则，成本低，保留。
+- 与 v05 的关系（2026-10-10 复审）：v05 拒绝的是库生成的通用 `chart` 变量组和界面用途别名（`text-muted` 之类）；
+  v11 的别名由应用声明、名字是业务含义，走的是 v05 自己留下的"其余色系只能通过根配置进入"的口子。
+  "界面写角色、图表写色系"仍成立，色系名只是退到字典里；推荐顺序仍只写在文档，不进代码。
+- 与 v0.6.2 的关系：七个角色的变量、六个角色的 html 选择、`data-css-appearance`、"自定义名只能用于 utility、
+  不能作 `data-css-*` 的值"都不变。v11 删除的只是 focused 的 html 选择；"角色默认可以用按步 `@custom` 改"是
+  已有能力（值透传，无校验），语句只是把它折成一句。
 
 ## Open questions
 

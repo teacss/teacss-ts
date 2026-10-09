@@ -76,7 +76,8 @@ T4 起需要开放问题 1 与 4 的答案。
 
 - [ ] T6 文档与 Skill
   - Depends on：T1
-  - Acceptance：spec §8 全部，含 `@focused` 的替换表与 README、Standard README 的角色句；预算测试与链接检查通过。
+  - Acceptance：spec §8 全部，含 `@focused` 的替换表与 README、Standard README 的角色句；v05 与 v0.6.2 提案的 Status
+    各加一行指向 v11（focused 选择删除；图表色系退到字典后）；预算测试与链接检查通过。
   - Verify：`bun test scripts/teacss-skill-references.test.mjs`；`bun scripts/check-skill-links.mjs`。
   - Scope：`README.md`、`packages-presets/preset-standard/README.md`、`skills/teacss/references/{setup,standard,design,patterns,upgrading}.md`、
     `docs/guides/upgrading-to-0-7.md`。

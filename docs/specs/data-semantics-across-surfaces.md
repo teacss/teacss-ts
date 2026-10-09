@@ -21,6 +21,11 @@ Storybook 活样本（§6）、守门（§7）与文档（§8）。
 不包含：打印与分页（用户决定）、PDF、图表组件、数值格式化函数、新角色或 `chart` 变量组、按模式绑不同色系、
 列表或 html 切换形式的别名、改动其余六个 `@<role>` 列表（含把角色名做成可选项）、不动产字典的内容。
 
+与既有契约的关系（2026-10-10 复审）：保留 v05 的形态预算、层级、`000`、对比度矩阵与"界面写角色"；保留 0.6.2 的
+六个角色列表与 html 选择、`data-css-appearance`、"自定义名只能用于 utility"。取代两处：
+[0.6.2.1](v0.6.2.1-role-color-schemes.md) 中 focused 的 html 选择（§3.5）；v05 的"图表直接写色系"细化为
+"图表写字典名，字典写色系"（§2 M4），v05 对库生成 `chart` 变量组的排除不变。
+
 ## 2. 含义分类契约
 
 | # | 规则 | 守门 |
@@ -46,7 +51,9 @@ Storybook 活样本（§6）、守门（§7）与文档（§8）。
   可以是七个角色之一，含义是改该角色的默认色板（§3.2）；否则不得与内置色系、已按步注册的自定义色系或已有别名重名。
 - `"<family>"`：一个带引号的名字，无逗号、无多余参数。目标必须是解析后 theme 里带全部 12 级的色系
   （内置色系，或已按步注册完整的自定义色系），不能是另一个别名。角色作目标只有一种情况：`focused` 可绑
-  `primary` 或 `neutral`（角色跟随角色，与默认的 focused → neutral 同一做法）；其它角色与别名不能以角色为目标。
+  `primary` 或 `neutral`（角色跟随角色，与默认的 focused → neutral 同一做法）；其它角色与别名不能以角色为目标，
+  环因此不可能出现。`<name>` 是角色时目标规则相同；角色默认绑到完整的自定义色系今天就没有校验拦着
+  （按步 `@custom` 透传），语句不改这一点，html 上的 `data-css-<role>` 值仍只接受内置色板。
 - 不支持 `@custom dark office "sky";`：模式差异只能按步覆盖（§3.2）。
 
 ### 3.2 语义
@@ -74,7 +81,7 @@ Storybook 活样本（§6）、守门（§7）与文档（§8）。
 ### 3.3 诊断
 
 构建与编辑器共用同一来源，消息沿用 `@custom …` 前缀：名字不合法、重名、末段数字；目标缺步、是别名、是 `focused`
-之外不允许的角色目标；角色互指成环（`@custom primary "focused"` 之类）；列表或多余参数。目标校验放在能看到解析后 `theme.colors` 的那一层（`resolveEntryConfig`，或与角色校验同处的
+之外不允许的角色目标（`@custom primary "focused"` 之类，报"角色不能作目标"）；列表或多余参数。目标校验放在能看到解析后 `theme.colors` 的那一层（`resolveEntryConfig`，或与角色校验同处的
 preset-standard 钩子），T1 决定并记录。
 
 ### 3.4 退路
@@ -96,7 +103,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 | --- | --- |
 | `@focused "lime,gray";` + html `data-css-focused="lime"` | `@custom focused "lime";` |
 | 焦点跟随主色（原来靠 html 同时切 primary 与 focused） | `@custom focused "primary";` |
-| `@focused "gray";` + html `data-css-focused="gray"` | 删除即可，默认跟随 neutral |
+| `@focused "gray";` + html `data-css-focused="gray"` | `@custom focused "gray";`（neutral 为 gray 时也可直接删除，默认跟随 neutral） |
 
 ## 4. 三面不变量表（规范性）
 
@@ -146,7 +153,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   摘要段落（`prose-hans`）、三个 KPI（`heading-6x tabular-nums`）、同一张资产表（`table`，类别圆点与状态软标）、
   一个按类别分组的条形图例与一个出租率顺序阶，全部按 §4、§5 书写。工具栏切换 primary 或模式，报告页不应变化
   （模式见开放问题 4：若"只浅"成立，报告页在深色全局下仍以浅色呈现的做法在 T4 决定，候选是故事装饰器在 html 写
-  `data-css-appearance="light"` 并在卸载时恢复）。
+  `data-css-appearance="light"` 并在卸载时恢复）。页面本身无圆角；表与图的框遵守 v10 的三类（面 `rd:4x`）。
 - 注册点同 density 页先例：`.storybook/preview.tsx` 排序、`navigation-baseline.json`、`navigation.ts`、
   `audit-story-learning.mjs`、`audit-story-structure.test.mjs` 计数、`index.css` 的 `@source` 排除。
 - focused 迁移：`index.css` 的 `@focused` 列表改为 `@custom focused "primary";`，工具栏切换 primary 时焦点环跟着走；
@@ -164,7 +171,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   角色：`@custom success "green";` 无列表时根块含 `--color-success-900:var(--color-green-900)`、无候选选择器，
   html 上的 `data-css-success="jade"` 不起作用；再加 `@success "jade"` 列表后 html 选 jade 的块叠在默认之上；
   `@custom focused "primary";` 后 `--color-focused-900:var(--color-primary-900)` 并随 html 切换 primary 而变；
-  `@custom primary "focused"` 报环。无任何语句时，七个角色的默认映射与 0.7.2 逐字节相同
+  `@custom primary "focused"` 报"角色不能作目标"。无任何语句时，七个角色的默认映射与 0.7.2 逐字节相同
   （`--color-success-900:var(--color-jade-900)` 等），由现有基线夹具守住。
 - language-service：别名注册后补全含 `office-900`；语句的语义着色与块形式同类。
 - 删除：config 对 `@focused "lime"` 报已删除；preset-standard 的输出里不再出现 `html[data-css-focused…]` 块；
