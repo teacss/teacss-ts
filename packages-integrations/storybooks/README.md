@@ -23,7 +23,7 @@ package follows the workspace version but is not published.
 - `DemoCanvas` and the guide components build Standard and concepts pages.
 - Standard property pages start with a finite learning activity and current usage/CSS,
   followed by original examples and overview; complete token references remain lazy. Large references provide labelled search, counts, and grouped value guidance.
-- `SiteFrame` supplies page spacing, breadcrumbs and a desktop outline from
+- `SiteFrame` supplies page spacing, breadcrumbs and an in-flow outline disclosure at every width from
   explicit `data-doc-heading` markers. `StoryLink` uses a decorator-provided
   Storybook navigation callback and retains an ordinary anchor fallback.
 - `renderDemo` and `renderStoryNode` support static assertions.
@@ -39,3 +39,8 @@ Args synchronization, normalizes finite options and guards old asynchronous repl
 use patch/functional updates rather than spreading stale Args. `specimenHandler`
 registers a complete consumer expression for private example event handlers.
 Official manifests retain stable scene keys and keep React rows outside Args.
+
+The learning workbench places its 240px inspector beside the output when its
+container is at least 760px wide. Below that, one control tree precedes the output
+in document order. These private presentation rules preserve existing props, Args,
+globals, scene keys, and exports. See the [browser acceptance procedure](../../docs/guides/storybook-gallery.md#in-page-integration-gate) for all 544 leaves.

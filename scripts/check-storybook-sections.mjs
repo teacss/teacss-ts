@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3110/");
 const manifest = JSON.parse(readFileSync("stories/icons/rules.generated/manifest.generated.json", "utf8"));
 const output = process.argv[3] ?? `.cache/browser-checks/sections-${base.port === "3111" ? "static" : "dev"}.json`;
-const report = { url: base.href, time: new Date().toISOString(), passed: false, engines: [], failures: [] };
+const report = { sourceHash: storybookSourceHash(), url: base.href, time: new Date().toISOString(), passed: false, engines: [], failures: [] };
 mkdirSync(".cache/browser-checks", { recursive: true });
 mkdirSync("output/playwright", { recursive: true });
 // Build a consumer from the exact copied JSX, with real Core CSS and React only.
@@ -26,7 +27,8 @@ import { iconUsageCode } from "./stories/icons/iconLearning.tsx";
 const definition = Btn.meta.input.parameters.learning;
 const code = ["disabled", "aria-disabled"].map(scene => learningCode(definition, {scene})).join("\\n") + "\\n" + iconUsageCode("lucide", "house") + "\\n" + iconUsageCode("crypto", "btc");
 const entry = ".cache/browser-checks/sections-consumer.tsx";
-await Bun.write(entry, 'import { createRoot } from "react-dom/client";\\ncreateRoot(document.getElementById("app")).render(<>\\n' + code + '\\n</>);');
+const source = 'import { createRoot } from "react-dom/client";\\ncreateRoot(document.getElementById("app")).render(<>\\n' + code + '\\n</>);';
+if (!(await Bun.file(entry).exists()) || await Bun.file(entry).text() !== source) await Bun.write(entry, source);
 const build = await Bun.build({entrypoints:[entry], target:"browser", minify:false});
 if (!build.success) throw new Error(String(build.logs));
 const generator = await createGenerator({presets:[presetStandard(), presetOfficial(), presetIcons()]});

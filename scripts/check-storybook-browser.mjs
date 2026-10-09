@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000/");
 const baseline = JSON.parse(readFileSync(".storybook/navigation-baseline.json", "utf8"));
@@ -31,7 +32,7 @@ async function poll(fn, predicate, label) {
   } while (Date.now() < limit);
   throw new Error(`${label}: ${JSON.stringify(value)}`);
 }
-const report = { commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), dirty: true, url: base.href, time: new Date().toISOString(), navigation: index.entries ? Object.keys(index.entries).length : 0, engines: [], failures: [] };
+const report = { sourceHash: storybookSourceHash(), commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), dirty: true, url: base.href, time: new Date().toISOString(), navigation: index.entries ? Object.keys(index.entries).length : 0, engines: [], failures: [] };
 mkdirSync(".cache/browser-checks", { recursive: true });
 const started = Date.now();
 const browserTypes = { chromium, firefox, webkit };

@@ -428,7 +428,7 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
             </div>
             <strong className={referenceSubgroupTitleClassName}>Declarations</strong>
             {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to scroll and select the generated CSS. */}
-            <pre className="m:0 overflow:auto font-size:2x line-height:2x" tabIndex={0}>
+            <pre className="m:0 overflow:auto font-size:2x line-height:2x outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2" tabIndex={0}>
               <code>
                 <HighlightedCode code={selected.row.css} language="css" />
               </code>

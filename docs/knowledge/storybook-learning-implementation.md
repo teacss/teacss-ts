@@ -29,6 +29,8 @@ Official 保留 70 个叶子与完整变体，273 个页内场景复用真实 sp
 三引擎分别逐一打开全部 541 个叶子与 752 个场景，并执行七组共享深度交互检查。
 另有导航 UI、上下文与其他栏目的专用检查；它们验证实际 computed style、尺寸、Animation timing、原生状态及最小消费文档。
 
+以下命令保留原始验收记录。当前验收流程见[图库指南](../guides/storybook-gallery.md#in-page-integration-gate)，finalizer 需要本轮开始时间和原生缩放凭据路径。
+
 ```sh
 bun run docs:build
 bun run check:storybook-browser http://localhost:3110

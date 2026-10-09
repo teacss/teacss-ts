@@ -449,8 +449,9 @@ tests use `@teacss/storybooks/testing`.
 The website keeps Storybook's native sidebar, search, URLs and isolated preview.
 Root labels explain the four sections; the Home toolbar button uses
 `selectStory` to return to the introduction. The preview decorator wraps stories
-in `SiteFrame` with a responsive content width, breadcrumbs, a desktop outline
-and a footer. Mark real documentation headings with `data-doc-heading`; headings
+in `SiteFrame` with a responsive content width, breadcrumbs, an in-flow outline disclosure at every width,
+and a footer. The skip link focuses main content. Section links focus their
+heading or the containing summary. Mark real documentation headings with `data-doc-heading`; headings
 inside demonstrations must not enter the outline. Concepts also has a sequential
 reading path. `StoryLink` emits `SELECT_STORY` inside the Storybook manager and
 uses a real manager anchor for standalone previews, other embeds and modified
@@ -462,6 +463,9 @@ usage/generated CSS and real computed effects, then keeps its full examples/refe
 story context and keeps variants paired with consumer markup. Icons uses its own
 search/count/grid template, with explicit empty and clipboard-failure states.
 Do not expose Official's internal `rows` as a public Controls interface.
+The workbench uses a 240px adjacent inspector at container widths of at least
+760px. At smaller widths, the same controls precede the output in document order.
+This layout preserves existing component props, Args, globals, and scene keys.
 
 Use the default global roles for gallery design: primary (ink) for emphasis and
 neutral (gray) for surfaces, borders and text. Demo markers, code highlighting

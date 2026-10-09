@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000/");
 const report = [];
@@ -49,7 +50,15 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
     await preview.locator('iframe[title="light theme preview"]').first().waitFor();
     await preview.waitForTimeout(500);
     assert.deepEqual(errors, [], "Theme preview ResizeObserver errors");
-    report.push({ engine, version: browser.version(), status: "passed", checks: ["root order", "initial expansion", "collapse preference across globals", "panel preference across globals", "search keyboard selection", "back", "home", "theme resize"] });
+    report.push({
+      sourceHash: storybookSourceHash(),
+      time: new Date().toISOString(),
+      url: base.href,
+      engine,
+      version: browser.version(),
+      status: "passed",
+      checks: ["root order", "initial expansion", "collapse preference across globals", "panel preference across globals", "search keyboard selection", "back", "home", "theme resize"],
+    });
     await context.close();
   } finally {
     await browser.close();

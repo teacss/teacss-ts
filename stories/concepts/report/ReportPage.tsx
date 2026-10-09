@@ -56,7 +56,8 @@ export function ReportPage() {
           <h3 id="report-assets" className={TITLE}>
             资产明细
           </h3>
-          <div className="overflow-x:auto rd:4x">
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the named scroll region must be keyboard reachable when the table overflows. */}
+          <section className="overflow-x:auto rd:4x outline-offset:3 outline-color:focused-900@focus-visible" aria-label="Asset details" tabIndex={0}>
             <table className="table border-color:neutral-500@[:where(&)_:is(th,td)]" data-report-table="">
               <caption className="text-caption text-align:start text-color:neutral-900 p-n:2">同一组资产；面积、收益率和出租率的单位列在表头。</caption>
               <thead>
@@ -102,7 +103,7 @@ export function ReportPage() {
                 })}
               </tbody>
             </table>
-          </div>
+          </section>
         </section>
 
         <section className={SECTION} aria-labelledby="report-categories">

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { learningCode } from "@teacss/storybooks/learning";
 import { chromium, firefox, webkit } from "playwright";
 import { contextualDefinition } from "../stories/standard/_learning/contextual.tsx";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3110/");
 const label = process.argv[3] ?? "dev";
@@ -14,7 +15,7 @@ const requested = (process.argv[4] ?? "firefox,webkit").split(",");
 const types = { chromium, firefox, webkit };
 for (const engine of requested) assert.ok(types[engine], `Unknown browser ${engine}`);
 const output = `.cache/browser-checks/contextual-${label}.json`;
-const report = { url: base.href, commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), time: new Date().toISOString(), engines: [], failures: [] };
+const report = { sourceHash: storybookSourceHash(), url: base.href, commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), time: new Date().toISOString(), engines: [], failures: [] };
 mkdirSync(".cache/browser-checks", { recursive: true });
 const consumerDirectory = `.cache/browser-checks/contextual-consumers-${label}`;
 mkdirSync(consumerDirectory, { recursive: true });
@@ -40,7 +41,7 @@ for (const [name, category, property, args] of [
   const style = `<style>${generated.css.replaceAll(/<\/style/gi, "<\\/style")}</style>`;
   const html = `<!doctype html>${markup.startsWith("<html ") ? markup.replace('<link rel="stylesheet" href="./generated.css">', style) : `<html lang="en"><head>${style}</head><body>${markup}</body></html>`}`;
   const path = `${consumerDirectory}/${name}.html`;
-  writeFileSync(path, html);
+  if (!existsSync(path) || readFileSync(path, "utf8") !== html) writeFileSync(path, html);
   consumerFixtures.push({ name, source, tokens, cssBytes: Buffer.byteLength(generated.css), html, path });
 }
 
@@ -229,6 +230,8 @@ for (const engine of requested) {
         (value) => value.includes("@group-hover"),
         "combined scene",
       );
+      await page.mouse.move(0, 0);
+      const unhovered = await target().evaluate((el) => getComputedStyle(el).backgroundColor);
       const values = [];
       for (const width of [1023, 1024]) {
         await page.setViewportSize({ width, height: 900 });
@@ -242,7 +245,7 @@ for (const engine of requested) {
         [true, true],
       );
       await page.locator("[data-learning-container]").hover({ position: { x: 5, y: 5 } });
-      equal("Ancestor-only hover is insufficient", await target().evaluate((el) => getComputedStyle(el).backgroundColor), values[0].color);
+      equal("Ancestor-only hover is insufficient", await target().evaluate((el) => ({ color: getComputedStyle(el).backgroundColor, self: el.matches(":hover"), ancestor: el.parentElement.matches(":hover") })), { color: unhovered, self: false, ancestor: true });
       details.push(...values);
     });
 

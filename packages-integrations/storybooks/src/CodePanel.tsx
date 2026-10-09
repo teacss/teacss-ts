@@ -18,7 +18,7 @@ const CONTROL =
 
 const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]";
 
-const LISTING = "min-w:0 overflow-x:auto transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
+const LISTING = "min-w:0 overflow-x:auto outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
 
 const TEASER = "max-h:[calc(var(--line-height-2x)*5.5)]";
 

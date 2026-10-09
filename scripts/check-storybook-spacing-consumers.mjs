@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { learningCode } from "@teacss/storybooks/learning";
 import { chromium, firefox, webkit } from "playwright";
 import { spacingDefinition } from "../stories/standard/_learning/spacing.tsx";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const path = ".cache/browser-checks/spacing-consumers";
 mkdirSync(path, { recursive: true });
@@ -16,13 +17,15 @@ for (const [name, property, args, token] of [
 ]) {
   const source = learningCode(spacingDefinition(property), args);
   const file = `${path}/${name}.tsx`;
-  writeFileSync(file, `import {createRoot} from "react-dom/client"; createRoot(document.getElementById("root")).render(${source});`);
+  const entry = `import {createRoot} from "react-dom/client"; createRoot(document.getElementById("root")).render(${source});`;
+  if (!existsSync(file) || readFileSync(file, "utf8") !== entry) writeFileSync(file, entry);
   const output = await Bun.build({ entrypoints: [file], target: "browser", format: "iife", minify: true });
   if (!output.success) throw new Error(output.logs.join("\n"));
   const js = await output.outputs[0].text();
   const { css } = await generator.generate(token);
   const html = `<!doctype html><html><head><style>${css}</style></head><body><div id="root"></div><script>${js.replaceAll("</script>", "<\\/script>")}</script></body></html>`;
-  writeFileSync(`${path}/${name}.html`, html);
+  const htmlPath = `${path}/${name}.html`;
+  if (!existsSync(htmlPath) || readFileSync(htmlPath, "utf8") !== html) writeFileSync(htmlPath, html);
   fixtures.push({ name, html, token });
 }
 const evidence = [];
@@ -41,7 +44,7 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
       });
       if (fixture.name === "padding") assert.equal(value.padding, "32px");
       else assert.ok(Math.abs(value.offset - value.right) < 1, "Consumer margin must be centered");
-      evidence.push({ engine, version: browser.version(), fixture: fixture.name, status: "passed", value });
+      evidence.push({ sourceHash: storybookSourceHash(), time: new Date().toISOString(), engine, version: browser.version(), fixture: fixture.name, status: "passed", value });
     }
   } finally {
     await browser.close();

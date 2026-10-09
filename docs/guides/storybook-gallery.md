@@ -10,7 +10,7 @@ Token CSS always comes from `presetStandard`, never handwritten output.
 
 The global `SiteFrame` decorator owns page width, padding and breadcrumbs. The
 shared guide and example templates own their internal rhythm. Mark document
-section headings with `data-doc-heading` for the desktop outline, keeping demo
+section headings with `data-doc-heading` for the in-flow outline disclosure at every width, keeping demo
 headings out. Icons is a searchable catalog with its own audit profile, rather
 than a Core examples / Token reference page.
 
@@ -179,23 +179,60 @@ the toolbar, preserve expansion when switching tabs, and allow Copy while collap
 
 ### In-page integration gate
 
-After `docs:build`, serve the fresh `storybook-static/` directory and run:
+Freeze source edits before building and starting the acceptance servers. Run
+`bun run docs:build`, then serve `storybook-static/` on port 3111. Start a fresh
+development server on port 3110 with the same source:
 
 ```sh
-bun run check:storybook-browser http://localhost:3000/
-bun run scripts/check-storybook-contextual.mjs http://localhost:3000/ static chromium,firefox,webkit
-node scripts/check-storybook-sections.mjs http://localhost:3000/ .cache/browser-checks/sections-static.json
-node scripts/check-storybook-polish.mjs http://localhost:3000/
-bun scripts/check-storybook-spacing-consumers.mjs
+bunx storybook dev --host localhost --port 3110 --exact-port --no-open --disable-telemetry
+python3 -m http.server 3111 --directory storybook-static --bind localhost
 ```
 
-Also run against a fresh `docs:start` development server. The first command checks
-all 541 existing leaves, declared scenes, manager Controls/Code and shared behavior
-in Chromium, Firefox and WebKit. Reports are written to `.cache/browser-checks/`.
-Missing engines or servers fail; browsers are never silently skipped. An explicit
-`--engines=firefox` (or comma-separated subset) writes a separate report for a full
-engine rerun; retain the original failure when combining acceptance evidence. Run builds
-before the development checks to avoid HMR resetting URL-restored test state.
-Measure before/after performance with `check-storybook-performance.mjs`, passing
-both URLs; inspect real 200% browser zoom separately. See the
-[implementation record](../knowledge/storybook-learning-implementation.md) for evidence.
+Run those servers in separate terminals. Run the browser commands sequentially;
+new consumer fixtures can trigger a development reload. Record the run's UTC start time, then run
+these checks for development:
+
+```sh
+bun run check:storybook-browser http://localhost:3110/
+bun scripts/check-storybook-contextual.mjs http://localhost:3110/ dev chromium,firefox,webkit
+node scripts/check-storybook-sections.mjs http://localhost:3110/ .cache/browser-checks/sections-dev.json
+node scripts/check-storybook-polish.mjs http://localhost:3110/
+node scripts/check-storybook-navigation-ui.mjs http://localhost:3110/
+```
+
+Repeat all five commands with port 3111 and replace `dev` with `static` in the
+contextual and sections output arguments. Then run:
+
+```sh
+bun scripts/check-storybook-spacing-consumers.mjs
+bun run check:browser
+```
+
+The full browser check visits all 544 leaves and their declared scenes, plus ten
+shared interaction checks, in Chromium, Firefox, and WebKit. Polish includes
+Inset geometry in both modes at 1280, 390, and 320px, exact chrome sizes,
+keyboard report-table scrolling, token tooltips, annotation contrast, and outline
+focus. The shared checks cover the 759/760px inspector boundary and code teaser.
+Reports go to `.cache/browser-checks/` with source hashes and timestamps.
+A missing engine, page, scene, or passing interaction prevents acceptance.
+`--deep-only` and `--engines` runs are useful for diagnosis but do not replace the
+full acceptance run. Preserve failed reports before rerunning affected checks.
+
+Inspect native 200% browser zoom against the static build. Save a JSON receipt
+with `sourceHash`, `time`, `url`, `passed`, `zoom: "native 200%"`, `method`, `pages`,
+and `checks`. Describe only measured checks, including how zoom was confirmed
+and restored. Finalize with that receipt and the recorded run start:
+
+```sh
+node scripts/finalize-storybook-evidence.mjs <run-start-ISO> <native-zoom-receipt.json>
+bun run gen:storybook-coverage
+bun run check:generated
+bun run verify
+```
+
+Finalization validates both environments, the exact engine set, all page and
+scene identities, and current source hashes. Coverage must retain 544 verified
+leaves. Historical startup, zoom, and performance evidence remains labelled as
+historical and cannot accept a new source hash. A new speedup claim requires a
+separate controlled measurement. See the
+[implementation record](../knowledge/storybook-learning-implementation.md) for earlier evidence.
