@@ -17,7 +17,7 @@ state, each only in its allowed forms.
 | Control | `bg-color:neutral-100 border-color:neutral-600 border-color:neutral-700@hover` |
 | Secondary / tertiary text | `text-color:neutral-900` / `text-color:neutral-800` |
 | Interactive fill | `bg-color:neutral-200 bg-color:neutral-300@hover bg-color:neutral-400@active` |
-| Primary action | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` |
+| Primary action | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` (3:1; `primary-900` + `neutral-100` for 4.5:1) |
 | Selected | `bg-color:primary-200 bg-color:primary-300@hover` |
 | Status | `bg-color:failure-200 text-color:failure-950`, plus text that names the status. |
 | Destructive | `bg-color:failure-900 text-color:neutral-100 bg-color:failure-950@hover` |

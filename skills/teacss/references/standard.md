@@ -163,7 +163,7 @@ step, signal roles appear only in fixed forms.
 | Brand face | `bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover` | the primary button; one per view |
 | Value | `primary-900`; marks on it `neutral-100` | link, icon, tab indicator, checked checkbox/switch/radio fill, progress, meter, key figure |
 | Selection | `bg-color:primary-200`, `primary-300` hovered; text `neutral-950`, or `primary-950` on chips | selected row/cell, selected chip, current page, current nav item |
-| Focus | `outline-color:focused-900` | keyboard focus, including the current table row |
+| Focus | `outline-color:focused-900`; `focused-950` on reduced-opacity parts or over artwork | keyboard focus, including the current table row |
 
 **States (`success` `warning` `failure` `general`): three forms.**
 
@@ -174,7 +174,7 @@ step, signal roles appear only in fixed forms.
 | Strong | `bg-color:<state>-900 text-color:neutral-100 bg-color:<state>-950@hover` | destructive button, emphatic badge |
 
 Allowed steps: primary `000 200 300 800 850 900 950`; each state `200 900 950`;
-`focused-900`; neutral all. Rules:
+`focused-900` (`950` per the focus row); neutral all. Rules:
 
 - Hover is structure (`neutral-300` rows, `neutral-200`–`400` controls); only
   selection is primary. A selected row deepens from `200` to `300` on hover.
@@ -190,13 +190,15 @@ Allowed steps: primary `000 200 300 800 850 900 950`; each state `200 900 950`;
 | `neutral-100` on `900` or `950` | ≥ 4.5:1 for every family |
 | `950` on `200` | ≥ 4.5:1 for every family |
 | `neutral-950`/`900` on `primary-200`/`300` | ≥ 4.5:1 |
-| `000` on `800`/`850` (brand face) | ≥ 3:1 (Radix step 9); lime 7:1, ink 16:1 |
+| `000` on `800`/`850` (brand face) | ≥ 3:1 only (Radix step 9); gold 3.6:1, lime 7:1, ink 16:1 |
 | `900` lines, `neutral-800` icons, `focused-900` | ≥ 3:1 |
 
 `000` is each family's Radix contrast color: white, the light `950` for
 sky/mint/lime/yellow/amber in both modes, and ink's mode-flipping `100`. A
 family without `000` resolves `<family>-000` to white; declare one with
 `@custom { --color-brand-000: #111; }`. Use it only on the brand face.
+A library default that must keep text at 4.5:1 for any primary uses the
+standard face (`primary-900` + `neutral-100`) instead.
 
 ### Surfaces
 
