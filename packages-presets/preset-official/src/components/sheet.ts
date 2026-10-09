@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const sheetShortcuts: CustomShortcut[] = [
-  ["sheet", ["stack-column", "d:none@[dialog&:not([open])]", "pos:fixed", "m:0", "max-w:none", "max-h:none", "gap:8", "scroll-y", "border-width:1", "p:8", "sheet-motion"]],
+  ["sheet", ["stack-column", "d:none@[dialog&:not([open])]", "pos:fixed", "m:0", "max-w:none", "max-h:none", "gap:8", "scroll-y", "surface-overlay", "p:8", "sheet-motion"]],
   ["sheet-motion", ["look-faded", "opacity:100@open", "look-faded@open@starting", "transition-overlay", "transition-duration:200@open", "transition:none@[[hidden]]"]],
   ["sheet--safe-area", ["p-t:[max(2rem,env(safe-area-inset-top))]@[.sheet&]", "p-r:[max(2rem,env(safe-area-inset-right))]@[.sheet&]", "p-b:[max(2rem,env(safe-area-inset-bottom))]@[.sheet&]", "p-l:[max(2rem,env(safe-area-inset-left))]@[.sheet&]"]],
   [

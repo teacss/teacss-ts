@@ -7,14 +7,14 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，四项内容在 better-ui 评审后确认；[规格](../specs/official-dense-table-form.md)已接受，
-  深色模式阴影的处理方式待一个决定（见 Open questions）。基线 `2a0576a3`，根版本 0.7.2，v07 与 v08 已实现。
+- As of：2026-10-09，已实现（含深色模式阴影），未发布，版本待定。[规格](../specs/official-dense-table-form.md)完成，
+  偏差记录在规格 §9。
 - Works now：原型已验证单元格读密度变量后 `table compact` 的文字行为 25px（24 加 1px 线），
   `field-group--inline` 的标签右缘与控件左缘逐行对齐，`table-sort--ascending@aria-[sort=ascending]`
   正确旋转。阴影实测见下。
-- Next：按[计划](../plans/official-dense-table-form.md)实现；版本由用户决定。
-- Known limits：深色模式下黑色阴影不可见，是 Standard 阴影 token 的问题，不是 Official 的；本提案只量了，
-  修法作为可选项。
+- Next：用户定版本后与 v07、v08 一起发布；teasim 会话迁移消费端。
+- Known limits：深色模式的浮层层级靠 `--shadow-ambient` 的浅色发光，不是传统阴影；深色面板仍比页面暗，
+  层叠方向是 v05 用色规格的事。
 
 ## Problem
 
@@ -96,7 +96,4 @@ forced-colors 下仍有边。这是视觉决定，不是等价重构。
 
 ## Open questions
 
-- **深色模式阴影（需要决定）。** 建议：Standard 让 `shadow:*` 走 preflight 变量 `--shadow-<key>`，
-  深色模式覆盖为"黑 60% 深度层 + 白 8% 一像素高光"，验收标准为 6px 处边缘对比 ≥ 1.2。
-  这是 Standard 的改动，可以放进 v09 作为 W2b，也可以另立提案。不做的话第 2 条在深色模式下只有边框。
-- `compact` 表格里表头是否也压到 24：规格按"是"写，表头与行同高。
+- 已决定并实现：深色模式阴影走 `--shadow-ambient`（规格 §9 记录了与原建议的差异）；`compact` 表头与行同高。

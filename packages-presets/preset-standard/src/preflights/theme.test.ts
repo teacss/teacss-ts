@@ -96,6 +96,12 @@ describe("preflightTheme", () => {
     expect(themeBodies(css)).toEqual(["--blur-1x:0.25rem;--blur-2x:0.5rem;"]);
   });
 
+  it("emits a mode's preflightBase only under that mode and clears it in the base", async () => {
+    const css = await getPreflightCSS({ preflight: true }, { spacing: { DEFAULT: "4px" }, colors: {}, modes: { dark: { preflightBase: { "--shadow-ambient": "rgb(255 255 255 / 0.12)" } } } });
+    expect(css).toContain("--shadow-ambient:initial;");
+    expect(css).toContain(':where(html[data-css-appearance="dark"]){--shadow-ambient:rgb(255 255 255 / 0.12);}');
+  });
+
   it("emits the dropShadow scale as --drop-shadow[-<key>] with each layer wrapped + space-joined", async () => {
     // drop-shadow composes into the filter chain, so layers are wrapped in
     // drop-shadow() and space-joined (not comma-joined like box-shadow).

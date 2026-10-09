@@ -60,6 +60,45 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("compact · table-sort", [
+    {
+      caption: "compact — 24px rows (20px leading, 2px padding); a cell holding a 24px control writes p-y:0. table-sort reserves the chevron slot; the consumer attaches table-sort--ascending@aria-[sort=ascending] and table-sort--descending@aria-[sort=descending]",
+      node: (
+        <table className={`table compact ${FRAME} w:[30rem]`}>
+          <thead>
+            <tr className="table-row">
+              <th aria-sort="ascending" className={`table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending] ${SEPARATOR}`} scope="col">
+                Name
+              </th>
+              <th className={`table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending] ${SEPARATOR}`} scope="col">
+                Plan
+              </th>
+              <th className={`table-numeric ${SEPARATOR}`} scope="col">
+                Seats
+              </th>
+              <th className={SEPARATOR} scope="col">
+                <span className="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="table-body">
+            {ROWS.slice(0, 3).map((row) => (
+              <tr className="table-row" key={row.name}>
+                <td className={SEPARATOR}>{row.name}</td>
+                <td className={SEPARATOR}>{row.plan}</td>
+                <td className={`table-numeric ${SEPARATOR}`}>{row.seats}</td>
+                <td className={`p-y:0 ${SEPARATOR}`}>
+                  <button className={`btn ${tone.outline}`} type="button">
+                    Edit
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ),
+    },
+  ]),
   specimenRow("table--pin-rows", [
     {
       caption: "table--pin-rows — Keeps the header and footer visible while the table scrolls",
@@ -156,7 +195,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--table", rows, ["table-scroll-table-table-row-table-body-table-footer-table-caption-table-numeric", "table-pin-rows", "table-pin-cols"], learningRules, "table"),
+  ...officialStory("official-components--table", rows, ["table-scroll-table-table-row-table-body-table-footer-table-caption-table-numeric", "compact-table-sort", "table-pin-rows", "table-pin-cols"], learningRules, "table"),
 });
 
 export const Table = meta.story({ name: "table" });

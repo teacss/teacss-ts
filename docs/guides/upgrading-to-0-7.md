@@ -50,6 +50,20 @@ Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`l
 `modal` 与 `sheet` 只在原生 `dialog` 关闭时隐藏，框架渲染的 `div` 弹层不再被 `d:none` 藏住。
 `checkbox`、`radio`、`toggle` 的原生与 ARIA 选中态不变；框架可写 `radio--checked@data-checked` 等。
 
+密集表格与表单（v09）：
+
+- `compact` 现在也压表格行：单元格块向内距读 `--teacss-official-row-p-block`，`compact` 内为 2px，
+  文字行 24 加 1px 线；放 24px 控件的单元格写 `p-y:0`（32px 行里写 `p-y:1` 的同一套路）。
+- 浮层有了层级：`modal`、`sheet` 组合 `surface-overlay`，`dropdown-panel`、`popover-content` 组合 `surface-popup`，
+  `tooltip-content` 加 `shadow:4x`。边框保留。这是视觉变化，不改类名。
+- 深色模式阴影：Standard 的外阴影每层颜色外包一层 `var(--shadow-ambient, …)`，浅色不设该变量，计算值不变；
+  深色设为 `rgb(255 255 255 / 0.12)`。`shadow-color:` 仍然优先。生成的 CSS 文本变化，用快照比对的项目需刷新。
+- 新增 `field-group--inline`：标签左、控件右的录入表单；`field` 在其中变为 `display:contents`，
+  写在 `field` 上的背景或边框不再渲染。
+- 新增 `table-sort` 与 `table-sort--ascending`、`table-sort--descending`：
+  `<th aria-sort="ascending" class="table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending]">`。
+  选中行继续用 `bg-color:primary-200`；可编辑单元格写 `look-ring-inset@focus-within`。
+
 ## 从 0.7.1 升级到 0.7.2
 
 将使用中的 TeaCSS 包统一到 `0.7.2` 并重新生成 CSS。本版有一项破坏性变更和若干默认外观变化。

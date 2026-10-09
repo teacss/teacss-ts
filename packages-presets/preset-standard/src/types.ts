@@ -48,7 +48,7 @@ export interface Theme {
    * configured `dark`/`light` alias). Only declare values that differ. OS
    * preference uses `@os-dark` / `@os-light`.
    */
-  modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors }>;
+  modes?: Record<string, { colors?: ColorPalette; semanticColors?: SemanticColors; preflightBase?: Record<string, string | number> }>;
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
   /** Additional declaration points that re-declare the complete theme selected on html. */

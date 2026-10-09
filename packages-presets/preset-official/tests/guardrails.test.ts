@@ -677,6 +677,10 @@ describe("catalogue correctness", () => {
       "toast--shown",
       "toggle--checked",
       "tree-chevron--open",
+      // v09
+      "field-group--inline",
+      "table-sort--ascending",
+      "table-sort--descending",
     ].sort();
     const generated = await generator.generate(new Set(modifiers), { preflights: false });
     const css = generated.getLayers() ?? "";

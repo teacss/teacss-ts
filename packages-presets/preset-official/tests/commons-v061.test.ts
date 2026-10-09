@@ -85,7 +85,7 @@ const extractedComponents: Record<string, (keyof typeof expectedCommons)[]> = {
   "list-content": ["content-wrap"],
   "mockup-code": ["surface-panel"],
   "mockup-code-title": ["content-wrap"],
-  modal: ["surface-card", "fill-fixed"],
+  modal: ["surface-overlay", "fill-fixed"],
   "stat-group": ["surface-card"],
   "step-content": ["content-wrap"],
   "timeline-box": ["surface-card"],

@@ -15,6 +15,27 @@ export const fieldShortcuts: CustomShortcut[] = [
   ["input", ["field-base"]],
   ["textarea", ["field-base", "min-block-size:20", "min-block-size:20@sm", "p-block:1.5", "line-height:4x", "line-height:3x@sm", "resize:vertical@[:where(&)]"]],
   ["field-group", ["d:grid", "gap:4", "min-inline-size:0", "m:0", "p:0", "border-width:0"]],
+  // Label-left entry forms: labels size the first column and align to the
+  // control height; controls, hints and errors fill the second.
+  [
+    "field-group--inline",
+    [
+      "grid-columns:[max-content_minmax(0,1fr)]@[.field-group&]",
+      "ali:center@[.field-group&]",
+      "gap-column:4@[.field-group&]",
+      "gap-row:3@[.field-group&]",
+      "d:contents@[.field-group&_>_.field]",
+      "grid-column:1@[.field-group&_>_.field_>_.field-label]",
+      "d:inline-flex@[.field-group&_>_.field_>_.field-label]",
+      "ali:center@[.field-group&_>_.field_>_.field-label]",
+      "juc:end@[.field-group&_>_.field_>_.field-label]",
+      "text-align:end@[.field-group&_>_.field_>_.field-label]",
+      "min-h:[var(--teacss-official-control-size,calc(var(--spacing)*8))]@[.field-group&_>_.field_>_.field-label]",
+      "grid-column:2@[.field-group&_>_.field_>_:not(.field-label)]",
+      "grid-column:2@[.field-group&_>_.field-row]",
+      "grid-column:[1/-1]@[.field-group&_>_.field-legend]",
+    ],
+  ],
   ["field-legend", ["text-control", "font-weight:6x", "stack-row", "gap:2", "m-e:auto", "p-x:0", "p-b:2"]],
   ["field-row", ["stack-row", "gap:2", "content-wrap", "min-h:9", "min-h:8@sm", "text-control", "cursor:pointer@[&:has(input)]"]],
   [

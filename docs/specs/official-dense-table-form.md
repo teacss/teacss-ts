@@ -1,6 +1,6 @@
 ---
 source: v09-official-dense-table-form
-status: accepted
+status: done
 priority: P1
 target-version: 待定
 ---
@@ -9,7 +9,7 @@ target-version: 待定
 
 来源：[提案 v09](../proposals/v09-official-dense-table-form.md)，四项内容于 2026-10-09 确认。本规格把提案
 写成可验证的契约，依赖 v07、v08 已实现（`compact` 上下文、外观规则、`look-ring-inset`）。
-§3 的深色模式部分（W2b）是待决定的可选项，其余已接受。编写时基线 `2a0576a3`，根版本 0.7.2。
+§3 的深色模式部分（W2b）于 2026-10-09 由用户决定执行。编写时基线 `2a0576a3`，根版本 0.7.2。
 
 ## 1. 行随密度
 
@@ -146,4 +146,16 @@ Standard 的 `shadow:<key>` 改为引用 preflight 变量 `--shadow-<key>`（与
 
 ## 9. 完成状态与开放事项
 
-- 2026-10-09：契约已确认，未实现。W2b 待用户决定。
+- 2026-10-09：已实现（含 W2b），未发布，版本待定。`bun run verify` 通过（12,143 测试）；`bun run check:browser`
+  三引擎通过（Official 79 路由、12,783 断言；Chromium 153.0.8010.12、Firefox 155.0、WebKit 26.6）。
+  新增两轮浏览器检查：密度轮量表格四种行高与横排表单对齐；surfaces 轮在两种外观下量五个浮层的边缘对比，
+  深色 `surface-overlay` 与 `modal` ≥ 1.2、`surface-popup`、`dropdown-panel`、`popover-content` ≥ 1.07。
+- 与规格的偏差：
+  - W2b 没有走 preflight 变量 `--shadow-<key>`，而是在 Standard 的外阴影每层颜色外包一层
+    `var(--shadow-ambient, <原字面值>)`，深色模式把 `--shadow-ambient` 设为 `rgb(255 255 255 / 0.12)`
+    （比实测的 10% 多留余量），浅色不设。原因：把整条阴影挪到根变量会让 `shadow-color:` 的元素级重着色失效，
+    规格要求的"浅色计算值不变、`shadow-color:` 仍优先"只有这个写法同时满足。为此 `theme.modes.<mode>`
+    新增 `preflightBase` 字段，由主题 preflight 按模式输出。inset 与 text 阴影不变。
+  - `compact` 的表头与行同高（25），按规格的"是"实现。
+  - `field-group--inline` 的列距用 `gap-column:4`（规格写的 `gap-x` 不是 Standard 名字）。
+- 开放：`toast` 安全区值是否进 Standard 命名值；`@in-[attr]`。

@@ -12,7 +12,7 @@ describe("dense layout geometry", () => {
     const table = shortcuts.get("table") ?? [];
     expect(table).toContain("font-size:2x");
     expect(table).toContain("line-height:2x");
-    expect(table).toContain("p-y:1.5@[:where(&)_:is(th,td)]");
+    expect(table).toContain("p-y:[var(--teacss-official-row-p-block,calc(var(--spacing)*1.5))]@[:where(&)_:is(th,td)]");
     expect(table).toContain("p-x:3@[:where(&)_:is(th,td)]");
     expect(table).toContain("font-size:1x@[:where(&)_thead_th]");
   });
@@ -45,12 +45,22 @@ describe("dense layout geometry", () => {
   it("sets 24px controls with 14/20 text through the compact context", async () => {
     const { css } = await generator.generate("compact", { preflights: false, minify: true });
     expect(css).toBe(
-      ".compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);}",
+      ".compact{--teacss-official-control-size:calc(var(--spacing) * 6);--teacss-official-control-p-inline:calc(var(--spacing) * 2);--teacss-official-control-p-block:0px;--teacss-official-control-gap:calc(var(--spacing) * 1.5);--teacss-official-control-font-size:var(--font-size-2x);--teacss-official-control-line-height:var(--line-height-2x);--teacss-official-row-p-block:calc(var(--spacing) * 0.5);}",
     );
   });
 
   it("groups Official radii into controls (2x), small parts (1x) and surfaces (4x)", () => {
-    const radius = (name: string) => (shortcuts.get(name) ?? []).find((token) => /^rd:\dx$/.test(token));
+    // A component may take its radius from a composed surface.
+    const radius = (name: string): string | undefined => {
+      const tokens = shortcuts.get(name) ?? [];
+      return (
+        tokens.find((token) => /^rd:\dx$/.test(token)) ??
+        tokens
+          .filter((token) => token.startsWith("surface-"))
+          .map(radius)
+          .find(Boolean)
+      );
+    };
     for (const name of ["control-base", "field-base", "select", "tab", "pagination-link", "otp-slot", "list-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
     for (const name of ["badge", "kbd", "tree-row", "listbox-option"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:1x" });
     // Concentric: a 6px tab-list around 4px tabs inset by 2px.

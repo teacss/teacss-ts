@@ -29,7 +29,7 @@
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "shadow-outline-color:focused-900": "/* layer: utilities */\n.shadow-outline-color\\:focused-900{--T-shadow-outline-color:var(--color-focused-900);}",
   "shadow-outline-offset-color:neutral-100": "/* layer: utilities */\n.shadow-outline-offset-color\\:neutral-100{--T-shadow-outline-offset-color:var(--color-neutral-100);}",
-  "shadow:1x": "/* layer: properties */\n@property --T-shadow{syntax:\"*\";inherits:false;}\n@property --T-shadow-color{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.shadow\\:1x{--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}",
+  "shadow:1x": "/* layer: properties */\n@property --T-shadow{syntax:\"*\";inherits:false;}\n@property --T-shadow-color{syntax:\"*\";inherits:false;}\n/* layer: utilities */\n.shadow\\:1x{--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.06)));box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);}",
   "sr-only": "/* layer: shortcuts */\n.sr-only{padding:0;margin:-1px;width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap;border-width:0px;clip-path:inset(50%);}",
   "sr-visible": "/* layer: shortcuts */\n.sr-visible{padding:0;margin:0;width:auto;height:auto;overflow:visible;position:static;white-space:normal;clip-path:none;}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",

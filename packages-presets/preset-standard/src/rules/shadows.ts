@@ -24,6 +24,11 @@ const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outli
 // syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
 // but a parent's shadow/shadow-outline color no longer bleeds into descendants.
 
+// Outer shadows take the mode's ambient color before each layer's own fallback:
+// unset in light, so every layer keeps its alpha; dark sets a light tint, since a
+// black shadow on a dark surface measures under 1.09 edge contrast and reads as nothing.
+const SHADOW_AMBIENT = "--shadow-ambient";
+
 // outer shadow-outline: an optional offset gap (shadow-outline-offset) then the shadow-outline; width extends past the gap.
 const SHADOW_OUTLINE_OFFSET_SHADOW = "0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff)";
 const SHADOW_OUTLINE_PROPS: CSSValueInput[] = [
@@ -66,18 +71,19 @@ function shadowComponents(layer: string): { end: number; start: number; value: s
   return topLevelWhitespaceSpans(trimmed);
 }
 
-function wrapShadowColor(layer: string, colorVar: string): string {
+function wrapShadowColor(layer: string, colorVar: string, ambient?: string): string {
   const trimmed = layer.trim();
   const components = shadowComponents(trimmed);
   const color = components.find((component) => isShadowColorComponent(component.value));
+  const fallback = (value: string) => (ambient ? `var(${ambient}, ${value})` : value);
   if (!color && components.some((component) => /^(?:env|var)\(/i.test(component.value))) return trimmed;
-  if (!color) return `${trimmed} var(${colorVar}, currentColor)`;
-  return `${trimmed.slice(0, color.start)}var(${colorVar}, ${color.value})${trimmed.slice(color.end)}`;
+  if (!color) return `${trimmed} var(${colorVar}, ${fallback("currentColor")})`;
+  return `${trimmed.slice(0, color.start)}var(${colorVar}, ${fallback(color.value)})${trimmed.slice(color.end)}`;
 }
 
-function themedShadowValue(layers: string[] | string, colorVar: string): string {
+function themedShadowValue(layers: string[] | string, colorVar: string, ambient?: string): string {
   const values = typeof layers === "string" ? splitShadowLayers(layers) : layers;
-  return values.map((layer) => wrapShadowColor(layer, colorVar)).join(",");
+  return values.map((layer) => wrapShadowColor(layer, colorVar, ambient)).join(",");
 }
 
 function shadowDeclaration(property: string, layerVar: string | null, value: string | number): CSSObject {
@@ -143,7 +149,7 @@ function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", property:
     if (raw == null && value.includes("/")) return;
     const layers = raw == null ? getOwn(scale, value) : undefined;
     if (raw == null && !layers) return;
-    const base = raw ?? themedShadowValue(layers!, colorVar);
+    const base = raw ?? themedShadowValue(layers!, colorVar, scaleKey === "shadow" ? SHADOW_AMBIENT : undefined);
 
     return [shadowDeclaration(property, layerVar, base), ...properties];
   };

@@ -66,7 +66,7 @@ never a multiplier, so one table can be compact inside a comfortable page.
 | --- | --- | --- |
 | Panel padding / gap between panels | `p:4` / `gap:4` | 16 |
 | Page padding | `p:6` | 24 |
-| Table cell / with a compact control | `p-y:1.5 p-x:3` / `p-y:1 p-x:3` | 6·12 / 4·12 |
+| Table cell / holding a 24px control | default `p-y:1.5 p-x:3` / `p-y:1`; inside `compact` 2px / `p-y:0` | 6·12 / 4·12; compact 2·12 / 0·12 |
 | Toolbar | `p:1 gap:2` around 32px controls | 40 high |
 | Field label to control / between fields | `gap:1` / `gap:3` | 4 / 12 |
 
@@ -75,7 +75,7 @@ Numeric `5` is 20px; named `5x` is 24px. Prefer numeric steps here.
 | Size | Write | px |
 | --- | --- | --- |
 | Control: touch / default / compact | `btn`, `input`, `select`, `tab`; `compact` on a container or control | 36 / 32 / 24 |
-| Table row | Official `table`: 20 leading + 6 padding | 32 + 1px line |
+| Table row | Official `table`: 20 leading + 6 padding; `compact` 20 + 2 | 32 / 24, + 1px line |
 | Icon: in control / in badge / standalone tool | `w:4` / `w:3` / `w:5` | 16 / 12 / 20 |
 | Sidebar / filter rail | `w:1c` / `w:2c` | 256 / 320 |
 

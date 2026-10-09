@@ -129,6 +129,33 @@ const rows = [
       ),
     },
   ]),
+  specimenRow("field-group--inline", [
+    {
+      caption: "field-group--inline — label-left entry form: labels size the first column and align to the 32px control, hints and errors stay under their control; RTL mirrors the columns",
+      node: (
+        <fieldset className="field-group field-group--inline w:[28rem] max-w:100%">
+          <legend className={`field-legend ${tone.text}`}>Lease</legend>
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="inline-tenant">
+              Tenant
+            </label>
+            <input className={`input ${tone.input}`} defaultValue="Harbour Point Co." id="inline-tenant" />
+            <p className={`field-hint ${tone.muted}`}>Legal name on the contract</p>
+          </div>
+          <div className="field">
+            <label className={`field-label ${tone.text}`} htmlFor="inline-rent">
+              Monthly rent
+            </label>
+            <input className={`input table-numeric ${tone.input}`} defaultValue="48,000" id="inline-rent" inputMode="decimal" />
+          </div>
+          <label className={`field-row ${tone.text}`}>
+            <input defaultChecked type="checkbox" />
+            Auto-renew
+          </label>
+        </fieldset>
+      ),
+    },
+  ]),
   specimenRow("field-error", [
     {
       caption: "field-error — reads preceding controls in its own field; hidden messages reserve space",
@@ -303,6 +330,7 @@ const meta = preview.meta({
       "disabled",
       "invalid",
       "field-group-field-legend",
+      "field-group-inline",
       "field-error",
       "field-error-2",
       "input-shell",

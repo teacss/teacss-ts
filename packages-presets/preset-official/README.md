@@ -263,6 +263,12 @@ provide an accessible name for the field, and retain native focus. Use a div
 wrapper when addons contain buttons, not a wrapping label. Supply colors and
 validation presentation. Addon controls are not disabled by CSS; implement
 their behavior in the application. Existing inline shells are unchanged.
+
+`field-group--inline` lays a fieldset out as a label-left entry form: labels
+size the first column, align to the control height (24px inside `compact`) and
+end-align; controls, `field-hint` and `field-error` fill the second column;
+`field-row` and `field-legend` span as expected. Each `field` becomes
+`display:contents`, so backgrounds or borders written on it no longer render.
 The parent's grid condition and each affix's edge condition are independent:
 `input-shell--grid@md` composes with
 `input-affix--block-start@!sm input-affix--inline-start@sm`.
@@ -520,8 +526,15 @@ filters do not drive its collapsing or reset visibility. Checkboxes (or
 `menu-indicator` directly inside its `menu-action`; only that action's
 `aria-checked="true"` reveals the marker, not another ancestor's state.
 
-`table` sets 14/20 text, 6px block and 12px inline cell padding and 12px header
-text: a 32px row plus the row line. Cells holding a compact control use `p-y:1`.
+`table` sets 14/20 text, 12px inline cell padding and 12px header text. Cell
+block padding reads `--teacss-official-row-p-block`: 6px by default for a 32px
+row plus the row line, 2px inside `compact` for a 24px row. A 32px row holding a
+24px control uses `p-y:1` on that cell; a compact row holding one uses `p-y:0`.
+`table-sort` is a sortable header: it reserves the inline end for a 12px chevron
+at 40% opacity, and the consumer attaches the direction looks to the state it
+exposes: `table-sort table-sort--ascending@aria-[sort=ascending]
+table-sort--descending@aria-[sort=descending]`. A selected row is color
+(`bg-color:primary-200`); an editable cell takes `look-ring-inset@focus-within`.
 Table pinning follows `table > thead/tbody/tfoot > tr > cell` ownership.
 `table-row` draws borders on its direct cells; nested tables keep their own
 pinning and row separators. Base table typography still flows into content.
@@ -634,6 +647,13 @@ cannot overflow. Combine them when both behaviors are needed.
 | `surface-panel` | `rd:4x border-width:1` |
 | `surface-popup` | `rd:4x border-width:1 shadow:4x` |
 | `surface-overlay` | `border-width:1 shadow:5x` |
+
+`dropdown-panel` and `popover-content` compose `surface-popup`; `modal` and `sheet`
+compose `surface-overlay` (`modal` adds `rd:4x`); `tooltip-content` keeps its 4px
+radius and adds `shadow:4x`. Every outer shadow layer reads the mode's ambient
+color first, `var(--shadow-ambient, …)`: light leaves it unset so each layer keeps
+its own alpha, dark sets `rgb(255 255 255 / 0.12)` because a black shadow on a dark
+surface is invisible. `shadow-color:` on the element still wins.
 
 Official radii follow three classes: controls, tabs and joined groups `rd:2x`
 (4px); small parts such as badges, kbd, checkboxes, menu and tree items `rd:1x`
@@ -945,7 +965,7 @@ dropzone      dropzone dropzone--active dropzone-input dropzone-content dropzone
 empty         empty empty-header empty-media empty-title empty-description empty-content
 fab           fab
 color-input   color-input
-field         field field-label field-hint input textarea field-group field-legend field-row field-error input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
+field         field field-label field-hint input textarea field-group field-legend field-row field-error field-group--inline input-shell input-shell--grid input-affix input-affix--inline-start input-affix--inline-end input-affix--block-start input-affix--block-end floating-label textarea--autosize
 file-input    file-input
 filter        filter filter-reset filter-choice--collapsed
 footer        footer footer--center footer-title
@@ -977,7 +997,7 @@ stat          stat-group stat-group--vertical stat-group--horizontal stat stat-t
 status        status
 steps         step-group step-group--vertical step step-row step-title step-content step-marker step-connector
 swap          swap swap-on swap-off swap-indeterminate swap--active swap--rotate swap--scale
-table         table-scroll table table-row table-body table-footer table-numeric table-caption table--pin-rows table--pin-cols
+table         table-scroll table table-row table-body table-footer table-numeric table-caption table-sort table-sort--ascending table-sort--descending table--pin-rows table--pin-cols
 tabs          tab-group tab-list tab-list--vertical tab tab-content
 timeline      timeline timeline--vertical timeline-item timeline-start timeline-middle timeline-end timeline-box
 toast         toast toast-list toast-motion toast--shown

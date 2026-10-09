@@ -2,7 +2,7 @@ import type { CustomShortcut } from "../types";
 
 export const dropdownShortcuts: CustomShortcut[] = [
   ["dropdown", ["pos:relative", "d:inline-grid"]],
-  ["dropdown-panel", ["overlay-bounds", "w:max", "min-inline-size:[min(calc(var(--spacing)_*_32),max(0px,calc(100vw_-_2rem)))]", "rd:4x", "border-width:1", "p:1"]],
+  ["dropdown-panel", ["overlay-bounds", "w:max", "min-inline-size:[min(calc(var(--spacing)_*_32),max(0px,calc(100vw_-_2rem)))]", "surface-popup", "p:1"]],
   ["dropdown-panel--popover", ["d:none@[.dropdown-panel&]", "d:grid@[.dropdown-panel&:popover-open]", "pos:fixed@[.dropdown-panel&]", "i:auto@[.dropdown-panel&]", "m:0@[.dropdown-panel&]"]],
   ["dropdown-panel--floating", ["d:grid@[.dropdown-panel&]"]],
   ["dropdown-content", ["dropdown-panel", "pos:absolute", "z-index:50", "i-t:100%", "i-s:0", "m-t:1", "d:grid"]],

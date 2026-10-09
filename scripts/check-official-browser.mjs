@@ -89,6 +89,46 @@ async function checkMarkGeometry(page, fixture, result, check) {
 }
 
 // Placement side, gap and flush edge of every popover modifier in LTR and RTL.
+// A floating surface separates from the page in both appearances: the shadow
+// region 6px below it contrasts with the clean page 50px below (v09 §3).
+async function checkSurfaces(page, fixture, result, check) {
+  const route = fixture.routes.find((route) => route.includes("preflight=true") && route.includes("layers=0") && route.includes("minify=0"));
+  for (const mode of ["light", "dark"]) {
+    context = `${result.name} surfaces ${mode}`;
+    await page.setViewportSize({ width: 600, height: 1400 });
+    await page.goto(new URL(`${route}&mode=${mode}`, fixture.url).href);
+    const shot = (await page.screenshot({ fullPage: true })).toString("base64");
+    const contrast = await page.evaluate(async (shot) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${shot}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const canvasContext = canvas.getContext("2d");
+      canvasContext.drawImage(image, 0, 0);
+      const luminance = (x, y) => {
+        const [r, g, b] = canvasContext.getImageData(x, y, 1, 1).data;
+        const channel = (v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      };
+      const out = {};
+      for (const el of document.querySelectorAll("[data-surface]")) {
+        const box = el.getBoundingClientRect();
+        const x = Math.round(box.left + box.width / 2);
+        const near = luminance(x, Math.round(box.bottom + 6));
+        const far = luminance(x, Math.round(box.bottom + 50));
+        out[el.dataset.surface] = (Math.max(near, far) + 0.05) / (Math.min(near, far) + 0.05);
+      }
+      return out;
+    }, shot);
+    const floor = { "surface-popup": 1.07, "dropdown-panel": 1.07, "popover-content": 1.07, "surface-overlay": 1.2, modal: 1.2 };
+    for (const [name, value] of Object.entries(contrast)) check(`${mode} ${name}: shadow edge contrast ≥ ${floor[name]}`, value >= floor[name], contrast);
+    result.routes.push(`surfaces ${mode}`);
+  }
+  await page.setViewportSize({ width: 767, height: 900 });
+}
+
 // Controls are 36px below sm and 32px from sm, and 24px wherever `compact`
 // applies, on the control itself or on any ancestor.
 // Without preflight a native input keeps UA metrics (46px at 375 wide before and
@@ -109,6 +149,24 @@ async function checkDensity(page, fixture, result, check) {
       }
       const affix = await page.evaluate(() => getComputedStyle(document.querySelector('[data-density="input-shell-container"] .input-affix')).marginInlineStart);
       check("compact affix cancels the 8px shell padding", affix === "-8px", affix);
+      const rows = await page.evaluate(() => {
+        const height = (selector) => document.querySelector(selector).getBoundingClientRect().height;
+        return { text: height('[data-table="default"] tbody tr'), compactHead: height('[data-table="compact"] thead tr'), compactText: height('[data-table="compact"] tbody tr:first-child'), compactControl: height('[data-table="compact"] tbody tr:last-child') };
+      });
+      check("default table row is 32px plus its line", Math.abs(rows.text - 33) < 0.5, rows);
+      for (const [name, value] of Object.entries(rows)) if (name !== "text") check(`compact table ${name} is 24px plus its line`, Math.abs(value - 25) < 0.5, rows);
+      const form = await page.evaluate(() => {
+        const labels = [...document.querySelectorAll('[data-form="inline"] .field-label')].map((el) => el.getBoundingClientRect());
+        const inputs = [...document.querySelectorAll('[data-form="inline"] .input')].map((el) => el.getBoundingClientRect());
+        return { labelEdges: labels.map((r) => r.right), inputEdges: inputs.map((r) => r.left), rows: labels.map((r, i) => Math.abs(r.top + r.height / 2 - (inputs[i].top + inputs[i].height / 2))) };
+      });
+      check("inline form labels share one edge", new Set(form.labelEdges.map((v) => Math.round(v))).size === 1, form);
+      check("inline form controls share one edge", new Set(form.inputEdges.map((v) => Math.round(v))).size === 1, form);
+      check(
+        "inline form labels centre on their controls",
+        form.rows.every((d) => d < 1),
+        form,
+      );
       result.routes.push(`density ${width} ${route}`);
     }
   }
@@ -347,6 +405,7 @@ try {
   const backgroundPatterns = await fixture("background-pattern");
   const geometry = await fixture("geometry");
   const density = await fixture("density");
+  const surfaces = await fixture("surfaces");
   for (const engine of [chromium, firefox, webkit]) {
     context = `${engine.name()} launch`;
     const browser = await engine.launch({ headless: true });
@@ -639,6 +698,7 @@ try {
       await checkBackgroundPatterns(browser, page, backgroundPatterns, result, check);
       await checkMarkGeometry(page, geometry, result, check);
       await checkDensity(page, density, result, check);
+      await checkSurfaces(page, surfaces, result, check);
       await checkPopoverPlacement(page, popover, result, check);
       check("no fixture page errors", errors.length === 0, errors);
       console.log(`${result.name} ${result.version}: ${result.routes.length} routes, ${result.assertions} assertions passed; forced colors: ${result.forcedColors}`);

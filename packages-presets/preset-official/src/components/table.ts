@@ -13,7 +13,8 @@ export const tableShortcuts: CustomShortcut[] = [
       "border-spacing:0",
       "text-align:start",
       "vertical-align:middle@[:where(&)_:is(th,td)]",
-      "p-y:1.5@[:where(&)_:is(th,td)]",
+      // Row density: 6px by default, 2px inside `compact` (24px rows plus the line).
+      "p-y:[var(--teacss-official-row-p-block,calc(var(--spacing)*1.5))]@[:where(&)_:is(th,td)]",
       "p-x:3@[:where(&)_:is(th,td)]",
       "text-align:start@[:where(&)_:is(th,td)]",
       "white-space:nowrap@[:where(&)_th]",
@@ -26,6 +27,11 @@ export const tableShortcuts: CustomShortcut[] = [
   ["table-body", ["border-n-width:0@[:where(&)>tr:last-child>:is(th,td)]"]],
   ["table-footer", ["border-u-width:1@[:where(&)>tr:first-child>:is(th,td)]", "border-n-width:0@[:where(&)>tr:last-child>:is(th,td)]"]],
   ["table-numeric", ["white-space:nowrap", "text-align:end"]],
+  // A sortable header reserves room for a 12px chevron at the inline end; the
+  // consumer attaches the direction looks to aria-sort.
+  ["table-sort", ["pos:relative", "p-e:7", "cursor:pointer", "user-select:none", "chevron-down", "pos:absolute@::after", "i-e:3@::after", "i-t:50%@::after", "translate-y:-50%@::after", "opacity:40@::after"]],
+  ["table-sort--ascending", ["opacity:100@::after", "rotate:225@::after"]],
+  ["table-sort--descending", ["opacity:100@::after", "rotate:45@::after"]],
   ["table-caption", ["caption-side:bottom", "m-u:3", "text-align:start", "font-size:1x", "line-height:2x"]],
   ["table--pin-rows", ["pos:sticky@[:where(&)_>_thead]", "i-t:0@[:where(&)_>_thead]", "z-index:1@[:where(&)_>_thead]", "pos:sticky@[:where(&)_>_tfoot]", "i-b:0@[:where(&)_>_tfoot]", "z-index:1@[:where(&)_>_tfoot]"]],
   [

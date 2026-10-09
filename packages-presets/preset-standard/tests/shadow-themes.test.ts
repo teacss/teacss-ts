@@ -18,7 +18,7 @@ describe("global shadow templates", () => {
   it("uses global templates regardless of role selection", async () => {
     const tester = await themeTester();
     const css = (await tester.rule(["shadow:card", "inset-shadow:card", "text-shadow:card"]))!;
-    expect(css).toContain("0 0 2px var(--T-shadow-color, red)");
+    expect(css).toContain("0 0 2px var(--T-shadow-color, var(--shadow-ambient, red))");
     expect(css).toContain("inset 0 0 3px var(--T-inset-shadow-color, red)");
     expect(css).toContain("0 0 4px var(--T-text-shadow-color, red)");
     expect(css).not.toContain("@scope ");
@@ -39,7 +39,7 @@ describe("global shadow templates", () => {
     const tester = await themeTester({ preflight: false, variablePrefix: "app-" });
     const css = (await tester.rule("shadow:variable@dark@[:where(&)]@::before"))!;
     expect(css).toContain('):is(:root:where(html[data-css-appearance="dark"]),:where(html[data-css-appearance="dark"]) *)::before{');
-    expect(css).toContain("0 0 2px var(--app-shadow-color, rgb(var(--color-shadow)))");
+    expect(css).toContain("0 0 2px var(--app-shadow-color, var(--shadow-ambient, rgb(var(--color-shadow))))");
     expect(css.match(/:root:where/g)).toHaveLength(1);
     expect(css).not.toContain("@scope");
     expect(css).not.toContain("context-");
@@ -55,21 +55,21 @@ describe("global shadow templates", () => {
     expect(first).not.toContain("--color-unused:");
     expect(first).not.toContain("--shadow-card:");
     expect(first).not.toContain("0 0 30px");
-    expect(first).toContain("0 0 2px var(--T-shadow-color, rgb(var(--color-shadow)))");
+    expect(first).toContain("0 0 2px var(--T-shadow-color, var(--shadow-ambient, rgb(var(--color-shadow))))");
   });
 
   it("recognizes color functions whose variables expand to multiple channels", async () => {
     const tester = await createTester({ config: { presets: [presetStandard()], theme: { shadow: { channels: ["0 0 2px rgb(var(--channels))", "0 0 3px color(srgb var(--channels))"] } } }, generate: { minify: true } });
     const css = (await tester.rule("shadow:channels"))!;
-    expect(css).toContain("0 0 2px var(--T-shadow-color, rgb(var(--channels))),0 0 3px var(--T-shadow-color, color(srgb var(--channels)))");
+    expect(css).toContain("0 0 2px var(--T-shadow-color, var(--shadow-ambient, rgb(var(--channels)))),0 0 3px var(--T-shadow-color, var(--shadow-ambient, color(srgb var(--channels))))");
   });
 
   it("rebuilds after global shadow mutations", async () => {
     const tester = await themeTester();
     await tester.generator.setConfig(tester.generator.userConfig);
     const live = tester.generator.config.theme as Theme;
-    expect(await tester.rule("shadow:card")).toContain("0 0 2px var(--T-shadow-color, red)");
+    expect(await tester.rule("shadow:card")).toContain("0 0 2px var(--T-shadow-color, var(--shadow-ambient, red))");
     live.shadow!.card = ["0 0 20px blue", "0 0 30px green"];
-    expect(await tester.rule("shadow:card")).toContain("0 0 20px var(--T-shadow-color, blue),0 0 30px var(--T-shadow-color, green)");
+    expect(await tester.rule("shadow:card")).toContain("0 0 20px var(--T-shadow-color, var(--shadow-ambient, blue)),0 0 30px var(--T-shadow-color, var(--shadow-ambient, green))");
   });
 });

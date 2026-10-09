@@ -71,6 +71,18 @@ const changed = new Set<string>([
   "pagination-link",
   "select",
   "tab",
+  // v09 §1: table cells read the row density property; compact sets it.
+  "table",
+  "compact",
+  // v09 §2: floating surfaces compose their elevation (modal and sheet are listed above).
+  "dropdown-panel",
+  "dropdown-content",
+  "popover-content",
+  "tooltip-content",
+  // v09 §3: Standard wraps every outer shadow layer in the mode's ambient color.
+  "skeleton",
+  "surface-popup",
+  "surface-overlay",
 ]);
 const added: string[] = [
   // v08 §2.1
@@ -103,6 +115,11 @@ const added: string[] = [
   "toast--shown",
   // v08 §5
   "compact",
+  // v09 §4, §5
+  "field-group--inline",
+  "table-sort",
+  "table-sort--ascending",
+  "table-sort--descending",
 ];
 
 const generatorPromise = createGenerator({ presets: [presetStandard(), presetOfficial()] } as never);

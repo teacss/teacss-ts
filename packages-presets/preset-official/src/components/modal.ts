@@ -1,7 +1,7 @@
 import type { CustomShortcut } from "../types";
 
 export const modalShortcuts: CustomShortcut[] = [
-  ["modal", ["d:grid", "d:none@[dialog&:not([open])]", "grid-columns:[minmax(0,1fr)]", "overflow-wrap:anywhere", "fill-fixed", "m:auto", "w:[calc(100%_-_2rem)]", "max-w:3c", "max-h:[calc(100dvh_-_2rem)]", "gap:8", "overflow-y:auto", "overscroll-behavior:contain", "surface-card", "p:4", "p:8@sm"]],
+  ["modal", ["d:grid", "d:none@[dialog&:not([open])]", "grid-columns:[minmax(0,1fr)]", "overflow-wrap:anywhere", "fill-fixed", "m:auto", "w:[calc(100%_-_2rem)]", "max-w:3c", "max-h:[calc(100dvh_-_2rem)]", "gap:8", "overflow-y:auto", "overscroll-behavior:contain", "surface-overlay", "rd:4x", "p:4", "p:8@sm"]],
   ["modal-header", ["d:grid", "gap:2", "text-align:start"]],
   ["modal-title", ["heading-inherit", "m:0", "font-size:5x", "line-height:5x", "font-size:4x@sm", "line-height:4x@sm", "font-weight:6x"]],
   ["modal-body", ["stack-column", "gap:3", "min-inline-size:0"]],

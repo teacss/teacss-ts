@@ -5,11 +5,12 @@ import { presetStandard } from "../index";
 
 const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-shadow-outline-shadow, 0 0 #0000), var(--T-shadow-outline-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 const OFFSET = "0 0 0 var(--T-shadow-outline-offset-width, 0px) var(--T-shadow-outline-offset-color, #fff)";
-const SHADOW_NONE = "0 0 var(--T-shadow-color, rgb(0 0 0 / 0))";
-const SHADOW_PX = "0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06))";
-const SHADOW_1X = "0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06))";
-const SHADOW_2X = "0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04))";
-const SHADOW_6X = "0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28))";
+const SHADOW_NONE = "0 0 var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0)))";
+const SHADOW_PX = "0 0 0 1px var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.06)))";
+const SHADOW_1X = "0 1.5px 2px 0 var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.06)))";
+const SHADOW_2X =
+  "0 0 0 0.5px var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.04))),0 1px 1px 0 var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.06))),0 2px 1px -1px var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.04))),0 1px 3px 0 var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.04)))";
+const SHADOW_6X = "0 12px 60px var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.12))),0 16px 64px var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.06))),0 16px 36px -20px var(--T-shadow-color, var(--shadow-ambient, rgb(0 0 0 / 0.28)))";
 const INSET_NONE = "inset 0 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0))";
 const INSET_PX = "inset 0 0 0 1px var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
 const INSET_1X = "inset 0 1.5px 2px 0 var(--T-inset-shadow-color, rgb(0 0 0 / 0.06))";
@@ -20,7 +21,7 @@ const TEXT_1X = "0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.15))";
 const TEXT_2X = "0 1px 1px var(--T-text-shadow-color, rgb(0 0 0 / 0.2))";
 const TEXT_5X = "0 1px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 3px 2px var(--T-text-shadow-color, rgb(0 0 0 / 0.1)),0 4px 8px var(--T-text-shadow-color, rgb(0 0 0 / 0.1))";
 
-describe("shadow: (outer-shadow value prefix) — themed key resolves locally so shadow-color can recolor it", () => {
+describe("shadow: (outer-shadow value prefix) — themed key resolves locally so shadow-color can recolor it, behind the mode's ambient color", () => {
   assertRule("shadow:none", `.shadow\\:none{--T-shadow:${SHADOW_NONE};${BOX}}`);
   assertRule("shadow:px", `.shadow\\:px{--T-shadow:${SHADOW_PX};${BOX}}`);
   assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:${SHADOW_1X};${BOX}}`);
@@ -63,14 +64,14 @@ describe("shadow: (outer-shadow value prefix) — themed key resolves locally so
     const trailingInset = await generator.generate("shadow:trailingInset", { minify: true, preflights: false });
     const variableLength = await generator.generate("shadow:variableLength", { minify: true, preflights: false });
 
-    expect(colorless.getLayer("utilities")).toEqual(`.shadow\\:colorless{--T-shadow:0 1px 2px var(--T-shadow-color, currentColor);${BOX}}`);
-    expect(colorHdr.getLayer("utilities")).toEqual(`.shadow\\:colorHdr{--T-shadow:0 1px 2px var(--T-shadow-color, color-hdr(color(rec2100-linear 0.9 1 0.8) 0, color(rec2100-linear 1.8 2 1.5) 2));${BOX}}`);
-    expect(colorLayers.getLayer("utilities")).toEqual(`.shadow\\:colorLayers{--T-shadow:0 1px 2px var(--T-shadow-color, color-layers(multiply, red, blue));${BOX}}`);
-    expect(hdr.getLayer("utilities")).toEqual(`.shadow\\:hdr{--T-shadow:0 1px 2px var(--T-shadow-color, ictcp(50% 0 0));${BOX}}`);
-    expect(leading.getLayer("utilities")).toEqual(`.shadow\\:leading{--T-shadow:var(--T-shadow-color, red) 0 1px 2px;${BOX}}`);
-    expect(nested.getLayer("utilities")).toEqual(`.shadow\\:nested{--T-shadow:0 1px 2px var(--T-shadow-color, color-mix(in oklab, rgb(0 0 0 / 50%) 40%, transparent));${BOX}}`);
-    expect(trailingInset.getLayer("utilities")).toEqual(`.shadow\\:trailingInset{--T-shadow:0 1px 2px var(--T-shadow-color, red) inset;${BOX}}`);
-    expect(variableLength.getLayer("utilities")).toEqual(`.shadow\\:variableLength{--T-shadow:var(--shadow-x) 0 2px var(--T-shadow-color, red);${BOX}}`);
+    expect(colorless.getLayer("utilities")).toEqual(`.shadow\\:colorless{--T-shadow:0 1px 2px var(--T-shadow-color, var(--shadow-ambient, currentColor));${BOX}}`);
+    expect(colorHdr.getLayer("utilities")).toEqual(`.shadow\\:colorHdr{--T-shadow:0 1px 2px var(--T-shadow-color, var(--shadow-ambient, color-hdr(color(rec2100-linear 0.9 1 0.8) 0, color(rec2100-linear 1.8 2 1.5) 2)));${BOX}}`);
+    expect(colorLayers.getLayer("utilities")).toEqual(`.shadow\\:colorLayers{--T-shadow:0 1px 2px var(--T-shadow-color, var(--shadow-ambient, color-layers(multiply, red, blue)));${BOX}}`);
+    expect(hdr.getLayer("utilities")).toEqual(`.shadow\\:hdr{--T-shadow:0 1px 2px var(--T-shadow-color, var(--shadow-ambient, ictcp(50% 0 0)));${BOX}}`);
+    expect(leading.getLayer("utilities")).toEqual(`.shadow\\:leading{--T-shadow:var(--T-shadow-color, var(--shadow-ambient, red)) 0 1px 2px;${BOX}}`);
+    expect(nested.getLayer("utilities")).toEqual(`.shadow\\:nested{--T-shadow:0 1px 2px var(--T-shadow-color, var(--shadow-ambient, color-mix(in oklab, rgb(0 0 0 / 50%) 40%, transparent)));${BOX}}`);
+    expect(trailingInset.getLayer("utilities")).toEqual(`.shadow\\:trailingInset{--T-shadow:0 1px 2px var(--T-shadow-color, var(--shadow-ambient, red)) inset;${BOX}}`);
+    expect(variableLength.getLayer("utilities")).toEqual(`.shadow\\:variableLength{--T-shadow:var(--shadow-x) 0 2px var(--T-shadow-color, var(--shadow-ambient, red));${BOX}}`);
   });
 
   it("rejects CSS-wide slot values even when custom theme keys collide", async () => {

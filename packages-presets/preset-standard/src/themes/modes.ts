@@ -15,6 +15,9 @@ import type { Theme } from "../types";
  */
 export const modes = {
   dark: {
+    // Outer shadows: a black shadow on a dark surface is invisible, so dark mode
+    // tints every layer light (measured 1.21 edge contrast at 10%; 12% for margin).
+    preflightBase: { "--shadow-ambient": "rgb(255 255 255 / 0.12)" },
     colors: {
       ink: {
         "000": "oklch(0.178 0 0)",

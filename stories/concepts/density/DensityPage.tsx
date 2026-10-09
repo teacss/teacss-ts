@@ -19,7 +19,7 @@ const STANDARD_BUTTON = `${BUTTON} bg-color:primary-900 bg-color:primary-950@hov
 const DANGER_BUTTON = `${BUTTON} bg-color:failure-900 bg-color:failure-950@hover text-color:neutral-100 border-color:transparent`;
 const DISABLED_BUTTON = `${BUTTON} bg-color:neutral-200 text-color:neutral-900 border-color:transparent`;
 const LINK = `text-color:primary-900 decoration-line:underline@hover ${FOCUS}`;
-// Official table: 14/20 text, 6px block and 12px inline cell padding, a 32px row plus its 1px line.
+// Official table: 14/20 text, 12px inline cell padding; 6px block padding for a 32px row, 2px inside `compact` for 24px, plus the 1px line.
 const TABLE = "table border-color:neutral-500@[:where(&)_:is(th,td)]";
 const ROW = "table-row bg-color:neutral-300@hover";
 const SOFT = {
@@ -43,7 +43,7 @@ type State = keyof typeof SOFT;
 const rows: { asset: string; city: string; area: string; yield: string; state: State; label: string; row: string; note: string; lang?: string; action?: boolean }[] = [
   { asset: "Harbour Point", city: "Shenzhen", area: "18,400", yield: "5.2%", state: "success", label: "Leased", row: ROW, note: "default" },
   { asset: "North Gate Park", city: "Suzhou", area: "9,850", yield: "4.1%", state: "warning", label: "Renewal due", row: `${ROW} bg-color:neutral-150`, note: "striped" },
-  { asset: "Riverside Tower", city: "Hangzhou", area: "26,300", yield: "6.0%", state: "general", label: "Under review", row: "table-row bg-color:primary-200 bg-color:primary-300@hover p-y:1@[:where(&)>td]", note: "selected", action: true },
+  { asset: "Riverside Tower", city: "Hangzhou", area: "26,300", yield: "6.0%", state: "general", label: "Under review", row: "table-row bg-color:primary-200 bg-color:primary-300@hover p-y:0@[:where(&)>td]", note: "selected", action: true },
   { asset: "East Logistics", city: "Ningbo", area: "41,700", yield: "3.4%", state: "failure", label: "Vacant", row: `${ROW} bg-color:neutral-150`, note: "striped" },
   { asset: "滨江中心", city: "杭州", area: "32,600", yield: "5.8%", state: "success", label: "已出租", row: ROW, note: "default", lang: "zh-CN" },
 ];
@@ -160,7 +160,7 @@ export function DensityPage() {
             </table>
           </div>
           <p className="m:0 text-caption text-color:neutral-800">
-            Rows are 32px: 20px leading and 6px padding. The table is compact, so the selected row's button is 24px with 4px padding, still 32px. Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The last row is Chinese at the same height.
+            The table is compact: rows are 24px, 20px leading and 2px padding, and the selected row's 24px button sits in a cell with no block padding, still 24px. Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The last row is Chinese at the same height.
           </p>
           <div className={OVERLAY} data-density-layer="overlay" role="note" aria-label="Overlay layer example">
             <strong className="font-weight:6x">Riverside Tower</strong>

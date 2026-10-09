@@ -13,6 +13,8 @@ export const componentLooks = [
   "dropzone--active",
   "filter-choice--collapsed",
   "radio--checked",
+  "table-sort--ascending",
+  "table-sort--descending",
   "toast--shown",
   "toggle--checked",
   "tree-chevron--open",

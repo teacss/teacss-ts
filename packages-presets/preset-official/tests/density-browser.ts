@@ -20,7 +20,13 @@ const specimens = Object.entries(controls).flatMap(([name, html]) => {
     { id: `${name}-container`, compact: true, markup: `<div class="compact">${html}</div>` },
   ];
 });
-const markup = specimens.map(({ id, markup }) => `<section data-density="${id}">${markup}</section>`).join("\n");
+// Table rows: 33px by default and 25px inside `compact`, both including the 1px
+// line; a compact cell holding a 24px control writes p-y:0.
+const tables = `
+<table data-table="default" class="table"><tbody><tr class="table-row"><td>Harbour Point</td><td>Leased</td></tr><tr class="table-row"><td>North Gate</td><td>Vacant</td></tr></tbody></table>
+<table data-table="compact" class="table compact"><thead><tr class="table-row"><th>Asset</th><th>State</th></tr></thead><tbody><tr class="table-row"><td>Harbour Point</td><td>Leased</td></tr><tr class="table-row"><td>North Gate</td><td class="p-y:0"><button class="btn" type="button">Edit</button></td></tr></tbody></table>
+<fieldset data-form="inline" class="field-group field-group--inline w:[24rem]"><div class="field"><label class="field-label" for="d-a">Tenant</label><input id="d-a" class="input"><p class="field-hint">Legal name</p></div><div class="field"><label class="field-label" for="d-b">Monthly rent</label><input id="d-b" class="input"></div></fieldset>`;
+const markup = `${specimens.map(({ id, markup }) => `<section data-density="${id}">${markup}</section>`).join("\n")}\n${tables}`;
 
 const pages = await browserStyles(markup);
 const server = Bun.serve({

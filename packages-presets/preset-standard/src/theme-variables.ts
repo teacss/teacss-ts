@@ -94,6 +94,8 @@ export function themeVariables(theme: Theme, options: PresetStandardOptions = {}
         normalize({
           ...paletteToEntries(getOwn(definition, "colors") ?? {}),
           ...semanticColorsToEntries(getOwn(definition, "semanticColors") ?? {}),
+          // Mode-level non-color tokens, such as the dark ambient shadow color.
+          ...(getOwn(definition, "preflightBase") ?? {}),
         }),
       ] as const;
     }),
