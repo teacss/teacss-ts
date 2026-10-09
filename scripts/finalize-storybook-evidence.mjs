@@ -3,70 +3,119 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
+const since = Date.parse(process.argv[2]);
+const nativeZoomPath = process.argv[3];
+assert.ok(Number.isFinite(since) && nativeZoomPath, "Usage: finalize-storybook-evidence.mjs <run-start-ISO> <native-zoom-receipt.json>");
+const sourceHash = storybookSourceHash();
 const baseline = read(".storybook/navigation-baseline.json");
-const records = {};
-for (const port of ["3110", "3111"]) {
-  const full = read(`.cache/browser-checks/storybook-${port}.json`);
-  assert.deepEqual(full.failures, []);
-  assert.equal(full.engines.length, 3);
-  for (const engine of full.engines) {
-    assert.deepEqual(engine.pages.map((x) => x.id).sort(), baseline.entries.map((x) => x[0]).sort());
-    assert.ok(engine.checks.length >= 7);
-  }
-  records[port] = full.engines.map(({ engine, version, pages, checks }) => ({ engine, version, pages: pages.length, scenes: pages.reduce((n, row) => n + row.scenes.length, 0), sharedChecks: checks }));
-  records[`reruns-${port}`] = full.reruns ?? [];
-  const nav = read(`.cache/browser-checks/navigation-${port}.json`);
-  assert.equal(nav.length, 3);
-  assert.ok(nav.every((row) => row.status === "passed"));
-  records[`navigation-${port}`] = nav;
-  records[`shared-deep-${port}`] = full.engines.map(({ engine, version, checks }) => ({ engine, version, checks }));
-  const polish = read(`.cache/browser-checks/polish-${port}.json`);
-  assert.equal(polish.engines.length, 3);
-  assert.ok(polish.engines.every((engine) => engine.status === "passed"));
-  records[`polish-${port}`] = polish;
+const manifest = read(".storybook/coverage.generated.json");
+const previous = read(".storybook/acceptance.json");
+const expectedEngines = ["chromium", "firefox", "webkit"];
+const expectedChecks = [
+  "padding real effect, code, reset and reference application",
+  "generated Inset moves within its copied positioning context",
+  "workbench container boundary keeps one control tree in reading order",
+  "default code teaser exposes five full lines and part of the sixth",
+  "invalid URL args and logical spacing context",
+  "narrow viewport has no page overflow",
+  "manager native Controls and dynamic Code",
+  "sharing restores args, boolean types and registered globals",
+  "persistent reference selection and keyboard return",
+  "icon current rule and rejected clipboard feedback",
+];
+const sorted = (values) => [...values].sort();
+function current(receipt, port) {
+  assert.equal(receipt.sourceHash, sourceHash, "Receipt source differs from current source");
+  const time = Date.parse(receipt.time);
+  assert.ok(time >= since && time <= Date.now(), "Receipt is outside this acceptance run");
+  if (port) assert.equal(new URL(receipt.url).origin, `http://localhost:${port}`, "Receipt environment differs");
 }
-for (const label of ["dev", "static"]) {
-  const contextual = read(`.cache/browser-checks/contextual-${label}.json`);
-  assert.equal(contextual.passed, true);
-  const sections = read(`.cache/browser-checks/sections-${label}.json`);
-  assert.equal(sections.passed, true);
-  records[`contextual-${label}`] = contextual;
-  records[`sections-${label}`] = sections;
+function engines(rows, key = "engine") {
+  assert.deepEqual(sorted(rows.map((row) => row[key])), expectedEngines);
+}
+const records = {};
+for (const [port, label] of [
+  ["3110", "dev"],
+  ["3111", "static"],
+]) {
+  const full = read(`.cache/browser-checks/storybook-${port}.json`);
+  current(full, port);
+  assert.deepEqual(full.failures, []);
+  engines(full.engines);
+  assert.equal(full.navigation, 544);
+  for (const engine of full.engines) {
+    assert.deepEqual(sorted(engine.pages.map((row) => row.id)), sorted(baseline.entries.map((row) => row[0])));
+    for (const page of engine.pages) {
+      assert.equal(page.status, "verified");
+      assert.deepEqual(sorted(page.scenes), sorted(manifest.pages.find((row) => row.id === page.id).scenes.map((scene) => scene.key)));
+    }
+    assert.deepEqual(sorted(engine.checks.map((check) => check.name)), sorted(expectedChecks));
+    assert.ok(engine.checks.every((check) => check.status === "passed"));
+  }
+  records[port] = full.engines.map(({ engine, version, pages, checks }) => ({ engine, version, pages: pages.length, scenes: pages.reduce((count, row) => count + row.scenes.length, 0), sharedChecks: checks }));
+  const navigation = read(`.cache/browser-checks/navigation-${port}.json`);
+  engines(navigation);
+  for (const row of navigation) {
+    current(row, port);
+    assert.equal(row.status, "passed");
+  }
+  records[`navigation-${port}`] = navigation;
+  const polish = read(`.cache/browser-checks/polish-${port}.json`);
+  current(polish, port);
+  engines(polish.engines);
+  for (const row of polish.engines) {
+    assert.equal(row.status, "passed");
+    const counts = Object.fromEntries(["inset", "code-reading-focus", "report-keyboard", "annotation", "token", "declarations-focus", "forced-colors", "icon-controls"].map((kind) => [kind, row.dense.filter((check) => check.kind === kind).length]));
+    assert.deepEqual(counts, { inset: 12, "code-reading-focus": 6, "report-keyboard": 2, annotation: 8, token: 4, "declarations-focus": 4, "forced-colors": 1, "icon-controls": 4 });
+  }
+  records[`polish-${port}`] = polish;
+  for (const name of ["contextual", "sections"]) {
+    const receipt = read(`.cache/browser-checks/${name}-${label}.json`);
+    current(receipt, port);
+    engines(receipt.engines, name === "sections" ? "name" : "engine");
+    assert.equal(receipt.passed, true);
+    assert.deepEqual(receipt.failures, []);
+    for (const engine of receipt.engines) {
+      assert.ok(engine.checks.length > 0);
+      if (name === "contextual") {
+        assert.equal(engine.checks.length, 8);
+        assert.ok(engine.checks.every((check) => check.status === "passed"));
+      }
+    }
+    records[`${name}-${label}`] = receipt;
+  }
 }
 const consumers = read(".cache/browser-checks/spacing-consumers.json");
 assert.equal(consumers.length, 6);
-assert.ok(consumers.every((row) => row.status === "passed"));
+for (const fixture of ["padding", "margin"]) engines(consumers.filter((row) => row.fixture === fixture));
+for (const row of consumers) {
+  current(row);
+  assert.equal(row.status, "passed");
+}
+const manualZoom = read(nativeZoomPath);
+current(manualZoom, "3111");
+assert.equal(manualZoom.passed, true);
+assert.equal(manualZoom.zoom, "native 200%");
+assert.ok(manualZoom.method && manualZoom.pages.length && manualZoom.checks.length);
 const output = {
   baseline: baseline.commit,
   time: new Date().toISOString(),
-  sourceHash: storybookSourceHash(),
+  runStarted: new Date(since).toISOString(),
+  sourceHash,
   passed: true,
   pages: baseline.entries.map((row) => row[0]),
   records,
   spacingConsumers: consumers,
-  performance: read(".cache/browser-checks/performance.json"),
-  startup: {
-    method: "Single local dev startup; same Storybook 10.6.1 dependency installation, separate caches. Log reports manager / preview readiness, not first page usability.",
-    before: { managerMs: 523, previewMs: 343 },
-    after: { managerMs: 421, previewMs: 188 },
-  },
-  manualZoom: {
-    scope: "Initial implementation, recorded before the later Try it polish",
-    browser: "Google Chrome",
-    zoom: "native 200%",
-    method: "macOS Chrome Cmd+0 then five Cmd+= presses; AX toolbar confirmed Zoom: 200%; Storybook preview zoom remained 100%. Restored browser Zoom: 100% and closed the test tab.",
-    pages: ["standard-spacing--padding", "official-components--btn", "icons-lucide--lucide"],
-    checks: ["readable wrapping", "padding 8 measured 32px", "disabled scene and consumer code", "icon search and selection", "no manager horizontal overflow"],
-    passed: true,
-  },
-  manualPolishZoom: {
-    browser: "Google Chrome",
-    zoom: "native 200%",
-    page: "standard-spacing--padding",
-    method: "macOS Chrome Cmd+0 then five Cmd+= presses; AX confirmed Zoom: 200%. Workbench clientWidth / scrollWidth both 498px. Restored Zoom: 100%, confirmed in AX, then closed only the temporary test tab.",
-    checks: ["readable header and parameter labels", "controls retain their own layout", "workbench has no horizontal overflow"],
-    passed: true,
+  manualZoom,
+  historicalEvidence: previous.historicalEvidence ?? {
+    scope: "Preserved earlier implementation evidence; not rerun or used to accept the current source. No current speedup claim.",
+    sourceHash: previous.sourceHash,
+    time: previous.time,
+    performance: previous.performance,
+    startup: previous.startup,
+    manualZoom: previous.manualZoom,
+    manualPolishZoom: previous.manualPolishZoom,
   },
 };
-writeFileSync(".storybook/acceptance.json", JSON.stringify(output, null, 2) + "\n");
-console.log(`Acceptance: ${output.pages.length} leaves, source ${output.sourceHash}.`);
+writeFileSync(".storybook/acceptance.json", `${JSON.stringify(output, null, 2)}\n`);
+console.log(`Acceptance: ${output.pages.length} leaves, source ${sourceHash}.`);

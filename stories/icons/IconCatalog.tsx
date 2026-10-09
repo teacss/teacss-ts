@@ -8,19 +8,26 @@ import { loadIconRule } from "./rules.generated/loader.generated";
 
 export { collectionEntries } from "./iconEntries";
 
-const cellClassName =
-  "d:grid pli:center min-h:[56px] p:3x rd:2x border-width:1 border-style:solid text-color:neutral-950 cursor:pointer appearance:none border-color:neutral-600@hover bg-color:neutral-200@hover outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
+const cellClassName = "d:grid pli:center min-h:[56px] p:3x rd:2x border-width:1 border-style:solid text-color:neutral-950 cursor:pointer appearance:none border-color:neutral-700@hover outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const searchClassName =
-  "w:100% min-w:0 min-h:[42px] p-block:2x p-inline:3x rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-size:[14px] outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
+  "w:100% min-w:0 min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-family:sans font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
 const controlClassName =
-  "min-h:[42px] p-inline:3x rd:2x border-width:1 border-style:solid border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 font-size:[13px] cursor:pointer bg-color:neutral-200@hover opacity:50@disabled cursor:default@disabled outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2";
-const summaryClassName = "m:0 font-size:[13px] line-height:[1.5] text-color:neutral-900";
+  "min-h:9 min-h:8@sm p-block:1 p-inline:3 rd:2x border-width:1 border-style:solid border-color:neutral-600 border-color:neutral-700@hover bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-family:sans font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-width:2@focus-visible outline-style:solid@focus-visible outline-color:focused-900@focus-visible outline-offset:2 opacity:50@disabled cursor:default@disabled bg-color:primary-200@aria-pressed bg-color:primary-300@aria-pressed@hover";
+const summaryClassName = "m:0 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900";
 
 function IconCell({ entry, token, size, selected, onSelect }: { entry: IconEntry; token: string; size: { width: number; height: number }; selected: boolean; onSelect: () => void }) {
   const hint = entry.aliasOf ? `${token} — alias of ${entry.aliasOf}` : token;
   return (
     <li className="d:contents">
-      <button type="button" onClick={onSelect} title={hint} aria-label={hint} aria-pressed={selected} data-icon-cell={entry.name} className={`${cellClassName} ${selected ? "border-color:primary-900 bg-color:primary-150" : "border-color:neutral-300 bg-color:neutral-100"}`}>
+      <button
+        type="button"
+        onClick={onSelect}
+        title={hint}
+        aria-label={hint}
+        aria-pressed={selected}
+        data-icon-cell={entry.name}
+        className={`${cellClassName} ${selected ? "border-color:neutral-600 bg-color:primary-200 bg-color:primary-300@hover" : "border-color:neutral-600 bg-color:neutral-200 bg-color:neutral-300@hover"}`}
+      >
         <svg
           aria-hidden="true"
           focusable="false"
@@ -31,7 +38,7 @@ function IconCell({ entry, token, size, selected, onSelect }: { entry: IconEntry
           dangerouslySetInnerHTML={{ __html: entry.body }}
         />
         {selected ? (
-          <span className="font-size:[11px] font-weight:7x" aria-hidden="true">
+          <span className="font-size:1x line-height:2x font-weight:6x" aria-hidden="true">
             ✓
           </span>
         ) : null}
@@ -63,7 +70,7 @@ function IconDetails({ collection, entry }: { collection: string; entry: IconEnt
     };
   }, [collection, entry.name, attempt]);
   return (
-    <section id="selected-icon" tabIndex={-1} aria-label="Selected icon" className="d:grid gap:3 min-w:0 p:4 border-width:1 border-color:neutral-400 rd:3x">
+    <section id="selected-icon" tabIndex={-1} aria-label="Selected icon" className="d:grid gap:3 min-w:0 p:4 bg-color:neutral-100 rd:4x">
       <div className="d:flex flex-wrap:wrap ali:center gap:4">
         <div className="d:grid pli:center min-w:[80px] min-h:[80px] bg-color:neutral-150 rd:2x" aria-busy={!rule && !failed}>
           {rule ? (
@@ -76,7 +83,7 @@ function IconDetails({ collection, entry }: { collection: string; entry: IconEnt
           )}
         </div>
         <div className="d:grid gap:1 min-w:0 flex:1">
-          <h2 className="m:0 font-size:[18px] font-weight:7x overflow-wrap:anywhere">{entry.name}</h2>
+          <h2 className="m:0 font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x overflow-wrap:anywhere">{entry.name}</h2>
           <code className="font-family:mono font-size:[14px] overflow-wrap:anywhere user-select:text" data-icon-class="">
             {token}
           </code>
@@ -142,9 +149,9 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
     <section className="d:grid gap:6 min-w:0">
       <PropertyIntro title={title} intro={intro} />
       <div className="d:grid gap:5x w:100%" data-icon-catalog={prefix}>
-        <section aria-label="Icon search and selection tools" className="d:grid gap:3x p:4x rd:3x border-width:1 border-style:solid border-color:neutral-400 bg-color:neutral-150">
+        <section aria-label="Icon search and selection tools" className="d:grid gap:3 p:4 rd:4x bg-color:neutral-100">
           <div className="d:flex flex-wrap:wrap ali:end gap:3x">
-            <label className="d:grid gap:2x flex:1 min-w:[min(240px,100%)] font-size:[13px] font-weight:6x text-color:neutral-950">
+            <label className="d:grid gap:1 flex:1 min-w:[min(240px,100%)] font-size:1x line-height:2x font-weight:6x text-color:neutral-950">
               Search icons
               <input ref={search} type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} placeholder="Search by name…" aria-label={`Search icons in ${title}`} className={searchClassName} />
             </label>
@@ -157,18 +164,18 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
             {shareUrl ? <CopyButton text={shareUrl} label="Share example" /> : null}
           </div>
           {shareUrl ? (
-            <details className="font-size:[13px]">
-              <summary className="cursor:pointer">Current example link</summary>
+            <details className="font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm">
+              <summary className={`${controlClassName} w:fit-content`}>Current example link</summary>
               <p className="m:0 overflow-wrap:anywhere user-select:text">{shareUrl}</p>
             </details>
           ) : null}
           <div className="d:flex flex-wrap:wrap ali:center juc:space-between gap:2x">
             <p className={summaryClassName}>Select an icon to inspect its class, effect and usage code.</p>
-            <p className="m:0 font-family:mono font-size:[12px] text-color:neutral-950" aria-live="polite" aria-atomic="true">
+            <p className="m:0 font-family:mono font-size:1x line-height:2x text-color:neutral-950" aria-live="polite" aria-atomic="true">
               {visible.length === entries.length ? `${entries.length} icons` : `${visible.length} of ${entries.length} icons`}
             </p>
           </div>
-          <a href="#selected-icon" className="font-size:[13px] decoration-line:underline">
+          <a href="#selected-icon" className="font-size:1x line-height:2x decoration-line:underline">
             View selected icon
           </a>
         </section>
@@ -183,8 +190,8 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
         </p>
         <IconDetails key={selected.name} collection={prefix.slice("icon:".length)} entry={selected} />
         {visible.length === 0 ? (
-          <div className="d:grid jui:center gap:3x p-block:10x p-inline:4x border-width:1 border-style:dashed border-color:neutral-500 rd:3x text-align:center">
-            <p className="m:0 font-size:[16px] font-weight:6x text-color:neutral-950">No matching icons</p>
+          <div className="d:grid jui:center gap:3x p-block:10x p-inline:4x border-width:1 border-style:dashed border-color:neutral-500 rd:4x text-align:center">
+            <p className="m:0 font-size:3x line-height:[calc(var(--spacing)*5.5)] font-weight:6x text-color:neutral-950">No matching icons</p>
             <p className={summaryClassName}>No icon name contains “{query.trim()}”. Try a shorter name or clear the search.</p>
             <button type="button" onClick={clear} className={controlClassName}>
               Show all icons

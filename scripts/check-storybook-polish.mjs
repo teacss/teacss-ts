@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { checkDensePresentation } from "./storybook-dense-checks.mjs";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3110");
-const report = { url: base.href, engines: [] };
+const report = { sourceHash: storybookSourceHash(), time: new Date().toISOString(), url: base.href, engines: [] };
 const preview = (id, globals = "") => {
   const url = new URL("iframe.html", base);
   url.searchParams.set("id", id);
@@ -135,9 +137,11 @@ for (const [engine, type] of Object.entries({ chromium, firefox, webkit })) {
         assert.equal(await page.locator('[data-learning-code-tabs] [aria-selected="true"]').count(), 1);
       }
     }
+    const dense = await checkDensePresentation(page, base);
     assert.deepEqual(errors, []);
     report.engines.push({
       engine,
+      dense,
       version: browser.version(),
       status: "passed",
       checks: [

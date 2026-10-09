@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
+import { storybookSourceHash } from "./storybook-evidence.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000/");
 const baseline = JSON.parse(readFileSync(".storybook/navigation-baseline.json", "utf8"));
@@ -31,7 +32,7 @@ async function poll(fn, predicate, label) {
   } while (Date.now() < limit);
   throw new Error(`${label}: ${JSON.stringify(value)}`);
 }
-const report = { commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), dirty: true, url: base.href, time: new Date().toISOString(), navigation: index.entries ? Object.keys(index.entries).length : 0, engines: [], failures: [] };
+const report = { sourceHash: storybookSourceHash(), commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), dirty: true, url: base.href, time: new Date().toISOString(), navigation: index.entries ? Object.keys(index.entries).length : 0, engines: [], failures: [] };
 mkdirSync(".cache/browser-checks", { recursive: true });
 const started = Date.now();
 const browserTypes = { chromium, firefox, webkit };
@@ -136,6 +137,80 @@ for (const engine of requestedEngines) {
         (value) => value === "0px",
         "reference apply",
       );
+    });
+    await check("generated Inset moves within its copied positioning context", async () => {
+      await page.goto(previewUrl("standard-spacing--inset"));
+      const select = page.getByRole("combobox", { name: "Example value", exact: true });
+      await select.waitFor();
+      const options = await select.locator("option").evaluateAll((nodes) => nodes.map((node) => ({ value: node.value, token: node.textContent })));
+      const target = page.locator("[data-learning-target]").first();
+      const positions = [];
+      for (const option of options) {
+        await select.selectOption(option.value);
+        await poll(
+          () => target.getAttribute("class"),
+          (value) => value.includes(option.token),
+          "selected Inset target",
+        );
+        positions.push(
+          await target.evaluate((element) => {
+            const rect = element.getBoundingClientRect();
+            const parent = element.parentElement.getBoundingClientRect();
+            return { position: getComputedStyle(element).position, x: rect.x - parent.x, y: rect.y - parent.y };
+          }),
+        );
+      }
+      assert.ok(positions.every((position) => position.position === "absolute"));
+      assert.notEqual(positions[0].x, positions[1].x);
+      assert.notEqual(positions[0].y, positions[1].y);
+      assert.notEqual(positions[0].x, positions[2].x);
+      await page.getByRole("button", { name: "Reset example", exact: true }).click();
+      await poll(
+        () => select.inputValue(),
+        (value) => value === options[0].value,
+        "Inset reset",
+      );
+      await page.getByRole("button", { name: "View code", exact: true }).first().click();
+      const listing = page.locator('[data-learning-code] [aria-label="Code listing"]');
+      assert.ok((await listing.textContent()).includes("pos:relative"));
+      assert.ok((await listing.textContent()).includes("pos:absolute"));
+      await page.getByRole("tab", { name: "Generated CSS", exact: true }).click();
+      await poll(
+        () => listing.textContent(),
+        (value) => value.includes("position:absolute") && value.includes("position:relative"),
+        "copied positioning CSS",
+      );
+      await listing.focus();
+      await page.keyboard.press("PageDown");
+      assert.equal(await listing.evaluate((element) => document.activeElement === element), true);
+    });
+    await check("workbench container boundary keeps one control tree in reading order", async () => {
+      await page.goto(previewUrl("standard-spacing--inset"));
+      const workbench = page.locator("[data-learning-workbench]");
+      for (const width of [759, 760]) {
+        await workbench.evaluate((element, width) => {
+          element.style.width = `${width}px`;
+        }, width);
+        const bounds = await workbench.evaluate((element) => {
+          const inspector = element.querySelector("[data-learning-inspector]");
+          const output = element.querySelector("[data-learning-output]");
+          return { inspector: inspector.getBoundingClientRect().toJSON(), output: output.getBoundingClientRect().toJSON(), follows: Boolean(inspector.compareDocumentPosition(output) & Node.DOCUMENT_POSITION_FOLLOWING), controls: element.querySelectorAll('select[aria-label="Example value"]').length };
+        });
+        assert.equal(bounds.controls, 1);
+        assert.equal(bounds.follows, true);
+        assert.equal(bounds.inspector.y === bounds.output.y, width >= 760);
+        if (width >= 760) assert.equal(bounds.inspector.width, 240);
+      }
+    });
+    await check("default code teaser exposes five full lines and part of the sixth", async () => {
+      await page.goto(previewUrl("official-components--table"));
+      const listing = page.locator('[data-code-presentation="default"] [aria-label="Code listing"][inert]').first();
+      for (const spacing of ["0.25rem", "0.1875rem", "0.3125rem"]) {
+        await page.evaluate((value) => document.documentElement.style.setProperty("--spacing", value), spacing);
+        const bounds = await listing.evaluate((element) => ({ height: element.getBoundingClientRect().height, line: element.querySelector("pre > span").getBoundingClientRect().height }));
+        assert.ok(bounds.height > 5 * bounds.line && bounds.height < 6 * bounds.line);
+      }
+      assert.equal(await listing.getAttribute("tabindex"), null);
     });
     await check("invalid URL args and logical spacing context", async () => {
       await page.goto(previewUrl("standard-spacing--padding", { scene: "logical", edge: "u", value: 8, direction: "rtl", writingMode: "vertical-rl" }));

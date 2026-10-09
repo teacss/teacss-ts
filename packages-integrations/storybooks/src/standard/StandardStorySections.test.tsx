@@ -153,7 +153,7 @@ describe("StandardGeneratedTokenReference", () => {
 
     expect(html.includes('data-reference-subgroup="i"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-x"')).toEqual(true);
-    expect(html.includes('data-reference-subgroup="i-a"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="i-inline"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-s"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="i-u"')).toEqual(true);
     expect(html.includes(">left + right</h4>")).toEqual(true);

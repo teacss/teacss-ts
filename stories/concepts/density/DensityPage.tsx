@@ -167,7 +167,7 @@ export function DensityPage() {
               </tbody>
             </table>
           </div>
-          <p className="m:0 text-caption text-color:neutral-800">
+          <p className="m:0 text-caption text-color:neutral-900">
             Rows are 32px plus the line. The table is compact, so the selected row's button is 24px with 4px above and below, and text rows match it. Hover is structure (neutral 300); a hovered selected row deepens to primary 300. The last row is Chinese at the same height.
           </p>
           <div className={OVERLAY} data-density-layer="overlay" role="note" aria-label="Overlay layer example">
@@ -193,7 +193,7 @@ export function DensityPage() {
                 Disabled
               </button>
             </div>
-            <p className="m:0 text-caption text-color:neutral-800">The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.</p>
+            <p className="m:0 text-caption text-color:neutral-900">The brand face, 800 with 000 text, is the toolbar button and appears once per view. Approve and Delete are standard faces: 900 with neutral-100, 4.5:1 for every palette, 950 on hover.</p>
           </div>
 
           <div className={PANEL} data-density-layer="panel">
@@ -212,7 +212,7 @@ export function DensityPage() {
                 </span>
               ))}
             </div>
-            <p className="m:0 text-caption text-color:neutral-800">Soft badges: 200 with 950 text. Strong badges: 900 with neutral-100.</p>
+            <p className="m:0 text-caption text-color:neutral-900">Soft badges: 200 with 950 text. Strong badges: 900 with neutral-100.</p>
           </div>
 
           <div className={PANEL} data-density-layer="panel">

@@ -13,20 +13,14 @@ export interface CodePanelProps {
   labelledBy?: string;
 }
 
-// A border-only hover keeps the control distinct from the panel in both themes.
-const CONTROL = "min-h:6 rd:2x border-width:1 border-color:neutral-900 bg-color:neutral-100 p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:neutral-950 transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:primary-900@hover";
+const CONTROL =
+  "min-h:9 min-h:8@sm p-block:1 p-inline:3 border-width:1 border-color:neutral-600 border-color:neutral-700@hover rd:2x bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
 
 const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]";
 
-const LISTING = "min-w:0 overflow-x:auto transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
+const LISTING = "min-w:0 overflow-x:auto outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2 transition-property:[max-block-size] transition-duration:200 transition-timing:ease-in-out transition:none@motion-reduce";
 
-/*
- * The closed teaser. Measured in the browser: the listing is 14px on a 1.6
- * leading, so a line is 22.39px, and 7.6rem is 121.6px — five whole lines
- * plus 43% of a sixth. The sliver is the point: a clipped line is what says
- * there is more, where a flush five would read as the whole snippet.
- */
-const TEASER = "max-h:[7.6rem]";
+const TEASER = "max-h:[calc(var(--line-height-2x)*5.5)]";
 
 /** The number of complete lines visible in the closed teaser. */
 export const TEASER_LINES = 5;
@@ -118,14 +112,14 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
 
   return (
     <div className="min-w:0 bg-color:neutral-150" data-code-presentation={presentation}>
-      <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p-t:2 p-x:2">
+      <div className="d:flex flex-wrap:wrap ali:center juc:end gap:2 p:1">
         {toolbar}
         {learning && (
           <button type="button" aria-controls={listing} aria-expanded={open} data-code-disclosure="" className={CONTROL} onClick={() => setOpen(!open)}>
             {open ? "Hide code" : "View code"}
           </button>
         )}
-        {copied === "failed" && <span className="font-size:1x line-height:[1.45] text-color:neutral-900">Select the code to copy it manually.</span>}
+        {copied === "failed" && <span className="font-size:1x line-height:2x text-color:neutral-900">Select the code to copy it manually.</span>}
         <button
           className={`min-w:[4.5rem] ${CONTROL}`}
           onClick={() => {
@@ -165,7 +159,7 @@ export function CodePanel({ code, defaultOpen = false, toolbar, presentation = "
           // Keep horizontal scrolling keyboard-accessible across browsers.
           tabIndex={shown ? 0 : undefined}
         >
-          <pre className={`m:0 p-x:0 p-t:0 font-family:mono font-size:2x line-height:[1.6] ${fits ? "p-b:3" : "p-b:12"}`}>
+          <pre className={`m:0 p-x:0 p-t:0 font-family:mono font-size:2x line-height:2x ${fits ? "p-b:3" : "p-b:12"}`}>
             {lines.map((line, index) => (
               <span className="d:flex gap:3.5 p-e:3.5" key={index}>
                 <span aria-hidden="true" className="w:9 flex-shrink:0 text-align:end user-select:none text-color:neutral-900">

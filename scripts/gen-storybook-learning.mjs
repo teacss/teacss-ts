@@ -10,7 +10,7 @@ import { categories } from "../stories/standard/_vocab/categories.ts";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
 const rules = {};
-for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates])].sort()) {
+for (const token of [...new Set([...spacingCandidates, ...contextualCandidates, ...generatedSceneCandidates.motion, ...Object.values(generatedSceneCandidates.inset)])].sort()) {
   const { css } = await generator.generate(token, { preflights: false });
   if (!css) throw new Error(`Learning candidate emits no CSS: ${token}`);
   rules[token] = css;

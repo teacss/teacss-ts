@@ -9,6 +9,7 @@ test("report shares the assets and meaning order while keeping tables outside pr
   expect(html).toContain(totalArea.toLocaleString("en-US"));
   for (const asset of assets) expect(html).toContain(asset.asset);
   for (const category of categories) expect(html).toContain(`data-meaning="${category.id}-900"`);
+  expect(html).toContain('aria-label="Asset details" tabindex="0"');
   expect(html).toContain('data-report-chart=""');
   expect(html).toContain('data-report-scale=""');
   expect(html.indexOf("</header>")).toBeLessThan(html.indexOf("<table"));

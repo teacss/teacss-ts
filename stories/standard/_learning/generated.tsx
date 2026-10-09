@@ -3,7 +3,10 @@ import { type CSSProperties } from "react";
 
 export type LearningChoice = { key: string; token: string };
 const childStyle: CSSProperties = { padding: 8, background: "var(--color-primary-300)", border: "1px solid var(--color-primary-500)", minWidth: 32 };
-export const generatedSceneCandidates = ["animation:spin", "animation-duration:1000", "animation-timing:linear", "animation-iteration:infinite", "animation-play:paused!@motion-reduce", "transition-property:transform", "transition-duration:300", "translate-y:-2@hover"];
+export const generatedSceneCandidates = {
+  motion: ["animation:spin", "animation-duration:1000", "animation-timing:linear", "animation-iteration:infinite", "animation-play:paused!@motion-reduce", "transition-property:transform", "transition-duration:300", "translate-y:-2@hover"],
+  inset: { container: "pos:relative", target: "pos:absolute" },
+};
 
 function subject(category: string, property: string, token: string, declarations: string) {
   const cssProperties = declarations.split(";").flatMap((declaration) => (declaration.includes(":") ? [declaration.slice(0, declaration.indexOf(":")).trim()] : []));
@@ -24,6 +27,16 @@ function subject(category: string, property: string, token: string, declarations
       {item}
     </span>
   ));
+  if (category === "spacing" && property === "inset")
+    return (
+      <div style={{ padding: "72px", background: "var(--color-neutral-200)" }}>
+        <div className={generatedSceneCandidates.inset.container} style={{ minHeight: 160, outline: "1px dashed var(--color-neutral-600)" }}>
+          <div {...attrs} className={`${generatedSceneCandidates.inset.target} ${token}`} style={{ width: 64, minHeight: 64, padding: 4, background: "var(--color-primary-200)", overflowWrap: "anywhere" }}>
+            Target
+          </div>
+        </div>
+      </div>
+    );
   if (category === "tables")
     return (
       <table {...attrs} style={styles({ width: "100%", borderSpacing: 8 })}>
@@ -102,7 +115,7 @@ function subject(category: string, property: string, token: string, declarations
     );
   if (["animations", "transitions", "motions"].includes(category)) {
     const animation = category === "animations";
-    const base = animation ? generatedSceneCandidates.filter((name) => name.startsWith("animation") && !cssProperties.some((key) => name.startsWith(`${key}:`))) : generatedSceneCandidates.filter((name) => !name.startsWith("animation") && !cssProperties.some((key) => name.startsWith(`${key}:`)));
+    const base = animation ? generatedSceneCandidates.motion.filter((name) => name.startsWith("animation") && !cssProperties.some((key) => name.startsWith(`${key}:`))) : generatedSceneCandidates.motion.filter((name) => !name.startsWith("animation") && !cssProperties.some((key) => name.startsWith(`${key}:`)));
     return (
       <div style={{ minHeight: 128, display: "grid", placeItems: "center", overflow: "hidden" }}>
         <div {...attrs} className={[...base, token].join(" ")} style={styles({ width: 96, height: 64, display: "grid", placeItems: "center", background: "var(--color-primary-400)" })}>
@@ -137,14 +150,17 @@ export function generatedLearningDefinition(category: string, property: string, 
     scenes: {
       values: {
         label: "Compare values",
-        note: "Choose a generated value and inspect its real CSS in the context below. More examples explain additional prerequisites and combinations; platform-dependent and compositional values may need those contexts to produce a visible change.",
+        note:
+          category === "spacing" && property === "inset"
+            ? "The dashed box is the relative containing block. The absolute target moves with the chosen inset; the surrounding gutter keeps negative offsets visible."
+            : "Choose a generated value and inspect its real CSS in the context below. More examples explain additional prerequisites and combinations; platform-dependent and compositional values may need those contexts to produce a visible change.",
         defaults: { choice: choices[0].key },
         parameters: { choice: { label: "Example value", options: choices.map((choice) => choice.key), labels: Object.fromEntries(choices.map((choice) => [choice.key, choice.token])) } },
         render: (args, definition) => {
           const choice = resolve(args);
           return subject(category, property, choice.token, definition?.declarations?.[choice.token] ?? "");
         },
-        tokens: (args) => [...(["animations", "transitions", "motions"].includes(category) ? generatedSceneCandidates : []), resolve(args).token],
+        tokens: (args) => [...(["animations", "transitions", "motions"].includes(category) ? generatedSceneCandidates.motion : category === "spacing" && property === "inset" ? Object.values(generatedSceneCandidates.inset) : []), resolve(args).token],
       },
     },
     applyToken: (token): LearningArgs | null => {

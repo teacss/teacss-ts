@@ -1,14 +1,15 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
+import { type LearningDefinition, LearningSession } from "../learning";
 import { DemoAuditModeProvider, DemoCanvas, DemoCanvasWithReference, DemoSection } from "./DemoCanvas";
 
 describe("DemoCanvas", () => {
   it("gives the page heading and introduction a readable document hierarchy", () => {
     const html = renderToStaticMarkup(<DemoCanvas title="Article" intro="An explanatory paragraph." />);
     const heading = html.match(/<h1 class="([^"]*)"/)?.[1] ?? "";
-    expect(heading.includes("font-size:[34px]")).toEqual(true);
-    expect(heading.includes("font-size:[28px]@max-[620px]")).toEqual(true);
-    expect(html.includes('max-w:[70ch] font-size:[16px] line-height:[1.7] text-color:neutral-950">An explanatory paragraph.')).toEqual(true);
+    expect(heading).toContain("font-size:5x font-weight:6x");
+    expect(heading).toContain("line-height:4x");
+    expect(html).toContain('max-w:[70ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-950">An explanatory paragraph.');
   });
 
   it("uses TeaCSS utilities for shared layout without injected styles", () => {
@@ -86,5 +87,37 @@ describe("DemoCanvas", () => {
     expect(html.includes('data-inline-reference=""')).toEqual(true);
     expect(html.includes("data-token-reference")).toEqual(false);
     expect(html.includes("dc-sections")).toEqual(false);
+  });
+
+  it("keeps a complete single-sentence learning intro and shortens only a long first sentence", () => {
+    const definition: LearningDefinition = { id: "standard-test--intro", defaultScene: "sample", scenes: { sample: { label: "Sample", note: "Example", defaults: {}, render: () => <div>preview</div>, tokens: () => [] } } };
+    const sentence = "Learn how this property changes the space inside a box.";
+    const renderIntro = (intro: string) =>
+      renderToStaticMarkup(
+        <LearningSession definition={definition}>
+          <DemoCanvas title="padding" intro={intro} />
+        </LearningSession>,
+      );
+
+    expect(renderIntro(sentence)).toContain(`>${sentence}</p>`);
+    expect(renderIntro(`${sentence} Then compare the other examples.`)).toContain(`>${sentence}</p>`);
+    expect(renderIntro(`${sentence} Then compare the other examples.`)).not.toContain("Then compare");
+    expect(renderIntro("Learn padding. Compare examples.")).toContain(">Learn padding. Compare examples.</p>");
+  });
+
+  it("keeps a reference factory lazy until the audit mode requests it", () => {
+    let renders = 0;
+    const reference = () => {
+      renders += 1;
+      return <div>reference</div>;
+    };
+    renderToStaticMarkup(<DemoCanvasWithReference title="padding" reference={reference} />);
+    expect(renders).toBe(0);
+    renderToStaticMarkup(
+      <DemoAuditModeProvider mode="force-token-reference">
+        <DemoCanvasWithReference title="padding" reference={reference} />
+      </DemoAuditModeProvider>,
+    );
+    expect(renders).toBe(1);
   });
 });
