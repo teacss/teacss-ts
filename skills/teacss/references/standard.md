@@ -332,7 +332,7 @@ Preserve CSS intent and breakpoint widths; names and scales differ.
 | `italic`, `underline` | `font-style:italic`, `decoration-line:underline` |
 | `leading-6` | `line-height:1.5rem` |
 | `tracking-tight`, `tracking-wide` | `letter-spacing:tight`, `letter-spacing:wide` |
-| `rounded-lg`, `rounded-full` | `rd:4x` (8px); `rd:100%` for a circle or `rd:9999px` for a pill (there is no `full` value) |
+| `rounded-lg`, `rounded-full` | `rd:4x` (8px); `rd:50%` for a circle or `rd:9999px` for a pill (there is no `full` value) |
 | `border`, `border-gray-200` | `border-width:1`, `border-color:neutral-500` (choose by purpose; preflight supplies solid style) |
 | `border-none`, `outline-none` | `border-width:0`, `outline-style:none` (`border:none` and `outline:none` do not match) |
 | `shadow-md`, `shadow-none` | choose `shadow:1x` through `shadow:6x`; `shadow:none` |
@@ -365,7 +365,7 @@ These valid tokens can differ from familiar conventions:
 - Color steps are `000 100 150 200 300 400 500 600 700 800 850 900 950`;
   `gray-50`, `red-250`, and other steps do not match.
 - `w:full`, `rd:full`, and `transition:full` do not match; replace them
-  with `w:100%`, `rd:100%`, or
+  with `w:100%`, `rd:9999px` or `rd:50%`, or
   `transition-property:all transition-timing:ease transition-duration:150`.
 - Fractions are containing-block percentages: `m:1/2` and `w:1/2` mean `50%`.
   Length-only properties such as `scroll-m:` reject fractions.

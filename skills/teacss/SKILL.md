@@ -54,4 +54,4 @@ unrelated classes ignored. cn does not validate CSS.
 | Vite/Astro/Rsbuild/Bun/PostCSS/Next.js/CLI | [Integrations](references/integrations.md) |
 | Diagnostics/editor/inspector | [Tooling](references/tooling.md) |
 | Recipe library/rule/adapter authors | [Integration authors](references/integration-authors.md) |
-| Styling/components | [Design](references/design.md), [patterns](references/patterns.md) |
+| Styling/components | [Design](references/design.md) (incl. enterprise radius), [patterns](references/patterns.md) |

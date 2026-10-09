@@ -120,7 +120,7 @@ and associate it with the field when invalid.
 ## Card
 
 ```html
-<article class="d:flex flex-direction:column gap:4 p:4 rd:8x bg-color:neutral-150
+<article class="d:flex flex-direction:column gap:4 p:4 rd:4x bg-color:neutral-150
                 border-width:1 border-color:neutral-500
                 shadow:2x">
   <h3 class="font-size:4x line-height:4x font-weight:6x">Title</h3>
@@ -140,7 +140,7 @@ navigable card, use a link that excludes buttons and other interactive controls.
 <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"
         class="m:auto w:[calc(100%_-_2rem)] max-w:3c max-h:[85dvh]
                overflow-y:auto overscroll-behavior:contain
-               p:5x rd:9x bg-color:neutral-150 shadow:5x bg-color:neutral-950/50@::backdrop">
+               p:6 rd:4x bg-color:neutral-150 shadow:5x bg-color:neutral-950/50@::backdrop">
   <div class="d:flex flex-direction:column gap:5x">
     <h2 id="delete-title" class="font-size:6x line-height:6x letter-spacing:6x font-weight:6x">
       Delete project
@@ -161,7 +161,7 @@ focus return. This example focuses Cancel; wire the destructive action separatel
 
 ```html
 <div class="d:flex flex-direction:column p:1 rd:4x bg-color:neutral-100 shadow:4x border-width:1 border-color:neutral-500">
-  <button type="button" class="d:flex flex-direction:row ali:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:9 rd:1x text-align:start
+  <button type="button" class="d:flex flex-direction:row ali:center gap:2 w:100% p-inline:3 p-block:1 min-block-size:8 rd:2x text-align:start
                  bg-color:neutral-200@hover
                  outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:[-2px] outline-color:focused-900
                  transition-property:colors transition-duration:75 transition-property:none@motion-reduce">
