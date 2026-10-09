@@ -5,7 +5,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-stat.json";
 
-const BAR = "d:block h:1 rd:$radius-2x bg-color:neutral-500";
+const BAR = "d:block h:1 rd:2x bg-color:neutral-500";
 const rows = [
   specimenRow("composition", [
     {

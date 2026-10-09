@@ -63,7 +63,17 @@ describe("dense layout geometry", () => {
       );
     };
     for (const name of ["control-base", "field-base", "select", "tab", "pagination-link", "otp-slot", "list-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
-    for (const name of ["badge", "kbd", "tree-row", "listbox-option"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:1x" });
+    for (const name of ["badge", "kbd", "tree-row"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:1x" });
+    // Popup rows sit in an 8px panel with 4px padding, so they are 4px controls (v10 R2, R3).
+    for (const name of ["menu-action", "listbox-option"]) expect({ name, radius: radius(name) }).toEqual({ name, radius: "rd:2x" });
+    for (const [outer, inner] of [
+      ["dropdown-panel", "menu-action"],
+      ["listbox", "listbox-option"],
+      ["toolbar", "control-base"],
+    ]) {
+      expect({ outer, padding: (shortcuts.get(outer) ?? []).find((token) => /^p:\d/.test(token)) }).toEqual({ outer, padding: "p:1" });
+      expect({ inner, radius: radius(inner) }).toEqual({ inner, radius: "rd:2x" });
+    }
     // Concentric: a 6px tab-list around 4px tabs inset by 2px.
     expect(radius("tab-list")).toBe("rd:3x");
     expect((shortcuts.get("tab-list") ?? []).includes("p:0.5")).toBe(true);

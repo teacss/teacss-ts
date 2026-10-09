@@ -8,7 +8,7 @@
   "dock-label": "/* layer: shortcuts */\n.dock-label{max-width:100%;font-size:var(--font-size-1x);overflow-wrap:anywhere;line-height:var(--line-height-2x);text-align:center;}",
   "max-w:100%": "/* layer: utilities */\n.max-w\\:100\\%{max-width:100%;}",
   "pos:static": "/* layer: utilities */\n.pos\\:static{position:static;}",
-  "rd:6x": "/* layer: utilities */\n.rd\\:6x{border-radius:var(--radius-6x);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
   "text-color:primary-900": "/* layer: utilities */\n.text-color\\:primary-900{color:var(--color-primary-900);}",

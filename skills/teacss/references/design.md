@@ -49,7 +49,8 @@ Concentric corners follow **outer radius = inner radius + inset**. At default
 toolbar matches an `rd:4x` (8px) container. Include borders and changed theme values;
 spacing and radius use different scales.
 
-- Use `rd:100%` on squares for circles, `rd:9999px` for pills.
+- Use `rd:50%` on squares for circles, `rd:9999px` for pills; rows inside an 8px
+  panel with 4px padding take `rd:2x`. Write `rd:Nx`, not `rd:$radius-Nx`.
   `overflow:hidden` clips child corners and focus indicators.
 - Shadows and rings compose: `shadow:2x shadow-outline-width:2
   shadow-outline-color:focused-900/40`. `inset-shadow:1x` can mark a pressed state.

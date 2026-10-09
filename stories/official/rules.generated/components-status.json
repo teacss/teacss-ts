@@ -15,7 +15,7 @@
   "pos:absolute": "/* layer: utilities */\n.pos\\:absolute{position:absolute;}",
   "pos:relative": "/* layer: utilities */\n.pos\\:relative{position:relative;}",
   "stack-row-inline": "/* layer: shortcuts */\n.stack-row-inline{display:inline-flex;flex-direction:row;align-items:center;}",
-  "status": "/* layer: shortcuts */\n.status{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);display:inline-block;flex-shrink:0;vertical-align:middle;border-radius:9999px;}",
+  "status": "/* layer: shortcuts */\n.status{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);display:inline-block;flex-shrink:0;vertical-align:middle;border-radius:50%;}",
   "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",

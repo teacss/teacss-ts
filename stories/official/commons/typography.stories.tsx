@@ -8,9 +8,9 @@ import learningRules from "../rules.generated/commons-typography.json";
  * or implicit emphasis. Semantic text roles retain their existing responsive
  * metrics. Samples choose their own colour and heading weight.
  */
-const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:$radius-4x p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
+const FRAME = "d:flex flex-direction:column gap:1 border-width:1 border-color:neutral-500 rd:4x p:4 p:2@!sm max-w:100% overflow-wrap:anywhere text-color:neutral-950";
 const TAG = "text-color:neutral-900 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere";
-const TRUNCATE_FRAME = "text-truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 rd:$radius-4x p:3 text-color:neutral-950";
+const TRUNCATE_FRAME = "text-truncate m:0 w:[18rem] max-w:100% border-width:1 border-color:neutral-500 rd:4x p:3 text-color:neutral-950";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog.";
 const SCALE_SAMPLE = "Clear words. Shared ideas.";
@@ -118,7 +118,7 @@ const rows = [
       caption: "text-field — responsive control metrics with an inherited font family",
       node: (
         <div className={`${FRAME} w:[26rem]`}>
-          <input aria-label="Text field type sample" className="text-field border-width:1 border-color:neutral-900 rd:$radius-4x p-x:3 h:9 h:8@sm bg-color:neutral-100" defaultValue={SAMPLE} />
+          <input aria-label="Text field type sample" className="text-field border-width:1 border-color:neutral-900 rd:2x p-x:3 h:9 h:8@sm bg-color:neutral-100" defaultValue={SAMPLE} />
           <p className="text-description">Uses text-control sizing and line height. The font family follows the parent, including when form preflight is disabled.</p>
         </div>
       ),

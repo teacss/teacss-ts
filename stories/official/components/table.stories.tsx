@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-table.json";
 
-const FRAME = "border-width:1 border-color:neutral-500 rd:$radius-6x bg-color:neutral-100 text-color:neutral-950";
+const FRAME = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
 const SEPARATOR = "border-color:neutral-500";
 const PINNED = "bg-color:neutral-100";
 

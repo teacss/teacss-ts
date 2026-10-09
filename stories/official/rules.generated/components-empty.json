@@ -17,7 +17,7 @@
   "min-h:8@sm": "/* layer: utilities */\n@media (min-width: 768px){\n.min-h\\:8\\@sm{min-height:calc(var(--spacing) * 8);}\n}",
   "min-h:9": "/* layer: utilities */\n.min-h\\:9{min-height:calc(var(--spacing) * 9);}",
   "p-x:2@!sm": "/* layer: utilities */\n@media not (min-width: 768px){\n.p-x\\:2\\@\\!sm{padding-left:calc(var(--spacing) * 2);padding-right:calc(var(--spacing) * 2);}\n}",
-  "rd:$radius-5x": "/* layer: utilities */\n.rd\\:\\$radius-5x{border-radius:var(--radius-5x);}",
+  "rd:2x": "/* layer: utilities */\n.rd\\:2x{border-radius:var(--radius-2x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-900@::placeholder": "/* layer: utilities */\n.text-color\\:neutral-900\\@\\:\\:placeholder::placeholder{color:var(--color-neutral-900);}",
   "text-color:neutral-900@[&>:is(input,textarea)]@::placeholder": "/* layer: utilities */\n.text-color\\:neutral-900\\@\\[\\&\\>\\:is\\(input\\,textarea\\)\\]\\@\\:\\:placeholder>:is(input,textarea)::placeholder{color:var(--color-neutral-900);}",

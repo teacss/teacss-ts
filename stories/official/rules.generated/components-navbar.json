@@ -23,7 +23,7 @@
   "navbar-start": "/* layer: shortcuts */\n.navbar-start{width:50%;min-inline-size:calc(var(--spacing) * 0);display:inline-flex;flex-direction:row;justify-content:start;align-items:center;}",
   "p-x:1": "/* layer: utilities */\n.p-x\\:1{padding-left:calc(var(--spacing) * 1);padding-right:calc(var(--spacing) * 1);}",
   "p-x:3@container-min-[30rem]": "/* layer: utilities */\n@container (min-width: 30rem){\n.p-x\\:3\\@container-min-\\[30rem\\]{padding-left:calc(var(--spacing) * 3);padding-right:calc(var(--spacing) * 3);}\n}",
-  "rd:6x": "/* layer: utilities */\n.rd\\:6x{border-radius:var(--radius-6x);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
   "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}",

@@ -92,7 +92,7 @@ const rows = [
       caption: "card-overlay — the caption fills the media and pins content to the block end; narrow containers keep the caption in flow",
       node: (
         <div className="w:[22rem] max-w:100% container-type:inline-size">
-          <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:6x bg-color:neutral-150">
+          <figure className="card-media min-h:[9rem] h:[9rem]@container-min-[20rem] rd:4x bg-color:neutral-150">
             <figcaption className="card-overlay pos:static pos:absolute@container-min-[20rem] bg-color:neutral-950/85 text-color:neutral-100">
               <strong>Autumn release</strong>
               <span className="text-caption">Media may be an image, video, picture, or SVG.</span>

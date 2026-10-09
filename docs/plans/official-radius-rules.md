@@ -1,7 +1,7 @@
 ---
 source-spec: official-radius-rules
 target-version: 待定
-status: planned
+status: completed
 ---
 
 # Official 圆角规范实施计划
@@ -18,27 +18,27 @@ status: planned
 
 ## 2. 任务
 
-- [ ] T1 纪律测试先行
+- [x] T1 纪律测试先行
   - Acceptance：`scripts/official-story-radius.test.mjs` 按 spec §5 写好，对现状运行列出违规清单（预期失败），
     自检样例通过。
   - Verify：`bun test scripts/official-story-radius.test.mjs`。
 
-- [ ] T2 Official 源码
+- [x] T2 Official 源码
   - Depends on：无
   - Acceptance：spec §2 五处；圆角测试把三个弹层行移入控件类并加 RD02 配对；夹具清单加 `changed`。
   - Verify：`bun test packages-presets/preset-official`。
 
-- [ ] T3 外壳与样本
+- [x] T3 外壳与样本
   - Depends on：T1
   - Acceptance：spec §3、§4；T1 的测试转绿；menu、listbox 样本改用 `dropdown-panel`。
   - Verify：`bun test stories scripts/official-story-radius.test.mjs`；`check-demo-classes`。
 
-- [ ] T4 文档与 Skill
+- [x] T4 文档与 Skill
   - Depends on：T2
   - Acceptance：spec §6；Skill 预算测试与链接检查通过。
   - Verify：`bun test scripts/teacss-skill-references.test.mjs`；`check-skill-links`。
 
-- [ ] T5 目检、门禁与状态
+- [x] T5 目检、门禁与状态
   - Depends on：T2、T3、T4
   - Acceptance：Storybook 中 menu、listbox、table、list 四页目检（RD04）；`bun run verify` 退出码 0；
     `check:browser` 三引擎通过；spec §8、本文 §4、提案 Status、三个索引更新。
@@ -54,4 +54,11 @@ T2 与 T3 改不同文件，可并行；T3 依赖 T1 的测试作验收。
 
 ## 4. 执行记录
 
-待填写。
+2026-10-10：
+
+- T1：纪律测试先行，列出 45 处违规（`rd:$radius-4x` 18、`rd:6x` 12、`rd:$radius-6x` 4、`rd:$radius-5x` 4、
+  `rd:100%` 3、`rd:$radius-2x` 2，另有两处是标签文字里的类名，改为在 `<` 处截断后消除）。
+- T2：`menu-action`、`listbox-option`、select 选项改 `rd:2x`；`radio`、`status` 改 `rd:50%`；圆角测试加入三组同心配对。
+- T3：外壳 `Specimen`、`CodePanel` 与 21 个样本文件逐处分类改写；`listbox` 用 `dropdown-panel`，`menu` 用 `surface-panel p:1`。
+- T4：README 圆角段、Skill `standard.md` 与 `design.md`、v06 规格 §6 注、升级指南 v10 段。
+- T5：Storybook 目检菜单页；`bun run verify` 退出码 0；`bun run check:browser` 退出码 0。

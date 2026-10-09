@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-divider.json";
 
-const TILE = "center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:6x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 text-caption";
+const TILE = "center-flex min-inline-size:0 overflow-wrap:anywhere text-align:center h:20 rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-900 text-caption";
 const RULE = "text-color:neutral-500";
 const LABEL = "text-color:neutral-900 text-caption";
 const LONG_LABEL_RULE = "divider gap:2 min-w:2@::before min-w:2@::after";

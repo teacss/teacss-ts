@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/commons-accessibility.json";
 
-const FRAME = `stack-row gap:2 min-h:8 p-x:3 rd:$radius-4x border-width:1 ${tone.outline}`;
+const FRAME = `stack-row gap:2 min-h:8 p-x:3 rd:2x border-width:1 ${tone.outline}`;
 
 const rows = [
   specimenRow("focus ring", [

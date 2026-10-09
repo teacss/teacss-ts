@@ -1,6 +1,6 @@
 ---
 source: v10-official-radius-rules
-status: accepted
+status: done
 priority: P2
 target-version: 待定
 ---
@@ -46,7 +46,8 @@ target-version: 待定
   `surface-card` / `surface-panel`：`table`、`list`、`navbar`、`hero`（两处框）、`footer`、`frame`、`fab`、
   `indicator`、`dock`（两处）、`divider`、`carousel`、`card` 的 media 示例。`hero` 的两个 16px "art" 方块
   是插图占位，改为 `rd:4x`。`empty` 的 `empty-media` 40px 图标框是控件尺寸的面，改为 `rd:2x`。
-- `menu`、`listbox` 的 PANEL 改为 `dropdown-panel`（它们在产品里就待在这个面里）。
+- `listbox` 的 PANEL 改为 `dropdown-panel`；`menu` 的 PANEL 改为 `surface-panel p:1`：菜单也用作侧栏与水平导航，
+  不总在弹层里，带阴影的 `dropdown-panel` 会把导航条画成浮层。两者都是 8px 面、4px 内距包 4px 行。
 - 样本中的 `rd:$radius-Nx` 全部改为 `rd:Nx`。
 - 不改：`rd:0` 的覆盖演示；`rd:9999px` 的胶囊（fab、classes 示例）；`stories/official/commons/reset.stories.tsx`
   的 `rd:100%` 改为 `rd:50%`（R1）。
@@ -82,4 +83,9 @@ target-version: 待定
 
 ## 8. 完成状态
 
-- 2026-10-09：契约已确认，未实现。
+- 2026-10-10：已实现，未发布，版本待定。`bun run verify` 通过（12,146 测试）；`bun run check:browser` 三引擎通过
+  （79 路由、12,799 断言，与 v09 相同：圆角不进浏览器断言）。纪律测试 `scripts/official-story-radius.test.mjs`
+  初次运行列出 45 处违规，全部清零。Storybook 实测：菜单面板 8px、内距 4px、行 4px；水平菜单无阴影。
+- 偏差：`menu` 样本用 `surface-panel p:1` 而不是 `dropdown-panel`（见 §4），目检发现水平导航条被画成浮层后修正。
+  纪律测试允许 `rd:3x` 仅在同一行出现 `tab-list` 时。样本中 32px 及以下的控件、芯片框用 `rd:2x`，
+  带内距的框、视口、幻灯片与图片用 `rd:4x`，逐处分类而非统一替换。

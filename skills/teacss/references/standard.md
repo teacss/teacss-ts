@@ -79,9 +79,9 @@ Numeric `5` is 20px; named `5x` is 24px. Prefer numeric steps here.
 | Icon: in control / in badge / standalone tool | `w:4` / `w:3` / `w:5` | 16 / 12 / 20 |
 | Sidebar / filter rail | `w:1c` / `w:2c` | 256 / 320 |
 
-Radii follow three classes: controls `rd:2x` (4px), small parts such as badges,
-kbd, checkboxes, tabs and menu items `rd:1x` (3px), surfaces such as cards,
-panels and popovers `rd:4x` (8px). Change the look with `--T-radius-factor`, not
+Radii follow three classes: controls, tabs and popup rows (menu, listbox, select
+options) `rd:2x` (4px), small parts such as badges, kbd, checkboxes and tree rows
+`rd:1x` (3px), surfaces such as cards, panels and popovers `rd:4x` (8px). Change the look with `--T-radius-factor`, not
 by changing steps. Dense panels use `d:grid alc:start` so stretched siblings do
 not stretch their rows.
 

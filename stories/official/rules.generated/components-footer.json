@@ -15,7 +15,7 @@
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
   "p:3@!sm": "/* layer: utilities */\n@media not (min-width: 768px){\n.p\\:3\\@\\!sm{padding:calc(var(--spacing) * 3);}\n}",
   "p:6": "/* layer: utilities */\n.p\\:6{padding:calc(var(--spacing) * 6);}",
-  "rd:6x": "/* layer: utilities */\n.rd\\:6x{border-radius:var(--radius-6x);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
   "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",

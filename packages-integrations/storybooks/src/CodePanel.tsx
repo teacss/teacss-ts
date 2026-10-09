@@ -14,7 +14,7 @@ export interface CodePanelProps {
 }
 
 // A border-only hover keeps the control distinct from the panel in both themes.
-const CONTROL = "min-h:6 rd:$radius-4x border-width:1 border-color:neutral-900 bg-color:neutral-100 p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:neutral-950 transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:primary-900@hover";
+const CONTROL = "min-h:6 rd:2x border-width:1 border-color:neutral-900 bg-color:neutral-100 p-y:1 p-x:2 cursor:pointer font-size:1x font-weight:5x line-height:[1.45] text-color:neutral-950 transition-property:[border-color] transition-duration:150 transition-timing:ease border-color:primary-900@hover";
 
 const VEIL = "bg-color:[color-mix(in_oklab,var(--color-neutral-100)_45%,transparent)] bg-image:[linear-gradient(to_top,var(--color-neutral-100)_30%,color-mix(in_oklab,var(--color-neutral-100)_60%,transparent))]";
 

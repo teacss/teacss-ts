@@ -18,7 +18,8 @@ export const menuShortcuts: CustomShortcut[] = [
       "min-inline-size:0",
       "min-h:8",
       "min-h:7@sm",
-      "rd:1x",
+      // A row inside an 8px panel with 4px padding: concentric at 4px.
+      "rd:2x",
       "p-x:2",
       "p-y:1",
       "text-align:start",

@@ -31,7 +31,6 @@
   "p:4": "/* layer: utilities */\n.p\\:4{padding:calc(var(--spacing) * 4);}",
   "plain-list": "/* layer: shortcuts */\n.plain-list{padding:0;margin:0;list-style-type:none;}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
-  "rd:6x": "/* layer: utilities */\n.rd\\:6x{border-radius:var(--radius-6x);}",
   "scroll-x": "/* layer: shortcuts */\n.scroll-x{min-width:calc(var(--spacing) * 0);overflow-x:auto;overscroll-behavior-x:contain;}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
   "text-body": "/* layer: shortcuts */\n.text-body{font-size:var(--font-size-3x);line-height:var(--line-height-4x);}\n@media (min-width: 768px){\n.text-body{font-size:var(--font-size-2x);line-height:var(--line-height-3x);}\n}",

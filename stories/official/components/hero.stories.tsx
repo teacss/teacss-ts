@@ -4,7 +4,7 @@ import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-hero.json";
 
 /** Hero siblings share one grid cell; content remains in normal flow. */
-const BAND = "border-width:1 border-color:neutral-500 rd:6x overflow:hidden bg-color:neutral-150 text-color:neutral-950";
+const BAND = "border-width:1 border-color:neutral-500 rd:4x overflow:hidden bg-color:neutral-150 text-color:neutral-950";
 const ACTION = "btn max-w:100% white-space:normal h:auto h:auto@sm min-h:9 min-h:8@sm p-x:2@!sm";
 const CTA = `${ACTION} bg-color:primary-800 text-color:primary-000 border-color:transparent`;
 
@@ -37,7 +37,7 @@ const rows = [
     {
       caption: "background, tint, and content share one grid cell",
       node: (
-        <section aria-labelledby="hero-layout-title" className="hero w:[36rem] max-w:100% min-h:[14rem] border-width:1 border-color:neutral-500 rd:6x overflow:hidden" id="hero-layout">
+        <section aria-labelledby="hero-layout-title" className="hero w:[36rem] max-w:100% min-h:[14rem] border-width:1 border-color:neutral-500 rd:4x overflow:hidden" id="hero-layout">
           <div className="w:100% h:100% bg-color:general-900" />
           <div className="w:100% h:100% bg-color:neutral-950/50" />
           <div className="hero-content p:2@!sm flex-direction:column text-align:center text-color:neutral-100">
@@ -57,13 +57,13 @@ const rows = [
         <>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`} id="hero-directions">
             <div className="hero-content p:2@!sm flex-direction:column text-align:center">
-              <span className="center-flex w:16 max-w:100% h:16 rd:6x bg-color:neutral-200 text-caption">art</span>
+              <span className="center-flex w:16 max-w:100% h:16 rd:4x bg-color:neutral-200 text-caption">art</span>
               <p className="text-description">flex-direction:column</p>
             </div>
           </div>
           <div className={`hero ${BAND} w:[17rem] max-w:100% min-h:[13rem]`}>
             <div className="hero-content flex-wrap:wrap p:2@!sm">
-              <span className="center-flex flex-shrink:0 w:16 max-w:100% h:16 rd:6x bg-color:neutral-200 text-caption">art</span>
+              <span className="center-flex flex-shrink:0 w:16 max-w:100% h:16 rd:4x bg-color:neutral-200 text-caption">art</span>
               <p className="text-description">a wrapping row</p>
             </div>
           </div>

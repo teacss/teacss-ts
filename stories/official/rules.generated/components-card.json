@@ -50,7 +50,7 @@
   "pos:absolute@container-min-[20rem]": "/* layer: utilities */\n@container (min-width: 20rem){\n.pos\\:absolute\\@container-min-\\[20rem\\]{position:absolute;}\n}",
   "pos:static": "/* layer: utilities */\n.pos\\:static{position:static;}",
   "rd:0": "/* layer: utilities */\n.rd\\:0{border-radius:0;}",
-  "rd:6x": "/* layer: utilities */\n.rd\\:6x{border-radius:var(--radius-6x);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "text-caption": "/* layer: shortcuts */\n.text-caption{font-size:var(--font-size-1x);line-height:var(--line-height-2x);}",
   "text-color:neutral-100": "/* layer: utilities */\n.text-color\\:neutral-100{color:var(--color-neutral-100);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",

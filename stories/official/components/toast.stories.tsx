@@ -4,8 +4,8 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-toast.json";
 
-const VIEWPORT = "pos:relative overflow:hidden w:[13rem] h:[10rem] rd:$radius-4x border-width:1 border-color:neutral-500 bg-color:neutral-100";
-const CHIP = "rd:$radius-4x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 text-caption p-y:1 p-x:2";
+const VIEWPORT = "pos:relative overflow:hidden w:[13rem] h:[10rem] rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100";
+const CHIP = "rd:2x border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 text-caption p-y:1 p-x:2";
 const TOAST_MESSAGE = "Message sent successfully.";
 
 function LiveToast() {

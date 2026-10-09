@@ -655,10 +655,15 @@ color first, `var(--shadow-ambient, …)`: light leaves it unset so each layer k
 its own alpha, dark sets `rgb(255 255 255 / 0.12)` because a black shadow on a dark
 surface is invisible. `shadow-color:` on the element still wins.
 
-Official radii follow three classes: controls, tabs and joined groups `rd:2x`
-(4px); small parts such as badges, kbd, checkboxes, menu and tree items `rd:1x`
-(3px); surfaces `rd:4x` (8px). `tab-list` is `rd:3x` so 4px tabs inset by 2px
-stay concentric. `--T-radius-factor` scales all of them together.
+Official radii follow three classes: controls, tabs, joined groups and the rows
+inside popups (menu actions, listbox and select options) `rd:2x` (4px); small
+parts such as badges, kbd, checkboxes and tree rows `rd:1x` (3px); surfaces
+`rd:4x` (8px). Pills use `rd:9999px` and square circles `rd:50%`. Nested layers
+with up to 8px between them are concentric: outer radius = inner radius +
+padding + border, so a 4px row inside an 8px panel with 4px padding lines up.
+`tab-list` is `rd:3x` so 4px tabs inset by 2px stay concentric. Write `rd:Nx` in
+markup; `$radius-*` belongs in CSS templates. `--T-radius-factor` scales all of
+them together.
 
 Surfaces do not add colors, padding or layout. Card and panel do not clear an
 existing shadow; overlay does not choose a radius. Border style comes from

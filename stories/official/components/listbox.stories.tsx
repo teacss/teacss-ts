@@ -5,7 +5,7 @@ import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-listbox.json";
 
 const OPTIONS = ["Production", "Preview", "Development"] as const;
-const PANEL = "border-width:1 border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 rd:$radius-5x w:[14rem] max-h:32";
+const PANEL = "dropdown-panel border-color:neutral-500 bg-color:neutral-100 text-color:neutral-950 w:[14rem] max-h:32";
 const SELECTED = "bg-color:neutral-200 text-color:primary-900 font-weight:5x";
 
 function ListboxDemo() {

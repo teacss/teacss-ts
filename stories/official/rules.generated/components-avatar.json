@@ -17,7 +17,6 @@
   "min-w:0": "/* layer: utilities */\n.min-w\\:0{min-width:calc(var(--spacing) * 0);}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
   "p:3": "/* layer: utilities */\n.p\\:3{padding:calc(var(--spacing) * 3);}",
-  "rd:$radius-4x": "/* layer: utilities */\n.rd\\:\\$radius-4x{border-radius:var(--radius-4x);}",
   "rd:0": "/* layer: utilities */\n.rd\\:0{border-radius:0;}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "shadow-outline-color:neutral-100@[&_>_.avatar]": "/* layer: utilities */\n.shadow-outline-color\\:neutral-100\\@\\[\\&_\\>_\\.avatar\\] > .avatar{--T-shadow-outline-color:var(--color-neutral-100);}",

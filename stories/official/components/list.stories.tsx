@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-list.json";
 
-const SURFACE = "border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950";
+const SURFACE = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
 const MEDIA_TONE = "bg-color:neutral-150 text-color:neutral-900 border-color:neutral-500";
 // A shared row divider stays straight; standalone rows keep their default radius.
 const RULE = "border-t-width:1 border-color:neutral-500 rd-t:0";

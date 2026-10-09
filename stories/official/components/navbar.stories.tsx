@@ -3,7 +3,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-navbar.json";
 
-const BAR = "border-width:1 border-color:neutral-500 rd:6x bg-color:neutral-100 text-color:neutral-950";
+const BAR = "border-width:1 border-color:neutral-500 rd:4x bg-color:neutral-100 text-color:neutral-950";
 const LINK = "text-color:neutral-900 text-control";
 const CURRENT = "text-color:neutral-950 text-label";
 const BRAND = "navbar-brand text-color:neutral-950";

@@ -83,6 +83,12 @@ const changed = new Set<string>([
   "skeleton",
   "surface-popup",
   "surface-overlay",
+  // v10 §2: popup rows are 4px controls; square circles use rd:50%.
+  "menu-action",
+  "listbox-option",
+  "select--customizable",
+  "radio",
+  "status",
 ]);
 const added: string[] = [
   // v08 §2.1

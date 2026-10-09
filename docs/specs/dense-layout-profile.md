@@ -143,7 +143,7 @@ Radix 的字距在 36 像素以下不到 0.4 像素，60 像素的 `9x` 也只�
 | 类 | 级 | 像素 | 配方 |
 | --- | --- | --- | --- |
 | 控件 | `rd:2x` | 4 | `control-base`、`field-base`、`calendar-day`、`color-input`、`file-input`、`join` 的四个外角、`join-text`、`navbar-brand`、`otp-slot`、`pagination-link`、`select` 触发器、`tab`、`tooltip-content`、`list-row`、`list-media--icon`、`list-media--image` |
-| 小件 | `rd:1x` | 3 | `badge`、`kbd`、`checkbox`、`menu` 项、`listbox-option`、`select` 选项、`tree-row`、`mockup-code-language`；`breadcrumb-link`、`skeleton` 已是 `1x` |
+| 小件 | `rd:1x` | 3 | `badge`、`kbd`、`checkbox`、（`menu` 项、`listbox-option`、`select` 选项已由 [v10](official-radius-rules.md) 改为控件 `rd:2x`）、`tree-row`、`mockup-code-language`；`breadcrumb-link`、`skeleton` 已是 `1x` |
 | 面 | `rd:4x` | 8 | `surface-card`（现 `6x`）、`surface-panel`（现 `5x`）、`collapse`（现 `5x`）、`tab-content`（现 `3x`）；`surface-popup`、`popover-content`、`dropdown-panel`、`dock`、`chat-bubble` 已是 `4x` |
 
 实施时以 `git grep -E '"rd(-[a-z]+)?:[0-9]x' packages-presets/preset-official/src` 的全部命中为准

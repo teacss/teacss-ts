@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { officialStory } from "../officialLearning";
 import learningRules from "../rules.generated/components-frame.json";
 
-const SHELL = "flex-wrap:wrap border-width:1 border-color:neutral-500 rd:6x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950";
+const SHELL = "flex-wrap:wrap border-width:1 border-color:neutral-500 rd:4x overflow:hidden overflow-wrap:anywhere bg-color:neutral-100 text-color:neutral-950";
 const FRAME = "max-w:100% border-e-width:1 border-color:neutral-500 bg-color:neutral-150 text-color:neutral-950";
 const NAV_LINK = "look-ring@focus-visible d:block p-y:2 p-x:3 rd:4x text-control text-color:neutral-950 bg-color:neutral-200@aria-[current=page] text-color:primary-900@aria-[current=page] decoration-line:underline@aria-[current=page] outline-color:focused-900@focus-visible";
 

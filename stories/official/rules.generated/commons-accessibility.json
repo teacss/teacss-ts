@@ -25,7 +25,7 @@
   "outline-style:solid@focus-visible": "/* layer: utilities */\n.outline-style\\:solid\\@focus-visible:focus-visible{outline-style:solid;}",
   "p-x:3": "/* layer: utilities */\n.p-x\\:3{padding-left:calc(var(--spacing) * 3);padding-right:calc(var(--spacing) * 3);}",
   "p-y:1": "/* layer: utilities */\n.p-y\\:1{padding-top:calc(var(--spacing) * 1);padding-bottom:calc(var(--spacing) * 1);}",
-  "rd:$radius-4x": "/* layer: utilities */\n.rd\\:\\$radius-4x{border-radius:var(--radius-4x);}",
+  "rd:2x": "/* layer: utilities */\n.rd\\:2x{border-radius:var(--radius-2x);}",
   "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "shadow-outline-color:focused-900": "/* layer: utilities */\n.shadow-outline-color\\:focused-900{--T-shadow-outline-color:var(--color-focused-900);}",
   "shadow-outline-offset-color:neutral-100": "/* layer: utilities */\n.shadow-outline-offset-color\\:neutral-100{--T-shadow-outline-offset-color:var(--color-neutral-100);}",

@@ -15,7 +15,7 @@
   "min-w:2@::after": "/* layer: utilities */\n.min-w\\:2\\@\\:\\:after::after{min-width:calc(var(--spacing) * 2);}",
   "min-w:2@::before": "/* layer: utilities */\n.min-w\\:2\\@\\:\\:before::before{min-width:calc(var(--spacing) * 2);}",
   "overflow-wrap:anywhere": "/* layer: utilities */\n.overflow-wrap\\:anywhere{overflow-wrap:anywhere;}",
-  "rd:6x": "/* layer: utilities */\n.rd\\:6x{border-radius:var(--radius-6x);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
   "stack-row": "/* layer: shortcuts */\n.stack-row{display:flex;flex-direction:row;align-items:center;}",
   "text-align:center": "/* layer: utilities */\n.text-align\\:center{text-align:center;}",

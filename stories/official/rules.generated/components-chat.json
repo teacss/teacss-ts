@@ -17,7 +17,7 @@
   "plain-list": "/* layer: shortcuts */\n.plain-list{padding:0;margin:0;list-style-type:none;}",
   "pos:absolute": "/* layer: utilities */\n.pos\\:absolute{position:absolute;}",
   "stack-column": "/* layer: shortcuts */\n.stack-column{display:flex;flex-direction:column;}",
-  "status": "/* layer: shortcuts */\n.status{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);display:inline-block;flex-shrink:0;vertical-align:middle;border-radius:9999px;}",
+  "status": "/* layer: shortcuts */\n.status{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2);display:inline-block;flex-shrink:0;vertical-align:middle;border-radius:50%;}",
   "text-color:neutral-100": "/* layer: utilities */\n.text-color\\:neutral-100{color:var(--color-neutral-100);}",
   "text-color:neutral-900": "/* layer: utilities */\n.text-color\\:neutral-900{color:var(--color-neutral-900);}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",

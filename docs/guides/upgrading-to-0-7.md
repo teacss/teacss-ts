@@ -65,6 +65,12 @@ Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`l
   `<th aria-sort="ascending" class="table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending]">`。
   选中行继续用 `bg-color:primary-200`；可编辑单元格写 `look-ring-inset@focus-within`。
 
+圆角规范（v10）：
+
+- 菜单项（`menu-action`）、`listbox-option`、自定义 select 的选项圆角从 3px 改为 4px，与 8px 面板、4px 内距同心。
+- `radio`、`status` 画圆改用 `rd:50%`，形状不变、生成的 CSS 文本变化。
+- 标记里统一写 `rd:Nx`；`rd:$radius-Nx` 只在 CSS 模板里用。正方形画圆写 `rd:50%`，不写 `rd:100%`。
+
 ## 从 0.7.1 升级到 0.7.2
 
 将使用中的 TeaCSS 包统一到 `0.7.2` 并重新生成 CSS。本版有一项破坏性变更和若干默认外观变化。

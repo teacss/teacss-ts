@@ -22,7 +22,7 @@
   "min-w:[36rem]": "/* layer: utilities */\n.min-w\\:\\[36rem\\]{min-width:36rem;}",
   "p:3": "/* layer: utilities */\n.p\\:3{padding:calc(var(--spacing) * 3);}",
   "pos:relative": "/* layer: utilities */\n.pos\\:relative{position:relative;}",
-  "rd:$radius-4x": "/* layer: utilities */\n.rd\\:\\$radius-4x{border-radius:var(--radius-4x);}",
+  "rd:4x": "/* layer: utilities */\n.rd\\:4x{border-radius:var(--radius-4x);}",
   "scroll-block": "/* layer: shortcuts */\n.scroll-block{min-block-size:calc(var(--spacing) * 0);overflow-block:auto;overscroll-behavior-block:contain;}",
   "scroll-inline": "/* layer: shortcuts */\n.scroll-inline{min-inline-size:calc(var(--spacing) * 0);overflow-inline:auto;overscroll-behavior-inline:contain;}",
   "scroll-x": "/* layer: shortcuts */\n.scroll-x{min-width:calc(var(--spacing) * 0);overflow-x:auto;overscroll-behavior-x:contain;}",
