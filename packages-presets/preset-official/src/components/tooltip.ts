@@ -9,6 +9,6 @@ export const tooltipShortcuts: CustomShortcut[] = [
   ["tooltip-content--inline-end", ["i-s:[calc(100%_+_0.5rem)]", "i-e:auto", "i-t:50%", "i-b:auto", "translate-y:-50%", "translate-x:[0]"]],
   [
     "tooltip-content--motion",
-    ["vis:hidden", "opacity:0", "pointer-events:none", "vis:visible@open", "opacity:100@open", "pointer-events:auto@open", "vis:visible@[[data-open]]", "opacity:100@[[data-open]]", "pointer-events:auto@[[data-open]]", "transition:[opacity_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"],
+    ["vis:hidden", "look-faded", "pointer-events:none", "vis:visible@open", "opacity:100@open", "pointer-events:auto@open", "vis:visible@[[data-open]]", "opacity:100@[[data-open]]", "pointer-events:auto@[[data-open]]", "transition:[opacity_150ms_ease-out,visibility_150ms_ease-out]", "transition:none@motion-reduce"],
   ],
 ];

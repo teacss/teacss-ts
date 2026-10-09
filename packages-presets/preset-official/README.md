@@ -880,7 +880,8 @@ accessibility  sr-only sr-visible focus-proxy focus-ring focus-ring--flat focus-
 background-pattern bg-pattern-checkerboard bg-pattern-checkerboard-grid bg-pattern-crosshatch-art bg-pattern-diagonal-stripes bg-pattern-dense-hatch bg-pattern-diagonal bg-pattern-dot-grid bg-pattern-fine-grain bg-pattern-graph-paper bg-pattern-line-grid bg-pattern-sparse-grain bg-pattern-reverse-diagonal
 chevron       chevron-up chevron-down chevron-left chevron-right
 content       content-wrap content-inline-bounds
-control       choice-marker control-icon control-disabled field-disabled checkable-base control-base field-base press-scale
+control       choice-marker control-icon checkable-base control-base field-base
+look          look-dimmed look-pressed look-faded look-faded-down
 layout        stack-row stack-row-inline stack-column center-flex center-flex-inline center-grid fill-flex fill-absolute fill-fixed scroll-x scroll-y scroll-inline scroll-block
 media         media-cover media-contain media-fluid
 overlay       overlay-bounds overlay-content

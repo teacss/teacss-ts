@@ -20,6 +20,7 @@
     ["official-commons--content", "story", "official/commons", "content"],
     ["official-commons--control", "story", "official/commons", "control"],
     ["official-commons--layout", "story", "official/commons", "layout"],
+    ["official-commons--look", "story", "official/commons", "look"],
     ["official-commons--media", "story", "official/commons", "media"],
     ["official-commons--overlay", "story", "official/commons", "overlay"],
     ["official-commons--reset", "story", "official/commons", "reset"],

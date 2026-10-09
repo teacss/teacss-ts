@@ -60,7 +60,7 @@ const rows = [
       ),
     },
     {
-      caption: "disabled — control-disabled dims and de-clicks",
+      caption: "disabled — control-base composes look-dimmed@disabled and removes the pointer target",
       node: (
         <button className={`btn ${tone.solid}`} disabled type="button">
           Disabled
@@ -76,9 +76,9 @@ const rows = [
       ),
     },
     {
-      caption: "press-scale — transform and timing only, collapses under reduced motion",
+      caption: "look-pressed@active — scale on press with the transition on the base; reduced motion keeps scale:none",
       node: (
-        <button className={`btn press-scale ${tone.solid}`} type="button">
+        <button className={`btn transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce look-pressed@active ${tone.solid}`} type="button">
           Press me
         </button>
       ),
@@ -103,7 +103,7 @@ const rows = [
 
 const meta = preview.meta({
   title: "official/components",
-  ...officialStory("official-components--btn", rows, ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale", "compact"], learningRules, "btn"),
+  ...officialStory("official-components--btn", rows, ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "look-pressed", "compact"], learningRules, "btn"),
 });
 
 export const Btn = meta.story({ name: "btn" });

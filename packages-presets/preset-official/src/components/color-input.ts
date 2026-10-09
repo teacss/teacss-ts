@@ -1,10 +1,11 @@
+import { nativeFieldDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const colorInputShortcuts: CustomShortcut[] = [
   [
     "color-input",
     [
-      "field-disabled",
+      ...nativeFieldDisabled,
       "appearance:auto",
       "box-sizing:border-box",
       "d:inline-block",

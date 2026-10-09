@@ -147,7 +147,8 @@ precedence over source-matched CSS. Programmatic Core configuration can use
 
 ### Shared scoped fragments
 
-Write conditioned reuse as one literal `shortcut@condition` token:
+Write conditioned reuse as one literal `shortcut@condition` token (Official
+[state looks](presets.md#state-looks) are built for this):
 
 ```ts
 const nativePicker = "popup-surface@supports(appearance:base-select)@::picker(select)";

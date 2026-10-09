@@ -8,8 +8,12 @@
   "btn--compact": "/* layer: shortcuts */\n.btn--compact{padding-inline:calc(var(--spacing) * 2);padding-block:0;min-block-size:calc(var(--spacing) * 6);gap:calc(var(--spacing) * 1.5);font-size:var(--font-size-2x);line-height:var(--line-height-2x);}\n@media (min-width: 768px){\n.btn--compact{min-block-size:calc(var(--spacing) * 6);}\n}",
   "d:inline-flex": "/* layer: utilities */\n.d\\:inline-flex{display:inline-flex;}",
   "gap:2": "/* layer: utilities */\n.gap\\:2{gap:calc(var(--spacing) * 2);}",
+  "look-pressed@active": "/* layer: shortcuts */\n.look-pressed\\@active:active{scale:96%;}\n@media (prefers-reduced-motion: reduce){\n.look-pressed\\@active:active{scale:none;}\n}",
   "p-x:0": "/* layer: utilities */\n.p-x\\:0{padding-left:0;padding-right:0;}",
-  "press-scale": "/* layer: shortcuts */\n.press-scale:active{scale:96%;}\n.press-scale{transition-property:scale;transition-duration:150ms;transition-timing-function:ease-out;}\n@media (prefers-reduced-motion: reduce){\n.press-scale:active{scale:none;}\n.press-scale{transition:none;}\n}",
   "text-color:neutral-950": "/* layer: utilities */\n.text-color\\:neutral-950{color:var(--color-neutral-950);}",
-  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}"
+  "text-color:primary-000": "/* layer: utilities */\n.text-color\\:primary-000{color:var(--color-primary-000);}",
+  "transition-duration:150": "/* layer: utilities */\n.transition-duration\\:150{transition-duration:150ms;}",
+  "transition-property:[scale]": "/* layer: utilities */\n.transition-property\\:\\[scale\\]{transition-property:scale;}",
+  "transition-timing:ease-out": "/* layer: utilities */\n.transition-timing\\:ease-out{transition-timing-function:ease-out;}",
+  "transition:none@motion-reduce": "/* layer: utilities */\n@media (prefers-reduced-motion: reduce){\n.transition\\:none\\@motion-reduce{transition:none;}\n}"
 }

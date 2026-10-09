@@ -6,6 +6,21 @@ TeaCSS 0.7.0 已发布到 npm 和 VS Code Marketplace。将使用中的 TeaCSS �
 从更早版本升级时，先按 [0.6 升级指南](upgrading-to-0-6.md) 升到 0.6.9。
 从 0.6.9 升级时，先完成下方“Alignment 前缀改为缩写”，再依次处理 0.7.1 与 0.7.2 的变化。
 
+## 下一版本（版本号待定，未发布）
+
+Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`look-faded`、`look-faded-down`），
+使用方按自己的触发器追加条件，例如 `look-dimmed@data-disabled`。三个把外观绑在原生触发器上的
+公共名字删除，没有别名：
+
+| 删除 | 替代写法 |
+| --- | --- |
+| `control-disabled` | `look-dimmed@disabled pointer-events:none@disabled look-dimmed@aria-disabled` |
+| `field-disabled` | `look-dimmed@disabled cursor:not-allowed@disabled look-dimmed@aria-disabled cursor:not-allowed@aria-disabled` |
+| `press-scale` | `transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce look-pressed@active` |
+
+`control-base`、`field-base`、`checkable-base` 及使用它们的组件禁用外观不变，生成的 CSS 逐字节相同。
+框架组件库（如 Base UI 的 `data-disabled`）可以改写为 `look-dimmed@data-disabled`，不必再抄 `opacity:64`。
+
 ## 从 0.7.1 升级到 0.7.2
 
 将使用中的 TeaCSS 包统一到 `0.7.2` 并重新生成 CSS。本版有一项破坏性变更和若干默认外观变化。

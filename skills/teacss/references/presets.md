@@ -34,6 +34,25 @@ direct parts (`step-group step-group--vertical@md`). Utility overrides work exce
 Timeline hr/group/peer needs matching specificity or `!`.
 See [role colors](standard.md#colors) and [component patterns](patterns.md).
 
+### State looks
+
+A look is one state's appearance with no trigger; append yours:
+`look-dimmed@data-disabled`, `look-pressed@active`, `look-faded-down@data-ending-style`.
+
+| Look | Expands to |
+| --- | --- |
+| `look-dimmed` | `opacity:64` |
+| `look-pressed` | `scale:96 scale:none@motion-reduce` |
+| `look-faded` / `look-faded-down` | `opacity:0` / plus `translate-y:2` |
+
+Looks carry only motion/forced-colors guards; keep transitions, pointer and
+cursor policy on the base. Native disabled = `look-dimmed@disabled
+pointer-events:none@disabled look-dimmed@aria-disabled` (fields: `cursor:not-allowed`
+instead of the pointer rule). Press = `transition-property:[scale]
+transition-duration:150 transition-timing:ease-out transition:none@motion-reduce
+look-pressed@active`. `control-base`, `field-base` and `checkable-base` already
+compose the native disabled form.
+
 ### Required structure
 
 Keep parts direct:

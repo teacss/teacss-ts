@@ -1,3 +1,4 @@
+import { nativeControlDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const dockShortcuts: CustomShortcut[] = [
@@ -5,7 +6,7 @@ export const dockShortcuts: CustomShortcut[] = [
   [
     "dock-item",
     [
-      "control-disabled",
+      ...nativeControlDisabled,
       "stack-column",
       "ali:center",
       "juc:start",

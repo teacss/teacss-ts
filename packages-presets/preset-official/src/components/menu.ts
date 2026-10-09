@@ -1,3 +1,4 @@
+import { nativeControlDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const menuShortcuts: CustomShortcut[] = [
@@ -8,7 +9,7 @@ export const menuShortcuts: CustomShortcut[] = [
     "menu-action",
     [
       "control-icon",
-      "control-disabled",
+      ...nativeControlDisabled,
       "text-control",
       "pos:relative",
       "stack-row",

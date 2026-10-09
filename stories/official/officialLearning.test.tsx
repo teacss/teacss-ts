@@ -12,8 +12,8 @@ import { portableOfficialCode } from "./officialLearning";
 const pages = [...new Glob("{commons,components}/*.stories.tsx").scanSync({ cwd: import.meta.dir, absolute: true })].sort();
 
 describe("Official in-page learning", () => {
-  it("keeps all 70 leaves and only serializable page state", async () => {
-    expect(pages).toHaveLength(70);
+  it("keeps all 71 leaves and only serializable page state", async () => {
+    expect(pages).toHaveLength(71);
     let scenes = 0;
     for (const page of pages) {
       const module = await import(page);
@@ -43,7 +43,7 @@ describe("Official in-page learning", () => {
 
   it("keeps the ten button specimens without duplicating the active DOM", () => {
     const definition = Btn.meta.input.parameters?.learning as LearningDefinition;
-    expect(Object.keys(definition.scenes)).toEqual(["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale", "compact"]);
+    expect(Object.keys(definition.scenes)).toEqual(["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "look-pressed", "compact"]);
     const page = Btn.meta.input.render?.({ scene: "disabled" }, {} as never);
     const html = renderStoryNode(page);
     expect(html.match(/>Disabled<\/button>/gu)).toHaveLength(1);

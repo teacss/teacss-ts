@@ -175,7 +175,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
   await run("Official button scenes and actual native behavior", async () => {
     await open("official-components--btn");
     const workbench = page.locator("[data-learning-workbench]");
-    const scenes = ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "press-scale"];
+    const scenes = ["solid-button", "outline-button", "anchor", "labelled-icon", "icon-only", "pressed", "disabled", "aria-disabled", "look-pressed"];
     for (const scene of scenes) {
       await workbench.getByRole("combobox", { name: "Scenario", exact: true }).selectOption(scene);
       const code = await workbench.locator('[aria-label="Code listing"]').textContent();

@@ -5,6 +5,7 @@ import { chevronShortcuts } from "./chevron";
 import { contentShortcuts } from "./content";
 import { controlShortcuts } from "./control";
 import { layoutShortcuts } from "./layout";
+import { lookShortcuts } from "./look";
 import { mediaShortcuts } from "./media";
 import { overlayShortcuts } from "./overlay";
 import { resetShortcuts } from "./reset";
@@ -18,6 +19,7 @@ export const commonsShortcuts: CustomShortcut[] = [
   ...backgroundPatternShortcuts,
   ...chevronShortcuts,
   ...contentShortcuts,
+  ...lookShortcuts,
   ...controlShortcuts,
   ...layoutShortcuts,
   ...mediaShortcuts,

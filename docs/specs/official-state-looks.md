@@ -1,6 +1,6 @@
 ---
 source: v07-official-state-looks
-status: accepted
+status: done
 priority: P1
 target-version: 待定
 ---
@@ -168,7 +168,12 @@ Official 内部原来引用它们的 14 个组件改为展开**私有、不注�
 
 ## 7. 完成状态与开放事项
 
-- 2026-10-09：契约已确认，未实现。
+- 2026-10-09：已实现，未发布，版本待定。四个外观在 `commons/look.ts`；三个名字删除，14 个组件改展开
+  `control.ts` 内的私有数组 `nativeControlDisabled`、`nativeFieldDisabled`、`nativePressScale`。
+  等价夹具改为覆盖全部 421 个 Official shortcut（`tests/fixtures/shortcut-baseline.json`，基线 `37e8634d`），
+  比规格要求的 19 个更严：其余 418 个存活名字逐字节相同。Storybook 新增 `official/commons/look` 页，
+  btn 的 `press-scale` 场景改为 `look-pressed`。`bun run verify` 通过（12,135 测试）；`check:browser`
+  三引擎通过，期望值零改动（Official 61 路由 12,357 断言；Chromium 153.0.8010.12、Firefox 155.0、WebKit 26.6）。
 - 开放：第二批（sheet 滑入、高亮 / 选中）；是否为按压过渡增加 `transition-scale` 公共件
   （现 transition 家族用 `ease`，按压用 `ease-out`，加入会打破家族一致性，首批不加，看消费端是否重复）；
   "不可交互"外观（`vis:hidden pointer-events:none`）是否值得单列。

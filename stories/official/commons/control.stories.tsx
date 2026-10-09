@@ -80,9 +80,9 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("control-disabled", [
+  specimenRow("disabled controls", [
     {
-      caption: "native disabled removes the pointer target; aria-disabled only dims, so consumers must block pointer and keyboard activation together in their event logic",
+      caption: "control-base — native disabled dims and removes the pointer target; aria-disabled only dims, so consumers must block pointer and keyboard activation together in their event logic",
       node: (
         <>
           <button className={`${CONTROL} ${tone.outline}`} disabled type="button">
@@ -95,9 +95,9 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("field-disabled", [
+  specimenRow("disabled fields", [
     {
-      caption: "the form-control contract — the element keeps its pointer events, so the not-allowed cursor renders; control-disabled removes only a native disabled pointer target, and the two never compose",
+      caption: "field-base — the form-control contract: the element keeps its pointer events, so the not-allowed cursor renders; control-base removes only a native disabled pointer target",
       node: (
         <div className="stack-column gap:2 w:[20rem] max-w:100%">
           <input aria-label="Disabled input specimen" className={`field-base ${tone.input}`} defaultValue="disabled" disabled />
@@ -126,21 +126,11 @@ const rows = [
       ),
     },
   ]),
-  specimenRow("press-scale", [
-    {
-      caption: "press-scale — scale:96 while active, collapsed entirely under prefers-reduced-motion",
-      node: (
-        <button className={`${CONTROL} press-scale ${tone.outline}`} type="button">
-          Press and hold
-        </button>
-      ),
-    },
-  ]),
 ];
 
 const meta = preview.meta({
   title: "official/commons",
-  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select", "press-scale"], learningRules, "control"),
+  ...officialStory("official-commons--control", rows, [null, "control-base", "the-escape-hatch", "native-disabled-removes-the-pointer-target-aria-disabled-only-dims-so-consumers", "the-form-control-contract", null, "field-base-select"], learningRules, "control"),
 });
 
 export const Control = meta.story({ name: "control" });

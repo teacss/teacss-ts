@@ -7,12 +7,11 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，方向、范围、四个名字与"删除不合规名字"的要求已确认；
-  [规格](../specs/official-state-looks.md)已接受，未实现。基线 `2dc4e220`，根版本 0.7.2。
+- As of：2026-10-09，已实现，未发布，版本待定。[规格](../specs/official-state-looks.md)完成。
 - Works now：引擎已支持 `shortcut@条件`，外层条件作用于整个 shortcut，内部条件嵌套在外层之下。
   原型（规格 §2.4）证明现有 `control-disabled`、`control-base`、`press-scale`、`modal--motion`、
   `modal--backdrop-motion` 都能由无触发器的外观组合而成，生成 CSS 逐字节相同。
-- Next：按[计划](../plans/official-state-looks.md)实现；版本由用户决定。
+- Next：v08；发布后由 teasim 会话迁移消费端（react 16 个文件、astro 5 个文件引用三个删除名）。
 - Known limits：首批只做四个外观；sheet 的四向滑入、菜单高亮留到第二批。
 
 ## Problem

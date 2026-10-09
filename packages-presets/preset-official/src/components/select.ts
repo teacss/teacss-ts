@@ -1,3 +1,4 @@
+import { nativeFieldDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 const customizable = "@[select.select&:not([multiple]):not([size])]@supports(appearance:base-select)@!forced-colors";
@@ -11,7 +12,7 @@ export const selectShortcuts: CustomShortcut[] = [
     "select",
     [
       "text-field",
-      "field-disabled",
+      ...nativeFieldDisabled,
       "box-sizing:border-box",
       "d:block",
       "w:100%",

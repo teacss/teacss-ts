@@ -1,3 +1,4 @@
+import { nativeFieldDisabled } from "../commons/control";
 import type { CustomShortcut } from "../types";
 
 export const fileInputShortcuts: CustomShortcut[] = [
@@ -5,7 +6,7 @@ export const fileInputShortcuts: CustomShortcut[] = [
     "file-input",
     [
       "text-field",
-      "field-disabled",
+      ...nativeFieldDisabled,
       "box-sizing:border-box",
       "stack-row-inline",
       "w:100%",

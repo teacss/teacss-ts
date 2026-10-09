@@ -357,7 +357,7 @@ describe("commons shortcut ownership", () => {
 
   test("owns repeated cross-component foundations under commons", () => {
     const expected = {
-      "checkable-base": `field-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
+      "checkable-base": `look-dimmed@disabled cursor:not-allowed@disabled look-dimmed@aria-disabled cursor:not-allowed@aria-disabled appearance:none box-sizing:border-box d:inline-block pos:relative vertical-align:middle flex-shrink:0 cursor:pointer`,
       "scroll-x": "min-w:0 overflow-x:auto overscroll-behavior-x:contain",
       "scroll-y": "min-h:0 overflow-y:auto overscroll-behavior-y:contain",
       "text-balance": "text-wrap:balance overflow-wrap:anywhere",
@@ -472,7 +472,7 @@ describe("catalogue documentation", () => {
   test("stories use the shared CSF factory authoring pattern", () => {
     const stories = storySources();
 
-    expect(stories).toHaveLength(70);
+    expect(stories).toHaveLength(71);
     expect(stories.every((source) => source.includes('import preview from "#.storybook/preview";'))).toBe(true);
     expect(stories.every((source) => source.includes("const rows = [") && source.includes("preview.meta({") && /officialStory\(\s*"official-[^"]+",\s*rows,/u.test(source) && source.includes("meta.story({"))).toBe(true);
     expect(stories.every((source) => !source.includes("args: { rows"))).toBe(true);
@@ -488,7 +488,7 @@ describe("catalogue documentation", () => {
     const commonTitles = commonStoryFiles.map((file) => /title:\s*"([^"]+)"/u.exec(readFileSync(join(STORIES, "commons", file), "utf8"))?.[1]).sort();
 
     expect(rootFoundations).toEqual([]);
-    expect(commonFiles).toEqual(["accessibility.ts", "background-pattern.ts", "chevron.ts", "content.ts", "control.ts", "index.ts", "layout.ts", "media.ts", "overlay.ts", "reset.ts", "skeleton.ts", "surface.ts", "transition.ts", "typography.ts"]);
+    expect(commonFiles).toEqual(["accessibility.ts", "background-pattern.ts", "chevron.ts", "content.ts", "control.ts", "index.ts", "layout.ts", "look.ts", "media.ts", "overlay.ts", "reset.ts", "skeleton.ts", "surface.ts", "transition.ts", "typography.ts"]);
     expect(commonStoryFiles).toEqual([
       "accessibility.stories.tsx",
       "background-pattern.stories.tsx",
@@ -496,6 +496,7 @@ describe("catalogue documentation", () => {
       "content.stories.tsx",
       "control.stories.tsx",
       "layout.stories.tsx",
+      "look.stories.tsx",
       "media.stories.tsx",
       "overlay.stories.tsx",
       "reset.stories.tsx",
@@ -512,7 +513,7 @@ describe("catalogue documentation", () => {
     const titles = storySources().map((source) => /title:\s*"([^"]+)"/u.exec(source)?.[1]);
 
     expect(preview).toMatch(/"official",\s*\[\s*"commons",\s*"components",\s*"\*"\s*\]/u);
-    expect(titles.filter((title) => title === "official/commons")).toHaveLength(13);
+    expect(titles.filter((title) => title === "official/commons")).toHaveLength(14);
     expect(titles.filter((title) => title === "official/components")).toHaveLength(57);
     expect(titles.every((title) => title?.startsWith("official/"))).toBe(true);
   });
@@ -1520,10 +1521,10 @@ describe("catalogue correctness", () => {
   });
 
   test("aria-disabled styling does not create pointer-only disabling", () => {
-    const body = shortcuts["control-disabled"] ?? "";
+    const body = shortcuts["control-base"] ?? "";
 
     expect(body).toContain("pointer-events:none@disabled");
-    expect(body).toContain("opacity:64@aria-disabled");
+    expect(body).toContain("look-dimmed@aria-disabled");
     expect(body).not.toContain("pointer-events:none@aria-disabled");
   });
 
@@ -1776,25 +1777,25 @@ describe("catalogue correctness", () => {
     expect(losers).toEqual([]);
   });
 
-  test("no body composes control-disabled and then writes a native-disabled cursor", () => {
-    // `control-disabled` removes a natively disabled element as a pointer
+  test("no body removes the native-disabled pointer and then writes a native-disabled cursor", () => {
+    // `pointer-events:none@disabled` removes a natively disabled element as a pointer
     // target, so a `cursor:*@disabled` on that element can never render — the
     // cursor shown is whatever the parent carries, which inside a `field-row`
-    // is `pointer`. Form controls compose `field-disabled` instead, which
-    // keeps the pointer and shows `not-allowed`. `checkbox`, `radio` and
+    // is `pointer`. Form controls write `cursor:not-allowed@disabled` instead,
+    // which keeps the pointer and shows `not-allowed`. `checkbox`, `radio` and
     // `toggle` shipped the dead pairing before this guard existed.
-    const composesControlDisabled = (name: string, seen: Set<string>): boolean => {
+    const removesDisabledPointer = (name: string, seen: Set<string>): boolean => {
       const body = shortcuts[name];
       if (body === undefined || seen.has(name)) return false;
       const next = new Set(seen).add(name);
       return body.split(/\s+/u).some((token) => {
         const target = token.split("@")[0] ?? "";
-        return target === "control-disabled" || (shortcuts[target] !== undefined && composesControlDisabled(target, next));
+        return token === "pointer-events:none@disabled" || (shortcuts[target] !== undefined && removesDisabledPointer(target, next));
       });
     };
 
     const offenders = Object.entries(shortcuts)
-      .filter(([name, body]) => composesControlDisabled(name, new Set()) && /(?:^|\s)cursor:[^\s@]+@disabled(?:\s|$)/u.test(body))
+      .filter(([name, body]) => removesDisabledPointer(name, new Set()) && /(?:^|\s)cursor:[^\s@]+@disabled(?:\s|$)/u.test(body))
       .map(([name]) => name);
 
     expect(offenders).toEqual([]);
