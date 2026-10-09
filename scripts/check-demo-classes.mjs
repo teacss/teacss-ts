@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { parseEntry, resolvePresets } from "@teacss/config";
+import { parseEntry, resolveEntryConfig } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { generateEntryCss, optimize } from "@teacss/rsbuild";
 import { declsOf } from "../stories/standard/_vocab/declsOf.ts";
@@ -109,10 +109,9 @@ function loadStorybookInputs() {
   return { base, entry, entryCss, files, sources };
 }
 
-async function createStorybookGenerator({ base, entry, sources }) {
-  const presets = await resolvePresets(entry.presets, base);
-  const shortcuts = entry.shortcuts.map(({ name, expansion }) => [name, expansion]);
-  const generator = await createGenerator({ presets, shortcuts });
+async function createStorybookGenerator({ base, entryCss, sources }) {
+  const { config } = await resolveEntryConfig(entryCss, base, resolve(base, "index.css"));
+  const generator = await createGenerator(config);
   const source = sources.join("\n");
   const result = await generator.generate(source, { preflights: false });
   return { generator, scanned: result.matched };

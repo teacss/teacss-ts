@@ -128,8 +128,8 @@ per view), the value (`900` for links, icons, indicators and checked fills, with
 (`900` for text, icons and validation borders), the soft badge (`200` + `950`),
 and the strong face (`900` + `neutral-100`, `950` hovered). `900` + `neutral-100`
 reaches 4.5:1 for every family; `800` + `000` reaches Radix's 3:1. Alpha serves
-only disabled text (`neutral-900/60`) and scrims. Charts write palette families
-directly, such as `fill-color:indigo-900`, never roles.
+only disabled text (`neutral-900/60`) and scrims. Charts write dictionary names,
+such as `fill-color:office-900`; the entry dictionary binds office to indigo.
 
 `ink` is a complete 12-step physical palette in both modes: gray surfaces,
 near-black light-mode and near-white dark-mode 800/850 fills, and 900/950 text.
@@ -147,7 +147,7 @@ The CSS entry registers the selectable built-in physical palettes:
 @presets "standard,official";
 @primary "ink,gray,gold,red,blue";
 @neutral "gray,sage,slate";
-@focused "gray,blue";
+@custom focused "primary";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
@@ -175,7 +175,9 @@ Only html role attributes, `data-css-appearance` and configured mode aliases sel
 colors. Descendants inherit; the same markers on descendants have no effect.
 Missing, empty, unknown or undeclared role values use configured defaults.
 Focused defaults to final global neutral while preserving explicit default
-step overrides. Valid root focused selection chooses an independent palette.
+step overrides. The site may bind focus once with `@custom focused "primary";`,
+`"neutral"` or a complete palette. `@focused` lists are removed; `data-css-focused`
+has no effect. The other six roles retain their selectable lists.
 Changing root attributes switches registered candidates without regenerating CSS.
 
 `@dark` / `@light` inspect html for every final target, including pseudo-elements.
@@ -357,3 +359,18 @@ application or Official shortcuts. Removing an activator restores its default;
 `off`, `true`, variable, arbitrary, and CSS-wide values are unsupported.
 
 Pre-1.0. Keep tests and documentation aligned when changing vocabulary.
+
+### Data dictionaries and reports
+
+`@custom office "indigo";` registers 13 alias steps (including `000` with white
+fallback), preserving on-demand reference closure and global mode values.
+Write `bg-color:office-900` or `fill-color:office-900/50@hover`; keep physical
+families in the dictionary. Targets require 12 effective steps and cannot be
+aliases; focused alone may follow primary/neutral. Per-step and mode blocks
+remain available for overrides. Config owns validation and editor source ranges.
+
+State needs an action or judgement and text. Category uses a fixed dictionary
+name/order; quantity uses a sequential meaning, direction a site-defined pair.
+Reports share those meanings, numbers, units, global mode and font. They use one
+neutral-100 surface, neutral-500 section lines, prose-hans paragraphs, 32px tables
+outside prose and directly labelled charts, without primary, controls or compact.

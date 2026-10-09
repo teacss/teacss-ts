@@ -192,7 +192,7 @@ verify a visible native focus indicator and Space to toggle the checkbox.
 For global html role/scheme selection, run
 `bun packages-presets/preset-standard/tests/theme-browser.ts`. Check full,
 on-demand, disabled preflight, literal mode names, root aliases, explicit
-`preflightRoot`, all seven CSS-registered roles, focused fallback and actual
+`preflightRoot`, all seven role variables, six CSS candidate lists, site-bound focused and actual
 focus outlines. Descendant role/scheme/alias markers must be ignored; dynamic
 root changes and node moves must preserve the global selection. Optimize routes
 with the same LightningCSS version as build adapters and inspect

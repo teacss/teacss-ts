@@ -99,7 +99,6 @@ function checkDenseContrast(families: string[]) {
     root.setAttribute("data-css-appearance", mode);
     for (const primary of ["ink", "lime"]) {
       root.setAttribute("data-css-primary", primary);
-      root.setAttribute("data-css-focused", primary);
       const label = `${mode} primary=${primary}`;
       value(label, "primary");
       faces(label, "primary");
@@ -109,7 +108,6 @@ function checkDenseContrast(families: string[]) {
       for (const tint of ["primary-200", "primary-300"]) for (const text of ["neutral-950", "neutral-900"]) check(label, text, tint, 4.5);
     }
     root.removeAttribute("data-css-primary");
-    root.removeAttribute("data-css-focused");
     for (const state of ["success", "warning", "failure", "general"]) {
       value(`${mode} ${state}`, state);
       faces(`${mode} ${state}`, state);
@@ -130,7 +128,7 @@ function checkDenseContrast(families: string[]) {
 export async function denseContrastPage() {
   const { resolveEntryConfig } = await import("../../../packages-engine/config/src/resolveEntryConfig");
   const { BUILTIN_ROLE_PALETTES } = await import("../src/role-palettes");
-  const entry = await resolveEntryConfig('@presets "standard"; @primary "ink,lime"; @focused "ink,lime";', import.meta.dir);
+  const entry = await resolveEntryConfig('@presets "standard"; @primary "ink,lime"; @custom focused "primary";', import.meta.dir);
   const generator = await createGenerator<Theme>({ ...entry.config, presets: [presetStandard({ preflight: true }) as never, ...(entry.config.presets ?? [])] });
   const css = (await generator.generate("")).css;
   return `<!doctype html><html><meta charset="utf-8"><style>${css}</style><body><pre id="results"></pre><script>window.regionResult=(${checkDenseContrast.toString()})(${JSON.stringify(BUILTIN_ROLE_PALETTES)});document.getElementById("results").textContent=JSON.stringify(window.regionResult,null,2);</script></body></html>`;

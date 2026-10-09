@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { resolveEntryConfig } from "@teacss/config";
 import { createGenerator, parseClassToken } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { DEFAULT_BREAKPOINTS, DEFAULT_CONTAINERS, DIRECTIONS, MEDIA_FEATURES, PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../packages-presets/preset-standard/src/conditions/vocabulary.ts";
@@ -377,7 +378,10 @@ describe("TeaCSS skill", () => {
     // Retired spellings and other-framework habits that would emit nothing.
     const forbidden = [/\bposition:(?:static|relative|absolute|fixed|sticky)\b/, /\bshadow-(?:sm|md|lg)\b/, /\brounded-/, /\bhover:[a-z-]+:/, /\bmd:[a-z-]+:/];
     const tokens = [...new Set([...guidanceTokens(design), ...guidanceTokens(patterns)])];
-    const generator = await createGenerator({ presets: [presetStandard()] });
+    const dictionary = [...patterns.matchAll(/```css\n([\s\S]*?)```/g)].find((match) => match[1].includes('@custom office "indigo";'))?.[1];
+    expect(dictionary).toBeDefined();
+    const { config } = await resolveEntryConfig(dictionary, process.cwd());
+    const generator = await createGenerator(config);
     const { matched } = await generator.generate(tokens, { minify: true, preflights: false });
 
     expect(design.includes("## Reviewing")).toEqual(false);

@@ -38,11 +38,14 @@ describe("DensityPage", () => {
     }
   });
 
-  it("writes roles outside the chart and palette families only inside it", () => {
+  it("writes shared dictionary meanings and separates vacancy from judgement states", () => {
     expect(chartStart).toBeGreaterThan(0);
-    expect([...html.slice(0, chartStart).matchAll(familyToken)]).toEqual([]);
-    const chartFamilies = new Set([...chart.matchAll(familyToken)].map((match) => match[1]));
-    expect([...chartFamilies].sort()).toEqual(["brown", "crimson", "gold", "grass", "indigo", "plum", "sky", "teal"]);
-    for (const reserved of ["lime", "jade", "amber", "red", "blue"]) expect(chartFamilies.has(reserved)).toBe(false);
+    expect([...html.matchAll(familyToken)]).toEqual([]);
+    for (const name of ["office", "retail", "residential", "industrial", "other"]) expect(html).toContain(`data-meaning="${name}-900"`);
+    for (const step of [300, 500, 700, 800, 900]) expect(chart).toContain(`bg-color:occupancy-${step}`);
+    for (const name of ["up", "down"]) expect(chart).toContain(`bg-color:${name}-900`);
+    expect(html).toMatch(/bg-color:neutral-200 text-color:neutral-950[^>]*>Vacant/);
+    expect(html).toContain("Occupancy %");
+    expect(html).toContain("Category");
   });
 });

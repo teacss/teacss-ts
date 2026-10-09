@@ -1,0 +1,4223 @@
+{
+  "scope": {
+    "baseline": "20e759209f1c4bbc7069cd922c4c4e1945376292",
+    "version": "0.7.2",
+    "publication": false
+  },
+  "historicalResults": {
+    "source": "Recorded from the live command outputs in this run; original raw outputs were not separately archived. Final full gates below revalidate all behavior.",
+    "baselineVerify": {
+      "commit": "89bd0465",
+      "passedTests": 12146
+    },
+    "engineVerify": {
+      "commit": "1704f669",
+      "initialPassedTests": 12154,
+      "initialTimeoutFailures": 3,
+      "retryPassedTests": 12157
+    },
+    "engineBrowser": {
+      "themeAssertionsPerEngine": 3470,
+      "supersededBy": "finalBrowser.theme, which adds the data-surfaces route"
+    }
+  },
+  "initialStorybookFailure": {
+    "commit": "1704f669d470408c1326f0b012977c780f52ed41",
+    "dirty": true,
+    "url": "http://localhost:3000/",
+    "time": "2026-10-09T19:38:29.942Z",
+    "navigation": 544,
+    "failures": [
+      {
+        "engine": "firefox",
+        "id": "concepts-introduce--introduce-story",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#storybook-root') to be visible\u001b[22m\n\u001b[2m    56 × locator resolved to hidden <div id=\"storybook-root\"></div>\u001b[22m\n"
+      }
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.12",
+        "checks": [
+          {
+            "name": "padding real effect, code, reset and reference application",
+            "status": "passed"
+          },
+          {
+            "name": "invalid URL args and logical spacing context",
+            "status": "passed"
+          },
+          {
+            "name": "narrow viewport has no page overflow",
+            "status": "passed"
+          },
+          {
+            "name": "manager native Controls and dynamic Code",
+            "status": "passed"
+          },
+          {
+            "name": "sharing restores args, boolean types and registered globals",
+            "status": "passed"
+          },
+          {
+            "name": "persistent reference selection and keyboard return",
+            "status": "passed"
+          },
+          {
+            "name": "icon current rule and rejected clipboard feedback",
+            "status": "passed"
+          }
+        ],
+        "verifiedLeaves": 544
+      },
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "checks": [
+          {
+            "name": "padding real effect, code, reset and reference application",
+            "status": "passed"
+          },
+          {
+            "name": "invalid URL args and logical spacing context",
+            "status": "passed"
+          },
+          {
+            "name": "narrow viewport has no page overflow",
+            "status": "passed"
+          },
+          {
+            "name": "manager native Controls and dynamic Code",
+            "status": "passed"
+          },
+          {
+            "name": "sharing restores args, boolean types and registered globals",
+            "status": "passed"
+          },
+          {
+            "name": "persistent reference selection and keyboard return",
+            "status": "passed"
+          },
+          {
+            "name": "icon current rule and rejected clipboard feedback",
+            "status": "passed"
+          }
+        ],
+        "verifiedLeaves": 543
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "checks": [
+          {
+            "name": "padding real effect, code, reset and reference application",
+            "status": "passed"
+          },
+          {
+            "name": "invalid URL args and logical spacing context",
+            "status": "passed"
+          },
+          {
+            "name": "narrow viewport has no page overflow",
+            "status": "passed"
+          },
+          {
+            "name": "manager native Controls and dynamic Code",
+            "status": "passed"
+          },
+          {
+            "name": "sharing restores args, boolean types and registered globals",
+            "status": "passed"
+          },
+          {
+            "name": "persistent reference selection and keyboard return",
+            "status": "passed"
+          },
+          {
+            "name": "icon current rule and rejected clipboard feedback",
+            "status": "passed"
+          }
+        ],
+        "verifiedLeaves": 544
+      }
+    ]
+  },
+  "developmentVisual": {
+    "passed": true,
+    "views": 8,
+    "results": [
+      {
+        "kind": "dev",
+        "story": "density",
+        "width": 1280,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-density-dev-light-1280.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.86 0.072 323.913)",
+            "target": "oklch(0.86 0.072 323.913)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.981 0 0)",
+            "target": "oklch(0.981 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.856 0.064 181.415)",
+            "target": "oklch(0.856 0.064 181.415)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 11
+      },
+      {
+        "kind": "dev",
+        "story": "report",
+        "width": 1280,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-report-dev-light-1280.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 0
+      },
+      {
+        "kind": "dev",
+        "story": "density",
+        "width": 1280,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-density-dev-dark-1280.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.389 0.097 324.198)",
+            "target": "oklch(0.389 0.097 324.198)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.213 0 0)",
+            "target": "oklch(0.213 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.414 0.065 185.376)",
+            "target": "oklch(0.414 0.065 185.376)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 11
+      },
+      {
+        "kind": "dev",
+        "story": "report",
+        "width": 1280,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-report-dev-dark-1280.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 0
+      },
+      {
+        "kind": "dev",
+        "story": "density",
+        "width": 390,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-density-dev-light-390.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.86 0.072 323.913)",
+            "target": "oklch(0.86 0.072 323.913)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.981 0 0)",
+            "target": "oklch(0.981 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.856 0.064 181.415)",
+            "target": "oklch(0.856 0.064 181.415)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 11
+      },
+      {
+        "kind": "dev",
+        "story": "report",
+        "width": 390,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-report-dev-light-390.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 0
+      },
+      {
+        "kind": "dev",
+        "story": "density",
+        "width": 390,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-density-dev-dark-390.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.389 0.097 324.198)",
+            "target": "oklch(0.389 0.097 324.198)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.213 0 0)",
+            "target": "oklch(0.213 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.414 0.065 185.376)",
+            "target": "oklch(0.414 0.065 185.376)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 11
+      },
+      {
+        "kind": "dev",
+        "story": "report",
+        "width": 390,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-report-dev-dark-390.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 0
+      }
+    ]
+  },
+  "finalBrowser": {
+    "command": "bun run check:browser",
+    "exitCode": 0,
+    "sourceState": "Complete v11 implementation working tree after gallery verifier repair 5b30562d",
+    "theme": {
+      "passed": true,
+      "engines": [
+        {
+          "name": "chromium",
+          "version": "153.0.8010.12",
+          "routes": [
+            {
+              "route": "/names",
+              "assertions": 12
+            },
+            {
+              "route": "/names-on-demand",
+              "assertions": 12
+            },
+            {
+              "route": "/contrast",
+              "assertions": 62
+            },
+            {
+              "route": "/contrast-dense",
+              "assertions": 588
+            },
+            {
+              "route": "/data-surfaces",
+              "assertions": 278
+            },
+            {
+              "route": "/defaults-true",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-layers",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-layers-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-layers",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-layers-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-false",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-optimized",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-layers",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-layers-optimized",
+              "assertions": 23
+            },
+            {
+              "route": "/roles-standard-true",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-layers",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-layers-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-layers",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-layers-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-official-true",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-layers",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-layers-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-layers",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-layers-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/focused-default-standard-true",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-true-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-on-demand",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-on-demand-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-true",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-true-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-on-demand",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-on-demand-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/",
+              "assertions": 116
+            },
+            {
+              "route": "/on-demand",
+              "assertions": 116
+            },
+            {
+              "route": "/minified",
+              "assertions": 116
+            },
+            {
+              "route": "/optimized",
+              "assertions": 116
+            },
+            {
+              "route": "/default",
+              "assertions": 96
+            },
+            {
+              "route": "/no-preflight",
+              "assertions": 64
+            },
+            {
+              "route": "/optimized-no-preflight",
+              "assertions": 64
+            },
+            {
+              "route": "/generation-no-preflight",
+              "assertions": 64
+            }
+          ],
+          "assertions": 3748
+        },
+        {
+          "name": "firefox",
+          "version": "155.0",
+          "routes": [
+            {
+              "route": "/names",
+              "assertions": 12
+            },
+            {
+              "route": "/names-on-demand",
+              "assertions": 12
+            },
+            {
+              "route": "/contrast",
+              "assertions": 62
+            },
+            {
+              "route": "/contrast-dense",
+              "assertions": 588
+            },
+            {
+              "route": "/data-surfaces",
+              "assertions": 278
+            },
+            {
+              "route": "/defaults-true",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-layers",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-layers-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-layers",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-layers-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-false",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-optimized",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-layers",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-layers-optimized",
+              "assertions": 23
+            },
+            {
+              "route": "/roles-standard-true",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-layers",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-layers-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-layers",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-layers-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-official-true",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-layers",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-layers-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-layers",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-layers-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/focused-default-standard-true",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-true-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-on-demand",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-on-demand-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-true",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-true-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-on-demand",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-on-demand-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/",
+              "assertions": 116
+            },
+            {
+              "route": "/on-demand",
+              "assertions": 116
+            },
+            {
+              "route": "/minified",
+              "assertions": 116
+            },
+            {
+              "route": "/optimized",
+              "assertions": 116
+            },
+            {
+              "route": "/default",
+              "assertions": 96
+            },
+            {
+              "route": "/no-preflight",
+              "assertions": 64
+            },
+            {
+              "route": "/optimized-no-preflight",
+              "assertions": 64
+            },
+            {
+              "route": "/generation-no-preflight",
+              "assertions": 64
+            }
+          ],
+          "assertions": 3748
+        },
+        {
+          "name": "webkit",
+          "version": "26.6",
+          "routes": [
+            {
+              "route": "/names",
+              "assertions": 12
+            },
+            {
+              "route": "/names-on-demand",
+              "assertions": 12
+            },
+            {
+              "route": "/contrast",
+              "assertions": 62
+            },
+            {
+              "route": "/contrast-dense",
+              "assertions": 588
+            },
+            {
+              "route": "/data-surfaces",
+              "assertions": 278
+            },
+            {
+              "route": "/defaults-true",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-layers",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-true-layers-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-layers",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-on-demand-layers-optimized",
+              "assertions": 51
+            },
+            {
+              "route": "/defaults-false",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-optimized",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-layers",
+              "assertions": 23
+            },
+            {
+              "route": "/defaults-false-layers-optimized",
+              "assertions": 23
+            },
+            {
+              "route": "/roles-standard-true",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-layers",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-true-layers-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-layers",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-standard-on-demand-layers-optimized",
+              "assertions": 58
+            },
+            {
+              "route": "/roles-official-true",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-layers",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-true-layers-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-layers",
+              "assertions": 67
+            },
+            {
+              "route": "/roles-official-on-demand-layers-optimized",
+              "assertions": 67
+            },
+            {
+              "route": "/focused-default-standard-true",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-true-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-on-demand",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-standard-on-demand-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-true",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-true-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-on-demand",
+              "assertions": 68
+            },
+            {
+              "route": "/focused-default-official-on-demand-configured",
+              "assertions": 68
+            },
+            {
+              "route": "/",
+              "assertions": 116
+            },
+            {
+              "route": "/on-demand",
+              "assertions": 116
+            },
+            {
+              "route": "/minified",
+              "assertions": 116
+            },
+            {
+              "route": "/optimized",
+              "assertions": 116
+            },
+            {
+              "route": "/default",
+              "assertions": 96
+            },
+            {
+              "route": "/no-preflight",
+              "assertions": 64
+            },
+            {
+              "route": "/optimized-no-preflight",
+              "assertions": 64
+            },
+            {
+              "route": "/generation-no-preflight",
+              "assertions": 64
+            }
+          ],
+          "assertions": 3748
+        }
+      ]
+    },
+    "spacing": {
+      "passed": true,
+      "engines": [
+        {
+          "name": "chromium",
+          "version": "153.0.8010.12",
+          "routes": [
+            {
+              "route": "/?preflight=true&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=1&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=1&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=1&optimized=1",
+              "assertions": 721
+            }
+          ],
+          "assertions": 8652
+        },
+        {
+          "name": "firefox",
+          "version": "155.0",
+          "routes": [
+            {
+              "route": "/?preflight=true&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=1&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=1&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=1&optimized=1",
+              "assertions": 721
+            }
+          ],
+          "assertions": 8652
+        },
+        {
+          "name": "webkit",
+          "version": "26.6",
+          "routes": [
+            {
+              "route": "/?preflight=true&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=true&layers=1&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=on-demand&layers=1&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=0&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=0&optimized=1",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=1&optimized=0",
+              "assertions": 721
+            },
+            {
+              "route": "/?preflight=false&layers=1&optimized=1",
+              "assertions": 721
+            }
+          ],
+          "assertions": 8652
+        }
+      ]
+    },
+    "regressions": {
+      "passed": true,
+      "engines": [
+        {
+          "name": "chromium",
+          "version": "153.0.8010.12",
+          "routes": [
+            {
+              "route": "/?layers=0&optimized=0",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=0&optimized=1",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=1&optimized=0",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=1&optimized=1",
+              "assertions": 13
+            }
+          ],
+          "assertions": 52
+        },
+        {
+          "name": "firefox",
+          "version": "155.0",
+          "routes": [
+            {
+              "route": "/?layers=0&optimized=0",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=0&optimized=1",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=1&optimized=0",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=1&optimized=1",
+              "assertions": 13
+            }
+          ],
+          "assertions": 52
+        },
+        {
+          "name": "webkit",
+          "version": "26.6",
+          "routes": [
+            {
+              "route": "/?layers=0&optimized=0",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=0&optimized=1",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=1&optimized=0",
+              "assertions": 13
+            },
+            {
+              "route": "/?layers=1&optimized=1",
+              "assertions": 13
+            }
+          ],
+          "assertions": 52
+        }
+      ]
+    },
+    "official": {
+      "passed": true,
+      "engines": [
+        {
+          "name": "chromium",
+          "version": "153.0.8010.12",
+          "assertions": 12799,
+          "forcedColors": "active and restored",
+          "routeCount": 79
+        },
+        {
+          "name": "firefox",
+          "version": "155.0",
+          "assertions": 12799,
+          "forcedColors": "active and restored",
+          "routeCount": 79
+        },
+        {
+          "name": "webkit",
+          "version": "26.6",
+          "assertions": 12799,
+          "forcedColors": "active and restored",
+          "routeCount": 79
+        }
+      ]
+    }
+  },
+  "finalStorybook": {
+    "static": {
+      "url": "http://localhost:3111/",
+      "time": "2026-10-09T19:47:56.169Z",
+      "navigation": 544,
+      "failures": [],
+      "engines": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "verifiedLeaves": 544,
+          "checks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "verifiedLeaves": 544,
+          "checks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "verifiedLeaves": 544,
+          "checks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    "development": {
+      "url": "http://localhost:3000/",
+      "time": "2026-10-09T19:51:40.400Z",
+      "navigation": 544,
+      "failures": [],
+      "engines": [
+        {
+          "engine": "chromium",
+          "version": "153.0.8010.12",
+          "verifiedLeaves": 544,
+          "checks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "firefox",
+          "version": "155.0",
+          "verifiedLeaves": 544,
+          "checks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "engine": "webkit",
+          "version": "26.6",
+          "verifiedLeaves": 544,
+          "checks": [
+            {
+              "name": "padding real effect, code, reset and reference application",
+              "status": "passed"
+            },
+            {
+              "name": "invalid URL args and logical spacing context",
+              "status": "passed"
+            },
+            {
+              "name": "narrow viewport has no page overflow",
+              "status": "passed"
+            },
+            {
+              "name": "manager native Controls and dynamic Code",
+              "status": "passed"
+            },
+            {
+              "name": "sharing restores args, boolean types and registered globals",
+              "status": "passed"
+            },
+            {
+              "name": "persistent reference selection and keyboard return",
+              "status": "passed"
+            },
+            {
+              "name": "icon current rule and rejected clipboard feedback",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "finalVerify": {
+    "command": "bun run verify",
+    "exitCode": 0,
+    "passedTests": 12161,
+    "failedTests": 0,
+    "testFiles": 428,
+    "expectCalls": 38364,
+    "testDurationSeconds": 34.42,
+    "sourceState": "Final v11 source, generated resources, documentation and completion metadata before the data/report commit; unchanged source after the retained timing failure",
+    "rawOutput": "data-semantics-verify.txt",
+    "rawOutputNormalization": "ANSI escape sequences and trailing line whitespace removed; command output retained"
+  },
+  "hmrStorybookFailure": {
+    "commit": "1704f669d470408c1326f0b012977c780f52ed41",
+    "dirty": true,
+    "url": "http://localhost:3000/",
+    "time": "2026-10-09T19:44:37.737Z",
+    "navigation": 544,
+    "failures": [
+      {
+        "engine": "firefox",
+        "id": "standard-graphics--object-fit",
+        "error": "standard-graphics--object-fit runtime errors\n+ actual - expected\n\n+ [\n+   `can't access property \"importFn\", newModule is undefined`\n+ ]\n- []\n"
+      },
+      {
+        "engine": "firefox",
+        "id": "standard-graphics--object-position",
+        "error": "standard-graphics--object-position runtime errors\n+ actual - expected\n\n+ [\n+   `can't access property \"importFn\", newModule is undefined`\n+ ]\n- []\n"
+      }
+    ],
+    "engines": [
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "verifiedLeaves": 542,
+        "checks": [
+          {
+            "name": "padding real effect, code, reset and reference application",
+            "status": "passed"
+          },
+          {
+            "name": "invalid URL args and logical spacing context",
+            "status": "passed"
+          },
+          {
+            "name": "narrow viewport has no page overflow",
+            "status": "passed"
+          },
+          {
+            "name": "manager native Controls and dynamic Code",
+            "status": "passed"
+          },
+          {
+            "name": "sharing restores args, boolean types and registered globals",
+            "status": "passed"
+          },
+          {
+            "name": "persistent reference selection and keyboard return",
+            "status": "passed"
+          },
+          {
+            "name": "icon current rule and rejected clipboard feedback",
+            "status": "passed"
+          }
+        ]
+      }
+    ]
+  },
+  "narrowOverflowExperiment": {
+    "url": "http://localhost:3000/iframe.html?id=concepts-density--density",
+    "viewport": 390,
+    "beforeDocumentWidth": 705,
+    "experiment": "table.parentElement.style.position = relative",
+    "afterDocumentWidth": 390,
+    "sourceFix": "stories/concepts/density/DensityPage.tsx: pos:relative on overflow-x:auto wrapper",
+    "supersededBy": "developmentVisual results at width390, final staticVisual"
+  },
+  "staticVisual": {
+    "passed": true,
+    "views": 8,
+    "results": [
+      {
+        "kind": "static",
+        "story": "density",
+        "width": 1280,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-density-static-light-1280.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.86 0.072 323.913)",
+            "target": "oklch(0.86 0.072 323.913)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.981 0 0)",
+            "target": "oklch(0.981 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.856 0.064 181.415)",
+            "target": "oklch(0.856 0.064 181.415)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 11
+      },
+      {
+        "kind": "static",
+        "story": "report",
+        "width": 1280,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-report-static-light-1280.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 0
+      },
+      {
+        "kind": "static",
+        "story": "density",
+        "width": 1280,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-density-static-dark-1280.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.389 0.097 324.198)",
+            "target": "oklch(0.389 0.097 324.198)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.213 0 0)",
+            "target": "oklch(0.213 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.414 0.065 185.376)",
+            "target": "oklch(0.414 0.065 185.376)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 11
+      },
+      {
+        "kind": "static",
+        "story": "report",
+        "width": 1280,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-report-static-dark-1280.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 1280,
+        "viewport": 1280,
+        "controls": 0
+      },
+      {
+        "kind": "static",
+        "story": "density",
+        "width": 390,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-density-static-light-390.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.86 0.072 323.913)",
+            "target": "oklch(0.86 0.072 323.913)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.981 0 0)",
+            "target": "oklch(0.981 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.856 0.064 181.415)",
+            "target": "oklch(0.856 0.064 181.415)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 11
+      },
+      {
+        "kind": "static",
+        "story": "report",
+        "width": 390,
+        "mode": "light",
+        "screenshot": "output/playwright/v11-report-static-light-390.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.51 0.173 267.108)",
+            "target": "oklch(0.51 0.173 267.108)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.53 0.124 179.04)",
+            "target": "oklch(0.53 0.124 179.04)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.504 0.039 78.1)",
+            "target": "oklch(0.504 0.039 78.1)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.521 0.173 322.024)",
+            "target": "oklch(0.521 0.173 322.024)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.512 0.058 55.458)",
+            "target": "oklch(0.512 0.058 55.458)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.936 0.036 220.386)",
+            "target": "oklch(0.936 0.036 220.386)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.861 0.058 222.868)",
+            "target": "oklch(0.861 0.058 222.868)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.729 0.096 227.981)",
+            "target": "oklch(0.729 0.096 227.981)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.526 0.108 232.545)",
+            "target": "oklch(0.526 0.108 232.545)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 0
+      },
+      {
+        "kind": "static",
+        "story": "density",
+        "width": 390,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-density-static-dark-390.png",
+        "values": [
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "down-500",
+            "color": "oklch(0.389 0.097 324.198)",
+            "target": "oklch(0.389 0.097 324.198)"
+          },
+          {
+            "name": "neutral-150",
+            "color": "oklch(0.213 0 0)",
+            "target": "oklch(0.213 0 0)"
+          },
+          {
+            "name": "up-500",
+            "color": "oklch(0.414 0.065 185.376)",
+            "target": "oklch(0.414 0.065 185.376)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 11
+      },
+      {
+        "kind": "static",
+        "story": "report",
+        "width": 390,
+        "mode": "dark",
+        "screenshot": "output/playwright/v11-report-static-dark-390.png",
+        "values": [
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "up-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "down-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "office-900",
+            "color": "oklch(0.777 0.123 273.28)",
+            "target": "oklch(0.777 0.123 273.28)"
+          },
+          {
+            "name": "retail-900",
+            "color": "oklch(0.789 0.147 175.659)",
+            "target": "oklch(0.789 0.147 175.659)"
+          },
+          {
+            "name": "residential-900",
+            "color": "oklch(0.794 0.041 77.181)",
+            "target": "oklch(0.794 0.041 77.181)"
+          },
+          {
+            "name": "industrial-900",
+            "color": "oklch(0.786 0.154 322.058)",
+            "target": "oklch(0.786 0.154 322.058)"
+          },
+          {
+            "name": "other-900",
+            "color": "oklch(0.798 0.063 62.509)",
+            "target": "oklch(0.798 0.063 62.509)"
+          },
+          {
+            "name": "occupancy-300",
+            "color": "oklch(0.322 0.07 247.75)",
+            "target": "oklch(0.322 0.07 247.75)"
+          },
+          {
+            "name": "occupancy-500",
+            "color": "oklch(0.427 0.087 243.556)",
+            "target": "oklch(0.427 0.087 243.556)"
+          },
+          {
+            "name": "occupancy-700",
+            "color": "oklch(0.557 0.114 237.218)",
+            "target": "oklch(0.557 0.114 237.218)"
+          },
+          {
+            "name": "occupancy-800",
+            "color": "oklch(0.861 0.103 217.814)",
+            "target": "oklch(0.861 0.103 217.814)"
+          },
+          {
+            "name": "occupancy-900",
+            "color": "oklch(0.793 0.099 231.671)",
+            "target": "oklch(0.793 0.099 231.671)"
+          }
+        ],
+        "fixed": true,
+        "documentWidth": 390,
+        "viewport": 390,
+        "controls": 0
+      }
+    ]
+  },
+  "sectionsInitialFailure": {
+    "url": "http://localhost:3111/",
+    "time": "2026-10-09T19:49:28.183Z",
+    "passed": false,
+    "failures": [
+      {
+        "engine": "chromium",
+        "label": "Classes Args, real styles, consumption code and reset",
+        "error": "AssertionError [ERR_ASSERTION]: Classes URL restores the selected state: undefined",
+        "url": "http://localhost:3111/iframe.html?id=concepts-classes--classes-story&viewMode=story&args=scene%3Acn%3Bactive%3A!true%3Bcompact%3A!true&globals=theme%3Adark"
+      },
+      {
+        "engine": "firefox",
+        "label": "Classes Args, real styles, consumption code and reset",
+        "error": "AssertionError [ERR_ASSERTION]: Classes URL restores the selected state: undefined",
+        "url": "http://localhost:3111/iframe.html?id=concepts-classes--classes-story&viewMode=story&args=scene%3Acn%3Bactive%3A!true%3Bcompact%3A!true&globals=theme%3Adark"
+      },
+      {
+        "engine": "webkit",
+        "label": "Classes Args, real styles, consumption code and reset",
+        "error": "AssertionError [ERR_ASSERTION]: Classes URL restores the selected state: undefined",
+        "url": "http://localhost:3111/iframe.html?id=concepts-classes--classes-story&viewMode=story&args=scene%3Acn%3Bactive%3A!true%3Bcompact%3A!true&globals=theme%3Adark"
+      }
+    ],
+    "engines": [
+      {
+        "name": "chromium",
+        "assertions": 64
+      },
+      {
+        "name": "firefox",
+        "assertions": 64
+      },
+      {
+        "name": "webkit",
+        "assertions": 64
+      }
+    ]
+  },
+  "sectionsStatic": {
+    "url": "http://localhost:3111/",
+    "time": "2026-10-09T19:50:42.471Z",
+    "passed": true,
+    "failures": [],
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "153.0.8010.12",
+        "checks": [
+          "Classes active color and compact gap change actual CSS",
+          "Classes output equals the real element class",
+          "Classes code follows both active Args",
+          "Classes share preserves supported Args",
+          "Classes URL restores the selected state",
+          "Classes reset preserves appearance global",
+          "Immediate sequential choices preserve both updates",
+          "Palette retains every physical swatch",
+          "Palette denied copy supplies the actual manual token",
+          "Palette does not report a pending write as copied",
+          "Palette announces success after the write",
+          "btn solid-button: current consumption code",
+          "btn solid-button: only one Save changes specimen",
+          "btn outline-button: current consumption code",
+          "btn outline-button: only one Save changes specimen",
+          "btn anchor: current consumption code",
+          "btn anchor: only one Save changes specimen",
+          "btn labelled-icon: current consumption code",
+          "btn labelled-icon: only one Save changes specimen",
+          "btn icon-only: current consumption code",
+          "btn icon-only: only one Save changes specimen",
+          "btn pressed: current consumption code",
+          "btn pressed: only one Save changes specimen",
+          "btn disabled: current consumption code",
+          "Native disabled button cannot activate",
+          "btn disabled: only one Save changes specimen",
+          "btn aria-disabled: current consumption code",
+          "ARIA-disabled keyboard activation is prevented",
+          "btn aria-disabled: only one Save changes specimen",
+          "btn look-pressed: current consumption code",
+          "btn look-pressed: only one Save changes specimen",
+          "lucide: complete visible names and aliases",
+          "lucide: real generated mask",
+          "lucide: nonzero preview geometry",
+          "carbon: complete visible names and aliases",
+          "carbon: real generated mask",
+          "carbon: nonzero preview geometry",
+          "logo: complete visible names and aliases",
+          "logo: real generated mask",
+          "logo: nonzero preview geometry",
+          "flagpack: complete visible names and aliases",
+          "flagpack: real generated image",
+          "flagpack: nonzero preview geometry",
+          "Flagpack keeps its non-square ratio",
+          "crypto: complete visible names and aliases",
+          "crypto: real generated image",
+          "crypto: nonzero preview geometry",
+          "Alias URL, class, generated selector and explanation agree",
+          "Empty search retains selected icon",
+          "Clear returns keyboard focus to search",
+          "Selecting a glyph does not copy it",
+          "Clipboard denial keeps selectable class",
+          "Pending clipboard does not claim success",
+          "Old clipboard completion cannot label the new selection copied",
+          "Failed load shows no stale icon",
+          "Retry succeeds and retains a stable focus target",
+          "Late rule cannot replace the latest selection",
+          "Leaving Icons cleans up its injected style",
+          "concepts-classes--classes-story: 320px RTL has no page overflow",
+          "official-components--btn: 320px RTL has no page overflow",
+          "icons-lucide--lucide: 320px RTL has no page overflow",
+          "Independent consumer: exact copied code has no private callback",
+          "Independent consumer: native disabled is effective",
+          "Independent consumer: copied ARIA-disabled handler blocks keyboard",
+          "Independent consumer: monochrome icon has generated mask",
+          "Independent consumer: colored icon has generated image",
+          "Independent consumer: both icons render at their copied size"
+        ]
+      },
+      {
+        "name": "firefox",
+        "version": "155.0",
+        "checks": [
+          "Classes active color and compact gap change actual CSS",
+          "Classes output equals the real element class",
+          "Classes code follows both active Args",
+          "Classes share preserves supported Args",
+          "Classes URL restores the selected state",
+          "Classes reset preserves appearance global",
+          "Immediate sequential choices preserve both updates",
+          "Palette retains every physical swatch",
+          "Palette denied copy supplies the actual manual token",
+          "Palette does not report a pending write as copied",
+          "Palette announces success after the write",
+          "btn solid-button: current consumption code",
+          "btn solid-button: only one Save changes specimen",
+          "btn outline-button: current consumption code",
+          "btn outline-button: only one Save changes specimen",
+          "btn anchor: current consumption code",
+          "btn anchor: only one Save changes specimen",
+          "btn labelled-icon: current consumption code",
+          "btn labelled-icon: only one Save changes specimen",
+          "btn icon-only: current consumption code",
+          "btn icon-only: only one Save changes specimen",
+          "btn pressed: current consumption code",
+          "btn pressed: only one Save changes specimen",
+          "btn disabled: current consumption code",
+          "Native disabled button cannot activate",
+          "btn disabled: only one Save changes specimen",
+          "btn aria-disabled: current consumption code",
+          "ARIA-disabled keyboard activation is prevented",
+          "btn aria-disabled: only one Save changes specimen",
+          "btn look-pressed: current consumption code",
+          "btn look-pressed: only one Save changes specimen",
+          "lucide: complete visible names and aliases",
+          "lucide: real generated mask",
+          "lucide: nonzero preview geometry",
+          "carbon: complete visible names and aliases",
+          "carbon: real generated mask",
+          "carbon: nonzero preview geometry",
+          "logo: complete visible names and aliases",
+          "logo: real generated mask",
+          "logo: nonzero preview geometry",
+          "flagpack: complete visible names and aliases",
+          "flagpack: real generated image",
+          "flagpack: nonzero preview geometry",
+          "Flagpack keeps its non-square ratio",
+          "crypto: complete visible names and aliases",
+          "crypto: real generated image",
+          "crypto: nonzero preview geometry",
+          "Alias URL, class, generated selector and explanation agree",
+          "Empty search retains selected icon",
+          "Clear returns keyboard focus to search",
+          "Selecting a glyph does not copy it",
+          "Clipboard denial keeps selectable class",
+          "Pending clipboard does not claim success",
+          "Old clipboard completion cannot label the new selection copied",
+          "Failed load shows no stale icon",
+          "Retry succeeds and retains a stable focus target",
+          "Late rule cannot replace the latest selection",
+          "Leaving Icons cleans up its injected style",
+          "concepts-classes--classes-story: 320px RTL has no page overflow",
+          "official-components--btn: 320px RTL has no page overflow",
+          "icons-lucide--lucide: 320px RTL has no page overflow",
+          "Independent consumer: exact copied code has no private callback",
+          "Independent consumer: native disabled is effective",
+          "Independent consumer: copied ARIA-disabled handler blocks keyboard",
+          "Independent consumer: monochrome icon has generated mask",
+          "Independent consumer: colored icon has generated image",
+          "Independent consumer: both icons render at their copied size"
+        ]
+      },
+      {
+        "name": "webkit",
+        "version": "26.6",
+        "checks": [
+          "Classes active color and compact gap change actual CSS",
+          "Classes output equals the real element class",
+          "Classes code follows both active Args",
+          "Classes share preserves supported Args",
+          "Classes URL restores the selected state",
+          "Classes reset preserves appearance global",
+          "Immediate sequential choices preserve both updates",
+          "Palette retains every physical swatch",
+          "Palette denied copy supplies the actual manual token",
+          "Palette does not report a pending write as copied",
+          "Palette announces success after the write",
+          "btn solid-button: current consumption code",
+          "btn solid-button: only one Save changes specimen",
+          "btn outline-button: current consumption code",
+          "btn outline-button: only one Save changes specimen",
+          "btn anchor: current consumption code",
+          "btn anchor: only one Save changes specimen",
+          "btn labelled-icon: current consumption code",
+          "btn labelled-icon: only one Save changes specimen",
+          "btn icon-only: current consumption code",
+          "btn icon-only: only one Save changes specimen",
+          "btn pressed: current consumption code",
+          "btn pressed: only one Save changes specimen",
+          "btn disabled: current consumption code",
+          "Native disabled button cannot activate",
+          "btn disabled: only one Save changes specimen",
+          "btn aria-disabled: current consumption code",
+          "ARIA-disabled keyboard activation is prevented",
+          "btn aria-disabled: only one Save changes specimen",
+          "btn look-pressed: current consumption code",
+          "btn look-pressed: only one Save changes specimen",
+          "lucide: complete visible names and aliases",
+          "lucide: real generated mask",
+          "lucide: nonzero preview geometry",
+          "carbon: complete visible names and aliases",
+          "carbon: real generated mask",
+          "carbon: nonzero preview geometry",
+          "logo: complete visible names and aliases",
+          "logo: real generated mask",
+          "logo: nonzero preview geometry",
+          "flagpack: complete visible names and aliases",
+          "flagpack: real generated image",
+          "flagpack: nonzero preview geometry",
+          "Flagpack keeps its non-square ratio",
+          "crypto: complete visible names and aliases",
+          "crypto: real generated image",
+          "crypto: nonzero preview geometry",
+          "Alias URL, class, generated selector and explanation agree",
+          "Empty search retains selected icon",
+          "Clear returns keyboard focus to search",
+          "Selecting a glyph does not copy it",
+          "Clipboard denial keeps selectable class",
+          "Pending clipboard does not claim success",
+          "Old clipboard completion cannot label the new selection copied",
+          "Failed load shows no stale icon",
+          "Retry succeeds and retains a stable focus target",
+          "Late rule cannot replace the latest selection",
+          "Leaving Icons cleans up its injected style",
+          "concepts-classes--classes-story: 320px RTL has no page overflow",
+          "official-components--btn: 320px RTL has no page overflow",
+          "icons-lucide--lucide: 320px RTL has no page overflow",
+          "Independent consumer: exact copied code has no private callback",
+          "Independent consumer: native disabled is effective",
+          "Independent consumer: copied ARIA-disabled handler blocks keyboard",
+          "Independent consumer: monochrome icon has generated mask",
+          "Independent consumer: colored icon has generated image",
+          "Independent consumer: both icons render at their copied size"
+        ]
+      }
+    ]
+  },
+  "polishStatic": {
+    "url": "http://localhost:3111/",
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.12",
+        "status": "passed",
+        "checks": [
+          "utility and targeted computed value",
+          "code defaults collapsed and toggles without changing tab state",
+          "keyboard code tabs and real panel",
+          "copy rejection and retry",
+          "manual link selection",
+          "reset including unchanged defaults",
+          "computed color follows globals",
+          "physical edge",
+          "logical RTL and writing mode",
+          "390/320 dark blue palette across five pages",
+          "code copy failure toolbar at 320px"
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "status": "passed",
+        "checks": [
+          "utility and targeted computed value",
+          "code defaults collapsed and toggles without changing tab state",
+          "keyboard code tabs and real panel",
+          "copy rejection and retry",
+          "manual link selection",
+          "reset including unchanged defaults",
+          "computed color follows globals",
+          "physical edge",
+          "logical RTL and writing mode",
+          "390/320 dark blue palette across five pages",
+          "code copy failure toolbar at 320px"
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "status": "passed",
+        "checks": [
+          "utility and targeted computed value",
+          "code defaults collapsed and toggles without changing tab state",
+          "keyboard code tabs and real panel",
+          "copy rejection and retry",
+          "manual link selection",
+          "reset including unchanged defaults",
+          "computed color follows globals",
+          "physical edge",
+          "logical RTL and writing mode",
+          "390/320 dark blue palette across five pages",
+          "code copy failure toolbar at 320px"
+        ]
+      }
+    ]
+  },
+  "focusedChecks": {
+    "command": "bun test scripts/story-surface-discipline.test.mjs stories/concepts/density stories/concepts/report scripts/teacss-skill-references.test.mjs",
+    "exitCode": 0,
+    "passedTests": 27,
+    "skillLinks": true,
+    "demoVerifier": {
+      "pages": 474,
+      "authoredTokens": 1694,
+      "renderedTokens": 4191,
+      "passed": true
+    },
+    "docsBuild": {
+      "exitCode": 0,
+      "leaves": 544,
+      "scenes": 764
+    },
+    "typecheckExitCode": 0
+  },
+  "contextualStaticFirst": {
+    "url": "http://localhost:3111/",
+    "time": "2026-10-09T19:51:41.803Z",
+    "passed": false,
+    "failures": [
+      {
+        "engine": "firefox",
+        "id": "CTX-04",
+        "error": "waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-learning-code] pre') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <pre class=\"m:0 p-x:0 p-t:0 font-family:mono font-size:2x line-height:[1.6] p-b:3\">…</pre>\u001b[22m\n"
+      }
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.12",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35,
+            "error": null
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6,
+            "error": null
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5,
+            "error": null
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15,
+            "error": null
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21,
+            "error": null
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5,
+            "error": null
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 21,
+            "error": null
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16,
+            "error": null
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35,
+            "error": null
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6,
+            "error": null
+          },
+          {
+            "id": "CTX-04",
+            "status": "failed",
+            "assertions": 0,
+            "error": "waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-learning-code] pre') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <pre class=\"m:0 p-x:0 p-t:0 font-family:mono font-size:2x line-height:[1.6] p-b:3\">…</pre>\u001b[22m\n"
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15,
+            "error": null
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21,
+            "error": null
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5,
+            "error": null
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 20,
+            "error": null
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16,
+            "error": null
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35,
+            "error": null
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6,
+            "error": null
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5,
+            "error": null
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15,
+            "error": null
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21,
+            "error": null
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5,
+            "error": null
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 21,
+            "error": null
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16,
+            "error": null
+          }
+        ]
+      }
+    ]
+  },
+  "sectionsDevelopment": {
+    "url": "http://localhost:3000/",
+    "time": "2026-10-09T19:56:19.341Z",
+    "passed": true,
+    "failures": [],
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "153.0.8010.12",
+        "checks": [
+          "Classes active color and compact gap change actual CSS",
+          "Classes output equals the real element class",
+          "Classes code follows both active Args",
+          "Classes share preserves supported Args",
+          "Classes URL restores the selected state",
+          "Classes reset preserves appearance global",
+          "Immediate sequential choices preserve both updates",
+          "Palette retains every physical swatch",
+          "Palette denied copy supplies the actual manual token",
+          "Palette does not report a pending write as copied",
+          "Palette announces success after the write",
+          "btn solid-button: current consumption code",
+          "btn solid-button: only one Save changes specimen",
+          "btn outline-button: current consumption code",
+          "btn outline-button: only one Save changes specimen",
+          "btn anchor: current consumption code",
+          "btn anchor: only one Save changes specimen",
+          "btn labelled-icon: current consumption code",
+          "btn labelled-icon: only one Save changes specimen",
+          "btn icon-only: current consumption code",
+          "btn icon-only: only one Save changes specimen",
+          "btn pressed: current consumption code",
+          "btn pressed: only one Save changes specimen",
+          "btn disabled: current consumption code",
+          "Native disabled button cannot activate",
+          "btn disabled: only one Save changes specimen",
+          "btn aria-disabled: current consumption code",
+          "ARIA-disabled keyboard activation is prevented",
+          "btn aria-disabled: only one Save changes specimen",
+          "btn look-pressed: current consumption code",
+          "btn look-pressed: only one Save changes specimen",
+          "lucide: complete visible names and aliases",
+          "lucide: real generated mask",
+          "lucide: nonzero preview geometry",
+          "carbon: complete visible names and aliases",
+          "carbon: real generated mask",
+          "carbon: nonzero preview geometry",
+          "logo: complete visible names and aliases",
+          "logo: real generated mask",
+          "logo: nonzero preview geometry",
+          "flagpack: complete visible names and aliases",
+          "flagpack: real generated image",
+          "flagpack: nonzero preview geometry",
+          "Flagpack keeps its non-square ratio",
+          "crypto: complete visible names and aliases",
+          "crypto: real generated image",
+          "crypto: nonzero preview geometry",
+          "Alias URL, class, generated selector and explanation agree",
+          "Empty search retains selected icon",
+          "Clear returns keyboard focus to search",
+          "Selecting a glyph does not copy it",
+          "Clipboard denial keeps selectable class",
+          "Pending clipboard does not claim success",
+          "Old clipboard completion cannot label the new selection copied",
+          "Failed load shows no stale icon",
+          "Retry succeeds and retains a stable focus target",
+          "Late rule cannot replace the latest selection",
+          "Leaving Icons cleans up its injected style",
+          "concepts-classes--classes-story: 320px RTL has no page overflow",
+          "official-components--btn: 320px RTL has no page overflow",
+          "icons-lucide--lucide: 320px RTL has no page overflow",
+          "Independent consumer: exact copied code has no private callback",
+          "Independent consumer: native disabled is effective",
+          "Independent consumer: copied ARIA-disabled handler blocks keyboard",
+          "Independent consumer: monochrome icon has generated mask",
+          "Independent consumer: colored icon has generated image",
+          "Independent consumer: both icons render at their copied size"
+        ]
+      },
+      {
+        "name": "firefox",
+        "version": "155.0",
+        "checks": [
+          "Classes active color and compact gap change actual CSS",
+          "Classes output equals the real element class",
+          "Classes code follows both active Args",
+          "Classes share preserves supported Args",
+          "Classes URL restores the selected state",
+          "Classes reset preserves appearance global",
+          "Immediate sequential choices preserve both updates",
+          "Palette retains every physical swatch",
+          "Palette denied copy supplies the actual manual token",
+          "Palette does not report a pending write as copied",
+          "Palette announces success after the write",
+          "btn solid-button: current consumption code",
+          "btn solid-button: only one Save changes specimen",
+          "btn outline-button: current consumption code",
+          "btn outline-button: only one Save changes specimen",
+          "btn anchor: current consumption code",
+          "btn anchor: only one Save changes specimen",
+          "btn labelled-icon: current consumption code",
+          "btn labelled-icon: only one Save changes specimen",
+          "btn icon-only: current consumption code",
+          "btn icon-only: only one Save changes specimen",
+          "btn pressed: current consumption code",
+          "btn pressed: only one Save changes specimen",
+          "btn disabled: current consumption code",
+          "Native disabled button cannot activate",
+          "btn disabled: only one Save changes specimen",
+          "btn aria-disabled: current consumption code",
+          "ARIA-disabled keyboard activation is prevented",
+          "btn aria-disabled: only one Save changes specimen",
+          "btn look-pressed: current consumption code",
+          "btn look-pressed: only one Save changes specimen",
+          "lucide: complete visible names and aliases",
+          "lucide: real generated mask",
+          "lucide: nonzero preview geometry",
+          "carbon: complete visible names and aliases",
+          "carbon: real generated mask",
+          "carbon: nonzero preview geometry",
+          "logo: complete visible names and aliases",
+          "logo: real generated mask",
+          "logo: nonzero preview geometry",
+          "flagpack: complete visible names and aliases",
+          "flagpack: real generated image",
+          "flagpack: nonzero preview geometry",
+          "Flagpack keeps its non-square ratio",
+          "crypto: complete visible names and aliases",
+          "crypto: real generated image",
+          "crypto: nonzero preview geometry",
+          "Alias URL, class, generated selector and explanation agree",
+          "Empty search retains selected icon",
+          "Clear returns keyboard focus to search",
+          "Selecting a glyph does not copy it",
+          "Clipboard denial keeps selectable class",
+          "Pending clipboard does not claim success",
+          "Old clipboard completion cannot label the new selection copied",
+          "Failed load shows no stale icon",
+          "Retry succeeds and retains a stable focus target",
+          "Late rule cannot replace the latest selection",
+          "Leaving Icons cleans up its injected style",
+          "concepts-classes--classes-story: 320px RTL has no page overflow",
+          "official-components--btn: 320px RTL has no page overflow",
+          "icons-lucide--lucide: 320px RTL has no page overflow",
+          "Independent consumer: exact copied code has no private callback",
+          "Independent consumer: native disabled is effective",
+          "Independent consumer: copied ARIA-disabled handler blocks keyboard",
+          "Independent consumer: monochrome icon has generated mask",
+          "Independent consumer: colored icon has generated image",
+          "Independent consumer: both icons render at their copied size"
+        ]
+      },
+      {
+        "name": "webkit",
+        "version": "26.6",
+        "checks": [
+          "Classes active color and compact gap change actual CSS",
+          "Classes output equals the real element class",
+          "Classes code follows both active Args",
+          "Classes share preserves supported Args",
+          "Classes URL restores the selected state",
+          "Classes reset preserves appearance global",
+          "Immediate sequential choices preserve both updates",
+          "Palette retains every physical swatch",
+          "Palette denied copy supplies the actual manual token",
+          "Palette does not report a pending write as copied",
+          "Palette announces success after the write",
+          "btn solid-button: current consumption code",
+          "btn solid-button: only one Save changes specimen",
+          "btn outline-button: current consumption code",
+          "btn outline-button: only one Save changes specimen",
+          "btn anchor: current consumption code",
+          "btn anchor: only one Save changes specimen",
+          "btn labelled-icon: current consumption code",
+          "btn labelled-icon: only one Save changes specimen",
+          "btn icon-only: current consumption code",
+          "btn icon-only: only one Save changes specimen",
+          "btn pressed: current consumption code",
+          "btn pressed: only one Save changes specimen",
+          "btn disabled: current consumption code",
+          "Native disabled button cannot activate",
+          "btn disabled: only one Save changes specimen",
+          "btn aria-disabled: current consumption code",
+          "ARIA-disabled keyboard activation is prevented",
+          "btn aria-disabled: only one Save changes specimen",
+          "btn look-pressed: current consumption code",
+          "btn look-pressed: only one Save changes specimen",
+          "lucide: complete visible names and aliases",
+          "lucide: real generated mask",
+          "lucide: nonzero preview geometry",
+          "carbon: complete visible names and aliases",
+          "carbon: real generated mask",
+          "carbon: nonzero preview geometry",
+          "logo: complete visible names and aliases",
+          "logo: real generated mask",
+          "logo: nonzero preview geometry",
+          "flagpack: complete visible names and aliases",
+          "flagpack: real generated image",
+          "flagpack: nonzero preview geometry",
+          "Flagpack keeps its non-square ratio",
+          "crypto: complete visible names and aliases",
+          "crypto: real generated image",
+          "crypto: nonzero preview geometry",
+          "Alias URL, class, generated selector and explanation agree",
+          "Empty search retains selected icon",
+          "Clear returns keyboard focus to search",
+          "Selecting a glyph does not copy it",
+          "Clipboard denial keeps selectable class",
+          "Pending clipboard does not claim success",
+          "Old clipboard completion cannot label the new selection copied",
+          "Failed load shows no stale icon",
+          "Retry succeeds and retains a stable focus target",
+          "Late rule cannot replace the latest selection",
+          "Leaving Icons cleans up its injected style",
+          "concepts-classes--classes-story: 320px RTL has no page overflow",
+          "official-components--btn: 320px RTL has no page overflow",
+          "icons-lucide--lucide: 320px RTL has no page overflow",
+          "Independent consumer: exact copied code has no private callback",
+          "Independent consumer: native disabled is effective",
+          "Independent consumer: copied ARIA-disabled handler blocks keyboard",
+          "Independent consumer: monochrome icon has generated mask",
+          "Independent consumer: colored icon has generated image",
+          "Independent consumer: both icons render at their copied size"
+        ]
+      }
+    ]
+  },
+  "polishDevelopment": {
+    "url": "http://localhost:3000/",
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.12",
+        "status": "passed",
+        "checks": [
+          "utility and targeted computed value",
+          "code defaults collapsed and toggles without changing tab state",
+          "keyboard code tabs and real panel",
+          "copy rejection and retry",
+          "manual link selection",
+          "reset including unchanged defaults",
+          "computed color follows globals",
+          "physical edge",
+          "logical RTL and writing mode",
+          "390/320 dark blue palette across five pages",
+          "code copy failure toolbar at 320px"
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "status": "passed",
+        "checks": [
+          "utility and targeted computed value",
+          "code defaults collapsed and toggles without changing tab state",
+          "keyboard code tabs and real panel",
+          "copy rejection and retry",
+          "manual link selection",
+          "reset including unchanged defaults",
+          "computed color follows globals",
+          "physical edge",
+          "logical RTL and writing mode",
+          "390/320 dark blue palette across five pages",
+          "code copy failure toolbar at 320px"
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "status": "passed",
+        "checks": [
+          "utility and targeted computed value",
+          "code defaults collapsed and toggles without changing tab state",
+          "keyboard code tabs and real panel",
+          "copy rejection and retry",
+          "manual link selection",
+          "reset including unchanged defaults",
+          "computed color follows globals",
+          "physical edge",
+          "logical RTL and writing mode",
+          "390/320 dark blue palette across five pages",
+          "code copy failure toolbar at 320px"
+        ]
+      }
+    ]
+  },
+  "contextualStatic": {
+    "url": "http://localhost:3111/",
+    "time": "2026-10-09T19:57:50.003Z",
+    "passed": true,
+    "failures": [],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.12",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 20
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16
+          }
+        ]
+      }
+    ]
+  },
+  "contextualDev": {
+    "url": "http://localhost:3000/",
+    "time": "2026-10-09T19:58:29.833Z",
+    "passed": true,
+    "failures": [],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "153.0.8010.12",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16
+          }
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "155.0",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 20
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16
+          }
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "26.6",
+        "checks": [
+          {
+            "id": "CTX-02",
+            "status": "passed",
+            "assertions": 35
+          },
+          {
+            "id": "CTX-03",
+            "status": "passed",
+            "assertions": 6
+          },
+          {
+            "id": "CTX-04",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-05",
+            "status": "passed",
+            "assertions": 15
+          },
+          {
+            "id": "CTX-06",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "CTX-07",
+            "status": "passed",
+            "assertions": 5
+          },
+          {
+            "id": "CTX-08",
+            "status": "passed",
+            "assertions": 21
+          },
+          {
+            "id": "I06-C",
+            "status": "passed",
+            "assertions": 16
+          }
+        ]
+      }
+    ]
+  },
+  "contextualFirefoxRetryBeforeReadinessFix": {
+    "passed": false,
+    "failures": [
+      {
+        "engine": "firefox",
+        "id": "CTX-04",
+        "error": "waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-learning-code] pre') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <pre class=\"m:0 p-x:0 p-t:0 font-family:mono font-size:2x line-height:[1.6] p-b:3\">…</pre>\u001b[22m\n"
+      }
+    ]
+  },
+  "spacingConsumers": {
+    "passed": true,
+    "assertions": 6
+  },
+  "preSubmitVerifyFailure": {
+    "command": "bun run verify",
+    "exitCode": 1,
+    "passedTests": 12160,
+    "failedTests": 1,
+    "testFiles": 428,
+    "sourceState": "Closing metadata complete, no autocomplete source or test changes from baseline 20e75920",
+    "test": "autocomplete-parse > keeps cross-part fuzzy matches in a large combination space",
+    "location": "packages-engine/autocomplete/tests/autocomplete-parse.test.ts:935",
+    "durationMs": 1042.91,
+    "assertion": "expect(duration < 1_000).toEqual(true)",
+    "result": "Focused rerun68.01ms and complete bare verify rerun12161/0 pass without source, threshold, assertion or concurrency changes; retained failure is superseded by finalVerify",
+    "focusedRerun": {
+      "command": "bun test packages-engine/autocomplete/tests/autocomplete-parse.test.ts --test-name-pattern 'keeps cross-part fuzzy matches in a large combination space'",
+      "exitCode": 0,
+      "passedTests": 1,
+      "durationMs": 68.01,
+      "sourceChanges": false
+    }
+  },
+  "closingChecks": {
+    "generatedResources": "bun run check:generated: exit0, 544 leaves/764 scenes",
+    "skill": "21 tests pass; links and anchors resolve; byte limits pass",
+    "localDocumentationLinks": {
+      "checkedFilesLinks": 229,
+      "unresolved": 0
+    },
+    "deslop": "Complete baseline-to-working-tree diff inspected; no unnecessary casts, catch branches or style cleanup needed",
+    "independentReview": {
+      "requirements": "gpt-6-astra: no remaining findings",
+      "trail": "gpt-5.6-sol: no remaining flags, pending actual delivery checkpoint"
+    }
+  }
+}

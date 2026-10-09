@@ -1,3 +1,4 @@
+import { aliasDeclarations, type EntryColorAlias, parseCustomAlias } from "./customAlias";
 import { type ColorRole, parseEntryList, ROLE_DIRECTIVES, type RolePalettes } from "./entry-lists";
 import { scanCustomBlocks, scanTopLevelAtRules } from "./scanCustom";
 
@@ -16,6 +17,8 @@ export interface EntryCustomDecl {
 }
 
 export interface EntryCustomBlock {
+  /** A statement's identity and original source, alongside its expansion. */
+  alias?: EntryColorAlias;
   /** Mode name, or undefined for the base block. */
   mode?: string;
   declarations: EntryCustomDecl[];
@@ -43,7 +46,7 @@ export interface EntryConfig {
   rolePalettes?: RolePalettes;
   /** `@source "<glob>"` entries (`!`-prefixed → exclude). */
   sources: EntrySource[];
-  /** `@custom {}` / `@custom <mode> {}` blocks, in source order. */
+  /** Custom blocks and expanded alias statements, in source order. */
   custom: EntryCustomBlock[];
   /** `@shortcut <name> "<expansion>"` entries, in source order. */
   shortcuts: EntryShortcut[];
@@ -93,22 +96,26 @@ function quotedPrelude(prelude: string): string | undefined {
  * are ignored. Resolving the returned data (loading presets, scanning sources,
  * registering `@custom`) lives in the config/integration layer.
  */
-export function parseEntry(css: string): EntryConfig {
+export function parseEntry(css: string, /** @internal Original source identity for diagnostics. */ file?: string): EntryConfig {
   const topLevelAtRules = scanTopLevelAtRules(css);
   const presets: string[] = [];
   const rolePalettes: RolePalettes = {};
   const sources: EntrySource[] = [];
   const shortcuts: EntryShortcut[] = [];
   const safelist: string[] = [];
-  let hasCustom = false;
+  const customEntries: { start: number; block: EntryCustomBlock }[] = [];
   let hasTeacss = false;
 
   for (const rule of topLevelAtRules) {
-    if (rule.name === "custom" && rule.terminator === "block") hasCustom = true;
-    else if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") hasTeacss = true;
+    if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") hasTeacss = true;
 
     if (rule.terminator !== ";") continue;
-    if (ROLE_DIRECTIVES.includes(rule.name as ColorRole)) {
+    if (rule.name === "custom") {
+      const alias = parseCustomAlias(css, rule, file);
+      if (alias) customEntries.push({ start: rule.start, block: { alias, declarations: aliasDeclarations(alias) } });
+      continue;
+    }
+    if ((ROLE_DIRECTIVES as readonly string[]).includes(rule.name)) {
       try {
         const role = rule.name as ColorRole;
         const items = parseEntryList(rule.prelude);
@@ -150,18 +157,22 @@ export function parseEntry(css: string): EntryConfig {
     if (glob) sources.push({ glob, exclude });
   }
 
-  const custom: EntryCustomBlock[] = hasCustom
-    ? scanCustomBlocks(css).flatMap(({ mode, declarations }) => {
-        const prelude = parseCustomPrelude(mode);
-        if (prelude.kind === "invalid") return [];
-        return [
-          {
+  customEntries.push(
+    ...scanCustomBlocks(css).flatMap(({ start, mode, declarations }) => {
+      const prelude = parseCustomPrelude(mode);
+      if (prelude.kind === "invalid") return [];
+      return [
+        {
+          start,
+          block: {
             mode: prelude.kind === "base" ? undefined : prelude.mode,
             declarations: declarations.map(({ property, value }) => ({ property, value: stripComments(value).trim() })),
           },
-        ];
-      })
-    : [];
+        },
+      ];
+    }),
+  );
+  const custom = customEntries.sort((a, b) => a.start - b.start).map(({ block }) => block);
 
   return { presets, ...(Object.keys(rolePalettes).length ? { rolePalettes } : {}), sources, custom, shortcuts, safelist, hasTeacss };
 }

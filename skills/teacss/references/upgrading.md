@@ -2,6 +2,21 @@
 
 Confirm publication; see [setup](setup.md).
 
+## Next version (not released)
+
+Color aliases and focus binding:
+
+| Removed | Replacement |
+| --- | --- |
+| `@focused "lime,gray";` and html `data-css-focused="lime"` | `@custom focused "lime";` |
+| Switching primary and focused together on html | `@custom focused "primary";` |
+| `@focused "gray";` and html `data-css-focused="gray"` | `@custom focused "gray";` or use the default when neutral is gray |
+
+The seven role defaults remain unchanged. Other six role lists keep their behavior.
+`@custom office "indigo";` registers a site dictionary alias; components consume
+`office-<step>`. Alias targets need all 12 scale steps; aliases cannot target aliases.
+No compatibility aliases are retained.
+
 ## From 0.7.1
 
 Text on `800`/`850`: `<role>-000`. Darker light 900 (yellow orange amber blue

@@ -1,7 +1,7 @@
 ---
 source-spec: data-semantics-across-surfaces
 target-version: 待定
-status: planned
+status: implemented
 ---
 
 # 三面一数据实施计划
@@ -28,7 +28,7 @@ status: planned
 
 ## 2. 任务
 
-- [ ] T1 别名语句
+- [x] T1 别名语句
   - Depends on：无
   - Acceptance：先用一次性脚本证实退路（spec DS00a：按步 `var()` 字典编译通过、按需输出两条定义、深色翻转），
     证据记入 spec §12；再实现 `@custom <name> "<family>";`：`parseEntry` 的语句分支把它展开为一个基础
@@ -36,27 +36,27 @@ status: planned
     语言服务的语义着色；`<name>` 为角色时覆盖默认映射，`focused` 可绑 `primary`/`neutral`，其它角色目标与互指报环；
     spec §7 引擎测试三组全部通过（DS00b），含角色四例。同一任务删除 `@focused` 列表（spec §3.5）：列表指令减为六个，
     `@focused` 报已删除，focused 不再有候选块；config、preset-standard、preset-official 与三个集成的测试改写（DS00c）。
-  - Verify：`bun test packages-engine/config packages-presets/preset-standard packages-presets/preset-official packages-integrations/postcss packages-integrations/rsbuild packages-integrations/language-service`；
+  - Verify：`bun test packages-engine/config packages-presets/preset-standard packages-presets/preset-official packages-integrations/directives packages-integrations/postcss packages-integrations/rsbuild packages-integrations/language-service`；
     `bun run check:generated`。
   - Scope：spec §9 "语句"一行。
 
-- [ ] T2 纪律测试先行
+- [x] T2 纪律测试先行
   - Depends on：无
-  - Acceptance：`scripts/story-surface-discipline.test.mjs` 按 spec §7 写好；对现状运行报出 density 页的 8 处色系名
+  - Acceptance：`scripts/story-surface-discipline.test.mjs` 按 spec §7 写好；对现状运行报出 density 页的 8 个色系、17 个完整颜色类名 token
     （预期失败）；自检样例通过；report 目录不存在时跳过报告页规则而不报错。
   - Verify：`bun test scripts/story-surface-discipline.test.mjs`。
 
-- [ ] T3 字典、共用数据与 density 页
+- [x] T3 字典、共用数据与 density 页
   - Depends on：T1、T2
   - Acceptance：`index.css` 用别名语句写 spec §6 的字典；`stories/concepts/data/portfolio.ts` 抽出资产行并加类别与出租率；
     density 页图表常量改为含义名，资产表加类别列，面板文字改写；T2 的测试对 density 页转绿；
     切换 primary 与模式，图表面板颜色只随模式变。`index.css` 的 `@focused` 列表改为 `@custom focused "primary";`，
     `.storybook/preview.tsx` 去掉 focused 全局，`ThemeReference.tsx` 的说明改写；切换 primary 时焦点环跟着变。
-  - Verify：`bun test stories scripts/story-surface-discipline.test.mjs`；`bun run check-demo-classes`（按仓库脚本名）；
+  - Verify：`bun test stories scripts/story-surface-discipline.test.mjs`；`bun run scripts/check-demo-classes.mjs`；
     `bun run gen:learning` 后 `bun run audit:learning`。
   - Scope：`index.css`、`stories/concepts/density/DensityPage.tsx`、`stories/concepts/data/portfolio.ts`。
 
-- [ ] T4 report 页
+- [x] T4 report 页
   - Depends on：T3
   - Acceptance：`stories/concepts/report/ReportPage.tsx` 与 `report.stories.tsx` 按 spec §4 至 §6；注册点六处；
     T2 的报告页规则转绿；KPI 变动色用示例字典的 `up` / `down`，不用状态色；页面不写 `data-css-appearance`，模式随全局。
@@ -65,7 +65,7 @@ status: planned
   - Scope：`stories/concepts/report/`、`.storybook/preview.tsx`、`.storybook/navigation-baseline.json`、
     `navigation.ts`、`scripts/audit-story-learning.mjs`、`scripts/audit-story-structure.test.mjs`、`index.css` 的 `@source`。
 
-- [ ] T5 浏览器一轮
+- [x] T5 浏览器一轮
   - Depends on：T4
   - Acceptance：spec §7 三项断言（同一含义同一值、字典翻转、焦点组合）加入 `check:browser` 的矩阵，两种模式各一次；
     `theme-browser-roles.ts` 与 `theme-browser-contrast.ts` 里用 `data-css-focused` 的路由改为 `@custom focused "primary"`
@@ -73,7 +73,7 @@ status: planned
   - Verify：`bun run check:browser`。
   - Scope：`scripts/check-browser.mjs` 或 `check-official-browser.mjs` 及其路由夹具，按现有矩阵的组织方式放置。
 
-- [ ] T6 文档与 Skill
+- [x] T6 文档与 Skill
   - Depends on：T1
   - Acceptance：spec §8 全部，含 `@focused` 的替换表与 README、Standard README 的角色句；v05 与 v0.6.2 提案的 Status
     各加一行指向 v11（focused 选择删除；图表色系退到字典后）；预算测试与链接检查通过。
@@ -81,19 +81,18 @@ status: planned
   - Scope：`README.md`、`packages-presets/preset-standard/README.md`、`skills/teacss/references/{setup,standard,design,patterns,upgrading}.md`、
     `docs/guides/upgrading-to-0-7.md`。
 
-- [ ] T7 目检、门禁与状态
+- [x] T7 目检、门禁与状态
   - Depends on：T4、T5、T6
   - Acceptance：Storybook 目检 DS04；`bun run verify` 退出码 0；`check:browser` 通过；spec §12、本文 §4、
     提案 Status、三个索引更新；v0 契约记录语句与使用约定。
   - Verify：`bun run verify`（裸命令，不接 `tail`）；`bun run check:browser`。
 
-T1 与 T2 改不同文件，可并行。T6 可与 T3 至 T5 并行。
+按已批准的交付顺序串行执行；每个单元通过相关检查后进入下一单元。
 
 ## 3. 风险
 
-- 展开放在 `parseEntry` 还是 `customToTheme`：放在解析层最省事（下游不变），但诊断需要知道哪些声明来自别名
-  以免把展开后的 13 条当作用户手写去报；T1 决定并在 spec §3.3 记录。
-- 目标校验需要解析后的 `theme.colors`；若 config 层拿不到，落到 preset-standard 与角色校验同处。
+- T1 已定：解析层把来源、名字、目标与展开声明放在同一 `EntryCustomBlock.alias`；config 的纯
+  `resolveCustomTheme` 校验解析后的 theme，构建与 LSP 临时文档共用。spec §3.3 已记录。
 - `000` 一律展开为 `var(--color-<family>-000, white)`（spec §3.2），与角色默认一致；T1 测一个带 `000` 与一个不带的目标。
 - 角色绑定与列表并存时，默认块与候选块的顺序决定层叠；现有 `roleBlocks` 已在默认之后输出，T1 用
   `@custom success "green"` 加 `@success "jade"` 的用例守住。`focused → primary` 的引用链要通过 `validateRolePalettes`
@@ -105,4 +104,14 @@ T1 与 T2 改不同文件，可并行。T6 可与 T3 至 T5 并行。
 
 ## 4. 执行记录
 
-无。
+- 2026-10-10：基线 `20e75920`；452 个配置、角色及语言服务测试通过。按步字典退路与 Skill 链接检查通过；coverage manifest 过期，先重新生成。
+- 决策追加在 [决策日志](data-semantics-decisions.tsv)；可提交的机器报告汇总存于 [验证证据](data-semantics-evidence.json)。早期只保留命令输出的历史计数有明确说明，最终全量门禁重新覆盖这些行为；[裸 verify 输出](data-semantics-verify.txt)保留实际门禁结果。
+
+- T1：纯 config 校验器、13 步展开、六列表/七角色、LSP 与 CSS 出口已实现；新增 9 个别名测试与 2 个编辑器测试。聚焦测试通过，生成物、Skill 检查及三引擎浏览器通过；完整 `verify` 重跑 12,157 测试通过。首次完整门禁的三个原有超时及复验记录保留在日志。
+
+- T2/T3：纪律测试对原 density 预期失败（17 token / 8 色系），迁移后转绿；共用业务数据、类别顺序、出租率与含义类，选中类留在 density。完整入口 demo verifier 与 learning audit 通过。
+- T4：report 已注册在 density 后，六处核对完成；`index.css` 既有 `@source` 排除已覆盖新目录，无需重复增加。报告与纪律测试、结构审计及 docs:build/navigation 全部通过（544 leaves / 764 scenes）。
+- T6：README、config/Standard README、Skill 与升级替换表同步；Skill 21 测试及链接检查通过。保留体积门禁失败/修复记录；主参考总量在 150,000 以内，各文件小于 18,000 字节。
+- T5：裸 `bun run check:browser` 退出码 0；Chromium 153、Firefox 155、WebKit 26.6 各通过 theme 49 路由 / 3,748 断言、spacing 12 / 8,652、regressions 4 / 52、Official 79 / 12,799，保留强制颜色回归。
+- T7：开发与静态 Storybook 各三引擎通过 544 leaves / 7 deep checks；sections、polish、contextual 与 spacing consumers 全绿。density/report 各模式、桌面与窄屏共 16 个视图验证，窄屏滚动修复的 705→390 实验保留于证据文件。完成状态同步后的裸 `verify` 重跑 12,161 测试 / 428 文件 / 零失败；原有补全性能用例的一次 1.04s 超时、68ms 聚焦复验与不改门限的全量复验均保留。
+- 独立需求审查（gpt-6-astra）与跨模型日志审查（gpt-5.6-sol）发现的问题已修复；交付按用户授权创建 PR、合并并同步远端 master。版本保持 0.7.2，未发布。

@@ -24,7 +24,7 @@ export function roleEntries(role: ColorRole, palette: string): [string, string][
 
 export function configuredRolePalettes(config: CandidateConfig): [ColorRole, string][] {
   const palettes = (config as unknown as Record<symbol, Candidates>)[candidateKey];
-  return COLOR_ROLES.flatMap((role) => [...new Set(getOwn(palettes, role) ?? [])].sort().map((palette): [ColorRole, string] => [role, palette]));
+  return COLOR_ROLES.filter((role) => role !== "focused").flatMap((role) => [...new Set(getOwn(palettes, role) ?? [])].sort().map((palette): [ColorRole, string] => [role, palette]));
 }
 
 /** Validate the final graph after hooks and again before prepared commits. */

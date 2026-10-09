@@ -8,6 +8,7 @@
     ["concepts-installation--installation", "story", "concepts/installation", "installation"],
     ["concepts-introduce--introduce-story", "story", "concepts/introduce", "introduce"],
     ["concepts-palette--palette", "story", "concepts/palette", "palette"],
+    ["concepts-report--report", "story", "concepts/report", "report"],
     ["concepts-syntax--syntax", "story", "concepts/syntax", "syntax"],
     ["icons-carbon--carbon", "story", "icons/carbon", "carbon"],
     ["icons-crypto--cryptocurrency", "story", "icons/crypto", "crypto"],

@@ -85,7 +85,7 @@ const ENTRY_STATEMENT_DIRECTIVES = new Set(["presets", "source", "shortcut", "sa
 function removeEntryDirectives(root: Root): void {
   root.walkAtRules((rule) => {
     if (rule.parent !== root) return;
-    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.nodes === undefined : rule.name === "custom" && rule.nodes !== undefined) rule.remove();
+    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.nodes === undefined : rule.name === "custom") rule.remove();
   });
 }
 

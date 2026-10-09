@@ -19,7 +19,7 @@ export function stripStrayEntryDirectives(code: MagicStringLike): void {
   const rules = scanTopLevelAtRules(css);
   if (rules.some((rule) => rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block")) return;
   for (const rule of rules) {
-    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && rule.terminator === "block") {
+    if (ENTRY_STATEMENT_DIRECTIVES.has(rule.name) ? rule.terminator === ";" : rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {
       code.remove(rule.start, rule.end);
     }
   }

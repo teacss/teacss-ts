@@ -140,13 +140,13 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     const share = new URL(await page.evaluate(() => window.__copied.at(-1)));
     check("Classes share preserves supported Args", share.searchParams.get("args").includes("active:!true") && share.searchParams.get("args").includes("compact:!true"));
     await open("concepts-classes--classes-story", { scene: "cn", active: true, compact: true }, { theme: "dark" });
-    check("Classes URL restores the selected state", (await computed()).className.includes("bg-color:primary-900"));
+    check("Classes URL restores the selected state", (await computed()).className.includes("bg-color:primary-800"));
     await workbench.getByRole("button", { name: "Reset example", exact: true }).click();
-    await poll(computed, (value) => !value.className.includes("bg-color:primary-900"), "reset classes");
+    await poll(computed, (value) => !value.className.includes("bg-color:primary-800"), "reset classes");
     check("Classes reset preserves appearance global", (await page.locator("html").getAttribute("data-css-appearance")) === "dark");
     await workbench.getByRole("button", { name: "Active", exact: true }).click();
     await workbench.getByRole("button", { name: "Compact", exact: true }).click();
-    await poll(computed, (value) => value.className.includes("bg-color:primary-900") && value.className.includes("gap:1x"), "immediate sequential changes");
+    await poll(computed, (value) => value.className.includes("bg-color:primary-800") && value.className.includes("gap:1x"), "immediate sequential changes");
     check("Immediate sequential choices preserve both updates", true);
   });
 

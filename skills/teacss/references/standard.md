@@ -1,17 +1,16 @@
 # Standard Preset
 
-Standard supplies atomic utilities, theme/colors, conditions, and preflight.
-Find exact accepted values in the [property index](properties/index.md).
+Standard supplies utilities, themes, conditions and preflight.
+Find values in the [property index](properties/index.md).
 
 ## Values
 
 Accepted names, numbers, lengths, fractions, arbitrary CSS, variables, and globals
 vary by prefix; see [value syntax](syntax.md#tokens-and-values).
 
-Numeric spacing scales `--spacing`: `p:4` emits `calc(var(--spacing) * 4)`.
-Named spacing selects a token: `p:4x` emits `var(--spacing-4x)`.
-`p:DEFAULT` reads `var(--spacing)`. Other scales with a configured `DEFAULT`
-also use their unsuffixed variable. Use brackets for a fixed literal value.
+`p:4` emits `calc(var(--spacing) * 4)`; `p:4x` reads `var(--spacing-4x)`.
+`p:DEFAULT` reads `var(--spacing)`; other configured `DEFAULT` scales also
+read the unsuffixed variable. Brackets hold fixed literals.
 
 The default named scales at the default `--spacing: 0.25rem` are:
 
@@ -26,12 +25,10 @@ The default named scales at the default `--spacing: 0.25rem` are:
 | letter spacing (em) | .0025 | 0 | 0 | -.0025 | -.005 | -.00625 | -.0075 | -.01 | -.025 |
 | word spacing (em) | -.05 | -.025 | -.0125 | -.00625 | 0 | .00625 | .0125 | .025 | .05 |
 
-Spacing stops being linear after `4x`: `5x` is six base units.
-The base is `--spacing: 0.25rem`, the only distance knob; override it on html
-(see [root distances](setup.md#root-distances-and-size)). Fixed overrides stay fixed;
-custom steps can reference the base. Radius values multiply `--T-radius-factor`
-(default `1`), the only shape knob. The `1c…9c` scale sizes elements, independently
-of [breakpoints](conditions.md#responsive-conditions).
+`5x` is six base units. Override `--spacing` on html for distances
+([root distances](setup.md#root-distances-and-size)); fixed overrides stay fixed.
+Custom steps can reference this base. Radius multiplies `--T-radius-factor`
+(default `1`). Container sizes `1c…9c` are independent of [breakpoints](conditions.md#responsive-conditions).
 
 Numeric values are prefix-specific:
 
@@ -43,14 +40,13 @@ Numeric values are prefix-specific:
 | pixel width | `border-width:2` → `2px` |
 | percentage-like filter | `brightness:50` → `50%` |
 
-Where supported, CSS-wide keywords are `inherit`, `initial`, `revert`,
+CSS-wide keywords where supported: `inherit`, `initial`, `revert`,
 `revert-layer`, and `unset`.
 
 ## Density
 
-Data-dense screens keep every scale and fix the combinations; every row, control
-and gap is a multiple of 4px (1px lines excluded). Density is an explicit class,
-never a multiplier, so one table can be compact inside a comfortable page.
+Dense rows, controls and gaps use 4px multiples (excluding 1px lines).
+Density is an explicit class: one table can be compact inside a comfortable page.
 
 | Use | Write | Desktop (≥ `sm`) |
 | --- | --- | --- |
@@ -79,11 +75,9 @@ Numeric `5` is 20px; named `5x` is 24px. Prefer numeric steps here.
 | Icon: in control / in badge / standalone tool | `w:4` / `w:3` / `w:5` | 16 / 12 / 20 |
 | Sidebar / filter rail | `w:1c` / `w:2c` | 256 / 320 |
 
-Radii follow three classes: controls, tabs and popup rows (menu, listbox, select
-options) `rd:2x` (4px), small parts such as badges, kbd, checkboxes and tree rows
-`rd:1x` (3px), surfaces such as cards, panels and popovers `rd:4x` (8px). Change the look with `--T-radius-factor`, not
-by changing steps. Dense panels use `d:grid alc:start` so stretched siblings do
-not stretch their rows.
+Radii: controls/tabs/popup rows `rd:2x` (4px); badges/kbd/checkboxes/tree rows
+`rd:1x` (3px); cards/panels/popovers `rd:4x` (8px). Change `--T-radius-factor`,
+not steps. Dense panels use `d:grid alc:start` to prevent stretched rows.
 
 ## Directions
 
@@ -134,17 +128,16 @@ bg-color:primary-800
 border-color:neutral-600/50
 ```
 
-No color aliases, component tokens, literals or physical palettes in components;
-configure palettes in [setup](setup.md#global-role-palettes-and-color-scheme).
-`transparent` and `current` keep their CSS meaning. `focused` selects a color;
+Components use roles and dictionary aliases; configure palettes in
+[setup](setup.md#global-role-palettes-and-color-scheme).
+`transparent` and `current` keep their CSS meaning. `focused` is a color;
 `@focus-visible` or `@focus` selects the state.
 
 ### Choosing a step
 
-Structure is `neutral`, the signal is `primary`, state is the four state roles.
-Other families enter only through root role lists or charts. Steps follow the
-Radix Colors scale; where color may appear follows Blueprint: neutral uses every
-step, signal roles appear only in fixed forms.
+Structure uses `neutral`, the signal `primary`, states the four state roles,
+and charts dictionary names. Steps follow Radix Colors; placement follows
+Blueprint: neutral uses every step, signal roles only fixed forms.
 
 **Neutral: every step builds structure.**
 
@@ -169,7 +162,7 @@ step, signal roles appear only in fixed forms.
 
 | Form | Write | Where |
 | --- | --- | --- |
-| Value | `<state>-900` | status text, icon, validation border, callout bar, rating, delta |
+| Value | `<state>-900` | status text, icon, validation border, callout bar, judgement |
 | Soft | `bg-color:<state>-200 text-color:<state>-950` | status badge, callout, error line |
 | Strong | `bg-color:<state>-900 text-color:neutral-100 bg-color:<state>-950@hover` | destructive button, emphatic badge |
 
@@ -221,12 +214,12 @@ steps or add dark color classes; if a pair misses contrast, the palette changes.
 
 ### Charts
 
-Charts write families, never roles, so a series never reads as a signal or a
-state: `fill-color:indigo-900`, `stroke-color:teal-900`. Avoid `lime` and the
-state defaults `jade amber red blue`. Categorical: `indigo teal gold plum sky
-crimson grass brown` at `900`. Sequential: one family, `300` → `900`. Diverging:
-two families' `900` around `neutral-150`. Chart libraries read
-`var(--color-<family>-<step>)`.
+Charts write dictionary names: `fill-color:office-900`, `stroke-color:retail-900`.
+Categories keep a fixed order and use `900`; measurements use one meaning's
+`300 → 900` scale; directions use a site-defined pair around `neutral-150`.
+A delta alone is not a success/failure judgement. Do not borrow state roles for
+category, measurement or direction. Chart libraries read
+`var(--color-<meaning>-<step>)`. Define physical targets in the site dictionary.
 
 ### Choosing a family
 
@@ -254,6 +247,14 @@ Register custom steps and modes centrally:
 
 `bg-color:brand-500` emits `var(--color-brand-500)`. Role directives require
 **all 12 base steps**; partial palettes cannot be selected.
+
+`@custom office "indigo";` expands 13 step references, including
+`var(--color-indigo-000, white)`. All color properties, alpha and conditions
+consume `office-<step>`. Later base steps override individual alias values;
+mode values overlay base regardless of source position. A target must have
+all 12 effective steps and cannot be another alias. Name/target validation and
+source diagnostics are shared by builds and the editor; see [dictionary setup](setup.md#color-dictionaries).
+Physical palette names belong only in the dictionary; utility markup uses meanings.
 
 Unknown families/steps, bare roles (`bg-color:primary`), absent aliases
 (`bg-color:background`), and non-colors (`bg-color:10px`) emit nothing.
@@ -287,8 +288,7 @@ Mode conditions use the global html scheme for every final styled child.
 
 ## Preflight
 
-The low-specificity reset supplies border-box sizing, zero spacing, and zero-width
-solid borders.
+The reset supplies border-box sizing, zero spacing and zero-width solid borders.
 
 - Headings inherit size/weight, links inherit color/decoration, and lists lose
   markers. Use Official's `prose` for long-form content. Marker-free lists need
@@ -355,7 +355,7 @@ See [composition](composition.md) for gradients, shadows, filters, and transform
 
 ### False friends
 
-These valid tokens can differ from familiar conventions:
+Check these value differences:
 
 - `scale:1.05` means `1.05%`; write `scale:105` for a 1.05 factor.
 - `line-height:6` is a multiplier, not spacing. Use `line-height:1.5`,

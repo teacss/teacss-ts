@@ -7,6 +7,8 @@ priority: P1
 
 ## Status
 
+- v11 supersedes direct chart palette names with [site dictionaries](../specs/data-semantics-across-surfaces.md); the shape and contrast budgets remain.
+
 - As of：2026-10-09，TeaCSS 0.7.2，已发布到 npm 与 VS Code Marketplace。第二次修订：角色不再 12 级全开，
   改为形态预算。
 - Works now：neutral 按 Radix 12 级做结构；primary 只有品牌面、值、选中、焦点四种形态，

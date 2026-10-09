@@ -5,7 +5,7 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
-| [Data semantics across surfaces](data-semantics-across-surfaces.md) | Planned 2026-10-10, revised the same day for the alias statement; seven tasks, T1 (the `@custom <name> "<family>";` statement with its tests) and T2 (discipline test) can start, the spec's open questions were answered 2026-10-10, so every task can proceed in order. Not started. |
+| [Data semantics across surfaces](data-semantics-across-surfaces.md) | Implemented from `20e75920`: T1–T7 and DS00a–DS06 pass, including bare verify/browser and development/static Storybook in three engines. Version remains 0.7.2, unreleased. Delivery checkpoints in the [decision log](data-semantics-decisions.tsv); retained reports in the [evidence archive](data-semantics-evidence.json). |
 | [Official state looks](official-state-looks.md) | Completed 2026-10-09; all 418 surviving shortcuts byte-identical, verify and browser matrices pass. Not released. |
 | [Official looks, modifiers and density](official-looks-modifiers-density.md) | Completed 2026-10-09; verify and browser matrices pass, including a new density round (32/36/24 in three engines). Not released. |
 | [Official dense tables and forms](official-dense-table-form.md) | Completed 2026-10-09 including the Standard dark shadow; verify and browser matrices pass with two new rounds (row heights, shadow edge contrast). Not released. |

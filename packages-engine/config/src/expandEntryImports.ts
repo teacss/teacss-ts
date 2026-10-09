@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { type EntryColorAlias, parseCustomAlias } from "./customAlias";
 import { assertEntryDirectives, parseEntryList } from "./entry-lists";
 import { addPresetSourcesToError } from "./resolvePresets";
 import { scanTopLevelAtRules } from "./scanCustom";
@@ -9,6 +10,8 @@ export interface ExpandedEntryImports {
   css: string;
   /** Absolute paths of every followed file, in first-visit order. */
   files: string[];
+  /** @internal Alias origins in expanded source order, before any path rebasing. */
+  aliases: EntryColorAlias[];
 }
 
 const IMPORT_DEPTH_LIMIT = 32;
@@ -116,11 +119,23 @@ function rebaseDirectivePaths(css: string, childDir: string, parentDir: string):
   return applyEdits(css, edits);
 }
 
-function expand(css: string, base: string, visited: Set<string>, files: string[], depth: number, sourceOverrides?: ReadonlyMap<string, string>): string {
-  assertEntryDirectives(css);
-  if (depth > IMPORT_DEPTH_LIMIT) return css;
+function expand(css: string, base: string, visited: Set<string>, files: string[], aliases: EntryColorAlias[], depth: number, sourceOverrides?: ReadonlyMap<string, string>, sourceFile?: string): string {
+  assertEntryDirectives(css, sourceFile);
+  if (depth > IMPORT_DEPTH_LIMIT) {
+    // Text at the import limit still reaches parseEntry; retain its alias origins.
+    for (const rule of scanTopLevelAtRules(css)) {
+      if (rule.name !== "custom" || rule.terminator !== ";") continue;
+      const alias = parseCustomAlias(css, rule, sourceFile);
+      if (alias) aliases.push(alias);
+    }
+    return css;
+  }
   const edits: Edit[] = [];
   for (const rule of scanTopLevelAtRules(css)) {
+    if (rule.name === "custom" && rule.terminator === ";") {
+      const alias = parseCustomAlias(css, rule, sourceFile);
+      if (alias) aliases.push(alias);
+    }
     if (rule.name !== "import" || rule.terminator !== ";") continue;
     const path = importPreludePath(rule.prelude);
     if (path === undefined || !isFollowablePath(path)) continue;
@@ -141,7 +156,7 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
     visited.add(file);
     files.push(file);
     const childDir = dirname(file);
-    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, depth + 1, sourceOverrides);
+    let childCss = expand(sourceOverrides?.get(file) ?? fs.readFileSync(file, "utf8"), childDir, visited, files, aliases, depth + 1, sourceOverrides, file);
     childCss = rebaseDirectivePaths(childCss, childDir, base);
     edits.push({ start: rule.start, end: rule.end, replacement: childCss });
   }
@@ -158,9 +173,10 @@ function expand(css: string, base: string, visited: Set<string>, files: string[]
  */
 export function expandEntryImports(css: string, base: string, entryFile?: string, sourceOverrides?: ReadonlyMap<string, string>): ExpandedEntryImports {
   const files: string[] = [];
+  const aliases: EntryColorAlias[] = [];
   const visited = new Set(entryFile ? [resolve(base, entryFile)] : []);
   try {
-    return { css: expand(css, base, visited, files, 0, sourceOverrides), files };
+    return { css: expand(css, base, visited, files, aliases, 0, sourceOverrides, entryFile ? resolve(base, entryFile) : undefined), files, aliases };
   } catch (error) {
     addPresetSourcesToError(error, files);
     throw error;

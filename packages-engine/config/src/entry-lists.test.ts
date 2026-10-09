@@ -29,24 +29,22 @@ test("malformed, nested and retired declarations produce recoverable diagnostics
   expect(diagnoseEntry('/* @preset "bad"; */ .x { content: \'@presets "bad"\'; } @supports selector(@presets "ignored") {}')).toEqual([]);
 });
 
-test("seven role directives union and sort, while malformed values fail", async () => {
+test("six role directives union and sort, while malformed values fail", async () => {
   expect(parseEntry('@primary "red, blue,red"; @primary \'gold\'; @neutral "slate";').rolePalettes).toEqual({ primary: ["blue", "gold", "red"], neutral: ["slate"] });
   for (const value of ['""', '"red,"', '"Red"', '"red, blue" extra', "red", '"red" {}']) expect(diagnoseEntry(`@primary ${value};`).length).toBeGreaterThan(0);
   await expect(resolveEntryConfig('@primary "red";', import.meta.dir)).rejects.toThrow("Standard");
 });
 
-test("focused directives resolve and generate independent selectable palettes", async () => {
+test("focused is bound once and no longer registers selectable palettes", async () => {
   const { createGenerator } = await import("@teacss/core");
-  const entry = '@presets "standard,official"; @focused "gray,blue"; @focused "blue,red";';
-  expect(parseEntry(entry).rolePalettes).toEqual({ focused: ["blue", "gray", "red"] });
+  const entry = '@presets "standard,official"; @custom focused "blue";';
+  expect(parseEntry(entry).rolePalettes).toBeUndefined();
   const { config, unknown } = await resolveEntryConfig(entry, import.meta.dir);
   expect(unknown).toEqual([]);
   const generator = await createGenerator(config);
   const { css } = await generator.generate("outline-color:focused-900@focus-visible");
-  expect(css).toContain("outline-color:var(--color-focused-900)");
-  expect(css).not.toContain("--color-focused:");
-  for (const name of ["gray", "blue", "red"]) expect(css).toContain(`--color-focused-900:var(--color-${name}-900)`);
-  await expect(resolveEntryConfig('@focused "blue";', import.meta.dir)).rejects.toThrow("Standard");
+  expect(css).toContain("--color-focused-900:var(--color-blue-900)");
+  expect(css).not.toContain("data-css-focused");
 });
 
 test("entry overrides built-in palette values without registering custom candidate names", async () => {

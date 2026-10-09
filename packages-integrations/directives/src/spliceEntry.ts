@@ -31,7 +31,7 @@ export function spliceEntry(entryCss: string, layers: string): string {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (((ROLE_DIRECTIVES as readonly string[]).includes(rule.name) || rule.name === "presets" || rule.name === "source" || rule.name === "shortcut" || rule.name === "safelist") && rule.terminator === ";") {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
-    } else if (rule.name === "custom" && rule.terminator === "block") {
+    } else if (rule.name === "custom" && (rule.terminator === "block" || rule.terminator === ";")) {
       edits.push({ start: rule.start, end: rule.end, replacement: "" });
     } else if (rule.name === "teacss" && rule.prelude === "" && rule.terminator !== "block") {
       edits.push({ start: rule.start, end: rule.end, replacement: layers });

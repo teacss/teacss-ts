@@ -10,7 +10,7 @@ describe("Story structure audit", () => {
   it("covers the complete four-group Storybook source tree", () => {
     const audit = auditStoryStructure();
 
-    expect(audit.summary).toMatchObject({ groups: 4, stories: 121, official: 71, standard: 37 });
+    expect(audit.summary).toMatchObject({ groups: 4, stories: 122, official: 71, standard: 37 });
     expect(audit.summary.testFiles).toBeGreaterThanOrEqual(58);
     expect(audit.issues).toEqual([]);
   });

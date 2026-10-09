@@ -723,7 +723,7 @@ it("preserves unrelated empty rules when another rule uses @apply", async () => 
 
 it("strips stray entry directives from a non-entry stylesheet", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
-  const code = new MagicString('@shortcut card-surface "p:4 rd:2x";\n@safelist "p:8@hover";\n@presets "standard";\n@source "./src/**/*.tsx";\n@custom { --color-brand-500: #0f766e; }\n.keep { color: red }\n');
+  const code = new MagicString('@shortcut card-surface "p:4 rd:2x";\n@safelist "p:8@hover";\n@presets "standard";\n@source "./src/**/*.tsx";\n@custom { --color-brand-500: #0f766e; }\n@custom office "indigo";\n.keep { color: red }\n');
 
   await transformDirectives(code, generator, {}, "shortcuts.css");
   const out = code.toString();

@@ -68,7 +68,7 @@ Select presets, sources and theme values in the entry:
 - Include source extensions; leading `!` excludes files.
 - `@safelist "<tokens>"` covers unscanned/dynamic classes. Whitespace-separated
   lists accept groups and accumulate.
-- `@custom` registers [theme values](#theme-values) and color modes.
+- `@custom` registers [theme values](#theme-values), color modes and [dictionary aliases](#color-dictionaries).
 - `@teacss;` inserts generated CSS and must live in the entry itself.
 - Unconditional local `@import "./file.css";` resolves directives in place.
   Conditional, URL and missing imports remain native CSS.
@@ -121,14 +121,14 @@ Mode blocks are color-only; non-color declarations silently emit nothing.
 ### Global role palettes and color scheme
 
 CSS lists are the only candidate-registration interface for the
-[seven roles](standard.md#colors):
+six selectable [roles](standard.md#colors); focused is bound once by the site:
 
 ```css
 @presets "standard,icons,official";
 /* data-dense: lime signal, gray structure, four states */
 @primary "lime,ink";
 @neutral "gray,sage,slate";
-@focused "lime,gray";
+@custom focused "primary";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
@@ -151,7 +151,8 @@ Programmatic consumers use `resolveEntryConfig()`.
 
 Only html selects colors; descendant markers are ignored. Missing, empty, unknown
 or undeclared roles restore configured defaults. Focused follows global neutral
-unless a valid focused selection or explicit default override replaces it.
+unless `@custom focused "primary";`, a palette binding or an explicit step
+override replaces it. `@focused` lists are removed; `data-css-focused` has no effect.
 Registered choices switch without regeneration.
 
 `@dark`/`@light` test html for every target. Neither matches without valid explicit
@@ -164,6 +165,33 @@ are invalid. OS conditions are independent.
 `preflightRoot` explicitly repeats global values at configured selectors, always
 using html selections. Whole themes, role scheme blocks and `data-css-theme`
 are unsupported.
+
+### Color dictionaries
+
+Bind meanings in the entry or its imports; source-scanned CSS does not register
+aliases. Components write meanings, and the dictionary writes physical palettes:
+
+```css
+@presets "standard,official";
+@custom office "indigo";
+@custom success "green";
+@custom focused "primary";
+@teacss;
+```
+
+`@custom <role> "<family>";` sets the role default. A single-theme site can bind
+states and focus this way without any role lists or html role selectors. Lists
+still only enable candidates; focused has no list. Without a binding, all seven
+defaults remain unchanged.
+
+Names use lowercase kebab-case and cannot end in a numeric segment. Non-role
+names cannot reuse a built-in palette, an earlier alias or a complete custom
+base palette formed earlier. Sparse earlier steps and later per-step overrides
+are allowed; repeated role bindings use the last value. Targets need all 12
+effective steps in base and modes; `000` is optional. Targets may be declared
+later, but cannot be aliases or roles, except focused may follow primary/neutral.
+The statement expands 13 `var()` declarations; `000` has a white fallback.
+Mode blocks always overlay base values; later declarations win within each mode.
 
 ### Root distances and size
 

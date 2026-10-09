@@ -28,14 +28,14 @@ for (const preflight of [true, "on-demand"] as const) {
   });
 }
 
-test("on-demand role dependencies include configured alternatives without semantic aliases", async () => {
-  const { config } = await resolveEntryConfig('@presets "standard"; @focused "blue";', import.meta.dir);
+test("on-demand role dependencies include the site focus binding", async () => {
+  const { config } = await resolveEntryConfig('@presets "standard"; @custom focused "blue";', import.meta.dir);
   const generator = await createGenerator({
     ...config,
     presets: [presetStandard({ preflight: "on-demand", modeSelectors: { dark: ".night" } }), ...config.presets!, presetOfficial()],
   });
   const { css } = await generator.generate("outline-color:focused-900@focus-visible");
-  for (const name of ["gray", "neutral", "blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);
+  for (const name of ["blue", "focused"]) expect(css).toContain(`--color-${name}-900:`);
   expect(css).toContain(".night");
   expect(css).not.toContain("--color-focused:");
   expect(css).not.toContain("--color-focused-150:");

@@ -8,6 +8,19 @@ TeaCSS 0.7.0 已发布到 npm 和 VS Code Marketplace。将使用中的 TeaCSS �
 
 ## 下一版本（版本号待定，未发布）
 
+Color aliases and focus binding (accepted v11, not released):
+
+| Removed | Replacement |
+| --- | --- |
+| `@focused "lime,gray";` and html `data-css-focused="lime"` | `@custom focused "lime";` |
+| Switching primary and focused together on html | `@custom focused "primary";` |
+| `@focused "gray";` and html `data-css-focused="gray"` | `@custom focused "gray";` or use the default when neutral is gray |
+
+The seven role defaults remain unchanged. Other six role lists keep their behavior.
+`@custom office "indigo";` registers a site dictionary alias; components consume
+`office-<step>`. Alias targets need all 12 scale steps; aliases cannot target aliases.
+No compatibility aliases are retained.
+
 Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`look-faded`、`look-faded-down`），
 使用方按自己的触发器追加条件，例如 `look-dimmed@data-disabled`。三个把外观绑在原生触发器上的
 公共名字删除，没有别名：

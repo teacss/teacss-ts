@@ -121,7 +121,7 @@ export function ThemeReference() {
       </section>
       <section className={section}>
         <h3 className="m:0 font-weight:6x">Switch palettes without rewriting components</h3>
-        <p className="m:0">Declare available physical palettes once in the CSS entry. Lists enable choices; they do not change defaults. No @focused declaration is needed when focus should follow neutral.</p>
+        <p className="m:0">Declare available physical palettes once in the CSS entry. Lists enable choices; they do not change defaults. The site binds focus once with @custom focused; its default follows neutral.</p>
         <pre className={code}>
           <code>{themeEntry}</code>
         </pre>

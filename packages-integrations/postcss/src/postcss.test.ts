@@ -61,14 +61,14 @@ it("injects generated utilities at the @teacss at-rule", async () => {
   expect(result.css).toContain("color:red"); // original CSS preserved
 });
 
-it("consumes focused configuration and emits selected focus palettes", async () => {
+it("consumes focused configuration and emits the site focus binding", async () => {
   const dir = repoTempDir("postcss-focused-");
-  const entry = '@presets "standard"; @focused "blue"; @safelist "outline-color:focused-900"; @teacss;';
+  const entry = '@presets "standard"; @custom focused "blue"; @safelist "outline-color:focused-900"; @teacss;';
   writeFileSync(join(dir, "index.css"), entry);
   const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]).process(entry, { from: join(dir, "index.css") });
-  expect(result.css).not.toContain("@focused");
+  expect(result.css).not.toContain("@custom");
   expect(result.css).toContain("--color-focused-900:var(--color-blue-900)");
-  expect(result.css).toContain("--color-focused-900:var(--color-neutral-900)");
+  expect(result.css).not.toContain("--color-focused-900:var(--color-neutral-900)");
 });
 
 it("accumulates emitted layers across multiple @teacss at-rules", async () => {
