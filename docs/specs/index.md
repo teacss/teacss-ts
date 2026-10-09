@@ -6,6 +6,12 @@ TeaCSS 0.7.2 is published to npm and VS Code Marketplace. The
 covers the appearance attribute rename and ink/gray role defaults. Current usage belongs in the
 [v0 contract](../proposals/v00-teacss.md).
 
+## Next version — planned
+
+| Spec | Status |
+| --- | --- |
+| [Official state looks](official-state-looks.md) | Draft from [proposal v07](../proposals/v07-official-state-looks.md): four trigger-free `look-*` shortcuts, eight Official names recomposed from them with CSS equivalence pinned by a baseline fixture, a look-discipline test, Storybook rows and Skill notes. Additive; target version to be chosen by the user. Execution in the [state looks plan](../plans/official-state-looks.md). |
+
 ## 0.7.2 — completed
 
 TeaCSS 0.7.2 is published from `654a4a24` to npm and the VS Code Marketplace. It adds the
