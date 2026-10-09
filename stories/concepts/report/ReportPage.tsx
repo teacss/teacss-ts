@@ -143,7 +143,7 @@ export function ReportPage() {
             </div>
           </figure>
         </section>
-        <footer className="text-caption text-color:neutral-800">教学示例 · 共用 portfolio 数据 · 不含打印或导出规则</footer>
+        <footer className="text-caption text-color:neutral-900">教学示例 · 共用 portfolio 数据 · 不含打印或导出规则</footer>
       </article>
     </section>
   );

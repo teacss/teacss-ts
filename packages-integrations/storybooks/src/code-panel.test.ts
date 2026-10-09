@@ -4,15 +4,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CodePanel, fitsTeaser, TEASER_LINES } from "./CodePanel";
 
-/**
- * The panel's one branch, kept honest.
- *
- * A snippet at or under the teaser is drawn whole: no veil, no toggle, no
- * height cap. Raise `TEASER_LINES` past what `max-h:[7.6rem]` actually shows
- * and the veil returns for lines nothing reveals; lower the CSS without
- * lowering this and a snippet gets clipped with no way to open it. The two
- * numbers only agree by hand, so this pins the one that is testable.
- */
 describe("fitsTeaser", () => {
   test("the boundary sits exactly at the teaser's line count", () => {
     const under = Array.from({ length: TEASER_LINES }, (_, line) => `line ${line}`).join("\n");

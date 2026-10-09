@@ -439,7 +439,7 @@ export function InsetDemo() {
       intro="Offsets positioned elements with the spacing axis model: all edges, physical pairs, logical axes, logical edges, or physical edges."
       property="inset"
       label="i: / i-x: / i-y: / i-inline: / i-block: / i-s: / i-e: / i-u: / i-n: / i-t: / i-r: / i-b: / i-l:"
-      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; i-x/i-y are physical pairs, i-a/i-c are logical axes, i-s/i-e/i-u/i-n are logical edges, and i-t/i-r/i-b/i-l are physical edges."
+      note="Inset utilities live in the spacing family because their values are distances. They affect positioned elements; i-x/i-y are physical pairs, i-inline/i-block are logical axes, i-s/i-e/i-u/i-n are logical edges, and i-t/i-r/i-b/i-l are physical edges."
       exampleGroups={insetExampleGroups}
       extraReferenceRows={insetExtraReferenceRows}
     />

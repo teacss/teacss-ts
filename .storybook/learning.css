@@ -1,13 +1,11 @@
 /* Private Storybook presentation. Demo rules still come from the real generator. */
 [data-learning-workbench] {
-  --learning-inset: 20px;
+  --learning-inset: calc(var(--spacing) * 4);
   container-type: inline-size;
   min-inline-size: 0;
-  border: 1px solid var(--color-neutral-400);
-  border-radius: 8px;
+  border-radius: var(--radius-4x);
   background: var(--color-neutral-100);
-  overflow: clip;
-  margin-block-end: 8px;
+  margin-block-end: calc(var(--spacing) * 2);
 }
 
 [data-learning-header] {
@@ -15,36 +13,36 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 16px var(--learning-inset);
+  gap: calc(var(--spacing) * 3);
+  padding: var(--learning-inset);
 }
 
 [data-learning-header] h2 {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 650;
+  font-size: var(--font-size-3x);
+  line-height: calc(var(--spacing) * 5.5);
+  font-weight: 600;
 }
 
 [data-learning-actions] {
   display: flex;
-  gap: 8px;
+  gap: calc(var(--spacing) * 2);
 }
 [data-learning-actions] button,
 [data-learning-code-tabs] button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-block-size: 36px;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  background: transparent;
+  gap: var(--spacing);
+  min-block-size: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) - 1px) calc(var(--spacing) * 3);
+  border: 1px solid var(--color-neutral-600);
+  border-radius: var(--radius-2x);
+  background: var(--color-neutral-200);
   color: var(--color-neutral-900);
   font: inherit;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--font-size-2x);
+  line-height: var(--line-height-2x);
   cursor: pointer;
   transition:
     background-color 100ms ease,
@@ -53,7 +51,8 @@
 
 [data-learning-actions] button:hover,
 [data-learning-code-tabs] button:hover {
-  background: var(--color-neutral-200);
+  background: var(--color-neutral-300);
+  border-color: var(--color-neutral-700);
   color: var(--color-neutral-950);
 }
 
@@ -63,27 +62,23 @@
 }
 
 [data-learning-controls] {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 0 var(--learning-inset);
+  display: grid;
+  align-items: start;
+  gap: calc(var(--spacing) * 3);
 }
 
 [data-learning-field] {
   display: grid;
-  gap: 6px;
-  min-inline-size: 108px;
+  gap: var(--spacing);
+  min-inline-size: 0;
   max-inline-size: 100%;
-  font-size: 12px;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-1x);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: var(--line-height-2x);
   color: var(--color-neutral-900);
 }
 
-[data-learning-field]:first-child {
-  min-inline-size: 184px;
-}
 [data-learning-select] {
   position: relative;
   display: flex;
@@ -93,20 +88,21 @@
   appearance: none;
   min-inline-size: 0;
   inline-size: 100%;
-  min-block-size: 40px;
-  padding: 8px 32px 8px 12px;
-  padding-inline: 12px 32px;
-  border: 1px solid var(--color-neutral-500);
-  border-radius: 5px;
-  background: var(--color-neutral-100);
+  min-block-size: calc(var(--spacing) * 8);
+  padding-block: calc(var(--spacing) - 1px);
+  padding-inline: calc(var(--spacing) * 3) calc(var(--spacing) * 8);
+  border: 1px solid var(--color-neutral-600);
+  border-radius: var(--radius-2x);
+  background: var(--color-neutral-200);
   color: var(--color-neutral-950);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-2x);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height-2x);
   cursor: pointer;
 }
 [data-learning-select] select:hover {
+  background: var(--color-neutral-300);
   border-color: var(--color-neutral-700);
 }
 [data-learning-select] svg {
@@ -119,50 +115,52 @@
 [data-learning-note] {
   max-inline-size: 76ch;
   margin: 0;
-  padding: 12px var(--learning-inset) 20px;
   color: var(--color-neutral-900);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: var(--font-size-2x);
+  line-height: var(--line-height-3x);
   text-wrap: pretty;
 }
 
 [data-learning-feedback],
 [data-learning-share] {
   margin: 0;
-  padding: 0 var(--learning-inset) 16px;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--font-size-2x);
+  line-height: var(--line-height-2x);
   overflow-wrap: anywhere;
 }
 [data-learning-share] {
   display: grid;
-  gap: 6px;
+  gap: var(--spacing);
 }
 [data-learning-share] input {
   min-inline-size: 0;
   inline-size: 100%;
-  padding: 8px;
-  border: 1px solid var(--color-neutral-500);
-  border-radius: 5px;
-  background: var(--color-neutral-100);
+  min-block-size: calc(var(--spacing) * 8);
+  padding: calc(var(--spacing) - 1px) calc(var(--spacing) * 3);
+  border: 1px solid var(--color-neutral-600);
+  border-radius: var(--radius-2x);
+  background: var(--color-neutral-200);
   color: var(--color-neutral-950);
   font: inherit;
+  font-size: var(--font-size-2x);
+  line-height: var(--line-height-2x);
 }
 
 [data-learning-preview] {
-  padding: 20px var(--learning-inset);
+  padding: var(--learning-inset);
   background: var(--color-neutral-150);
   min-inline-size: 0;
 }
 [data-learning-comparison] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 20px;
+  gap: var(--learning-inset);
 }
 [data-learning-example] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 12px;
+  gap: calc(var(--spacing) * 3);
   min-inline-size: 0;
 }
 [data-learning-example-label] {
@@ -170,10 +168,10 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-block-end: 12px;
-  font-size: 12px;
-  line-height: 1.5;
+  gap: calc(var(--spacing) * 2);
+  margin-block-end: calc(var(--spacing) * 3);
+  font-size: var(--font-size-1x);
+  line-height: var(--line-height-2x);
 }
 [data-learning-example] > [data-learning-example-label] {
   margin-block-end: 0;
@@ -184,17 +182,16 @@
 [data-learning-token] {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: calc(var(--spacing) * 1);
   min-inline-size: 0;
 }
 [data-learning-token] code {
   padding: 2px 6px;
-  border: 1px solid var(--color-neutral-400);
-  border-radius: 4px;
+  border-radius: var(--radius-1x);
   background: var(--color-neutral-100);
   color: var(--color-neutral-950);
   font-family: var(--font-family-mono, ui-monospace, monospace);
-  font-size: 12px;
+  font-size: var(--font-size-1x);
   overflow-wrap: anywhere;
 }
 [data-learning-baseline-label] {
@@ -205,9 +202,10 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  padding: 12px var(--learning-inset);
-  font-size: 12px;
+  gap: calc(var(--spacing) * 2) var(--learning-inset);
+  padding: calc(var(--spacing) * 3) var(--learning-inset);
+  font-size: var(--font-size-1x);
+  line-height: var(--line-height-2x);
   color: var(--color-neutral-900);
 }
 [data-learning-measurement] > span {
@@ -216,14 +214,14 @@
 [data-learning-measurement] dl {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: calc(var(--spacing) * 2) var(--learning-inset);
   margin: 0;
   min-inline-size: 0;
 }
 [data-learning-measurement] dl > div {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: calc(var(--spacing) * 2);
   flex-wrap: wrap;
 }
 [data-learning-measurement] :is(dt, dd) {
@@ -239,7 +237,7 @@
 
 [data-learning-code] {
   min-inline-size: 0;
-  border-block-start: 1px solid var(--color-neutral-400);
+  border-block-start: 1px solid var(--color-neutral-500);
 }
 [data-code-presentation="learning"] {
   background: var(--color-neutral-100);
@@ -247,41 +245,34 @@
 [data-code-presentation="learning"] > div:first-child {
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: calc(var(--spacing) * 2);
+  padding: var(--spacing);
   background: var(--color-neutral-150);
 }
 [data-learning-code-tabs] {
   display: flex;
   align-items: center;
   min-inline-size: 0;
-  gap: 4px;
+  gap: calc(var(--spacing) * 1);
 }
 [data-learning-code-tabs] [aria-selected="true"] {
-  border-color: var(--color-neutral-400);
-  background: var(--color-neutral-100);
+  background: var(--color-primary-200);
   color: var(--color-neutral-950);
   font-weight: 600;
-}
-[data-code-presentation="learning"] > div:first-child > button {
-  min-block-size: 36px;
-  border-color: var(--color-neutral-500);
-  background: var(--color-neutral-100);
-  font-size: 12px;
 }
 [data-code-disclosure] {
   margin-inline-start: auto;
 }
 [data-code-presentation="learning"] [aria-label="Code listing"] {
-  padding-block: 12px;
+  padding-block: calc(var(--spacing) * 3);
 }
 [data-code-presentation="learning"] pre {
   padding-block-end: 0;
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: var(--font-size-2x);
+  line-height: var(--line-height-2x);
 }
 [data-code-presentation="learning"] pre > span {
-  gap: 12px;
+  gap: calc(var(--spacing) * 3);
   padding-inline-end: 16px;
 }
 [data-code-presentation="learning"] pre > span > span:first-child {
@@ -298,10 +289,10 @@
   display: flex;
   align-items: center;
   justify-content: end;
-  gap: 4px;
-  padding: 12px var(--learning-inset);
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 3) var(--learning-inset);
   color: var(--color-neutral-900);
-  font-size: 12px;
+  font-size: var(--font-size-1x);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -309,31 +300,47 @@
   color: var(--color-neutral-950);
 }
 
-@container (max-width: 420px) {
-  [data-learning-header] {
-    padding-block: 12px;
+[data-learning-layout] {
+  display: grid;
+  gap: var(--learning-inset);
+  padding: var(--learning-inset);
+  padding-block-start: 0;
+}
+[data-learning-inspector] {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--spacing) * 3);
+  min-inline-size: 0;
+}
+[data-learning-output] {
+  min-inline-size: 0;
+}
+
+[data-learning-share] input:hover {
+  background: var(--color-neutral-300);
+  border-color: var(--color-neutral-700);
+}
+[data-learning-code-tabs] [aria-selected="true"]:hover {
+  background: var(--color-primary-300);
+}
+@container (min-width: 760px) {
+  [data-learning-layout] {
+    grid-template-columns: 240px minmax(0, 1fr);
   }
-  [data-learning-actions] {
-    gap: 4px;
+}
+@media (width < 768px) {
+  [data-learning-actions] button,
+  [data-learning-code-tabs] button,
+  [data-learning-select] select,
+  [data-learning-share] input {
+    min-block-size: calc(var(--spacing) * 9);
+    font-size: var(--font-size-3x);
+    line-height: var(--line-height-3x);
   }
-  [data-learning-actions] button {
-    min-block-size: 40px;
-  }
-  [data-learning-field],
-  [data-learning-field]:first-child {
-    flex: 1 1 140px;
-    min-inline-size: min(140px, 100%);
-  }
-  [data-learning-select] select {
-    font-size: 16px;
-  }
-  [data-learning-code-tabs] button {
-    padding-inline: 8px;
-    font-size: 12px;
-  }
-  [data-code-presentation="learning"] > div:first-child {
-    padding-inline: 8px;
-    gap: 4px;
+  [data-learning-note],
+  [data-learning-feedback] {
+    font-size: var(--font-size-3x);
+    line-height: var(--line-height-4x);
   }
 }
 

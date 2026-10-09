@@ -19,14 +19,14 @@ export function Specimen({ caption, children, code, framed = false }: SpecimenPr
 
   return (
     <div className="d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100%">
-      <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% overflow:hidden rd:4x border-width:1 border-color:neutral-500 bg-color:neutral-100" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
+      <div className={carded ? "d:flex flex-direction:column als:stretch min-w:0 max-w:100% rd:4x bg-color:neutral-100" : "d:flex flex-direction:column gap:2 ali:start min-w:0 max-w:100% als:stretch"}>
         {value && (
-          <p className={`d:flex flex-wrap:wrap gap:1 ali:baseline m:0 min-w:0 ${carded ? "border-b-width:1 border-color:neutral-500 p-y:2.5 p-x:[min(1rem,4%)]" : ""}`}>
-            <span className={`rd:2x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:1.5 overflow-wrap:anywhere ${carded ? "bg-color:neutral-200" : "bg-color:neutral-150"}`}>{value}</span>
-            {description && <span className="text-color:neutral-900 font-size:2x line-height:2x overflow-wrap:anywhere">{description}</span>}
+          <p className={`d:flex flex-wrap:wrap gap:1 ali:baseline m:0 min-w:0 ${carded ? "border-b-width:1 border-color:neutral-500 p:4" : ""}`}>
+            <span className={`rd:1x p-y:0.5 p-x:1.5 text-color:neutral-950 font-family:mono font-size:1x line-height:2x overflow-wrap:anywhere ${carded ? "bg-color:neutral-200" : "bg-color:neutral-150"}`}>{value}</span>
+            {description && <span className="text-color:neutral-900 font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm overflow-wrap:anywhere">{description}</span>}
           </p>
         )}
-        <div className={`d:flex flex-wrap:wrap ali:center min-h:7 min-w:0 ${carded ? "gap:3 juc:center p-y:4 p-y:8@sm p-x:[min(1rem,4%)] p-x:[min(2rem,4%)]@sm" : "gap:2 als:stretch"}`}>{children}</div>
+        <div className={`d:flex flex-wrap:wrap ali:center min-h:7 min-w:0 ${carded ? "gap:4 juc:center p:4" : "gap:2 als:stretch"}`}>{children}</div>
         {code !== undefined && (
           <div className="border-t-width:1 border-color:neutral-500 min-w:0">
             <CodePanel code={code} />

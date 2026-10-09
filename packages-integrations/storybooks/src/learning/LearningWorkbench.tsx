@@ -4,7 +4,8 @@ import { CodePanel } from "../CodePanel";
 import { useLearning } from "./LearningContext";
 import { defaultLearningArgs, type LearningValue, learningCode, learningCss, learningShareUrl } from "./model";
 
-export const learningControlClassName = "min-h:[40px] p-block:2 p-inline:3 border-width:1 border-color:neutral-500 rd:2x bg-color:neutral-100 text-color:neutral-950 font-size:[14px] cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
+export const learningControlClassName =
+  "min-h:9 min-h:8@sm p-block:1 p-inline:3 border-width:1 border-color:neutral-600 border-color:neutral-700@hover rd:2x bg-color:neutral-200 bg-color:neutral-300@hover text-color:neutral-950 font-size:3x font-size:2x@sm line-height:3x line-height:2x@sm cursor:pointer outline-color:focused-900@focus-visible outline-style:solid@focus-visible outline-width:2@focus-visible outline-offset:2";
 
 export function LearningWorkbench({ parameterControls }: { parameterControls?: ReactNode } = {}) {
   const session = useLearning();
@@ -126,108 +127,114 @@ export function LearningWorkbench({ parameterControls }: { parameterControls?: R
           </button>
         </div>
       </header>
-      <div data-learning-controls="">
-        {Object.keys(definition.scenes).length > 1 ? (
-          <label data-learning-field="">
-            <span>Scenario</span>
-            <span data-learning-select="">
-              <select aria-label="Scenario" aria-describedby={`${codeId}-note`} value={String(args.scene)} onChange={(event) => update(defaultLearningArgs(definition, event.currentTarget.value))}>
-                {Object.entries(definition.scenes).map(([key, item]) => (
-                  <option value={key} key={key}>
-                    {item.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" />
-            </span>
-          </label>
-        ) : null}
-        {parameterControls ??
-          Object.entries(scene.parameters ?? {}).map(([key, parameter]) => (
-            <label key={key} data-learning-field="">
-              <span>{parameter.label}</span>
-              <span data-learning-select="">
-                <select aria-label={parameter.label} value={String(args[key])} onChange={(event) => update({ [key]: parameter.options.find((option) => String(option) === event.currentTarget.value) as LearningValue })}>
-                  {parameter.options.map((option) => (
-                    <option value={String(option)} key={String(option)}>
-                      {parameter.labels?.[String(option)] ?? String(option)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" />
-              </span>
-            </label>
-          ))}
-      </div>
-      <p data-learning-note="" id={`${codeId}-note`}>
-        {scene.note}
-      </p>
-      {session.notice ? (
-        <p role="status" data-learning-feedback="">
-          {session.notice}
-        </p>
-      ) : null}
-      {share ? (
-        <p role="status" data-learning-feedback="">
-          {share}
-        </p>
-      ) : null}
-      {shareLink ? (
-        <label data-learning-share="">
-          Example link
-          <input aria-label="Example link" readOnly value={shareLink} onFocus={(event) => event.currentTarget.select()} />
-        </label>
-      ) : null}
-      <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} data-learning-preview="">
-        <style>{learningCss(definition, args)}</style>
-        {scene.baseline ? (
-          <div data-learning-comparison="">
-            <div data-learning-example="">
-              <div data-learning-example-label="">
-                <strong>Current example</strong>
-                <span data-learning-token="">
-                  {tokens.map((token) => (
-                    <code key={token}>{token}</code>
-                  ))}
+      <div data-learning-layout="">
+        <div data-learning-inspector="">
+          <div data-learning-controls="">
+            {Object.keys(definition.scenes).length > 1 ? (
+              <label data-learning-field="">
+                <span>Scenario</span>
+                <span data-learning-select="">
+                  <select aria-label="Scenario" aria-describedby={`${codeId}-note`} value={String(args.scene)} onChange={(event) => update(defaultLearningArgs(definition, event.currentTarget.value))}>
+                    {Object.entries(definition.scenes).map(([key, item]) => (
+                      <option value={key} key={key}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" />
                 </span>
-              </div>
-              {scene.render(args, definition)}
-            </div>
-            <div data-learning-example="">
-              <div data-learning-example-label="">
-                <strong>Baseline</strong>
-                <span data-learning-baseline-label="">Without this rule</span>
-              </div>
-              {scene.baseline(args, definition)}
-            </div>
+              </label>
+            ) : null}
+            {parameterControls ??
+              Object.entries(scene.parameters ?? {}).map(([key, parameter]) => (
+                <label key={key} data-learning-field="">
+                  <span>{parameter.label}</span>
+                  <span data-learning-select="">
+                    <select aria-label={parameter.label} value={String(args[key])} onChange={(event) => update({ [key]: parameter.options.find((option) => String(option) === event.currentTarget.value) as LearningValue })}>
+                      {parameter.options.map((option) => (
+                        <option value={String(option)} key={String(option)}>
+                          {parameter.labels?.[String(option)] ?? String(option)}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+                </label>
+              ))}
           </div>
-        ) : (
-          <>
-            <div data-learning-example-label="">
-              <strong>Current example</strong>
-              <span data-learning-token="">
-                {tokens.map((token) => (
-                  <code key={token}>{token}</code>
-                ))}
-              </span>
-            </div>
-            {scene.render(args, definition)}
-          </>
-        )}
-      </div>
-      {measurements.length ? (
-        <div data-learning-measurement="">
-          <span>Computed styles</span>
-          <dl>
-            {measurements.map(({ property, value }) => (
-              <div key={property}>
-                <dt>{property}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <p data-learning-note="" id={`${codeId}-note`}>
+            {scene.note}
+          </p>
+          {session.notice ? (
+            <p role="status" data-learning-feedback="">
+              {session.notice}
+            </p>
+          ) : null}
+          {share ? (
+            <p role="status" data-learning-feedback="">
+              {share}
+            </p>
+          ) : null}
+          {shareLink ? (
+            <label data-learning-share="">
+              Example link
+              <input aria-label="Example link" readOnly value={shareLink} onFocus={(event) => event.currentTarget.select()} />
+            </label>
+          ) : null}
         </div>
-      ) : null}
+        <div data-learning-output="">
+          <div key={`${args.scene}:${session.resetRevision ?? 0}`} ref={preview} data-learning-preview="">
+            <style>{learningCss(definition, args)}</style>
+            {scene.baseline ? (
+              <div data-learning-comparison="">
+                <div data-learning-example="">
+                  <div data-learning-example-label="">
+                    <strong>Current example</strong>
+                    <span data-learning-token="">
+                      {tokens.map((token) => (
+                        <code key={token}>{token}</code>
+                      ))}
+                    </span>
+                  </div>
+                  {scene.render(args, definition)}
+                </div>
+                <div data-learning-example="">
+                  <div data-learning-example-label="">
+                    <strong>Baseline</strong>
+                    <span data-learning-baseline-label="">Without this rule</span>
+                  </div>
+                  {scene.baseline(args, definition)}
+                </div>
+              </div>
+            ) : (
+              <>
+                <div data-learning-example-label="">
+                  <strong>Current example</strong>
+                  <span data-learning-token="">
+                    {tokens.map((token) => (
+                      <code key={token}>{token}</code>
+                    ))}
+                  </span>
+                </div>
+                {scene.render(args, definition)}
+              </>
+            )}
+          </div>
+          {measurements.length ? (
+            <div data-learning-measurement="">
+              <span>Computed styles</span>
+              <dl>
+                {measurements.map(({ property, value }) => (
+                  <div key={property}>
+                    <dt>{property}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : null}
+        </div>
+      </div>
       <section aria-label="Current usage" data-learning-code="">
         <CodePanel code={tab === "usage" ? learningCode(definition, args) : learningCss(definition, args)} presentation="learning" toolbar={codeToolbar} listingId={`${codeId}-panel`} labelledBy={`${codeId}-${tab}`} />
       </section>
