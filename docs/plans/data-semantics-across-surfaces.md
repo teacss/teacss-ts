@@ -115,3 +115,5 @@ status: implemented
 - T5：裸 `bun run check:browser` 退出码 0；Chromium 153、Firefox 155、WebKit 26.6 各通过 theme 49 路由 / 3,748 断言、spacing 12 / 8,652、regressions 4 / 52、Official 79 / 12,799，保留强制颜色回归。
 - T7：开发与静态 Storybook 各三引擎通过 544 leaves / 7 deep checks；sections、polish、contextual 与 spacing consumers 全绿。density/report 各模式、桌面与窄屏共 16 个视图验证，窄屏滚动修复的 705→390 实验保留于证据文件。完成状态同步后的裸 `verify` 重跑 12,161 测试 / 428 文件 / 零失败；原有补全性能用例的一次 1.04s 超时、68ms 聚焦复验与不改门限的全量复验均保留。
 - 独立需求审查（gpt-6-astra）与跨模型日志审查（gpt-5.6-sol）发现的问题已修复；交付按用户授权创建 PR、合并并同步远端 master。版本保持 0.7.2，未发布。
+
+- 交付：数据与报告单元提交 `e4e65dfc`；[PR #851](https://github.com/teacss/teacss-ts/pull/851) 已合并，合并提交 `f105ee9a`。本地 master 快进到远端，四个任务提交均在 origin/master 中；`git push origin master` 确认 up-to-date，交付检查点工作树干净。随后只提交本条交付记录及证据归档。

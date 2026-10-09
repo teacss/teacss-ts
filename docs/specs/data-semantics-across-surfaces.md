@@ -272,4 +272,4 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 - DS04：开发与静态 Storybook 三引擎各通过 544 leaves / 7 deep checks，sections、polish、contextual 与 spacing consumers 通过。density/report 的浅深两种模式、1280/390 两种宽度共 16 个视图确认数据色不随 primary 改变，报告无控件；窄屏页面无整体横向溢出。
 - DS05：Skill 预算与链接通过；主参考总量 115,664 字节，各主参考小于 18,000 字节。
 - DS06：裸 `bun run verify` 12,161 测试 / 428 文件 / 零失败；裸 `bun run check:browser` 三引擎通过，含 theme 49 路由 / 3,748 断言与 Official 79 / 12,799。
-- DS00a–DS06 已通过；命令报告、先失败后修复的实验及独立审查记录见[实施计划](../plans/data-semantics-across-surfaces.md)、[验证证据](../plans/data-semantics-evidence.json)与[决策日志](../plans/data-semantics-decisions.tsv)。版本保持 0.7.2，未发布；提交前裸 verify 重跑通过，随后按授权合并到 master。
+- DS00a–DS06 已通过；命令报告、先失败后修复的实验及独立审查记录见[实施计划](../plans/data-semantics-across-surfaces.md)、[验证证据](../plans/data-semantics-evidence.json)与[决策日志](../plans/data-semantics-decisions.tsv)。版本保持 0.7.2，未发布；提交前裸 verify 重跑通过，[PR #851](https://github.com/teacss/teacss-ts/pull/851) 已合并到远端 master（`f105ee9a`），本地已同步。
