@@ -7,12 +7,14 @@ import { resolveEntryConfig } from "./resolveEntryConfig";
 import { addPresetSourcesToError, getPresetSourcesFromError } from "./resolvePresets";
 import { scanTopLevelAtRules } from "./scanCustom";
 
+export type { EntryColorAlias, EntrySourceRange } from "./customAlias";
 // Entry-config resolution primitives (css-tree-free) — config owns these so every
 // consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
 export * from "./customToTheme";
 export * from "./diagnoseCustom";
 export * from "./entry-lists";
 export * from "./parseEntry";
+export * from "./resolveCustomTheme";
 export * from "./resolveEntryConfig";
 export { getPresetSourcesFromError as getConfigSourcesFromError, resolvePresets } from "./resolvePresets";
 export * from "./scanCustom";

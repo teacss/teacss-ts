@@ -26,8 +26,11 @@ Accepted values are prefix-specific.
   (all steps); primary and the four states appear only in fixed forms (brand face
   `800`+`000`, value `900`, selection `200`/`300`, soft `200`+`950`, strong
   `900`+`neutral-100`); see Standard colors. Avoid component tokens, fixed colors,
-  aliases. Root `data-css-<role>` selects palettes; Official supplies structure.
-- Appearance/seven roles belong on html and inherit. Relations: data-css-group/peer.
+  per-component aliases. Data categories, measurements and directions use a site
+  dictionary: `@custom office "indigo";` then `bg-color:office-900`; see Setup.
+  Six root `data-css-<role>` selectors choose palettes; Official supplies structure.
+- Appearance and six palette selectors belong on html and inherit. Focus is bound
+  once with `@custom focused "primary";` (default: neutral). Relations: data-css-group/peer.
   `d:none!@!lang-zh` handles translations. Language conditions match complete root
   html lang tags, ASCII case-insensitive; local lang only describes content.
 - Import cn/recipe/types from application dependency @teacss/classes. Base:

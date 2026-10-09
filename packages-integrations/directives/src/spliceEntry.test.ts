@@ -114,8 +114,8 @@ LAYERS`);
   });
 });
 
-test("all seven role declarations are consumed without affecting ordinary CSS", () => {
-  const roles = ["primary", "neutral", "success", "warning", "failure", "general", "focused"];
-  const css = roles.map((role) => `@${role} "red,blue";`).join("") + ".keep{color:red}@teacss;";
-  expect(spliceEntry(css, ".p{padding:1px}")).toBe(".keep{color:red}.p{padding:1px}");
+test("all six role declarations and alias statements are consumed without affecting ordinary CSS", () => {
+  const roles = ["primary", "neutral", "success", "warning", "failure", "general"];
+  const css = roles.map((role) => `@${role} "red,blue";`).join("") + '@custom focused "primary"; @custom office "indigo";.keep{color:red}@teacss;';
+  expect(spliceEntry(css, ".p{padding:1px}")).toBe(" .keep{color:red}.p{padding:1px}");
 });

@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
 import { glob } from "tinyglobby";
-import { customToTheme, scaleThemeKeys } from "./customToTheme";
 import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
+import { resolveCustomTheme } from "./resolveCustomTheme";
 import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
 
 export interface ResolveEntryResult {
@@ -83,6 +83,8 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
 export async function resolveEntryConfig(entryCss: string, base: string, entryFile?: string, /** @internal Unsaved CSS text keyed by absolute filename; never committed or written. */ sourceOverrides?: ReadonlyMap<string, string>): Promise<ResolveEntryResult> {
   const imports = expandEntryImports(entryCss, base, entryFile, sourceOverrides);
   const entry = parseEntry(imports.css);
+  let aliasIndex = 0;
+  for (const block of entry.custom) if (block.alias) block.alias = imports.aliases[aliasIndex++];
 
   const [resolvedPresets, sourceScan] = await Promise.all([entry.presets.length ? resolvePresetGraph(entry.presets, base) : { presets: [], sources: [] }, scanSourceDirectives(entry.sources, base, imports.files, sourceOverrides)]).catch((error) => {
     addPresetSourcesToError(error, imports.files);
@@ -93,6 +95,7 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
   // Discover namespaces after preset hooks, then validate the completed entry.
   let theme: Record<string, unknown> = {};
   let unknown: string[] = [];
+  let aliases: readonly string[] = [];
   const candidates = Object.freeze(Object.fromEntries(Object.entries(entry.rolePalettes ?? {}).map(([role, names]) => [role, Object.freeze([...names])])));
   // A preset hook survives generic config merges and clones; a top-level symbol
   // would be dropped by mergeConfigs. This is internal parser data, not theme.
@@ -100,17 +103,19 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
     name: "@teacss/config/role-palettes",
     configResolved(config) {
       Object.defineProperty(config, Symbol.for("@teacss/config/role-palettes"), { value: candidates, configurable: true });
+      Object.defineProperty(config, Symbol.for("@teacss/config/color-aliases"), { value: aliases, configurable: true });
     },
   };
   await resolveConfig({
     presets,
     configResolved(config) {
-      ({ theme, unknown } = customToTheme(entry.custom, scaleThemeKeys(config.theme as Record<string, unknown>)));
+      const metadata = config as unknown as Record<symbol, readonly string[]>;
+      ({ theme, unknown, aliases } = resolveCustomTheme(entry.custom, { theme: config.theme as Record<string, unknown>, physicalPalettes: metadata[Symbol.for("@teacss/preset-standard/physical-palettes")], aliases: metadata[Symbol.for("@teacss/config/color-aliases")] }));
       if (entry.rolePalettes) {
         if (!config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
       }
       config.theme = mergeDeep(config.theme, theme);
-      if (entry.rolePalettes) candidatePreset.configResolved?.(config);
+      if (entry.rolePalettes || aliases.length) candidatePreset.configResolved?.(config);
     },
   }).catch((error) => {
     addPresetSourcesToError(error, [...imports.files, ...sourceScan.files, ...resolvedPresets.sources]);
@@ -130,7 +135,7 @@ export async function resolveEntryConfig(entryCss: string, base: string, entryFi
     // No `@source` leaves `content` undeclared so integrations keep their
     // default-glob implicit source discovery — an empty `filesystem` array
     // would silently scan nothing.
-    config: { presets: entry.rolePalettes ? [...presets, candidatePreset] : presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
+    config: { presets: entry.rolePalettes || aliases.length ? [...presets, candidatePreset] : presets, theme, ...(entry.sources.length ? { content: { filesystem } } : {}), ...(shortcutDecls.length ? { shortcuts } : {}), ...(safelist.length ? { safelist } : {}) } as UserConfig,
     unknown,
     // The insertion point belongs to the entry file itself — a stray bare
     // `@teacss` inside an imported file must not flip it.

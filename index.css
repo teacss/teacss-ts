@@ -2,7 +2,7 @@
 @presets "standard,official";
 @primary "ink,lime,gray,gold,red,blue";
 @neutral "gray,sage,slate";
-@focused "gray,blue,lime";
+@custom focused "primary";
 @success "jade,green";
 @warning "amber,yellow";
 @failure "red,ruby";

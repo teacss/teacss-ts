@@ -147,7 +147,7 @@ The CSS entry registers the selectable built-in physical palettes:
 @presets "standard,official";
 @primary "ink,gray,gold,red,blue";
 @neutral "gray,sage,slate";
-@focused "gray,blue";
+@custom focused "primary";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
@@ -175,7 +175,9 @@ Only html role attributes, `data-css-appearance` and configured mode aliases sel
 colors. Descendants inherit; the same markers on descendants have no effect.
 Missing, empty, unknown or undeclared role values use configured defaults.
 Focused defaults to final global neutral while preserving explicit default
-step overrides. Valid root focused selection chooses an independent palette.
+step overrides. The site may bind focus once with `@custom focused "primary";`,
+`"neutral"` or a complete palette. `@focused` lists are removed; `data-css-focused`
+has no effect. The other six roles retain their selectable lists.
 Changing root attributes switches registered candidates without regenerating CSS.
 
 `@dark` / `@light` inspect html for every final target, including pseudo-elements.

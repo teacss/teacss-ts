@@ -121,14 +121,14 @@ Mode blocks are color-only; non-color declarations silently emit nothing.
 ### Global role palettes and color scheme
 
 CSS lists are the only candidate-registration interface for the
-[seven roles](standard.md#colors):
+six selectable [roles](standard.md#colors); focused is bound once by the site:
 
 ```css
 @presets "standard,icons,official";
 /* data-dense: lime signal, gray structure, four states */
 @primary "lime,ink";
 @neutral "gray,sage,slate";
-@focused "lime,gray";
+@custom focused "primary";
 @success "jade,green";
 @warning "amber,orange";
 @failure "red,ruby";
@@ -151,7 +151,8 @@ Programmatic consumers use `resolveEntryConfig()`.
 
 Only html selects colors; descendant markers are ignored. Missing, empty, unknown
 or undeclared roles restore configured defaults. Focused follows global neutral
-unless a valid focused selection or explicit default override replaces it.
+unless `@custom focused "primary";`, a palette binding or an explicit step
+override replaces it. `@focused` lists are removed; `data-css-focused` has no effect.
 Registered choices switch without regeneration.
 
 `@dark`/`@light` test html for every target. Neither matches without valid explicit

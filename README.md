@@ -89,6 +89,8 @@ Primary creates emphasis. Neutral builds the interface. Semantic colors communic
 Standard provides seven roles on Radix's 12-step layout: primary (ink), neutral (gray), focused
 (follows neutral), success (jade), warning (amber), failure (red), and general (blue). Declare selectable
 palettes with `@primary "red,blue";`, then select `data-css-primary="red"` on html.
+The six lists enable choices; focus is bound once by the site with
+`@custom focused "primary";` (default: neutral). `@focused` lists are removed.
 The built-in `ink` palette combines gray surfaces with near-black light-mode
 and near-white dark-mode emphasis; default roles need no candidate lists.
 `data-css-appearance="dark"` also belongs on html; descendants inherit global colors.

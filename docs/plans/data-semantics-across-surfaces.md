@@ -28,7 +28,7 @@ status: implementing
 
 ## 2. 任务
 
-- [ ] T1 别名语句
+- [x] T1 别名语句
   - Depends on：无
   - Acceptance：先用一次性脚本证实退路（spec DS00a：按步 `var()` 字典编译通过、按需输出两条定义、深色翻转），
     证据记入 spec §12；再实现 `@custom <name> "<family>";`：`parseEntry` 的语句分支把它展开为一个基础
@@ -107,3 +107,5 @@ status: implementing
 
 - 2026-10-10：基线 `20e75920`；452 个配置、角色及语言服务测试通过。按步字典退路与 Skill 链接检查通过；coverage manifest 过期，先重新生成。
 - 决策与验证证据追加在 [决策日志](data-semantics-decisions.tsv)。
+
+- T1：纯 config 校验器、13 步展开、六列表/七角色、LSP 与 CSS 出口已实现；新增 9 个别名测试与 2 个编辑器测试。聚焦测试通过，生成物、Skill 检查及三引擎浏览器通过；完整 `verify` 重跑 12,157 测试通过。首次完整门禁的三个原有超时及复验记录保留在日志。

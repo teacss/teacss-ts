@@ -1,13 +1,23 @@
+import { customAliasSyntax } from "./customAlias";
 import { scanTopLevelAtRules } from "./scanCustom";
 
-export const ROLE_DIRECTIVES = ["primary", "neutral", "focused", "success", "warning", "failure", "general"] as const;
-export type ColorRole = (typeof ROLE_DIRECTIVES)[number];
+export const ROLE_DIRECTIVES = ["primary", "neutral", "success", "warning", "failure", "general"] as const;
+export type ColorRole = (typeof ROLE_DIRECTIVES)[number] | "focused";
 export type RolePalettes = Partial<Record<ColorRole, readonly string[]>>;
 
 export interface EntryDiagnostic {
+  file?: string;
   start: number;
   end: number;
   message: string;
+}
+
+/** @internal Shared build/editor rejection with original source locations. */
+export class EntryConfigError extends SyntaxError {
+  constructor(readonly diagnostics: EntryDiagnostic[]) {
+    super(diagnostics.map((item) => item.message).join("\n"));
+    this.name = "EntryConfigError";
+  }
 }
 
 /** Literal module names: commas separate items; CSS escapes are not decoded. */
@@ -32,9 +42,11 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
   const diagnostics: EntryDiagnostic[] = [];
   for (const rule of scanTopLevelAtRules(css, true)) {
     let message: string | undefined;
-    const role = ROLE_DIRECTIVES.includes(rule.name as ColorRole);
+    const role = (ROLE_DIRECTIVES as readonly string[]).includes(rule.name);
     if (rule.name === "preset") message = '@preset was removed; use @presets "standard,official";';
-    else if (rule.name === "custom" && rule.prelude.split(/\s+/)[0] === "theme") message = "named themes were removed; use global / mode @custom values and data-css-<role> palette selectors";
+    else if (rule.name === "focused") message = 'removed; the site binds focus once with @custom focused "<family>";';
+    else if (rule.name === "custom" && rule.terminator === "block" && rule.prelude.split(/\s+/)[0] === "theme") message = "named themes were removed; use global / mode @custom values and data-css-<role> palette selectors";
+    else if (rule.name === "custom" && rule.terminator !== "block") message = rule.depth ? "configuration directives must be top-level" : customAliasSyntax(rule);
     else if (rule.name === "presets" || role) {
       if (rule.depth) message = "configuration directives must be top-level";
       else if (rule.terminator !== ";") message = "expected a quoted list ending with a semicolon, without a block";
@@ -52,7 +64,7 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
   return diagnostics;
 }
 
-export function assertEntryDirectives(css: string): void {
+export function assertEntryDirectives(css: string, file?: string): void {
   const diagnostics = diagnoseEntry(css);
-  if (diagnostics.length) throw new SyntaxError(diagnostics.map((item) => item.message).join("\n"));
+  if (diagnostics.length) throw new EntryConfigError(diagnostics.map((item) => ({ ...item, file })));
 }

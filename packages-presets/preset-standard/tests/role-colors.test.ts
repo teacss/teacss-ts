@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { resolveEntryConfig } from "@teacss/config";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, mergeDeep } from "@teacss/core";
 import { presetStandard } from "../src/index";
 import { COLOR_ROLES, COLOR_STEPS, ROLE_DEFAULTS } from "../src/role-palettes";
 import { theme } from "../src/themes";
@@ -9,7 +9,7 @@ import { assertRule } from "./testers";
 
 async function roleConfig(lists: string, theme: Theme = {}) {
   const { config } = await resolveEntryConfig(`@presets "standard"; ${lists}`, import.meta.dir);
-  return { ...config, presets: [presetStandard({ preflight: "on-demand" }), ...config.presets!], theme };
+  return { ...config, presets: [presetStandard({ preflight: "on-demand" }), ...config.presets!], theme: mergeDeep(config.theme, theme) };
 }
 
 assertRule("bg-color:primary-150", ".bg-color\\:primary-150{background-color:var(--color-primary-150);}");
@@ -59,7 +59,7 @@ test("on-demand defaults retain ink fills and gray focus without unused palette 
 });
 
 test("focus defaults follow neutral selections even without a focused palette list", async () => {
-  for (const extra of ["", '@focused "blue";']) {
+  for (const extra of ["", '@custom focused "neutral";']) {
     const generator = await createGenerator(await roleConfig(`@neutral "slate"; ${extra}`));
     const { css } = await generator.generate("outline-color:focused-900@focus-visible");
     expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
@@ -109,14 +109,14 @@ test("invalid role sources and retired themes fail before generation", async () 
   }
 });
 
-test("focused follows neutral by default and configured alternatives in on-demand focus styles", async () => {
-  const generator = await createGenerator(await roleConfig('@focused "blue";'));
+test("focused is fixed by the site without selectable alternatives", async () => {
+  const generator = await createGenerator(await roleConfig('@custom focused "blue";'));
   const { css } = await generator.generate("outline-color:focused-900@focus-visible");
-  expect(css).toContain("--color-focused-900:var(--color-neutral-900)");
+  expect(css).not.toContain("--color-focused-900:var(--color-neutral-900)");
   expect(css).toContain("--color-focused-900:var(--color-blue-900)");
-  expect(css).toContain('[data-css-focused="blue"]');
-  expect(css).toContain("--color-neutral-900:");
-  expect(css).toContain("--color-gray-900:");
+  expect(css).not.toContain("data-css-focused");
+  expect(css).not.toContain("--color-neutral-900:");
+  expect(css).not.toContain("--color-gray-900:");
   expect(css).toContain("--color-blue-900:");
   expect(css).not.toContain("--color-focused-150:");
   expect(css).not.toContain("--color-primary-900:");

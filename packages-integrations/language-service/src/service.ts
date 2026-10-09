@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete, searchAttrContext, searchAttrKey } from "@teacss/autocomplete";
-import { customToTheme, diagnoseCustom, diagnoseEntry, findEntry, parseEntry, ROLE_DIRECTIVES, type RolePalettes, resolveEntryConfig, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks, scanTopLevelAtRules } from "@teacss/config";
+import { diagnoseCustom, diagnoseEntry, EntryConfigError, findEntry, parseEntry, ROLE_DIRECTIVES, type RolePalettes, resolveCustomTheme, resolveEntryConfig, type ScannedCustomBlock, scaleThemeKeys, scanCustomBlocks, scanTopLevelAtRules } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { diagnoseUnmatchedToken, expandClassGroups, extractorSplit, INCLUDE_COMMENT_IDE, isCssId, isTokenShaped, mergeDeep, resolveConfig, splitClassTokens, tokenConditionBase } from "@teacss/core";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
@@ -53,6 +53,7 @@ const noopLogger: ContextLogger = { log() {}, warn() {} };
 // Private cross-package metadata, populated only from parsed CSS entry lists.
 const roleCandidatesKey = Symbol.for("@teacss/config/role-palettes");
 const physicalPalettesKey = Symbol.for("@teacss/preset-standard/physical-palettes");
+const colorAliasesKey = Symbol.for("@teacss/config/color-aliases");
 const DOCUMENT_CACHE_LIMIT = 100;
 const FEATURE_FAILURE_CACHE_LIMIT = 100;
 
@@ -379,6 +380,12 @@ export class TeacssLanguageService {
       }
 
       if (customBlocks.length) tokens.push(...getCustomSemanticTokens(snapshot, classify, customBlocks));
+      if (isCssId(id))
+        for (const { alias } of parseEntry(code).custom) {
+          if (!alias) continue;
+          tokens.push(tokenAt(snapshot, alias.nameRange.start, alias.nameRange.end - alias.nameRange.start, "property"));
+          tokens.push(tokenAt(snapshot, alias.familyRange.start, alias.familyRange.end - alias.familyRange.start, "enumMember"));
+        }
 
       const result = encodeSemanticTokens(tokens);
       setBoundedMapValue(this.semanticTokensCache, id, { code, generator: ctx.generator, strictAnnotationMatch, result }, DOCUMENT_CACHE_LIMIT);
@@ -407,7 +414,7 @@ export class TeacssLanguageService {
         let themeKeys = scaleThemeKeys(theme);
         const entryDiagnostics = diagnoseEntry(code);
         diagnostics = entryDiagnostics.map((d) => ({ range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) }, message: d.message, severity: DiagnosticSeverity.Error, source: "teacss", code: "entry-config" }));
-        const parsed = parseEntry(code);
+        const parsed = parseEntry(code, id);
         const entry = findEntry(ctx.root);
         const isConfigSource = entry !== undefined && (entry === id || ctx.getConfigFileList().includes(id));
         if (!entryDiagnostics.length && (isConfigSource || parsed.rolePalettes || parsed.custom.length)) {
@@ -424,7 +431,8 @@ export class TeacssLanguageService {
               // custom values or candidate carriers from the active snapshot.
               entryConfig = (await resolveEntryConfig(code, dirname(id), id)).config;
             } else {
-              const patch = customToTheme(parsed.custom, themeKeys).theme;
+              const metadata = ctx.generator.config as unknown as Record<symbol, readonly string[]>;
+              const patch = resolveCustomTheme(parsed.custom, { theme, physicalPalettes: metadata[physicalPalettesKey], aliases: metadata[colorAliasesKey] }).theme;
               if (parsed.rolePalettes && !ctx.generator.config.presets.some((preset) => preset.name === "@teacss/preset-standard")) throw new TypeError("Role palette directives require an explicitly enabled Standard preset");
               const candidates = Object.freeze(Object.fromEntries(Object.entries(parsed.rolePalettes ?? {}).map(([role, names]) => [role, Object.freeze([...names])])));
               await resolveConfig({
@@ -440,9 +448,16 @@ export class TeacssLanguageService {
             // diagnostics, just as a generator would, without committing it.
             if (entryConfig) themeKeys = scaleThemeKeys((await resolveConfig(entryConfig)).theme as Record<string, unknown>);
           } catch (error) {
-            const rules = scanTopLevelAtRules(code);
-            const rule = rules.find((rule) => (ROLE_DIRECTIVES as readonly string[]).includes(rule.name)) ?? rules.find((rule) => rule.name === "custom") ?? rules[0];
-            if (rule || isConfigSource) diagnostics.push({ range: { start: snapshot.positionAt(rule?.start ?? 0), end: snapshot.positionAt(rule?.end ?? code.length) }, message: (error as Error).message, severity: DiagnosticSeverity.Error, source: "teacss", code: "role-palettes" });
+            if (error instanceof EntryConfigError) {
+              for (const d of error.diagnostics) {
+                if (d.file && d.file !== id) continue;
+                diagnostics.push({ range: { start: snapshot.positionAt(d.start), end: snapshot.positionAt(d.end) }, message: d.message, severity: DiagnosticSeverity.Error, source: "teacss", code: "entry-config" });
+              }
+            } else {
+              const rules = scanTopLevelAtRules(code);
+              const rule = rules.find((rule) => (ROLE_DIRECTIVES as readonly string[]).includes(rule.name)) ?? rules.find((rule) => rule.name === "custom") ?? rules[0];
+              if (rule || isConfigSource) diagnostics.push({ range: { start: snapshot.positionAt(rule?.start ?? 0), end: snapshot.positionAt(rule?.end ?? code.length) }, message: (error as Error).message, severity: DiagnosticSeverity.Error, source: "teacss", code: "role-palettes" });
+            }
           }
         }
         diagnostics.unshift(
@@ -821,14 +836,14 @@ export class TeacssLanguageService {
       // have changed during the awaits above.
       const snapshot = doc.getText() === code ? doc : TextDocument.create(doc.uri, doc.languageId, doc.version, code);
       const offset = snapshot.offsetAt(position);
-      const roleAttribute = searchAttrKey(code, offset)?.match(/^data-css-(primary|neutral|success|warning|failure|general|focused)$/)?.[1];
+      const roleAttribute = searchAttrKey(code, offset)?.match(/^data-css-(primary|neutral|success|warning|failure|general)$/)?.[1];
       if (roleAttribute && isContextAttributeValue(code, offset)) {
         const candidates = (ctx.generator.config as unknown as Record<symbol, RolePalettes>)[roleCandidatesKey];
         const palettes = candidates?.[roleAttribute as keyof RolePalettes] ?? [];
         return palettes.length ? { isIncomplete: false, items: [...new Set(palettes)].sort().map((label) => ({ label, kind: CompletionItemKind.Value, detail: "Global palette selection on html" })) } : null;
       }
       if (isCssId(id)) {
-        const header = code.slice(0, offset).match(/@(primary|neutral|success|warning|failure|general|focused)\s+["'][^"';]*$/);
+        const header = code.slice(0, offset).match(/@(primary|neutral|success|warning|failure|general)\s+["'][^"';]*$/);
         if (header) {
           const labels = (ctx.generator.config as unknown as Record<symbol, readonly string[]>)[physicalPalettesKey] ?? [];
           return { isIncomplete: false, items: [...labels].sort().map((label) => ({ label, kind: CompletionItemKind.Value })) };

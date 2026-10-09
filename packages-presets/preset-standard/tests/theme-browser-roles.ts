@@ -38,11 +38,11 @@ function checkRoles(roles: readonly string[], official: boolean) {
   matches("role-focused", "red-900");
   focusedRole.setAttribute("data-css-focused", "missing");
   root.setAttribute("data-css-neutral", "gray");
-  matches("role-focused", "red-900");
+  matches("role-focused", "gray-900");
   root.removeAttribute("data-css-focused");
   matches("role-focused", "gray-900");
   root.setAttribute("data-css-focused", "blue");
-  matches("role-focused", "blue-900");
+  matches("role-focused", "gray-900");
   root.setAttribute("data-css-focused", "missing");
   matches("role-focused", "gray-900");
   element("outer").setAttribute("data-css-primary", "blue");
@@ -78,7 +78,7 @@ function checkRoles(roles: readonly string[], official: boolean) {
     check("custom focus indicator has an explicit style", style("component-focus").outlineStyle, "solid");
     check("custom focus indicator has an explicit width", style("component-focus").outlineWidth, "2px");
     for (const palette of ["gray", "blue"]) {
-      root.setAttribute("data-css-focused", palette);
+      root.setAttribute("data-css-neutral", palette);
       focus.setAttribute("data-css-focused", palette === "gray" ? "blue" : "gray");
       sample.append(reference);
       reference.style.color = `var(--color-${palette}-900)`;
@@ -96,7 +96,12 @@ function checkRoles(roles: readonly string[], official: boolean) {
 export async function rolePalettePages(): Promise<Map<string, string>> {
   const pages = new Map<string, string>();
   const probe = "text-color:primary-900 opacity:20@dark opacity:80@light";
-  const entry = await resolveEntryConfig(`@presets "standard"; ${COLOR_ROLES.map((role) => `@${role} "red,blue,gold,slate,gray,cyan";`).join(" ")}`, import.meta.dir);
+  const entry = await resolveEntryConfig(
+    `@presets "standard"; ${COLOR_ROLES.filter((role) => role !== "focused")
+      .map((role) => `@${role} "red,blue,gold,slate,gray,cyan";`)
+      .join(" ")}`,
+    import.meta.dir,
+  );
   for (const official of [false, true])
     for (const preflight of [true, "on-demand"] as const)
       for (const layers of [false, true]) {
@@ -120,7 +125,7 @@ export async function rolePalettePages(): Promise<Map<string, string>> {
           const output = optimized ? transform({ filename: "roles.css", code: Buffer.from(css), minify: true }).code.toString() : css;
           pages.set(
             `/roles-${official ? "official" : "standard"}-${preflight}${layers ? "-layers" : ""}${optimized ? "-optimized" : ""}`,
-            `<!doctype html><html data-css-primary="blue" data-css-neutral="gray" data-css-appearance="light"><meta charset="utf-8"><style>${output}</style>${markup}<script>window.regionResult=(${checkRoles.toString()})(${JSON.stringify(COLOR_ROLES)},${official})</script></html>`,
+            `<!doctype html><html data-css-primary="blue" data-css-neutral="gray" data-css-appearance="light"><meta charset="utf-8"><style>${output}</style>${markup}<script>window.regionResult=(${checkRoles.toString()})(${JSON.stringify(COLOR_ROLES.filter((role) => role !== "focused"))},${official})</script></html>`,
           );
         }
       }
@@ -135,7 +140,7 @@ function checkFocusedDefaults(configured: boolean) {
   const check = (id: string, palette: string, mode: string) => {
     const target = element(id);
     target.append(reference);
-    reference.style.color = `var(--color-${palette}-900)`;
+    reference.style.color = `var(--color-${configured && id !== "primary" ? "blue" : palette}-900)`;
     const actual = getComputedStyle(target).color;
     const expected = getComputedStyle(reference).color;
     results.push({ name: `${mode}: ${id} follows ${palette}`, actual, expected, passed: actual === expected });
@@ -194,7 +199,7 @@ export async function focusedDefaultPages(): Promise<Map<string, string>> {
   for (const official of [false, true])
     for (const preflight of [true, "on-demand"] as const)
       for (const configured of [false, true]) {
-        const entry = await resolveEntryConfig(`@presets "standard"; @primary "ink,gray,blue"; @neutral "slate,blue,gray"; ${configured ? '@focused "blue";' : ""}`, import.meta.dir);
+        const entry = await resolveEntryConfig(`@presets "standard"; @primary "ink,gray,blue"; @neutral "slate,blue,gray"; ${configured ? '@custom focused "blue";' : ""}`, import.meta.dir);
         const generator = await createGenerator<Theme>({
           ...entry.config,
           presets: [presetStandard({ preflight }) as never, ...(entry.config.presets ?? []), ...(official ? [presetOfficial()] : [])],

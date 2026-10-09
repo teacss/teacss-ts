@@ -50,11 +50,11 @@ const text = (r: string | { code: string }) => (typeof r === "string" ? r : r.co
 describe("@teacss/rsbuild plugin @apply transform", () => {
   it("resolves focused entry configuration and requires explicit Standard", async () => {
     const run = harness(pluginTeacss({ config: { presets: [presetStandard({ preflight: "on-demand" })] }, contents: ["outline-color:focused-900@focus-visible"], optimize: false }));
-    await expect(run('@focused "blue"; @teacss;', "/proj/index.css")).rejects.toThrow("Standard");
-    const out = text(await run('@presets "standard"; @focused "blue"; @teacss;', join(import.meta.dir, "index.css")));
-    expect(out).not.toContain("@focused");
+    await expect(run('@custom focused "blue"; @teacss;', "/proj/index.css")).rejects.toThrow("12 steps");
+    const out = text(await run('@presets "standard"; @custom focused "blue"; @teacss;', join(import.meta.dir, "index.css")));
+    expect(out).not.toContain("@custom");
     expect(out).toContain("--color-focused-900:var(--color-blue-900)");
-    expect(out).toContain("--color-focused-900:var(--color-neutral-900)");
+    expect(out).not.toContain("--color-focused-900:var(--color-neutral-900)");
   });
 
   it("keeps on-demand apply dependencies in entry and later CSS modules", async () => {

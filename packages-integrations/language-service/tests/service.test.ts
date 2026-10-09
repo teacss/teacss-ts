@@ -250,6 +250,47 @@ it("colors @custom declarations with TeaCSS semantic token roles", async () => {
   expect(segments.some((segment) => segment.text.includes("\n  --color-brand-500"))).toBe(false);
 });
 
+it("highlights alias names and targets and offers registered alias color steps", async () => {
+  const { root, service } = await createWorkspace();
+  await writeFile(path.join(root, "index.css"), '@presets "standard"; @custom office "indigo"; @teacss;');
+  await service.contextManager.contexts[0].reloadConfig();
+  const segments = await semanticSegments(service, makeCssDoc(root, '@custom /* dictionary */ office "indigo";'));
+  expect(segments).toContainEqual({ text: "office", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "indigo", type: "enumMember", modifiers: ["teacss"] });
+  const doc = makeDoc(root, '<div class="bg-color:office-" />');
+  const completion = await service.getCompletions(doc, doc.positionAt(doc.getText().indexOf('" />')));
+  expect(completion?.items.some((item) => item.label.includes("office-900"))).toBe(true);
+  const html = makeDoc(root, '<html data-css-focused="" />');
+  expect(await service.getCompletions(html, html.positionAt(html.getText().indexOf('""') + 1))).toBeNull();
+});
+
+it("locates semantic alias errors in the second statement and unsaved imported source", async () => {
+  const { root, service } = await createWorkspace();
+  const importedPath = path.join(root, "dictionary.css");
+  await writeFile(importedPath, '@source "./deep/**/*.tsx"; @custom office "indigo";');
+  await writeFile(path.join(root, "index.css"), '@presets "standard"; @import "./dictionary.css"; @teacss;');
+  const context = service.contextManager.contexts[0];
+  await context.reloadConfig();
+  const active = context.generator.config;
+  for (const [code, expected] of [
+    ['/* unsaved */ @custom office "missing";', "missing"],
+    ['@custom office "indigo"; @custom office "teal";', "office"],
+    ['@custom primary "blue"; @custom focused "primary";', undefined],
+  ] as const) {
+    const doc = TextDocument.create(pathToFileURL(importedPath).href, "css", 2, code);
+    const diagnostics = await service.getDiagnostics(doc);
+    expect(diagnostics).toHaveLength(expected ? 1 : 0);
+    if (expected) {
+      const diagnostic = diagnostics[0];
+      expect(code.slice(doc.offsetAt(diagnostic.range.start), doc.offsetAt(diagnostic.range.end))).toBe(expected);
+      if (expected === "office") expect(doc.offsetAt(diagnostic.range.start)).toBe(code.lastIndexOf("office"));
+    }
+  }
+  expect(context.generator.config).toBe(active);
+  const standalone = makeCssDoc(root, '@custom retail "office";');
+  expect((await service.getDiagnostics(standalone))[0]?.message).toContain("alias");
+});
+
 it("splits multiline @custom values into single-line UTF-16 semantic tokens", async () => {
   const { root, service } = await sharedWorkspace();
   const code = '@custom {\r\n  --font-family-display: "Tea\\\r\n🔥 Serif";\r\n}\r\n@teacss;\r\n';
@@ -973,11 +1014,11 @@ it("diagnoses retired and malformed entry syntax and validates unsaved role sour
   const completion = await service.getCompletions(doc, doc.positionAt(doc.getText().length));
   expect(completion?.items.some((item) => item.label === "red")).toBe(true);
   expect(completion?.items.some((item) => item.label === "primary")).toBe(false);
-  expect(await service.getDiagnostics(makeCssDoc(root, '@focused "gray,blue";'))).toEqual([]);
+  expect(await service.getDiagnostics(makeCssDoc(root, '@custom focused "gray";'))).toEqual([]);
   const focused = makeCssDoc(root, '@focused "g');
   const palettes = await service.getCompletions(focused, focused.positionAt(focused.getText().length));
-  expect(palettes?.items.some((item) => item.label === "gray")).toBe(true);
-  expect(palettes?.items.some((item) => item.label === "focused")).toBe(false);
+  expect(palettes?.items.some((item) => item.label === "gray") ?? false).toBe(false);
+  expect(palettes?.items.some((item) => item.label === "focused") ?? false).toBe(false);
 });
 
 it("keeps active CSS candidates isolated from unsaved diagnostics and replaces them on reload", async () => {

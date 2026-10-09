@@ -82,7 +82,11 @@ Storybook 活样本（§6）、守门（§7）与文档（§8）。
 
 构建与编辑器共用同一来源，消息沿用 `@custom …` 前缀：名字不合法、重名、末段数字；目标缺步、是别名、是 `focused`
 之外不允许的角色目标（`@custom primary "focused"` 之类，报"角色不能作目标"）；列表或多余参数。目标校验放在能看到解析后 `theme.colors` 的那一层（`resolveEntryConfig`，或与角色校验同处的
-preset-standard 钩子），T1 决定并记录。
+preset-standard 钩子），T1 采用 config 的纯 `resolveCustomTheme` 校验器，构建与 LSP 临时文档共用；
+`EntryCustomBlock.alias` 与展开声明一起保存原文件及名字、目标范围，`EntryConfigError` 携带结构化诊断。
+非角色名只被语句之前已形成的完整基础 12 阶色系占用，零散前置声明和后置逐步覆盖允许。
+七角色绑定可重复，后声明者胜；focused 跟随 primary/neutral 的例外在它们重绑后仍有效。
+模式始终覆盖基础值，同一模式内后声明者胜。
 
 ### 3.4 退路
 

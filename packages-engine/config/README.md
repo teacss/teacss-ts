@@ -79,9 +79,31 @@ Repeated declarations append; imported relative paths rebase per item.
 Old `@preset`, malformed lists and nested configuration directives fail.
 
 With Standard enabled, `@primary "red,blue";` enables DOM selections through
-`data-css-primary`. The same syntax applies to neutral, focused, success, warning,
-failure and general. Focused follows neutral unless a configured palette is
-selected. Repeated/imported lists union; sources are complete physical palettes
+`data-css-primary`. The same syntax applies to neutral, success, warning,
+failure and general. Focused follows neutral by default; the site binds it once
+with `@custom focused "primary";` or a palette target. `@focused` lists are removed. Repeated/imported lists union; sources are complete physical palettes
 with no role dependencies. `@custom` defines base values, `@custom dark` color
-overrides. Whole-theme variants are removed. Configuration failures retain
+overrides. Whole-theme variants are removed. Configuration failures retain original alias source ranges and
 import/preset dependency paths for editor and development-server recovery.
+
+### Color alias statements
+
+`@custom office "indigo";` expands all 12 scale steps plus `000` into
+`var(--color-indigo-<step>)` references (`000` has a white fallback). It registers
+in the entry and followed imports, never through `@source`. Color utilities,
+alpha and conditions consume the alias normally. Mode blocks override base
+values regardless of their position; within a base or mode block, later values win.
+
+Names use lowercase kebab-case and cannot end in a numeric segment. Non-role
+aliases cannot reuse built-in palettes, prior aliases or a complete custom base
+palette formed before the statement. Sparse earlier declarations and later
+per-step overrides are allowed. Targets must have all 12 effective steps in
+base and modes and cannot be aliases or roles; only `focused` may follow
+`primary` or `neutral`, including rebound roles. Targets may be declared later.
+Seven role names can be rebound repeatedly, with the last binding winning.
+Alias names never become selectable role-list candidates.
+
+`customToTheme(blocks, themeKeys)` retains its low-level patch interface.
+The shared semantic compiler `resolveCustomTheme(blocks, baseline)` validates
+against resolved preset values and palette identities and reports
+`EntryConfigError.diagnostics` with original file/range locations.
