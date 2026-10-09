@@ -10,7 +10,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 
 | Spec | Status |
 | --- | --- |
-| [Official state looks](official-state-looks.md) | Draft from [proposal v07](../proposals/v07-official-state-looks.md): four trigger-free `look-*` shortcuts, eight Official names recomposed from them with CSS equivalence pinned by a baseline fixture, a look-discipline test, Storybook rows and Skill notes. Additive; target version to be chosen by the user. Execution in the [state looks plan](../plans/official-state-looks.md). |
+| [Official state looks](official-state-looks.md) | Accepted from [proposal v07](../proposals/v07-official-state-looks.md): four trigger-free `look-*` shortcuts; `control-disabled`, `field-disabled` and `press-scale` removed without aliases, their 14 consuming components switched to private arrays; five motion modifiers recomposed; 19 names pinned to a baseline CSS fixture, a look-discipline test, Storybook rows, README, Skill and upgrade notes. Breaking; target version to be chosen by the user. Execution in the [state looks plan](../plans/official-state-looks.md). |
 
 ## 0.7.2 — completed
 
