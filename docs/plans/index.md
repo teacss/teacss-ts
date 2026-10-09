@@ -6,5 +6,6 @@ Plans track execution and verification. Approved behavior belongs in
 | Plan | Status |
 | --- | --- |
 | [Official state looks](official-state-looks.md) | Planned; six tasks from a frozen CSS baseline fixture to the full gate, no release. Ready to build. |
+| [Official looks, modifiers and density](official-looks-modifiers-density.md) | Planned; ten tasks in five parallel work packages after v07, gated by a browser round for the `compact` context. No release. |
 | [Standard Alignment shorthands (0.7.0)](standard-alignment-shorthands.md) | Completed; TeaCSS 0.7.0 published from `f139b50b`, Astro and React upgraded against the published packages. |
 | [Official background patterns](official-background-patterns.md) | Completed; TeaCSS 0.6.7 published, Storybook verified, and Aster migrated after real published-package consumer acceptance. |

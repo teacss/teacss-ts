@@ -11,6 +11,7 @@ covers the appearance attribute rename and ink/gray role defaults. Current usage
 | Spec | Status |
 | --- | --- |
 | [Official state looks](official-state-looks.md) | Accepted from [proposal v07](../proposals/v07-official-state-looks.md): four trigger-free `look-*` shortcuts; `control-disabled`, `field-disabled` and `press-scale` removed without aliases, their 14 consuming components switched to private arrays; five motion modifiers recomposed; 19 names pinned to a baseline CSS fixture, a look-discipline test, Storybook rows, README, Skill and upgrade notes. Breaking; target version to be chosen by the user. Execution in the [state looks plan](../plans/official-state-looks.md). |
+| [Official looks, modifiers and density](official-looks-modifiers-density.md) | Accepted from [proposal v08](../proposals/v08-official-looks-modifiers-density.md), after v07: focus-ring looks, component-level state looks with native composition, removal of Official-invented triggers and the modal/sheet display toggle, `transition-overlay` and four `look-offscreen-*` for sheet, a modifier admission rule removing five small modifiers, and the `compact` context replacing six `--compact` modifiers (this supersedes the density implementation in the [dense layout profile](dense-layout-profile.md) §5; the 36/32/24 values are unchanged). 19 public names removed. Breaking; version to be chosen by the user. Execution in the [looks, modifiers and density plan](../plans/official-looks-modifiers-density.md). |
 
 ## 0.7.2 — completed
 
