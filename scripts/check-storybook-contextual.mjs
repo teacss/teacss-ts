@@ -85,6 +85,8 @@ for (const engine of requested) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(preview(id, args, globals), { waitUntil: "domcontentloaded" });
     await page.locator(`[data-learning-workbench="${id}"]`).waitFor();
+    // Initial Args normalization can still replace the first rendered workbench.
+    await page.waitForLoadState("networkidle");
     await page.locator("[data-learning-code]").getByRole("button", { name: "View code", exact: true }).click();
     await page.locator("[data-learning-code] pre").waitFor();
   }
