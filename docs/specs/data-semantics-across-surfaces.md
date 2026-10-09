@@ -1,6 +1,6 @@
 ---
 source: v11-data-semantics-across-surfaces
-status: accepted
+status: implemented
 priority: P1
 target-version: 待定
 ---
@@ -228,7 +228,7 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
 | DS00a | 退路实测 | 按步 `var()` 字典编译通过，按需输出带两条定义，深色翻转；证据记入 §12 |
 | DS00b | 语句 | §7 引擎测试三组全部通过；诊断逐条有用例 |
 | DS00c | `@focused` 删除 | `@focused` 报已删除；输出无 `data-css-focused` 块；迁移后的测试与矩阵全绿；升级指南有替换表 |
-| DS01 | 纪律测试 | 两页零违规；自检样例通过；对改造前的 density 页运行报出 8 处色系名（预期失败） |
+| DS01 | 纪律测试 | 两页零违规；自检样例通过；对改造前的 density 页运行报出 17 个完整颜色类名 token、覆盖 8 个色系（预期失败） |
 | DS02 | 同一含义同一值 | 浏览器一轮，两页、两种模式，计算颜色相等 |
 | DS03 | 模式跟随全局 | 报告页在浅色与深色下各渲染一次，含义色随字典翻转，页面不写 `data-css-appearance` |
 | DS04 | Storybook 目检 | density 页图表面板与资产表类别列、report 页整页；切换 primary 两页数据色不变 |
@@ -260,4 +260,16 @@ T1 的测试先证实这一层（DS00a），再在其上实现语句。
   `ThemeReference`、Skill `setup.md` 与文档），`data-css-focused` 在 5 个文件。用户同日补充：四个状态角色与 focused 的默认值不变，语句只在写了时覆盖（§3.2）。
   同日开放问题 1 至 4 答复后转为 accepted：方向色归站点字典，报告面不单独处理模式与字体，R1 与 R6 相应改写，
   "报告只浅"的浏览器断言与装饰器删除。
-  T1 未执行。
+  当时 T1 未执行；后续实施证据如下。
+
+- 实施基线 `20e75920`：DS00a 退路实测通过；基线修复提交 `89bd0465`，完整 verify 12,146 测试通过。
+- DS00b/DS00c：引擎迁移提交 `1704f669`，共享校验、源码范围、imports/source 边界与 focused 删除完成；
+  9 个别名测试、2 个编辑器测试及角色/集成回归通过，完整 verify 12,157 测试通过。
+- DS01：原 density 的 17 token / 8 色系预期失败已保留于[决策日志](../plans/data-semantics-decisions.tsv)；
+  迁移后 density、report 与共用数据零违规，模板、数组、插值与正文自检通过。
+- DS02/DS03：真实 density/report 生成物矩阵在 Chromium 153、Firefox 155、WebKit 26.6 通过；
+  theme 49 路由、每引擎 3,748 断言，含两种模式同含义/目标值相等、primary 切换不改数据色与焦点 ≥3:1。
+- DS04：开发与静态 Storybook 三引擎各通过 544 leaves / 7 deep checks，sections、polish、contextual 与 spacing consumers 通过。density/report 的浅深两种模式、1280/390 两种宽度共 16 个视图确认数据色不随 primary 改变，报告无控件；窄屏页面无整体横向溢出。
+- DS05：Skill 预算与链接通过；主参考总量 115,664 字节，各主参考小于 18,000 字节。
+- DS06：裸 `bun run verify` 12,161 测试 / 428 文件 / 零失败；裸 `bun run check:browser` 三引擎通过，含 theme 49 路由 / 3,748 断言与 Official 79 / 12,799。
+- DS00a–DS06 已通过；命令报告、先失败后修复的实验及独立审查记录见[实施计划](../plans/data-semantics-across-surfaces.md)、[验证证据](../plans/data-semantics-evidence.json)与[决策日志](../plans/data-semantics-decisions.tsv)。版本保持 0.7.2，未发布；提交前裸 verify 重跑通过，随后按授权合并到 master。

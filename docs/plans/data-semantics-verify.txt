@@ -1,0 +1,561 @@
+$ bun run audit:dependencies && bun run lint:check && bun run typecheck && bun run build && bun run check:recipe-types && bun run prepare:release && bun run check:packaging && bun run check:examples && bun run test
+$ bun run scripts/audit-dependencies.mjs
+✓ dependency audit: vulnerabilities are limited to exact reviewed package versions and dependency paths
+$ bunx biome check --error-on-warnings . && sort-package-json --check "package.json" "packages-*/*/package.json" "examples/*/package.json"
+Checked 1311 files in 707ms. No fixes applied.
+Found 31 files.
+31 files were already sorted.
+$ bun node_modules/typescript-7/bin/tsc -p tsconfig.json --noEmit && bun node_modules/typescript-7/bin/tsc -p packages-integrations/inspector/client/tsconfig.json --noEmit
+$ node scripts/build.mjs
+$ bun run scripts/gen-merge-policy.mjs --check
+Checked merge policy: 822 descriptors (646 runtime), 322 rows, 1144 stored edges, 11013 bytes.
+
+ NX   Running target build for 21 projects:
+
+- @teacss/language-service
+- @teacss/language-server
+- @teacss/directives
+- @teacss/preset-official
+- @teacss/preset-standard
+- @teacss/inspector
+- @teacss/postcss
+- @teacss/preset-icons
+- @teacss/rsbuild
+- @teacss/autocomplete
+- @teacss/rule-helpers
+- @teacss/vscode
+- teacss
+- @teacss/astro
+- @teacss/vite
+- @teacss/bun
+- @teacss/cli
+- @teacss/classes
+- @teacss/runtime
+- @teacss/config
+- @teacss/core
+
+
+
+> nx run @teacss/core:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-engine/core/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js    155.06 kB │ gzip: 48.33 kB
+ℹ dist/index.d.ts   66.92 kB │ gzip: 19.23 kB
+ℹ 2 files, total: 221.98 kB
+✔ Build complete in 841ms
+
+> nx run @teacss/classes:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-engine/classes/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js    34.43 kB │ gzip: 11.56 kB
+ℹ dist/index.d.ts  21.93 kB │ gzip:  4.14 kB
+ℹ 2 files, total: 56.36 kB
+✔ Build complete in 907ms
+
+> nx run @teacss/config:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-engine/config/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js                              30.16 kB │ gzip: 10.90 kB
+ℹ dist/presetTransformDiskCache-BNUNLsPo.js   5.46 kB │ gzip:  2.31 kB
+ℹ dist/index.d.ts                            13.52 kB │ gzip:  4.63 kB
+ℹ 3 files, total: 49.14 kB
+✔ Build complete in 1126ms
+
+> nx run @teacss/rule-helpers:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-engine/rule-helpers/tsdown.config.mts
+ℹ entry: src/constants.ts, src/css-syntax.ts, src/css-value-syntax.ts, src/index.ts, src/value-resolvers.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js                            11.44 kB │ gzip: 4.73 kB
+ℹ dist/value-resolvers.js                   3.14 kB │ gzip: 1.43 kB
+ℹ dist/constants.js                         2.03 kB │ gzip: 0.95 kB
+ℹ dist/css-syntax.js                        1.99 kB │ gzip: 0.79 kB
+ℹ dist/css-value-syntax.js                  1.07 kB │ gzip: 0.49 kB
+ℹ dist/css-value-syntax-BRbCuvQw.js        20.65 kB │ gzip: 6.75 kB
+ℹ dist/standard-value-handler-idWIIPjr.js  11.62 kB │ gzip: 4.44 kB
+ℹ dist/css-identifier-4yDg85cV.js           1.42 kB │ gzip: 0.63 kB
+ℹ dist/index.d.ts                          13.46 kB │ gzip: 3.09 kB
+ℹ dist/css-value-syntax.d.ts                3.97 kB │ gzip: 1.06 kB
+ℹ dist/value-resolvers.d.ts                 2.80 kB │ gzip: 0.95 kB
+ℹ dist/constants.d.ts                       1.07 kB │ gzip: 0.52 kB
+ℹ dist/css-syntax.d.ts                      0.82 kB │ gzip: 0.27 kB
+ℹ 13 files, total: 75.49 kB
+✔ Build complete in 1206ms
+
+> nx run @teacss/preset-icons:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-presets/preset-icons/tsdown.config.mts
+ℹ entry: src/index.ts, src/browser.ts, src/core.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/browser.js          0.15 kB │ gzip: 0.14 kB
+ℹ dist/index.js            0.14 kB │ gzip: 0.13 kB
+ℹ dist/core.js             0.11 kB │ gzip: 0.12 kB
+ℹ dist/core-C9LCdWCH.js    3.65 kB │ gzip: 1.68 kB
+ℹ dist/browser.d.ts        0.29 kB │ gzip: 0.19 kB
+ℹ dist/index.d.ts          0.27 kB │ gzip: 0.18 kB
+ℹ dist/core.d.ts           0.24 kB │ gzip: 0.17 kB
+ℹ dist/core-Bag9sYi0.d.ts  2.90 kB │ gzip: 1.26 kB
+ℹ 8 files, total: 7.75 kB
+✔ Build complete in 765ms
+
+> nx run @teacss/runtime:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-engine/runtime/tsdown.config.mts
+ℹ entry: src/index.ts, src/generation.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js                        36.82 kB │ gzip: 11.52 kB
+ℹ dist/source-generation.js             1.28 kB │ gzip:  0.72 kB
+ℹ dist/extractor-snapshot-CZsEEb-V.js   0.47 kB │ gzip:  0.30 kB
+ℹ dist/index.d.ts                       1.52 kB │ gzip:  0.60 kB
+ℹ dist/source-generation.d.ts           0.50 kB │ gzip:  0.28 kB
+ℹ 5 files, total: 40.59 kB
+✔ Build complete in 891ms
+
+> nx run @teacss/preset-standard:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-presets/preset-standard/tsdown.config.mts
+ℹ entry: src/constants.ts, src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js               252.69 kB │ gzip: 70.25 kB
+ℹ dist/constants.js            10.04 kB │ gzip:  3.63 kB
+ℹ dist/constants-D7mM97ek.js   20.49 kB │ gzip:  7.08 kB
+ℹ dist/constants.d.ts          33.81 kB │ gzip:  6.52 kB
+ℹ dist/index.d.ts               6.21 kB │ gzip:  2.37 kB
+ℹ 5 files, total: 323.24 kB
+✔ Build complete in 1440ms
+
+> nx run @teacss/autocomplete:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-engine/autocomplete/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js    40.16 kB │ gzip: 15.06 kB
+ℹ dist/index.d.ts   2.56 kB │ gzip:  0.87 kB
+ℹ 2 files, total: 42.72 kB
+✔ Build complete in 675ms
+
+> nx run @teacss/preset-official:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-presets/preset-official/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js    82.56 kB │ gzip: 16.93 kB
+ℹ dist/index.d.ts   0.42 kB │ gzip:  0.23 kB
+ℹ 2 files, total: 82.98 kB
+✔ Build complete in 737ms
+
+> nx run @teacss/inspector:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts && bunx vite build
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/inspector/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js    5.90 kB │ gzip: 2.83 kB
+ℹ dist/index.d.ts  4.62 kB │ gzip: 1.87 kB
+ℹ 2 files, total: 10.52 kB
+✔ Build complete in 887ms
+vite v8.3.2 building client environment for production...
+transforming...
+✓ 23 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                   0.41 kB │ gzip:  0.27 kB
+dist/client/assets/index-QRwAp_3w.css    4.22 kB │ gzip:  1.37 kB
+dist/client/assets/index-BMcqNdMD.js   198.16 kB │ gzip: 62.16 kB
+
+✓ built in 103ms
+
+> nx run @teacss/language-service:build
+
+$ bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/language-service/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js    180.44 kB │ gzip: 60.94 kB
+ℹ dist/index.d.ts   14.95 kB │ gzip:  4.78 kB
+ℹ 2 files, total: 195.40 kB
+✔ Build complete in 1004ms
+
+> nx run @teacss/directives:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/directives/tsdown.config.mts
+ℹ entry: src/core.ts, src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/index.js                 6.61 kB │ gzip: 2.75 kB
+ℹ dist/core.js                  0.32 kB │ gzip: 0.21 kB
+ℹ dist/screen-core-Bix5v4_e.js  7.61 kB │ gzip: 3.37 kB
+ℹ dist/index.d.ts               4.16 kB │ gzip: 1.67 kB
+ℹ dist/core.d.ts                2.48 kB │ gzip: 0.89 kB
+ℹ 5 files, total: 21.18 kB
+✔ Build complete in 665ms
+
+> nx run @teacss/language-server:build
+
+$ bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/language-server/tsdown.config.mts
+ℹ entry: src/index.ts, src/server.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/server.js                   217.85 kB │ gzip: 73.86 kB
+ℹ dist/index.js                      0.20 kB │ gzip:  0.15 kB
+ℹ dist/semanticTokens-Cniz5X9a.js    1.22 kB │ gzip:  0.39 kB
+ℹ dist/index.d.ts                    2.23 kB │ gzip:  0.52 kB
+ℹ dist/server.d.ts                   0.01 kB │ gzip:  0.03 kB
+ℹ 5 files, total: 221.50 kB
+✔ Build complete in 1080ms
+
+> nx run @teacss/vite:build
+
+$ bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/vite/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ Cleaning 2 files
+ℹ dist/index.js    11.09 kB │ gzip: 4.60 kB
+ℹ dist/index.d.ts   1.52 kB │ gzip: 0.69 kB
+ℹ 2 files, total: 12.61 kB
+✔ Build complete in 899ms
+
+> nx run @teacss/cli:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/cli/tsdown.config.mts
+ℹ entry: src/index.ts, src/cli.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/cli.mjs            1.99 kB │ gzip: 0.93 kB
+ℹ dist/index.mjs          0.11 kB │ gzip: 0.11 kB
+ℹ dist/src-BQqP8zwV.mjs  13.95 kB │ gzip: 5.57 kB
+ℹ dist/index.d.mts        2.65 kB │ gzip: 1.07 kB
+ℹ dist/cli.d.mts          0.01 kB │ gzip: 0.03 kB
+ℹ 5 files, total: 18.71 kB
+✔ Build complete in 1021ms
+
+> nx run @teacss/postcss:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/postcss/tsdown.config.mts
+ℹ entry: src/esm.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ dist/esm.mjs    18.89 kB │ gzip: 5.80 kB
+ℹ dist/esm.d.mts   0.53 kB │ gzip: 0.30 kB
+ℹ 2 files, total: 19.42 kB
+ℹ dist/index.js    0.23 kB │ gzip: 0.19 kB
+ℹ dist/index.d.ts  0.69 kB │ gzip: 0.35 kB
+ℹ 2 files, total: 0.92 kB
+✔ Build complete in 1318ms
+✔ Build complete in 1318ms
+
+> nx run @teacss/astro:build
+
+$ bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/astro/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ Cleaning 2 files
+ℹ dist/index.js    0.96 kB │ gzip: 0.61 kB
+ℹ dist/index.d.ts  0.94 kB │ gzip: 0.46 kB
+ℹ 2 files, total: 1.90 kB
+✔ Build complete in 950ms
+
+> nx run teacss:build
+
+$ bunx rimraf dist && bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/teacss/tsdown.config.mts
+ℹ entry: src/index.ts, src/cli.ts, src/core.ts, src/preset-standard.ts, src/preset-icons.ts, src/preset-official.ts
+ℹ target: node22.12.0
+ℹ tsconfig: ../../tsconfig.json
+ℹ Build start
+ℹ dist/cli.js                0.14 kB │ gzip: 0.11 kB
+ℹ dist/preset-official.js    0.10 kB │ gzip: 0.08 kB
+ℹ dist/preset-standard.js    0.10 kB │ gzip: 0.08 kB
+ℹ dist/preset-icons.js       0.09 kB │ gzip: 0.08 kB
+ℹ dist/core.js               0.08 kB │ gzip: 0.08 kB
+ℹ dist/index.js              0.06 kB │ gzip: 0.07 kB
+ℹ dist/cli.d.ts              0.19 kB │ gzip: 0.13 kB
+ℹ dist/core.d.ts             0.17 kB │ gzip: 0.13 kB
+ℹ dist/preset-official.d.ts  0.15 kB │ gzip: 0.09 kB
+ℹ dist/preset-standard.d.ts  0.15 kB │ gzip: 0.09 kB
+ℹ dist/preset-icons.d.ts     0.14 kB │ gzip: 0.09 kB
+ℹ dist/index.d.ts            0.05 kB │ gzip: 0.07 kB
+ℹ 12 files, total: 1.39 kB
+✔ Build complete in 1023ms
+
+> nx run @teacss/vscode:build
+
+$ bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/vscode/tsdown.config.mts
+ℹ entry: src/extension.ts
+ℹ tsconfig: tsconfig.json
+ℹ entry: src/server.ts
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ [CJS] dist/extension.js                          9.10 kB │ gzip:  3.36 kB
+ℹ [CJS] dist/client-runtime-ZIgz-_Pr.js.map        1.62 MB
+ℹ [CJS] dist/client-runtime-ZIgz-_Pr.js          445.21 kB │ gzip: 92.92 kB
+ℹ [CJS] dist/extension.js.map                     34.38 kB │ gzip:  8.85 kB
+ℹ [CJS] dist/document-languages-B76RzDhS.js        1.54 kB │ gzip:  0.68 kB
+ℹ [CJS] dist/document-languages-B76RzDhS.js.map    0.52 kB │ gzip:  0.31 kB
+ℹ [CJS] 6 files, total: 2.11 MB
+✔ Build complete in 162ms
+ℹ [ESM] dist/server.mjs                             665.78 kB │ gzip: 195.14 kB
+ℹ [ESM] dist/jiti-static-kNVp2X-X.mjs                 1.63 MB
+ℹ [ESM] dist/postcss-DVOFt0x5.mjs                   155.37 kB │ gzip:  42.53 kB
+ℹ [ESM] dist/standalone-NJRfXMiF.mjs                 81.38 kB │ gzip:  26.85 kB
+ℹ [ESM] dist/prompt-BlXwN7ZW.mjs                     40.89 kB │ gzip:  11.74 kB
+ℹ [ESM] dist/presetTransformDiskCache-B2za5CWp.mjs    5.53 kB │ gzip:   2.36 kB
+ℹ [ESM] 6 files, total: 2.58 MB
+✔ Build complete in 363ms
+
+> nx run @teacss/bun:build
+
+$ bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/bun/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: ../../tsconfig.json
+ℹ Build start
+ℹ Cleaning 2 files
+ℹ dist/index.js    6.76 kB │ gzip: 2.91 kB
+ℹ dist/index.d.ts  2.44 kB │ gzip: 1.11 kB
+ℹ 2 files, total: 9.20 kB
+✔ Build complete in 866ms
+
+> nx run @teacss/rsbuild:build
+
+$ bunx tsdown --config tsdown.config.mts
+ℹ tsdown v0.23.0 powered by rolldown v1.2.7
+ℹ config file: /Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/rsbuild/tsdown.config.mts
+ℹ entry: src/index.ts
+ℹ target: node22.12.0
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+ℹ Cleaning 2 files
+ℹ dist/index.js    9.14 kB │ gzip: 3.81 kB
+ℹ dist/index.d.ts  5.22 kB │ gzip: 2.02 kB
+ℹ 2 files, total: 14.36 kB
+✔ Build complete in 854ms
+
+
+
+ NX   Successfully ran target build for 21 projects
+
+
+  Run duration:      10.7s
+  Cache:             0/21 hit (0%)
+  Critical path:     9.7s (7 tasks)
+  Recoverable time:  1.0s (10% of the run)
+
+✓ workspace packages built in dependency order
+$ node scripts/check-recipe-types.mjs
+Recipe type diagnostics:
+Files:                          68
+Types:                       74018
+Instantiations:             217468
+Memory used:               195082K
+Check time:                  0.87s
+Total time:                  1.04s
+{"sharedIcon":"shared-parent-icon shared-parent-icon-choice shared-broadcast","sharedRoot":"shared-parent-base shared-parent-choice shared-child-choice shared-compound shared-broadcast shared-caller","normalBadge":"font-weight:700 p:3","normalIcon":"inline-size:4x opacity:80 outline-width:1 color:red","normalLabel":"color:blue-700 p:2 outline-width:1","normalRoot":"d:flex opacity:50 font-weight:700 p:8","normalSingle":"d:inline-flex text-color:blue-700 p:4","styleKeysVariantRoot":"d:flex opacity:100 outline-width:1"}
+✓ recipe types: source, built declarations, package A/B inference, singleton and duplicate-runtime execution, runtime outputs, negatives, and nested stress passed
+$ node scripts/prepare-release.mjs
+✓ release executables normalized to mode 0755
+$ bun scripts/check-packaging.mjs
+Packaging toolchain: Bun 1.4.2; zlib 12731092979c6d07f42da27da673a9f6c7b13586; gzip level 9
+minified merge runtime sizes (bytes):
+  @teacss/classes: direct 34431 raw / 11537 gzip; reachable 34431 raw / 11541 gzip; 1 deduplicated file(s)
+  @teacss/classes cn consumer: 24120 raw / 8508 gzip bytes; sha256 7368bc4970b55dbea8620e2ec39b52be2ebae983a4dfae29aec8dc88dfb8d40c
+  @teacss/classes cn + recipe consumer: 34451 raw / 12009 gzip bytes; sha256 d01889514005c6bdc6311981467666d31be6afaea99ea8c8615604f17aa1f14f
+✓ packaging: Bun tarballs, rewritten dependencies, executable modes, imports, exports, licenses, merge graphs, size budgets, and recipe runtime identities are valid
+$ node scripts/check-examples.mjs
+@example/astro-basic:build    | 04:08:40 [types] Generated 28ms
+@example/astro-basic:build    | 04:08:40 [build] output: "static"
+@example/astro-basic:build    | 04:08:40 [build] mode: "static"
+@example/astro-basic:build    | 04:08:40 [build] directory: /Users/billgo/Codehub/teacss/teacss-ts/examples/astro-basic/dist/
+@example/astro-basic:build    | 04:08:40 [build] Collecting build info...
+@example/astro-basic:build    | 04:08:40 [build] ✓ Completed in 89ms.
+@example/astro-basic:build    | 04:08:40 [build] Building static entrypoints...
+@example/astro-basic:build    | 04:08:41 [vite] ✓ built in 307ms
+@example/astro-basic:build    | 04:08:41 [vite] ✓ built in 11ms
+@example/astro-basic:build    | 04:08:41 [build] Rearranging server assets...
+@example/astro-basic:build    |
+@example/astro-basic:build    |  generating static routes
+@example/astro-basic:build    | 04:08:41   ├─ /index.html (+5ms)
+@example/astro-basic:build    | 04:08:41 ✓ Completed in 13ms.
+@example/astro-basic:build    |
+@example/astro-basic:build    | 04:08:41 [build] ✓ Completed in 350ms.
+@example/astro-basic:build    | 04:08:41 [build] 1 page(s) built in 440ms
+@example/astro-basic:build    | 04:08:41 [build] Complete!
+@example/astro-basic:build    | Done in 1.16s
+@example/astro-tailwind:build | 04:08:41 [types] Generated 23ms
+@example/astro-tailwind:build | 04:08:41 [build] output: "static"
+@example/astro-tailwind:build | 04:08:41 [build] mode: "static"
+@example/astro-tailwind:build | 04:08:41 [build] directory: /Users/billgo/Codehub/teacss/teacss-ts/examples/astro-tailwind/dist/
+@example/astro-tailwind:build | 04:08:41 [build] Collecting build info...
+@example/astro-tailwind:build | 04:08:41 [build] ✓ Completed in 31ms.
+@example/astro-tailwind:build | 04:08:41 [build] Building static entrypoints...
+@example/astro-tailwind:build | 04:08:41 [vite] ✓ built in 127ms
+@example/astro-tailwind:build | 04:08:41 [vite] ✓ built in 8ms
+@example/astro-tailwind:build | 04:08:41 [build] Rearranging server assets...
+@example/astro-tailwind:build |
+@example/astro-tailwind:build |  generating static routes
+@example/astro-tailwind:build | 04:08:41   ├─ /index.html (+6ms)
+@example/astro-tailwind:build | 04:08:41 ✓ Completed in 15ms.
+@example/astro-tailwind:build |
+@example/astro-tailwind:build | 04:08:41 [build] ✓ Completed in 169ms.
+@example/astro-tailwind:build | 04:08:41 [build] 1 page(s) built in 202ms
+@example/astro-tailwind:build | 04:08:41 [build] Complete!
+@example/astro-tailwind:build | Done in 744ms
+@example/bun-build:build      | Done in 158ms
+@example/cli-standalone:build | [log] TeaCSS v0.7.2
+@example/cli-standalone:build | [start] TeaCSS for production...
+@example/cli-standalone:build | [success] 5 utilities generated to dist/tea.css in 9.43ms
+@example/cli-standalone:build |
+@example/cli-standalone:build | Done in 202ms
+@example/react-next:build     | ▲ Next.js 16.3.8 (Turbopack)
+@example/react-next:build     | ✓ Running next.config.mjs took 11ms
+@example/react-next:build     |
+@example/react-next:build     |   Creating an optimized production build ...
+@example/react-next:build     | ✓ Compiled successfully in 471ms
+@example/react-next:build     |   Running TypeScript ...
+@example/react-next:build     |   Finished TypeScript in 219ms ...
+@example/react-next:build     |   Collecting page data using 4 workers ...
+@example/react-next:build     |   Generating static pages using 4 workers (0/3) ...
+@example/react-next:build     | ✓ Generating static pages using 4 workers (3/3) in 277ms
+@example/react-next:build     |   Finalizing page optimization ...
+@example/react-next:build     |
+@example/react-next:build     | Route (app)
+@example/react-next:build     | ┌ ○ /
+@example/react-next:build     | └ ○ /_not-found
+@example/react-next:build     |
+@example/react-next:build     |
+@example/react-next:build     | ○  (Static)  prerendered as static content
+@example/react-next:build     |
+@example/react-next:build     | Done in 2.87s
+@example/react-rsbuild:build  |
+@example/react-rsbuild:build  | Rsbuild v2.2.3
+@example/react-rsbuild:build  |
+@example/react-rsbuild:build  | info    build started...
+@example/react-rsbuild:build  | info    @teacss/rsbuild: 20 utilities → 3.9KB
+@example/react-rsbuild:build  | ready   built in 0.34s
+@example/react-rsbuild:build  |
+@example/react-rsbuild:build  | File (web)                               Size       Gzip
+@example/react-rsbuild:build  | dist/index.html                          0.45 kB    0.29 kB
+@example/react-rsbuild:build  | dist/static/css/index.bb9fa7a281.css     7.0 kB     2.0 kB
+@example/react-rsbuild:build  | dist/static/js/index.b6840c98bf.js       26.4 kB    9.3 kB
+@example/react-rsbuild:build  | dist/static/js/lib-react.9ff5d229fa.js   189.0 kB   59.7 kB
+@example/react-rsbuild:build  |
+@example/react-rsbuild:build  |                                 Total:   222.9 kB   71.4 kB
+@example/react-rsbuild:build  |
+@example/react-rsbuild:build  | Done in 471ms
+@example/react-tailwind:build | vite v8.3.2 building client environment for production...
+@example/react-tailwind:build | transforming...
+@example/react-tailwind:build | ✓ 15 modules transformed.
+@example/react-tailwind:build | rendering chunks...
+@example/react-tailwind:build | computing gzip size...
+@example/react-tailwind:build | dist/index.html                   0.41 kB │ gzip:  0.28 kB
+@example/react-tailwind:build | dist/assets/index-BjMKRuHG.css   10.73 kB │ gzip:  2.87 kB
+@example/react-tailwind:build | dist/assets/index-BBIdaVSB.js   191.61 kB │ gzip: 60.47 kB
+@example/react-tailwind:build |
+@example/react-tailwind:build | ✓ built in 90ms
+@example/react-tailwind:build | Done in 267ms
+@example/react-vite:build     | vite v8.3.2 building client environment for production...
+@example/react-vite:build     | transforming...
+@example/react-vite:build     | ✓ 17 modules transformed.
+@example/react-vite:build     | rendering chunks...
+@example/react-vite:build     | computing gzip size...
+@example/react-vite:build     | dist/index.html                   0.41 kB │ gzip:  0.28 kB
+@example/react-vite:build     | dist/assets/index-B8NyFqzA.css    6.44 kB │ gzip:  1.88 kB
+@example/react-vite:build     | dist/assets/index-DRJ_1Lrg.js   215.67 kB │ gzip: 68.59 kB
+@example/react-vite:build     |
+@example/react-vite:build     | ✓ built in 470ms
+@example/react-vite:build     | Done in 653ms
+$ node scripts/test-runner.mjs
+bun test v1.4.2 (744846f84) 12x PARALLEL
+
+packages-integrations/language-service/tests/service.test.ts:
+[error] [@teacss/config] Error resolving config from the CSS entry: @primary: missing must be a built-in physical palette
+  at validateRolePalettes (packages-presets/preset-standard/src/role-palettes.ts:39:61)
+  at validate (packages-presets/preset-standard/src/index.ts:82:9)
+  at validateResolvedConfig (packages-engine/core/src/config-validation.ts:11:54)
+  at resolveConfig (packages-engine/core/src/config.ts:305:3)
+[warn] [@teacss/config] "/Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/language-service/tests/.tmp/svc-56FQTb/index.css" declares no @presets — no utilities will be generated. Add one, e.g. `@presets "standard";`
+
+ 12161 pass
+ 0 fail
+ 38364 expect() calls
+Ran 12161 tests across 428 files. [34.42s]
+✓ check-tests
+✓ gen-vocab --check
+✓ gen-syntax --check
+✓ gen-skill --check
+✓ check-demo-classes
+✓ bun test

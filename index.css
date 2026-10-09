@@ -3,6 +3,16 @@
 @primary "ink,lime,gray,gold,red,blue";
 @neutral "gray,sage,slate";
 @custom focused "primary";
+
+/* Teaching dictionary: its meanings and palette choices belong to the application. */
+@custom office "indigo";
+@custom retail "teal";
+@custom residential "gold";
+@custom industrial "plum";
+@custom other "brown";
+@custom occupancy "sky";
+@custom up "teal";
+@custom down "plum";
 @success "jade,green";
 @warning "amber,yellow";
 @failure "red,ruby";

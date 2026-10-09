@@ -68,7 +68,7 @@ Select presets, sources and theme values in the entry:
 - Include source extensions; leading `!` excludes files.
 - `@safelist "<tokens>"` covers unscanned/dynamic classes. Whitespace-separated
   lists accept groups and accumulate.
-- `@custom` registers [theme values](#theme-values) and color modes.
+- `@custom` registers [theme values](#theme-values), color modes and [dictionary aliases](#color-dictionaries).
 - `@teacss;` inserts generated CSS and must live in the entry itself.
 - Unconditional local `@import "./file.css";` resolves directives in place.
   Conditional, URL and missing imports remain native CSS.
@@ -165,6 +165,33 @@ are invalid. OS conditions are independent.
 `preflightRoot` explicitly repeats global values at configured selectors, always
 using html selections. Whole themes, role scheme blocks and `data-css-theme`
 are unsupported.
+
+### Color dictionaries
+
+Bind meanings in the entry or its imports; source-scanned CSS does not register
+aliases. Components write meanings, and the dictionary writes physical palettes:
+
+```css
+@presets "standard,official";
+@custom office "indigo";
+@custom success "green";
+@custom focused "primary";
+@teacss;
+```
+
+`@custom <role> "<family>";` sets the role default. A single-theme site can bind
+states and focus this way without any role lists or html role selectors. Lists
+still only enable candidates; focused has no list. Without a binding, all seven
+defaults remain unchanged.
+
+Names use lowercase kebab-case and cannot end in a numeric segment. Non-role
+names cannot reuse a built-in palette, an earlier alias or a complete custom
+base palette formed earlier. Sparse earlier steps and later per-step overrides
+are allowed; repeated role bindings use the last value. Targets need all 12
+effective steps in base and modes; `000` is optional. Targets may be declared
+later, but cannot be aliases or roles, except focused may follow primary/neutral.
+The statement expands 13 `var()` declarations; `000` has a white fallback.
+Mode blocks always overlay base values; later declarations win within each mode.
 
 ### Root distances and size
 

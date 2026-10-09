@@ -199,6 +199,54 @@ Rows are 32px: 20px leading plus 6px block padding. Cells holding a 24px compact
 control use `p-y:1`. Align numbers with tabular figures and end alignment; with
 Official enabled, `table table-row table-numeric` supplies the same geometry.
 
+## Report
+
+The dictionary is teaching data; its meanings and target palettes belong to the
+application, not TeaCSS or a component library. Share it with the workbench:
+
+```css
+@presets "standard,official";
+@custom office "indigo";
+@custom retail "teal";
+@custom residential "gold";
+@custom industrial "plum";
+@custom other "brown";
+@custom occupancy "sky";
+@custom up "teal";
+@custom down "plum";
+@custom focused "primary";
+@teacss;
+```
+
+```html
+<article class="d:grid gap:6 max-w:5c m-x:auto p:6 bg-color:neutral-100 text-color:neutral-950">
+  <header>
+    <h1 class="heading-5x font-weight:6x">Portfolio report</h1>
+    <div class="prose-hans"><p>Summary and judgement with their supporting figures.</p></div>
+  </header>
+  <section class="d:grid gap:3 border-u-width:1 border-color:neutral-500 p-u:6">
+    <h2 class="heading-3x">Key figures</h2>
+    <p class="heading-6x font-variant-numeric:tabular-nums">92%</p>
+    <p class="text-color:up-900">+2 percentage points</p>
+    <table class="table"><tbody class="table-body"><tr class="table-row">
+      <th scope="row">Office</th><td class="table-numeric">26,300</td>
+      <td><span class="badge bg-color:warning-200 text-color:warning-950">Renewal due</span></td>
+    </tr></tbody></table>
+    <figure class="d:grid gap:2 rd:4x">
+      <figcaption>Office · 26,300 m²</figcaption>
+      <span class="h:3 bg-color:office-900"></span>
+      <span class="h:3 bg-color:occupancy-700"></span>
+    </figure>
+  </section>
+</article>
+```
+
+Keep tables outside prose. Every chart series needs its name and value directly
+on the chart; legend order follows the shared dictionary. Keep status words visible.
+Report uses the same global mode/font and 32px rows, with no primary, controls,
+compact, mode-conditioned colors, shadow or surface shortcuts. Its shell has no
+radius; table/chart frames may use `rd:4x`. Printing/export is a separate design.
+
 ## Status and empty states
 
 ```html

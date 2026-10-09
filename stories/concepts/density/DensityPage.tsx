@@ -1,9 +1,10 @@
 import { PropertyIntro } from "@teacss/storybooks/standard/DemoCanvas";
+import { assets, categories, directionScale, occupancyScale, statusColors } from "../data/portfolio";
 
 // The data-dense color profile (docs/specs/data-dense-color-profile.md) as one
 // markup: structure in neutral, signal in primary, state in the four state
 // roles, every role on the Radix twelve steps plus `000` for text on solids.
-// Switch the toolbar's primary between ink and lime: nothing here changes.
+// Switch primary between ink and lime: the dictionary colors stay fixed.
 
 const PAGE = "d:grid gap:4 p:6 bg-color:neutral-150 text-color:neutral-950 rd:4x";
 const PANEL = "d:grid alc:start gap:3 p:4 bg-color:neutral-100 rd:4x";
@@ -40,19 +41,15 @@ const SOLID = {
 const BADGE = "badge border-color:transparent";
 
 type State = keyof typeof SOFT;
-const rows: { asset: string; city: string; area: string; yield: string; state: State; label: string; row: string; note: string; lang?: string; action?: boolean }[] = [
-  { asset: "Harbour Point", city: "Shenzhen", area: "18,400", yield: "5.2%", state: "success", label: "Leased", row: ROW, note: "default" },
-  { asset: "North Gate Park", city: "Suzhou", area: "9,850", yield: "4.1%", state: "warning", label: "Renewal due", row: `${ROW} bg-color:neutral-150`, note: "striped" },
-  { asset: "Riverside Tower", city: "Hangzhou", area: "26,300", yield: "6.0%", state: "general", label: "Under review", row: "table-row bg-color:primary-200 bg-color:primary-300@hover", note: "selected", action: true },
-  { asset: "East Logistics", city: "Ningbo", area: "41,700", yield: "3.4%", state: "failure", label: "Vacant", row: `${ROW} bg-color:neutral-150`, note: "striped" },
-  { asset: "滨江中心", city: "杭州", area: "32,600", yield: "5.8%", state: "success", label: "已出租", row: ROW, note: "default", lang: "zh-CN" },
-];
-
-// Charts write palette families, never roles: data colors carry no interface
-// meaning. lime and the state defaults (jade amber red blue) stay out.
-const CATEGORICAL = ["bg-color:indigo-900", "bg-color:teal-900", "bg-color:gold-900", "bg-color:plum-900", "bg-color:sky-900", "bg-color:crimson-900", "bg-color:grass-900", "bg-color:brown-900"];
-const SEQUENTIAL = ["bg-color:indigo-300", "bg-color:indigo-500", "bg-color:indigo-700", "bg-color:indigo-800", "bg-color:indigo-900"];
-const DIVERGING = ["bg-color:indigo-900", "bg-color:indigo-500", "bg-color:neutral-150", "bg-color:crimson-500", "bg-color:crimson-900"];
+const rows = assets.map((asset, index) => ({
+  ...asset,
+  row: index === 2 ? "table-row bg-color:primary-200 bg-color:primary-300@hover" : index % 2 ? `${ROW} bg-color:neutral-150` : ROW,
+  note: index === 2 ? "selected" : index % 2 ? "striped" : "default",
+  action: index === 2,
+}));
+const CATEGORICAL = categories.map((category) => category.color);
+const SEQUENTIAL = occupancyScale;
+const DIVERGING = directionScale;
 const SWATCH = "h:6 rd:1x";
 
 function Scale({ label, swatches }: { label: string; swatches: string[] }) {
@@ -61,7 +58,7 @@ function Scale({ label, swatches }: { label: string; swatches: string[] }) {
       <span className="text-caption text-color:neutral-900">{label}</span>
       <div className="d:flex gap:1" role="img" aria-label={`${label} scale with ${swatches.length} steps`}>
         {swatches.map((swatch) => (
-          <span key={swatch} className={`${SWATCH} flex:1 ${swatch}`} />
+          <span key={swatch} className={`${SWATCH} flex:1 ${swatch}`} data-meaning={swatch.slice("bg-color:".length)} />
         ))}
       </div>
     </div>
@@ -115,17 +112,21 @@ export function DensityPage() {
               Apply
             </button>
           </form>
-          <div className="overflow-x:auto">
+          <div className="pos:relative overflow-x:auto">
             <table className={`${TABLE} compact`}>
               <thead>
                 <tr className="table-row bg-color:neutral-150 text-color:neutral-900">
                   <th scope="col">Asset</th>
                   <th scope="col">City</th>
+                  <th scope="col">Category</th>
                   <th scope="col" className="table-numeric">
                     Area m²
                   </th>
                   <th scope="col" className="table-numeric">
-                    Yield
+                    Yield %
+                  </th>
+                  <th scope="col" className="table-numeric">
+                    Occupancy %
                   </th>
                   <th scope="col">Status</th>
                   <th scope="col">
@@ -142,10 +143,17 @@ export function DensityPage() {
                       </a>
                     </td>
                     <td className="text-color:neutral-900">{row.city}</td>
-                    <td className="table-numeric">{row.area}</td>
-                    <td className="table-numeric">{row.yield}</td>
                     <td>
-                      <span className={`${BADGE} ${SOFT[row.state]}`}>{row.label}</span>
+                      <span className="d:inline-flex ali:center gap:2">
+                        <span aria-hidden="true" className={`status ${categories.find((category) => category.id === row.category)!.color}`} data-meaning={`${row.category}-900`} />
+                        {categories.find((category) => category.id === row.category)!.label}
+                      </span>
+                    </td>
+                    <td className="table-numeric">{row.area.toLocaleString("en-US")}</td>
+                    <td className="table-numeric">{row.yield.replace("%", "")}</td>
+                    <td className="table-numeric">{row.occupancy}</td>
+                    <td>
+                      <span className={`${BADGE} ${statusColors[row.status]}`}>{row.label}</span>
                     </td>
                     <td>
                       {row.action ? (
@@ -224,7 +232,7 @@ export function DensityPage() {
 
         <div className={PANEL} data-chart="" data-density-layer="panel">
           <h3 className={HEADING}>Chart colors</h3>
-          <p className="m:0 text-caption text-color:neutral-900">Charts write palette families directly, not roles, so a series never reads as a signal or a state.</p>
+          <p className="m:0 text-caption text-color:neutral-900">Charts write dictionary names; the dictionary writes palette families. Categories, measurements and directions keep their meanings across surfaces.</p>
           <Scale label="Categorical" swatches={CATEGORICAL} />
           <Scale label="Sequential" swatches={SEQUENTIAL} />
           <Scale label="Diverging" swatches={DIVERGING} />

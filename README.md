@@ -97,7 +97,12 @@ and near-white dark-mode emphasis; default roles need no candidate lists.
 Override `--spacing` (default `0.25rem`) on html, such as `$spacing:0.125rem@sm`, to change default distances; browser zoom and the root font size scale everything.
 Use numbered roles directly, such as `bg-color:primary-800 text-color:primary-000`;
 `000` is the text on `800`/`850` solids for every palette and mode.
-See [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
+Data categories, measurements and directions use a site dictionary such as
+`@custom office "indigo";` and `bg-color:office-900`. State colors require an
+action or judgement and visible words. Share meanings, numbers and series order
+across workbench, analysis and report; report follows the same mode/font and
+uses direct chart labels without primary controls or compact density.
+See [report patterns](skills/teacss/references/patterns.md#report) and [role configuration](skills/teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
 Standard includes a default element reset for headings, links, lists, media,
 tables, and control typography. See [Preflight](skills/teacss/references/standard.md#preflight)

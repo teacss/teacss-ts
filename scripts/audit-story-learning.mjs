@@ -149,6 +149,21 @@ const companionStories = [
       { marker: "data-chart=", count: 1 },
     ],
   },
+  {
+    storyPath: "stories/concepts/report/report.stories.tsx",
+    exportName: "Report",
+    displayName: "report",
+    profile: "reference",
+    requiresCoreExamples: false,
+    requiresTokenReference: false,
+    minimumMarkers: [
+      { marker: "data-report-summary=", count: 1 },
+      { marker: "data-report-kpi=", count: 3 },
+      { marker: "data-report-table=", count: 1 },
+      { marker: "data-report-chart=", count: 1 },
+      { marker: "data-report-scale=", count: 1 },
+    ],
+  },
   { storyPath: "stories/concepts/introduce.stories.tsx", exportName: "IntroduceStory", displayName: "introduce", profile: "guide", minimumSections: 5, minimumCodeSamples: 4 },
   {
     storyPath: "stories/concepts/classes.stories.tsx",

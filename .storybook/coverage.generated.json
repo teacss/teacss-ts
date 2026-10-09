@@ -172,6 +172,26 @@
       "verification": null
     },
     {
+      "id": "concepts-report--report",
+      "title": "concepts/report",
+      "name": "report",
+      "source": "stories/concepts/report/report.stories.tsx",
+      "section": "concepts",
+      "spec": "v03.4",
+      "status": "adapted",
+      "form": "guide",
+      "reason": "Preserved reading path or complete authored comparison without redundant controls",
+      "defaultArgs": {},
+      "capabilities": {
+        "controls": false,
+        "code": false,
+        "interactions": false
+      },
+      "scenes": [],
+      "retainedContent": "Original examples and full reference remain in the same leaf",
+      "verification": null
+    },
+    {
       "id": "concepts-syntax--syntax",
       "title": "concepts/syntax",
       "name": "syntax",

@@ -1,6 +1,9 @@
 # TeaCSS v0 Current State
 
-Published contract: **0.7.2**, pre-1.0.
+This contract describes the verified repository implementation, pre-1.0.
+Published packages remain **0.7.2**; v07–v11 changes below are implemented and
+**unreleased**. Use repository builds to try them; migration guidance is in the
+[upgrade guide](../guides/upgrading-to-0-7.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and
@@ -107,8 +110,8 @@ or `src/index.css` containing a top-level empty `@teacss;`.
 | `@presets` | One quoted comma-separated list of short names, packages or local modules; declarations append in order. |
 | `@source` | Include/exclude globs relative to the declaring CSS file. Explicit sources replace implicit discovery. |
 | `@safelist` | Add tokens independently of scanning; entries accumulate and deduplicate. |
-| `@custom` | Configure scalar namespaces supplied by enabled presets; mode blocks change colors only. |
-| Seven `@<role>` directives | Declare selectable physical palettes; see [DOM context](#dom-context). |
+| `@custom` | Configure scalar namespaces; mode blocks change colors only. A statement `@custom office "indigo";` binds a color name to a complete palette. |
+| Six `@<role>` list directives | Declare selectable physical palettes; see [DOM context](#dom-context). |
 | `@shortcut` | Register a composition; later declarations win. |
 | `@teacss` | Insert generated CSS. |
 
@@ -297,16 +300,44 @@ and 900/950 text. Components consume it through the existing `primary` role.
 `gray` and `sage` remain valid physical palettes.
 
 Keep steps unchanged across modes: one step serves both appearances, and a pair
-that misses contrast changes the palette, not the class. Charts write palette
-families directly, never roles. Decorative borders do not guarantee control
+that misses contrast changes the palette, not the class. Charts write dictionary
+names; physical families appear in the application's entry dictionary. Decorative borders do not guarantee control
 contrast; focus indicators use `focused-900` with explicit outline style/width.
-Selecting a focused palette does not focus an element. State color accompanies
+Binding focused does not focus an element. State color accompanies
 text or another non-color cue.
+
+### Color dictionaries and shared data
+
+`@custom <name> "<family>";` in an entry or its imports expands at its source
+position to 13 `--color-<name>-<step>` references. `000` has a white fallback.
+A target needs all 12 effective steps, cannot be another alias and cannot be a
+role except focused following primary/neutral. Non-role names use lowercase
+kebab-case without a numeric final segment and cannot duplicate built-ins, an
+alias or a complete custom palette formed before the statement. Partial earlier
+steps and later per-step overrides are allowed. Mode values always overlay base;
+later declarations within a mode win. Role bindings may repeat; the last wins.
+`@source` CSS never registers aliases. Config and temporary editor documents use
+`resolveCustomTheme`; `EntryConfigError` retains original file/name/target ranges.
+Completion and semantic tokens consume the same registered theme.
+
+Application guidance distinguishes states needing action or judgement (four
+state roles plus text), nominal categories (fixed dictionary order), and measures
+(one sequential meaning or a site-defined direction pair around neutral-150).
+Utilities, alpha and conditions consume meaning names across workbench, analysis
+and report; data, units, number formats and ordering remain shared. No library
+chart-variable group is added.
+
+Reports follow global mode and fonts: one neutral-100 surface, max-w:5c, p:6 and
+gap:6; section dividers use neutral-500. They contain no primary, controls,
+compact, local mode overrides, surface presets or shadows. Long text uses
+prose-hans; tables remain outside prose with numeric alignment and tabular nums.
+KPI uses heading-6x; chart series carry names and values directly. The shared
+Storybook density/report sample follows these [usage rules](../specs/data-semantics-across-surfaces.md).
 
 ### Global palette selection and scheme
 
 `@primary "red,blue";` enables the corresponding html primary selections; the
-same CSS list syntax applies to all seven roles. Lists are the only candidate
+same CSS list syntax applies to primary, neutral and the four state roles. Lists are the only candidate
 registration interface. Repeated lists union and sort; candidates come from
 Standard's original built-in physical palette catalog, excluding role names.
 Absent role selections use ink/gray defaults without lists. Explicit html
@@ -324,11 +355,13 @@ the CSS entry with `resolveEntryConfig()`; no public Theme candidate array exist
 </html>
 ```
 
-Only html selects the seven roles and color scheme. Descendant role/scheme
-attributes and mode aliases have no effect. Missing, empty, unknown or undeclared
-role values use configured defaults. Focused follows final global neutral at
-every step unless a configured default override or valid focused selection
-replaces it. Runtime root selection changes require no regeneration.
+Only html selects the six configurable roles and color scheme. Descendant
+role/scheme attributes and mode aliases have no effect. Missing, empty, unknown
+or undeclared role values use configured defaults. Focused follows final global
+neutral unless the site binds it with `@custom focused "<family>";` to a fixed
+palette, primary or neutral. `@focused` lists are rejected; `data-css-focused`
+has no effect. The seven role variables and defaults remain unchanged.
+Runtime root selection changes require no regeneration.
 
 Canonical `data-css-appearance` on html takes priority over configured `modeSelectors`
 aliases, including when invalid. When canonical is absent, matching html aliases

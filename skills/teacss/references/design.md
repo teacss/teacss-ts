@@ -27,6 +27,31 @@ Prefer explicit text colors over parent opacity, which fades the whole subtree.
 For glass, pair `bg-color:neutral-150/80 backdrop-blur:2x` with
 `bg-color:neutral-150@transparency-reduce backdrop-blur:none@transparency-reduce`.
 
+### Meaning across surfaces
+
+| Meaning | Color | Example |
+| --- | --- | --- |
+| State: requires action or judgement | Four state roles plus text | Renewal due: warning; rejected: failure |
+| Category: nominal group | Fixed dictionary name and order | Office, industrial; vacancy is a fact, not failure |
+| Measurement or direction | Ordered meaning scale, or a site-defined pair | Occupancy: 300–900; up/down around neutral-150 |
+
+Share data, category order, number formatting, units and meaning classes across
+workbench, analysis and report. Keep interaction/selection classes in the surface.
+A meaning uses the same name and target in every view; primary changes must not
+change data colors. Modes change values, never steps.
+
+| Rule | Workbench / analysis | Report |
+| --- | --- | --- |
+| Mode and font | Global appearance and font | Same globals, no report override |
+| Signal and controls | Primary for action/selection; controls allowed | No primary, controls or compact |
+| Density and numbers | Official 32px table; compact controls optional; tabular/end-aligned numbers | Same table and units; no compact |
+| Charts and surface | Shared dictionary; neutral-150 page, neutral-100 panels | Direct name/value labels; one neutral-100 page, whitespace and neutral-500 section lines |
+
+Use `prose-hans` for report paragraphs, keep tables outside prose, and use
+`heading-6x font-variant-numeric:tabular-nums` for KPIs. Report pages have no
+rounded shell, shadows or surface shortcuts; table/chart frames may use `rd:4x`.
+See the [report pattern](patterns.md#report).
+
 ## Typography
 
 - Use the [density table](standard.md#density) for data-dense screens; otherwise

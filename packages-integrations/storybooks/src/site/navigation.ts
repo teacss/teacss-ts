@@ -14,6 +14,7 @@ export const conceptReadingOrder = [
   { id: "concepts-syntax--syntax", title: "syntax" },
   { id: "concepts-palette--palette", title: "palette" },
   { id: "concepts-density--density", title: "density" },
+  { id: "concepts-report--report", title: "report" },
   { id: "concepts-coverage--coverage", title: "coverage" },
   { id: "concepts-installation--installation", title: "installation" },
   { id: "concepts-editors--editors", title: "editors" },
