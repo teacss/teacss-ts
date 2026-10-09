@@ -1,6 +1,6 @@
 # Dense Storybook presentation
 
-Status: implementation and browser acceptance complete; delivery in progress.
+Status: delivered to `master` through [PR #852](https://github.com/teacss/teacss-ts/pull/852) on 2026-10-10.
 Baseline: `b7d0ac610252811cbcd7f1d7ac789c614f4f6b00`.
 The user requested the workflow design route for the existing dense business
 platform. This changes private documentation presentation, not TeaCSS APIs or
@@ -210,3 +210,18 @@ Current source hashes identify local inputs. Frozen source, the build log and
 server command establish static-build provenance operationally; the receipts do
 not cryptographically attest to the HTTP server's files. Historical performance
 and startup records remain historical. This redesign makes no speedup claim.
+
+## Delivery
+
+PR #852 merged task head `842c18c7` as `777bdc43`. Local `master` was
+fast-forwarded to the remote merge. All three implementation commits and the
+design records are included. The implementation worktree was archived after its
+ignored screenshots and logs were copied to the primary task cache.
+
+Both local and remote `codex/storybook-dense-presentation` and the earlier
+`codex/v11-data-semantics` branches were proven ancestors of the refreshed target,
+checked for worktree occupancy, and deleted with expected-tip guards. `master`
+remains the target and remote default. The canonical evidence retains those tips
+and proofs. A documentation receipt follows the merge; it changes no product
+source or accepted source hash. The local Storybook on port 3000 remains available
+with the redesigned workbench and both appearances of density/report.

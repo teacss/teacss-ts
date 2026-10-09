@@ -10184,6 +10184,99 @@
       "outcome": "No pre-delivery flags. Both original findings resolved.",
       "reviewer": "gpt-5.6-sol",
       "boundary": "TSV through2026-10-09T21:49:52Z; task-only extract through2026-10-09T21:50:24.627Z; no product suite rerun or delivery state review yet."
+    },
+    "deliveryTail": {
+      "reviewer": "gpt-5.6-sol",
+      "boundary": "Task extract through2026-10-09T21:54:11.545Z plus actual read-only Git/GitHub/artifact state.",
+      "outcome": "PR merge, target synchronization, guarded branch deletion and worktree archive verified.",
+      "flag": "The first documentationReceipt wording prematurely claimed proof for its pending commit/push.",
+      "resolution": "Replaced it with an explicit before-commit record boundary; final ref/clean proof remains for the last review after pushing."
     }
+  },
+  "delivery": {
+    "pullRequest": "https://github.com/teacss/teacss-ts/pull/852",
+    "state": "MERGED",
+    "taskHead": "842c18c7d44407f1a194761bbcdcdc6412a985c2",
+    "mergeCommit": "777bdc43247f4565063b21edcfd500b7607795d6",
+    "mergedAt": "2026-10-09T21:51:54Z",
+    "headMatchedBeforeMerge": true,
+    "githubPreMerge": {
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN",
+      "reviewDecision": "",
+      "statusCheckRollup": [],
+      "note": "No GitHub review or check requirement was reported; independent repository requirements review completed. Normal merge without administrative bypass."
+    },
+    "localTargetAtMerge": "777bdc43247f4565063b21edcfd500b7607795d6",
+    "cleanup": {
+      "time": "2026-10-09T21:53:21.366155Z",
+      "target": "777bdc43247f4565063b21edcfd500b7607795d6",
+      "deleted": [
+        {
+          "branch": "codex/storybook-dense-presentation",
+          "localTip": "842c18c7d44407f1a194761bbcdcdc6412a985c2",
+          "remoteTip": "842c18c7d44407f1a194761bbcdcdc6412a985c2",
+          "proof": "Exact tip is an ancestor of refreshed master; no worktree occupancy; remote expected-tip lease and local compare-and-swap deletion.",
+          "localDeleted": true,
+          "remoteDeleted": true
+        },
+        {
+          "branch": "codex/v11-data-semantics",
+          "localTip": "e4e65dfc248551c6c2a6a172b9a5aa0ce2f9a39e",
+          "remoteTip": "e4e65dfc248551c6c2a6a172b9a5aa0ce2f9a39e",
+          "proof": "Exact tip is an ancestor of refreshed master; no worktree occupancy; remote expected-tip lease and local compare-and-swap deletion.",
+          "localDeleted": true,
+          "remoteDeleted": true
+        }
+      ],
+      "retained": [
+        {
+          "branch": "master",
+          "reason": "Target and remote default branch."
+        }
+      ]
+    },
+    "archivedWorktree": {
+      "identity": "/Users/billgo/.codex/worktrees/storybook-dense-presentation/teacss-ts",
+      "artifactTypeAfterArchive": "archived_worktree",
+      "primaryCache": "/Users/billgo/Codehub/teacss/teacss-ts/.cache/browser-checks/dense-presentation",
+      "gitWorktreesAfterArchive": ["/Users/billgo/Codehub/teacss/teacss-ts"]
+    },
+    "documentationReceipt": {
+      "scope": "Documentation only; no product source or accepted hash changes.",
+      "recordBoundary": "This record precedes its own receipt commit. The final host transcript and delivery reply supply the later commit, push and clean-ref proof."
+    },
+    "localPreview": "http://localhost:3000/"
+  },
+  "documentationReceiptVerification": {
+    "firstRun": {
+      "result": "failed",
+      "passing": 12160,
+      "failing": 7,
+      "reason": "Two existing one-second elapsed-time assertions and five existing five/ten-second timeouts. No functional source was changed.",
+      "log": "/Users/billgo/Codehub/teacss/teacss-ts/.cache/browser-checks/dense-presentation/delivery-receipt-verify-load-failure.log",
+      "tail": "9fa.js   189.0 kB   59.7 kB\n@example/react-rsbuild:build  | \n@example/react-rsbuild:build  |                                 Total:   222.9 kB   71.4 kB\n@example/react-rsbuild:build  | \n@example/react-rsbuild:build  | Done in 1.41s\n@example/react-tailwind:build | vite v8.3.2 building client environment for production...\n@example/react-tailwind:build | transforming...\n@example/react-tailwind:build | ✓ 15 modules transformed.\n@example/react-tailwind:build | rendering chunks...\n@example/react-tailwind:build | computing gzip size...\n@example/react-tailwind:build | dist/index.html                   0.41 kB │ gzip:  0.28 kB\n@example/react-tailwind:build | dist/assets/index-BjMKRuHG.css   10.73 kB │ gzip:  2.87 kB\n@example/react-tailwind:build | dist/assets/index-BBIdaVSB.js   191.61 kB │ gzip: 60.47 kB\n@example/react-tailwind:build | \n@example/react-tailwind:build | ✓ built in 256ms\n@example/react-tailwind:build | Done in 620ms\n@example/react-vite:build     | vite v8.3.2 building client environment for production...\n@example/react-vite:build     | transforming...\n@example/react-vite:build     | ✓ 17 modules transformed.\n@example/react-vite:build     | rendering chunks...\n@example/react-vite:build     | computing gzip size...\n@example/react-vite:build     | dist/index.html                   0.41 kB │ gzip:  0.28 kB\n@example/react-vite:build     | dist/assets/index-B8NyFqzA.css    6.44 kB │ gzip:  1.88 kB\n@example/react-vite:build     | dist/assets/index-DRJ_1Lrg.js   215.67 kB │ gzip: 68.59 kB\n@example/react-vite:build     | \n@example/react-vite:build     | ✓ built in 1.08s\n@example/react-vite:build     | Done in 1.83s\n$ node scripts/test-runner.mjs\nbun test v1.4.2 (744846f84) 12x PARALLEL\n\npackages-engine/core/src/group.test.ts:\n513 |     const expected = `const value=${\"({a:\".repeat(depth)}${\"<X>{\".repeat(depth)}name${\"}</X>\".repeat(depth)}${\"})\".repeat(depth)}; const classes=\"p:4 m:2\"`;\n514 |     const startedAt = performance.now();\n515 |     const result = expandGroupsWithJsxPolicy(source, \"tsx\");\n516 | \n517 |     expect(result).toEqual(expected);\n518 |     expect(performance.now() - startedAt < 1_000).toEqual(true);\n                                                        ^\nerror: expect(received).toEqual(expected)\n\nExpected: true\nReceived: false\n\n      at <anonymous> (/Users/billgo/Codehub/teacss/teacss-ts/packages-engine/core/src/group.test.ts:518:51)\n(fail) expandGroups > keeps deeply nested JSX expression roots on a linear-time path [1804.96ms]\n532 |     const source = `${\"const x=<T>value;\".repeat(64_000)}const classes=\"{p:1;m:2}\"`;\n533 |     const expected = `${\"const x=<T>value;\".repeat(64_000)}const classes=\"p:1 m:2\"`;\n534 |     const startedAt = performance.now();\n535 | \n536 |     expect(expandGroups(source)).toEqual(expected);\n537 |     expect(performance.now() - startedAt < 1_000).toEqual(true);\n                                                        ^\nerror: expect(received).toEqual(expected)\n\nExpected: true\nReceived: false\n\n      at <anonymous> (/Users/billgo/Codehub/teacss/teacss-ts/packages-engine/core/src/group.test.ts:537:51)\n(fail) expandGroups > indexes JSX closing tags once for type-assertion-heavy source [1246.33ms]\n\npackages-engine/core/tests/large-config.test.ts:\nkilled 1 dangling process\n(fail) merges large preset content filters without exceeding Node's argument limit [5004.44ms]\n  ^ this test timed out after 5000ms.\n\npackages-engine/autocomplete/tests/autocomplete-create.test.ts:\n(fail) reuses a sorted static index for large bounded prefix lookups [11881.81ms]\n  ^ this test timed out after 10000ms.\n\npackages-engine/config/src/presetTransformDiskCache.test.ts:\n(fail) preset transform disk cache > shares active-slot protection between cache instances in one resolution session [6267.38ms]\n  ^ this test timed out after 5000ms.\n\npackages-integrations/language-service/tests/service.test.ts:\n[error] [@teacss/config] Error resolving config from the CSS entry: @primary: missing must be a built-in physical palette\n  at validateRolePalettes (packages-presets/preset-standard/src/role-palettes.ts:39:61)\n  at validate (packages-presets/preset-standard/src/index.ts:82:9)\n  at validateResolvedConfig (packages-engine/core/src/config-validation.ts:11:54)\n  at resolveConfig (packages-engine/core/src/config.ts:305:3)\n[warn] [@teacss/config] \"/Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/language-service/tests/.tmp/svc-utCjlF/index.css\" declares no @presets — no utilities will be generated. Add one, e.g. `@presets \"standard\";`\n\npackages-presets/preset-official/tests/guardrails.test.ts:\n(fail) catalogue correctness > every shortcut generates CSS, with no unmatched token in any body [6294.74ms]\n  ^ this test timed out after 5000ms.\n\npackages-presets/preset-official/tests/baseline.test.ts:\n(fail) Official shortcut baseline > keeps every unchanged shortcut byte-identical [5536.48ms]\n  ^ this test timed out after 5000ms.\n\n 12160 pass\n 7 fail\n 38459 expect() calls\nRan 12167 tests across 429 files. [67.60s]\n✓ check-tests\n✓ gen-vocab --check\n✓ gen-syntax --check\n✓ gen-skill --check\n✓ check-demo-classes\n✗ bun test\nerror: script \"test\" exited with code 1\nerror: script \"verify\" exited with code 1\n",
+      "observedHostLoadAverage1m": 354.11
+    },
+    "response": "Paused only this task preview process; reran all six affected files with original thresholds, then reran the original bare verify. No timeout, parallelism, test or product-source changes.",
+    "focused": {
+      "command": "bun test --only-failures <six affected files>",
+      "tests": 275,
+      "files": 6,
+      "assertions": 1784,
+      "result": "passed",
+      "tail": "bun test v1.4.2 (744846f84)\n\n 275 pass\n 0 fail\n 1784 expect() calls\nRan 275 tests across 6 files. [11.07s]\n"
+    },
+    "final": {
+      "command": "bun run verify",
+      "result": "passed",
+      "tests": 12167,
+      "files": 429,
+      "assertions": 38460,
+      "log": "/Users/billgo/Codehub/teacss/teacss-ts/.cache/browser-checks/dense-presentation/delivery-receipt-verify.log",
+      "tail": "ction...\n@example/react-vite:build     | transforming...\n@example/react-vite:build     | ✓ 17 modules transformed.\n@example/react-vite:build     | rendering chunks...\n@example/react-vite:build     | computing gzip size...\n@example/react-vite:build     | dist/index.html                   0.41 kB │ gzip:  0.28 kB\n@example/react-vite:build     | dist/assets/index-B8NyFqzA.css    6.44 kB │ gzip:  1.88 kB\n@example/react-vite:build     | dist/assets/index-DRJ_1Lrg.js   215.67 kB │ gzip: 68.59 kB\n@example/react-vite:build     | \n@example/react-vite:build     | ✓ built in 427ms\n@example/react-vite:build     | Done in 600ms\n$ node scripts/test-runner.mjs\nbun test v1.4.2 (744846f84) 12x PARALLEL\n\npackages-integrations/language-service/tests/service.test.ts:\n[error] [@teacss/config] Error resolving config from the CSS entry: @primary: missing must be a built-in physical palette\n  at validateRolePalettes (packages-presets/preset-standard/src/role-palettes.ts:39:61)\n  at validate (packages-presets/preset-standard/src/index.ts:82:9)\n  at validateResolvedConfig (packages-engine/core/src/config-validation.ts:11:54)\n  at resolveConfig (packages-engine/core/src/config.ts:305:3)\n[warn] [@teacss/config] \"/Users/billgo/Codehub/teacss/teacss-ts/packages-integrations/language-service/tests/.tmp/svc-hoOxcu/index.css\" declares no @presets — no utilities will be generated. Add one, e.g. `@presets \"standard\";`\n\n 12167 pass\n 0 fail\n 38460 expect() calls\nRan 12167 tests across 429 files. [24.18s]\n✓ check-tests\n✓ gen-vocab --check\n✓ gen-syntax --check\n✓ gen-skill --check\n✓ check-demo-classes\n✓ bun test\n"
+    },
+    "sourceHash": "eb68fa0090fd25717462ea5b5b9b93bcc32d2921409ebee961195bcee42614ba",
+    "limits": "High host load coincided with the timing failures; no isolated causal claim or speedup measurement. Final passing bare run used unchanged gates."
   }
 }
