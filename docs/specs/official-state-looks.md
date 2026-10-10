@@ -2,7 +2,7 @@
 source: v07-official-state-looks
 status: done
 priority: P1
-target-version: 待定
+target-version: 0.8.0
 ---
 
 # Official 状态外观契约

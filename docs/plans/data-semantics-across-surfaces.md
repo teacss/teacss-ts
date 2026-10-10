@@ -1,7 +1,7 @@
 ---
 source-spec: data-semantics-across-surfaces
-target-version: 待定
-status: implemented
+target-version: 0.8.0
+status: completed
 ---
 
 # 三面一数据实施计划

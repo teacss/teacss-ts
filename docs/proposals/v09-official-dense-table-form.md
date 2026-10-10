@@ -7,7 +7,7 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，已实现（含深色模式阴影），未发布，版本待定。[规格](../specs/official-dense-table-form.md)完成，
+- As of：2026-10-09，已实现（含深色模式阴影），未发布；2026-10-10 版本定为 0.8.0。[规格](../specs/official-dense-table-form.md)完成，
   偏差记录在规格 §9。
 - Works now：原型已验证单元格读密度变量后 `table compact` 的文字行为 25px（24 加 1px 线），
   `field-group--inline` 的标签右缘与控件左缘逐行对齐，`table-sort--ascending@aria-[sort=ascending]`

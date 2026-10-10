@@ -7,7 +7,7 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，已实现，未发布，版本待定。[规格](../specs/official-state-looks.md)完成。
+- As of：2026-10-09，已实现，未发布；2026-10-10 版本定为 0.8.0。[规格](../specs/official-state-looks.md)完成。
 - Works now：引擎已支持 `shortcut@条件`，外层条件作用于整个 shortcut，内部条件嵌套在外层之下。
   原型（规格 §2.4）证明现有 `control-disabled`、`control-base`、`press-scale`、`modal--motion`、
   `modal--backdrop-motion` 都能由无触发器的外观组合而成，生成 CSS 逐字节相同。

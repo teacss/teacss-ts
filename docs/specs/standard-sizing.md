@@ -1,6 +1,10 @@
+---
+status: done
+---
+
 # TeaCSS 0.6.1 — Standard 尺寸组合
 
-目标版本：**0.6.1**。状态：**TeaCSS 源码已实现并通过验证，尚未发布**。本文是 [0.6.1 提案](../proposals/v0.6.1-standard-logical-axes.md) 中尺寸组合的实施契约；已发布行为仍见 [v0 契约](../proposals/v00-teacss.md)。
+目标版本：**0.6.1**。状态：**已实现并随 0.6.x 发布**。本文是 [0.6.1 提案](../proposals/v0.6.1-standard-logical-axes.md) 中尺寸组合的实施契约；已发布行为仍见 [v0 契约](../proposals/v00-teacss.md)。
 
 Standard sizing 新增六组普通声明规则：物理尺寸使用 `dimensions:`、`min-dimensions:`、`max-dimensions:`，逻辑尺寸使用 `size:`、`min-size:`、`max-size:`。每组将同一输入分别交给对应的两个单轴规则解析；Classes 在同组两项效果均被覆盖时删除整个组合 token，包括两个独立声明共同完成的覆盖。
 

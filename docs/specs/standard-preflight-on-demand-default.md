@@ -1,3 +1,7 @@
+---
+status: done
+---
+
 # Standard on-demand preflight default
 
 Status: done; published in TeaCSS 0.6.8 to npm and the VS Code Marketplace.

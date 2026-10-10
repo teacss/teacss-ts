@@ -5,8 +5,8 @@ Plans track execution and verification. Approved behavior belongs in
 
 | Plan | Status |
 | --- | --- |
-| [Dense Storybook presentation](storybook-dense-presentation.md) | Delivered via [PR #852](https://github.com/teacss/teacss-ts/pull/852): dense chrome, real Inset context and keyboard repairs; 544 pages/764 scenes pass in development and static builds across three engines. Version remains 0.7.2, unreleased. |
-| [Data semantics across surfaces](data-semantics-across-surfaces.md) | Implemented from `20e75920`: T1–T7 and DS00a–DS06 pass, including bare verify/browser and development/static Storybook in three engines. Version remains 0.7.2, unreleased. Delivery checkpoints in the [decision log](data-semantics-decisions.tsv); retained reports in the [evidence archive](data-semantics-evidence.json). |
+| [Dense Storybook presentation](storybook-dense-presentation.md) | Delivered via [PR #852](https://github.com/teacss/teacss-ts/pull/852): dense chrome, real Inset context and keyboard repairs; 544 pages/764 scenes pass in development and static builds across three engines. Versioned 0.8.0, not released. |
+| [Data semantics across surfaces](data-semantics-across-surfaces.md) | Implemented from `20e75920`: T1–T7 and DS00a–DS06 pass, including bare verify/browser and development/static Storybook in three engines. Versioned 0.8.0, not released. Delivery checkpoints in the [decision log](data-semantics-decisions.tsv); retained reports in the [evidence archive](data-semantics-evidence.json). |
 | [Official state looks](official-state-looks.md) | Completed 2026-10-09; all 418 surviving shortcuts byte-identical, verify and browser matrices pass. Not released. |
 | [Official looks, modifiers and density](official-looks-modifiers-density.md) | Completed 2026-10-09; verify and browser matrices pass, including a new density round (32/36/24 in three engines). Not released. |
 | [Official dense tables and forms](official-dense-table-form.md) | Completed 2026-10-09 including the Standard dark shadow; verify and browser matrices pass with two new rounds (row heights, shadow edge contrast). Not released. |

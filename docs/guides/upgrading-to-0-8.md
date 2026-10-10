@@ -1,0 +1,81 @@
+# 从 TeaCSS 0.7.2 升级到 0.8.0
+
+TeaCSS 0.8.0 尚未发布到 npm 与 VS Code Marketplace；发布前请用仓库构建试用。
+从更早版本升级时，先按 [0.7 升级指南](upgrading-to-0-7.md) 升到 0.7.2。
+本版含多项破坏性变更：删除的名字没有别名，按下列替换表迁移后重新生成 CSS。
+
+Color aliases and focus binding (accepted v11, not released):
+
+| Removed | Replacement |
+| --- | --- |
+| `@focused "lime,gray";` and html `data-css-focused="lime"` | `@custom focused "lime";` |
+| Switching primary and focused together on html | `@custom focused "primary";` |
+| `@focused "gray";` and html `data-css-focused="gray"` | `@custom focused "gray";` or use the default when neutral is gray |
+
+The seven role defaults remain unchanged. Other six role lists keep their behavior.
+`@custom office "indigo";` registers a site dictionary alias; components consume
+`office-<step>`. Alias targets need all 12 scale steps; aliases cannot target aliases.
+No compatibility aliases are retained.
+
+Official 新增四个无触发器的外观（`look-dimmed`、`look-pressed`、`look-faded`、`look-faded-down`），
+使用方按自己的触发器追加条件，例如 `look-dimmed@data-disabled`。三个把外观绑在原生触发器上的
+公共名字删除，没有别名：
+
+| 删除 | 替代写法 |
+| --- | --- |
+| `control-disabled` | `look-dimmed@disabled pointer-events:none@disabled look-dimmed@aria-disabled` |
+| `field-disabled` | `look-dimmed@disabled cursor:not-allowed@disabled look-dimmed@aria-disabled cursor:not-allowed@aria-disabled` |
+| `press-scale` | `transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce look-pressed@active` |
+
+`control-base`、`field-base`、`checkable-base` 及使用它们的组件禁用外观不变，生成的 CSS 逐字节相同。
+框架组件库（如 Base UI 的 `data-disabled`）可以改写为 `look-dimmed@data-disabled`，不必再抄 `opacity:64`。
+
+同一版本还把焦点环、组件状态、显示切换与密度按同一规则整理：Official 只描述样子，触发条件由使用方写。
+以下名字删除，没有别名：
+
+| 删除 | 替代写法 |
+| --- | --- |
+| `focus-ring`（含 `--flat`、`--inset`） | `look-ring@focus-visible`、`look-ring-flat@focus-visible`、`look-ring-inset@focus-visible` |
+| `focus-shadow`、`focus-shadow-flat`、`focus-shadow-within` | `look-ring-shadow@focus-visible`、`look-ring-shadow-flat@focus-visible`、`look-ring-shadow@focus-within` |
+| `focus-proxy` | `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]`（`dropzone`、`swap`、`toggle` 已内置） |
+| `btn--compact` 等六个 `--compact` | 在控件或容器上加 `compact`，容器内全部控件变为 24px |
+| `toast--top`、`toast--middle`、`toast--bottom` | 默认在底部；顶部 `i-t:[max(1rem,env(safe-area-inset-top))] i-b:auto`，居中 `i-t:0 i-b:0 juc:center` |
+| `carousel-control--top`、`carousel-control--bottom` | `i-x:0 m-x:auto i-t:-12`、`i-x:0 m-x:auto i-b:-12` |
+
+以下组件不再预置触发器，按需自己写：
+
+| 组件 | 现在要写 |
+| --- | --- |
+| `toast-motion` | `toast--shown@<打开条件>`，进场 `look-faded-down@<打开条件>@starting`（原来固定为 `data-state=open`） |
+| `tooltip-content--motion` | 原生 `[open]` 已内置；框架写 `look-shown@data-open` |
+| `collapse` 系列的 `data-open` | `collapse--open@data-open`、`collapse-content--open@in-data-open`、`collapse-icon--open@in-data-open` |
+| `checkbox-indicator`、`checkbox-indicator-mixed` | `opacity:100@peer-checked d:none@peer-indeterminate`、`opacity:100@peer-indeterminate` |
+| `menu-indicator`、`choice-marker` | `opacity:100@in-aria-[checked=true]`、`opacity:100@in-aria-[current=true]` |
+| `breadcrumb-link` | 当前页 `breadcrumb-link--current@aria-[current=page]`，悬停下划线 `decoration-line:underline@hover` |
+| `dock-item` | `dock-item--current@aria-[current=page]` |
+| `avatar`、`avatar-image`、`avatar-fallback` | 用原生 `hidden` 属性代替 `data-avatar-hidden` |
+| `otp-slot`、`dropzone` | `z-index:1@data-active`、`dropzone--active@data-dragover` |
+
+`modal` 与 `sheet` 只在原生 `dialog` 关闭时隐藏，框架渲染的 `div` 弹层不再被 `d:none` 藏住。
+`checkbox`、`radio`、`toggle` 的原生与 ARIA 选中态不变；框架可写 `radio--checked@data-checked` 等。
+
+密集表格与表单（v09）：
+
+- 表格行保持 32px 加行线：单元格内距改为 4px，并有 32 加 1px 的最小高度，文字在其中居中。
+  `table compact`（或单元格上的 `compact`）把行里的控件变成 24px，上下各留 4px，不用再写 `p-y:1`。
+  覆盖过单元格 `p-y` 的项目，行高仍由最小高度兜底。
+- 浮层有了层级：`modal`、`sheet` 组合 `surface-overlay`，`dropdown-panel`、`popover-content` 组合 `surface-popup`，
+  `tooltip-content` 加 `shadow:4x`。边框保留。这是视觉变化，不改类名。
+- 深色模式阴影：Standard 的外阴影每层颜色外包一层 `var(--shadow-ambient, …)`，浅色不设该变量，计算值不变；
+  深色设为 `rgb(255 255 255 / 0.12)`。`shadow-color:` 仍然优先。生成的 CSS 文本变化，用快照比对的项目需刷新。
+- 新增 `field-group--inline`：标签左、控件右的录入表单；`field` 在其中变为 `display:contents`，
+  写在 `field` 上的背景或边框不再渲染。
+- 新增 `table-sort` 与 `table-sort--ascending`、`table-sort--descending`：
+  `<th aria-sort="ascending" class="table-sort table-sort--ascending@aria-[sort=ascending] table-sort--descending@aria-[sort=descending]">`。
+  选中行继续用 `bg-color:primary-200`；可编辑单元格写 `look-ring-inset@focus-within`。
+
+圆角规范（v10）：
+
+- 菜单项（`menu-action`）、`listbox-option`、自定义 select 的选项圆角从 3px 改为 4px，与 8px 面板、4px 内距同心。
+- `radio`、`status` 画圆改用 `rd:50%`，形状不变、生成的 CSS 文本变化。
+- 标记里统一写 `rd:Nx`；`rd:$radius-Nx` 只在 CSS 模板里用。正方形画圆写 `rd:50%`，不写 `rd:100%`。

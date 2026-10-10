@@ -1,5 +1,5 @@
 ---
-status: done
+status: accepted
 priority: P1
 ---
 

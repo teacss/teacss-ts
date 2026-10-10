@@ -1,8 +1,8 @@
-# Upgrade to 0.7.2
+# Upgrade to 0.8.0
 
 Confirm publication; see [setup](setup.md).
 
-## Next version (not released)
+## From 0.7.2 (0.8.0, not yet published)
 
 Color aliases and focus binding:
 

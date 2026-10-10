@@ -7,7 +7,7 @@ priority: P1
 
 ## Status
 
-- As of：2026-10-09，已实现，未发布，版本待定。[规格](../specs/official-looks-modifiers-density.md)完成，
+- As of：2026-10-09，已实现，未发布；2026-10-10 版本定为 0.8.0。[规格](../specs/official-looks-modifiers-density.md)完成，
   偏差记录在规格 §10。
 - Works now：v07 的原型已证明 shortcut 内可嵌套 `shortcut@条件`；本提案的原型证明变量驱动的控件几何、
   对象体的上下文类、Standard 的 `@in-data-*`、`@group-aria-[…]`、`@peer-data-*` 关系条件都能编译。

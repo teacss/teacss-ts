@@ -7,9 +7,9 @@ priority: P2
 
 ## Status
 
-- As of：2026-10-10，已实现，未发布，版本待定。[规格](../specs/official-radius-rules.md)完成。
+- As of：2026-10-10，已实现，未发布；2026-10-10 版本定为 0.8.0。[规格](../specs/official-radius-rules.md)完成。
 - Works now：Official 源码守住了 v06 的三类（`rd:2x` 15 处、`rd:1x` 10 处、`rd:4x` 8 处，无 5x、6x）。
-- Next：与 v07 至 v09 一起发布；版本由用户决定。
+- Next：与 v07 至 v09、v11 一起作为 0.8.0 发布。
 - Known limits：只覆盖 Official 与 Storybook；Standard 刻度与 `--T-radius-factor` 不变。
 
 ## Problem

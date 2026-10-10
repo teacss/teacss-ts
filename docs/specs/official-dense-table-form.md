@@ -2,7 +2,7 @@
 source: v09-official-dense-table-form
 status: done
 priority: P1
-target-version: 待定
+target-version: 0.8.0
 ---
 
 # Official 密集表格与表单契约

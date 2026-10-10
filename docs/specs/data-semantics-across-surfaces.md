@@ -1,8 +1,8 @@
 ---
 source: v11-data-semantics-across-surfaces
-status: implemented
+status: done
 priority: P1
-target-version: 待定
+target-version: 0.8.0
 ---
 
 # 三面一数据契约：含义分类、别名字典与报告面
@@ -10,7 +10,7 @@ target-version: 待定
 来源：[提案 v11](../proposals/v11-data-semantics-across-surfaces.md)，方向 2026-10-10 确认，同日第二次修订改为别名语句。
 编写时基线 `8df7e647`，根版本 0.7.2。本规格在 [data-dense 用色规格](data-dense-color-profile.md)之上增加三条契约，
 不改其色板、形态预算与层级约定；[dense layout 规格](dense-layout-profile.md)的密度档位原样沿用。
-2026-10-10 开放问题 1 至 4 由用户答复（§11），规格转为 accepted；版本待定。
+2026-10-10 开放问题 1 至 4 由用户答复（§11），规格转为 accepted；版本定为 0.8.0。
 
 ## 1. 目标与范围
 

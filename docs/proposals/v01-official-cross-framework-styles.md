@@ -1,5 +1,5 @@
 ---
-status: implemented
+status: accepted
 priority: P1
 target-version: 0.6.3
 ---

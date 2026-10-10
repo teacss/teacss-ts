@@ -2,7 +2,7 @@
 source: v10-official-radius-rules
 status: done
 priority: P2
-target-version: 待定
+target-version: 0.8.0
 ---
 
 # Official 圆角规范契约

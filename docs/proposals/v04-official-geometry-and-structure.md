@@ -1,5 +1,5 @@
 ---
-status: done
+status: accepted
 priority: P2
 target-version: 0.6.9
 ---

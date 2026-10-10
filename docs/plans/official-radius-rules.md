@@ -1,6 +1,6 @@
 ---
 source-spec: official-radius-rules
-target-version: 待定
+target-version: 0.8.0
 status: completed
 ---
 

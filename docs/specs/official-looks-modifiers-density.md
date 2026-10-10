@@ -2,7 +2,7 @@
 source: v08-official-looks-modifiers-density
 status: done
 priority: P1
-target-version: 待定
+target-version: 0.8.0
 ---
 
 # Official 外观、修饰符与密度契约

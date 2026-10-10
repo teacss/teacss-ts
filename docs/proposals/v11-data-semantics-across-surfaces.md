@@ -1,5 +1,5 @@
 ---
-status: implemented
+status: accepted
 priority: P1
 ---
 
@@ -13,9 +13,9 @@ priority: P1
   改角色的默认色板；primary、neutral 继续用列表切换。第四次修订：focused 只有一个值，由站点定，用户不能选；
   `@focused` 列表与 html 上的 `data-css-focused` 删除，无别名，这是破坏性变更。
   同日开放问题 1 至 4 由用户答复（方向色不借用状态色、需要动作的才是状态、字典放资管系统仓库、报告面不单独处理模式与字体），
-  [规格](../specs/data-semantics-across-surfaces.md)转为 accepted；版本仍待定。
+  [规格](../specs/data-semantics-across-surfaces.md)转为 accepted；2026-10-10 版本定为 0.8.0。
 - Works now：别名语句、共享校验与编辑器诊断、六列表/七角色与站点焦点绑定已实现；density/report 共用数据和字典，DS00a–DS06 全部通过，开发与静态 Storybook 三引擎全量验收通过。当前仓库契约已同步，明确标为未发布；[计划](../plans/data-semantics-across-surfaces.md)记录完整门禁与交付证据；[PR #851](https://github.com/teacss/teacss-ts/pull/851) 已合并到 master。
-- Next：根版本保持 0.7.2，本轮已提交并合并推送到 master，未发布。版本号与发布仍另行决定。
+- Next：仓库版本已升为 0.8.0，与 v07 至 v10 一起发布；发布另行执行。
 - Known limits：TeaCSS 只给语句、规则与教学示例，不动产字典的内容归应用入口；不含打印、PDF、图表组件。
 
 ## Problem

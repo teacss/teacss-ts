@@ -7,3 +7,4 @@ Operational instructions for maintaining and releasing this repository.
 - [Authoring Storybook pages](storybook-gallery.md): add or update generated Standard reference pages and demos.
 - [Upgrade from 0.5.2 to 0.6.9](upgrading-to-0-6.md): dependencies, Classes, CSS configuration, global color selection, colors, and verification.
 - [Upgrade from 0.6.9 to 0.7.2](upgrading-to-0-7.md): alignment utility shorthands, the `logo` icon collection, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
+- [Upgrade from 0.7.2 to 0.8.0](upgrading-to-0-8.md): Official state looks, looks/modifiers/density cleanup, dense tables and forms, radius rules, `@custom` color aliases and the site-bound focus color (not yet published).

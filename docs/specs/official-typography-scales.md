@@ -1,7 +1,11 @@
+---
+status: done
+---
+
 # Official numbered typography
 
-Implemented in 0.6.3. Status: implemented, including the Classes grouping
-extension below. Typography CSS was introduced in 0.6.2; npm publication is separate.
+Implemented in 0.6.3. Status: done, including the Classes grouping
+extension below. Typography CSS was introduced in 0.6.2 and published with 0.6.x.
 
 ## Contract
 
