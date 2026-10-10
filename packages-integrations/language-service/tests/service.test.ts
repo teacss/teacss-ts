@@ -1,10 +1,13 @@
-import { afterAll, afterEach, beforeEach, expect, it } from "bun:test";
+import { afterAll, afterEach, beforeEach, expect, it, spyOn } from "bun:test";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { consola } from "consola";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { CodeActionKind, CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { type ContextLogger, defaultSettings, type ServerSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
+
+const ignoreLog = Object.assign((..._arguments: unknown[]) => undefined, { raw: (..._arguments: unknown[]) => undefined });
 
 function noop() {}
 const logger = { log: noop, warn: noop };
@@ -1043,9 +1046,18 @@ it("keeps active CSS candidates isolated from unsaved diagnostics and replaces t
   await writeFile(entryPath, source('@primary "blue";'));
   await service.contextManager.contexts[0].reloadConfig();
   expect(await complete()).toEqual(["blue"]);
-  await writeFile(entryPath, source('@primary "missing";'));
-  await service.contextManager.contexts[0].reloadConfig();
-  expect(await complete()).toEqual(["blue"]);
+  // An invalid saved entry is reported once and the last valid candidates stay active.
+  const reportError = spyOn(consola, "error").mockImplementation(ignoreLog);
+  try {
+    await writeFile(entryPath, source('@primary "missing";'));
+    await service.contextManager.contexts[0].reloadConfig();
+    expect(await complete()).toEqual(["blue"]);
+    expect(reportError.mock.calls.length).toEqual(1);
+    expect(reportError.mock.calls[0]?.[0]).toEqual("[@teacss/config] Error resolving config from the CSS entry:");
+    expect(String(reportError.mock.calls[0]?.[1])).toContain("@primary: missing must be a built-in physical palette");
+  } finally {
+    reportError.mockRestore();
+  }
   await writeFile(entryPath, source(""));
   await service.contextManager.contexts[0].reloadConfig();
   expect(await complete()).toEqual([]);
