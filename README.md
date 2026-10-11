@@ -25,7 +25,7 @@ Create a CSS entry:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{ts,tsx,html}";
+@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @teacss;
 ```
 
@@ -39,12 +39,16 @@ import { pluginTeacss } from "@teacss/vite";
 export default defineConfig({ plugins: [pluginTeacss()] });
 
 // src/main.ts
+// @teacss-include
 import "virtual:teacss.css";
 ```
 
 Use the equivalent install command for pnpm, Yarn, or Bun. For other build
 systems, see [Setup](skills/teacss/references/setup.md) and
 [Build integrations](skills/teacss/references/integrations.md).
+
+In Vite, mark each plain `.js` or `.ts` module containing utility strings with
+`// @teacss-include`; source globs do not override the pipeline filter.
 
 ## Syntax
 

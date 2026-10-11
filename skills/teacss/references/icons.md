@@ -74,6 +74,10 @@ If complete candidates live outside scanned sources, include that source or
 declare `@safelist "icon:lucide-check icon:lucide-x";` in the entry.
 See [scanning](syntax.md) for source and safelist rules.
 
+In Vite, plain `.js` and `.ts` modules containing these maps also need
+`// @teacss-include`; `@source` does not change the pipeline filter.
+See [Vite setup](setup.md#vite).
+
 `cn` from `@teacss/classes` replaces an earlier icon with a later icon under the
 same ordered conditions and importance:
 

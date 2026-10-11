@@ -25,15 +25,24 @@ Create `index.css` at the project root:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{ts,tsx,html}";
+@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @teacss;
 ```
 
 Import generated CSS once from the application entry; use complete static classes:
 
 ```ts
+// @teacss-include
 import "virtual:teacss.css";
 ```
+
+Vite's default pipeline scans JSX, TSX, HTML and framework templates, but not
+plain `.js` or `.ts` modules. In a vanilla Vite app, put `// @teacss-include` in
+each JavaScript or TypeScript module containing utility strings, such as
+`src/main.js` or `src/main.ts`. The marker opts that module into extraction.
+`@source` controls filesystem discovery for consumers such as CLI and editor
+tools; it does not change Vite's pipeline filter. Keep complete class tokens
+in the source, including markup strings assigned to `innerHTML`.
 
 ```html
 <button class="p:4 bg-color:primary-800 text-color:primary-000 bg-color:primary-850@hover">
@@ -50,7 +59,7 @@ Select presets, sources and theme values in the entry:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{ts,tsx,html}";
+@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @source "!./src/**/*.test.tsx";
 @primary "gray,blue";
 @neutral "sage,slate";
@@ -64,7 +73,7 @@ Select presets, sources and theme values in the entry:
   resolve from their CSS file. Empty items, escaped commas, missing semicolons,
   nesting and `@preset` are errors; comma paths need a wrapper.
 - `@source` globs are relative to the CSS entry. If the entry is
-  `src/index.css`, use `@source "./**/*.{ts,tsx,html}"`, not `./src/**/*`.
+  `src/index.css`, use `@source "./**/*.{js,jsx,ts,tsx,html}"`, not `./src/**/*`.
 - Include source extensions; leading `!` excludes files.
 - `@safelist "<tokens>"` covers unscanned/dynamic classes. Whitespace-separated
   lists accept groups and accumulate.

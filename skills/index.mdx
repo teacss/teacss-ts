@@ -26,15 +26,20 @@ Create `index.css` at the project root:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{ts,tsx,html}";
+@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @teacss;
 ```
 
 Import the generated stylesheet once from the application entry:
 
 ```ts
+// @teacss-include
 import "virtual:teacss.css";
 ```
+
+Vite excludes plain JavaScript and TypeScript modules from its default extraction
+filter. Add `// @teacss-include` to each `.js` or `.ts` module containing utility
+strings; `@source` alone does not opt those modules into Vite extraction.
 
 The CSS entry selects presets, source files, and custom theme values. See
 [setup](teacss/references/setup.md) for configuration and
