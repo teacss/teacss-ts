@@ -65,8 +65,8 @@ for (const [port, label] of [
   engines(polish.engines);
   for (const row of polish.engines) {
     assert.equal(row.status, "passed");
-    const counts = Object.fromEntries(["inset", "code-reading-focus", "report-keyboard", "annotation", "token", "declarations-focus", "forced-colors", "icon-controls"].map((kind) => [kind, row.dense.filter((check) => check.kind === kind).length]));
-    assert.deepEqual(counts, { inset: 12, "code-reading-focus": 6, "report-keyboard": 2, annotation: 8, token: 4, "declarations-focus": 4, "forced-colors": 1, "icon-controls": 4 });
+    const counts = Object.fromEntries(["token-details-navigation", "inset", "code-reading-focus", "report-keyboard", "annotation", "token", "declarations-focus", "forced-colors", "icon-controls"].map((kind) => [kind, row.dense.filter((check) => check.kind === kind).length]));
+    assert.deepEqual(counts, { "token-details-navigation": 6, inset: 12, "code-reading-focus": 6, "report-keyboard": 2, annotation: 8, token: 4, "declarations-focus": 4, "forced-colors": 1, "icon-controls": 4 });
   }
   records[`polish-${port}`] = polish;
   for (const name of ["contextual", "sections"]) {

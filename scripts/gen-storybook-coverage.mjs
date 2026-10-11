@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { defaultLearningArgs, learningCode, learningCss, withLearningResources } from "@teacss/storybooks/learning";
+import { renderStoryNode } from "@teacss/storybooks/testing";
 import { storyNameFromExport, toId } from "storybook/internal/csf";
 import { loadedStoryContext } from "./story-loaders.mjs";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
@@ -9,6 +10,7 @@ import { storybookSourceHash } from "./storybook-evidence.mjs";
 const baseline = JSON.parse(readFileSync(".storybook/navigation-baseline.json", "utf8"));
 const accepted = existsSync(".storybook/acceptance.json") ? JSON.parse(readFileSync(".storybook/acceptance.json", "utf8")) : undefined;
 const verifiedIds = new Set(accepted?.sourceHash === storybookSourceHash() && accepted?.passed ? accepted.pages : []);
+const iconManifest = JSON.parse(readFileSync("stories/icons/rules.generated/manifest.generated.json", "utf8"));
 const rows = [];
 for (const file of [...new Bun.Glob("stories/**/*.stories.tsx").scanSync(".")].sort()) {
   const module = await import(pathToFileURL(resolve(file)).href);
@@ -26,10 +28,22 @@ for (const file of [...new Bun.Glob("stories/**/*.stories.tsx").scanSync(".")].s
     const scenes = Object.entries(resolved?.scenes ?? {}).map(([key, scene]) => {
       const args = defaultLearningArgs(resolved, key);
       const code = learningCode(resolved, args);
-      // Icons load their selected rule asynchronously, with their own status UI.
-      const css = learningCss(resolved, args);
+      let css = learningCss(resolved, args);
+      if (id.startsWith("icons-")) {
+        const collection = meta.title.split("/")[1];
+        const entry = iconManifest.collections[collection].entries[args.icon];
+        const chunk = JSON.parse(readFileSync(resolve("stories/icons/rules.generated", iconManifest.chunks[entry.chunk].path), "utf8"));
+        css = chunk[entry.token];
+        if (!css) throw new Error(`Missing icon rule: ${id}/${args.icon}`);
+      }
       if (!id.startsWith("icons-") && (!code || css.includes("Rule unavailable"))) throw new Error(`Missing consumer code or rule: ${id}/${key}`);
-      return { key, defaults: args, parameters: Object.fromEntries(Object.entries(scene.parameters ?? {}).map(([key, descriptor]) => [key, { label: descriptor.label, options: descriptor.options }])), label: scene.label };
+      return {
+        key,
+        defaults: args,
+        expected: { code, css, ...(id.startsWith("icons-") ? {} : { preview: renderStoryNode(scene.render(args, resolved)) }), tokens: [...scene.tokens(args)] },
+        parameters: Object.fromEntries(Object.entries(scene.parameters ?? {}).map(([key, descriptor]) => [key, { label: descriptor.label, options: descriptor.options }])),
+        label: scene.label,
+      };
     });
     rows.push({
       id,

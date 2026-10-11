@@ -212,8 +212,44 @@ The full browser check visits all 544 leaves and their declared scenes, plus ten
 shared interaction checks, in Chromium, Firefox, and WebKit. Polish includes
 Inset geometry in both modes at 1280, 390, and 320px, exact chrome sizes,
 keyboard report-table scrolling, token tooltips, annotation contrast, and outline
-focus. The shared checks cover the 759/760px inspector boundary and code teaser.
+focus. Enter, Space, and pointer activation on long token lists must focus and
+reveal details; Close returns to the trigger or filtered-list search field.
+The shared checks cover the 759/760px inspector boundary and code teaser.
 Reports go to `.cache/browser-checks/` with source hashes and timestamps.
+Multi-scene examples require one visible, enabled Scenario selector. Each scene
+must match its normalized defaults, usage code, preview CSS, and ordered tokens
+before the browser records it. The rendered sample's elements, attributes, and
+text must match the HTML derived from that scene's renderer; matching metadata
+alone cannot verify a scene. Browser parsing normalizes serialization, and the
+comparison excludes shared labels, injected CSS, and the baseline example.
+Adjacent text nodes are merged without changing their text. Only the text of
+`output[data-learning-observation]` is projected out because its server placeholder
+becomes a browser measurement; its element and attributes still must match.
+The root-language scene also creates its iframe in a browser effect. For that
+scene only, the check compares the iframe's root language and body with the
+existing consumer HTML, checks its title, sandbox, and demonstrated CSS, and
+omits the private `data-learning-language-target` attribute. Only after these
+checks pass is the iframe removed from the outer server-rendered comparison.
+The measured text in `output[data-learning-language-status]` is projected out;
+its element and attributes still must match. The contextual browser checks
+remain required to validate these measurements.
+The default-scene sweep uses `no-preference` motion media; the shared deep checks
+explicitly use reduced motion, and contextual checks cover both modes. For only
+`standard-animations--animation-duration` / `auto-time`, an unsupported
+`CSS.supports("animation-duration", "auto")` result changes the expected motion
+status to the existing unsupported message. The actual status text, its element
+and attributes, and the full rendered sample still must match.
+Icon pages must apply the selected default icon class and load exactly its rule
+from the generated icon resources; the displayed CSS must match that rule. Guide pages record no scenes.
+
+Source hashes cover the owned source regions, runtime assets, workspace manifests,
+root build configuration, and verification scripts. Acceptance and coverage outputs,
+compiled files, caches, tests, and documentation are excluded. Regenerate coverage
+after source changes; previous acceptance cannot mark changed source as verified.
+The scene verifier's regression tests use Playwright Chromium and reject missing
+selectors, ineffective changes, stale outputs or sample content, empty previews,
+and incorrect icon rules or classes.
+
 A missing engine, page, scene, or passing interaction prevents acceptance.
 `--deep-only` and `--engines` runs are useful for diagnosis but do not replace the
 full acceptance run. Preserve failed reports before rerunning affected checks.

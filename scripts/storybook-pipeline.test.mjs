@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import config from "../vite.config.ts";
 
 const context = config.plugins
@@ -27,6 +27,24 @@ describe("Storybook Vite source pipeline", () => {
     expect(css).toContain(".animation\\:bounce-alt{");
     expect(css).toContain(".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
     expect(css).toContain(".word-spacing\\:8x{word-spacing:var(--word-spacing-8x);}");
+  });
+
+  it("emits finite-candidate theme dependencies from preview imports", async () => {
+    await context.ready;
+    const previewPath = resolve(".storybook/preview.tsx");
+    const imports = new Bun.Transpiler({ loader: "tsx" }).scanImports(readFileSync(previewPath, "utf8"));
+    for (const { path } of imports) {
+      if (!path.startsWith(".") || path.endsWith(".css")) continue;
+      const sourcePath = resolve(dirname(previewPath), `${path}.ts`);
+      if (!sourcePath.includes("/stories/")) continue;
+      const source = readFileSync(sourcePath, "utf8");
+      expect(context.filter(source, sourcePath)).toEqual(true);
+      await context.extract(source, sourcePath);
+    }
+    const { css } = await context.generator.generate(context.tokens, { minify: true });
+    expect(css.match(/--spacing-9x:[^;]+/)?.[0]).toEqual("--spacing-9x:calc(var(--spacing) * 16)");
+    expect(css).toContain("--spacing:0.25rem");
+    expect(css).toContain("inset:calc(var(--spacing-9x) * -1)");
   });
 
   it("preserves the CSS entry's teaching and test exclusions", async () => {

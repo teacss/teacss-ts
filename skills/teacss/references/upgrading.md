@@ -17,6 +17,54 @@ The seven role defaults remain unchanged. Other six role lists keep their behavi
 `office-<step>`. Alias targets need all 12 scale steps; aliases cannot target aliases.
 No compatibility aliases are retained.
 
+Official state looks describe appearance. Add the condition that activates each look.
+Removed names have no compatibility aliases:
+
+| Removed | Replacement |
+| --- | --- |
+| `control-disabled` | `look-dimmed@disabled pointer-events:none@disabled look-dimmed@aria-disabled` |
+| `field-disabled` | `look-dimmed@disabled cursor:not-allowed@disabled look-dimmed@aria-disabled cursor:not-allowed@aria-disabled` |
+| `press-scale` | `transition-property:[scale] transition-duration:150 transition-timing:ease-out transition:none@motion-reduce look-pressed@active` |
+| `focus-ring`, `focus-ring--flat`, `focus-ring--inset` | `look-ring@focus-visible`, `look-ring-flat@focus-visible`, `look-ring-inset@focus-visible` |
+| `focus-shadow`, `focus-shadow-flat`, `focus-shadow-within` | `look-ring-shadow@focus-visible`, `look-ring-shadow-flat@focus-visible`, `look-ring-shadow@focus-within` |
+| `focus-proxy` | `look-ring@[&:has(>:is(input,textarea,select):focus-visible)]`; already built into `dropzone`, `swap`, and `toggle` |
+| `btn--compact`, `input--compact`, `input-shell--compact`, `select--compact`, `tab--compact`, `pagination-link--compact` | `compact` on the control or a container (24px) |
+| `toast--top`, `toast--middle`, `toast--bottom` | Bottom is the default. Top: `i-t:[max(1rem,env(safe-area-inset-top))] i-b:auto`. Middle: `i-t:0 i-b:0 juc:center`. |
+| `carousel-control--top`, `carousel-control--bottom` | `i-x:0 m-x:auto i-t:-12`, `i-x:0 m-x:auto i-b:-12` |
+
+Add these triggers to component classes that no longer include them:
+
+| Component | Explicit state |
+| --- | --- |
+| `toast-motion` | `toast--shown@<open-condition>` and `look-faded-down@<open-condition>@starting`; replace `<open-condition>` with the application's condition |
+| `tooltip-content--motion` | Native `[open]` remains built in; frameworks use `look-shown@data-open` |
+| `collapse` with `data-open` | `collapse--open@data-open`, `collapse-content--open@in-data-open`, `collapse-icon--open@in-data-open` |
+| `checkbox-indicator`, `checkbox-indicator-mixed` | `opacity:100@peer-checked d:none@peer-indeterminate`, `opacity:100@peer-indeterminate` |
+| `menu-indicator`, `choice-marker` | `opacity:100@in-aria-[checked=true]`, `opacity:100@in-aria-[current=true]` |
+| `breadcrumb-link` | `breadcrumb-link--current@aria-[current=page] decoration-line:underline@hover` |
+| `dock-item` | `dock-item--current@aria-[current=page]` |
+| `avatar`, `avatar-image`, `avatar-fallback` | Native `hidden` replaces `data-avatar-hidden` |
+| `otp-slot`, `dropzone` | `z-index:1@data-active`, `dropzone--active@data-dragover` |
+
+`modal` and `sheet` hide only closed native dialogs. Framework `div` overlays
+need their own visibility state. Native and ARIA checked states for `checkbox`,
+`radio`, and `toggle` remain unchanged; frameworks can use `radio--checked@data-checked`.
+
+Dense table cells use 4px block padding and a 32px minimum row height plus the
+1px row border. `table compact` makes nested controls 24px. `field-group--inline`
+uses `display:contents` on `field`, so backgrounds and borders on `field` no longer render.
+Use `table-sort--ascending@aria-[sort=ascending]` or
+`table-sort--descending@aria-[sort=descending]` with `table-sort` for sort indicators.
+
+Floating panels now include elevation: `modal` and `sheet` use `surface-overlay`,
+`dropdown-panel` and `popover-content` use `surface-popup`, and `tooltip-content`
+uses `shadow:4x`. Dark outer shadows use `--shadow-ambient`; `shadow-color:` still
+wins. Refresh generated CSS snapshots for these changes.
+
+Menu actions, listbox options, and custom select options now have 4px radii.
+`radio` and `status` use `rd:50%`. Use `rd:Nx` in markup and reserve
+`rd:$radius-Nx` for CSS templates; use `rd:50%` for circles.
+
 ## From 0.7.1
 
 Text on `800`/`850`: `<role>-000`. Darker light 900 (yellow orange amber blue
@@ -46,7 +94,6 @@ Layout follows the [density rules](standard.md#density):
 | tab-content 6px | 8px |
 | Official `table` header 14px, cell inline padding 16px | header 12px (`text-caption`), padding 12px |
 | `table-caption` 14/24, 16px above | 12/20, 12px above |
-| `btn--compact`, `input--compact`, `input-shell--compact`, `select--compact`, `tab--compact`, `pagination-link--compact` | `compact` on the control or a container (24px) |
 | sans/mono without Chinese fallbacks | PingFang SC … Noto Sans CJK SC after IBM Plex |
 
 ## From 0.7.0
