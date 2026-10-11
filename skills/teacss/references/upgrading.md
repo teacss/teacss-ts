@@ -1,8 +1,15 @@
-# Upgrade to 0.8.0
+# Upgrade to 0.8.x
 
 Confirm publication; see [setup](setup.md).
 
-## From 0.7.2 (0.8.0, not yet published)
+## From 0.8.0
+
+Start new entries with `@presets "standard,icons,official";`. Existing explicit
+preset lists keep their meaning; add `icons` when using icon utilities.
+See [Icons](icons.md) for bundled collections, rendering modes and scanning.
+Check the registry before pinning a newer patch version.
+
+## From 0.7.2
 
 Color aliases and focus binding:
 
@@ -131,7 +138,8 @@ Keep gray/sage: `@primary "gray"; @neutral "sage";` plus
 ## Earlier versions
 
 - `@preset` → `@presets`; `theme.rolePalettes` → CSS role lists;
-  `data-css-mode` → `data-css-appearance` on html. `$scaling:0.5@sm` scales spacing.
+  `data-css-mode` → `data-css-appearance` on html. Replace `$scaling` using the
+  root spacing migration in [From 0.7.1](#from-071).
 - Recipe definition `className` → `defaults`; callers/compounds keep `className`.
   `createMerger`/`createReciper` → `cn`/`recipe`; remove merger options and preset
   `/merge` imports. Merge original fragments once.
@@ -169,7 +177,13 @@ open-closed DOM. `--check` checks config.
 
 Requires 0.6.7+. Check [catalogue](presets.md#background-patterns) support.
 
-Keep Aster's 16 variants/default graph-paper/invalid fallback/slots/attributes/hidden/
+### Existing Aster components
+
+Apply this section only when migrating an existing Aster BackgroundPattern
+component with this variant contract; other applications choose their own
+variants and presentation.
+
+Keep its 16 variants/default graph-paper/invalid fallback/slots/attributes/hidden/
 caller overrides/independent recipes. Eleven reuse matching bg-pattern names.
 Final alpha inks: C(x) = `color-mix(in oklab,var(--color-neutral-700) x%,transparent)`;
 P/N = `--bg-pattern-primary-color` / `--bg-pattern-neutral-color`.
@@ -190,7 +204,7 @@ Twelfth: letter-grid uses graph-paper/24px/local --background-pattern-line:
 <div class="bg-pattern-graph-paper bg-size:[24px_24px,24px_24px] $bg-pattern-primary-color:[color-mix(in_oklab,var(--background-pattern-line,var(--color-neutral-700))_40%,transparent)]">Content</div>
 ```
 
-User-approved: checkerboard-grid/graph-paper/letter-grid lines move to
+The Aster migration moves checkerboard-grid/graph-paper/letter-grid lines to
 50%–calc(50% + 1px), including 24px letter tiles. Other 13 variants keep geometry.
 Retain surface/text/layout; verify rendering/overrides; no duplicate fallback.
 Four stay local: honeycomb/concentric-squares (mask/pseudo-elements), fading-hatch

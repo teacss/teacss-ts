@@ -25,7 +25,7 @@ Create a CSS entry:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{ts,tsx,html}";
+@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @teacss;
 ```
 
@@ -39,12 +39,16 @@ import { pluginTeacss } from "@teacss/vite";
 export default defineConfig({ plugins: [pluginTeacss()] });
 
 // src/main.ts
+// @teacss-include
 import "virtual:teacss.css";
 ```
 
 Use the equivalent install command for pnpm, Yarn, or Bun. For other build
 systems, see [Setup](skills/teacss/references/setup.md) and
 [Build integrations](skills/teacss/references/integrations.md).
+
+In Vite, mark each plain `.js` or `.ts` module containing utility strings with
+`// @teacss-include`; source globs do not override the pipeline filter.
 
 ## Syntax
 
@@ -140,7 +144,7 @@ come only from `@teacss/classes`.
   and behavior.
 - [Upgrade from 0.5.2 to 0.6.9](docs/guides/upgrading-to-0-6.md): dependencies, Classes, configuration, colors, and verification.
 - [Upgrade from 0.6.9 to 0.7.2](docs/guides/upgrading-to-0-7.md): alignment shorthands, `logo` icons, the Yiplex `lime`, the data-dense color and layout profiles, and the removal of `--scaling`.
-- [Upgrade from 0.7.2 to 0.8.0](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color (not yet published).
+- [Upgrade from 0.7.2 to 0.8.0](docs/guides/upgrading-to-0-8.md): state looks, density context, dense tables, radius rules, `@custom` color aliases and the site-bound focus color.
 - [Guides](docs/guides/index.md): repository and release workflows.
 - [Design knowledge](docs/knowledge/index.md): reusable findings for future design.
 - Package READMEs: package-specific APIs, exports, and examples.

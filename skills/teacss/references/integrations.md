@@ -139,7 +139,7 @@ import { build } from "teacss/cli";
 Run locally with `npx teacss`, `pnpm exec teacss`, `yarn teacss` or `bun run teacss`:
 
 ```sh
-npx teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+npx teacss "src/**/*.{js,jsx,ts,tsx,html}" -o tea.css --watch
 ```
 
 Import, link, or otherwise include the generated `tea.css` in the application.

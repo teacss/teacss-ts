@@ -26,15 +26,20 @@ Create `index.css` at the project root:
 
 ```css
 @presets "standard,icons,official";
-@source "./src/**/*.{ts,tsx,html}";
+@source "./src/**/*.{js,jsx,ts,tsx,html}";
 @teacss;
 ```
 
 Import the generated stylesheet once from the application entry:
 
 ```ts
+// @teacss-include
 import "virtual:teacss.css";
 ```
+
+Vite excludes plain JavaScript and TypeScript modules from its default extraction
+filter. Add `// @teacss-include` to each `.js` or `.ts` module containing utility
+strings; `@source` alone does not opt those modules into Vite extraction.
 
 The CSS entry selects presets, source files, and custom theme values. See
 [setup](teacss/references/setup.md) for configuration and
@@ -71,7 +76,8 @@ across light/dark modes. Official supplies structure and adds no color aliases.
 Declare palette choices centrally, for example `@primary "gray,blue";`, then
 switch `data-css-primary` on html. Set `data-css-appearance` there for the global color scheme.
 Lists enable choices without changing defaults;
-focused follows neutral unless explicitly selected. Components keep their classes
+focused follows neutral by default; bind it once with `@custom focused "primary";`
+to follow primary. Components keep their classes
 and need no new color tokens. Read [palette usage](teacss/references/standard.md#choosing-a-step)
 and [theme configuration](teacss/references/setup.md#global-role-palettes-and-color-scheme).
 
@@ -100,5 +106,6 @@ for recipe choices, named elements, and extension.
 ## Documentation
 
 - [TeaCSS skill](teacss/SKILL.md): core rules and guidance by task.
-- [Upgrade to 0.6.2](teacss/references/upgrading.md): migrate an existing application.
+- [Icons](teacss/references/icons.md): collections, modes, scanning, and accessible glyphs.
+- [Upgrade to 0.8.x](teacss/references/upgrading.md): migrate an existing application.
 - [Reference map](llms.md): all bundled documentation.
