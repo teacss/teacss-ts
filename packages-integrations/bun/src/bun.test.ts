@@ -1279,3 +1279,29 @@ describe("@teacss/bun watchTeacssBuild", () => {
     }
   }, 25_000);
 });
+
+it("builds and watches external absolute sources outside the CSS entry root", async () => {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const local = mkdtempSync(join(base, "absolute-source-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-bun-external-"));
+  const entry = join(local, "index.css");
+  const content = join(external, "content.html");
+  writeFileSync(join(local, "entry.ts"), 'import "virtual:teacss.css";');
+  writeFileSync(content, '<div class="p:4"></div>');
+  writeFileSync(entry, `@presets "standard"; @source "${external}/*.html"; @teacss;`);
+  let session: Awaited<ReturnType<typeof watchTeacssBuild>> | undefined;
+  try {
+    session = await watchTeacssBuild({ entrypoints: [join(local, "entry.ts")], root: local, outdir: join(local, "dist") }, { configOrPath: entry, debounce: 10 });
+    expect(await cssFrom(requireBuildResult(session))).toContain(".p\\:4");
+    const active = session;
+    await rewriteUntilObserved(content, '<div class="m:2"></div>', async () => (await cssFrom(requireBuildResult(active))).includes(".m\\:2"), "external absolute source rebuild");
+    const css = await cssFrom(requireBuildResult(session));
+    expect(css).toContain(".m\\:2");
+    expect(css).not.toContain(".p\\:4");
+  } finally {
+    await session?.dispose();
+    rmSync(local, { recursive: true, force: true });
+    rmSync(external, { recursive: true, force: true });
+  }
+}, 5000);

@@ -27,8 +27,7 @@
     "@teacss/directives": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "lightningcss": "catalog:",
-    "magic-string": "catalog:",
-    "tinyglobby": "catalog:"
+    "magic-string": "catalog:"
   },
   "devDependencies": {
     "@rsbuild/core": "^2.2.3",

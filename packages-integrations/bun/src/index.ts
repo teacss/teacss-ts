@@ -3,12 +3,12 @@ import { existsSync, type Stats, statSync, watch as watchFileSystem } from "node
 import { readFile, stat } from "node:fs/promises";
 import { dirname, isAbsolute, resolve } from "node:path";
 import process from "node:process";
+import { scanSourceFiles } from "@teacss/config/internal/source-scan";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformerPipeline, createContext, defaultFilesystemGlobs } from "@teacss/runtime";
 import { DEFAULT_SOURCE_IGNORE, generateSources, readSourceFile } from "@teacss/runtime/source-generation";
 import type { BuildConfig, BuildOutput, BunPlugin } from "bun";
-import { glob } from "tinyglobby";
 import { buildConfigForWatch, sourceWatchTarget, TransactionalWatchers } from "./watch-runtime";
 
 /** Ids that resolve to the generated TeaCSS utility stylesheet. */
@@ -87,7 +87,7 @@ export function pluginTeacss(configOrPath?: UserConfig<object> | string, default
         trackLoad(async () => {
           const config = await ctx.getConfig();
           const { globs, ignore } = sourceScan(config.content?.filesystem);
-          const files = await glob(globs, { cwd: scanRoot(), absolute: true, ignore });
+          const files = await scanSourceFiles(globs, { cwd: scanRoot(), ignore, expandDirectories: true });
           const sources = files.map(readSourceFile);
           const { css } = await generateSources(ctx.generator, files, sources, { minify: false });
           return { contents: css, loader: "css" as const };
@@ -182,7 +182,7 @@ export async function watchTeacssBuild(buildConfig: BuildConfig, options: WatchT
 
   async function sourceFiles(): Promise<string[]> {
     const { globs, ignore } = sourceScan(ctx.generator.config.content?.filesystem);
-    return await glob(globs, { cwd: scanRoot(), absolute: true, ignore });
+    return await scanSourceFiles(globs, { cwd: scanRoot(), ignore, expandDirectories: true });
   }
 
   function configForBuild(config: UserConfig<object>): UserConfig<object> {

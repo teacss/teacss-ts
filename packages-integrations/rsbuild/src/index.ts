@@ -3,7 +3,7 @@
 // vendor prefixing). The core engine has no PostCSS dependency, so nothing here
 // touches PostCSS.
 //
-// Engine / lightningcss / tinyglobby are imported *dynamically* inside the async
+// Engine / lightningcss / source scanning are imported *dynamically* inside the async
 // functions: rsbuild loads its config via jiti (CJS), which can't resolve these
 // workspace ESM packages at config-load — but the functions run under the real
 // runtime, where they resolve. Type-only imports below are erased, so they never
@@ -91,8 +91,8 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
 
 /** Read every matched file; tolerate a file deleted between globbing and reading. */
 async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: Promise<string>[] }> {
-  const { glob } = await import("tinyglobby");
-  const files = await glob(globs, { cwd, absolute: true, ignore });
+  const { scanSourceFiles } = await import("@teacss/config/internal/source-scan");
+  const files = await scanSourceFiles(globs, { cwd, expandDirectories: true, ignore });
   const sources = files.map(readSourceFile);
   return { files, sources };
 }
@@ -124,8 +124,8 @@ async function generateWithGenerator(options: TeacssGenerateOptions, generator: 
 /** Build a `readSources` that scans `@source` include/exclude globs relative to the entry dir. */
 export function makeReadSources(base: string, ignore: string[] = []) {
   return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources: string[] }> => {
-    const { glob } = await import("tinyglobby");
-    const files = await glob(includes, { cwd: base, absolute: true, ignore: [...excludes, ...ignore] });
+    const { scanSourceFiles } = await import("@teacss/config/internal/source-scan");
+    const files = await scanSourceFiles(includes, { cwd: base, expandDirectories: true, ignore: [...excludes, ...ignore] });
     const sources = await Promise.all(files.map(readSourceFile));
     return { files, sources };
   };

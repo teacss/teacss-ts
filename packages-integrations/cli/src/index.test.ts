@@ -158,3 +158,22 @@ it("reports the first source read error in scan order", async () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it("builds external absolute entry patterns with identical generated CSS across overlapping patterns", async () => {
+  const external = mkdtempSync(join(tmpdir(), "teacss-cli-external-"));
+  const output = join(external, "tea.css");
+  const source = join(external, "a.html");
+  writeFileSync(source, '<div class="p:4 m:2"></div>');
+  writeFileSync(join(external, "b.html"), '<div class="d:flex"></div>');
+  try {
+    const options = { cwd: import.meta.dir, outFile: output, preset: "standard" as const, preflights: false };
+    await build({ ...options, patterns: [`${external}/*.html`] });
+    const first = readFileSync(output, "utf8");
+    expect(first).toContain("padding:calc(var(--spacing) * 4)");
+    expect(first).toContain("display:flex");
+    await build({ ...options, patterns: [join(external, "b.html"), source, `${external}/*.html`] });
+    expect(readFileSync(output, "utf8")).toEqual(first);
+  } finally {
+    rmSync(external, { recursive: true, force: true });
+  }
+});

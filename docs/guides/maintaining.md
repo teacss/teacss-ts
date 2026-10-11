@@ -130,10 +130,23 @@ Useful focused checks:
 suites, and committed `.only` calls. Keep rule tests explicit and assert real
 CSS or matching output.
 
-For config tests that load workspace presets and scan absolute `@source` globs,
-create fixtures in an ignored `.tmp` directory below the config resolution base.
-An OS temporary directory outside that base can make glob traversal start at the
-filesystem root. Remove each fixture in `finally`.
+For absolute `@source` regressions, use an OS temporary directory outside the
+config resolution base and instrument native directory reads and returned entry
+counts. Canonical ordinary ancestors must avoid native listing. Necessary
+one-level name queries may list a parent or filesystem root to preserve link
+names, exact file identity or sibling order. Assert that unplanned entries never
+reach crawler metadata or directory descent. Simulate input-preserving native
+canonical results, metadata errors and non-ASCII names to verify filtered native
+fallback without losing source files. Exact files must survive incidental `stat`
+errors. Reads inside positive prefixes and explicitly followed source symlink
+targets remain allowed. Use controlled callbacks to verify that excluded links
+cannot authorize reads on concurrent branches. Cover escaped coordinates,
+case-sensitive matching on case-insensitive volumes, leading aliases, cycles,
+overlapping parent/child CSS order and native sibling order. Compare output and
+dependencies as well as filesystem calls. Keep the config base inside the
+workspace when resolving workspace presets. Remove each fixture in `finally`.
+Pure Windows path-planner checks and simulated canonical APIs do not establish
+native Windows, Linux casefold or SMB traversal compatibility.
 
 For shortcut layout regressions, run
 `bun packages-presets/preset-official/tests/browser.ts` and open its printed
