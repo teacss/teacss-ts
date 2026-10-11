@@ -74,6 +74,11 @@ Select presets, sources and theme values in the entry:
   nesting and `@preset` are errors; comma paths need a wrapper.
 - `@source` globs are relative to the CSS entry. If the entry is
   `src/index.css`, use `@source "./**/*.{js,jsx,ts,tsx,html}"`, not `./src/**/*`.
+  Absolute sources may point outside the project without scanning unrelated
+  directory trees. Necessary one-level ancestor queries preserve native names
+  and file order; these queries can include the filesystem root. Symlinks inside
+  sources retain their followed targets. An excluded symlink does not widen scans
+  of other sources.
 - Include source extensions; leading `!` excludes files.
 - `@safelist "<tokens>"` covers unscanned/dynamic classes. Whitespace-separated
   lists accept groups and accumulate.

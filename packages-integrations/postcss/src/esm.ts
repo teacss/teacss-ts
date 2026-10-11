@@ -5,13 +5,14 @@ import { readFile, stat } from "node:fs/promises";
 import { dirname, extname, join, normalize, relative, resolve } from "node:path";
 import process from "node:process";
 import { createRecoveryConfigLoader, entryDiscoveryFiles, getConfigSourcesFromError, ROLE_DIRECTIVES } from "@teacss/config";
+import { scanSourceFiles } from "@teacss/config/internal/source-scan";
 import type { GenerateResult, TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import type { AtRule, Result, Root } from "postcss";
 import postcss from "postcss";
-import { glob, isDynamicPattern } from "tinyglobby";
+import { isDynamicPattern } from "tinyglobby";
 import { parseApply } from "./apply";
 import { parseScreen } from "./screen";
 import { parseTheme } from "./theme";
@@ -361,9 +362,8 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     const ignore = [...(needCheckNodeModules ? [] : ["**/node_modules/**"]), ...(configuredGlobs === undefined ? DEFAULT_GENERATED_IGNORE : [])];
     const plainContent = [...inlineOptionContent, ...(generator.config.content?.inline ?? [])];
 
-    const entries = await glob(globs, {
+    const entries = await scanSourceFiles(globs, {
       cwd: scanCwd,
-      absolute: true,
       ignore,
       expandDirectories: false,
     });

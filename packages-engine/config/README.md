@@ -53,8 +53,28 @@ Lower-level APIs:
 | `scanTopLevelAtRules`                 | Finds top-level TeaCSS directives safely.                    |
 | `scanCustomBlocks` / `diagnoseCustom` | Parses and diagnoses `@custom` blocks.                       |
 
-This package does not scan application modules, generate CSS, or manage a build
-tool's lifecycle.
+The internal `@teacss/config/internal/source-scan` export provides
+`scanSourceFiles(patterns, { cwd, ignore, expandDirectories })` for TeaCSS
+integrations. It returns unique absolute lexical filenames through one tinyglobby
+traversal. The filesystem adapter avoids listing ordinary ancestors when bounded
+metadata queries establish one directory's native spelling. It compares native
+canonical results for the original and alternate ASCII case. Uncertain identity,
+metadata errors, symlinks, exact file leaves and multiple planned siblings require
+a cached, one-level parent-name query. These queries retain native entry names,
+types and order, but filter out unplanned children before the crawler processes
+them. A necessary query may read the filesystem root; it does not enter unrelated
+directory trees. Input-preserving canonical APIs and non-ASCII names can require
+more parent queries. Exact files do not depend on a planning `stat` succeeding.
+A followed source symlink admits its target only along that traversal's callbacks.
+Excluded links cannot authorize reads on other branches. Exclusions retain their
+original matching coordinates. Parent files precede descendant files; independent
+subtree completion remains asynchronous. Callers own default patterns, file reads,
+extraction and dependency registration.
+The direct picomatch dependency parses static prefixes, including escapes, braces
+and extglobs; tinyglobby owns all matching and crawler behavior.
+
+This package does not extract application utilities, generate CSS, or manage a
+build tool's lifecycle.
 
 When an entry changes, resolve it again and replace the generator configuration
 with the complete new result:

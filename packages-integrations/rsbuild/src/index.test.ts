@@ -1017,3 +1017,25 @@ describe("@teacss/rsbuild resolveMinify", () => {
     expect(resolveMinify({ css: "always" }, false)).toBe(true);
   });
 });
+
+it("both filesystem readers generate external absolute sources and preserve directory expansion", async () => {
+  const external = await mkdtemp(join(tmpdir(), "teacss-rsbuild-external-"));
+  try {
+    await mkdir(join(external, "content"));
+    const source = join(external, "content", "page.html");
+    const tokens = join(external, "tokens.css");
+    await writeFile(source, '<div class="p:4"></div>');
+    await writeFile(tokens, '@safelist "m:2";');
+    const result = await generate({ cwd: import.meta.dir, config: { presets: [presetStandard()], content: { filesystem: [join(external, "content")] } } });
+    expect(result.files).toEqual([source]);
+    expect(result.css).toContain("padding:calc(var(--spacing) * 4)");
+    const { makeReadSources } = await import("./index");
+    const generated = await generateEntryCss(`@presets "standard"; @source "${external}/content"; @source "${tokens}"; @teacss;`, { base: import.meta.dir, readSources: makeReadSources(import.meta.dir) });
+    expect(generated.files).toContain(source);
+    expect(generated.files).toContain(tokens);
+    expect(generated.css).toContain("padding:calc(var(--spacing) * 4)");
+    expect(generated.css).toContain("margin:calc(var(--spacing) * 2)");
+  } finally {
+    await rm(external, { recursive: true, force: true });
+  }
+});

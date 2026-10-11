@@ -327,3 +327,26 @@ it("keeps repeated single-mode output byte-stable", () => {
   expect(second.status).toEqual(0);
   expect(secondCss).toEqual(firstCss);
 });
+
+it("the built CLI accepts external absolute entry patterns", () => {
+  const local = mkdtempSync(join(tmpdir(), "teacss-cli-local-"));
+  const external = mkdtempSync(join(tmpdir(), "teacss-cli-external-"));
+  dirs.push(local, external);
+  writeFileSync(join(external, "page.html"), '<div class="p:4"></div>');
+  const result = spawnSync("node", [bin, `${external}/*.html`, "--stdout", "--no-preflights", "--preset", "standard"], { cwd: local, encoding: "utf8", env: { ...process.env, CI: "", NODE_ENV: "production" } });
+  expect(result.status, result.stderr).toEqual(0);
+  expect(result.stdout).toContain("padding:calc(var(--spacing) * 4)");
+});
+
+it("the built CLI keeps parent raw CSS before nested CSS for overlapping entry globs", () => {
+  const local = mkdtempSync(join(tmpdir(), "teacss-cli-css-order-"));
+  dirs.push(local);
+  mkdirSync(join(local, "src", "nested"), { recursive: true });
+  writeFileSync(join(local, "src", "a.css"), ".cascade-probe{color:red}");
+  writeFileSync(join(local, "src", "nested", "b.css"), ".cascade-probe{color:blue}");
+  const result = spawnSync("node", [bin, "src/nested/*.css", "src/**/*.css", "--stdout", "--no-preflights", "--preset", "standard"], { cwd: local, encoding: "utf8", env: { ...process.env, CI: "", NODE_ENV: "production" } });
+  expect(result.status, result.stderr).toEqual(0);
+  expect(result.stdout).toContain(".cascade-probe{color:red}");
+  expect(result.stdout).toContain(".cascade-probe{color:blue}");
+  expect(result.stdout.indexOf("color:red")).toBeLessThan(result.stdout.indexOf("color:blue"));
+});

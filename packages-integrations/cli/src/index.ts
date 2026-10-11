@@ -1,5 +1,6 @@
 import { existsSync, promises as fs } from "node:fs";
 import process from "node:process";
+import { scanSourceFiles } from "@teacss/config/internal/source-scan";
 import type { ResolvedConfig, UserConfig } from "@teacss/core";
 import { hash, toArray } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
@@ -7,7 +8,6 @@ import { createContext } from "@teacss/runtime";
 import { cyan, dim, green } from "colorette";
 import { consola, createConsola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";
-import { glob } from "tinyglobby";
 import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { PrettyError, reportError } from "./errors";
@@ -154,7 +154,7 @@ async function parseEntries(options: ResolvedCliOptions, cache: Map<string, File
 
   for (const entry of options.entries) {
     const { outFile, rewrite } = entry;
-    const files = await glob(entry.patterns, { cwd: options.cwd, absolute: true, expandDirectories: false });
+    const files = await scanSourceFiles(entry.patterns, { cwd: options.cwd, expandDirectories: false });
     const singleKey = outFile.replace(/(\.css)?$/, "-merged.css");
     const resolvedOutFile = resolve(options.cwd, outFile);
     const resolvedSingleFile = resolve(options.cwd, singleKey);

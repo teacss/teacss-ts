@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { resolveEntryConfig } from "./resolveEntryConfig";
 
 const here = import.meta.dir;
@@ -277,4 +277,83 @@ describe("resolveEntryConfig", () => {
       rmSync(directory, { recursive: true, force: true });
     }
   });
+});
+
+test("external absolute and imported relative sources retain dependencies, precedence and unsaved text", async () => {
+  const external = mkdtempSync(join(tmpdir(), "teacss-config-external-"));
+  const imported = join(external, "imported.css");
+  const tokens = join(external, "tokens", "a.css");
+  const empty = join(external, "tokens", "b.css");
+  const excluded = join(external, "tokens", "skip.css");
+  mkdirSync(join(external, "tokens"));
+  writeFileSync(imported, '@source "./tokens/*.css"; @source "!./tokens/skip.css"; @shortcut card "p:2";');
+  writeFileSync(tokens, '@shortcut card "p:1"; @safelist "m:1";');
+  writeFileSync(empty, "/* watched even without directives */");
+  writeFileSync(excluded, '@safelist "d:grid";');
+  try {
+    const entry = `@presets "standard"; @import "${imported}"; @source "${tokens}"; @shortcut card "p:4"; @safelist "card"; @teacss;`;
+    const result = await resolveEntryConfig(entry, here, join(here, "external-test.css"), new Map([[tokens, '@shortcut card "p:3"; @safelist "m:2";']]));
+    expect(result.config.shortcuts).toEqual({ card: "p:4" });
+    expect(result.config.safelist).toEqual(["m:2", "card"]);
+    expect(result.sources).toContain(imported);
+    expect(result.sources.filter((file) => file === tokens)).toHaveLength(1);
+    expect(result.sources).toContain(empty);
+    expect(result.sources).not.toContain(excluded);
+    const { createGenerator } = await import("@teacss/core");
+    const css = (await (await createGenerator(result.config)).generate([], { preflights: false })).css;
+    expect(css).toContain("padding:calc(var(--spacing) * 4)");
+    expect(css).toContain("margin:calc(var(--spacing) * 2)");
+    expect(css).not.toContain("display:grid");
+  } finally {
+    rmSync(external, { recursive: true, force: true });
+  }
+});
+
+test("escaped source coordinates retain CSS, source dependencies and safelists", async () => {
+  const { createGenerator } = await import("@teacss/core");
+  const external = mkdtempSync(join(tmpdir(), "teacss-config-escaped-"));
+  const local = mkdtempSync(join(here, ".source-escaped-"));
+  try {
+    for (const directory of [external, local]) {
+      mkdirSync(join(directory, "src", "nested"), { recursive: true });
+      const filename = join(directory, "src", "nested", "a.css");
+      writeFileSync(filename, '@shortcut card "p:3"; @safelist "card m:2";');
+      for (const escaped of ["src\\/nested/*.css", "src/nested/\\a.css"]) {
+        const pattern = `${directory === external ? directory : relative(here, directory)}/${escaped}`;
+        const result = await resolveEntryConfig(`@presets "standard"; @source "${pattern}"; @teacss;`, here);
+        expect(result.sources, pattern).toContain(filename);
+        expect(result.config.shortcuts).toEqual({ card: "p:3" });
+        expect(result.config.safelist).toEqual(["card", "m:2"]);
+        const css = (await (await createGenerator(result.config)).generate([], { preflights: false })).css;
+        expect(css).toContain("padding:calc(var(--spacing) * 3)");
+        expect(css).toContain("margin:calc(var(--spacing) * 2)");
+      }
+    }
+  } finally {
+    rmSync(external, { recursive: true, force: true });
+    rmSync(local, { recursive: true, force: true });
+  }
+});
+
+test("external source casing retains native shortcut, safelist and dependency matching", async () => {
+  const { realpathSync, symlinkSync } = await import("node:fs");
+  const { createGenerator } = await import("@teacss/core");
+  const fixture = realpathSync(mkdtempSync(join(tmpdir(), "teacss-config-source-case-")));
+  try {
+    mkdirSync(join(fixture, "external"));
+    writeFileSync(join(fixture, "external", "tokens.css"), '@shortcut card "p:3"; @safelist "card m:2";');
+    symlinkSync("external", join(fixture, "alias"));
+    for (const name of ["external", "EXTERNAL", "alias", "ALIAS"]) {
+      const result = await resolveEntryConfig(`@presets "standard"; @source "${fixture}/${name}/*.css"; @teacss;`, here);
+      const matched = name === "external" || name === "alias";
+      expect(result.sources.includes(join(fixture, name, "tokens.css"))).toBe(matched);
+      expect(result.config.shortcuts).toEqual(matched ? { card: "p:3" } : undefined);
+      expect(result.config.safelist).toEqual(matched ? ["card", "m:2"] : undefined);
+      const css = (await (await createGenerator(result.config)).generate([], { preflights: false })).css;
+      expect(css.includes("padding:calc(var(--spacing) * 3)")).toBe(matched);
+      expect(css.includes("margin:calc(var(--spacing) * 2)")).toBe(matched);
+    }
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
 });

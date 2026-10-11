@@ -122,7 +122,23 @@ records. Ordinary CSS remains available for application declarations.
 Unconditional local `@import` files join the configuration graph with cycle and
 duplicate protection; paths rebase to each file. Source-scanned CSS contributes
 only shortcuts and safelists. Entry/import shortcuts take precedence over scanned
-shortcuts. Extraction is file-aware for JavaScript, TypeScript, JSX, TSX and MDX;
+shortcuts. Config and the CLI, PostCSS, Bun and Rsbuild filesystem readers share
+bounded source enumeration through one unchanged glob traversal. Ordinary
+ancestors use bounded metadata queries when the native directory spelling can be
+established. Uncertain identity, metadata failures, symlinks, exact file leaves
+and sibling ordering can require one-level native parent-name queries, including
+at the filesystem root. Unplanned entries are filtered before crawler processing,
+so these queries do not enter unrelated directory trees. Input-preserving
+canonical APIs and non-ASCII names can require more parent queries. Exact file
+matching has no planning `stat` gate. Native names, types and sibling order are
+preserved. Followed symlink targets are permitted only on their own traversal
+route; excluded links do not widen other branches. Explicit root-wide positives
+and followed source symlinks may still reach the filesystem root. Parent files
+precede descendant files; independent subtree completion order is unspecified.
+Source strings, matching coordinates and integration-specific defaults and
+directory-expansion policies are preserved.
+
+Extraction is file-aware for JavaScript, TypeScript, JSX, TSX and MDX;
 HTML quoted and unquoted class attributes are supported.
 
 ### Generator and lifecycle

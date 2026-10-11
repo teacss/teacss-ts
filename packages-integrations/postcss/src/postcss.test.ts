@@ -1372,3 +1372,22 @@ describe("CSS function conformance: @teacss/directives vs @teacss/postcss", () =
     await expect(viaPostcss(input, config)).rejects.toThrow("theme() expect exact one argument");
   });
 });
+
+it("generates external absolute sources and tracks their configuration dependencies", async () => {
+  const base = repoTempDir("postcss-external-");
+  const external = mkdtempSync(join(tmpdir(), "teacss-postcss-external-"));
+  dirs.push(external);
+  const tokens = join(external, "tokens.css");
+  writeFileSync(tokens, '@shortcut card "p:4"; @safelist "m:2";');
+  writeFileSync(join(external, "content.html"), '<div class="card"></div>');
+  writeFileSync(join(external, "skip.html"), '<div class="d:grid"></div>');
+  const entry = `@presets "standard"; @source "${external}/*.{css,html}"; @source "!${external}/skip.html"; @teacss;`;
+  const file = join(base, "index.css");
+  writeFileSync(file, entry);
+  const result = await postcss([pluginTeacss({ cwd: base, configOrPath: file })]).process(entry, { from: file });
+  expect(result.css).toContain("padding:calc(var(--spacing) * 4)");
+  expect(result.css).toContain("margin:calc(var(--spacing) * 2)");
+  expect(result.css).not.toContain("display:grid");
+  expect(result.messages.some((message) => message.type === "dependency" && message.file === tokens)).toBe(true);
+  expect(result.messages.some((message) => message.type === "dir-dependency" && message.dir === external)).toBe(true);
+});

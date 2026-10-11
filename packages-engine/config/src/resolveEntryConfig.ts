@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { expandClassGroups, mergeDeep, type Preset, resolveConfig, splitClassTokens, type UserConfig } from "@teacss/core";
-import { glob } from "tinyglobby";
 import { expandEntryImports } from "./expandEntryImports";
 import { type EntryShortcut, type EntrySource, parseEntry } from "./parseEntry";
 import { resolveCustomTheme } from "./resolveCustomTheme";
 import { addPresetSourcesToError, resolvePresetGraph } from "./resolvePresets";
+import { scanSourceFiles } from "./source-scan";
 
 export interface ResolveEntryResult {
   /** UserConfig assembled from the entry — feed straight to `createGenerator`. */
@@ -40,7 +40,7 @@ async function scanSourceDirectives(sources: EntrySource[], base: string, inline
   const includes = sources.filter((s) => !s.exclude).map((s) => s.glob);
   if (includes.length === 0) return { shortcuts: [], safelist: [], files: [] };
   const ignore = sources.filter((s) => s.exclude).map((s) => s.glob);
-  const matched = await glob(includes, { cwd: base, absolute: true, ignore, expandDirectories: false });
+  const matched = await scanSourceFiles(includes, { cwd: base, ignore, expandDirectories: false });
   const skip = new Set(inlined);
   const files = matched.filter((file) => file.endsWith(".css") && !skip.has(file)).sort();
   const shortcuts: EntryShortcut[] = [];
