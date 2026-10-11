@@ -130,6 +130,11 @@ Useful focused checks:
 suites, and committed `.only` calls. Keep rule tests explicit and assert real
 CSS or matching output.
 
+For config tests that load workspace presets and scan absolute `@source` globs,
+create fixtures in an ignored `.tmp` directory below the config resolution base.
+An OS temporary directory outside that base can make glob traversal start at the
+filesystem root. Remove each fixture in `finally`.
+
 For shortcut layout regressions, run
 `bun packages-presets/preset-official/tests/browser.ts` and open its printed
 localhost URL in Chromium. The page reports computed-style assertions for

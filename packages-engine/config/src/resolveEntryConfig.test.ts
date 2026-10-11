@@ -228,14 +228,17 @@ describe("resolveEntryConfig", () => {
 
   test("a shortcut declared in an @source-matched file generates like an entry shortcut", async () => {
     const { createGenerator } = await import("@teacss/core");
-    const directory = mkdtempSync(join(tmpdir(), "teacss-source-shortcuts-"));
+    const base = join(here, ".tmp");
+    mkdirSync(base, { recursive: true });
+    const directory = mkdtempSync(join(base, "teacss-source-shortcuts-"));
     try {
       writeFileSync(join(directory, "surface.css"), `@shortcut popup-surface "p:1 bg-color:gray-200@hover";\n`);
-      // Base stays `here` so the workspace preset resolves; the glob is absolute.
-      const { config } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@source "${directory}/*.css";\n@teacss;`, here);
+      // Keep the absolute glob below the preset-resolution base to bound filesystem traversal.
+      const { config, sources } = await resolveEntryConfig(`@presets "@teacss/preset-standard";\n@source "${directory}/*.css";\n@teacss;`, here);
       const gen = await createGenerator(config);
       const css = String((await gen.generate(["popup-surface"], { preflights: false, minify: true })).css);
 
+      expect(sources).toContain(join(directory, "surface.css"));
       expect(css).toContain(".popup-surface{padding:calc(var(--spacing) * 1);}");
       expect(css).toContain(".popup-surface:hover{background-color:var(--color-gray-200);}");
     } finally {

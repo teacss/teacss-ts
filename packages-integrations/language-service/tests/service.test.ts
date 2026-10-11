@@ -1076,7 +1076,14 @@ it("validates unsaved entry preset changes against the new entry rather than the
   const { root, service } = await createWorkspace();
   const entryPath = path.join(root, "index.css");
   await writeFile(entryPath, "@teacss;");
-  await service.contextManager.contexts[0].reloadConfig();
+  const reportWarning = spyOn(consola, "warn").mockImplementation(ignoreLog);
+  try {
+    await service.contextManager.contexts[0].reloadConfig();
+    expect(reportWarning.mock.calls.length).toEqual(1);
+    expect(reportWarning.mock.calls[0]?.[0]).toContain(`"${entryPath}" declares no @presets`);
+  } finally {
+    reportWarning.mockRestore();
+  }
   const doc = (code: string) => TextDocument.create(pathToFileURL(entryPath).href, "css", 2, code);
   expect(await service.getDiagnostics(doc('@presets "standard"; @primary "blue"; @teacss;'))).toEqual([]);
   expect((await service.getDiagnostics(doc('@primary "blue"; @teacss;'))).some((diagnostic) => typeof diagnostic.message === "string" && diagnostic.message.includes("Standard"))).toBe(true);
