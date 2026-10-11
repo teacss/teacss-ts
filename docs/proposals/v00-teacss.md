@@ -1,9 +1,9 @@
 # TeaCSS v0 Current State
 
 This contract describes the verified repository implementation, pre-1.0.
-Published packages remain **0.7.2**; the repository is versioned **0.8.0** and the
-v07–v11 changes below are implemented and **unreleased**. Use repository builds to
-try them; migration guidance is in the [0.8.0 upgrade guide](../guides/upgrading-to-0-8.md).
+Published packages are **0.8.0**, including the v07–v11 changes below.
+The repository is prepared for **0.8.1**; publication is a separate step.
+Migration guidance is in the [0.8.0 upgrade guide](../guides/upgrading-to-0-8.md).
 
 TeaCSS generates CSS from a CSS entry and source tokens. `cn` and `recipe`
 compose class strings at runtime. This document records system boundaries and

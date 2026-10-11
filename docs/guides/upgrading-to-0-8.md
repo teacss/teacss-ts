@@ -1,10 +1,10 @@
 # 从 TeaCSS 0.7.2 升级到 0.8.0
 
-TeaCSS 0.8.0 尚未发布到 npm 与 VS Code Marketplace；发布前请用仓库构建试用。
+TeaCSS 0.8.0 已发布到 npm 与 VS Code Marketplace。
 从更早版本升级时，先按 [0.7 升级指南](upgrading-to-0-7.md) 升到 0.7.2。
 本版含多项破坏性变更：删除的名字没有别名，按下列替换表迁移后重新生成 CSS。
 
-Color aliases and focus binding (accepted v11, not released):
+Color aliases and focus binding:
 
 | Removed | Replacement |
 | --- | --- |

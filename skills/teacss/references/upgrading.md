@@ -1,8 +1,15 @@
-# Upgrade to 0.8.0
+# Upgrade to 0.8.x
 
 Confirm publication; see [setup](setup.md).
 
-## From 0.7.2 (0.8.0, not yet published)
+## From 0.8.0
+
+Start new entries with `@presets "standard,icons,official";`. Existing explicit
+preset lists keep their meaning; add `icons` when using icon utilities.
+See [Icons](icons.md) for bundled collections, rendering modes and scanning.
+Check the registry before pinning a newer patch version.
+
+## From 0.7.2
 
 Color aliases and focus binding:
 

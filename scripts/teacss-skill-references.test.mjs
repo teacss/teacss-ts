@@ -98,6 +98,7 @@ describe("TeaCSS skill", () => {
       "references/composition.md",
       "references/conditions.md",
       "references/design.md",
+      "references/icons.md",
       "references/integration-authors.md",
       "references/integrations.md",
       "references/patterns.md",

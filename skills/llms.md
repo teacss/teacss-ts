@@ -18,11 +18,12 @@ or [quick start](index.mdx) for a complete Vite setup. Read references as needed
 - [Property index](teacss/references/properties/index.md): exact prefixes and accepted values.
 - [Composition](teacss/references/composition.md): gradients, shadows, filters, transforms, animation, SVG.
 - [Classes](teacss/references/classes.md): `cn`, `recipe`, variants, types, extension.
-- [Presets](teacss/references/presets.md): Official components, icons, prose.
+- [Icons](teacss/references/icons.md): collections, modes, scanning, accessibility, and missing glyphs.
+- [Presets](teacss/references/presets.md): Official components, patterns, prose.
 
 ## Application development
 
-- [Upgrade to 0.6.2](teacss/references/upgrading.md): migration order, package boundaries, numbered typography adoption and verification.
+- [Upgrade to 0.8.x](teacss/references/upgrading.md): migration order, package boundaries, numbered typography adoption and verification.
 - [Setup](teacss/references/setup.md): install packages, select global palettes and color scheme on html, and scale spacing.
 - [Integrations](teacss/references/integrations.md): build adapters and CLI.
 - [Tooling](teacss/references/tooling.md): diagnostics, editor, inspector.
