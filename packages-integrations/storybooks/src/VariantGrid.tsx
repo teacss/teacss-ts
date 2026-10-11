@@ -27,7 +27,7 @@ export function VariantGrid({ rows, title, workbench }: VariantGridProps): React
         <h1 className="m:0 font-size:5x font-weight:6x line-height:4x letter-spacing:0 text-color:neutral-950 overflow-wrap:anywhere">{pageTitle}</h1>
         <p className="m:0 max-w:[65ch] font-size:3x font-size:2x@sm line-height:4x line-height:3x@sm text-color:neutral-900">Explore the structure, variations, and compositions. Official provides the shape; Standard utilities make it yours.</p>
         <div className="d:flex flex-wrap:wrap gap:3 ali:center font-size:1x line-height:2x text-color:neutral-900">
-          <code className="p-block:1 p-inline:2 rd:1x bg-color:neutral-100 font-family:mono text-color:neutral-950 overflow-wrap:anywhere">@presets "standard,official";</code>
+          <code className="p-block:1 p-inline:2 rd:1x bg-color:neutral-100 font-family:mono text-color:neutral-950 overflow-wrap:anywhere">@presets "standard,icons,official";</code>
           <span>
             {rows.length} example {rows.length === 1 ? "group" : "groups"}
           </span>

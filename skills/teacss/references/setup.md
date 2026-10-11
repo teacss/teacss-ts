@@ -172,7 +172,7 @@ Bind meanings in the entry or its imports; source-scanned CSS does not register
 aliases. Components write meanings, and the dictionary writes physical palettes:
 
 ```css
-@presets "standard,official";
+@presets "standard,icons,official";
 @custom office "indigo";
 @custom success "green";
 @custom focused "primary";

@@ -107,7 +107,7 @@ describe("Storybook preview config", () => {
     expect(source).toContain('@source "./packages-integrations/storybooks/src/**/*.{ts,tsx}";');
     expect(source).toContain('@source "!./packages-integrations/storybooks/src/**/*.test.{ts,tsx}";');
     // Storybook dogfoods the default on-demand preflight; no local full-table preset.
-    expect(source).toContain('@presets "standard,official";');
+    expect(source).toContain('@presets "standard,icons,official";');
     expect(source).not.toContain('@import "./packages-integrations/shortcuts/src/index.css";');
   });
 

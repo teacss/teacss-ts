@@ -460,7 +460,7 @@ describe("catalogue documentation", () => {
 
     expect(manifest.name).toEqual("@teacss/preset-official");
     expect(manifest.files).not.toContain("src/**/*.css");
-    expect(readme).toContain('@presets "standard,official";');
+    expect(readme).toContain('@presets "standard,icons,official";');
     expect(readme).not.toContain("@import");
   });
 

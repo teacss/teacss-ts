@@ -48,7 +48,7 @@ export default defineConfig({ plugins: [pluginTeacss()] });
 ```
 
 ```css
-@presets "standard";
+@presets "standard,icons,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
@@ -59,11 +59,11 @@ import "virtual:teacss.css";
 
 ## Presets
 
-Enable optional vocabularies explicitly:
+Start with the recommended preset set. Remove any vocabulary the project does not
+use:
 
 ```css
-@presets "standard,official";
-@presets "icons";
+@presets "standard,icons,official";
 ```
 
 Official includes `prose`, `prose-hans` and `prose-hant` for long-form content

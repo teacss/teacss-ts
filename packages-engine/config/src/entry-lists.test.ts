@@ -9,6 +9,7 @@ test("preset lists preserve order, duplicates and literal module names", () => {
 });
 
 test("malformed, nested and retired declarations produce recoverable diagnostics and build errors", async () => {
+  expect(diagnoseEntry('@preset "standard";')).toEqual([{ start: 0, end: 19, message: '@preset: @preset was removed; use @presets "standard,icons,official";' }]);
   for (const css of [
     '@preset "standard";',
     '@presets "";',

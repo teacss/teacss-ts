@@ -1,8 +1,8 @@
 {
   "baseline": "2be12ba3",
-  "time": "2026-10-11T07:41:03.195Z",
-  "runStarted": "2026-10-11T07:23:17.844Z",
-  "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
+  "time": "2026-10-11T09:14:17.838Z",
+  "runStarted": "2026-10-11T09:01:20.590Z",
+  "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
   "passed": true,
   "pages": [
     "concepts-classes--classes-story",
@@ -845,8 +845,8 @@
     ],
     "navigation-3110": [
       {
-        "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-        "time": "2026-10-11T07:34:11.447Z",
+        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+        "time": "2026-10-11T09:09:37.854Z",
         "url": "http://localhost:3110/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -863,8 +863,8 @@
         ]
       },
       {
-        "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-        "time": "2026-10-11T07:34:16.486Z",
+        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+        "time": "2026-10-11T09:09:42.969Z",
         "url": "http://localhost:3110/",
         "engine": "firefox",
         "version": "155.0",
@@ -881,8 +881,8 @@
         ]
       },
       {
-        "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-        "time": "2026-10-11T07:34:20.715Z",
+        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+        "time": "2026-10-11T09:09:47.292Z",
         "url": "http://localhost:3110/",
         "engine": "webkit",
         "version": "26.6",
@@ -900,8 +900,8 @@
       }
     ],
     "polish-3110": {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:32:37.070Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:08:06.839Z",
       "url": "http://localhost:3110/",
       "engines": [
         {
@@ -4030,7 +4030,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 47
+              "scrollLeft": 46
             },
             {
               "kind": "annotation",
@@ -4929,7 +4929,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 98
+              "scrollLeft": 57
             },
             {
               "kind": "annotation",
@@ -6004,10 +6004,10 @@
       ]
     },
     "contextual-dev": {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
       "url": "http://localhost:3110/",
-      "commit": "87efa12f2f9f8f72dfc536ffebfb0513dbca6f57",
-      "time": "2026-10-11T07:31:16.960Z",
+      "commit": "17c564a4b8d9d0940239cf8ec9e4e164f2e18008",
+      "time": "2026-10-11T09:07:00.278Z",
       "engines": [
         {
           "engine": "chromium",
@@ -10420,7 +10420,7 @@
                 },
                 {
                   "box": 208,
-                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 174.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -10991,9 +10991,9 @@
       "passed": true
     },
     "sections-dev": {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
       "url": "http://localhost:3110/",
-      "time": "2026-10-11T07:31:53.229Z",
+      "time": "2026-10-11T09:07:33.157Z",
       "passed": true,
       "engines": [
         {
@@ -11072,27 +11072,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 569
+              "ms": 525
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 663
+              "ms": 543
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 251
+              "ms": 291
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 261
+              "ms": 235
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 295
+              "ms": 275
             }
           ]
         },
@@ -11172,27 +11172,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 873
+              "ms": 698
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 936
+              "ms": 727
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 480
+              "ms": 356
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 479
+              "ms": 356
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 433
+              "ms": 371
             }
           ]
         },
@@ -11272,27 +11272,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 1465
+              "ms": 791
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 878
+              "ms": 929
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 287
+              "ms": 297
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 483
+              "ms": 390
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 391
+              "ms": 400
             }
           ]
         }
@@ -11301,8 +11301,8 @@
     },
     "navigation-3111": [
       {
-        "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-        "time": "2026-10-11T07:39:11.808Z",
+        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+        "time": "2026-10-11T09:13:54.966Z",
         "url": "http://localhost:3111/",
         "engine": "chromium",
         "version": "153.0.8010.12",
@@ -11319,8 +11319,8 @@
         ]
       },
       {
-        "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-        "time": "2026-10-11T07:39:15.986Z",
+        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+        "time": "2026-10-11T09:13:58.732Z",
         "url": "http://localhost:3111/",
         "engine": "firefox",
         "version": "155.0",
@@ -11337,8 +11337,8 @@
         ]
       },
       {
-        "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-        "time": "2026-10-11T07:39:19.514Z",
+        "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+        "time": "2026-10-11T09:14:01.963Z",
         "url": "http://localhost:3111/",
         "engine": "webkit",
         "version": "26.6",
@@ -11356,8 +11356,8 @@
       }
     ],
     "polish-3111": {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:37:47.613Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:12:46.674Z",
       "url": "http://localhost:3111/",
       "engines": [
         {
@@ -13686,7 +13686,7 @@
                 "style": "auto",
                 "ratio": 15.881195678099926
               },
-              "scrollLeft": 47
+              "scrollLeft": 45
             },
             {
               "kind": "annotation",
@@ -14486,7 +14486,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 47
+              "scrollLeft": 45
             },
             {
               "kind": "annotation",
@@ -16185,7 +16185,7 @@
                 "style": "auto",
                 "ratio": 16.275267230207366
               },
-              "scrollLeft": 63
+              "scrollLeft": 49
             },
             {
               "kind": "annotation",
@@ -16460,10 +16460,10 @@
       ]
     },
     "contextual-static": {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
       "url": "http://localhost:3111/",
-      "commit": "87efa12f2f9f8f72dfc536ffebfb0513dbca6f57",
-      "time": "2026-10-11T07:36:51.977Z",
+      "commit": "17c564a4b8d9d0940239cf8ec9e4e164f2e18008",
+      "time": "2026-10-11T09:11:52.782Z",
       "engines": [
         {
           "engine": "chromium",
@@ -20876,7 +20876,7 @@
                 },
                 {
                   "box": 208,
-                  "text": "Preview viewport: 320px; requested container: 440px; actual query content box: 174.0px; @container-sm: 24rem (384.0px). Computed flex-direction: column; condition not matched; available width and padding limit the query size.",
+                  "text": "Preview viewport: 1280px; requested container: 440px; actual query content box: 406.0px; @container-sm: 24rem (384.0px). Computed flex-direction: row; condition matched; available width and padding limit the query size.",
                   "pageWidth": 320,
                   "pageScroll": 320
                 },
@@ -21447,9 +21447,9 @@
       "passed": true
     },
     "sections-static": {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
       "url": "http://localhost:3111/",
-      "time": "2026-10-11T07:37:21.933Z",
+      "time": "2026-10-11T09:12:21.561Z",
       "passed": true,
       "engines": [
         {
@@ -21528,27 +21528,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 299
+              "ms": 318
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 420
+              "ms": 363
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 95
+              "ms": 175
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 133
+              "ms": 138
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 137
+              "ms": 131
             }
           ]
         },
@@ -21628,27 +21628,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 402
+              "ms": 399
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 437
+              "ms": 483
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 174
+              "ms": 184
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 231
+              "ms": 235
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 226
+              "ms": 223
             }
           ]
         },
@@ -21728,27 +21728,27 @@
             {
               "collection": "lucide",
               "phase": "first-page-and-rule",
-              "ms": 666
+              "ms": 674
             },
             {
               "collection": "carbon",
               "phase": "first-page-and-rule",
-              "ms": 731
+              "ms": 705
             },
             {
               "collection": "logo",
               "phase": "first-page-and-rule",
-              "ms": 173
+              "ms": 186
             },
             {
               "collection": "flagpack",
               "phase": "first-page-and-rule",
-              "ms": 311
+              "ms": 276
             },
             {
               "collection": "crypto",
               "phase": "first-page-and-rule",
-              "ms": 312
+              "ms": 318
             }
           ]
         }
@@ -21758,8 +21758,8 @@
   },
   "spacingConsumers": [
     {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:39:20.823Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:14:02.536Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "padding",
@@ -21771,8 +21771,8 @@
       }
     },
     {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:39:20.944Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:14:02.611Z",
       "engine": "chromium",
       "version": "153.0.8010.12",
       "fixture": "margin",
@@ -21784,8 +21784,8 @@
       }
     },
     {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:39:23.339Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:14:03.831Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "padding",
@@ -21797,8 +21797,8 @@
       }
     },
     {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:39:23.843Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:14:03.902Z",
       "engine": "firefox",
       "version": "155.0",
       "fixture": "margin",
@@ -21810,8 +21810,8 @@
       }
     },
     {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:39:24.834Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:14:04.709Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "padding",
@@ -21823,8 +21823,8 @@
       }
     },
     {
-      "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-      "time": "2026-10-11T07:39:24.936Z",
+      "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+      "time": "2026-10-11T09:14:04.783Z",
       "engine": "webkit",
       "version": "26.6",
       "fixture": "margin",
@@ -21837,24 +21837,20 @@
     }
   ],
   "manualZoom": {
-    "sourceHash": "2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36",
-    "time": "2026-10-11T07:26:53.246741+00:00",
+    "sourceHash": "4d8591f5b289be20afa969f8df5263058dfc61c8b75752adcf9194eb18c9d6ab",
+    "time": "2026-10-11T09:03:11.590Z",
     "url": "http://localhost:3111/",
     "passed": true,
     "zoom": "native 200%",
-    "method": "Cua native Google Chrome keyboard zoom; toolbar AX showed Zoom: 200%. Localhost started at 100%, Command+0 restored 100%, owned tab closed, original New Tab returned at unchanged 110%.",
+    "method": "Chrome native keyboard zoom, confirmed by native accessibility Zoom: 200%; restored to 100% after inspection.",
     "pages": [
-      "standard-spacing--padding",
-      "standard-spacing--inset",
-      "concepts-report--report (dark)",
-      "concepts-density--density (light)"
+      "official-components--btn"
     ],
     "checks": [
-      "Padding expanded Usage code wraps readably; Hide code and Copy remain visible.",
-      "Unfiltered 263-token Inset list: pointer and repeated Enter activation of i-l:-8x focus the details heading and reveal the panel. Tab reaches Close details; Return closes and restores i-l:-8x.",
-      "Dark report summary, all three KPI values and units, five asset rows, category values and occupancy steps read at native 200% without obscured text.",
-      "Light density toolbar, filters and table headers retain readable grouping at native 200%; no claim that all table columns always fit without bounded scrolling.",
-      "Cold final development direct Inset page: i:-9x top=-64px, --spacing-9x=calc(.25rem * 16), measured with read-only Cua DOM inspection after fresh server start."
+      "Updated standard,icons,official entry is fully readable at native 200%; metadata wraps without covering the reachable scenario selector and Reset/Share controls."
+    ],
+    "screenshots": [
+      "official-native-200.jpg"
     ]
   },
   "historicalEvidence": {

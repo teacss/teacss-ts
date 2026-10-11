@@ -37,10 +37,10 @@ mode emits used dependencies.
 
 ## Usage
 
-Select Standard and Official explicitly:
+Use the recommended Standard, Icons, and Official starting set:
 
 ```css
-@presets "standard,official";
+@presets "standard,icons,official";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
