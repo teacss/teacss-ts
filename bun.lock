@@ -19,6 +19,7 @@
         "@storybook/addon-themes": "^10.6.1",
         "@storybook/react": "10.6.1",
         "@storybook/react-vite": "10.6.1",
+        "@teacss/preset-icons": "workspace:*",
         "@teacss/preset-official": "workspace:*",
         "@teacss/preset-standard": "workspace:*",
         "@teacss/rule-helpers": "workspace:*",

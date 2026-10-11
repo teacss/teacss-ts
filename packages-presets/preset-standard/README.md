@@ -144,7 +144,7 @@ moss text for both modes. `900/950` are olive and moss text.
 The CSS entry registers the selectable built-in physical palettes:
 
 ```css
-@presets "standard,official";
+@presets "standard,icons,official";
 @primary "ink,gray,gold,red,blue";
 @neutral "gray,sage,slate";
 @custom focused "primary";

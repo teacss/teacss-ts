@@ -94,7 +94,7 @@ See [syntax](../../skills/teacss/references/syntax.md) and
 ### CSS entry
 
 ```css
-@presets "standard,official";
+@presets "standard,icons,official";
 @source "./src/**/*.{ts,tsx,html}";
 @primary "gray,blue";
 @neutral "sage,slate";

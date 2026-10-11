@@ -205,7 +205,7 @@ The dictionary is teaching data; its meanings and target palettes belong to the
 application, not TeaCSS or a component library. Share it with the workbench:
 
 ```css
-@presets "standard,official";
+@presets "standard,icons,official";
 @custom office "indigo";
 @custom retail "teal";
 @custom residential "gold";

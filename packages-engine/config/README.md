@@ -74,7 +74,7 @@ Pre-1.0. Keep behavior aligned across build, CLI, and editor integrations.
 
 ## Palette configuration
 
-`@presets "standard,official";` preserves ordered, quoted CSV module names.
+`@presets "standard,icons,official";` preserves ordered, quoted CSV module names.
 Repeated declarations append; imported relative paths rebase per item.
 Old `@preset`, malformed lists and nested configuration directives fail.
 

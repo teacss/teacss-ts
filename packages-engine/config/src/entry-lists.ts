@@ -43,7 +43,7 @@ export function diagnoseEntry(css: string): EntryDiagnostic[] {
   for (const rule of scanTopLevelAtRules(css, true)) {
     let message: string | undefined;
     const role = (ROLE_DIRECTIVES as readonly string[]).includes(rule.name);
-    if (rule.name === "preset") message = '@preset was removed; use @presets "standard,official";';
+    if (rule.name === "preset") message = '@preset was removed; use @presets "standard,icons,official";';
     else if (rule.name === "focused") message = 'removed; the site binds focus once with @custom focused "<family>";';
     else if (rule.name === "custom" && rule.terminator === "block" && rule.prelude.split(/\s+/)[0] === "theme") message = "named themes were removed; use global / mode @custom values and data-css-<role> palette selectors";
     else if (rule.name === "custom" && rule.terminator !== "block") message = rule.depth ? "configuration directives must be top-level" : customAliasSyntax(rule);
