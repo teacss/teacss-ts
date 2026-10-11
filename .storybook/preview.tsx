@@ -7,6 +7,7 @@ import { SELECT_STORY } from "storybook/internal/core-events";
 import { useChannel, useEffect } from "storybook/preview-api";
 import { withLearning } from "./learning";
 import { hasStorybookManager } from "./preview-navigation";
+import "../stories/standard/_learning/candidates.generated";
 import "../index.css";
 import "./preview.css";
 import "./learning.css";

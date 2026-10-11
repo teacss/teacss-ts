@@ -225,3 +225,66 @@ remains the target and remote default. The canonical evidence retains those tips
 and proofs. A documentation receipt follows the merge; it changes no product
 source or accepted source hash. The local Storybook on port 3000 remains available
 with the redesigned workbench and both appearances of density/report.
+
+## Follow-up: five review fixes
+
+The review of `87efa12f` identified five gaps in the delivered gallery. This
+follow-up keeps the dense platform design and the 544-page navigation baseline.
+
+- Cold standalone Inset pages now load the generated learning candidates through
+  the preview entry, including their spacing dependencies.
+- Explicit token activation focuses the details heading and reveals the panel.
+  Closing returns to the trigger, or search when filtering removed the trigger.
+- Acceptance hashes include owned source, runtime resources, dependency manifests,
+  build configuration, and verification scripts. Mutation tests cover changes,
+  additions, deletion, and renaming; derived evidence remains excluded.
+- Scene acceptance compares normalized arguments, code, CSS, tokens, and the
+  actual sample with the renderer's derived HTML. It records only observed scenes.
+  Asynchronous icons must load the selected class and its exact generated rule.
+- The published Skill contains the complete 0.8 removed-name replacements,
+  component state triggers, and compact-control migration in the correct version.
+
+The append-only [follow-up decisions](storybook-review-fixes-decisions.tsv) retain
+the architecture selection and failures. Independent review rejected the initial
+metadata-only preview check; stale sample and wrong-icon fixtures demonstrated
+the gap before repair. Browser parsing merges adjacent text nodes. Measured
+observation text and the root-language browser effect use the narrow projections
+documented in the [gallery guide](../guides/storybook-gallery.md); separate
+contextual checks remain required.
+
+The first full sweep also exposed a verification-context mismatch: reduced-motion
+status differs from the ordinary server-rendered scene. Default scene acceptance
+uses ordinary media preferences, while the shared deep checks and contextual
+reduced-motion checks retain their explicit media settings. Failed receipts are
+preserved in the task cache and do not qualify as final acceptance.
+Firefox's unsupported `animation-duration:auto` message is also checked against
+`CSS.supports` for that exact scene. The status element, its attributes, and the
+full sample remain compared; stale capability messages and an exception applied
+to another row or scene must fail.
+
+The final cold build and browser receipts use source hash
+`2ec682c2c30d02248358eddc9ae16994db1ef306bcc9216b46cd5b05fe9a2d36`.
+The [current acceptance](../../.storybook/acceptance.json) passes 544 leaves,
+764 observed scenes and ten shared checks in each of Chromium, Firefox and WebKit
+for development and static builds. Each environment also passes eight contextual
+checks, 67 section assertions, 47 dense presentation checks per engine, and native
+navigation checks. Six independent spacing consumers pass. Native 200% inspection
+covers Padding, unfiltered Inset activation, dark Report and light Density; zoom
+was restored after inspection. All 544 generated coverage rows are verified.
+
+The primary task cache `.cache/storybook-review-fixes/` retains the failed runs,
+writer handoffs, independent reviews, final command logs and browser receipts.
+Final browser receipts and screenshots are under `browser-checks/`; command logs
+are under `acceptance/`. These copied paths supersede historical managed-worktree
+cache paths in the logs. Source hashes and cold-build procedures provide the
+same operational provenance described above.
+
+The bare `check:browser` gate passes the theme, spacing, regression and Official
+checks in all three engines, including forced-colors restoration. Bare
+`bun run verify` passes 12,196 tests in 431 files with 38,538 assertions. Its first
+run had four time-bound failures in disk-cache, autocomplete and language-server
+tests. The exact affected files then passed 93 tests and 220 assertions, followed
+by the passing full retry. The failed run is retained. No thresholds, runner
+settings or product source changed for that retry; the timing cause remains
+unproven. Final independent requirements, quality and trail reviews bind to the
+complete staged tree and these receipts before submission.

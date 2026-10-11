@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium, firefox, webkit } from "playwright";
 import { storybookSourceHash } from "./storybook-evidence.mjs";
+import { verifyLearningScenes } from "./storybook-scene-checks.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000/");
 const baseline = JSON.parse(readFileSync(".storybook/navigation-baseline.json", "utf8"));
@@ -45,7 +46,7 @@ for (const engine of requestedEngines) {
   const result = { engine, version: browser.version(), pages: [], checks: [], timings: [] };
   report.engines.push(result);
   try {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "no-preference" });
     let next = 0;
     if (!process.argv.includes("--deep-only"))
       await Promise.all(
@@ -63,26 +64,9 @@ for (const engine of requestedEngines) {
               await page.locator("#storybook-root").waitFor({ state: "visible", timeout: 30000 });
               await page.waitForFunction(() => document.querySelector("#storybook-root")?.textContent.trim().length > 20);
               assert.equal(await page.locator(".sb-errordisplay:visible").count(), 0, `${row.id} Storybook error`);
-              if (row.form === "interactive" && row.section !== "icons") {
-                await page.locator("[data-learning-workbench]").waitFor({ timeout: 20000 });
-                for (const scene of row.scenes) {
-                  const selector = page.getByRole("combobox", { name: "Scenario", exact: true });
-                  if (await selector.count()) await selector.selectOption(scene.key);
-                  await poll(
-                    () => page.locator("[data-learning-workbench] [data-learning-code] pre").allTextContents(),
-                    (codes) => codes.join("").length > 0,
-                    `${row.id}/${scene.key} code`,
-                  );
-                  await poll(
-                    () => page.locator("[data-learning-preview]").count(),
-                    (count) => count === 1,
-                    `${row.id}/${scene.key} preview ready`,
-                  );
-                }
-              }
-              if (row.section === "icons") await page.locator("[data-icon-preview]").waitFor({ timeout: 20000 });
+              const scenes = await verifyLearningScenes(page, row);
               assert.deepEqual(errors, [], `${row.id} runtime errors`);
-              result.pages.push({ id: row.id, status: "verified", scenes: row.scenes.map((scene) => scene.key), milliseconds: Date.now() - start });
+              result.pages.push({ id: row.id, status: "verified", scenes, milliseconds: Date.now() - start });
             } catch (error) {
               report.failures.push({ engine, id: row.id, error: error.message });
               console.error(`${engine} ${row.id}: ${error.message}`);
@@ -93,6 +77,7 @@ for (const engine of requestedEngines) {
         }),
       );
     const page = await context.newPage();
+    await page.emulateMedia({ reducedMotion: "reduce" });
     async function check(name, fn) {
       try {
         await fn();

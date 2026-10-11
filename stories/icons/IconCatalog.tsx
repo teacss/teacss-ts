@@ -148,7 +148,7 @@ function CatalogContents({ collection, prefix, title, intro }: CatalogProps) {
   return (
     <section className="d:grid gap:6 min-w:0">
       <PropertyIntro title={title} intro={intro} />
-      <div className="d:grid gap:5x w:100%" data-icon-catalog={prefix}>
+      <div className="d:grid gap:5x w:100%" data-icon-catalog={prefix} data-learning-scene={String(session.args.scene)} data-learning-args={JSON.stringify(session.args)}>
         <section aria-label="Icon search and selection tools" className="d:grid gap:3 p:4 rd:4x bg-color:neutral-100">
           <div className="d:flex flex-wrap:wrap ali:end gap:3x">
             <label className="d:grid gap:1 flex:1 min-w:[min(240px,100%)] font-size:1x line-height:2x font-weight:6x text-color:neutral-950">

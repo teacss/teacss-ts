@@ -10,6 +10,47 @@ export async function checkDensePresentation(page, base) {
     await page.locator("main").waitFor();
     await page.waitForFunction((theme) => document.documentElement.getAttribute("data-css-appearance") === theme, theme);
   }
+  for (const width of [1280, 320]) {
+    await open("standard-spacing--inset", "light", width);
+    await page.locator("#token-reference > summary").click();
+    const token = page.getByRole("button", { name: "i-l:-8x", exact: true });
+    const details = page.locator("[data-selected-token]");
+    await token.hover();
+    assert.equal(await details.count(), 0, "Hover only previews a token");
+    await token.focus();
+    assert.equal(await details.count(), 0, "Focus only previews a token");
+    for (const activation of ["Enter", "Space", "click"]) {
+      if (activation !== "click") await token.press(activation);
+      else await token.click();
+      await details.waitFor();
+      await page.waitForFunction(() => document.querySelector("[data-selected-token] h3") === document.activeElement);
+      if (activation === "Enter") {
+        await token.focus();
+        assert.equal(await token.evaluate((element) => element === document.activeElement), true, "Passive focus does not refocus open details");
+        await token.press("Enter");
+        await page.waitForFunction(() => document.querySelector("[data-selected-token] h3") === document.activeElement);
+      }
+      const bounds = await details.evaluate((element) => element.getBoundingClientRect().toJSON());
+      assert.ok(bounds.top >= -1 && bounds.top < 900, `${activation} reveals details at ${width}: ${bounds.top}`);
+      if (activation === "Enter") await page.screenshot({ path: `.cache/browser-checks/token-details-${width}.png` });
+      await page.keyboard.press("Tab");
+      assert.equal(await page.getByRole("button", { name: "Close details", exact: true }).evaluate((element) => element === document.activeElement), true);
+      await page.keyboard.press("Tab");
+      assert.equal(await page.getByRole("button", { name: "Copy class", exact: true }).evaluate((element) => element === document.activeElement), true);
+      await page.getByRole("button", { name: "Close details", exact: true }).click();
+      assert.equal(await token.evaluate((element) => element === document.activeElement), true, "Close restores the activating token");
+      evidence.push({ kind: "token-details-navigation", width, activation, top: bounds.top });
+    }
+    await token.click();
+    const search = page.locator("#token-reference input[type=search]");
+    await search.fill("i:-9x");
+    await page.getByRole("button", { name: "Close details", exact: true }).click();
+    assert.equal(await search.evaluate((element) => element === document.activeElement), true, "Close returns to search when the token was filtered out");
+    await page.getByRole("button", { name: "i:-9x", exact: true }).click();
+    await page.getByRole("button", { name: "Apply to example", exact: true }).click();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector("[data-learning-target]")).top === "-64px");
+    assert.equal(await page.locator("[data-learning-workbench] h2").evaluate((element) => element === document.activeElement), true);
+  }
   for (const theme of ["light", "dark"]) {
     for (const width of [1280, 390, 320]) {
       await open("standard-spacing--inset", theme, width);

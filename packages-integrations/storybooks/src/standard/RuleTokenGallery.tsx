@@ -1,4 +1,4 @@
-import { createContext, isValidElement, type ReactNode, useContext, useRef, useState } from "react";
+import { createContext, isValidElement, type ReactNode, useContext, useLayoutEffect, useRef, useState } from "react";
 import { SYNTAX_TEXT_CLASS_NAMES, SYNTAX_THEME_CLASS_NAME, type SyntaxColorRole } from "../../../../stories/concepts/syntax/syntaxColors";
 import { formatCss } from "../../../../stories/standard/_vocab/formatCss";
 import { CopyButton, normalizeLearningArgs, useLearning } from "../learning";
@@ -350,6 +350,13 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
   const learning = useLearning();
   const [selected, setSelected] = useState<{ row: RuleTokenRow; guidance: ReactNode } | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
+  const detailsHeading = useRef<HTMLHeadingElement>(null);
+  const details = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!selected) return;
+    detailsHeading.current?.focus({ preventScroll: true });
+    details.current?.scrollIntoView({ block: "start" });
+  }, [selected]);
   const [search, setSearch] = useState({ anchorPrefix, query: "" });
   const searchInput = useRef<HTMLInputElement>(null);
   if (examplesContext?.suppressInlineReferences) return null;
@@ -404,9 +411,11 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
           </div>
         ) : null}
         {selected ? (
-          <section className="d:grid gap:3 p:4 rd:4x bg-color:neutral-100 min-w:0" aria-label="Selected token details" data-selected-token={selected.row.className}>
+          <section ref={details} className="d:grid gap:3 p:4 rd:4x bg-color:neutral-100 min-w:0" aria-label="Selected token details" data-selected-token={selected.row.className}>
             <div className="d:flex flex-wrap:wrap juc:space-between gap:2">
-              <h3 className={referenceSubgroupTitleClassName}>{selected.row.className}</h3>
+              <h3 ref={detailsHeading} tabIndex={-1} className={referenceSubgroupTitleClassName}>
+                {selected.row.className}
+              </h3>
               <button
                 type="button"
                 className={referenceClearClassName}
